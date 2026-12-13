@@ -20,6 +20,7 @@ final class Field {
     static String registerVein(ServerWorld world, BlockPos pos) {
         var state = RealmState.of(world.getServer());
         int tier = ORES.indexOf(world.getBlockState(pos).getBlock());
+        check(!state.habitats.containsKey(pos.up()), "Hay un hábitat en ese punto");
         check(tier > 0, "Apunta a una mena de cobre, hierro u oro");
         check(state.veins.putIfAbsent(pos.toImmutable(), new Vein(tier,0)) == null, "Veta ya registrada");
         state.markDirty();
@@ -28,6 +29,7 @@ final class Field {
 
     static String mine(ServerPlayerEntity player, BlockPos pos) {
         var world = player.getServerWorld();
+        check(world == world.getServer().getOverworld(), "Veta fuera del mundo principal");
         var state = RealmState.of(world.getServer());
         var id = player.getUuid();
         var h = state.hero(id);
@@ -58,6 +60,7 @@ final class Field {
         check(species.matches("[a-zA-Z]+"), "Especie inválida");
         var site = new Habitat(realm, species.toLowerCase(Locale.ROOT), null, 0);
         var state = RealmState.of(world.getServer());
+        check(!state.veins.containsKey(pos.down()), "Hay una veta en ese punto");
         check(world.isInBuildLimit(pos) && world.isAir(pos) && !world.isAir(pos.down()), "Falta espacio o suelo");
         check(state.habitats.putIfAbsent(pos.toImmutable(),site)==null, "Hábitat ocupado");
         state.markDirty();
@@ -84,13 +87,18 @@ final class Field {
         if (world != world.getServer().getOverworld() || world.getTime()%20!=0) return;
         var state = RealmState.of(world.getServer());
         long now = world.getTime();
+        refreshVeins(world, state, now);
+        refreshHabitats(world, state, now);
+    }
+
+    static void refreshVeins(ServerWorld world, RealmState state, long now) {
         state.veins.replaceAll((pos, v) -> {
             if (v.owner()!=null) {
                 var p = world.getServer().getPlayerManager().getPlayer(v.owner());
                 if (now-v.last() >= 60 || p==null || !p.isAlive() || p.getWorld()!=world
                         || !p.canInteractWithBlockAt(pos,0)) v = v.release(v.owner());
             }
-            if (v.readyAt()!=0 && now >= v.readyAt() && world.isChunkLoaded(pos)) {
+            if (v.readyAt()!=0 && now >= v.readyAt() && world.isChunkLoaded(ChunkPos.toLong(pos))) {
                 var block = world.getBlockState(pos);
                 if (block.isOf(Blocks.STONE)) world.setBlockState(pos,ORES.get(v.tier()).getDefaultState());
                 if (world.getBlockState(pos).isOf(ORES.get(v.tier()))) {
@@ -100,8 +108,11 @@ final class Field {
             }
             return v;
         });
+    }
+
+    private static void refreshHabitats(ServerWorld world, RealmState state, long now) {
         state.habitats.replaceAll((pos, site) -> {
-            if (!world.isChunkLoaded(pos) || now < site.readyAt()) return site;
+            if (!world.isChunkLoaded(ChunkPos.toLong(pos)) || now < site.readyAt()) return site;
             if (site.entity()!=null) {
                 if (world.getEntity(site.entity()) instanceof PokemonEntity p && p.isAlive()) {
                     if (p.getPokemon().isWild() && !p.isBusy() && p.squaredDistanceTo(pos.toCenterPos())>144)

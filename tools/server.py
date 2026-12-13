@@ -106,15 +106,20 @@ def test():
         for path in [DEPS/'fabric-api.jar', DEPS/'gametest.jar', DEPS/'cobblemon.jar',
                      BUILD/'origins.jar', BUILD/'origins-tests.jar']:
             shutil.copy2(path, mods)
-        report = BUILD/'gametest.xml'
-        report.unlink(missing_ok=True)
-        subprocess.run(['java', '-Xmx3G', '-Dfabric-api.gametest', '-Dfabric-api.gametest.report-file='+str(report),
-                        '-cp', os.pathsep.join(map(str, cp)), 'net.fabricmc.loader.impl.launch.knot.KnotServer',
-                        'nogui'], cwd=tmp, check=True, timeout=240)
-        cases = list(ElementTree.parse(report).iter('testcase'))
-        if len(cases) < 3 or any(len(case) for case in cases):
-            raise RuntimeError('GameTests missing, skipped or failed')
-        print('PASS:', len(cases), 'Fabric GameTests')
+        (Path(tmp)/'server.properties').touch()
+        for phase in ('initial','reopen'):
+            report = BUILD/('gametest-'+phase+'.xml')
+            report.unlink(missing_ok=True)
+            subprocess.run(['java', '-Xmx3G', '-Dfabric-api.gametest', '-Dfabric-api.gametest.report-file='+str(report),
+                            '-Dorigins.reopen='+str(phase=='reopen').lower(),
+                            '-cp', os.pathsep.join(map(str, cp)), 'net.fabricmc.loader.impl.launch.knot.KnotServer',
+                            'nogui'], cwd=tmp, check=True, timeout=240)
+            cases = list(ElementTree.parse(report).iter('testcase'))
+            expected = {'encounter','journey','saveandreload','restrictions','techniques','sharedvein'}
+            found = {case.attrib['name'].split('.')[-1].lower() for case in cases}
+            if not expected.issubset(found) or any(len(case) for case in cases):
+                raise RuntimeError('GameTests missing, skipped or failed')
+            print('PASS:', len(cases), 'Fabric GameTests', phase, flush=True)
 
 
 if __name__ == '__main__':

@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.event.player.*;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.entity.effect.*;
+
 import net.minecraft.item.BlockItem;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
@@ -75,7 +75,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
             if (p.getStackInHand(hand).getItem() instanceof PokeBallItem) return ActionResult.FAIL;
             if (!(target instanceof PokemonEntity pokemon) || !(p instanceof ServerPlayerEntity player))
                 return ActionResult.PASS;
-            if (hand==Hand.MAIN_HAND && p.getMainHandStack().isEmpty() && hit==null)
+            if (hand==Hand.MAIN_HAND && p.getMainHandStack().isEmpty())
                 tell(player, () -> Field.interact(player,pokemon));
             return ActionResult.FAIL;
         });
@@ -116,33 +116,10 @@ public final class OriginsServer implements DedicatedServerModInitializer {
         return ((BlockHitResult)hit).getBlockPos();
     }
 
-    static String cast(ServerPlayerEntity player) {
-        var state = RealmState.of(player.getServer());
-        var hero = state.hero(player.getUuid());
-        var next = game.cast(hero,player.getServer().getOverworld().getTime());
-        var family = game.bonds().family(next.bond().family());
-        int duration = 80 + 20*game.gear().require(next.item().design()).stage();
-        var effect = switch (family.id()) {
-            case "geodude","squirtle","sandshrew" -> StatusEffects.RESISTANCE;
-            case "rattata","pikachu","growlithe" -> StatusEffects.SPEED;
-            case "pidgey","spearow" -> StatusEffects.SLOW_FALLING;
-            case "psyduck","seel" -> StatusEffects.DOLPHINS_GRACE;
-            case "charmander" -> StatusEffects.FIRE_RESISTANCE;
-            case "abra","ekans" -> StatusEffects.INVISIBILITY;
-            case "machop","weedle","zubat" -> StatusEffects.STRENGTH;
-            case "clefairy","chansey","jigglypuff","bulbasaur" -> StatusEffects.REGENERATION;
-            default -> throw new IllegalStateException("Técnica no implementada");
-        };
-        check(!player.hasStatusEffect(effect) && player.addStatusEffect(new StatusEffectInstance(effect,duration)),
-                "El efecto no se puede aplicar ahora");
-        state.update(player.getUuid(), ignored -> next);
-        return family.signature() + " · " + effect.value().getName().getString() + " · " + duration/20 + " s";
-    }
-
     private static void registerCommands() {
         CommandRegistrationCallback.EVENT.register((dispatcher,access,env) -> {
             var root = literal("origins").executes(c -> {
-                c.getSource().sendMessage(Text.literal("/origins rito <reino> <clase> · estado · pico · mejorar · forjar · equipar · aprender · tecnica · reparar"));
+                c.getSource().sendMessage(Text.literal("/origins rito <reino> <clase> · guia · estado · pico · mejorar · forjar · equipar · aprender · tecnica · reparar"));
                 return 1;
             });
             var rite = literal("rito");
@@ -150,7 +127,8 @@ public final class OriginsServer implements DedicatedServerModInitializer {
                 var r = literal(realm);
                 for (String role : BondModel.CLASSES) r.then(literal(role).executes(c -> {
                     var p = c.getSource().getPlayerOrThrow();
-                    return tell(p, () -> summary(RealmState.of(p.getServer()).rite(p.getUuid(),realm,role)));
+                    return tell(p, () -> summary(RealmState.of(p.getServer()).rite(p.getUuid(),realm,role))
+                            + "\nConsulta /origins guia para localizar tu siguiente objetivo");
                 }));
                 rite.then(r);
             }
@@ -161,13 +139,17 @@ public final class OriginsServer implements DedicatedServerModInitializer {
                 var p = c.getSource().getPlayerOrThrow();
                 return tell(p, () -> summary(RealmState.of(p.getServer()).update(p.getUuid(),action)));
             })));
+            root.then(literal("guia").executes(c -> {
+                var p = c.getSource().getPlayerOrThrow();
+                return tell(p, () -> Guide.next(p));
+            }));
             root.then(literal("estado").executes(c -> {
                 var p = c.getSource().getPlayerOrThrow();
                 return tell(p, () -> summary(RealmState.of(p.getServer()).hero(p.getUuid())));
             }));
             root.then(literal("tecnica").executes(c -> {
                 var p = c.getSource().getPlayerOrThrow();
-                return tell(p, () -> cast(p));
+                return tell(p, () -> Techniques.cast(p));
             }));
             root.then(literal("veta").requires(s -> s.hasPermissionLevel(2)).executes(c -> {
                 var p = c.getSource().getPlayerOrThrow();

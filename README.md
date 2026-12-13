@@ -1,8 +1,29 @@
 # Cobblemon ORIGINS
-Alpha I — survival RPG inspired by Pokémon Conquest.
-Current status: Java 21 domain bootstrap. Not a Minecraft mod or a playable server yet.
-- [Alpha design](docs/alpha-design.md)
-- [Species roster](content/families.tsv)
-- [Species equipment](content/equipment.tsv)
-- Run `sh run-tests.sh` with Java 21.
-The equipment catalog is validated against every authorized evolutionary stage. No assets or credentials included. Names and balance remain provisional. Do not use test secrets in production.
+
+Alfa técnica para **servidor dedicado Fabric en Minecraft 1.21.1**. El módulo conecta el rito, la minería compartida, los encuentros de Cobblemon, el pacto, una pieza por familia y una técnica activa. El servidor guarda el progreso en el mundo. La bolsa, el pico y la pieza familiar son registros de ORIGINS y se gestionan por comandos.
+
+**Usar un mundo de prueba independiente.** El módulo cambia las reglas de aparición y captura de Cobblemon y limita la construcción. El administrador debe registrar las vetas y los hábitats. Todavía no se distribuye un mapa.
+
+## Probar la ruta
+
+1. Instala en el servidor Java 21, Minecraft 1.21.1, Fabric Loader 0.20.1, Fabric API 0.116.19+1.21.1 y Cobblemon Fabric 1.8.4+1.21.1. Añade `origins.jar` a `mods/`. El cliente necesita el entorno compatible de Cobblemon. ORIGINS solo se instala en el servidor dedicado.
+2. Como operador, coloca tres bloques de mena de cobre separados entre sí. Apunta a cada uno y ejecuta `/origins veta`. Apunta luego a suelo firme con espacio libre encima y ejecuta `/origins habitat articuno Pidgey`. Hazlo fuera de la protección de aparición de Minecraft.
+3. Como jugador, usa `/origins rito articuno Hunter` una sola vez y consulta `/origins guia`. Golpea una veta de cobre tres veces, dejando medio segundo entre golpes. Al completar la primera extracción alcanzas nivel 2.
+4. Interactúa con el Pidgey registrado con la mano principal vacía. Agáchate y vuelve a interactuar para confirmar. **El pacto es único**. El ejemplar sale del mapa y se registra con su UUID de Pokémon, sin captura ni compañero invocable.
+5. Completa otras dos extracciones de cobre. Usa en orden `/origins forjar`, `/origins equipar`, `/origins aprender` y `/origins tecnica`. Gust concede caída lenta y empuja a enemigos cercanos. Revisa el vínculo y el desgaste con `/origins estado`.
+
+## Compilar y verificar
+
+Con un JDK 21, Python 3.10 o posterior y curl, ejecuta desde la raíz del repositorio
+
+```sh
+sh run-tests.sh
+python3 tools/server.py --test
+```
+
+El primer comando comprueba las reglas independientes. El segundo descarga dependencias con SHA-256 fijado, construye `build/origins.jar` y ejecuta Fabric GameTest en dos procesos. Los informes son `build/gametest-initial.xml` y `build/gametest-reopen.xml`. El artefacto de GitHub Actions se llama `origins-server`. No se deben instalar los JAR de desarrollo ni el de pruebas.
+
+- [Operación, balance experimental y límites](docs/server-alpha.md)
+- [Diseño de la alfa](docs/alpha-design.md)
+- [Familias y especies](content/families.tsv)
+- [Catálogo de equipo](content/equipment.tsv)

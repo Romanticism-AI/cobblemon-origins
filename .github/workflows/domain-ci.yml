@@ -31,5 +31,5 @@ jobs:
           name: origins-server
           path: |
             build/origins.jar
-            build/gametest.xml
+            build/gametest-*.xml
           if-no-files-found: error

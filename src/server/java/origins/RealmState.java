@@ -146,6 +146,15 @@ final class RealmState extends PersistentState {
         System.arraycopy(root.getByteArray("salt"), 0, state.salt, 0, 32);
         Set<UUID> items = new HashSet<>();
         for (var n : entries(root,"players")) {
+            if (n.contains("family") || n.contains("individual"))
+                check(n.containsUuid("individual") && n.contains("family",NbtElement.STRING_TYPE)
+                        && n.contains("bond",NbtElement.INT_TYPE) && n.contains("samples",NbtElement.INT_TYPE)
+                        && n.contains("learned",NbtElement.BYTE_TYPE) && n.contains("ready",NbtElement.LONG_TYPE),
+                        "Datos de vínculo incompletos");
+            if (n.contains("item") || n.contains("design"))
+                check(n.containsUuid("item") && n.contains("design",NbtElement.STRING_TYPE)
+                        && n.contains("condition",NbtElement.INT_TYPE) && n.contains("equipped",NbtElement.BYTE_TYPE),
+                        "Datos de equipo incompletos");
             var id = n.getUuid("id");
             var p = game.bonds().assign(id,n.getString("realm"),n.getString("role"),state.salt);
             check(p.affinity().equals(n.getString("affinity")) && p.perfectFamily().equals(n.getString("perfect")),
@@ -161,10 +170,12 @@ final class RealmState extends PersistentState {
                     && (item==null || items.add(item.id())), "Identidad duplicada");
         }
         for (var n : entries(root,"nodes")) {
+            check(n.contains("pos",NbtElement.LONG_TYPE) && n.contains("ready",NbtElement.LONG_TYPE), "Nodo incompleto");
             var node = new Vein(n.getInt("tier"),n.getLong("ready"));
             check(state.veins.put(BlockPos.fromLong(n.getLong("pos")),node)==null,"Veta duplicada");
         }
         for (var n : entries(root,"sites")) {
+            check(n.contains("pos",NbtElement.LONG_TYPE) && n.contains("ready",NbtElement.LONG_TYPE), "Hábitat incompleto");
             var site = new Habitat(n.getString("realm"),n.getString("species"),
                     n.contains("entity") ? n.getUuid("entity") : null,n.getLong("ready"));
             check(state.habitats.put(BlockPos.fromLong(n.getLong("pos")),site)==null,"Hábitat duplicado");

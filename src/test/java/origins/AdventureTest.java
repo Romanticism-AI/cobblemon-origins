@@ -11,7 +11,7 @@ public final class AdventureTest {
         var gear = EquipmentCatalog.load(model,Path.of("content/equipment.tsv"));
         var game = new Adventure(model,gear);
         var lines = Files.readAllLines(data);
-        for (String bad : List.of("geodude\tWizard","geodude\tWarrior\tRock,","geodude\tWarrior\tRock\tmars")) {
+        for (String bad : List.of("geodude\tWizard\tRock\tall","geodude\tWarrior\tRock,\tall","geodude\tWarrior\tRock\tmars")) {
             var copy = new ArrayList<>(lines);
             copy.set(1,bad+"\t"+lines.get(1).substring(lines.get(1).indexOf("Geodude")));
             rejects(() -> BondModel.parse(copy));
