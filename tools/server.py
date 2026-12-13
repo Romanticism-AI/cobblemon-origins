@@ -93,7 +93,7 @@ def build(module, source_sets, output):
         if module == 'server':
             for path in (ROOT/'content').glob('*.tsv'):
                 jar.write(path, 'origins/'+path.name)
-    remap(raw, BUILD/output, 'yarn', 'named', 'intermediary', DEV/'game.jar', DEV/'mods.jar')
+    remap(raw, BUILD/output, 'yarn', 'named', 'intermediary', DEV/'game.jar', DEV/'mods.jar', *([BUILD/'server-dev.jar'] if module=='gametest' else []))
     print('Built', output, flush=True)
 
 
@@ -112,7 +112,7 @@ def test():
                         '-cp', os.pathsep.join(map(str, cp)), 'net.fabricmc.loader.impl.launch.knot.KnotServer',
                         'nogui'], cwd=tmp, check=True, timeout=240)
         cases = list(ElementTree.parse(report).iter('testcase'))
-        if not cases or any(len(case) for case in cases):
+        if len(cases) < 3 or any(len(case) for case in cases):
             raise RuntimeError('GameTests missing, skipped or failed')
         print('PASS:', len(cases), 'Fabric GameTests')
 
