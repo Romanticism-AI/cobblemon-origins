@@ -209,6 +209,13 @@ public class OriginsTests implements FabricGameTest {
         Field.registerVein(world,node);
         Field.mine(a,node);
         denied(() -> Field.mine(b,node));
+        var other = node.east();
+        world.setBlockState(other,Blocks.COPPER_ORE.getDefaultState());
+        Field.registerVein(world,other);
+        Field.mine(b,other);
+        denied(() -> Field.mine(a,other));
+        check(state.veins.get(node).owner()==null,"Switch to occupied vein retained the old lock");
+        Field.mine(a,node);
         state.release(a.getUuid());
         Field.mine(b,node);
         check(state.veins.get(node).owner().equals(b.getUuid()),"Reservation not released");

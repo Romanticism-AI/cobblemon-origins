@@ -54,3 +54,7 @@ El archivo del mundo es `data/origins_rpg.dat`. Usa el guardado normal de Minecr
 Se interceptan la elección de inicial, el uso ordinario de Poké Balls, el impacto de captura, la interacción con el PC y las apariciones del evento de Cobblemon. Hay restricciones sobre rotura y colocación directa de bloques. El cliente puede seguir mostrando botones. Falta comprobar otras rutas de modificación del mundo, estructuras, líquidos, explosiones, comandos externos e interacciones con otros mods. No se recomienda abrir esta compilación al público.
 
 Las pruebas automáticas usan un servidor Fabric GameTest, un jugador de prueba conectado al servidor simulado y jugadores de Fabric. El segundo proceso de Java abre un archivo de ensayo creado por el primero con el gestor de persistencia de Minecraft. No se ha probado una sesión gráfica de dos clientes, un cierre forzado ni carga sostenida de un servidor público. En mundos temporales nuevos, Cobblemon puede registrar que faltan archivos de respaldo del jugador simulado. El guardado de ORIGINS se verifica de forma independiente.
+
+## Prueba de competencia
+
+La prueba `MiningLoadTest` simula 64 recolectores en parejas sobre 32 vetas de cobre. Todos cambian simultáneamente a la veta siguiente cada tres segundos. Se comprueban la reserva del último golpe, la regeneración y la ausencia de cobros duplicados. La reserva anterior se libera incluso si falla el intento sobre la nueva veta. La simulación ejecuta 1.280.000 intentos secuenciales sobre el núcleo. No mide latencia de red ni rendimiento con 64 clientes.

@@ -22,6 +22,7 @@ final class RealmState extends PersistentState {
     private final Map<UUID,Hero> heroes = new HashMap<>();
     private final Set<UUID> claimed = new HashSet<>();
     final Map<BlockPos,Vein> veins = new HashMap<>();
+    final MiningTargets<BlockPos> targets = new MiningTargets<>(veins);
     final Map<BlockPos,Habitat> habitats = new HashMap<>();
     record Habitat(String realm, String species, UUID entity, long readyAt) {
         Habitat {
@@ -75,7 +76,7 @@ final class RealmState extends PersistentState {
     }
 
     void release(UUID id) {
-        veins.replaceAll((pos,node) -> node.release(id));
+        targets.disconnect(id);
     }
 
     @Override public NbtCompound writeNbt(NbtCompound root, RegistryWrapper.WrapperLookup lookup) {

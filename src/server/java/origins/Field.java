@@ -36,11 +36,11 @@ final class Field {
         var node = state.veins.get(pos);
         check(node != null && player.canInteractWithBlockAt(pos,0) && player.isAlive() && !player.isSpectator(),
                 "Veta fuera de alcance");
+        state.targets.aim(id, pos.toImmutable());
         check(world.getBlockState(pos).isOf(ORES.get(node.tier())), "Veta agotada o modificada");
         long tick = world.getTime();
         var result = node.hit(id, tick, h.miner());
         if (result.owner()!=null) {
-            state.veins.replaceAll((other, v) -> other.equals(pos) ? v : v.release(id));
             state.veins.put(pos.toImmutable(), result);
             return "Extracción " + result.hits() + "/" + (node.tier()+2);
         }
