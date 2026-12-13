@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_tests",
+  "version": "1.0.0",
+  "environment": "server",
+  "entrypoints": { "fabric-gametest": ["origins.OriginsTests"] },
+  "depends": { "origins_rpg": "*", "fabric-gametest-api-v1": "*" }
+}

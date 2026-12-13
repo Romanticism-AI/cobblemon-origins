@@ -12,7 +12,22 @@ public final class BondModel {
     public static final Set<String> CLASSES = Set.of("Warrior", "Rogue", "Hunter", "Mage", "Priest");
     public static final Set<String> REALMS = Set.of("articuno", "zapdos", "moltres");
     public record Family(String id, String role, List<String> types, List<String> realms,
-                         List<String> stages, List<String> wild) {
+                         List<String> stages, List<String> wild, String material, String signature) {
+        public Family {
+            types = List.copyOf(types);
+            realms = List.copyOf(realms);
+            stages = List.copyOf(stages);
+            wild = List.copyOf(wild);
+            for (var values : List.of(types, realms, stages, wild))
+                if (values.isEmpty() || values.stream().anyMatch(String::isBlank)
+                        || Set.copyOf(values).size() != values.size())
+                    throw new IllegalArgumentException("invalid list in " + id);
+            if (!id.matches("[a-z0-9_]+") || !stages.getFirst().equalsIgnoreCase(id)
+                    || !(role.equals("-") || CLASSES.contains(role))
+                    || !(realms.equals(List.of("all")) || REALMS.containsAll(realms))
+                    || role.equals("-") != signature.equals("-") || signature.isBlank() || material.isBlank())
+                throw new IllegalArgumentException("invalid family: " + id);
+        }
         public boolean bindable() { return CLASSES.contains(role); }
         public boolean local(String realm) { return realms.contains("all") || realms.contains(realm); }
     }
@@ -27,7 +42,10 @@ public final class BondModel {
     private final Map<String, Family> catalog;
     public BondModel(List<Family> families) {
         Map<String, Family> map = new HashMap<>();
+        var species = new HashSet<String>();
         for (Family f : families) {
+            for (String stage : f.stages()) if (!species.add(stage.toLowerCase(Locale.ROOT)))
+                throw new IllegalArgumentException("ambiguous species: " + stage);
             if (map.putIfAbsent(f.id(), f) != null) throw new IllegalArgumentException("duplicate family: " + f.id());
             if (!f.stages().containsAll(f.wild()) || f.types().isEmpty()) throw new IllegalArgumentException("invalid family: " + f.id());
         }
@@ -36,15 +54,25 @@ public final class BondModel {
             if (candidates(realm, role).size() < 2) throw new IllegalArgumentException("insufficient local candidates: " + realm + "/" + role);
     }
     public static BondModel load(Path path) throws IOException {
-        List<String> lines = Files.readAllLines(path);
+        return parse(Files.readAllLines(path));
+    }
+    static BondModel parse(List<String> lines) {
         List<Family> result = new ArrayList<>();
-        for (String line : lines.subList(1, lines.size())) {
-            if (line.isBlank()) continue;
-            String[] c = line.split("\t", -1);
-            if (c.length != 10) throw new IllegalArgumentException("invalid TSV row");
-            result.add(new Family(c[0], c[1], List.of(c[2].split(",")), List.of(c[3].split(",")), List.of(c[4].split(",")), List.of(c[5].split(","))));
-        }
+        for (String[] c : Tables.rows(lines, "id class types realms stages wild habitat behavior material signature"))
+            result.add(new Family(c[0], c[1], List.of(c[2].split(",", -1)), List.of(c[3].split(",", -1)),
+                    List.of(c[4].split(",", -1)), List.of(c[5].split(",", -1)), c[8], c[9]));
         return new BondModel(result);
+    }
+    public Family family(String id) {
+        var value = catalog.get(id);
+        if (value == null) throw new IllegalArgumentException("Familia desconocida");
+        return value;
+    }
+    public Family encounter(String realm, String species) {
+        if (!REALMS.contains(realm)) throw new IllegalArgumentException("Reino desconocido");
+        return catalog.values().stream().filter(f -> f.local(realm) && f.wild().stream()
+                .anyMatch(species::equalsIgnoreCase)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Especie no autorizada en este reino"));
     }
     public Collection<Family> families() { return catalog.values(); }
     public List<Family> candidates(String realm, String role) {
@@ -85,9 +113,9 @@ public final class BondModel {
         return new Bond(b.individual(),b.family(),Math.min(cap(p,b.family())*100,b.basisPoints()+award));
     }
     public boolean canLearn(Profile p, Bond b, Skill s, int level, int spent) {
-        return level>=1 && level<=10 && spent>=0 && spent<=level-1-s.cost() && b.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && cap(p,b.family())*100>=s.requiredBond();
+        return cap(p,b.family())>0 && b.basisPoints()<=cap(p,b.family())*100 && level>=2 && level<=10 && spent>=0 && spent<=level-1-s.cost() && b.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && cap(p,b.family())*100>=s.requiredBond();
     }
     public boolean canUse(Bond b, Skill s, Gear gear, boolean learned) {
-        return learned && b.family().equals(s.family()) && gear.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && (!s.weapon()||gear.weapon()) && (!s.armor()||gear.armor());
+        return learned && catalog.containsKey(b.family()) && family(b.family()).bindable() && (gear.weapon() || gear.armor()) && b.family().equals(s.family()) && gear.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && (!s.weapon()||gear.weapon()) && (!s.armor()||gear.armor());
     }
 }

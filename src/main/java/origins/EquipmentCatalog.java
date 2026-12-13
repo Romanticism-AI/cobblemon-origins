@@ -21,7 +21,7 @@ public final class EquipmentCatalog {
             var f=families.get(p.family());
             if(f==null || p.stage()<1 || p.stage()>f.stages().size() || !f.stages().get(p.stage()-1).equals(p.species())
                 || !BondModel.CLASSES.contains(p.role()) || (f.bindable()&&!f.role().equals(p.role()))
-                || !p.profession().equals(CRAFT.get(p.kind())) || p.name().isBlank() || p.material().isBlank() || p.visual().isBlank()
+                || !p.profession().equals(CRAFT.get(p.kind())) || !p.id().matches("[a-z0-9_]+") || p.name().isBlank() || !p.material().equals(f.material()) || p.visual().isBlank()
                 || entries.putIfAbsent(p.id(),p)!=null) throw new IllegalArgumentException("invalid equipment "+p.id());
             covered.add(p.family()+":"+p.species());
         }
@@ -38,15 +38,24 @@ public final class EquipmentCatalog {
         byId=Map.copyOf(entries);
     }
     public static EquipmentCatalog load(BondModel model,Path path)throws IOException {
+        return parse(model, Files.readAllLines(path));
+    }
+    static EquipmentCatalog parse(BondModel model, List<String> lines) {
         var pieces=new ArrayList<Piece>();
-        var lines=Files.readAllLines(path);
-        for(String line:lines.subList(1,lines.size())) {
-            if(line.isBlank()) continue;
-            var c=line.split("\t",-1);
-            if(c.length!=11) throw new IllegalArgumentException("invalid equipment row");
+        for (var c : Tables.rows(lines, "id family species stage role kind profession name previous family_material visual_direction")) {
             pieces.add(new Piece(c[0],c[1],c[2],Integer.parseInt(c[3]),c[4],c[5],c[6],c[7],c[8],c[9],c[10]));
         }
         return new EquipmentCatalog(model,pieces);
+    }
+    public Piece stage(String family, int stage) {
+        return byId.values().stream().filter(p -> p.family().equals(family) && p.stage()==stage)
+                .min(Comparator.comparing(Piece::id)).orElseThrow(() -> new IllegalArgumentException("Etapa no disponible"));
+    }
+    public boolean armor(Piece piece) {
+        return switch (piece.kind()) {
+            case "shield", "chestplate", "gauntlets", "cloak", "robe", "boots" -> true;
+            default -> false;
+        };
     }
     public Collection<Piece> pieces(){return byId.values();}
     public Piece require(String id){var p=byId.get(id);if(p==null)throw new IllegalArgumentException("unknown gear");return p;}
