@@ -1,0 +1,70 @@
+id	family	species	stage	role	kind	profession	name	previous	family_material	visual_direction
+geodude_shield	geodude	Geodude	1	Warrior	shield	Armorer	Pebble Guard	-	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+graveler_shield	geodude	Graveler	2	Warrior	shield	Armorer	Granite Guard	geodude_shield	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+golem_shield	geodude	Golem	3	Warrior	shield	Armorer	Boulder Aegis	graveler_shield	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+rattata_dagger	rattata	Rattata	1	Rogue	dagger	Blacksmithing	Incisor Dagger	-	Small Fang	Incisivos curvos; velocidad y penetración
+raticate_dagger	rattata	Raticate	2	Rogue	dagger	Blacksmithing	Gnawfang Dagger	rattata_dagger	Small Fang	Incisivos curvos; velocidad y penetración
+pidgey_bow	pidgey	Pidgey	1	Hunter	bow	Carpentry	Pigeon Bow	-	Feather	Plumas y alas; alcance y ráfagas
+pidgeotto_bow	pidgey	Pidgeotto	2	Hunter	bow	Carpentry	Otto Bow	pidgey_bow	Feather	Plumas y alas; alcance y ráfagas
+pidgeot_bow	pidgey	Pidgeot	3	Hunter	bow	Carpentry	Jet Pigeon Greatbow	pidgeotto_bow	Feather	Plumas y alas; alcance y ráfagas
+psyduck_staff	psyduck	Psyduck	1	Mage	staff	Carpentry	Ripple Staff	-	Water Essence	Ondas concéntricas; control acuático y psíquico
+golduck_staff	psyduck	Golduck	2	Mage	staff	Carpentry	Mindwave Staff	psyduck_staff	Water Essence	Ondas concéntricas; control acuático y psíquico
+jigglypuff_robe	jigglypuff	Jigglypuff	1	Priest	robe	Tailoring	Lullaby Robe	-	Soft Fiber	Tejido suave y formas redondas; apoyo sonoro
+wigglytuff_robe	jigglypuff	Wigglytuff	2	Priest	robe	Tailoring	Resonant Robe	jigglypuff_robe	Soft Fiber	Tejido suave y formas redondas; apoyo sonoro
+squirtle_shield	squirtle	Squirtle	1	Warrior	shield	Armorer	Turtle Shield	-	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+wartortle_shield	squirtle	Wartortle	2	Warrior	shield	Armorer	War-Turtle Shield	squirtle_shield	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+blastoise_shield	squirtle	Blastoise	3	Warrior	shield	Armorer	Tortoise Shield	wartortle_shield	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+zubat_dagger	zubat	Zubat	1	Rogue	dagger	Blacksmithing	Echo Fang	-	Bat Fang	Colmillos y aletas; veneno y movilidad
+golbat_dagger	zubat	Golbat	2	Rogue	dagger	Blacksmithing	Vampiric Fang	zubat_dagger	Bat Fang	Colmillos y aletas; veneno y movilidad
+seel_crossbow	seel	Seel	1	Hunter	crossbow	Carpentry	Tusk Crossbow	-	Cold Hide	Colmillo y aletas; disparos de ralentización
+dewgong_crossbow	seel	Dewgong	2	Hunter	crossbow	Carpentry	Frosttusk Crossbow	seel_crossbow	Cold Hide	Colmillo y aletas; disparos de ralentización
+abra_staff	abra	Abra	1	Mage	staff	Carpentry	Trance Staff	-	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+kadabra_staff	abra	Kadabra	2	Mage	staff	Carpentry	Focus Staff	abra_staff	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+alakazam_staff	abra	Alakazam	3	Mage	staff	Carpentry	Twin-Spoon Staff	kadabra_staff	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+clefairy_staff	clefairy	Clefairy	1	Priest	staff	Carpentry	Moon Staff	-	Lunar Dust	Motivos lunares y alas; recuperación
+clefable_staff	clefairy	Clefable	2	Priest	staff	Carpentry	Lunar Grace Staff	clefairy_staff	Lunar Dust	Motivos lunares y alas; recuperación
+machop_gauntlets	machop	Machop	1	Warrior	gauntlets	Armorer	Power Gauntlets	-	Strong Fiber	Brazales musculares; impactos e interrupción
+machoke_gauntlets	machop	Machoke	2	Warrior	gauntlets	Armorer	Champion Gauntlets	machop_gauntlets	Strong Fiber	Brazales musculares; impactos e interrupción
+machamp_gauntlets	machop	Machamp	3	Warrior	gauntlets	Armorer	Fourfold Gauntlets	machoke_gauntlets	Strong Fiber	Brazales musculares; impactos e interrupción
+weedle_short_spear	weedle	Weedle	1	Rogue	short_spear	Blacksmithing	Needle Pole	-	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+kakuna_short_spear	weedle	Kakuna	2	Rogue	short_spear	Blacksmithing	Cocoon Spear	weedle_short_spear	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+beedrill_short_spear	weedle	Beedrill	3	Rogue	short_spear	Blacksmithing	Bee Dual Spear	kakuna_short_spear	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+spearow_crossbow	spearow	Spearow	1	Hunter	crossbow	Carpentry	Spear Crossbow	-	Sharp Feather	Pico y alas estrechas; proyectiles perforantes
+fearow_crossbow	spearow	Fearow	2	Hunter	crossbow	Carpentry	Fear Crossbow	spearow_crossbow	Sharp Feather	Pico y alas estrechas; proyectiles perforantes
+pikachu_wand	pikachu	Pikachu	1	Mage	wand	Carpentry	Spark Wand	-	Static Fur	Cola eléctrica; descarga y control
+raichu_wand	pikachu	Raichu	2	Mage	wand	Carpentry	Thunder Tail Wand	pikachu_wand	Static Fur	Cola eléctrica; descarga y control
+bulbasaur_whip	bulbasaur	Bulbasaur	1	Priest	whip	Leatherworking	Bulb Whip	-	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+ivysaur_whip	bulbasaur	Ivysaur	2	Priest	whip	Leatherworking	Ivy Whip	bulbasaur_whip	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+venusaur_whip	bulbasaur	Venusaur	3	Priest	whip	Leatherworking	Venom Whip	ivysaur_whip	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+sandshrew_chestplate	sandshrew	Sandshrew	1	Warrior	chestplate	Armorer	Sandscale Carapace	-	Sand Scale	Placas segmentadas y púas; protección terrestre
+sandslash_chestplate	sandshrew	Sandslash	2	Warrior	chestplate	Armorer	Spineplate	sandshrew_chestplate	Sand Scale	Placas segmentadas y púas; protección terrestre
+ekans_whip	ekans	Ekans	1	Rogue	whip	Leatherworking	Snake Whip	-	Serpent Skin	Cuerpo flexible y capucha; alcance corto y control
+arbok_whip	ekans	Arbok	2	Rogue	whip	Leatherworking	Kobra Whip	ekans_whip	Serpent Skin	Cuerpo flexible y capucha; alcance corto y control
+growlithe_cloak	growlithe	Growlithe	1	Hunter	cloak	Tailoring	Scout Mantle	-	Warm Fur	Pelaje y melena; movilidad y resistencia térmica
+arcanine_cloak	growlithe	Arcanine	2	Hunter	cloak	Tailoring	Flame Mane Mantle	growlithe_cloak	Warm Fur	Pelaje y melena; movilidad y resistencia térmica
+charmander_focus_sword	charmander	Charmander	1	Mage	focus_sword	Blacksmithing	Salamander Sword	-	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+charmeleon_focus_sword	charmander	Charmeleon	2	Mage	focus_sword	Blacksmithing	Charbonize Sword	charmander_focus_sword	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+charizard_focus_sword	charmander	Charizard	3	Mage	focus_sword	Blacksmithing	Flame-Lizard Sword	charmeleon_focus_sword	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+chansey_robe	chansey	Chansey	1	Priest	robe	Tailoring	Caretaker Robe	-	Healing Essence	Bolsillo ovoide; protección de aliados y recuperación
+caterpie_cloak	caterpie	Caterpie	1	Rogue	cloak	Tailoring	Silk Scout Mantle	-	Silk Thread	Seda, capullo y alas; protección ligera
+metapod_cloak	caterpie	Metapod	2	Rogue	cloak	Tailoring	Cocoon Mantle	caterpie_cloak	Silk Thread	Seda, capullo y alas; protección ligera
+butterfree_cloak	caterpie	Butterfree	3	Rogue	cloak	Tailoring	Butterfly Mantle	metapod_cloak	Silk Thread	Seda, capullo y alas; protección ligera
+paras_staff	paras	Paras	1	Mage	staff	Carpentry	Spore Staff	-	Mushroom	Hongos en crecimiento; foco de control
+parasect_staff	paras	Parasect	2	Mage	staff	Carpentry	Mycelium Staff	paras_staff	Mushroom	Hongos en crecimiento; foco de control
+oddish_wand	oddish	Oddish	1	Priest	wand	Carpentry	Leaf Wand	-	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+gloom_wand	oddish	Gloom	2	Priest	wand	Carpentry	Nectar Wand	oddish_wand	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+vileplume_wand	oddish	Vileplume	3	Priest	wand	Carpentry	Bloom Wand	gloom_wand	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+poliwag_gauntlets	poliwag	Poliwag	1	Warrior	gauntlets	Armorer	Spiral Bracers	-	Water Gel	Espiral y brazos robustos; defensa y golpes
+poliwhirl_gauntlets	poliwag	Poliwhirl	2	Warrior	gauntlets	Armorer	Whirl Bracers	poliwag_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
+poliwrath_gauntlets	poliwag	Poliwrath	3	Warrior	gauntlets	Armorer	Wrath Gauntlets	poliwhirl_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
+magikarp_chestplate	magikarp	Magikarp	1	Warrior	chestplate	Armorer	Carp Scale Vest	-	Fish Scale	Escamas y cresta; armadura acuática
+gyarados_chestplate	magikarp	Gyarados	2	Warrior	chestplate	Armorer	Serpent Scale Armor	magikarp_chestplate	Fish Scale	Escamas y cresta; armadura acuática
+shellder_shield	shellder	Shellder	1	Warrior	shield	Armorer	Clam Guard	-	Shell Shard	Valvas y púas; bloqueo
+cloyster_shield	shellder	Cloyster	2	Warrior	shield	Armorer	Spiked Cloister Guard	shellder_shield	Shell Shard	Valvas y púas; bloqueo
+diglett_boots	diglett	Diglett	1	Rogue	boots	Leatherworking	Burrow Boots	-	Earth Fragment	Suelas excavadoras; movilidad en terreno
+dugtrio_boots	diglett	Dugtrio	2	Rogue	boots	Leatherworking	Tri-Burrow Boots	diglett_boots	Earth Fragment	Suelas excavadoras; movilidad en terreno
+ponyta_boots	ponyta	Ponyta	1	Hunter	boots	Leatherworking	Emberstride Boots	-	Flame Mane	Cascos y crines; movimiento
+rapidash_boots	ponyta	Rapidash	2	Hunter	boots	Leatherworking	Flame Gallop Boots	ponyta_boots	Flame Mane	Cascos y crines; movimiento
+vulpix_cloak	vulpix	Vulpix	1	Mage	cloak	Tailoring	Six-Tail Mantle	-	Fox Fur	Colas y pelaje; protección térmica
+ninetales_cloak	vulpix	Ninetales	2	Mage	cloak	Tailoring	Nine-Tail Mantle	vulpix_cloak	Fox Fur	Colas y pelaje; protección térmica
+onix_chestplate	onix	Onix	1	Warrior	chestplate	Armorer	Stonecoil Armor	-	Dense Stone	Segmentos de piedra; protección pesada

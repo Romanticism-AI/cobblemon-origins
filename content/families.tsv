@@ -1,0 +1,31 @@
+id	class	types	realms	stages	wild	habitat	behavior	material	signature
+geodude	Warrior	Rock,Ground	all	Geodude,Graveler,Golem	Geodude,Graveler	Taludes y canteras	territorial	Rock Fragment	Rock Throw
+rattata	Rogue	Normal	all	Rattata,Raticate	Rattata,Raticate	Lindes y matorrales	evasive	Small Fang	Quick Attack
+pidgey	Hunter	Normal,Flying	all	Pidgey,Pidgeotto,Pidgeot	Pidgey,Pidgeotto	Praderas y riscos	passive	Feather	Gust
+psyduck	Mage	Water	all	Psyduck,Golduck	Psyduck,Golduck	Riberas y estanques	territorial	Water Essence	Confusion
+jigglypuff	Priest	Normal,Fairy	all	Jigglypuff,Wigglytuff	Jigglypuff	Claros protegidos	passive	Soft Fiber	Sing
+squirtle	Warrior	Water	articuno	Squirtle,Wartortle,Blastoise	Squirtle,Wartortle	Lagos templados de valle	territorial	Shell Fragment	Withdraw
+zubat	Rogue	Poison,Flying	articuno	Zubat,Golbat	Zubat,Golbat	Cuevas y galerías	hostile	Bat Fang	Bite
+seel	Hunter	Water	articuno	Seel,Dewgong	Seel	Costas frías	passive	Cold Hide	Icy Wind
+abra	Mage	Psychic	articuno	Abra,Kadabra,Alakazam	Abra	Ruinas tranquilas	evasive	Psychic Residue	Teleport
+clefairy	Priest	Fairy	articuno	Clefairy,Clefable	Clefairy	Claros nocturnos	evasive	Lunar Dust	Life Dew
+machop	Warrior	Fighting	zapdos	Machop,Machoke,Machamp	Machop,Machoke	Colinas y barrancos	territorial	Strong Fiber	Low Kick
+weedle	Rogue	Bug,Poison	zapdos	Weedle,Kakuna,Beedrill	Weedle,Kakuna,Beedrill	Bosques y lindes	territorial	Venom Stinger	Poison Sting
+spearow	Hunter	Normal,Flying	zapdos	Spearow,Fearow	Spearow,Fearow	Praderas secas y riscos	hostile	Sharp Feather	Peck
+pikachu	Mage	Electric	zapdos	Pikachu,Raichu	Pikachu	Bosques templados	territorial	Static Fur	Thunder Shock
+bulbasaur	Priest	Grass,Poison	zapdos	Bulbasaur,Ivysaur,Venusaur	Bulbasaur,Ivysaur	Claros húmedos	passive	Bulb Fiber	Leech Seed
+sandshrew	Warrior	Ground	moltres	Sandshrew,Sandslash	Sandshrew,Sandslash	Arenales y laderas	territorial	Sand Scale	Defense Curl
+ekans	Rogue	Poison	moltres	Ekans,Arbok	Ekans,Arbok	Matorral y pedregales	hostile	Serpent Skin	Glare
+growlithe	Hunter	Fire	moltres	Growlithe,Arcanine	Growlithe	Bosques secos	territorial	Warm Fur	Flame Wheel
+charmander	Mage	Fire	moltres	Charmander,Charmeleon,Charizard	Charmander,Charmeleon	Laderas cálidas y cuevas ventiladas	territorial	Ember Scale	Ember
+chansey	Priest	Normal	moltres	Chansey	Chansey	Oasis y vegas	passive	Healing Essence	Soft-Boiled
+caterpie	-	Bug	zapdos	Caterpie,Metapod,Butterfree	Caterpie,Metapod,Butterfree	Bosques templados	passive	Silk Thread	-
+paras	-	Bug,Grass	zapdos,articuno	Paras,Parasect	Paras,Parasect	Sotobosque húmedo	territorial	Mushroom	-
+oddish	-	Grass,Poison	zapdos	Oddish,Gloom,Vileplume	Oddish,Gloom	Humedales	passive	Medicinal Leaf	-
+poliwag	-	Water	zapdos,articuno	Poliwag,Poliwhirl,Poliwrath	Poliwag,Poliwhirl	Estanques y arroyos	passive	Water Gel	-
+magikarp	-	Water	all	Magikarp,Gyarados	Magikarp	Ríos y lagos	passive	Fish Scale	-
+shellder	-	Water	articuno	Shellder,Cloyster	Shellder	Litoral frío	territorial	Shell Shard	-
+diglett	-	Ground	moltres,zapdos	Diglett,Dugtrio	Diglett	Suelos excavables	evasive	Earth Fragment	-
+ponyta	-	Fire	moltres	Ponyta,Rapidash	Ponyta	Praderas secas	passive	Flame Mane	-
+vulpix	-	Fire	moltres	Vulpix,Ninetales	Vulpix	Matorral cálido	evasive	Fox Fur	-
+onix	-	Rock,Ground	articuno,moltres	Onix	Onix	Galerías y gargantas	hostile	Dense Stone	-
