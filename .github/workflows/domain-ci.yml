@@ -34,6 +34,7 @@ jobs:
       - run: python3 tools/models.py
       - run: python3 tools/check_models.py
       - run: python3 tools/world.py
+      - run: python3 tools/sections.py
       - run: python3 tools/guide.py
       - run: python3 tools/release.py
       - uses: actions/upload-artifact@v4

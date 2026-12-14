@@ -6,6 +6,12 @@ El mundo pregenerado incluye el mar exterior. En la cartografía se cuenta una v
 
 Abre **Subbiomas** en el atlas para aislar un distrito. El límite destacado y el nombre bajo el cursor muestrean el terreno cada ocho bloques. Los totales usan el recuento bloque a bloque. Los números de la lámina del continente corresponden a estos distritos, mientras que los números en las cartas regionales identifican lugares. La brújula apunta al norte y las coordenadas horizontales usan X y Z.
 
+### Cortes de terreno
+
+Abre **Explorar relieve 3D** en el atlas con un navegador actualizado. Cada uno de los 115 lugares y los 21 subbiomas tiene una sección de 128 × 128 columnas leída de las regiones del guardado. La vista incluye los bloques de Y 48 a Y 127, con colores de mapa y cubos para formas parciales. Los personajes y la iluminación del cliente quedan fuera. En la Mina del Eco pulsa **Subsuelo** y ajusta el corte entre Y 58 e Y 69 para recorrer el descenso y observar las vigas. En las áreas abiertas usa la rueda y arrastra para ver las copas y los cambios de pendiente. Gira en pasos de 90°.
+
+La Ruina de las Tres Alas conserva tres arquerías interrumpidas. El hielo, el cobre oxidado y la arenisca señalan cada salida. Los claros de los primeros parajes respetan los grupos de fauna y las zonas de extracción. En sus márgenes crecen abetos, robles y acacias según el reino.
+
 Para comparar territorios a pie, prueba estas tres lecturas del relieve.
 
 - **Articuno**. En las Lenguas glaciares, el hielo azul ocupa surcos largos. En el Karst blanco las chimeneas de calcita cortan la línea de visión. En los Fiordos de cobalto los desniveles se concentran junto al mar.

@@ -486,6 +486,8 @@ for r in range(3):
 from scenery import carve,sanctuaries
 carve(here,put,box,circle,arch,top)
 sanctuaries(here,put,box,circle)
+from margins import detail
+detail(put,box,circle,top,block,blocks,paths,protected,water)
 for row in DATA:
     a,h,b=row['pos']
     kind=row['kind']

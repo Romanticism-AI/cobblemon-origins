@@ -56,7 +56,8 @@ for d in DATA:
 central=LANDMARKS[0]
 data=dict(biomes=biomes,preview=preview,cuts=CUTS,land=[central,*DATA],realms=[*REALMS,'Asentamiento'],behavior={k:f['behavior'] for k,f in FAMILY.items()},nodes=NODES,cat=CAT,icons=icons,recipes=RECIPES,gear=GEAR,spec=SPEC,bosses=BOSSES,names=BOSS_NAMES,
           hides={n:skin(n) for n in SPEC})
-html=(ROOT/'tools/guide.html').read_text().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('MAP_IMAGE','data:image/webp;base64,'+base64.b64encode((BUILD/'relief.webp').read_bytes()).decode())
+sections=json.dumps((BUILD/'ORIGINS-Relieve.html').read_text(encoding='utf8'),ensure_ascii=False).replace('<',r'\u003c')
+html=(ROOT/'tools/guide.html').read_text().replace('/*SECTIONS*/',sections).replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('MAP_IMAGE','data:image/webp;base64,'+base64.b64encode((BUILD/'relief.webp').read_bytes()).decode())
 (BUILD/'ORIGINS-Tres-Coronas.html').write_text(html,encoding='utf-8')
 print('Verified',len(GEAR),'equipment recipes and',len(icons),'unique sprites')
 plots()
