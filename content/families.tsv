@@ -29,3 +29,63 @@ diglett	-	Ground	moltres,zapdos	Diglett,Dugtrio	Diglett	Suelos excavables	evasiv
 ponyta	-	Fire	moltres	Ponyta,Rapidash	Ponyta	Praderas secas	passive	Flame Mane	-
 vulpix	-	Fire	moltres	Vulpix,Ninetales	Vulpix	Matorral cálido	evasive	Fox Fur	-
 onix	-	Rock,Ground	articuno,moltres	Onix	Onix	Galerías y gargantas	hostile	Dense Stone	-
+swinub	Warrior	Ice,Ground	articuno	Swinub,Piloswine,Mamoswine	Swinub	Túndra pedregosa	territorial	Tusk Ivory	Ice Fang
+piplup	Warrior	Water	articuno	Piplup,Prinplup,Empoleon	Piplup,Prinplup	Fiordos	territorial	Crown Steel	Metal Claw
+bergmite	Warrior	Ice	articuno	Bergmite,Avalugg	Bergmite	Lagos congelados	territorial	Clear Ice	Avalanche
+spheal	Warrior	Ice,Water	articuno	Spheal,Sealeo,Walrein	Spheal	Playas de hielo	territorial	Rime Hide	Ice Ball
+sneasel	Rogue	Dark,Ice	articuno	Sneasel,Weavile	Sneasel	Pinares nevados	evasive	Claw Flake	Ice Shard
+zorua	Rogue	Dark	articuno	Zorua,Zoroark	Zorua	Rutas de niebla	evasive	Illusion Thread	Snarl
+snorunt	Rogue	Ice	articuno	Snorunt,Glalie	Snorunt	Cuevas heladas	evasive	Mask Shard	Ice Shard
+oshawott	Rogue	Water	articuno	Oshawott,Dewott,Samurott	Oshawott,Dewott	Bahías	evasive	Scalchop Nacre	Razor Shell
+hoothoot	Hunter	Normal,Flying	articuno	Hoothoot,Noctowl	Hoothoot	Bosque boreal	hostile	Owl Plume	Air Slash
+starly	Hunter	Normal,Flying	articuno	Starly,Staravia,Staraptor	Starly	Acantilados	hostile	Crest Feather	Aerial Ace
+buizel	Hunter	Water	articuno	Buizel,Floatzel	Buizel	Rápidos	hostile	Float Sac	Aqua Jet
+rufflet	Hunter	Normal,Flying	articuno	Rufflet,Braviary	Rufflet	Cumbres	hostile	Quill Tip	Wing Attack
+ralts	Mage	Psychic,Fairy	articuno	Ralts,Kirlia,Gardevoir	Ralts	Sotos silenciosos	territorial	Empathy Crystal	Psybeam
+misdreavus	Mage	Ghost	articuno	Misdreavus,Mismagius	Misdreavus	Cementerios	territorial	Witch Bead	Hex
+vanillite	Mage	Ice	articuno	Vanillite,Vanillish,Vanilluxe	Vanillite,Vanillish	Ventisqueros	territorial	Snow Cream	Icy Wind
+litwick	Mage	Ghost,Fire	articuno	Litwick,Lampent,Chandelure	Litwick	Faros abandonados	territorial	Spectral Wax	Will-O-Wisp
+togepi	Priest	Fairy	articuno	Togepi,Togetic,Togekiss	Togepi,Togetic	Valles protegidos	passive	Jubilee Down	Life Dew
+chingling	Priest	Psychic	articuno	Chingling,Chimecho	Chingling	Santuarios de montaña	passive	Bell Bronze	Heal Bell
+snom	Priest	Ice,Bug	articuno	Snom,Frosmoth	Snom	Abetos de altura	passive	Frost Silk	Aurora Veil
+frillish	Priest	Water,Ghost	articuno	Frillish,Jellicent	Frillish	Grutas marinas	passive	Abyss Silk	Recover
+shinx	Warrior	Electric	zapdos	Shinx,Luxio,Luxray	Shinx	Llanuras eléctricas	territorial	Star Fur	Spark
+aron	Warrior	Steel,Rock	zapdos	Aron,Lairon,Aggron	Aron,Lairon	Minas	territorial	Iron Carapace	Iron Head
+beldum	Warrior	Steel,Psychic	zapdos	Beldum,Metang,Metagross	Beldum,Metang	Observatorios	territorial	Magnetic Core	Metal Claw
+mareep	Warrior	Electric	zapdos	Mareep,Flaaffy,Ampharos	Mareep	Pastizales	territorial	Conductive Wool	Thunder Punch
+riolu	Rogue	Fighting	zapdos	Riolu,Lucario	Riolu	Monasterios	evasive	Aura Thread	Force Palm
+scyther	Rogue	Bug,Flying	zapdos	Scyther,Scizor	Scyther	Bambusales	evasive	Mantis Chitin	Fury Cutter
+croagunk	Rogue	Poison,Fighting	zapdos	Croagunk,Toxicroak	Croagunk	Pantanos	evasive	Toxin Gland	Poison Jab
+joltik	Rogue	Bug,Electric	zapdos	Joltik,Galvantula	Joltik	Tendidos en ruinas	evasive	Volt Silk	Electroweb
+rowlet	Hunter	Grass,Flying	zapdos	Rowlet,Dartrix,Decidueye	Rowlet,Dartrix	Arboledas	hostile	Arrow Quill	Razor Leaf
+fletchling	Hunter	Normal,Flying	zapdos	Fletchling,Fletchinder,Talonflame	Fletchling	Riscos cálidos	hostile	Blaze Feather	Flame Charge
+taillow	Hunter	Normal,Flying	zapdos	Taillow,Swellow	Taillow	Puentes	hostile	Tail Ribbon	Quick Attack
+sewaddle	Hunter	Bug,Grass	zapdos	Sewaddle,Swadloon,Leavanny	Sewaddle,Swadloon	Selva baja	hostile	Leaf Thread	String Shot
+magnemite	Mage	Electric,Steel	zapdos	Magnemite,Magneton,Magnezone	Magnemite	Torres antiguas	territorial	Magnet Ring	Discharge
+gastly	Mage	Ghost,Poison	zapdos	Gastly,Haunter,Gengar	Gastly,Haunter	Criptas	territorial	Night Mist	Shadow Ball
+duskull	Mage	Ghost	zapdos	Duskull,Dusclops,Dusknoir	Duskull,Dusclops	Catacumbas	territorial	Veil Cloth	Hex
+solosis	Mage	Psychic	zapdos	Solosis,Duosion,Reuniclus	Solosis	Manantiales	territorial	Cell Gel	Psyshock
+budew	Priest	Grass,Poison	zapdos	Budew,Roselia,Roserade	Budew,Roselia	Jardines lluviosos	passive	Rose Petal	Mega Drain
+chikorita	Priest	Grass	zapdos	Chikorita,Bayleef,Meganium	Chikorita,Bayleef	Praderas templadas	passive	Aroma Leaf	Synthesis
+shroomish	Priest	Grass	zapdos	Shroomish,Breloom	Shroomish	Setales	passive	Spore Pulp	Leech Seed
+rookidee	Priest	Flying	zapdos	Rookidee,Corvisquire,Corviknight	Rookidee,Corvisquire	Campanarios	passive	Raven Steel	Roost
+larvitar	Warrior	Rock,Ground	moltres	Larvitar,Pupitar,Tyranitar	Larvitar	Canteras rojas	territorial	Obsidian Plate	Rock Slide
+rhyhorn	Warrior	Ground,Rock	moltres	Rhyhorn,Rhydon,Rhyperior	Rhyhorn,Rhydon	Mesetas	territorial	Drill Shard	Rock Blast
+gible	Warrior	Dragon,Ground	moltres	Gible,Gabite,Garchomp	Gible,Gabite	Cañones	territorial	Jet Scale	Dragon Claw
+turtwig	Warrior	Grass	moltres	Turtwig,Grotle,Torterra	Turtwig	Oasis arbolados	territorial	Ancient Bark	Wood Hammer
+cyndaquil	Rogue	Fire	moltres	Cyndaquil,Quilava,Typhlosion	Cyndaquil,Quilava	Respiraderos	evasive	Cinder Pelt	Flame Wheel
+houndour	Rogue	Dark,Fire	moltres	Houndour,Houndoom	Houndour	Páramo de ceniza	evasive	Ash Horn	Bite
+sandile	Rogue	Ground,Dark	moltres	Sandile,Krokorok,Krookodile	Sandile	Dunas	evasive	Dune Tooth	Crunch
+dreepy	Rogue	Dragon,Ghost	moltres	Dreepy,Drakloak,Dragapult	Dreepy,Drakloak	Lagos secos	evasive	Jet Membrane	Astonish
+trapinch	Hunter	Ground	moltres	Trapinch,Vibrava,Flygon	Trapinch,Vibrava	Tormentas de arena	hostile	Desert Lens	Sand Tomb
+bagon	Hunter	Dragon	moltres	Bagon,Shelgon,Salamence	Bagon	Cornisas	hostile	Crescent Scale	Dragon Breath
+axew	Hunter	Dragon	moltres	Axew,Fraxure,Haxorus	Axew,Fraxure	Barrancos de arcilla	hostile	Axe Tusk	Dragon Claw
+dwebble	Hunter	Bug,Rock	moltres	Dwebble,Crustle	Dwebble	Salinas	hostile	Layered Stone	Rock Blast
+torchic	Mage	Fire	moltres	Torchic,Combusken,Blaziken	Torchic	Praderas abrasadas	territorial	Flare Plumage	Ember
+numel	Mage	Fire,Ground	moltres	Numel,Camerupt	Numel	Calderas	territorial	Lava Core	Lava Plume
+deino	Mage	Dark,Dragon	moltres	Deino,Zweilous,Hydreigon	Deino,Zweilous	Cavernas de basalto	territorial	Void Fang	Dark Pulse
+fuecoco	Mage	Fire	moltres	Fuecoco,Crocalor,Skeledirge	Fuecoco	Ríos termales	territorial	Song Ember	Ember
+lotad	Priest	Water,Grass	moltres	Lotad,Lombre,Ludicolo	Lotad,Lombre	Charcas de oasis	passive	Lily Cloth	Absorb
+cherubi	Priest	Grass	moltres	Cherubi,Cherrim	Cherubi	Huertos soleados	passive	Sun Nectar	Morning Sun
+petilil	Priest	Grass	moltres	Petilil,Lilligant	Petilil	Terrazas fértiles	passive	Crown Petal	Synthesis
+nacli	Priest	Rock	moltres	Nacli,Naclstack,Garganacl	Nacli,Naclstack	Minas de sal	passive	Salt Crystal	Recover

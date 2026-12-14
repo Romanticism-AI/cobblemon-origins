@@ -88,7 +88,7 @@ final class Techniques {
                     case "spearow" -> target.takeKnockback(0.4,player.getX()-target.getX(),player.getZ()-target.getZ());
                 }
             }
-            default -> throw new IllegalStateException("Técnica no implementada");
+            default -> RoleCombat.signature(player,family,stage);
         }
     }
 }

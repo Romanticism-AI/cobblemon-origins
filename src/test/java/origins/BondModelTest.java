@@ -9,8 +9,8 @@ public class BondModelTest {
         var m=BondModel.load(Path.of("content/families.tsv"));
         var gear=EquipmentCatalog.load(m,Path.of("content/equipment.tsv"));
         byte[] secret=new byte[32]; Arrays.fill(secret,(byte)42);
-        check(m.families().size()==30,"30 families");
-        check(m.families().stream().filter(BondModel.Family::bindable).count()==20,"20 playable families");
+        check(m.families().size()==90,"90 families");
+        check(m.families().stream().filter(BondModel.Family::bindable).count()==80,"80 playable families");
         int count=m.families().stream().mapToInt(f->f.stages().size()).sum();
         check(gear.pieces().size()==count,"one item per species in baseline");
         for(var p:gear.pieces()){
@@ -28,20 +28,20 @@ public class BondModelTest {
         var removed=new ArrayList<>(gear.pieces()); removed.removeFirst();
         rejects(()->new EquipmentCatalog(m,removed));
         for(var realm:BondModel.REALMS)for(var role:BondModel.CLASSES){
-            var options=m.candidates(realm,role); check(options.size()==2,"two local options");
+            var options=m.candidates(realm,role); check(options.size()==6,"six local options");
             Set<String> seen=new HashSet<>();
             for(int i=0;i<100;i++){
                 UUID id=UUID.nameUUIDFromBytes((realm+role+i).getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 var p=m.assign(id,realm,role,secret); seen.add(p.perfectFamily());
                 check(p.equals(m.assign(id,realm,role,secret)),"stable assignment");
                 check(options.stream().anyMatch(f->f.id().equals(p.perfectFamily())&&f.types().contains(p.affinity())),"local and affinity coherent");
-                check(m.families().stream().filter(f->m.cap(p,f.id())==100).count()==1,"single perfect");
+                check(m.families().stream().flatMap(f->f.stages().stream()).filter(s->m.cap(p,s)==100).count()==1,"single perfect");
                 for(var f:m.families())check(Set.of(0,62,94,100).contains(m.cap(p,f.id())),"valid cap");
-                var b=m.start(p,UUID.randomUUID(),p.perfectFamily(),2,true,null);
+                var b=m.start(p,UUID.randomUUID(),p.perfectSpecies(),2,true,null);
                 check(m.advance(p,b,10000).basisPoints()==10000,"perfect reach");
-                rejects(()->m.start(p,UUID.randomUUID(),p.perfectFamily(),2,true,b));
-                rejects(()->m.start(p,UUID.randomUUID(),p.perfectFamily(),1,true,null));
-                rejects(()->m.start(p,UUID.randomUUID(),p.perfectFamily(),2,false,null));
+                rejects(()->m.start(p,UUID.randomUUID(),p.perfectSpecies(),2,true,b));
+                rejects(()->m.start(p,UUID.randomUUID(),p.perfectSpecies(),1,true,null));
+                rejects(()->m.start(p,UUID.randomUUID(),p.perfectSpecies(),2,false,null));
                 rejects(()->m.start(p,UUID.randomUUID(),"magikarp",2,true,null));
                 for(var f:m.families())if(m.cap(p,f.id())>0){var other=m.start(p,UUID.randomUUID(),f.id(),2,true,null);check(m.advance(p,other,10000).basisPoints()==m.cap(p,f.id())*100,"clamp");}
                 var advanced=m.advance(p,b,6000);var skill=new BondModel.Skill(b.family(),4500,2,true,false);
@@ -53,7 +53,7 @@ public class BondModelTest {
                 check(!m.canUse(advanced,skill,new BondModel.Gear("other",true,true),true),"wrong family");
                 check(!m.canUse(advanced,skill,new BondModel.Gear(b.family(),true,true),false),"not learned");
             }
-            check(seen.size()==2,"both candidates drawn");
+            check(seen.size()==6,"all candidates drawn");
         }
         System.out.println("PASS: "+checks+" assertions; 1500 profiles; "+count+" species with equipment.");
     }

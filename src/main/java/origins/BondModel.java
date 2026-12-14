@@ -31,25 +31,34 @@ public final class BondModel {
         public boolean bindable() { return CLASSES.contains(role); }
         public boolean local(String realm) { return realms.contains("all") || realms.contains(realm); }
     }
-    public record Profile(UUID character, String realm, String role, String affinity, String perfectFamily) {}
-    public record Bond(UUID individual, String family, int basisPoints) {
-        public Bond { Objects.requireNonNull(individual); Objects.requireNonNull(family); if (basisPoints < 0 || basisPoints > 10000) throw new IllegalArgumentException("invalid bond"); }
+    public record Profile(UUID character, String realm, String role, String affinity, String perfectFamily, String perfectSpecies) {}
+    public record Bond(UUID individual, String family, String species, int basisPoints, List<String> path) {
+        public Bond {
+            Objects.requireNonNull(individual);
+            Objects.requireNonNull(family);
+            Objects.requireNonNull(species);
+            path = List.copyOf(path);
+            if (basisPoints < 0 || basisPoints > 10000) throw new IllegalArgumentException("invalid bond");
+        }
+        Bond train(List<String> nodes) { return new Bond(individual,family,species,basisPoints,nodes); }
     }
     public record Gear(String family, boolean weapon, boolean armor) {}
     public record Skill(String family, int requiredBond, int cost, boolean weapon, boolean armor) {
         public Skill { if (requiredBond < 0 || requiredBond > 10000 || cost < 1 || cost > 9) throw new IllegalArgumentException("invalid skill"); }
     }
     private final Map<String, Family> catalog;
+    private final Map<String, Family> bySpecies;
     public BondModel(List<Family> families) {
         Map<String, Family> map = new HashMap<>();
-        var species = new HashSet<String>();
+        var species = new HashMap<String,Family>();
         for (Family f : families) {
-            for (String stage : f.stages()) if (!species.add(stage.toLowerCase(Locale.ROOT)))
+            for (String stage : f.stages()) if (species.put(stage.toLowerCase(Locale.ROOT),f)!=null)
                 throw new IllegalArgumentException("ambiguous species: " + stage);
             if (map.putIfAbsent(f.id(), f) != null) throw new IllegalArgumentException("duplicate family: " + f.id());
             if (!f.stages().containsAll(f.wild()) || f.types().isEmpty()) throw new IllegalArgumentException("invalid family: " + f.id());
         }
         catalog = Map.copyOf(map);
+        bySpecies = Map.copyOf(species);
         for (String realm : REALMS) for (String role : CLASSES)
             if (candidates(realm, role).size() < 2) throw new IllegalArgumentException("insufficient local candidates: " + realm + "/" + role);
     }
@@ -70,9 +79,15 @@ public final class BondModel {
     }
     public Family encounter(String realm, String species) {
         if (!REALMS.contains(realm)) throw new IllegalArgumentException("Reino desconocido");
-        return catalog.values().stream().filter(f -> f.local(realm) && f.wild().stream()
-                .anyMatch(species::equalsIgnoreCase)).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Especie no autorizada en este reino"));
+        Family f = bySpecies.get(species.toLowerCase(Locale.ROOT));
+        if (f==null || !f.local(realm) || f.wild().stream().noneMatch(species::equalsIgnoreCase))
+            throw new IllegalArgumentException("Especie no autorizada en este reino");
+        return f;
+    }
+    public String canonical(String species) {
+        Family f = bySpecies.get(species.toLowerCase(Locale.ROOT));
+        if (f==null) throw new IllegalArgumentException("Especie desconocida");
+        return f.stages().stream().filter(species::equalsIgnoreCase).findFirst().orElseThrow();
     }
     public Collection<Family> families() { return catalog.values(); }
     public List<Family> candidates(String realm, String role) {
@@ -95,25 +110,40 @@ public final class BondModel {
         List<Family> available = candidates(realm, role);
         Family f = available.get(choose(secret,id,"family",available.size()));
         String affinity = f.types().get(choose(secret,id,"affinity",f.types().size()));
-        return new Profile(id,realm,role,affinity,f.id());
+        String species = f.stages().get(choose(secret,id,"species:"+f.id(),f.stages().size()));
+        return new Profile(id,realm,role,affinity,f.id(),species);
     }
-    public int cap(Profile p, String familyId) {
-        Family f=catalog.get(familyId);
-        if(f==null || !f.bindable()) return 0;
-        if(f.id().equals(p.perfectFamily())) return 100;
+    // Saved assignments remain valid across expansions. Never redraw from the current roster.
+    public void validate(Profile p) {
+        var f = family(p.perfectFamily());
+        if (!REALMS.contains(p.realm()) || !f.bindable() || !f.local(p.realm()) || !f.role().equals(p.role())
+                || !f.types().contains(p.affinity()) || !f.stages().contains(p.perfectSpecies()))
+            throw new IllegalArgumentException("Perfil incompatible con el catálogo");
+    }
+    public int cap(Profile p, String species) {
+        Family f = bySpecies.get(species.toLowerCase(Locale.ROOT));
+        if (f==null || !f.bindable()) return 0;
+        if (species.equalsIgnoreCase(p.perfectSpecies())) return 100;
         boolean role=f.role().equals(p.role()), type=f.types().contains(p.affinity());
         return role&&type?94:role||type?62:0;
     }
-    public Bond start(Profile p, UUID individual, String family, int level, boolean riteComplete, Bond existing) {
-        if(level<2 || level>10 || !riteComplete || existing!=null || cap(p,family)==0) throw new IllegalStateException("pact not allowed");
-        return new Bond(individual,family,0);
+    public Bond start(Profile p, UUID individual, String species, int level, boolean riteComplete, Bond existing) {
+        if(level<2 || level>10 || !riteComplete || existing!=null || cap(p,species)==0)
+            throw new IllegalStateException("Pacto no permitido");
+        return new Bond(individual,bySpecies.get(species.toLowerCase(Locale.ROOT)).id(),canonical(species),0,List.of());
+    }
+    public boolean valid(Profile p, Bond b) {
+        int limit=cap(p,b.species());
+        return limit>0 && b.basisPoints()<=limit*100 && family(b.family()).stages().contains(b.species());
     }
     public Bond advance(Profile p, Bond b, int award) {
-        if(award<0 || award>10000 || cap(p,b.family())==0) throw new IllegalArgumentException("invalid award");
-        return new Bond(b.individual(),b.family(),Math.min(cap(p,b.family())*100,b.basisPoints()+award));
+        if(award<0 || award>10000 || !valid(p,b)) throw new IllegalArgumentException("invalid award");
+        return new Bond(b.individual(),b.family(),b.species(),
+                Math.min(cap(p,b.species())*100,b.basisPoints()+award),b.path());
     }
     public boolean canLearn(Profile p, Bond b, Skill s, int level, int spent) {
-        return cap(p,b.family())>0 && b.basisPoints()<=cap(p,b.family())*100 && level>=2 && level<=10 && spent>=0 && spent<=level-1-s.cost() && b.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && cap(p,b.family())*100>=s.requiredBond();
+        return valid(p,b) && level>=2 && level<=10 && spent>=0 && spent<=level-1-s.cost()
+                && b.family().equals(s.family()) && b.basisPoints()>=s.requiredBond();
     }
     public boolean canUse(Bond b, Skill s, Gear gear, boolean learned) {
         return learned && catalog.containsKey(b.family()) && family(b.family()).bindable() && (gear.weapon() || gear.armor()) && b.family().equals(s.family()) && gear.family().equals(s.family()) && b.basisPoints()>=s.requiredBond() && (!s.weapon()||gear.weapon()) && (!s.armor()||gear.armor());

@@ -115,7 +115,7 @@ def test():
                             '-cp', os.pathsep.join(map(str, cp)), 'net.fabricmc.loader.impl.launch.knot.KnotServer',
                             'nogui'], cwd=tmp, check=True, timeout=240)
             cases = list(ElementTree.parse(report).iter('testcase'))
-            expected = {'encounter','journey','saveandreload','restrictions','techniques','sharedvein'}
+            expected = {'encounter','journey','saveandreload','restrictions','techniques','sharedvein','archetypes','workshop','skillcommands','collection'}
             found = {case.attrib['name'].split('.')[-1].lower() for case in cases}
             if not expected.issubset(found) or any(len(case) for case in cases):
                 raise RuntimeError('GameTests missing, skipped or failed')

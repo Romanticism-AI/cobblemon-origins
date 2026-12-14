@@ -16,10 +16,18 @@ import static origins.Adventure.check;
 /** Single overworld save shared by all dimensions. Called on the logical server thread. */
 final class RealmState extends PersistentState {
     static final String KEY = "origins_rpg";
-    static final int SCHEMA = 1;
+    static final int SCHEMA = 2;
     static final Type<RealmState> TYPE = new Type<>(RealmState::new, RealmState::read, null);
     private final byte[] salt = new byte[32];
     private final Map<UUID,Hero> heroes = new HashMap<>();
+    private final Map<UUID,Map<String,Companion>> resting = new HashMap<>();
+    private final Map<UUID,Set<String>> studies = new HashMap<>();
+    boolean observed(UUID id,String family) { return studies.getOrDefault(id,Set.of()).contains(family); }
+    void observe(UUID id,String family) {
+        hero(id);
+        OriginsServer.game.bonds().family(family);
+        if (studies.computeIfAbsent(id,k -> new TreeSet<>()).add(family)) markDirty();
+    }
     private final Set<UUID> claimed = new HashSet<>();
     final Map<BlockPos,Vein> veins = new HashMap<>();
     final MiningTargets<BlockPos> targets = new MiningTargets<>(veins);
@@ -47,6 +55,7 @@ final class RealmState extends PersistentState {
         return state;
     }
 
+    boolean registered(UUID id) { return heroes.containsKey(id); }
     Hero hero(UUID id) {
         Hero hero = heroes.get(id);
         check(hero != null, "Inicia tu viaje con /origins rito <reino> <clase>");
@@ -64,6 +73,9 @@ final class RealmState extends PersistentState {
         Hero before = hero(id);
         Hero after = action.apply(before);
         OriginsServer.game.validate(after);
+        OriginsServer.talents.verify(after);
+        if (after.bond()!=null) check(!resting.getOrDefault(id,Map.of()).containsKey(after.bond().species()),
+                "Ya tienes esa especie en reserva. Usa /origins llamar "+after.bond().species());
         check(after.profile().equals(before.profile()), "Cambio de identidad");
         if (before.bond()==null && after.bond()!=null)
             check(claimed.add(after.bond().individual()), "Este individuo ya está vinculado");
@@ -73,6 +85,41 @@ final class RealmState extends PersistentState {
         heroes.put(id, after);
         markDirty();
         return after;
+    }
+
+    private record Companion(BondModel.Bond bond, int samples, EquipmentCatalog.Item item, boolean equipped, boolean learned) {
+        static Companion from(Hero h) {
+            return new Companion(h.bond(),h.samples(),h.item(),h.equipped(),h.learned());
+        }
+        Hero attach(Hero h) {
+            return new Hero(h.profile(),h.miner(),bond,samples,item,equipped,learned,h.readyAt(),h.training());
+        }
+    }
+
+    Set<String> reserve(UUID id) { return Set.copyOf(resting.getOrDefault(id,Map.of()).keySet()); }
+
+    // Swaps never copy stock, attribute points, class choices or cooldowns from a companion.
+    Hero switchTo(UUID id, String species) {
+        Hero current = hero(id);
+        var pool = resting.computeIfAbsent(id,k -> new TreeMap<>());
+        Hero next;
+        if (species==null) {
+            check(current.bond()!=null,"No hay compañero activo");
+            next = new Hero(current.profile(),current.miner(),null,0,null,false,false,current.readyAt(),current.training());
+        } else {
+            species = OriginsServer.game.bonds().canonical(species);
+            var saved = pool.get(species);
+            check(saved!=null,"No tienes esa especie en reserva");
+            next = saved.attach(current);
+        }
+        OriginsServer.game.validate(next);
+        OriginsServer.talents.verify(next);
+        if (current.bond()!=null)
+            check(pool.putIfAbsent(current.bond().species(),Companion.from(current))==null,"Especie repetida");
+        if (species!=null) pool.remove(species);
+        heroes.put(id,next);
+        markDirty();
+        return next;
     }
 
     void release(UUID id) {
@@ -93,20 +140,21 @@ final class RealmState extends PersistentState {
             n.putString("perfect", p.perfectFamily());
             var m = h.miner();
             n.putIntArray("mining", new int[]{m.xp(),m.pick(),m.durability(),m.stock().common(),m.stock().fine(),m.stock().rare()});
-            if (h.bond()!=null) {
-                n.putUuid("individual", h.bond().individual());
-                n.putString("family", h.bond().family());
-                n.putInt("bond", h.bond().basisPoints());
-                n.putInt("samples", h.samples());
-                n.putBoolean("learned", h.learned());
-                n.putLong("ready", h.readyAt());
+            n.putString("studies",String.join(",",studies.getOrDefault(p.character(),Set.of())));
+            n.putString("perfectSpecies",p.perfectSpecies());
+            n.putString("roles",String.join(",",h.training().roles()));
+            n.putString("attributes",String.join(",",h.training().attributes()));
+            n.putLong("roleReady",h.training().ready());
+            n.putInt("combatXp",h.training().combatXp());
+            n.putLong("ready",h.readyAt());
+            if (h.bond()!=null) writeCompanion(n,Companion.from(h));
+            var inactive = new NbtList();
+            for (var partner : resting.getOrDefault(p.character(),Map.of()).values()) {
+                var data = new NbtCompound();
+                writeCompanion(data,partner);
+                inactive.add(data);
             }
-            if (h.item()!=null) {
-                n.putUuid("item", h.item().id());
-                n.putString("design", h.item().design());
-                n.putInt("condition", h.item().condition());
-                n.putBoolean("equipped", h.equipped());
-            }
+            n.put("reserve",inactive);
             players.add(n);
         }
         root.put("players", players);
@@ -133,6 +181,47 @@ final class RealmState extends PersistentState {
         return root;
     }
 
+    private static void writeCompanion(NbtCompound n, Companion c) {
+        n.putUuid("individual",c.bond.individual());
+        n.putString("family",c.bond.family());
+        n.putString("species",c.bond.species());
+        n.putString("path",String.join(",",c.bond.path()));
+        n.putInt("bond",c.bond.basisPoints());
+        n.putInt("samples",c.samples);
+        n.putBoolean("learned",c.learned);
+        if (c.item!=null) {
+            n.putUuid("item",c.item.id());
+            n.putString("design",c.item.design());
+            n.putInt("condition",c.item.condition());
+            n.putBoolean("equipped",c.equipped);
+        }
+    }
+
+    private static List<String> choices(NbtCompound n,String key) {
+        check(n.contains(key,NbtElement.STRING_TYPE),"Falta el árbol "+key);
+        String s = n.getString(key);
+        return s.isEmpty() ? List.of() : List.of(s.split(",",-1));
+    }
+    private Companion readCompanion(NbtCompound n, boolean legacy, Set<UUID> items) {
+        check(n.containsUuid("individual") && n.contains("family",NbtElement.STRING_TYPE)
+                && n.contains("bond",NbtElement.INT_TYPE) && n.contains("samples",NbtElement.INT_TYPE)
+                && n.contains("learned",NbtElement.BYTE_TYPE),"Datos de vínculo incompletos");
+        String family=n.getString("family");
+        String species=legacy ? OriginsServer.game.bonds().family(family).stages().getFirst() : n.getString("species");
+        var b=new BondModel.Bond(n.getUuid("individual"),family,species,n.getInt("bond"),
+                legacy ? List.of() : choices(n,"path"));
+        EquipmentCatalog.Item item=null;
+        if (n.contains("item") || n.contains("design") || n.contains("equipped") || n.contains("condition")) {
+            check(n.containsUuid("item") && n.contains("design",NbtElement.STRING_TYPE)
+                    && n.contains("condition",NbtElement.INT_TYPE) && n.contains("equipped",NbtElement.BYTE_TYPE),
+                    "Datos de equipo incompletos");
+            item=new EquipmentCatalog.Item(n.getUuid("item"),n.getString("design"),n.getInt("condition"));
+            check(items.add(item.id()),"Equipo repetido");
+        }
+        check(claimed.add(b.individual()),"Individuo duplicado");
+        return new Companion(b,n.getInt("samples"),item,n.getBoolean("equipped"),n.getBoolean("learned"));
+    }
+
     private static List<NbtCompound> entries(NbtCompound root, String key) {
         check(root.get(key) instanceof NbtList, "Falta la tabla " + key);
         var list = (NbtList)root.get(key);
@@ -143,33 +232,41 @@ final class RealmState extends PersistentState {
     static RealmState read(NbtCompound root, RegistryWrapper.WrapperLookup lookup) {
         var state = new RealmState();
         var game = OriginsServer.game;
-        check(root.getInt("schema")==SCHEMA && root.getByteArray("salt").length==32, "Formato de mundo incompatible");
+        boolean legacy = root.getInt("schema")==1;
+        check((legacy || root.getInt("schema")==SCHEMA) && root.getByteArray("salt").length==32, "Formato de mundo incompatible");
         System.arraycopy(root.getByteArray("salt"), 0, state.salt, 0, 32);
         Set<UUID> items = new HashSet<>();
         for (var n : entries(root,"players")) {
-            if (n.contains("family") || n.contains("individual"))
-                check(n.containsUuid("individual") && n.contains("family",NbtElement.STRING_TYPE)
-                        && n.contains("bond",NbtElement.INT_TYPE) && n.contains("samples",NbtElement.INT_TYPE)
-                        && n.contains("learned",NbtElement.BYTE_TYPE) && n.contains("ready",NbtElement.LONG_TYPE),
-                        "Datos de vínculo incompletos");
-            if (n.contains("item") || n.contains("design"))
-                check(n.containsUuid("item") && n.contains("design",NbtElement.STRING_TYPE)
-                        && n.contains("condition",NbtElement.INT_TYPE) && n.contains("equipped",NbtElement.BYTE_TYPE),
-                        "Datos de equipo incompletos");
-            var id = n.getUuid("id");
-            var p = game.bonds().assign(id,n.getString("realm"),n.getString("role"),state.salt);
-            check(p.affinity().equals(n.getString("affinity")) && p.perfectFamily().equals(n.getString("perfect")),
-                    "El catálogo ha cambiado. Se necesita una migración del rito");
-            int[] v = n.getIntArray("mining");
-            check(v.length==6, "Minería incompleta");
-            var miner = new Miner(v[0],v[1],v[2],new Stock(v[3],v[4],v[5]));
-            var b = n.contains("individual") ? new BondModel.Bond(n.getUuid("individual"),n.getString("family"),n.getInt("bond")) : null;
-            var item = n.contains("item") ? new EquipmentCatalog.Item(n.getUuid("item"),n.getString("design"),n.getInt("condition")) : null;
-            var h = new Hero(p,miner,b,n.getInt("samples"),item,n.getBoolean("equipped"),n.getBoolean("learned"),n.getLong("ready"));
+            var id=n.getUuid("id");
+            var perfect=n.getString("perfect");
+            // Schema 1 stored only a family. Its first stage inherits the former perfect link.
+            var p=new BondModel.Profile(id,n.getString("realm"),n.getString("role"),n.getString("affinity"),
+                    perfect,legacy ? game.bonds().family(perfect).stages().getFirst() : n.getString("perfectSpecies"));
+            int[] v=n.getIntArray("mining");
+            check(v.length==6,"Minería incompleta");
+            var miner=new Miner(v[0],v[1],v[2],new Stock(v[3],v[4],v[5]));
+            check(legacy || (n.contains("roleReady",NbtElement.LONG_TYPE) && n.contains("combatXp",NbtElement.INT_TYPE)),"Falta la espera de rol");
+            check((legacy && !n.contains("individual")) || n.contains("ready",NbtElement.LONG_TYPE),"Falta la espera de vínculo");
+            var training=legacy ? Talents.Training.empty() : new Talents.Training(choices(n,"roles"),choices(n,"attributes"),n.getLong("roleReady"),n.getInt("combatXp"));
+            var h=new Hero(p,miner,null,0,null,false,false,n.getLong("ready"),training);
+            if (n.contains("individual") || n.contains("family") || n.contains("item") || n.contains("species")
+                    || n.contains("learned") || n.contains("bond")) h=state.readCompanion(n,legacy,items).attach(h);
             game.validate(h);
-            check(state.heroes.put(id,h)==null && (b==null || state.claimed.add(b.individual()))
-                    && (item==null || items.add(item.id())), "Identidad duplicada");
+            OriginsServer.talents.verify(h);
+            check(state.heroes.put(id,h)==null,"Identidad duplicada");
+            if (!legacy) for (String family : choices(n,"studies")) state.observe(id,family);
+            if (legacy && h.bond()!=null) state.observe(id,h.bond().family());
+            if (!legacy) for (var data : entries(n,"reserve")) {
+                Companion c=state.readCompanion(data,false,items);
+                Hero restored=c.attach(h);
+                game.validate(restored);
+                OriginsServer.talents.verify(restored);
+                check((h.bond()==null || !h.bond().species().equals(c.bond.species()))
+                        && state.resting.computeIfAbsent(id,k -> new TreeMap<>()).put(c.bond.species(),c)==null,
+                        "Especie repetida en reserva");
+            }
         }
+        if (legacy) state.markDirty();
         for (var n : entries(root,"nodes")) {
             check(n.contains("pos",NbtElement.LONG_TYPE) && n.contains("ready",NbtElement.LONG_TYPE), "Nodo incompleto");
             var node = new Vein(n.getInt("tier"),n.getLong("ready"));

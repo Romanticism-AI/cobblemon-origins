@@ -170,14 +170,17 @@ final class Field {
                 && !p.isBattleClone() && !p.isUncatchable() && pokemon.getOwnerUUID()==null,
                 "El ejemplar no está disponible");
         var family = game.bonds().encounter(site.realm(),site.species());
-        check(family.bindable(), "Fauna sin pacto");
+        state.observe(player.getUuid(),family.id());
+        String study="Familia estudiada · /origins fabricar "+pokemon.getSpecies().getName();
+        if (!family.bindable()) return study+" · Fauna sin pacto";
         var hero = state.hero(player.getUuid());
-        check(game.bonds().cap(hero.profile(),family.id())>0, "Sin afinidad para este pacto");
-        if (!player.isSneaking()) return pokemon.getSpecies().getName() + " · " + family.signature()
-                + " · Agáchate y usa la mano vacía para confirmar el único pacto";
+        if (hero.bond()!=null) return study+" · Usa /origins descansar para cambiar de compañero";
+        if (game.bonds().cap(hero.profile(),site.species())==0) return study+" · Sin afinidad para este pacto";
+        if (!player.isSneaking()) return study+" · "+pokemon.getSpecies().getName() + " · " + family.signature()
+                + " · Agáchate y usa la mano vacía para confirmar el pacto";
         var next = state.update(player.getUuid(), h -> game.pact(h,pokemon.getUuid(),site.realm(),site.species()));
         state.habitats.put(pos,site.empty(world.getTime()));
         p.discard();
-        return "Pacto con " + family.id() + " · " + OriginsServer.summary(next);
+        return "Árbol desbloqueado · /origins arbol · " + OriginsServer.summary(next);
     }
 }

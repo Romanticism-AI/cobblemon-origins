@@ -7,3 +7,4 @@ javac --release 21 -encoding UTF-8 -d "$out" src/main/java/origins/*.java src/te
 java -cp "$out" origins.BondModelTest
 java -cp "$out" origins.AdventureTest
 java -cp "$out" origins.MiningLoadTest
+java -cp "$out" origins.ProgressionTest

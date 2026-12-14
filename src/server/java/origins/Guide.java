@@ -20,9 +20,11 @@ final class Guide {
             var target = state.habitats.entrySet().stream().filter(e -> {
                 var site = e.getValue();
                 var f = game.bonds().encounter(site.realm(),site.species());
-                return game.bonds().cap(h.profile(), f.id())>0;
+                return f.bindable() && game.bonds().cap(h.profile(), site.species())>0
+                        && !state.reserve(player.getUuid()).contains(game.bonds().canonical(site.species()));
             }).min(Comparator.<Map.Entry<BlockPos,RealmState.Habitat>,Boolean>comparing(e -> e.getValue().readyAt()>now)
                     .thenComparing(Map.Entry::getKey,nearest));
+            if (target.isEmpty() && !state.reserve(player.getUuid()).isEmpty()) return "Recupera un compañero con /origins reserva";
             if (target.isEmpty()) return "Falta un hábitat compatible en el mapa. Avisa al administrador";
             var site = target.get().getValue();
             return "Busca " + site.species() + " cerca de " + target.get().getKey().toShortString()
@@ -35,6 +37,8 @@ final class Guide {
             if (h.item()!=null && !h.item().usable() && miner.stock().total()>=2)
                 return "Repara tu pieza con /origins reparar";
             if (!h.learned() && h.bond().basisPoints()>=1000) return "Desbloquea la técnica con /origins aprender";
+            if (h.learned() && h.bond().basisPoints()>=2500 && Talents.linkFree(h)>0 && h.bond().path().isEmpty())
+                return "Elige una senda de "+h.bond().species()+" con /origins arbol";
             if (h.item()!=null && h.item().usable() && h.learned())
                 return "Usa /origins tecnica" + delay(h.readyAt(), now) + ". " + evolution(h);
             goal = "Extrae mineral para mejorar el vínculo y mantener el equipo";

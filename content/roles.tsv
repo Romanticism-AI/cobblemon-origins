@@ -1,0 +1,16 @@
+role	ability	branch	name	first	second	final
+Warrior	Guardia frontal	bastion	Bastión	barrera	coraza	cura
+Warrior	Guardia frontal	vanguardia	Vanguardia	empuje	desarme	ola
+Warrior	Guardia frontal	furia	Berserker	vigor	drenaje	pulso
+Rogue	Incisión	sombra	Sombra	niebla	prisa	drenaje
+Rogue	Incisión	alquimia	Alquimista	toxina	raiz	desarme
+Rogue	Incisión	duelo	Duelista	vigor	empuje	choque
+Hunter	Tiro certero	vigia	Vigía	rastreo	vigor	pulso
+Hunter	Tiro certero	trampa	Trampero	raiz	toxina	escarcha
+Hunter	Tiro certero	viento	Halcón	salto	prisa	empuje
+Mage	Estallido	conjuro	Piromante	brasa	vigor	pulso
+Mage	Estallido	invierno	Criomante	escarcha	raiz	barrera
+Mage	Estallido	tormenta	Tempestad	choque	ola	prisa
+Priest	Santuario	oraculo	Oráculo	purga	cura	barrera
+Priest	Santuario	guardian	Guardián	coraza	desarme	empuje
+Priest	Santuario	espinas	Espinas	raiz	drenaje	pulso

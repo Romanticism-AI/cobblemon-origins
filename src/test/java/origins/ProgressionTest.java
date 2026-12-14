@@ -1,0 +1,74 @@
+package origins;
+
+import java.nio.file.*;
+import java.util.*;
+import static origins.BondModelTest.*;
+
+public final class ProgressionTest {
+    public static void main(String[] args) throws Exception {
+        var model=BondModel.load(Path.of("content/families.tsv"));
+        var game=new Adventure(model,EquipmentCatalog.load(model,Path.of("content/equipment.tsv")));
+        var roles=Files.readAllLines(Path.of("content/roles.tsv"));
+        var profiles=Files.readAllLines(Path.of("content/species.tsv"));
+        var talents=new Talents(model,profiles,roles);
+        rejects(() -> new Talents(model,profiles.subList(0,profiles.size()-1),roles));
+        int total=0;
+        Set<Integer> generations=new HashSet<>();
+        for (var f : model.families()) {
+            if (!f.bindable()) { for (String s : f.stages()) rejects(() -> talents.tree(s)); continue; }
+            for (int stage=0;stage<f.stages().size();stage++) {
+                String name=f.stages().get(stage);
+                var tree=talents.tree(name);
+                generations.add(tree.generation());
+                String realm=f.local("articuno")?"articuno":f.realms().getFirst();
+                var p=new BondModel.Profile(new UUID(15,total),realm,f.role(),f.types().getFirst(),f.id(),name);
+                var h=game.rite(p);
+                var before=h;
+                rejects(() -> talents.spend(before,"atributo","potencia"));
+                for (int i=0;i<18;i++) h=game.harvest(h,1,0,0);
+                var individual=new UUID(81,total);
+                h=game.pact(h,individual,realm,f.stages().getFirst());
+                for(int i=0;i<90;i++) h=game.victory(h,individual);
+                h=game.learn(game.toggle(game.forge(h)));
+                for(int i=0;i<stage;i++) h=game.evolve(game.forge(h));
+                for(int i=0;i<3;i++) h=game.victory(h,individual);
+                check(h.bond().species().equals(name) && h.bond().basisPoints()==10000,"Unreachable "+name);
+                check(h.bond().individual().equals(individual),"Changed individual");
+                check(game.gear().require(h.item().design()).species().equals(name),"Wrong equipment");
+                for(String sibling : f.stages()) check(model.cap(p,sibling)==(name.equals(sibling)?100:94),"Sibling cap");
+                var root=h;
+                rejects(() -> talents.spend(root,"vinculo","dominio"));
+                rejects(() -> talents.spend(root,"rol","missing"));
+                for(String fork : List.of("alba","ocaso")) {
+                    var first=talents.spend(root,"vinculo",fork);
+                    rejects(() -> talents.spend(first,"vinculo",fork.equals("alba")?"ocaso":"alba"));
+                    var built=talents.spend(first,"vinculo",fork);
+                    for(String key: List.of("dominio","resonancia","plenitud")) built=talents.spend(built,"vinculo",key);
+                    var branch=talents.branches(f.role()).getFirst();
+                    for(int i=0;i<3;i++) built=talents.spend(built,"rol",branch.key());
+                    for(String a:List.of("agilidad","temple","potencia"))
+                        for(int i=0;i<3;i++) built=talents.spend(built,"atributo",a);
+                    var complete=built;
+                    check(complete.points()==0 && Talents.statsFree(complete)==0,"Incorrect budget");
+                    rejects(() -> talents.spend(complete,"rol",branch.key()));
+                    rejects(() -> talents.spend(complete,"atributo","espiritu"));
+                    var plan=talents.plan(complete);
+                    check(plan.linked() && plan.effects().containsAll(tree.fork(fork))
+                            && plan.effects().containsAll(branch.effects()),"Modifiers missing "+name);
+                    check(!talents.plan(game.toggle(complete)).linked(),"Gear gate");
+                    check(plan.strength()==7 && plan.cooldown()==115 && plan.radius()==7,"Attribute effect");
+                    check(talents.reset(complete).points()==8,"Refund");
+                    game.validate(complete);
+                }
+                var partial=root.linked(new BondModel.Bond(individual,f.id(),name,2499,List.of()));
+                rejects(() -> talents.spend(partial,"vinculo","alba"));
+                var limited=root.linked(new BondModel.Bond(individual,f.id(),name,9400,
+                        List.of("alba","alba","dominio","resonancia")));
+                rejects(() -> talents.spend(limited,"vinculo","plenitud"));
+                total++;
+            }
+        }
+        check(total==205 && generations.size()==9,"Coverage");
+        System.out.println("PASS: "+checks+" progression checks; "+total+" reachable perfect species; both paths per species.");
+    }
+}

@@ -76,7 +76,7 @@ public final class AdventureTest {
                 check(h.item().condition()==45 && h.item().id().equals(itemId),"repair and reuse");
             }
         }
-        check(families.size()==20,"every playable family");
+        check(families.size()==80,"every playable family");
         var random = new Random(77);
         var h = bound;
         for (int i=0;i<1500;i++) {
@@ -88,6 +88,6 @@ public final class AdventureTest {
             check(h.level()<=10 && h.miner().level()<=10 && h.miner().stock().total()<=9999,"long progression");
         }
         check(h.level()==10 && h.miner().pick()==3 && h.bond().basisPoints()==model.cap(h.profile(),"pidgey")*100,"end caps");
-        System.out.println("PASS: "+checks+" adventure assertions; 20 families; 1500 harvests.");
+        System.out.println("PASS: "+checks+" adventure assertions; 80 families; 1500 harvests.");
     }
 }

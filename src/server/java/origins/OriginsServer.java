@@ -27,13 +27,28 @@ import static origins.Adventure.check;
 
 public final class OriginsServer implements DedicatedServerModInitializer {
     static Adventure game;
+    static Talents talents;
 
     @Override public void onInitializeServer() {
         try {
             var bonds = BondModel.parse(Tables.bundled("families.tsv"));
+            talents = new Talents(bonds,Tables.bundled("species.tsv"),Tables.bundled("roles.tsv"));
             game = new Adventure(bonds, EquipmentCatalog.parse(bonds, Tables.bundled("equipment.tsv")));
         } catch (IOException e) { throw new UncheckedIOException(e); }
         registerCommands();
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((victim,damage) -> {
+            if (!(victim instanceof net.minecraft.entity.mob.HostileEntity)
+                    || !(damage.getAttacker() instanceof ServerPlayerEntity player) || player.isSpectator()) return;
+            var server=player.getServer();
+            var state=RealmState.of(server);
+            var id=player.getUuid();
+            if (!state.registered(id)) return;
+            var bond=state.hero(id).bond();
+            UUID individual=bond==null ? null : bond.individual();
+            // Damage can fire this callback before the cast commits wear and cooldown.
+            server.send(new net.minecraft.server.ServerTask(server.getTicks(), () ->
+                    state.update(id,h -> game.victory(h,individual))));
+        });
         ServerLifecycleEvents.SERVER_STARTED.register(RealmState::of);
         ServerTickEvents.END_WORLD_TICK.register(Field::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> RealmState.of(server).release(handler.player.getUuid()));
@@ -85,14 +100,18 @@ public final class OriginsServer implements DedicatedServerModInitializer {
         var m = h.miner();
         var b = m.stock();
         String text = "Nv. " + h.level() + " · " + h.profile().role() + " · " + h.profile().realm()
-                + " · " + h.profile().affinity() + " · Puntos " + h.points()
+                + " · " + "Rol " + Talents.roleFree(h) + " · Vínculo " + Talents.linkFree(h) + " · Atributos " + Talents.statsFree(h)
                 + "\nMinería " + m.level() + " · Pico T" + m.pick() + " (" + m.durability()
                 + "/30) · Q1/Q2/Q3 " + b.common()+"/"+b.fine()+"/"+b.rare();
-        if (h.bond()==null) return text + (h.level()==1 ? "\nGolpea una veta para llegar al nivel 2" :
+        if (h.bond()==null) return text + (h.level()==1 ? "\nExtrae mineral o derrota un enemigo con /origins rol" :
                 "\nBusca un ejemplar compatible e interactúa con la mano vacía");
         var f = game.bonds().family(h.bond().family());
-        text += "\n" + f.id() + " " + h.bond().basisPoints()/100 + "% · " + h.samples() + " × " + f.material()
+        text += "\n" + h.bond().species() + " " + String.format(Locale.ROOT,"%.1f",h.bond().basisPoints()/100.0) + "% · " + h.samples() + " × " + f.material()
                 + " · " + f.signature() + (h.learned() ? " ✓" : " (10%, 1 punto)");
+        if (h.bond().basisPoints()>=2500) {
+            int cap = game.bonds().cap(h.profile(),h.bond().species());
+            text += cap==100 ? " · ¡Vínculo perfecto descubierto! Tope 100%" : " · Tope "+cap+"%";
+        }
         if (h.item()==null) return text + "\n/origins forjar · 2 minerales de cualquier calidad";
         return text + "\n" + game.gear().require(h.item().design()).name() + " (" + h.item().condition()
                 + "/100) · " + (h.equipped() ? "Equipado" : "Guardado");
@@ -119,7 +138,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
     private static void registerCommands() {
         CommandRegistrationCallback.EVENT.register((dispatcher,access,env) -> {
             var root = literal("origins").executes(c -> {
-                c.getSource().sendMessage(Text.literal("/origins rito <reino> <clase> · guia · estado · pico · mejorar · forjar · equipar · aprender · tecnica · reparar"));
+                c.getSource().sendMessage(Text.literal("/origins clases · rito · guia · estado · arbol · rol · tecnica · equipo · reserva · descansar · evolucionar · reiniciar"));
                 return 1;
             });
             var rite = literal("rito");
@@ -171,6 +190,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
                         return tell(p, () -> Field.habitat(p.getServerWorld(),target(p).up(),realm,StringArgumentType.getString(c,"species")));
                     })));
             root.then(site);
+            SkillMenu.register(root);
             dispatcher.register(root);
         });
     }

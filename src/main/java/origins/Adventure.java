@@ -42,18 +42,25 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
         }
     }
     public record Hero(Profile profile, Miner miner, Bond bond, int samples, Item item,
-                       boolean equipped, boolean learned, long readyAt) {
+                       boolean equipped, boolean learned, long readyAt, Talents.Training training) {
         public Hero {
             Objects.requireNonNull(profile);
             Objects.requireNonNull(miner);
+            Objects.requireNonNull(training);
             if (samples < 0 || samples > 3 || readyAt < 0 || (equipped && item == null)
-                    || (bond == null && (samples != 0 || item != null || learned || readyAt != 0)))
+                    || (bond == null && (samples != 0 || item != null || learned)))
                 throw new IllegalArgumentException("Estado de personaje incoherente");
         }
-        public int level() { return miner.xp() == 0 ? 1 : Math.min(10, 2 + miner.xp()/80); }
-        public int points() { return level()-1-(learned ? 1 : 0); }
+        public int level() { int xp=miner.xp()+training.combatXp(); return xp==0 ? 1 : Math.min(10,2+xp/80); }
+        public int points() { return Talents.roleFree(this)+Talents.linkFree(this); }
+        Hero train(Talents.Training value) {
+            return new Hero(profile, miner, bond, samples, item, equipped, learned, readyAt, value);
+        }
+        Hero linked(Bond value) {
+            return new Hero(profile, miner, value, samples, item, equipped, learned, readyAt, training);
+        }
         Hero withMiner(Miner value) {
-            return new Hero(profile, value, bond, samples, item, equipped, learned, readyAt);
+            return new Hero(profile, value, bond, samples, item, equipped, learned, readyAt, training);
         }
     }
 
@@ -61,16 +68,16 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
         if (!ok) throw new IllegalStateException(reason);
     }
     public Hero rite(Profile profile) {
-        return new Hero(profile, new Miner(0, 1, 30, new Stock(0,0,0)), null, 0, null, false, false, 0);
+        return new Hero(profile, new Miner(0, 1, 30, new Stock(0,0,0)), null, 0, null, false, false, 0, Talents.Training.empty());
     }
     public Hero pact(Hero h, UUID individual, String realm, String species) {
         var f = bonds.encounter(realm, species);
         check(h.bond == null, "Ya tienes un vínculo activo");
         check(h.level() >= 2, "Alcanza nivel 2 extrayendo mineral");
         check(bonds.cap(h.profile, f.id()) > 0, "Sin afinidad para este pacto");
-        var bond = bonds.start(h.profile, individual, f.id(), h.level(), true, null);
+        var bond = bonds.start(h.profile, individual, species, h.level(), true, null);
         // One family sample per stage. The others unlock at 25% and 50% of real bond.
-        return new Hero(h.profile, h.miner, bond, 1, null, false, false, 0);
+        return new Hero(h.profile, h.miner, bond, 1, null, false, false, h.readyAt, h.training);
     }
     public Hero harvest(Hero h, int tier, int qualityRoll, int yieldRoll) {
         var m = h.miner;
@@ -81,10 +88,18 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
         int amount = tier + (yieldRoll < 15 + bonus ? 1 : 0);
         Stock stock = m.stock.add(grade, amount);
         var miner = new Miner(Math.min(1000, m.xp+10*tier), m.pick, m.durability-1, stock);
-        if (h.bond == null) return h.withMiner(miner);
-        var next = bonds.advance(h.profile, h.bond, 500*tier);
+        return progress(h.withMiner(miner),500*tier);
+    }
+    public Hero victory(Hero h, UUID partnerAtKill) {
+        var t=h.training();
+        var next=h.train(new Talents.Training(t.roles(),t.attributes(),t.ready(),Math.min(720,t.combatXp()+8)));
+        return h.bond!=null && h.bond.individual().equals(partnerAtKill) ? progress(next,250) : next;
+    }
+    private Hero progress(Hero h,int award) {
+        if (h.bond == null) return h;
+        var next = bonds.advance(h.profile, h.bond, award);
         int earned = Math.min(2, next.basisPoints()/2500) - Math.min(2, h.bond.basisPoints()/2500);
-        return new Hero(h.profile, miner, next, h.samples+earned, h.item, h.equipped, h.learned, h.readyAt);
+        return new Hero(h.profile, h.miner, next, h.samples+earned, h.item, h.equipped, h.learned, h.readyAt, h.training);
     }
     public Hero pick(Hero h, boolean upgrade) {
         var m = h.miner;
@@ -106,17 +121,17 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
         Stock paid = m.stock.pay(2*stage, stage);
         var item = h.item == null ? new Item(UUID.randomUUID(), design.id(), 100) : gear.evolve(h.item, design.id());
         return new Hero(h.profile, new Miner(m.xp, m.pick, m.durability, paid), h.bond, h.samples-1,
-                item, h.equipped, h.learned, h.readyAt);
+                item, h.equipped, h.learned, h.readyAt, h.training);
     }
     public Hero repair(Hero h) {
         check(h.item != null && h.item.condition() < 100, "No hay equipo dañado");
         var m = h.miner;
         return new Hero(h.profile, new Miner(m.xp, m.pick, m.durability, m.stock.pay(2,1)),
-                h.bond, h.samples, gear.repair(h.item, 50), h.equipped, h.learned, h.readyAt);
+                h.bond, h.samples, gear.repair(h.item, 50), h.equipped, h.learned, h.readyAt, h.training);
     }
     public Hero toggle(Hero h) {
         check(h.item != null, "Primero fabrica tu pieza familiar");
-        return new Hero(h.profile, h.miner, h.bond, h.samples, h.item, !h.equipped, h.learned, h.readyAt);
+        return new Hero(h.profile, h.miner, h.bond, h.samples, h.item, !h.equipped, h.learned, h.readyAt, h.training);
     }
     private Skill skill(Bond bond) {
         boolean armor = gear.armor(gear.stage(bond.family(), 1));
@@ -125,7 +140,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
     public Hero learn(Hero h) {
         check(h.bond != null && !h.learned && bonds.canLearn(h.profile,h.bond,skill(h.bond),h.level(),0),
                 "Técnica ya aprendida o falta vínculo (10%) y un punto");
-        return new Hero(h.profile, h.miner, h.bond, h.samples, h.item, h.equipped, true, h.readyAt);
+        return new Hero(h.profile, h.miner, h.bond, h.samples, h.item, h.equipped, true, h.readyAt, h.training);
     }
     public Hero cast(Hero h, long tick) {
         check(h.equipped && h.item.usable(), "Equipa una pieza en buen estado");
@@ -135,14 +150,29 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
                 "Aprende la técnica y comprueba tu vínculo");
         check(tick >= h.readyAt, "Espera " + ((h.readyAt-tick+19)/20) + " s");
         return new Hero(h.profile, h.miner, h.bond, h.samples, gear.wear(h.item, 5), true, true,
-                Math.addExact(tick, 400));
+                Math.addExact(tick, 400), h.training);
+    }
+    public Hero evolve(Hero h) {
+        check(h.bond!=null && h.item!=null,"Se requiere vínculo y equipo familiar");
+        var b = h.bond;
+        var stages = bonds.family(b.family()).stages();
+        int next = stages.indexOf(b.species())+1;
+        check(next<stages.size(),"Última evolución");
+        check(b.basisPoints()>=2500*next && gear.require(h.item.design()).stage()>next,
+                "Mejora tu pieza y alcanza el " + 25*next + "%");
+        String species = stages.get(next);
+        int points = Math.min(b.basisPoints(),bonds.cap(h.profile,species)*100);
+        var changed = h.linked(new Bond(b.individual(),b.family(),species,points,List.of()));
+        validate(changed);
+        return changed;
     }
     public void validate(Hero h) {
+        bonds.validate(h.profile);
+        Talents.validate(h);
         var m = h.miner;
         check(m.level() >= 2*m.pick-1, "Pico incompatible");
         if (h.bond == null) return;
-        int cap = bonds.cap(h.profile,h.bond.family());
-        check(h.level() >= 2 && cap > 0 && h.bond.basisPoints() <= cap*100, "Vínculo inválido");
+        check(h.level() >= 2 && bonds.valid(h.profile,h.bond), "Vínculo inválido");
         int stage = 0;
         if (h.item != null) {
             var piece = gear.require(h.item.design());

@@ -190,7 +190,7 @@ public class OriginsTests implements FabricGameTest {
             enemy.discard();
             count++;
         }
-        check(count==20, "Incomplete technique set");
+        check(count==80, "Incomplete technique set");
         ctx.complete();
     }
 
@@ -232,6 +232,126 @@ public class OriginsTests implements FabricGameTest {
         Field.refreshVeins(world,local,now+600);
         check(world.getBlockState(node).isOf(Blocks.COPPER_ORE) && local.veins.get(node).readyAt()==0,
                 "Missing regeneration");
+        ctx.complete();
+    }
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void collection(TestContext ctx) {
+        var state=new RealmState();
+        var id=new UUID(91,1);
+        var individual=new UUID(91,2);
+        var lookup=ctx.getWorld().getRegistryManager();
+        state.rite(id,"zapdos","Warrior");
+        state.update(id,h -> game.harvest(h,1,0,0));
+        var start=state.update(id,h -> game.pact(h,individual,"zapdos","Shinx"));
+        for (int i=0;i<28;i++) state.update(id,h -> game.harvest(h,1,0,0));
+        state.update(id,game::forge);
+        state.update(id,game::forge);
+        state.update(id,game::toggle);
+        state.update(id,game::learn);
+        state.update(id,h -> OriginsServer.talents.spend(h,"atributo","temple"));
+        state.update(id,h -> OriginsServer.talents.spend(h,"rol","bastion"));
+        state.update(id,h -> OriginsServer.talents.spend(h,"vinculo","alba"));
+        var saved=state.update(id,h -> game.cast(h,20));
+        state.switchTo(id,null);
+        denied(() -> state.update(id,h -> game.pact(h,new UUID(91,3),"zapdos","Shinx")));
+        state.update(id,h -> game.pact(h,new UUID(91,3),"zapdos","Geodude"));
+        var loaded=RealmState.read(state.writeNbt(new NbtCompound(),lookup),lookup);
+        check(loaded.reserve(id).equals(java.util.Set.of("Shinx")),"Companion not saved");
+        var active=loaded.switchTo(id,"shinx");
+        check(saved.equals(active) && active.profile().equals(start.profile()),"Resumed progress mismatch");
+        denied(() -> loaded.update(id,h -> game.cast(h,50)));
+        var evolved=loaded.update(id,game::evolve);
+        check(evolved.bond().species().equals("Luxio") && evolved.bond().individual().equals(individual)
+                && evolved.bond().path().isEmpty() && evolved.learned() && evolved.item().equals(active.item()),
+                "Evolution did not transfer identity");
+        var old=state.writeNbt(new NbtCompound(),lookup);
+        old.putInt("schema",1);
+        var entry=old.getList("players",net.minecraft.nbt.NbtElement.COMPOUND_TYPE).getCompound(0);
+        for (String key : java.util.List.of("perfectSpecies","species","roles","attributes","path","roleReady","reserve","studies","combatXp"))
+            entry.remove(key);
+        var legacy=RealmState.read(old,lookup);
+        check(legacy.hero(id).profile().perfectFamily().equals(start.profile().perfectFamily())
+                && legacy.hero(id).bond().species().equals("Geodude"),"Legacy migration failed");
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void skillCommands(TestContext ctx) {
+        var world=ctx.getWorld();
+        var player=FakePlayer.get(world,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"skills"));
+        var state=RealmState.of(world.getServer());
+        var id=player.getUuid();
+        var source=player.getCommandSource().withLevel(0).withSilent();
+        var commands=world.getServer().getCommandManager().getDispatcher();
+        try {
+            check(commands.execute("origins clases",source)==1,"Role preview");
+            check(commands.execute("origins rito zapdos Warrior",source)==1,"Select");
+            check(commands.execute("origins talento rol bastion",source)==0,"Overspend");
+            state.update(id,h -> game.harvest(h,1,0,0));
+            state.update(id,h -> game.pact(h,UUID.randomUUID(),"zapdos","Shinx"));
+            for (int i=0;i<20;i++) state.update(id,h -> game.harvest(h,1,0,0));
+            for (String cmd : java.util.List.of("forjar","equipar","aprender","arbol","talento rol bastion",
+                    "talento atributo potencia","talento vinculo alba","rol"))
+                check(commands.execute("origins "+cmd,source)==1,"Command failed "+cmd);
+            check(player.hasStatusEffect(StatusEffects.ABSORPTION) && state.hero(id).item().condition()==99,
+                    "Missing role or bond modifier");
+            check(commands.execute("origins talento vinculo ocaso",source)==0,"Fork conflict");
+            check(commands.execute("origins rol",source)==0,"Cooldown");
+            check(commands.execute("origins descansar",source)==1,"Reserve");
+            check(commands.execute("origins llamar Shinx",source)==1,"Recall");
+            check(commands.execute("origins rol",source)==0,"Cooldown bypass");
+            check(commands.execute("origins reiniciar confirmar",source)==1,"Respec");
+            check(state.hero(id).training().roles().isEmpty() && state.hero(id).learned(),"Respec loss");
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) { throw new AssertionError(e); }
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void workshop(TestContext ctx) {
+        var world=ctx.getWorld();
+        var state=RealmState.of(world.getServer());
+        var player=FakePlayer.get(world,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"artisan"));
+        var id=player.getUuid();
+        state.rite(id,"moltres","Rogue");
+        for (var piece : game.gear().pieces()) {
+            var stack=Workshop.stack(piece);
+            check(!stack.isEmpty() && stack.getName().getString().equals(piece.name())
+                    && stack.get(net.minecraft.component.DataComponentTypes.CUSTOM_DATA).copyNbt()
+                            .getString("origins_design").equals(piece.id()),"Missing gear "+piece.id());
+        }
+        denied(() -> Workshop.craft(player,"Magikarp"));
+        state.observe(id,"magikarp");
+        for (int i=0;i<2;i++) state.update(id,h -> game.harvest(h,1,0,0));
+        Workshop.craft(player,"Magikarp");
+        check(state.hero(id).miner().stock().total()==0 && !player.getInventory().getStack(0).isEmpty()
+                && state.hero(id).bond()==null,"Ordinary equipment must not grant a bond");
+        denied(() -> Workshop.craft(player,"Magikarp"));
+        ctx.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void archetypes(TestContext ctx) {
+        var world=ctx.getWorld();
+        var pos=ctx.getAbsolutePos(new BlockPos(1,2,1));
+        var model=game.bonds();
+        int count=0;
+        for (var role : BondModel.CLASSES) for (var branch : OriginsServer.talents.branches(role)) {
+            var id=UUID.randomUUID();
+            var p=FakePlayer.get(world,new com.mojang.authlib.GameProfile(id,"role"+count));
+            p.refreshPositionAndAngles(pos,0,0);
+            p.setHealth(8);
+            var mob=new net.minecraft.entity.mob.ZombieEntity(world);
+            mob.refreshPositionAndAngles(pos.south(2),0,0);
+            check(world.spawnEntity(mob),"Target spawn");
+            var h=game.rite(model.assign(id,"articuno",role,new byte[32]));
+            for(int i=0;i<90;i++) h=game.victory(h,null);
+            for(int i=0;i<3;i++) h=OriginsServer.talents.spend(h,"rol",branch.key());
+            RoleCombat.apply(p,role,OriginsServer.talents.plan(h));
+            check(p.getHealth()>8 || mob.getHealth()<mob.getMaxHealth(),"Ineffective "+branch.key());
+            mob.discard();
+            count++;
+        }
+        check(count==15,"Archetype count");
         ctx.complete();
     }
 }
