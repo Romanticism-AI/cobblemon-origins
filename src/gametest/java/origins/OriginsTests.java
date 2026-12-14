@@ -92,7 +92,23 @@ public class OriginsTests implements FabricGameTest {
             state.update(id,game::learn);
             denied(() -> Techniques.cast(player));
             state.update(id,game::toggle);
-            Techniques.cast(player);
+            try {
+                check(commands.execute("origins ver",source)==1,"Missing family preview");
+                check(commands.execute("origins ver Luxray",source)==1,"Missing armor preview");
+                check(commands.execute("origins cerrar",source)==1,"Preview cleanup");
+                check(commands.execute("origins barra",source)==1,"Hotbar");
+                player.setSneaking(false);
+                player.getInventory().selectedSlot=4;
+                SkillMenu.tick(world.getServer());
+                check(state.hero(id).item().condition()==100,"Unintentional cast");
+                player.getInventory().selectedSlot=6;
+                SkillMenu.tick(world.getServer());
+                player.setSneaking(true);
+                player.getInventory().selectedSlot=4;
+                SkillMenu.tick(world.getServer());
+                check(commands.execute("origins skill 5",source)==0,"Fifth slot bypassed timer");
+                check(commands.execute("origins barra",source)==1,"Hotbar disable");
+            } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) { throw new AssertionError(e); }
             check(player.hasStatusEffect(StatusEffects.SLOW_FALLING),"Technique missing");
             denied(() -> Techniques.cast(player));
             check(state.hero(id).item().condition()==95,"Duplicate cost");
@@ -249,7 +265,7 @@ public class OriginsTests implements FabricGameTest {
         state.update(id,game::toggle);
         state.update(id,game::learn);
         state.update(id,h -> OriginsServer.talents.spend(h,"atributo","temple"));
-        state.update(id,h -> OriginsServer.talents.spend(h,"rol","bastion"));
+        state.update(id,h -> h.train(h.training().used(1,200).used(3,410)));
         state.update(id,h -> OriginsServer.talents.spend(h,"vinculo","alba"));
         for (int i=0;i<30;i++) state.update(id,h -> game.victory(h,individual));
         for (int i=0;i<2;i++) state.update(id,h -> OriginsServer.talents.spend(h,"atributo","temple"));
@@ -268,6 +284,15 @@ public class OriginsTests implements FabricGameTest {
                 && evolved.bond().path().isEmpty() && evolved.learned() && evolved.item().equals(active.item()),
                 "Evolution did not transfer identity");
         var old=state.writeNbt(new NbtCompound(),lookup);
+        var v2=old.copy();
+        v2.putInt("schema",2);
+        var prior=v2.getList("players",net.minecraft.nbt.NbtElement.COMPOUND_TYPE).getCompound(0);
+        prior.remove("skillReady");
+        prior.putLong("roleReady",240);
+        prior.putString("roles","bastion");
+        var migrated=RealmState.read(v2,lookup).hero(id);
+        check(migrated.training().cooldowns().equals(java.util.List.of(240L,0L,0L,0L))
+                && migrated.training().mastery().equals("temple"),"Schema 2 loss");
         old.putInt("schema",1);
         var entry=old.getList("players",net.minecraft.nbt.NbtElement.COMPOUND_TYPE).getCompound(0);
         for (String key : java.util.List.of("perfectSpecies","species","roles","attributes","path","roleReady","reserve","studies","combatXp"))
@@ -289,22 +314,27 @@ public class OriginsTests implements FabricGameTest {
         try {
             check(commands.execute("origins clases",source)==1,"Role preview");
             check(commands.execute("origins rito zapdos Warrior",source)==1,"Select");
-            check(commands.execute("origins talento rol bastion",source)==0,"Overspend");
+            check(commands.execute("origins skill 2",source)==0,"Early unlock");
             state.update(id,h -> game.harvest(h,1,0,0));
             state.update(id,h -> game.pact(h,UUID.randomUUID(),"zapdos","Shinx"));
             for (int i=0;i<20;i++) state.update(id,h -> game.harvest(h,1,0,0));
-            for (String cmd : java.util.List.of("forjar","equipar","aprender","arbol","talento rol bastion",
+            for (String cmd : java.util.List.of("forjar","equipar","aprender","arbol","barra","barra",
                     "talento atributo potencia","talento vinculo alba","rol"))
                 check(commands.execute("origins "+cmd,source)==1,"Command failed "+cmd);
-            check(player.hasStatusEffect(StatusEffects.ABSORPTION) && state.hero(id).item().condition()==99,
+            check(player.hasStatusEffect(StatusEffects.RESISTANCE) && state.hero(id).item().condition()==99,
                     "Missing role or bond modifier");
             check(commands.execute("origins talento vinculo ocaso",source)==0,"Fork conflict");
             check(commands.execute("origins rol",source)==0,"Cooldown");
+            check(commands.execute("origins skill 3",source)==0,"Early unlock at level 4");
+            for (int i=0;i<14;i++) state.update(id,h -> game.victory(h,null));
+            check(state.hero(id).level()==6,"Expected level 6");
+            check(commands.execute("origins skill 3",source)==1,"Independent timers");
+            check(commands.execute("origins skill 3",source)==0,"Slot reuse");
             check(commands.execute("origins descansar",source)==1,"Reserve");
             check(commands.execute("origins llamar Shinx",source)==1,"Recall");
             check(commands.execute("origins rol",source)==0,"Cooldown bypass");
             check(commands.execute("origins reiniciar confirmar",source)==1,"Respec");
-            check(state.hero(id).training().roles().isEmpty() && state.hero(id).learned(),"Respec loss");
+            check(state.hero(id).training().attributes().isEmpty() && state.hero(id).learned(),"Respec loss");
         } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) { throw new AssertionError(e); }
         ctx.complete();
     }
@@ -316,12 +346,22 @@ public class OriginsTests implements FabricGameTest {
         var player=FakePlayer.get(world,new com.mojang.authlib.GameProfile(UUID.randomUUID(),"artisan"));
         var id=player.getUuid();
         state.rite(id,"moltres","Rogue");
+        var ids=new java.util.HashSet<Integer>();
+        int worn=0;
         for (var piece : game.gear().pieces()) {
-            var stack=Workshop.stack(piece);
+            var stack=Workshop.stack(piece,world.getRegistryManager());
+            check(ids.add(stack.get(net.minecraft.component.DataComponentTypes.CUSTOM_MODEL_DATA).value()),"Model collision");
+            if (stack.getItem() instanceof net.minecraft.item.ArmorItem armor) {
+                var trim=stack.get(net.minecraft.component.DataComponentTypes.TRIM);
+                check(trim.getGenericModelId(armor.getMaterial()).toString().equals(
+                        "origins_rpg:trims/models/armor/"+piece.id()+"_quartz"),"Bad trim "+piece.id());
+                worn++;
+            }
             check(!stack.isEmpty() && stack.getName().getString().equals(piece.name())
                     && stack.get(net.minecraft.component.DataComponentTypes.CUSTOM_DATA).copyNbt()
                             .getString("origins_design").equals(piece.id()),"Missing gear "+piece.id());
         }
+        check(ids.size()==227 && worn==74,"Model coverage");
         denied(() -> Workshop.craft(player,"Magikarp"));
         state.observe(id,"magikarp");
         for (int i=0;i<2;i++) state.update(id,h -> game.harvest(h,1,0,0));
@@ -333,12 +373,12 @@ public class OriginsTests implements FabricGameTest {
     }
 
     @GameTest(templateName = EMPTY_STRUCTURE)
-    public void archetypes(TestContext ctx) {
+    public void classSkills(TestContext ctx) {
         var world=ctx.getWorld();
         var pos=ctx.getAbsolutePos(new BlockPos(1,2,1));
         var model=game.bonds();
         int count=0;
-        for (var role : BondModel.CLASSES) for (var branch : OriginsServer.talents.branches(role)) {
+        for (var role : BondModel.CLASSES) for (var skill : OriginsServer.talents.skills(role)) {
             var id=UUID.randomUUID();
             var p=FakePlayer.get(world,new com.mojang.authlib.GameProfile(id,"role"+count));
             p.refreshPositionAndAngles(pos,0,0);
@@ -348,13 +388,20 @@ public class OriginsTests implements FabricGameTest {
             check(world.spawnEntity(mob),"Target spawn");
             var h=game.rite(model.assign(id,"articuno",role,new byte[32]));
             for(int i=0;i<90;i++) h=game.victory(h,null);
-            for(int i=0;i<3;i++) h=OriginsServer.talents.spend(h,"rol",branch.key());
-            RoleCombat.apply(p,role,OriginsServer.talents.plan(h));
-            check(p.getHealth()>8 || mob.getHealth()<mob.getMaxHealth(),"Ineffective "+branch.key());
+            RoleCombat.apply(p,skill,OriginsServer.talents.plan(h,skill.slot()));
+            boolean result=switch (skill.key()) {
+                case "barrier","cleanse" -> p.hasStatusEffect(StatusEffects.ABSORPTION);
+                case "cry" -> p.hasStatusEffect(StatusEffects.STRENGTH) && mob.hasStatusEffect(StatusEffects.WEAKNESS);
+                case "smoke" -> p.hasStatusEffect(StatusEffects.INVISIBILITY);
+                case "retreat" -> p.hasStatusEffect(StatusEffects.SPEED);
+                case "sanctuary","blessing" -> p.getHealth()>8;
+                default -> mob.getHealth()<mob.getMaxHealth();
+            };
+            check(result,"Ineffective "+skill.key());
             mob.discard();
             count++;
         }
-        check(count==15,"Archetype count");
+        check(count==20,"Skill count");
         ctx.complete();
     }
 }

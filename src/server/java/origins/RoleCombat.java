@@ -11,22 +11,25 @@ import static origins.OriginsServer.*;
 
 /** The class action works before the first pact. Only its species modifiers need active equipment. */
 final class RoleCombat {
-    static String cast(ServerPlayerEntity player) {
+    static String cast(ServerPlayerEntity player,int slot) {
+        check(player.isAlive() && !player.isSpectator(),"Debes estar vivo y en juego");
+        if (slot==5) return Techniques.cast(player);
         var state = RealmState.of(player.getServer());
         var h = state.hero(player.getUuid());
         var t = h.training();
         long now = player.getServer().getOverworld().getTime();
-        check(now>=t.ready(),"Espera "+((t.ready()-now+19)/20)+" s");
-        var plan = talents.plan(h);
-        var next = h.train(new Talents.Training(t.roles(),t.attributes(),now+plan.cooldown(),t.combatXp(),t.mastery()));
+        var skill=talents.skill(h,slot);
+        long ready=t.cooldowns().get(slot-1);
+        check(now>=ready,"Espera "+((ready-now+19)/20)+" s");
+        var plan = talents.plan(h,slot);
+        var next = h.train(t.used(slot,Math.addExact(now,plan.cooldown())));
         if (plan.linked()) next = new Adventure.Hero(next.profile(),next.miner(),next.bond(),next.samples(),
                 game.gear().wear(next.item(),1),true,true,next.readyAt(),next.training());
         game.validate(next);
-        String role = h.profile().role();
-        apply(player,role,plan);
+        apply(player,skill,plan);
         var committed = next;
         state.update(player.getUuid(),ignored -> committed);
-        return talents.branches(role).getFirst().ability() + (plan.linked() ? " · "+h.bond().species() : "")
+        return skill.name() + (plan.linked() ? " · "+h.bond().species() : "")
                 + " · " + plan.cooldown()/20.0 + " s";
     }
 
@@ -42,7 +45,8 @@ final class RoleCombat {
                 .orElseThrow(() -> new IllegalStateException("Apunta a un enemigo visible dentro del alcance"));
     }
 
-    static void apply(ServerPlayerEntity p, String role, Talents.Cast plan) {
+    static void apply(ServerPlayerEntity p, Talents.Skill skill, Talents.Cast plan) {
+        String role=skill.role(), key=skill.key();
         int radius = plan.radius();
         int range = switch (role) {
             case "Hunter" -> radius+9;
@@ -50,36 +54,110 @@ final class RoleCombat {
             case "Rogue" -> 3+(radius-4);
             default -> radius;
         };
+        if (key.equals("smite")) range+=5;
+        if (key.equals("frost") || key.equals("retreat")) range=radius;
         var mobs = enemies(p,range);
         var world = p.getServerWorld();
-        var target = role.equals("Warrior") || role.equals("Priest") ?
-                (mobs.isEmpty()? null : mobs.getFirst()) : aim(p,mobs);
+        var target = switch (key) {
+            case "guard","cry","smoke","retreat","barrier","sanctuary","cleanse","blessing" ->
+                    mobs.isEmpty()?null:mobs.getFirst();
+            case "whirl","frost" -> {
+                check(!mobs.isEmpty(),"No hay enemigos próximos");
+                yield mobs.getFirst();
+            }
+            default -> aim(p,mobs);
+        };
         int power = plan.strength();
         var source = p.getDamageSources().playerAttack(p);
-        switch (role) {
-            case "Warrior" -> {
+        int time=plan.duration();
+        var allies=new ArrayList<ServerPlayerEntity>();
+        allies.add(p);
+        for (var ally : world.getPlayers()) if (ally!=p && ally.isAlive() && !ally.isSpectator()
+                && p.squaredDistanceTo(ally)<=radius*radius && p.canSee(ally)) allies.add(ally);
+        switch (key) {
+            case "guard" -> {
                 p.addStatusEffect(new StatusEffectInstance(RESISTANCE,plan.duration()));
                 for (var e : mobs.stream().limit(4).toList()) e.damage(source,power-1);
             }
-            case "Priest" -> {
-                p.heal(power);
-                for (var ally : world.getPlayers()) if (ally!=p && ally.isAlive() && !ally.isSpectator()
-                        && p.squaredDistanceTo(ally)<=radius*radius && p.canSee(ally)) ally.heal(power);
+            case "sanctuary" -> {
+                allies.forEach(a -> a.heal(power));
                 p.addStatusEffect(new StatusEffectInstance(REGENERATION,plan.duration()));
             }
-            case "Rogue" -> {
+            case "cut" -> {
                 check(target.damage(source,power+2),"Objetivo inmune");
                 p.addStatusEffect(new StatusEffectInstance(SPEED,plan.duration()/2));
             }
-            case "Hunter" -> {
+            case "shot" -> {
                 check(target.damage(source,power+(target.squaredDistanceTo(p)>=49 ? 2 : 1)),"Objetivo inmune");
                 target.addStatusEffect(new StatusEffectInstance(GLOWING,plan.duration()));
             }
-            case "Mage" -> {
+            case "burst" -> {
                 check(target.damage(source,power+1),"Objetivo inmune");
                 for (var e : mobs) if (e!=target && e.squaredDistanceTo(target)<=9) e.damage(source,power-1);
             }
-            default -> throw new IllegalArgumentException("Clase desconocida");
+            case "bash","poison","smite","snare","execute" -> {
+                int hit=power+(key.equals("snare")?0:2);
+                if (key.equals("execute") && target.getHealth()*2<target.getMaxHealth()) hit*=2;
+                check(target.damage(source,hit),"Objetivo inmune");
+                switch (key) {
+                    case "bash" -> modify(p,target,mobs,"choque",time);
+                    case "poison" -> modify(p,target,mobs,"toxina",time+40);
+                    case "smite" -> modify(p,target,mobs,"desarme",time);
+                    case "snare" -> {
+                        modify(p,target,mobs,"escarcha",time);
+                        modify(p,target,mobs,"raiz",time);
+                    }
+                }
+            }
+            case "cry" -> {
+                allies.forEach(a -> modify(a,null,mobs,"vigor",time));
+                mobs.forEach(e -> modify(p,e,mobs,"desarme",time));
+            }
+            case "whirl","frost" -> {
+                for (var e:mobs.stream().limit(6).toList()) {
+                    e.damage(source,power+(key.equals("whirl")?1:0));
+                    modify(p,e,mobs,key.equals("whirl")?"empuje":"raiz",time);
+                }
+            }
+            case "smoke","retreat" -> {
+                boolean smoke=key.equals("smoke");
+                modify(p,target,mobs,smoke?"niebla":"prisa",time+20);
+                modify(p,target,mobs,smoke?"escarcha":"ola",time);
+            }
+            case "volley" -> {
+                int hits=0;
+                for (var e:mobs) if (p.getRotationVector().dotProduct(
+                        e.getEyePos().subtract(p.getEyePos()).normalize())>0.70
+                        && e.damage(source,power+1) && ++hits==5) break;
+                check(hits>0,"Objetivos inmunes");
+            }
+            case "chain" -> {
+                var remaining=new ArrayList<>(mobs);
+                var strike=target;
+                for (int jump=0;jump<4 && strike!=null;jump++) {
+                    var from=strike;
+                    remaining.remove(from);
+                    boolean hit=from.damage(source,power+3-jump);
+                    check(jump>0 || hit,"Objetivo inmune");
+                    world.spawnParticles(ParticleTypes.ELECTRIC_SPARK,from.getX(),from.getY()+1,from.getZ(),12,.3,.5,.3,.1);
+                    strike=remaining.stream().filter(e -> from.squaredDistanceTo(e)<=16 && from.canSee(e))
+                            .min(Comparator.comparingDouble(e -> from.squaredDistanceTo(e))).orElse(null);
+                }
+            }
+            case "barrier","cleanse" -> {
+                for (var a:key.equals("barrier")?List.of(p):allies) {
+                    modify(a,null,mobs,"purga",time);
+                    modify(a,null,mobs,"barrera",time*2);
+                }
+            }
+            case "blessing" -> {
+                for (var a:allies) {
+                    a.heal(power+1);
+                    modify(a,null,mobs,"coraza",time);
+                    modify(a,null,mobs,"cura",time+40);
+                }
+            }
+            default -> throw new IllegalArgumentException("Habilidad desconocida");
         }
         for (var effect : plan.effects()) modify(p,target,mobs,effect,plan.duration());
         var at = target==null ? p.getPos() : target.getPos();

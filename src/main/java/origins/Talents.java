@@ -24,23 +24,28 @@ public final class Talents {
         Map.entry("empuje","Aleja al objetivo"), Map.entry("vigor","Concede fuerza"),
         Map.entry("coraza","Concede resistencia"), Map.entry("rastreo","Revela enemigos cercanos"),
         Map.entry("raiz","Inmoviliza al objetivo"));
-    public record Training(List<String> roles, List<String> attributes, long ready, int combatXp, String mastery) {
+    public record Training(List<Long> cooldowns, List<String> attributes, int combatXp, String mastery) {
         public Training {
-            roles = List.copyOf(roles);
+            cooldowns = List.copyOf(cooldowns);
             attributes = List.copyOf(attributes);
             Objects.requireNonNull(mastery);
-            check(ready>=0 && combatXp>=0 && combatXp<=720,"Espera de rol inválida");
+            check(cooldowns.size()==4 && cooldowns.stream().allMatch(v -> v>=0) && combatXp>=0 && combatXp<=720,"Espera de rol inválida");
         }
-        static Training empty() { return new Training(List.of(),List.of(),0,0,""); }
+        static Training empty() { return new Training(Collections.nCopies(4,0L),List.of(),0,""); }
+        Training used(int slot,long tick) {
+            var next=new ArrayList<>(cooldowns);
+            next.set(slot-1,tick);
+            return new Training(next,attributes,combatXp,mastery);
+        }
         int rank(String key) { return Collections.frequency(attributes,key); }
     }
-    public record Branch(String role, String ability, String key, String name, List<String> effects) {}
+    public record Skill(String role,int slot,int level,String key,String name,int seconds,String description) {}
     public record Tree(String species, String family, int generation, String element, String action,
                        List<String> dawn, List<String> dusk) {
         List<String> fork(String node) { return node.equals("alba") ? dawn : dusk; }
     }
     private final Map<String,Tree> trees = new TreeMap<>();
-    private final Map<String,Branch> branches = new LinkedHashMap<>();
+    private final Map<String,List<Skill>> skills = new LinkedHashMap<>();
 
     public Talents(BondModel model, List<String> species, List<String> roles) {
         Set<List<String>> pairs = new HashSet<>();
@@ -55,37 +60,42 @@ public final class Talents {
         }
         for (var f : model.families()) if (f.bindable())
             check(trees.keySet().containsAll(f.stages()),"Árbol incompleto para "+f.id());
-        for (var c : Tables.rows(roles,"role ability branch name first second final")) {
-            var b = new Branch(c[0],c[1],c[2],c[3],List.of(c[4],c[5],c[6]));
-            check(BondModel.CLASSES.contains(b.role()) && EFFECTS.keySet().containsAll(b.effects())
-                    && branches.put(b.key(),b)==null,"Arquetipo incorrecto "+b.key());
+        Set<String> keys=new HashSet<>();
+        for (var c : Tables.rows(roles,"role slot level key name seconds description")) {
+            var b=new Skill(c[0],Integer.parseInt(c[1]),Integer.parseInt(c[2]),c[3],c[4],Integer.parseInt(c[5]),c[6]);
+            var list=skills.computeIfAbsent(b.role(),r -> new ArrayList<>());
+            check(BondModel.CLASSES.contains(b.role()) && b.slot()==list.size()+1 && b.slot()<=4
+                    && b.level()==Math.max(1,3*(b.slot()-1)) && b.seconds()>=8 && b.seconds()<=30
+                    && keys.add(b.key()),"Habilidad incorrecta "+b.key());
+            list.add(b);
         }
-        for (String role : BondModel.CLASSES) check(branches(role).size()==3,"Faltan arquetipos para "+role);
+        for (String role : BondModel.CLASSES) check(skills(role).size()==4,"Faltan habilidades para "+role);
     }
     Tree tree(String species) {
         var t = trees.get(species);
         check(t!=null,"Especie sin árbol");
         return t;
     }
-    List<Branch> branches(String role) {
-        return branches.values().stream().filter(b -> b.role.equals(role)).toList();
+    List<Skill> skills(String role) { return List.copyOf(skills.getOrDefault(role,List.of())); }
+    Skill skill(Hero h,int slot) {
+        check(slot>=1 && slot<=4,"Ranura de clase inválida");
+        var skill=skills(h.profile().role()).get(slot-1);
+        check(h.level()>=skill.level(),"Se desbloquea al nivel "+skill.level());
+        return skill;
     }
-    static int roleBudget(Hero h) { return h.level()/3; } // levels 3,6,9
-    static int linkBudget(Hero h) { return h.level()-1-roleBudget(h); }
-    static int roleFree(Hero h) { return roleBudget(h)-h.training().roles.size(); }
+    static int linkBudget(Hero h) { return h.level()-1-h.level()/3; }
     static int linkFree(Hero h) {
         return linkBudget(h)-(h.learned()?1:0)-(h.bond()==null?0:h.bond().path().size());
     }
     static int statsFree(Hero h) { return h.level()-1-h.training().attributes.size(); }
 
     static void validate(Hero h) {
-        check(roleFree(h)>=0 && linkFree(h)>=0 && statsFree(h)>=0,"Puntos insuficientes");
+        check(linkFree(h)>=0 && statsFree(h)>=0,"Puntos insuficientes");
         var t = h.training();
         for (String a : t.attributes)
             check(ATTRIBUTES.contains(a) && t.rank(a)<=3,"Atributo incorrecto o al máximo");
         check(t.mastery.isEmpty() || (h.level()>=7 && ATTRIBUTES.contains(t.mastery) && t.rank(t.mastery)==3),
                 "La maestría requiere nivel 7 y tres rangos de ese atributo");
-        check(new HashSet<>(t.roles).size()<=2,"Solo puedes combinar dos arquetipos");
         if (h.bond()==null) return;
         var path = h.bond().path();
         check(h.learned() || path.isEmpty(),"Aprende la técnica antes de elegir una senda");
@@ -106,10 +116,6 @@ public final class Talents {
     }
     void verify(Hero h) {
         validate(h);
-        for (String key : h.training().roles) {
-            var b = branches.get(key);
-            check(b!=null && b.role.equals(h.profile().role()),"Arquetipo de otra clase");
-        }
     }
     private static List<String> append(List<String> source, String key) {
         var copy = new ArrayList<>(source);
@@ -119,11 +125,10 @@ public final class Talents {
     Hero spend(Hero h, String group, String key) {
         var t = h.training();
         Hero next = switch (group) {
-            case "rol" -> h.train(new Training(append(t.roles,key),t.attributes,t.ready,t.combatXp,t.mastery));
-            case "atributo" -> h.train(new Training(t.roles,append(t.attributes,key),t.ready,t.combatXp,t.mastery));
+            case "atributo" -> h.train(new Training(t.cooldowns,append(t.attributes,key),t.combatXp,t.mastery));
             case "maestria" -> {
                 check(t.mastery.isEmpty() && MASTERY.containsKey(key),"Solo puedes elegir una maestría");
-                yield h.train(new Training(t.roles,t.attributes,t.ready,t.combatXp,key));
+                yield h.train(new Training(t.cooldowns,t.attributes,t.combatXp,key));
             }
             case "vinculo" -> {
                 check(h.bond()!=null,"Primero forma un vínculo");
@@ -138,19 +143,19 @@ public final class Talents {
         var m = h.miner();
         var paid = m.stock().pay(3,1);
         var next = h.withMiner(new Adventure.Miner(m.xp(),m.pick(),m.durability(),paid))
-                .train(new Training(List.of(),List.of(),h.training().ready,h.training().combatXp,""));
+                .train(new Training(h.training().cooldowns,List.of(),h.training().combatXp,""));
         return h.bond()==null ? next : next.linked(h.bond().train(List.of()));
     }
     static boolean active(Hero h) {
         return h.learned() && h.equipped() && h.item().usable() && !h.bond().path().isEmpty();
     }
     record Cast(int strength, int duration, int cooldown, int radius, Set<String> effects, boolean linked) {}
-    Cast plan(Hero h) {
+    Cast plan(Hero h) { return plan(h,1); }
+    Cast plan(Hero h,int slot) {
+        var skill=skill(h,slot);
         verify(h);
         var t = h.training();
         Set<String> effects = new LinkedHashSet<>();
-        for (String key : new LinkedHashSet<>(t.roles))
-            effects.addAll(branches.get(key).effects.subList(0,Collections.frequency(t.roles,key)));
         int depth = active(h) ? h.bond().path().size() : 0;
         if (depth>0) {
             var tree = tree(h.bond().species());
@@ -159,9 +164,8 @@ public final class Talents {
             if (depth==5) effects.add(tree.fork(h.bond().path().getFirst().equals("alba") ? "ocaso" : "alba").getFirst());
         }
         int power = 3+t.rank("potencia")+(depth>=3?1:0);
-        int overlaps = t.roles.size()+Math.min(depth,2)+(depth==5?1:0)-effects.size();
-        int ticks = 60+20*t.rank("espiritu")+(depth>=4?40:0)+20*overlaps;
-        int cooldown = 180-15*t.rank("agilidad")-(depth==5?20:0);
+        int ticks = 60+20*t.rank("espiritu")+(depth>=4?40:0);
+        int cooldown = skill.seconds()*20-15*t.rank("agilidad")-(depth==5?20:0);
         int radius=4+t.rank("temple");
         switch(t.mastery) {
             case "potencia" -> { power+=2; radius--; }

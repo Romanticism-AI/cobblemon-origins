@@ -16,7 +16,7 @@ import static origins.Adventure.check;
 /** Single overworld save shared by all dimensions. Called on the logical server thread. */
 final class RealmState extends PersistentState {
     static final String KEY = "origins_rpg";
-    static final int SCHEMA = 2;
+    static final int SCHEMA = 3;
     static final Type<RealmState> TYPE = new Type<>(RealmState::new, RealmState::read, null);
     private final byte[] salt = new byte[32];
     private final Map<UUID,Hero> heroes = new HashMap<>();
@@ -142,9 +142,8 @@ final class RealmState extends PersistentState {
             n.putIntArray("mining", new int[]{m.xp(),m.pick(),m.durability(),m.stock().common(),m.stock().fine(),m.stock().rare()});
             n.putString("studies",String.join(",",studies.getOrDefault(p.character(),Set.of())));
             n.putString("perfectSpecies",p.perfectSpecies());
-            n.putString("roles",String.join(",",h.training().roles()));
+            n.putLongArray("skillReady",h.training().cooldowns());
             n.putString("attributes",String.join(",",h.training().attributes()));
-            n.putLong("roleReady",h.training().ready());
             n.putString("mastery",h.training().mastery());
             n.putInt("combatXp",h.training().combatXp());
             n.putLong("ready",h.readyAt());
@@ -233,8 +232,9 @@ final class RealmState extends PersistentState {
     static RealmState read(NbtCompound root, RegistryWrapper.WrapperLookup lookup) {
         var state = new RealmState();
         var game = OriginsServer.game;
-        boolean legacy = root.getInt("schema")==1;
-        check((legacy || root.getInt("schema")==SCHEMA) && root.getByteArray("salt").length==32, "Formato de mundo incompatible");
+        int schema=root.getInt("schema");
+        boolean legacy = schema==1;
+        check((schema>=1 && schema<=SCHEMA) && root.getByteArray("salt").length==32, "Formato de mundo incompatible");
         System.arraycopy(root.getByteArray("salt"), 0, state.salt, 0, 32);
         Set<UUID> items = new HashSet<>();
         for (var n : entries(root,"players")) {
@@ -246,9 +246,11 @@ final class RealmState extends PersistentState {
             int[] v=n.getIntArray("mining");
             check(v.length==6,"Minería incompleta");
             var miner=new Miner(v[0],v[1],v[2],new Stock(v[3],v[4],v[5]));
-            check(legacy || (n.contains("roleReady",NbtElement.LONG_TYPE) && n.contains("combatXp",NbtElement.INT_TYPE)),"Falta la espera de rol");
+            check(legacy || ((schema==2 ? n.contains("roleReady",NbtElement.LONG_TYPE) : n.contains("skillReady",NbtElement.LONG_ARRAY_TYPE)) && n.contains("combatXp",NbtElement.INT_TYPE)),"Falta la espera de rol");
             check((legacy && !n.contains("individual")) || n.contains("ready",NbtElement.LONG_TYPE),"Falta la espera de vínculo");
-            var training=legacy ? Talents.Training.empty() : new Talents.Training(choices(n,"roles"),choices(n,"attributes"),n.getLong("roleReady"),n.getInt("combatXp"),n.getString("mastery"));
+            var training=legacy ? Talents.Training.empty() : new Talents.Training(
+                    schema==2 ? List.of(n.getLong("roleReady"),0L,0L,0L) : java.util.Arrays.stream(n.getLongArray("skillReady")).boxed().toList(),
+                    choices(n,"attributes"),n.getInt("combatXp"),n.getString("mastery"));
             var h=new Hero(p,miner,null,0,null,false,false,n.getLong("ready"),training);
             if (n.contains("individual") || n.contains("family") || n.contains("item") || n.contains("species")
                     || n.contains("learned") || n.contains("bond")) h=state.readCompanion(n,legacy,items).attach(h);
@@ -267,7 +269,7 @@ final class RealmState extends PersistentState {
                         "Especie repetida en reserva");
             }
         }
-        if (legacy) state.markDirty();
+        if (schema<SCHEMA) state.markDirty();
         for (var n : entries(root,"nodes")) {
             check(n.contains("pos",NbtElement.LONG_TYPE) && n.contains("ready",NbtElement.LONG_TYPE), "Nodo incompleto");
             var node = new Vein(n.getInt("tier"),n.getLong("ready"));

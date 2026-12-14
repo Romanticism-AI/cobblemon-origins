@@ -1,4 +1,5 @@
 """Build the dedicated-server jar with pinned artifacts and run isolated Fabric GameTests."""
+import cosmetics
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from io import BytesIO
@@ -91,6 +92,7 @@ def build(module, source_sets, output):
             jar.write(path, path.relative_to(classes).as_posix())
         jar.write(ROOT/'src'/module/'resources/fabric.mod.json', 'fabric.mod.json')
         if module == 'server':
+            cosmetics.bundle(jar)
             for path in (ROOT/'content').glob('*.tsv'):
                 jar.write(path, 'origins/'+path.name)
     remap(raw, BUILD/output, 'yarn', 'named', 'intermediary', DEV/'game.jar', DEV/'mods.jar', *([BUILD/'server-dev.jar'] if module=='gametest' else []))
@@ -115,7 +117,7 @@ def test():
                             '-cp', os.pathsep.join(map(str, cp)), 'net.fabricmc.loader.impl.launch.knot.KnotServer',
                             'nogui'], cwd=tmp, check=True, timeout=240)
             cases = list(ElementTree.parse(report).iter('testcase'))
-            expected = {'encounter','journey','saveandreload','restrictions','techniques','sharedvein','archetypes','workshop','skillcommands','collection'}
+            expected = {'encounter','journey','saveandreload','restrictions','techniques','sharedvein','classskills','workshop','skillcommands','collection'}
             found = {case.attrib['name'].split('.')[-1].lower() for case in cases}
             if not expected.issubset(found) or any(len(case) for case in cases):
                 raise RuntimeError('GameTests missing, skipped or failed')

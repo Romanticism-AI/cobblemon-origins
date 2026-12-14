@@ -1,0 +1,80 @@
+"""Check compiled assets against the catalogue, including drawn and charged states."""
+from base64 import b64decode
+import csv
+import json
+from io import StringIO
+from zipfile import ZipFile
+
+from cosmetics import ARMOR, BUILD, NS, designs
+from models import FACES, template, variants
+
+
+def count_parts(elements):
+    groups=[]
+    for piece in elements:
+        part=[piece]
+        for old in groups.copy():
+            if any(all(piece['from'][i]<=other['to'][i]+.0001 and other['from'][i]<=piece['to'][i]+.0001
+                       for i in range(3)) for other in old):
+                groups.remove(old)
+                part.extend(old)
+        groups.append(part)
+    return len(groups)
+
+
+def select(rules,values):
+    return next((r['model'] for r in reversed(rules)
+                 if all(values.get(k,-1)>=v for k,v in r['predicate'].items())),None)
+
+
+def check():
+    count=0
+    with ZipFile(BUILD/'ORIGINS-Models.zip') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip') as bb, \
+            ZipFile(BUILD/'origins.jar') as jar:
+        for archive in (z,bb,jar):
+            assert archive.testzip() is None and len(archive.namelist())==len(set(archive.namelist()))
+        assert json.loads(z.read('pack.mcmeta'))['pack']['pack_format']==34
+        files=set(z.namelist())
+        sprites={s['resource'] for s in json.loads(z.read('assets/minecraft/atlases/armor_trims.json'))['sources']}
+        table=csv.DictReader(StringIO(jar.read('origins/models.tsv').decode()),delimiter='\t')
+        models={d['design']:int(d['model']) for d in table}
+        assert len(bb.namelist())==len(models)==len(set(models.values()))==227
+        for d in designs():
+            k,id=template(d),d['id']
+            cmd=models[id]
+            rules=json.loads(z.read('assets/minecraft/models/item/'+k+'.json'))['overrides']
+            assert cmd==d['model']
+            assert select(rules,{}) is None
+            assert select(rules,{'custom_model_data':422000})==NS+':item/base/'+k
+            if d['kind'] in ARMOR:
+                pat=json.loads(jar.read('data/'+NS+'/trim_pattern/'+id+'.json'))
+                assert pat['asset_id']==NS+':'+id
+                sprite='trims/models/armor/'+id+'_quartz'
+                assert NS+':'+sprite in sprites and 'assets/'+NS+'/textures/'+sprite+'.png' in files
+            for state,props in variants(d['kind']):
+                ref=select(rules,dict(props,custom_model_data=cmd,trim_type=.1))
+                if props: assert select(rules,props).startswith('minecraft:item/')
+                assert ref==NS+':item/'+id+('' if state=='idle' else '_'+state)
+                mesh=json.loads(z.read('assets/'+ref.replace(':','/models/')+'.json'))
+                elements=mesh['elements']
+                texture=z.read('assets/'+mesh['textures']['0'].replace(':','/textures/')+'.png')
+                assert count_parts(elements)==(2 if d['kind'] in ('gauntlets','boots') else 1),(id,state)
+                for e in elements:
+                    assert all(-16<=x<y<=32 for x,y in zip(e['from'],e['to']))
+                    assert set(e['faces'])==set(FACES)
+                    assert all(f['texture']=='#0' and all(0<=v<=16 for v in f['uv']) for f in e['faces'].values())
+                if state=='idle':
+                    source=json.loads(bb.read(d['family']+'/'+d['stage']+'-'+d['species']+'.bbmodel'))
+                    assert b64decode(source['textures'][0]['source'].split(',')[1])==texture
+                    ids=[key for group in source['outliner'] for key in group['children']]
+                    assert len(ids)==len(set(ids))==len(elements)
+                    assert set(ids)=={e['uuid'] for e in source['elements']}
+                    for source_box,model in zip(source['elements'],elements,strict=True):
+                        assert all(source_box[key]==model[key] for key in ('from','to'))
+                count+=1
+        assert count==384
+        print(f'PASS: {count} connected states, {len(sprites)} synced trim patterns, 227 editor round trips')
+
+
+if __name__=='__main__':
+    check()

@@ -1,16 +1,21 @@
-role	ability	branch	name	first	second	final
-Warrior	Guardia frontal	bastion	Bastión	barrera	coraza	cura
-Warrior	Guardia frontal	vanguardia	Vanguardia	empuje	desarme	ola
-Warrior	Guardia frontal	furia	Berserker	vigor	drenaje	pulso
-Rogue	Incisión	sombra	Sombra	niebla	prisa	drenaje
-Rogue	Incisión	alquimia	Alquimista	toxina	raiz	desarme
-Rogue	Incisión	duelo	Duelista	vigor	empuje	choque
-Hunter	Tiro certero	vigia	Vigía	rastreo	vigor	pulso
-Hunter	Tiro certero	trampa	Trampero	raiz	toxina	escarcha
-Hunter	Tiro certero	viento	Halcón	salto	prisa	empuje
-Mage	Estallido	conjuro	Piromante	brasa	vigor	pulso
-Mage	Estallido	invierno	Criomante	escarcha	raiz	barrera
-Mage	Estallido	tormenta	Tempestad	choque	ola	prisa
-Priest	Santuario	oraculo	Oráculo	purga	cura	barrera
-Priest	Santuario	guardian	Guardián	coraza	desarme	empuje
-Priest	Santuario	espinas	Espinas	raiz	drenaje	pulso
+role	slot	level	key	name	seconds	description
+Warrior	1	1	guard	Guardia frontal	9	Resiste y golpea a cuatro enemigos cercanos.
+Warrior	2	3	bash	Golpe de escudo	8	Golpea al objetivo y lo inmoviliza brevemente.
+Warrior	3	6	cry	Grito de guerra	16	Da fuerza al grupo y debilita a los enemigos cercanos.
+Warrior	4	9	whirl	Torbellino	14	Golpea y repele hasta seis enemigos a tu alrededor.
+Rogue	1	1	cut	Incisión	9	Golpea a corta distancia y gana velocidad.
+Rogue	2	3	poison	Hoja envenenada	10	Hiere y envenena al objetivo.
+Rogue	3	6	smoke	Bomba de humo	16	Te oculta y ralentiza a los enemigos próximos.
+Rogue	4	9	execute	Ejecución	14	Daño doble contra un objetivo con menos de media vida.
+Hunter	1	1	shot	Tiro certero	9	Marca e inflige más daño a partir de siete bloques.
+Hunter	2	3	snare	Disparo de red	10	Inmoviliza al objetivo y ralentiza a los que lo rodean.
+Hunter	3	6	retreat	Retirada	15	Repele a los enemigos cercanos y aumenta tu velocidad.
+Hunter	4	9	volley	Multidisparo	13	Dispara hasta a cinco enemigos en un cono frontal.
+Mage	1	1	burst	Estallido	9	Impacta al objetivo y a los enemigos adyacentes.
+Mage	2	3	frost	Nova de hielo	11	Congela brevemente a los enemigos a tu alrededor.
+Mage	3	6	barrier	Barrera arcana	17	Otorga absorción y limpia veneno y lentitud.
+Mage	4	9	chain	Rayo en cadena	14	Un rayo salta hasta tres veces entre enemigos próximos.
+Priest	1	1	sanctuary	Santuario	9	Cura al grupo y te concede regeneración.
+Priest	2	3	smite	Castigo	8	Inflige daño sagrado y debilita al objetivo.
+Priest	3	6	cleanse	Purificación	14	Limpia veneno y lentitud del grupo y concede absorción.
+Priest	4	9	blessing	Bendición	20	Cura al grupo y otorga resistencia y regeneración.

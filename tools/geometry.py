@@ -1,0 +1,377 @@
+"""Hand-authored voxel silhouettes. Centres relative to the item pivot, front toward +Z.
+The same solids feed the Minecraft export, editor files and orbit viewer.
+"""
+from math import cos, sin, pi
+
+
+def sculpt(item, state='idle'):
+    kind, f, n = item['kind'],item['family'],int(item['stage'])
+    marks = item['crest'].split('/')
+    assert len(marks)==5 and all(len(row)==5 for row in marks)
+    # Palette indices: shadow, body, accent, light, dark body, edge, bright accent, leather.
+    cubes=[]
+    both=(-1,1)
+
+    def box(x,y,z,w,h,d,c):
+        assert min(w,h,d)>0
+        cubes.append([round(v,3) for v in (x,y,z,w,h,d)]+[c])
+
+    def badge(x,y,z,u):
+        for j,line in enumerate(marks):
+            for i,ch in enumerate(line):
+                if ch!='.':
+                    box(x+(i-2)*u,y+(2-j)*u,z,u,u,.4 if ch=='#' else .6,5 if ch=='#' else 2)
+
+    def bud(x,y,z,r,c=2):
+        box(x,y,z,2*r,1.25*r,1.3*r,c)
+        box(x,y,z,1.25*r,2*r,1.35*r,c)
+        box(x-.23*r,y+.28*r,z+.7*r,.53*r,.48*r,.18,3)
+
+    def grip(y,h,w):
+        box(0,y,0,w,h,w,7)
+        for i in range(4):
+            box(0,y+(i-1.5)*h/4,0,w+.14,.33,w+.14,0)
+        for s in both:
+            box(0,y+s*h/2,0,w+.55,.6,w+.55,2)
+
+    def plume(x,y,z,sign,up,length,c):
+        for i in range(length):
+            box(x+sign*.69*i,y+up*(i*.63+i*i*.052),z-.07*i,1.06,1.89-.089*i,.68,
+                3 if i==length-1 else c)
+
+    if kind=='shield':
+        angular=f in ('geodude','beldum','nacli','bergmite','rhyhorn')
+        width=5.2+n*.45
+        for j in range(-6,7):
+            cut=(0 if abs(j)<5 else 1+(abs(j)-5)*1.4) if angular else (abs(j)/6)**2.8*3.5
+            if f in ('piplup','rhyhorn') and j<0: cut+=-j*.32
+            w=width-cut
+            box(0,j,0,2*w,1,1.65,0)
+            box(0,j,.84,w*2-.35,1,.65,2 if abs(j)==6 else 4)
+            for s in both:
+                box(s*(w-.6),j,1.18,.84,.94,.55,5 if j%3 else 2)
+        box(0,0,1.13,7.2,7.2,.7,1)
+        box(0,0,1.65,5.9,5.9,.42,0)
+        badge(0,0,1.98,1)
+        box(0,0,-1.95,1,5,1,7)
+        for s in both:
+            box(0,2.2*s,-1.39,1.4,1,1.4,2)
+            for j in range(n):
+                box(s*(3.65+.38*j),3.5-j*2.9,1.45,.62,.62,.68,3)
+            if f=='squirtle' and n>=2: plume(s*4.4,3,.55,s,1,n+1,5)
+            if f=='shellder':
+                for j in (-1,0,1): plume(s*4.55,j*3,.3,s,j,n+1,5)
+            if f=='spheal':
+                for j in (0,1): plume(3*s,-2-j,.95,s,-j,3,2)
+            if f=='beldum':
+                for j in both: plume(s*2.75,j*2.8,1.6,s,j,2+n//2,2)
+            if f=='piplup': box(2.1*s,6.1,1,.8,2.6,1,2)
+            if f=='nacli': box(3.3*s,4.9,1.45,1.8,2.1,1.4,2)
+        if f=='piplup': box(0,6.1,1,1,3.7,1,2)
+        if f=='rhyhorn':
+            for j in range(n+2): box(0,0,2.5+j*.62,2-.35*j,2-.35*j,.75,5 if j%2 else 2)
+        if f=='turtwig':
+            box(0,5.4,1.45,1,3,1,7)
+            box(0,6.1,1.65,1+1.3*n,1.55,1.6,1)
+            box(0,7.1,1.65,n,1.3,1.4,5)
+        if f=='geodude':
+            for s in both:
+                for j in range(1+n): box(s*(j-1.5)*1.45,s*4.5,1.25,1.35,1.45,.88+(j%2)*.4,1)
+    elif kind in ('focus_sword','dagger','short_spear'):
+        spear=kind=='short_spear'
+        dagger=kind=='dagger'
+        low=-2.65 if dagger else -.6 if spear else -2.25
+        grip(-4.7,4 if dagger else 4.7,1.3)
+        box(0,-7,0,1.9,1,1.7,1)
+        bud(0,-7,.86,.62)
+        box(0,low-.36,0,4.3+.55*n,1,1.6,0)
+        if spear: box(0,-1.75,0,1.16,3,1.12,4)
+        for s in both:
+            plume(s*1.65,low,.05,s,-1 if f in ('houndour','zubat','gastly') else 1,1+n,1)
+            if f=='charmander' and n==3:
+                for j in range(3): box(s*(2.4+j),low+.4+j*.7,-.18,1,2.5+j*.75,.8,4)
+            if f=='dreepy': box(s*1.6,low+.8,0,.9,2.5,1.8,4)
+            if f=='weedle' and n==3: box(2.6*s,low+1.5,0,.62,3,.8,3)
+        length=6+n if dagger else 7+n
+        if spear: length-=1
+        curve={'rattata':.6,'zubat':-.7,'sneasel':1.4,'snorunt':0,'scyther':2.2,
+               'croagunk':1.65,'houndour':-.82,'sandile':.15,'torchic':.7,'gastly':-.4}.get(f,0)
+        for i in range(length):
+            t=i/(length-1)
+            x=curve*(4*t*t-2*t)
+            y=low+.45+i*.96
+            w=(1.7+.22*n)*(1-.72*t**3)
+            if f in ('snorunt','dreepy'): w=(3.9+n*.32)*(1-t*.84)
+            if spear and f!='dreepy': w*=1.6*(1-abs(t-.47))
+            if f=='scyther' and n==2: w*=1.48
+            if i and abs(x-last)>.5:
+                box((last+x)/2,y-.46,0,abs(x-last)+.35,.62,1,1)
+            last=x
+            box(x,y,0,w,.96,1.12,1)
+            box(x+w/2,y,0,.52,.96,.71,3 if i%3 else 5)
+            if i<length-1: box(x-w/2,y,0,.81 if f=='sandile' and i%2 else .43,.96,.72,4)
+            if i%2==0: box(x,y,.56,.38,.9,.15,2)
+            if f=='charmander' and i in (2,4,6): plume(x-1,y,0,-1,1,n,2)
+            if f=='gastly' and i%3==1: bud(x-.71,y,-.1,.55,4)
+        box(0,low,.84,2.5,2.55,.6,4)
+        badge(0,low,1.2,.44)
+    elif kind in ('wand','staff','whip'):
+        whip=kind=='whip'
+        grip(-5.15,3.65,1.22)
+        box(0,-7.2,0,1.85,.8,1.8,1)
+        if whip:
+            for i in range(25):
+                t=i/24
+                a=t*pi*1.55
+                x=-4.9*sin(a)*(1.22-.5*t)
+                y=-3.2+5*(1-cos(a))
+                box(x,y,.55*sin(2*a),1.28,1.18,1.15,2 if i%4==1 else 1 if i%2 else 4)
+            for s in both:
+                if f in ('budew','bulbasaur'): plume(x+s*.5,y,.5,s,1,n+1,1)
+            if f=="ekans":
+                for s in both: box(x+s*1.35,y,.15,.7*n,1.4+n,1,2)
+            if f=="joltik":
+                for s in both: plume(x,y,.45,s,1,1+n,2)
+            bud(x,y,.4,1.45,0)
+            badge(x,y,1.35,.45)
+            if f=='bulbasaur':
+                for i in range(n*2):
+                    a=i*pi/n
+                    bud(x+1.38*cos(a),y+1.38*sin(a),.82,.66,2 if n>1 else 1)
+            if f=='budew':
+                bud(x+1.6,y+.7,.84,.78,2)
+                bud(x-1.6,y+.7,.84,.78,0)
+            if f=='joltik':
+                for s in both: plume(x,y,.42,s,-1,3,2)
+        else:
+            cy=3.45 if kind=='staff' else 2.2
+            width=1.1 if kind=='staff' else 1.36
+            box(0,(cy-3.4)/2,0,width,cy+3.4,width,4)
+            for i in range(n+1): box(0,-2.65+i*1.28,0,width+.38,.52,width+.38,2 if i%2 else 1)
+            if f=='pikachu':
+                for i,dx in enumerate((0,1,2,1,0,-1,0,1,2,3)):
+                    box(dx-1,i*.87-1,.1,1.85,1.24,1.4,1 if i<7 else 2)
+            elif f in ('litwick','deino','numel','abra','cherubi'):
+                for s in both:
+                    plume(s,cy-1.5,0,s,1,n+2,0)
+                    x=s*(1+.69*(n+1))
+                    if f=='abra':
+                        box(x,cy+1,0,.5,3,.7,5)
+                        bud(x,cy+2.5,0,.9,5)
+                    elif f=='cherubi':
+                        box(x,cy-.6,0,.44,3,.5,2)
+                        bud(x,cy-2,0,1.15,1)
+                    else:
+                        box(x,cy+1,0,1.5,1.65,1.5,4)
+                        bud(x,cy+2.2,0,.82)
+                        if f=='litwick': box(x+.29,cy+3,0,.55,1,.55,6)
+            elif f in ('oddish','chikorita','paras','fuecoco'):
+                for s in both:
+                    for j in range(n): plume(s,cy-1-j*.93,-.38,s,1,4-j,1)
+                for j in range(3+n):
+                    a=pi*j/(2+n)
+                    bud(2.45*cos(a),cy+2.32*sin(a),-.1,1,2 if f!='chikorita' else 1)
+            elif f in ('clefairy','ralts','misdreavus','chingling','vanillite'):
+                for s in both:
+                    plume(1.3*s,cy,-.25,s,1,n+2,1)
+                    if f in ('misdreavus','chingling'):
+                        box(2.8*s,cy-.5,0,.35,3+n,.35,2)
+                        bud(2.8*s,cy-2-.5*n,0,.72)
+                    if f=='vanillite': bud(s*1.45,cy+1+n*.5,0,1.15,3)
+            else:
+                for j in range(16):
+                    a=2*pi*j/16
+                    box(2.63*cos(a),cy+2.63*sin(a),0,1.1,1.1,1,2 if j%(5-n)==0 else 1)
+                if f in ('magnemite','solosis'):
+                    for s in both: bud(s*3.35,cy,0,1.05,2 if s>0 else 0)
+            if f!='pikachu':
+                bud(0,cy+2.6,.06,.65+.2*n,2)
+            bud(0,cy,0,1.95,4)
+            badge(0,cy,1.42,.58)
+    elif kind in ('bow','crossbow'):
+        cross=kind=='crossbow'
+        pull={'idle':0,'pull0':1,'pull1':2,'pull2':3,'charged':3,'firework':3}[state]
+        def limb(x,y,z,w,h,d,c):
+            if cross: box(y,x, z,h,w,d,c)
+            else: box(x,y,z,w,h,d,c)
+        if cross:
+            box(0,-.65,0,1.9,12,1.75,0)
+            box(0,-4.9,0,2.35,3.35,1.84,4)
+            box(0,-.8,1,1.3,11,.35,1)
+            if state in ('charged','firework'):
+                box(0,.8,1.5,.5,9,.5,3)
+                box(0,5,1.52,1.25,1.5,1,2 if state=='firework' else 5)
+        else: grip(0,3.5,1.17)
+        for s in both:
+            for j in range(7):
+                t=j/6
+                x=-(2.6+.23*n)*t*t-.45*pull*t+(2.2 if cross else 0)
+                if f in ('rufflet','bagon','trapinch'): x+=1.28*sin(t*pi)
+                limb(x,s*(j+1),0,1.98,1.15,1.42,4 if j%2 else 1)
+                limb(x+.67,s*(j+1),0,.6,1.04,.94,5 if j<5 else 2)
+                if j in range(2,3+n):
+                    direction=-1 if f in ('seel','axew','hoothoot','taillow') else 1
+                    for i in range(1,4):
+                        limb(x+i*.73,s*(j+1+direction*i*.6),-.22,i*.12+.8,1.05,.77,2 if i==3 else 1)
+                if j==6:
+                    limb(x,s*7.5,0,.95,.92,.96,2)
+                    for k in range(14):
+                        limb(x-3.8*pull/3*(1-(k+.5)/14),s*(k+.5)/2,.56,.32,.52,.26,3)
+        box(0,1.8 if cross else 0,1,2.85,2.78,.84,0)
+        badge(0,1.8 if cross else 0,1.45,.48)
+    elif kind in ('gauntlets','boots'):
+        boots=kind=='boots'
+        for s in both:
+            x=s*(3.45 if boots else 3.76)
+            box(x,.65,0,4.56,9.8,4.25,0)
+            for i in range(4):
+                box(x,4.5-i*1.68,.05,5.35-i*.25,1.55,4.9-i*.1,1 if i%2==0 else 4)
+                box(x,5.1-i*1.68,2.44-i*.05,5.38-i*.25,.35,.32,5)
+            box(x,5.65,0,5.5,.72,5,2)
+            if boots:
+                box(x,-3.85,1.35,4.8,3.68,7.3,1)
+                box(x,-5.9,1.35,5,1,7.5,7)
+                for j in range(n+2): box(x,-6.45,4-j*1.8,4.9,.4,.9,0)
+                if f=='ponyta':
+                    for j in range(n+1): plume(x+1.6*s,4-j,-.7,s,1,3,2)
+            else:
+                for j in range(4):
+                    box(x+j*1.17-1.755,-3.54,1,1.05,3.7-(j==3)*.63,3.82,1 if j%2 else 4)
+                    box(x+j*1.17-1.755,-2.44,2.9,1.03,.95,.66,2 if j<n else 5)
+                box(x-s*2.42,-2.3,.15,1.4,3,2.5,4)
+                for j in range(n):
+                    box(x+s*2.3,4.6-j*1.4,0,1.5,1.04,5.3,2 if j==0 else 4)
+                if f=="shinx": plume(x+s*2.2,4.65,0,s,1,1+n,0)
+                if f in ('riolu','swinub','gible'):
+                    for j in range(n+1): box(x+s*2.39,1.55+j,1+j*.6,1.2-j*.23,1.4,1.4,3)
+                if f=='mareep': bud(x,-3.5,3.3,.85,2)
+            badge(x,2.36,2.67,.74)
+    else:
+        cape=kind=='cloak'
+        tunic=kind=='robe'
+        box(0,.4,0,8,10,4.6,0)
+        for s in both:
+            box(s*4,4.55,0,4,2.75,5.6,4)
+            box(s*5.7,2.58,0,2.9,3.15,4.98,1)
+            for j in range(n):
+                box(s*(5.45+j*.35),4.3-j*.93,.06,3,.77,5.5-j*.16,2 if j==0 else 5)
+            if f in ('aron','larvitar','sandshrew','snom','magikarp'): plume(s*4.54,5.4,0,s,1,n+1,2)
+            if cape:
+                for j in range(6):
+                    box(s*(2.5+.24*j),3.4-j*1.78,-2.65-j*.4,5+j*.44,2.14,1.1,1 if j<5 else 2)
+                for j in range(n+1): plume(s*(3.55+j*.67),3,-.3,s,-1,3,2 if j==n else 1)
+            if tunic:
+                box(s*5.63,.14,0,3.55,2.42,5.2,4)
+                box(s*5.63,-1.18,0,3.8,.55,5.4,2)
+        for i in range(6):
+            w=8-(min(i,3)*.44)+max(i-3,0)*(.72 if not tunic else 2)
+            box(0,4-i*1.73,0,w,1.67,5.05+.13*i,1 if i%2 or tunic else 4)
+            if not tunic: box(0,3.25-i*1.73,2.65+.065*i,w,.32,.4,5)
+        box(0,5.26,0,3.77,1.77,3.2,0)
+        for s in both:
+            box(2.6*s,5.52,.55,1.42,1.66,4.85,2)
+            for i in range(4): box(s*(2.95-.75*i),4.78-i*.76,2.98,1.15,1,.65,2)
+        box(0,-3.5,.1,8.36,.9,6.2,7)
+        box(0,-3.5,3.26,1.89,1.31,.53,2)
+        badge(0,.12,3,.83)
+        if cape: bud(0,2.8,3.24,.82)
+        if f=='chansey': bud(0,-1.36,3.96,1.46,2)
+        if f=='lotad': box(0,6.51,0,10,.7,7.2,1)
+        if f=='bergmite':
+            for s in both: box(s*3.1,.3,3.12,1.38,6.2,1,5)
+    # Species-specific finishing work. Keep distinguishing features on the outside contour.
+    if f=='squirtle':
+        for s in both:
+            if n==3:
+                box(s*4.1,5.3,-.42,2.22,4.2,2.32,0)
+                box(s*4.1,7.36,-.42,2.56,.81,2.55,5)
+                box(s*4.1,7.8,-.42,1.3,.19,1.3,0)
+            for j in (-1,1): box(3.53*s,j*1.91,1.3,.73,2.95,.58,2)
+    if f=='pidgey':
+        for s in both:
+            for j in range(n):
+                plume(.54,s*(1.65+j*1.35),.35,1,s,n+1-j,2 if j==0 else 5)
+    if f in ('buizel','taillow','axew','seel'):
+        for s in both:
+            if kind=='bow': plume(-1.45,s*4.3,.15,-1,s,n+1,2)
+            else: plume(s*4,.5,.18,s,-1,n+1,5)
+    if f=='scyther' and n==2:
+        for j in range(4): box(2+j*.6,-.75+j*.95,0,1.55-.23*j,1.33,1.12,1)
+    if f=='litwick':
+        for s in both:
+            if n==3:
+                plume(s*2.2,2.73,-.12,s,-1,4,0)
+                bud(s*4.27,.66,0,.86,2)
+        if n==1: box(0,2.17,.32,3.93,2.16,1.74,1)
+    if f=='paras':
+        box(0,5.15,-.13,5+2*n,1.5,2.4,1)
+        box(0,6.25,-.13,2.1+2*n,1.4,2.4,1)
+        for s in both: bud(s*2.24,5.48,1.17,.51,2)
+    if f=='vanillite' and n>1:
+        for s in both:
+            bud(s*1.96,5.8,0,1.22,3)
+            box(s*2.27,6.9,0,1.2,1.55,1,5)
+    if f=='gastly' and n>1:
+        for s in both:
+            for j in range(n): box(s*(1.28+.83*j),-2.6+.2*j,.66,.68,1.55,1,3)
+    if f in ('caterpie','snom') and n==int(len(item['colors'].split(','))):
+        for s in both:
+            for j in range(5):
+                box(s*(4.15+j*.99),1+j*.48,-2.7,1.22,8-j*.76,1.22,5 if j%2 else 0)
+                box(s*(4.15+j*.99),-3.55-j*.21,-3.5,1.22,4.9-j*.55,1,1 if j%2 else 5)
+    if f in ('vulpix','growlithe','zorua','cyndaquil','rookidee','sewaddle'):
+        for s in both:
+            if f in ('growlithe','zorua'):
+                for j in range(4):
+                    box(s*(1.49+j*1.49),5.68-j*.45,2.6,1.7,2.95-j*.33,1.9,2 if f=='growlithe' else 0)
+                    plume(s*(1.49+j*1.49),6.6-j*.45,2.4,s,1,1+n,2)
+            if f=='vulpix':
+                for j in range(n*2):
+                    plume(s*(1.93+j),-5+j*.47,-4.62,s,1,j+2,2)
+            if f=='cyndaquil':
+                for j in range(3):
+                    box(s*(1.42+j*1.49),3.35-j*2.4,-3.98-j*.5,1.67,1.63,2.2,0)
+                    plume(s*(1.42+j*1.49),4-j*2.4,-4.9-j*.5,s,1,n+2,2)
+            if f=='rookidee':
+                for j in range(n+1): plume(s*5.75,4.58-j*1.33,.5,s,-1,4,4)
+        if f=='sewaddle':
+            box(0,5.68,-.81,7,3,5,1)
+            box(0,5.87,1.71,5,2.56,.5,0)
+    if f in ('sandshrew','magikarp','larvitar','onix','dwebble','bergmite'):
+        for s in both:
+            if f=='magikarp':
+                for j in range(3): plume(s*5.6,3.28-j*1.3,.85,s,1,4-j,2)
+            if f in ('sandshrew','larvitar'):
+                for j in range(n+1): plume(s*3,3-j*2.7,-1.93,s,1,n+3,4)
+            if f=='onix': box(s*5.41,4.2,0,4.56,4.32,5.91,1)
+            if f=='bergmite': box(s*5.45,4.9,0,4.27,2+n,5.63,5)
+        if f=='dwebble':
+            for j in range(2+n): box(0,2.62+j*1.45,-2.81,12-j*1.31,1.47,3.8,4 if j%2 else 2)
+    if f in ('diglett','shroomish'):
+        for s in both:
+            for j in range(3):
+                box(3.45*s+1.51*(j-1),-4.64,5,1.24,1.63,1.15+n*.49,5 if f=='diglett' else 2)
+            if f=='shroomish': box(3.45*s,4.5,0,6.43,1.54,6.55,1)
+    if f in ('jigglypuff','togepi','frillish','petilil'):
+        for s in both:
+            if f=='togepi':
+                for j in range(n+1): plume(5.65*s,3.67-j,.5,s,1,4-j,1)
+            if f=='jigglypuff': bud(5.74*s,4.83,1.8,1.85,5)
+            if f=='petilil': plume(3.33*s,-2.65,1.64,s,-1,n+3,4)
+            if f=='frillish':
+                for j in range(4): box(s*(j*1.65+.87),-5.1-.47*(j%2),0,1.7,2,6.18,5)
+    # Separate coincident external faces of overlapping cuboids to avoid depth shimmer.
+    planes={}
+    for b in cubes:
+        for axis in range(3):
+            for side in both:
+                other=[j for j in range(3) if j!=axis]
+                while True:
+                    key=(axis,side,round(b[axis]+side*b[axis+3]/2,4))
+                    layer=planes.setdefault(key,[])
+                    if not any(all(abs(b[j]-a[j])*2<a[3+j]+b[3+j]-.0001 for j in other) for a in layer):
+                        layer.append(b)
+                        break
+                    b[axis]=round(b[axis]+side*.004,4)
+                    b[axis+3]=round(b[axis+3]+.008,4)
+    return cubes

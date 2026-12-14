@@ -34,6 +34,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
             var bonds = BondModel.parse(Tables.bundled("families.tsv"));
             talents = new Talents(bonds,Tables.bundled("species.tsv"),Tables.bundled("roles.tsv"));
             game = new Adventure(bonds, EquipmentCatalog.parse(bonds, Tables.bundled("equipment.tsv")));
+            Workshop.load();
         } catch (IOException e) { throw new UncheckedIOException(e); }
         registerCommands();
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((victim,damage) -> {
@@ -51,6 +52,10 @@ public final class OriginsServer implements DedicatedServerModInitializer {
         });
         ServerLifecycleEvents.SERVER_STARTED.register(RealmState::of);
         ServerTickEvents.END_WORLD_TICK.register(Field::tick);
+        ServerTickEvents.END_SERVER_TICK.register(SkillMenu::tick);
+        ServerTickEvents.END_SERVER_TICK.register(Showcase::tick);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> Showcase.forget(handler.player));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> SkillMenu.disconnect(handler.player));
         ServerPlayConnectionEvents.DISCONNECT.register((handler,server) -> RealmState.of(server).release(handler.player.getUuid()));
         CobblemonEvents.STARTER_CHOSEN.subscribe(event -> { event.cancel(); });
         CobblemonEvents.THROWN_POKEBALL_HIT.subscribe(event -> { event.cancel(); });
@@ -100,7 +105,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
         var m = h.miner();
         var b = m.stock();
         String text = "Nv. " + h.level() + " · " + h.profile().role() + " · " + h.profile().realm()
-                + " · " + "Rol " + Talents.roleFree(h) + " · Vínculo " + Talents.linkFree(h) + " · Atributos " + Talents.statsFree(h)
+                + " · Vínculo " + Talents.linkFree(h) + " · Atributos " + Talents.statsFree(h)
                 + "\nMinería " + m.level() + " · Pico T" + m.pick() + " (" + m.durability()
                 + "/30) · Q1/Q2/Q3 " + b.common()+"/"+b.fine()+"/"+b.rare();
         if (h.bond()==null) return text + (h.level()==1 ? "\nExtrae mineral o derrota un enemigo con /origins rol" :
@@ -138,7 +143,7 @@ public final class OriginsServer implements DedicatedServerModInitializer {
     private static void registerCommands() {
         CommandRegistrationCallback.EVENT.register((dispatcher,access,env) -> {
             var root = literal("origins").executes(c -> {
-                c.getSource().sendMessage(Text.literal("/origins clases · rito · guia · estado · arbol · rol · tecnica · equipo · reserva · descansar · evolucionar · reiniciar"));
+                c.getSource().sendMessage(Text.literal("/origins clases · rito · guia · estado · arbol · barra · skill 1–5 · ver · equipo · reserva · descansar · evolucionar · reiniciar"));
                 return 1;
             });
             var rite = literal("rito");

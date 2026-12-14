@@ -12,6 +12,18 @@ public final class ProgressionTest {
         var profiles=Files.readAllLines(Path.of("content/species.tsv"));
         var talents=new Talents(model,profiles,roles);
         rejects(() -> new Talents(model,profiles.subList(0,profiles.size()-1),roles));
+        rejects(() -> new Talents(model,profiles,roles.subList(0,roles.size()-1)));
+        for (var role:BondModel.CLASSES) {
+            var h=game.rite(model.assign(UUID.randomUUID(),"articuno",role,new byte[32]));
+            for(int i=0;i<=80;i++) {
+                var current=h;
+                for (int slot:List.of(1,2,3,4)) {
+                    if (h.level()<Math.max(1,(slot-1)*3)) rejects(() -> talents.plan(current,slot));
+                    else check(talents.skill(h,slot).role().equals(role),"Wrong class");
+                }
+                h=game.victory(h,null);
+            }
+        }
         Set<Integer> observed=new HashSet<>();
         int different=0;
         for(int i=0;i<100;i++) {
@@ -53,24 +65,25 @@ public final class ProgressionTest {
                     rejects(() -> talents.spend(first,"vinculo",fork.equals("alba")?"ocaso":"alba"));
                     var built=talents.spend(first,"vinculo",fork);
                     for(String key: List.of("dominio","resonancia","plenitud")) built=talents.spend(built,"vinculo",key);
-                    var branch=talents.branches(f.role()).getFirst();
-                    for(int i=0;i<3;i++) built=talents.spend(built,"rol",branch.key());
+                    for(int slot=1;slot<=4;slot++) {
+                        check(talents.plan(built,slot).effects().containsAll(tree.fork(fork)),"Missing skill modifier");
+                    }
                     for(String a:List.of("agilidad","temple","potencia"))
                         for(int i=0;i<3;i++) built=talents.spend(built,"atributo",a);
                     var complete=built;
                     check(complete.points()==0 && Talents.statsFree(complete)==0,"Incorrect budget");
-                    rejects(() -> talents.spend(complete,"rol",branch.key()));
+                    rejects(() -> talents.spend(complete,"rol","retired"));
                     rejects(() -> talents.spend(complete,"atributo","espiritu"));
                     var plan=talents.plan(complete);
                     check(plan.linked() && plan.effects().containsAll(tree.fork(fork))
-                            && plan.effects().containsAll(branch.effects()),"Modifiers missing "+name);
+                            && plan.effects().size()==3,"Modifiers missing "+name);
                     check(!talents.plan(game.toggle(complete)).linked(),"Gear gate");
                     check(plan.strength()==7 && plan.cooldown()==115 && plan.radius()==7,"Attribute effect");
                     var focused=talents.spend(complete,"maestria","potencia");
                     check(talents.plan(focused).strength()==9 && talents.plan(focused).radius()==6,"Mastery tradeoff");
                     rejects(() -> talents.spend(focused,"maestria","temple"));
                     rejects(() -> talents.spend(complete,"maestria","espiritu"));
-                    check(talents.reset(complete).points()==8,"Refund");
+                    check(talents.reset(complete).points()==5,"Refund");
                     game.validate(complete);
                 }
                 var partial=root.linked(new BondModel.Bond(individual,f.id(),name,2499,List.of()));

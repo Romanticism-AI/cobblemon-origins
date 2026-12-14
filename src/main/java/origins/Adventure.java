@@ -52,7 +52,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
                 throw new IllegalArgumentException("Estado de personaje incoherente");
         }
         public int level() { int xp=miner.xp()+training.combatXp(); return xp==0 ? 1 : Math.min(10,2+xp/80); }
-        public int points() { return Talents.roleFree(this)+Talents.linkFree(this); }
+        public int points() { return Talents.linkFree(this); }
         Hero train(Talents.Training value) {
             return new Hero(profile, miner, bond, samples, item, equipped, learned, readyAt, value);
         }
@@ -92,7 +92,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
     }
     public Hero victory(Hero h, UUID partnerAtKill) {
         var t=h.training();
-        var next=h.train(new Talents.Training(t.roles(),t.attributes(),t.ready(),Math.min(720,t.combatXp()+8),t.mastery()));
+        var next=h.train(new Talents.Training(t.cooldowns(),t.attributes(),Math.min(720,t.combatXp()+8),t.mastery()));
         return h.bond!=null && h.bond.individual().equals(partnerAtKill) ? progress(next,250) : next;
     }
     private Hero progress(Hero h,int award) {

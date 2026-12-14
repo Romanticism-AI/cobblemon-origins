@@ -1,0 +1,131 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORIGINS · Armería</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f1e9;color:#193835;margin:0;font:15px/1.45 system-ui, sans-serif}
+header{display:flex;align-items:center;gap:13px;height:70px;border-bottom:1px solid #cbcfc2;padding:0 4vw;background:#faf9f4}
+header strong{font:700 22px Georgia;letter-spacing:3px}header span{border-left:1px solid #cbcfc2;padding-left:16px}
+small,.tag{display:block;font:700 11px/1.5 system-ui;letter-spacing:1.45px;text-transform:uppercase}
+header small{margin-left:auto;color:#786039}
+main{max-width:1580px;margin:0 auto;display:grid;grid-template-columns:minmax(390px,1fr) minmax(405px,1.12fr);gap:3vw;padding:32px 4vw}
+h1,h2{font:normal 41px/1.1 Georgia;margin:0 0 10px;letter-spacing:-1.2px}
+h2{font-size:36px}section>p{margin:0 0 20px;color:#4b6562}
+input,select,button{font:inherit;color:inherit;cursor:pointer;background:#fbfaf6;border:1px solid #c8cfc7;border-radius:7px;padding:10px 12px;min-width:0}
+input{cursor:text}button:hover{border-color:#b07d36}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca9142}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:9px}#search{grid-column:1/-1}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
+#reset{border:none;background:transparent;padding:2px;color:#29685e;text-decoration:underline}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-height:calc(100vh - 381px);min-height:380px;overflow:auto;padding:3px 8px 10px 3px;scrollbar-color:#8fa49b transparent}
+.card{padding:5px 8px 12px;line-height:1.36;text-align:left;position:relative}
+.card.sel{border-color:#1b655a;background:#e0ebdf;box-shadow:0 0 0 1px #1b655a}
+.card small{color:#8b6b36;letter-spacing:.65px;font-size:10px}
+.card canvas{width:100%;display:block;aspect-ratio:1}
+.card b{font-size:14px}.card span{font-size:12px;display:block;color:#5d726e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+aside{align-self:start;position:sticky;top:12px;background:#102f30;color:#fcf8e8;border-radius:15px;overflow:hidden;box-shadow:0 16px 25px #162d2614}
+.stage{overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 46%,#376360,#102e30 73%)}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#d7f7e329 1px,transparent 1px);background-size:20px 20px}
+#model{width:100%;height:clamp(320px,51vh,620px);display:block;position:relative;touch-action:none;cursor:grab}
+#model:active{cursor:grabbing}.top{position:absolute;top:22px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;color:#eed49a;pointer-events:none}
+#swatches{display:flex;gap:5px}#swatches i{width:16px;height:16px;border-radius:3px}
+.controls{position:absolute;display:flex;gap:6px;align-items:center;bottom:13px;left:20px;right:20px}
+aside button{background:#173d3d;color:#e8f5ec;border:1px solid #93b7a366;padding:6px 11px;font-size:13px}
+aside button.sel{color:#162c2b;background:#efcf89}
+.hint{margin-right:auto;color:#b1cac2;font-size:12px}
+.detail{border-top:1px solid #51716b;padding:22px 26px 26px}.detail small{margin-bottom:9px;color:#e8c481}
+.detail p{color:#bdd5ca;margin:6px 0 16px}
+#chain{display:flex;flex-wrap:wrap;gap:7px}.muted{color:#b9ccc5}
+#empty{padding:12px 0;color:#795331}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(2,1fr)}main{padding:23px 2vw;grid-template-columns:1fr 1.08fr}h1{font-size:34px}.hint{display:none}.controls{justify-content:center}}
+@media(max-width:760px){main{display:flex;flex-direction:column;padding:15px 4vw}aside{position:relative;top:auto;order:-1;width:100%}#model{height:315px}.detail{padding:14px 17px}h2{font-size:28px}.detail p{margin-bottom:11px}header{height:55px}header strong{font-size:18px}header small{display:none}section h1{font-size:28px;margin-top:16px}#grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));height:450px;min-height:0}.card b{font-size:13px}}
+</style>
+<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.4</small></header>
+<main><section>
+<h1>Equipo por especie</h1><p>227 piezas · 90 familias · 14 tipos de equipo</p>
+<div class="filter"><input id="search" type="search" placeholder="Buscar especie o pieza…" aria-label="Buscar especie o pieza"><select id="kind" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="role" aria-label="Clase"><option value="">Todas las clases</option></select></div>
+<div class="line"><small id="count"></small><button id="reset">Limpiar filtros</button></div>
+<div id="grid"></div><div id="empty" hidden>Prueba con otra especie o limpia los filtros.</div>
+</section>
+<aside>
+<div class="stage"><canvas id="model" width="660" height="520" aria-label="Modelo tridimensional. Usa las flechas para girarlo." tabindex="0"></canvas>
+<div class="top"><small id="serial"></small><div id="swatches"></div></div>
+<div class="controls"><span class="hint">Arrastra para girar</span><button id="front">Frente</button><button id="back">Dorso</button><button id="orbit">Vista 3D</button><button id="spin">Girar</button></div>
+</div>
+<div class="detail"><small id="spec"></small><h2 id="title"></h2><p id="caption"></p><div id="chain"></div></div>
+</aside></main>
+<script>
+const all=/*SOLIDS*/;
+const $=id=>document.getElementById(id);
+const kinds={shield:'Escudo',bow:'Arco',crossbow:'Ballesta',staff:'Báculo',wand:'Varita',focus_sword:'Espada',short_spear:'Lanza',dagger:'Daga',whip:'Látigo',boots:'Botas',robe:'Túnica',cloak:'Capa',chestplate:'Coraza',gauntlets:'Guanteletes'};
+for(let key of ['kind','role'])for(let val of [...new Set(all.map(i=>i[key]))].sort())$(key).add(new Option(kinds[val]||val,val));
+let current=all.find(x=>x.species==='Luxray'),yaw=-.52,pitch=.32,spin=false,drag=null,zoom=1;
+// Orthographic projection with a depth buffer. Scan each visible quad in its two local axes.
+function draw(canvas,item,a,b,scale=1){
+ let w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),rgb=image.data,depth=new Float32Array(w*h).fill(-Infinity);
+ let c=Math.cos(a),s=Math.sin(a),p=Math.cos(b),q=Math.sin(b),k=Math.min(w,h)*scale/23;
+ let axes=[[c,-s*q,-s*p],[0,-p,q],[s,c*q,c*p]];
+ let palette=item.colors.map(color=>color.match(/../g).map(x=>parseInt(x,16)));
+ for(let cube of item.cubes){
+  let center=[w/2,h/2,0];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)center[j]+=k*cube[i]*axes[i][j];
+  for(let f=0;f<3;f++){
+   let normal=axes[f],sign=normal[2]>0?1:-1;
+   if(Math.abs(normal[2])<.0001)continue;
+   let t=(f+1)%3,r=(f+2)%3,u=axes[t],v=axes[r],du=cube[3+t]*k/2,dv=cube[3+r]*k/2;
+   let [X,Y,Z]=center.map((z,i)=>z+sign*normal[i]*cube[3+f]*k/2);
+   let dx=Math.abs(u[0])*du+Math.abs(v[0])*dv,dy=Math.abs(u[1])*du+Math.abs(v[1])*dv;
+   let det=u[0]*v[1]-v[0]*u[1],col=palette[cube[6]],light=.78+sign*(-normal[0]*.19-normal[1]*.32+normal[2]*.17);
+   let x1=Math.min(w,Math.ceil(X+dx)),y1=Math.min(h,Math.ceil(Y+dy)),x0=Math.max(0,Math.floor(X-dx));
+   for(let y=Math.max(0,Math.floor(Y-dy));y<y1;y++)for(let x=x0;x<x1;x++){
+    let U=((x+.5-X)*v[1]-(y+.5-Y)*v[0])/det,V=((y+.5-Y)*u[0]-(x+.5-X)*u[1])/det;
+    if(Math.abs(U)>du||Math.abs(V)>dv)continue;
+    let z=Z+U*u[2]+V*v[2],i=y*w+x;if(z<=depth[i])continue;depth[i]=z;
+    let edge=Math.min(du-Math.abs(U),dv-Math.abs(V));
+    let l=light*(edge<.75?(U+V<0?1.09:.8):1);
+    rgb[4*i]=col[0]*l;rgb[4*i+1]=col[1]*l;rgb[4*i+2]=col[2]*l;rgb[4*i+3]=255;
+   }
+  }
+ }
+ ctx.putImageData(image,0,0);
+}
+const view=$('model');
+function paint(){draw(view,current,yaw,pitch,zoom)}
+function resize(){let d=Math.min(1.55,devicePixelRatio);view.width=Math.round(view.clientWidth*d);view.height=Math.round(view.clientHeight*d);paint()}
+new ResizeObserver(resize).observe(view);
+function setView(y,p){spin=false;$('spin').textContent='Girar';yaw=y;pitch=p;zoom=1;paint()}
+function select(item){
+ current=item;setView(-.52,.32);
+ $('serial').textContent='N.º '+String(all.indexOf(item)+1).padStart(3,'0')+'  /  227';
+ $('swatches').innerHTML=item.colors.slice(0,4).map(x=>'<i style="background:#'+x+'"></i>').join('');
+ $('spec').textContent=item.species+'  ·  Etapa '+item.stage+'  ·  '+item.role;
+ $('title').textContent=item.name;
+ $('caption').textContent=kinds[item.kind]+'   ·   '+item.cubes.length+' cubos   ·   Modelo '+item.model;
+ $('chain').replaceChildren();
+ for(let m of all.filter(x=>x.family===item.family)){
+   let b=document.createElement('button');b.className=m===item?'sel':'';b.textContent=m.species;b.onclick=()=>select(m);$('chain').append(b);
+ }
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.id===item.species));
+}
+const obs=new IntersectionObserver(records=>{for(let e of records)if(e.isIntersecting){let c=e.target;draw(c,all[c.dataset.i],-.48,.28,1.12);obs.unobserve(c)}},{root:$('grid'),rootMargin:'150px'});
+function filter(reset=false){
+ let q=$('search').value.toLowerCase().trim(),g=$('grid'),list=all.filter(i=>(i.name+' '+i.species).toLowerCase().includes(q)&&['kind','role'].every(k=>!$(k).value||$(k).value===i[k]));
+ obs.disconnect();g.replaceChildren();g.scrollTop=0;
+ $('count').textContent=list.length+' de 227 piezas';$('empty').hidden=!!list.length;g.hidden=!list.length;g.style.display=list.length?'grid':'none';
+ for(let i of list){
+   let b=document.createElement('button');b.className='card';b.dataset.id=i.species;
+   b.innerHTML='<canvas width="185" height="185" data-i="'+all.indexOf(i)+'"></canvas><small>'+kinds[i.kind]+' · '+i.stage+'</small><b>'+i.species+'</b><span>'+i.name+'</span>';
+   b.onclick=()=>{select(i);if(innerWidth<761)document.querySelector('aside').scrollIntoView({behavior:'smooth'})};g.append(b);obs.observe(b.firstChild)
+ }
+ if(list.length)select(list.includes(current)&&!reset?current:list[0]);
+}
+for(let id of ['kind','role','search'])$(id).oninput=()=>filter(true);
+$('reset').onclick=()=>{for(let id of ['kind','role','search'])$(id).value='';filter()};
+$('front').onclick=()=>setView(0,0);$('back').onclick=()=>setView(Math.PI,0);$('orbit').onclick=()=>setView(-.52,.32);
+function loop(){if(!spin)return;yaw+=.015;paint();requestAnimationFrame(loop)}
+$('spin').onclick=()=>{spin=!spin;$('spin').textContent=spin?'Pausar':'Girar';if(spin)loop()};
+view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];spin=false;$('spin').textContent='Girar'};
+view.onlostpointercapture=()=>drag=null;
+view.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.max(-1.55,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.012));paint()};
+view.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();setView(yaw+.2*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),pitch+.2*((e.key==='ArrowUp')-(e.key==='ArrowDown')))};
+view.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2,zoom-e.deltaY*.001));paint()};
+filter();resize();
+</script></html>
