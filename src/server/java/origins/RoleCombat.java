@@ -18,7 +18,7 @@ final class RoleCombat {
         long now = player.getServer().getOverworld().getTime();
         check(now>=t.ready(),"Espera "+((t.ready()-now+19)/20)+" s");
         var plan = talents.plan(h);
-        var next = h.train(new Talents.Training(t.roles(),t.attributes(),now+plan.cooldown(),t.combatXp()));
+        var next = h.train(new Talents.Training(t.roles(),t.attributes(),now+plan.cooldown(),t.combatXp(),t.mastery()));
         if (plan.linked()) next = new Adventure.Hero(next.profile(),next.miner(),next.bond(),next.samples(),
                 game.gear().wear(next.item(),1),true,true,next.readyAt(),next.training());
         game.validate(next);

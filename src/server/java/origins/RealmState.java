@@ -145,6 +145,7 @@ final class RealmState extends PersistentState {
             n.putString("roles",String.join(",",h.training().roles()));
             n.putString("attributes",String.join(",",h.training().attributes()));
             n.putLong("roleReady",h.training().ready());
+            n.putString("mastery",h.training().mastery());
             n.putInt("combatXp",h.training().combatXp());
             n.putLong("ready",h.readyAt());
             if (h.bond()!=null) writeCompanion(n,Companion.from(h));
@@ -247,7 +248,7 @@ final class RealmState extends PersistentState {
             var miner=new Miner(v[0],v[1],v[2],new Stock(v[3],v[4],v[5]));
             check(legacy || (n.contains("roleReady",NbtElement.LONG_TYPE) && n.contains("combatXp",NbtElement.INT_TYPE)),"Falta la espera de rol");
             check((legacy && !n.contains("individual")) || n.contains("ready",NbtElement.LONG_TYPE),"Falta la espera de vínculo");
-            var training=legacy ? Talents.Training.empty() : new Talents.Training(choices(n,"roles"),choices(n,"attributes"),n.getLong("roleReady"),n.getInt("combatXp"));
+            var training=legacy ? Talents.Training.empty() : new Talents.Training(choices(n,"roles"),choices(n,"attributes"),n.getLong("roleReady"),n.getInt("combatXp"),n.getString("mastery"));
             var h=new Hero(p,miner,null,0,null,false,false,n.getLong("ready"),training);
             if (n.contains("individual") || n.contains("family") || n.contains("item") || n.contains("species")
                     || n.contains("learned") || n.contains("bond")) h=state.readCompanion(n,legacy,items).attach(h);

@@ -12,6 +12,15 @@ public final class ProgressionTest {
         var profiles=Files.readAllLines(Path.of("content/species.tsv"));
         var talents=new Talents(model,profiles,roles);
         rejects(() -> new Talents(model,profiles.subList(0,profiles.size()-1),roles));
+        Set<Integer> observed=new HashSet<>();
+        int different=0;
+        for(int i=0;i<100;i++) {
+            var p=new BondModel.Profile(new UUID(53,i),"articuno","Hunter","Water","seel","Seel");
+            observed.add(model.cap(p,"Pidgey"));
+            if(model.cap(p,"Pidgey")!=model.cap(p,"Pidgeotto")) different++;
+            check(model.cap(p,"SEEL")==100 && model.cap(p,"Pidgey")==model.cap(p,"pidgey"),"Stable cap");
+        }
+        check(different>0 && observed.equals(Set.of(62,94)),"Individual and species variation");
         int total=0;
         Set<Integer> generations=new HashSet<>();
         for (var f : model.families()) {
@@ -57,6 +66,10 @@ public final class ProgressionTest {
                             && plan.effects().containsAll(branch.effects()),"Modifiers missing "+name);
                     check(!talents.plan(game.toggle(complete)).linked(),"Gear gate");
                     check(plan.strength()==7 && plan.cooldown()==115 && plan.radius()==7,"Attribute effect");
+                    var focused=talents.spend(complete,"maestria","potencia");
+                    check(talents.plan(focused).strength()==9 && talents.plan(focused).radius()==6,"Mastery tradeoff");
+                    rejects(() -> talents.spend(focused,"maestria","temple"));
+                    rejects(() -> talents.spend(complete,"maestria","espiritu"));
                     check(talents.reset(complete).points()==8,"Refund");
                     game.validate(complete);
                 }

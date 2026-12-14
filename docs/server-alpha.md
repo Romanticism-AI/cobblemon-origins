@@ -18,9 +18,9 @@ Para abrir una zona pequeña que admita todas las clases, registra Geodude, Ratt
 
 ## Personaje
 
-- Usa `/origins rito <articuno|zapdos|moltres> <Warrior|Rogue|Hunter|Mage|Priest>` una vez. La afinidad es visible. La familia perfecta se guarda en el servidor.
+- Usa `/origins rito <articuno|zapdos|moltres> <Warrior|Rogue|Hunter|Mage|Priest>` una vez. La especie perfecta y la afinidad se guardan en el servidor.
 - Consulta `/origins guia` para obtener el siguiente paso y `/origins estado` para ver tu ficha. La guía prioriza puntos compatibles disponibles y usa distancia en línea recta.
-- Con nivel 2 puedes pactar con un individuo salvaje compatible. El pacto consume el encuentro. Todavía no hay cambio de compañero, liberación ni reinicio del personaje.
+- Con nivel 2 puedes pactar con un individuo salvaje compatible. El pacto consume el encuentro. Usa `/origins descansar` para guardar al compañero activo y `/origins reserva` para elegir uno de los anteriores.
 - La primera pieza se fabrica con `/origins forjar`. El mismo comando mejora una pieza existente sin renovar su condición ni cambiar su UUID. `/origins equipar` alterna entre pieza activa y guardada. Se usa un único espacio de equipo familiar gestionado por el servidor.
 - `/origins aprender` consume un punto al llegar al 10% de vínculo. `/origins tecnica` requiere la pieza correcta equipada y en buen estado. Un uso válido consume cinco de condición y activa 20 segundos de espera. `/origins reparar` consume dos minerales y restaura hasta 50 de condición.
 - Las técnicas ofensivas seleccionan enemigos hostiles visibles en la dirección de la mirada, con un alcance que depende de la familia. Sing afecta el área cercana. Life Dew también beneficia a otros jugadores cercanos visibles. Los efectos son interpretaciones provisionales para combate en tiempo real.
@@ -45,7 +45,7 @@ Los tres recursos aportan mineral a la misma bolsa de prueba. El tier, el nivel 
 | 2 | 25% de vínculo | 4 minerales Q2 o mejores |
 | 3 | 50% de vínculo | 6 minerales Q3 |
 
-Cada etapa necesita una muestra y solo existe si figura en el catálogo. La fauna sin pacto tiene piezas definidas en los datos. Falta su ruta de fabricación mediante profesiones.
+Cada etapa necesita una muestra y solo existe si figura en el catálogo. Para el equipo ordinario, estudia la familia con la mano vacía y usa `/origins fabricar <especie>`. Consulta el [sistema de progresión](skill-trees.md).
 
 ## Guardado y límites
 

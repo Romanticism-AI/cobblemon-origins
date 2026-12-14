@@ -125,7 +125,12 @@ public final class BondModel {
         if (f==null || !f.bindable()) return 0;
         if (species.equalsIgnoreCase(p.perfectSpecies())) return 100;
         boolean role=f.role().equals(p.role()), type=f.types().contains(p.affinity());
-        return role&&type?94:role||type?62:0;
+        if (role && type) return 94;
+        if (!role && !type) return 0;
+        // A partial match can resonate differently for siblings and for two players of the same class.
+        String key="origins:resonance:1|"+p.character()+"|"+species.toLowerCase(Locale.ROOT);
+        long roll=UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8)).getLeastSignificantBits();
+        return (roll & 3L)==0 ? 94 : 62;
     }
     public Bond start(Profile p, UUID individual, String species, int level, boolean riteComplete, Bond existing) {
         if(level<2 || level>10 || !riteComplete || existing!=null || cap(p,species)==0)

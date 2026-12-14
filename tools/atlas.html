@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORIGINS · Atlas de vínculos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#193336;font:15px/1.48 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}
+button{background:none;border:0}button:hover,select:hover{filter:brightness(.95);background-color:#f3e6cf}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c9792d}
+header{background:#112f33;color:#f8f4e8;display:flex;align-items:center;gap:20px;padding:18px 3vw;flex-wrap:wrap}
+header b{font:bold 23px Georgia;letter-spacing:5px}header small{margin-left:auto;color:#f9d6a1}
+small,.kicker{font-size:11px;font-weight:750;letter-spacing:1.45px;text-transform:uppercase}
+header svg{width:40px}main{display:grid;grid-template-columns:255px minmax(400px,1fr) minmax(310px,345px);max-width:1550px;margin:auto;gap:24px;padding:26px 3vw}
+input,select{padding:9px 10px;width:100%;background:#fffdf7;border:1px solid #cbcfc2;border-radius:6px}
+#filters{display:grid;gap:8px}aside{align-self:start;position:sticky;top:12px}
+#list{height:calc(100vh - 345px);min-height:300px;overflow:auto;margin-top:10px}
+#list button{display:flex;justify-content:space-between;align-items:center;border-radius:6px;width:100%;padding:9px 12px;text-align:left;font-weight:650}
+#list span{font-size:12px;font-weight:400}#list .sel,.sel{background:#1b5555;color:white}
+h1{font:normal 46px/1.12 Georgia;margin:6px 0 9px}h2{font:normal 25px/1.15 Georgia}
+h3{font-size:16px}small,.muted{color:#536660}.muted{font-size:13px}
+.card{background:#fffdf7;border:1px solid #d9d8cc;border-radius:12px;padding:18px;margin-bottom:14px}
+.chain,.flex{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chain{margin-top:15px}
+.chain button,.pill{border:1px solid #bccbc5;border-radius:40px;padding:5px 13px;font-size:13px}
+.strip{background:#174749;color:white;padding:20px;border-radius:10px;margin:16px 0}
+.strip p{color:#cce4de;margin-top:7px;font-size:14px}.strip small{color:#f9cd88}.strip h2{margin:6px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.route{border:1px solid #cbd4ca;padding:12px;border-radius:9px;text-align:left;background:#fff}
+.route.chosen{box-shadow:inset 0 0 0 2px #16645e;background:#e8f4ec}
+.route span{display:block;font-size:13px;margin:4px 0}.route b{font-size:15px;text-transform:capitalize}
+.node{border-left:2px solid #94b2a6;padding:6px 0 6px 12px;margin:8px 0 0 5px;position:relative}
+.node:before{content:'';background:#1e6057;position:absolute;left:-5px;top:15px;height:8px;width:8px;border-radius:100%}
+.locked{opacity:.57}.locked:before{background:#b1b4a9}.line{border-top:1px solid #e6e1d5;margin-top:11px;padding-top:11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:12px;border-radius:4px;background:#ffeed2;color:#825021;padding:3px 6px}
+code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+#level{padding:0;accent-color:#145651}#paths button{display:block;width:100%;text-align:left;padding:10px;border:1px solid #d2dacf;border-radius:7px;margin:8px 0}
+#paths button span{display:block;font-size:13px}#paths button.sel{border-color:#1b5555}
+.stats button{background:#eeeae1;border-radius:6px;padding:4px 10px}.stats button:disabled{opacity:.45}
+.stats .row{margin:8px 0}.eyebrow{color:#905122}#summary{font-size:14px}#summary strong{color:#156359}
+#count{margin-top:10px}.card>h2{margin-bottom:12px}.rank{font-variant-numeric:tabular-nums}
+@media(max-width:1080px){main{grid-template-columns:220px 1fr}#right{grid-column:2}aside{grid-row:1/3}}
+@media(max-width:720px){main{display:block;padding:14px}aside{position:static;margin-bottom:22px}#list{height:140px;min-height:0}#filters{grid-template-columns:1fr 1fr}#query{grid-column:1/-1}header{gap:8px}header small{margin-left:0}header b{font-size:19px}.card{padding:14px}.split{gap:5px}.route{padding:9px}h1{font-size:37px}}
+</style>
+<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.3 · Simulador local</small></header>
+<main>
+<aside><div id="filters"><input id="query" placeholder="Buscar especie o pieza" aria-label="Buscar especie o pieza">
+<select id="realm" aria-label="Reino"><option value="">Tres reinos</option><option>Articuno</option><option>Zapdos</option><option>Moltres</option></select>
+<select id="gen" aria-label="Generación"><option value="">Generaciones</option></select>
+<select id="pref" aria-label="Rol preferente"><option value="">Todos los roles</option></select>
+<select id="kind" aria-label="Disponibilidad de vínculo"><option value="">Todo el catálogo</option><option value="yes">Con vínculo</option><option value="no">Solo fauna</option></select></div>
+<div class="muted" id="count"></div><div id="list"></div></aside>
+<section id="center">
+<div id="identity"></div>
+<div class="card"><div class="row"><h2>Vínculo</h2><span id="points" class="tag"></span></div>
+<div id="tree"></div></div>
+<div class="card"><h2>Resultado de la combinación</h2><div id="summary"></div>
+<p class="muted line">Simulación de un posible límite según el rol. Las opciones dependen también del reino de origen y la afinidad. El servidor determina tu especie perfecta y revela su tope al 25%. El atlas no accede a tu partida.</p></div>
+</section>
+<section id="right">
+<div class="card"><div class="row"><h2>Personaje</h2><b id="lvl"></b></div>
+<input type="range" id="level" min="1" max="10" value="10" aria-label="Nivel humano">
+<div class="split"><label><small>Clase</small><select id="role"></select></label><label><small>Tope hipotético</small><select id="cap"><option value="0">0%</option><option value="62">62%</option><option value="94" selected>94%</option><option value="100">100%</option></select></label></div>
+<div class="line" id="paths"></div><label><small>Rama secundaria</small><select id="hybrid"></select></label><div class="muted">Desde nivel 6 puedes dedicar un punto a otra rama.</div></div>
+<div class="card stats"><h2>Atributos</h2><div id="allocation"></div>
+<label><small>Maestría · nivel 7</small><select id="mastery"></select></label>
+<p class="muted" id="cost"></p></div>
+<div class="card"><small>En el servidor</small><div id="cmd"></div></div>
+</section></main>
+<script>
+const data=/*CATALOG*/;
+const $=id=>document.getElementById(id), all=data.gear, roles=[...new Set(data.roles.map(x=>x.role))];
+const names=['potencia','temple','agilidad','espiritu'],labels=['Potencia','Temple','Agilidad','Espíritu'];
+const special=['Impacto · +2 potencia y −1 alcance','Presencia · +2 alcance y −1 potencia','Cadencia · −2 s de espera y −1 s de duración','Persistencia · +3 s de duración y +1 s de espera'];
+const capFirst=s=>s.charAt(0).toUpperCase()+s.slice(1),opt=(v,n=v)=>new Option(n,v);
+for(const r of roles){$('role').add(opt(r));$('pref').add(opt(r))}
+for(let n=1;n<=9;n++)$('gen').add(opt(n,'Generación '+n));
+let current=all.find(e=>e.species==='Luxray'),fork='alba',branch=0,secondary=-1,stats=[0,0,0,0],shown=all;
+$('role').value=current.role;
+function generation(s){return +data.paths[s]?.generation||1}
+function selectPiece(s){current=all.find(e=>e.species===s);fork='alba';$('role').value=current.role;branch=0;secondary=-1;render()}
+function filter(){
+ const q=$('query').value.toLowerCase(),r=$('realm').value.toLowerCase(),g=+$('gen').value,k=$('kind').value,c=$('pref').value;
+ shown=all.filter(e=>{let f=data.families[e.family];return (e.species+' '+e.name).toLowerCase().includes(q)&&(!r||f.realms==='all'||f.realms.includes(r))&&(!g||generation(e.species)===g)&&(!k||(!!data.paths[e.species])===(k==='yes'))&&(!c||e.role===c)});
+ if(shown.length&&!shown.includes(current))selectPiece(shown[0].species);else render();
+}
+function render(){
+ const e=current,s=e.species,f=data.families[e.family],t=data.paths[s],l=+$('level').value,role=$('role').value;
+ const shared=Object.values(data.families).filter(g=>g.class===role).map(g=>g.types.split(',').some(x=>f.types.split(',').includes(x)));
+ const same=role===e.role,possible=t&&(same||shared.includes(true));
+ const legal=[!t||(!same&&shared.includes(false)),possible&&(!same||shared.includes(false)),possible,t&&same];
+ Array.from($('cap').options).forEach((o,i)=>o.disabled=!legal[i]);
+ if($('cap').selectedOptions[0].disabled)$('cap').value=possible?'94':'0';
+ const rp=Math.floor(l/3),bp=l-1-rp,lim=t?+$('cap').value:0;
+ const mixed=secondary>=0 && rp>=2;
+ const path=data.roles.filter(b=>b.role===role),ar=path[branch],chosen=fork==='alba';
+ $('count').textContent=shown.length+' de '+all.length+' especies';
+ $('list').innerHTML=shown.map(x=>`<button class="${x===e?'sel':''}" data-s="${x.species}">${x.species}<span>${x.role}</span></button>`).join('')||'<p>Sin coincidencias. Cambia un filtro.</p>';
+ $('identity').innerHTML=`<small class="eyebrow">Generación ${generation(s)} · ${f.realms==='all'?'Tres reinos':f.realms.split(',').map(capFirst).join(' / ')}</small>
+ <h1>${s}</h1><p>${f.habitat} · ${f.wild.split(',').includes(s)?'Salvaje':'Evolución'} · ${t?e.role+' preferente':'Fauna sin pacto'}</p>
+ <div class="chain">${f.stages.split(',').map(x=>`<button class="${x===s?'sel':''}" data-s="${x}">${x}</button>`).join(' → ')}</div>
+ <div class="strip"><small>${e.kind} · Etapa ${e.stage}</small><h2>${e.name}</h2><p>${e.visual_direction}</p><p>${e.profession} · ${e.family_material} · Nv. ${e.stage*2} · ${e.stage*4} Q${e.stage}</p></div>`;
+ $('lvl').textContent='Nivel '+l;
+ $('cap').disabled=!t;
+ $('points').textContent=t?(possible?bp+' puntos de vínculo':'Sin afinidad posible'):'Sin árbol';
+ const steps=[10,25,50,62,94,100],depth=t?Math.min(bp,steps.filter(n=>lim>=n).length):0;
+ const rank=(n,txt)=>`<div class="node ${depth<n?'locked':''}"><b>${steps[n-1]}%</b> · ${txt}</div>`;
+ let pair=t?[t.path_a,t.follow_a,t.path_b,t.follow_b]:[];
+ const route=(i,n)=>`<button class="route ${fork===n?'chosen':''}" data-fork="${n}"><small>${n}</small>${[0,1].map(j=>`<div class="node ${depth<j+2?'locked':''}"><b>${steps[j+1]}% · ${pair[i+j]}</b><span>${data.effects[pair[i+j]]}</span></div>`).join('')}</button>`;
+ $('tree').innerHTML=t?rank(1,f.signature+' · técnica familiar')+'<div class="split">'+route(0,'alba')+route(2,'ocaso')+'</div>'+rank(4,'Dominio · +1 potencia')+rank(5,'Resonancia · +2 s de duración')+rank(6,'Plenitud · primer efecto de la otra senda y −1 s de espera')+'<p class="muted line">Selecciona Alba u Ocaso. Se muestra el máximo que permite tu nivel con la pieza equipada y en buen estado.</p>':'<p>Esta especie tiene equipo ordinario. Estudia su familia para fabricarlo. No concede técnicas de vínculo.</p>';
+ $('paths').innerHTML=`<h3>${ar.ability} · ${rp}/3</h3>`+path.map((b,i)=>`<button data-b="${i}" class="${i===branch?'sel':''}"><b>${b.name}</b><span>${[b.first,b.second,b.final].join(' → ')}</span></button>`).join('');
+ $('hybrid').replaceChildren(opt('-1','Concentrar puntos'));
+ path.forEach((x,i)=>{if(i!==branch)$('hybrid').add(opt(String(i),x.name+' · 1 punto'))});
+ $('hybrid').disabled=rp<2;
+ $('hybrid').value=String(mixed?secondary:-1);
+ let left=l-1-stats.reduce((a,b)=>a+b,0);
+ $('allocation').innerHTML=`<small>Por asignar · ${left}</small>`+stats.map((x,i)=>`<div class="row">${labels[i]} <div class="flex"><button data-a="${i}" data-d="-1" ${x?'':'disabled'}>−</button><b class="rank">${x}/3</b><button data-a="${i}" data-d="1" ${left&&x<3?'':'disabled'}>+</button></div></div>`).join('');
+ const old=$('mastery').value;
+ $('mastery').replaceChildren(opt('','Sin maestría'));
+ if(l>=7)stats.forEach((x,i)=>{if(x===3)$('mastery').add(opt(names[i],special[i].split(' ·')[0]))});
+ $('mastery').value=names.some((a,i)=>a===old&&stats[i]===3&&l>=7)?old:'';$('mastery').disabled=$('mastery').options.length===1;
+ const m=names.indexOf($('mastery').value);
+ $('cost').textContent=special[m]||'Requiere tres rangos en un mismo atributo.';
+ const mods=[ar.first,ar.second,ar.final].slice(0,rp-Number(mixed));
+ if(mixed)mods.push(path[secondary].first);
+ if(depth>1)mods.push(pair[chosen?0:2]);if(depth>2)mods.push(pair[chosen?1:3]);if(depth===6)mods.push(pair[chosen?2:0]);
+ const unique=[...new Set(mods)],bonus=mods.length-unique.length;
+ let power=3+stats[0]+(depth>=4)+(m===0?2:m===1?-1:0),radius=4+stats[1]+(m===0?-1:m===1?2:0);
+ let duration=3+stats[3]+2*(depth>=5)+bonus+(m===2?-1:m===3?3:0),cd=9-.75*stats[2]-(depth===6)+(m===2?-2:m===3?1:0);
+ $('summary').innerHTML=`<h3>${ar.ability} · ${ar.name}${mixed?' + '+path[secondary].name:''}</h3><p>Potencia ${power} · Alcance ${radius+({Hunter:9,Mage:4,Rogue:-1}[role]||0)} bloques · Duración base ${duration} s · Espera ${cd} s</p>`+unique.map(x=>`<p class="line"><strong>${capFirst(x)}</strong> · ${data.effects[x]}</p>`).join('')+(bonus?'<p>Repeticiones · +'+bonus+' s de duración</p>':'');
+ $('cmd').innerHTML=['equipo '+s,'fabricar '+s,'arbol',...Array(rp-Number(mixed)).fill('talento rol '+ar.branch),...(mixed?['talento rol '+path[secondary].branch]:[]),...(depth>=1?['aprender']:[]),...([fork,fork,'dominio','resonancia','plenitud'].slice(0,Math.max(0,depth-1)).map(n=>'talento vinculo '+n)),'rol'].map(c=>'<code>/origins '+c+'</code>').join('');
+}
+for(const id of ['realm','gen','pref','kind','query'])$(id).oninput=filter;
+$('role').onchange=()=>{branch=0;secondary=-1;render()};
+$('hybrid').onchange=()=>{secondary=+$('hybrid').value;render()};
+$('cap').onchange=$('mastery').onchange=render;
+$('level').oninput=()=>{while(stats.reduce((a,b)=>a+b,0)>+$('level').value-1)stats[stats.indexOf(Math.max(...stats))]--;render()};
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s){
+ if(!shown.some(x=>x.species===d.s)){
+ for(const i of ['query','gen','realm','pref','kind'])$(i).value='';
+ shown=all;
+ }
+ selectPiece(d.s);return}if(d.fork)fork=d.fork;if(d.b!==undefined){branch=+d.b;secondary=-1}if(d.a!==undefined)stats[+d.a]+=+d.d;render()});
+render();
+</script></html>

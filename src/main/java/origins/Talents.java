@@ -7,6 +7,11 @@ import static origins.Adventure.check;
 /** Immutable choices. Rank costs and prerequisites are also replayed when reading saves. */
 public final class Talents {
     public static final List<String> ATTRIBUTES = List.of("potencia","temple","agilidad","espiritu");
+    public static final Map<String,String> MASTERY=Map.of(
+            "potencia","Impacto · +2 potencia, −1 bloque de alcance",
+            "temple","Presencia · +2 bloques de alcance, −1 potencia",
+            "agilidad","Cadencia · −2 s de espera, −1 s de duración",
+            "espiritu","Persistencia · +3 s de duración, +1 s de espera");
     public static final List<String> NODES = List.of("alba","ocaso","dominio","resonancia","plenitud");
     public static final Map<String,String> EFFECTS = Map.ofEntries(
         Map.entry("brasa","Enciende al objetivo"), Map.entry("escarcha","Ralentiza en área"),
@@ -19,13 +24,14 @@ public final class Talents {
         Map.entry("empuje","Aleja al objetivo"), Map.entry("vigor","Concede fuerza"),
         Map.entry("coraza","Concede resistencia"), Map.entry("rastreo","Revela enemigos cercanos"),
         Map.entry("raiz","Inmoviliza al objetivo"));
-    public record Training(List<String> roles, List<String> attributes, long ready, int combatXp) {
+    public record Training(List<String> roles, List<String> attributes, long ready, int combatXp, String mastery) {
         public Training {
             roles = List.copyOf(roles);
             attributes = List.copyOf(attributes);
+            Objects.requireNonNull(mastery);
             check(ready>=0 && combatXp>=0 && combatXp<=720,"Espera de rol inválida");
         }
-        static Training empty() { return new Training(List.of(),List.of(),0,0); }
+        static Training empty() { return new Training(List.of(),List.of(),0,0,""); }
         int rank(String key) { return Collections.frequency(attributes,key); }
     }
     public record Branch(String role, String ability, String key, String name, List<String> effects) {}
@@ -77,6 +83,8 @@ public final class Talents {
         var t = h.training();
         for (String a : t.attributes)
             check(ATTRIBUTES.contains(a) && t.rank(a)<=3,"Atributo incorrecto o al máximo");
+        check(t.mastery.isEmpty() || (h.level()>=7 && ATTRIBUTES.contains(t.mastery) && t.rank(t.mastery)==3),
+                "La maestría requiere nivel 7 y tres rangos de ese atributo");
         check(new HashSet<>(t.roles).size()<=2,"Solo puedes combinar dos arquetipos");
         if (h.bond()==null) return;
         var path = h.bond().path();
@@ -111,8 +119,12 @@ public final class Talents {
     Hero spend(Hero h, String group, String key) {
         var t = h.training();
         Hero next = switch (group) {
-            case "rol" -> h.train(new Training(append(t.roles,key),t.attributes,t.ready,t.combatXp));
-            case "atributo" -> h.train(new Training(t.roles,append(t.attributes,key),t.ready,t.combatXp));
+            case "rol" -> h.train(new Training(append(t.roles,key),t.attributes,t.ready,t.combatXp,t.mastery));
+            case "atributo" -> h.train(new Training(t.roles,append(t.attributes,key),t.ready,t.combatXp,t.mastery));
+            case "maestria" -> {
+                check(t.mastery.isEmpty() && MASTERY.containsKey(key),"Solo puedes elegir una maestría");
+                yield h.train(new Training(t.roles,t.attributes,t.ready,t.combatXp,key));
+            }
             case "vinculo" -> {
                 check(h.bond()!=null,"Primero forma un vínculo");
                 yield h.linked(h.bond().train(append(h.bond().path(),key)));
@@ -126,7 +138,7 @@ public final class Talents {
         var m = h.miner();
         var paid = m.stock().pay(3,1);
         var next = h.withMiner(new Adventure.Miner(m.xp(),m.pick(),m.durability(),paid))
-                .train(new Training(List.of(),List.of(),h.training().ready,h.training().combatXp));
+                .train(new Training(List.of(),List.of(),h.training().ready,h.training().combatXp,""));
         return h.bond()==null ? next : next.linked(h.bond().train(List.of()));
     }
     static boolean active(Hero h) {
@@ -150,6 +162,13 @@ public final class Talents {
         int overlaps = t.roles.size()+Math.min(depth,2)+(depth==5?1:0)-effects.size();
         int ticks = 60+20*t.rank("espiritu")+(depth>=4?40:0)+20*overlaps;
         int cooldown = 180-15*t.rank("agilidad")-(depth==5?20:0);
-        return new Cast(power,ticks,cooldown,4+t.rank("temple"),Collections.unmodifiableSet(effects),depth>0);
+        int radius=4+t.rank("temple");
+        switch(t.mastery) {
+            case "potencia" -> { power+=2; radius--; }
+            case "temple" -> { radius+=2; power--; }
+            case "agilidad" -> { cooldown-=40; ticks-=20; }
+            case "espiritu" -> { ticks+=60; cooldown+=20; }
+        }
+        return new Cast(power,ticks,cooldown,radius,Collections.unmodifiableSet(effects),depth>0);
     }
 }

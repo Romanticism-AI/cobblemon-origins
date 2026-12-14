@@ -92,7 +92,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
     }
     public Hero victory(Hero h, UUID partnerAtKill) {
         var t=h.training();
-        var next=h.train(new Talents.Training(t.roles(),t.attributes(),t.ready(),Math.min(720,t.combatXp()+8)));
+        var next=h.train(new Talents.Training(t.roles(),t.attributes(),t.ready(),Math.min(720,t.combatXp()+8),t.mastery()));
         return h.bond!=null && h.bond.individual().equals(partnerAtKill) ? progress(next,250) : next;
     }
     private Hero progress(Hero h,int award) {

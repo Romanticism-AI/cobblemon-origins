@@ -251,6 +251,9 @@ public class OriginsTests implements FabricGameTest {
         state.update(id,h -> OriginsServer.talents.spend(h,"atributo","temple"));
         state.update(id,h -> OriginsServer.talents.spend(h,"rol","bastion"));
         state.update(id,h -> OriginsServer.talents.spend(h,"vinculo","alba"));
+        for (int i=0;i<30;i++) state.update(id,h -> game.victory(h,individual));
+        for (int i=0;i<2;i++) state.update(id,h -> OriginsServer.talents.spend(h,"atributo","temple"));
+        state.update(id,h -> OriginsServer.talents.spend(h,"maestria","temple"));
         var saved=state.update(id,h -> game.cast(h,20));
         state.switchTo(id,null);
         denied(() -> state.update(id,h -> game.pact(h,new UUID(91,3),"zapdos","Shinx")));

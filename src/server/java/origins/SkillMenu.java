@@ -79,9 +79,9 @@ final class SkillMenu {
             });
         })));
         var learn=literal("talento");
-        for (String group : List.of("atributo","rol","vinculo")) {
+        for (String group : List.of("atributo","rol","vinculo","maestria")) {
             var keys = new LinkedHashSet<String>();
-            if (group.equals("atributo")) keys.addAll(Talents.ATTRIBUTES);
+            if (group.equals("atributo") || group.equals("maestria")) keys.addAll(Talents.ATTRIBUTES);
             else if (group.equals("vinculo")) keys.addAll(Talents.NODES);
             else for (var role : BondModel.CLASSES) talents.branches(role).forEach(b -> keys.add(b.key()));
             var branch=literal(group);
@@ -117,6 +117,10 @@ final class SkillMenu {
                 +String.join(" → ",b.effects()),"talento rol "+b.key(),hint(b.effects()));
         for (String a : Talents.ATTRIBUTES)
             link(p,a+" "+t.rank(a)+"/3 · "+STATS.get(a),"talento atributo "+a,STATS.get(a));
+        if (!t.mastery().isEmpty()) p.sendMessage(Text.literal(Talents.MASTERY.get(t.mastery())),false);
+        else if (h.level()>=7) for (String a : Talents.ATTRIBUTES) {
+            if (t.rank(a)==3) link(p,Talents.MASTERY.get(a),"talento maestria "+a,"Elige una única maestría");
+        }
         if (h.bond()!=null) {
             var tree=talents.tree(h.bond().species());
             var path=h.bond().path();
