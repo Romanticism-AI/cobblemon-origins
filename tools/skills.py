@@ -10,9 +10,9 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
     for keys,effect in re.findall(r'case (.*?) -> "([a-z]+)";',source):
         for key in re.findall('"([^"]+)"',keys): signature[key]=effect
     group='@a[distance=..6,gamemode=!spectator,tag=or.init]'
-    enemy='@e[type=#origins:hostiles,tag=or.target,distance=..32]'
+    enemy='@e[predicate=origins:target,tag=!or.bound,tag=or.target,distance=..32]'
     def nearby(radius,max_count):
-        return f'@e[type=#origins:hostiles,distance=..{radius},sort=nearest,limit={max_count}]'
+        return f'@e[predicate=origins:target,tag=!or.bound,distance=..{radius},sort=nearest,limit={max_count}]'
     def buff(what,target='@s'):
         return 'effect give '+target+' '+what+' true'
     def hit(what): return buff(what,enemy)
@@ -72,7 +72,7 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
         empuje=[move(-1)],vigor=[buff('strength 4 0')],coraza=[buff('resistance 5 0')],
         rastreo=[buff('glowing 6 0',nearby(10,8))],raiz=[hit('slowness 3 10')])
     for k,v in fx.items(): fn('effect/'+k,*v)
-    fn('damage',*(test('hp',n,apply(f'damage @s {n} minecraft:magic by @a[tag=or.caster,limit=1]')) for n in range(1,19)))
+    fn('damage',test('hp','31..',put('hp',30)),*(test('hp',n,apply(f'damage @s {n} minecraft:magic by @a[tag=or.caster,limit=1]')) for n in range(1,31)))
     for s,t in species.items():
         f=families[t['family']]
         n=str(sid(f,s))

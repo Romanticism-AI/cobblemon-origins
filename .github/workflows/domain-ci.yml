@@ -21,24 +21,22 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-python@v5
         with:
-          distribution: temurin
-          java-version: '21'
+          python-version: '3.12'
+      - run: python3 -m pip install -r tools/requirements.txt
       - run: python3 tools/server.py
       - run: python3 tools/check_data.py
       - run: python3 tools/atlas.py
       - run: python3 tools/models.py
       - run: python3 tools/check_models.py
+      - run: python3 tools/world.py
+      - run: python3 tools/guide.py
+      - run: python3 tools/release.py
       - uses: actions/upload-artifact@v4
         with:
           name: origins-packs
           path: |
-            build/ORIGINS-Data.zip
-            README.md
-            docs/*.md
-            build/ORIGINS-Atlas.html
-            build/ORIGINS-Models.zip
-            build/ORIGINS-Blockbench.zip
-            build/ORIGINS-Galeria.html
+            build/ORIGINS-0.6.0-alpha.1.zip
+            build/ORIGINS-Tres-Coronas.html
           if-no-files-found: error

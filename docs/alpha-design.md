@@ -1,11 +1,22 @@
-# ORIGINS — decisiones de alfa y equipo por especie
-Este documento recoge el diseño objetivo. Consulta el [estado de la implementación](server-alpha.md) para distinguir lo disponible de lo previsto.
-- Tres reinos inspirados en Conquest (Articuno, Zapdos, Moltres); hábitats inspirados en Hisui, selección de nueve generaciones. Mapa prediseñado protegido, ruinas, sabios y desarrollo colectivo mediante estructuras por etapas. Nivel humano máximo 10; propuesta de tres bosses por reino, incluido santuario final con aura y huevo hibernante, bendición sin ventaja PvP acumulativa.
-- Warrior, Rogue, Hunter, Mage, Priest. Clase independiente de reino y oficio. Las asociaciones de equipo representan roles preferentes, no una prohibición universal de uso.
-- Drops convencionales sin calidad; Skinning es profesión separada, con botín adicional de especies elegibles para Cooking, Leatherworking y Tailoring. No simulación anatómica. Cada especie tiene material asociado, pero cantidades, tablas de drop y recetas pendientes.
-- Gathering: nodos compartidos, dos estados, extracción mediante golpes y reserva al primer recolector; regeneración fija por recurso, distribución híbrida; herramienta y nivel exigidos, herramientas por tier y reparación con materiales. Rendimiento por progresión, herramienta y azar. Tres calidades de gathering; bolsas especializadas. Profesiones básicas libres y dos especializaciones avanzadas. Fabricación por componentes de distintos oficios, ensamblaje final independiente del oficio que produjo cada pieza.
-- Cada especie autorizada, incluidas evoluciones no salvajes y fauna no vinculable, debe tener un arma, una pieza de armadura y un talismán identificables. Una línea conserva función y silueta, evoluciona por componentes nuevos sin eliminar identidad; reparar desgaste sin destruir objeto. La referencia visual del usuario inspira látigos de Bulbasaur/Ekans, escudos de Squirtle, espadas de Charmander y arcos de Pidgey; no se redistribuye la imagen ni se copia arte. Nombres ilustrativos.
-- Un equipo de fauna no vinculable conserva valor RPG ordinario; no concede técnicas de vínculo. Las ochenta familias vinculables cuentan con clase preferente. Los tipos de arma exóticos son propuestas sujetas a prueba de interacción servidor/cliente; por ejemplo la espada de Charmander es un foco de Mage, no obliga a cambiar de clase. Las armas de Beedrill y látigos pueden necesitar representación de ataque adaptada.
-- El rito asigna una única especie perfecta oculta de una familia local de la clase, y una afinidad elemental de la forma inicial. Topes 0/62/94/100 por especie y jugador. Hay un vínculo activo con UUID individual, sin Poké Balls. Puntos de skill y vínculo real, equipo de familia y requisitos de slot para activar; retirar equipo no borra aprendizaje. Se conserva el modelo anterior como punto de partida, cifras provisionales.
-- La integración usa exclusivamente datapack y paquete de recursos sobre Cobblemon en Minecraft 1.21.1. Las reglas de aparición y captura, el pacto, la minería y las técnicas tienen una primera implementación. La protección integral del mapa y el resto del contenido siguen pendientes.
-- Próximas validaciones: clientes reales, persistencia ante interrupciones y balance del recorrido. Continúan pendientes la fabricación por componentes, los asentamientos, la expansión y los nueve bosses. Las decisiones numéricas, el catálogo y las denominaciones son propuestas revisables. No se almacenan credenciales ni datos personales en el repositorio.
+# Decisiones y límites de Tres Coronas
+
+## Lo que se puede jugar
+
+Las tres cortes recuperan ruinas dedicadas a las aves. El mercado central une el norte helado, la llanura tormentosa del sudoeste y las tierras secas del sudeste. Los tres reinos tienen el mismo número de estaciones de recursos. El trazado de cada corte parte de una estructura común que se rota o refleja. Cambian el terreno, la paleta, los hitos, la fauna y los guardianes. Las minas descienden bajo la superficie hasta la primera arena.
+
+La elección de clase es independiente del reino y de los oficios. La campaña de nivel 1 a 10 permite explorar, progresar en vínculo, fabricar, especializarse, aportar a los atrios y desafiar a tres guardianes por reino. La cooperación se incentiva con aportes compartidos, intercambio y recompensas cercanas. Se puede jugar solo.
+
+Las 227 especies del catálogo tienen materiales distintos. Hay 205 vínculos posibles y 22 especies de fauna. Las evoluciones se pueden rastrear para fabricar sus piezas aunque no nazcan normalmente. La representación del pacto utiliza el UUID y las puntuaciones del personaje. Evolucionar modifica ese registro. El sistema de ORIGINS no añade un compañero físico que siga al jugador.
+
+## Referencias y decisiones de balance
+
+Se tomó como punto de partida la relación de un material con una familia en [Squirtle Hull](https://wiki.pokexgames.com/Squirtle_Hull) y el catálogo del [NPC Hugh](https://wiki.pokexgames.com/NPC_Hugh_\(Itens\)). Hay 53 filas con referencia de familia y 174 propuestas propias. La columna de referencia indica la inspiración, incluso cuando el nombre cambia para distinguir una evolución. Los sprites son originales. El 65 % de obtención, las fichas y los costes son valores de prueba de ORIGINS.
+
+La referencia de [Wynncraft](https://wynncraft.com/) orienta las rutas de recolección y oficios. La disponibilidad es compartida. El primer golpe válido reserva el recurso, la herramienta y la experiencia afectan al rendimiento, y la transformación depende de los materiales. La especialización produce componentes de grado III. El ensamblaje final se abre por estudio y nivel. No se redistribuyen mapas, modelos, texturas ni código de otros servidores.
+
+## Pendientes
+
+- Equilibrar la curva de 45 acciones hasta nivel 10, los precios y el tiempo de obtención con jugadores reales. Validar el cliente gráfico y la persistencia después de desconexiones prolongadas.
+- La calidad afecta a rendimiento y bonificaciones de transformación. Falta implementar la identificación, los minijuegos de extracción y forja, la influencia de la pureza sobre los atributos finales y las bolsas especializadas.
+- La reconstrucción cambia estructuras del atrio en tres hitos. Faltan la expansión urbana, las guerras de reinos, las rutas comerciales dinámicas y los sistemas de gobierno. Los sabios usan diálogos de chat y los guardianes usan entidades base de Minecraft.
+- La protección actual se apoya en aventura, el borde y reglas del mundo. Es una alfa para un entorno de prueba. Las interacciones de terceros, el comercio a gran escala y la resistencia a abusos no se han certificado.

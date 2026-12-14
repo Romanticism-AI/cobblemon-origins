@@ -43,7 +43,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 #choices button.sel{background:#185650;color:white}#choices b{display:block}#choices span{font-size:13px}
 #paths button:disabled{opacity:.56;cursor:default}#charm{width:auto;accent-color:#145651}
 </style>
-<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.5 · Simulador local</small></header>
+<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.6 · Simulador local</small></header>
 <main>
 <aside><div id="filters"><input id="query" placeholder="Buscar especie o pieza" aria-label="Buscar especie o pieza">
 <select id="realm" aria-label="Reino"><option value="">Tres reinos</option><option>Articuno</option><option>Zapdos</option><option>Moltres</option></select>
@@ -62,7 +62,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 <div class="card"><div class="row"><h2>Personaje</h2><b id="lvl"></b></div>
 <input type="range" id="level" min="1" max="10" value="10" aria-label="Nivel humano">
 <div class="split"><label><small>Clase</small><select id="role"></select></label><label><small>Tope hipotético</small><select id="cap"><option value="0">0%</option><option value="62">62%</option><option value="94" selected>94%</option><option value="100">100%</option></select></label></div>
-<div class="line" id="paths"></div><div id="choices"></div><p class="muted">Elige una habilidad y una variante. Reasignar las cuatro variantes cuesta 6 de cobre. Activa la barra desde /trigger origins.</p></div>
+<div class="line" id="paths"></div><div id="choices"></div><p class="muted">Elige una habilidad y una variante. Reasignar las cuatro variantes cuesta 6 fichas. Activa la barra desde /trigger origins.</p></div>
 <div class="card stats"><h2>Atributos · propuesta</h2><p>Simulación de balance. Estos puntos y maestrías aún no se aplican en el datapack.</p><div id="allocation"></div>
 <label><small>Maestría · nivel 7</small><select id="mastery"></select></label>
 <p class="muted" id="cost"></p></div>
@@ -106,7 +106,7 @@ function render(){
  $('identity').innerHTML=`<small class="eyebrow">Generación ${generation(s)} · ${f.realms==='all'?'Tres reinos':f.realms.split(',').map(capFirst).join(' / ')}</small>
  <h1>${s}</h1><p>${f.habitat} · ${f.wild.split(',').includes(s)?'Salvaje':'Evolución'} · ${t?e.role+' preferente':'Fauna sin pacto'}</p>
  <div class="chain">${f.stages.split(',').map(x=>`<button class="${x===s?'sel':''}" data-s="${x}">${x}</button>`).join(' → ')}</div>
- <div class="strip"><small>${e.kind} · Etapa ${e.stage}</small><h2>${e.name}</h2><p>${e.visual_direction}</p><p>${e.kit.map(k=>k.name).join(" · ")}</p><p>Nv. ${e.stage*2} · ${e.stage*4} de cobre</p></div>`;
+ <div class="strip"><small>${e.kind} · Etapa ${e.stage}</small><h2>${e.name}</h2><p>${e.visual_direction}</p><p>${e.kit.map(k=>k.name).join(" · ")}</p><p>Nv. ${e.stage*2} · Recetas en el mapa interactivo</p></div>`;
  $('lvl').textContent='Nivel '+l;
  $('cap').disabled=!t;
  $('points').textContent=t?(possible?lim+'% máximo':'Sin afinidad posible'):'Sin árbol';

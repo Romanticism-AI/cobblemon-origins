@@ -1,4 +1,4 @@
-# Armería 0.5
+# Armería 0.6
 
 La galería interactiva permite filtrar por especie, pieza y rol, girar la vista, cambiar de categoría y comparar evoluciones. La exportación de Blockbench se organiza por familia y etapa. Abre los archivos .bbmodel para editar las geometrías. Ninguno de estos dos recursos se instala en Minecraft.
 
@@ -9,3 +9,7 @@ El paquete de recursos controla los modelos en mano, inventario y suelo. Al vest
 El datapack registra los patrones y crea los objetos con identificadores CustomModelData en el intervalo 421000–423999. Conserva la columna series de art.tsv. Si usas otros paquetes que modifican esos objetos, revisa el orden de sus predicados.
 
 Los controles automáticos verifican la continuidad de los sólidos, los estados de uso, el enrutamiento de modelos, las texturas y la correspondencia geométrica con Blockbench. La galería se probó con navegador de escritorio y ancho móvil. Falta validar el renderizado en un cliente gráfico y abrir los proyectos en el editor.
+
+## Objetos con sprite
+
+Los 227 materiales especiales, 681 accesorios y 56 recursos, derivados y productos de taller se dibujan en lienzos de 24 × 24 píxeles con fondo transparente. Se generan con una silueta, la paleta de la familia y marcas del grado. El paquete aplica los modelos `item/generated` a `echo_shard` mediante CustomModelData. El atlas usa los mismos PNG. Los archivos se encuentran en `assets/origins_rpg/textures/item/sprite/` dentro de ORIGINS-Models.zip. Los objetos con sprite se editan por separado de los 707 proyectos 3D.

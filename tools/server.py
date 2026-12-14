@@ -100,7 +100,6 @@ def setup():
                'execute store result score @s or.seed run random value 0..999999',
                f'execute store result score @s or.roll run random value 1..{len(eligible)}',
                *(test('roll',k,call('affinity/'+f['id'])) for k,f in enumerate(eligible,1)),
-               'give @s minecraft:stone_pickaxe[minecraft:unbreakable={}] 1',
                say(realm.title()+' · '+role+' · Tu primera extracción abre el pacto.'),call('guide'))
         rite.append(menu(realm.title()+' ',*[button(role,10*i+j) for j,role in enumerate(classes,1)]))
     fn('rite',say('Elige una sola vez tu reino y tu clase.'),*rite)
@@ -185,7 +184,7 @@ def encounters():
                        call('cap/'+str(n)),guard('score @s or.cap matches 1..','Sin afinidad. Puedes fabricar su equipo.'),
                        *(f'execute store result score @s or.uuid{j} run data get entity {mob} Pokemon.UUID[{j}]' for j in range(4)),
                        put('mate',n),put('family',group),put('bond',10),put('path',0),
-                       'tag '+mob+' add or.bound',
+                       'tag '+mob+' add or.bound','tag '+mob+' remove or.wild',
                        menu(s+' · Vínculo inicial 10% · Tope ',score('cap'),'%',button('Forja',1))])
                 else: study.append(say('Fauna ordinaria. Puedes fabricar el equipo de su familia.'))
                 fn('study/'+s.lower(),*study)
@@ -210,7 +209,7 @@ def workshop():
     cats=['weapon','armor','charm','shield']
     fn('workshop',guard('score @s or.study matches 1..','Estudia primero una familia.'),
        save('id','study'),'scoreboard players operation @s or.roll = @s or.temp',
-       test('temp','65..68',call('refine')),test('roll','61..64',save('cat','roll')),
+       test('temp','65..68','return run '+call('refine')),test('roll','61..64',save('cat','roll')),
        test('roll','61..64',dynamic('craft')))
     fn('refine',put('roll',0),
        guard('items entity @s weapon.mainhand *[custom_data~{origins:{gear:1b}}]','Sostén la pieza que quieres refinar.'),
@@ -220,7 +219,7 @@ def workshop():
        'execute unless score @s or.roll = @s or.ready run return run '+say('Estudia la familia de la pieza.','red'),
        'execute store result score @s or.ready run data get entity @s SelectedItem.components."minecraft:custom_data".origins.next',
        guard('score @s or.ready matches 1..','Es la última etapa.'),
-       save('id','ready'),'scoreboard players operation @s or.roll = @s or.temp','scoreboard players remove @s or.roll 4')
+       save('id','ready'),'scoreboard players operation @s or.roll = @s or.temp','scoreboard players remove @s or.roll 4',save('cat','roll'),dynamic('craft'))
     fn('craft','$function origins:make/$(id)/$(cat)')
     for d in items.values():
         f=families[d['family']]
@@ -239,7 +238,7 @@ def workshop():
         if cat=='charm': meta+=',max_stack_size=1'
         item='minecraft:'+template(d)+'['+meta+']'
         commands=[guard(f'score @s or.lv matches {2*stage}..',f'Necesitas nivel {2*stage}.'),
-                  guard(f'score @s or.ore matches {4*stage}..',f'Necesitas {4*stage} de cobre.')]
+                  ]
         if stage==1:
             commands.append('execute store success score @s or.ready run give @s '+item+' 1')
         else:
@@ -248,7 +247,7 @@ def workshop():
             commands.extend([guard(f"items entity @s weapon.mainhand *[custom_model_data={prev['model']},custom_data~{{origins:{{species:{n-1},slot:\"{cat}\"}}}}]",'Sostén '+prev['name']+'.'),
                  'execute if items entity @s weapon.mainhand *[enchantments~[{}]] run return run '+say('Refinado cancelado para conservar tus encantamientos.','red'),
                  'execute store success score @s or.ready run item replace entity @s weapon.mainhand with '+item+' 1'])
-        commands.extend([guard('score @s or.ready matches 1','No se completó la forja.'),f'scoreboard players remove @s or.ore {4*stage}',say(d['name']+' · '+d['species'])])
+        commands.extend([guard('score @s or.ready matches 1','No se completó la forja.'),say(d['name']+' · '+d['species'])])
         fn(f'make/{n}/{61+cats.index(cat)}',*commands)
         if cat=='weapon' and not any(x['kind']=='shield' and x['species']==d['species'] for x in items.values()):
             fn(f'make/{n}/64',say('Esta familia no fabrica escudos.'))
@@ -261,13 +260,20 @@ def build():
     workshop()
     from skills import combat
     combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes,artists,families,species)
+    from field import integrate,write_advancements
+    integrate()
     with ZipFile(BUILD/'ORIGINS-Data.zip','w',ZIP_DEFLATED) as pack:
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in
                 [r'recipe/(?!iron_ball|light_ball|smoke_ball).*_ball[.]json',r'worldgen/structure_set/.*[.]json']]))))
         trims(pack)
+        write_advancements(pack)
+        pack.writestr('data/origins/item_modifier/repair.json',json.dumps(dict(function='minecraft:set_damage',damage=1.0,add=False)))
         for tag in ('load','tick'):
             pack.writestr(f'data/minecraft/tags/function/{tag}.json',json.dumps(dict(values=['origins:'+tag])))
+        pack.writestr('data/origins/predicate/target.json',json.dumps(dict(condition='minecraft:any_of',terms=[
+            dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='#origins:hostiles')),
+            dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='cobblemon:pokemon',nbt='{Tags:["or.wild"],Pokemon:{PokemonOriginalTrainerType:"NONE",PokemonData:["uncatchable"]}}'))])))
         pack.writestr('data/origins/predicate/sneaking.json',json.dumps(dict(condition='minecraft:entity_properties',entity='this',predicate=dict(flags=dict(is_sneaking=True)))))
         pack.writestr('data/origins/tags/block/passable.json',json.dumps(dict(values=['minecraft:'+b for b in 'air cave_air water short_grass tall_grass fern snow'.split()])))
         pack.writestr('data/origins/tags/entity_type/hostiles.json',json.dumps(dict(values=['minecraft:'+id for id in
@@ -280,4 +286,5 @@ def build():
     print('Datapack:',len(functions),'functions,',len(items),'items')
 
 if __name__=='__main__':
-    build()
+    from server import build as compile_datapack
+    compile_datapack()
