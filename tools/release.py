@@ -5,13 +5,13 @@ from collections import Counter
 from zipfile import ZipFile,ZIP_DEFLATED
 from cosmetics import ROOT,BUILD
 from trades import CAT,RECIPES,SPEC,GEAR,describe,skin
-from lands import DATA,REALMS,PLACES,NODES
+from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resonators,itinerary
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.6.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.7.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
-assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==984
+assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
 tags=Counter()
 uuids=set()
@@ -39,6 +39,7 @@ def check_region(path,terrain):
             assert uid not in uuids
             uuids.add(uid)
             tags.update(e['Tags'])
+            if e['id']=='minecraft:villager':assert 'or.sage' in e['Tags']
             for tag in ('or.hab','or.node'):
                 if tag in e['Tags']:
                     a,y,b=e['Pos']
@@ -78,28 +79,39 @@ for s in DATA:
     res=NODES[s['id']] if t=='node' else None
     atlas.append([address(s),dict(home='Hábitat',site='Lugar',node='Recurso')[t],s['name'],x,y+1,z,
                   res[0] if res else ', '.join(s.get('wild',[])),res[1] if res else '',res[5] if res else ''])
-atlas.append(['Mercado central','Lugar','Mercado de las Tres Coronas',0,71,0,'','',''])
+atlas.append(['Centro','Lugar',HUB,0,71,0,'Eira · 0 / 71 / -3','Taller · 0 / 71 / 21',''])
+routes=[['Reino','Destino','Descripción','Trayecto desde Tres Alas','Distancia mínima por tramos','Coto de caza','Alfa','Resonadores X / Y / Z']]
+for d in DATA:
+    if d['kind']!='site':continue
+    key,r=d['site'],d['r']
+    road,dist=itinerary(r,key)
+    alpha,points='',''
+    if key in BOSSES:
+        j=BOSSES.index(key)
+        alpha=ALPHAS[r][j]
+        points=' | '.join(xyz(dict(pos=p)) for p in resonators(r,j))
+    routes.append([REALMS[r],d['name'],d['desc'],' → '.join(PLACES[k][1][r] for k in road),dist,d['hunt'],alpha,points])
 with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.write(ROOT/'README.md','LEEME.md')
     for path in [*sorted((ROOT/'docs').glob('*.md')),*sorted((ROOT/'content').glob('*.tsv'))]:
         z.write(path,path.relative_to(ROOT).as_posix())
-    for title,rows in [('Drops',drops),('Equipo',equipment),('Taller',materials),('Mapa',atlas)]:
+    for title,rows in [('Drops',drops),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Rutas',routes)]:
         z.writestr('Tablas/'+title+'.csv',csv_text(rows))
     for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Models.zip']:
         z.write(BUILD/name,name)
     z.write(world/'level.dat','Tres-Coronas/level.dat')
     for folder in ('region','entities'):
-        for rx in (-1,0):
-            for rz in (-1,0):
+        for rx in range(-3,3):
+            for rz in range(-3,3):
                 region=world/folder/f'r.{rx}.{rz}.mca'
                 check_region(region,folder=='region')
                 z.write(region,region.relative_to(BUILD).as_posix())
     z.write(BUILD/'ORIGINS-Data.zip','Tres-Coronas/datapacks/ORIGINS-Data.zip')
     z.write(BUILD/'ORIGINS-Models.zip','Tres-Coronas/resources.zip')
     z.writestr('SHA1-recursos.txt',hashlib.sha1((BUILD/'ORIGINS-Models.zip').read_bytes()).hexdigest()+'\n')
-    assert [tags['or.'+t] for t in ('hab','node','sage','shop','arena','egg')]==[106,243,3,6,9,3]
+    assert [tags['or.'+t] for t in ('hab','node','sage','shop','arena','egg','res','post','hunt','hub')]==[181,414,1,7,9,3,18,6,24,1]
     assert {('or.hab' if d['kind']=='home' else 'or.node',*d['pos']) for d in DATA if d['kind']!='site'}==places
 with ZipFile(release) as z:
     assert not z.testzip() and len(set(z.namelist()))==len(z.namelist())
     assert not any(p.endswith(('.jar','.class','.exe','.dat_old')) for p in z.namelist())
-print('Verified 4096 chunks,',len(uuids),'distinct entities, all gathering and habitat locations.',release.name,release.stat().st_size)
+print('Verified 36864 chunks,',len(uuids),'distinct entities, all gathering and habitat locations.',release.name,release.stat().st_size)

@@ -197,9 +197,10 @@ def exchange():
         *(test('temp',140+i,call('order/'+str(i))) for i in range(8))])
     for r in range(3):
         route=[say('Primera expedición · '+REALMS[r])]
-        for k,tip in [('meadow','Cobre, madera y lino'),('pond','Pesca'),('camp','Fabrica componentes y equipo'),('mine','Desciende por la galería')]:
+        for k,tip in [('trail','Cobre, madera y lino'),('brook','Pesca'),('pasture','Estudia una familia'),('camp','Taller y puesto de viaje'),('mine','Desciende por la galería')]:
             a,h,b=here(r,k)
             route.append(say(f'{PLACES[k][1][r]} · {a}, {h+1}, {b} · {tip}','aqua'))
+        route.append(say('Taller central en 0 / 71 / 21. Vuelve por el sendero.'))
         route.append(menu(button('Guía',1),button('Oficios',82)))
         fn('route/'+str(r),*route)
     fn('route',*(test('realm',r+1,call('route/'+str(r))) for r in range(3)))

@@ -210,7 +210,7 @@ def export():
     total=0
     root='assets/'+NS+'/'
     with ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
-        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.6  •  Taller de los tres reinos'}})
+        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.7  •  Taller de los tres reinos'}})
         for d in sorted(designs(),key=lambda x:x['model']):
             id=d['id']
             colors=palette(d)

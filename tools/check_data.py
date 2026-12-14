@@ -20,6 +20,8 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
             functions[name[len(prefix):-len('.mcfunction')]]=pack.read(name).decode()
     for name,text in functions.items():
         for line in text.splitlines():
+            for x,y in re.findall(r'random value (\d+)\.\.(\d+)',line):
+                assert int(x)<int(y),(name,line)
             if not line.startswith('$'):
                 for target in re.findall(r'function origins:([a-z0-9_/]+)',line):
                     assert target in functions,(name,target)
@@ -52,17 +54,17 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     from lands import DATA,HOME,NODES,REALMS
     assert len(SPEC)==len(DROP)==len(rows('drops'))==len({v['name'] for v in DROP.values()})==227
     assert len(GEAR)==len({(g['n'],g['cat']) for g in GEAR})==len({g['model'] for g in GEAR})==1388
-    assert len({d['pos'] for d in DATA})==len(DATA)==394
+    assert len({d['pos'] for d in DATA})==len(DATA)==682
     assert {d['name'] for d in DATA if d['kind']=='home'}==set(HOME)==set(families)
     assert len(RECIPES)==36 and len(CAT)==964
     for realm in range(3):
         local=[d for d in DATA if d['r']==realm]
-        assert len([d for d in local if d['kind']=='site'])==15
-        assert len([d for d in local if d['kind']=='node'])==81
+        assert len([d for d in local if d['kind']=='site'])==29
+        assert len([d for d in local if d['kind']=='node'])==138
         assert {d['id'] for d in local if d['kind']=='node'}==set(range(len(NODES)))
         for name,f in families.items():
             allowed=f['realms']=='all' or REALMS[realm].lower() in f['realms'].split(',')
-            assert sum(d['kind']=='home' and d['name']==name for d in local)==int(allowed)
+            assert any(d['kind']=='home' and d['name']==name for d in local)==allowed
     assert all(not line.startswith('spawnpokemon ') for proc in functions.values() for line in proc.splitlines())
     for n,d in SPEC.items():
         key='drop/'+str(n)
@@ -89,4 +91,31 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     for i in range(9):
         for name in ('boss/win','boss/start','boss/keep','boss/reward','warning/','pulse/'):
             assert name+str(i) in functions
-    print('PASS: 227 species drops, 1,388 equipment recipes, 36 workshop recipes, 394 distinct points, 9 guardians')
+    print('PASS: 227 species drops, 1,388 equipment recipes, 36 workshop recipes, 682 distinct points, 9 guardians')
+    from lands import ALPHAS,HUNTS,PLACES,BOSSES,FAMILY
+    assert len({s for realm in ALPHAS for s in realm})==9
+    for r in range(3):
+        for j,s in enumerate(ALPHAS[r]):
+            i=r*3+j
+            assert s in DROP and 'species:"'+s.lower()+'"' in functions[f'boss/birth{i}']
+            assert 'generic.max_health modifier' in functions[f'boss/prepare{i}']
+            for k in range(2):assert f'or.res{i}_{k}' in functions[f'boss/start{i}']
+        for key,names in HUNTS.items():
+            assert sum(x.get('hunt')==True and x['site']==key and x['r']==r and x['name']==names[r] for x in DATA)==3
+    for f in FAMILY.values():
+        for s in f['wild'].split(','):
+            assert 'add or.'+f['behavior'] in functions['birth/'+s.lower()]
+    for name in ('ai/think','ai/guard','ai/hunt','ai/step','ai/melee','travel','town','hunt','guild'):
+        assert name in functions
+    print('PASS: one shared settlement, 24 hunts, 18 resonance triggers, wild behaviors and alpha spawns')
+    assert 'as @e[tag=or.champion] at @s run function origins:boss/keep' in functions['tick']
+    for i in range(12):
+        assert 'or.lock matches 38..48' in functions['gather/strike'+str(i)]
+        assert 'or.roll 12' in functions['gather/pay'+str(i)]
+    for p in ('spend','finish2','finish3','repair'):
+        assert 'data/origins/item_modifier/'+p+'.json' in pack.namelist()
+    assert functions['fine/play'].splitlines()[-2].endswith('origins:spend')
+    for k in range(8):
+        assert 'or.orders' in functions['guild/pay'+str(k)]
+    for k in range(4):
+        assert '#commons' in functions['town/pay'+str(k)]

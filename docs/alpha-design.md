@@ -2,9 +2,9 @@
 
 ## Lo que se puede jugar
 
-Las tres cortes recuperan ruinas dedicadas a las aves. El mercado central une el norte helado, la llanura tormentosa del sudoeste y las tierras secas del sudeste. Los tres reinos tienen el mismo número de estaciones de recursos. El trazado de cada corte parte de una estructura común que se rota o refleja. Cambian el terreno, la paleta, los hitos, la fauna y los guardianes. Las minas descienden bajo la superficie hasta la primera arena.
+Un único asentamiento reúne a los jugadores en una ruina común. Su única habitante fija es Eira. Los siete talleres usan funciones de proximidad. El norte tiene pinares, lagunas, fiordos y cumbres. El sudoeste se organiza en torno a praderas, bosque, humedales y torres. Al sudeste dominan las canteras, las sales, los oasis y los respiraderos volcánicos. Cada región conserva materiales de los tres grados y dispone de ocho cotos. Los emplazamientos tienen coordenadas propias y varios tipos de construcción se reutilizan entre regiones.
 
-La elección de clase es independiente del reino y de los oficios. La campaña de nivel 1 a 10 permite explorar, progresar en vínculo, fabricar, especializarse, aportar a los atrios y desafiar a tres guardianes por reino. La cooperación se incentiva con aportes compartidos, intercambio y recompensas cercanas. Se puede jugar solo.
+La elección de clase es independiente del reino y de los oficios. La campaña de nivel 1 a 10 permite explorar, progresar en vínculo, fabricar, especializarse, aportar al asentamiento y desafiar a tres guardianes por reino. La cooperación se incentiva con aportes compartidos, intercambio y recompensas cercanas. Se puede jugar solo.
 
 Las 227 especies del catálogo tienen materiales distintos. Hay 205 vínculos posibles y 22 especies de fauna. Las evoluciones se pueden rastrear para fabricar sus piezas aunque no nazcan normalmente. La representación del pacto utiliza el UUID y las puntuaciones del personaje. Evolucionar modifica ese registro. El sistema de ORIGINS no añade un compañero físico que siga al jugador.
 
@@ -17,6 +17,7 @@ La referencia de [Wynncraft](https://wynncraft.com/) orienta las rutas de recole
 ## Pendientes
 
 - Equilibrar la curva de 45 acciones hasta nivel 10, los precios y el tiempo de obtención con jugadores reales. Validar el cliente gráfico y la persistencia después de desconexiones prolongadas.
-- La calidad afecta a rendimiento y bonificaciones de transformación. Falta implementar la identificación, los minijuegos de extracción y forja, la influencia de la pureza sobre los atributos finales y las bolsas especializadas.
-- La reconstrucción cambia estructuras del atrio en tres hitos. Faltan la expansión urbana, las guerras de reinos, las rutas comerciales dinámicas y los sistemas de gobierno. Los sabios usan diálogos de chat y los guardianes usan entidades base de Minecraft.
-- La protección actual se apoya en aventura, el borde y reglas del mundo. Es una alfa para un entorno de prueba. Las interacciones de terceros, el comercio a gran escala y la resistencia a abusos no se han certificado.
+- La calidad modifica el rendimiento y el acabado. Implementamos una ventana de precisión al extraer y una prueba de señales en el taller. Las bolsas especializadas y una simulación más profunda de materiales siguen pendientes.
+- La reconstrucción tiene cuatro etapas. Quedan pendientes la expansión urbana, las guerras entre reinos, las rutas comerciales dinámicas y los sistemas de gobierno.
+- Las nueve mazmorras son encuentros breves con resonadores, un recinto y un alfa. Los alfas son entidades de Cobblemon con reglas de ORIGINS, mayor tamaño, salud adicional y señales de ataque. No requieren otro mod. Los enemigos se desplazan por pasos locales y pueden quedar bloqueados en terreno complejo. Las reglas de conducta se asignan por familia.
+- La protección actual se apoya en aventura, el borde y reglas del mundo. Las interacciones de terceros, el comercio a gran escala y la resistencia a abusos no se han certificado.

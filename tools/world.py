@@ -13,8 +13,8 @@ OUT=BUILD/'Tres-Coronas'
 OUT.mkdir(exist_ok=True,parents=True)
 (OUT/'datapacks').mkdir(exist_ok=True)
 rng=random.Random(420713)
-size=1024
-z,x=np.mgrid[-512:512,-512:512]
+size=SIZE
+z,x=np.mgrid[-HALF:HALF,-HALF:HALF].astype('int32')
 noise=np.random.default_rng(805)
 def field(step):
     a=noise.normal(size=(size//step+1,size//step+1))
@@ -23,12 +23,15 @@ def field(step):
     t=(coords-i)**2*(3-2*(coords-i))
     b=a[:,i]*(1-t)+a[:,i+1]*t
     return b[i,:]*(1-t[:,None])+b[i+1,:]*t[:,None]
-wobble=field(32)
-relief=field(64)*6+3*wobble+field(16)*1.6+field(8)*.58
-zone=np.argmin(np.stack([((x-a)**2+(z-b)**2)+wobble*4400*r for r,(a,b) in enumerate(CENTER)]),axis=0)
-coast=np.maximum(abs(x),abs(z))+wobble*9
-height=70+relief+np.maximum(coast-395,0)*.20
-height=np.where(coast>456,height-np.minimum(42,(coast-456)*1.7),height)
+wobble=field(64)
+relief=field(128)*5+3*wobble+field(32)*1.7+field(8)*.58
+zone=np.where(z < -268-np.abs(x)*.026+field(128)*38,0,np.where(x<field(128)*38,1,2))
+coast=np.maximum(abs(x),abs(z))+wobble*13
+height=72+relief+np.clip((coast-1200)*.045,0,14)
+height+=np.clip((-z-945)/23,0,24)+np.where(zone==2,5*np.round(field(128)),0)
+height=np.where(coast>1440,height-np.minimum(62,(coast-1440)*.83),height)
+heart=np.hypot(x,z)<340+wobble*23
+height=np.where(heart,70+relief*.45,height)
 height=np.maximum(56,np.minimum(108,height))
 paths=np.zeros_like(x,dtype=bool)
 protected=paths.copy()
@@ -36,7 +39,7 @@ water=paths.copy()
 bridge=paths.copy()
 routes=[]
 def patch(cx,cz,r):
-    a=np.s_[cz+512-r:cz+513+r,cx+512-r:cx+513+r]
+    a=np.s_[cz+HALF-r:cz+HALF+1+r,cx+HALF-r:cx+HALF+1+r]
     return a,np.hypot(x[a]-cx,z[a]-cz)
 def flatten(cx,cz,y,r,fade=10):
     a,d=patch(cx,cz,r+fade)
@@ -47,8 +50,11 @@ def route(points,width=3):
     routes.append(points)
     for (a,y,b),(c,v,d) in zip(points,points[1:]):
         N=max(abs(c-a),abs(d-b))
+        bend=min(N*.115,55)*(-1 if (a+b+c+d)%2 else 1)
         for j in range(N+1):
-            X,Z=round(a+(c-a)*j/N),round(b+(d-b)*j/N)
+            t=j/N
+            drift=bend*(math.sin(math.pi*t)+.34*math.sin(math.pi*3*t)+.11*math.sin(math.pi*7*t))
+            X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
             h=round(y+(v-y)*j/N)
             q,dist=patch(X,Z,width+6)
             weight=np.clip((width+6-dist)/6,0,1)
@@ -57,36 +63,61 @@ def route(points,width=3):
             protected[q]|=dist<=width+2
 
 for r in range(3):
-    # Broad stone spines over the main galleries.
-    a,b=xy(r,-111,-95)
-    height+=np.clip((70-np.hypot(x-a,z-b))*.47,0,23)
-    def road(*parts):
-        route([here(r,k) if isinstance(k,str) else (xy(r,*k[:2])[0],k[2],xy(r,*k[:2])[1]) for k in parts])
-    road('ruin',(24,9,70),'camp',(80,38,70),'pond','grove','pass')
-    road('ruin','meadow',(-77,43,71),'wood',(-65,122,73),'pass')
-    road('ruin',(-59,-14,70),(-86,-38,70),(-111,-29,70),'mine')
-    road('meadow',(-85,18,70),'den',(-176,-50,72),'ridge',(-77,-178,83),'peak')
-    road('ruin',(52,-38,72),'temple',(100,-115,76),'cliff',(70,-148,82),'peak')
-    road('pond','orchard',(130,-34,72),'temple')
-    road('wood',(-142,63,71),'den')
-    road('camp','orchard')
-    q=here(r,'pass')
-    route([q,[(12,71,-75),(-74,71,103),(80,72,83)][r],[(0,70,-30),(-40,70,32),(35,70,31)][r],(0,70,0)],4)
+    a,b=pos(r,'deep')
+    q,d=patch(a,b,80)
+    height[q]+=np.clip((80-d)*.42,0,22)
+    for link in LINKS:
+        route([here(r,k) for k in link.split()])
+    route([(0,70,0),here(r,'trail')],4)
+    route([here(r,'trail'),here(r,'pasture')])
+    route([here(r,'brook'),here(r,'pass')])
+    route([here(r,'camp'),here(r,'pond')])
+    if r:
+        route([here(r,'lookout'),here(r,'ford'),here(r,'marsh')])
+route([here(0,'ford'),(-980,77,-320),here(1,'thicket')])
+route([here(0,'lookout'),(1110,77,-326),here(2,'thicket')])
+route([here(1,'ford'),(0,70,1320),here(2,'ford')])
+for r in range(3):
     for key in PLACES:
-        if key!='deep':flatten(*[pos(r,key)[0],pos(r,key)[1],level(key)],20 if key!='mine' else 14)
-    # Separate water basins with shallow shelves and marked fishing piers.
-    for key in ('pond','grove'):
         a,b=pos(r,key)
-        q,dist=patch(a,b,22)
-        lake=dist<=17
+        if key!='deep':flatten(a,b,level(key),14 if key=='mine' else (33 if key in WET or key in BOSSES else 25),18)
+    for key in WET:
+        a,b=pos(r,key)
+        q,dist=patch(a,b,32)
+        lake=dist+1.4*wobble[q]<=23
         water[q]|=lake
-        height[q]=np.where(lake,66+np.minimum(2,np.maximum(0,dist-14)),height[q])
+        height[q]=np.where(lake,65+np.minimum(3,np.maximum(0,dist-17)),height[q])
         bridge[q]|=lake & paths[q]
-        for u in range(-18,19):
+        for u in range(-27,28):
             for v in (-1,0,1,2,3,7,8):
-                X,Z=xy(r,PLACES[key][0][0]+u,PLACES[key][0][1]+v)
-                bridge[Z+512,X+512]=True
-flatten(0,0,70,26)
+                X,Z=here(r,key,u,v)[::2]
+                bridge[Z+HALF,X+HALF]=True
+        for v in range(-27,28):
+            X,Z=here(r,key,0,v)[::2]
+            bridge[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]=True
+# Meltwater and tributaries. Preserve the deck height where a route crosses a river.
+rivers=np.zeros_like(paths)
+for line in [[(-1340,-1350),(-950,-1030),(-610,-845),(-350,-600),(30,-480),(330,-370),(748,-410),(1280,-540),(1528,-692)],
+    [(-1470,290),(-1060,460),(-622,712),(-463,1070),(-320,1430),(-217,1528)],
+    [(1404,31),(1180,405),(1010,675),(638,923),(310,1150),(136,1526)]]:
+    for (a,b),(c,d) in zip(line,line[1:]):
+        length=math.hypot(c-a,d-b)
+        for i in range(0,int(length)+1,2):
+            t=i/length
+            w=math.sin(t*math.pi*4)*35+math.sin(t*math.pi*11)*8
+            X,Z=round(a+t*(c-a)+(d-b)*w/length),round(b+t*(d-b)-(c-a)*w/length)
+            if max(abs(X),abs(Z))>1499:continue
+            q,dist=patch(X,Z,20)
+            rivers[q]|=dist<11+3*math.cos(t*math.pi*5)
+for r in range(3):
+    for k in PLACES:
+        q,d=patch(*pos(r,k),46)
+        rivers[q]&=d>45
+deck=np.rint(height).astype('int16')
+riverdeck=rivers & paths
+height[rivers]=60
+flatten(0,0,70,43,20)
+
 height=np.rint(height).astype('int16')
 water|=height<63
 # Y indexes represent actual world coordinates from 48 through 127.
@@ -103,12 +134,12 @@ for y in range(48,110):
     if y<=63: layer[(height<y)&water]=block('water')
     if y<=69: layer[(height<y)&water&(height>=63)]=block('water')
 def put(a,h,b,material):
-    blocks[h-48,b+512,a+512]=block(material)
+    blocks[h-48,b+HALF,a+HALF]=block(material)
 def box(a,h,b,c,j,d,material):
-    blocks[h-48:j-47,b+512:d+513,a+512:c+513]=block(material)
-def top(a,b):return int(height[512+b,512+a])
+    blocks[h-48:j-47,b+HALF:d+HALF+1,a+HALF:c+HALF+1]=block(material)
+def top(a,b):return int(height[HALF+b,HALF+a])
 def paint(mask,m):
-    blocks[height[mask]-48,z[mask]+512,x[mask]+512]=block(m)
+    blocks[height[mask]-48,z[mask]+HALF,x[mask]+HALF]=block(m)
 paint(zone==0,'grass_block')
 paint((zone==0)&(wobble>-.42),'snow_block')
 paint((zone==0)&(height>83),'packed_ice')
@@ -117,21 +148,29 @@ paint((zone==1)&(wobble>1.1),'moss_block')
 paint(zone==2,'red_sandstone')
 paint((zone==2)&(wobble>.18),'terracotta')
 paint((zone==2)&(height>82),'basalt')
+paint(heart,'grass_block')
 paint(water,'gravel')
 paint(paths&~water,'dirt_path')
 paint(paths&~water&(noise.random(zone.shape)<.20),'gravel')
 blocks[70-48,bridge]=block('spruce_planks')
+blocks[deck[riverdeck]-48,z[riverdeck]+HALF,x[riverdeck]+HALF]=block('oak_planks')
+for a,b in zip(x[riverdeck],z[riverdeck]):
+    if a%6==0 and b%4==0:box(a,60,b,a,int(deck[b+HALF,a+HALF])-1,b,'spruce_log')
 for a,b in zip(x[paths&~water],z[paths&~water]):
     if rng.random()<.009:
         # Inlaid guide stones are flush with the road.
         put(a,top(a,b),b,'ochre_froglight')
-for _ in range(8800):
-    a,b=rng.randint(-501,501),rng.randint(-501,501)
-    if protected[b+512,a+512] or water[b+512,a+512]:continue
-    r=zone[b+512,a+512]
+for _ in range(57000):
+    a,b=rng.randint(-1510,1510),rng.randint(-1510,1510)
+    if protected[b+HALF,a+HALF] or water[b+HALF,a+HALF]:continue
+    r=1 if heart[b+HALF,a+HALF] else zone[b+HALF,a+HALF]
     h=top(a,b)
-    if r==2 and rng.random()<.61:
-        box(a,h+1,b,a,h+rng.randint(1,4),b,'terracotta')
+    if r==2 and rng.random()<.79:
+        if rng.random()<.14:
+            ht=rng.randint(2,7)
+            box(a,h+1,b,a,h+ht,b,'red_sandstone')
+            put(a,h+ht+1,b,'terracotta')
+        else:put(a,h+1,b,'dead_bush')
         continue
     wood,leaf=[('spruce_log','spruce_leaves'),('oak_log','oak_leaves'),('acacia_log','acacia_leaves')][r]
     tall=rng.randint(5,9)
@@ -141,7 +180,7 @@ for _ in range(8800):
             for v in range(-rad,rad+1):
                 if u*u+v*v>(rad+.28)**2:continue
                 y=h+tall-2+j
-                if not blocks[y-48,b+512+v,a+512+u]:put(a+u,y,b+v,leaf)
+                if not blocks[y-48,b+HALF+v,a+HALF+u]:put(a+u,y,b+v,leaf)
 
 entities=defaultdict(list)
 def entity(kind,a,y,b,tags,**data):
@@ -152,7 +191,7 @@ def entity(kind,a,y,b,tags,**data):
 def title(a,h,b,name,color='gold'):
     entity('text_display',a,h,b,['or.sign'],text=S(json.dumps(dict(text=name,color=color,bold=True),ensure_ascii=False)),billboard=S('center'),alignment=S('center'),shadow=B(1),line_width=I(230))
 def villager(a,h,b,name,tag):
-    entity('villager',a,h,b,[tag],NoAI=B(1),Silent=B(1),CustomName=S(json.dumps(dict(text=name,color='gold'))),CustomNameVisible=B(1),VillagerData=C(type=S('minecraft:plains'),profession=S('minecraft:librarian'),level=I(4)))
+    entity('villager',a,h,b,[tag],NoAI=B(1),Silent=B(1),CustomName=S(json.dumps(dict(text=name,color='gold'))),CustomNameVisible=B(1),VillagerData=C(type=S('minecraft:plains'),profession=S('minecraft:nitwit'),level=I(4)))
 def circle(a,h,b,rad,m,ring=False):
     for u in range(-rad,rad+1):
         for v in range(-rad,rad+1):
@@ -186,7 +225,7 @@ def ruin(a,h,b,r):
             box(a+side*(j+1),y-1,b-10,a+side*(j+1),y+1,b-10,color)
     box(a,h+8,b-10,a,h+10,b-10,'gold_block')
     put(a,h+10,b-9,'sea_lantern')
-    villager(a,h+1,b-3,SAGES[r]+' · '+REALMS[r],'or.sage')
+    villager(a,h+1,b-3,SAGE+' · Sabia de las Tres Alas','or.sage')
     title(a,h+4,b-3,'Hablar · /trigger origins set 80')
 def hut(a,h,b,r):
     wood=['spruce_planks','oak_planks','acacia_planks'][r]
@@ -201,20 +240,34 @@ def hut(a,h,b,r):
     put(a,h+3,b,'lantern')
     for i,m in enumerate(['smithing_table','anvil','loom','stonecutter','cartography_table','crafting_table']):put(a-3+i,h+1,b-2,m)
     entity('marker',a,h+1,b,['or.shop'])
-    villager(a+3,h+1,b+1,'Intendencia · Taller','or.trader')
+
     title(a,h+3,b+3,'Taller · /trigger origins set 81','aqua')
-for r in range(3):
-    ruin(*here(r,'ruin'),r)
+ruin(0,70,0,1)
+title(0,77,0,HUB)
+title(0,73,5,'/trigger origins · Elige tu ruta','aqua')
+hut(0,70,21,1)
+entity('marker',0,71,0,['or.hub'])
+for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
+    stone=['packed_ice','waxed_cut_copper','red_sandstone'][r]
+    circle(a,70,b,6,stone,True)
+    for side in [-1,1]:
+        for j in range(5):
+            y=73+(j//2 if r==0 else j%3 if r==1 else (4-j)//2)
+            box(a+side*(j+1),y,b,a+side*(j+1),y+1,b,stone)
+    put(a,73,b,'glowstone')
+    title(a,77,b,REALMS[r]+' · Camino regional')
+    hut(*here(r,'ford'),r)
     hut(*here(r,'camp'),r)
     # Descending timber-supported gallery with spillways into a circular boss chamber.
     def slab(u,v,y,h,mat):
         a,b=xy(r,u,v)
         box(a,y,b,a,h,b,mat)
-    for t in range(-1,86):
+    for t in range(-1,94):
         floor=70-min(13,max(0,(t-6)//3))
-        half=6 if t<56 else 16
+        half=7 if t<52 else 20
         for du in range(-half-1,half+2):
-            u,v=-111+du,-43-t
+            mu,mv=local(r,'mine')
+            u,v=mu+du,mv-t
             slab(u,v,floor-1,floor+9,'stone' if r==0 else 'andesite' if r==1 else 'polished_basalt')
             if abs(du)>half:continue
             slab(u,v,floor+1,floor+6,'air')
@@ -226,16 +279,16 @@ for r in range(3):
     for key in ('den','temple','cliff','pass','ridge'):
         a,h,b=here(r,key)
         if key=='den':
-            for u in range(-17,18):
-                for v in range(-17,18):
+            for u in range(-22,23):
+                for v in range(-22,23):
                     if abs(u)<4 or abs(v)<4:continue
                     roof=h+7
                     box(a+u,h+1,b+v,a+u,roof,b+v,'stone')
-                    if u*u+v*v<256: box(a+u,h+1,b+v,a+u,roof-1,b+v,'air')
+                    if u*u+v*v<400: box(a+u,h+1,b+v,a+u,roof-1,b+v,'air')
             for t in [-9,9]: put(a+t,h+6,b+6,'sea_lantern')
         else:
             arch(a,h,b-6,'stone_bricks','chiseled_stone_bricks')
-            if key in ('cliff','temple'):
+            if key=='cliff':
                 for j in range(1,12):
                     circle(a+8,h+j,b-9,4,'stone_bricks',True)
                     box(a+7,h+j,b-5,a+9,h+j,b-5,'air') if j<4 else None
@@ -263,11 +316,11 @@ for r in range(3):
             for j in range(3):circle(a+u,h+5+j,b+v,3-j,'oak_leaves')
 # Regional landmarks, built away from the marked harvesting and encounter pads.
 for r in range(3):
-    for key in ['pond','grove']:
+    for key in WET:
         a,h,b=here(r,key)
         for u in range(-16,17,8):
-            xx,zz=xy(r,PLACES[key][0][0]+u,PLACES[key][0][1]-1)
-            if paths[zz+512,xx+512]:continue
+            xx,zz=xy(r,local(r,key)[0]+u,local(r,key)[1]-1)
+            if paths[zz+HALF,xx+HALF]:continue
             box(xx,66,zz,xx,72,zz,'spruce_log')
             put(xx,73,zz,'lantern')
     a,h,b=here(r,'camp')
@@ -310,11 +363,76 @@ for r in range(3):
                 put(a+dx,h,b+dz,'water' if abs(dx)==13 else 'moss_block')
                 if abs(dx)==9 and dz%2:put(a+dx,h+1,b+dz,'flowering_azalea')
 
+# Vaults are traversable on both axes. Each alpha chamber has its own material palette.
+for r in range(3):
+    accent=['blue_ice','waxed_cut_copper','red_sandstone'][r]
+    wall=['prismarine_bricks','deepslate_tiles','polished_blackstone_bricks'][r]
+    for key in ['temple','peak']:
+        a,h,b=here(r,key)
+        for radius in [15,26]:
+            for t in range(-radius,radius+1):
+                if abs(t)<=3: continue
+                for dx,dz in [(radius,t),(-radius,t),(t,radius),(t,-radius)]:
+                    rise=6 if (abs(t)%7==0 or abs(t)==radius) else 2 if key=='peak' else 4
+                    box(a+dx,h+1,b+dz,a+dx,h+rise,b+dz,wall)
+                    put(a+dx,h+rise+1,b+dz,'sea_lantern' if rise==6 else accent)
+            for dz in (-radius,radius):
+                arch(a,h,b+dz,wall,accent)
+        if key=='temple':
+            for dx,dz in [(9,9),(-9,-9),(9,-9),(-9,9)]:
+                box(a+dx,h+1,b+dz,a+dx,h+12,b+dz,wall)
+            for j in range(5):
+                circle(a,h+13+j,b,14-j,wall if j%2==0 else accent,True)
+            for side in [-1,1]:
+                box(a-9,h+12,b+9*side,a+9,h+12,b+9*side,accent)
+                box(a+9*side,h+12,b-9,a+9*side,h+12,b+9,accent)
+        # Mark two outer waypoints. Both are required to wake the guardian.
+        for side in (-1,1):
+            xx=a+side*20
+            circle(xx,h,b,3,accent)
+            put(xx,h,b,'sea_lantern')
+            title(xx,h+3,b,'Resonador · '+('Oeste' if side<0 else 'Este'))
+            entity('marker',xx,h+1,b,['or.res',f'or.res{r*3+BOSSES.index(key)}_{int(side>0)}'])
+    for idx,t in enumerate([21,47]):
+        xx,yy,zz=here(r,'mine',0,-t)
+        yy-=min(13,max(0,(t-6)//3))
+        put(xx,yy,zz,'sea_lantern')
+        title(xx,yy+3,zz,'Resonador de la mina · '+str(idx+1))
+        entity('marker',xx,yy+1,zz,['or.res',f'or.res{r*3}_{idx}'])
+    for k in ('roost','shelf','grave','haven','high','low','lookout','ford','thicket'):
+        a,h,b=here(r,k)
+        for j in range(8):
+            x1,z1=a+round(13*math.cos(j*.785+.36)),b+round(13*math.sin(j*.785+.36))
+            y1=h+{'grave':2,'haven':5,'lookout':9,'ford':3,'thicket':6,'high':7}.get(k,3)+j%3
+            mat='spruce_log' if k in ('roost','thicket') else wall if k in ('haven','grave','lookout') else ['stone','andesite','terracotta'][r]
+            box(x1,h+1,z1,x1,y1,z1,mat)
+            if k=='roost':
+                circle(x1,y1,z1,2,'hay_block')
+                put(x1,y1+1,z1,'calcite')
+            if k=='thicket':circle(x1,y1,z1,3,'oak_leaves')
+            if k in ('grave','haven','lookout','high'):put(x1,y1+1,z1,'sea_lantern' if j%2 else accent)
+        if k=='haven':
+            circle(a,h,b,8,'mossy_stone_bricks',True)
+            arch(a,h,b+8,wall,accent)
+        if k=='lookout':
+            for j in range(10):
+                box(a-1,h+1,b+9-j,a+1,h+1+j,b+9-j,wall)
+            box(a-4,h+10,b-7,a+4,h+10,b,accent)
+    for k in HUNTS:
+        a,h,b=here(r,k)
+        title(a,h+4,b-3,'Caza · '+HUNTS[k][r].title()+' · /trigger origins set 131','yellow')
+        entity('marker',a,h+1,b,['or.hunt','or.hunt_'+HUNTS[k][r]])
+    for k in ('camp','ford'):
+        a,h,b=here(r,k)
+        entity('marker',a,h+1,b,['or.post',f'or.post{r*2+int(k=="ford")}'])
+        title(a,h+3,b+6,'Viajes · /trigger origins set 132')
 for row in DATA:
     a,h,b=row['pos']
     kind=row['kind']
     if kind=='site':
-        if row['site'] not in BOSSES:title(a,h+5,b,row['name'],'aqua')
+        if row['site'] in ('camp','ford'):
+            title(a,h+4,b+6,row['name'],'aqua')
+        elif row['site'] not in BOSSES:title(a,h+5,b,row['name'],'aqua')
     elif kind=='node':
         i=row['id']
         if 6<=i<9:put(a,h,b,'grass_block')
@@ -326,15 +444,28 @@ for row in DATA:
             for j in (5,6):circle(a,h+j,b,2 if j==5 else 1,'oak_leaves')
         entity('interaction',a,h+1,b,['or.node','or.n'+str(i)],width=F(1.06),height=F(1.06),response=B(1))
     else:
-        if row['site'] not in ('pond','grove'):
+        if row['site'] not in WET:
             box(a,h+1,b,a,h+3,b,'air')
-        entity('marker',a,h+1,b,['or.hab'],data=C(family=S(row['name'])))
-circle(0,70,0,22,'stone_bricks')
-circle(0,70,0,16,'cut_sandstone',True)
-for r,(a,b) in enumerate([(0,-13),(-14,9),(14,9)]):hut(a,70,b,r)
-title(0,74,0,'MERCADO DE LAS TRES CORONAS','gold')
-title(0,72,0,'Elige tu reino · /trigger origins','aqua')
+        entity('marker',a,h+1,b,['or.hab']+(['or.pack'] if row['hunt'] else []),data=C(family=S(row['name'])))
+# Intersections have local signposts with real directions and coordinates.
+for r in range(3):
+    for k in ('trail','pass','camp','mine','haven','ford','pasture','wood','low','high','orchard'):
+        a,h,b=here(r,k)
+        near=[]
+        for chain in LINKS:
+            parts=chain.split()
+            for i,name in enumerate(parts):
+                if name==k:near.extend(parts[max(0,i-1):i]+parts[i+1:i+2])
+        if k=='mine':near.append('deep')
+        box(a+6,h+1,b+5,a+6,h+4,b+5,'spruce_log')
+        put(a+6,h+5,b+5,'sea_lantern')
+        for j,d in enumerate(dict.fromkeys(near)):
+            xx,zz=pos(r,d)
+            title(a+6,h+4.3-j*.47,b+5,PLACES[d][1][r]+f'  {xx} / {zz}','white')
+
 assert len(ids)<256
+assert len({tuple(e['UUID']) for batch in entities.values() for e in batch})==sum(map(len,entities.values()))
+assert sum(e['id']=='minecraft:villager' for batch in entities.values() for e in batch)==1
 print('Blocks',len(ids),'entities',sum(map(len,entities.values())),flush=True)
 
 def packed(data,bits):
@@ -358,8 +489,11 @@ def section(y,section_data,biome):
         if len(used)>1:bs['data']=packed(inv,max(4,(len(used)-1).bit_length()))
     return C(Y=B(y),block_states=bs,biomes=C(palette=A[S]([S('minecraft:'+biome)])))
 def chunk(cx,cz):
-    a,b=cx*16+512,cz*16+512
-    biome=['snowy_plains','plains','badlands'][zone[b+8,a+8]]
+    a,b=cx*16+HALF,cz*16+HALF
+    t=zone[b+8,a+8]
+    alt=height[b+8,a+8]
+    biome='meadow' if heart[b+8,a+8] else ['snowy_slopes','windswept_hills','eroded_badlands'][t] if alt>82 else ['snowy_taiga','forest','savanna'][t] if wobble[b+8,a+8]<0 else ['snowy_plains','plains','badlands'][t]
+    if water[b+8,a+8]:biome='river'
     sect=[section(-4,block('bedrock'),biome)]+[section(i,block('stone'),biome) for i in range(-3,3)]
     for k in range(5):
         subset=blocks[k*16:k*16+16,b:b+16,a:a+16]
@@ -395,23 +529,32 @@ def world_info():
     rules.update(keepInventory=S('true'),spawnRadius=S('0'),randomTickSpeed=S('0'),doImmediateRespawn=S('true'))
     data=C(DataVersion=I(3955),version=I(19133),Version=C(Name=S('1.21.1'),Id=I(3955),Series=S('main'),Snapshot=B(0)),
       LevelName=S('ORIGINS · Tres Coronas'),initialized=B(1),GameType=I(2),Difficulty=B(2),allowCommands=B(0),
-      SpawnX=I(0),SpawnY=I(71),SpawnZ=I(0),BorderSize=D(984),BorderSizeLerpTarget=D(984),BorderCenterX=D(0),BorderCenterZ=D(0),
+      SpawnX=I(0),SpawnY=I(71),SpawnZ=I(0),BorderSize=D(BORDER),BorderSizeLerpTarget=D(BORDER),BorderCenterX=D(0),BorderCenterZ=D(0),
       DragonFight=C(NeedsStateScanning=B(1),DragonKilled=B(0),PreviouslyKilled=B(0)),Time=L(6000),DayTime=L(6000),GameRules=rules,WorldGenSettings=settings,
       DataPacks=C(Enabled=A[S](['vanilla','fabric','cobblemon','fabric-convention-tags-v2','file/ORIGINS-Data.zip']),Disabled=A[S](['bundle','trade_rebalance'])))
     n.File({'Data':data},gzipped=True).save(OUT/'level.dat')
 def overview():
     from PIL import Image
-    surface=79-np.argmax(blocks[::-1]!=0,axis=0)
-    palette={'snow_block':'bad5d9','packed_ice':'77abc5','water':'327999','grass_block':'86a766','moss_block':'587a45','stone':'89817b','spruce_leaves':'315d58','oak_leaves':'42673c','acacia_leaves':'82833b','red_sandstone':'c58454','terracotta':'daaa72','basalt':'785656','dirt_path':'ffdc96','gravel':'ceb889','spruce_planks':'ad814c','stone_bricks':'9c9591'}
+    surface=np.zeros_like(height)
+    for i,layer in enumerate(blocks):surface[layer!=0]=i
+    palette={'snow_block':'bad5d9','packed_ice':'77abc5','water':'327999','grass_block':'86a766','moss_block':'587a45','stone':'89817b','spruce_leaves':'315d58','oak_leaves':'42673c','acacia_leaves':'82833b','red_sandstone':'c58454','terracotta':'daaa72','basalt':'785656','dirt_path':'ffdc96','gravel':'ceb889','spruce_planks':'ad814c','stone_bricks':'9c9591','oak_planks':'c89764','dead_bush':'ad7956'}
     rgb=np.array([list(bytes.fromhex(palette.get(k,'706567'))) for k in ids])
-    color=rgb[blocks[surface,z+512,x+512]]
+    color=rgb[blocks[surface,z+HALF,x+HALF]]
     gy,gx=np.gradient(surface.astype(float))
     image=Image.fromarray(np.uint8(np.clip(color*(1+np.clip((gy+gx)*.094,-.33,.25))[:,:,None],0,255)))
     image.save(BUILD/'relief.png')
     # Walkable block at foot level, two blocks of clearance. Allow a one-block step.
     from collections import deque
-    empty=np.isin(blocks,[block(k) for k in ('air','fern','short_grass','azure_bluet','allium')])
-    safe=empty[1:-1]&empty[2:]&~empty[:-2]&(blocks[:-2]!=block('water'))
+    # Limit memory to corridors, protected areas and the mine shafts, not the whole wilderness.
+    corridor=protected.copy()
+    for r in range(3):
+        a,b=pos(r,'mine')
+        c,d=pos(r,'deep')
+        corridor[min(b,d)+HALF-25:max(b,d)+HALF+26,min(a,c)+HALF-25:max(a,c)+HALF+26]=True
+    lookup=np.zeros(256,dtype=bool)
+    for k in ('air','fern','short_grass','azure_bluet','allium'):lookup[block(k)]=True
+    empty=lookup[blocks]
+    safe=empty[1:-1]&empty[2:]&~empty[:-2]&(blocks[:-2]!=block('water'))&corridor
     seen=set()
     queue=deque([(0,71,0)])
     while queue:
@@ -419,15 +562,15 @@ def overview():
         if (a,h,b) in seen:continue
         seen.add((a,h,b))
         for p,q in ((a-1,b),(a+1,b),(a,b-1),(a,b+1)):
-            if abs(p)>490 or abs(q)>490:continue
+            if abs(p)>=BORDER//2 or abs(q)>=BORDER//2:continue
             for y in (h,h+1,h-1):
-                if y<49 or y>126 or not safe[y-49,q+512,p+512]:continue
-                if y>h and not empty[h-46,b+512,a+512]:continue
-                if y<h and not empty[h-47,q+512,p+512]:continue
+                if y<49 or y>126 or not safe[y-49,q+HALF,p+HALF]:continue
+                if y>h and not empty[h-46,b+HALF,a+HALF]:continue
+                if y<h and not empty[h-47,q+HALF,p+HALF]:continue
                 if (p,y,q) not in seen:queue.append((p,y,q))
                 break
     bad=[]
-    for obj in DATA:
+    for obj in DATA+[dict(pos=(int(e['Pos'][0]-.5),int(e['Pos'][1]-1),int(e['Pos'][2]-.5))) for batch in entities.values() for e in batch if 'or.res' in e['Tags'] or 'or.shop' in e['Tags']]:
         a,h,b=obj['pos']
         if not any((a+i,y,b+j) in seen for i in range(-2,3) for j in range(-2,3) for y in range(h,h+3)):bad.append(obj['pos'])
     print(len(seen),'reachable positions. Inaccessible locations:',bad,flush=True)
@@ -435,7 +578,7 @@ def overview():
 if __name__=='__main__':
     overview()
     world_info()
-    for rx in (-1,0):
-        for rz in (-1,0):
+    for rx in range(-3,3):
+        for rz in range(-3,3):
             for kind in ['region','entities']:save_region(rx,rz,kind)
             print('Region',rx,rz,flush=True)

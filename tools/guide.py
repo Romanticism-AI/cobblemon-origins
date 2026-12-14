@@ -1,6 +1,6 @@
 """Standalone field atlas generated from the actual world, item sprites and crafting tables."""
 from cosmetics import BUILD,ROOT
-from lands import DATA,REALMS,PLACES,NODES,BOSS_NAMES,BOSSES
+from lands import DATA,REALMS,PLACES,NODES,BOSS_NAMES,BOSSES,HUB,ALPHAS,FAMILY,resonators,itinerary
 from trades import CAT,RECIPES,GEAR,SPEC,skin
 from zipfile import ZipFile
 import json,base64
@@ -19,7 +19,16 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as z:
         for k,count in g['cost'].items():
             assert 'clear @s minecraft:echo_shard[custom_data~{origins:{mat:'+str(k)+'}}] '+str(count)+'\n' in text
 assert len(set(icons.values()))==len(icons)==964
-data=dict(land=DATA,realms=REALMS,nodes=NODES,cat=CAT,icons=icons,recipes=RECIPES,gear=GEAR,spec=SPEC,bosses=BOSSES,names=BOSS_NAMES,
+for d in DATA:
+    if d['kind']!='site':continue
+    key,r=d['site'],d['r']
+    d['route'],d['distance']=itinerary(r,key)
+    if key in BOSSES:
+        j=BOSSES.index(key)
+        d['res']=resonators(r,j)
+        d['alpha']=ALPHAS[r][j]
+central=dict(kind='site',r=3,site='hub',name=HUB,pos=(0,70,0))
+data=dict(land=[central,*DATA],realms=[*REALMS,'Asentamiento'],behavior={k:f['behavior'] for k,f in FAMILY.items()},nodes=NODES,cat=CAT,icons=icons,recipes=RECIPES,gear=GEAR,spec=SPEC,bosses=BOSSES,names=BOSS_NAMES,
           hides={n:skin(n) for n in SPEC})
 html=(ROOT/'tools/guide.html').read_text().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('MAP_IMAGE',img((BUILD/'relief.png').read_bytes()))
 (BUILD/'ORIGINS-Tres-Coronas.html').write_text(html,encoding='utf-8')

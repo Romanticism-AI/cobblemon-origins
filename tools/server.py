@@ -28,6 +28,10 @@ def score(key):
     return dict(score=dict(name='@s',objective='or.'+key),color='yellow')
 def put(key,n):
     return f'scoreboard players set @s or.{key} {n}'
+def roll(key,lo,hi):
+    assert lo<=hi
+    if lo==hi:return put(key,lo)
+    return f'execute store result score @s or.{key} run random value {lo}..{hi}'
 def test(key,n,cmd):
     return f'execute if score @s or.{key} matches {n} run '+cmd
 def guard(condition,msg):
@@ -98,7 +102,7 @@ def setup():
             eligible=[f for f in families.values() if f['class']==role and f['realms'] in ('all',realm)]
             fn(name,put('class',j),put('realm',i),put('lv',1),
                'execute store result score @s or.seed run random value 0..999999',
-               f'execute store result score @s or.roll run random value 1..{len(eligible)}',
+               roll('roll',1,len(eligible)),
                *(test('roll',k,call('affinity/'+f['id'])) for k,f in enumerate(eligible,1)),
                say(realm.title()+' · '+role+' · Tu primera extracción abre el pacto.'),call('guide'))
         rite.append(menu(realm.title()+' ',*[button(role,10*i+j) for j,role in enumerate(classes,1)]))
@@ -163,8 +167,8 @@ def encounters():
         types=[elements.index(e)+1 for e in f['types'].split(',')]
         if f['class']!='-':
             fn('affinity/'+fam,
-               f'execute store result score @s or.perfect run random value {group*10+1}..{group*10+len(stages)}',
-               f'execute store result score @s or.roll run random value 1..{len(types)}',
+               roll('perfect',group*10+1,group*10+len(stages)),
+               roll('roll',1,len(types)),
                *(test('roll',i,put('type',t)) for i,t in enumerate(types,1)))
         for i,s in enumerate(stages,1):
             n=sid(f,s)
@@ -262,17 +266,21 @@ def build():
     combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes,artists,families,species)
     from field import integrate,write_advancements
     integrate()
+    from finishing import quality,modifiers
+    quality()
     with ZipFile(BUILD/'ORIGINS-Data.zip','w',ZIP_DEFLATED) as pack:
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in
                 [r'recipe/(?!iron_ball|light_ball|smoke_ball).*_ball[.]json',r'worldgen/structure_set/.*[.]json']]))))
         trims(pack)
         write_advancements(pack)
+        modifiers(pack)
         pack.writestr('data/origins/item_modifier/repair.json',json.dumps(dict(function='minecraft:set_damage',damage=1.0,add=False)))
         for tag in ('load','tick'):
             pack.writestr(f'data/minecraft/tags/function/{tag}.json',json.dumps(dict(values=['origins:'+tag])))
         pack.writestr('data/origins/predicate/target.json',json.dumps(dict(condition='minecraft:any_of',terms=[
             dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='#origins:hostiles')),
+            dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='cobblemon:pokemon',nbt='{Tags:["or.champion"]}')),
             dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='cobblemon:pokemon',nbt='{Tags:["or.wild"],Pokemon:{PokemonOriginalTrainerType:"NONE",PokemonData:["uncatchable"]}}'))])))
         pack.writestr('data/origins/predicate/sneaking.json',json.dumps(dict(condition='minecraft:entity_properties',entity='this',predicate=dict(flags=dict(is_sneaking=True)))))
         pack.writestr('data/origins/tags/block/passable.json',json.dumps(dict(values=['minecraft:'+b for b in 'air cave_air water short_grass tall_grass fern snow'.split()])))

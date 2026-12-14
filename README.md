@@ -1,6 +1,8 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.6.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.7.0-alpha.1
 
-Explora tres reinos desde sus ruinas, reúne recursos compartidos, estudia una familia local y fabrica equipo con los materiales de cada especie. El mundo prediseñado incluye las rutas, los hábitats y los talleres. La partida comienza en el mercado central. Al elegir tu corte apareces en su atrio.
+Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
+
+El mundo ocupa 3.072 × 3.072 bloques pregenerados con un borde de 3.024. Incluye 87 parajes regionales, 24 cotos, 181 puntos de fauna, 414 nodos y nueve Pokémon alfa. La versión 0.7 requiere **un mundo nuevo**. No mezcles sus carpetas con la partida 0.6.
 
 ## Instalación
 
@@ -14,19 +16,25 @@ Usa una instancia de prueba de Minecraft Java 1.21.1 con Java 21, Fabric Loader 
 
 ## Primera expedición
 
-Para seguir este ejemplo elige Articuno y Warrior. Visita a Eira en el Atrio de la Escarcha. Consulta «Ruta inicial» con `/trigger origins set 117`. Las coordenadas se indican en orden X, Y, Z.
+Para seguir este ejemplo elige Articuno y Warrior. Habla con Eira en 0 / 71 / −3 con `/trigger origins set 80`. Consulta «Ruta inicial» con `/trigger origins set 117`. Las coordenadas se indican en orden X, Y, Z.
 
-1. En el Prado de Campanillas, cerca de −48, 71, −248, extrae al menos **3 Copper y 4 Oak**. Usa el pico o el hacha de ORIGINS y da tres golpes espaciados en cada nodo. Tu primera extracción te lleva al nivel 2.
-2. Busca la familia de Squirtle en la Bahía del Deshielo, junto a 105, 71, −185. Acércate a cuatro bloques o menos y usa «Estudiar». El estudio desbloquea la familia en el taller. El pacto es opcional. Si aparece Wartortle podrás estudiar la línea, pero su material es distinto.
+1. En el Sendero del Abeto, cerca de 0, 71, −104, extrae al menos **3 Copper y 4 Oak**. Usa el pico o el hacha de ORIGINS y da tres golpes espaciados en cada nodo. Tu primera extracción te lleva al nivel 2.
+2. Busca la familia de Squirtle en la Bahía del Deshielo, junto a 410, 71, −655. Acércate a cuatro bloques o menos y usa «Estudiar». El estudio desbloquea la familia en el taller. El pacto es opcional. Si aparece Wartortle podrás estudiar la línea, pero su material es distinto.
 3. Derrota a un Squirtle salvaje marcado por el mapa con tu personaje hasta obtener **Squirtle Hull**. Las tijeras de Skinning en la mano secundaria añaden una Escama flexible. El drop especial es independiente de las tijeras. Un ejemplar vinculado queda fuera de la tabla.
-4. Ve al Refugio del Abeto, cerca de 44, 71, −244. En «Taller → I» crea un Lingote I con 3 Copper, una Placa I con el lingote y 1 Oak, y un Listón I con 3 Oak.
+4. Ve al Refugio del Abeto, cerca de 35, 71, −835. En «Taller → I» crea un Lingote I con 3 Copper, una Placa I con el lingote y 1 Oak, y un Listón I con 3 Oak.
 5. En «Equipo → Escudo» combina la placa, el listón y Squirtle Hull para obtener **Turtle Shield**. Si quieres un anillo, guarda otro Hull, prepara un Lingote I y un Engaste I con 2 Copper y 1 Trout. Equípalo en la séptima u octava posición de la barra.
+
+## Cómo orientarte
+
+El taller central está en 0 / 71 / 21. Puedes volver después de la primera extracción para procesar materiales, consultar los pedidos y preparar comida. Los tres senderos iniciales están al norte, suroeste y sureste. En el atlas pulsa un lugar para consultar su ruta desde la ruina. La línea une hitos. Los caminos reales siguen curvas.
+
+Entra a un coto y abre `/trigger origins set 131`. Derrota a tres miembros de la familia indicada dentro de la zona. Para las mazmorras activa primero los dos resonadores de cada recinto. Abre `/trigger origins set 84` en el círculo. El primer desafío de Articuno está al fondo de la Mina del Eco. Los dos resonadores están en el descenso.
 
 ## Guías incluidas
 
 - **ORIGINS-Tres-Coronas.html** contiene el mapa interactivo. Busca una especie, pulsa una pieza y alterna entre el coste de la etapa y el total desde la base. Pulsa un componente para ver su profesión y llegar a sus recursos. Funciona sin conexión salvo los enlaces de referencia.
 - **ORIGINS-Atlas.html** describe las clases, vínculos y habilidades. **ORIGINS-Galeria.html** muestra la armería 3D. **ORIGINS-Blockbench.zip** contiene los proyectos editables.
-- **Tablas/** contiene cuatro CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.
+- **Tablas/** contiene cinco CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.
 - Consulta [reglas de la partida](docs/server-alpha.md), [habilidades](docs/skill-trees.md), [modelos](docs/models.md) y [alcance de la alfa](docs/alpha-design.md).
 
 ## Generar desde el repositorio

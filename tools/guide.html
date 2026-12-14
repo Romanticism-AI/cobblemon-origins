@@ -25,13 +25,21 @@ select{min-width:0}.legend{font-size:13px;color:#52675f}.desc{font-size:13px;fon
 @media(min-width:1100px){#view{max-width:min(76vh,850px)}section{max-width:min(76vh,850px)}}
 @media(max-width:890px){main{display:block;padding:16px 4%}section{position:static;max-width:640px;margin:auto}header small{display:none}header>span{font-size:13px}h1{font-size:30px}aside{padding-top:18px}button{padding:7px 9px}.pin{width:19px;height:19px;font-size:11px}.maplabel{font-size:10px;padding:4px 6px}}
 @media(max-width:410px){#results{grid-template-columns:1fr}.maplabel{font-size:9px}.tab{font-size:13px}header strong{font-size:19px}header{gap:8px}}
+#world .minor{font-size:0;width:12px;height:12px;border-width:1.5px}
+.pin.hunt{background:#805122}.pin.hub{width:29px;height:29px;background:#193532;color:#ffe198;border-color:#ffe198;z-index:4}
+#view .pin.current{background:#fff1b2;color:#203834;border-color:#804928}
+#layers{display:flex;gap:5px;flex-wrap:wrap}#layers button{font-size:13px;padding:5px 10px}
+#path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.steps{padding-left:19px}.steps li{margin:8px 0}.steps button{text-align:left}
+small{overflow-wrap:anywhere}#details h2{overflow-wrap:anywhere}.route{font-size:14px}.route .pick{padding:4px 7px}
+@media(max-width:600px){#world .minor{width:8px;height:8px}.pin.hub{width:21px;height:21px}}
 </style>
-<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.6</small></header>
+<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.7</small></header>
 <main><section>
-<div class="row spread"><h1>Tres Coronas</h1><small>1.024 × 1.024</small></div>
+<div class="row spread"><h1>Tres Coronas</h1><small>3.072 × 3.072</small></div>
 <div class="row" id="realms"></div>
-<div id="view"><div id="world"><img src="MAP_IMAGE" alt="Mapa de terreno real de Tres Coronas"><div id="marks"></div></div><div class="compass">↑ N</div><div id="coord">X 0　Z 0</div></div>
-<div class="row legend"><b>✦ Ruinas</b>　◆ Taller　⛏ Mina　<span class="dotlabel">⚔ Guardián</span>　● Paraje</div>
+<div id="layers" class="row"></div><div id="view"><div id="world"><img src="MAP_IMAGE" alt="Mapa de terreno real de Tres Coronas"><svg id="path" viewBox="0 0 3072 3072"></svg><div id="marks"></div></div><div class="compass">↑ N</div><div id="coord">X 0　Z 0</div></div>
+<div class="row legend"><b>✦ Ruina central</b>　◆ Taller　⛏ Mina　<span class="dotlabel">⚔ Alfa</span>　◈ Coto</div>
 <div class="row spread"><select id="where" aria-label="Lugar"></select><button id="reset">Ver todo</button></div>
 </section>
 <aside><nav class="row"><button class="tab" data-tab="sites">Lugares</button><button class="tab" data-tab="dex">Especies</button><button class="tab" data-tab="craft">Profesiones</button></nav>
@@ -40,38 +48,67 @@ select{min-width:0}.legend{font-size:13px;color:#52675f}.desc{font-size:13px;fon
 <script>
 const D=/*DATA*/;
 const el=id=>document.getElementById(id),sites=D.land.filter(d=>d.kind==='site'),homes=D.land.filter(d=>d.kind==='home'),nodes=D.land.filter(d=>d.kind==='node'),dex=Object.keys(D.spec).map(Number),cats={weapon:'Arma',armor:'Armadura',charm:'Talismán',shield:'Escudo',ring:'Anillo',pendant:'Colgante',relic:'Reliquia'};
-let realm=-1,tab='sites',place=0,species=61,category='weapon',material=4000,fromBase=true,zoom=1,ox=0,oz=0;
+let layer='all',realm=-1,tab='sites',place=0,species=61,category='weapon',material=4000,fromBase=true,zoom=1,ox=0,oz=0;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),icon=(i,b='')=>'<img alt="" class="icon '+b+'" src="'+D.icons[i]+'">', btn=(label,a,v,on=false)=>'<button class="pick '+(on?'on':'')+'" data-'+a+'="'+v+'">'+label+'</button>',xyz=p=>p[0]+' / '+(p[1]+1)+' / '+p[2],loc=d=>sites.findIndex(x=>x.r===d.r&&x.site===d.site);
 const gear=n=>D.gear.filter(g=>g.n===n),hab=n=>homes.filter(h=>h.name===D.spec[n].family),first=n=>n-n%10+1;
 const asRow=v=>'<div class="row">'+v+'</div>', row=(k,count)=>'<div class="recipe"><b>'+count+'×</b>'+btn(icon(k)+D.cat[k].name,'mat',k)+'<span class="muted">'+(D.recipes[k]?.job||D.cat[k].species||'')+'</span></div>';
+const attitude={passive:'Pasivo · no inicia ataques',hostile:'Agresivo · persigue hasta 12 bloques',territorial:'Territorial · defiende un radio de 4 bloques',evasive:'Evasivo · huye al acercarte a 6 bloques'};
+const homeLabel=s=>D.realms[s.r]+' · '+s.name;
 function markers(focus=[]){
- el('realms').innerHTML=['Todo',...D.realms].map((r,i)=>btn(r,'realm',i-1,realm===i-1)).join('');
- zoom=realm<0?1:1.86;ox=realm<0?0:[242,0,474][realm];oz=realm<0?0:[0,439,439][realm];
- el('world').style.cssText='--inv:'+(1/zoom)+';transform:scale('+zoom+') translate('+(-ox/10.24)+'%,'+(-oz/10.24)+'%)';
- let style=([x,y,z])=>'left:'+((x+512)/10.24)+'%;top:'+((z+512)/10.24)+'%';
- let h=sites.map((s,i)=>{if(realm>=0&&s.r!==realm)return '';let boss=D.bosses.includes(s.site),lab=({ruin:'✦',mine:'⛏',camp:'◆'})[s.site]||(boss?'⚔':'•');return '<button title="'+s.name+'" aria-label="'+s.name+'" class="pin '+(boss?'boss ':['camp','ruin'].includes(s.site)?'strong ':'')+(place===i?'current':'')+'" data-site="'+i+'" style="'+style(s.pos)+'">'+lab+'</button>'}).join('');
- if(realm===-1)h+=[[0,0,-380],[-259,0,280],[256,0,277],[0,0,0]].map((p,i)=>'<span class="maplabel" style="'+style(p)+'">'+(D.realms[i]||'Mercado')+'</span>').join('');
+ el('layers').innerHTML=Object.entries({all:'Todo el mapa',hunt:'Cotos',boss:'Mazmorras',shops:'Talleres',fish:'Pesca'}).map(([k,t])=>btn(t,'layer',k,k===layer)).join('');
+ const chosen=sites[place],road=tab==='sites'&&chosen.route?[sites[0],...chosen.route.map(k=>sites[loc({r:chosen.r,site:k})])]:[];
+ const points=road.map(s=>(1536+s.pos[0])+','+(1536+s.pos[2])).join(' ');
+ el('path').innerHTML=points?'<polyline points="'+points+'" fill="none" stroke="#482f25" stroke-width="17" stroke-linejoin="round" opacity=".65"/><polyline points="'+points+'" fill="none" stroke="#ffe280" stroke-width="9" stroke-dasharray="15 8" stroke-linejoin="round"/>':'';
+ el('realms').innerHTML=['Mundo',...D.realms.slice(0,3)].map((r,i)=>btn(r,'realm',i-1,realm===i-1)).join('');
+ zoom=realm<0?1:[1.18,1.84,1.84][realm];ox=realm<0?0:[230,0,1402][realm];oz=realm<0?0:[0,1360,1360][realm];
+ if(realm===0&&place>0&&layer==='all'&&chosen.site!=='camp'){zoom=1.8;ox=Math.max(0,Math.min(1365,1536+chosen.pos[0]-850));oz=Math.max(0,Math.min(1365,1536+chosen.pos[2]-850))}
+ el('world').style.cssText='--inv:'+(1/zoom)+';transform:scale('+zoom+') translate('+(-ox/30.72)+'%,'+(-oz/30.72)+'%)';
+ let style=([x,y,z])=>'left:'+((x+1536)/30.72)+'%;top:'+((z+1536)/30.72)+'%';
+ let h=sites.map((s,i)=>{
+  let hub=s.site==='hub',boss=D.bosses.includes(s.site),shop=['camp','ford'].includes(s.site),mine=s.site==='mine';
+  if(realm>=0&&s.r!==realm&&!hub)return '';
+  if(!hub&&layer!=='all'&&!(layer==='hunt'&&s.hunt||layer==='boss'&&boss||layer==='shops'&&shop||layer==='fish'&&nodes.some(u=>u.id>=9&&loc(u)===i)))return '';
+  let lab=hub?'✦':boss?'⚔':shop?'◆':mine?'⛏':s.hunt?'◈':'•',cl=hub?'hub':boss?'boss':shop?'strong':s.hunt?'hunt':'';
+  if(realm<0&&layer==='all'&&!hub&&!boss&&!shop&&i!==place&&!s.hunt)cl+=' minor';
+  return '<button title="'+s.name+'" aria-label="'+s.name+'" class="pin '+cl+(place===i?' current':'')+'" data-site="'+i+'" style="'+style(s.pos)+'">'+lab+'</button>'}).join('');
+ if(realm===-1)h+=[[0,0,-1180],[-715,0,635],[791,0,828]].map((p,i)=>'<span class="maplabel" style="'+style(p)+'">'+D.realms[i]+'</span>').join('');
  el('marks').innerHTML=h+focus.map(d=>'<span class="dot" style="'+style(d.pos)+'"></span>').join('');
- el('where').innerHTML=sites.map((s,i)=>'<option value="'+i+'" '+(place===i?'selected':'')+'>'+D.realms[s.r]+' · '+s.name+'</option>').join('');
+ el('where').innerHTML=sites.map((s,i)=>'<option value="'+i+'" '+(place===i?'selected':'')+'>'+homeLabel(s)+'</option>').join('');
 }
 function list(){
  let q=norm(el('q').value),h='';
  if(!q){el('results').innerHTML='';return}
  for(let n of dex)if(norm([D.spec[n].s,D.cat[n].name,...gear(n).map(g=>g.name)].join(' ')).includes(q))h+=btn(icon(n)+D.spec[n].s,'mon',n);
  for(let [k,v] of Object.entries(D.cat))if(k>=4000&&norm(v.name+' '+(D.recipes[k]?.job||'')).includes(q))h+=btn(icon(k)+v.name,'mat',k);
- sites.forEach((s,i)=>{if(norm(s.name).includes(q))h+=btn(s.name,'site',i)});
+ sites.forEach((s,i)=>{if(norm([s.name,s.hunt||'',s.alpha||'',s.site==='hub'?'Eira':''].join(' ')).includes(q))h+=btn(s.name,'site',i)});
  el('results').innerHTML=h||'<p>Sin coincidencias.</p>';
 }
 function sitesPanel(){
  const s=sites[place],boss=D.bosses.indexOf(s.site),local=D.land.filter(d=>d.r===s.r&&d.site===s.site),near=local.filter(x=>x.kind==='home'),n=[...new Set(local.filter(x=>x.kind==='node').map(d=>4000+d.id))];
  markers();
- let h='<small>'+D.realms[s.r]+'　/　X Y Z　'+xyz(s.pos)+'</small><h2>'+s.name+'</h2>';
- if(boss>=0)h+='<div class="notice">Guardián '+(boss+1)+' · '+D.names[s.r][boss]+' · Nivel '+(3+3*boss)+'<br><code>/trigger origins set 84</code></div>';
- if(s.site==='ruin')h+='<p>Habla con '+['Eira','Tarek','Nara'][s.r]+' junto al altar. Cada aporte de un lingote y un listón restaura una parte de la corte.</p><code>/trigger origins set 80</code><h3>Primera expedición</h3>'+['meadow','pond','camp','mine'].map((key,i)=>{let id=loc({site:key,r:s.r});return asRow(btn((i+1)+' · '+sites[id].name,'site',id)+'<span class="muted">'+['Cobre, madera y lino','Pesca en los muelles','Componentes y equipo','Galería y vetas'][i]+'</span>')}).join('');
- if(s.site==='camp')h+='<p>Trabaja junto a la mesa central. Vende los drops sobrantes y encarga componentes avanzados a cambio de materiales y fichas.</p><code>/trigger origins set 81</code>';
+ if(layer!=='all'){
+  let matches=sites.filter((t,i)=>(realm<0||t.r===realm)&&(layer==='hunt'?t.hunt:layer==='boss'?t.alpha:layer==='fish'?nodes.some(u=>u.id>=9&&loc(u)===i):['camp','ford','hub'].includes(t.site)));
+  let panel='<small>'+matches.length+' lugares</small><h2>'+({hunt:'Cotos de caza',boss:'Mazmorras y alfas',shops:'Talleres y viajes',fish:'Muelles de pesca'})[layer]+'</h2>';
+  for(let r of [3,0,1,2]){
+   let filtered=matches.filter(t=>t.r===r);if(!filtered.length)continue;
+   panel+='<h3>'+D.realms[r]+'</h3>'+filtered.map(t=>asRow(btn(t.name,'site',loc(t))+'<span class="muted">'+(t.alpha?'Alfa · '+t.alpha:t.hunt?t.hunt[0].toUpperCase()+t.hunt.slice(1):t.site==='hub'?'0 / 71 / 21':xyz(t.pos))+'</span>')).join('');
+  }
+  return panel;
+ }
+ if(s.site==='hub'){
+  let h='<small>Hogar compartido　/　0 · 71 · 0</small><h2>'+s.name+'</h2><p>Todos los caminos comienzan aquí. Habla con Eira en 0 / 71 / −3. El taller está al sur, en 0 / 71 / 21.</p><div class="notice">Abre <code>/trigger origins</code> y elige tu reino y clase. Los tres reinos comparten el asentamiento.</div>';
+  h+='<h3>Primeras rutas</h3>'+D.realms.slice(0,3).map((v,r)=>'<div><b>'+v+'</b>'+asRow(['trail','brook','pasture'].map(key=>{let i=loc({r,site:key});return btn(sites[i].name,'site',i)}).join(''))+'</div>').join('');
+  h+='<h3>Restauración colectiva</h3><p>Entrega tres lotes por etapa junto a Eira con <code>/trigger origins set 96</code>. Pulsa un ingrediente para consultar su oficio.</p>';
+  return h+[['Andamios',4100,4110],['Descanso',4120,4130],['Balizas',4140,4170],['Despensa',4150,4160]].map(([title,a,b])=>'<div class="panel"><b>'+title+'</b>'+row(a,1)+row(b,1)+'</div>').join('');
+ }
+ let h='<small>'+D.realms[s.r]+'　/　X Y Z　'+xyz(s.pos)+'</small><h2>'+s.name+'</h2><p>'+s.desc+'</p>';
+ if(boss>=0)h+='<div class="notice">'+D.names[s.r][boss]+' · Nivel '+(3+3*boss)+'<p>Activa los dos resonadores y usa <code>/trigger origins set 84</code> en el círculo.</p>'+s.res.map(p=>'<div>✧ '+xyz(p)+'</div>').join('')+'</div>';
+ if(s.hunt)h+='<div class="notice"><b>Coto de '+s.hunt[0].toUpperCase()+s.hunt.slice(1)+'</b><p>'+attitude[D.behavior[s.hunt]]+'</p><code>/trigger origins set 131</code><p>Consigue tres bajas de la familia en el coto para recibir nueve fichas.</p></div>';
+ if(['camp','ford'].includes(s.site))h+='<p>Descubre el puesto a pie. El viaje de vuelta a la ruina es gratuito. Usa <code>/trigger origins set 132</code>.</p>';
+ h+='<h3>Desde Tres Alas</h3><div class="route">'+asRow(btn('Ruina','site',0)+s.route.map(k=>{let i=loc({r:s.r,site:k});return btn(sites[i].name,'site',i,i===place)}).join(''))+'</div><p class="muted">Mínimo por tramos · '+s.distance+' bloques. La línea une los hitos. Sigue las curvas del camino en el mundo.</p>';
  if(s.site==='mine')h+='<p>Sigue las vigas y las luces hasta la cámara inferior. Los ejemplares se presentan en grupos de hasta dos por familia.</p>';
  if(n.length)h+='<h3>Recursos</h3>'+asRow(n.map(k=>btn(icon(k)+D.cat[k].name,'mat',k)).join(''));
- if(near.length)h+='<h3>Encuentros</h3>'+asRow(near.flatMap(d=>dex.filter(n=>d.wild.includes(D.spec[n].s))).map(n=>btn(icon(n)+D.spec[n].s,'mon',n)).join(''));
+ if(near.length)h+='<h3>Encuentros</h3>'+asRow([...new Set(near.flatMap(d=>dex.filter(n=>d.wild.includes(D.spec[n].s))))].map(n=>btn(icon(n)+D.spec[n].s,'mon',n)).join(''));
  return h+'<div class="notice">Encuentra un punto en el mapa o busca una especie por nombre. Los marcadores dorados indican las coordenadas de aparición o extracción.</div>';
 }
 function expand(cost,totals){
@@ -83,12 +120,16 @@ function dexPanel(){
  let h='<div class="row">'+icon(n,'big')+'<div><small>Etapa '+d.stage+'　/　'+(d.wild?'Salvaje':'Rastreo')+'</small><h2>'+d.s+'</h2></div></div>'+asRow(dex.filter(a=>first(a)===first(n)).map(a=>btn(D.spec[a].s,'mon',a,a===n)).join(''));
  h+='<p><b>'+v.name+'</b> · Drop especial del 65% en ORIGINS. Skinning aporta '+D.cat[D.hides[n]].name+'.</p>';
  if(['bow','crossbow'].includes(g.kind))h+='<p>En el taller puedes obtener 24 flechas por un listón I.</p>';
+ h+='<p>'+attitude[D.behavior[d.family]]+'</p>';
+ let dungeon=sites.findIndex(s=>s.alpha===d.s);
+ if(dungeon>=0)h+='<div class="notice">Alfa de mazmorra '+btn(sites[dungeon].name,'site',dungeon)+'<p>El alfa otorga sellos. Busca el material de especie en los encuentros ordinarios.</p></div>';
  if(v.ref!=='-')h+='<a target="_blank" rel="noopener" href="https://wiki.pokexgames.com/'+v.ref+'">Referencia de la familia en PxG ↗</a>';
  if(d.stage>1)h+='<p>Estudia primero la familia. Vuelve al marcador con nivel '+(d.stage*2)+' y usa <code>/trigger origins set '+(92+d.stage)+'</code>.</p>';
  h+=asRow(spots.map(d=>btn(sites[loc(d)].name+' · '+xyz(d.pos),'site',loc(d))).join(''));
  h+='<h3>Fabricación</h3>'+asRow(kits.map(y=>btn(cats[y.cat],'cat',y.cat,category===y.cat)).join(''));
  let prev=n>first(n)?gear(n-1).find(k=>k.cat===category):null;
  h+='<div class="panel"><small>Nivel '+d.stage*2+'　/　Taller</small><h3>'+g.name+'</h3>'+(prev?'<p>Requiere '+prev.name+'.</p>':'')+Object.entries(g.cost).map(([k,b])=>row(k,b)).join('')+'</div>';
+ if(['weapon','armor','charm','shield'].includes(category))h+='<p class="muted">Acabado opcional · 2 unidades de un recurso Q2 o Q3 de grado '+d.stage+' o superior. La mejora se aplica a esta etapa.</p>';
  let totals={};for(let i=fromBase?first(n):n;i<=n;i++)expand(gear(i).find(k=>k.cat===category).cost,totals);
  h+='<h3>Materiales de origen</h3>'+(prev?asRow(btn('Desde la base','total',1,fromBase)+btn('Solo esta etapa','total',0,!fromBase)):'')+Object.entries(totals).map(([k,b])=>row(k,b)).join('');
  return h+'<p class="muted">Cantidades sin bonificaciones. Los componentes se pueden intercambiar. La pieza anterior se consume al mejorarla.</p>';
@@ -99,6 +140,7 @@ function craftPanel(){
  let h='<div class="row">'+icon(k,'big')+'<div><small>'+(c?.job||res?.[1]||'Ingrediente')+'</small><h2>'+v.name+'</h2></div></div>';
  if(c)h+='<p>Grado '+c.tier+' · '+['Aprendiz','3 prácticas','9 prácticas y especialización'][c.tier-1]+'</p><code>/trigger origins set '+k+'</code>'+Object.entries(c.inputs).map(([a,b])=>row(a,b)).join('');
  if(res)h+='<p>Grado '+v.stage+' · '+[0,6,16][v.stage-1]+' extracciones previas · Regenera en '+res[5]+' s. Usa '+['pico','hacha','hoz','caña'][Math.floor((k-4000)/3)]+' y golpea el nodo.</p>'+asRow(spots.filter((a,i)=>i%3===1).map(a=>btn(sites[loc(a)].name+' · '+xyz(a.pos),'site',loc(a))).join(''));
+ if(res)h+='<div class="notice">Da el último golpe al aparecer las partículas verdes para sumar 12 a la tirada. En el taller, sostén dos unidades Q2 o Q3 en la mano secundaria y analiza con <code>/trigger origins set 170</code>. Inicia el acabado con <code>/trigger origins set 171</code>. Cada señal dura siete segundos.</div>';
  if(k===4110)h+='<p>Carpentry · En el taller, un listón I se cambia por 24 flechas con <code>/trigger origins set 118</code>.</p>';
  if(k===4100||k===4110)h+='<p>Repara una pieza dañada en la mano con 1 lingote I y 1 listón I. Usa <code>/trigger origins set 119</code> en el taller.</p>';
  if(k>=4020&&k<=4027)h+='<p>'+(['Skinning · pieles, colas y colmillos','Skinning · plumas y fibras','Skinning · escamas y caparazones','Extra de Mining','Extra de Woodcutting','Extra de Farming','Extra de Fishing','Victoria ante un guardián'][k-4020])+'</p>';
@@ -110,17 +152,18 @@ function render(){
  el('details').innerHTML=tab==='sites'?sitesPanel():tab==='dex'?dexPanel():craftPanel();
 }
 function choose(d){
- if(d.tab)tab=d.tab;
- if(d.site!==undefined){tab='sites';place=+d.site;if(realm>=0)realm=sites[place].r}
- if(d.realm!==undefined){realm=+d.realm;if(realm>=0){tab='sites';place=realm*15}}
- if(d.mon){species=+d.mon;tab='dex'}
+ if(d.tab){tab=d.tab;layer='all'}
+ if(d.layer){layer=d.layer;tab='sites';place=realm<0?0:loc({site:'camp',r:realm})}
+ if(d.site!==undefined){layer='all';tab='sites';place=+d.site;if(place===0)realm=-1;else if(realm>=0)realm=sites[place].r}
+ if(d.realm!==undefined){realm=+d.realm;tab='sites';place=realm>=0?loc({r:realm,site:'camp'}):0;layer='all'}
+ if(d.mon){layer='all';species=+d.mon;tab='dex'}
  if(d.cat)category=d.cat;
- if(d.mat){if(+d.mat<1000){species=+d.mat;tab='dex'}else{material=+d.mat;tab='craft'}}
+ if(d.mat){layer='all';if(+d.mat<1000){species=+d.mat;tab='dex'}else{material=+d.mat;tab='craft'}}
  if(d.total)fromBase=d.total==='1';
  el('q').value='';list();render();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reset')choose({realm:'-1'});else choose(b.dataset);if(e.target.closest('aside')&&!b.dataset.total){el('details').scrollIntoView({block:'nearest'})}});
 el('where').onchange=()=>choose({site:el('where').value});el('q').oninput=list;
-el('view').onmousemove=e=>{let r=el('world').getBoundingClientRect();el('coord').textContent='X '+Math.floor((e.clientX-r.x)/r.width*1024-512)+'　Z '+Math.floor((e.clientY-r.y)/r.height*1024-512)};
+el('view').onmousemove=e=>{let r=el('world').getBoundingClientRect();el('coord').textContent='X '+Math.floor((e.clientX-r.x)/r.width*3072-1536)+'　Z '+Math.floor((e.clientY-r.y)/r.height*3072-1536)};
 render();
 </script></html>
