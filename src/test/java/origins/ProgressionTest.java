@@ -10,9 +10,11 @@ public final class ProgressionTest {
         var game=new Adventure(model,EquipmentCatalog.load(model,Path.of("content/equipment.tsv")));
         var roles=Files.readAllLines(Path.of("content/roles.tsv"));
         var profiles=Files.readAllLines(Path.of("content/species.tsv"));
-        var talents=new Talents(model,profiles,roles);
-        rejects(() -> new Talents(model,profiles.subList(0,profiles.size()-1),roles));
-        rejects(() -> new Talents(model,profiles,roles.subList(0,roles.size()-1)));
+        var variants=Files.readAllLines(Path.of("content/variants.tsv"));
+        var talents=new Talents(model,profiles,roles,variants);
+        rejects(()->new Talents(model,profiles,roles,variants.subList(0,variants.size()-1)));
+        rejects(() -> new Talents(model,profiles.subList(0,profiles.size()-1),roles,variants));
+        rejects(() -> new Talents(model,profiles,roles.subList(0,roles.size()-1),variants));
         for (var role:BondModel.CLASSES) {
             var h=game.rite(model.assign(UUID.randomUUID(),"articuno",role,new byte[32]));
             for(int i=0;i<=80;i++) {
@@ -66,7 +68,14 @@ public final class ProgressionTest {
                     var built=talents.spend(first,"vinculo",fork);
                     for(String key: List.of("dominio","resonancia","plenitud")) built=talents.spend(built,"vinculo",key);
                     for(int slot=1;slot<=4;slot++) {
-                        check(talents.plan(built,slot).effects().containsAll(tree.fork(fork)),"Missing skill modifier");
+                        var cast=talents.plan(built,slot);
+                        var expected=switch(slot) {
+                            case 1 -> List.of(tree.action());
+                            case 2 -> List.of(tree.fork(fork).getFirst());
+                            case 3 -> List.of(tree.fork(fork).getLast());
+                            default -> tree.fork(fork);
+                        };
+                        check(cast.effects().containsAll(expected) && cast.linked(),"Missing skill modifier");
                     }
                     for(String a:List.of("agilidad","temple","potencia"))
                         for(int i=0;i<3;i++) built=talents.spend(built,"atributo",a);
@@ -74,11 +83,11 @@ public final class ProgressionTest {
                     check(complete.points()==0 && Talents.statsFree(complete)==0,"Incorrect budget");
                     rejects(() -> talents.spend(complete,"rol","retired"));
                     rejects(() -> talents.spend(complete,"atributo","espiritu"));
-                    var plan=talents.plan(complete);
+                    var plan=talents.plan(complete,4);
                     check(plan.linked() && plan.effects().containsAll(tree.fork(fork))
                             && plan.effects().size()==3,"Modifiers missing "+name);
                     check(!talents.plan(game.toggle(complete)).linked(),"Gear gate");
-                    check(plan.strength()==7 && plan.cooldown()==115 && plan.radius()==7,"Attribute effect");
+                    check(plan.strength()==7 && plan.cooldown()==talents.skill(complete,4).seconds()*20-65 && plan.radius()==7,"Attribute effect");
                     var focused=talents.spend(complete,"maestria","potencia");
                     check(talents.plan(focused).strength()==9 && talents.plan(focused).radius()==6,"Mastery tradeoff");
                     rejects(() -> talents.spend(focused,"maestria","temple"));

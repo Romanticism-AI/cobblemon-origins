@@ -6,15 +6,15 @@ Warrior	4	9	whirl	Torbellino	14	Golpea y repele hasta seis enemigos a tu alreded
 Rogue	1	1	cut	Incisión	9	Golpea a corta distancia y gana velocidad.
 Rogue	2	3	poison	Hoja envenenada	10	Hiere y envenena al objetivo.
 Rogue	3	6	smoke	Bomba de humo	16	Te oculta y ralentiza a los enemigos próximos.
-Rogue	4	9	execute	Ejecución	14	Daño doble contra un objetivo con menos de media vida.
+Rogue	4	9	execute	Ejecución	14	Suma tres de daño si el objetivo tiene menos de 10 puntos de salud.
 Hunter	1	1	shot	Tiro certero	9	Marca e inflige más daño a partir de siete bloques.
 Hunter	2	3	snare	Disparo de red	10	Inmoviliza al objetivo y ralentiza a los que lo rodean.
 Hunter	3	6	retreat	Retirada	15	Repele a los enemigos cercanos y aumenta tu velocidad.
-Hunter	4	9	volley	Multidisparo	13	Dispara hasta a cinco enemigos en un cono frontal.
+Hunter	4	9	volley	Multidisparo	13	Dispara a un objetivo y alcanza hasta cuatro enemigos junto al impacto.
 Mage	1	1	burst	Estallido	9	Impacta al objetivo y a los enemigos adyacentes.
 Mage	2	3	frost	Nova de hielo	11	Congela brevemente a los enemigos a tu alrededor.
 Mage	3	6	barrier	Barrera arcana	17	Otorga absorción y limpia veneno y lentitud.
-Mage	4	9	chain	Rayo en cadena	14	Un rayo salta hasta tres veces entre enemigos próximos.
+Mage	4	9	chain	Rayo en cadena	14	Alcanza hasta cuatro enemigos en un radio de cuatro bloques alrededor del blanco.
 Priest	1	1	sanctuary	Santuario	9	Cura al grupo y te concede regeneración.
 Priest	2	3	smite	Castigo	8	Inflige daño sagrado y debilita al objetivo.
 Priest	3	6	cleanse	Purificación	14	Limpia veneno y lentitud del grupo y concede absorción.

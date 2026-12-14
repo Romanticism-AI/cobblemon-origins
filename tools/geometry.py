@@ -39,6 +39,33 @@ def sculpt(item, state='idle'):
             box(x+sign*.69*i,y+up*(i*.63+i*i*.052),z-.07*i,1.06,1.89-.089*i,.68,
                 3 if i==length-1 else c)
 
+    if kind=='charm':
+        # A cut stone and a raised five-pixel family crest under a hinged bail.
+        cut=int(item['series'])%5
+        for j in range(-5,6):
+            end=max(0,abs(j)-2)
+            w=5.35+.19*n-end*(.57+.14*cut)
+            if cut==0 and j<0:w+=j*.39
+            if cut==3 and j>0:w-=.25*j
+            box(0,j-.5,0,w*2,1,1.45,0)
+            box(0,j-.5,.91,w*2-.54,1,.5,2 if abs(j)==5 else 4)
+            for s in both:
+                box(s*(w-.6),j-.5,1.18,.94,1,.58,6 if j%3 else 2)
+        box(0,-.5,1.25,6.35,6.35,.68,1)
+        box(0,-.5,1.61,5.64,5.64,.39,0)
+        badge(0,-.5,1.91,.98)
+        for s in both:
+            box(1.28*s,5.7,0,.72,2.6,1.01,2)
+            for j in range(n):
+                bud(s*(j*1.21+.68),3.58,1.25,.51,2)
+        box(0,7,0,3.3,.65,1.03,6)
+        for i in range(n):
+            x=(i-(n-1)/2)*2.18
+            box(x,-5.91,0,.46,1.25,.54,2)
+            bud(x,-6.76,.03,.81,1 if i==0 else 2)
+        if cut in (1,2):
+            for s in both: plume(4.16*s,1,.03,s,1,n+2,1)
+        return cubes
     if kind=='shield':
         angular=f in ('geodude','beldum','nacli','bergmite','rhyhorn')
         width=5.2+n*.45
@@ -279,87 +306,103 @@ def sculpt(item, state='idle'):
         if f=='lotad': box(0,6.51,0,10,.7,7.2,1)
         if f=='bergmite':
             for s in both: box(s*3.1,.3,3.12,1.38,6.2,1,5)
+    if item.get('extra'):
+        if kind in ("robe","chestplate","cloak"): box(0,.12,2.54,4.3,4.3,.46,4)
+        # Match the new companion piece to its family by crest, relief and silhouette.
+        ridge=int(item['series'])%4
+        for s in both:
+            if kind in ('robe','chestplate','cloak'):
+                for j in range(n):
+                    x=s*(4.3+j*.74)
+                    if ridge==0: bud(x,5.75,.24,1.1-j*.12,2)
+                    elif ridge==1: plume(x,5.55,.21,s,1,2+j,5)
+                    elif ridge==2: box(x,5.66,0,1.17,1.4+j*.84,3.15,2)
+                    else: box(x,3.92-j,2.52,1.3,2.13,.95,2)
+            if kind in ('short_spear','dagger'):
+                box(s*(1.35+.23*ridge),low,.14,1.16,1.45+.51*n,1.75,2)
+                if ridge%2: bud(s*1.7,low+.8,.5,.78,5)
     # Species-specific finishing work. Keep distinguishing features on the outside contour.
-    if f=='squirtle':
-        for s in both:
-            if n==3:
-                box(s*4.1,5.3,-.42,2.22,4.2,2.32,0)
-                box(s*4.1,7.36,-.42,2.56,.81,2.55,5)
-                box(s*4.1,7.8,-.42,1.3,.19,1.3,0)
-            for j in (-1,1): box(3.53*s,j*1.91,1.3,.73,2.95,.58,2)
-    if f=='pidgey':
-        for s in both:
-            for j in range(n):
-                plume(.54,s*(1.65+j*1.35),.35,1,s,n+1-j,2 if j==0 else 5)
-    if f in ('buizel','taillow','axew','seel'):
-        for s in both:
-            if kind=='bow': plume(-1.45,s*4.3,.15,-1,s,n+1,2)
-            else: plume(s*4,.5,.18,s,-1,n+1,5)
-    if f=='scyther' and n==2:
-        for j in range(4): box(2+j*.6,-.75+j*.95,0,1.55-.23*j,1.33,1.12,1)
-    if f=='litwick':
-        for s in both:
-            if n==3:
-                plume(s*2.2,2.73,-.12,s,-1,4,0)
-                bud(s*4.27,.66,0,.86,2)
-        if n==1: box(0,2.17,.32,3.93,2.16,1.74,1)
-    if f=='paras':
-        box(0,5.15,-.13,5+2*n,1.5,2.4,1)
-        box(0,6.25,-.13,2.1+2*n,1.4,2.4,1)
-        for s in both: bud(s*2.24,5.48,1.17,.51,2)
-    if f=='vanillite' and n>1:
-        for s in both:
-            bud(s*1.96,5.8,0,1.22,3)
-            box(s*2.27,6.9,0,1.2,1.55,1,5)
-    if f=='gastly' and n>1:
-        for s in both:
-            for j in range(n): box(s*(1.28+.83*j),-2.6+.2*j,.66,.68,1.55,1,3)
-    if f in ('caterpie','snom') and n==int(len(item['colors'].split(','))):
-        for s in both:
-            for j in range(5):
-                box(s*(4.15+j*.99),1+j*.48,-2.7,1.22,8-j*.76,1.22,5 if j%2 else 0)
-                box(s*(4.15+j*.99),-3.55-j*.21,-3.5,1.22,4.9-j*.55,1,1 if j%2 else 5)
-    if f in ('vulpix','growlithe','zorua','cyndaquil','rookidee','sewaddle'):
-        for s in both:
-            if f in ('growlithe','zorua'):
-                for j in range(4):
-                    box(s*(1.49+j*1.49),5.68-j*.45,2.6,1.7,2.95-j*.33,1.9,2 if f=='growlithe' else 0)
-                    plume(s*(1.49+j*1.49),6.6-j*.45,2.4,s,1,1+n,2)
-            if f=='vulpix':
-                for j in range(n*2):
-                    plume(s*(1.93+j),-5+j*.47,-4.62,s,1,j+2,2)
-            if f=='cyndaquil':
+    if not item.get('extra'):
+        if f=='squirtle':
+            for s in both:
+                if n==3:
+                    box(s*4.1,5.3,-.42,2.22,4.2,2.32,0)
+                    box(s*4.1,7.36,-.42,2.56,.81,2.55,5)
+                    box(s*4.1,7.8,-.42,1.3,.19,1.3,0)
+                for j in (-1,1): box(3.53*s,j*1.91,1.3,.73,2.95,.58,2)
+        if f=='pidgey':
+            for s in both:
+                for j in range(n):
+                    plume(.54,s*(1.65+j*1.35),.35,1,s,n+1-j,2 if j==0 else 5)
+        if f in ('buizel','taillow','axew','seel'):
+            for s in both:
+                if kind=='bow': plume(-1.45,s*4.3,.15,-1,s,n+1,2)
+                else: plume(s*4,.5,.18,s,-1,n+1,5)
+        if f=='scyther' and n==2:
+            for j in range(4): box(2+j*.6,-.75+j*.95,0,1.55-.23*j,1.33,1.12,1)
+        if f=='litwick':
+            for s in both:
+                if n==3:
+                    plume(s*2.2,2.73,-.12,s,-1,4,0)
+                    bud(s*4.27,.66,0,.86,2)
+            if n==1: box(0,2.17,.32,3.93,2.16,1.74,1)
+        if f=='paras':
+            box(0,5.15,-.13,5+2*n,1.5,2.4,1)
+            box(0,6.25,-.13,2.1+2*n,1.4,2.4,1)
+            for s in both: bud(s*2.24,5.48,1.17,.51,2)
+        if f=='vanillite' and n>1:
+            for s in both:
+                bud(s*1.96,5.8,0,1.22,3)
+                box(s*2.27,6.9,0,1.2,1.55,1,5)
+        if f=='gastly' and n>1:
+            for s in both:
+                for j in range(n): box(s*(1.28+.83*j),-2.6+.2*j,.66,.68,1.55,1,3)
+        if f in ('caterpie','snom') and n==int(len(item['colors'].split(','))):
+            for s in both:
+                for j in range(5):
+                    box(s*(4.15+j*.99),1+j*.48,-2.7,1.22,8-j*.76,1.22,5 if j%2 else 0)
+                    box(s*(4.15+j*.99),-3.55-j*.21,-3.5,1.22,4.9-j*.55,1,1 if j%2 else 5)
+        if f in ('vulpix','growlithe','zorua','cyndaquil','rookidee','sewaddle'):
+            for s in both:
+                if f in ('growlithe','zorua'):
+                    for j in range(4):
+                        box(s*(1.49+j*1.49),5.68-j*.45,2.6,1.7,2.95-j*.33,1.9,2 if f=='growlithe' else 0)
+                        plume(s*(1.49+j*1.49),6.6-j*.45,2.4,s,1,1+n,2)
+                if f=='vulpix':
+                    for j in range(n*2):
+                        plume(s*(1.93+j),-5+j*.47,-4.62,s,1,j+2,2)
+                if f=='cyndaquil':
+                    for j in range(3):
+                        box(s*(1.42+j*1.49),3.35-j*2.4,-3.98-j*.5,1.67,1.63,2.2,0)
+                        plume(s*(1.42+j*1.49),4-j*2.4,-4.9-j*.5,s,1,n+2,2)
+                if f=='rookidee':
+                    for j in range(n+1): plume(s*5.75,4.58-j*1.33,.5,s,-1,4,4)
+            if f=='sewaddle':
+                box(0,5.68,-.81,7,3,5,1)
+                box(0,5.87,1.71,5,2.56,.5,0)
+        if f in ('sandshrew','magikarp','larvitar','onix','dwebble','bergmite'):
+            for s in both:
+                if f=='magikarp':
+                    for j in range(3): plume(s*5.6,3.28-j*1.3,.85,s,1,4-j,2)
+                if f in ('sandshrew','larvitar'):
+                    for j in range(n+1): plume(s*3,3-j*2.7,-1.93,s,1,n+3,4)
+                if f=='onix': box(s*5.41,4.2,0,4.56,4.32,5.91,1)
+                if f=='bergmite': box(s*5.45,4.9,0,4.27,2+n,5.63,5)
+            if f=='dwebble':
+                for j in range(2+n): box(0,2.62+j*1.45,-2.81,12-j*1.31,1.47,3.8,4 if j%2 else 2)
+        if f in ('diglett','shroomish'):
+            for s in both:
                 for j in range(3):
-                    box(s*(1.42+j*1.49),3.35-j*2.4,-3.98-j*.5,1.67,1.63,2.2,0)
-                    plume(s*(1.42+j*1.49),4-j*2.4,-4.9-j*.5,s,1,n+2,2)
-            if f=='rookidee':
-                for j in range(n+1): plume(s*5.75,4.58-j*1.33,.5,s,-1,4,4)
-        if f=='sewaddle':
-            box(0,5.68,-.81,7,3,5,1)
-            box(0,5.87,1.71,5,2.56,.5,0)
-    if f in ('sandshrew','magikarp','larvitar','onix','dwebble','bergmite'):
-        for s in both:
-            if f=='magikarp':
-                for j in range(3): plume(s*5.6,3.28-j*1.3,.85,s,1,4-j,2)
-            if f in ('sandshrew','larvitar'):
-                for j in range(n+1): plume(s*3,3-j*2.7,-1.93,s,1,n+3,4)
-            if f=='onix': box(s*5.41,4.2,0,4.56,4.32,5.91,1)
-            if f=='bergmite': box(s*5.45,4.9,0,4.27,2+n,5.63,5)
-        if f=='dwebble':
-            for j in range(2+n): box(0,2.62+j*1.45,-2.81,12-j*1.31,1.47,3.8,4 if j%2 else 2)
-    if f in ('diglett','shroomish'):
-        for s in both:
-            for j in range(3):
-                box(3.45*s+1.51*(j-1),-4.64,5,1.24,1.63,1.15+n*.49,5 if f=='diglett' else 2)
-            if f=='shroomish': box(3.45*s,4.5,0,6.43,1.54,6.55,1)
-    if f in ('jigglypuff','togepi','frillish','petilil'):
-        for s in both:
-            if f=='togepi':
-                for j in range(n+1): plume(5.65*s,3.67-j,.5,s,1,4-j,1)
-            if f=='jigglypuff': bud(5.74*s,4.83,1.8,1.85,5)
-            if f=='petilil': plume(3.33*s,-2.65,1.64,s,-1,n+3,4)
-            if f=='frillish':
-                for j in range(4): box(s*(j*1.65+.87),-5.1-.47*(j%2),0,1.7,2,6.18,5)
+                    box(3.45*s+1.51*(j-1),-4.64,5,1.24,1.63,1.15+n*.49,5 if f=='diglett' else 2)
+                if f=='shroomish': box(3.45*s,4.5,0,6.43,1.54,6.55,1)
+        if f in ('jigglypuff','togepi','frillish','petilil'):
+            for s in both:
+                if f=='togepi':
+                    for j in range(n+1): plume(5.65*s,3.67-j,.5,s,1,4-j,1)
+                if f=='jigglypuff': bud(5.74*s,4.83,1.8,1.85,5)
+                if f=='petilil': plume(3.33*s,-2.65,1.64,s,-1,n+3,4)
+                if f=='frillish':
+                    for j in range(4): box(s*(j*1.65+.87),-5.1-.47*(j%2),0,1.7,2,6.18,5)
     # Separate coincident external faces of overlapping cuboids to avoid depth shimmer.
     planes={}
     for b in cubes:

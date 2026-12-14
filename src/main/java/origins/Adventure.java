@@ -74,7 +74,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
         var f = bonds.encounter(realm, species);
         check(h.bond == null, "Ya tienes un vínculo activo");
         check(h.level() >= 2, "Alcanza nivel 2 extrayendo mineral");
-        check(bonds.cap(h.profile, f.id()) > 0, "Sin afinidad para este pacto");
+        check(bonds.cap(h.profile, species) > 0, "Sin afinidad para este pacto");
         var bond = bonds.start(h.profile, individual, species, h.level(), true, null);
         // One family sample per stage. The others unlock at 25% and 50% of real bond.
         return new Hero(h.profile, h.miner, bond, 1, null, false, false, h.readyAt, h.training);
@@ -92,7 +92,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
     }
     public Hero victory(Hero h, UUID partnerAtKill) {
         var t=h.training();
-        var next=h.train(new Talents.Training(t.cooldowns(),t.attributes(),Math.min(720,t.combatXp()+8),t.mastery()));
+        var next=h.train(new Talents.Training(t.cooldowns(),t.attributes(),Math.min(720,t.combatXp()+8),t.mastery(),t.choices()));
         return h.bond!=null && h.bond.individual().equals(partnerAtKill) ? progress(next,250) : next;
     }
     private Hero progress(Hero h,int award) {
@@ -115,6 +115,7 @@ public record Adventure(BondModel bonds, EquipmentCatalog gear) {
     public Hero forge(Hero h) {
         check(h.bond != null, "Primero necesitas un pacto");
         int stage = h.item == null ? 1 : gear.require(h.item.design()).stage()+1;
+        check(stage<=bonds.family(h.bond.family()).stages().size(),"Última etapa del equipo");
         var design = gear.stage(h.bond.family(), stage);
         check(h.samples > 0, "Requiere otra muestra familiar al 25% o 50% de vínculo");
         var m = h.miner;

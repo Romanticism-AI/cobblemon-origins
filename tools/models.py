@@ -93,6 +93,7 @@ def trim(d,colors):
 
 def template(d):
     kind,n=d['kind'],int(d['stage'])-1
+    if kind=='charm': return 'amethyst_shard'
     if kind in ('bow','crossbow','shield'): return kind
     if kind in ('chestplate','gauntlets'): return ('chainmail','iron','diamond')[n]+'_chestplate'
     if kind=='boots': return 'leather_boots'
@@ -209,7 +210,7 @@ def export():
     total=0
     root='assets/'+NS+'/'
     with ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
-        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.4  •  Taller de los tres reinos'}})
+        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.5  •  Taller de los tres reinos'}})
         for d in sorted(designs(),key=lambda x:x['model']):
             id=d['id']
             colors=palette(d)
@@ -231,7 +232,7 @@ def export():
                 total+=1
                 if state=='idle':
                     shapes.add(tuple(sorted(tuple(c[:6]) for c in cubes)))
-                    write(bb,d['family']+'/'+d['stage']+'-'+d['species']+'.bbmodel',editor(d,mesh,cubes,tex))
+                    write(bb,d['family']+'/'+d['stage']+'-'+d['species']+('-'+d['kind'] if d.get('extra') else '')+'.bbmodel',editor(d,mesh,cubes,tex))
                     catalogue.append(dict(species=d['species'],name=d['name'],kind=d['kind'],family=d['family'],
                                           stage=d['stage'],role=d['role'],colors=[c.hex() for c in colors],
                                           cubes=cubes,model=d['model']))
@@ -240,10 +241,10 @@ def export():
             # Predicate comparisons use >=. Restore vanilla behavior above our reserved interval.
             restore=[dict(predicate={},model=NS+':item/base/'+k)]+rules
             write(z,root+'models/item/base/'+k+'.json',model)
-            normal=[dict(model=r['model'],predicate=dict(custom_model_data=422000,**r['predicate'])) for r in restore]
+            normal=[dict(model=r['model'],predicate=dict(custom_model_data=424000,**r['predicate'])) for r in restore]
             write(z,'assets/minecraft/models/item/'+k+'.json',dict(model,overrides=rules+items+normal))
         write(z,'assets/minecraft/atlases/armor_trims.json',dict(sources=atlas))
-    assert len(masks)==len(atlas)==74 and len(shapes)==len(catalogue)==227
+    assert len(masks)==len(atlas)==227 and len(shapes)==len(catalogue)==707
     data=json.dumps(catalogue,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     gallery=ROOT/'tools/gallery.html'
     if gallery.exists(): (BUILD/'ORIGINS-Galeria.html').write_text(gallery.read_text(encoding='utf8').replace('/*SOLIDS*/',data),encoding='utf8')

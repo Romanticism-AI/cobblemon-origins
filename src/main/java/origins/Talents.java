@@ -24,20 +24,48 @@ public final class Talents {
         Map.entry("empuje","Aleja al objetivo"), Map.entry("vigor","Concede fuerza"),
         Map.entry("coraza","Concede resistencia"), Map.entry("rastreo","Revela enemigos cercanos"),
         Map.entry("raiz","Inmoviliza al objetivo"));
-    public record Training(List<Long> cooldowns, List<String> attributes, int combatXp, String mastery) {
+    public record Training(List<Long> cooldowns, List<String> attributes, int combatXp, String mastery, List<String> choices) {
         public Training {
             cooldowns = List.copyOf(cooldowns);
             attributes = List.copyOf(attributes);
+            choices=List.copyOf(choices);
+            check(choices.size()==4 && choices.stream().allMatch(Set.of("-","a","b")::contains),"Elecciones inválidas");
             Objects.requireNonNull(mastery);
             check(cooldowns.size()==4 && cooldowns.stream().allMatch(v -> v>=0) && combatXp>=0 && combatXp<=720,"Espera de rol inválida");
         }
-        static Training empty() { return new Training(Collections.nCopies(4,0L),List.of(),0,""); }
+        static Training empty() { return new Training(Collections.nCopies(4,0L),List.of(),0,"",Collections.nCopies(4,"-")); }
         Training used(int slot,long tick) {
             var next=new ArrayList<>(cooldowns);
             next.set(slot-1,tick);
-            return new Training(next,attributes,combatXp,mastery);
+            return new Training(next,attributes,combatXp,mastery,choices);
         }
         int rank(String key) { return Collections.frequency(attributes,key); }
+    }
+    record Variant(String name,String mode,String description) {}
+    private final Map<String,List<Variant>> options=new HashMap<>();
+    List<Variant> options(Skill skill) { return options.get(skill.key()); }
+    static int choiceLevel(int slot) {
+        check(slot>=1 && slot<=4,"Ranura inválida");
+        return switch(slot) {case 1->2; case 2->4; case 3->7; default->10;};
+    }
+    Hero choose(Hero h,int slot,String choice) {
+        check(h.level()>=choiceLevel(slot),"Requiere nivel "+choiceLevel(slot));
+        check("a".equals(choice)||"b".equals(choice),"Elige a o b");
+        var t=h.training();
+        var list=new ArrayList<>(t.choices);
+        check(list.get(slot-1).equals("-"),"Ya elegiste una variante para esta habilidad");
+        list.set(slot-1,choice);
+        var updated=h.train(new Training(t.cooldowns,t.attributes,t.combatXp,t.mastery,list));
+        verify(updated);
+        return updated;
+    }
+    Variant selected(Hero h,int slot) {
+        var skill=skill(h,slot);
+        return switch(h.training().choices().get(slot-1)) {
+            case "a" -> options(skill).getFirst();
+            case "b" -> options(skill).getLast();
+            default -> new Variant(skill.name(),"base",skill.description());
+        };
     }
     public record Skill(String role,int slot,int level,String key,String name,int seconds,String description) {}
     public record Tree(String species, String family, int generation, String element, String action,
@@ -47,7 +75,7 @@ public final class Talents {
     private final Map<String,Tree> trees = new TreeMap<>();
     private final Map<String,List<Skill>> skills = new LinkedHashMap<>();
 
-    public Talents(BondModel model, List<String> species, List<String> roles) {
+    public Talents(BondModel model, List<String> species, List<String> roles,List<String> variants) {
         Set<List<String>> pairs = new HashSet<>();
         for (var c : Tables.rows(species,"species family generation element action path_a follow_a path_b follow_b")) {
             var f = model.family(c[1]);
@@ -69,6 +97,11 @@ public final class Talents {
                     && keys.add(b.key()),"Habilidad incorrecta "+b.key());
             list.add(b);
         }
+        for (var c:Tables.rows(variants,"skill a_name a_mode a_description b_name b_mode b_description")) {
+            check(keys.contains(c[0]) && !c[2].equals(c[5]) && options.put(c[0],
+                    List.of(new Variant(c[1],c[2],c[3]),new Variant(c[4],c[5],c[6])))==null,"Variante inválida");
+        }
+        check(options.keySet().equals(keys),"Habilidades sin alternativas");
         for (String role : BondModel.CLASSES) check(skills(role).size()==4,"Faltan habilidades para "+role);
     }
     Tree tree(String species) {
@@ -92,6 +125,8 @@ public final class Talents {
     static void validate(Hero h) {
         check(linkFree(h)>=0 && statsFree(h)>=0,"Puntos insuficientes");
         var t = h.training();
+        for(int slot=1;slot<=4;slot++) check(h.level()>=choiceLevel(slot)
+                || t.choices.get(slot-1).equals("-"),"Variante prematura");
         for (String a : t.attributes)
             check(ATTRIBUTES.contains(a) && t.rank(a)<=3,"Atributo incorrecto o al máximo");
         check(t.mastery.isEmpty() || (h.level()>=7 && ATTRIBUTES.contains(t.mastery) && t.rank(t.mastery)==3),
@@ -125,10 +160,10 @@ public final class Talents {
     Hero spend(Hero h, String group, String key) {
         var t = h.training();
         Hero next = switch (group) {
-            case "atributo" -> h.train(new Training(t.cooldowns,append(t.attributes,key),t.combatXp,t.mastery));
+            case "atributo" -> h.train(new Training(t.cooldowns,append(t.attributes,key),t.combatXp,t.mastery,t.choices));
             case "maestria" -> {
                 check(t.mastery.isEmpty() && MASTERY.containsKey(key),"Solo puedes elegir una maestría");
-                yield h.train(new Training(t.cooldowns,t.attributes,t.combatXp,key));
+                yield h.train(new Training(t.cooldowns,t.attributes,t.combatXp,key,t.choices));
             }
             case "vinculo" -> {
                 check(h.bond()!=null,"Primero forma un vínculo");
@@ -143,11 +178,11 @@ public final class Talents {
         var m = h.miner();
         var paid = m.stock().pay(3,1);
         var next = h.withMiner(new Adventure.Miner(m.xp(),m.pick(),m.durability(),paid))
-                .train(new Training(h.training().cooldowns,List.of(),h.training().combatXp,""));
+                .train(new Training(h.training().cooldowns,List.of(),h.training().combatXp,"",Collections.nCopies(4,"-")));
         return h.bond()==null ? next : next.linked(h.bond().train(List.of()));
     }
     static boolean active(Hero h) {
-        return h.learned() && h.equipped() && h.item().usable() && !h.bond().path().isEmpty();
+        return h.learned() && h.equipped() && h.item().usable() && h.bond().basisPoints()>=1000;
     }
     record Cast(int strength, int duration, int cooldown, int radius, Set<String> effects, boolean linked) {}
     Cast plan(Hero h) { return plan(h,1); }
@@ -157,11 +192,16 @@ public final class Talents {
         var t = h.training();
         Set<String> effects = new LinkedHashSet<>();
         int depth = active(h) ? h.bond().path().size() : 0;
-        if (depth>0) {
-            var tree = tree(h.bond().species());
-            var fork = tree.fork(h.bond().path().getFirst());
-            effects.addAll(fork.subList(0,Math.min(depth,2)));
-            if (depth==5) effects.add(tree.fork(h.bond().path().getFirst().equals("alba") ? "ocaso" : "alba").getFirst());
+        if (active(h)) {
+            var tree=tree(h.bond().species());
+            if (slot==1) effects.add(tree.action());
+            if (depth>0) {
+                var fork=tree.fork(h.bond().path().getFirst());
+                if (slot==2 || (slot==4 && depth>=3)) effects.add(fork.getFirst());
+                if ((slot==3 && depth>=2) || (slot==4 && depth>=3)) effects.add(fork.getLast());
+                if (depth==5 && slot==4)
+                    effects.add(tree.fork(h.bond().path().getFirst().equals("alba")?"ocaso":"alba").getFirst());
+            }
         }
         int power = 3+t.rank("potencia")+(depth>=3?1:0);
         int ticks = 60+20*t.rank("espiritu")+(depth>=4?40:0);
@@ -173,6 +213,6 @@ public final class Talents {
             case "agilidad" -> { cooldown-=40; ticks-=20; }
             case "espiritu" -> { ticks+=60; cooldown+=20; }
         }
-        return new Cast(power,ticks,cooldown,radius,Collections.unmodifiableSet(effects),depth>0);
+        return new Cast(power,ticks,cooldown,radius,Collections.unmodifiableSet(effects),!effects.isEmpty());
     }
 }

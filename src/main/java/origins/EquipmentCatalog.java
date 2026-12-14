@@ -17,7 +17,10 @@ public final class EquipmentCatalog {
         for(var f:model.families()) families.put(f.id(),f);
         var entries=new HashMap<String,Piece>();
         var covered=new HashSet<String>();
+        var names=new HashSet<String>();
         for(var p:pieces) {
+            if(!names.add(p.name().toLowerCase(Locale.ROOT)) || covered.contains(p.family()+":"+p.species()))
+                throw new IllegalArgumentException("Repeated species or equipment name: "+p.name());
             var f=families.get(p.family());
             if(f==null || p.stage()<1 || p.stage()>f.stages().size() || !f.stages().get(p.stage()-1).equals(p.species())
                 || !BondModel.CLASSES.contains(p.role()) || (f.bindable()&&!f.role().equals(p.role()))
@@ -46,6 +49,14 @@ public final class EquipmentCatalog {
             pieces.add(new Piece(c[0],c[1],c[2],Integer.parseInt(c[3]),c[4],c[5],c[6],c[7],c[8],c[9],c[10]));
         }
         return new EquipmentCatalog(model,pieces);
+    }
+    public Piece forSpecies(String species) {
+        return byId.values().stream().filter(p->p.species().equalsIgnoreCase(species)).findFirst()
+                .orElseThrow(()->new IllegalArgumentException("Especie desconocida"));
+    }
+    public Piece upgrade(Piece piece) {
+        return byId.values().stream().filter(p->p.previous().equals(piece.id())).findFirst()
+                .orElseThrow(()->new IllegalStateException("Última etapa del equipo"));
     }
     public Piece stage(String family, int stage) {
         return byId.values().stream().filter(p -> p.family().equals(family) && p.stage()==stage)

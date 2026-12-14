@@ -38,9 +38,9 @@ aside button.sel{color:#162c2b;background:#efcf89}
 @media(max-width:1050px){#grid{grid-template-columns:repeat(2,1fr)}main{padding:23px 2vw;grid-template-columns:1fr 1.08fr}h1{font-size:34px}.hint{display:none}.controls{justify-content:center}}
 @media(max-width:760px){main{display:flex;flex-direction:column;padding:15px 4vw}aside{position:relative;top:auto;order:-1;width:100%}#model{height:315px}.detail{padding:14px 17px}h2{font-size:28px}.detail p{margin-bottom:11px}header{height:55px}header strong{font-size:18px}header small{display:none}section h1{font-size:28px;margin-top:16px}#grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));height:450px;min-height:0}.card b{font-size:13px}}
 </style>
-<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.4</small></header>
+<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.5</small></header>
 <main><section>
-<h1>Equipo por especie</h1><p>227 piezas · 90 familias · 14 tipos de equipo</p>
+<h1>Equipo por especie</h1><p>227 armas · 227 armaduras · 227 talismanes · 26 escudos</p>
 <div class="filter"><input id="search" type="search" placeholder="Buscar especie o pieza…" aria-label="Buscar especie o pieza"><select id="kind" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="role" aria-label="Clase"><option value="">Todas las clases</option></select></div>
 <div class="line"><small id="count"></small><button id="reset">Limpiar filtros</button></div>
 <div id="grid"></div><div id="empty" hidden>Prueba con otra especie o limpia los filtros.</div>
@@ -55,7 +55,7 @@ aside button.sel{color:#162c2b;background:#efcf89}
 <script>
 const all=/*SOLIDS*/;
 const $=id=>document.getElementById(id);
-const kinds={shield:'Escudo',bow:'Arco',crossbow:'Ballesta',staff:'Báculo',wand:'Varita',focus_sword:'Espada',short_spear:'Lanza',dagger:'Daga',whip:'Látigo',boots:'Botas',robe:'Túnica',cloak:'Capa',chestplate:'Coraza',gauntlets:'Guanteletes'};
+const kinds={charm:'Talismán',shield:'Escudo',bow:'Arco',crossbow:'Ballesta',staff:'Báculo',wand:'Varita',focus_sword:'Espada',short_spear:'Lanza',dagger:'Daga',whip:'Látigo',boots:'Botas',robe:'Túnica',cloak:'Capa',chestplate:'Coraza',gauntlets:'Guanteletes'};
 for(let key of ['kind','role'])for(let val of [...new Set(all.map(i=>i[key]))].sort())$(key).add(new Option(kinds[val]||val,val));
 let current=all.find(x=>x.species==='Luxray'),yaw=-.52,pitch=.32,spin=false,drag=null,zoom=1;
 // Orthographic projection with a depth buffer. Scan each visible quad in its two local axes.
@@ -94,24 +94,27 @@ new ResizeObserver(resize).observe(view);
 function setView(y,p){spin=false;$('spin').textContent='Girar';yaw=y;pitch=p;zoom=1;paint()}
 function select(item){
  current=item;setView(-.52,.32);
- $('serial').textContent='N.º '+String(all.indexOf(item)+1).padStart(3,'0')+'  /  227';
+ $('serial').textContent='N.º '+String(all.indexOf(item)+1).padStart(3,'0')+'  /  707';
  $('swatches').innerHTML=item.colors.slice(0,4).map(x=>'<i style="background:#'+x+'"></i>').join('');
  $('spec').textContent=item.species+'  ·  Etapa '+item.stage+'  ·  '+item.role;
  $('title').textContent=item.name;
  $('caption').textContent=kinds[item.kind]+'   ·   '+item.cubes.length+' cubos   ·   Modelo '+item.model;
  $('chain').replaceChildren();
- for(let m of all.filter(x=>x.family===item.family)){
+ for(const m of all.filter(x=>x.species===item.species && x.kind!==item.kind)){
+  const alt=document.createElement('button');alt.textContent=kinds[m.kind];alt.onclick=()=>select(m);$('chain').append(alt);
+ }
+ for(let m of all.filter(x=>x.family===item.family && x.kind===item.kind)){
    let b=document.createElement('button');b.className=m===item?'sel':'';b.textContent=m.species;b.onclick=()=>select(m);$('chain').append(b);
  }
- document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.id===item.species));
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',+c.dataset.id===item.model));
 }
 const obs=new IntersectionObserver(records=>{for(let e of records)if(e.isIntersecting){let c=e.target;draw(c,all[c.dataset.i],-.48,.28,1.12);obs.unobserve(c)}},{root:$('grid'),rootMargin:'150px'});
 function filter(reset=false){
  let q=$('search').value.toLowerCase().trim(),g=$('grid'),list=all.filter(i=>(i.name+' '+i.species).toLowerCase().includes(q)&&['kind','role'].every(k=>!$(k).value||$(k).value===i[k]));
  obs.disconnect();g.replaceChildren();g.scrollTop=0;
- $('count').textContent=list.length+' de 227 piezas';$('empty').hidden=!!list.length;g.hidden=!list.length;g.style.display=list.length?'grid':'none';
+ $('count').textContent=list.length+' de 707 piezas';$('empty').hidden=!!list.length;g.hidden=!list.length;g.style.display=list.length?'grid':'none';
  for(let i of list){
-   let b=document.createElement('button');b.className='card';b.dataset.id=i.species;
+   let b=document.createElement('button');b.className='card';b.dataset.id=i.model;
    b.innerHTML='<canvas width="185" height="185" data-i="'+all.indexOf(i)+'"></canvas><small>'+kinds[i.kind]+' · '+i.stage+'</small><b>'+i.species+'</b><span>'+i.name+'</span>';
    b.onclick=()=>{select(i);if(innerWidth<761)document.querySelector('aside').scrollIntoView({behavior:'smooth'})};g.append(b);obs.observe(b.firstChild)
  }

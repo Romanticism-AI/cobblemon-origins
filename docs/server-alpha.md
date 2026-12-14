@@ -1,60 +1,41 @@
-# Operación de la alfa técnica
+# Operación de la alfa 0.5
 
-Consulta la [ruta de prueba](../README.md) para instalar el servidor. Los precios, los porcentajes, las acciones de combate y la relación provisional entre minería y nivel humano están sujetos a pruebas de balance.
+El datapack guarda el perfil mediante marcadores y etiquetas del mundo. Al respaldar una partida, conserva el mundo completo, incluidos los datos de jugador y las entidades. Las pruebas deben realizarse en un mundo independiente. Activar el pack afecta a todos los jugadores conectados.
 
-## Preparación del mapa
+## Controles
 
-El servidor guarda por mundo las coordenadas del mundo principal. El operador necesita permiso 2 y debe apuntar al bloque a cinco metros o menos. No se crean puntos automáticamente.
+Usa los enlaces de chat de `/trigger origins`. Para accesos directos escribe `/trigger origins set N` y sustituye N por el número correspondiente. Los jugadores no necesitan permisos de operador.
 
-| Comando del operador | Acción |
+| N | Acción |
 |---|---|
-| `/origins veta` | Registra la mena normal de cobre, hierro u oro que estás mirando. |
-| `/origins habitat <reino> <especie>` | Coloca un punto sobre el suelo seleccionado. El autocompletado filtra el catálogo por reino y etapa salvaje. |
-| `/origins retirar` | Retira el registro al apuntar a la veta o al suelo de un hábitat. Elimina el ejemplar silvestre asociado si está cargado. |
+| 1 | Guía o elección inicial si no hay perfil |
+| 2 y 3 | Estudiar y pactar con el ejemplar libre más cercano |
+| 4 | Solicitar la liberación del vínculo. El menú pide confirmar |
+| 5 y 6 | Árbol y activación o desactivación de la barra |
+| 41 a 45 | Usar una de las cinco habilidades |
+| 51 a 58 | Elegir A o B para las habilidades 1 a 4, por parejas |
+| 61 a 64 | Fabricar arma, armadura, talismán o escudo de la última familia estudiada |
+| 65 a 68 | Refinar una pieza sostenida, en el mismo orden |
+| 71 y 72 | Elegir Alba u Ocaso |
+| 73 | Evolucionar el vínculo con el arma de la etapa siguiente en la mano |
+| 74 | Borrar las cuatro variantes a cambio de seis unidades de cobre |
 
-Un punto admite un ejemplar activo a la vez. Revisa los puntos cada segundo en zonas cargadas. Requiere suelo, espacio y un jugador a menos de 40 bloques. Al pactar o detectar la ausencia del ejemplar, espera 30 segundos de tiempo del mundo. La entidad puede desplazarse hasta 12 bloques del punto. Los encuentros ajenos al registro quedan fuera del pacto.
+## Ruta y costes provisionales
 
-Para abrir una zona pequeña que admita todas las clases, registra Geodude, Rattata, Pidgey, Psyduck y Jigglypuff. Las cinco familias son locales en los tres reinos. Añade las familias regionales para ofrecer todas las opciones del rito. Usa varias rutas de cobre con suficientes vetas para los jugadores simultáneos.
+La primera extracción o victoria sobre un enemigo admitido abre el nivel 2. Las siguientes metas de acciones acumuladas son 3, 6, 10, 15, 21, 28, 36 y 45. El vínculo empieza en 10% y gana cinco puntos por acción hasta su límite. Los Pokémon quedan fuera de la lista de blancos de clase.
 
-## Personaje
+El primer impacto reserva la veta por tres segundos y cada golpe válido renueva esa reserva. Un jugador puede mantener varias reservas hasta que expiren. El tercer impacto entrega una o dos unidades de cobre, más una desde el nivel 5 y otra con pico de diamante. El saldo se guarda en el perfil. La mena pasa a piedra durante 600 ticks cargados. El administrador debe mantener el mapa en aventura para impedir que se rompan los bloques. Los nodos funcionan en chunks cargados.
 
-- Usa `/origins rito <articuno|zapdos|moltres> <Warrior|Rogue|Hunter|Mage|Priest>` una vez. La especie perfecta y la afinidad se guardan en el servidor.
-- Consulta `/origins guia` para obtener el siguiente paso y `/origins estado` para ver tu ficha. La guía prioriza puntos compatibles disponibles y usa distancia en línea recta.
-- Con nivel 2 puedes pactar con un individuo salvaje compatible. El pacto consume el encuentro. Usa `/origins descansar` para guardar al compañero activo y `/origins reserva` para elegir uno de los anteriores.
-- La primera pieza se fabrica con `/origins forjar`. El mismo comando mejora una pieza existente sin renovar su condición ni cambiar su UUID. `/origins equipar` alterna entre pieza activa y guardada. Se usa un único espacio de equipo familiar gestionado por el servidor.
-- `/origins aprender` consume un punto al llegar al 10% de vínculo. `/origins tecnica` requiere la pieza correcta equipada y en buen estado. Un uso válido consume cinco de condición y activa 20 segundos de espera. `/origins reparar` consume dos minerales y restaura hasta 50 de condición.
-- Las técnicas ofensivas seleccionan enemigos hostiles visibles en la dirección de la mirada, con un alcance que depende de la familia. Sing afecta el área cercana. Life Dew también beneficia a otros jugadores cercanos visibles. Los efectos son interpretaciones provisionales para combate en tiempo real.
+Cada pieza cuesta 4, 8 y 12 de cobre en las etapas 1, 2 y 3. Requieren nivel 2, 4 y 6, respectivamente. La primera etapa se entrega con el comportamiento de /give, que puede dejar el objeto en el suelo si el inventario está lleno. Cada refinado sustituye el objeto por el de la etapa siguiente con durabilidad completa. Se pierden los cambios de nombre. El refinado de piezas encantadas queda bloqueado para conservarlas. El objeto de estudio es la familia más reciente. El pacto permanece aunque se estudie otra.
 
-## Extracción y fabricación
+## Límites de esta prueba
 
-| Mena | Pico mínimo | Nivel de minería | Golpes | Regeneración | XP y vínculo por extracción |
-|---|---|---|---|---|---|
-| Cobre | T1 | 1 | 3 | 30 s | 10 XP y 5 puntos porcentuales |
-| Hierro | T2 | 3 | 4 | 60 s | 20 XP y 10 puntos porcentuales |
-| Oro | T3 | 5 | 5 | 90 s | 30 XP y 15 puntos porcentuales |
+El administrador registra los hábitats. Se intenta generar un ejemplar si hay jugadores cerca y no quedan ejemplares de ORIGINS libres en 12 bloques. El control se repite cada 30 segundos. Los Pokémon de hábitat se crean con la propiedad uncatchable. Se comprueban origen, especie, reino y etiqueta antes del pacto. El individuo queda marcado como vinculado y su UUID se guarda en cuatro marcadores. Puede seguir visible hasta desaparecer. No se añade un Pokémon al equipo de Cobblemon. Al evolucionar cambia el registro del vínculo en ORIGINS.
 
-El primer golpe reserva la veta. Deja al menos ocho ticks entre golpes. Al cambiar de veta, salir del alcance, desconectarse o pasar tres segundos sin golpear, se pierde la reserva. El mineral llega al completar la extracción. La veta se convierte en piedra y recupera su apariencia al regenerarse. Los tiempos se expresan a 20 ticks por segundo. El crédito de vínculo empieza después del pacto y respeta el tope familiar.
+Se filtran recetas de Poké Balls y conjuntos de generación de estructuras de Cobblemon de menor prioridad. El filtro no borra inventarios ni terreno explorado. Quedan por revisar los objetos de botín, la selección inicial de Cobblemon, las incorporaciones a aldeas, la captura por otras vías y la protección integral del mapa. Configura el mundo como indica el README. La prueba no reemplaza la interfaz de Cobblemon.
 
-El pico virtual empieza en T1 y dura 30 extracciones. Con `/origins mejorar` se gastan cinco minerales para T2 y diez para T3. `/origins pico` restaura el pico por un mineral. Si está roto y la bolsa quedó vacía, permite una sola extracción de recuperación.
+## Verificaciones
 
-Los tres recursos aportan mineral a la misma bolsa de prueba. El tier, el nivel de minería y el pico afectan el rendimiento o la calidad. La fabricación paga primero con la calidad mínima disponible. Las muestras familiares son un mecanismo temporal para probar la economía antes de las tablas de botín.
+Se arrancó un servidor local con Minecraft 1.21.1, Fabric Loader, Fabric API y Cobblemon 1.8.4. Se comprobó la carga de las funciones y del registro de adornos con un arranque completo. Las pruebas de sesión usaron dos clientes automatizados, comandos de consola y eventos de golpe simulados. Se comprobaron reserva compartida, progreso, elección de clase, pacto con Pidgey, fabricación de las tres piezas, refinado a Otto Bow, protección de objetos encantados, evolución a Pidgeotto, efecto de Gust, tiro a distancia, XP por victoria y persistencia tras reiniciar. Para aislar el refinado y la evolución se asignaron recursos, nivel y porcentaje de prueba.
 
-| Etapa de la pieza | Origen de la muestra | Coste adicional |
-|---|---|---|
-| 1 | Pacto | 2 minerales Q1 o mejores |
-| 2 | 25% de vínculo | 4 minerales Q2 o mejores |
-| 3 | 50% de vínculo | 6 minerales Q3 |
-
-Cada etapa necesita una muestra y solo existe si figura en el catálogo. Para el equipo ordinario, estudia la familia con la mano vacía y usa `/origins fabricar <especie>`. Consulta el [sistema de progresión](skill-trees.md).
-
-## Guardado y límites
-
-El archivo del mundo es `data/origins_rpg.dat`. Usa el guardado normal de Minecraft. Conserva una copia del mundo antes de cambiar de versión. Ante un archivo ilegible o una asignación incompatible, revisa el registro y restaura el conjunto completo. No borres el archivo para forzar un inicio limpio. Las reservas parciales de golpes son temporales. Los tiempos de regeneración sí se conservan.
-
-Se interceptan la elección de inicial, el uso ordinario de Poké Balls, el impacto de captura, la interacción con el PC y las apariciones del evento de Cobblemon. Hay restricciones sobre rotura y colocación directa de bloques. El cliente puede seguir mostrando botones. Falta comprobar otras rutas de modificación del mundo, estructuras, líquidos, explosiones, comandos externos e interacciones con otros mods. No se recomienda abrir esta compilación al público.
-
-Las pruebas automáticas usan un servidor Fabric GameTest, un jugador de prueba conectado al servidor simulado y jugadores de Fabric. El segundo proceso de Java abre un archivo de ensayo creado por el primero con el gestor de persistencia de Minecraft. No se ha probado una sesión gráfica de dos clientes, un cierre forzado ni carga sostenida de un servidor público. En mundos temporales nuevos, Cobblemon puede registrar que faltan archivos de respaldo del jugador simulado. El guardado de ORIGINS se verifica de forma independiente.
-
-## Prueba de competencia
-
-La prueba `MiningLoadTest` simula 64 recolectores en parejas sobre 32 vetas de cobre. Todos cambian simultáneamente a la veta siguiente cada tres segundos. Se comprueban la reserva del último golpe, la regeneración y la ausencia de cobros duplicados. La reserva anterior se libera incluso si falla el intento sobre la nueva veta. La simulación ejecuta 1.280.000 intentos secuenciales sobre el núcleo. No mide latencia de red ni rendimiento con 64 clientes.
+El cliente automatizado no interpreta todas las recetas de Cobblemon y se reconecta tras tiempos de espera. Estos ensayos cubren el estado del servidor. Quedan pendientes una sesión gráfica de extremo a extremo, pruebas de carga sostenida y el balance de todas las combinaciones.

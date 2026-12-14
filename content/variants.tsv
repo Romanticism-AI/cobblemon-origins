@@ -1,0 +1,21 @@
+skill	a_name	a_mode	a_description	b_name	b_mode	b_description
+guard	Muro de escudos	ward	Protege también a los aliados próximos con absorción.	Contraataque	riposte	Suma tres de daño al impacto de la guardia.
+bash	Impacto sísmico	splash	El impacto daña a otros tres enemigos próximos.	Quebrar defensa	break	Además del aturdimiento debilita y marca al objetivo.
+cry	Reagrupar	relief	Cura a los aliados cercanos con menos de 10 puntos de salud.	Marcha forzada	march	Los aliados ganan velocidad y salto.
+whirl	Remolino	pull	Atrae a los rivales en lugar de alejarlos.	Sed de batalla	siphon	Regenera vida durante cinco segundos si alcanzas a un enemigo.
+cut	Golpe por la espalda	back	Suma tres de daño al atacar agachado.	Corte doble	cleave	Golpea también a un segundo enemigo cercano.
+poison	Contagio	spread	Envenena hasta tres enemigos próximos adicionales.	Veneno paralizante	root	Inmoviliza al objetivo brevemente.
+smoke	Paso veloz	sprint	La cortina también acelera tu retirada.	Nube tóxica	cloud	Envenena a los enemigos atrapados en el humo.
+execute	Remate	finish	Amplía el umbral de remate a menos de 13 puntos de vida.	Cosecha	harvest	Si el blanco tiene seis puntos de vida o menos, recuperas salud y reduces la espera a la mitad.
+shot	Tiro de precisión	far	Suma tres de daño a diez bloques o más.	Flecha partida	cleave	Alcanza a un segundo enemigo junto al blanco.
+snare	Red de caza	spreadroot	Inmoviliza a los enemigos alcanzados en el área de la red.	Trampa de púas	bleed	Envenena y debilita al objetivo atrapado.
+retreat	Dispersión	scatter	Aumenta el empuje y ralentiza a los perseguidores.	Escolta	march	Comparte la velocidad y el salto con tus aliados.
+volley	Fuego concentrado	focus	Limita a dos blancos y suma tres de daño por impacto.	Lluvia de flechas	rain	Amplía el radio del impacto y alcanza hasta ocho enemigos.
+burst	Combustión	flame	Incendia al blanco y a los enemigos alcanzados.	Implosión	implode	Atrae a los enemigos hacia el centro del impacto.
+frost	Hielo quebradizo	shatter	Si un enemigo alcanzado ya estaba ralentizado, suma dos de daño al área.	Invierno profundo	freeze	Duplica la duración de la inmovilización.
+barrier	Escudo compartido	ward	Concede absorción también a los aliados cercanos.	Disipación	repel	Empuja a los enemigos y les aplica debilidad.
+chain	Sobrecarga	overload	Reduce la cadena a dos blancos y suma tres de daño.	Arco voltaico	arc	Alcanza hasta seis enemigos a seis bloques del impacto.
+sanctuary	Primeros auxilios	relief	Cura a los aliados cercanos con menos de 10 puntos de salud.	Tierra sagrada	sanctify	Concede regeneración al grupo entero.
+smite	Expiación	atone	Cura a aliados cercanos con menos de diez puntos de vida al acertar.	Juicio	splash	Golpea también a tres enemigos junto al objetivo.
+cleanse	Restauración	restore	Cura a cada aliado al que elimines un estado negativo.	Protección divina	fireproof	Concede resistencia al fuego durante siete segundos al grupo.
+blessing	Milagro	rescue	Cura de nuevo a aliados por debajo de diez puntos de salud y mejora la regeneración del grupo.	Fervor	zeal	Concede fuerza y velocidad a los aliados bendecidos.
