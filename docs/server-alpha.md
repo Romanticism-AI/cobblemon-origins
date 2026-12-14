@@ -23,11 +23,12 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 | Caza / cancelar contrato | 131 / 135 | Dentro de un coto para aceptar |
 | Viajes / regreso | 132 / 133 | Ruina o puesto descubierto |
 | Pedidos de artesanos | 136 | Taller |
+| Diario personal / alternar avisos | 180 / 181 | Tras elegir reino y clase |
 | Analizar / acabado / ayuda | 170 / 171 / 175 | Recurso en la mano secundaria. La prueba se inicia en el taller |
 
 ## Recursos compartidos
 
-Cada reino tiene 138 nodos, en grupos de tres. Golpea el bloque señalado con la herramienta de ORIGINS. Para pescar se golpea el punto luminoso del muelle con la caña. La mecánica de los nodos es común a los cuatro oficios. No rompas el escenario.
+El mundo tiene 495 nodos en grupos de tres. Hay 159 en Articuno, 165 en Zapdos y 171 en Moltres si se cuentan las fronteras según la coordenada central de cada lugar. Golpea el bloque señalado con la herramienta de ORIGINS. Para pescar se golpea el punto luminoso del muelle con la caña. La mecánica de los nodos es común a los cuatro oficios. No rompas el escenario.
 
 | Oficio | Grado I | Grado II | Grado III | Secundario |
 |---|---|---|---|---|
@@ -46,7 +47,7 @@ La tirada base de 1 a 100 suma 5 con una herramienta II o III y 7 a partir de 16
 
 ## Fauna y botín
 
-Hay 90 familias en 181 puntos de encuentro y 131 especies de aparición ordinaria. En minas, galerías y grutas puede aparecer un segundo ejemplar si hay espacio. La comprobación se repite cada 40 segundos con un jugador a 38 bloques o menos. Una familia ya presente a 36 bloques evita que se genere otra tanda. Los rastreos tienen 60 segundos de espera y atraen un ejemplar especial que no admite pacto.
+Hay 90 familias en 283 puntos de encuentro y 131 especies de aparición ordinaria. En minas, galerías y grutas puede aparecer un segundo ejemplar si hay espacio. La comprobación se repite cada 40 segundos con un jugador a 38 bloques o menos. Una familia ya presente a 36 bloques evita que se genere otra tanda. Los rastreos tienen 60 segundos de espera y atraen un ejemplar especial que no admite pacto.
 
 La baja directa atribuida al personaje sobre fauna marcada y sin entrenador tiene un 65 % de probabilidad de entregar una unidad de material propio, sin grado de calidad. Las victorias del sistema de combate por turnos de Cobblemon no forman parte de esta regla. Los Pokémon de otros jugadores y los ya vinculados quedan excluidos de los drops. Los materiales especiales se venden por 3, 7 o 15 fichas según su etapa.
 
@@ -121,4 +122,4 @@ El único proyecto común recibe tres entregas por etapa. Cada entrega concede c
 
 Tras la última entrega puedes reclamar tres panes cada diez minutos en la ruina. Los talleres también reciben pedidos individuales rotativos. Entrega dos productos de grado I del oficio solicitado por ocho fichas. El ciclo vuelve a comenzar al completar los ocho.
 
-Hay seis puestos de viaje. Cada reino tiene un campamento y un puesto fronterizo. Acércate a nueve bloques para descubrirlos. Desde un puesto puedes regresar gratis al centro. Para volver a un puesto descubierto desde la ruina se necesitan cuatro fichas.
+Hay seis puestos de viaje. Cada reino tiene un campamento y un puesto fronterizo. Acércate a nueve bloques para descubrirlos. Desde un puesto puedes regresar gratis al centro. La ida desde Tres Alas cuesta cuatro fichas y solo admite puestos ya descubiertos de tu propio reino.

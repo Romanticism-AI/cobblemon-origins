@@ -54,13 +54,13 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     from lands import DATA,HOME,NODES,REALMS
     assert len(SPEC)==len(DROP)==len(rows('drops'))==len({v['name'] for v in DROP.values()})==227
     assert len(GEAR)==len({(g['n'],g['cat']) for g in GEAR})==len({g['model'] for g in GEAR})==1388
-    assert len({d['pos'] for d in DATA})==len(DATA)==682
+    assert len({d['pos'] for d in DATA})==len(DATA)==892
     assert {d['name'] for d in DATA if d['kind']=='home'}==set(HOME)==set(families)
     assert len(RECIPES)==36 and len(CAT)==964
     for realm in range(3):
         local=[d for d in DATA if d['r']==realm]
-        assert len([d for d in local if d['kind']=='site'])==29
-        assert len([d for d in local if d['kind']=='node'])==138
+        assert len([d for d in local if d['kind']=='site'])==29+sum(d.get("extra") is not None for d in local)
+        assert len([d for d in local if d['kind']=='node'])==138+3*sum(d.get("extra") is not None for d in local)
         assert {d['id'] for d in local if d['kind']=='node'}==set(range(len(NODES)))
         for name,f in families.items():
             allowed=f['realms']=='all' or REALMS[realm].lower() in f['realms'].split(',')
@@ -91,8 +91,9 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     for i in range(9):
         for name in ('boss/win','boss/start','boss/keep','boss/reward','warning/','pulse/'):
             assert name+str(i) in functions
-    print('PASS: 227 species drops, 1,388 equipment recipes, 36 workshop recipes, 682 distinct points, 9 guardians')
+    print('PASS: 227 species drops, 1,388 equipment recipes, 36 workshop recipes, 892 distinct points, 9 guardians')
     from lands import ALPHAS,HUNTS,PLACES,BOSSES,FAMILY
+    assert len({n for targets in HUNTS.values() for n in targets})==24
     assert len({s for realm in ALPHAS for s in realm})==9
     for r in range(3):
         for j,s in enumerate(ALPHAS[r]):
@@ -119,3 +120,17 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         assert 'or.orders' in functions['guild/pay'+str(k)]
     for k in range(4):
         assert '#commons' in functions['town/pay'+str(k)]
+
+    from lands import LANDMARKS,region,EXTRA,VAULTS,EDGES
+    import math,itertools
+    guardians=[d['pos'][::2] for d in LANDMARKS if d['site'] in BOSSES]
+    mindist=min(math.dist(a,b) for a,b in itertools.combinations(guardians,2))
+    assert mindist>830
+    assert len(EXTRA)==27 and len(LANDMARKS)==115
+    for i,d in enumerate(LANDMARKS):
+        assert region(*d['pos'][::2])==d['r']
+        assert f'discover/spot/{i}' in functions
+        assert sum(f'tag=or.found{i}]' in line for p,f in functions.items() if p.startswith('discover/page/') for line in f.splitlines())==2
+        if d.get('extra')=='vault':
+            assert f'or.solved{i}' in functions[f'discover/solved/{i}']
+    print('PASS: 115 discoveries, 9 vaults, 6 frontiers, shortest alpha spacing',round(mindist,2))

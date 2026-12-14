@@ -1,8 +1,8 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.7.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.8.0-alpha.1
 
 Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
 
-El mundo ocupa 3.072 × 3.072 bloques pregenerados con un borde de 3.024. Incluye 87 parajes regionales, 24 cotos, 181 puntos de fauna, 414 nodos y nueve Pokémon alfa. La versión 0.7 requiere **un mundo nuevo**. No mezcles sus carpetas con la partida 0.6.
+El mundo ocupa 3.072 × 3.072 bloques pregenerados con un borde de 3.024. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La versión 0.8 requiere **un mundo nuevo**. Conserva aparte las partidas anteriores.
 
 ## Instalación
 
@@ -26,16 +26,19 @@ Para seguir este ejemplo elige Articuno y Warrior. Habla con Eira en 0 / 71 / �
 
 ## Cómo orientarte
 
-El taller central está en 0 / 71 / 21. Puedes volver después de la primera extracción para procesar materiales, consultar los pedidos y preparar comida. Los tres senderos iniciales están al norte, suroeste y sureste. En el atlas pulsa un lugar para consultar su ruta desde la ruina. La línea une hitos. Los caminos reales siguen curvas.
+El taller central está en 0 / 71 / 21. Puedes volver después de la primera extracción para procesar materiales, consultar los pedidos y preparar comida. Los tres senderos iniciales están al norte, suroeste y sureste. Las fronteras son abiertas. Las calzadas sobreviven en fragmentos dentro de los reinos. Al cruzar una divisoria cambia la vegetación y el HUD indica el dominio.
+
+Abre el diario personal con `/trigger origins set 180`. Alterna los avisos con `/trigger origins set 181`. Las bóvedas se abren por el sur. Baja la escalera, pisa las dos luces y vuelve a la losa dorada. Al resolver las nueve, el diario te reconoce como Archivista.
 
 Entra a un coto y abre `/trigger origins set 131`. Derrota a tres miembros de la familia indicada dentro de la zona. Para las mazmorras activa primero los dos resonadores de cada recinto. Abre `/trigger origins set 84` en el círculo. El primer desafío de Articuno está al fondo de la Mina del Eco. Los dos resonadores están en el descenso.
 
 ## Guías incluidas
 
+- **Mapas/** contiene tres láminas regionales. Los números son referencias del índice, en orden independiente en cada lámina.
 - **ORIGINS-Tres-Coronas.html** contiene el mapa interactivo. Busca una especie, pulsa una pieza y alterna entre el coste de la etapa y el total desde la base. Pulsa un componente para ver su profesión y llegar a sus recursos. Funciona sin conexión salvo los enlaces de referencia.
 - **ORIGINS-Atlas.html** describe las clases, vínculos y habilidades. **ORIGINS-Galeria.html** muestra la armería 3D. **ORIGINS-Blockbench.zip** contiene los proyectos editables.
 - **Tablas/** contiene cinco CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.
-- Consulta [reglas de la partida](docs/server-alpha.md), [habilidades](docs/skill-trees.md), [modelos](docs/models.md) y [alcance de la alfa](docs/alpha-design.md).
+- Consulta [territorios y descubrimientos](docs/exploracion.md), [reglas de la partida](docs/server-alpha.md), [habilidades](docs/skill-trees.md), [modelos](docs/models.md) y [alcance de la alfa](docs/alpha-design.md).
 
 ## Generar desde el repositorio
 

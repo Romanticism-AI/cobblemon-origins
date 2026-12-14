@@ -268,6 +268,8 @@ def build():
     integrate()
     from finishing import quality,modifiers
     quality()
+    from discovery import discovery
+    discovery()
     with ZipFile(BUILD/'ORIGINS-Data.zip','w',ZIP_DEFLATED) as pack:
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in

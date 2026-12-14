@@ -7,6 +7,8 @@ def encounters():
     def spawn(name,level):
         return f'function origins:encounter/spawn {{species:"{name}",level:{level}}}'
     fn('habitat/turn',test('respawn','1..','scoreboard players remove @s or.respawn 1'),
+       'execute if entity @s[tag=or.day] if score #day or.clock matches 12000.. run return 0',
+       'execute if entity @s[tag=or.night] if score #day or.clock matches ..11999 run return 0',
        'execute unless score @s or.respawn matches 1.. if entity @a[distance=..38] run function origins:habitat/spawn with entity @s data')
     fn('habitat/spawn',put('respawn',800),'execute if entity @s[tag=or.pack] run '+put('respawn',440),'$function origins:pack/$(family)')
     for f in FAMS:

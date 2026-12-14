@@ -3,7 +3,7 @@ from server import fn,say,menu,score,put,test,guard,call,save,dynamic,button,fun
 from trades import *
 from lands import *
 import json
-SHOP=guard('entity @e[type=marker,tag=or.shop,distance=..9]','Necesitas un taller. Sigue el camino o visita el mercado.')
+SHOP=guard('entity @e[type=marker,tag=or.shop,distance=..9]','Necesitas un taller. Busca las mesas al sur de Eira.')
 def give(k,q=1):
     return f'give @s {item(k)} {q}'
 def ask(cost):

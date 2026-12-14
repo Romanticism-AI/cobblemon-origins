@@ -37,6 +37,6 @@ jobs:
         with:
           name: origins-packs
           path: |
-            build/ORIGINS-0.7.0-alpha.1.zip
+            build/ORIGINS-0.8.0-alpha.1.zip
             build/ORIGINS-Tres-Coronas.html
           if-no-files-found: error

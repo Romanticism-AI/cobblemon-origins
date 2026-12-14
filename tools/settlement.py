@@ -17,8 +17,8 @@ def settlement():
         for role in ('warrior','mage','priest','hunter','rogue'):
             dest=functions['rite/'+realm.lower()+'/'+role]
             dest[-2:-1]=['spawnpoint @s 0 71 0',call('starter'),say(f'{realm} · Tu hogar está en la ruina central.'),call('sage')]
-        lines=[say('Eira · '+realm),say('Los tres caminos parten de esta ruina. Trabaja junto al pabellón sur (0, 71, 21).'),
-               menu(button('Primera ruta',117),button('Reconstruir',130),button('Viajes',132),button('Caza',131)),
+        lines=[say('Eira · '+realm),say('Las alas indican los reinos. Busca las mesas al sur (0, 71, 21).'),
+               menu(button('Primeros pasos',117),button('Reconstruir',130),button('Viajes',132),button('Caza',131)),
                say('Busca los dos resonadores de cada mazmorra y despierta a su alfa en el círculo.','aqua')]
         for j,key in enumerate(BOSSES):
             bx,by,bz=here(r,key)
@@ -48,7 +48,7 @@ def settlement():
     fn('meal',hub,guard('score #commons or.fund matches 12..','Primero completa la despensa.'),
        guard('score @s or.meal matches 0','La siguiente ración tarda diez minutos.'),put('meal',12000),'give @s bread 3')
     fn('travel/home',guard('entity @e[tag=or.post,distance=..9]','Busca un puesto de viaje.'),'tp @s 0.5 71 0.5')
-    travel=[menu('Rutas · ',score('ore'),' fichas ',button('Regresar desde el puesto',133)),say('Descubre el puesto a pie. El regreso es gratuito. Viaje de ida desde la ruina por 4 fichas.')]
+    travel=[menu('Rutas · ',score('ore'),' fichas ',button('Regresar desde el puesto',133)),say('Descubre el puesto a pie. El regreso es gratuito. Ida a tu reino por 4 fichas.')]
     for j in range(6):
         k=['camp','ford'][j%2]
         r=j//2
@@ -56,10 +56,10 @@ def settlement():
         x,y,z=here(r,k)
         functions['tick'].append(f'execute if score #hud or.clock matches 0 as @a[tag=or.six,tag=!or.seen{j}] at @s if entity @e[tag=or.post{j},distance=..9] run function origins:visit/{j}')
         fn('visit/'+str(j),f'tag @s add or.seen{j}',menu(name+' descubierto.',button('Viajes',132)))
-        fn('travel/'+str(j),hub,guard(f'entity @s[tag=or.seen{j}]','Visita este puesto a pie primero.'),
+        fn('travel/'+str(j),hub,guard(f'score @s or.realm matches {r+1}','Solo puedes viajar a tu propio reino.'),guard(f'entity @s[tag=or.seen{j}]','Visita este puesto a pie primero.'),
             guard('score @s or.ore matches 4..','Necesitas cuatro fichas.'),f'tp @s {x+.5} {y+1} {z+2.5}','scoreboard players remove @s or.ore 4')
-        travel+= [f'execute if entity @s[tag=or.seen{j}] run '+menu(button(name,150+j),f'{x} / {z}'),
-                  f'execute unless entity @s[tag=or.seen{j}] run '+say(name+f' · {x} / {z} · sin descubrir','gray')]
+        travel+= [f'execute if score @s or.realm matches {r+1} if entity @s[tag=or.seen{j}] run '+menu(button(name,150+j),f'{x} / {z}'),
+                  f'execute if score @s or.realm matches {r+1} unless entity @s[tag=or.seen{j}] run '+say(name+f' · {x} / {z} · sin descubrir','gray')]
         functions['menu'].append(test('temp',150+j,call('travel/'+str(j))))
     fn('travel',*travel)
     for n,path in [(130,'board'),(131,'hunt'),(132,'travel'),(133,'travel/home'),(134,'meal'),(135,'hunt/cancel'),(136,'guild')]:
