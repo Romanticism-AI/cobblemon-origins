@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import nbtlib as n
 from lands import *
+from continent import *
 from cosmetics import BUILD
 from models import png
 from nbtlib import Compound as C, String as S, Byte as B, Int as I, Long as L, Double as D, Float as F, List as A
@@ -14,35 +15,29 @@ OUT.mkdir(exist_ok=True,parents=True)
 (OUT/'datapacks').mkdir(exist_ok=True)
 rng=random.Random(420713)
 size=SIZE
-z,x=np.mgrid[-HALF:HALF,-HALF:HALF].astype('int32')
+z,x=np.mgrid[-HALF:HALF,-HALF:HALF].astype('int16')
 noise=np.random.default_rng(805)
 def field(step):
-    a=noise.normal(size=(size//step+1,size//step+1))
+    a=noise.normal(size=(size//step+1,size//step+1)).astype("f")
     coords=np.arange(size)/step
     i=coords.astype(int)
-    t=(coords-i)**2*(3-2*(coords-i))
+    t=((coords-i)**2*(3-2*(coords-i))).astype("f")
     b=a[:,i]*(1-t)+a[:,i+1]*t
     return b[i,:]*(1-t[:,None])+b[i+1,:]*t[:,None]
 wobble=field(64)
-relief=field(128)*5+3*wobble+field(32)*1.7+field(8)*.58
-north=np.repeat(np.array(CUTS['x']),16)[None,:]
-south=np.repeat(np.array(CUTS['z']),16)[:,None]
+strata=field(32)
+fine=field(8)
+canopy=field(128)
+north=np.repeat(np.array(CUTS['x'],dtype='i2'),16)[None,:]
+south=np.repeat(np.array(CUTS['z'],dtype='i2'),16)[:,None]
 zone=np.where(z<north,0,np.where(x<south,1,2)).astype('uint8')
 seam=np.minimum(abs(z-north),np.where(z>north,abs(x-south),4096))
-strata=field(32)
-canopy=field(64)
-coast=np.maximum(abs(x),abs(z))+wobble*13
-height=72+relief+np.clip((coast-1200)*.045,0,14)
-height+=np.clip((-z-945)/23,0,24)+np.where(zone==2,5*np.round(field(128)),0)
-height=np.where(coast>1440,height-np.minimum(62,(coast-1440)*.83),height)
-# Broken cirques, root-covered ridges and mesas. Gaps at the divide stay traversable.
-ice=np.abs(np.sin(x/81+z/174+wobble*.46))
-mesa=np.sin(x/108-z/173+wobble*.59)+strata*.16
-height+=np.select([zone==0,zone==1],[np.maximum(0,.52-ice)**2*68,np.maximum(0,canopy+.16)*5],default=np.clip((mesa-.46)*44,0,19))
-heart=np.hypot(x,z)<72
-height=np.where(heart,70+relief*.35,height)
-height=height*(1-np.clip((26-seam)/25,0,1)*.64)+(72+strata*2)*np.clip((26-seam)/25,0,1)*.64
-height=np.maximum(56,np.minimum(108,height))
+heart=np.hypot(x,z)<=72
+hab=habitats(x,z,zone,wobble,canopy)
+coast=shore(wobble,strata,fine)
+height=reliefs(hab,x,z,field(128),strata,fine)
+height=np.where(heart,70+strata*.75,height)
+print('21 geographic profiles',flush=True)
 paths=np.zeros_like(x,dtype=bool)
 protected=paths.copy()
 water=paths.copy()
@@ -66,8 +61,8 @@ def route(points,width=3,trace=True):
             drift=bend*(math.sin(math.pi*t)+.34*math.sin(math.pi*3*t)+.11*math.sin(math.pi*7*t))
             X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
             h=round(y+(v-y)*j/N)
-            q,dist=patch(X,Z,width+6)
-            weight=np.clip((width+6-dist)/6,0,1)
+            q,dist=patch(X,Z,width+14)
+            weight=np.clip((width+14-dist)/14,0,1)
             height[q]=height[q]*(1-weight)+h*weight
             if trace:paths[q]|=dist<=width
             protected[q]|=dist<=width+2
@@ -103,7 +98,7 @@ for r in range(3):
     for key in WET:
         a,b=pos(r,key)
         q,dist=patch(a,b,32)
-        lake=dist+1.4*wobble[q]<=23
+        lake=dist+2.4*strata[q]+1.75*fine[q]<=22+2*np.sin((x[q]-a)*.18+(r+1))
         water[q]|=lake
         height[q]=np.where(lake,65+np.minimum(3,np.maximum(0,dist-17)),height[q])
         bridge[q]|=lake & paths[q]
@@ -117,19 +112,24 @@ for r in range(3):
 # Meltwater and tributaries. Preserve the deck height where a route crosses a river.
 bank=np.zeros_like(x,dtype="float32")
 rivers=np.zeros_like(paths)
-for line in [[(-1340,-1350),(-950,-1030),(-610,-845),(-350,-600),(30,-480),(330,-370),(748,-410),(1280,-540),(1528,-692)],
-    [(-1470,290),(-1060,460),(-622,712),(-463,1070),(-320,1430),(-217,1528)],
-    [(1404,31),(1180,405),(1010,675),(638,923),(310,1150),(136,1526)]]:
+for line in [[(-1630,-1670),(-950,-1030),(-610,-845),(-350,-600),(30,-480),(330,-370),(748,-410),(1280,-540),(1960,-692)],
+    [(-1980,155),(-1060,460),(-622,712),(-463,1070),(-320,1430),(-46,1712)],
+    [(1980,45),(1180,405),(1010,675),(638,923),(310,1150),(120,1900)]]:
     for (a,b),(c,d) in zip(line,line[1:]):
         length=math.hypot(c-a,d-b)
         for i in range(0,int(length)+1,2):
             t=i/length
             w=math.sin(t*math.pi*4)*35+math.sin(t*math.pi*11)*8
             X,Z=round(a+t*(c-a)+(d-b)*w/length),round(b+t*(d-b)-(c-a)*w/length)
-            if max(abs(X),abs(Z))>1499:continue
+            if max(abs(X),abs(Z))>1990:continue
             q,dist=patch(X,Z,30)
             bank[q]=np.maximum(bank[q],np.clip((30-dist)/17,0,1))
-            rivers[q]|=dist<11+3*math.cos(t*math.pi*5)
+            rivers[q]|=dist<(10+5*math.cos(t*math.pi*5)+2*strata[q]+fine[q])
+# Marsh channels and intermittent brine pans; no direct spawn or quarry pads displaced.
+rivers|=((hab==11)&(wobble+.44*strata+.18*fine<-.58))|((hab==20)&(canopy+.37*strata<-.57))
+rivers|=(hab==6)&(wobble+.29*strata<-.9)
+rivers|=(hab==18)&(np.hypot(x-1440,z-961)+strata*18<127)
+
 for r in range(3):
     for k in PLACES:
         q,d=patch(*pos(r,k),46)
@@ -139,14 +139,33 @@ for site in EXTRA:
     q,dist=patch(*site['pos'][::2],rad)
     rivers[q]&=dist>rad-1
 bank[protected]=0
-height=height*(1-bank)+(63+np.abs(strata))*bank
+height=height*(1-bank)+(64+np.abs(strata))*bank
+flatten(0,0,70,43,20)
+rivers&=~heart
+land,tide=equalize(coast,protected,zone,water|rivers,heart)
+sea=~land&~water&(~rivers|(tide<0))
+depth=np.minimum(12,np.clip((1-tide)*.093+1+fine*.5,1,12))
+height[sea]=63-depth[sea]
+shelf=np.clip(tide/75,0,1)
+coastal=land&~protected&(shelf<1)
+height[coastal]=(64+(height[coastal]-64)*shelf[coastal])
 deck=np.rint(height).astype('int16')
 riverdeck=rivers & protected
-height[rivers]=60
-flatten(0,0,70,43,20)
-
-height=np.rint(height).astype('int16')
+height[rivers&~sea]=60
+height=np.rint(np.minimum(106,height)).astype('int16')
 water|=height<63
+assert np.array_equal(~water,land)
+print('Land check',np.bincount(zone[land&~heart]),'Common',int(heart.sum()),flush=True)
+import csv
+with open(BUILD/'habitats.csv','w',encoding='utf-8') as out:
+    writer=csv.writer(out,delimiter=';')
+    writer.writerow(('Reino','Subbioma','Bioma','Columnas terrestres','Cota mínima','Cota máxima'))
+    for i,profile in enumerate(PROFILES):
+        ys=height[(hab==i)&land&~heart]
+        writer.writerow((REALMS[i//7],profile[2],profile[6],len(ys),int(ys.min()),int(ys.max())))
+from PIL import Image
+Image.fromarray(np.where(land,hab+1,0).astype('uint8')).save(BUILD/'hab.png')
+del coast,bank,shelf,depth
 # Y indexes represent actual world coordinates from 48 through 127.
 blocks=np.zeros((80,size,size),np.uint8)
 ids={}
@@ -154,6 +173,7 @@ def block(name):
     if name not in ids: ids[name]=len(ids)
     return ids[name]
 block('air')
+assert height.max()<110
 for y in range(48,110):
     layer=blocks[y-48]
     layer[height>=y]=block('stone')
@@ -167,23 +187,32 @@ def box(a,h,b,c,j,d,material):
 def top(a,b):return int(height[HALF+b,HALF+a])
 def paint(mask,m):
     blocks[height[mask]-48,z[mask]+HALF,x[mask]+HALF]=block(m)
-paint(zone==0,'grass_block')
-paint((zone==0)&(wobble>-.42),'snow_block')
-paint((zone==0)&(height>83),'packed_ice')
-paint(zone==1,'grass_block')
-paint((zone==1)&(wobble>1.1),'moss_block')
-paint(zone==2,'red_sandstone')
-paint((zone==2)&(wobble>.18),'terracotta')
-paint((zone==2)&(height>82),'basalt')
-paint((zone==0)&(ice<.16),'blue_ice')
-paint((zone==0)&(strata>1)&(height<88),'calcite')
-paint((zone==1)&(canopy>.5),'moss_block')
-paint((zone==1)&(canopy<-.53),'coarse_dirt')
-paint((zone==2)&(mesa>.7),'orange_terracotta')
-paint((zone==2)&(mesa<-.84),'blackstone')
-paint((zone==2)&(strata>1.25),'white_terracotta')
+# Distinct rock beds and deposits from depth, slope and exposure masks.
+slope=np.maximum(abs(height-np.roll(height,1,0)),abs(height-np.roll(height,1,1)))
+mottle=strata*.43+fine*.34+wobble*.5
+for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
+    mask=(hab==i)&land
+    paint(mask,base)
+    paint(mask&(mottle>.33),cover)
+    paint(mask&(slope>=2),bed)
+    if profile in ('giants','rain','amber','pines','larch'):paint(mask&(canopy<-.23)&(slope<2),'grass_block')
+    if profile in ('ridge','ice','fjord','karst') and i<7:paint(mask&(height>91)&(slope<2),'snow_block')
+    if profile in ('caldera','lava'):paint(mask&(mottle<-.73),'obsidian')
+    if profile in ('mesa','salt','dune'):paint(mask&(height%9==0)&(slope>0),'yellow_terracotta')
+    if profile=='delta':paint(mask&(mottle<-.4),'clay')
+    if i in (1,3,4):
+        paint(mask&(canopy*.7+wobble*.25+fine*.13>-.14),'snow_block')
+    if i==3:paint(mask&(canopy<-.76),'podzol')
+    if i>=14 and profile!='orchard':
+        bnames=['brown_terracotta','terracotta','red_sandstone','white_terracotta','orange_terracotta','terracotta'] if profile not in ('caldera','lava') else ['tuff','basalt','blackstone']
+        for y in range(62,109):
+            blocks[y-48,mask&(height>y)]=block(bnames[(y//3)%len(bnames)])
+    else:
+        for offset in range(1,5):
+            blocks[height[mask]-48-offset,z[mask]+HALF,x[mask]+HALF]=block(bed)
 for i,m in enumerate(['snow_block','moss_block','red_sandstone']):
-    paint((seam<14+strata*4)&(zone==i),m)
+    paint((seam<6+fine*2)&(zone==i),m)
+    paint((tide<16+fine*5)&land&~protected&(zone==i),['gravel','sandstone','smooth_red_sandstone'][i])
 paint(heart,'grass_block')
 paint(water,'gravel')
 # Only discontinuous remnants of paving survive outside the precinct.
@@ -198,32 +227,9 @@ for a,b in zip(x[paved&heart],z[paved&heart]):
     if rng.random()<.009:
         # Inlaid guide stones are flush with the road.
         put(a,top(a,b),b,'ochre_froglight')
-for _ in range(82000):
-    a,b=rng.randint(-1510,1510),rng.randint(-1510,1510)
-    if protected[b+HALF,a+HALF] or water[b+HALF,a+HALF]:continue
-    r=1 if heart[b+HALF,a+HALF] else zone[b+HALF,a+HALF]
-    h=top(a,b)
-    density=canopy[b+HALF,a+HALF]
-    if density<-.35 and rng.random()<.9:continue
-    if r==2 and rng.random()<.79:
-        if rng.random()<.14:
-            ht=rng.randint(2,7)
-            box(a,h+1,b,a,h+ht,b,'red_sandstone')
-            put(a,h+ht+1,b,'terracotta')
-        else:put(a,h+1,b,'dead_bush')
-        continue
-    wood,leaf=[('spruce_log','spruce_leaves'),('oak_log','oak_leaves'),('acacia_log','acacia_leaves')][r]
-    if r==1 and density>1:wood,leaf='dark_oak_log','azalea_leaves'
-    if r==1 and density<0:wood,leaf='birch_log','birch_leaves'
-    tall=rng.randint(5,9)+(3 if density>1 else 0)
-    box(a,h,b,a,h+tall,b,wood)
-    for j,rad in enumerate([[3,2,2,1,1,0],[2,3,3,2,1],[3,3,2]][r]):
-        for u in range(-rad,rad+1):
-            for v in range(-rad,rad+1):
-                if u*u+v*v>(rad+.28)**2:continue
-                y=h+tall-2+j
-                if not blocks[y-48,b+HALF+v,a+HALF+u]:put(a+u,y,b+v,leaf)
-
+from wilderness import seed
+seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,block)
+del canopy,mottle,slope
 entities=defaultdict(list)
 def entity(kind,a,y,b,tags,**data):
     uid=uuid.uuid5(uuid.NAMESPACE_URL,f'origins/{kind}/{a}/{y}/{b}/{tags}')
@@ -530,8 +536,8 @@ def chunk(cx,cz):
     a,b=cx*16+HALF,cz*16+HALF
     t=zone[b+8,a+8]
     alt=height[b+8,a+8]
-    biome='meadow' if heart[b+8,a+8] else ['snowy_slopes','windswept_hills','eroded_badlands'][t] if alt>82 else ['snowy_taiga','forest','savanna'][t] if wobble[b+8,a+8]<0 else ['snowy_plains','plains','badlands'][t]
-    if water[b+8,a+8]:biome='river'
+    biome='meadow' if heart[b+8,a+8] else PROFILES[hab[b+8,a+8]][6]
+    if water[b+8,a+8]:biome=('cold_ocean' if t==0 else 'lukewarm_ocean') if sea[b+8,a+8] else 'river'
     sect=[section(-4,block('bedrock'),biome)]+[section(i,block('stone'),biome) for i in range(-3,3)]
     for k in range(5):
         subset=blocks[k*16:k*16+16,b:b+16,a:a+16]
@@ -577,11 +583,9 @@ def overview():
     for i,layer in enumerate(blocks):surface[layer!=0]=i
     palette={'snow_block':'bad5d9','packed_ice':'77abc5','water':'327999','grass_block':'86a766','moss_block':'587a45','stone':'89817b','spruce_leaves':'315d58','oak_leaves':'42673c','acacia_leaves':'82833b','red_sandstone':'c58454','terracotta':'daaa72','basalt':'785656','dirt_path':'ffdc96','gravel':'ceb889','spruce_planks':'ad814c','stone_bricks':'9c9591','oak_planks':'c89764','dead_bush':'ad7956'}
     palette.update(blue_ice='73b5d7',calcite='e4ebdf',azalea_leaves='35663f',birch_leaves='77a555',coarse_dirt='aa985c',orange_terracotta='ca7643',white_terracotta='e3b78a',blackstone='594546')
-    rgb=np.array([list(bytes.fromhex(palette.get(k,'706567'))) for k in ids])
-    color=rgb[blocks[surface,z+HALF,x+HALF]]
-    gy,gx=np.gradient(surface.astype(float))
-    image=Image.fromarray(np.uint8(np.clip(color*(1+np.clip((gy+gx)*.094,-.33,.25))[:,:,None],0,255)))
-    image.save(BUILD/'relief.png')
+    from wilderness import render
+    render(BUILD,blocks,surface,height,ids,palette,sea,hab)
+    del surface
     # Walkable block at foot level, two blocks of clearance. Allow a one-block step.
     from collections import deque
     # Limit memory to corridors, protected areas and the mine shafts, not the whole wilderness.
@@ -617,7 +621,8 @@ def overview():
 if __name__=='__main__':
     overview()
     world_info()
-    for rx in range(-3,3):
-        for rz in range(-3,3):
+    if __import__('os').getenv('PREVIEW'):raise SystemExit
+    for rx in range(-4,4):
+        for rz in range(-4,4):
             for kind in ['region','entities']:save_region(rx,rz,kind)
             print('Region',rx,rz,flush=True)

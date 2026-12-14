@@ -1,9 +1,9 @@
 """Territory coordinates, trophic niches, routes and harvest points shared with the atlas."""
 import math
 from cosmetics import rows
-SIZE=3072
+SIZE=4096
 HALF=SIZE//2
-BORDER=3024
+BORDER=4064
 REALMS=['Articuno','Zapdos','Moltres']
 CENTER=[(0,-930),(-940,560),(940,560)]
 SAGE='Eira'
@@ -37,8 +37,8 @@ REGIONS={
  'high':([(245,-257),(155,-269),(206,-231)],['Agujas de la Ventisca','Observatorio de Carga','Respiraderos de Azufre']),
  'low':([(-206,-248),(-247,-338),(-293,-352)],['Pedrera del Alud','Patio de las Armaduras','Cantera de Obsidiana']),
  'haven':([(217,89),(133,71),(101,-84)],['Soto de la Campana','Monasterio del Camino','Jardín de Toba']),
- 'ford':([(-1077,416),(768,728),(760,716)],['Abra de las Manadas','Vado del Pastor','Acequia de las Flores']),
- 'lookout':([(1106,385),(725,540),(754,418)],['Mirador de la Marea','Mirador de la Nube','Mirador del Humo'])}
+ 'ford':([(-1130,320),(768,728),(760,716)],['Abra de las Manadas','Vado del Pastor','Acequia de las Flores']),
+ 'lookout':([(1070,338),(725,540),(754,418)],['Mirador de la Marea','Mirador de la Nube','Mirador del Humo'])}
 PLACES=REGIONS
 BOSSES=['deep','temple','peak']
 ALPHAS=[['Glalie','Chandelure','Mamoswine'],['Aggron','Gengar','Luxray'],['Garganacl','Houndoom','Hydreigon']]
@@ -175,9 +175,9 @@ def resonators(r,j):
 # Contours sampled once per chunk. Terrain, title transitions and atlas use this same table.
 def divide(axis,c):
     u=c*16+8
-    if axis=='x':return round(-275+245*math.exp(-(u/225)**2)+23*math.sin(u/104)+9*math.cos(u/49))
+    if axis=='x':return round(-22-.43*abs(u)+31*math.sin(u/141)+15*math.sin(u/48))
     return round(42*math.sin(u/133)+17*math.sin(u/59))
-CUTS={a:[divide(a,c) for c in range(-96,96)] for a in 'xz'}
+CUTS={a:[divide(a,c) for c in range(-128,128)] for a in 'xz'}
 def region(x,z):
     if x*x+z*z<=72**2:return 3
     if z<divide('x',x//16):return 0
@@ -185,7 +185,7 @@ def region(x,z):
 
 # Nine satellite vaults. Two distinct microhabitats are active on opposite shifts.
 VAULTS=[
- (0,-1360,-590,'Hielera de las Cuerdas','ice','bergmite','zubat',1,'Los cargadores cortaban hielo con cuerdas tensas. En el pozo seco quedaron dos contrapesos.'),
+ (0,-1440,-782,'Hielera de las Cuerdas','ice','bergmite','zubat',1,'Los cargadores cortaban hielo con cuerdas tensas. En el pozo seco quedaron dos contrapesos.'),
  (0,-530,-1365,'Osario del Alud','rib','swinub','sneasel',4,'Un alud sepultó las bestias de carga. De noche los carroñeros recorren el costillar.'),
  (0,575,-1260,'Coro de las Grietas','chime','chingling','misdreavus',2,'El viento atraviesa los tubos rotos. Las dos notas más graves proceden de abajo.'),
  (1,-1390,450,'Batán de las Raíces','mill','shroomish','joltik',4,'Una raíz frenó la rueda del batán. Los hongos prosperan en el lecho de fibra húmeda.'),
@@ -203,9 +203,9 @@ EDGES=[
  ('z',1224,'Soto de las Dos Lluvias','rain',4,'La última lluvia del oeste se condensa en las ramas que miran al páramo.')]
 WILDS=[
  (0,-512,-992,'Dientes de la Morrena','teeth',2,'bergmite snorunt swinub','sneasel zubat snom','Las crestas de hielo dejan tres cuencas de grava. En la cuenca central asoman cristales de Star Quartz.'),
- (0,1344,-768,'Pinar de Cristal','glass',4,'snom chingling starly','hoothoot misdreavus sneasel','El viento dobla las copas hacia la costa. Los insectos de hielo se repliegan al oscurecer y llegan los cazadores.'),
- (0,864,-352,'Tundra de los Cascabeles','bells',7,'chingling togepi pidgey','litwick zorua ralts','La salvia brota entre círculos de piedra. Al caer la luz se ven llamas en las depresiones.'),
- (0,-832,-384,'Lengua del Deshielo','thaw',6,'swinub buizel psyduck','snom zubat hoothoot','El agua traza surcos entre dos orillas de grava. Busca el lino en los bancos de tierra húmeda.'),
+ (0,1380,-842,'Pinar de Cristal','glass',4,'snom chingling starly','hoothoot misdreavus sneasel','El viento dobla las copas hacia la costa. Los insectos de hielo se repliegan al oscurecer y llegan los cazadores.'),
+ (0,846,-480,'Tundra de los Cascabeles','bells',7,'chingling togepi pidgey','litwick zorua ralts','La salvia brota entre círculos de piedra. Al caer la luz se ven llamas en las depresiones.'),
+ (0,-866,-508,'Lengua del Deshielo','thaw',6,'swinub buizel psyduck','snom zubat hoothoot','El agua traza surcos entre dos orillas de grava. Busca el lino en los bancos de tierra húmeda.'),
  (1,-288,544,'Catedral de las Lianas','bough',5,'sewaddle rowlet shroomish','joltik paras gastly','Las raíces se curvan sobre las sendas de los insectos. Los troncos viejos concentran Ironwood.'),
  (1,-1088,480,'Termiteros del Ámbar','spore',4,'weedle caterpie pikachu','shroomish paras joltik','Los termiteros retienen la humedad del bosque. Los hongos fructifican junto al cedro cuando oscurece.'),
  (1,-1184,960,'Lomas de la Magnetita','magnet',1,'beldum magnemite aron','joltik geodude duskull','Los filones de hierro atraen familias metálicas. Es fácil confundir los caparazones de roca con la mena.'),

@@ -43,12 +43,21 @@ small{overflow-wrap:anywhere}#details h2{overflow-wrap:anywhere}.route{font-size
 #world .maplabel{background:#112f2ddd;font:small-caps 600 14px Georgia;letter-spacing:2px}
 .legend{font-size:12px}.legend b{color:#905123}#layers button{padding:4px 8px}.mapbar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
 @media(max-width:600px){#world .maplabel{display:none}#world .pin{height:18px;width:18px;font-size:11px}#world .minor{height:7px;width:7px;font-size:0}.legend{line-height:1.4}#tools button{width:30px}}
+#world .district{position:absolute;transform:translate(-50%,-50%) scale(var(--inv));width:26px;height:26px;font-size:13px;padding:0;border-radius:50%;background:#113d3c;color:#fff;border:1px solid #ffe4a8;box-shadow:0 1px 5px #142c30a0}
+#world .chosen{background:#ffe2a0;color:#15312b}#coord{max-width:72%;letter-spacing:.3px;text-align:right}
+.icon{height:40px;width:40px;image-rendering:auto;object-fit:contain}.icon.big{height:85px;width:85px}.armory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px auto}
+.armory .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:#fffdf5;padding:6px 1px;font-size:12px}.armory .on{background:#f5e2b5;color:#153c39;border-color:#987744}
+.armory img{width:100%;max-width:66px;height:64px}.icon.preview{height:110px;width:110px;float:right;margin-left:10px;image-rendering:pixelated}
+.panel{display:flow-root}#results .icon{height:34px;width:34px}.districtlist .pick{flex:1;display:flex;justify-content:space-between;margin-top:4px}
+#layers button{font-size:12px}#tools{z-index:9}#view .compass,#view #measure,#view #coord{pointer-events:none}
+.pick.terrain{padding:6px 9px;font-size:13px}.biometitle{font-size:16px}.labelsmall{font-size:11px}
+@media(max-width:600px){.icon{width:34px;height:34px}.armory img{height:52px}.icon.preview{width:80px;height:80px}}
 </style>
-<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.8</small></header>
+<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.9</small></header>
 <main><section>
-<div class="row spread"><h1>Tres Coronas</h1><small>3.072 × 3.072</small></div>
+<div class="row spread"><h1>Tres Coronas</h1><small>4.096 × 4.096</small></div>
 <div class="row" id="realms"></div>
-<div id="layers" class="row"></div><div id="view"><div id="world"><img src="MAP_IMAGE" alt="Mapa de terreno real de Tres Coronas"><svg id="path" viewBox="0 0 3072 3072"></svg><div id="marks"></div></div><div id="tools"><button data-zoom="1.7" title="Acercar">+</button><button data-zoom="0.588" title="Alejar">−</button><button data-zoom="0" title="Centrar lugar">◎</button></div><div id="measure"></div><div class="compass">↑ N</div><div id="coord">X 0　Z 0</div></div>
+<div id="layers" class="row"></div><div id="view"><div id="world"><img src="MAP_IMAGE" alt="Mapa de terreno real de Tres Coronas"><canvas id="shade" hidden width="512" height="512" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><svg id="path" viewBox="0 0 4096 4096"></svg><div id="marks"></div></div><div id="tools"><button data-zoom="1.7" title="Acercar">+</button><button data-zoom="0.588" title="Alejar">−</button><button data-zoom="0" title="Centrar lugar">◎</button></div><div id="measure"></div><div class="compass">↑ N</div><div id="coord">X 0　Z 0</div></div>
 <div class="row legend">✦ Tres Alas　⚔ Alfa　◈ Coto　▣ Bóveda　◇ Frontera　◆ Taller　<span>Arrastra para explorar</span></div>
 <div class="row spread"><select id="where" aria-label="Lugar"></select><button id="reset">Ver todo</button></div>
 </section>
@@ -65,37 +74,78 @@ const asRow=v=>'<div class="row">'+v+'</div>', row=(k,count)=>'<div class="recip
 const attitude={passive:'Pasivo · no inicia ataques',hostile:'Agresivo · persigue hasta 12 bloques',territorial:'Territorial · defiende un radio de 4 bloques',evasive:'Evasivo · huye al acercarte a 6 bloques'};
 const homeLabel=s=>D.realms[s.r]+' · '+s.name;
 const neighbors=s=>s.pos[2]>0?[1,2]:s.pos[0]<0?[0,1]:[0,2];
-const layers={all:'Panorama',hunt:'Cotos',boss:'Alfas',vault:'Bóvedas',edge:'Fronteras',wild:'Hábitats',shops:'Talleres',ore:'Minería',wood:'Tala',crop:'Cultivo',fish:'Pesca'};
+let selectedBio=-1;const terrain=atob(D.preview);
+const layers={all:'Panorama',bio:'Subbiomas',hunt:'Cotos',boss:'Alfas',vault:'Bóvedas',edge:'Fronteras',wild:'Hábitats',shops:'Talleres',ore:'Minería',wood:'Tala',crop:'Cultivo',fish:'Pesca'};
 const professions=['ore','wood','crop','fish'],within=(s,i)=>layer==='all'||layer==='hunt'&&s.hunt||layer==='boss'&&s.alpha||layer===s.extra||layer==='shops'&&['hub','camp','ford'].includes(s.site)||professions.includes(layer)&&nodes.some(n=>loc(n)===i&&Math.floor(n.id/3)===professions.indexOf(layer));
 const shift=d=>d.phase==='day'?'Día':d.phase?'Noche':'Siempre';
 const crop=(v,min,max)=>Math.max(min,Math.min(max,v));
 function move(){
  if(el('samples'))el('samples').style.display=zoom>=7?'block':'none';
- let edge=3072-3072/zoom;ox=crop(ox,0,edge);oz=crop(oz,0,edge);
- el('world').style.cssText='--inv:'+(1/zoom)+';transform:scale('+zoom+') translate('+(-ox/30.72)+'%,'+(-oz/30.72)+'%)';
+ let edge=4096-4096/zoom;ox=crop(ox,0,edge);oz=crop(oz,0,edge);
+ el('world').style.cssText='--inv:'+(1/zoom)+';transform:scale('+zoom+') translate('+(-ox/40.96)+'%,'+(-oz/40.96)+'%)';
  let scale=[512,256,128,64,32,16].find(u=>u*zoom<680)||16;
- el('measure').style.width=scale*zoom/30.72+'%';el('measure').textContent=scale+' bl.';
+ el('measure').style.width=scale*zoom/40.96+'%';el('measure').textContent=scale+' bl.';
 }
 function center(s,factor){
- zoom=factor;ox=1536+s.pos[0]-1536/zoom;oz=1536+s.pos[2]-1536/zoom;move()
+ zoom=factor;ox=2048+s.pos[0]-2048/zoom;oz=2048+s.pos[2]-2048/zoom;move()
 }
 function zoomAt(factor,x=.5,y=.5){
- let old=zoom;zoom=crop(zoom*factor,1,38);ox+=3072*x*(1/old-1/zoom);oz+=3072*y*(1/old-1/zoom);move()
+ let old=zoom;zoom=crop(zoom*factor,1,38);ox+=4096*x*(1/old-1/zoom);oz+=4096*y*(1/old-1/zoom);move()
 }
 function borders(){
- let bz=D.cuts.z, bx=D.cuts.x, p='M0 '+(1536+bx[0]);
- bx.forEach(z=>p+=' V'+(1536+z)+' h16');
- p+=' M'+(1536+bz[96])+' 1536';bz.slice(96).forEach(x=>p+=' H'+(1536+x)+' v16');
- return '<g fill="none" stroke="#213631" stroke-width="9" opacity=".72"><path d="'+p+'"/><path d="'+p+'" stroke="#fff3cc" stroke-width="4" stroke-dasharray="14 8"/><circle cx="1536" cy="1536" r="72" stroke="#f9e9bd" stroke-width="5"/></g>';
+ let bz=D.cuts.z, bx=D.cuts.x, p='M496 '+(2048+bx[31]);
+ bx.slice(31,225).forEach(z=>p+=' V'+(2048+z)+' h16');
+ p+=' M'+(2048+bz[128])+' 2048';bz.slice(128,207).forEach(x=>p+=' H'+(2048+x)+' v16');
+ return '<g fill="none" stroke="#213631" stroke-width="9" opacity=".72"><path d="'+p+'"/><path d="'+p+'" stroke="#fff3cc" stroke-width="4" stroke-dasharray="14 8"/><circle cx="2048" cy="2048" r="72" stroke="#f9e9bd" stroke-width="5"/></g>';
 }
 el('path').innerHTML=borders();
+const clues=[
+ 'Busca los collados entre crestas de pizarra. Las hondonadas blancas permiten ganar altura por tramos.',
+ 'La nieve cubre las copas de los abetos. Los claros de tierra oscura permiten rodear las laderas más densas.',
+ 'Las estrías azules del hielo siguen el fondo de los surcos. Cruza por los lomos para evitar los cortes más profundos.',
+ 'Los abedules bajos y las manchas de turba anuncian el deshielo. Desde los claros se ven los pliegues del terreno.',
+ 'Fíjate en los troncos de abeto con copas claras. Los valles se abren entre laderas de nieve y suelo verde.',
+ 'Las agujas de calcita se agrupan en torres irregulares. Busca las depresiones entre sus bases para avanzar sin trepar.',
+ 'Los resaltes de piedra terminan en entrantes de mar. Sigue la orilla hasta encontrar una terraza de hielo.',
+ 'Las cornisas grises separan el hielo de las tierras arboladas. Las brechas entre pilares son buenos puntos de orientación.',
+ 'El suelo de podsol cambia a tierra con raíces bajo las azaleas. Las copas redondeadas delatan la transición desde la dehesa.',
+ 'Las matas bajas dejan ver los abedules aislados. Es un buen lugar para localizar el cambio de color de las cordilleras.',
+ 'Los robles oscuros tienen contrafuertes de madera. Rodea sus bases y usa las ventanas del dosel para orientarte.',
+ 'Las raíces del manglar se abren sobre bancos de arcilla. Busca las lenguas de tierra que separan dos brazos del agua.',
+ 'Los filos de roca sobresalen del musgo. Recorrer el pie de una cresta evita encadenar subidas cortas.',
+ 'En las copas más altas cuelgan raíces. Los pliegues del suelo se reconocen mejor desde los claros de la selva.',
+ 'Las agujas negras con bandas de magma señalan los afloramientos volcánicos. Hay pasos bajos entre las crestas.',
+ 'Las acacias forman parasoles aislados sobre tierra seca. Los afloramientos rojizos anticipan el borde de las dunas.',
+ 'Las ondulaciones de arenisca corren en paralelo. Seguir un surco permite avanzar a cubierto de las crestas.',
+ 'Las franjas amarillas de las mesas señalan la altura. Busca una interrupción en la banda para cambiar de terraza.',
+ 'Un anillo irregular de basalto rodea la depresión central. Los tramos bajos del anillo permiten asomarse al interior.',
+ 'El dosel de azaleas en flor aparece en grupos separados. Las zonas de hierba marcan la franja fértil entre sal y arena.',
+ 'La calcita blanca sobresale de escalones de terracota. El descenso hacia el agua se reconoce por las terrazas cada vez más anchas.'
+];
+function shadeDistrict(){
+ const c=el('shade');
+ c.hidden=layer!=='bio';
+ if(c.hidden)return;
+ let ctx=c.getContext('2d'),frame=ctx.createImageData(512,512),pixels=frame.data;
+ for(let i=0;i<terrain.length;i++){
+  const v=terrain.charCodeAt(i),r=Math.floor((v-1)/7);
+  if(!v||Math.hypot(i%512-255.5,Math.floor(i/512)-255.5)<9)continue;
+  const outside=selectedBio>=0?v!==selectedBio+1:realm>=0&&r!==realm;
+  const edge=(terrain.charCodeAt(i+1)!==v||terrain.charCodeAt(i+512)!==v);
+  if(outside)pixels.set([7,30,37,144],i*4);
+  else if(edge)pixels.set([255,236,169,212],i*4);
+ }
+ ctx.putImageData(frame,0,0);
+}
 function markers(focus=[]){
+ shadeDistrict();
  el('layers').innerHTML=Object.entries(layers).map(([k,t])=>btn(t,'layer',k,k===layer)).join('');
  const chosen=sites[place];
  el('realms').innerHTML=['Mundo',...D.realms.slice(0,3)].map((r,i)=>btn(r,'realm',i-1,realm===i-1)).join('');
- zoom=realm<0?1:[1.04,1.62,1.62][realm];ox=realm<0?0:[58,0,1175][realm];oz=realm<0?0:[0,1175,1175][realm];
+ zoom=realm<0?1:[1.2,1.56,1.56][realm];ox=realm<0?0:[340,350,1210][realm];oz=realm<0?0:[150,1430,1430][realm];
  if(place&&tab==='sites'&&layer==='all'&&chosen.site!=='camp')center(chosen,3.4);else move();
- let style=([x,y,z])=>'left:'+((x+1536)/30.72)+'%;top:'+((z+1536)/30.72)+'%';
+ let style=([x,y,z])=>'left:'+((x+2048)/40.96)+'%;top:'+((z+2048)/40.96)+'%';
+ el('path').style.visibility=layer==='bio'?'hidden':'visible';
  let h=sites.map((s,i)=>{
   let hub=s.site==='hub',boss=D.bosses.includes(s.site),shop=['camp','ford'].includes(s.site),mine=s.site==='mine';
   if(realm>=0&&s.r!==realm&&!hub&&!(s.extra==='edge'&&neighbors(s).includes(realm)))return '';
@@ -104,7 +154,11 @@ function markers(focus=[]){
   if(professions.includes(layer)&&!hub){lab=['⛏','♠','✿','≈'][professions.indexOf(layer)];cl='strong'}
   if(realm<0&&layer==='all'&&!hub&&!boss&&!shop&&i!==place&&!s.hunt&&!['edge','vault'].includes(s.extra))cl+=' minor';
   return '<button title="'+s.name+'" aria-label="'+s.name+'" class="pin '+cl+(place===i?' current':'')+'" data-site="'+i+'" style="'+style(s.pos)+'">'+lab+'</button>'}).join('');
- if(realm===-1&&zoom===1)h+=[[-460,0,-760],[-795,0,810],[890,0,650]].map((p,i)=>'<span class="maplabel" style="'+style(p)+'">'+D.realms[i]+'</span>').join('');
+ if(layer==='bio'){
+  h=D.biomes.map((d,i)=>realm>=0&&Math.floor(i/7)!==realm?'':'<button title="'+d.name+'" data-bio="'+i+'" class="district '+(i===selectedBio?'chosen':'')+'" style="'+style(d.pos)+'">'+(i+1)+'</button>').join('');
+  if(selectedBio>=0)center(D.biomes[selectedBio],3.3)
+ }
+ if(layer!=='bio'&&realm===-1&&zoom===1)h+=[[-460,0,-760],[-795,0,810],[890,0,650]].map((p,i)=>'<span class="maplabel" style="'+style(p)+'">'+D.realms[i]+'</span>').join('');
  if(tab==='sites'&&layer==='all'&&place){
   const pins=[...D.land.filter(d=>d.kind!=='site'&&loc(d)===place),...(chosen.res||chosen.seals||[]).map(pos=>({pos,name:'Sello',kind:'seal'}))];
   h+='<div class="tile" id="samples">'+pins.map(d=>'<span title="'+d.name+' · '+xyz(d.pos)+(d.phase?' · '+shift(d):'')+'" class="sample '+(d.kind==='home'?'animal':d.kind)+'" style="'+style(d.pos)+'"></span>').join('')+'</div>'
@@ -124,6 +178,16 @@ function list(){
 function sitesPanel(){
  const s=sites[place],boss=D.bosses.indexOf(s.site),local=D.land.filter(d=>d.r===s.r&&d.site===s.site),near=local.filter(x=>x.kind==='home'),n=[...new Set(local.filter(x=>x.kind==='node').map(d=>4000+d.id))];
  markers();
+ if(layer==='bio'){
+   let h='<small>21 subbiomas · 9.000.000 de bloques de superficie</small><h2>Geografía</h2><p>Los tres reinos tienen 3.000.000 de bloques de tierra cada uno. El agua y la ruina central quedan fuera del reparto.</p>';
+   if(selectedBio>=0){
+    const d=D.biomes[selectedBio],localSites=sites.filter(s=>s.biome===selectedBio);
+    const drops=[...new Set(nodes.filter(a=>localSites.some(s=>s.r===a.r&&s.site===a.site)).map(a=>4000+a.id))];
+    h+='<div class="panel"><small>'+D.realms[Math.floor(selectedBio/7)]+'</small><h3>'+d.name+'</h3><p>'+clues[selectedBio]+'</p><p>'+d.area.toLocaleString('es-CL')+' bloques · Cotas '+d.alt+'</p>'+asRow(drops.map(k=>btn(icon(k)+D.cat[k].name,'mat',k)).join(''))+asRow(localSites.map(s=>btn(s.name,'site',loc(s))).join(''))+'</div>';
+   }
+   for(let r=0;r<3;r++)if(realm===-1||realm===r)h+='<h3>'+D.realms[r]+'</h3><div class="districtlist">'+D.biomes.map((d,i)=>Math.floor(i/7)===r?asRow(btn('<span>'+(i+1)+' · '+d.name+'</span><span>'+d.area.toLocaleString('es-CL')+'</span>','bio',i,i===selectedBio)):'').join('')+'</div>';
+   return h
+ }
  if(layer!=='all'){
   let matches=sites.filter((t,i)=>(realm<0||t.r===realm||t.extra==='edge'&&neighbors(t).includes(realm))&&within(t,i));
   let panel='<small>'+matches.length+' lugares</small><h2>'+(({hunt:'Cotos de caza',boss:'Mazmorras de Alfas',vault:'Bóvedas menores',edge:'Tierras de frontera',wild:'Hábitats de día y noche',shops:'Talleres y viajes',fish:'Muelles de pesca'})[layer]||layers[layer])+'</h2>';
@@ -136,11 +200,12 @@ function sitesPanel(){
  }
  if(s.site==='hub'){
   let h='<small>Hogar compartido　/　0 · 71 · 0</small><h2>'+s.name+'</h2><p>Las alas de piedra miran al hielo, a la selva y a la caldera. Habla con Eira en 0 / 71 / −3. El taller está al sur, en 0 / 71 / 21.</p><div class="notice">Abre <code>/trigger origins</code> y elige tu reino y clase. Usa <code>/trigger origins set 180</code> para abrir tu diario en el juego. El atlas muestra todos los lugares desde el inicio.</div>';
-  h+='<h3>Primeros parajes</h3>'+D.realms.slice(0,3).map((v,r)=>'<div><b>'+v+'</b>'+asRow(['trail','brook','pasture'].map(key=>{let i=loc({r,site:key});return btn(sites[i].name,'site',i)}).join(''))+'</div>').join('');
+  h+='<h3>Materiales de las tres tierras</h3><div class="armory">'+[61,62,63,381,41,42,251,241].map(k=>btn(icon(k)+D.spec[k].s,'mon',k)).join('')+'</div><h3>Primeros parajes</h3>'+D.realms.slice(0,3).map((v,r)=>'<div><b>'+v+'</b>'+asRow(['trail','brook','pasture'].map(key=>{let i=loc({r,site:key});return btn(sites[i].name,'site',i)}).join(''))+'</div>').join('');
   h+='<h3>Restauración colectiva</h3><p>Entrega tres lotes por etapa junto a Eira con <code>/trigger origins set 96</code>. Pulsa un ingrediente para consultar su oficio.</p>';
   return h+[['Andamios',4100,4110],['Descanso',4120,4130],['Balizas',4140,4170],['Despensa',4150,4160]].map(([title,a,b])=>'<div class="panel"><b>'+title+'</b>'+row(a,1)+row(b,1)+'</div>').join('');
  }
  let h='<small>'+D.realms[s.r]+'　/　X Y Z　'+xyz(s.pos)+'</small><h2>'+s.name+'</h2><p>'+s.desc+'</p>';
+ h+=asRow(btn(D.biomes[s.biome].name+' · Explorar subbioma','bio',s.biome));
  if(boss>=0)h+='<div class="notice">'+D.names[s.r][boss]+' · Nivel '+(3+3*boss)+'<p>Activa los dos resonadores y usa <code>/trigger origins set 84</code> en el círculo.</p>'+s.res.map(p=>'<div>✧ '+xyz(p)+'</div>').join('')+'</div>';
  if(s.hunt)h+='<div class="notice"><b>Coto de '+s.hunt[0].toUpperCase()+s.hunt.slice(1)+'</b><p>'+attitude[D.behavior[s.hunt]]+'</p><code>/trigger origins set 131</code><p>Consigue tres bajas de la familia en el coto para recibir nueve fichas.</p></div>';
  if(['camp','ford'].includes(s.site))h+='<p>Descubre el puesto a pie. El viaje de vuelta a la ruina es gratuito. Usa <code>/trigger origins set 132</code>.</p>';
@@ -169,9 +234,9 @@ function dexPanel(){
  if(v.ref!=='-')h+='<a target="_blank" rel="noopener" href="https://wiki.pokexgames.com/'+v.ref+'">Referencia de la familia en PxG ↗</a>';
  if(d.stage>1)h+='<p>Estudia primero la familia. Vuelve al marcador con nivel '+(d.stage*2)+' y usa <code>/trigger origins set '+(92+d.stage)+'</code>.</p>';
  h+=asRow(spots.map(d=>btn(sites[loc(d)].name+' · '+xyz(d.pos)+(d.phase?' · '+shift(d):''),'site',loc(d))).join(''));
- h+='<h3>Fabricación</h3>'+asRow(kits.map(y=>btn(cats[y.cat],'cat',y.cat,category===y.cat)).join(''));
+ h+='<h3>Fabricación</h3><div class="armory">'+kits.map(y=>btn(icon(y.icon)+cats[y.cat],'cat',y.cat,category===y.cat)).join('')+'</div>';
  let prev=n>first(n)?gear(n-1).find(k=>k.cat===category):null;
- h+='<div class="panel"><small>Nivel '+d.stage*2+'　/　Taller</small><h3>'+g.name+'</h3>'+(prev?'<p>Requiere '+prev.name+'.</p>':'')+Object.entries(g.cost).map(([k,b])=>row(k,b)).join('')+'</div>';
+ h+='<div class="panel">'+icon(g.icon,'preview')+'<small>Nivel '+d.stage*2+'　/　Taller</small><h3>'+g.name+'</h3>'+(prev?'<p>Requiere '+prev.name+'.</p>':'')+Object.entries(g.cost).map(([k,b])=>row(k,b)).join('')+'</div>';
  if(['weapon','armor','charm','shield'].includes(category))h+='<p class="muted">Acabado opcional · 2 unidades de un recurso Q2 o Q3 de grado '+d.stage+' o superior. La mejora se aplica a esta etapa.</p>';
  let totals={};for(let i=fromBase?first(n):n;i<=n;i++)expand(gear(i).find(k=>k.cat===category).cost,totals);
  h+='<h3>Materiales de origen</h3>'+(prev?asRow(btn('Desde la base','total',1,fromBase)+btn('Solo esta etapa','total',0,!fromBase)):'')+Object.entries(totals).map(([k,b])=>row(k,b)).join('');
@@ -195,11 +260,12 @@ function render(){
  el('details').innerHTML=tab==='sites'?sitesPanel():tab==='dex'?dexPanel():craftPanel();
 }
 function choose(d){
- if(d.zoom!==undefined){if(+d.zoom===0)center(sites[place],18);else zoomAt(+d.zoom);return}
+ if(d.zoom!==undefined){if(+d.zoom===0)center(layer==='bio'&&selectedBio>=0?D.biomes[selectedBio]:sites[place],18);else zoomAt(+d.zoom);return}
+ if(d.bio!==undefined){selectedBio=+d.bio;layer='bio';tab='sites';place=0}
  if(d.tab){tab=d.tab;layer='all'}
- if(d.layer){layer=d.layer;tab='sites';place=realm<0?0:loc({site:'camp',r:realm})}
+ if(d.layer){selectedBio=-1;layer=d.layer;tab='sites';place=realm<0?0:loc({site:'camp',r:realm})}
  if(d.site!==undefined){layer='all';tab='sites';place=+d.site;if(place===0)realm=-1;else if(realm>=0)realm=sites[place].r}
- if(d.realm!==undefined){realm=+d.realm;tab='sites';place=realm>=0?loc({r:realm,site:'camp'}):0;layer='all'}
+ if(d.realm!==undefined){realm=+d.realm;tab='sites';place=realm>=0?loc({r:realm,site:'camp'}):0;selectedBio=-1;if(layer!=='bio'||realm<0)layer='all'}
  if(d.mon){realm=-1;layer='all';species=+d.mon;tab='dex'}
  if(d.cat)category=d.cat;
  if(d.mat){realm=-1;layer='all';if(+d.mat<1000){species=+d.mat;tab='dex'}else{material=+d.mat;tab='craft'}}
@@ -210,11 +276,14 @@ let drag=null,ignoreClick=false;
 const view=el('view');
 view.addEventListener('pointerdown',e=>{ignoreClick=false;if(e.target.closest('#tools'))return;drag={x:e.clientX,y:e.clientY,ox,oz};});
 view.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)<5&&!ignoreClick)return;
- ignoreClick=true;view.setPointerCapture(e.pointerId);view.classList.add('moving');ox=drag.ox-dx*3072/(zoom*view.clientWidth);oz=drag.oz-dy*3072/(zoom*view.clientWidth);move()});
+ ignoreClick=true;view.setPointerCapture(e.pointerId);view.classList.add('moving');ox=drag.ox-dx*4096/(zoom*view.clientWidth);oz=drag.oz-dy*4096/(zoom*view.clientWidth);move()});
 for(let ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{drag=null;view.classList.remove('moving');setTimeout(()=>ignoreClick=false,40)});
 view.addEventListener('wheel',e=>{e.preventDefault();let r=view.getBoundingClientRect();zoomAt(e.deltaY<0?1.35:1/1.35,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
 document.addEventListener('click',e=>{if(ignoreClick)return;const b=e.target.closest('button');if(!b)return;if(b.id==='reset')choose({realm:'-1'});else choose(b.dataset);if(e.target.closest('aside')&&!b.dataset.total){el('details').scrollIntoView({block:'nearest'})}});
 el('where').onchange=()=>choose({site:el('where').value});el('q').oninput=list;
-el('view').onmousemove=e=>{let r=el('world').getBoundingClientRect();el('coord').textContent='X '+Math.floor((e.clientX-r.x)/r.width*3072-1536)+'　Z '+Math.floor((e.clientY-r.y)/r.height*3072-1536)};
+el('view').onmousemove=e=>{
+ let r=el('world').getBoundingClientRect(),x=Math.floor((e.clientX-r.x)/r.width*4096),z=Math.floor((e.clientY-r.y)/r.height*4096);
+ let bi=terrain.charCodeAt((z>>3)*512+(x>>3))-1,heading=Math.hypot(x-2048,z-2048)<72?'Tres Alas':D.biomes[bi]?.name||'Agua';
+ el('coord').textContent=heading+'  ·  X '+(x-2048)+'　Z '+(z-2048)};
 render();
 </script></html>

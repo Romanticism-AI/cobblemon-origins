@@ -1,8 +1,10 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.8.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.9.0-alpha.1
 
 Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
 
-El mundo ocupa 3.072 × 3.072 bloques pregenerados con un borde de 3.024. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La versión 0.8 requiere **un mundo nuevo**. Conserva aparte las partidas anteriores.
+El mundo ocupa 4.096 × 4.096 bloques pregenerados con un borde de 4.064. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La versión 0.9 requiere **un mundo nuevo**. Conserva aparte las partidas anteriores.
+
+El océano rodea el continente. Cada reino recibe 3.000.000 de columnas de tierra y siete subbiomas. Se descuentan el agua y las 16.241 columnas del asentamiento compartido antes de levantar las estructuras. En el atlas, pulsa **Subbiomas** y selecciona una de las 21 marcas para ver el relieve, los recursos y los lugares de ese entorno.
 
 ## Instalación
 
@@ -24,6 +26,10 @@ Para seguir este ejemplo elige Articuno y Warrior. Habla con Eira en 0 / 71 / �
 4. Ve al Refugio del Abeto, cerca de 35, 71, −835. En «Taller → I» crea un Lingote I con 3 Copper, una Placa I con el lingote y 1 Oak, y un Listón I con 3 Oak.
 5. En «Equipo → Escudo» combina la placa, el listón y Squirtle Hull para obtener **Turtle Shield**. Si quieres un anillo, guarda otro Hull, prepara un Lingote I y un Engaste I con 2 Copper y 1 Trout. Equípalo en la séptima u octava posición de la barra.
 
+## Aspecto del equipo
+
+El atlas y el paquete base comparten los 1.671 iconos de 64 × 64 píxeles. Para ver ese acabado usa solo `ORIGINS-Models.zip` o la copia integrada en el mundo. Si prefieres los modelos de la galería en un servidor con paquetes locales, activa también `ORIGINS-Volumen.zip` y colócalo por encima de Models. La capa superior sustituye 707 modelos de objetos tanto en mano como en el inventario. La armadura vestida conserva la silueta de Minecraft.
+
 ## Cómo orientarte
 
 El taller central está en 0 / 71 / 21. Puedes volver después de la primera extracción para procesar materiales, consultar los pedidos y preparar comida. Los tres senderos iniciales están al norte, suroeste y sureste. Las fronteras son abiertas. Las calzadas sobreviven en fragmentos dentro de los reinos. Al cruzar una divisoria cambia la vegetación y el HUD indica el dominio.
@@ -34,15 +40,15 @@ Entra a un coto y abre `/trigger origins set 131`. Derrota a tres miembros de la
 
 ## Guías incluidas
 
-- **Mapas/** contiene tres láminas regionales. Los números son referencias del índice, en orden independiente en cada lámina.
+- **Mapas/** contiene una carta del continente y tres láminas regionales. Los números son referencias del índice, en orden independiente en cada lámina.
 - **ORIGINS-Tres-Coronas.html** contiene el mapa interactivo. Busca una especie, pulsa una pieza y alterna entre el coste de la etapa y el total desde la base. Pulsa un componente para ver su profesión y llegar a sus recursos. Funciona sin conexión salvo los enlaces de referencia.
 - **ORIGINS-Atlas.html** describe las clases, vínculos y habilidades. **ORIGINS-Galeria.html** muestra la armería 3D. **ORIGINS-Blockbench.zip** contiene los proyectos editables.
-- **Tablas/** contiene cinco CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.
+- **Tablas/** contiene seis CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.
 - Consulta [territorios y descubrimientos](docs/exploracion.md), [reglas de la partida](docs/server-alpha.md), [habilidades](docs/skill-trees.md), [modelos](docs/models.md) y [alcance de la alfa](docs/alpha-design.md).
 
 ## Generar desde el repositorio
 
-Usa Python 3.12 y JDK 21 desde la raíz del repositorio. Los artefactos se generan en `build/`. Las clases Java de `src/main` se usan como simulador de diseño y referencia para compilar datos. No se instalan en Minecraft.
+Usa Python 3.12, Node.js 22 y JDK 21 desde la raíz del repositorio. Los artefactos se generan en `build/`. Las clases Java de `src/main` se usan como simulador de diseño y referencia para compilar datos. No se instalan en Minecraft.
 
 ```sh
 sh run-tests.sh

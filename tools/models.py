@@ -34,7 +34,9 @@ def png(w,h,pixel):
 def enamel(colors):
     def pixel(x,y):
         base=colors[x//8+4*(y//16)]
-        diff=(6 if y%8==0 or x%8==0 else -11 if x%8==7 or y%8==7 else 0)+((x*3+y*7)%5-2)*2
+        diff=(20 if y%8==0 or x%8==0 else -28 if x%8==7 or y%8==7 else 0)+((x*3+y*7)%5-2)*2
+        diff+=20 if (x+y)%13 in (2,3) and x//8 in (1,2) else 0
+        diff+=(-18 if y%4==2 else 8) if x>=24 and y>=16 else 0
         return bytes(max(0,min(255,i+diff)) for i in base)+b'\xff'
     return png(32,32,pixel)
 
@@ -88,7 +90,38 @@ def trim(d,colors):
                 for j in range(n): fill(dx,49+j*2,8,1,2 if j==0 else 4)
                 crest(dx+1,55,1)
             if kind=='robe': fill(dx,57,8,3,2)
-    return png(128,64,lambda x,y:pixels.get((x,y),bytes(4)))
+    # Shoulder lamellae, wrapped seams and scalloped hems on the equipped layer.
+    if kind!='boots':
+        for arm in (80,88,96,104):
+            for x in range(8):
+                rise=abs(x-3)//2
+                fill(arm+x,41+rise,1,2,2)
+                fill(arm+x,43+rise,1,1,0)
+                if n>=2:fill(arm+x,45+rise,1,1,5)
+                if n>=3:fill(arm+x,47+rise,1,1,2)
+            for x in (1,6):fill(arm+x,59,1,2,3)
+        for x in (40,64):
+            for u in (0,1,14,15):
+                for j in range(43,60):fill(x+u,j,1,1,2 if (j+u)%6==0 else 4)
+            for u in range(16):
+                fill(x+u,60+min(u,15-u)//3,1,1,2)
+        if kind=='chestplate':
+            for side in (32,56):
+                for t in range(4):
+                    fill(side,45+t*4,8,1,0)
+                    fill(side,46+t*4,8,1,5)
+        if kind=='robe':
+            for x in (37,58,82,92):
+                fill(x,48,1,11,2)
+    else:
+        for x in (2,10,18,26):fill(x,58,4,1,2)
+    def textile(x,y):
+        v=pixels.get((x,y))
+        if not v:return bytes(4)
+        shine=(11,-2,-13,-5,6,9,0,-14)[x%8] + (8 if y%6<2 else -5)
+        if kind in ('chestplate','gauntlets') and (x+y)%15 in (0,1):shine+=22
+        return bytes(max(0,min(255,a+shine)) for a in v[:3])+b'\xff'
+    return png(128,64,textile)
 
 
 def template(d):
@@ -209,12 +242,16 @@ def export():
     masks=set()
     total=0
     root='assets/'+NS+'/'
-    with ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
-        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.8  •  Taller de los tres reinos'}})
+    from pixels import textures
+    artwork=textures()
+    with ZipFile(BUILD/'ORIGINS-Volumen.zip','w') as solids, ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
+        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.9  •  Taller de los tres reinos'}})
+        write(solids,'pack.mcmeta',dict(pack=dict(pack_format=34,description='ORIGINS · Capa 3D opcional sobre Models')))
         for d in sorted(designs(),key=lambda x:x['model']):
             id=d['id']
             colors=palette(d)
             tex=enamel(colors)
+            write(z,root+'textures/item/equip/'+str(d['model'])+'.png',artwork[d['model']])
             write(z,root+'textures/item/'+id+'.png',tex)
             if d['kind'] in ARMOR:
                 path='trims/models/armor/'+id+'_quartz'
@@ -226,7 +263,19 @@ def export():
                 name=id+('' if state=='idle' else '_'+state)
                 cubes=sculpt(d,state)
                 mesh=build_mesh(d,cubes,state)
-                write(z,root+'models/item/'+name+'.json',mesh)
+                write(solids,root+'models/item/'+name+'.json',mesh)
+                # Item/generated keeps the illustrated surface in GUI and hand.
+                parent='minecraft:item/'+('generated' if d['kind'] in ARMOR or d['kind'] in ('charm','shield') else 'handheld')
+                sprite=dict(parent=parent,textures=dict(layer0=NS+':item/equip/'+str(d['model'])))
+                if d['kind'] in ('bow','crossbow','shield'):
+                    poses=display(d['kind'],state)
+                    poses.pop('gui')
+                    for key,val in poses.items():
+                        if 'hand' in key and d['kind']!='shield':
+                            val['rotation'][2]+=(int(state[-1])*7 if state.startswith('pull') else 22 if state!='idle' else 0)
+                            if state.startswith('pull'):val['translation'][0]-=int(state[-1])*1.2
+                    sprite['display']=poses
+                write(z,root+'models/item/'+name+'.json',sprite)
                 overrides[template(d)].append(dict(predicate=dict(custom_model_data=d['model'],**p),
                                                    model=NS+':item/'+name))
                 total+=1

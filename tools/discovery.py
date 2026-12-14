@@ -14,9 +14,9 @@ def lookup(axis):
         if lo==hi:return put('cut',CUTS[axis][lo])
         m=(lo+hi)//2
         path=f'discover/{axis}/{lo}_{hi}'
-        fn(path,test('p'+axis,'..'+str((m-95)*16-1),'return run '+tree(lo,m)),tree(m+1,hi))
+        fn(path,test('p'+axis,'..'+str((m-127)*16-1),'return run '+tree(lo,m)),tree(m+1,hi))
         return call(path)
-    return tree(0,191)
+    return tree(0,255)
 
 def discovery():
     keys='px pz cut zone area last disc vault muted silence'.split()

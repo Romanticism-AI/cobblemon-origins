@@ -20,7 +20,7 @@ def label(d):
 def plots():
     terrain=Image.open(BUILD/'relief.png').convert('RGB')
     for r,realm in enumerate(REALMS):
-        left,north,right,south=[(-1536,-1536,1536,128),(-1536,-320,160,1536),(-160,-320,1536,1536)][r]
+        left,north,right,south=[(-1960,-2016,1960,170),(-2020,-805,175,2016),(-175,-805,2020,2016)][r]
         W,H=right-left,south-north
         M,T=64,218
         im=Image.new('RGB',(W+M*2+(1344 if r else 0),T+H+(1180 if not r else 118)),PAPER)
@@ -28,14 +28,14 @@ def plots():
         def txt(x,y,s,n=20,c=INK,bold=False,serif=False,anchor='lm'):
             draw.text((x,y),s,font=font(n,bold,serif),fill=c,anchor=anchor)
         draw.rectangle((0,0,im.width,166),INK)
-        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.8      /      0'+str(r+1),21,GOLD,True)
+        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.9      /      0'+str(r+1),21,GOLD,True)
         txt(M,104,realm+'     /     '+['Tierras del deshielo','Cuenca del trueno','Dominio de la caldera'][r],54,PAPER,False,True)
         txt(im.width-M,46,'NORTE   ↑       •       1 px = 1 bloque',24,PAPER,True,anchor='rm')
         txt(im.width-M,107,'X aumenta al este     /     Z aumenta al sur     /     Coordenadas X, Z',23,GOLD,anchor='rm')
         im.paste(terrain.crop((left+HALF,north+HALF,right+HALF,south+HALF)),(M,T))
         draw=ImageDraw.Draw(im,'RGBA')
         def mapxy(x,z):return M+x-left,T+z-north
-        for i in range(-1280,1281,256):
+        for i in range(-1792,1793,256):
             if left<i<right:
                 x=mapxy(i,0)[0]
                 draw.line((x,T,x,T+H),(255,250,235,110),2)
@@ -63,9 +63,9 @@ def plots():
             cat=label(d)
             color=colors[cat]
             badge(*mapxy(x,z),i+1,color)
-            a,b=lx+23+(i//count)*(1020 if not r else 646),ly+128+(i%count)*(68 if not r else 82)
+            a,b=lx+23+(i//count)*(1290 if not r else 660),ly+128+(i%count)*(68 if not r else 119)
             badge(a,b,i+1,color)
-            X=a+(930 if not r else 580)
+            X=a+(1190 if not r else 580)
             txt(a+35,b-12,d['name'],22,INK,True)
             txt(X,b-12,f'{x}, {z}',18,INK,anchor='rm')
             info=[cat]
@@ -81,3 +81,54 @@ def plots():
         txt(im.width-M,im.height-30,'ATLAS DE EXPEDICIÓN       /       '+realm.upper(),19,PAPER,True,anchor='rm')
         im.save(BUILD/f'{realm}.png')
 if __name__=='__main__':plots()
+
+def continent(areas):
+    """Shared graticule and biome labels fixed to dry ground."""
+    side=2048
+    im=Image.new('RGB',(3000,2400),PAPER)
+    d=ImageDraw.Draw(im)
+    def text(x,y,s,n,col=INK,b=False,serif=False,anchor='lm'):
+        d.text((x,y),s,font=font(n,b,serif),fill=col,anchor=anchor)
+    d.rectangle((0,0,3000,176),INK)
+    text(68,48,'O R I G I N S      /      A T L A S   D E   C A M P O      •      0.9',23,GOLD,True)
+    text(65,116,'Tres Coronas',67,PAPER,False,True)
+    text(2930,58,'21 SUBBIOMAS     /     3 REINOS      •      NORTE ↑',25,PAPER,True,False,'rm')
+    text(2930,114,'4.096 × 4.096 bloques    ·    1 píxel por cada 2 bloques',29,GOLD,False,False,'rm')
+    im.paste(Image.open(BUILD/'relief.png').convert('RGB').resize((side,side),Image.Resampling.LANCZOS),(64,230))
+    d=ImageDraw.Draw(im,'RGBA')
+    colors=['#154d75','#225238','#962f23']
+    def badge(i,x,y,r):
+        d.ellipse((x-r,y-r,x+r,y+r),colors[(i-1)//7] if i else INK,'#fff8dc' if i else GOLD,3)
+        text(x,y,str(i).zfill(2),r,'#fff8dc',True,False,'mm')
+    for tick in range(-1536,1537,512):
+        a=1088+tick//2
+        text(a,202,str(tick),20,INK,True,False,'mm')
+        text(57,a+166,str(tick),16,INK,True,False,'rm')
+        d.line((a,230,a,2278),(255,255,245,55),2)
+        d.line((64,a+166,2112,a+166),(255,255,245,55),2)
+    d.rectangle((64,230,2112,2278),outline=INK,width=4)
+    badge(0,1088,1254,32)
+    badge(0,2196,276,24)
+    text(2244,274,'Ruina de las Tres Alas',34,INK,False,True)
+    text(2930,275,'0, 0',23,INK,True,False,'rm')
+    for j,realm in enumerate(REALMS):
+        t=383+635*j
+        d.line((2170,t-49,2930,t-49),colors[j],4)
+        text(2170,t,realm,45,colors[j],False,True)
+        text(2930,t,'3.000.000 bloques',27,colors[j],True,False,'rm')
+        for k in range(7):
+            i=7*j+k
+            item=areas[i]
+            x,_,z=item['pos']
+            y=t+91+k*71
+            badge(i+1,1088+x//2,1254+z//2,30)
+            badge(i+1,2196,y,23)
+            text(2244,y,item['name'],29)
+            text(2930,y,f"{item['area']:,}".replace(',','.'),26,INK,True,False,'rm')
+    d.rectangle((109,2164,411,2250),INK)
+    text(260,2190,'512 bloques',20,PAPER,True,False,'mm')
+    for k in range(4):d.rectangle((132+64*k,2215,196+64*k,2228),GOLD if k%2 else PAPER)
+    d.rectangle((0,2325,3000,2400),INK)
+    text(64,2360,'SUPERFICIE TERRESTRE    /    9.000.000 de bloques antes de las construcciones. Se excluyen el agua y el asentamiento común.',24,PAPER)
+    text(2930,2360,'X  →  ESTE     •     Z  ↓  SUR',22,GOLD,True,False,'rm')
+    im.save(BUILD/'Continente.png')

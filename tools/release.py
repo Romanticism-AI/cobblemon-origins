@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.8.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.9.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -102,13 +102,15 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
         z.write(path,path.relative_to(ROOT).as_posix())
     for title,rows in [('Drops',drops),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Exploración',routes)]:
         z.writestr('Tablas/'+title+'.csv',csv_text(rows))
-    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Models.zip']:
+    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip']:
         z.write(BUILD/name,name)
+    z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')
+    z.write(BUILD/'Continente.png','Mapas/Continente.png')
     for name in REALMS:z.write(BUILD/(name+'.png'),'Mapas/'+name+'.png')
     z.write(world/'level.dat','Tres-Coronas/level.dat')
     for folder in ('region','entities'):
-        for rx in range(-3,3):
-            for rz in range(-3,3):
+        for rx in range(-4,4):
+            for rz in range(-4,4):
                 region=world/folder/f'r.{rx}.{rz}.mca'
                 check_region(region,folder=='region')
                 z.write(region,region.relative_to(BUILD).as_posix())
@@ -121,4 +123,4 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
 with ZipFile(release) as z:
     assert not z.testzip() and len(set(z.namelist()))==len(z.namelist())
     assert not any(p.endswith(('.jar','.class','.exe','.dat_old')) for p in z.namelist())
-print('Verified 36864 chunks,',len(uuids),'distinct entities, all gathering and habitat locations.',release.name,release.stat().st_size)
+print('Verified 65536 chunks,',len(uuids),'distinct entities, all gathering and habitat locations.',release.name,release.stat().st_size)

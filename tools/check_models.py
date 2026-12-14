@@ -29,12 +29,21 @@ def select(rules,values):
 
 def check():
     count=0
+    solids=ZipFile(BUILD/'ORIGINS-Volumen.zip')
+    assert solids.testzip() is None
     with ZipFile(BUILD/'ORIGINS-Models.zip') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip') as bb, \
             ZipFile(BUILD/'ORIGINS-Data.zip') as data:
         for archive in (z,bb,data):
             assert archive.testzip() is None and len(archive.namelist())==len(set(archive.namelist()))
         assert json.loads(z.read('pack.mcmeta'))['pack']['pack_format']==34
         files=set(z.namelist())
+        root='assets/'+NS+'/textures/item/equip/'
+        from PIL import Image
+        from io import BytesIO
+        icons=[z.read(path) for path in files if path.startswith((root,root.replace('/equip/','/sprite/')))]
+        assert len(icons)==len(set(icons))==1671
+        assert all(Image.open(BytesIO(i)).size==(64,64) for i in icons)
+        print('PASS: 1671 distinct 64px inventory icons')
         sprites={s['resource'] for s in json.loads(z.read('assets/minecraft/atlases/armor_trims.json'))['sources']}
         models={d['id']:d['model'] for d in designs()}
         assert len(bb.namelist())==len(models)==len(set(models.values()))==707
@@ -54,7 +63,11 @@ def check():
                 ref=select(rules,dict(props,custom_model_data=cmd,trim_type=.1))
                 if props: assert select(rules,props).startswith('minecraft:item/')
                 assert ref==NS+':item/'+id+('' if state=='idle' else '_'+state)
-                mesh=json.loads(z.read('assets/'+ref.replace(':','/models/')+'.json'))
+                path='assets/'+ref.replace(':','/models/')+'.json'
+                mesh=json.loads(solids.read(path))
+                sprite=json.loads(z.read(path))
+                assert sprite['textures']['layer0']==NS+':item/equip/'+str(cmd)
+                assert root+str(cmd)+'.png' in files
                 elements=mesh['elements']
                 texture=z.read('assets/'+mesh['textures']['0'].replace(':','/textures/')+'.png')
                 assert count_parts(elements)==(2 if d['kind'] in ('gauntlets','boots') else 1),(id,state)

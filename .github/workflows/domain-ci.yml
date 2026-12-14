@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: python3 -m pip install -r tools/requirements.txt
       - run: python3 tools/server.py
       - run: python3 tools/check_data.py
@@ -37,6 +40,6 @@ jobs:
         with:
           name: origins-packs
           path: |
-            build/ORIGINS-0.8.0-alpha.1.zip
+            build/ORIGINS-0.9.0-alpha.1.zip
             build/ORIGINS-Tres-Coronas.html
           if-no-files-found: error

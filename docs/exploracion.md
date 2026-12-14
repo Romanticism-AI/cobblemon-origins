@@ -1,4 +1,18 @@
-# Atlas de expedición · 0.8
+# Atlas de expedición · 0.9
+
+## Cómo leer el continente
+
+El mundo pregenerado incluye el mar exterior. En la cartografía se cuenta una vez cada posición horizontal de tierra seca antes de colocar árboles, puentes y construcciones. La costa se ajusta al relieve por reino hasta alcanzar 3.000.000 de columnas. La superficie del círculo común de radio 72 se contabiliza aparte. Esta igualdad deja que varíen la pendiente, la longitud de costa, el número de islas y el tiempo de recorrido. Los 21 subtotales y las alturas del suelo figuran en `Tablas/Subbiomas.csv`.
+
+Abre **Subbiomas** en el atlas para aislar un distrito. El límite destacado y el nombre bajo el cursor muestrean el terreno cada ocho bloques. Los totales usan el recuento bloque a bloque. Los números de la lámina del continente corresponden a estos distritos, mientras que los números en las cartas regionales identifican lugares. La brújula apunta al norte y las coordenadas horizontales usan X y Z.
+
+Para comparar territorios a pie, prueba estas tres lecturas del relieve.
+
+- **Articuno**. En las Lenguas glaciares, el hielo azul ocupa surcos largos. En el Karst blanco las chimeneas de calcita cortan la línea de visión. En los Fiordos de cobalto los desniveles se concentran junto al mar.
+- **Zapdos**. La Dehesa de las abejas deja ver referencias lejanas. El Bosque de gigantes las oculta con varias alturas de copa y raíces anchas. En la Marisma del loto los bancos de arcilla, el manglar y los brazos de agua dividen el paso.
+- **Moltres**. Las dunas orientan por sus crestas paralelas. Las barrancas forman escalones de arenisca con estratos amarillos. La depresión de la caldera se distingue por su borde anular y las Salinas de nácar por las costras claras del litoral.
+
+Los biomas de Minecraft, la forma del terreno y los puntos de fauna son capas distintas. Los 21 nombres del atlas describen paisajes personalizados. El HUD del servidor registra los 115 lugares de interés y los reinos. Los 21 distritos no añaden recompensas repetibles.
 
 ## Una ruina para tres comunidades
 
@@ -51,6 +65,9 @@ La entrada de cada bóveda menor está en el lado sur. Los sellos del este y del
 Los nueve guardianes principales están separados por al menos 838,69 bloques horizontales, redondeados a centésimas. La menor distancia se da entre la Galería de Ferrita y la Aguja de Tormenta. La progresión de desafíos sigue los niveles 3, 6 y 9 de cada reino. Puedes explorar antes. Usa los dos resonadores y el círculo para iniciar el combate. Se mantienen tres tipos de recinto compartidos entre reinos, con materiales y estructuras propias de cada lugar.
 
 ## Referencias de diseño
+
+- [WorldPainter, terrenos y capas](https://www.worldpainter.net/trac/wiki/Manual/Paints) y [objetos personalizados](https://www.worldpainter.net/trac/wiki/CustomObjects). El generador propio combina máscaras de pendiente, sustrato, altura y densidad de copa. Reserva el espacio de las entradas, los nodos y las zonas de aparición antes de añadir vegetación y afloramientos. No requiere instalar WorldPainter.
+- [Wynncraft, Rekindled World](https://forums.wynncraft.com/threads/2-1-rekindled-world-changelog.316880/). La revisión enlaza identidad visual, puntos de interés y actividades. En el atlas se puede pasar del contorno de un subbioma a los recursos de sus parajes y de ahí a las recetas.
 
 - [Wynncraft, descubrimientos](https://wynncraft.wiki.gg/wiki/Secret_discoveries) y [guía de la comunidad](https://forums.wynncraft.com/threads/returning-players-read-this-what-has-changed-updated.250419/). Se separó el descubrimiento por presencia del secreto que requiere una acción. El diario premia explorar sin convertir cada cruce en una fuente repetible de fichas.
 - [Areas](https://modrinth.com/project/areas) y [Area Hints](https://modrinth.com/mod/area-hints). Se adaptó la idea del aviso contextual con controles por jugador. ORIGINS usa títulos, marcadores y puntuaciones de Minecraft. No se instalan esos mods.
