@@ -35,7 +35,19 @@ function gem(x,y,z,rx,ry,r,colors){
  }
  dot(x-Math.floor(rx*.35),y-Math.floor(ry*.4),z+r,7)
 }
-function stitch(face){
+// Build fittings outwards from the existing rear surface, keeping the inventory silhouette.
+function reverse(paint){
+ const back=new Map()
+ for(let [x,y,z,c] of vox.values()){
+  let key=x*32+y
+  if(!back.has(key)||back.get(key)[2]>z)back.set(key,[x,y,z,c])
+ }
+ for(let [x,y,z,c] of back.values()){
+  let trim=paint(x,y,z,c)
+  if(trim)trim.forEach((material,i)=>dot(x,y,z-1-i,material))
+ }
+}
+function stitch(){
  let todo=new Set(vox.keys()),groups=[]
  while(todo.size){
   let block=[],q=[todo.values().next().value];todo.delete(q[0])
@@ -144,6 +156,14 @@ function claw(){
  for(let i=0;i<3;i++)line(1,1,4,5,6+2*i,22-2*i,9+2*i,25-2*i)
  line(9,4,-4,4,9,15,17,23);line(12,1,5,5,8,14,16,22)
  gem(13,19,5,3,3,2,[2,3,5,6]);gem(13,19,7,2,2,2,[1,13,13,14])
+ reverse((x,y,z,c)=>{
+  if(c===9){
+   let d=(x-13)**2+(y-19)**2
+   if(d<=5)return [2,d>=4?4:d===0?2:5]
+   if(x-y===-5)return [11]
+  }
+  if(c===8&&y>=20&&x<12)return [(x-y+29)%4===0?2:x+y<32?10:9]
+ })
  finish()
 }
 function boots(){
@@ -201,11 +221,26 @@ function compass(){
   let a=PI*j/8
   col(15+8*C(a),17+8*S(a),0,2,j%4?10:6)
  }
- for(let s of [-1,1])for(let j=0;j<8;j++)for(let i=0;i<=R((7-j)/3);i++){
-  col(15+s*(j+i),17-s*(j-i),2,3,s===1?12:14)
-  col(15+s*(j-i),17-s*(j+i),2,3,s===1?(i?3:6):13)
+ // A continuous diamond needle on a raised axle, with a facet on each side.
+ for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++){
+  let length=x-y,width=x+y
+  if(A(width)>3-A(length)/4)continue
+  let hue=length>=0?(width<=-1?6:width===0?12:3):(width<=-1?11:width===0?14:13)
+  col(15+x,17+y,1,A(width)<2?3:2,hue)
  }
- gem(15,17,4,2,2,1,[1,3,5,6]);finish()
+ gem(15,17,4,2,2,1,[1,3,5,6])
+ // Aperture for the copper pivot, four screws and a recessed winding plate.
+ reverse((x,y,z,c)=>{
+  let u=x-15,v=y-17,r=Math.hypot(u,v)
+  if(r>12.38)return
+  if(r>11.1)return [3,u+v<0?4:3]
+  if(r>10)return [4,5]
+  if(A(u)*A(v)===0&&A(r-9)<.9)return [2,6]
+  if(r>8)return [3]
+  if(r<2.6)return [3,4,v===0?1:5]
+  return [r>7?9:Math.min(A(u),A(v))<1&&r>4?10:8]
+ })
+ finish()
 }
 function rose(){
  start('briar','143c3a 237451 58ac55 bfe565 b71f52 ff5f7c 479ce8')
@@ -242,6 +277,12 @@ function silk(pull){
  }
  box(17,12,20,19,-2,2,4)
  for(let j=0;j<3;j++)line(2,1,3,3,17,13+j*2,20,12+j*2)
+ reverse((x,y,z,c)=>{
+  if(z!==-2)return
+  if(c===4)return [(y+x)%3===1?2:3]
+  if(c===9)return [A(y-15.5)<5?10:11]
+  if(c===8)return [A(y-15.5)>10?10:9]
+ })
  if(pull){
   let t=X-2-2*pull
   line(5,1,0,0,t,16,27,16);line(11,2,-1,1,26,15,29,16,26,17)
@@ -313,7 +354,15 @@ function axe(){
  }
  line(8,4,-4,4,14,6,22,13);line(10,2,4,5,13,5,21,12)
  line(11,1,5,6,13,4,20,10)
- gem(17,8,5,2,2,1,[1,3,5,6]);finish()
+ gem(17,8,5,2,2,1,[1,3,5,6])
+ reverse((x,y,z,c)=>{
+  if(c===1&&y>=11)return [(x-y+31)%5===1?2:x+y>33?3:4]
+  if(c===8&&z===-4){
+   let d=(x-17)**2+(y-8)**2
+   return d<5?[2,d===0?6:4]:[x-y===9?11:x-y<10?9:10]
+  }
+ })
+ finish()
 }
 function fox(){
  start('ember','512136 922c28 c94027 f26524 ff9d38 ffd778 fff5b1')
@@ -323,7 +372,16 @@ function fox(){
  line(8,5,-2,2,...spiral);line(10,3,2,3,...spiral)
  line(12,2,3,4,9,16,8,21,11,24,16,26,22,23,23,20,20,17,16,18)
  line(13,1,4,5,9,18,9,21,12,24,17,25)
- gem(16,13,3,3,3,2,[2,4,5,6]);gem(16,13,5,1,2,1,[8,10,11,13]);finish()
+ gem(16,13,3,3,3,2,[2,4,5,6]);gem(16,13,5,1,2,1,[8,10,11,13])
+ // Two dark red braids tuck behind a crimp at the cord joint.
+ reverse((x,y,z,c)=>{
+  if(c!==8)return
+  if(y<16&&A(x-16)<3)return [2,y===14?5:4]
+  let dx=x-16,dy=y-20,r=Math.hypot(dx,dy)
+  let phase=Math.cos(r*1.25+Math.atan2(dy,dx))
+  return phase>.3?[9,r<5?11:10]:[phase<-.5?8:9]
+ })
+ finish()
 }
 function mantle(){
  start('thermal','0b283b 164762 1c6f81 2c9b9c 68cec0 ea6329 ff993a')
