@@ -7,6 +7,8 @@ from charts import plots,continent
 import json,base64,csv
 from PIL import Image
 from continent import PROFILES
+from heraldry import BOOK
+for d in SPEC.values():d['identity']=BOOK[d['s']]['note']
 mask=Image.open(BUILD/'hab.png')
 with open(BUILD/'habitats.csv',encoding='utf8') as f:
     biomes=[dict(name=row[1],pos=[p[0],0,p[1]],area=int(row[3]),alt=row[4]+'–'+row[5]) for row,p in zip(list(csv.reader(f,delimiter=';'))[1:],PROFILES,strict=True)]

@@ -57,8 +57,8 @@ vileplume_wand	oddish	Vileplume	3	Priest	wand	Carpentry	Bloom Wand	gloom_wand	Me
 poliwag_gauntlets	poliwag	Poliwag	1	Warrior	gauntlets	Armorer	Spiral Bracers	-	Water Gel	Espiral y brazos robustos; defensa y golpes
 poliwhirl_gauntlets	poliwag	Poliwhirl	2	Warrior	gauntlets	Armorer	Whirl Bracers	poliwag_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
 poliwrath_gauntlets	poliwag	Poliwrath	3	Warrior	gauntlets	Armorer	Wrath Gauntlets	poliwhirl_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
-magikarp_chestplate	magikarp	Magikarp	1	Warrior	chestplate	Armorer	Carp Scale Vest	-	Fish Scale	Escamas y cresta; armadura acuática
-gyarados_chestplate	magikarp	Gyarados	2	Warrior	chestplate	Armorer	Serpent Scale Armor	magikarp_chestplate	Fish Scale	Escamas y cresta; armadura acuática
+magikarp_chestplate	magikarp	Magikarp	1	Warrior	chestplate	Armorer	Magikarp Scale Vest	-	Magikarp Scale	Escamas y cresta; armadura acuática
+gyarados_chestplate	magikarp	Gyarados	2	Warrior	chestplate	Armorer	Serpent Scale Armor	magikarp_chestplate	Magikarp Scale	Escamas y cresta; armadura acuática
 shellder_shield	shellder	Shellder	1	Warrior	shield	Armorer	Clam Guard	-	Shell Shard	Valvas y púas; bloqueo
 cloyster_shield	shellder	Cloyster	2	Warrior	shield	Armorer	Spiked Cloister Guard	shellder_shield	Shell Shard	Valvas y púas; bloqueo
 diglett_boots	diglett	Diglett	1	Rogue	boots	Leatherworking	Burrow Boots	-	Earth Fragment	Suelas excavadoras; movilidad en terreno

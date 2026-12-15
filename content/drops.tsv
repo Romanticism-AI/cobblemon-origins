@@ -17,7 +17,7 @@ Blastoise	Bastion Carapace	shell	Squirtle_Hull
 Zubat	Bat Wing	wing	Bat_Wing
 Golbat	Cavern Sail	wing	Bat_Wing
 Seel	Ivory Horn	fang	-
-Dewgong	Frost Tusk	fang	-
+Dewgong	Tide Pearl	orb	-
 Abra	Psychic Spoon	spoon	Psychic_Spoon
 Kadabra	Bent Focus	spoon	Psychic_Spoon
 Alakazam	Twin Mind Spoon	spoon	Psychic_Spoon
@@ -31,7 +31,7 @@ Kakuna	Amber Needle	fang	Bee_Sting
 Beedrill	Royal Lance Tip	fang	Bee_Sting
 Spearow	Rust Quill	feather	-
 Fearow	Longflight Vane	feather	-
-Pikachu	Electric Rat Tail	tail	Electric_Rat_Tail
+Pikachu	Static Tail	tail	Electric_Rat_Tail
 Raichu	Capacitor Tail	tail	Electric_Rat_Tail
 Bulbasaur	Bulb	bud	Bulb
 Ivysaur	Rosebud Heart	bud	Bulb
@@ -43,8 +43,8 @@ Arbok	Cobra Coil	tail	Snake_Tail
 Growlithe	Ember Ruff	fur	-
 Arcanine	Sunmane Lock	fur	-
 Charmander	Fire Tail	flame	Fire_Tail
-Charmeleon	Cinder Wick	flame	Fire_Tail
-Charizard	Drake Flare	flame	Fire_Tail
+Charmeleon	Cinder Scute	scale	Fire_Tail
+Charizard	Scorched Wing	wing	Fire_Tail
 Chansey	Dawn Egg	egg	-
 Caterpie	Silk Vein	wing	Butterfly_Wing
 Metapod	Chrysalis Film	wing	Butterfly_Wing
@@ -63,7 +63,7 @@ Shellder	Brine Shell	shell	-
 Cloyster	Abyss Valve	shell	-
 Diglett	Burrow Clod	ore	-
 Dugtrio	Triad Nodule	ore	-
-Ponyta	Fire Horse Foot	hoof	Fire_Horse_Foot
+Ponyta	Ponyta Ember Hoof	hoof	Fire_Horse_Foot
 Rapidash	Meteor Hoof	hoof	Fire_Horse_Foot
 Vulpix	Amber Curl	tail	-
 Ninetales	Ninefold Tassel	tail	-
@@ -76,11 +76,11 @@ Prinplup	Admiral Plume	feather	-
 Empoleon	Trident Vane	feather	-
 Bergmite	Ice Splinter	crystal	-
 Avalugg	Shelf Ice	crystal	-
-Spheal	Seal Mustache	tail	Seal_Mustache
+Spheal	Frost Whiskers	tail	Seal_Mustache
 Sealeo	Rime Whisker	tail	Seal_Mustache
 Walrein	Polar Braid	tail	Seal_Mustache
 Sneasel	Shadow Claw	fang	-
-Weavile	Night Rake	fang	-
+Weavile	Night Crest	feather	-
 Zorua	Mist Tuft	fur	-
 Zoroark	Mirage Mane	fur	-
 Snorunt	Mask Chip	crystal	-
@@ -106,8 +106,8 @@ Vanillite	Snowdrop	crystal	-
 Vanillish	Frost Spiral	crystal	-
 Vanilluxe	Twin Icicle	crystal	-
 Litwick	Spectral Wick	flame	-
-Lampent	Wandering Flame	flame	-
-Chandelure	Cathedral Fire	flame	-
+Lampent	Wandering Lantern	flame	-
+Chandelure	Cathedral Ember	flame	-
 Togepi	Jubilee Chip	egg	-
 Togetic	Grace Shell	egg	-
 Togekiss	Sky Porcelain	egg	-

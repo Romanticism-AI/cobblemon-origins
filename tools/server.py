@@ -1,6 +1,7 @@
 """Compile the playable Minecraft 1.21.1 datapack. No JVM extension or plugin."""
 import json
 from zipfile import ZipFile, ZIP_DEFLATED
+from heraldry import BOOK
 from cosmetics import ROOT, BUILD, rows, designs, trims, slot
 from models import template
 
@@ -238,7 +239,7 @@ def workshop():
         meta+=f",custom_name='{name}'"
         if cat=='armor':
             meta+=',trim={material:"minecraft:quartz",pattern:"origins_rpg:'+d['id']+'"}'
-            if template(d).startswith('leather'): meta+=',dyed_color='+str(int(d['base'],16))
+            if template(d).startswith('leather'): meta+=',dyed_color='+str(int(BOOK[d['species']]['coat'],16))
         if cat=='charm': meta+=',max_stack_size=1'
         item='minecraft:'+template(d)+'['+meta+']'
         commands=[guard(f'score @s or.lv matches {2*stage}..',f'Necesitas nivel {2*stage}.'),
@@ -274,6 +275,11 @@ def build():
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in
                 [r'recipe/(?!iron_ball|light_ball|smoke_ball).*_ball[.]json',r'worldgen/structure_set/.*[.]json']]))))
+        # Ordinary casts return drifting plants. Only profession nodes pay ranked goods.
+        for table in ('gameplay/fishing','gameplay/fishing/fish'):
+            pack.writestr('data/minecraft/loot_table/'+table+'.json',json.dumps(dict(type='minecraft:fishing',
+                pools=[dict(rolls=1,entries=[dict(type='minecraft:item',name='minecraft:'+id,weight=w)
+                   for id,w in (('kelp',6),('seagrass',3),('lily_pad',1))])])))
         trims(pack)
         write_advancements(pack)
         modifiers(pack)

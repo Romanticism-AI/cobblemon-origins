@@ -31,6 +31,8 @@ def check():
     count=0
     solids=ZipFile(BUILD/'ORIGINS-Volumen.zip')
     assert solids.testzip() is None
+    solidpack=ZipFile(BUILD/'ORIGINS-3D.zip')
+    assert solidpack.testzip() is None
     with ZipFile(BUILD/'ORIGINS-Models.zip') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip') as bb, \
             ZipFile(BUILD/'ORIGINS-Data.zip') as data:
         for archive in (z,bb,data):
@@ -64,6 +66,7 @@ def check():
                 if props: assert select(rules,props).startswith('minecraft:item/')
                 assert ref==NS+':item/'+id+('' if state=='idle' else '_'+state)
                 path='assets/'+ref.replace(':','/models/')+'.json'
+                assert solidpack.read(path)==solids.read(path)
                 mesh=json.loads(solids.read(path))
                 sprite=json.loads(z.read(path))
                 assert sprite['textures']['layer0']==NS+':item/equip/'+str(cmd)

@@ -1,65 +1,68 @@
-// Offline material compiler. The inputs are packed RGBA texture pages. Numeric IDs
-// control model dispatch only. All shape decisions use the trade, family and stage.
-import fs from 'node:fs';
-let buffer=fs.readFileSync(0),end=buffer.indexOf(10);
-const {keys,gear,items}=JSON.parse(buffer.subarray(0,end));
-const tile=64*64*4, tiles=Array.from({length:341},(_,i)=>buffer.subarray(end+1+i*tile,end+1+(i+1)*tile));
-if (tiles.at(-1).length!==tile) throw Error('Incomplete artwork');
+// Orthographic renderer for the inventory. One shared source of cuboids for icons, editor and game.
+import fs from 'node:fs'
+const input=fs.readFileSync(0),line=input.indexOf(10),{keys,gear,items,mesh,book}=JSON.parse(input.subarray(0,line))
+const tile=64*64*4,tiles=Array.from({length:keys.length},(_,i)=>input.subarray(line+1+i*tile,line+1+(i+1)*tile))
 const source=Object.fromEntries(keys.map((k,i)=>[k,tiles[i]]))
-const order=['dagger','short_spear','focus_sword','wand','staff','whip','bow','crossbow','shield','chestplate','cloak','robe','gauntlets','boots','charm']
-const fittings={
- ring:[[283,20,32,24],[284,24,35,23],[285,23,30,23],[336,32,19,20],[337,34,19,27]],
- pendant:[[286,31,40,25],[287,31,42,20],[338,32,41,25]],
- relic:[[288,32,30,25],[289,32,34,24],[290,32,32,27],[339,32,34,28],[340,32,32,28]]
-}
-const socket={
- dagger:[[22,39,17],[23,40,16],[26,36,16]],short_spear:[[27,38,16],[32,33,16],[30,36,17]],
- focus_sword:[[21,43,17],[27,38,16],[26,38,18]],wand:[[46,17,24],[46,20,24],[45,19,22]],
- staff:[[34,20,25],[37,18,21],[41,16,21]],whip:[[23,29,23],[27,26,18],[27,25,17]],
- bow:[[21,28,21],[32,29,17],[29,26,18]],crossbow:[[30,30,19],[28,32,20],[28,35,19]],
- shield:[[32,32,39],[32,30,32],[32,31,30]],chestplate:[[31,33,26],[32,34,27],[32,33,25]],
- cloak:[[32,24,21],[32,24,20],[32,18,21]],robe:[[32,30,19],[32,21,19],[32,18,18]],
- gauntlets:[[19,21,16],[17,22,16],[18,21,17]],boots:[[23,26,15],[20,17,16],[19,18,15]],
- charm:[[32,37,29],[32,32,27],[32,33,27]]
-}
-function metal(body,base,glint,power) {
- const tex=Buffer.alloc(tile)
- const pigments=[base,glint].map(k=>Array.from(Buffer.from(k,'hex')))
- for(let j=0;j<tile;j+=4){
-  if(!body[j+3])continue
-  let r=body[j],g=body[j+1],b=body[j+2],lum=(r*3+g*5+b*2)/10
-  let hue=pigments[(r>b*1.4&&g>b*1.14)?1:0]
-  let amount=power*(1-Math.min(1,Math.abs(lum-131)/144)**2)
-  let value=.29*hue[0]+.58*hue[1]+.13*hue[2];
-  for(let t=0;t<3;t++){
-   let tint=lum<140?hue[t]*lum/(value*.37+92):hue[t]+(255-hue[t])*(lum-140)/115
-   tex[j+t]=Math.max(0,Math.min(255,Math.round(body[j+t]*(1-amount)+tint*amount)))
+const rgb=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)),pin=(x,l,h)=>Math.min(h,Math.max(x,l))
+function project(m){
+ const W=128,L=W*W,tex=Buffer.alloc(L*4),dep=new Float32Array(L).fill(-1e4),normal=new Float32Array(L),pigment=new Int16Array(L).fill(-1)
+ let {kind,colors,cubes}=m,tool=['bow','dagger','short_spear','focus_sword','wand','staff','crossbow'].includes(kind)
+ const yaw=kind==='ring'?-.39:tool?-.32:-.39,pitch=kind==='ring'?.53:kind==='pendant'?.09:.25,roll=tool?.68:kind==='drop'?-.16:0,
+ C=Math.cos,S=Math.sin,c=C(yaw),s=S(yaw),p=C(pitch),q=S(pitch)
+ const axes=[[c,-s*q,-s*p],[0,-p,q],[s,c*q,c*p]].map(([a,b,z])=>[C(roll)*a-S(roll)*b,S(roll)*a+C(roll)*b,z])
+ const pal=colors.map(rgb)
+ let minX=100,minY=100,maxX=-100,maxY=-100
+ let points=cubes.map(cube=>{
+  let o=[0,0,0],ext=[0,0,0]
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){o[j]+=cube[i]*axes[i][j];ext[j]+=cube[3+i]*Math.abs(axes[i][j])/2}
+  minX=Math.min(minX,o[0]-ext[0]);maxX=Math.max(maxX,o[0]+ext[0]);minY=Math.min(minY,o[1]-ext[1]);maxY=Math.max(maxY,o[1]+ext[1])
+  return o
+ })
+ let k=114/Math.max(maxX-minX,maxY-minY)
+ cubes.forEach((cube,j)=>{
+  let center=points[j].map((n,i)=>i===2?k*n:64+(n-(i?(minY+maxY):(minX+maxX))*.5)*k)
+  for(let f=0;f<3;f++){
+   let face=axes[f],sign=face[2]>0?1:-1;if(Math.abs(face[2])<.001)continue
+   let t=(f+1)%3,r=(f+2)%3,u=axes[t],v=axes[r],du=cube[3+t]*k*.5,dv=cube[3+r]*k*.5
+   let [X,Y,Z]=center.map((a,i)=>a+sign*face[i]*cube[3+f]*k*.5)
+   let dx=Math.abs(u[0])*du+Math.abs(v[0])*dv,dy=Math.abs(u[1])*du+Math.abs(v[1])*dv
+   let det=u[0]*v[1]-v[0]*u[1],light=.71+sign*(-face[0]*.29-face[1]*.47+face[2]*.24)
+   for(let y=Math.floor(Y-dy);y<Y+dy;y++)for(let x=Math.floor(X-dx);x<X+dx;x++){
+    let a=((x+.5-X)*v[1]-(y+.5-Y)*v[0])/det,b=((y+.5-Y)*u[0]-(x+.5-X)*u[1])/det
+    if(Math.abs(a)>du||Math.abs(b)>dv)continue
+    let z=Z+a*u[2]+b*v[2],i=y*W+x;if(z<=dep[i])continue
+    dep[i]=z;normal[i]=light;pigment[i]=cube[6]
+   }
   }
-  tex[j+3]=255
- }
- return tex
-}
-function inlay(surface,gem,cx,cy,width){
- // Nearest coverage-weighted sampling of the species material at a fitting.
- let half=width>>1
- for(let y=0;y<width;y++)for(let x=0;x<width;x++){
-  let dst=((cy+y-half)*64+cx+x-half)*4
-  let r=0,g=0,b=0,a=0
-  for(let u=0;u<4;u++)for(let v=0;v<4;v++){
-   let src=(Math.floor((y+(v+.5)/4)*64/width)*64+Math.floor((x+(u+.5)/4)*64/width))*4
-   if(!gem[src+3])continue
-   r+=gem[src];g+=gem[src+1];b+=gem[src+2];a++
+ })
+ for(let i=W+1;i<L-W-1;i++){
+  let x=(i%W)/2,y=(i>>7)/2,j=pigment[i],z=dep[i]
+  let up=dep[i-W],left=dep[i-1],down=dep[i+W],right=dep[i+1]
+  if(j<0){
+   if(Math.max(up,left,right,down,dep[i-W-1],dep[i+W-1],dep[i-W+1],dep[i+W+1],dep[i+2],dep[i-2],dep[i+2*W]??-1e4,dep[i-2*W]??-1e4)<-1e3)continue
+   tex.set([28,19,39,255],i*4);continue
   }
-  if(a<6)continue
-  surface[dst]=Math.round(r/a);surface[dst+1]=Math.round(g/a);surface[dst+2]=Math.round(b/a);surface[dst+3]=255
+  let light=normal[i]+(61-y-x)*.0034
+  if(z<Math.max(up,left)-1.15)light*=.73
+  if(z>Math.min(up,left)+1.4)light+=.26
+  if(z>Math.min(right,down)+1.1)light*=.72
+  if(z<Math.min(down,right)-1.8)light*=.8
+  if(Math.min(right,down)<-1e3)light*=.67
+  let shine=z-up>1.1&&z-left>1.2||((x+y*2)%23<2&&light>1.01)
+  let bright=shine?43:0
+  if(shine&&light>=1.1)bright=78
+  for(let b=0;b<3;b++)tex[i*4+b]=pin(Math.round(pal[j][b]*light+bright+(b===2?9:0)),11,255)
+  tex[i*4+3]=255
  }
+ const result=Buffer.alloc(tile)
+ for(let i=0;i<4096;i++){
+  let ix=(i>>6)*2*W+2*(i%64),offsets=[ix,ix+1,ix+W,ix+W+1].filter(t=>tex[4*t+3])
+  if(offsets.length<2)continue
+  for(let c=0;c<3;c++)result[4*i+c]=Math.round(offsets.reduce((a,t)=>a+tex[4*t+c],0)/offsets.length)
+  result[4*i+3]=255
+ }
+ return result
 }
-let rendered=[]
-for(let g of gear) {
- let d=items[g.n],t=d.stage-1,f=fittings[g.kind],stem=d.code/10|0
- let [idx,x,y,w]=f?f[(stem+t)%f.length]:[291+3*order.indexOf(g.kind)+t,...socket[g.kind][t]]
- let tex=metal(tiles[idx],d.base,d.accent,f?.54:.67)
- inlay(tex,source[g.n],x,y,w)
- rendered.push(tex)
-}
-process.stdout.write(Buffer.concat([...keys.map(k=>source[k]),...rendered]))
+const projected=Object.fromEntries(mesh.map(d=>[d.id,project(d)]))
+for(let k of keys)if(projected[430000+k])source[k]=projected[430000+k]
+process.stdout.write(Buffer.concat([...keys.map(k=>source[k]),...gear.map(g=>projected[g.model])]))

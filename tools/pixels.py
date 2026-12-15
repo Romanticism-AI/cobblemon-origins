@@ -2,9 +2,13 @@
 import json,subprocess
 from io import BytesIO
 from PIL import Image
-from trades import CAT,GEAR
+from trades import CAT,GEAR,SPEC
 from cosmetics import NS,ROOT
-from models import write
+from models import write,palette
+from heraldry import BOOK
+from geometry import sculpt
+from cosmetics import designs
+from jewels import jewels
 from functools import lru_cache
 
 @lru_cache(None)
@@ -13,7 +17,17 @@ def textures():
     keys=json.loads((art/'index.json').read_text())
     assert len(keys)==len(set(keys))==283
     assert all(CAT[k]['kind'] not in ('ring','pendant','relic') for k in keys)
-    head=json.dumps(dict(keys=keys,gear=GEAR,items=CAT)).encode()+b'\n'
+    # Named material overrides are indexed by species rather than by catalogue order.
+    sheets=[('14.webp','Pikachu Raichu Charmander Charmeleon Charizard Vulpix Ninetales Cyndaquil Quilava Typhlosion Empoleon Golbat Dewgong Gyarados Shellder Weavile Beldum Metang Metagross Chingling Togepi Togetic Togekiss Chandelure Lampent')]
+    mesh=[]
+    for d in designs():
+        colors=[c.hex() for c in palette(d)]
+        mesh.append(dict(id=d['model'],kind=d['kind'],colors=colors,cubes=sculpt(d)))
+        if d['kind']=='charm':
+            code=int(d['series'])*10+int(d['stage'])
+            for j,kind in enumerate(('ring','pendant','relic'),1):
+                mesh.append(dict(id=430000+1000*j+code,kind=kind,colors=colors,cubes=jewels(d,kind)))
+    head=json.dumps(dict(keys=keys,gear=GEAR,items=CAT,book=BOOK,mesh=mesh),separators=(',',':')).encode()+b'\n'
     raw=bytearray(head)
     for j in range(14):
         with Image.open(art/f'{j}.webp') as sheet:
@@ -25,6 +39,19 @@ def textures():
                     for v in range(64):
                         start=((y*64+v)*m+x)*256
                         raw.extend(pixels[start:start+256])
+    by_species={v['s']:k for k,v in SPEC.items()}
+    for page,names in sheets:
+        names=names.split()
+        assert len(set(names))==25
+        with Image.open(art/page) as sheet:
+            assert sheet.size==(320,320) and sheet.mode=='RGBA'
+            pixels=sheet.tobytes()
+            for pos,name in enumerate(names):
+                y,x=divmod(pos,5)
+                dest=len(head)+keys.index(by_species[name])*16384
+                for v in range(64):
+                    start=((y*64+v)*5+x)*256
+                    raw[dest+v*256:dest+(v+1)*256]=pixels[start:start+256]
     data=subprocess.run(['node',str(ROOT/'tools/forge.mjs')],input=raw,capture_output=True)
     if data.returncode:raise RuntimeError(data.stderr.decode())
     ids=[430000+k for k in keys]+[g['model'] for g in GEAR]

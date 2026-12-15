@@ -53,6 +53,13 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     from trades import SPEC,DROP,CAT,RECIPES,GEAR,skin
     from lands import DATA,HOME,NODES,REALMS
     assert len(SPEC)==len(DROP)==len(rows('drops'))==len({v['name'] for v in DROP.values()})==227
+    assert all(CAT[k]['kind']=='node' and s in CAT[k]['name'] for k,s in enumerate(('Magikarp','Shellder','Frillish'),4009))
+    for t in range(3):
+        assert RECIPES[4160+t]['inputs']=={4009:2,4006+t:1}
+        for cat in (4140,4150):assert RECIPES[cat+t]['inputs'][4009+t]==1
+    for table in ('fishing','fishing/fish'):
+        entries=json.loads(pack.read('data/minecraft/loot_table/gameplay/'+table+'.json'))['pools'][0]['entries']
+        assert {e['name'] for e in entries}=={'minecraft:kelp','minecraft:seagrass','minecraft:lily_pad'}
     assert len(GEAR)==len({(g['n'],g['cat']) for g in GEAR})==len({g['model'] for g in GEAR})==1388
     assert len({d['pos'] for d in DATA})==len(DATA)==892
     assert {d['name'] for d in DATA if d['kind']=='home'}==set(HOME)==set(families)

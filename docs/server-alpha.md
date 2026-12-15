@@ -35,7 +35,11 @@ El mundo tiene 495 nodos en grupos de tres. Hay 159 en Articuno, 165 en Zapdos y
 | Mining | Copper · 30 s | Iron · 48 s | Star Quartz · 75 s | Sal de veta |
 | Woodcutting | Oak · 35 s | Cedar · 55 s | Ironwood · 80 s | Resina |
 | Farming | Flax · 28 s | Sage · 40 s | Sun Lily · 65 s | Polen |
-| Fishing | Trout · 32 s | Perch · 50 s | Pearlfish · 70 s | Nácar |
+| Fishing | Alga de Magikarp · 32 s | Estría de Shellder · 50 s | Velo de Frillish · 70 s | Nácar |
+
+Los 90 nodos acuáticos están repartidos entre los 18 muelles. Los 36 del primer grado recogen algas enredadas en los fondos de Magikarp. Los 27 del segundo recuperan estrías de concha desprendidas de Shellder. Los 27 del tercero recogen fibras del velo de Frillish. Son rastros que transporta el agua. El nodo no garantiza una aparición de la especie junto al muelle.
+
+Cada grado aporta su ingrediente a engastes y catalizadores. Cooking usa dos algas del primer grado y una unidad de Flax, Sage o Sun Lily. Con la caña ordinaria, las tablas de pesca del mundo entregan algas, hierba marina o nenúfares. Esas plantas carecen de grado y no pagan recetas del oficio.
 
 El primer golpe válido reserva el nodo durante tres segundos. Cada golpe válido renueva la reserva. Si dejas pasar ese tiempo, se pierde el progreso. Tres puntos completan la extracción. Una herramienta de grado superior aporta dos puntos por golpe. Espera al menos 0,4 segundos entre golpes. La apariencia del nodo cambia para todos hasta la regeneración. Los tiempos cuentan con el área cargada, a 20 ticks por segundo.
 

@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.9.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.10.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -102,8 +102,9 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
         z.write(path,path.relative_to(ROOT).as_posix())
     for title,rows in [('Drops',drops),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Exploración',routes)]:
         z.writestr('Tablas/'+title+'.csv',csv_text(rows))
-    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip']:
+    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip','ORIGINS-3D.zip']:
         z.write(BUILD/name,name)
+    z.writestr('SHA1-3D.txt',hashlib.sha1((BUILD/'ORIGINS-3D.zip').read_bytes()).hexdigest()+'\n')
     z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')
     z.write(BUILD/'Continente.png','Mapas/Continente.png')
     for name in REALMS:z.write(BUILD/(name+'.png'),'Mapas/'+name+'.png')

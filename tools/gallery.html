@@ -37,8 +37,16 @@ aside button.sel{color:#162c2b;background:#efcf89}
 #empty{padding:12px 0;color:#795331}
 @media(max-width:1050px){#grid{grid-template-columns:repeat(2,1fr)}main{padding:23px 2vw;grid-template-columns:1fr 1.08fr}h1{font-size:34px}.hint{display:none}.controls{justify-content:center}}
 @media(max-width:760px){main{display:flex;flex-direction:column;padding:15px 4vw}aside{position:relative;top:auto;order:-1;width:100%}#model{height:315px}.detail{padding:14px 17px}h2{font-size:28px}.detail p{margin-bottom:11px}header{height:55px}header strong{font-size:18px}header small{display:none}section h1{font-size:28px;margin-top:16px}#grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));height:450px;min-height:0}.card b{font-size:13px}}
+#compare{background:#fffcf1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-radius:9px;margin:0 0 15px;padding:8px 5px;gap:3px}
+#compare button{background:none;color:#133d3a;font-size:11px;border:0;padding:2px;width:100%;min-width:0}
+#compare button.chosen{background:#f1dfbc}#compare img{width:100%;max-width:66px;display:block;image-rendering:pixelated;margin:auto}
+#compare button:disabled{opacity:1;cursor:default}#compare span{overflow:hidden;display:block;text-overflow:ellipsis}
+@media(max-width:1000px){#compare{grid-template-columns:repeat(4,minmax(0,1fr))}}
+select{min-height:42px;padding:0 9px}
+#outfit{position:absolute;inset:12% 0 16%;text-align:center;font-size:14px;color:#f4eacd}#fabric{display:block;height:75%;max-width:100%;margin:0 auto;image-rendering:pixelated}#outfit span{font-size:11px;color:#daeadf}
+@media(max-width:510px){.controls{left:5px;right:5px;gap:3px;justify-content:center}.controls button{padding:7px 6px;font-size:11px}#outfit{font-size:12px}#outfit span{font-size:10px}}
 </style>
-<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.9</small></header>
+<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.10</small></header>
 <main><section>
 <h1>Equipo por especie</h1><p>227 armas · 227 armaduras · 227 talismanes · 26 escudos</p>
 <div class="filter"><input id="search" type="search" placeholder="Buscar especie o pieza…" aria-label="Buscar especie o pieza"><select id="kind" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="role" aria-label="Clase"><option value="">Todas las clases</option></select></div>
@@ -47,21 +55,22 @@ aside button.sel{color:#162c2b;background:#efcf89}
 </section>
 <aside>
 <div class="stage"><canvas id="model" width="660" height="520" aria-label="Modelo tridimensional. Usa las flechas para girarlo." tabindex="0"></canvas>
-<div class="top"><small id="serial"></small><div id="swatches"></div></div>
-<div class="controls"><span class="hint">Arrastra para girar</span><button id="front">Frente</button><button id="back">Dorso</button><button id="orbit">Vista 3D</button><button id="spin">Girar</button></div>
+<div id="outfit" hidden><b id="fabricName"></b><canvas id="fabric" width="112" height="72"></canvas><div>Frente　　　　Dorso</div><span>Patrón de la textura equipada sobre maniquí plano</span></div>
+<div class="top" ><small id="serial"></small><div id="swatches"></div></div>
+<div class="controls"><span class="hint">Arrastra para girar</span><button id="front">Frente</button><button id="back">Dorso</button><button id="orbit">Vista 3D</button><button id="wear">Vestida</button><button id="spin">Girar</button></div>
 </div>
-<div class="detail"><small id="spec"></small><h2 id="title"></h2><p id="caption"></p><div id="chain"></div></div>
+<div class="detail"><small id="spec"></small><h2 id="title"></h2><p id="caption"></p><div id="compare"></div><div id="chain"></div></div>
 </aside></main>
 <script>
-const all=/*SOLIDS*/;
+const all=/*SOLIDS*/,icons=/*ICONS*/;
 const $=id=>document.getElementById(id);
 const kinds={charm:'Talismán',shield:'Escudo',bow:'Arco',crossbow:'Ballesta',staff:'Báculo',wand:'Varita',focus_sword:'Espada',short_spear:'Lanza',dagger:'Daga',whip:'Látigo',boots:'Botas',robe:'Túnica',cloak:'Capa',chestplate:'Coraza',gauntlets:'Guanteletes'};
 for(let key of ['kind','role'])for(let val of [...new Set(all.map(i=>i[key]))].sort())$(key).add(new Option(kinds[val]||val,val));
-let current=all.find(x=>x.species==='Luxray'),yaw=-.52,pitch=.32,spin=false,drag=null,zoom=1;
+let current=all.find(x=>x.species==='Blastoise'&&x.kind==='chestplate'),yaw=-.52,pitch=.32,spin=false,drag=null,zoom=1;
 // Orthographic projection with a depth buffer. Scan each visible quad in its two local axes.
 function draw(canvas,item,a,b,scale=1){
  let w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),rgb=image.data,depth=new Float32Array(w*h).fill(-Infinity);
- let c=Math.cos(a),s=Math.sin(a),p=Math.cos(b),q=Math.sin(b),k=Math.min(w,h)*scale/23;
+ let c=Math.cos(a),s=Math.sin(a),p=Math.cos(b),q=Math.sin(b),k=Math.min(w,h)*scale/Math.max(22,2.5*Math.max(...item.cubes.map(b=>Math.max(Math.abs(b[0])+b[3]/2,Math.abs(b[1])+b[4]/2))));
  let axes=[[c,-s*q,-s*p],[0,-p,q],[s,c*q,c*p]];
  let palette=item.colors.map(color=>color.match(/../g).map(x=>parseInt(x,16)));
  for(let cube of item.cubes){
@@ -91,15 +100,29 @@ const view=$('model');
 function paint(){draw(view,current,yaw,pitch,zoom)}
 function resize(){let d=Math.min(1.55,devicePixelRatio);view.width=Math.round(view.clientWidth*d);view.height=Math.round(view.clientHeight*d);paint()}
 new ResizeObserver(resize).observe(view);
-function setView(y,p){spin=false;$('spin').textContent='Girar';yaw=y;pitch=p;zoom=1;paint()}
+function setView(y,p){changeMode(false);spin=false;$('spin').textContent='Girar';yaw=y;pitch=p;zoom=1;paint()}
 function select(item){
- current=item;setView(-.52,.32);
+ const wearing=!$('outfit').hidden;current=item;setView(-.52,.32);if(wearing)changeMode(true);
  $('serial').textContent='N.º '+String(all.indexOf(item)+1).padStart(3,'0')+'  /  707';
  $('swatches').innerHTML=item.colors.slice(0,4).map(x=>'<i style="background:#'+x+'"></i>').join('');
  $('spec').textContent=item.species+'  ·  Etapa '+item.stage+'  ·  '+item.role;
  $('title').textContent=item.name;
  $('caption').textContent=kinds[item.kind]+'   ·   '+item.cubes.length+' cubos   ·   Modelo '+item.model;
+ $('caption').textContent+='　 /　'+item.note;
  $('chain').replaceChildren();
+ const same=all.filter(x=>x.species===item.species);
+ const n=Math.min(...same.map(x=>x.model))-421000;
+ const row=$('compare');row.replaceChildren();
+ function icon(id,label,target){
+  const b=document.createElement('button');b.title=label;
+  b.innerHTML='<img alt="" src="'+icons[id]+'"><span>'+label+'</span>';
+  if(target){b.onclick=()=>select(target);b.classList.toggle('chosen',target===item)}else b.disabled=true;
+  row.append(b)
+ }
+ icon(430000+n,'Drop');
+ for(let a of same)icon(a.model,kinds[a.kind],a);
+ for(let [j,l] of ['Anillo','Colgante','Reliquia'].entries())icon(431000+j*1000+n,l);
+
  for(const m of all.filter(x=>x.species===item.species && x.kind!==item.kind)){
   const alt=document.createElement('button');alt.textContent=kinds[m.kind];alt.onclick=()=>select(m);$('chain').append(alt);
  }
@@ -124,11 +147,51 @@ for(let id of ['kind','role','search'])$(id).oninput=()=>filter(true);
 $('reset').onclick=()=>{for(let id of ['kind','role','search'])$(id).value='';filter()};
 $('front').onclick=()=>setView(0,0);$('back').onclick=()=>setView(Math.PI,0);$('orbit').onclick=()=>setView(-.52,.32);
 function loop(){if(!spin)return;yaw+=.015;paint();requestAnimationFrame(loop)}
-$('spin').onclick=()=>{spin=!spin;$('spin').textContent=spin?'Pausar':'Girar';if(spin)loop()};
+$('spin').onclick=()=>{changeMode(false);spin=!spin;$('spin').textContent=spin?'Pausar':'Girar';if(spin)loop()};
 view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];spin=false;$('spin').textContent='Girar'};
 view.onlostpointercapture=()=>drag=null;
 view.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.max(-1.55,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.012));paint()};
 view.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();setView(yaw+.2*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),pitch+.2*((e.key==='ArrowUp')-(e.key==='ArrowDown')))};
 view.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2,zoom-e.deltaY*.001));paint()};
+// Flat previews read the UV islands of the real 128 x 64 wearable trim.
+function outfit(){
+ const canvas=$('fabric'),ct=canvas.getContext('2d'),item=current;
+ const suit=all.find(i=>i.species===item.species&&i.trim);
+ ct.clearRect(0,0,canvas.width,canvas.height);
+ const map=new Image();
+ map.onload=()=>{
+  if(item!==current)return
+  const bg='#14272e',arms='#253b43',cloth='#354850',edge='#587178';
+  ct.imageSmoothingEnabled=false
+  for(let back=0;back<2;back++){
+    const x=back?84:28,y=20;
+    function box(a,b,w,h,c){ct.fillStyle=c;ct.fillRect(x+a,y+b,w,h)}
+    function panel(sx,sy,sw,sh,a,b,flip=false){
+      ct.save();ct.translate(x+a+(flip?sw:0),y+b);if(flip)ct.scale(-1,1);
+      ct.drawImage(map,sx,sy,sw,sh,0,0,sw,sh);ct.restore()
+    }
+    box(-8,-16,16,16,bg);box(-7,-15,14,14,arms);box(-7,-15,14,2,edge)
+    if(!back){box(-5,-9,10,2,bg);box(-3,-9,6,1,'#bfcaac')}
+    box(-8,0,16,24,cloth);box(-16,0,8,24,arms);box(8,0,8,24,arms)
+    box(-8,24,16,24,arms);box(-1,24,2,24,bg);box(-8,46,16,2,bg)
+    if(suit.kind==='boots'){
+      panel(back?24:8,40,8,24,-8,24);panel(back?24:8,40,8,24,0,24,true)
+    }else{
+      panel(back?64:40,40,16,24,-8,0)
+      panel(back?104:88,40,8,24,-16,0);panel(back?104:88,40,8,24,8,0,true)
+    }
+  }
+ }
+ map.src=suit.trim;
+ $('fabricName').textContent=kinds[suit.kind]+' de '+suit.species
+}
+function changeMode(active){
+ $('outfit').hidden=!active;
+ $('wear').classList.toggle('sel',active);
+ $('model').style.visibility=active?'hidden':'visible';
+ if(active){spin=false;$('spin').textContent='Girar';outfit()}
+}
+$('wear').onclick=()=>changeMode($('outfit').hidden);
+
 filter();resize();
 </script></html>

@@ -1,8 +1,8 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.9.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.10.0-alpha.1
 
 Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
 
-El mundo ocupa 4.096 × 4.096 bloques pregenerados con un borde de 4.064. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La versión 0.9 requiere **un mundo nuevo**. Conserva aparte las partidas anteriores.
+El mundo ocupa 4.096 × 4.096 bloques pregenerados con un borde de 4.064. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La entrega incluye un mundo limpio. Se conserva el relieve de la 0.9. Para las pruebas de esta versión usa la copia incluida y conserva las partidas anteriores por separado.
 
 El océano rodea el continente. Cada reino recibe 3.000.000 de columnas de tierra y siete subbiomas. Se descuentan el agua y las 16.241 columnas del asentamiento compartido antes de levantar las estructuras. En el atlas, pulsa **Subbiomas** y selecciona una de las 21 marcas para ver el relieve, los recursos y los lugares de ese entorno.
 
@@ -24,11 +24,20 @@ Para seguir este ejemplo elige Articuno y Warrior. Habla con Eira en 0 / 71 / �
 2. Busca la familia de Squirtle en la Bahía del Deshielo, junto a 410, 71, −655. Acércate a cuatro bloques o menos y usa «Estudiar». El estudio desbloquea la familia en el taller. El pacto es opcional. Si aparece Wartortle podrás estudiar la línea, pero su material es distinto.
 3. Derrota a un Squirtle salvaje marcado por el mapa con tu personaje hasta obtener **Squirtle Hull**. Las tijeras de Skinning en la mano secundaria añaden una Escama flexible. El drop especial es independiente de las tijeras. Un ejemplar vinculado queda fuera de la tabla.
 4. Ve al Refugio del Abeto, cerca de 35, 71, −835. En «Taller → I» crea un Lingote I con 3 Copper, una Placa I con el lingote y 1 Oak, y un Listón I con 3 Oak.
-5. En «Equipo → Escudo» combina la placa, el listón y Squirtle Hull para obtener **Turtle Shield**. Si quieres un anillo, guarda otro Hull, prepara un Lingote I y un Engaste I con 2 Copper y 1 Trout. Equípalo en la séptima u octava posición de la barra.
+5. En «Equipo → Escudo» combina la placa, el listón y Squirtle Hull para obtener **Turtle Shield**. Si quieres un anillo, guarda otro Hull, prepara un Lingote I y un Engaste I con 2 Copper y 1 Alga de Magikarp. Equípalo en la séptima u octava posición de la barra.
 
 ## Aspecto del equipo
 
-El atlas y el paquete base comparten los 1.671 iconos de 64 × 64 píxeles. Para ver ese acabado usa solo `ORIGINS-Models.zip` o la copia integrada en el mundo. Si prefieres los modelos de la galería en un servidor con paquetes locales, activa también `ORIGINS-Volumen.zip` y colócalo por encima de Models. La capa superior sustituye 707 modelos de objetos tanto en mano como en el inventario. La armadura vestida conserva la silueta de Minecraft.
+La galería funciona sin conexión. Busca una especie, gira el objeto y cambia entre los miembros de su familia. **Vestida** muestra el frente y la espalda del patrón equipado sobre un maniquí plano. Los botones de la fila de inventario permiten cambiar de modelo. La joyería y el drop se muestran como iconos.
+
+- **Sprites**. El mundo trae este acabado de serie en `Tres-Coronas/resources.zip`. El archivo `ORIGINS-Models.zip` contiene la misma versión. El atlas emplea los mismos 1.671 iconos de 64 × 64 píxeles.
+- **Volumen 3D**. Para una partida local, antes de abrirla, reemplaza `resources.zip` en la copia nueva del mundo por una copia de `ORIGINS-3D.zip` con el nombre `resources.zip`. En un servidor, distribuye el paquete 3D completo con el valor de `SHA1-3D.txt`. Las 707 piezas de la armería usan geometría en mano, suelo e inventario. Los materiales y la joyería conservan sus sprites.
+- **Capa opcional**. Solo si ya gestionas paquetes por capas, puedes colocar `ORIGINS-Volumen.zip` sobre Models para obtener el mismo resultado. El paquete 3D completo ya la incorpora.
+- **Al equipar una armadura**, Minecraft 1.21.1 conserva la silueta de su armadura base y aplica una textura de adorno individual. Las alas, placas y hombreras del objeto en mano no se proyectan en el cuerpo del jugador.
+
+## Bancos de pesca
+
+Busca los muelles en el filtro Pesca del atlas y lleva la caña del oficio. La pesca por golpes de los bancos conserva la reserva, el desgaste, la precisión y la regeneración. La caña lanzada al agua libre recoge plantas corrientes. El taller usa los recursos de los bancos. Los tres grados de caldo emplean alga de Magikarp y la planta del grado correspondiente.
 
 ## Cómo orientarte
 

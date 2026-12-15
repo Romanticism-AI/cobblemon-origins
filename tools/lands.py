@@ -94,9 +94,9 @@ NODES=[
  ('Flax','Farming','stone_hoe iron_hoe diamond_hoe','fern','short_grass',28),
  ('Sage','Farming','stone_hoe iron_hoe diamond_hoe','azure_bluet','short_grass',40),
  ('Sun Lily','Farming','stone_hoe iron_hoe diamond_hoe','allium','short_grass',65),
- ('Trout','Fishing','fishing_rod fishing_rod fishing_rod','sea_lantern','prismarine',32),
- ('Perch','Fishing','fishing_rod fishing_rod fishing_rod','prismarine_bricks','prismarine',50),
- ('Pearlfish','Fishing','fishing_rod fishing_rod fishing_rod','pearlescent_froglight','prismarine',70)]
+ ('Alga de Magikarp','Fishing','fishing_rod fishing_rod fishing_rod','sea_lantern','prismarine',32),
+ ('Estría de Shellder','Fishing','fishing_rod fishing_rod fishing_rod','prismarine_bricks','prismarine',50),
+ ('Velo de Frillish','Fishing','fishing_rod fishing_rod fishing_rod','pearlescent_froglight','prismarine',70)]
 SITES=['trail meadow mine den pasture','mine ridge shelf low','deep ridge high','trail meadow wood camp pasture','wood orchard thicket ford','cliff high roost','trail meadow camp wood brook','orchard temple marsh haven','peak cliff spring','brook pond grove marsh','pond grove estuary','grove spring estuary']
 PREF={
  'mine':'geodude zubat aron nacli','deep':'onix deino','den':'diglett snorunt joltik dwebble',

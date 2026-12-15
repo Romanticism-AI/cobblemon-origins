@@ -58,7 +58,7 @@ small{overflow-wrap:anywhere}#details h2{overflow-wrap:anywhere}.route{font-size
 button[data-slice]{background:#17463f;color:#fff9ea;border-color:#17463f}
 select{appearance:none;font:15px Arial,sans-serif;padding:0 30px 0 9px;background:#fffdf8 url("data:image/svg+xml,%3Csvg width='14' height='9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23143c38' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center}
 </style>
-<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.9</small></header>
+<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.10</small></header>
 <main><section>
 <div class="row spread"><h1>Tres Coronas</h1><small>4.096 × 4.096</small></div>
 <div class="row" id="realms"></div>
@@ -243,7 +243,7 @@ function dexPanel(){
  if(v.ref!=='-')h+='<a target="_blank" rel="noopener" href="https://wiki.pokexgames.com/'+v.ref+'">Referencia de la familia en PxG ↗</a>';
  if(d.stage>1)h+='<p>Estudia primero la familia. Vuelve al marcador con nivel '+(d.stage*2)+' y usa <code>/trigger origins set '+(92+d.stage)+'</code>.</p>';
  h+=asRow(spots.map(d=>btn(sites[loc(d)].name+' · '+xyz(d.pos)+(d.phase?' · '+shift(d):''),'site',loc(d))).join(''));
- h+='<h3>Fabricación</h3><div class="armory">'+kits.map(y=>btn(icon(y.icon)+cats[y.cat],'cat',y.cat,category===y.cat)).join('')+'</div>';
+ h+='<div class="notice"><b>Diseño de '+d.s+'</b><br>'+d.identity+'</div><h3>Fabricación</h3><div class="armory">'+kits.map(y=>btn(icon(y.icon)+cats[y.cat],'cat',y.cat,category===y.cat)).join('')+'</div>';
  let prev=n>first(n)?gear(n-1).find(k=>k.cat===category):null;
  h+='<div class="panel">'+icon(g.icon,'preview')+'<small>Nivel '+d.stage*2+'　/　Taller</small><h3>'+g.name+'</h3>'+(prev?'<p>Requiere '+prev.name+'.</p>':'')+Object.entries(g.cost).map(([k,b])=>row(k,b)).join('')+'</div>';
  if(['weapon','armor','charm','shield'].includes(category))h+='<p class="muted">Acabado opcional · 2 unidades de un recurso Q2 o Q3 de grado '+d.stage+' o superior. La mejora se aplica a esta etapa.</p>';
@@ -255,6 +255,7 @@ function craftPanel(){
  let k=material,v=D.cat[k],c=D.recipes[k],res=D.nodes[k-4000],spots=nodes.filter(a=>a.id===k-4000);
  if(spots.length){if(realm>=0&&!spots.some(d=>d.r===realm))realm=-1;place=loc(spots.find(d=>d.r===realm)||spots[0])}markers(spots);
  let h='<div class="row">'+icon(k,'big')+'<div><small>'+(c?.job||res?.[1]||'Ingrediente')+'</small><h2>'+v.name+'</h2></div></div>';
+ if(k>=4009&&k<=4011)h+='<div class="notice">'+['Los cardúmenes de Magikarp sueltan hebras de alga roja al remover los fondos. Se usan en los caldos de los tres grados.','La corriente desprende láminas nacaradas de las colonias de Shellder. Busca las estrías lilas en las orillas.','Las corrientes arrastran hebras de velo que dejan los Frillish. El borde de la fibra conserva un brillo frío.'][k-4009]+' Usa los bancos con caña. Lanzar al agua abierta solo devuelve plantas comunes.</div>';
  if(c)h+='<p>Grado '+c.tier+' · '+['Aprendiz','3 prácticas','9 prácticas y especialización'][c.tier-1]+'</p><code>/trigger origins set '+k+'</code>'+Object.entries(c.inputs).map(([a,b])=>row(a,b)).join('');
  if(res)h+='<p>Grado '+v.stage+' · '+[0,6,16][v.stage-1]+' extracciones previas · Regenera en '+res[5]+' s. Usa '+['pico','hacha','hoz','caña'][Math.floor((k-4000)/3)]+' y golpea el nodo.</p>'+asRow(spots.filter((a,i)=>i%3===1).map(a=>btn(sites[loc(a)].name+' · '+xyz(a.pos),'site',loc(a))).join(''));
  if(res)h+='<div class="notice">Da el último golpe al aparecer las partículas verdes para sumar 12 a la tirada. En el taller, sostén dos unidades Q2 o Q3 en la mano secundaria y analiza con <code>/trigger origins set 170</code>. Inicia el acabado con <code>/trigger origins set 171</code>. Cada señal dura siete segundos.</div>';

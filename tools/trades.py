@@ -22,7 +22,7 @@ for family in FAMS:
         for j,(kind,label) in enumerate([('ring','Anillo'),('pendant','Colgante'),('relic','Reliquia')],1):
             register(1000*j+n,label+' de '+s,kind,base,a['accent'],stage,kind=kind,species=s)
 for i,res in enumerate(NODES):
-    register(4000+i,res[0],['ore','ore','crystal','wood','wood','wood','leaf','leaf','bud','fish','fish','fish'][i],
+    register(4000+i,res[0],['ore','ore','crystal','wood','wood','wood','leaf','leaf','bud','leaf','shell','cloth'][i],
              'dc8754 a3afb5 b690e1 cea166 985c37 695472 73ae74 68a397 f8af43 6db9be 93b554 e68c69'.split()[i],stage=i%3+1,kind='node')
 for i,(name,shape,col) in enumerate([('Cuero crudo','fur','aa673c'),('Fibra suave','cloth','decfbe'),('Escama flexible','scale','72bcca'),('Sal de veta','crystal','e1daf4'),('Resina','orb','e39b44'),('Polen','star','edcd59'),('Nácar','shell','7ad5d9'),('Sello del vigía','star','f1af4f')]):
     register(4020+i,name,shape,col,kind='secondary')
@@ -33,7 +33,7 @@ for t in range(3):
     for j,(component,shape,inputs) in enumerate([
         ('Lingote','ore',{ore:3}),('Listón','wood',{wood:3}),('Tejido','cloth',{plant:3}),
         ('Cuero tratado','fur',{4020:1,plant:1}),('Engaste','ring',{ore:2,fish:1}),
-        ('Catalizador','orb',{plant:2,fish:1}),('Caldo de ruta','cup',{fish:2,plant:1}),
+        ('Catalizador','orb',{plant:2,fish:1}),('Caldo de ruta','cup',{4009:2,plant:1}),
         ('Placa','shell',{4100+t:1,wood:1})]):
         key=4100+j*10+t
         register(key,component+' '+['I','II','III'][t],shape,'ad8757' if j==3 else CAT[list(inputs)[0]]['base'],stage=t+1,kind='component')

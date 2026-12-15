@@ -10,17 +10,19 @@ from zlib import crc32,compress
 
 from cosmetics import ROOT,BUILD,NS,ARMOR,designs
 from geometry import sculpt
+from heraldry import BOOK,pattern,INK
 
 FACES=('north','east','south','west','up','down')
-IDS=('Sombra','Esmalte','Insignia','Luz','Relieve','Bisel','Reflejo','Cuero')
+IDS=('Sombra','Esmalte','Insignia','Luz','Relieve','Bisel','Reflejo','Contraste')
 
 
 def palette(d):
     def rgb(key): return bytes.fromhex(d[key])
     def tint(c,k,add=0): return bytes(min(255,int(i*k)+add) for i in c)
-    mid,edge=rgb('base'),rgb('accent')
-    return [rgb('shadow'),mid,edge,b'\xff\xf6\xe2',tint(mid,.68),tint(mid,.66,85),
-            tint(edge,.59,100),b'\x61\x37\x31']
+    info=BOOK[d['species']]
+    mid,edge,contrast=[bytes.fromhex(info[k]) for k in ['coat','edge','inset']]
+    return [tint(mid,.18,14),mid,edge,b'\xff\xf6\xe2',tint(mid,.68),tint(mid,.66,85),
+            tint(edge,.59,100),contrast]
 
 
 def png(w,h,pixel):
@@ -48,9 +50,9 @@ def trim(d,colors):
         for j in range(y,y+h):
             for i in range(x,x+w): pixels[i,j]=colors[c]+b'\xff'
     def crest(x,y,u):
-        for j,line in enumerate(d['crest'].split('/')):
+        for j,line in enumerate(pattern(d['species'])):
             for i,k in enumerate(line):
-                if k!='.': fill(x+i*u,y+j*u,u,u,2 if k=='+' else 5)
+                if k!='.': fill(x+i*u,y+j*u,u,u,INK[k])
     n=int(d['stage'])
     kind=d['kind']
     if kind=='boots':
@@ -78,17 +80,17 @@ def trim(d,colors):
             if kind=='cloak' and dx==64:
                 fill(dx,40,16,24,4)
                 for i in range(0,16,3): fill(dx+i,41,1,21,1)
-                crest(dx+1,44,3)
+                crest(dx+1,44,2)
             else:
                 fill(dx+2,48,12,12,0)
-                crest(dx+3,49,2)
+                crest(dx+1,47,2)
         for dx in (80,88,96,104):
             fill(dx,41,8,3+n,4)
             fill(dx,44+n,8,1,2)
             if kind=='gauntlets':
                 fill(dx,49,8,14,0)
                 for j in range(n): fill(dx,49+j*2,8,1,2 if j==0 else 4)
-                crest(dx+1,55,1)
+                crest(dx,55,1)
             if kind=='robe': fill(dx,57,8,3,2)
     # Shoulder lamellae, wrapped seams and scalloped hems on the equipped layer.
     if kind!='boots':
@@ -115,6 +117,68 @@ def trim(d,colors):
                 fill(x,48,1,11,2)
     else:
         for x in (2,10,18,26):fill(x,58,4,1,2)
+    info=BOOK[d['species']]
+    n=int(info['outline'][-1])
+    if kind!='boots':
+        for dx in (80,88,96,104):
+            for u in range(8):
+                depth=2+(min(u,7-u)*n)%5
+                fill(dx+u,41,1,depth,7 if u in (0,7) else 1)
+                fill(dx+u,41+depth,1,2,2)
+                if kind=='gauntlets':fill(dx+u,51,1,3,7)
+            crest(dx,42,1)
+        for dx in (40,64):
+            for u in range(16):
+                t=min(u,15-u)
+                fill(dx+u,40,1,3+t//2,7)
+                fill(dx+u,43+t//2,1,1,2)
+                if t<2:fill(dx+u,48,1,12,7)
+                fill(dx+u,61+(u*n//4)%2,1,1,2)
+            if kind=='cloak' and dx==64:crest(dx+1,47,2)
+        # Back panels are cut separately. They use the dorsal silhouette, not the front brooch.
+        edge=info['outline'][:-1]
+        fill(64,40,16,24,4)
+        for i in range(16):
+            r=min(i,15-i)
+            fill(64+i,40+r//2,1,19,1)
+            fill(64+i,40+r//2,1,2,7)
+            fill(64+i,59+r//2,1,1,2)
+            if edge in ('feather','plume','wing','mane','bat','butterfly','dragon','leaf','petal','ribbon'):
+                for j in range(3):
+                    y=42+j*5+r
+                    if y<61: fill(64+i,y,1,3,7 if j%2 else 2)
+                    if y+2<62:fill(64+i,y+2,1,1,4)
+            elif edge in ('dome','slab','crag','vent','spike','fan'):
+                for j in range(4):
+                    y=42+j*5
+                    fill(64+i,y,1,4,7 if d['family']=='squirtle' else 1)
+                    if (i+(j%2)*3)%6==2:fill(64+i,y,1,4,0)
+                    fill(64+i,y+4,1,1,0)
+                    if (i+(j%2)*3)%6 in (3,4):fill(64+i,y,1,1,5)
+            else:
+                fill(64+i,44+r,1,2,2)
+                fill(64+i,47+r,1,2,7)
+                if i in (2,13):fill(64+i,48,1,12,2)
+                if i in (7,8):fill(64+i,52,1,10,0)
+        if edge in ('ember','candle','bolt'):
+            for i in range(1,15):
+                h=(i*5+n)%9+3
+                fill(64+i,63-h,1,h,2)
+                fill(64+i,63-h//2,1,h//2,7)
+        if edge=='vent':
+            for a in (65,74):
+                fill(a,40,5,10,0);fill(a+1,40,3,9,2)
+                fill(a,41,5,2,3);fill(a,47,5,2,5)
+                fill(a+1,41,3,1,0)
+        if d['species']=='Wartortle':
+            crest(65,46,2)
+    else:
+        for dx in (0,8,16,24):
+            fill(dx,51,8,1,2)
+            for t in range(min(n,4)):fill(dx+2*t,52,1,3,7)
+            if dx==24:
+                for j in range(3):fill(dx+1,54+3*j,6,1,2)
+            else:crest(dx,54,1)
     def textile(x,y):
         v=pixels.get((x,y))
         if not v:return bytes(4)
@@ -179,6 +243,9 @@ def build_mesh(d,cubes,state):
             element[label]=[round(coords[i]+8+sign*coords[i+3]/2,4) for i in range(3)]
             assert all(-16<=p<=32 for p in element[label])
         out['elements'].append(element)
+    # Keep large projections inside the inventory frame without shrinking the hand model.
+    bound=max(abs(c[i])+c[i+3]*.5 for c in cubes for i in (0,1))
+    out['display']['gui']['scale']=[round(min(out['display']['gui']['scale'][0],7.36/bound),4)]*3
     return out
 
 
@@ -245,7 +312,7 @@ def export():
     from pixels import textures
     artwork=textures()
     with ZipFile(BUILD/'ORIGINS-Volumen.zip','w') as solids, ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
-        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.9  •  Taller de los tres reinos'}})
+        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.10  •  Taller de los tres reinos'}})
         write(solids,'pack.mcmeta',dict(pack=dict(pack_format=34,description='ORIGINS · Capa 3D opcional sobre Models')))
         for d in sorted(designs(),key=lambda x:x['model']):
             id=d['id']
@@ -283,7 +350,8 @@ def export():
                     shapes.add(tuple(sorted(tuple(c[:6]) for c in cubes)))
                     write(bb,d['family']+'/'+d['stage']+'-'+d['species']+('-'+d['kind'] if d.get('extra') else '')+'.bbmodel',editor(d,mesh,cubes,tex))
                     catalogue.append(dict(species=d['species'],name=d['name'],kind=d['kind'],family=d['family'],
-                                          stage=d['stage'],role=d['role'],colors=[c.hex() for c in colors],
+                                          trim=('data:image/png;base64,'+b64encode(material).decode()) if d['kind'] in ARMOR else None,
+                                          note=BOOK[d['species']]['note'],stage=d['stage'],role=d['role'],colors=[c.hex() for c in colors],
                                           cubes=cubes,model=d['model']))
         for k,items in overrides.items():
             model,rules=fallback(k)
@@ -295,10 +363,19 @@ def export():
         from pixels import export_sprites
         export_sprites(z)
         write(z,'assets/minecraft/atlases/armor_trims.json',dict(sources=atlas))
+    # A complete alternative pack for local saves or servers that enforce a single ZIP.
+    with ZipFile(packfile) as src, ZipFile(BUILD/'ORIGINS-Volumen.zip') as overlay, ZipFile(BUILD/'ORIGINS-3D.zip','w') as full:
+        assert set(overlay.namelist())<=set(src.namelist())
+        for path in src.namelist():
+            if path=='pack.mcmeta':
+                write(full,path,dict(pack=dict(pack_format=34,description='ORIGINS 0.10 · Armería 3D completa')))
+            else:
+                write(full,path,(overlay if path in overlay.NameToInfo else src).read(path))
     assert len(masks)==len(atlas)==227 and len(shapes)==len(catalogue)==707
+    icons={k:'data:image/png;base64,'+b64encode(v).decode() for k,v in artwork.items()}
     data=json.dumps(catalogue,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     gallery=ROOT/'tools/gallery.html'
-    if gallery.exists(): (BUILD/'ORIGINS-Galeria.html').write_text(gallery.read_text(encoding='utf8').replace('/*SOLIDS*/',data),encoding='utf8')
+    if gallery.exists(): (BUILD/'ORIGINS-Galeria.html').write_text(gallery.read_text(encoding='utf8').replace('/*SOLIDS*/',data).replace('/*ICONS*/',json.dumps(icons,separators=(',',':'))),encoding='utf8')
     print('PASS:',len(shapes),'distinct 3D models,',len(masks),'armor textures,',total,'item states')
     print('Resource pack SHA-1',sha1(packfile.read_bytes()).hexdigest())
 

@@ -2,12 +2,12 @@
 The same solids feed the Minecraft export, editor files and orbit viewer.
 """
 from math import cos, sin, pi
+from heraldry import anatomy,pattern,INK
 
 
 def sculpt(item, state='idle'):
     kind, f, n = item['kind'],item['family'],int(item['stage'])
-    marks = item['crest'].split('/')
-    assert len(marks)==5 and all(len(row)==5 for row in marks)
+    marks=pattern(item['species'])
     # Palette indices: shadow, body, accent, light, dark body, edge, bright accent, leather.
     cubes=[]
     both=(-1,1)
@@ -17,10 +17,11 @@ def sculpt(item, state='idle'):
         cubes.append([round(v,3) for v in (x,y,z,w,h,d)]+[c])
 
     def badge(x,y,z,u):
+        u*=.72
         for j,line in enumerate(marks):
             for i,ch in enumerate(line):
                 if ch!='.':
-                    box(x+(i-2)*u,y+(2-j)*u,z,u,u,.4 if ch=='#' else .6,5 if ch=='#' else 2)
+                    box(x+(i-3)*u,y+(3-j)*u,z,u*1.005,u*1.005,.44 if ch=='S' else .57,INK[ch])
 
     def bud(x,y,z,r,c=2):
         box(x,y,z,2*r,1.25*r,1.3*r,c)
@@ -65,8 +66,7 @@ def sculpt(item, state='idle'):
             bud(x,-6.76,.03,.81,1 if i==0 else 2)
         if cut in (1,2):
             for s in both: plume(4.16*s,1,.03,s,1,n+2,1)
-        return cubes
-    if kind=='shield':
+    elif kind=='shield':
         angular=f in ('geodude','beldum','nacli','bergmite','rhyhorn')
         width=5.2+n*.45
         for j in range(-6,7):
@@ -306,21 +306,6 @@ def sculpt(item, state='idle'):
         if f=='lotad': box(0,6.51,0,10,.7,7.2,1)
         if f=='bergmite':
             for s in both: box(s*3.1,.3,3.12,1.38,6.2,1,5)
-    if item.get('extra'):
-        if kind in ("robe","chestplate","cloak"): box(0,.12,2.54,4.3,4.3,.46,4)
-        # Match the new companion piece to its family by crest, relief and silhouette.
-        ridge=int(item['series'])%4
-        for s in both:
-            if kind in ('robe','chestplate','cloak'):
-                for j in range(n):
-                    x=s*(4.3+j*.74)
-                    if ridge==0: bud(x,5.75,.24,1.1-j*.12,2)
-                    elif ridge==1: plume(x,5.55,.21,s,1,2+j,5)
-                    elif ridge==2: box(x,5.66,0,1.17,1.4+j*.84,3.15,2)
-                    else: box(x,3.92-j,2.52,1.3,2.13,.95,2)
-            if kind in ('short_spear','dagger'):
-                box(s*(1.35+.23*ridge),low,.14,1.16,1.45+.51*n,1.75,2)
-                if ridge%2: bud(s*1.7,low+.8,.5,.78,5)
     # Species-specific finishing work. Keep distinguishing features on the outside contour.
     if not item.get('extra'):
         if f=='squirtle':
@@ -403,6 +388,43 @@ def sculpt(item, state='idle'):
                 if f=='petilil': plume(3.33*s,-2.65,1.64,s,-1,n+3,4)
                 if f=='frillish':
                     for j in range(4): box(s*(j*1.65+.87),-5.1-.47*(j%2),0,1.7,2,6.18,5)
+    if kind in ('chestplate','robe','cloak'):
+        # A stepped breast panel, a curved gorget and a splayed, lined hem.
+        for s in both:
+            for i in range(4):
+                x=s*(.53+i*.97)
+                box(x,4.58+.43*i,2.88-i*.19,1.02,.81,.9,2)
+                box(x,3.84+.4*i,2.92-i*.18,1.01,.61,.88,5)
+                box(s*(4.44+i*.65),2.2-i*.25,2.39-i*.28,1.21,2.4-i*.27,1.63,1 if i%2==0 else 4)
+                box(s*(4.44+i*.65),1.21-i*.15,2.4-i*.28,1.21,.47,1.87,2)
+            for j in range(4):
+                x=s*(1.49+j*.93)
+                y=-5.72-(.41*j if tunic else .21*j)
+                box(x,y+.7,2.2-j*.32,1.43,2.43,1.83,1 if j%2==0 else 4)
+                box(x,y-.37,2.38-j*.32,1.51,.49,1.81,2 if j%2 else 7)
+        if f=='squirtle':
+            # Staggered carapace plates fit between the ribs.
+            for i in (-1,0,1):
+                for j in (-1,0,1):
+                    x,y=i*2.41,j*1.93-abs(i)*.77
+                    z=3.67-.32*abs(i)-.16*abs(j)
+                    c=7 if n==3 else 1
+                    box(x,y,z,2.56,1.83,1.24,0)
+                    box(x,y,z+.61,2.24,1.43,.52,c)
+                    box(x,y+.08,z+.68,1.55,1.79,.54,c)
+                    box(x-.35,y+.55,z+.98,1.12,.22,.22,2)
+        if f=='oshawott':
+            for sign in ([0] if n==1 else [-1,1]):
+                for i in range(-3,4):
+                    X=sign*1.95+i*(.57 if n==1 else .43)
+                    box(X,.35-.24*abs(i)-abs(sign)*2,3.41-abs(i)*.08,.82,4.55-.46*abs(i),1.03,2 if n>1 else 1)
+                    box(X,.55-.24*abs(i)-abs(sign)*2,4.11-abs(i)*.08,.32,4.04-.44*abs(i),.44,3 if not i%2 else 4)
+    if kind=='short_spear':
+        # Separate the staff from the head in the inventory silhouette.
+        box(0,-9.01,0,1.14,4.1,1.12,4)
+        for j in range(4):box(0,-7.78-j*.89,0,1.38,.31,1.38,7 if j%2 else 2)
+        bud(0,-11.26,0,.97,2)
+    anatomy(box,item)
     # Separate coincident external faces of overlapping cuboids to avoid depth shimmer.
     planes={}
     for b in cubes:
