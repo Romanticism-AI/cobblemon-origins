@@ -13,7 +13,7 @@ Jigglypuff	Bucle de Jigglypuff	fur	-
 Wigglytuff	Mechón de Wigglytuff	fur	-
 Squirtle	Squirtle Hull	shell	Squirtle_Hull
 Wartortle	Tideguard Shell	shell	Squirtle_Hull
-Blastoise	Bastion Carapace	shell	Squirtle_Hull
+Blastoise	Placas del caparazón	shell	-
 Zubat	Bat Wing	wing	Bat_Wing
 Golbat	Cavern Sail	wing	Bat_Wing
 Seel	Cuerno frontal de Seel	horn	-
@@ -36,7 +36,7 @@ Raichu	Capacitor Tail	tail	Electric_Rat_Tail
 Bulbasaur	Bulb	bud	Bulb
 Ivysaur	Rosebud Heart	bud	Bulb
 Venusaur	Canopy Bloom	bud	Bulb
-Sandshrew	Armadillo Claw	fang	Armadillo_Claw
+Sandshrew	Escama de arena	plate	-
 Sandslash	Dune Talon	fang	Armadillo_Claw
 Ekans	Snake Tail	tail	Snake_Tail
 Arbok	Cobra Coil	tail	Snake_Tail
@@ -44,7 +44,7 @@ Growlithe	Ember Ruff	fur	-
 Arcanine	Sunmane Lock	fur	-
 Charmander	Fire Tail	flame	Fire_Tail
 Charmeleon	Cinder Scute	scale	Fire_Tail
-Charizard	Scorched Wing	wing	Fire_Tail
+Charizard	Membrana alar	wing	-
 Chansey	Dawn Egg	egg	-
 Caterpie	Silk Vein	wing	Butterfly_Wing
 Metapod	Chrysalis Film	wing	Butterfly_Wing
@@ -65,7 +65,7 @@ Diglett	Nariz de Diglett	scale	-
 Dugtrio	Bigotes de Dugtrio	fur	-
 Ponyta	Ponyta Ember Hoof	hoof	Fire_Horse_Foot
 Rapidash	Cuerno de Rapidash	horn	-
-Vulpix	Amber Curl	tail	-
+Vulpix	Mechón rizado	fur	-
 Ninetales	Ninefold Tassel	tail	-
 Onix	Onix Tail	tail	Onix_Tail
 Swinub	Snowroot Tusk	fang	-
@@ -79,7 +79,7 @@ Avalugg	Shelf Ice	crystal	-
 Spheal	Bigotes de Spheal	fur	-
 Sealeo	Bigotes de Sealeo	fur	-
 Walrein	Colmillo de Walrein	fang	-
-Sneasel	Shadow Claw	fang	-
+Sneasel	Garra curva	claw	-
 Weavile	Pluma de la corona de Weavile	feather	-
 Zorua	Mist Tuft	fur	-
 Zoroark	Mirage Mane	fur	-
@@ -93,7 +93,7 @@ Noctowl	Nightwatch Plume	feather	Owl_Feather
 Starly	Wind Crest	feather	-
 Staravia	Flock Pennant	feather	-
 Staraptor	Scarlet Pinion	feather	-
-Buizel	Flotador cervical de Buizel	scale	-
+Buizel	Flotador cervical	scale	-
 Floatzel	Flotador dorsal de Floatzel	scale	-
 Rufflet	Cliff Quill	feather	-
 Braviary	Valor Feather	feather	-
@@ -107,7 +107,7 @@ Vanillish	Frost Spiral	crystal	-
 Vanilluxe	Twin Icicle	crystal	-
 Litwick	Spectral Wick	flame	-
 Lampent	Wandering Lantern	flame	-
-Chandelure	Cathedral Ember	flame	-
+Chandelure	Brasa espectral	flame	-
 Togepi	Jubilee Chip	egg	-
 Togetic	Grace Shell	egg	-
 Togekiss	Pluma de Togekiss	feather	-
@@ -128,7 +128,7 @@ Metang	Garra de Metang	claw	-
 Metagross	Cruz facial de Metagross	magnet	-
 Mareep	Sheep Wool	fur	Sheep_Wool
 Flaaffy	Dynamo Fleece	fur	Sheep_Wool
-Ampharos	Orbe caudal de Ampharos	orb	-
+Ampharos	Orbe caudal	orb	-
 Riolu	Apéndice de Riolu	fur	-
 Lucario	Púa pectoral de Lucario	horn	-
 Scyther	Scythe	fang	Scythe
@@ -136,7 +136,7 @@ Scizor	Scizor Claw	fang	Scizor_Claw
 Croagunk	Venom Pearl	orb	-
 Toxicroak	Saco gular de Toxicroak	orb	-
 Joltik	Pelusa de Joltik	fur	-
-Galvantula	Storm Web	cloth	-
+Galvantula	Seda conductora	cloth	-
 Rowlet	Leaf Quill	feather	-
 Dartrix	Bow Plume	feather	-
 Decidueye	Silent Fletching	feather	-
@@ -148,7 +148,7 @@ Swellow	Horizon Feather	feather	-
 Sewaddle	Stitch Leaf	leaf	-
 Swadloon	Swaddle Wrap	leaf	-
 Leavanny	Hoja del brazo de Leavanny	leaf	-
-Magnemite	Magnet	magnet	Magnet
+Magnemite	Imán bipolar	magnet	-
 Magneton	Tri Magnet	magnet	Magnet
 Magnezone	Antena de Magnezone	magnet	-
 Gastly	Mist Marble	orb	-
@@ -161,7 +161,7 @@ Solosis	Cell Droplet	orb	-
 Duosion	Split Nucleus	orb	-
 Reuniclus	Unity Sphere	orb	-
 Budew	Rose Dew	bud	-
-Roselia	Twin Bloom	bud	-
+Roselia	Floración doble	bud	-
 Roserade	Pétalo de Roserade	leaf	-
 Chikorita	Aroma Leaf	leaf	-
 Bayleef	Spice Leaf	leaf	-
@@ -200,7 +200,7 @@ Flygon	Membrana ocular de Flygon	scale	-
 Bagon	Skyward Scale	scale	-
 Shelgon	Lunar Plate	scale	-
 Salamence	Crimson Scale	scale	-
-Axew	Hewing Tusk	fang	-
+Axew	Colmillo de muda	fang	-
 Fraxure	Split Axe	fang	-
 Haxorus	Obsidian Edge	fang	-
 Dwebble	Stone Shingle	ore	-

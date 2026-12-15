@@ -7,7 +7,7 @@ import static origins.BondModelTest.*;
 public final class ProgressionTest {
     public static void main(String[] args) throws Exception {
         var model=BondModel.load(Path.of("content/families.tsv"));
-        var game=new Adventure(model,EquipmentCatalog.load(model,Path.of("content/equipment.tsv")));
+        var game=new Adventure(model,EquipmentCatalog.load(model,Path.of("src/test/fixtures/legacy_equipment.tsv")));
         var roles=Files.readAllLines(Path.of("content/roles.tsv"));
         var profiles=Files.readAllLines(Path.of("content/species.tsv"));
         var variants=Files.readAllLines(Path.of("content/variants.tsv"));

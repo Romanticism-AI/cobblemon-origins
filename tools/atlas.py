@@ -1,6 +1,6 @@
 """Offline guide built from the same catalogues as the server, with no player data."""
 import csv
-from cosmetics import designs, slot
+from cosmetics import designs
 import json
 import re
 from pathlib import Path
@@ -15,14 +15,16 @@ def rows(name):
 
 families = {row['id']: row for row in rows('families')}
 paths = {row['species']: row for row in rows('species')}
-gear = rows('equipment')
-pieces=list(designs())
-for piece in gear:
-    piece['kit']=[dict(name=d['name'],slot=slot(d['kind'])) for d in pieces if piece['species']==d['species']]
-    species = piece['species']
-    family = families[piece['family']]
-    if (family['class'] != '-') != (species in paths):
-        raise ValueError('Tree mismatch for '+species)
+gear=[]
+pieces={d['species']:d for d in designs()}
+drops={d['species']:d['name'] for d in rows('drops')}
+for f in families.values():
+    for i,s in enumerate(f['stages'].split(','),1):
+        assert (f['class']!='-')==(s in paths)
+        g=pieces.get(s)
+        gear.append(dict(species=s,stage=i,family=f['id'],role=f['class'] if s in paths else 'Warrior',
+                         name=drops[s],visual_direction=g['intent'] if g else '',kit=g))
+assert len(gear)==len(drops)==227
 
 talents = (root/'src/main/java/origins/Talents.java').read_text(encoding='utf8')
 effects = dict(re.findall(r'Map.entry\("([a-z]+)","([^"]+)"\)', talents))
@@ -34,4 +36,4 @@ data = json.dumps(dict(families=families, paths=paths, gear=gear, roles=rows('ro
 out = root/'build/ORIGINS-Atlas.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(template.replace('/*CATALOG*/',data), encoding='utf8')
-print(f'Atlas: {len(gear)} designs, {len(paths)} trees, {len(effects)} effects')
+print(f'Atlas: {len(gear)} species, {len(paths)} trees, {len(effects)} effects')

@@ -7,7 +7,7 @@ def modifiers(pack):
         line=dict(text='Acabado Q'+str(q)+' · '+['Fino','Excepcional'][q-2],italic=False,color=['aqua','gold'][q-2])
         pack.writestr('data/origins/item_modifier/finish'+str(q)+'.json',json.dumps([
             dict(function='minecraft:set_custom_data',tag=tag),
-            dict(function='minecraft:set_lore',lore=[line],mode='replace_all')]))
+            dict(function='minecraft:set_lore',lore=[line],mode='append')]))
     pack.writestr('data/origins/item_modifier/spend.json',json.dumps(dict(function='minecraft:set_count',count=-2,add=True)))
 
 def quality():
@@ -31,8 +31,8 @@ def quality():
     functions['menu'].extend([test('temp',170,call('fine/read')),test('temp',171,call('fine/start')),
         test('temp','172..174',call('fine/play')),test('temp',175,call('fine/help'))])
     fn('fine/help',say('Extrae al ver las partículas verdes. Un último golpe preciso mejora el rendimiento.'),
-       say('Taller · Pieza en la mano principal y dos recursos extraídos Q2 o Q3 en la secundaria. El grado debe alcanzar la etapa de la pieza.'),
-       say('Responde a tres señales. Si fallas o el tiempo se agota, conservas los materiales. El refinado de etapa sustituye el acabado.'),
+       say('Taller · Pieza en la mano principal y dos recursos extraídos Q2 o Q3 en la secundaria. El grado debe alcanzar el grado de la pieza.'),
+       say('Responde a tres señales. Si fallas o el tiempo se agota, conservas los materiales. El acabado se aplica a la pieza elegida.'),
        menu(button('Analizar',170),button('Comenzar',171)))
     fn('fine/read',guard('items entity @s weapon.offhand minecraft:echo_shard[custom_data~{origins:{kind:"node"}}]','Sostén un recurso de nodo en la mano secundaria.'),
        'execute store result score @s or.grade run data get entity @s Inventory[{Slot:-106b}].components."minecraft:custom_data".origins.grade',
@@ -42,11 +42,11 @@ def quality():
        test('grade',2,say('Fino · +1 al daño de habilidades en mano o 1 punto de protección equipada.')),
        test('grade',3,say('Excepcional · +2 al daño de habilidades en mano o 2 puntos de protección equipada.')))
     fn('fine/validate',put('usable',0),SHOP,
-       guard('items entity @s weapon.mainhand *[custom_data~{origins:{gear:1b}}]','Sostén un arma, armadura, talismán o escudo de ORIGINS.'),
+       guard('items entity @s weapon.mainhand *[custom_data~{origins:{gear:1b}}]','Sostén una pieza de ORIGINS.'),
        guard('items entity @s weapon.offhand minecraft:echo_shard[custom_data~{origins:{kind:"node"}},count~{min:2}]','Necesitas una pila de dos o más recursos en la mano secundaria.'),
-       'execute store result score @s or.blank run data get entity @s SelectedItem.components."minecraft:custom_data".origins.species',
-       'scoreboard players operation @s or.blank %= #ten or.temp',
-       call('fine/read'),guard('score @s or.sample >= @s or.blank','Necesitas materia prima de grado igual o superior a la etapa.'),
+       'execute store result score @s or.blank run data get entity @s SelectedItem.components."minecraft:custom_data".origins.grade',
+
+       call('fine/read'),guard('score @s or.sample >= @s or.blank','Necesitas materia prima de grado igual o superior al grado de la pieza.'),
        guard('score @s or.grade matches 2..3','Usa pureza Q2 o Q3.'),put('edge',0),
        'execute if items entity @s weapon.mainhand *[custom_data~{origins_finish:2}] run '+put('edge',2),
        'execute if items entity @s weapon.mainhand *[custom_data~{origins_finish:3}] run '+put('edge',3),

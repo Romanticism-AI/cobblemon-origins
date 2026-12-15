@@ -8,7 +8,7 @@ public final class AdventureTest {
     public static void main(String[] args) throws Exception {
         var data = Path.of("content/families.tsv");
         var model = BondModel.load(data);
-        var gear = EquipmentCatalog.load(model,Path.of("content/equipment.tsv"));
+        var gear = EquipmentCatalog.load(model,Path.of("src/test/fixtures/legacy_equipment.tsv"));
         var game = new Adventure(model,gear);
         var lines = Files.readAllLines(data);
         for (String bad : List.of("geodude\tWizard\tRock\tall","geodude\tWarrior\tRock,\tall","geodude\tWarrior\tRock\tmars")) {

@@ -1,4 +1,4 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.11.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.12.0-alpha.1
 
 Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
 
@@ -16,24 +16,26 @@ Usa una instancia de prueba de Minecraft Java 1.21.1 con Java 21, Fabric Loader 
 4. **Partida local.** Copia esa misma carpeta en `saves` de la instancia y abre «ORIGINS · Tres Coronas». La carpeta incluye `resources.zip`. Si los objetos aparecen con su aspecto de Minecraft, activa la copia externa del paquete de recursos. La prueba de ejecución se hizo en servidor dedicado.
 5. Abre el chat y escribe `/trigger origins`. Elige reino y clase una vez. Si la guía no aparece, comprueba que el archivo esté en `Tres-Coronas/datapacks/ORIGINS-Data.zip` y revisa `/datapack list enabled` desde consola. Reinicia por completo después de instalar los patrones de armadura.
 
-## Primera expedición
+## Primera expedición y catálogo
 
-Para seguir este ejemplo elige Articuno y Warrior. Habla con Eira en 0 / 71 / −3 con `/trigger origins set 80`. Consulta «Ruta inicial» con `/trigger origins set 117`. Las coordenadas se indican en orden X, Y, Z.
+Abre la armería con `/trigger origins set 97`. Los tres reinos ofrecen cuatro diseños cada uno. Los encargos son independientes. Se desbloquean al estudiar un miembro local de la familia y puedes fabricar una pieza aunque tengas un vínculo distinto. Para conocer el coste de cada una abre su ficha. El botón «Fabricar» comprueba taller, diseño, nivel y materiales.
 
-1. En el Sendero del Abeto, cerca de 0, 71, −104, extrae al menos **3 Copper y 4 Oak**. Usa el pico o el hacha de ORIGINS y da tres golpes espaciados en cada nodo. Tu primera extracción te lleva al nivel 2.
-2. Busca la familia de Squirtle en la Bahía del Deshielo, junto a 410, 71, −655. Acércate a cuatro bloques o menos y usa «Estudiar». El estudio desbloquea la familia en el taller. El pacto es opcional. Si aparece Wartortle podrás estudiar la línea, pero su material es distinto.
-3. Derrota a un Squirtle salvaje marcado por el mapa con tu personaje hasta obtener **Squirtle Hull**. Las tijeras de Skinning en la mano secundaria añaden una Escama flexible. El drop especial es independiente de las tijeras. Un ejemplar vinculado queda fuera de la tabla.
-4. Ve al Refugio del Abeto, cerca de 35, 71, −835. En «Taller → I» crea un Lingote I con 3 Copper, una Placa I con el lingote y 1 Oak, y un Listón I con 3 Oak.
-5. En «Equipo → Escudo» combina la placa, el listón y Squirtle Hull para obtener **Turtle Shield**. Si quieres un anillo, guarda otro Hull, prepara un Lingote I y un Engaste I con 2 Copper y 1 Alga de ribera. Equípalo en la séptima u octava posición de la barra.
+1. Si buscas Rompeolas, elige Articuno. Habla con Eira en 0 / 71 / −3 mediante `/trigger origins set 80`. Consulta la primera expedición con `/trigger origins set 117`. Equipa las herramientas iniciales y gana experiencia en los nodos del Sendero del Abeto.
+2. Busca a Squirtle o Wartortle en la Bahía del Deshielo, cerca de 410 / 71 / −655. Acércate a cuatro bloques y pulsa Estudiar. El patrón de taller se conserva al estudiar otras familias. Para el rastreo sí cuenta la última familia estudiada.
+3. Al nivel 6, con esa familia seleccionada, usa `/trigger origins set 95` a menos de 15 bloques del marcador original. Derrota a Blastoise con tu personaje para conseguir Placas del caparazón con un 65 % de probabilidad. El alfa de mazmorra tiene otra recompensa.
+4. En el taller central de 0 / 71 / 21, abre `/trigger origins set 323`. Reúne un lote de Placas del caparazón, dos Placas III, un Cuero tratado II y un Listón II. Puedes intercambiar componentes con otros jugadores. Cada Placa III exige un Lingote III y un Ironwood. El oficio Armorer prepara placas de grado III con nueve prácticas y especialización. También hay encargos al nivel 6.
+5. Confirma la fabricación. Equipa Rompeolas en la mano secundaria y agáchate para obtener Resistencia I. Puedes bloquear de forma normal. El escudo no altera el pacto.
+
+El vínculo tiene su propio coste. Para pasar de Wartortle a Blastoise entrega un lote adicional de Placas del caparazón con nivel 6 y 50 % de vínculo mediante `/trigger origins set 73`. La sintonía de Blastoise consume otro lote en el taller. En total necesitas tres lotes si quieres fabricar, evolucionar y sintonizar.
 
 ## Aspecto del equipo
 
-La galería funciona sin conexión. Busca una especie, gira el objeto y cambia entre los miembros de su familia. **Vestida** muestra el frente y la espalda del patrón equipado sobre un maniquí plano. Los botones de la fila de inventario permiten cambiar de modelo. La joyería y el drop se muestran como iconos.
+En `ORIGINS-Galeria.html` selecciona una de las doce piezas. Arrastra para inspeccionar el volumen y compara el material con el icono nativo y su ampliación. El arco permite revisar sus tres fases de tensión. Las botas, el coselete y el manto incluyen una vista plana del patrón de armadura.
 
-- **Sprites**. El mundo trae este acabado de serie en `Tres-Coronas/resources.zip`. El archivo `ORIGINS-Models.zip` contiene la misma versión. El atlas emplea los mismos 1.671 iconos de 32 × 32 píxeles con PNG indexado de 4 bits, hasta 15 colores opacos y transparencia.
-- **Volumen 3D**. Para una partida local, antes de abrirla, reemplaza `resources.zip` en la copia nueva del mundo por una copia de `ORIGINS-3D.zip` con el nombre `resources.zip`. En un servidor, distribuye el paquete 3D completo con el valor de `SHA1-3D.txt`. Las 707 piezas de la armería usan geometría en mano, suelo e inventario. Los materiales y la joyería conservan sus sprites.
+- **Sprites**. El mundo usa `Tres-Coronas/resources.zip`, idéntico a `ORIGINS-Models.zip`. El atlas muestra los mismos 295 iconos base del inventario. El paquete añade tres estados del arco. Cada PNG mide 32 × 32 píxeles y usa índices de 4 bits, hasta 15 colores opacos y transparencia.
+- **Volumen 3D**. Antes de abrir la partida local, sustituye `Tres-Coronas/resources.zip` por una copia de `ORIGINS-3D.zip` llamada `resources.zip`. En servidor, distribuye el paquete 3D completo con el valor de `SHA1-3D.txt`. Las doce piezas usan geometría en mano, suelo e inventario. Los materiales conservan sus sprites.
 - **Capa opcional**. Solo si ya gestionas paquetes por capas, puedes colocar `ORIGINS-Volumen.zip` sobre Models para obtener el mismo resultado. El paquete 3D completo ya la incorpora.
-- **Al equipar una armadura**, Minecraft 1.21.1 conserva la silueta de su armadura base y aplica una textura de adorno individual. Las alas, placas y hombreras del objeto en mano no se proyectan en el cuerpo del jugador.
+- **Armadura equipada**. Minecraft 1.21.1 conserva su silueta base. Las tres prendas disponen de patrones de textura individuales. El volumen del objeto en mano no se proyecta sobre el cuerpo del jugador.
 
 ## Bancos de pesca
 
@@ -55,7 +57,7 @@ Abre el árbol con `/trigger origins set 5` y la asignación de atributos con `/
 
 | Atributo | Por punto | Maestría |
 |---|---|---|
-| Potencia | +1 daño de técnica | Impacto aporta +2 con vínculo al 50% y equipo compatible |
+| Potencia | +1 daño de técnica | Impacto aporta +2 con vínculo al 50% |
 | Temple | +2 de salud máxima | Presencia aporta +2 de salud y 4 s de absorción al lanzar la especial |
 | Agilidad | −0,5 s de espera en las cuatro habilidades de clase | Cadencia quita otro segundo |
 | Espíritu | +1 de vínculo por avance y −1 s en la especial | Persistencia regenera al grupo durante 6 s al usar la especial |
@@ -80,7 +82,7 @@ Entra a un coto y abre `/trigger origins set 131`. Derrota a tres miembros de la
 
 ## Generar desde el repositorio
 
-Usa Python 3.12, Node.js 22 y JDK 21 desde la raíz del repositorio. Los artefactos se generan en `build/`. Las clases Java de `src/main` se usan como simulador de diseño y referencia para compilar datos. No se instalan en Minecraft.
+Usa Python 3.12, Node.js 22 y JDK 21 desde la raíz. Los artefactos se generan en `build/`. El simulador Java conserva pruebas históricas con `src/test/fixtures/legacy_equipment.tsv`. Ese catálogo no se distribuye. El juego, el atlas y el editor toman las piezas exclusivamente de `content/equipment.tsv`. Las pruebas vigentes del catálogo están en `tools/check_data.py` y `tools/check_models.py`.
 
 ```sh
 sh run-tests.sh

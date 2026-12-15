@@ -19,8 +19,6 @@ for family in FAMS:
         SPEC[n]=dict(s=s,family=family['id'],stage=stage,wild=s in family['wild'].split(','),role=family['class'])
         base=a['colors'].split(',')[stage-1]
         register(n,row['name'],row['shape'],base,a['accent'],stage,kind='drop',ref=row['reference'],species=s)
-        for j,(kind,label) in enumerate([('ring','Anillo'),('pendant','Colgante'),('relic','Reliquia')],1):
-            register(1000*j+n,label+' de '+s,kind,base,a['accent'],stage,kind=kind,species=s)
 for i,res in enumerate(NODES):
     register(4000+i,res[0],['ore','ore','crystal','wood','wood','wood','leaf','leaf','bud','leaf','shell','cloth'][i],
              'dc8754 a3afb5 b690e1 cea166 985c37 695472 73ae74 68a397 f8af43 6db9be 93b554 e68c69'.split()[i],stage=i%3+1,kind='node')
@@ -46,44 +44,28 @@ for t in range(3):
         RECIPES[key]=dict(job=JOBS[job],tier=t+1,inputs=inputs)
 def skin(n):
     k=CAT[n]['shape']
-    if k in ['scale','shell','fish','crystal','ore','magnet']:return 4022
+    if k in ['scale','shell','plate','fish','crystal','ore','magnet']:return 4022
     if k in ['feather','wing','cloth','bud','leaf','star','bell','egg','cup','orb','spoon']:return 4021
     return 4020
-def kit(n,cat,kind):
-    t=SPEC[n]['stage']-1
-    if cat=='weapon':
-        if kind in ('bow','crossbow'):a,b=4110,4120
-        elif kind in ('staff','wand','whip'):a,b=4110,4150
-        else:a,b=4100,4110
-    elif cat=='armor':
-        if kind in ('robe','cloak'):a,b=4120,4110
-        elif kind in ('boots','gauntlets'):a,b=4130,4120
-        else:a,b=4170,4120
-    else:
-        a,b={'shield':(4170,4110),'charm':(4140,4150),'ring':(4140,4100),'pendant':(4140,4120),'relic':(4150,4170)}[cat]
-    cost={n:1+(cat=='relic'),a+t:1+(cat in ('armor','weapon') and t>0),b+t:1}
-    if cat=='relic':cost[4027]=1
-    return cost
 def describe(cost):
     return ' + '.join(f"{amount} × {CAT[k]['name']}" for k,amount in cost.items())
 def item(code):
     r=CAT[code]
     color=['aqua','light_purple','gold'][r['stage']-1]
     title=json.dumps(dict(text=r['name'],color=color,italic=False),ensure_ascii=False)
-    extra=''
     kind=r['kind']
-    if kind in ('ring','pendant','relic'):extra=',max_stack_size=1'
     meta='custom_data={origins:{mat:'+str(code)+',kind:"'+kind+'",tier:'+str(r['stage'])+'}},custom_model_data='+str(430000+code)
-    return "minecraft:echo_shard["+meta+",custom_name='"+title+"'"+extra+"]"
+    return "minecraft:echo_shard["+meta+",custom_name='"+title+"']"
 def match(code):
     return 'minecraft:echo_shard[custom_data~{origins:{mat:'+str(code)+'}}]'
 def gear_rows():
     for d in designs():
         n=10*int(d['series'])+int(d['stage'])
-        cat=slot(d['kind'])
-        yield dict(n=n,cat=cat,kind=d['kind'],name=d['name'],model=d['model'],cost=kit(n,cat,d['kind']))
-    for n in SPEC:
-        for j in range(1,4):
-            r=CAT[n+1000*j]
-            yield dict(n=n,cat=r['kind'],kind=r['kind'],name=r['name'],model=430000+r['code'],cost=kit(n,r['kind'],r['kind']))
+        a,*parts=d['parts'].split()
+        cost={n:int(a)}
+        for part in parts:
+            k,num=map(int,part.split('x'))
+            assert k in CAT and k not in cost and num>0
+            cost[k]=num
+        yield dict(d,n=n,cat=slot(d['kind']),cost=cost,level=d['grade']*2)
 GEAR=list(gear_rows())

@@ -12,9 +12,9 @@ Abre Habilidades desde `/trigger origins`. Se desbloquea una habilidad en los ni
 
 ## Uso en combate
 
-Con Barra activa, agáchate y cambia a una ranura del 1 al 5. La rueda también puede activar habilidades. La barra muestra las esperas en ticks, a razón de 20 por segundo. Un cero indica que terminó la espera. Se siguen aplicando los requisitos de nivel y equipo. Los disparos dirigidos buscan un enemigo en la línea de visión. Las áreas actúan por distancia y pueden atravesar paredes. Los efectos de grupo benefician a los jugadores próximos, sin comprobar su reino.
+Con Barra activa, agáchate y cambia a una ranura del 1 al 5. La rueda también puede activar habilidades. La barra muestra las esperas en ticks, a razón de 20 por segundo. Un cero indica que terminó la espera. Se siguen aplicando los requisitos de nivel y espera. Los disparos dirigidos buscan un enemigo en la línea de visión. Las áreas actúan por distancia y pueden atravesar paredes. Los efectos de grupo benefician a los jugadores próximos, sin comprobar su reino.
 
-La clase funciona por sí sola. Para modificarla, lleva el arma de la familia en la mano principal o su armadura puesta. El talismán de la especie exacta en la mano secundaria potencia la tercera habilidad y suma un punto de daño a la especial ofensiva. Los escudos adicionales usan el bloqueo normal de Minecraft.
+Las cuatro acciones de clase funcionan sin un objeto específico. El vínculo añade los rasgos de especie. La sintonía en el taller consume una unidad del material del compañero actual. Añade un efecto de su clase preferente a la tercera habilidad y un punto de potencia a la especial ofensiva. Abre la ficha con `/trigger origins set 89` y confirma con `/trigger origins set 186`.
 
 - **10%** activa el efecto de especie en la primera habilidad y habilita la quinta, con 16, 18 o 20 segundos de espera según la etapa.
 - **25%** permite elegir Alba u Ocaso. Su primer efecto modifica la segunda habilidad.
@@ -25,7 +25,7 @@ La clase funciona por sí sola. Para modificarla, lleva el arma de la familia en
 
 Cada perfil recibe una especie perfecta oculta de una familia local de su clase y un tipo de afinidad. Solo la coincidencia exacta alcanza 100%. Si coinciden la clase y el tipo, el tope es 94%. Una coincidencia parcial admite 62% o 94% según la semilla del jugador y la especie. Sin coincidencias, o para fauna ordinaria, no hay pacto.
 
-Para evolucionar el vínculo se exige el arma de la forma siguiente, nivel 4 y 25% para la primera evolución, nivel 6 y 50% para la segunda. El límite se vuelve a calcular y puede reducir el porcentaje. La senda se conserva. Liberar elimina el vínculo y su senda.
+La evolución consume una unidad del material de la forma siguiente. La primera transición pide nivel 4 y 25 % de vínculo. La segunda pide nivel 6 y 50 %. Se recalcula el límite y se conserva la senda. La sintonía se pierde al evolucionar o liberar. Liberar también borra la senda.
 
 Consulta [habilidades](../content/roles.tsv), [variantes](../content/variants.tsv) y [efectos de especie](../content/species.tsv). Algunos efectos dependen de la presencia de objetivos. El simulador contiene las mismas reglas de asignación que el servidor.
 
@@ -33,7 +33,7 @@ Abre el árbol con `/trigger origins set 5` y la asignación de atributos con `/
 
 | Atributo | Por punto | Maestría |
 |---|---|---|
-| Potencia | +1 daño de técnica | Impacto aporta +2 con vínculo al 50% y equipo compatible |
+| Potencia | +1 daño de técnica | Impacto aporta +2 con vínculo al 50% |
 | Temple | +2 de salud máxima | Presencia aporta +2 de salud y 4 s de absorción al lanzar la especial |
 | Agilidad | −0,5 s de espera en las cuatro habilidades de clase | Cadencia quita otro segundo |
 | Espíritu | +1 de vínculo por avance y −1 s en la especial | Persistencia regenera al grupo durante 6 s al usar la especial |

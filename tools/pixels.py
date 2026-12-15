@@ -4,12 +4,18 @@ from io import BytesIO
 from PIL import Image
 from trades import CAT,GEAR,SPEC
 from cosmetics import NS,ROOT,rows
-from models import write,palette
-from heraldry import BOOK
-from geometry import sculpt
-from cosmetics import designs
-from jewels import jewels
+from models import write
+from geometry import form
 from functools import lru_cache
+
+def plate(d,state='idle'):
+    src=form(d,state)
+    im=Image.new('P',(32,32))
+    im.putpalette(bytes.fromhex(''.join(src['pal'])+'000000'))
+    im.putdata(src['pic'])
+    buf=BytesIO()
+    im.save(buf,format='PNG',bits=4,transparency=15)
+    return buf.getvalue()
 
 @lru_cache(None)
 def textures():
@@ -19,15 +25,7 @@ def textures():
     assert all(CAT[k]['kind'] not in ('ring','pendant','relic') for k in keys)
     # Named material overrides are indexed by species rather than by catalogue order.
     sheets=[('14.webp','Pikachu Raichu Charmander Charmeleon Charizard Vulpix Ninetales Cyndaquil Quilava Typhlosion Empoleon Golbat Dewgong Gyarados Shellder Weavile Beldum Metang Metagross Chingling Togepi Togetic Togekiss Chandelure Lampent')]
-    mesh=[]
-    for d in designs():
-        colors=[c.hex() for c in palette(d)]
-        mesh.append(dict(id=d['model'],kind=d['kind'],colors=colors,cubes=sculpt(d)))
-        if d['kind']=='charm':
-            code=int(d['series'])*10+int(d['stage'])
-            for j,kind in enumerate(('ring','pendant','relic'),1):
-                mesh.append(dict(id=430000+1000*j+code,kind=kind,colors=colors,cubes=jewels(d,kind)))
-    head=json.dumps(dict(keys=keys,gear=GEAR,items=CAT,book=BOOK,mesh=mesh,parts={d["species"]:d for d in rows("anatomy")}),separators=(',',':')).encode()+b'\n'
+    head=json.dumps(dict(keys=keys,items=CAT,parts={d['species']:d for d in rows('anatomy')}),separators=(',',':')).encode()+b'\n'
     raw=bytearray(head)
     for j in range(14):
         with Image.open(art/f'{j}.webp') as sheet:
@@ -54,9 +52,9 @@ def textures():
                     raw[dest+v*256:dest+(v+1)*256]=pixels[start:start+256]
     data=subprocess.run(['node',str(ROOT/'tools/forge.mjs')],input=raw,capture_output=True)
     if data.returncode:raise RuntimeError(data.stderr.decode())
-    ids=[430000+k for k in keys]+[g['model'] for g in GEAR]
+    ids=[430000+k for k in keys]
     stride=32*32*4
-    assert len(set(ids))==len(ids)==1671 and len(data.stdout)==stride*len(ids)
+    assert len(set(ids))==len(ids)==283 and len(data.stdout)==stride*len(ids)
     result={}
     for i,k in enumerate(ids):
         im=Image.frombytes('RGBA',(32,32),data.stdout[stride*i:stride*(i+1)])
@@ -71,6 +69,7 @@ def textures():
         indexed.paste(15,mask=alpha.point(lambda x:255-x),box=(0,0,32,32))
         indexed.save(buf,format='PNG',bits=4,transparency=15,compress_level=6)
         result[k]=buf.getvalue()
+    result.update({g["model"]:plate(g) for g in GEAR})
     assert len(set(result.values()))==len(result)
     return result
 

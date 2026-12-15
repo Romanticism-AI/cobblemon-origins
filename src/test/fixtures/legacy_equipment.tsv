@@ -1,0 +1,228 @@
+id	family	species	stage	role	kind	profession	name	previous	family_material	visual_direction
+geodude_shield	geodude	Geodude	1	Warrior	shield	Armorer	Pebble Guard	-	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+graveler_shield	geodude	Graveler	2	Warrior	shield	Armorer	Granite Guard	geodude_shield	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+golem_shield	geodude	Golem	3	Warrior	shield	Armorer	Boulder Aegis	graveler_shield	Rock Fragment	Placas pétreas cada vez más robustas; bloqueo e impacto
+rattata_dagger	rattata	Rattata	1	Rogue	dagger	Blacksmithing	Incisor Dagger	-	Small Fang	Incisivos curvos; velocidad y penetración
+raticate_dagger	rattata	Raticate	2	Rogue	dagger	Blacksmithing	Gnawfang Dagger	rattata_dagger	Small Fang	Incisivos curvos; velocidad y penetración
+pidgey_bow	pidgey	Pidgey	1	Hunter	bow	Carpentry	Pigeon Bow	-	Feather	Plumas y alas; alcance y ráfagas
+pidgeotto_bow	pidgey	Pidgeotto	2	Hunter	bow	Carpentry	Otto Bow	pidgey_bow	Feather	Plumas y alas; alcance y ráfagas
+pidgeot_bow	pidgey	Pidgeot	3	Hunter	bow	Carpentry	Jet Pigeon Greatbow	pidgeotto_bow	Feather	Plumas y alas; alcance y ráfagas
+psyduck_staff	psyduck	Psyduck	1	Mage	staff	Carpentry	Ripple Staff	-	Water Essence	Ondas concéntricas; control acuático y psíquico
+golduck_staff	psyduck	Golduck	2	Mage	staff	Carpentry	Mindwave Staff	psyduck_staff	Water Essence	Ondas concéntricas; control acuático y psíquico
+jigglypuff_robe	jigglypuff	Jigglypuff	1	Priest	robe	Tailoring	Lullaby Robe	-	Soft Fiber	Tejido suave y formas redondas; apoyo sonoro
+wigglytuff_robe	jigglypuff	Wigglytuff	2	Priest	robe	Tailoring	Resonant Robe	jigglypuff_robe	Soft Fiber	Tejido suave y formas redondas; apoyo sonoro
+squirtle_shield	squirtle	Squirtle	1	Warrior	shield	Armorer	Turtle Shield	-	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+wartortle_shield	squirtle	Wartortle	2	Warrior	shield	Armorer	War-Turtle Shield	squirtle_shield	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+blastoise_shield	squirtle	Blastoise	3	Warrior	shield	Armorer	Tortoise Shield	wartortle_shield	Shell Fragment	Caparazón redondo, alas y refuerzos; bloqueo acuático
+zubat_dagger	zubat	Zubat	1	Rogue	dagger	Blacksmithing	Echo Fang	-	Bat Fang	Colmillos y aletas; veneno y movilidad
+golbat_dagger	zubat	Golbat	2	Rogue	dagger	Blacksmithing	Vampiric Fang	zubat_dagger	Bat Fang	Colmillos y aletas; veneno y movilidad
+seel_crossbow	seel	Seel	1	Hunter	crossbow	Carpentry	Tusk Crossbow	-	Cold Hide	Colmillo y aletas; disparos de ralentización
+dewgong_crossbow	seel	Dewgong	2	Hunter	crossbow	Carpentry	Frosttusk Crossbow	seel_crossbow	Cold Hide	Colmillo y aletas; disparos de ralentización
+abra_staff	abra	Abra	1	Mage	staff	Carpentry	Trance Staff	-	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+kadabra_staff	abra	Kadabra	2	Mage	staff	Carpentry	Focus Staff	abra_staff	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+alakazam_staff	abra	Alakazam	3	Mage	staff	Carpentry	Twin-Spoon Staff	kadabra_staff	Psychic Residue	Focos psíquicos, cucharas metálicas en etapas superiores
+clefairy_staff	clefairy	Clefairy	1	Priest	staff	Carpentry	Moon Staff	-	Lunar Dust	Motivos lunares y alas; recuperación
+clefable_staff	clefairy	Clefable	2	Priest	staff	Carpentry	Lunar Grace Staff	clefairy_staff	Lunar Dust	Motivos lunares y alas; recuperación
+machop_gauntlets	machop	Machop	1	Warrior	gauntlets	Armorer	Power Gauntlets	-	Strong Fiber	Brazales musculares; impactos e interrupción
+machoke_gauntlets	machop	Machoke	2	Warrior	gauntlets	Armorer	Champion Gauntlets	machop_gauntlets	Strong Fiber	Brazales musculares; impactos e interrupción
+machamp_gauntlets	machop	Machamp	3	Warrior	gauntlets	Armorer	Fourfold Gauntlets	machoke_gauntlets	Strong Fiber	Brazales musculares; impactos e interrupción
+weedle_short_spear	weedle	Weedle	1	Rogue	short_spear	Blacksmithing	Needle Pole	-	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+kakuna_short_spear	weedle	Kakuna	2	Rogue	short_spear	Blacksmithing	Cocoon Spear	weedle_short_spear	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+beedrill_short_spear	weedle	Beedrill	3	Rogue	short_spear	Blacksmithing	Bee Dual Spear	kakuna_short_spear	Venom Stinger	Aguijón, capullo y puntas gemelas; estocadas
+spearow_crossbow	spearow	Spearow	1	Hunter	crossbow	Carpentry	Spear Crossbow	-	Sharp Feather	Pico y alas estrechas; proyectiles perforantes
+fearow_crossbow	spearow	Fearow	2	Hunter	crossbow	Carpentry	Fear Crossbow	spearow_crossbow	Sharp Feather	Pico y alas estrechas; proyectiles perforantes
+pikachu_wand	pikachu	Pikachu	1	Mage	wand	Carpentry	Spark Wand	-	Static Fur	Cola eléctrica; descarga y control
+raichu_wand	pikachu	Raichu	2	Mage	wand	Carpentry	Thunder Tail Wand	pikachu_wand	Static Fur	Cola eléctrica; descarga y control
+bulbasaur_whip	bulbasaur	Bulbasaur	1	Priest	whip	Leatherworking	Bulb Whip	-	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+ivysaur_whip	bulbasaur	Ivysaur	2	Priest	whip	Leatherworking	Ivy Whip	bulbasaur_whip	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+venusaur_whip	bulbasaur	Venusaur	3	Priest	whip	Leatherworking	Venom Whip	ivysaur_whip	Bulb Fiber	Lianas y flor creciente; apoyo y control a distancia
+sandshrew_chestplate	sandshrew	Sandshrew	1	Warrior	chestplate	Armorer	Sandscale Carapace	-	Sand Scale	Placas segmentadas y púas; protección terrestre
+sandslash_chestplate	sandshrew	Sandslash	2	Warrior	chestplate	Armorer	Spineplate	sandshrew_chestplate	Sand Scale	Placas segmentadas y púas; protección terrestre
+ekans_whip	ekans	Ekans	1	Rogue	whip	Leatherworking	Snake Whip	-	Serpent Skin	Cuerpo flexible y capucha; alcance corto y control
+arbok_whip	ekans	Arbok	2	Rogue	whip	Leatherworking	Kobra Whip	ekans_whip	Serpent Skin	Cuerpo flexible y capucha; alcance corto y control
+growlithe_cloak	growlithe	Growlithe	1	Hunter	cloak	Tailoring	Scout Mantle	-	Warm Fur	Pelaje y melena; movilidad y resistencia térmica
+arcanine_cloak	growlithe	Arcanine	2	Hunter	cloak	Tailoring	Flame Mane Mantle	growlithe_cloak	Warm Fur	Pelaje y melena; movilidad y resistencia térmica
+charmander_focus_sword	charmander	Charmander	1	Mage	focus_sword	Blacksmithing	Salamander Sword	-	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+charmeleon_focus_sword	charmander	Charmeleon	2	Mage	focus_sword	Blacksmithing	Charbonize Sword	charmander_focus_sword	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+charizard_focus_sword	charmander	Charizard	3	Mage	focus_sword	Blacksmithing	Flame-Lizard Sword	charmeleon_focus_sword	Ember Scale	Espada catalizadora de fuego; guardas, llama y alas
+chansey_robe	chansey	Chansey	1	Priest	robe	Tailoring	Caretaker Robe	-	Healing Essence	Bolsillo ovoide; protección de aliados y recuperación
+caterpie_cloak	caterpie	Caterpie	1	Rogue	cloak	Tailoring	Silk Scout Mantle	-	Silk Thread	Seda, capullo y alas; protección ligera
+metapod_cloak	caterpie	Metapod	2	Rogue	cloak	Tailoring	Cocoon Mantle	caterpie_cloak	Silk Thread	Seda, capullo y alas; protección ligera
+butterfree_cloak	caterpie	Butterfree	3	Rogue	cloak	Tailoring	Butterfly Mantle	metapod_cloak	Silk Thread	Seda, capullo y alas; protección ligera
+paras_staff	paras	Paras	1	Mage	staff	Carpentry	Spore Staff	-	Mushroom	Hongos en crecimiento; foco de control
+parasect_staff	paras	Parasect	2	Mage	staff	Carpentry	Mycelium Staff	paras_staff	Mushroom	Hongos en crecimiento; foco de control
+oddish_wand	oddish	Oddish	1	Priest	wand	Carpentry	Leaf Wand	-	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+gloom_wand	oddish	Gloom	2	Priest	wand	Carpentry	Nectar Wand	oddish_wand	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+vileplume_wand	oddish	Vileplume	3	Priest	wand	Carpentry	Bloom Wand	gloom_wand	Medicinal Leaf	Hojas, néctar y flor; foco vegetal
+poliwag_gauntlets	poliwag	Poliwag	1	Warrior	gauntlets	Armorer	Spiral Bracers	-	Water Gel	Espiral y brazos robustos; defensa y golpes
+poliwhirl_gauntlets	poliwag	Poliwhirl	2	Warrior	gauntlets	Armorer	Whirl Bracers	poliwag_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
+poliwrath_gauntlets	poliwag	Poliwrath	3	Warrior	gauntlets	Armorer	Wrath Gauntlets	poliwhirl_gauntlets	Water Gel	Espiral y brazos robustos; defensa y golpes
+magikarp_chestplate	magikarp	Magikarp	1	Warrior	chestplate	Armorer	Magikarp Scale Vest	-	Magikarp Scale	Escamas y cresta; armadura acuática
+gyarados_chestplate	magikarp	Gyarados	2	Warrior	chestplate	Armorer	Serpent Scale Armor	magikarp_chestplate	Magikarp Scale	Escamas y cresta; armadura acuática
+shellder_shield	shellder	Shellder	1	Warrior	shield	Armorer	Clam Guard	-	Shell Shard	Valvas y púas; bloqueo
+cloyster_shield	shellder	Cloyster	2	Warrior	shield	Armorer	Spiked Cloister Guard	shellder_shield	Shell Shard	Valvas y púas; bloqueo
+diglett_boots	diglett	Diglett	1	Rogue	boots	Leatherworking	Burrow Boots	-	Earth Fragment	Suelas excavadoras; movilidad en terreno
+dugtrio_boots	diglett	Dugtrio	2	Rogue	boots	Leatherworking	Tri-Burrow Boots	diglett_boots	Earth Fragment	Suelas excavadoras; movilidad en terreno
+ponyta_boots	ponyta	Ponyta	1	Hunter	boots	Leatherworking	Emberstride Boots	-	Flame Mane	Cascos y crines; movimiento
+rapidash_boots	ponyta	Rapidash	2	Hunter	boots	Leatherworking	Flame Gallop Boots	ponyta_boots	Flame Mane	Cascos y crines; movimiento
+vulpix_cloak	vulpix	Vulpix	1	Mage	cloak	Tailoring	Six-Tail Mantle	-	Fox Fur	Colas y pelaje; protección térmica
+ninetales_cloak	vulpix	Ninetales	2	Mage	cloak	Tailoring	Nine-Tail Mantle	vulpix_cloak	Fox Fur	Colas y pelaje; protección térmica
+onix_chestplate	onix	Onix	1	Warrior	chestplate	Armorer	Stonecoil Armor	-	Dense Stone	Segmentos de piedra; protección pesada
+swinub_gauntlets	swinub	Swinub	1	Warrior	gauntlets	Armorer	Rootsnout	-	Tusk Ivory	Puños de pelo oscuro con colmillos vueltos hacia arriba
+piloswine_gauntlets	swinub	Piloswine	2	Warrior	gauntlets	Armorer	Hoarfang	swinub_gauntlets	Tusk Ivory	Puños de pelo oscuro con colmillos vueltos hacia arriba
+mamoswine_gauntlets	swinub	Mamoswine	3	Warrior	gauntlets	Armorer	Tusk Avalanche	piloswine_gauntlets	Tusk Ivory	Puños de pelo oscuro con colmillos vueltos hacia arriba
+piplup_shield	piplup	Piplup	1	Warrior	shield	Armorer	Bubble Crest	-	Crown Steel	Escudo azul marino con cresta dorada de tres puntas
+prinplup_shield	piplup	Prinplup	2	Warrior	shield	Armorer	Royal Fin	piplup_shield	Crown Steel	Escudo azul marino con cresta dorada de tres puntas
+empoleon_shield	piplup	Empoleon	3	Warrior	shield	Armorer	Trident Bastion	prinplup_shield	Crown Steel	Escudo azul marino con cresta dorada de tres puntas
+bergmite_chestplate	bergmite	Bergmite	1	Warrior	chestplate	Armorer	Floe Shell	-	Clear Ice	Coraza rectangular de témpanos transparentes
+avalugg_chestplate	bergmite	Avalugg	2	Warrior	chestplate	Armorer	Glacier Table	bergmite_chestplate	Clear Ice	Coraza rectangular de témpanos transparentes
+spheal_shield	spheal	Spheal	1	Warrior	shield	Armorer	Snowball Guard	-	Rime Hide	Disco azul moteado con borde de bigotes blancos
+sealeo_shield	spheal	Sealeo	2	Warrior	shield	Armorer	Whisker Disk	spheal_shield	Rime Hide	Disco azul moteado con borde de bigotes blancos
+walrein_shield	spheal	Walrein	3	Warrior	shield	Armorer	Pack Ice Wall	sealeo_shield	Rime Hide	Disco azul moteado con borde de bigotes blancos
+sneasel_dagger	sneasel	Sneasel	1	Rogue	dagger	Blacksmithing	Hookclaw	-	Claw Flake	Garra en curva de media luna con penacho rojo
+weavile_dagger	sneasel	Weavile	2	Rogue	dagger	Blacksmithing	Crimson Rake	sneasel_dagger	Claw Flake	Garra en curva de media luna con penacho rojo
+zorua_cloak	zorua	Zorua	1	Rogue	cloak	Tailoring	False Shadow	-	Illusion Thread	Capa negra con forro de crin roja y broche turquesa
+zoroark_cloak	zorua	Zoroark	2	Rogue	cloak	Tailoring	Night Illusion	zorua_cloak	Illusion Thread	Capa negra con forro de crin roja y broche turquesa
+snorunt_dagger	snorunt	Snorunt	1	Rogue	dagger	Blacksmithing	Hood Fang	-	Mask Shard	Filo triangular con máscara de hielo en el pomo
+glalie_dagger	snorunt	Glalie	2	Rogue	dagger	Blacksmithing	Frost Mask	snorunt_dagger	Mask Shard	Filo triangular con máscara de hielo en el pomo
+oshawott_short_spear	oshawott	Oshawott	1	Rogue	short_spear	Blacksmithing	Scalchop	-	Scalchop Nacre	Hoja de concha estriada con vaina de placas azules
+dewott_short_spear	oshawott	Dewott	2	Rogue	short_spear	Blacksmithing	Paired Tide	oshawott_short_spear	Scalchop Nacre	Hoja de concha estriada con vaina de placas azules
+samurott_short_spear	oshawott	Samurott	3	Rogue	short_spear	Blacksmithing	Sea Marshal	dewott_short_spear	Scalchop Nacre	Hoja de concha estriada con vaina de placas azules
+hoothoot_bow	hoothoot	Hoothoot	1	Hunter	bow	Carpentry	Clockwing	-	Owl Plume	Arco color corteza con cejas en V sobre la mira
+noctowl_bow	hoothoot	Noctowl	2	Hunter	bow	Carpentry	Midnight Watch	hoothoot_bow	Owl Plume	Arco color corteza con cejas en V sobre la mira
+starly_crossbow	starly	Starly	1	Hunter	crossbow	Carpentry	Ash Pinion	-	Crest Feather	Ballesta gris con cresta frontal y plumas de punta roja
+staravia_crossbow	starly	Staravia	2	Hunter	crossbow	Carpentry	Crest Bolt	starly_crossbow	Crest Feather	Ballesta gris con cresta frontal y plumas de punta roja
+staraptor_crossbow	starly	Staraptor	3	Hunter	crossbow	Carpentry	Scarlet Dive	staravia_crossbow	Crest Feather	Ballesta gris con cresta frontal y plumas de punta roja
+buizel_bow	buizel	Buizel	1	Hunter	bow	Carpentry	River Rudder	-	Float Sac	Arco naranja con flotador amarillo y palas de cola bífida
+floatzel_bow	buizel	Floatzel	2	Hunter	bow	Carpentry	Twin Wake	buizel_bow	Float Sac	Arco naranja con flotador amarillo y palas de cola bífida
+rufflet_bow	rufflet	Rufflet	1	Hunter	bow	Carpentry	Downwind	-	Quill Tip	Palas de plumas blancas con remates de cresta roja
+braviary_bow	rufflet	Braviary	2	Hunter	bow	Carpentry	War Plume	rufflet_bow	Quill Tip	Palas de plumas blancas con remates de cresta roja
+ralts_wand	ralts	Ralts	1	Mage	wand	Carpentry	Emotion Bud	-	Empathy Crystal	Varita marfil con dos arcos verdes y cristal rojo central
+kirlia_wand	ralts	Kirlia	2	Mage	wand	Carpentry	Ballet Veil	ralts_wand	Empathy Crystal	Varita marfil con dos arcos verdes y cristal rojo central
+gardevoir_wand	ralts	Gardevoir	3	Mage	wand	Carpentry	Heart Prism	kirlia_wand	Empathy Crystal	Varita marfil con dos arcos verdes y cristal rojo central
+misdreavus_staff	misdreavus	Misdreavus	1	Mage	staff	Carpentry	Wisp Chain	-	Witch Bead	Báculo violeta de silueta torcida con gemas colgantes
+mismagius_staff	misdreavus	Mismagius	2	Mage	staff	Carpentry	Hex Bell	misdreavus_staff	Witch Bead	Báculo violeta de silueta torcida con gemas colgantes
+vanillite_wand	vanillite	Vanillite	1	Mage	wand	Carpentry	Snow Cone	-	Snow Cream	Cono de cristal con espirales de nieve doble
+vanillish_wand	vanillite	Vanillish	2	Mage	wand	Carpentry	Icicle Spire	vanillite_wand	Snow Cream	Cono de cristal con espirales de nieve doble
+vanilluxe_wand	vanillite	Vanilluxe	3	Mage	wand	Carpentry	Double Blizzard	vanillish_wand	Snow Cream	Cono de cristal con espirales de nieve doble
+litwick_staff	litwick	Litwick	1	Mage	staff	Carpentry	Wicklight	-	Spectral Wax	Candelabro de hierro negro con llamas violetas
+lampent_staff	litwick	Lampent	2	Mage	staff	Carpentry	Lost Lantern	litwick_staff	Spectral Wax	Candelabro de hierro negro con llamas violetas
+chandelure_staff	litwick	Chandelure	3	Mage	staff	Carpentry	Violet Chandelier	lampent_staff	Spectral Wax	Candelabro de hierro negro con llamas violetas
+togepi_robe	togepi	Togepi	1	Priest	robe	Tailoring	Lucky Shell	-	Jubilee Down	Túnica blanca con triángulos rojos y azules y mangas de ala
+togetic_robe	togepi	Togetic	2	Priest	robe	Tailoring	Sky Blessing	togepi_robe	Jubilee Down	Túnica blanca con triángulos rojos y azules y mangas de ala
+togekiss_robe	togepi	Togekiss	3	Priest	robe	Tailoring	Jubilee Wings	togetic_robe	Jubilee Down	Túnica blanca con triángulos rojos y azules y mangas de ala
+chingling_staff	chingling	Chingling	1	Priest	staff	Carpentry	Brass Chime	-	Bell Bronze	Campana de bronce con una larga cinta pintada
+chimecho_staff	chingling	Chimecho	2	Priest	staff	Carpentry	Wind Prayer	chingling_staff	Bell Bronze	Campana de bronce con una larga cinta pintada
+snom_cloak	snom	Snom	1	Priest	cloak	Tailoring	Rime Cocoon	-	Frost Silk	Capa traslúcida con venas de ala y espinas blancas
+frosmoth_cloak	snom	Frosmoth	2	Priest	cloak	Tailoring	Lunar Frost	snom_cloak	Frost Silk	Capa traslúcida con venas de ala y espinas blancas
+frillish_robe	frillish	Frillish	1	Priest	robe	Tailoring	Tide Frill	-	Abyss Silk	Vestidura abombada con volante y corona de medusa
+jellicent_robe	frillish	Jellicent	2	Priest	robe	Tailoring	Deep Crown	frillish_robe	Abyss Silk	Vestidura abombada con volante y corona de medusa
+shinx_gauntlets	shinx	Shinx	1	Warrior	gauntlets	Armorer	Spark Paw	-	Star Fur	Guantes de melena negra con estrellas amarillas en el dorso
+luxio_gauntlets	shinx	Luxio	2	Warrior	gauntlets	Armorer	Thunder Knuckle	shinx_gauntlets	Star Fur	Guantes de melena negra con estrellas amarillas en el dorso
+luxray_gauntlets	shinx	Luxray	3	Warrior	gauntlets	Armorer	Star Current	luxio_gauntlets	Star Fur	Guantes de melena negra con estrellas amarillas en el dorso
+aron_chestplate	aron	Aron	1	Warrior	chestplate	Armorer	Ore Vest	-	Iron Carapace	Placas grises remachadas con cuernos en las hombreras
+lairon_chestplate	aron	Lairon	2	Warrior	chestplate	Armorer	Iron Ridge	aron_chestplate	Iron Carapace	Placas grises remachadas con cuernos en las hombreras
+aggron_chestplate	aron	Aggron	3	Warrior	chestplate	Armorer	Steel Horn	lairon_chestplate	Iron Carapace	Placas grises remachadas con cuernos en las hombreras
+beldum_shield	beldum	Beldum	1	Warrior	shield	Armorer	Magnet Eye	-	Magnetic Core	Escudo de acero azul con cruz de plata frontal
+metang_shield	beldum	Metang	2	Warrior	shield	Armorer	Steel Clasp	beldum_shield	Magnetic Core	Escudo de acero azul con cruz de plata frontal
+metagross_shield	beldum	Metagross	3	Warrior	shield	Armorer	Silver Cross	metang_shield	Magnetic Core	Escudo de acero azul con cruz de plata frontal
+mareep_gauntlets	mareep	Mareep	1	Warrior	gauntlets	Armorer	Wool Coil	-	Conductive Wool	Brazales rayados con orbes en los nudillos
+flaaffy_gauntlets	mareep	Flaaffy	2	Warrior	gauntlets	Armorer	Static Grip	mareep_gauntlets	Conductive Wool	Brazales rayados con orbes en los nudillos
+ampharos_gauntlets	mareep	Ampharos	3	Warrior	gauntlets	Armorer	Beacon Fists	flaaffy_gauntlets	Conductive Wool	Brazales rayados con orbes en los nudillos
+riolu_gauntlets	riolu	Riolu	1	Rogue	gauntlets	Armorer	Aura Paw	-	Aura Thread	Guantes azules de espolón central y correas negras
+lucario_gauntlets	riolu	Lucario	2	Rogue	gauntlets	Armorer	Azure Spike	riolu_gauntlets	Aura Thread	Guantes azules de espolón central y correas negras
+scyther_dagger	scyther	Scyther	1	Rogue	dagger	Blacksmithing	Leaf Scythe	-	Mantis Chitin	Doble curva que pasa de hoz verde a pinza roja
+scizor_dagger	scyther	Scizor	2	Rogue	dagger	Blacksmithing	Crimson Pincer	scyther_dagger	Mantis Chitin	Doble curva que pasa de hoz verde a pinza roja
+croagunk_dagger	croagunk	Croagunk	1	Rogue	dagger	Blacksmithing	Venom Spur	-	Toxin Gland	Gancho magenta con empuñadura de saco azul
+toxicroak_dagger	croagunk	Toxicroak	2	Rogue	dagger	Blacksmithing	Throat Sac	croagunk_dagger	Toxin Gland	Gancho magenta con empuñadura de saco azul
+joltik_whip	joltik	Joltik	1	Rogue	whip	Leatherworking	Static Silk	-	Volt Silk	Trenza amarilla con extremos de seda electrificada
+galvantula_whip	joltik	Galvantula	2	Rogue	whip	Leatherworking	Voltage Web	joltik_whip	Volt Silk	Trenza amarilla con extremos de seda electrificada
+rowlet_bow	rowlet	Rowlet	1	Hunter	bow	Carpentry	Leaf Tie	-	Arrow Quill	Arco de hojas con cuerda naranja y mira de capucha
+dartrix_bow	rowlet	Dartrix	2	Hunter	bow	Carpentry	Quill Fan	rowlet_bow	Arrow Quill	Arco de hojas con cuerda naranja y mira de capucha
+decidueye_bow	rowlet	Decidueye	3	Hunter	bow	Carpentry	Hooded Arrow	dartrix_bow	Arrow Quill	Arco de hojas con cuerda naranja y mira de capucha
+fletchling_crossbow	fletchling	Fletchling	1	Hunter	crossbow	Carpentry	Cinder Tail	-	Blaze Feather	Ballesta de alas puntiagudas con bandas anaranjadas
+fletchinder_crossbow	fletchling	Fletchinder	2	Hunter	crossbow	Carpentry	Coal Wing	fletchling_crossbow	Blaze Feather	Ballesta de alas puntiagudas con bandas anaranjadas
+talonflame_crossbow	fletchling	Talonflame	3	Hunter	crossbow	Carpentry	Sun Dive	fletchinder_crossbow	Blaze Feather	Ballesta de alas puntiagudas con bandas anaranjadas
+taillow_bow	taillow	Taillow	1	Hunter	bow	Carpentry	Forktail	-	Tail Ribbon	Palas de cola ahorquillada con marca carmesí
+swellow_bow	taillow	Swellow	2	Hunter	bow	Carpentry	Scarlet Gale	taillow_bow	Tail Ribbon	Palas de cola ahorquillada con marca carmesí
+sewaddle_cloak	sewaddle	Sewaddle	1	Hunter	cloak	Tailoring	Leaf Wrap	-	Leaf Thread	Capucha de hoja cosida y faldones de tijera
+swadloon_cloak	sewaddle	Swadloon	2	Hunter	cloak	Tailoring	Hidden Leaf	sewaddle_cloak	Leaf Thread	Capucha de hoja cosida y faldones de tijera
+leavanny_cloak	sewaddle	Leavanny	3	Hunter	cloak	Tailoring	Seamstress Mantle	swadloon_cloak	Leaf Thread	Capucha de hoja cosida y faldones de tijera
+magnemite_wand	magnemite	Magnemite	1	Mage	wand	Carpentry	Pole Spark	-	Magnet Ring	Aro metálico con tres lentes y polos rojos y azules
+magneton_wand	magnemite	Magneton	2	Mage	wand	Carpentry	Triad Field	magnemite_wand	Magnet Ring	Aro metálico con tres lentes y polos rojos y azules
+magnezone_wand	magnemite	Magnezone	3	Mage	wand	Carpentry	Orbit Lens	magneton_wand	Magnet Ring	Aro metálico con tres lentes y polos rojos y azules
+gastly_focus_sword	gastly	Gastly	1	Mage	focus_sword	Blacksmithing	Mist Edge	-	Night Mist	Hoja de niebla violeta con guarda de sonrisa dentada
+haunter_focus_sword	gastly	Haunter	2	Mage	focus_sword	Blacksmithing	Phantom Grip	gastly_focus_sword	Night Mist	Hoja de niebla violeta con guarda de sonrisa dentada
+gengar_focus_sword	gastly	Gengar	3	Mage	focus_sword	Blacksmithing	Grinning Shade	haunter_focus_sword	Night Mist	Hoja de niebla violeta con guarda de sonrisa dentada
+duskull_staff	duskull	Duskull	1	Mage	staff	Carpentry	Soul Eye	-	Veil Cloth	Ojo rojo móvil entre vendas con aro de antena
+dusclops_staff	duskull	Dusclops	2	Mage	staff	Carpentry	Grave Band	duskull_staff	Veil Cloth	Ojo rojo móvil entre vendas con aro de antena
+dusknoir_staff	duskull	Dusknoir	3	Mage	staff	Carpentry	Gate Lantern	dusclops_staff	Veil Cloth	Ojo rojo móvil entre vendas con aro de antena
+solosis_wand	solosis	Solosis	1	Mage	wand	Carpentry	Cell Orb	-	Cell Gel	Núcleo verde suspendido en dos burbujas
+duosion_wand	solosis	Duosion	2	Mage	wand	Carpentry	Split Mind	solosis_wand	Cell Gel	Núcleo verde suspendido en dos burbujas
+reuniclus_wand	solosis	Reuniclus	3	Mage	wand	Carpentry	Gel Grasp	duosion_wand	Cell Gel	Núcleo verde suspendido en dos burbujas
+budew_whip	budew	Budew	1	Priest	whip	Leatherworking	Dew Bud	-	Rose Petal	Látigo de enredadera con dos ramos rojo y azul
+roselia_whip	budew	Roselia	2	Priest	whip	Leatherworking	Rose Pair	budew_whip	Rose Petal	Látigo de enredadera con dos ramos rojo y azul
+roserade_whip	budew	Roserade	3	Priest	whip	Leatherworking	Masquerade Vine	roselia_whip	Rose Petal	Látigo de enredadera con dos ramos rojo y azul
+chikorita_staff	chikorita	Chikorita	1	Priest	staff	Carpentry	Green Sprout	-	Aroma Leaf	Hoja curva rodeada de capullos que abren un collar rosa
+bayleef_staff	chikorita	Bayleef	2	Priest	staff	Carpentry	Spice Leaf	chikorita_staff	Aroma Leaf	Hoja curva rodeada de capullos que abren un collar rosa
+meganium_staff	chikorita	Meganium	3	Priest	staff	Carpentry	Bloom Collar	bayleef_staff	Aroma Leaf	Hoja curva rodeada de capullos que abren un collar rosa
+shroomish_boots	shroomish	Shroomish	1	Priest	boots	Leatherworking	Spore Step	-	Spore Pulp	Botas elásticas de seta con suela de semillas
+breloom_boots	shroomish	Breloom	2	Priest	boots	Leatherworking	Spring Cap	shroomish_boots	Spore Pulp	Botas elásticas de seta con suela de semillas
+rookidee_cloak	rookidee	Rookidee	1	Priest	cloak	Tailoring	Blue Down	-	Raven Steel	Manto de plumas metálicas articuladas como una coraza
+corvisquire_cloak	rookidee	Corvisquire	2	Priest	cloak	Tailoring	Black Pinion	rookidee_cloak	Raven Steel	Manto de plumas metálicas articuladas como una coraza
+corviknight_cloak	rookidee	Corviknight	3	Priest	cloak	Tailoring	Raven Plate	corvisquire_cloak	Raven Steel	Manto de plumas metálicas articuladas como una coraza
+larvitar_chestplate	larvitar	Larvitar	1	Warrior	chestplate	Armorer	Gravel Heart	-	Obsidian Plate	Armadura verde espinosa con peto de diamante oscuro
+pupitar_chestplate	larvitar	Pupitar	2	Warrior	chestplate	Armorer	Stone Husk	larvitar_chestplate	Obsidian Plate	Armadura verde espinosa con peto de diamante oscuro
+tyranitar_chestplate	larvitar	Tyranitar	3	Warrior	chestplate	Armorer	Mountain Spine	pupitar_chestplate	Obsidian Plate	Armadura verde espinosa con peto de diamante oscuro
+rhyhorn_shield	rhyhorn	Rhyhorn	1	Warrior	shield	Armorer	Granite Horn	-	Drill Shard	Escudo de roca con cono espiral y placas naranjas
+rhydon_shield	rhyhorn	Rhydon	2	Warrior	shield	Armorer	Drill Guard	rhyhorn_shield	Drill Shard	Escudo de roca con cono espiral y placas naranjas
+rhyperior_shield	rhyhorn	Rhyperior	3	Warrior	shield	Armorer	Magma Quarry	rhydon_shield	Drill Shard	Escudo de roca con cono espiral y placas naranjas
+gible_gauntlets	gible	Gible	1	Warrior	gauntlets	Armorer	Sand Fin	-	Jet Scale	Aletas de antebrazo con puntas blancas y franja roja
+gabite_gauntlets	gible	Gabite	2	Warrior	gauntlets	Armorer	Cave Talon	gible_gauntlets	Jet Scale	Aletas de antebrazo con puntas blancas y franja roja
+garchomp_gauntlets	gible	Garchomp	3	Warrior	gauntlets	Armorer	Jet Fang	gabite_gauntlets	Jet Scale	Aletas de antebrazo con puntas blancas y franja roja
+turtwig_shield	turtwig	Turtwig	1	Warrior	shield	Armorer	Seed Shell	-	Ancient Bark	Caparazón con montañas de piedra y árbol central
+grotle_shield	turtwig	Grotle	2	Warrior	shield	Armorer	Shrub Wall	turtwig_shield	Ancient Bark	Caparazón con montañas de piedra y árbol central
+torterra_shield	turtwig	Torterra	3	Warrior	shield	Armorer	World Tree	grotle_shield	Ancient Bark	Caparazón con montañas de piedra y árbol central
+cyndaquil_cloak	cyndaquil	Cyndaquil	1	Rogue	cloak	Tailoring	Kindle Cape	-	Cinder Pelt	Manto azul con tres respiraderos de fuego dorsal
+quilava_cloak	cyndaquil	Quilava	2	Rogue	cloak	Tailoring	Ember Trail	cyndaquil_cloak	Cinder Pelt	Manto azul con tres respiraderos de fuego dorsal
+typhlosion_cloak	cyndaquil	Typhlosion	3	Rogue	cloak	Tailoring	Volcano Collar	quilava_cloak	Cinder Pelt	Manto azul con tres respiraderos de fuego dorsal
+houndour_dagger	houndour	Houndour	1	Rogue	dagger	Blacksmithing	Bone Fang	-	Ash Horn	Filo negro entre dos cuernos curvos de hueso
+houndoom_dagger	houndour	Houndoom	2	Rogue	dagger	Blacksmithing	Inferno Horn	houndour_dagger	Ash Horn	Filo negro entre dos cuernos curvos de hueso
+sandile_dagger	sandile	Sandile	1	Rogue	dagger	Blacksmithing	Bandit Tooth	-	Dune Tooth	Hoja dentada roja con antifaz negro sobre la guarda
+krokorok_dagger	sandile	Krokorok	2	Rogue	dagger	Blacksmithing	Dune Knife	sandile_dagger	Dune Tooth	Hoja dentada roja con antifaz negro sobre la guarda
+krookodile_dagger	sandile	Krookodile	3	Rogue	dagger	Blacksmithing	Red Maw	krokorok_dagger	Dune Tooth	Hoja dentada roja con antifaz negro sobre la guarda
+dreepy_short_spear	dreepy	Dreepy	1	Rogue	short_spear	Blacksmithing	Ghost Dart	-	Jet Membrane	Punta triangular plana de dos tubos fantasmales
+drakloak_short_spear	dreepy	Drakloak	2	Rogue	short_spear	Blacksmithing	Launch Rail	dreepy_short_spear	Jet Membrane	Punta triangular plana de dos tubos fantasmales
+dragapult_short_spear	dreepy	Dragapult	3	Rogue	short_spear	Blacksmithing	Twin Launcher	drakloak_short_spear	Jet Membrane	Punta triangular plana de dos tubos fantasmales
+trapinch_crossbow	trapinch	Trapinch	1	Hunter	crossbow	Carpentry	Pit Jaw	-	Desert Lens	Ballesta verde con visores rojos y alas de rombo
+vibrava_crossbow	trapinch	Vibrava	2	Hunter	crossbow	Carpentry	Vibration Rail	trapinch_crossbow	Desert Lens	Ballesta verde con visores rojos y alas de rombo
+flygon_crossbow	trapinch	Flygon	3	Hunter	crossbow	Carpentry	Mirage Wing	vibrava_crossbow	Desert Lens	Ballesta verde con visores rojos y alas de rombo
+bagon_bow	bagon	Bagon	1	Hunter	bow	Carpentry	Crag Leap	-	Crescent Scale	Arco de alas rojas semicirculares sobre lomo azul
+shelgon_bow	bagon	Shelgon	2	Hunter	bow	Carpentry	Shell Bend	bagon_bow	Crescent Scale	Arco de alas rojas semicirculares sobre lomo azul
+salamence_bow	bagon	Salamence	3	Hunter	bow	Carpentry	Crescent Flight	shelgon_bow	Crescent Scale	Arco de alas rojas semicirculares sobre lomo azul
+axew_crossbow	axew	Axew	1	Hunter	crossbow	Carpentry	Tusk Bolt	-	Axe Tusk	Doble pala de colmillo con filos rojos laterales
+fraxure_crossbow	axew	Fraxure	2	Hunter	crossbow	Carpentry	Jaw Lever	axew_crossbow	Axe Tusk	Doble pala de colmillo con filos rojos laterales
+haxorus_crossbow	axew	Haxorus	3	Hunter	crossbow	Carpentry	Split Axe	fraxure_crossbow	Axe Tusk	Doble pala de colmillo con filos rojos laterales
+dwebble_chestplate	dwebble	Dwebble	1	Hunter	chestplate	Armorer	Pebble Pack	-	Layered Stone	Peto de estratos rocosos con centro de arenisca
+crustle_chestplate	dwebble	Crustle	2	Hunter	chestplate	Armorer	Strata Fort	dwebble_chestplate	Layered Stone	Peto de estratos rocosos con centro de arenisca
+torchic_focus_sword	torchic	Torchic	1	Mage	focus_sword	Blacksmithing	Flame Chick	-	Flare Plumage	Espada curva de cresta dorada con cintas de fuego
+combusken_focus_sword	torchic	Combusken	2	Mage	focus_sword	Blacksmithing	Talon Flare	torchic_focus_sword	Flare Plumage	Espada curva de cresta dorada con cintas de fuego
+blaziken_focus_sword	torchic	Blaziken	3	Mage	focus_sword	Blacksmithing	Blazing Heel	combusken_focus_sword	Flare Plumage	Espada curva de cresta dorada con cintas de fuego
+numel_staff	numel	Numel	1	Mage	staff	Carpentry	Magma Hump	-	Lava Core	Báculo de roca porosa con dos conos volcánicos
+camerupt_staff	numel	Camerupt	2	Mage	staff	Carpentry	Twin Crater	numel_staff	Lava Core	Báculo de roca porosa con dos conos volcánicos
+deino_staff	deino	Deino	1	Mage	staff	Carpentry	Blind Fang	-	Void Fang	Bastón de tres fauces con volantes púrpura
+zweilous_staff	deino	Zweilous	2	Mage	staff	Carpentry	Twin Hunger	deino_staff	Void Fang	Bastón de tres fauces con volantes púrpura
+hydreigon_staff	deino	Hydreigon	3	Mage	staff	Carpentry	Triple Ruin	zweilous_staff	Void Fang	Bastón de tres fauces con volantes púrpura
+fuecoco_wand	fuecoco	Fuecoco	1	Mage	wand	Carpentry	Coal Song	-	Song Ember	Varita de mandíbula blanca con ave de brasa en la punta
+crocalor_wand	fuecoco	Crocalor	2	Mage	wand	Carpentry	Nest Flame	fuecoco_wand	Song Ember	Varita de mandíbula blanca con ave de brasa en la punta
+skeledirge_wand	fuecoco	Skeledirge	3	Mage	wand	Carpentry	Phoenix Voice	crocalor_wand	Song Ember	Varita de mandíbula blanca con ave de brasa en la punta
+lotad_robe	lotad	Lotad	1	Priest	robe	Tailoring	Lily Pad	-	Lily Cloth	Sombrero de nenúfar con túnica de franjas de junco
+lombre_robe	lotad	Lombre	2	Priest	robe	Tailoring	Rain Dance	lotad_robe	Lily Cloth	Sombrero de nenúfar con túnica de franjas de junco
+ludicolo_robe	lotad	Ludicolo	3	Priest	robe	Tailoring	Festival Pond	lombre_robe	Lily Cloth	Sombrero de nenúfar con túnica de franjas de junco
+cherubi_wand	cherubi	Cherubi	1	Priest	wand	Carpentry	Twin Cherry	-	Sun Nectar	Dos cerezas colgantes envueltas en pétalos rosas
+cherrim_wand	cherubi	Cherrim	2	Priest	wand	Carpentry	Sun Blossom	cherubi_wand	Sun Nectar	Dos cerezas colgantes envueltas en pétalos rosas
+petilil_robe	petilil	Petilil	1	Priest	robe	Tailoring	Sprout Dress	-	Crown Petal	Falda de hojas claras y tocado de flor naranja
+lilligant_robe	petilil	Lilligant	2	Priest	robe	Tailoring	Flower Crown	petilil_robe	Crown Petal	Falda de hojas claras y tocado de flor naranja
+nacli_shield	nacli	Nacli	1	Priest	shield	Armorer	Salt Block	-	Salt Crystal	Escudo escalonado de cristales cúbicos de sal
+naclstack_shield	nacli	Naclstack	2	Priest	shield	Armorer	Crystal Steps	nacli_shield	Salt Crystal	Escudo escalonado de cristales cúbicos de sal
+garganacl_shield	nacli	Garganacl	3	Priest	shield	Armorer	White Ziggurat	naclstack_shield	Salt Crystal	Escudo escalonado de cristales cúbicos de sal

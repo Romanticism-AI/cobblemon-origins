@@ -111,29 +111,19 @@ def integrate():
       'scoreboard players remove @a[scores={or.track=1..}] or.track 1',
       'scoreboard players remove @a[scores={or.potion=1..}] or.potion 1',
       'scoreboard players remove @e[tag=or.arena,scores={or.wait=1..}] or.wait 1',
-      'execute if score #hud or.clock matches 0 as @a[tag=or.six] run function origins:accessories',
+      'execute if score #hud or.clock matches 0 as @a[tag=or.six] at @s run function origins:accessories',
       'execute if score #hud or.clock matches 0 as @e[tag=or.champion] at @s run function origins:boss/keep'])
     for i,k in enumerate(['sage','desk','prof','fieldbook','challenge','tools','use','trade/sell','masters','access','recipes/0','recipes/1','recipes/2']):
         functions['menu'].append(test('temp',80+i,call(k)))
     functions['menu'].extend([test('temp','94..95',call('track')),test('temp',96,call('town')),
       *(test('temp',120+i,call('master/'+str(i))) for i in range(8)),
       test('temp','100..4299',save('num','temp')),test('temp','100..116',dynamic('tool/macro')),
-      test('temp','1001..3999',dynamic('jdispatch')),test('temp','4100..4299',dynamic('craftjob'))])
+      test('temp','4100..4299',dynamic('craftjob'))])
     functions['guide'][0]=functions['guide'][0].replace('Cobre','Fichas')
-    functions['guide'][3]=menu('Equipo ',*[button(k,61+i,'Nivel 2 · Consulta los componentes en el taller.') for i,k in enumerate(['Arma','Armadura','Talismán','Escudo'])])
-    functions['guide'][4]=menu('Refinar ',*[button(k,65+i,'Sostén la pieza base y lleva los materiales de la etapa siguiente.') for i,k in enumerate(['Arma','Armadura','Talismán','Escudo'])])
     functions['guide'][5]=functions['guide'][5].replace('de cobre','fichas')
-    functions['guide'][-1:]=[menu(button('Eira',80),button('Taller',81),button('Oficios',82),button('Rastreo',83),button('Desafiar',84)),menu(button('Accesorios',89),button('Consumir',86),button('Herramientas',85)),say('Golpea los nodos con la herramienta correcta. /trigger origins abre la guía.','gray')]
+    functions['guide'][-1:]=[menu(button('Eira',80),button('Taller',81),button('Oficios',82),button('Rastreo',83),button('Desafiar',84)),menu(button('Consumir',86),button('Herramientas',85)),say('Golpea los nodos con la herramienta correcta. /trigger origins abre la guía.','gray')]
     functions['reset'][0]=functions['reset'][0].replace('de cobre','fichas')
     functions['damage'].insert(0,'scoreboard players operation @s or.hp += @s or.boost')
-    functions['load'].append('scoreboard objectives add or.stars dummy')
-    functions['accessories'].extend([put('stars',0),*(
-        f'execute if items entity @s {pos} minecraft:echo_shard[custom_data~{{origins:{{kind:"{cat}",tier:{tier}}}}}] run scoreboard players add @s or.stars {tier-1}'
-        for pos,cat in [('hotbar.6','ring'),('hotbar.7','ring'),('hotbar.8','pendant'),('inventory.0','relic')] for tier in [2,3]),
-        test('stars','2..','scoreboard players add @s or.boost 1'),
-        test('stars','4..','effect give @s regeneration 3 0 true'),
-        test('stars','6..','scoreboard players add @s or.boost 1'),
-        test('stars','8','effect give @s fire_resistance 3 0 true')])
     exchange()
     boss_patterns()
 

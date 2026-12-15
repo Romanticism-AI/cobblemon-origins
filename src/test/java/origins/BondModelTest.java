@@ -7,7 +7,7 @@ public class BondModelTest {
     static void rejects(Runnable r){checks++;try{r.run();throw new AssertionError("expected rejection");}catch(IllegalStateException|IllegalArgumentException ok){}}
     public static void main(String[] args)throws Exception{
         var m=BondModel.load(Path.of("content/families.tsv"));
-        var gear=EquipmentCatalog.load(m,Path.of("content/equipment.tsv"));
+        var gear=EquipmentCatalog.load(m,Path.of("src/test/fixtures/legacy_equipment.tsv"));
         byte[] secret=new byte[32]; Arrays.fill(secret,(byte)42);
         check(m.families().size()==90,"90 families");
         check(m.families().stream().filter(BondModel.Family::bindable).count()==80,"80 playable families");
@@ -55,6 +55,6 @@ public class BondModelTest {
             }
             check(seen.size()==6,"all candidates drawn");
         }
-        System.out.println("PASS: "+checks+" assertions; 1500 profiles; "+count+" species with equipment.");
+        System.out.println("PASS: "+checks+" assertions; 1500 profiles; "+count+" historical species profiles (test fixture).");
     }
 }

@@ -11,9 +11,9 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 | Habilidades o barra rápida | 5 / 6 | Las acciones 41 a 45 corresponden a los cinco espacios |
 | Taller / experiencia / guía de fauna | 81 / 82 / 83 | Para fabricar sitúate a nueve bloques o menos de la mesa central |
 | Componentes I, II o III | 90 / 91 / 92 | Pasa el cursor sobre el producto para leer el coste |
-| Recetas de familia / accesorios | 97 / 89 | Estudia una especie local antes de fabricar |
-| Arma, armadura, talismán o escudo | 61 a 64 | Etapa inicial. Solo algunas familias admiten escudo |
-| Refinar las mismas piezas | 65 a 68 | Sostén la etapa anterior sin encantamientos |
+| Catálogo y fichas | 97 / 321 a 332 | Consulta los 12 encargos de taller |
+| Fabricación directa | 301 a 312 | Taller, familia estudiada, nivel y materiales. Consume los ingredientes |
+| Evolución / sintonía / confirmar sintonía | 73 / 89 / 186 | Para evolucionar se entrega el material de la etapa siguiente. Para sintonizar se entrega el actual en el taller |
 | Herramientas / reponer tijeras | 85 / 99 | Taller |
 | Consumir / vender un material especial | 86 / 87 | Sostén el objeto. La venta exige taller |
 | Especialidades / encargos de grado III | 88 / 98 | Taller |
@@ -57,7 +57,7 @@ Hay 90 familias en 283 puntos de encuentro y 131 especies de aparición ordinari
 
 La baja directa atribuida al personaje sobre fauna marcada y sin entrenador tiene un 65 % de probabilidad de entregar una unidad de material propio, sin grado de calidad. Las victorias del sistema de combate por turnos de Cobblemon no forman parte de esta regla. Los Pokémon de otros jugadores y los ya vinculados quedan excluidos de los drops. Los materiales especiales se venden por 3, 7 o 15 fichas según su etapa.
 
-Lleva las tijeras de Skinning en la mano secundaria al conseguir la baja para recibir además cuero crudo, fibra suave o escama flexible según la especie. Desde la décima práctica se obtiene otra unidad si la tirada fue de 25 o menos. Las tijeras y los talismanes compiten por la mano secundaria.
+Lleva las tijeras de Skinning en la mano secundaria al conseguir la baja para recibir además cuero crudo, fibra suave o escama flexible según la especie. Desde la décima práctica se obtiene otra unidad si la tirada fue de 25 o menos. Las tijeras y Rompeolas compiten por la mano secundaria.
 
 ## Cotos y conducta
 
@@ -77,19 +77,19 @@ La conducta se aplica a los encuentros marcados. Los compañeros con pacto queda
 | Blacksmithing | Lingotes y pulimentos | Forjar piezas, preparar placas y reparar equipo |
 | Carpentry | Listones y flechas | Arcos, escudos y herramientas |
 | Tailoring | Tejidos y vendas | Ropa, colgantes y curación |
-| Leatherworking | Cuero tratado | Botas y guanteletes |
-| Jewelry | Engastes | Anillos, colgantes y talismanes |
-| Alchemy | Catalizadores, elixires y esencias | Reliquias, respiración acuática y absorción |
+| Leatherworking | Cuero tratado | Botas de vadeo y Garfio de cornisa |
+| Jewelry | Engastes | Anillo del faro, Guardabrasa y Aguja de veta |
+| Alchemy | Catalizadores, elixires y esencias | Cayado de savia y Farol de vigilia |
 | Cooking | Caldos de ruta | Saciedad y regeneración |
-| Armorer | Placas | Escudos, armaduras y reliquias |
+| Armorer | Placas | Rompeolas y Coselete de duna |
 
 Las recetas de grado I están abiertas. El grado II pide tres prácticas del oficio. El grado III requiere nueve prácticas y elegir esa especialidad. Solo hay dos especializaciones por personaje y la elección es permanente en esta alfa. Los componentes se pueden intercambiar. A partir del nivel 6 el taller también acepta encargos de los ocho productos principales de grado III por sus ingredientes y 18 fichas cada uno. Los consumibles comparten 15 segundos de espera.
 
-El ensamblaje de equipo requiere nivel humano 2, 4 o 6 según la etapa. Puedes adquirir componentes de otros jugadores. Cada mejora consume la pieza anterior. Para joyería basta llevarla en el inventario, incluso si está equipada. Cada reliquia exige dos materiales de especie y un Sello del vigía además del catalizador y la placa. Consulta el atlas para calcular el coste acumulado de las mejoras.
+Los doce diseños se aprenden por familia. El ensamblaje de grado I, II o III pide nivel humano 2, 4 o 6 y concede una práctica del oficio de la ficha. Puedes adquirir componentes de otros jugadores. Cada encargo se fabrica directamente a partir de materiales. Consulta la armería o Tablas/Equipo.csv para las cantidades.
 
 ## Acabado opcional
 
-Lleva un arma, armadura, talismán o escudo de ORIGINS en la mano principal y al menos dos unidades iguales de un recurso extraído en la secundaria. El grado debe alcanzar la etapa de la pieza. La pureza Q1 sirve para recetas comunes, Q2 permite un acabado fino y Q3 un acabado excepcional.
+Sostén una pieza de ORIGINS en la mano principal y al menos dos unidades iguales de un recurso extraído en la secundaria. El grado debe alcanzar el de la pieza. La pureza Q1 sirve para recetas comunes, Q2 permite un acabado fino y Q3 un acabado excepcional.
 
 Pulsa «Analizar» y después «Acabado» en el taller. Responde a las tres señales de Sol, Luna o Estrella, con siete segundos para cada una. Fallar conserva la pieza y sus materiales. El éxito consume dos unidades de la mano secundaria. La reparación conserva el acabado, mientras que el refinado de etapa lo sustituye. No se puede aplicar un acabado igual o inferior al existente.
 
@@ -97,9 +97,9 @@ Q2 añade un punto y Q3 añade dos. En la mano principal se suman al daño de ha
 
 ## Accesorios
 
-Coloca los anillos en las posiciones 7 y 8 de la barra rápida para sumar un punto de daño de habilidades por anillo. Se permiten duplicados. El colgante en la posición 9 da velocidad y la reliquia en la casilla superior izquierda del inventario principal da resistencia. Las ranuras son las normales de Minecraft y se revisan cada cinco ticks.
+El Anillo del faro en la casilla 7 u 8 da Visión nocturna. Dos anillos no duplican el efecto. Guardabrasa se activa en la casilla 9 cuando el personaje arde. La Aguja de veta se lleva en la primera casilla de la mochila, en la esquina superior izquierda de la cuadrícula de 27 casillas.
 
-Cada accesorio de etapa II aporta un punto de conjunto y cada III aporta dos. Los efectos se acumulan. Con dos puntos obtienes un punto adicional de daño de habilidades, con cuatro regeneración, con seis otro punto de daño y con ocho resistencia al fuego.
+Los accesorios usan casillas existentes. Los efectos de acabado de mano o armadura solo cuentan en la mano principal, secundaria, pecho o pies. No se suman desde la mochila.
 
 ## Cortes y guardianes
 

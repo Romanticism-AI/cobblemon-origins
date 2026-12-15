@@ -5,7 +5,7 @@ import java.util.*;
 public final class MiningLoadTest {
     public static void main(String[] args)throws Exception{
         var m=BondModel.load(Path.of("content/families.tsv"));
-        var g=new Adventure(m,EquipmentCatalog.load(m,Path.of("content/equipment.tsv")));
+        var g=new Adventure(m,EquipmentCatalog.load(m,Path.of("src/test/fixtures/legacy_equipment.tsv")));
         var rng=new Random(195);
         var heroes=new Adventure.Hero[64];
         var ids=new UUID[64];

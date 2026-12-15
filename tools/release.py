@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.11.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.12.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -70,15 +70,9 @@ for n,d in SPEC.items():
     sites=' | '.join(address(s)+' '+xyz(s) for s in DATA if s['kind']=='home' and s['name']==d['family'])
     drops.append([d['s'],CAT[n]['name'],65,CAT[skin(n)]['name'],'Salvaje' if d['wild'] else 'Rastreo '+str(d['stage']),sites,
         'Diseño ORIGINS' if ref=='-' else 'https://wiki.pokexgames.com/'+ref])
-labels=dict(weapon='Arma',armor='Armadura',shield='Escudo',charm='Talismán',ring='Anillo',pendant='Colgante',relic='Reliquia')
-equipment=[['Especie','Clase preferente','Pieza','Categoría','Nivel humano','Pieza previa consumida','Materiales de esta etapa','Oficios de los componentes','Modelo']]
-names={(g['n'],g['cat']):g['name'] for g in GEAR}
-for g in sorted(GEAR,key=lambda v:v['n']):
-    n=g['n']
-    d=SPEC[n]
-    jobs=' + '.join(RECIPES[k]['job'] for k in g['cost'] if k in RECIPES)
-    equipment.append([d['s'],d['role'],g['name'],labels[g['cat']],2*d['stage'],names[n-1,g['cat']] if d['stage']>1 else '',
-                      describe(g['cost']),jobs,g['model']])
+equipment=[['Especie','Pieza','Oficio','Nivel humano','Materiales','Diseño','Efecto','Fabricar en taller','Modelo']]
+for g in GEAR:
+    equipment.append([g['species'],g['name'],g['profession'],g['level'],describe(g['cost']),g['intent'],g['perk'],'/trigger origins set '+str(g['command']),g['model']])
 materials=[['Producto','Oficio','Grado','Coste','Comando en el taller']]
 for k,c in RECIPES.items():
     materials.append([CAT[k]['name'],c['job'],c['tier'],describe(c['inputs']),'/trigger origins set '+str(k)])

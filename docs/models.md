@@ -1,33 +1,36 @@
-# Armería 0.11
+# La armería de las Tres Coronas
 
-La galería interactiva permite filtrar por especie, pieza y rol, girar la vista, cambiar de categoría y comparar evoluciones. La exportación de Blockbench se organiza por familia y etapa. Abre los archivos .bbmodel para editar las geometrías. Ninguno de estos dos recursos se instala en Minecraft.
+El punto de partida de cada diseño es la función que ya cumple su material en la especie. Una placa desvía impactos, un flotador sostiene y una membrana frena una caída. La clase del personaje se elige por separado. Las formas evolutivas comparten el estudio y cada una conserva su propio material.
 
-Cada una de las 227 especies tiene un arma, una armadura y un talismán. Hay 26 escudos adicionales. Cada especie tiene un perfil de color, contorno y relieve. Las familias mantienen formas y materiales relacionados. Se generan 707 modelos y 891 estados contando el uso de arco, ballesta y escudo. Las geometrías son originales.
+| Origen | Pieza | Propiedad que se conserva | Ficha en el taller |
+|---|---|---|---:|
+| Sneasel | Garfio de cornisa | Curvatura de la garra para ganar altura al saltar | 321 |
+| Buizel | Botas de vadeo | Un flotador en cada tobillo para atravesar corrientes | 322 |
+| Blastoise | Rompeolas | Caparazón abombado con placas separadas, borde marfil y agarre interior | 323 |
+| Chandelure | Farol de vigilia | Fuego espectral visible a través de la jaula para revelar fauna | 324 |
+| Magnemite | Aguja de veta | Polos del imán para localizar mineral disponible | 325 |
+| Roselia | Cayado de savia | Dos cálices con tallo común para regenerar al grupo | 326 |
+| Galvantula | Arco de urdimbre | Seda conductora entre nudos aislantes para ralentizar | 327 |
+| Ampharos | Anillo del faro | Luz del orbe caudal para ver en la oscuridad | 328 |
+| Sandshrew | Coselete de duna | Escamas solapadas para proteger con salud baja | 329 |
+| Axew | Segur de muda | Curva del colmillo desprendido y encaje verde | 330 |
+| Vulpix | Guardabrasa | Mechones en espiral que absorben el calor | 331 |
+| Charizard | Manto de las térmicas | Paños de membrana y nervaduras que frenan la caída al agacharse | 332 |
 
-El paquete de recursos controla los modelos en mano, inventario y suelo. Al vestir las piezas se emplean 227 patrones de adorno sobre el cuerpo de armadura de Minecraft. Las capas y guanteletes usan la ranura del pecho. Las hombreras y demás volúmenes externos del modelo de inventario no sobresalen en el cuerpo. Los objetos emplean la mecánica de su material base.
+## Inspección
 
-El datapack registra los patrones y crea los objetos con identificadores CustomModelData en el intervalo 421000–423999. Conserva la columna series de art.tsv. Si usas otros paquetes que modifican esos objetos, revisa el orden de sus predicados.
+Abre **ORIGINS-Galeria.html** sin conexión. Selecciona una pieza y utiliza el ratón, el dedo o las flechas para girarla. En el escudo revisa la concavidad y la empuñadura del reverso. Con el arco, pulsa Tensar y avanza hasta Soltar para comparar la curvatura y el recorrido de la cuerda. Los botones de vista cambian el ángulo de inspección. La iluminación del visor es una aproximación.
 
-Los controles automáticos verifican la continuidad de los sólidos, los estados de uso, el enrutamiento de modelos, las texturas y la correspondencia geométrica con Blockbench. La galería se probó con navegador de escritorio y ancho móvil. Falta validar el renderizado en un cliente gráfico y abrir los proyectos en el editor.
+El mundo incluye el estilo de inventario plano. Para probar los modelos volumétricos utiliza el paquete completo **ORIGINS-3D.zip** según las instrucciones de instalación. En ambos paquetes el patrón puesto de cada prenda es una textura de 128 × 64 sobre la base de Minecraft. Las vistas de frente y espalda de la galería enseñan la capa de color aislada.
 
-## Inventario ilustrado
+## Flujo de edición
 
-El atlas, la galería y el paquete de sprites leen el mismo conjunto de 1.671 PNG de 32 × 32 píxeles. Cada índice tiene 4 bits. La entrada 15 es transparente. Las superficies del equipamiento se proyectan directamente sobre la cuadrícula con contorno y sombras planas.
+1. Los materiales, profesiones, requisitos, descripciones y beneficios se definen en `content/equipment.tsv`. El primer número de `parts` es la cantidad del material de especie. Después aparecen pares de identificador y cantidad de componente. El orden fija los identificadores del modelo y del menú.
+2. En `tools/carve.mjs` cada pieza tiene volúmenes propios sobre una cuadrícula común. La superficie frontal da el color de cada píxel del inventario. Un contorno de un píxel sobre transparencia conserva la silueta. Las piezas de material común comparten una escala de color. El compilador agrupa celdas contiguas en prismas.
+3. `tools/parts.mjs` y `tools/forge.mjs` definen las partes anatómicas y los componentes del taller. `tools/models.py` exporta los dos estilos de paquete, los patrones de armadura y los doce archivos de Blockbench con sus texturas incrustadas. Los proyectos de Blockbench corresponden al reposo y son exportaciones editables. Cambiarlos a mano no actualiza el generador.
+4. `tools/check_models.py` reconstruye la proyección de los prismas empaquetados y comprueba sus colores contra el PNG. También detecta intersecciones de celdas, elementos sueltos, estados de uso ausentes y discrepancias con los archivos del editor. Las dos botas se validan como piezas separadas.
+5. `tools/commissions.py` administra el catálogo, la práctica del oficio, la sintonía y los efectos. Las fichas y tablas se generan desde las mismas recetas que utiliza el servidor. `tools/check_data.py` comprueba el enlace entre los registros y las funciones del datapack.
 
-El archivo `content/anatomy.tsv` selecciona 71 partes anatómicas con perfiles de píxel y paletas propias. Las otras 156 conservan su ilustración de base y se compilan en la nueva cuadrícula. Las siluetas relacionadas comparten patrones. Las geometrías cambian según clase de objeto, etapa y rasgos.
+## Comprobación visual pendiente en el cliente
 
-### Cómo se construye cada diseño
-
-`content/identity.tsv` define la paleta, la forma de los bordes, la figura central y una nota para cada una de las 227 especies. `tools/heraldry.py` traduce esos rasgos en geometría. `tools/geometry.py` define los cuerpos básicos por tipo de pieza y los cambios estructurales por familia. Las variantes comparten partes, por ejemplo los cuerpos de las túnicas. La prueba de geometría compara las posiciones y dimensiones de los cubos sin utilizar el color como criterio. La diferencia geométrica no garantiza que cada silueta se distinga en una ranura pequeña.
-
-| Familia | Cambio entre etapas |
-|---|---|
-| Squirtle | El borde marfil de las placas evoluciona hacia aletas y espirales. En Blastoise los conductos se abren al frente y el dorso lleva dos bandas metálicas. |
-| Oshawott | Una valva estriada da paso a dos piezas sobre índigo y después a una cresta de nácar. |
-| Litwick | La mecha y la cera dan paso a los brazos de un farol y luego a un candelabro de cuatro llamas. |
-| Beldum | Tres dedos alrededor del núcleo pasan a dos pinzas y al cruce de metal de Metagross. |
-| Shinx | Las orejeras se transforman en mechones y una melena angular. Se conserva la estrella. |
-
-La vista Vestida lee las caras del patrón real de 128 × 64 píxeles. El fondo del maniquí, la iluminación y la postura sirven de referencia. La imagen no reproduce el motor de renderizado de Minecraft. La galería presenta el color base de los cubos con luz simplificada. El paquete aplica además la textura del esmalte.
-
-Los PNG de materiales y joyería están en `assets/origins_rpg/textures/item/sprite/`. Los demás iconos están en `assets/origins_rpg/textures/item/equip/`. Para comparar los dos acabados usa las instrucciones de la guía de instalación. Las 707 geometrías de la galería también se entregan en proyectos editables de Blockbench. El compilador usa Python y Node.js, sin dependencias de compilación para los jugadores.
+La galería permite comparar escala y forma en un visor ortográfico. Antes de distribuir la alfa a jugadores, revisa en un cliente Java 1.21.1 las posiciones de mano izquierda y derecha, el bloqueo del escudo, la cuerda del arco, el color del cuero al equiparlo y el recorte del inventario con distintas escalas de interfaz.

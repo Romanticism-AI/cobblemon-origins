@@ -43,7 +43,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 #choices button.sel{background:#185650;color:white}#choices b{display:block}#choices span{font-size:13px}
 #paths button:disabled{opacity:.56;cursor:default}#charm{width:auto;accent-color:#145651}
 </style>
-<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.11 · Simulador local</small></header>
+<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.12 · Simulador local</small></header>
 <main>
 <aside><div id="filters"><input id="query" placeholder="Buscar especie o pieza" aria-label="Buscar especie o pieza">
 <select id="realm" aria-label="Reino"><option value="">Tres reinos</option><option>Articuno</option><option>Zapdos</option><option>Moltres</option></select>
@@ -72,7 +72,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 const data=/*CATALOG*/;
 const $=id=>document.getElementById(id), all=data.gear, roles=[...new Set(data.roles.map(x=>x.role))];
 const names=['potencia','temple','agilidad','espiritu'],labels=['Potencia','Temple','Agilidad','Espíritu'];
-const special=['Impacto · +2 daño con equipo compatible y 50% de vínculo','Presencia · +2 salud y 4 s de absorción al usar la especial','Cadencia · −1 s en habilidades de clase','Persistencia · la especial regenera al grupo durante 6 s'];
+const special=['Impacto · +2 daño con 50% de vínculo','Presencia · +2 salud y 4 s de absorción al usar la especial','Cadencia · −1 s en habilidades de clase','Persistencia · la especial regenera al grupo durante 6 s'];
 const capFirst=s=>s.charAt(0).toUpperCase()+s.slice(1),opt=(v,n=v)=>new Option(n,v);
 for(const r of roles){$('role').add(opt(r));$('pref').add(opt(r))}
 for(let n=1;n<=9;n++)$('gen').add(opt(n,'Generación '+n));
@@ -82,7 +82,7 @@ function generation(s){return +data.paths[s]?.generation||1}
 function selectPiece(s){current=all.find(e=>e.species===s);fork='alba';$('role').value=current.role;slot=0;render()}
 function filter(){
  const q=$('query').value.toLowerCase(),r=$('realm').value.toLowerCase(),g=+$('gen').value,k=$('kind').value,c=$('pref').value;
- shown=all.filter(e=>{let f=data.families[e.family];return (e.species+' '+e.name).toLowerCase().includes(q)&&(!r||f.realms==='all'||f.realms.includes(r))&&(!g||generation(e.species)===g)&&(!k||(!!data.paths[e.species])===(k==='yes'))&&(!c||e.role===c)});
+ shown=all.filter(e=>{let f=data.families[e.family];return (e.species+' '+e.name).toLowerCase().includes(q)&&(!r||f.realms==='all'||f.realms.includes(r))&&(!g||generation(e.species)===g)&&(!k||(!!data.paths[e.species])===(k==='yes'))&&(!c||(data.paths[e.species]&&e.role===c))});
  if(shown.length&&!shown.includes(current))selectPiece(shown[0].species);else render();
 }
 function render(){
@@ -96,17 +96,17 @@ function render(){
  const path=data.roles.filter(b=>b.role===role),chosen=fork==='alba';
  if(+path[slot].level>l)slot=0;
  const ar=path[slot],v=data.variants[ar.key],unlock=[2,4,7,10][slot],pick=l>=unlock?choices[ar.key]:null;
- const charm=$('charm').checked,perk={Warrior:'barrera',Rogue:'prisa',Hunter:'rastreo',Mage:'escarcha',Priest:'cura'}[e.role];
- $('charmTitle').textContent='Talismán de '+s+' · Mano secundaria';
- $('charmDesc').textContent='Habilidad 3 · '+data.effects[perk]+'. Especial ofensiva con la misma especie · +1 potencia.';
+ $('charm').disabled=!t;const charm=t&&l>=2&&+$('cap').value>=10&&$('charm').checked,perk={Warrior:'barrera',Rogue:'prisa',Hunter:'rastreo',Mage:'escarcha',Priest:'cura'}[e.role];
+ $('charmTitle').textContent=t?'Sintonía de '+s+' · Taller':'Sin sintonía';
+ $('charmDesc').textContent=!t?'Esta especie no tiene vínculo.':'Habilidad 3 · '+data.effects[perk]+'. Especial ofensiva con la misma especie · +1 potencia.';
  $('choices').innerHTML='<small>'+ar.name+' · Elección al nivel '+unlock+'</small>'+['a','b'].map(n=>`<button data-pick="${n}" class="${n===pick?'sel':''}" ${l<unlock?'disabled':''}><b>${n.toUpperCase()} · ${v[n+'_name']}</b><span>${v[n+'_description']}</span></button>`).join('');
 
  $('count').textContent=shown.length+' de '+all.length+' especies';
- $('list').innerHTML=shown.map(x=>`<button class="${x===e?'sel':''}" data-s="${x.species}">${x.species}<span>${x.role}</span></button>`).join('')||'<p>Sin coincidencias. Cambia un filtro.</p>';
+ $('list').innerHTML=shown.map(x=>`<button class="${x===e?'sel':''}" data-s="${x.species}">${x.species}<span>${data.paths[x.species]?x.role:"Fauna"}</span></button>`).join('')||'<p>Sin coincidencias. Cambia un filtro.</p>';
  $('identity').innerHTML=`<small class="eyebrow">Generación ${generation(s)} · ${f.realms==='all'?'Tres reinos':f.realms.split(',').map(capFirst).join(' / ')}</small>
  <h1>${s}</h1><p>${f.habitat} · ${f.wild.split(',').includes(s)?'Salvaje':'Evolución'} · ${t?e.role+' preferente':'Fauna sin pacto'}</p>
  <div class="chain">${f.stages.split(',').map(x=>`<button class="${x===s?'sel':''}" data-s="${x}">${x}</button>`).join(' → ')}</div>
- <div class="strip"><small>${e.kind} · Etapa ${e.stage}</small><h2>${e.name}</h2><p>${e.visual_direction}</p><p>${e.kit.map(k=>k.name).join(" · ")}</p><p>Nv. ${e.stage*2} · Recetas en el mapa interactivo</p></div>`;
+ <div class="strip"><small>Material · Etapa ${e.stage}</small><h2>${e.name}</h2>${e.kit?'<b>'+e.kit.name+' · Nv. '+e.kit.grade*2+'</b><p>'+e.visual_direction+'</p><p>'+e.kit.perk+'</p>':''}</div>`;
  $('lvl').textContent='Nivel '+l;
  $('cap').disabled=!t;
  $('points').textContent=t?(possible?lim+'% máximo':'Sin afinidad posible'):'Sin árbol';
@@ -114,8 +114,8 @@ function render(){
  const rank=(n,txt)=>`<div class="node ${depth<n?'locked':''}"><b>${steps[n-1]}%</b> · ${txt}</div>`;
  let pair=t?[t.path_a,t.follow_a,t.path_b,t.follow_b]:[];
  const route=(i,n)=>`<button class="route ${fork===n?'chosen':''}" data-fork="${n}"><small>${n}</small>${[0,1].map(j=>`<div class="node ${depth<j+2?'locked':''}"><b>${steps[j+1]}% · ${pair[i+j]}</b><span>${data.effects[pair[i+j]]}</span></div>`).join('')}</button>`;
- $('tree').innerHTML=t?rank(1,f.signature+' · 1 + '+t.action)+'<div class="split">'+route(0,'alba')+route(2,'ocaso')+'</div>'+rank(4,'Dominio · +1 potencia y ambos efectos en 4')+rank(5,'Resonancia · +1 potencia adicional')+rank(6,'Plenitud · 4 suma el primer efecto de la otra senda y −1 s de espera de clase')+'<p class="muted line">Selecciona Alba u Ocaso. Se muestra el máximo que permite tu nivel con la pieza equipada y en buen estado.</p>':'<p>Esta especie tiene equipo ordinario. Estudia su familia para fabricarlo. No concede técnicas de vínculo.</p>';
- $('paths').innerHTML=path.map((b,i)=>`<button data-b="${i}" class="${i===slot?'sel':''}" ${+b.level>l?'disabled':''}><b>${b.slot} · ${b.name} · Nv. ${b.level}</b><span>${b.description}</span></button>`).join('')+`<div class="node ${depth<1?'locked':''}"><b>5 · ${t?f.signature:'Técnica de vínculo'}</b> · Nv. 2<span>${depth?'Técnica familiar · '+(14+2*Number(e.stage)-stats[3])+' s':'Requiere compañero, 10% y equipo familiar'}</span></div>`;
+ $('tree').innerHTML=t?rank(1,f.signature+' · 1 + '+t.action)+'<div class="split">'+route(0,'alba')+route(2,'ocaso')+'</div>'+rank(4,'Dominio · +1 potencia y ambos efectos en 4')+rank(5,'Resonancia · +1 potencia adicional')+rank(6,'Plenitud · 4 suma el primer efecto de la otra senda y −1 s de espera de clase')+'<p class="muted line">Selecciona Alba u Ocaso. Se muestra el máximo que permite tu nivel y el vínculo seleccionado.</p>':'<p>Fauna sin pacto. No concede técnicas de vínculo.</p>';
+ $('paths').innerHTML=path.map((b,i)=>`<button data-b="${i}" class="${i===slot?'sel':''}" ${+b.level>l?'disabled':''}><b>${b.slot} · ${b.name} · Nv. ${b.level}</b><span>${b.description}</span></button>`).join('')+`<div class="node ${depth<1?'locked':''}"><b>5 · ${t?f.signature:'Técnica de vínculo'}</b> · Nv. 2<span>${depth?'Técnica familiar · '+(14+2*Number(e.stage)-stats[3])+' s':'Requiere compañero, 10% y nivel 2'}</span></div>`;
  let left=l-1-stats.reduce((a,b)=>a+b,0);
  $('allocation').innerHTML=`<small>Por asignar · ${left}</small>`+stats.map((x,i)=>`<div class="row">${labels[i]} <div class="flex"><button data-a="${i}" data-d="-1" ${x?'':'disabled'}>−</button><b class="rank">${x}/3</b><button data-a="${i}" data-d="1" ${left&&x<3?'':'disabled'}>+</button></div></div>`).join('');
  const old=$('mastery').value;
@@ -133,8 +133,8 @@ function render(){
  let extra=stats[0]+(depth>=4)+(depth>=5)+(m===0&&depth>=3?2:0),health=20+2*stats[1]+(m===1?2:0);
  let cd=Math.max(1,+ar.seconds-.5*stats[2]-(depth===6)-(m===2)),ultimate=14+2*Number(e.stage)-stats[3];
 
- $('summary').innerHTML=`<h3>${ar.name} · ${role}</h3><p>${ar.description}</p>${pick?'<p><b>'+v[pick+'_name']+'</b> · '+v[pick+'_description']+'</p>':''}${charm&&slot===2?'<p>Talismán · '+data.effects[perk]+'</p>':''}<p>Salud máxima ${health} · Daño adicional de clase +${extra} · Espera ${cd} s</p><p>Se presupone equipo compatible y el porcentaje de vínculo elegido. Algunas variantes modifican la espera.</p>${t?`<p><b>${f.signature}</b> · ${ultimate} s · ${3+Number(e.stage)} bloques · hasta ${[3,4,6][e.stage-1]} enemigos. La especial suma el primer rasgo de la senda al 25% y el segundo al 62%.</p>`:''}<p>Vínculo por avance +${5+stats[3]} hasta el límite.</p>`+unique.map(x=>`<p class="line"><strong>${capFirst(x)}</strong> · ${data.effects[x]}</p>`).join('');
- $('cmd').innerHTML=[['Menú',1],['Atributos',190],...stats.flatMap((v,i)=>v?[[labels[i]+' × '+v,191+i]]:[]),...(m>=0?[[special[m].split(' ·')[0],195+m]]:[]),['Estudiar',2],...(t?[['Pactar',3]]:[]),['Forjar arma',61],['Forjar armadura',62],['Talismán',63],...(e.kit.some(x=>x.slot==='shield')?[['Escudo',64]]:[]),...(e.stage>1?[['Mejorar arma',65],['Mejorar armadura',66],['Mejorar talismán',67]]:[]),...path.flatMap((b,i)=>choices[b.key]&&l>=[2,4,7,10][i]?[[b.name,51+2*i+(choices[b.key]==='b'?1:0)]]:[]),[ar.name,40+Number(ar.slot)],...(depth?[[f.signature,45]]:[])].map(([label,n])=>'<small>'+label+'</small><code>/trigger origins set '+n+'</code>').join('');
+ $('summary').innerHTML=`<h3>${ar.name} · ${role}</h3><p>${ar.description}</p>${pick?'<p><b>'+v[pick+'_name']+'</b> · '+v[pick+'_description']+'</p>':''}${charm&&slot===2?'<p>Sintonía · '+data.effects[perk]+'</p>':''}<p>Salud máxima ${health} · Daño adicional de clase +${extra} · Espera ${cd} s</p><p>Algunas variantes modifican la espera.</p>${t?`<p><b>${f.signature}</b> · ${ultimate} s · ${3+Number(e.stage)} bloques · hasta ${[3,4,6][e.stage-1]} enemigos. La especial suma el primer rasgo de la senda al 25% y el segundo al 62%.</p>`:''}<p>Vínculo por avance +${5+stats[3]} hasta el límite.</p>`+unique.map(x=>`<p class="line"><strong>${capFirst(x)}</strong> · ${data.effects[x]}</p>`).join('');
+ $('cmd').innerHTML=[['Menú',1],['Atributos',190],...stats.flatMap((v,i)=>v?[[labels[i]+' × '+v,191+i]]:[]),...(m>=0?[[special[m].split(' ·')[0],195+m]]:[]),['Estudiar',2],...(t?[['Pactar',3]]:[]),['Catálogo',97],...(t?[['Sintonía',89],['Evolucionar',73]]:[]),...path.flatMap((b,i)=>choices[b.key]&&l>=[2,4,7,10][i]?[[b.name,51+2*i+(choices[b.key]==='b'?1:0)]]:[]),[ar.name,40+Number(ar.slot)],...(depth?[[f.signature,45]]:[])].map(([label,n])=>'<small>'+label+'</small><code>/trigger origins set '+n+'</code>').join('');
 
 }
 for(const id of ['realm','gen','pref','kind','query'])$(id).oninput=filter;

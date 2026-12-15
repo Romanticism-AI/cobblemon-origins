@@ -19,7 +19,7 @@ Poliwag	Piel en espiral de Poliwag	scale	spiral	e1edff 253358 449ae3
 Poliwhirl	Disco ventral de Poliwhirl	scale	spiral	f9fdff 162441 3579d5
 Poliwrath	Fibra ventral de Poliwrath	scale	spiral	badaf7 122550 2057ac
 Snorunt	Borde de la capucha de Snorunt	cloth	stripe	f2b633 cd4e31 352c48
-Buizel	Flotador cervical de Buizel	scale	collar	ffd940 e47528 fff8a7
+Buizel	Flotador cervical	scale	collar	ffd940 e47528 fff8a7
 Floatzel	Flotador dorsal de Floatzel	scale	collar	ffbf22 eb5e20 fff0a0
 Ralts	Cuerno de Ralts	horn	fin	f9737c 83d9aa ffe1d6
 Kirlia	Aletas de Kirlia	scale	double	f56971 63ca90 fff5ef
@@ -30,7 +30,7 @@ Chimecho	Cola de Chimecho	cloth	stripe	99dee9 f06262 fff4dc
 Shinx	Estrella caudal de Shinx	star	star	ffdf4c 343349 64bdff
 Luxio	Punta caudal de Luxio	star	star	faca30 1f243e 3b8ddb
 Luxray	Estrella caudal de Luxray	star	star	f7d528 182435 2682bb
-Ampharos	Orbe caudal de Ampharos	orb	gem	f63935 f9cc36 fff2ab
+Ampharos	Orbe caudal	orb	gem	f63935 f9cc36 fff2ab
 Riolu	Apéndice de Riolu	fur	ear	353955 369bec 6eaedd
 Lucario	Púa pectoral de Lucario	horn	tooth	ede5c9 2564ad 30324b
 Toxicroak	Saco gular de Toxicroak	orb	nose	e44753 3947a1 a4b1d3
@@ -70,3 +70,13 @@ Pupitar	Esquirla de coraza de Pupitar	shell	fin	9bb3ca 495575 d8e3f2
 Tyranitar	Placa ventral de Tyranitar	plate	stripe	7696c2 2f3945 92b96d
 Weavile	Pluma de la corona de Weavile	feather	wing	db3d61 32324d fcd445
 Magikarp	Escama de Magikarp	scale	stripe	eb5930 b62c22 ffd03a
+Blastoise	Placas del caparazón	shell	scute	b06a3a 337695 ffe0a9
+Sandshrew	Escama de arena	plate	sandscale	e6a336 b9681e ffee95
+Chandelure	Brasa espectral	flame	cinder	7143e5 de78ff fff9fb
+Sneasel	Garra curva	claw	hook	d9eafa 899ed0 be345f
+Galvantula	Seda conductora	cloth	silknet	f3c224 7952c6 fff9ad
+Magnemite	Imán bipolar	magnet	bipole	a6bcca f04441 398bec
+Axew	Colmillo de muda	fang	moult	fff7cd 8599a6 548751
+Vulpix	Mechón rizado	fur	curl	ca4226 ff8739 ffc56b
+Charizard	Membrana alar	wing	sail	157a89 ec6326 ffd895
+Roselia	Floración doble	bud	sepals	eb2857 449aea 75ba39

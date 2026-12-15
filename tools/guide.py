@@ -7,8 +7,6 @@ from charts import plots,continent
 import json,base64,csv
 from PIL import Image
 from continent import PROFILES
-from heraldry import BOOK
-for d in SPEC.values():d['identity']=BOOK[d['s']]['note']
 mask=Image.open(BUILD/'hab.png')
 with open(BUILD/'habitats.csv',encoding='utf8') as f:
     biomes=[dict(name=row[1],pos=[p[0],0,p[1]],area=int(row[3]),alt=row[4]+'–'+row[5]) for row,p in zip(list(csv.reader(f,delimiter=';'))[1:],PROFILES,strict=True)]
@@ -34,14 +32,10 @@ with ZipFile(BUILD/'ORIGINS-Models.zip') as z:
 with ZipFile(BUILD/'ORIGINS-Data.zip') as z:
     for g in GEAR:
         n=g['n']
-        if g['cat'] in ('ring','pendant','relic'):
-            text=z.read('data/origins/function/jewel/'+str(g['model']-430000)+'.mcfunction').decode()
-        else:
-            c=['weapon','armor','charm','shield'].index(g['cat'])+61
-            text=z.read(f'data/origins/function/make/{n}/{c}.mcfunction').decode()
+        text=z.read('data/origins/function/builditem/'+g['id']+'.mcfunction').decode()
         for k,count in g['cost'].items():
             assert 'clear @s minecraft:echo_shard[custom_data~{origins:{mat:'+str(k)+'}}] '+str(count)+'\n' in text
-assert len(set(icons.values()))==len(icons)==1671
+assert len(set(icons.values()))==len(icons)==295
 for d in DATA:
     if d['kind']!='site':continue
     key,r=d['site'],d['r']

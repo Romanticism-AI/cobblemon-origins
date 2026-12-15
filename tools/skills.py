@@ -61,7 +61,7 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
         fn('slot/'+str(i),guard(f'score @s or.lv matches {level}..',f'Necesitas nivel {level}.'),
            guard(f'score @s or.cd{i} matches 0','Habilidad en espera.'),
            put('ready',0),put('tune',0),put('hp',3),save('id','mate'),test('mate','1..',dynamic('check')),
-           *( [guard('score @s or.ready matches 1','Necesitas vínculo y arma o armadura de la familia.'),dynamic('special')] if i==5 else
+           *( [guard('score @s or.ready matches 1','Necesitas un vínculo activo de al menos 10%.'),dynamic('special')] if i==5 else
               [test('class',classes.index(r['role'])+1,call('skill/'+r['key'])) for r in roles if int(r['slot'])==i]))
     for path in ('check','special','link'): fn(path,'$function origins:'+path+'/$(id)')
     fx=dict(brasa=[apply('data merge entity @s {Fire:80s}')],escarcha=[hit('slowness 4 2')],
@@ -86,10 +86,7 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
            menu('1 · '+t['action']+'  ',button('Alba · '+t['path_a']+' / '+t['follow_a'],71),
                 button('Ocaso · '+t['path_b']+' / '+t['follow_b'],72),'  ',score('path')),
            menu('Vínculo ',score('bond'),' / ',score('cap'),' · Especial con senda al 25% y ambos rasgos al 62%.'))
-        def matches(pos,cat):
-            return 'execute if items entity @s '+pos+' *[custom_data~{origins:{family:'+str(fam)+',slot:"'+cat+'"}}] run '+put('ready',1)
-        fn('check/'+n,matches('weapon.mainhand','weapon'),matches('armor.chest','armor'),matches('armor.feet','armor'),
-           'execute if items entity @s weapon.offhand *[custom_data~{origins:{species:'+n+',slot:"charm"}}] run '+put('tune',1))
+        fn('check/'+n,test('bond','10..',put('ready',1)),test('attuned',n,put('tune',1)))
         link=[test('temp',41,special(t['action'])),test('bond','62..',power(1)),test('bond','94..',power(1))]
         for j,letter in enumerate(['a','b'],1):
             for code,threshold,key in [(42,25,'path_'),(43,50,'follow_'),(44,62,'path_'),(44,62,'follow_')]:

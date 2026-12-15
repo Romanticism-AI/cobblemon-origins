@@ -2,7 +2,7 @@
 from economy import *
 STATS=['Potencia','Temple','Agilidad','Espíritu']
 HELP=['+1 daño de habilidad','+2 de salud máxima','−0,5 s de espera en técnicas de clase','+1 de vínculo por avance y −1 s en especial']
-MASTERY=['Impacto · +2 de daño con 50% de vínculo y equipo compatible',
+MASTERY=['Impacto · +2 de daño con 50% de vínculo',
          'Presencia · +2 de salud y absorción 4 s al lanzar la especial',
          'Cadencia · las técnicas de clase se recargan 1 s antes',
          'Persistencia · la especial regenera al grupo durante 6 s']

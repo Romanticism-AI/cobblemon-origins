@@ -1,4 +1,4 @@
-# Atlas de expedición · 0.11
+# Atlas de expedición · 0.12
 
 ## Cómo leer el continente
 

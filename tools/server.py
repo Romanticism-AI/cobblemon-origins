@@ -1,7 +1,7 @@
 """Compile the playable Minecraft 1.21.1 datapack. No JVM extension or plugin."""
 import json
 from zipfile import ZipFile, ZIP_DEFLATED
-from heraldry import BOOK
+
 from cosmetics import ROOT, BUILD, rows, designs, trims, slot
 from models import template
 
@@ -83,14 +83,14 @@ def setup():
        test('temp',4,menu('¿Liberar tu vínculo y su senda?',button('Confirmar',7),button('Cancelar',1))),test('temp',5,call('tree')),
        test('temp',6,call('bar/toggle')),test('temp',7,call('release')),
        test('temp','41..45',call('cast')),test('temp','51..58',call('choose')),
-       test('temp','61..68',call('workshop')),test('temp','71..72',call('branch')),
+       test('temp','71..72',call('branch')),
        test('temp',73,call('evolve')),test('temp',74,call('reset')),
        test('temp','1',call('guide')))
     fn('guide',menu('ORIGINS  ·  Nv. ',score('lv'),'    Cobre ',score('ore'),'    Vínculo ',score('bond'),' / ',score('cap'),'%'),
        menu(button('Estudiar',2),button('Pactar',3),button('Liberar vínculo',4,'Pierdes el vínculo activo y su senda')),
        menu(button('Habilidades',5),button('Barra',6),*[button(str(i),40+i) for i in range(1,6)]),
-       menu('Forjar ',*[button(k,61+i,'Etapa 1 · Nivel 2 y 4 de cobre') for i,k in enumerate(['Arma','Armadura','Talismán','Escudo'])]),
-       menu('Refinar ',*[button(k,65+i,'Sostén la pieza base · Etapas 2 y 3 cuestan 8 y 12 de cobre') for i,k in enumerate(['Arma','Armadura','Talismán','Escudo'])]),
+       menu(button('Catálogo',97),button('Sintonía',89)),
+       menu(button('Acabado',171),button('Reparar',119)),
        menu(button('Alba',71),button('Ocaso',72),button('Evolucionar vínculo',73),button('Reasignar',74,'Borra las variantes por 6 de cobre')),
        say('Golpea una veta con el pico. Estudia un ejemplar a 4 bloques o menos. /trigger origins vuelve a abrir este menú.','gray'))
     fn('reset',guard('score @s or.ore matches 6..','Necesitas 6 de cobre.'),'scoreboard players remove @s or.ore 6',
@@ -144,6 +144,7 @@ def mining():
     fn('mine/drain','setblock ~ ~ ~ stone',put('respawn',600),put('lock',0),put('hits',0))
 
 def encounters():
+    from economy import ask,take
     # Only an explicit, uncatchable encounter created by an operator is eligible.
     wild='@e[type=cobblemon:pokemon,tag=or.wild,tag=!or.bound,nbt={Pokemon:{PokemonOriginalTrainerType:"NONE",PokemonData:["uncatchable"]}},sort=nearest,distance=..4,limit=1]'
     mob='@e[type=cobblemon:pokemon,tag=or.focus,distance=..4,limit=1]'
@@ -186,12 +187,12 @@ def encounters():
                     study.extend([test('temp',2,'return run '+menu('Familia '+stages[0]+' · '+f['signature'],button('Confirmar pacto con el más cercano',3))),
                        guard('score @s or.lv matches 2..','Necesitas nivel 2.'),
                        guard('score @s or.mate matches 0','Ya tienes un vínculo activo.'),
-                       call('cap/'+str(n)),guard('score @s or.cap matches 1..','Sin afinidad. Puedes fabricar su equipo.'),
+                       call('cap/'+str(n)),guard('score @s or.cap matches 1..','Sin afinidad. Conservas el estudio.'),
                        *(f'execute store result score @s or.uuid{j} run data get entity {mob} Pokemon.UUID[{j}]' for j in range(4)),
                        put('mate',n),put('family',group),put('bond',10),put('path',0),
                        'tag '+mob+' add or.bound','tag '+mob+' remove or.wild',
-                       menu(s+' · Vínculo inicial 10% · Tope ',score('cap'),'%',button('Forja',1))])
-                else: study.append(say('Fauna ordinaria. Puedes fabricar el equipo de su familia.'))
+                       menu(s+' · Vínculo inicial 10% · Tope ',score('cap'),'%',button('Catálogo',97))])
+                else: study.append(say('Fauna sin pacto. Estudio registrado.'))
                 fn('study/'+s.lower(),*study)
             if s not in species: continue
             fn('cap/'+str(n),put('cap',0),put('ready',0),
@@ -206,67 +207,22 @@ def encounters():
             else:
                 fn('next/'+str(n),guard(f'score @s or.lv matches {2*i+2}..',f'Necesitas nivel {2*i+2}.'),
                    guard(f'score @s or.bond matches {25*i}..',f'Necesitas {25*i}% de vínculo.'),
-                   guard(f'items entity @s weapon.mainhand *[custom_data~{{origins:{{species:{n+1},slot:"weapon"}}}}]','Sostén el arma de '+stages[i]+'.'),
+                   *ask({n+1:1}),*take({n+1:1}),put('attuned',0),
                    put('mate',n+1),call('cap/'+str(n+1)),'scoreboard players operation @s or.bond < @s or.cap',
                    say('Evolución de vínculo · '+stages[i]+' · '+f['signature']))
-
-def workshop():
-    cats=['weapon','armor','charm','shield']
-    fn('workshop',guard('score @s or.study matches 1..','Estudia primero una familia.'),
-       save('id','study'),'scoreboard players operation @s or.roll = @s or.temp',
-       test('temp','65..68','return run '+call('refine')),test('roll','61..64',save('cat','roll')),
-       test('roll','61..64',dynamic('craft')))
-    fn('refine',put('roll',0),
-       guard('items entity @s weapon.mainhand *[custom_data~{origins:{gear:1b}}]','Sostén la pieza que quieres refinar.'),
-       'execute store result score @s or.ready run data get entity @s SelectedItem.components."minecraft:custom_data".origins.species',
-       'scoreboard players operation @s or.ready /= #ten or.temp',
-       'scoreboard players operation @s or.roll = @s or.study','scoreboard players operation @s or.roll /= #ten or.temp',
-       'execute unless score @s or.roll = @s or.ready run return run '+say('Estudia la familia de la pieza.','red'),
-       'execute store result score @s or.ready run data get entity @s SelectedItem.components."minecraft:custom_data".origins.next',
-       guard('score @s or.ready matches 1..','Es la última etapa.'),
-       save('id','ready'),'scoreboard players operation @s or.roll = @s or.temp','scoreboard players remove @s or.roll 4',save('cat','roll'),dynamic('craft'))
-    fn('craft','$function origins:make/$(id)/$(cat)')
-    for d in items.values():
-        f=families[d['family']]
-        n=sid(f,d['species'])
-        cat=slot(d['kind'])
-        stage=int(d['stage'])
-        group=artists[d['family']]
-        nxt=n+1 if stage<len(f['stages'].split(',')) else 0
-        code=d['model']
-        meta=f'custom_data={{origins:{{gear:1b,family:{group},species:{n},next:{nxt},slot:"{cat}"}}}},custom_model_data={code}'
-        name=json.dumps(dict(text=d['name'],color=['aqua','light_purple','gold'][stage-1],italic=False),ensure_ascii=False)
-        meta+=f",custom_name='{name}'"
-        if cat=='armor':
-            meta+=',trim={material:"minecraft:quartz",pattern:"origins_rpg:'+d['id']+'"}'
-            if template(d).startswith('leather'): meta+=',dyed_color='+str(int(BOOK[d['species']]['coat'],16))
-        if cat=='charm': meta+=',max_stack_size=1'
-        item='minecraft:'+template(d)+'['+meta+']'
-        commands=[guard(f'score @s or.lv matches {2*stage}..',f'Necesitas nivel {2*stage}.'),
-                  ]
-        if stage==1:
-            commands.append('execute store success score @s or.ready run give @s '+item+' 1')
-        else:
-            prev=items[d['previous']]
-            assert slot(prev['kind'])==cat
-            commands.extend([guard(f"items entity @s weapon.mainhand *[custom_model_data={prev['model']},custom_data~{{origins:{{species:{n-1},slot:\"{cat}\"}}}}]",'Sostén '+prev['name']+'.'),
-                 'execute if items entity @s weapon.mainhand *[enchantments~[{}]] run return run '+say('Refinado cancelado para conservar tus encantamientos.','red'),
-                 'execute store success score @s or.ready run item replace entity @s weapon.mainhand with '+item+' 1'])
-        commands.extend([guard('score @s or.ready matches 1','No se completó la forja.'),say(d['name']+' · '+d['species'])])
-        fn(f'make/{n}/{61+cats.index(cat)}',*commands)
-        if cat=='weapon' and not any(x['kind']=='shield' and x['species']==d['species'] for x in items.values()):
-            fn(f'make/{n}/64',say('Esta familia no fabrica escudos.'))
 
 def build():
     BUILD.mkdir(exist_ok=True)
     setup()
     mining()
     encounters()
-    workshop()
+
     from skills import combat
     combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes,artists,families,species)
     from field import integrate,write_advancements
     integrate()
+    from commissions import collection
+    collection()
     from finishing import quality,modifiers
     quality()
     from discovery import discovery
@@ -289,6 +245,7 @@ def build():
         modifiers(pack)
         awards(pack)
         pack.writestr('data/origins/item_modifier/repair.json',json.dumps(dict(function='minecraft:set_damage',damage=1.0,add=False)))
+        pack.writestr('data/origins/predicate/burning.json',json.dumps(dict(condition='minecraft:entity_properties',entity='this',predicate=dict(flags=dict(is_on_fire=True)))))
         for tag in ('load','tick'):
             pack.writestr(f'data/minecraft/tags/function/{tag}.json',json.dumps(dict(values=['origins:'+tag])))
         pack.writestr('data/origins/predicate/target.json',json.dumps(dict(condition='minecraft:any_of',terms=[

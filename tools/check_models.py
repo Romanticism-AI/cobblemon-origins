@@ -43,17 +43,17 @@ def check():
         from PIL import Image
         from io import BytesIO
         icons=[z.read(path) for path in files if path.startswith((root,root.replace('/equip/','/sprite/')))]
-        assert len(icons)==len(set(icons))==1671
+        assert len(icons)==len(set(icons))==298
         assert all(Image.open(BytesIO(i)).size==(32,32) and i[24]==4 and i[25]==3 for i in icons)
         for data_icon in icons:
             with Image.open(BytesIO(data_icon)) as picture:
                 rgba=picture.convert('RGBA')
                 assert rgba.getpixel((0,0))[3]==0 and 0<len(rgba.getcolors(16))<=16
                 assert rgba.getextrema()[3]==(0,255)
-        print('PASS: 1671 distinct 32px 4-bit inventory icons')
+        print('PASS: 298 distinct 32px 4-bit inventory icons')
         sprites={s['resource'] for s in json.loads(z.read('assets/minecraft/atlases/armor_trims.json'))['sources']}
         models={d['id']:d['model'] for d in designs()}
-        assert len(bb.namelist())==len(models)==len(set(models.values()))==707
+        assert len(bb.namelist())==len(models)==len(set(models.values()))==12
         for d in designs():
             k,id=template(d),d['id']
             cmd=models[id]
@@ -74,10 +74,37 @@ def check():
                 assert solidpack.read(path)==solids.read(path)
                 mesh=json.loads(solids.read(path))
                 sprite=json.loads(z.read(path))
-                assert sprite['textures']['layer0']==NS+':item/equip/'+str(cmd)
+                layer='layer1' if k.startswith('leather_') else 'layer0'
+                if layer=='layer1':
+                    assert sprite['textures']['layer0']==NS+':item/clear'
+                    assert Image.open(BytesIO(z.read('assets/'+NS+'/textures/item/clear.png'))).getbbox() is None
+                assert sprite['textures'][layer]==NS+':item/equip/'+(id+'_'+state if state.startswith('pull') else str(cmd))
                 assert root+str(cmd)+'.png' in files
                 elements=mesh['elements']
                 texture=z.read('assets/'+mesh['textures']['0'].replace(':','/textures/')+'.png')
+                # Verify the packed model against every opaque texel of the 32px inventory.
+                key=id+'_'+state if state.startswith('pull') else str(cmd)
+                icon=Image.open(BytesIO(z.read(root+key+'.png')))
+                tex=Image.open(BytesIO(texture))
+                cells=set()
+                projection={}
+                for cube in elements:
+                    bounds=[range(round(2*a+offset),round(2*b+offset)) for a,b,offset in zip(cube['from'],cube['to'],(0,0,.5))]
+                    u,v,_,_=cube['faces']['south']['uv']
+                    color=tex.getpixel((int(2*u),int(2*v)))[:3]
+                    for x in bounds[0]:
+                        for y in bounds[1]:
+                            for z0 in bounds[2]:
+                                p=(x,31-y,z0)
+                                assert p not in cells,(id,'overlap',p)
+                                cells.add(p)
+                                if z0>projection.get(p[:2],(-100,None))[0]:projection[p[:2]]=z0,color
+                image=icon.convert('RGBA')
+                for x in range(32):
+                    for y in range(32):
+                        c=image.getpixel((x,y))
+                        if (x,y) in projection:assert c[:3]==projection[x,y][1],(id,x,y)
+                        elif c[3]:assert icon.getpixel((x,y))==0 and any((x+i,y+j) in projection for i,j in [(1,0),(-1,0),(0,1),(0,-1)])
                 assert count_parts(elements)==(2 if d['kind'] in ('gauntlets','boots') else 1),(id,state)
                 for e in elements:
                     assert all(-16<=x<y<=32 for x,y in zip(e['from'],e['to']))
@@ -92,8 +119,8 @@ def check():
                     for source_box,model in zip(source['elements'],elements,strict=True):
                         assert all(source_box[key]==model[key] for key in ('from','to'))
                 count+=1
-        assert count==891
-        print(f'PASS: {count} connected states, {len(sprites)} synced trim patterns, 707 editor files matched')
+        assert count==16
+        print(f'PASS: {count} connected states, {len(sprites)} synced trim patterns, 12 editor files matched')
 
 
 if __name__=='__main__':

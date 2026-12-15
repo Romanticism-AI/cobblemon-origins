@@ -14,18 +14,9 @@ def ask(cost):
     return result
 def take(cost):
     return [f'clear @s {match(k)} {num}' for k,num in cost.items()]
-def charge(commands,cost):
-    # All inventory and slot checks precede the mutation. The server executes this in one function.
-    ix=next(i for i,c in enumerate(commands) if 'store success score @s or.ready' in c)
-    return [SHOP,*commands[:ix],*ask(cost),*commands[ix:ix+2],*take(cost),*commands[ix+2:]]
 def recipebook():
-    for g in GEAR:
-        if g['cat'] in ('ring','pendant','relic'):continue
-        code=61+['weapon','armor','charm','shield'].index(g['cat'])
-        name=f"make/{g['n']}/{code}"
-        functions[name]=charge(functions[name],g['cost'])
     intro=[SHOP,menu('Taller · ',score('ore'),' fichas  ',button('Herramientas',85),button('Oficios',82),button('Vender',87,'Vende una unidad del drop especial que sostienes.')),
-         menu('Recetas ',*[button(k,90+i) for i,k in enumerate(['I','II','III'])],button('Accesorios',89),button('Equipo',1)),
+         menu('Recetas ',*[button(k,90+i) for i,k in enumerate(['I','II','III'])],button('Sintonía',89),button('Catálogo',97)),
          menu(button('Usar consumible',86),button('Artesanía',88),button('Guía de campo',83))]
     fn('desk',*intro)
     for t in range(3):
@@ -69,28 +60,6 @@ def recipebook():
     for n,d in SPEC.items():
         price=[3,7,15][d['stage']-1]
         fn('sell/'+str(n),*take({n:1}),f'scoreboard players add @s or.ore {price}',say('Venta · +'+str(price)+' fichas'))
-    fn('access',SHOP,guard('score @s or.study matches 1..','Estudia una familia primero.'),save('id','study'),dynamic('jmenu'))
-    fn('jmenu','$function origins:jewels/$(id)')
-    for f in FAMS:
-        base=int(ART[f['id']]['series'])*10+1
-        lines=[say('Equipa anillos en 7 y 8, colgante en 9 y reliquia en la primera casilla de la mochila.')]
-        for t,s in enumerate(f['stages'].split(',')):
-            n=base+t
-            btn=[]
-            for j,cat in enumerate(('ring','pendant','relic'),1):
-                code=n+1000*j
-                amount=kit(n,cat,cat)
-                if t:amount[code-1]=1
-                btn.append(button(['Anillo','Colgante','Reliquia'][j-1],code,describe(amount)))
-                fn('jewel/'+str(code),SHOP,guard(f'score @s or.study matches {base}','Estudia esta familia.'),
-                  guard(f'score @s or.lv matches {2*t+2}..',f'Necesitas nivel {2*t+2}.'),*ask(amount),*take(amount),give(code),say(CAT[code]['name']))
-            lines.append(menu(s,*btn))
-        fn('jewels/'+str(base),*lines)
-    fn('jdispatch','$function origins:jewel/$(num)')
-    fn('accessories',put('boost',0),
-       *('execute if items entity @s hotbar.'+str(i)+' minecraft:echo_shard[custom_data~{origins:{kind:"ring"}}] run scoreboard players add @s or.boost 1' for i in (6,7)),
-       'execute if items entity @s hotbar.8 minecraft:echo_shard[custom_data~{origins:{kind:"pendant"}}] run effect give @s speed 3 0 true',
-       'execute if items entity @s inventory.0 minecraft:echo_shard[custom_data~{origins:{kind:"relic"}}] run effect give @s resistance 3 0 true')
     fn('use',guard('score @s or.potion matches 0','Espera antes de consumir otra unidad.'),
        *(f'execute if items entity @s weapon.mainhand {match(k)} run return run function origins:use/{k}' for k in RECIPES if k//10 in (416,420,421,422,423)),
        say('Sostén un caldo, venda, elixir, pulimento o esencia.'))
@@ -158,22 +127,6 @@ def harvest():
            call('progress'),menu(name+' · ◆◆◆  ',job+' ',score('g'+str(j)),button('Oficios',82)))
 
 def exchange():
-    """Produce a chat recipe card per progression stage and a backstop for absent artisans."""
-    for f in FAMS:
-        base=ART[f['id']]['series']
-        first=int(base)*10+1
-        lines=[say(f['stages'].split(',')[0]+' · Pasa el cursor para ver materiales.')]
-        for i,s in enumerate(f['stages'].split(',')):
-            btn=[]
-            for g in GEAR:
-                if g['n']!=first+i or g['cat'] not in ['weapon','armor','charm','shield']:continue
-                cat=['weapon','armor','charm','shield'].index(g['cat'])
-                hint=g['name']+' · '+describe(g['cost'])+(' + pieza anterior en la mano' if i else '')
-                btn.append(button(['Arma','Armadura','Talismán','Escudo'][cat],61+cat+(4 if i else 0),hint))
-            lines.append(menu(s+' · Nv. '+str(2*i+2),*btn))
-        fn('card/'+str(first),*lines,menu(button('Accesorios',89),button('Componentes',81)))
-    fn('cards',guard('score @s or.study matches 1..','Estudia una familia primero.'),save('id','study'),dynamic('card/go'))
-    fn('card/go','$function origins:card/$(id)')
     market=[SHOP,say('Encargos de maestría · Aporta los ingredientes y paga 18 fichas. El artesano conserva la experiencia.')]
     for j,job in enumerate(JOBS):
         k=4102+j*10
@@ -190,7 +143,7 @@ def exchange():
     functions['menu'].extend([test('temp',118,call('supply')),test('temp',119,call('repair'))])
     functions['desk'].append(menu(button('24 flechas',118,'Carpentry · 1 Listón I'),button('Reparar equipo',119,'1 Lingote I y 1 Listón I · Sostén la pieza dañada.')))
     functions['desk'] += [menu(button('Recetario',97),button('Encargos III',98),button('Reponer tijeras',99))]
-    functions['guide'].append(menu(button('Recetas de la familia',97),button('Ruta inicial',117)))
+    functions['guide'].append(menu(button('Colección',97),button('Ruta inicial',117)))
     fn('replacement',SHOP,'execute store result score @s or.count run clear @s shears[custom_data~{origins:{skin:1b}}] 0',
        guard('score @s or.count matches 0','Ya tienes tijeras.'),next(x for x in functions['starter'] if 'shears[' in x))
     functions['menu'].extend([test('temp',97,call('cards')),test('temp',98,call('orders')),test('temp',99,call('replacement')),
