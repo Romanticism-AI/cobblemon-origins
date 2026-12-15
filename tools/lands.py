@@ -94,9 +94,9 @@ NODES=[
  ('Flax','Farming','stone_hoe iron_hoe diamond_hoe','fern','short_grass',28),
  ('Sage','Farming','stone_hoe iron_hoe diamond_hoe','azure_bluet','short_grass',40),
  ('Sun Lily','Farming','stone_hoe iron_hoe diamond_hoe','allium','short_grass',65),
- ('Alga de Magikarp','Fishing','fishing_rod fishing_rod fishing_rod','sea_lantern','prismarine',32),
- ('Estría de Shellder','Fishing','fishing_rod fishing_rod fishing_rod','prismarine_bricks','prismarine',50),
- ('Velo de Frillish','Fishing','fishing_rod fishing_rod fishing_rod','pearlescent_froglight','prismarine',70)]
+ ('Alga de ribera','Fishing','fishing_rod fishing_rod fishing_rod','sea_lantern','prismarine',32),
+ ('Nácar de remanso','Fishing','fishing_rod fishing_rod fishing_rod','prismarine_bricks','prismarine',50),
+ ('Seda de corriente','Fishing','fishing_rod fishing_rod fishing_rod','pearlescent_froglight','prismarine',70)]
 SITES=['trail meadow mine den pasture','mine ridge shelf low','deep ridge high','trail meadow wood camp pasture','wood orchard thicket ford','cliff high roost','trail meadow camp wood brook','orchard temple marsh haven','peak cliff spring','brook pond grove marsh','pond grove estuary','grove spring estuary']
 PREF={
  'mine':'geodude zubat aron nacli','deep':'onix deino','den':'diglett snorunt joltik dwebble',
@@ -127,6 +127,18 @@ def here(r,k,a=0,b=0):
     return x,level(k),z
 def available(f,r):
     return f['realms']=='all' or REALMS[r].lower() in f['realms'].split(',')
+# West shallows, backwater and east channel. Entries run from near to far on the pier.
+SCHOOLS={
+ 'brook':{9:['Piplup Squirtle Oshawott','Poliwag Psyduck Magikarp','Lotad Magikarp Psyduck']},
+ 'pond':{9:['Spheal Psyduck Seel','Magikarp Poliwag Psyduck','Psyduck Lotad Magikarp'],
+         10:['Buizel Prinplup Wartortle','Poliwhirl Psyduck Poliwag','Lombre Psyduck Lotad']},
+ 'marsh':{9:['Poliwag Shellder Spheal','Psyduck Magikarp Poliwag','Magikarp Psyduck Lotad']},
+ 'grove':{9:['Shellder Frillish Squirtle','Poliwag Magikarp Psyduck','Lotad Psyduck Magikarp'],
+          10:['Dewott Frillish Sealeo','Poliwhirl Poliwag Psyduck','Lombre Lotad Psyduck'],
+          11:['Cloyster Jellicent Samurott','Poliwrath Golduck Poliwhirl','Ludicolo Golduck Lombre']},
+ 'estuary':{10:['Floatzel Sealeo Wartortle','Poliwhirl Magikarp Psyduck','Lombre Magikarp Psyduck'],
+            11:['Walrein Empoleon Dewgong','Gyarados Golduck Poliwrath','Gyarados Golduck Ludicolo']},
+ 'spring':{11:['Blastoise Dewgong Cloyster','Golduck Poliwrath Poliwhirl','Golduck Ludicolo Lombre']}}
 def layout():
     for r,realm in enumerate(REALMS):
         for key,(_,names) in PLACES.items():
@@ -140,7 +152,13 @@ def layout():
                 if key in WET and i<9:dx,dz=0,-23
                 if key in BOSSES and key!='deep':dx,dz=-20,16
                 for d in (-2,0,2):
-                    yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=here(r,key,dx+d,dz))
+                    if i>=9:
+                        u,v=[(-10,5),(-6,-5),(10,5)][i-9]
+                        x,_,z=here(r,key,u+d,v)
+                        catch=SCHOOLS[key][i][r].split()[1+d//2]
+                        yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=(x,69,z),catch=catch)
+                    else:
+                        yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=here(r,key,dx+d,dz))
             pool=[s for s in PREF.get(key,'').split() if available(FAMILY[s],r)]
             if hunt and hunt not in pool:pool.append(hunt)
             if key=='brook':pool+=['magikarp','psyduck']

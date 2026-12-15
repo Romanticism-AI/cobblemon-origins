@@ -16,7 +16,7 @@ Con Barra activa, agáchate y cambia a una ranura del 1 al 5. La rueda también 
 
 La clase funciona por sí sola. Para modificarla, lleva el arma de la familia en la mano principal o su armadura puesta. El talismán de la especie exacta en la mano secundaria potencia la tercera habilidad y suma un punto de daño a la especial ofensiva. Los escudos adicionales usan el bloqueo normal de Minecraft.
 
-- **10%** activa el efecto de especie en la primera habilidad y habilita la quinta, con 20 segundos de espera.
+- **10%** activa el efecto de especie en la primera habilidad y habilita la quinta, con 16, 18 o 20 segundos de espera según la etapa.
 - **25%** permite elegir Alba u Ocaso. Su primer efecto modifica la segunda habilidad.
 - **50%** añade el segundo efecto a la tercera habilidad.
 - **62%** añade un punto de daño base y aplica los dos efectos elegidos en la cuarta habilidad.
@@ -27,4 +27,15 @@ Cada perfil recibe una especie perfecta oculta de una familia local de su clase 
 
 Para evolucionar el vínculo se exige el arma de la forma siguiente, nivel 4 y 25% para la primera evolución, nivel 6 y 50% para la segunda. El límite se vuelve a calcular y puede reducir el porcentaje. La senda se conserva. Liberar elimina el vínculo y su senda.
 
-Consulta [habilidades](../content/roles.tsv), [variantes](../content/variants.tsv) y [efectos de especie](../content/species.tsv). Algunos efectos dependen de la presencia de objetivos. El simulador permite explorar atributos y maestrías previstos para una etapa posterior.
+Consulta [habilidades](../content/roles.tsv), [variantes](../content/variants.tsv) y [efectos de especie](../content/species.tsv). Algunos efectos dependen de la presencia de objetivos. El simulador contiene las mismas reglas de asignación que el servidor.
+
+Abre el árbol con `/trigger origins set 5` y la asignación de atributos con `/trigger origins set 190`. Los niveles 2 a 10 aportan un punto cada uno. Cada atributo admite tres puntos. Al nivel 7 puedes elegir una sola maestría en un atributo completo. Reasigna atributos y maestría en el taller por seis fichas. Las variantes de clase se reasignan aparte.
+
+| Atributo | Por punto | Maestría |
+|---|---|---|
+| Potencia | +1 daño de técnica | Impacto aporta +2 con vínculo al 50% y equipo compatible |
+| Temple | +2 de salud máxima | Presencia aporta +2 de salud y 4 s de absorción al lanzar la especial |
+| Agilidad | −0,5 s de espera en las cuatro habilidades de clase | Cadencia quita otro segundo |
+| Espíritu | +1 de vínculo por avance y −1 s en la especial | Persistencia regenera al grupo durante 6 s al usar la especial |
+
+Las especiales de etapa I, II y III tienen 16, 18 y 20 s de espera base. Afectan hasta 3, 4 o 6 enemigos en 4, 5 o 6 bloques. La rama Alba u Ocaso aporta un efecto al 25% y el segundo al 62%. El primer éxito con cada una de las 36 recetas de taller concede dos prácticas. Los siguientes dan una.

@@ -44,8 +44,13 @@ def check():
         from io import BytesIO
         icons=[z.read(path) for path in files if path.startswith((root,root.replace('/equip/','/sprite/')))]
         assert len(icons)==len(set(icons))==1671
-        assert all(Image.open(BytesIO(i)).size==(64,64) for i in icons)
-        print('PASS: 1671 distinct 64px inventory icons')
+        assert all(Image.open(BytesIO(i)).size==(32,32) and i[24]==4 and i[25]==3 for i in icons)
+        for data_icon in icons:
+            with Image.open(BytesIO(data_icon)) as picture:
+                rgba=picture.convert('RGBA')
+                assert rgba.getpixel((0,0))[3]==0 and 0<len(rgba.getcolors(16))<=16
+                assert rgba.getextrema()[3]==(0,255)
+        print('PASS: 1671 distinct 32px 4-bit inventory icons')
         sprites={s['resource'] for s in json.loads(z.read('assets/minecraft/atlases/armor_trims.json'))['sources']}
         models={d['id']:d['model'] for d in designs()}
         assert len(bb.namelist())==len(models)==len(set(models.values()))==707

@@ -3,29 +3,29 @@ Geodude	Basalt Knuckle	ore	-
 Graveler	Rolling Geode	ore	-
 Golem	Fault Core	ore	-
 Rattata	Rat Tail	tail	Rat_Tail
-Raticate	Incisor Coil	tail	Rat_Tail
+Raticate	Incisivo de Raticate	fang	-
 Pidgey	Dawn Quill	feather	-
 Pidgeotto	Crest Pennant	feather	-
 Pidgeot	Gale Pinion	feather	-
-Psyduck	Psyduck Mug	cup	Psyduck_Mug
-Golduck	River Oracle Cup	cup	-
-Jigglypuff	Microphone	orb	Microphone
-Wigglytuff	Chorus Pearl	orb	Microphone
+Psyduck	Pico de Psyduck	horn	-
+Golduck	Rubí frontal de Golduck	crystal	-
+Jigglypuff	Bucle de Jigglypuff	fur	-
+Wigglytuff	Mechón de Wigglytuff	fur	-
 Squirtle	Squirtle Hull	shell	Squirtle_Hull
 Wartortle	Tideguard Shell	shell	Squirtle_Hull
 Blastoise	Bastion Carapace	shell	Squirtle_Hull
 Zubat	Bat Wing	wing	Bat_Wing
 Golbat	Cavern Sail	wing	Bat_Wing
-Seel	Ivory Horn	fang	-
-Dewgong	Tide Pearl	orb	-
-Abra	Psychic Spoon	spoon	Psychic_Spoon
-Kadabra	Bent Focus	spoon	Psychic_Spoon
-Alakazam	Twin Mind Spoon	spoon	Psychic_Spoon
-Clefairy	Moon Dust	star	-
-Clefable	Lunar Star	star	-
-Machop	Training Wrap	cloth	-
-Machoke	Grit Belt	cloth	-
-Machamp	Fourfold Sash	cloth	-
+Seel	Cuerno frontal de Seel	horn	-
+Dewgong	Aleta caudal de Dewgong	scale	-
+Abra	Oreja de Abra	fur	-
+Kadabra	Bigote de Kadabra	fur	-
+Alakazam	Bigotes de Alakazam	fur	-
+Clefairy	Ala de Clefairy	wing	-
+Clefable	Ala de Clefable	wing	-
+Machop	Cresta de Machop	plate	-
+Machoke	Fibra estriada de Machoke	fur	-
+Machamp	Cresta de Machamp	plate	-
 Weedle	Bee Sting	fang	Bee_Sting
 Kakuna	Amber Needle	fang	Bee_Sting
 Beedrill	Royal Lance Tip	fang	Bee_Sting
@@ -50,21 +50,21 @@ Caterpie	Silk Vein	wing	Butterfly_Wing
 Metapod	Chrysalis Film	wing	Butterfly_Wing
 Butterfree	Butterfly Wing	wing	Butterfly_Wing
 Paras	Mushroom	bud	Mushroom
-Parasect	Spore Cap	bud	Mushroom
-Oddish	Dew Leaf	leaf	-
+Parasect	Lámina de hongo de Parasect	leaf	-
+Oddish	Hoja de Oddish	leaf	-
 Gloom	Somber Petal	leaf	-
 Vileplume	Rain Blossom	leaf	-
-Poliwag	Spiral Bead	orb	-
-Poliwhirl	Whirlpool Gel	orb	-
-Poliwrath	Tidal Lens	orb	-
-Magikarp	River Scale	scale	-
+Poliwag	Piel en espiral de Poliwag	scale	-
+Poliwhirl	Disco ventral de Poliwhirl	scale	-
+Poliwrath	Fibra ventral de Poliwrath	scale	-
+Magikarp	Escama de Magikarp	scale	-
 Gyarados	Gyarados Tail	scale	Gyarados_Tail
 Shellder	Brine Shell	shell	-
 Cloyster	Abyss Valve	shell	-
-Diglett	Burrow Clod	ore	-
-Dugtrio	Triad Nodule	ore	-
+Diglett	Nariz de Diglett	scale	-
+Dugtrio	Bigotes de Dugtrio	fur	-
 Ponyta	Ponyta Ember Hoof	hoof	Fire_Horse_Foot
-Rapidash	Meteor Hoof	hoof	Fire_Horse_Foot
+Rapidash	Cuerno de Rapidash	horn	-
 Vulpix	Amber Curl	tail	-
 Ninetales	Ninefold Tassel	tail	-
 Onix	Onix Tail	tail	Onix_Tail
@@ -76,14 +76,14 @@ Prinplup	Admiral Plume	feather	-
 Empoleon	Trident Vane	feather	-
 Bergmite	Ice Splinter	crystal	-
 Avalugg	Shelf Ice	crystal	-
-Spheal	Frost Whiskers	tail	Seal_Mustache
-Sealeo	Rime Whisker	tail	Seal_Mustache
-Walrein	Polar Braid	tail	Seal_Mustache
+Spheal	Bigotes de Spheal	fur	-
+Sealeo	Bigotes de Sealeo	fur	-
+Walrein	Colmillo de Walrein	fang	-
 Sneasel	Shadow Claw	fang	-
-Weavile	Night Crest	feather	-
+Weavile	Pluma de la corona de Weavile	feather	-
 Zorua	Mist Tuft	fur	-
 Zoroark	Mirage Mane	fur	-
-Snorunt	Mask Chip	crystal	-
+Snorunt	Borde de la capucha de Snorunt	cloth	-
 Glalie	Glacier Mask	crystal	-
 Oshawott	Shell Guard	shell	-
 Dewott	Twin Scallop	shell	-
@@ -93,15 +93,15 @@ Noctowl	Nightwatch Plume	feather	Owl_Feather
 Starly	Wind Crest	feather	-
 Staravia	Flock Pennant	feather	-
 Staraptor	Scarlet Pinion	feather	-
-Buizel	Float Ribbon	cloth	-
-Floatzel	Rescue Band	cloth	-
+Buizel	Flotador cervical de Buizel	scale	-
+Floatzel	Flotador dorsal de Floatzel	scale	-
 Rufflet	Cliff Quill	feather	-
 Braviary	Valor Feather	feather	-
-Ralts	Empathy Shard	crystal	-
-Kirlia	Dancer Prism	crystal	-
-Gardevoir	Heart Crystal	crystal	-
-Misdreavus	Dusk Bead	orb	-
-Mismagius	Hex Amethyst	orb	-
+Ralts	Cuerno de Ralts	horn	-
+Kirlia	Aletas de Kirlia	scale	-
+Gardevoir	Aleta pectoral de Gardevoir	scale	-
+Misdreavus	Perla del cuello de Misdreavus	orb	-
+Mismagius	Cristal pectoral de Mismagius	crystal	-
 Vanillite	Snowdrop	crystal	-
 Vanillish	Frost Spiral	crystal	-
 Vanilluxe	Twin Icicle	crystal	-
@@ -110,32 +110,32 @@ Lampent	Wandering Lantern	flame	-
 Chandelure	Cathedral Ember	flame	-
 Togepi	Jubilee Chip	egg	-
 Togetic	Grace Shell	egg	-
-Togekiss	Sky Porcelain	egg	-
+Togekiss	Pluma de Togekiss	feather	-
 Chingling	Chime Tongue	bell	-
-Chimecho	Temple Bell	bell	-
+Chimecho	Cola de Chimecho	cloth	-
 Snom	Ice Filament	wing	-
 Frosmoth	Moonfrost Wing	wing	-
 Frillish	Veil Thread	cloth	-
 Jellicent	Royal Shroud	cloth	-
-Shinx	Spark Star	star	-
-Luxio	Volt Rosette	star	-
-Luxray	Thunder Crown	star	-
+Shinx	Estrella caudal de Shinx	star	-
+Luxio	Punta caudal de Luxio	star	-
+Luxray	Estrella caudal de Luxray	star	-
 Aron	Iron Scute	shell	-
 Lairon	Ore Plating	shell	-
 Aggron	Forge Mantle	shell	-
-Beldum	Magnetic Peg	ore	-
-Metang	Steel Cross	ore	-
-Metagross	Gravity Engine	ore	-
+Beldum	Garra de Beldum	claw	-
+Metang	Garra de Metang	claw	-
+Metagross	Cruz facial de Metagross	magnet	-
 Mareep	Sheep Wool	fur	Sheep_Wool
 Flaaffy	Dynamo Fleece	fur	Sheep_Wool
-Ampharos	Lighthouse Wool	fur	Sheep_Wool
-Riolu	Aura Thread	cloth	-
-Lucario	Resonant Braid	cloth	-
+Ampharos	Orbe caudal de Ampharos	orb	-
+Riolu	Apéndice de Riolu	fur	-
+Lucario	Púa pectoral de Lucario	horn	-
 Scyther	Scythe	fang	Scythe
 Scizor	Scizor Claw	fang	Scizor_Claw
 Croagunk	Venom Pearl	orb	-
-Toxicroak	Toxin Heart	orb	-
-Joltik	Spark Silk	cloth	-
+Toxicroak	Saco gular de Toxicroak	orb	-
+Joltik	Pelusa de Joltik	fur	-
 Galvantula	Storm Web	cloth	-
 Rowlet	Leaf Quill	feather	-
 Dartrix	Bow Plume	feather	-
@@ -147,33 +147,33 @@ Taillow	Forked Quill	feather	-
 Swellow	Horizon Feather	feather	-
 Sewaddle	Stitch Leaf	leaf	-
 Swadloon	Swaddle Wrap	leaf	-
-Leavanny	Seamstress Silk	leaf	-
+Leavanny	Hoja del brazo de Leavanny	leaf	-
 Magnemite	Magnet	magnet	Magnet
 Magneton	Tri Magnet	magnet	Magnet
-Magnezone	Lodestar Coil	magnet	Magnet
+Magnezone	Antena de Magnezone	magnet	-
 Gastly	Mist Marble	orb	-
 Haunter	Phantom Eye	orb	-
-Gengar	Grin Pearl	orb	-
+Gengar	Colmillo de Gengar	fang	-
 Duskull	Tattered Gauze	cloth	-
-Dusclops	Dusky Bandage	cloth	-
-Dusknoir	Nether Cloth	cloth	-
+Dusclops	Banda dérmica de Dusclops	cloth	-
+Dusknoir	Antena de Dusknoir	magnet	-
 Solosis	Cell Droplet	orb	-
 Duosion	Split Nucleus	orb	-
 Reuniclus	Unity Sphere	orb	-
 Budew	Rose Dew	bud	-
 Roselia	Twin Bloom	bud	-
-Roserade	Bouquet Gem	bud	-
+Roserade	Pétalo de Roserade	leaf	-
 Chikorita	Aroma Leaf	leaf	-
 Bayleef	Spice Leaf	leaf	-
 Meganium	Petal Collar	leaf	-
-Shroomish	Spore Pod	bud	-
+Shroomish	Espora de Shroomish	orb	-
 Breloom	Forest Cap	bud	-
 Rookidee	Raven Down	feather	-
 Corvisquire	Squire Plume	feather	-
 Corviknight	Steel Raven Quill	feather	-
 Larvitar	Green Shale	ore	-
-Pupitar	Sealed Obsidian	ore	-
-Tyranitar	Mountain Heart	ore	-
+Pupitar	Esquirla de coraza de Pupitar	shell	-
+Tyranitar	Placa ventral de Tyranitar	plate	-
 Rhyhorn	Ridge Horn	fang	-
 Rhydon	Spiral Drill	fang	-
 Rhyperior	Rampart Horn	fang	-
@@ -185,18 +185,18 @@ Grotle	Grove Sprig	leaf	-
 Torterra	Worldtree Bast	leaf	-
 Cyndaquil	Hot Fur	fur	Hot_Fur
 Quilava	Smolder Pelt	fur	Hot_Fur
-Typhlosion	Volcanic Fleece	fur	Hot_Fur
+Typhlosion	Pelaje dorsal de Typhlosion	fur	-
 Houndour	Ash Tooth	fang	-
 Houndoom	Inferno Horn	fang	-
 Sandile	Sand Tooth	fang	-
 Krokorok	Ravine Fang	fang	-
 Krookodile	Outlaw Tusk	fang	-
-Dreepy	Mist Membrane	wing	-
-Drakloak	Jet Sail	wing	-
-Dragapult	Eclipse Wing	wing	-
-Trapinch	Desert Lens	crystal	-
-Vibrava	Sonic Prism	crystal	-
-Flygon	Mirage Glass	crystal	-
+Dreepy	Aleta de Dreepy	scale	-
+Drakloak	Aleta cefálica de Drakloak	scale	-
+Dragapult	Cresta de Dragapult	scale	-
+Trapinch	Mandíbula de Trapinch	fang	-
+Vibrava	Ala de Vibrava	wing	-
+Flygon	Membrana ocular de Flygon	scale	-
 Bagon	Skyward Scale	scale	-
 Shelgon	Lunar Plate	scale	-
 Salamence	Crimson Scale	scale	-
@@ -207,20 +207,20 @@ Dwebble	Stone Shingle	ore	-
 Crustle	Sediment Stack	ore	-
 Torchic	Flare Down	feather	-
 Combusken	Kick Plume	feather	-
-Blaziken	Blaze Pennant	feather	-
+Blaziken	Pluma de muñeca de Blaziken	feather	-
 Numel	Coal Ember	flame	-
-Camerupt	Caldera Heart	flame	-
+Camerupt	Placa volcánica de Camerupt	ore	-
 Deino	Void Fang	fang	-
 Zweilous	Twin Tooth	fang	-
 Hydreigon	Abyss Trident	fang	-
-Fuecoco	Song Ember	flame	-
+Fuecoco	Escama térmica de Fuecoco	scale	-
 Crocalor	Fire Blossom	flame	-
-Skeledirge	Cinder Anthem	flame	-
+Skeledirge	Placa facial de Skeledirge	plate	-
 Lotad	Pond Leaf	leaf	-
 Lombre	Lily Canopy	leaf	-
 Ludicolo	Festival Frond	leaf	-
-Cherubi	Sun Berry	bud	-
-Cherrim	Dawn Nectar	bud	-
+Cherubi	Baya lateral de Cherubi	orb	-
+Cherrim	Pétalo de Cherrim	leaf	-
 Petilil	Garden Bud	bud	-
 Lilligant	Solar Crown	bud	-
 Nacli	Salt Grain	crystal	-

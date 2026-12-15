@@ -1,0 +1,72 @@
+species	name	shape	pattern	colors
+Psyduck	Pico de Psyduck	horn	bill	ffe2a2 d09251 583a37
+Golduck	Rubí frontal de Golduck	crystal	gem	f33153 3783dd c0edff
+Jigglypuff	Bucle de Jigglypuff	fur	curl	ffa9cd d2739a ffd5dc
+Wigglytuff	Mechón de Wigglytuff	fur	tuft	ffbbdc fff6ea ad5c89
+Abra	Oreja de Abra	fur	ear	efc142 935238 ffe88c
+Kadabra	Bigote de Kadabra	fur	whisker	ffd54a b96b27 fff296
+Alakazam	Bigotes de Alakazam	fur	pair	ffde4a bf7834 fff3c3
+Clefairy	Ala de Clefairy	wing	wing	f5a9c1 cc7599 ffd5da
+Clefable	Ala de Clefable	wing	wing	f8b6cd 91557d ffe2ec
+Machop	Cresta de Machop	plate	ridge	cac0a4 6b939e f6e8b9
+Machoke	Fibra estriada de Machoke	fur	stripe	9385a9 e95043 f6ced3
+Machamp	Cresta de Machamp	plate	ridge	efcc75 7085aa fff0ad
+Raticate	Incisivo de Raticate	fang	tooth	fff2ce c28352 fffeeb
+Diglett	Nariz de Diglett	scale	nose	f28b94 9e4e5b ffc3ac
+Dugtrio	Bigotes de Dugtrio	fur	tuft	805340 e9aa8a a36240
+Rapidash	Cuerno de Rapidash	horn	horn	fff1b9 f59b34 d75d32
+Poliwag	Piel en espiral de Poliwag	scale	spiral	e1edff 253358 449ae3
+Poliwhirl	Disco ventral de Poliwhirl	scale	spiral	f9fdff 162441 3579d5
+Poliwrath	Fibra ventral de Poliwrath	scale	spiral	badaf7 122550 2057ac
+Snorunt	Borde de la capucha de Snorunt	cloth	stripe	f2b633 cd4e31 352c48
+Buizel	Flotador cervical de Buizel	scale	collar	ffd940 e47528 fff8a7
+Floatzel	Flotador dorsal de Floatzel	scale	collar	ffbf22 eb5e20 fff0a0
+Ralts	Cuerno de Ralts	horn	fin	f9737c 83d9aa ffe1d6
+Kirlia	Aletas de Kirlia	scale	double	f56971 63ca90 fff5ef
+Gardevoir	Aleta pectoral de Gardevoir	scale	fin	f4516b 53c997 ffeced
+Mismagius	Cristal pectoral de Mismagius	crystal	gem	f6535f 694094 dd96ff
+Misdreavus	Perla del cuello de Misdreavus	orb	gem	e53773 364869 eeb3c7
+Chimecho	Cola de Chimecho	cloth	stripe	99dee9 f06262 fff4dc
+Shinx	Estrella caudal de Shinx	star	star	ffdf4c 343349 64bdff
+Luxio	Punta caudal de Luxio	star	star	faca30 1f243e 3b8ddb
+Luxray	Estrella caudal de Luxray	star	star	f7d528 182435 2682bb
+Ampharos	Orbe caudal de Ampharos	orb	gem	f63935 f9cc36 fff2ab
+Riolu	Apéndice de Riolu	fur	ear	353955 369bec 6eaedd
+Lucario	Púa pectoral de Lucario	horn	tooth	ede5c9 2564ad 30324b
+Toxicroak	Saco gular de Toxicroak	orb	nose	e44753 3947a1 a4b1d3
+Joltik	Pelusa de Joltik	fur	tuft	ffe13e 6b55a6 fff4ac
+Leavanny	Hoja del brazo de Leavanny	leaf	fin	7ccd4a f8d448 30683b
+Magnezone	Antena de Magnezone	magnet	stem	e9c747 858ea2 e1f5f9
+Gengar	Colmillo de Gengar	fang	tooth	f7edee 5a407f a57fd3
+Dusclops	Banda dérmica de Dusclops	cloth	stripe	a9b1b8 666581 dbdae3
+Dusknoir	Antena de Dusknoir	magnet	stem	e7cb60 4d4b5d a4a0a6
+Trapinch	Mandíbula de Trapinch	fang	jaw	e88637 a54231 fbbc74
+Vibrava	Ala de Vibrava	wing	wing	b1df46 304242 e1f79e
+Flygon	Membrana ocular de Flygon	scale	gem	e14a41 7ac350 c5f597
+Blaziken	Pluma de muñeca de Blaziken	feather	wing	f3c759 d13536 fff6d7
+Dreepy	Aleta de Dreepy	scale	fin	59c9ba 233459 f08885
+Drakloak	Aleta cefálica de Drakloak	scale	double	3f859d 223654 ef6982
+Dragapult	Cresta de Dragapult	scale	double	26476a e84861 74ced7
+Skeledirge	Placa facial de Skeledirge	plate	ridge	f1e8dd e73e2d 553c5d
+Fuecoco	Escama térmica de Fuecoco	scale	stripe	f4cc46 ed4739 fdf0c8
+Cherubi	Baya lateral de Cherubi	orb	nose	de3164 902053 feb4d2
+Cherrim	Pétalo de Cherrim	leaf	fin	f78ab3 f4c043 ffd6eb
+Camerupt	Placa volcánica de Camerupt	ore	ridge	6c6265 e17c3d f9b443
+Metagross	Cruz facial de Metagross	magnet	xplate	d5e1ed 5475a2 9bb2d3
+Oddish	Hoja de Oddish	leaf	fin	56b74d 244965 a8e36b
+Seel	Cuerno frontal de Seel	horn	horn	f8f4de c6dbe2 9aafcd
+Dewgong	Aleta caudal de Dewgong	scale	double	f1f7ff a4c9f0 ddfafa
+Spheal	Bigotes de Spheal	fur	whisker	fff2d6 4979ca 9cc4fd
+Sealeo	Bigotes de Sealeo	fur	pair	f5ebd9 558cc8 c2e8fb
+Walrein	Colmillo de Walrein	fang	horn	f9ebca 456796 fff6eb
+Parasect	Lámina de hongo de Parasect	leaf	stripe	ef6443 f6bb46 f8ddae
+Togekiss	Pluma de Togekiss	feather	wing	f9f1de e74753 548ed3
+Roserade	Pétalo de Roserade	leaf	double	c93d68 5063b8 6aaa54
+Shroomish	Espora de Shroomish	orb	nose	efe596 639b52 f4fad1
+Beldum	Garra de Beldum	claw	tooth	cad9eb 48698f 9bbedd
+Metang	Garra de Metang	claw	jaw	dae1e8 547dab 95c7ef
+Typhlosion	Pelaje dorsal de Typhlosion	fur	tuft	293e55 f76829 ffd05b
+Pupitar	Esquirla de coraza de Pupitar	shell	fin	9bb3ca 495575 d8e3f2
+Tyranitar	Placa ventral de Tyranitar	plate	stripe	7696c2 2f3945 92b96d
+Weavile	Pluma de la corona de Weavile	feather	wing	db3d61 32324d fcd445
+Magikarp	Escama de Magikarp	scale	stripe	eb5930 b62c22 ffd03a

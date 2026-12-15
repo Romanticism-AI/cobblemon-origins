@@ -1,6 +1,7 @@
 // Orthographic renderer for the inventory. One shared source of cuboids for icons, editor and game.
+import {part} from './parts.mjs'
 import fs from 'node:fs'
-const input=fs.readFileSync(0),line=input.indexOf(10),{keys,gear,items,mesh,book}=JSON.parse(input.subarray(0,line))
+const input=fs.readFileSync(0),line=input.indexOf(10),{keys,gear,items,mesh,book,parts}=JSON.parse(input.subarray(0,line))
 const tile=64*64*4,tiles=Array.from({length:keys.length},(_,i)=>input.subarray(line+1+i*tile,line+1+(i+1)*tile))
 const source=Object.fromEntries(keys.map((k,i)=>[k,tiles[i]]))
 const rgb=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)),pin=(x,l,h)=>Math.min(h,Math.max(x,l))
@@ -35,34 +36,43 @@ function project(m){
    }
   }
  })
- for(let i=W+1;i<L-W-1;i++){
-  let x=(i%W)/2,y=(i>>7)/2,j=pigment[i],z=dep[i]
-  let up=dep[i-W],left=dep[i-1],down=dep[i+W],right=dep[i+1]
-  if(j<0){
-   if(Math.max(up,left,right,down,dep[i-W-1],dep[i+W-1],dep[i-W+1],dep[i+W+1],dep[i+2],dep[i-2],dep[i+2*W]??-1e4,dep[i-2*W]??-1e4)<-1e3)continue
-   tex.set([28,19,39,255],i*4);continue
-  }
-  let light=normal[i]+(61-y-x)*.0034
-  if(z<Math.max(up,left)-1.15)light*=.73
-  if(z>Math.min(up,left)+1.4)light+=.26
-  if(z>Math.min(right,down)+1.1)light*=.72
-  if(z<Math.min(down,right)-1.8)light*=.8
-  if(Math.min(right,down)<-1e3)light*=.67
-  let shine=z-up>1.1&&z-left>1.2||((x+y*2)%23<2&&light>1.01)
-  let bright=shine?43:0
-  if(shine&&light>=1.1)bright=78
-  for(let b=0;b<3;b++)tex[i*4+b]=pin(Math.round(pal[j][b]*light+bright+(b===2?9:0)),11,255)
-  tex[i*4+3]=255
+ // One winning surface per native pixel. Give edges their own ink cell.
+ const result=Buffer.alloc(4096),bands=new Int16Array(1024).fill(-1)
+ const shade=(base,target,rate)=>base.map((v,i)=>Math.round(v*(1-rate)+rate*target[i]))
+ const ink=[27,21,42],milk=[255,246,212],ramp=[...pal,shade(pal[2],ink,.42),shade(pal[7],milk,.44),shade(pal[7],ink,.39),shade(pal[4],ink,.47),ink,shade(pal[3],pal[4],.4),shade(pal[5],milk,.53)]
+ const lo=[0,4,8,13,11,1,2,10],hi=[4,5,6,3,1,14,3,9]
+ for(let j=1;j<31;j++)for(let i=1;i<31;i++){
+  let C=(4*j+2)*W+4*i+2,n=pigment[C]; if(n<0) continue
+  let z=dep[C],t=dep[C-4*W],l=dep[C-4],b=dep[C+4*W],r=dep[C+4]
+  let bright=z>t+3||z>l+3,dim=z>b+4||z>r+4
+  if(dim&&Math.min(b,r)<-1000)n=lo[n]
+  else if(z<Math.max(t,l)-3.6)n=lo[n]
+  else if(bright&&normal[C]>.7)n=hi[n]
+  else if(dim||normal[C]<.74)n=lo[n]
+  else if(normal[C]>1.12)n=hi[n]
+  bands[j*32+i]=n
  }
- const result=Buffer.alloc(tile)
- for(let i=0;i<4096;i++){
-  let ix=(i>>6)*2*W+2*(i%64),offsets=[ix,ix+1,ix+W,ix+W+1].filter(t=>tex[4*t+3])
-  if(offsets.length<2)continue
-  for(let c=0;c<3;c++)result[4*i+c]=Math.round(offsets.reduce((a,t)=>a+tex[4*t+c],0)/offsets.length)
-  result[4*i+3]=255
+ for(let j=0;j<1024;j++){
+  let n=bands[j];if(n<0){
+   if(![1,-1,32,-32].some(k=>bands[j+k]>=0))continue
+   n=12
+  }
+  result.set([...ramp[n],255],4*j)
  }
  return result
 }
 const projected=Object.fromEntries(mesh.map(d=>[d.id,project(d)]))
-for(let k of keys)if(projected[430000+k])source[k]=projected[430000+k]
-process.stdout.write(Buffer.concat([...keys.map(k=>source[k]),...gear.map(g=>projected[g.model])]))
+function loot(k){
+ const record=parts[items[k].species]
+ if(record)return part(record)
+ // Existing hand-painted source sheets are read at twice the game grid.
+ let out=Buffer.alloc(4096)
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  let p=4*(128*y+2*x),c=[p,p+4,p+256,p+260].filter(q=>source[k][q+3]>=128)
+  if(c.length<2)continue
+  let q=c[Math.floor(c.length/2)]
+  out.set(source[k].subarray(q,q+3),(32*y+x)*4);out[(32*y+x)*4+3]=255
+ }
+ return out
+}
+process.stdout.write(Buffer.concat([...keys.map(k=>projected[430000+k]??loot(k)),...gear.map(g=>projected[g.model])]))

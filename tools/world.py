@@ -373,6 +373,11 @@ for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
 for r in range(3):
     for key in WET:
         a,h,b=here(r,key)
+        for u in range(-10,1):
+            for v in (-3,-2):
+                xx,_,zz=here(r,key,u,v)
+                put(xx,70,zz,'spruce_planks')
+                box(xx,71,zz,xx,73,zz,'air')
         for u in range(-16,17,8):
             xx,zz=xy(r,local(r,key)[0]+u,local(r,key)[1]-1)
             if paths[zz+HALF,xx+HALF]:continue
@@ -495,7 +500,11 @@ for row in DATA:
     elif kind=='node':
         i=row['id']
         if 6<=i<9:put(a,h,b,'grass_block')
-        if i>=9:put(a,h,b,'spruce_planks')
+        if i>=9:
+            box(a-1,h-2,b-1,a+1,h,b+1,'water')
+            box(a-1,h+1,b-1,a+1,h+3,b+1,'air')
+            entity('marker',a,h+1,b,['or.node','or.pool','or.n'+str(i),'or.catch_'+row['catch'].lower()])
+            continue
         box(a,h+1,b,a,h+3,b,'air')
         put(a,h+1,b,NODES[i][3])
         if 3<=i<6:

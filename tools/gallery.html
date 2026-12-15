@@ -46,7 +46,7 @@ select{min-height:42px;padding:0 9px}
 #outfit{position:absolute;inset:12% 0 16%;text-align:center;font-size:14px;color:#f4eacd}#fabric{display:block;height:75%;max-width:100%;margin:0 auto;image-rendering:pixelated}#outfit span{font-size:11px;color:#daeadf}
 @media(max-width:510px){.controls{left:5px;right:5px;gap:3px;justify-content:center}.controls button{padding:7px 6px;font-size:11px}#outfit{font-size:12px}#outfit span{font-size:10px}}
 </style>
-<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.10</small></header>
+<header><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#936934" stroke-width="2"><path d="M17 2 32 9V26L17 36 2 26V9Z M2 9 17 18 32 9M17 18V36M10 5 25 13V22L17 27 9 22V13L24 5"/></svg><strong>ORIGINS</strong><span>Armería</span><small>Tres reinos · Alfa 0.11</small></header>
 <main><section>
 <h1>Equipo por especie</h1><p>227 armas · 227 armaduras · 227 talismanes · 26 escudos</p>
 <div class="filter"><input id="search" type="search" placeholder="Buscar especie o pieza…" aria-label="Buscar especie o pieza"><select id="kind" aria-label="Tipo"><option value="">Todos los tipos</option></select><select id="role" aria-label="Clase"><option value="">Todas las clases</option></select></div>
@@ -98,7 +98,7 @@ function draw(canvas,item,a,b,scale=1){
 }
 const view=$('model');
 function paint(){draw(view,current,yaw,pitch,zoom)}
-function resize(){let d=Math.min(1.55,devicePixelRatio);view.width=Math.round(view.clientWidth*d);view.height=Math.round(view.clientHeight*d);paint()}
+function resize(){if(!view.clientWidth||!view.clientHeight)return;let d=Math.min(1.55,devicePixelRatio);view.width=Math.round(view.clientWidth*d);view.height=Math.round(view.clientHeight*d);paint()}
 new ResizeObserver(resize).observe(view);
 function setView(y,p){changeMode(false);spin=false;$('spin').textContent='Girar';yaw=y;pitch=p;zoom=1;paint()}
 function select(item){

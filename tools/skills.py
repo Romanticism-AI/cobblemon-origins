@@ -80,9 +80,12 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
         z=f['signature']
         effect=signature[z]
         assert effect in fx,(s,z,effect)
-        fn('show/'+n,menu(button('5 · '+z,45),s+' · '+effect+' · 20 s'),
+        stage=int(n[-1])
+        radius,limit,seconds=[(4,3,16),(5,4,18),(6,6,20)][stage-1]
+        fn('show/'+n,menu(button('5 · '+z,45),s+' · '+effect+f' · {seconds} s base · {radius} bloques · hasta {limit} enemigos'),
            menu('1 · '+t['action']+'  ',button('Alba · '+t['path_a']+' / '+t['follow_a'],71),
-                button('Ocaso · '+t['path_b']+' / '+t['follow_b'],72),'  ',score('path')))
+                button('Ocaso · '+t['path_b']+' / '+t['follow_b'],72),'  ',score('path')),
+           menu('Vínculo ',score('bond'),' / ',score('cap'),' · Especial con senda al 25% y ambos rasgos al 62%.'))
         def matches(pos,cat):
             return 'execute if items entity @s '+pos+' *[custom_data~{origins:{family:'+str(fam)+',slot:"'+cat+'"}}] run '+put('ready',1)
         fn('check/'+n,matches('weapon.mainhand','weapon'),matches('armor.chest','armor'),matches('armor.feet','armor'),
@@ -96,9 +99,15 @@ def combat(fn,say,menu,button,score,put,test,guard,call,save,dynamic,sid,classes
         link.append(test('temp',43,test('tune',1,special(perk))))
         fn('link/'+n,*link)
         support=effect in ('cura','purga','barrera','coraza','niebla','prisa')
-        fn('special/'+n,put('cd5',400),say(s+' · '+z,'aqua'),put('hp',3+int(n[-1])),test('tune',1,power(1)),
-           area(6,6),special(effect),team('regeneration 4 0') if support else call('damage'),
-           'particle minecraft:enchant ~ ~1 ~ 0.6 0.4 0.6 0.5 36')
+        particle=dict(water='splash',fire='flame',electric='electric_spark',ice='snowflake',grass='happy_villager',
+                      ghost='soul',rock='crit',flying='cloud',dragon='end_rod',psychic='witch').get(t['element'],'enchant')
+        modifiers=[test('bond',at,test('path',j,special(t[key+letter])))
+                   for key,at in [('path_','25..'),('follow_','62..')] for j,letter in enumerate('ab',1)]
+        fn('special/'+n,put('cd5',seconds*20),say(s+' · '+z,'aqua'),put('hp',3+stage),test('tune',1,power(1)),
+           area(radius,limit),special(effect),*modifiers,team('regeneration 4 0') if support else call('damage'),
+           test('mastery',2,buff('absorption 4 0')),
+           test('mastery',4,'effect give @a[distance=..6,gamemode=!spectator,tag=or.six] regeneration 6 0 true'),
+           'particle minecraft:'+particle+' ~ ~1 ~ .62 .48 .62 .04 18',call('build/cd5'))
     clear=['effect clear '+group+' poison','effect clear '+group+' slowness']
     fn('relief','execute store result score @s or.life run data get entity @s Health 10',test('life','..99',buff('instant_health 1 0')))
     fn('remedy','execute if data entity @s active_effects[{id:"minecraft:poison"}] run return run '+buff('instant_health 1 0'),

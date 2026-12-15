@@ -28,20 +28,22 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 
 ## Recursos compartidos
 
-El mundo tiene 495 nodos en grupos de tres. Hay 159 en Articuno, 165 en Zapdos y 171 en Moltres si se cuentan las fronteras según la coordenada central de cada lugar. Golpea el bloque señalado con la herramienta de ORIGINS. Para pescar se golpea el punto luminoso del muelle con la caña. La mecánica de los nodos es común a los cuatro oficios. No rompas el escenario.
+El mundo tiene 495 nodos en grupos de tres. Hay 159 en Articuno, 165 en Zapdos y 171 en Moltres si se cuentan las fronteras según la coordenada central de cada lugar. Golpea el bloque señalado con la herramienta de ORIGINS. En pesca, lanza la caña a las burbujas. No rompas el escenario.
 
 | Oficio | Grado I | Grado II | Grado III | Secundario |
 |---|---|---|---|---|
 | Mining | Copper · 30 s | Iron · 48 s | Star Quartz · 75 s | Sal de veta |
 | Woodcutting | Oak · 35 s | Cedar · 55 s | Ironwood · 80 s | Resina |
 | Farming | Flax · 28 s | Sage · 40 s | Sun Lily · 65 s | Polen |
-| Fishing | Alga de Magikarp · 32 s | Estría de Shellder · 50 s | Velo de Frillish · 70 s | Nácar |
+| Fishing | Alga de ribera · 32 s | Nácar de remanso · 50 s | Seda de corriente · 70 s | Nácar |
 
-Los 90 nodos acuáticos están repartidos entre los 18 muelles. Los 36 del primer grado recogen algas enredadas en los fondos de Magikarp. Los 27 del segundo recuperan estrías de concha desprendidas de Shellder. Los 27 del tercero recogen fibras del velo de Frillish. Son rastros que transporta el agua. El nodo no garantiza una aparición de la especie junto al muelle.
+Lanza la caña de oficio del grado adecuado desde la mano principal o usa una Poké Rod. Con la Poké Rod el grado depende de tu experiencia. Cuando la boya alcanza el centro, la línea se recoge y emerge el ejemplar. Cada aparición válida consume un uso del sedal, suma 1 XP de pesca y agota ese remolino. La reserva se decide por el primer flotador válido. Si el encuentro falla, conservas el uso. Repara por dos unidades de cobre en el taller.
+
+El jugador que derrota al ejemplar con su personaje recibe su parte especial y de dos a cuatro unidades del material de corriente. Los ejemplares de remolino no admiten captura con Poké Ball. El 65% de los encuentros de hábitat y rastreo se mantiene. El agua libre con caña ordinaria solo entrega plantas comunes. El caldo utiliza alga de ribera y la planta del grado correspondiente.
 
 Cada grado aporta su ingrediente a engastes y catalizadores. Cooking usa dos algas del primer grado y una unidad de Flax, Sage o Sun Lily. Con la caña ordinaria, las tablas de pesca del mundo entregan algas, hierba marina o nenúfares. Esas plantas carecen de grado y no pagan recetas del oficio.
 
-El primer golpe válido reserva el nodo durante tres segundos. Cada golpe válido renueva la reserva. Si dejas pasar ese tiempo, se pierde el progreso. Tres puntos completan la extracción. Una herramienta de grado superior aporta dos puntos por golpe. Espera al menos 0,4 segundos entre golpes. La apariencia del nodo cambia para todos hasta la regeneración. Los tiempos cuentan con el área cargada, a 20 ticks por segundo.
+En minería, tala y cultivo, el primer golpe válido reserva el nodo durante tres segundos. Cada golpe válido renueva la reserva. Si dejas pasar ese tiempo, se pierde el progreso. Tres puntos completan la extracción. Una herramienta de grado superior aporta dos puntos por golpe. Espera al menos 0,4 segundos entre golpes. La apariencia del nodo cambia para todos hasta la regeneración. Los tiempos cuentan con el área cargada, a 20 ticks por segundo.
 
 Al ver las partículas verdes, asesta el último golpe para añadir 12 a la tirada. La ventana se abre aproximadamente 0,6 segundos después del golpe previo y dura medio segundo. Si fallas, mantienes el rendimiento normal.
 

@@ -3,7 +3,7 @@ import json,subprocess
 from io import BytesIO
 from PIL import Image
 from trades import CAT,GEAR,SPEC
-from cosmetics import NS,ROOT
+from cosmetics import NS,ROOT,rows
 from models import write,palette
 from heraldry import BOOK
 from geometry import sculpt
@@ -27,7 +27,7 @@ def textures():
             code=int(d['series'])*10+int(d['stage'])
             for j,kind in enumerate(('ring','pendant','relic'),1):
                 mesh.append(dict(id=430000+1000*j+code,kind=kind,colors=colors,cubes=jewels(d,kind)))
-    head=json.dumps(dict(keys=keys,gear=GEAR,items=CAT,book=BOOK,mesh=mesh),separators=(',',':')).encode()+b'\n'
+    head=json.dumps(dict(keys=keys,gear=GEAR,items=CAT,book=BOOK,mesh=mesh,parts={d["species"]:d for d in rows("anatomy")}),separators=(',',':')).encode()+b'\n'
     raw=bytearray(head)
     for j in range(14):
         with Image.open(art/f'{j}.webp') as sheet:
@@ -55,14 +55,21 @@ def textures():
     data=subprocess.run(['node',str(ROOT/'tools/forge.mjs')],input=raw,capture_output=True)
     if data.returncode:raise RuntimeError(data.stderr.decode())
     ids=[430000+k for k in keys]+[g['model'] for g in GEAR]
-    stride=64*64*4
+    stride=32*32*4
     assert len(set(ids))==len(ids)==1671 and len(data.stdout)==stride*len(ids)
     result={}
     for i,k in enumerate(ids):
-        im=Image.frombytes('RGBA',(64,64),data.stdout[stride*i:stride*(i+1)])
+        im=Image.frombytes('RGBA',(32,32),data.stdout[stride*i:stride*(i+1)])
         assert im.getbbox() and im.getextrema()[3]==(0,255)
         buf=BytesIO()
-        im.save(buf,format='PNG',compress_level=6)
+        # Encode 15 opaque indices + one transparent index, without dithering.
+        alpha=im.getchannel('A')
+        opaque=im.convert('RGB')
+        opaque.paste(opaque.getpixel(next((x,y) for y in range(32) for x in range(32) if alpha.getpixel((x,y)))),mask=alpha.point(lambda x:255-x),box=(0,0,32,32))
+        indexed=opaque.quantize(colors=15,dither=Image.Dither.NONE)
+        indexed.putpalette((indexed.getpalette()+[0]*48)[:48])
+        indexed.paste(15,mask=alpha.point(lambda x:255-x),box=(0,0,32,32))
+        indexed.save(buf,format='PNG',bits=4,transparency=15,compress_level=6)
         result[k]=buf.getvalue()
     assert len(set(result.values()))==len(result)
     return result

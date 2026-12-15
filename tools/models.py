@@ -312,7 +312,7 @@ def export():
     from pixels import textures
     artwork=textures()
     with ZipFile(BUILD/'ORIGINS-Volumen.zip','w') as solids, ZipFile(packfile,'w') as z, ZipFile(BUILD/'ORIGINS-Blockbench.zip','w') as bb:
-        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.10  •  Taller de los tres reinos'}})
+        write(z,'pack.mcmeta',{'pack':{'pack_format':34,'description':'ORIGINS 0.11  •  Taller de los tres reinos'}})
         write(solids,'pack.mcmeta',dict(pack=dict(pack_format=34,description='ORIGINS · Capa 3D opcional sobre Models')))
         for d in sorted(designs(),key=lambda x:x['model']):
             id=d['id']
@@ -368,7 +368,7 @@ def export():
         assert set(overlay.namelist())<=set(src.namelist())
         for path in src.namelist():
             if path=='pack.mcmeta':
-                write(full,path,dict(pack=dict(pack_format=34,description='ORIGINS 0.10 · Armería 3D completa')))
+                write(full,path,dict(pack=dict(pack_format=34,description='ORIGINS 0.11 · Armería 3D completa')))
             else:
                 write(full,path,(overlay if path in overlay.NameToInfo else src).read(path))
     assert len(masks)==len(atlas)==227 and len(shapes)==len(catalogue)==707

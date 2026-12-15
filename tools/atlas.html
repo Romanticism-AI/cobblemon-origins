@@ -43,7 +43,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 #choices button.sel{background:#185650;color:white}#choices b{display:block}#choices span{font-size:13px}
 #paths button:disabled{opacity:.56;cursor:default}#charm{width:auto;accent-color:#145651}
 </style>
-<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.10 · Simulador local</small></header>
+<header><svg viewBox="0 0 44 44" fill="none" stroke="#f4ce8e" stroke-width="2"><circle cx="22" cy="22" r="19"/><path d="M22 4L27 18L40 22L27 27L22 40L17 27L4 22L17 18Z"/><circle cx="22" cy="22" r="3"/></svg><b>ORIGINS</b> Atlas de vínculos <small>Alfa 0.11 · Simulador local</small></header>
 <main>
 <aside><div id="filters"><input id="query" placeholder="Buscar especie o pieza" aria-label="Buscar especie o pieza">
 <select id="realm" aria-label="Reino"><option value="">Tres reinos</option><option>Articuno</option><option>Zapdos</option><option>Moltres</option></select>
@@ -63,7 +63,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 <input type="range" id="level" min="1" max="10" value="10" aria-label="Nivel humano">
 <div class="split"><label><small>Clase</small><select id="role"></select></label><label><small>Tope hipotético</small><select id="cap"><option value="0">0%</option><option value="62">62%</option><option value="94" selected>94%</option><option value="100">100%</option></select></label></div>
 <div class="line" id="paths"></div><div id="choices"></div><p class="muted">Elige una habilidad y una variante. Reasignar las cuatro variantes cuesta 6 fichas. Activa la barra desde /trigger origins.</p></div>
-<div class="card stats"><h2>Atributos · propuesta</h2><p>Simulación de balance. Estos puntos y maestrías aún no se aplican en el datapack.</p><div id="allocation"></div>
+<div class="card stats"><h2>Atributos del personaje</h2><p>Planifica aquí y asigna los puntos en el juego con /trigger origins set 190. Desde nivel 2 recibes un punto por nivel. El taller permite restablecerlos por 6 fichas.</p><div id="allocation"></div>
 <label><small>Maestría · nivel 7</small><select id="mastery"></select></label>
 <p class="muted" id="cost"></p></div>
 <div class="card"><small>En el servidor</small><div id="cmd"></div></div>
@@ -72,7 +72,7 @@ code{display:block;background:#eef1eb;padding:8px;border-radius:5px;font-size:12
 const data=/*CATALOG*/;
 const $=id=>document.getElementById(id), all=data.gear, roles=[...new Set(data.roles.map(x=>x.role))];
 const names=['potencia','temple','agilidad','espiritu'],labels=['Potencia','Temple','Agilidad','Espíritu'];
-const special=['Impacto · +2 potencia y −1 alcance','Presencia · +2 alcance y −1 potencia','Cadencia · −2 s de espera y −1 s de duración','Persistencia · +3 s de duración y +1 s de espera'];
+const special=['Impacto · +2 daño con equipo compatible y 50% de vínculo','Presencia · +2 salud y 4 s de absorción al usar la especial','Cadencia · −1 s en habilidades de clase','Persistencia · la especial regenera al grupo durante 6 s'];
 const capFirst=s=>s.charAt(0).toUpperCase()+s.slice(1),opt=(v,n=v)=>new Option(n,v);
 for(const r of roles){$('role').add(opt(r));$('pref').add(opt(r))}
 for(let n=1;n<=9;n++)$('gen').add(opt(n,'Generación '+n));
@@ -115,7 +115,7 @@ function render(){
  let pair=t?[t.path_a,t.follow_a,t.path_b,t.follow_b]:[];
  const route=(i,n)=>`<button class="route ${fork===n?'chosen':''}" data-fork="${n}"><small>${n}</small>${[0,1].map(j=>`<div class="node ${depth<j+2?'locked':''}"><b>${steps[j+1]}% · ${pair[i+j]}</b><span>${data.effects[pair[i+j]]}</span></div>`).join('')}</button>`;
  $('tree').innerHTML=t?rank(1,f.signature+' · 1 + '+t.action)+'<div class="split">'+route(0,'alba')+route(2,'ocaso')+'</div>'+rank(4,'Dominio · +1 potencia y ambos efectos en 4')+rank(5,'Resonancia · +1 potencia adicional')+rank(6,'Plenitud · 4 suma el primer efecto de la otra senda y −1 s de espera de clase')+'<p class="muted line">Selecciona Alba u Ocaso. Se muestra el máximo que permite tu nivel con la pieza equipada y en buen estado.</p>':'<p>Esta especie tiene equipo ordinario. Estudia su familia para fabricarlo. No concede técnicas de vínculo.</p>';
- $('paths').innerHTML=path.map((b,i)=>`<button data-b="${i}" class="${i===slot?'sel':''}" ${+b.level>l?'disabled':''}><b>${b.slot} · ${b.name} · Nv. ${b.level}</b><span>${b.description}</span></button>`).join('')+`<div class="node ${depth<1?'locked':''}"><b>5 · ${t?f.signature:'Técnica de vínculo'}</b> · Nv. 2<span>${depth?'Técnica familiar · 20 s':'Requiere compañero, 10% y equipo familiar'}</span></div>`;
+ $('paths').innerHTML=path.map((b,i)=>`<button data-b="${i}" class="${i===slot?'sel':''}" ${+b.level>l?'disabled':''}><b>${b.slot} · ${b.name} · Nv. ${b.level}</b><span>${b.description}</span></button>`).join('')+`<div class="node ${depth<1?'locked':''}"><b>5 · ${t?f.signature:'Técnica de vínculo'}</b> · Nv. 2<span>${depth?'Técnica familiar · '+(14+2*Number(e.stage)-stats[3])+' s':'Requiere compañero, 10% y equipo familiar'}</span></div>`;
  let left=l-1-stats.reduce((a,b)=>a+b,0);
  $('allocation').innerHTML=`<small>Por asignar · ${left}</small>`+stats.map((x,i)=>`<div class="row">${labels[i]} <div class="flex"><button data-a="${i}" data-d="-1" ${x?'':'disabled'}>−</button><b class="rank">${x}/3</b><button data-a="${i}" data-d="1" ${left&&x<3?'':'disabled'}>+</button></div></div>`).join('');
  const old=$('mastery').value;
@@ -130,11 +130,11 @@ function render(){
  if(depth>=3&&slot===2||depth>=4&&slot===3)mods.push(pair[chosen?1:3]);
  if(depth===6&&slot===3)mods.push(pair[chosen?2:0]);
  const unique=mods;
- let power=3+stats[0]+(depth>=4)+(depth>=5)+(m===0?2:m===1?-1:0),radius=4+stats[1]+(m===0?-1:m===1?2:0);
- let duration=3+stats[3]+(m===2?-1:m===3?3:0),cd=+ar.seconds-.75*stats[2]-(depth===6)+(m===2?-2:m===3?1:0);
- const range=radius+(['frost','retreat'].includes(ar.key)?0:ar.key==='smite'?5:({Hunter:9,Mage:4,Rogue:-1}[role]||0));
- $('summary').innerHTML=`<h3>${ar.name} · ${role}</h3><p>${ar.description}</p>${pick?'<p><b>'+v[pick+'_name']+'</b> · '+v[pick+'_description']+'</p>':''}${charm&&slot===2?'<p>Talismán · '+data.effects[perk]+'</p>':''}<p>Simulación de balance · Potencia base ${power} · Alcance ${range} bloques · Duración base ${duration} s · Espera ${cd} s</p>`+unique.map(x=>`<p class="line"><strong>${capFirst(x)}</strong> · ${data.effects[x]}</p>`).join('');
- $('cmd').innerHTML=[['Menú',1],['Estudiar',2],...(t?[['Pactar',3]]:[]),['Forjar arma',61],['Forjar armadura',62],['Talismán',63],...(e.kit.some(x=>x.slot==='shield')?[['Escudo',64]]:[]),...(e.stage>1?[['Mejorar arma',65],['Mejorar armadura',66],['Mejorar talismán',67]]:[]),...path.flatMap((b,i)=>choices[b.key]&&l>=[2,4,7,10][i]?[[b.name,51+2*i+(choices[b.key]==='b'?1:0)]]:[]),[ar.name,40+Number(ar.slot)],...(depth?[[f.signature,45]]:[])].map(([label,n])=>'<small>'+label+'</small><code>/trigger origins set '+n+'</code>').join('');
+ let extra=stats[0]+(depth>=4)+(depth>=5)+(m===0&&depth>=3?2:0),health=20+2*stats[1]+(m===1?2:0);
+ let cd=Math.max(1,+ar.seconds-.5*stats[2]-(depth===6)-(m===2)),ultimate=14+2*Number(e.stage)-stats[3];
+
+ $('summary').innerHTML=`<h3>${ar.name} · ${role}</h3><p>${ar.description}</p>${pick?'<p><b>'+v[pick+'_name']+'</b> · '+v[pick+'_description']+'</p>':''}${charm&&slot===2?'<p>Talismán · '+data.effects[perk]+'</p>':''}<p>Salud máxima ${health} · Daño adicional de clase +${extra} · Espera ${cd} s</p><p>Se presupone equipo compatible y el porcentaje de vínculo elegido. Algunas variantes modifican la espera.</p>${t?`<p><b>${f.signature}</b> · ${ultimate} s · ${3+Number(e.stage)} bloques · hasta ${[3,4,6][e.stage-1]} enemigos. La especial suma el primer rasgo de la senda al 25% y el segundo al 62%.</p>`:''}<p>Vínculo por avance +${5+stats[3]} hasta el límite.</p>`+unique.map(x=>`<p class="line"><strong>${capFirst(x)}</strong> · ${data.effects[x]}</p>`).join('');
+ $('cmd').innerHTML=[['Menú',1],['Atributos',190],...stats.flatMap((v,i)=>v?[[labels[i]+' × '+v,191+i]]:[]),...(m>=0?[[special[m].split(' ·')[0],195+m]]:[]),['Estudiar',2],...(t?[['Pactar',3]]:[]),['Forjar arma',61],['Forjar armadura',62],['Talismán',63],...(e.kit.some(x=>x.slot==='shield')?[['Escudo',64]]:[]),...(e.stage>1?[['Mejorar arma',65],['Mejorar armadura',66],['Mejorar talismán',67]]:[]),...path.flatMap((b,i)=>choices[b.key]&&l>=[2,4,7,10][i]?[[b.name,51+2*i+(choices[b.key]==='b'?1:0)]]:[]),[ar.name,40+Number(ar.slot)],...(depth?[[f.signature,45]]:[])].map(([label,n])=>'<small>'+label+'</small><code>/trigger origins set '+n+'</code>').join('');
 
 }
 for(const id of ['realm','gen','pref','kind','query'])$(id).oninput=filter;

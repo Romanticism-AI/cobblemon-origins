@@ -2,11 +2,14 @@
 The same solids feed the Minecraft export, editor files and orbit viewer.
 """
 from math import cos, sin, pi
-from heraldry import anatomy,pattern,INK
+from heraldry import anatomy,pattern,INK,BOOK
 
 
 def sculpt(item, state='idle'):
     kind, f, n = item['kind'],item['family'],int(item['stage'])
+    profile=BOOK[item['species']]
+    edge=profile['outline'][:-1]
+    cut=int(profile['outline'][-1])
     marks=pattern(item['species'])
     # Palette indices: shadow, body, accent, light, dark body, edge, bright accent, leather.
     cubes=[]
@@ -41,13 +44,16 @@ def sculpt(item, state='idle'):
                 3 if i==length-1 else c)
 
     if kind=='charm':
-        # A cut stone and a raised five-pixel family crest under a hinged bail.
+        # Narrow waist and pendant cut.
         cut=int(item['series'])%5
         for j in range(-5,6):
             end=max(0,abs(j)-2)
-            w=5.35+.19*n-end*(.57+.14*cut)
+            w=4.96+.16*n-end*(.55+.13*cut)-(.24*abs(j) if edge in ('tuft','leaf','spike') else 0)
             if cut==0 and j<0:w+=j*.39
             if cut==3 and j>0:w-=.25*j
+            w=max(1.42,w)
+            if j==-5:w=max(w,2.49)
+            if j==4:w=max(w,3.12)
             box(0,j-.5,0,w*2,1,1.45,0)
             box(0,j-.5,.91,w*2-.54,1,.5,2 if abs(j)==5 else 4)
             for s in both:
@@ -119,27 +125,42 @@ def sculpt(item, state='idle'):
                 for j in range(3): box(s*(2.4+j),low+.4+j*.7,-.18,1,2.5+j*.75,.8,4)
             if f=='dreepy': box(s*1.6,low+.8,0,.9,2.5,1.8,4)
             if f=='weedle' and n==3: box(2.6*s,low+1.5,0,.62,3,.8,3)
-        length=6+n if dagger else 7+n
-        if spear: length-=1
-        curve={'rattata':.6,'zubat':-.7,'sneasel':1.4,'snorunt':0,'scyther':2.2,
-               'croagunk':1.65,'houndour':-.82,'sandile':.15,'torchic':.7,'gastly':-.4}.get(f,0)
+        # The blade is lofted from a spine and two differently ground edges.
+        # Long profiles share a socket but the leading edge follows the source material.
+        hook=edge in ('claw','fang','tuft','beak','horn','bat','blade','curl','flame')
+        fork=edge in ('ear','fin','antler','lobe','rib','vent','fan','wing')
+        broad=edge in ('slab','ice','crag','shell','plate','leaf','dome','salt')
+        length=(9 if dagger else 12 if spear else 14)+n
+        last=0
         for i in range(length):
             t=i/(length-1)
-            x=curve*(4*t*t-2*t)
-            y=low+.45+i*.96
-            w=(1.7+.22*n)*(1-.72*t**3)
-            if f in ('snorunt','dreepy'): w=(3.9+n*.32)*(1-t*.84)
-            if spear and f!='dreepy': w*=1.6*(1-abs(t-.47))
-            if f=='scyther' and n==2: w*=1.48
-            if i and abs(x-last)>.5:
-                box((last+x)/2,y-.46,0,abs(x-last)+.35,.62,1,1)
+            y=low+.52+i*.79
+            x=(2.15+.36*cut)*(t*t*1.7-.7*t) if hook or dagger else .29*(cut-2)*sin(t*pi)
+            if f=='scyther':x=5*t*t-1.6*t
+            w=(1.32+.08*n+.44*broad)*max(.14,1-t**(2 if dagger else 4))
+            if spear:w=(.39+1.55*sin(pi*t)**1.7)*(1-.57*t)
+            if hook:w*=1.1-.3*t
+            if i and abs(x-last)>.47:box((x+last)/2,y-.37,0,abs(x-last)+.37,.65,1,1)
             last=x
-            box(x,y,0,w,.96,1.12,1)
-            box(x+w/2,y,0,.52,.96,.71,3 if i%3 else 5)
-            if i<length-1: box(x-w/2,y,0,.81 if f=='sandile' and i%2 else .43,.96,.72,4)
-            if i%2==0: box(x,y,.56,.38,.9,.15,2)
-            if f=='charmander' and i in (2,4,6): plume(x-1,y,0,-1,1,n,2)
-            if f=='gastly' and i%3==1: bud(x-.71,y,-.1,.55,4)
+            box(x,y,0,w*2,.82,1.08-.41*t,1)
+            box(x-w+.04,y,0,.54,.82,1.09-.39*t,4 if i%4 else 7)
+            box(x+w,y,0,.47,.82,.71-.31*t,3 if i<length//2 or i>=length-3 else 5)
+            if i<length-2:
+                for sign in both:box(x-w*.36,y,sign*(.57-.19*t),.43,.82,.25,2 if i>1 else 7)
+            if i in (2,3,4) and fork:
+                for sign in both:
+                    for j in range(1,1+min(4,i-1+cut//2)):
+                        box(x+sign*(w+j*.52),y+j*.63,-.26,.71,1.24,.66,5 if j==i-1 else 7)
+            if edge in ('flame','crag','thorn','spike') and i in (3,6,9):
+                plume(x-w+.23,y,-.22,-1,1,n+1,2)
+        # Counterweight and open knuckle guard.
+        for sign in both:
+            box(sign*1.24,low-.58,0,.66,1.88,1.32,2)
+            if spear:
+                for j in range(4):
+                    box(sign*(1.58+.33*j),low-.49-j*.48,0,.75,.93,.94,7 if j==3 else 1)
+        if dagger:
+            for j in range(6):box(-1.34-.79*sin(j*pi/5),-2.96-.66*j,0,.81,.87,.96,2 if j in (0,5) else 4)
         box(0,low,.84,2.5,2.55,.6,4)
         badge(0,low,1.2,.44)
     elif kind in ('wand','staff','whip'):
@@ -276,7 +297,25 @@ def sculpt(item, state='idle'):
     else:
         cape=kind=='cloak'
         tunic=kind=='robe'
-        box(0,.4,0,8,10,4.6,0)
+        # An empty collar, back yoke, articulated waist and separate fronts.
+        box(0,-.78,0,6.58,7.74,4.27,0)
+        box(0,4.72,-2.04,7.65,3.24,1.1,7)
+        for side in both:
+            box(2.91*side,4.76,0,2.07,3.55,4.23,1)
+            for j in range(4):
+                box((1.86+.44*j)*side,5.57-.44*j,2.21,1.22,1.45,1.19,4)
+                box((1.86+.44*j)*side,6.18-.44*j,2.67,1.21,.44,1.03,2)
+            if tunic or cape:
+                for j in range(6):
+                    x=(1.12+.28*j)*side
+                    box(x,-3.84-.73*j,-1.2,2.32+.36*j,1.05,4+j*.29,1 if j<5 else 7)
+                    box(x,-3.84-.73*j,1.06+.13*j,2.19+.36*j,.98,.72,4 if j==5 else 1)
+                    box(x-side*(.98+.18*j),-3.84-.73*j,1.53+.13*j,.49,1.03,.55,2)
+            else:
+                for j in range(3):
+                    box((2.1+.35*j)*side,-4.46-.96*j,.24,3.4-.27*j,1.21,5.75+.11*j,4)
+                    box((2.1+.35*j)*side,-4.79-.96*j,3.19,3.32-.27*j,.46,.63,2)
+
         for s in both:
             box(s*4,4.55,0,4,2.75,5.6,4)
             box(s*5.7,2.58,0,2.9,3.15,4.98,1)
@@ -294,7 +333,7 @@ def sculpt(item, state='idle'):
             w=8-(min(i,3)*.44)+max(i-3,0)*(.72 if not tunic else 2)
             box(0,4-i*1.73,0,w,1.67,5.05+.13*i,1 if i%2 or tunic else 4)
             if not tunic: box(0,3.25-i*1.73,2.65+.065*i,w,.32,.4,5)
-        box(0,5.26,0,3.77,1.77,3.2,0)
+        box(0,4.98,-2.57,5.9,1.81,.61,2)
         for s in both:
             box(2.6*s,5.52,.55,1.42,1.66,4.85,2)
             for i in range(4): box(s*(2.95-.75*i),4.78-i*.76,2.98,1.15,1,.65,2)
@@ -425,6 +464,57 @@ def sculpt(item, state='idle'):
         for j in range(4):box(0,-7.78-j*.89,0,1.38,.31,1.38,7 if j%2 else 2)
         bud(0,-11.26,0,.97,2)
     anatomy(box,item)
+    # Fit each grip to a longer wooden haft, with a contrasting ferrule.
+    if kind in ('wand','staff','whip'):
+        length=5.4 if kind=='staff' else 2.4 if kind=='wand' else 1.4
+        box(0,-7.25-length/2,0,1.16,length+.42,1.16,7)
+        box(0,-7.1-length,0,1.64,.76,1.64,2)
+        box(0,-7.67-length,0,.93,.66,.93,1)
+        if kind!='whip':
+            for j in range(6):
+                box(.58*cos(j*.83),-2.14+.66*j,.58*sin(j*.83),.58,.84,.58,2)
+    if kind=='shield':
+        for side in both:
+            for j in range(5):
+                box(side*(2.87+.45*j),3.25-j*.8,1.35,1.2,1.04,.95,7 if j%2 else 2)
+        box(0,-5.86,0,3.83,2.11,2.18,4)
+        box(0,-7.03,0,1.94,.88,1.75,2)
+    if kind=='charm':
+        box(0,6.4,-.84,1,3.2,1,7)
+        box(0,8.2,-.83,1.52,.78,1.56,2)
+    if kind in ('gauntlets','boots'):
+        for sign in both:
+            x=sign*(3.45 if kind=='boots' else 3.76)
+            for j in range(3):
+                box(x,5.1+j*.52,0,5.4+.29*j,.71,5.03+j*.27,2 if j==2 else 4)
+                box(x+sign*2.34,4.55-j*1.39,1.32,1.11,1.12,2.65,7)
+    if kind in ('bow','crossbow'):
+        for sign in both:
+            for j in range(4):
+                a=sign*(1.34+j*.96)
+                x=1.81+j*.32 if kind=='crossbow' else .79+j*.26
+                limb(x,a,-.68,2.2-j*.31,1.33,1.45,7 if j%2 else 4)
+    if f=='squirtle' and kind in ('shield','chestplate'):
+        for j in range(-2,3):
+            for i in range(-1,2):
+                if abs(j)==2 and i:continue
+                x,y=2.42*i,1.74*j-.64*abs(i)
+                z=(4.43 if kind=='chestplate' else 2.04)-.26*abs(i)-.22*abs(j)
+                for u in (-1,0,1):
+                    box(x,y+u*.51,z,2.41-.55*abs(u),.62,1.24,0)
+                    box(x,y+u*.49,z+.56,2.08-.55*abs(u),.52,.66,7 if n==3 else 1)
+                box(x-.43,y+.53,z+.91,.93,.23,.17,2 if n==1 else 5)
+    if f=='charmander' and n==3 and kind in ('robe','focus_sword'):
+        for sign in both:
+            for j,h in enumerate([3,5,6,7,6,4]):
+                x=(3.28+j*.91 if kind=='robe' else 1.3+j*.64)*sign
+                y=(4.5 if kind=='robe' else -1.7)+j*.57
+                z=-2.12 if kind=='robe' else -.77
+                u=1 if kind=='robe' else .62
+                box(x,y,z,u*1.21,h*u*.72,1.2,7)
+                box(x,y+h*u*.35,z,u*1.24,.73,1.55,1)
+                box(x,y-h*u*.35,z,u*1.22,.54,1.36,4)
+
     # Separate coincident external faces of overlapping cuboids to avoid depth shimmer.
     planes={}
     for b in cubes:

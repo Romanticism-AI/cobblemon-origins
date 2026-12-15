@@ -1,4 +1,4 @@
-# Armería 0.10
+# Armería 0.11
 
 La galería interactiva permite filtrar por especie, pieza y rol, girar la vista, cambiar de categoría y comparar evoluciones. La exportación de Blockbench se organiza por familia y etapa. Abre los archivos .bbmodel para editar las geometrías. Ninguno de estos dos recursos se instala en Minecraft.
 
@@ -12,9 +12,9 @@ Los controles automáticos verifican la continuidad de los sólidos, los estados
 
 ## Inventario ilustrado
 
-Los 227 materiales propios y 56 recursos, derivados y productos se extraen de láminas originales del proyecto. El atlas de expedición incrusta los mismos PNG transparentes de 64 × 64 que usa el paquete base. Para comprobarlo, busca Squirtle, Wartortle, Oshawott y Dewott y observa respectivamente las placas marrones, el borde alado, la concha y el par de valvas. Los nombres de los materiales toman como referencia [Squirtle Hull](https://wiki.pokexgames.com/Squirtle_Hull) y [NPC Hugh](https://wiki.pokexgames.com/NPC_Hugh_(Itens)). Las ilustraciones son propias de ORIGINS.
+El atlas, la galería y el paquete de sprites leen el mismo conjunto de 1.671 PNG de 32 × 32 píxeles. Cada índice tiene 4 bits. La entrada 15 es transparente. Las superficies del equipamiento se proyectan directamente sobre la cuadrícula con contorno y sombras planas.
 
-En la revisión 0.10 se renovaron los tres materiales de pesca y 38 ilustraciones de drops. Los otros 189 drops conservan su lámina individual de la entrega anterior. Las 707 piezas de la armería se proyectan desde sus volúmenes para generar el sprite. Los 681 accesorios usan volúmenes propios para componer los iconos, sin agregar modelos equipables. El contorno y las superficies del metal se calculan al proyectar cada conjunto de cubos.
+El archivo `content/anatomy.tsv` selecciona 71 partes anatómicas con perfiles de píxel y paletas propias. Las otras 156 conservan su ilustración de base y se compilan en la nueva cuadrícula. Las siluetas relacionadas comparten patrones. Las geometrías cambian según clase de objeto, etapa y rasgos.
 
 ### Cómo se construye cada diseño
 

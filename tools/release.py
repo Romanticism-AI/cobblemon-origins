@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.10.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.11.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -57,7 +57,14 @@ def address(s):
 def xyz(s):
     x,y,z=s['pos']
     return f'{x} / {y+1} / {z}'
-drops=[['Especie','Material especial','Probabilidad (%)','Skinning','Encuentro','Lugares y coordenadas X Y Z','Referencia de familia']]
+fishing=[['Reino y muelle','Flotador X / Y / Z','Grado','Pesca mínima','Tiempo en segundos','Especie','Parte garantizada','Material adicional']]
+for d in DATA:
+    if 'catch' not in d:continue
+    t=d['id']-9
+    n=next(n for n,v in SPEC.items() if v['s']==d['catch'])
+    fishing.append([address(d),xyz(d),t+1,[0,6,16][t],NODES[d['id']][5],d['catch'],CAT[n]['name'],d['name']])
+assert len(fishing)==91
+drops=[['Especie','Material especial','Probabilidad en hábitat o rastreo (%)','Skinning','Encuentro','Lugares y coordenadas X Y Z','Referencia de familia']]
 for n,d in SPEC.items():
     ref=CAT[n]['ref']
     sites=' | '.join(address(s)+' '+xyz(s) for s in DATA if s['kind']=='home' and s['name']==d['family'])
@@ -100,7 +107,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.write(ROOT/'README.md','LEEME.md')
     for path in [*sorted((ROOT/'docs').glob('*.md')),*sorted((ROOT/'content').glob('*.tsv'))]:
         z.write(path,path.relative_to(ROOT).as_posix())
-    for title,rows in [('Drops',drops),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Exploración',routes)]:
+    for title,rows in [('Drops',drops),('Pesca',fishing),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Exploración',routes)]:
         z.writestr('Tablas/'+title+'.csv',csv_text(rows))
     for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip','ORIGINS-3D.zip']:
         z.write(BUILD/name,name)
@@ -119,6 +126,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.write(BUILD/'ORIGINS-Models.zip','Tres-Coronas/resources.zip')
     z.writestr('SHA1-recursos.txt',hashlib.sha1((BUILD/'ORIGINS-Models.zip').read_bytes()).hexdigest()+'\n')
     assert [tags['or.'+t] for t in ('hab','node','sage','shop','arena','egg','res','post','hunt','hub')]==[283,495,1,7,9,3,18,6,24,1]
+    assert tags['or.pool']==90
     assert tags['or.discovery']==len(LANDMARKS)==115 and tags['or.day']==tags['or.night']==51
     assert {('or.hab' if d['kind']=='home' else 'or.node',*d['pos']) for d in DATA if d['kind']!='site'}==places
 with ZipFile(release) as z:

@@ -80,6 +80,12 @@ def write_advancements(pack):
     def on_kill(path,tag,kind=None):
         entity=dict(nbt=tag)
         if kind:entity['type']=kind
+        if path.startswith('drop/') and 'fish/win/'+path.split('/')[1] in functions:
+            alt='fish/win/'+path.split('/')[1]
+            match=dict(condition='minecraft:entity_properties',entity='this',predicate=entity)
+            hook=dict(condition='minecraft:entity_properties',entity='this',predicate=dict(nbt='{Tags:["or.angled"]}'))
+            pack.writestr('data/origins/advancement/'+alt+'.json',json.dumps(dict(criteria=dict(win=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=[match,hook]))),rewards=dict(function='origins:'+alt))))
+            entity=[match,dict(condition='minecraft:inverted',term=hook)]
         obj=dict(criteria=dict(win=dict(trigger='minecraft:player_killed_entity',conditions=dict(entity=entity))),rewards=dict(function='origins:'+path))
         pack.writestr('data/origins/advancement/'+path+'.json',json.dumps(obj))
     for n,d in SPEC.items():

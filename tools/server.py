@@ -271,6 +271,10 @@ def build():
     quality()
     from discovery import discovery
     discovery()
+    from fishing import fish,awards
+    fish()
+    from talents import allocate
+    allocate()
     with ZipFile(BUILD/'ORIGINS-Data.zip','w',ZIP_DEFLATED) as pack:
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in
@@ -283,6 +287,7 @@ def build():
         trims(pack)
         write_advancements(pack)
         modifiers(pack)
+        awards(pack)
         pack.writestr('data/origins/item_modifier/repair.json',json.dumps(dict(function='minecraft:set_damage',damage=1.0,add=False)))
         for tag in ('load','tick'):
             pack.writestr(f'data/minecraft/tags/function/{tag}.json',json.dumps(dict(values=['origins:'+tag])))

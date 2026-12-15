@@ -53,7 +53,7 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     from trades import SPEC,DROP,CAT,RECIPES,GEAR,skin
     from lands import DATA,HOME,NODES,REALMS
     assert len(SPEC)==len(DROP)==len(rows('drops'))==len({v['name'] for v in DROP.values()})==227
-    assert all(CAT[k]['kind']=='node' and s in CAT[k]['name'] for k,s in enumerate(('Magikarp','Shellder','Frillish'),4009))
+    assert all(CAT[k]['kind']=='node' and s in CAT[k]['name'] for k,s in enumerate(('Alga','Nácar','Seda'),4009))
     for t in range(3):
         assert RECIPES[4160+t]['inputs']=={4009:2,4006+t:1}
         for cat in (4140,4150):assert RECIPES[cat+t]['inputs'][4009+t]==1
@@ -78,6 +78,9 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         a=json.loads(pack.read('data/origins/advancement/'+key+'.json'))
         assert a['rewards']['function']=='origins:'+key
         e=a['criteria']['win']['conditions']['entity']
+        if isinstance(e,list):
+            assert e[1]['condition']=='minecraft:inverted' and 'fish/win/'+str(n) in functions
+            e=e[0]['predicate']
         assert e['type']=='cobblemon:pokemon' and 'or.wild' in e['nbt'] and 'cobblemon:'+d['s'].lower()+'"' in e['nbt']
         assert 'mat:'+str(n)+',' in functions[key] and 'skin/'+str(skin(n)) in functions[key]
         if d['stage']>1: assert 'species:"'+d['s'].lower()+'"' in functions['elite/'+str(n)]
@@ -117,7 +120,18 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         assert name in functions
     print('PASS: one shared settlement, 24 hunts, 18 resonance triggers, wild behaviors and alpha spawns')
     assert 'as @e[tag=or.champion] at @s run function origins:boss/keep' in functions['tick']
-    for i in range(12):
+    pools=[r for r in DATA if 'catch' in r]
+    assert len(pools)==90 and len({(r['r'],r['site']) for r in pools})==18
+    assert 'on origin' in functions['fish/float']
+    for r in pools:
+        i,s=r['id'],r['catch']
+        n=next(n for n,d in SPEC.items() if d['s']==s)
+        f=families[SPEC[n]['family']]
+        assert f['realms']=='all' or REALMS[r['r']].lower() in f['realms'].split(',')
+        assert 'fish/win/'+str(n) in functions and f'fish/land/{i}_{s.lower()}' in functions
+        assert 'give ' not in functions['gather/pay'+str(i)]
+    print('PASS: 90 pools, 18 piers,',len({r['catch'] for r in pools}),'local encounters')
+    for i in range(9):
         assert 'or.lock matches 38..48' in functions['gather/strike'+str(i)]
         assert 'or.roll 12' in functions['gather/pay'+str(i)]
     for p in ('spend','finish2','finish3','repair'):
@@ -141,3 +155,31 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         if d.get('extra')=='vault':
             assert f'or.solved{i}' in functions[f'discover/solved/{i}']
     print('PASS: 115 discoveries, 9 vaults, 6 frontiers, shortest alpha spacing',round(mindist,2))
+    # Link the offline catalogue to the dispatch paths that actually run on the server.
+    parts=rows('anatomy')
+    assert len({p['species'] for p in parts})==len(parts)==71
+    for p in parts:
+        assert DROP[p['species']]['name']==p['name']
+    for mon in rows('species'):
+        n=sid(families[mon['family']],mon['species'])
+        special=functions[f'special/{n}']
+        stage=n%10
+        radius,limit,seconds=[(4,3,16),(5,4,18),(6,6,20)][stage-1]
+        assert f'or.cd5 {seconds*20}' in special and f'distance=..{radius},sort=nearest,limit={limit}' in special
+        for j,letter in enumerate('ab',1):
+            for at,key in [(25,'path_'),(62,'follow_')]:
+                assert f'or.bond matches {at}.. run execute if score @s or.path matches {j} run function origins:effect/'+mon[key+letter] in special
+        assert special.strip().endswith('origins:build/cd5')
+    for r in rows('roles'):
+        assert functions['skill/'+r['key']].strip().endswith('origins:build/cd'+r['slot'])
+    for i in range(1,5):
+        assert 'or.free matches 1..' in functions[f'build/point{i}']
+        assert 'or.mastery matches 0' in functions[f'build/master{i}']
+    for code in RECIPES:
+        job=functions['job/'+str(code)]
+        assert job.index('clear ')<job.index('give ')<job.index(f'tag @s add or.made{code}')
+    for r in pools:
+        n=next(n for n,v in SPEC.items() if v['s']==r['catch'])
+        a=functions[f'fish/win/{n}']
+        assert a.count('origins:progress')==1 and a.count('give @s ')==1 and f'mat:{n},' in a
+    print('PASS: 71 anatomical profiles, 205 staged skills, attribute guards and 36 first crafts')
