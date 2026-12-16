@@ -32,10 +32,11 @@ C=canvas.Canvas(str(tmp),pagesize=(595.28,841.89))
 C.setTitle('Cobblemon ORIGINS · Registro de vínculos · v'+d['version'])
 C.setAuthor('Cobblemon ORIGINS')
 NAVY='#132835'; INK='#233544'; TEAL='#00675f'; GRAY='#526371'; PALE='#edf5f3'
-page=0; y=0
+page=0; y=0; current_section=''; current_title=''
 def color(h): return colors.HexColor(h)
 def new(section,title,sub=''):
-    global page,y
+    global page,y,current_section,current_title
+    current_section,current_title=section,title
     if page: C.showPage()
     page+=1
     C.setFillColor(color(NAVY)); C.rect(0,734,596,109,fill=1,stroke=0)
@@ -50,7 +51,9 @@ def para(s,sz=9,leading=None,gap=5,w=514,x=40):
     global y
     po=Paragraph(s,ParagraphStyle('p',fontName='Body',fontSize=sz,leading=leading or sz*1.33,textColor=color(INK),splitLongWords=True))
     _,h=po.wrap(w,9000)
-    if y-h <53: raise RuntimeError(f'Overflow page {page}: {s[:70]}')
+    if y-h <53:
+        new(current_section,current_title,'Continuación')
+        if y-h <53: raise RuntimeError(f'Oversize text: {s[:70]}')
     po.drawOn(C,x,y-h); y-=h+gap
 def title(t):
     global y
@@ -59,9 +62,10 @@ def item(k,v,sz=8.7):
     para('<b>'+escape(k)+'</b> '+escape(v),sz)
 def link(k,url):
     para(f'<link href="{escape(url)}" color="{TEAL}">{escape(k)}</link>',8.3,11,2)
-new('Resumen','Registro de vínculos','Auditoría de 90 especies y primer bloque con revisión cruzada')
+new('Resumen','Registro de vínculos','Auditoría y fichas de diseño revisadas')
 title('Estado de Etapa II')
-para('13 direcciones conservadas · 5 propuestas revisadas · 72 pendientes de ficha',15,21,10)
+counts=Counter(r['approval'] for r in d['registry'])
+para(f"{counts['user_approved']} direcciones conservadas · {counts['agent_reviewed']} revisadas · {counts['pending']} pendientes",15,21,10)
 for t in d['rules']: para(escape(t),9)
 title('Distribución de la propuesta completa')
 roles=('Guardian','Warrior','Rogue','Hunter','Mage','Priest')
@@ -73,11 +77,11 @@ for name,subset in zip(('Global','Articuno','Zapdos','Moltres'),sets):
 title('Riesgos que la suma no muestra')
 for t in d['risks']: para(escape(t),8.5)
 title('Límite de esta edición')
-para('Ficha revisada no significa juego implementado o balance probado. El PDF histórico v0.20 no se recuperó como archivo: sus cambios rastreables se reconstruyen a partir del chat. El texto histórico v0.07 se conserva en anexo; sus láminas originales y diagramas están en el PDF anterior.',8.8)
-link('Abrir respaldo original v0.07 y sus láminas en Library','https://chatgpt.com/library?file_id=libfile_4ccf472034a881918980c98e0bde9543&account_id=personal')
+para('Ficha revisada no significa juego implementado o balance probado. El PDF histórico v0.20 no se recuperó como archivo: sus cambios rastreables se reconstruyen a partir del chat. El registro anterior conserva los anexos y las láminas históricas; aquí se recogen las decisiones previas y las 77 fichas revisadas.',8.8)
+
 new('Continuidad histórica','Decisiones conservadas','Prevalece la última corrección confirmada sobre tablas históricas')
 for t in d['approvedNotes']: para(escape(t),9.3)
-title('Siguiente bloque')
+title('Próximo paso')
 para(escape(d['resume']),9.3)
 title('Validación que sigue pendiente')
 for t in d['acceptance']: para(escape(t),8.8)
@@ -119,7 +123,7 @@ for idx,b in enumerate(d['batch']):
     item('Juego individual y grupal:',b['group'],8.3)
     item('Dependencias:',b['dependencies'],8.3)
     for review in b['reviews']: item('Revisión:',review,8.1)
-    for i,url in enumerate(b['sources']): link('Referencia '+('canónica' if i==0 else 'artística'),url)
+    for i,url in enumerate(b['sources']): link('Fuente '+str(i+1),url)
 if a.archive_text:
     for rec in json.loads(Path(a.archive_text).read_text()):
         new('Anexo recuperado',rec['title'],'Respaldo histórico · incluye propuestas superadas; no es validación')
@@ -137,3 +141,18 @@ if a.archive_pdf: writer.append(a.archive_pdf,outline_item='Registro original v0
 writer.add_metadata({'/Title':'Cobblemon ORIGINS · Etapa II · v'+d['version'],'/Author':'Cobblemon ORIGINS'})
 with open(a.output,'wb') as f: writer.write(f)
 tmp.unlink()
+
+# Object streams preserve selectable text and reduce repeated page object overhead.
+try:
+    import fitz
+except ImportError:
+    pass
+else:
+    out = Path(a.output)
+    minified = out.with_suffix('.min.pdf')
+    with fitz.open(out) as document:
+        document.save(minified, garbage=4, deflate=True, use_objstms=1)
+    if minified.stat().st_size < out.stat().st_size:
+        minified.replace(out)
+    else:
+        minified.unlink()
