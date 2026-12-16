@@ -3,7 +3,8 @@ import json
 import re
 from zipfile import ZipFile
 from cosmetics import BUILD, designs, rows, slot
-from server import families, sid
+from server import families, sid, PLAYABLE_BONDS
+from bond_rules import QUICK_ATTACK_ROOTS
 
 with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     assert pack.testzip() is None
@@ -34,17 +35,18 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         if slot(d['kind'])=='armor':assert 'origins_rpg:'+d['id'] in craft
     for tree in rows('species'):
         n=sid(families[tree['family']],tree['species'])
-        for folder in ('check','next','cap','link','show','special'):
+        for folder in ('check','cap','link','show','special'):
             assert f'{folder}/{n}' in functions
         for k in ('action','path_a','path_b','follow_a','follow_b'):
             assert 'origins:effect/'+tree[k] in functions[f'link/{n}']
-    assert 'origins:effect/ola' in functions['special/31']
+    pidgey_id=sid(families['pidgey'],'Pidgey')
+    assert functions[f'special/{pidgey_id}'].strip()=='function origins:bond/quick_attack'
     assert len([k for k in functions if k.startswith('skill/')])==20
     assert len([k for k in functions if k.startswith('rite/')])==15
     for f in families.values():
         for s in f['wild'].split(','):
             assert 'admin/habitat/'+s.lower() in functions and 'study/'+s.lower() in functions
-    print('PASS:',len(functions),'functions, 15 rites, 20 class actions, 205 links, 12 item routes')
+    print('PASS:',len(functions),'functions, 15 rites, 20 class actions,',len(PLAYABLE_BONDS),'enabled base bonds, 12 item routes')
 
     from trades import SPEC,DROP,CAT,RECIPES,GEAR,skin
     from lands import DATA,HOME,NODES,REALMS
@@ -191,6 +193,11 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     for mon in rows('species'):
         n=sid(families[mon['family']],mon['species'])
         special=functions[f'special/{n}']
+        if mon['species'] in QUICK_ATTACK_ROOTS:
+            assert special.strip()=='function origins:bond/quick_attack'
+            assert 'origins:bond/dash_step' in functions['bond/qa_sweep']
+            assert 'or.cd5 160' in functions['bond/qa_sweep']
+            continue
         stage=n%10
         radius,limit,seconds=[(4,3,16),(5,4,18),(6,6,20)][stage-1]
         assert f'or.cd5 {seconds*20}' in special and f'distance=..{radius},sort=nearest,limit={limit}' in special
@@ -210,4 +217,31 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         n=next(n for n,v in SPEC.items() if v['s']==r['catch'])
         a=functions[f'fish/win/{n}']
         assert a.count('origins:progress')==1 and a.count('give @s ')==1 and f'mat:{n},' in a
-    print('PASS: 81 anatomical profiles, 205 staged skills, attribute guards and 36 first crafts')
+    # Audit actual pack branches, not just registry cardinality.
+    from server import ROOT_SPECIES
+    assert len(ROOT_SPECIES)==90 and len(PLAYABLE_BONDS)==76
+    assert 'origins:bond/migrate' in functions['tick']
+    migration=functions['bond/migrate']
+    permitted={int(i) for i in re.findall(r'or.mate matches (\d+) run return 0',migration)}
+    assert permitted=={sid(f,mon) for f in families.values() for mon in f['stages'].split(',') if mon in PLAYABLE_BONDS}
+    for fam in families.values():
+        for mon in fam['wild'].split(','):
+            study=functions['study/'+mon.lower()]
+            assert ('or.mate ' in study)==(mon in PLAYABLE_BONDS),(mon,study)
+    assert 'origins:bond/evolution_disabled' in functions['menu'] and '73,' not in functions['guide']
+    assert 'origins:advance' not in functions['bond/evolution_disabled']
+    assert not any(key.startswith('next/') for key in functions)
+    assert 'or.lv matches 2..' in functions['slot/5'] and 'or.cd5 matches 0' in functions['slot/5']
+    dash=functions['bond/dash_step']
+    assert 'unless loaded' in dash and dash.count('#origins:dash_air')==16
+    assert dash.index('return 0')<dash.index('tp @s')
+    assert 'origins:bond/quick_attack' in functions[f'special/{pidgey_id}']
+    assert 'or.qa_until 5' in functions['bond/quick_attack']
+    assert 'qa_resolve' in functions['tick'] and 'or.qa_bond = @s or.mate' in functions['bond/qa_resolve']
+    assert all(f'or.qa_u{i} = @s or.uuid{i}' in functions['bond/qa_resolve'] for i in range(4))
+    assert 'or.roll 16' in functions['bond/qa_sweep']
+    assert 'distance=..0.6] add or.target' in dash and 'limit=' not in dash
+    assert functions['bond/qa_sweep'].count('origins:damage_physical')==1
+    assert 'minecraft:player_attack' in functions['damage_physical'] and 'minecraft:magic' not in functions['damage_physical']
+    assert functions['bond/qa_sweep'].count('remove or.target')==2
+    print('PASS: 90 canonical roots, 76 pact-enabled; no evolution; shared Quick Attack entry, windup, deduplicated sweep and cooldown')

@@ -244,7 +244,9 @@ def export():
             # Predicate comparisons use >=. Restore vanilla behavior above our reserved interval.
             restore=[dict(predicate={},model=NS+':item/base/'+k)]+rules
             write(z,root+'models/item/base/'+k+'.json',model)
-            normal=[dict(model=r['model'],predicate=dict(custom_model_data=424000,**r['predicate'])) for r in restore]
+            normal=[dict(model=r['model'],predicate=dict(custom_model_data=start,**r['predicate']))
+                    for start in ((423200, 424000) if k=='bow' else (424000,))
+                    for r in restore]
             write(z,'assets/minecraft/models/item/'+k+'.json',dict(model,overrides=rules+items+normal))
         from pixels import export_sprites
         export_sprites(z)

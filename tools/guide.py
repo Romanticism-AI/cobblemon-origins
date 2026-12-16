@@ -1,5 +1,5 @@
 """Standalone field atlas generated from the actual world, item sprites and crafting tables."""
-from cosmetics import BUILD,ROOT
+from cosmetics import BUILD,ROOT,rows
 from lands import DATA,REALMS,PLACES,NODES,BOSS_NAMES,BOSSES,HUB,ALPHAS,FAMILY,resonators,bearing,CUTS,LANDMARKS,seals,LEVELS,TRIALS,here
 from trades import CAT,RECIPES,GEAR,SPEC,skin
 from zipfile import ZipFile
@@ -54,7 +54,7 @@ for d in DATA:
         d['alpha']=ALPHAS[r][j]
 central=LANDMARKS[0]
 data=dict(biomes=biomes,preview=preview,cuts=CUTS,land=[central,*DATA],realms=[*REALMS,'Asentamiento'],behavior={k:f['behavior'] for k,f in FAMILY.items()},nodes=NODES,cat=CAT,icons=icons,recipes=RECIPES,gear=GEAR,spec=SPEC,bosses=BOSSES,names=BOSS_NAMES,
-          hides={n:skin(n) for n in SPEC})
+          hides={n:skin(n) for n in SPEC},bondRoots=sorted({r["species"] for r in rows("alpha_bond_roots")} & {r["species"] for r in rows("species")}))
 sections=json.dumps((BUILD/'ORIGINS-Relieve.html').read_text(encoding='utf8'),ensure_ascii=False).replace('<',r'\u003c')
 html=(ROOT/'tools/guide.html').read_text().replace('/*SECTIONS*/',sections).replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'))).replace('MAP_IMAGE','data:image/webp;base64,'+base64.b64encode((BUILD/'relief.webp').read_bytes()).decode())
 (BUILD/'ORIGINS-Tres-Coronas.html').write_text(html,encoding='utf-8')

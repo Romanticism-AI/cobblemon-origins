@@ -12,6 +12,11 @@ artists={a['family']:int(a['series']) for a in rows('art')}
 species={t['species']:t for t in rows('species')}
 items={d['id']:d for d in designs()}
 elements=sorted({e for f in families.values() for e in f['types'].split(',')})
+stage_ii=rows('alpha_bond_roots')
+assert len(stage_ii)==90 and [r['id'] for r in stage_ii]==[f'F{i:03d}' for i in range(1,91)]
+ROOT_SPECIES={r['species'] for r in stage_ii}
+assert len(ROOT_SPECIES)==90
+PLAYABLE_BONDS=ROOT_SPECIES & species.keys()
 functions={}
 def fn(name,*lines):
     assert name not in functions
@@ -64,6 +69,7 @@ def setup():
     fn('bar/use','scoreboard players operation @s or.temp = @s or.hand','scoreboard players add @s or.temp 41',call('cast'))
     fn('bar/display', 'title @s actionbar '+json.dumps(['',{'text':'Nv. ','color':'gold'},score('lv'),'    ◇ ',score('bond'),'%     ',*[v for i in range(1,6) for v in [dict(text='   '+str(i)+' · ',color='aqua'),score('cd'+str(i))]],' ticks'],ensure_ascii=False))
     fn('tick','execute as @a[tag=!or.init] run function origins:join',
+       'execute as @a[tag=!or.alpha_root_v1] run function origins:bond/migrate',
        'execute as @a[scores={origins=1..},gamemode=!spectator] at @s run function origins:menu',
        'scoreboard players set @a[scores={origins=..-1}] origins 0',
        'scoreboard players enable @a origins',
@@ -84,14 +90,14 @@ def setup():
        test('temp',6,call('bar/toggle')),test('temp',7,call('release')),
        test('temp','41..45',call('cast')),test('temp','51..58',call('choose')),
        test('temp','71..72',call('branch')),
-       test('temp',73,call('evolve')),test('temp',74,call('reset')),
+       test('temp',73,call('bond/evolution_disabled')),test('temp',74,call('reset')),
        test('temp','1',call('guide')))
     fn('guide',menu('ORIGINS  ·  Nv. ',score('lv'),'    Cobre ',score('ore'),'    Vínculo ',score('bond'),' / ',score('cap'),'%'),
        menu(button('Estudiar',2),button('Pactar',3),button('Liberar vínculo',4,'Pierdes el vínculo activo y su senda')),
        menu(button('Habilidades',5),button('Barra',6),*[button(str(i),40+i) for i in range(1,6)]),
        menu(button('Catálogo',97),button('Sintonía',89)),
        menu(button('Acabado',171),button('Reparar',119)),
-       menu(button('Alba',71),button('Ocaso',72),button('Evolucionar vínculo',73),button('Reasignar',74,'Borra las variantes por 6 de cobre')),
+       menu(button('Alba',71),button('Ocaso',72),button('Reasignar',74,'Borra las variantes por 6 de cobre')),
        say('Golpea una veta con el pico. Estudia un ejemplar a 4 bloques o menos. /trigger origins vuelve a abrir este menú.','gray'))
     fn('reset',guard('score @s or.ore matches 6..','Necesitas 6 de cobre.'),'scoreboard players remove @s or.ore 6',
        *(put('v'+str(i),0) for i in range(1,5)),call('tree'))
@@ -100,7 +106,10 @@ def setup():
         for j,role in enumerate(classes,1):
             name='rite/'+realm+'/'+role.lower()
             rite.append(test('temp',i*10+j,'return run '+call(name)))
-            eligible=[f for f in families.values() if f['class']==role and f['realms'] in ('all',realm)]
+            eligible=[f for f in families.values() if f['class']==role
+                      and (f['realms']=='all' or realm in f['realms'].split(','))
+                      and any(s in PLAYABLE_BONDS for s in f['stages'].split(','))]
+            assert eligible,(role,realm)
             fn(name,put('class',j),put('realm',i),put('lv',1),
                'execute store result score @s or.seed run random value 0..999999',
                roll('roll',1,len(eligible)),
@@ -108,7 +117,16 @@ def setup():
                say(realm.title()+' · '+role+' · Tu primera extracción abre el pacto.'),call('guide'))
         rite.append(menu(realm.title()+' ',*[button(role,10*i+j) for j,role in enumerate(classes,1)]))
     fn('rite',say('Elige una sola vez tu reino y tu clase.'),*rite)
-    fn('release',*(put(k,0) for k in 'mate family bond cap path uuid0 uuid1 uuid2 uuid3'.split()),say('Vínculo liberado. Conservas tu estudio y tu equipo.'))
+    bond_fields='mate family bond cap path uuid0 uuid1 uuid2 uuid3 attuned tune'.split()
+    fn('release',*(put(k,0) for k in bond_fields),say('Vínculo liberado. Conservas tu estudio y tu equipo.'))
+    allowed=sorted(sid(f,s) for f in families.values() for s in f['stages'].split(',') if s in PLAYABLE_BONDS)
+    # Preserve allowed active UUIDs. Never recycle an old evolved bond as an invented base specimen.
+    fn('bond/migrate',
+       'tag @s add or.alpha_root_v1',
+       'execute unless score @s or.mate matches 1.. run return 0',
+       *(test('mate',n,'return 0') for n in allowed),call('bond/retire'))
+    fn('bond/retire',*(put(k,0) for k in bond_fields),
+       say('Tu pacto anterior no es válido en Alpha I. Conservas nivel, estudio y equipo; puedes pactar con una forma base disponible.','yellow'))
     fn('branch',guard('score @s or.bond matches 25..','Necesitas 25% de vínculo.'),
        guard('score @s or.path matches 0','Ya elegiste una senda para este vínculo.'),
        test('temp',71,put('path',1)),test('temp',72,put('path',2)),call('tree'))
@@ -144,7 +162,6 @@ def mining():
     fn('mine/drain','setblock ~ ~ ~ stone',put('respawn',600),put('lock',0),put('hits',0))
 
 def encounters():
-    from economy import ask,take
     # Only an explicit, uncatchable encounter created by an operator is eligible.
     wild='@e[type=cobblemon:pokemon,tag=or.wild,tag=!or.bound,nbt={Pokemon:{PokemonOriginalTrainerType:"NONE",PokemonData:["uncatchable"]}},sort=nearest,distance=..4,limit=1]'
     mob='@e[type=cobblemon:pokemon,tag=or.focus,distance=..4,limit=1]'
@@ -159,17 +176,16 @@ def encounters():
        'execute unless entity @e[type=cobblemon:pokemon,tag=or.wild,tag=!or.bound,distance=..12] unless entity @e[type=cobblemon:pokemon,distance=..2] if entity @a[distance=..40] run function origins:home/spawn with entity @s data')
     fn('home/spawn','$spawnpokemon $(name) level=5 uncatchable',
        '$tag @e[type=cobblemon:pokemon,distance=..1.3,sort=nearest,limit=1,nbt={Pokemon:{Species:"cobblemon:$(name)",PokemonData:["uncatchable"],PokemonOriginalTrainerType:"NONE"}}] add or.wild')
-    fn('evolve',guard('score @s or.mate matches 1..','Primero establece un vínculo.'),
-       save('id','mate'),dynamic('advance'))
-    fn('advance','$function origins:next/$(id)')
+    fn('bond/evolution_disabled',say('Los vínculos no evolucionan durante Alpha I.','yellow'))
     for f in families.values():
         fam=f['id']
         group=artists[fam]
         stages=f['stages'].split(',')
         types=[elements.index(e)+1 for e in f['types'].split(',')]
-        if f['class']!='-':
+        stage_ii_base=next((s for s in stages if s in PLAYABLE_BONDS),None)
+        if f['class']!='-' and stage_ii_base is not None:
             fn('affinity/'+fam,
-               roll('perfect',group*10+1,group*10+len(stages)),
+               put('perfect',sid(f,stage_ii_base)),
                roll('roll',1,len(types)),
                *(test('roll',i,put('type',t)) for i,t in enumerate(types,1)))
         for i,s in enumerate(stages,1):
@@ -183,7 +199,7 @@ def encounters():
                 if f['realms']!='all':
                     study.append('execute '+' '.join('unless score @s or.realm matches '+str(realms.index(r)+1) for r in f['realms'].split(','))+' run return run '+say('Este hábitat pertenece a otro reino.','red'))
                 study.extend([put('study',group*10+1),say(s+' · '+f['material']+' · '+f['habitat'],'aqua')])
-                if s in species:
+                if s in PLAYABLE_BONDS:
                     study.extend([test('temp',2,'return run '+menu('Familia '+stages[0]+' · '+f['signature'],button('Confirmar pacto con el más cercano',3))),
                        guard('score @s or.lv matches 2..','Necesitas nivel 2.'),
                        guard('score @s or.mate matches 0','Ya tienes un vínculo activo.'),
@@ -192,7 +208,7 @@ def encounters():
                        put('mate',n),put('family',group),put('bond',10),put('path',0),
                        'tag '+mob+' add or.bound','tag '+mob+' remove or.wild',
                        menu(s+' · Vínculo inicial 10% · Tope ',score('cap'),'%',button('Catálogo',97))])
-                else: study.append(say('Fauna sin pacto. Estudio registrado.'))
+                else: study.append(say('Sin pacto disponible en Alpha I. Estudio registrado.'))
                 fn('study/'+s.lower(),*study)
             if s not in species: continue
             fn('cap/'+str(n),put('cap',0),put('ready',0),
@@ -202,14 +218,6 @@ def encounters():
                'scoreboard players operation @s or.roll %= #four or.temp',
                test('ready',1,put('cap',62)),test('ready',1,test('roll',0,put('cap',94))),
                test('ready',2,put('cap',94)),test('perfect',n,put('cap',100)))
-            if i==len(stages):
-                fn('next/'+str(n),say(s+' ya es la última etapa.'))
-            else:
-                fn('next/'+str(n),guard(f'score @s or.lv matches {2*i+2}..',f'Necesitas nivel {2*i+2}.'),
-                   guard(f'score @s or.bond matches {25*i}..',f'Necesitas {25*i}% de vínculo.'),
-                   *ask({n+1:1}),*take({n+1:1}),put('attuned',0),
-                   put('mate',n+1),call('cap/'+str(n+1)),'scoreboard players operation @s or.bond < @s or.cap',
-                   say('Evolución de vínculo · '+stages[i]+' · '+f['signature']))
 
 def build():
     BUILD.mkdir(exist_ok=True)
@@ -223,6 +231,8 @@ def build():
     integrate()
     from commissions import collection
     collection()
+    from windfeather import register as register_windfeather
+    register_windfeather()
     from finishing import quality,modifiers
     quality()
     from discovery import discovery
@@ -231,6 +241,8 @@ def build():
     fish()
     from talents import allocate
     allocate()
+    from bond_rules import install_prototypes
+    install_prototypes(fn,say,menu,button,put,test,guard,call,sid,functions,families,PLAYABLE_BONDS)
     with ZipFile(BUILD/'ORIGINS-Data.zip','w',ZIP_DEFLATED) as pack:
         pack.writestr('pack.mcmeta',json.dumps(dict(pack=dict(pack_format=48,description='ORIGINS · Cobblemon 1.21.1'),
             filter=dict(block=[dict(namespace='cobblemon',path=path) for path in
@@ -253,6 +265,7 @@ def build():
             dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='cobblemon:pokemon',nbt='{Tags:["or.champion"]}')),
             dict(condition='minecraft:entity_properties',entity='this',predicate=dict(type='cobblemon:pokemon',nbt='{Tags:["or.wild"],Pokemon:{PokemonOriginalTrainerType:"NONE",PokemonData:["uncatchable"]}}'))])))
         pack.writestr('data/origins/predicate/sneaking.json',json.dumps(dict(condition='minecraft:entity_properties',entity='this',predicate=dict(flags=dict(is_sneaking=True)))))
+        pack.writestr('data/origins/tags/block/dash_air.json',json.dumps(dict(values=['minecraft:air','minecraft:cave_air','minecraft:void_air'])))
         pack.writestr('data/origins/tags/block/passable.json',json.dumps(dict(values=['minecraft:'+b for b in 'air cave_air water short_grass tall_grass fern snow'.split()])))
         pack.writestr('data/origins/tags/entity_type/hostiles.json',json.dumps(dict(values=['minecraft:'+id for id in
             'zombie zombie_villager drowned husk skeleton stray bogged spider cave_spider pillager vindicator evoker vex witch ravager creeper silverfish slime magma_cube blaze endermite phantom wither_skeleton hoglin zoglin guardian elder_guardian'.split()])))

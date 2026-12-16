@@ -83,7 +83,7 @@ def collection():
         n=sid(FAMILY[species[mon]['family']],mon)
         functions['special/'+str(n)].insert(-1,check('briar',main,'effect give @a[tag=or.six,distance=..6,gamemode=!spectator] regeneration 4 0 true'))
         fn('tuning/'+str(n),say('Sintonía de '+mon+' · '+CAT[n]['name']),
-           say('Aporta una unidad para potenciar la técnica 3 y la especial ofensiva de esta etapa. La sintonía se pierde al evolucionar o liberar.','gray'),
+           say('Aporta una unidad para potenciar la técnica 3 y la especial ofensiva de esta etapa. La sintonía se pierde al liberar el pacto.','gray'),
            menu(button('Confirmar',186),button('Volver',5)))
         fn('attune/'+str(n),guard('score @s or.attuned matches 0','Ya has sintonizado esta etapa.'),
            *ask({n:1}),*take({n:1}),put('attuned',n),say('Sintonía de '+mon,'aqua'))

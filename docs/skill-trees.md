@@ -25,7 +25,7 @@ Las cuatro acciones de clase funcionan sin un objeto específico. El vínculo a�
 
 Cada perfil recibe una especie perfecta oculta de una familia local de su clase y un tipo de afinidad. Solo la coincidencia exacta alcanza 100%. Si coinciden la clase y el tipo, el tope es 94%. Una coincidencia parcial admite 62% o 94% según la semilla del jugador y la especie. Sin coincidencias, o para fauna ordinaria, no hay pacto.
 
-La evolución consume una unidad del material de la forma siguiente. La primera transición pide nivel 4 y 25 % de vínculo. La segunda pide nivel 6 y 50 %. Se recalcula el límite y se conserva la senda. La sintonía se pierde al evolucionar o liberar. Liberar también borra la senda.
+Durante Alpha I no hay evolución ni pacto con especies evolucionadas. Liberar un pacto borra su senda y sintonía.
 
 Consulta [habilidades](../content/roles.tsv), [variantes](../content/variants.tsv) y [efectos de especie](../content/species.tsv). Algunos efectos dependen de la presencia de objetivos. El simulador contiene las mismas reglas de asignación que el servidor.
 

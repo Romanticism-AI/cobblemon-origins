@@ -33,6 +33,7 @@ jobs:
       - run: python3 tools/atlas.py
       - run: python3 tools/models.py
       - run: python3 tools/check_models.py
+      - run: python3 tools/test_windfeather.py
       - run: python3 tools/test_landcraft.py
       - run: python3 tools/test_world_design.py
       - run: python3 tools/test_waterfronts.py

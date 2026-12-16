@@ -6,7 +6,7 @@ Un único asentamiento reúne a los jugadores en una ruina común. Su única hab
 
 La elección de clase es independiente del reino y de los oficios. La campaña de nivel 1 a 10 permite explorar, progresar en vínculo, fabricar, especializarse, aportar al asentamiento y desafiar a tres guardianes por reino. La cooperación se incentiva con aportes compartidos, intercambio y recompensas cercanas. Se puede jugar solo.
 
-Las 227 especies del catálogo tienen materiales distintos. Hay 205 vínculos posibles y 22 especies de fauna. Puedes rastrear formas evolucionadas para obtener sus materiales. Doce especies aportan diseños de equipo. Todas las etapas vinculables admiten sintonía. La representación del pacto utiliza el UUID y las puntuaciones del personaje. Evolucionar modifica ese registro. El sistema de ORIGINS no añade un compañero físico que siga al jugador.
+Las 227 especies del catálogo tienen materiales distintos. Este incremento habilita 76 de las 90 formas base; puedes rastrear formas evolucionadas únicamente para estudio y materiales. Doce especies aportan diseños de equipo. El pacto utiliza UUID y puntuaciones; la evolución no está disponible. El sistema de ORIGINS no añade un compañero físico que siga al jugador.
 
 ## Referencias y decisiones de balance
 

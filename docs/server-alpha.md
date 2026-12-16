@@ -13,7 +13,7 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 | Componentes I, II o III | 90 / 91 / 92 | Pasa el cursor sobre el producto para leer el coste |
 | Catálogo y fichas | 97 / 321 a 332 | Consulta los 12 encargos de taller |
 | Fabricación directa | 301 a 312 | Taller, familia estudiada, nivel y materiales. Consume los ingredientes |
-| Evolución / sintonía / confirmar sintonía | 73 / 89 / 186 | Para evolucionar se entrega el material de la etapa siguiente. Para sintonizar se entrega el actual en el taller |
+| Sintonía / confirmar sintonía | 89 / 186 | Se entrega el material actual en el taller. El comando antiguo 73 informa que la evolución no está disponible. |
 | Herramientas / reponer tijeras | 85 / 99 | Taller |
 | Consumir / vender un material especial | 86 / 87 | Sostén el objeto. La venta exige taller |
 | Especialidades / encargos de grado III | 88 / 98 | Taller |
