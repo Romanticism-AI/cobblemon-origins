@@ -25,6 +25,21 @@ def stair_cells():
             if not result or result[-1]!=(a,b,c):result.append((a,b,c))
     return result
 
+def crosses(cells,i):
+    u,h,v=cells[i]
+    a,_,b=cells[max(0,i-2)]
+    c,_,d=cells[min(len(cells)-1,i+2)]
+    dx,dz=abs(c-a),abs(d-b)
+    # Offsets across travel direction, not along it. At a diagonal bend
+    # check both sides of the step to rule out a pinched transverse seam.
+    yield u,v
+    if dx>=dz:
+        yield u,v-1
+        yield u,v+1
+    if dz>=dx:
+        yield u-1,v
+        yield u+1,v
+
 def form(put,box,top=None):
     """Rock failure and a timber load path define the portal, not a freestanding frame."""
     p,q=writer(0,'mine',put,box)
@@ -70,15 +85,15 @@ def form(put,box,top=None):
     p(-14,1,15,'spruce_planks')
     # One irregular gravel spur near the approach. Do not clear off-route
     # boulders or plant/tree silhouettes: the live ground is authoritative.
-    for u,h,v in stair_cells():
-        for lateral in (-1,0,1):
-            U=u+lateral
-            if v<=15:continue
+    cells=stair_cells()
+    for i,(u,h,v) in enumerate(cells):
+        for U,V in crosses(cells,i):
+            if V<=15:continue
             y=h
             if top:
-                x,Y,z=here(0,'mine',U,v)
+                x,Y,z=here(0,'mine',U,V)
                 y=top(x,z)-Y
-            p(U,y,v,'gravel' if (u+2*v+lateral)%5==0 else 'andesite')
+            p(U,y,V,'gravel' if (U+2*V)%5==0 else 'andesite')
     # Collapsed side storage in the widened t=16..32 reach; a visible rest niche,
     # not a connecting bypass. Keep the central heading and spawn pads intact.
     for u,v in ((-8,-19),(-8,-20),(-7,-20),(-8,-24)):
@@ -109,15 +124,14 @@ def grade_clear(read,top):
     """Return all blocked stations on the ≥3-wide exterior signed approach."""
     cells=stair_cells()
     old=None;bad=[]
-    for u,h,v in cells:
+    for i,(u,h,v) in enumerate(cells):
         # The live surface is the road outside and the known floor under the rib.
         y=top(u,v) if v>15 else h
         if old is not None and abs(y-old)>1:bad.append((u,y,v,'step'))
         old=y
-        for offset in (-1,0,1):
-            U=u+offset
-            Y=top(U,v) if v>15 else h
-            if abs(Y-y)>1 or read(U,Y,v) in AIRLIKE|{'water'} or any(
-                    read(U,Y+i,v) not in AIRLIKE for i in (1,2)):
-                bad.append((U,Y,v,'clearance'))
+        for U,V in crosses(cells,i):
+            Y=top(U,V) if V>15 else h
+            if abs(Y-y)>1 or read(U,Y,V) in AIRLIKE|{'water'} or any(
+                    read(U,Y+j,V) not in AIRLIKE for j in (1,2)):
+                bad.append((U,Y,V,'clearance'))
     return bad

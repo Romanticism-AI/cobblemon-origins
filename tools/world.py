@@ -511,6 +511,7 @@ def overview():
     def echo_read(u,h,v):return names[blocks[mine_y+h-48,mine_z+v+HALF,mine_x+u+HALF]]
     def echo_top(u,v):return top(mine_x+u,mine_z+v)-mine_y
     bad_echo=grade_clear(echo_read,echo_top)
+    assert echo_read(*HOIST)=='stripped_spruce_log','Echo Mine hoist landmark is absent'
     visibility=[]
     for u,h,v in CAMERAS:
         eye=(u+.5,echo_top(u,v)+1.62 if v>15 else h+1.62,v+.5)

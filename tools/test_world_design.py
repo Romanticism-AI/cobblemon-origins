@@ -70,7 +70,10 @@ class WorldDesign(unittest.TestCase):
         self.assertGreater(len(cells),33)
         self.assertTrue(all(abs(u-U)+abs(t-T)==1 for (u,h,t),(U,H,T) in zip(cells,cells[1:])))
         self.assertFalse(grade_clear(read,lambda u,t:0))
-        self.assertIn(read(*HOIST),('spruce_planks','stripped_spruce_log'))
+        self.assertEqual(read(*HOIST),'stripped_spruce_log')
+        v.put(a+34,y+1,b+27,'stone')
+        self.assertIn((34,0,27,'clearance'),grade_clear(read,lambda u,t:0))
+        v.put(a+34,y+1,b+27,'air')
         u,h,t=CAMERAS[0]
         self.assertTrue(landmark_ray(read,(u+.5,1.62,t+.5),tuple(k+.5 for k in HOIST)))
         for u,h,t in CAMERAS[1:]:
