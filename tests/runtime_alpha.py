@@ -107,22 +107,50 @@ def run(pack, source, require_area=False, require_pidgey=False, models=None,
         expect('Quick Attack' in get(f'show/{pidgey}') and 'origins:bond/quick_attack' in get(f'special/{pidgey}'),
                'Pidgey Quick Attack not advertised and routed')
         dash, action = get('bond/dash_step'), get('bond/quick_attack')
+        sweep, resolve = get('bond/qa_sweep'), get('bond/qa_resolve')
         expect('unless loaded' in dash and '#origins:dash_air' in dash and '0.25' in dash and
-               'or.roll 12' in action and 'or.cd5 160' in action,
-               'Pidgey Quick Attack lost loaded space / sweep / three-block / 8s base checks')
+               'or.roll 16' in sweep and 'or.cd5 160' in sweep and 'or.qa_until 5' in action,
+               'Quick Attack lost loaded space / sweep / four-block / 0.25s windup / 8s base checks')
+        targeting = [line for line in dash.splitlines() if 'add or.target' in line]
+        expect(len(targeting) == 1 and 'distance=..0.6' in targeting[0] and 'limit=' not in targeting[0]
+               and 'minecraft:player_attack' in get('damage_physical')
+               and sweep.count('origins:damage_physical') == 1, 'Quick Attack path lost uncapped single-hit physical damage')
+        expect(all(f'or.qa_u{i} = @s or.uuid{i}' in resolve for i in range(4)),
+               'Quick Attack delayed resolve no longer checks the original bound UUID')
+        expect('if score @s or.qa_until < #qa_tick or.clock' in tick,
+               'Expired Quick Attack newly reconnecting may not be cleared')
         expect(tick.find('origins:bond/migrate') < tick.find('origins:menu') and 'origins:bond/migrate' in tick,
                'Old stale bonds may trigger before migration')
         expect(not re.search(r'scoreboard players set @s or\.(?:lv|study|realm|class|xp)\b', get('bond/retire')),
                'Migration changes a non-bond profile field')
     if require_pidgey:
-        expect('origins:builditem/windfeather_bow' in menu, 'Windfeather Bow is not reachable from player menu')
-        item = get('builditem/windfeather_bow')
+        expect('or.temp matches 351 run function origins:pilot/catalog/windfeather_bow' in menu and
+               'or.temp matches 352 run function origins:pilot/craft/windfeather_bow' in menu,
+               'Windfeather Bow is not reachable from player menu at triggers 351/352')
+        expect('/trigger origins set 351' in get('cards') and
+               '/trigger origins set 352' in get('pilot/catalog/windfeather_bow'),
+               'Catalog and craft buttons do not match the public triggers')
+        item = get('pilot/craft/windfeather_bow')
         expect(bool(re.search(r'give @s minecraft:bow\[[^\n]*custom_model_data=423202\b',item)),
                'Windfeather Bow craft result disagrees with 423202 bow contract')
         expect('or.pattern_windfeather_bow' in get('study/pidgey') and 'or.pattern_windfeather_bow' in item,
                'Pidgey research does not open the Windfeather Bow crafting pattern')
-        expect(not any(re.search(r'wind barrage', cmd, re.I) for cmd in commands.values()),
+        def unavailable_notice(line):
+            # Item lore wraps at text-component boundaries within the same command.
+            text_fields = re.findall(r'"text"\s*:\s*"((?:\\.|[^"\\])*)"', line)
+            sentence = ' '.join(text_fields) if text_fields else line
+            return bool(re.search(r'wind barrage (?:aún )?no (?:está|se encuentra|funciona|se activa)', sentence, re.I))
+        expect(not any(re.search(r'wind barrage', line, re.I) and not unavailable_notice(line)
+                       for cmd in commands.values() for line in cmd.splitlines()),
                'Datapack advertises Wind Barrage before implementation')
+        give = item.find('run give @s minecraft:bow[')
+        expect(give >= 0 and 'or.lv matches 2..' in item[:give] and 'tag=or.shop,distance=..9' in item[:give]
+               and all(f'unless items entity @s hotbar.{n} *' in item[:give] for n in range(9))
+               and all(f'unless items entity @s inventory.{n} *' in item[:give] for n in range(27)),
+               'Windfeather craft lost protected level/workshop/inventory entry gates')
+        expect(give >= 0 and 'unless score @s or.ready matches 1' in item[give:]
+               and item[give:].find('unless score @s or.ready matches 1') < item[give:].find('clear @s'),
+               'Windfeather materials can be debited without confirmed delivery')
         if models:
             with ZipFile(models) as archive:
                 overrides = json.loads(archive.read('assets/minecraft/models/item/bow.json')).get('overrides', [])
