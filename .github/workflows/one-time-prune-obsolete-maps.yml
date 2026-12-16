@@ -1,0 +1,55 @@
+name: One-time cleanup of six superseded map artifacts
+on:
+  push:
+    branches:
+      - work/origins-prune-ci-20261216
+    paths:
+      - .github/workflows/one-time-prune-obsolete-maps.yml
+permissions:
+  actions: write
+jobs:
+  prune:
+    if: github.repository == 'Romanticism-AI/cobblemon-origins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify exact metadata and remove only the six retired artifacts
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          repo = "Romanticism-AI/cobblemon-origins"
+          allowed = [
+            (17057325224, "origins-packs", 96775457, 49921137277, "a15ed3387a1192b4fa5b44fa485abb8527443949"),
+            (17054952275, "origins-packs", 73280480, 49916988704, "084129deb089f1b6d7f0ae0117e6ee192e240aff"),
+            (17054586572, "origins-packs", 73188981, 49916627786, "4351569ac7be584856c00e11425bbfa3dcc27d0d"),
+            (17053128426, "origins-packs", 67006763, 49914155097, "fcd70dca4690a5e420faa4f7a37c2e505d084d91"),
+            (17056500593, "origins-visor-html", 9104540, 49921137277, "a15ed3387a1192b4fa5b44fa485abb8527443949"),
+            (17056226475, "origins-visor-3d", 12272201, 49921137277, "a15ed3387a1192b4fa5b44fa485abb8527443949"),
+          ]
+          def get(endpoint):
+              result = subprocess.run(["gh", "api", endpoint], capture_output=True, text=True)
+              if result.returncode:
+                  if "HTTP 404" in result.stderr: return None
+                  raise SystemExit(result.stderr)
+              return json.loads(result.stdout)
+          verified = []
+          for aid, name, size, rid, sha in allowed:
+              ep = f"/repos/{repo}/actions/artifacts/{aid}"
+              a = get(ep)
+              if a is None:
+                  print(f"Already absent: {aid}")
+                  continue
+              w = a["workflow_run"]
+              run = get(f"/repos/{repo}/actions/runs/{rid}")
+              assert (a["id"], a["name"], a["size_in_bytes"]) == (aid, name, size)
+              assert (w["id"], w["head_branch"], w["head_sha"]) == (rid, "work/world-rebuild", sha)
+              assert run and run["event"] == "push" and run["status"] == "completed"
+              verified.append((aid, size, ep))
+          for aid, size, ep in verified:
+              subprocess.run(["gh", "api", "--method", "DELETE", ep], check=True)
+              assert get(ep) is None, f"Could not verify deletion of {aid}"
+              print(f"Verified deleted {aid}: {size} bytes")
+          print(f"Verified total: {len(verified)} artifacts / {sum(s for _, s, _ in verified)} bytes")
+          PY
