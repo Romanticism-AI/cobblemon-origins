@@ -108,7 +108,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.writestr('SHA1-3D.txt',hashlib.sha1((BUILD/'ORIGINS-3D.zip').read_bytes()).hexdigest()+'\n')
     z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')
     z.write(BUILD/'Continente.png','Mapas/Continente.png')
-    z.write(BUILD/'ORIGINS-Ruta-0.13.png','Mapas/ORIGINS-Ruta-0.13.png')
+    z.write(BUILD/'ORIGINS-Ruta-0.14.png','Mapas/ORIGINS-Ruta-0.14.png')
     for name in REALMS:z.write(BUILD/(name+'.png'),'Mapas/'+name+'.png')
     z.write(world/'level.dat','Tres-Coronas/level.dat')
     for folder in ('region','entities'):

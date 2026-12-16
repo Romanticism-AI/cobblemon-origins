@@ -28,13 +28,19 @@ def equalize(score,protected,zone,wet,heart):
     d=distance_transform_edt(~pads).astype('f')*8
     apron=np.asarray(Image.fromarray(d).resize((SIZE,SIZE),Image.Resampling.BILINEAR))
     shore=np.maximum(score,154-apron*1.15)
-    np.maximum(shore,148,out=shore,where=protected)
+    np.maximum(shore,10000,out=shore,where=protected)
     land=heart.copy()
     counts=[]
     for r in range(3):
         valid=(zone==r)&~wet&~heart
         raw=shore[valid]
         quota=3_000_000
+        baseline=np.partition(raw,raw.size-quota)[raw.size-quota]
+        # Preserve the mandatory dry corridor even when the coast threshold
+        # is above 148; feather the shore around it relative to its own basin.
+        apron_mask=(zone==r)&(apron<120)&~protected
+        shore[apron_mask]=np.maximum(shore[apron_mask],baseline+65-apron[apron_mask])
+        raw=shore[valid]
         threshold=np.partition(raw,raw.size-quota)[raw.size-quota]
         chosen=valid&(shore>threshold)
         extra=quota-int(chosen.sum())

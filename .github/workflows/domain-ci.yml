@@ -46,4 +46,7 @@ jobs:
             build/ORIGINS-*-alpha.*.zip
             build/ORIGINS-Ruta-*.png
             build/ORIGINS-Tres-Coronas.html
+            build/ORIGINS-Relieve.html
+            build/relief.png
+            build/habitats.csv
           if-no-files-found: error

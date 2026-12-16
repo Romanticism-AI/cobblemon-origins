@@ -56,7 +56,16 @@ mask=Image.open(BUILD/'hab.png')
 for i,(x,z,name,*_) in enumerate(PROFILES):
     # Only use a center on its own land. Sample local topography, not necessarily a waypoint.
     offsets=((a,b) for a in range(-240,241,8) for b in range(-240,241,8))
-    u,v=min(((a,b) for a,b in offsets if all(mask.getpixel((2048+x+a+h,2048+z+b+k))==i+1 for h in (-20,0,20) for k in (-20,0,20))),key=lambda p:p[0]**2+p[1]**2)
+    candidates=[(a,b) for a,b in offsets if all(mask.getpixel((2048+x+a+h,2048+z+b+k))==i+1 for h in (-20,0,20) for k in (-20,0,20))]
+    if not candidates:
+        # Choose an interior sample from the actual climate mask, not a
+        # potentially obsolete authored province center.
+        from scipy.ndimage import distance_transform_edt
+        field=distance_transform_edt(np.asarray(mask)==i+1)
+        row,col=np.unravel_index(field.argmax(),field.shape)
+        assert field[row,col]>=20,(i,field[row,col])
+        candidates=[(int(col)-2048-x,int(row)-2048-z)]
+    u,v=min(candidates,key=lambda p:p[0]**2+p[1]**2)
     capture(name,'Subbioma',i//7,x+u,z+v,None,'Fragmento del paisaje. La coordenada señala el centro de la muestra.')
 for d in LANDMARKS:
     x,y,z=d['pos']
