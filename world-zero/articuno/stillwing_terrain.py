@@ -28,7 +28,7 @@ SITES = {
 CAMERAS=[
  ('Windbreak Approach',(105,102,86),(145,122,113)),
  ('Last Turn',(133,110,109),(151,121,113)),
- ('Sanctuary Arrival',SPAWN,(143.5,113.62,113.5)),
+ ('Sanctuary Arrival',SPAWN,(170.5,115.85,112.6)),
  ('South Landing',(162,106,157),(157,125,116)),
  ('First Vista',(115,92,193),(131,91,231)),
 ]
@@ -188,7 +188,7 @@ def generate(architecture=None):
                 terrain=terrain,blocks=[[x,y,z,m] for (x,y,z),m in sorted(overlay.items())],
                 spawn=[SPAWN[0],SPAWN[2]],spawn_y=SPAWN[1],
                 realms={'articuno':{'status':'built' if architecture else 'terrain_only',
-                                   'sanctuary':'Stillwing Sanctuary','anchor':list(SPAWN),'yaw':101},
+                                   'sanctuary':'Stillwing Sanctuary','anchor':list(SPAWN),'yaw':-108,'pitch':-10},
                         'zapdos':{'status':'planned'},'moltres':{'status':'planned'}},
                 sites=sites,routes={k:[[x,z,y] for (x,z),y in r.items()] for k,r in routes.items()},
                 cameras=[{'label':label,'feet':feet,'toward':aim} for label,feet,aim in CAMERAS],
@@ -243,6 +243,14 @@ def ray(at,a,b):
     for i in range(1,steps):
         if at(*(floor(p+q*i/steps) for p,q in zip(a,along))) not in AIRLIKE:return False
     return True
+
+def first_opaque(at,a,b):
+    along=tuple(q-p for p,q in zip(a,b));steps=max(1,ceil(hypot(*along)*10))
+    for i in range(1,steps+1):
+        xyz=tuple(floor(p+q*i/steps) for p,q in zip(a,along))
+        mat=at(*xyz)
+        if mat not in AIRLIKE:return xyz,mat
+    return None,None
 
 def load_module(path):
     import importlib.util

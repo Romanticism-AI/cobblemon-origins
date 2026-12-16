@@ -55,6 +55,12 @@ class StillwingTest(unittest.TestCase):
             self.assertIn((x,y,z),self.walk,c['label'])
             self.assertNotIn(at(x,y-1,z),s.AIRLIKE|{'water'})
             self.assertIn(at(x,y+1,z),s.AIRLIKE)
+        if self.data['authored_architecture']:
+            focal=self.data['cameras'][2]
+            x,y,z=focal['feet']
+            xyz,block=s.first_opaque(at,(x+.5,y+1.62,z+.5),focal['toward'])
+            self.assertEqual((self.data['realms']['articuno']['yaw'],self.data['realms']['articuno']['pitch']),(-108,-10))
+            self.assertIn(block,{'light_blue_stained_glass','blue_ice','packed_ice'},(xyz,block))
         # First daylight look has no degenerate buried point.
         self.assertTrue(s.ray(at,(115.5,93.62,193.5),(131,91,231)))
 
