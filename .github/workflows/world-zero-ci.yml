@@ -9,20 +9,33 @@ on:
 permissions:
   contents: read
 jobs:
-  world:
+  sanctuary:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 world-zero/test_world.py
       - run: python3 -m unittest discover -s world-zero/tests -v
-      - run: python3 world-zero/test_authored_content.py
-      - run: python3 world-zero/build_review_bundle.py
-      - name: Verify packaged pages match source
+      - run: STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
+      - run: python3 world-zero/articuno/stillwing_terrain.py --architecture world-zero/sanctuary_art.py --output world-zero/build/Stillwing-Sanctuary.json
+      - run: |
+          python3 world-zero/qa/check_stillwing_geometry.py world-zero/build/Stillwing-Sanctuary.json \
+            --checkpoint 'West Gate=143,112,113' --checkpoint 'South Gate=159,112,130' \
+            --checkpoint 'Windbreak Approach=93,99,85' --checkpoint 'South Landing=162,106,157' \
+            --checkpoint 'Lee Overlook=112,94,168' --checkpoint 'Shelterwood Pass=96,82,223'
+      - run: python3 world-zero/export_minecraft.py world-zero/build/Stillwing-Sanctuary.json --output-dir world-zero/build/stillwing
+      - run: python3 world-zero/qa/check_stillwing_pack.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
+      - name: Verify the shipped datapack exactly matches emitted files
         run: |
-          unzip -p world-zero/preview/ORIGINS-Quebrada-Ciega-Revision.zip ORIGINS-Atlas.html | cmp - world-zero/build/ORIGINS-Atlas.html
-          unzip -p world-zero/preview/ORIGINS-Quebrada-Ciega-Revision.zip ORIGINS-Quebrada-Ciega-Encuentro.html | cmp - world-zero/build/ORIGINS-Quebrada-Ciega-Encuentro.html
-      - run: python3 world-zero/export_minecraft.py world-zero/build/Quebrada-Ciega.json --output-dir world-zero/build/java
+          python3 - <<'PY'
+          from io import BytesIO
+          from zipfile import ZipFile
+          with ZipFile('world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip') as release:
+              assert release.testzip() is None
+              data = release.read('ORIGINS-World-Zero-1.21.1.zip')
+          with ZipFile(BytesIO(data)) as shipped, ZipFile('world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip') as regenerated:
+              assert set(shipped.namelist()) == set(regenerated.namelist())
+              assert all(shipped.read(name) == regenerated.read(name) for name in shipped.namelist())
+          PY

@@ -13,6 +13,8 @@ import re
 from typing import Iterator
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from sanctuary_runtime import emit_realms, parse_realms, registry_report
+
 NS = 'origins_zero'
 SITE_ID = re.compile(r'[a-z0-9_][a-z0-9_-]{0,31}\Z')
 BLOCK = re.compile(r'(?:minecraft:)?([a-z0-9_]+)(\[[a-z0-9_=,]+\])?\Z')
@@ -26,7 +28,9 @@ ATTACHABLE = {'minecraft:lantern','minecraft:soul_lantern','minecraft:sugar_cane
               'minecraft:wall_torch','minecraft:vine','minecraft:rail'}
 SUPPORT_EXCEPTIONS = AIR | {WATER, 'minecraft:lava', 'minecraft:powder_snow'}
 # Keep single-platform command volume bounded and within Java 1.21.1 coordinates.
-MAX_COLUMNS = 65536
+MAX_COLUMNS = 131072
+MAX_AXIS = 512
+LOAD_BUDGET = 128
 MIN_Y, MAX_Y = -64, 319
 
 @dataclass(frozen=True)
@@ -38,6 +42,7 @@ class Plan:
     overlays: dict
     spawn: tuple[int, int, int]
     sites: dict
+    realms: object = None
 
 def integer(n, name, low, high):
     if type(n) is not int or not low <= n <= high:
@@ -50,8 +55,8 @@ def block(value):
     return 'minecraft:' + ALIASES.get(m[1], m[1]) + (m[2] or '')
 
 def read_plan(obj, *, include_return_deck=False) -> Plan:
-    w = integer(obj['width'], 'width', 1, 256)
-    d = integer(obj['depth'], 'depth', 1, 256)
+    w = integer(obj['width'], 'width', 1, MAX_AXIS)
+    d = integer(obj['depth'], 'depth', 1, MAX_AXIS)
     if w*d > MAX_COLUMNS:
         raise ValueError('Planning envelope too large')
     base = integer(obj['base_y'], 'base_y', MIN_Y, MAX_Y-2)
@@ -117,7 +122,14 @@ def read_plan(obj, *, include_return_deck=False) -> Plan:
         integer(site.get('z'),f'{key} z',0,d-1)
         if 'radius' in site:
             integer(site['radius'],f'{key} radius',2,32)
-    return Plan(w,d,base,tuple(rows),overlays,(x,y,z),sites)
+    def block_at(a,h,b):
+        top,surface,water=rows[b][a]
+        if (a,h,b) in overlays:return overlays[a,h,b]
+        if h==top:return surface
+        if h<top:return 'minecraft:dirt' if top-h<=2 and surface.split('[')[0] in SOIL else 'minecraft:stone'
+        return WATER if water is not None and h<=water else 'minecraft:air'
+    realms=parse_realms(obj.get('realms'),w,d,base,block_at)
+    return Plan(w,d,base,tuple(rows),overlays,(x,y,z),sites,realms)
 
 def bands(row, low, high) -> Iterator[tuple[int,int,tuple]]:
     x=low
@@ -186,18 +198,21 @@ def compile_pack(plan: Plan):
     obj('data/minecraft/tags/worldgen/world_preset/normal.json',{'values':[f'{NS}:void']})
     for tag in ('load','tick'):
         obj(f'data/minecraft/tags/function/{tag}.json',{'values':[f'{NS}:{tag}']})
+    realm_load,realm_tick,realm_finish,realm_selector,realm_guide=emit_realms(fn,obj,NS,plan.realms)
+    guide_scores='owz_enter=1..'+(',owz_realm=1..3' if realm_selector else '')
     fn('load',[
         'scoreboard objectives add owz_state dummy',
         'scoreboard objectives add owz_enter trigger',
-        'scoreboard players add #build owz_state 0',
+        'scoreboard players add #build owz_state 0', *realm_load,
     ])
     x,y,z=plan.spawn
     fn('tick',[
         'execute unless score #build owz_state matches 2 run return 0',
-        'scoreboard players enable @a owz_enter',
-        f'execute as @a[scores={{owz_enter=1..}},gamemode=!spectator] at @s run function {NS}:player/guide',
+        *realm_tick,
+        'scoreboard players enable '+('@a[scores={owz_realm=1..3}]' if realm_selector else '@a')+' owz_enter',
+        f'execute as @a[scores={{{guide_scores}}},gamemode=!spectator] at @s run function {NS}:player/guide',
         *(f'execute in minecraft:overworld positioned {site["x"]} {plan.terrain[site["z"]][site["x"]][0]+1} {site["z"]} '
-          f'as @a[tag=!owz.site_{key},gamemode=!spectator,distance=..{site.get("radius",6)}] at @s run function {NS}:site/{key}/enter'
+          f'as @a[tag=!owz.site_{key},gamemode=!spectator,distance=..{site.get("radius",6)}{realm_selector}] at @s run function {NS}:site/{key}/enter'
           for key,site in sorted(plan.sites.items())),
     ])
     for key,site in sorted(plan.sites.items()):
@@ -211,84 +226,103 @@ def compile_pack(plan: Plan):
     fn('player/guide',[
         'scoreboard players set @s owz_enter 0',
         'tellraw @s {"text":"ORIGINS World Zero · sector de prueba. Explora el terreno a pie.","color":"aqua"}',
-        'tellraw @s '+json.dumps({'text':f'Punto de partida: {x} / {y} / {z}.'},ensure_ascii=False),
+        'tellraw @s '+json.dumps({'text':realm_guide or f'Punto de partida: {x} / {y} / {z}.'},ensure_ascii=False),
     ])
-    originx,originz=0,0
-    endx,endz=plan.width-1,plan.depth-1
     fn('admin/build',[
-         'execute if entity @a run return run tellraw @a {"text":"World Zero: instala desde la consola con todos los jugadores desconectados.","color":"red"}',
-         'execute in minecraft:overworld unless score #build owz_state matches 0 run return run tellraw @a {"text":"World Zero: construcción activa o ya instalada.","color":"yellow"}',
-         f'execute in minecraft:overworld run function {NS}:build/start',
-    ])
-    fn('build/start',[
-         'scoreboard players set #build owz_state 1',
-         f'forceload add {originx} {originz} {endx} {endz}',
-         f'schedule function {NS}:build/preflight 20t replace',
+        'execute if entity @a run return run tellraw @a {"text":"World Zero: instala desde la consola con todos los jugadores desconectados.","color":"red"}',
+        'execute unless score #build owz_state matches 0 run return run tellraw @a {"text":"World Zero: construcción activa o ya instalada.","color":"yellow"}',
+        f'function {NS}:build/start',
     ])
     chunks=list(chunk_geometry(plan))
-    guarded_columns=set()
-    for x0,z0,*_ in chunks:
-        x1,z1=min(x0+15,endx),min(z0+15,endz)
-        guarded_columns.update(((x0,z0),(x1,z0),(x0,z1),(x1,z1)))
-    def abort(reason):
-        return f'function {NS}:build/reject/{reason}'
-    fn('build/preflight',[
-        f'execute if entity @a run return run {abort("occupied")}',
-        *(f'execute in minecraft:overworld unless loaded {x0} {plan.base_y} {z0} run return run schedule function {NS}:build/preflight 5t replace'
-          for x0,z0,*_ in chunks),
-        # Check old terrain at base + authored surface and head layer on every chunk's corners.
-        *(f'execute in minecraft:overworld unless block {a} {height} {b} minecraft:air run return run {abort("terrain")}'
-          for a,b in sorted(guarded_columns)
-          for height in sorted({plan.base_y,plan.terrain[b][a][0],plan.terrain[b][a][0]+1})),
-        f'schedule function {NS}:build/0 1t replace',
-    ])
-    fn('build/reject/terrain',[f'function {NS}:build/reject','tellraw @a {"text":"World Zero: superficie de otro mapa detectada.","color":"red"}'])
-    fn('build/reject/occupied',[f'function {NS}:build/reject','tellraw @a {"text":"World Zero: alguien entró antes de construir. No se tocó el terreno.","color":"red"}'])
-    fn('build/reject',[
-        f'execute in minecraft:overworld run forceload remove {originx} {originz} {endx} {endz}',
-        'scoreboard players set #build owz_state 0',
-        'tellraw @a {"text":"World Zero: no se tocó el terreno. Usa un mundo void nuevo.","color":"red"}',
-    ])
-    # Install terrain for every chunk, then water, then sparse edits including air carves.
-    # All invocations re-anchor dimension explicitly after scheduling.
-    for pass_name in ('build','liquid','overlay','detail'):
-        for i,(x0,z0,ground,fluids,sparse) in enumerate(chunks):
-            cmds=ground if pass_name=='build' else fluids if pass_name=='liquid' else [op for detail,op in sparse if detail==(pass_name=='detail')]
-            successor=(f'{pass_name}/{i+1}' if i+1<len(chunks) else
-                       {'build':'liquid/0','liquid':'overlay/0','overlay':'detail/0','detail':'build/finish'}[pass_name])
-            fn(f'{pass_name}/{i}',[
-                f'execute in minecraft:overworld unless loaded {x0} {plan.base_y} {z0} run return run schedule function {NS}:{pass_name}/{i} 5t replace',
-                *('execute in minecraft:overworld run '+op for op in cmds),
-                f'schedule function {NS}:{successor} 1t replace',
-            ])
+    endx,endz=plan.width-1,plan.depth-1
+    chunk_cols=(plan.width+15)//16
+    rows_per_window=LOAD_BUDGET//chunk_cols
+    per_window=rows_per_window*chunk_cols
+    windows=[chunks[i:i+per_window] for i in range(0,len(chunks),per_window)]
+    assert max(map(len,windows))<=LOAD_BUDGET
+    phases=('preflight','build','liquid','overlay','detail','probe')
+    ow='execute in minecraft:overworld '
+    def schedule(target,ticks=1):
+        return f'schedule function {NS}:{target} {ticks}t replace'
+    def opening(phase,i):
+        return f'window/{phase}/{i}'
+    def first(phase,i):
+        if phase=='preflight':
+            return 'build/preflight' if i==0 else f'build/preflight/{i}'
+        if phase=='probe':
+            return f'build/probe/{i}'
+        return f'{phase}/{i*per_window}'
     observations=[]
-    for x0,z0,*_ in chunks:
-        top,surface,water=plan.terrain[z0][x0]
-        actual=plan.overlays.get((x0,top,z0),surface)
-        if water is None and actual.split('[')[0] not in ATTACHABLE and actual not in AIR:
-            observations.append((x0,top,z0,actual))
-    fn('build/probe',[
-        f'execute in minecraft:overworld unless block {xx} {yy} {zz} {material} run scoreboard players add #probe_errors owz_state 1'
-        for xx,yy,zz,material in observations
-    ] or ['# No unambiguous dry-surface probe.'])
+    fn('build/start',[
+         'scoreboard players set #build owz_state 1',
+         'scoreboard players set #probe_errors owz_state 0',
+         schedule(opening('preflight',0)),
+    ])
+    for w,strip in enumerate(windows):
+        z0=strip[0][1]
+        z1=min(endz,strip[-1][1]+15)
+        box=f'0 {z0} {endx} {z1}'
+        assert ((endx//16)+1)*((z1-z0)//16+1)<=LOAD_BUDGET
+        guarded={}
+        for a,b,*_ in strip:
+            for u,v in ((a,b),(min(a+15,endx),b),(a,min(b+15,endz)),(min(a+15,endx),min(b+15,endz))):
+                guarded[(u,v)]=sorted({plan.base_y,plan.terrain[v][u][0],plan.terrain[v][u][0]+1})
+        for index,phase in enumerate(phases):
+            path=first(phase,w)
+            next_path=opening(phase,w+1) if w+1<len(windows) else (
+                opening(phases[index+1],0) if index+1<len(phases) else 'build/finish')
+            close=[ow+f'run forceload remove {box}',schedule(next_path)]
+            loaded=[ow+f'unless loaded {a} {plan.base_y} {b} run return run '+schedule(path,5) for a,b,*_ in strip]
+            fn(opening(phase,w),[ow+f'run forceload add {box}',schedule(path,10)])
+            if phase=='preflight':
+                reject=f'function {NS}:build/reject/{w}'
+                fn(path,[
+                    f'execute if entity @a run return run {reject}',*loaded,
+                    *(ow+f'unless block {a} {height} {b} minecraft:air run return run {reject}'
+                      for (a,b),heights in sorted(guarded.items()) for height in heights),*close,
+                ])
+                fn(f'build/reject/{w}',[
+                    ow+f'run forceload remove {box}',
+                    'scoreboard players set #build owz_state 0',
+                    'tellraw @a {"text":"World Zero: no se tocó el terreno. Usa un mundo void nuevo y desconecta a los jugadores.","color":"red"}',
+                    'return 0',
+                ])
+                continue
+            if phase=='probe':
+                commands=[]
+                for a,b,*_ in strip:
+                    h,material,water=plan.terrain[b][a]
+                    actual=plan.overlays.get((a,h,b),material)
+                    if water is None and actual.split('[')[0] not in ATTACHABLE and actual not in AIR:
+                        observations.append((a,h,b,actual))
+                        commands.append(ow+f'unless block {a} {h} {b} {actual} run scoreboard players add #probe_errors owz_state 1')
+                fn(path,[*loaded,*commands,*close])
+                continue
+            for j,(a,b,ground,fluids,sparse) in enumerate(strip):
+                chunk_id=w*per_window+j
+                target=f'{phase}/{chunk_id}'
+                cmds=ground if phase=='build' else fluids if phase=='liquid' else [op for detail,op in sparse if detail==(phase=='detail')]
+                then=[schedule(f'{phase}/{chunk_id+1}')] if j+1<len(strip) else close
+                fn(target,[
+                    ow+f'unless loaded {a} {plan.base_y} {b} run return run '+schedule(target,5),
+                    *(ow+'run '+op for op in cmds),*then,
+                ])
     fn('build/finish',[
-        'scoreboard players set #probe_errors owz_state 0',
-        f'function {NS}:build/probe',
-        f'execute in minecraft:overworld run forceload remove {originx} {originz} {endx} {endz}',
         'execute if score #probe_errors owz_state matches 1.. run scoreboard players set #build owz_state 3',
         'execute if score #probe_errors owz_state matches 1.. run return run tellraw @a {"text":"World Zero: falló el verificador de superficies. No abras el servidor a jugadores.","color":"red"}',
-        f'execute in minecraft:overworld run setworldspawn {x} {y} {z}',
-        'execute in minecraft:overworld run gamerule spawnRadius 0',
+        *(realm_finish or [ow+f'run setworldspawn {x} {y} {z}']),
+        ow+'run gamerule spawnRadius 0',
         'scoreboard players set #build owz_state 2',
-        'tellraw @a {"text":"World Zero listo. /trigger owz_enter muestra la guía.","color":"green"}',
+        'tellraw @a {"text":"World Zero listo.","color":"green"}',
     ])
     for content in records.values():
-        for dep in re.findall(r'\bfunction '+NS+r':([a-z0-9/]+)',content):
+        for dep in re.findall(r'\bfunction '+NS+r':([a-z0-9/_-]+)',content):
             if dep not in calls:
                 raise ValueError(f'Missing generated function: {dep}')
     return records,{'schema':'origins.world-zero.export.v1','pack_format':PACK_FORMAT,'spawn':plan.spawn,
         'chunk_count':len(chunks),'terrain_columns':plan.width*plan.depth,'overlay_blocks':len(plan.overlays),
-        'functions':len(calls),'surface_probes':len(observations),'sites':plan.sites}
+        'functions':len(calls),'surface_probes':len(observations),'sites':plan.sites,
+        'load_windows':len(windows),'max_forceload_chunks':max(map(len,windows)),'realms':registry_report(plan.realms)}
 
 def export(input_path: Path, output_dir: Path, *, include_return_deck=False):
     plan=read_plan(json.loads(input_path.read_text(encoding='utf-8')),include_return_deck=include_return_deck)
