@@ -44,11 +44,12 @@ try{
  await cdp('Page.navigate',{url:pathToFileURL(input).href});
  for(let i=0;i<60;i++){if(await run('document.readyState==="complete"&&typeof A!=="undefined"'))break;await wait(100);}
  assert.deepEqual(await run('[A.width,A.depth]'),[144,128]);
- assert.equal(await run('A.markers.find(m=>m.id==="lever").y'),58,'marker uses the accessible floor, not the roof surface');
+ assert.deepEqual(await run('A.markers.filter(m=>m.layer==="dungeons").map(m=>[m.id,m.x,m.z,m.y])'),[['boca_galeria_servicio',89,42,58]],'use the accessible entrance, not the internal counterweight');
  assert.ok((await run('document.querySelectorAll(".poi-list button").length'))>=9);
  assert.equal(await run('A.markers.filter(m=>m.draft&&m.layer==="hunts").length'),2);
  assert.equal(await run('A.markers.filter(m=>m.draft&&m.layer==="resources").length'),3);
  // Wheel is anchored at cursor and keyboard updates camera using the same state.
+ assert.equal(await run('document.querySelector("footer a").getAttribute("href")'),"./ORIGINS-Quebrada-Ciega-Encuentro.html");
  const [x,y,sx,sz,old]=await run('(()=>{const r=canvas.getBoundingClientRect(), x=r.left+180,z=r.top+180;return [x,z,(180-ox)/scale,(180-oz)/scale,scale]})()');
  await cdp('Input.dispatchMouseEvent',{type:'mouseWheel',x,y,deltaX:0,deltaY:-220});
  await wait(100);
@@ -77,7 +78,7 @@ try{
  assert.match(await run('el("detail").textContent'),/no activa/);
  await run('el("layer-hunts").click()');
  assert.equal(await run('chosen'),null);
- await run('el("reset").click();el("layer-drafts").click();document.querySelector("[data-poi=lever]").click();el("reset").click()');
+ await run('el("reset").click();el("layer-drafts").click();document.querySelector("[data-poi=boca_galeria_servicio]").click();el("reset").click()');
  await wait(180);
  const snap=async name=>{const r=await cdp('Page.captureScreenshot',{format:'png'});await writeFile(join(preview,name+'.png'),Buffer.from(r.data,'base64'));};
  await snap('atlas-escritorio');
@@ -94,6 +95,7 @@ try{
  await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:tx-12,y:tz,id:1},{x:tx+80,y:tz,id:2}]});
  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  assert.ok((await run('scale'))>s);
+ assert.ok(await run('(()=>[1,cw/2,cw-1].every(x=>{const [s,r]=pinLabel("Etiqueta móvil de prueba deliberadamente más larga que toda la pantalla del atlas, con más información aún",x,40);return r[0]>=4&&r[0]+r[2]<=cw-4&&s.endsWith("…");}))()'));
  await snap('atlas-movil');
  assert.deepEqual(errors,[]);
  assert.deepEqual(requested.filter(x=>/^https?:/.test(x)),[]);

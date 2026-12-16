@@ -54,7 +54,7 @@ input[type=checkbox]{accent-color:#d7b873}.line-key{display:flex;gap:6px;flex-wr
 <div class="roadmap-schema">Articuno ⇄ mercado neutral ⇄ Zapdos <span aria-hidden="true">·</span> mercado neutral ⇄ Moltres</div>
 <div class="realmGrid" id="realmGrid"></div><p class="subtle">El terreno de cada reino dependerá de sus divisorias, drenaje y relieve. Este esquema no simula esas geometrías.</p>
 </section>
-<footer><span>Relieve calculado desde bloques y alturas de World Zero. Sin conexiones de red ni capas del mapa descartado. Fuente: <code id="source-ref"></code></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Romanticism-AI/cobblemon-origins/blob/60be45099c46cc8125f817427e84147ce931d777/world-zero/preview/ORIGINS-Quebrada-Ciega.html">Visor aparte para recorrerlo a pie ↗</a></footer></main>
+<footer><span>Relieve calculado desde bloques y alturas de World Zero. Sin conexiones de red ni capas del mapa descartado. Fuente: <code id="source-ref"></code></span><a href="./ORIGINS-Quebrada-Ciega-Encuentro.html">Recorrer Quebrada Ciega a pie · en el paquete ↗</a></footer></main>
 <script>
 "use strict";
 const A=/* ATLAS_DATA */;
@@ -98,6 +98,20 @@ function clampPan(){
  oz=cap(oz,ch*.12-D*scale,ch*.88);
 }
 function xy(x,z){return [ox+(x+.5)*scale,oz+(z+.5)*scale];}
+function pinLabel(name,x,z){
+ const availR=cw-4-(x+8),availL=x-8-4;
+ const w=ctx.measureText(name).width+7;
+ const right=availR>=w||availR>=availL;
+ const max=Math.max(5,(right?availR:availL)-7);
+ let label=name;
+ if(ctx.measureText(label).width>max){
+  const chars=Array.from(name);while(chars.length&&ctx.measureText(chars.join("")+"…").width>max)chars.pop();
+  label=chars.join("")+"…";
+ }
+ const bounded=Math.min(Math.max(5,cw-8),ctx.measureText(label).width+7);
+ const left=cap(right?x+8:x-8-bounded,4,Math.max(4,cw-4-bounded));
+ return [label,[left,z-8,bounded,16]];
+}
 function draw(){
  ctx.clearRect(0,0,cw,ch);ctx.fillStyle="#18231e";ctx.fillRect(0,0,cw,ch);
  ctx.strokeStyle="#324237";ctx.lineWidth=.5;
@@ -127,9 +141,9 @@ function draw(){
   ctx.fillStyle=inks[m.layer];ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 9px system-ui";ctx.fillText(icons[m.layer],x,z);
   if(scale<2.1&&!selected)continue;
   ctx.textAlign="left";ctx.font=(selected?"700 ":"600 ")+"11px system-ui";
-  const w=ctx.measureText(m.name).width, rect=[x+8+w+7>cw-5?x-w-13:x+8,z-8,w+7,16];
+  const [label,rect]=pinLabel(m.name,x,z);
   if(!selected&&(rect[0]+rect[2]>cw-4||filled.some(([a,b,c,d])=>rect[0]<a+c&&a<rect[0]+rect[2]&&rect[1]<b+d&&b<rect[1]+rect[3])))continue;
-  filled.push(rect);ctx.fillStyle="#27372ce8";ctx.fillRect(...rect);ctx.fillStyle=inks[m.layer];ctx.fillText(m.name,rect[0]+3,z);
+  filled.push(rect);ctx.fillStyle="#27372ce8";ctx.fillRect(...rect);ctx.fillStyle=inks[m.layer];ctx.fillText(label,rect[0]+3,z,Math.max(1,rect[2]-6));
  }
  const mw=mini.width,mh=mini.height,ix=mw/W,iz=mh/D;mctx.imageSmoothingEnabled=false;mctx.drawImage(base,0,0,mw,mh);
  mctx.strokeStyle="#fff0b5";mctx.lineWidth=1.8;const a=cap(-ox/scale,0,W),b=cap(-oz/scale,0,D),c=cap((cw-ox)/scale,0,W),d=cap((ch-oz)/scale,0,D);mctx.strokeRect(a*ix,b*iz,(c-a)*ix,(d-b)*iz);

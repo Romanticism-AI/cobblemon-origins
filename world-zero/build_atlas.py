@@ -24,7 +24,6 @@ MARKERS = {
     'watch': ('landmarks','Construido','Formación mineral partida que corona la senda alta.'),
     'reedbed': ('resources','Observación · no extraíble','Juncal de la terraza húmeda. Solo observación en el prototipo; sin nodo, recompensa ni profesión.'),
     'survey': ('landmarks','Construido · interacción en el visor','Marcas de crecida a las que se llega desde el puente.'),
-    'lever': ('dungeons','Prototipo de galería · no mazmorra completa','Galería de servicio en la ladera oriental. El contrapeso abre el retorno en la prueba de navegador; no hay combate ni jefe.'),
     'return': ('landmarks','Condicional · cerrado al inicio','El contrapeso del visor baja una pasarela. Frente al trayecto inicial, la prueba geométrica reduce 20 pasos entre la galería y el refugio.'),
 }
 ROUTES = {
@@ -78,7 +77,10 @@ def atlas(layout, content=None):
     authored_y={(x,z):h for route in layout['routes'].values() for x,z,h in route}
     unlocked_y={(x,z):y for x,y,z,m in layout['return_deck'] if m=='spruce_planks'}
     markers=[]
+    content=content or layout.get('content') or {}
+    entrance=next((q for q in content.get('pois',[]) if q['id']=='boca_galeria_servicio'),None)
     for key,site in layout['sites'].items():
+        if key=='lever':continue  # Internal interaction; the public destination is the entrance.
         layer,status,desc=MARKERS.get(key,('landmarks','Atlas de geometría · sin ficha','Hito construido sin ficha editorial.'))
         point=(site['x'],site['z'])
         support=unlocked_y.get(point) if key=='return' else authored_y.get(point)
@@ -88,8 +90,11 @@ def atlas(layout, content=None):
     markers.append(dict(id='spawn',name='Inicio del recorrido',x=layout['spawn'][0],z=layout['spawn'][1],
                         y=layout['spawn_y'],yRole='pies',layer='landmarks',status='Construido',
                         desc='Punto de partida de la prueba. La coordenada Y indica los pies del jugador.'))
-    content=content or layout.get('content') or {}
-    known={m['id'] for m in markers}
+    ex,ez,ey=entrance['anchor'] if entrance else (89,42,authored_y.get((89,42),57))
+    markers.append(dict(id='boca_galeria_servicio',name='Boca de la galería de servicio',x=ex,z=ez,y=ey+1,yRole='pies',layer='dungeons',
+                        status='Prototipo de galería · no mazmorra completa',
+                        desc='Entrada en la ladera oriental, después del medidor. El contrapeso está dentro; esta marca indica por dónde se entra. No hay combate ni jefe.'))
+    known={m['id'] for m in markers}|{'lever','contrapeso'}
     for tag,layer in [('hunts','hunts'),('resource_patches','resources'),('pois','landmarks')]:
         for q in content.get(tag,[]):
             key=q.get('id')
