@@ -147,12 +147,17 @@ def architecture(put,top):
                       (169,120,120,123),(170,121,120,121)):
         col(x,z,y0,y1,FROST)
 
-    # Inlaid aperture, not windows pasted on a flat filled cube.
-    for y,lo,hi in ((117,112,113),(118,111,114),(119,110,115),(120,110,115),
-                     (121,110,115),(122,111,114),(123,112,113)):
+    # Two high tapered cut-through slots keep separate feathers on the skyline.
+    # They start well above walk space and leave both springings load-bearing.
+    for z,lo,hi in ((105,127,128),(106,124,127),(107,125,126),
+                    (119,124,126),(120,125,127)):
+        for x in range(167,175):col(x,z,lo,hi,"air")
+    # Lower aperture shows blue ice at horizontal spawn pitch, not only tilted camera.
+    for y,lo,hi in ((115,111,114),(116,110,115),(117,109,116),(118,109,116),
+                     (119,110,115),(120,111,114),(121,112,113)):
         for z in range(lo,hi+1):
             s(169,y,z,"air")
-            s(170,y,z,BLUE if y in (119,120,121) and z in (112,113) else TINT)
+            s(170,y,z,BLUE if y in (116,117,118,119) and z in (111,112,113,114) else TINT)
             col(171,z,y,y,"air");col(172,z,y,y,"air");col(173,z,y,y,"air")
         s(169,y,lo-1,PALE);s(169,y,hi+1,PALE)
     for z in (106,119,122):
@@ -184,10 +189,15 @@ def architecture(put,top):
     s(162,112,128,ASHLAR);s(162,113,128,WARM)
     for z in range(122,131):
         for x in (158,159,160):col(x,z,112,114,"air")
+    # Mirrored pale braces and an offset copper arrow inlay without text signs.
+    for x,z in ((158,125),(160,125),(158,127),(160,127),(158,129),(160,129)):
+        floor(x,z,PALE)
+    for x,z in ((159,124),(159,125),(159,126),(159,127),(158,127),(160,127),(159,128)):
+        floor(x,z,COPPER)
     for _,(x,y,z) in SERVICES.items():
         floor(x,z,ASHLAR);col(x,z,y,y+2,"air")
     for (x,y,z),b in sorted(layer.items()):put(x,y,z,b)
-    return {"name":"Stillwing Sanctuary","anchor":ANCHOR,"yaw":90,
+    return {"name":"Stillwing Sanctuary","anchor":ANCHOR,"yaw":-105,
             "west":WEST,"south":SOUTH,"services":dict(SERVICES),
             "written_voxels":len(layer),"crest_y":max(k[1] for k in layer)}
 
