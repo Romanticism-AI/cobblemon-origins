@@ -223,6 +223,8 @@ def build():
     integrate()
     from commissions import collection
     collection()
+    from windfeather import register as register_windfeather
+    register_windfeather()
     from finishing import quality,modifiers
     quality()
     from discovery import discovery
