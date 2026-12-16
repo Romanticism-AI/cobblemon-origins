@@ -6,7 +6,7 @@ from continent import PROFILES
 from lands import HALF,SIZE
 
 def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,block):
-    clearance=maximum_filter(protected,size=17)
+    clearance=maximum_filter(protected,size=9)
     occupied=set()
     discs={r:[(i,j) for i in range(-r,r+1) for j in range(-r,r+1) if i*i+j*j<=r*r+r*.45] for r in range(8)}
     def crown(a,y,b,r,mat):
@@ -14,7 +14,7 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
             if i*i+j*j>=r*r-1 and rng.random()<.2:continue
             if not blocks[y-48,b+HALF+j,a+HALF+i]:put(a+i,y,b+j,mat)
     # Forest understory, ruins of fire, limestone chimney caps, emergent old-growth.
-    for _ in range(132000):
+    for _ in range(215000):
         x,z=rng.randrange(16,SIZE-16),rng.randrange(16,SIZE-16)
         a=x-HALF;b=z-HALF;y=int(height[z,x])
         if y>121 or clearance[z,x] or water[z,x] or blocks[y-47,z,x]:continue
@@ -26,22 +26,23 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
         f=canopy[z,x]*.45+wobble[z,x]*.55+fine[z,x]*.35
         chance=rng.random()
         if p in ('pines','larch','amber','rain','giants','orchard','delta','chaparral'):
-            if f<-.55 or chance<(.77 if p=='chaparral' else .43 if p in ('delta','orchard') else .13):continue
+            if f<-.70 or chance<(.80 if p=='chaparral' else .39 if p in ('delta','orchard') else .08):continue
             wood,leaf={'pines':('spruce','spruce'),'larch':('spruce','birch'),'amber':('oak','azalea'),
                 'rain':('jungle','jungle'),'giants':('dark_oak','dark_oak'),'orchard':('oak','flowering_azalea'),
                 'delta':('mangrove','mangrove'),'chaparral':('acacia','acacia')}[p]
             occupied.add(cell)
             trunk=wood+'_log';leaves=leaf+'_leaves'
-            h=rng.randrange(5,10)
+            h=rng.randrange(7,15)
             if p in ('giants','rain'):h+=rng.randrange(4,11)
             if p in ('orchard','chaparral'):h-=1
             box(a,y,b,a,y+h,b,trunk)
             if p=='giants':box(a+1,y,b,a+1,y+h-2,b+1,trunk)
             if p in ('pines','larch'):
-                for k in range(h//2+1):
-                    radius=1+(k//2 if p=='pines' else k%3)
+                for k in range(max(5,h-3)):
+                    radius=min(5,1+k//3) if p=='pines' else min(4,1+k//4+(k%3==0))
+                    if k%3==2:radius=max(1,radius-1)
                     crown(a,y+h-k,b,radius,leaves)
-                    if p=='pines' and k%2==0:crown(a,y+h-k+1,b,radius-1,'snow_block')
+                    if p=='pines' and k%3==1:crown(a,y+h-k+1,b,max(0,radius-1),'snow_block')
             elif p in ('giants','rain','delta'):
                 for dx,dz in rng.sample([(1,0),(-1,0),(0,-1),(0,1),(1,1),(-1,1),(1,-1),(-1,-1)],3):
                     ext=rng.randrange(2,5)

@@ -7,6 +7,7 @@ import nbtlib as n
 from lands import *
 from continent import PROFILES, shore, equalize
 from geography import masterplan, ecology, RIVER_LINES, channel_points
+from waterfronts import sculpt, furnish as shore_furnish
 from cosmetics import BUILD
 from models import png
 from nbtlib import Compound as C, String as S, Byte as B, Int as I, Long as L, Double as D, Float as F, List as A
@@ -45,13 +46,18 @@ protected=paths.copy()
 fixed=paths.copy()
 water=paths.copy()
 bridge=paths.copy()
+bankwalk=paths.copy()
 routes=[]
 def patch(cx,cz,r):
     a=np.s_[cz+HALF-r:cz+HALF+1+r,cx+HALF-r:cx+HALF+1+r]
     return a,np.hypot(x[a]-cx,z[a]-cz)
 def flatten(cx,cz,y,r,fade=10):
+    # Adaptive feather: a high cut requires a broad graded shoulder.
+    q0,d0=patch(cx,cz,r+8)
+    fade=max(fade,min(95,int(np.max(np.abs(height[q0]-y))*2.7)))
     a,d=patch(cx,cz,r+fade)
     w=np.clip((r+fade-d)/fade,0,1)
+    w=w*w*(3-2*w)
     height[a]=height[a]*(1-w)+w*y
     protected[a]|=d<=r
     fixed[a]|=d<=max(1,r-3)
@@ -59,28 +65,47 @@ def route(points,width=3,trace=True):
     routes.append(points)
     for (a,y,b),(c,v,d) in zip(points,points[1:]):
         N=max(abs(c-a),abs(d-b))
-        # Pick the contour with least excavation out of several authored-width curves.
-        def cost(bend):
-            total=0
-            for j in range(0,N+1,12):
-                t=j/N
-                drift=bend*math.sin(math.pi*t)
-                X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
-                if max(abs(X),abs(Z))>1985:return 1e12
-                total+=(float(height[Z+HALF,X+HALF])-(y+(v-y)*t))**2
-            return total+abs(bend)*.20
-        spread=min(N*.24,150)
-        bend=min((0,-spread,-spread*.5,spread*.5,spread),key=cost)
-        for j in range(N+1):
-            t=j/N
+        if not N:continue
+        # Select a contour-biased horizontal corridor; use local terrain height
+        # rather than a linear Y interpolation between distant markers.
+        def center(t,bend):
             drift=bend*math.sin(math.pi*t)
-            X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
-            h=round(y+(v-y)*j/N)
-            q,dist=patch(X,Z,width+22)
-            weight=np.clip((width+22-dist)/22,0,1)
-            height[q]=height[q]*(1-weight)+h*weight
+            return round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
+        def cost(bend):
+            total=0;last=y
+            for j in range(0,N+1,10):
+                t=j/N;X,Z=center(t,bend)
+                if max(abs(X),abs(Z))>1950:return 1e12
+                h=float(height[Z+HALF,X+HALF])
+                total+=3*(h-last)**2+(.12*(h-(y+(v-y)*t))**2)
+                if water[Z+HALF,X+HALF]:total+=900
+                last=h
+            return total+abs(bend)*.1
+        spread=min(N*.30,220)
+        bend=min((0,-spread,-spread*.66,-spread*.33,spread*.33,spread*.66,spread),key=cost)
+        points2=[center(j/N,bend) for j in range(N+1)]
+        profile=np.array([height[Z+HALF,X+HALF] for X,Z in points2],dtype='float32')
+        from scipy.ndimage import gaussian_filter1d
+        profile=gaussian_filter1d(profile,11)
+        # Endpoints merge into the site floors; the center follows topography.
+        for i in range(N+1):
+            l=max(0,1-i/48);r=max(0,1-(N-i)/48)
+            profile[i]=profile[i]*(1-max(l,r))+y*l*(1-r)+v*r*(1-l)
+        profile[0]=y;profile[-1]=v
+        for j,(X,Z) in enumerate(points2):
+            h=round(profile[j]);q,dist=patch(X,Z,width+16)
+            weight=np.clip((width+16-dist)/16,0,1)
+            weight=weight*weight*(3-2*weight)
+            active=~water[q]&~fixed[q]
+            height[q][active]=height[q][active]*(1-weight[active])+h*weight[active]
             if trace:paths[q]|=dist<=width
             protected[q]|=dist<=width+2
+
+# The shore is part of the landscape before roads or structures.
+for r in range(3):
+    for key in WET:
+        a,b=pos(r,key);q,_=patch(a,b,150)
+        sculpt(r,key,x[q],z[q],strata[q],height[q],water[q],protected[q],fixed[q],bankwalk[q])
 
 for r in range(3):
     a,b=pos(r,'deep')
@@ -109,29 +134,34 @@ for d in EXTRA:
 for r in range(3):
     for key in PLACES:
         a,b=pos(r,key)
-        if key!='deep':flatten(a,b,level(key),14 if key=='mine' else (37 if key in WET or key in BOSSES or key in ('grotto','altar') else 25),18)
-    for key in WET:
-        a,b=pos(r,key)
-        q,dist=patch(a,b,36)
-        # Sheltered pools, broader open lakes and two-lobed estuaries.
-        theta=np.arctan2(z[q]-b,x[q]-a)
-        rim={'brook':18,'pond':26,'grove':29,'marsh':24,'estuary':28,'spring':21}[key]
-        elong={'brook':.48,'pond':.24,'grove':.18,'marsh':.34,'estuary':.40,'spring':.12}[key]
-        radius=rim*(1+elong*np.cos(2*theta+r*1.8)) + 1.8*np.sin(3*theta+r)-.8*strata[q]
-        lake=dist<=np.clip(radius,15,34)
-        # A dry lip supports the crop plots on the inland side.
-        xx,_,zz=here(r,key,0,-23)
-        lake&=np.hypot(x[q]-xx,z[q]-zz)>5
-        water[q]|=lake
-        height[q]=np.where(lake,65+np.minimum(3,np.maximum(0,dist-17)),height[q])
-        bridge[q]|=lake & paths[q]
-        for u in range(-36,37):
-            for v in (-1,0,1,2,3,7,8):
-                X,Z=here(r,key,u,v)[::2]
-                bridge[Z+HALF,X+HALF]=water[Z+HALF,X+HALF]
-        for v in range(-36,37):
-            X,Z=here(r,key,0,v)[::2]
-            bridge[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]=water[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]
+        if key!='deep' and key not in WET:
+            structural=key in ('mine','den','grotto','altar','camp','ford','haven','lookout','cliff','grave','orchard',*BOSSES)
+            flatten(a,b,level(key),14 if key=='mine' else (37 if key in BOSSES or key in ('grotto','altar') else 25 if structural else 19),22)
+    # Anchor only the occupied natural bank cells, not a circular platform.
+    for d in DATA:
+        if d['r']!=r or d['site'] not in WET or d.get('id',0)>=9:continue
+        a,h,b=d['pos']
+        if d['kind']=='site':continue
+        q,dist=patch(a,b,14)
+        mask=(dist<=5)&~water[q]
+        blend=np.clip((14-dist)/9,0,1)*(~water[q])*(~fixed[q])
+        height[q]=height[q]*(1-blend)+70*blend
+        height[q][mask]=70
+        protected[q]|=mask
+        fixed[q]|=(dist<=2)&~water[q]
+        # Connect to the dry bank through the shore-facing side.
+        route([here(r,d['site']),d['pos']],2,False)
+# Only actual intersections receive a bridge; no artificial X or plus-shaped piers.
+bridge|=water&paths
+protected|=bridge
+# Keep the natural casting strip open and do not build decks on casting cells.
+for d in DATA:
+    if d.get('id',0)<9:continue
+    a,h,b=d['pos'];q,dist=patch(a,b,2)
+    bridge[q]&=dist>1.5
+    paths[q]&=dist>1.5
+    water[b+HALF,a+HALF]=True
+    height[b+HALF,a+HALF]=67
 # Meltwater and tributaries. Preserve the deck height where a route crosses a river.
 bank=np.zeros_like(x,dtype="float32")
 rivers=np.zeros_like(paths)
@@ -145,12 +175,15 @@ for line in RIVER_LINES:
 for r in range(3):
     for k in PLACES:
         q,d=patch(*pos(r,k),46)
-        rivers[q]&=d>45
+        # Natural banks do not sever a drainage line; structures retain clearance.
+        if k not in WET:rivers[q]&=d>45
 for site in EXTRA:
     rad=62 if site['extra']=='wild' else 42
     q,dist=patch(*site['pos'][::2],rad)
     rivers[q]&=dist>rad-1
-bank[protected]=0
+rivers&=~bankwalk
+rivers&=~water
+bank[protected|water]=0
 height=height*(1-bank)+(64+np.abs(strata))*bank
 flatten(0,0,70,43,20)
 rivers&=~heart
@@ -245,17 +278,20 @@ paint(alluvium&(wobble+.4*strata<.25),'grass_block')
 paint(alluvium&(floodplain>.80),'gravel')
 paint(alluvium&(x<0)&(strata>.3),'mud')
 del scree,alluvium,floodplain,divide_crest
-# The sheltered north banks stay green even beside the glacier. Exposed
-# earth at a waterhole follows the underlying deposit, above the water line.
+# Riverbank substrate tracks the shoreline rather than a circular apron.
+from scipy.ndimage import distance_transform_edt
 for r in range(3):
     for k in WET:
-        q,dist=patch(*pos(r,k),48)
-        apron=land[q]&(dist+strata[q]*4+fine[q]*2<39)
+        q,dist=patch(*pos(r,k),100)
+        edge=distance_transform_edt(~water[q])
+        apron=land[q]&(edge<8)
         u,v=np.nonzero(apron)
         a,b=u+q[0].start,v+q[1].start
-        mat=['grass_block','moss_block','rooted_dirt'][r]
-        if k in ('spring','estuary'):mat=['gravel','clay','calcite'][r]
-        blocks[height[a,b]-48,a,b]=np.where(fine[a,b]>.57,block('gravel'),block(mat))
+        mat=('gravel','mud','sandstone')[r]
+        blocks[height[a,b]-48,a,b]=block(mat)
+        outer=land[q]&(edge>=8)&(edge<18)&~paths[q]
+        u,v=np.nonzero(outer);a,b=u+q[0].start,v+q[1].start
+        blocks[height[a,b]-48,a,b]=block(('grass_block','moss_block','rooted_dirt')[r])
 paint(heart,'grass_block')
 paint(water,'gravel')
 # Only discontinuous remnants of paving survive outside the precinct.
@@ -322,14 +358,9 @@ for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
             # The egg rests on the structure's own altar plinth.
             entity('block_display',a,h+2,b-4,['or.egg'],block_state=C(Name=S('minecraft:dragon_egg')),transformation=n.parse_nbt('{translation:[-0.5f,0f,-0.5f],scale:[1f,1f,1f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}'))
             title(a,h+4,b-4,'Huevo en letargo · '+REALMS[r],'aqua')
-# Fishing infrastructure is part of the shore and built along existing access.
+# Purpose-built small landing structures, not identical cross-shaped decks.
 for r in range(3):
-    for key in WET:
-        for u in range(-10,1):
-            for v in (-3,-2):
-                xx,_,zz=here(r,key,u,v)
-                put(xx,70,zz,'spruce_planks')
-                box(xx,71,zz,xx,73,zz,'air')
+    for key in WET:shore_furnish(r,key,put,box,top)
     wayside(r,put,box)
     for k in HUNTS:
         a,h,b=here(r,k)
@@ -363,11 +394,6 @@ for row in DATA:
         entity('interaction',a,h+1,b,['or.node','or.n'+str(i)],width=F(1.06),height=F(1.06),response=B(1))
     else:
         box(a,h+1,b,a,h+3,b,'air')
-        if row['site'] in WET:
-            # Low vegetated spits, just above the water beside the fishing decks.
-            for u in range(-1,2):
-                for v in range(-1,2):
-                    box(a+u,h-3,b+v,a+u,h,b+v,['gravel','moss_block','sandstone'][row['r']])
         entity('marker',a,h+1,b,['or.hab']+(['or.pack'] if row['hunt'] else [])+(['or.'+row['phase']] if 'phase' in row else []),data=C(family=S(row['name'])))
 for i,d in enumerate(LANDMARKS):
     a,h,b=d['pos']
@@ -480,8 +506,8 @@ def overview():
     lookup=np.zeros(256,dtype=bool)
     for k in ('air','fern','short_grass','azure_bluet','allium'):lookup[block(k)]=True
     # One layer at a time keeps the check below the heap budget.
-    safe=np.zeros((78,size,size),dtype=bool)
-    for idx,layer in enumerate(blocks[:78]):
+    safe=np.zeros((126,size,size),dtype=bool)
+    for idx,layer in enumerate(blocks[:126]):
         safe[idx]=lookup[blocks[idx+1]]&lookup[blocks[idx+2]]&~lookup[layer]&(layer!=block('water'))&corridor
     seen=set()
     queue=deque([(0,71,0)])
@@ -492,7 +518,7 @@ def overview():
         for p,q in ((a-1,b),(a+1,b),(a,b-1),(a,b+1)):
             if abs(p)>=BORDER//2 or abs(q)>=BORDER//2:continue
             for y in (h,h+1,h-1):
-                if y<49 or y>126 or not safe[y-49,q+HALF,p+HALF]:continue
+                if y<49 or y>174 or not safe[y-49,q+HALF,p+HALF]:continue
                 if y>h and not lookup[blocks[h-46,b+HALF,a+HALF]]:continue
                 if y<h and not lookup[blocks[h-47,q+HALF,p+HALF]]:continue
                 if (p,y,q) not in seen:queue.append((p,y,q))

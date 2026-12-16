@@ -1,0 +1,7 @@
+# World 0.15: reject the repeated site template
+The 0.14 screenshot reveals a legitimate structural fault: repeated round pools crossed by a wooden grid, abrupt terrain transitions and sparse vegetation. Crop boundaries in the isometric viewer may expose rock slices, but do not explain the repeated pools or the road cuts.
+- Relocate all 18 waterfront centers toward lowland drainage axes; maintain fishing tables and species counts, recompute their positions.
+- Generate shoreline from an asymmetric bank and different channel profiles, keep encounters on dry land, cast into water from a natural bank, build only short landing jetties when justified.
+- Integrate lowland valleys at landscape scale before route shaping. Roads choose lower excavation cost and follow the actual terrain profile; preserve floor constraints where necessary.
+- Increase forest coverage and improve conifer profiles. This is not a replacement for hand-crafted review of every ruin.
+- Keep the world dimensions and 9 major dungeon centers for now, because the current encounter progression is tied to those coordinates. Do not claim a fully reauthored world until visual and play tests are complete.

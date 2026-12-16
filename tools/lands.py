@@ -14,13 +14,13 @@ REGIONS={
  'hollow':([(187,584),(-167,560),(-432,450)],['Senda de las Garras','Claro de los Micelios','Barranco de las Huellas']),
  'grotto':([(-1050,77),(-494,22),(-469,65)],['Cueva de los Ecos','Sima de la Seda','Abrigo de los Caparazones']),
  'trail':([(0,826),(-506,845),(-506,845)],['Sendero del Abeto','Linde del Roble','Era del Cobre']),
- 'brook':([(96,717),(-416,733),(-416,733)],['Arroyo de Agujas','Remanso de los Juncos','Alberca del Alfarero']),
+ 'brook':([(-210,750),(-340,670),(-355,670)],['Arroyo de Agujas','Remanso de los Juncos','Alberca del Alfarero']),
  'pasture':([(-136,621),(-548,551),(-544,557)],['Pastos de la Escarcha','Prados del Alba','Sabana de Ocre']),
  'pass':([(-24,455),(-315,480),(-308,555)],['Paso del Carámbano','Puente del Trueno','Portillo de Cobre']),
  'camp':([(35,95),(-96,100),(76,114)],['Refugio del Abeto','Taller del Pararrayos','Forja de la Acequia']),
  'meadow':([(-211,213),(-144,312),(-36,344)],['Prado de Campanillas','Llanura de la Lana','Pastizal del Mediodía']),
  'wood':([(-465,263),(-390,200),(-372,206)],['Bosque del Velo','Bosque del Relámpago','Palmeral del Viento']),
- 'pond':([(425,266),(112,380),(235,276)],['Bahía del Deshielo','Marisma del Junco','Oasis del Cántaro']),
+ 'pond':([(580,200),(70,320),(250,380)],['Bahía del Deshielo','Marisma del Junco','Oasis del Cántaro']),
  'mine':([(-380,446),(-260,362),(-242,405)],['Mina del Eco','Mina del Imán','Mina de Sal Roja']),
  'deep':([(-380,374),(-260,290),(-242,333)],['Pozo de Cristal','Galería de Ferrita','Cámara de Halita']),
  'ridge':([(-780,-279),(-575,-286),(-540,-216)],['Morrena Blanca','Cantera de Ámbar','Cañón de los Dientes']),
@@ -28,15 +28,15 @@ REGIONS={
  'orchard':([(585,52),(355,152),(534,104)],['Huertos de la Niebla','Terrazas de Polen','Huertos del Sol']),
  'peak':([(80,-600),(205,-570),(292,-560)],['Corona del Glaciar','Aguja de Tormenta','Boca de la Caldera']),
  'den':([(-840,17),(-636,87),(-562,2)],['Gruta de Pizarra','Cueva de la Bobina','Túnel de Basalto']),
- 'grove':([(695,373),(516,432),(555,442)],['Caleta de las Auroras','Lago de la Lluvia','Termas del Espejo']),
+ 'grove':([(870,225),(590,610),(450,260)],['Caleta de las Auroras','Lago de la Lluvia','Termas del Espejo']),
  'cliff':([(807,-363),(621,-354),(586,-415)],['Balcón Boreal','Torre del Viento','Cornisa Solar']),
- 'estuary':([(1030,125),(790,231),(734,111)],['Fiordo de los Témpanos','Delta del Loto','Laguna de las Sales']),
+ 'estuary':([(1390,175),(1030,795),(1030,710)],['Fiordo de los Témpanos','Delta del Loto','Laguna de las Sales']),
  'thicket':([(-783,285),(-616,391),(-636,370)],['Pinar de la Lechuza','Bambusal de las Hoces','Jaral de Ceniza']),
- 'marsh':([(254,467),(303,601),(402,647)],['Vega de las Nutrias','Ciénaga del Veneno','Cauce de Vapor']),
+ 'marsh':([(260,495),(360,670),(470,720)],['Vega de las Nutrias','Ciénaga del Veneno','Cauce de Vapor']),
  'grave':([(907,-90),(673,-58),(701,-176)],['Necrópolis del Vigía','Catacumbas del Cobre','Campos de Escoria']),
  'roost':([(-1196,-303),(-637,-459),(-606,-440)],['Nido del Ventisquero','Tajo de las Golondrinas','Nido de la Falla']),
  'shelf':([(-1212,142),(-657,-118),(-651,-101)],['Banco de los Colmillos','Barranca de los Brazos','Meseta de los Cuernos']),
- 'spring':([(1214,-254),(823,-226),(808,-320)],['Laguna de Cristal','Manantial del Ojo','Saladar del Espejismo']),
+ 'spring':([(1450,-140),(950,30),(930,-190)],['Laguna de Cristal','Manantial del Ojo','Saladar del Espejismo']),
  'high':([(245,-257),(155,-269),(206,-231)],['Agujas de la Ventisca','Observatorio de Carga','Respiraderos de Azufre']),
  'low':([(-206,-248),(-247,-338),(-293,-352)],['Pedrera del Alud','Patio de las Armaduras','Cantera de Obsidiana']),
  'haven':([(217,89),(133,71),(101,-84)],['Soto de la Campana','Monasterio del Camino','Jardín de Toba']),
@@ -179,6 +179,22 @@ SCHOOLS={
  'estuary':{10:['Floatzel Sealeo Wartortle','Poliwhirl Magikarp Psyduck','Golduck Magikarp Psyduck'],
             11:['Walrein Empoleon Dewgong','Gyarados Golduck Poliwrath','Gyarados Golduck Gyarados']},
  'spring':{11:['Blastoise Dewgong Cloyster','Golduck Poliwrath Poliwhirl','Golduck Gyarados Golduck']}}
+# Each waterfront has a single dry shore and water on the other side.
+# The shoreline curve is shared by the terrain, fishing nodes and field tests.
+WET_SHAPE={
+ 'brook': (43,24,8), 'pond':(49,39,12), 'grove':(57,45,14),
+ 'marsh':(66,32,18), 'estuary':(75,57,20), 'spring':(40,29,7),
+}
+def shoreline(r,key,u):
+    _,_,bend=WET_SHAPE[key]
+    return round(bend*.18*math.sin(u/15+r*.65)+bend*.09*math.sin(u/7+len(key))-bend*.09*math.sin(len(key)))
+def wet_uv(r,key,u,v):
+    # Turn every shoreline toward its drainage or open lowland.
+    turns={'brook':(0,2,0),'pond':(1,0,2),'grove':(1,1,3),
+           'marsh':(0,0,2),'estuary':(1,1,1),'spring':(3,2,0)}
+    return [(u,v),(-v,u),(-u,-v),(v,-u)][turns[key][r]]
+def wet_here(r,key,u,v):
+    return here(r,key,*wet_uv(r,key,u,v))
 def layout():
     for r,realm in enumerate(REALMS):
         for key,(_,names) in PLACES.items():
@@ -189,16 +205,17 @@ def layout():
                 dx,dz=[(-10,7),(10,7),(-10,-6),(10,12),(-10,12),(10,-9),(0,-12),(-13,-3),(-12,9),(-9,2),(0,2),(9,2)][i]
                 if key=='mine':dz+=4
                 if key=='deep':dx,dz=-12,10
-                if key in WET and i<9:dx,dz=0,-23
+                if key in WET and i<9:dx,dz=-10+int(i-6)*10,-19
                 if key in BOSSES and key!='deep':dx,dz=-20,16
                 for d in (-2,0,2):
                     if i>=9:
-                        u,v=[(-10,5),(-6,-5),(10,5)][i-9]
-                        x,_,z=here(r,key,u+d,v)
+                        u=[-14,0,14][i-9]+d
+                        v=shoreline(r,key,u)+3
+                        x,_,z=wet_here(r,key,u,v)
                         catch=SCHOOLS[key][i][r].split()[1+d//2]
                         yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=(x,69,z),catch=catch)
                     else:
-                        yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=here(r,key,dx+d,dz))
+                        yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=wet_here(r,key,dx+d,dz) if key in WET else here(r,key,dx+d,dz))
             pool=[s for s in PREF.get(key,'').split() if available(FAMILY[s],r)]
             if hunt and hunt not in pool:pool.append(hunt)
             if key=='mine' and r==0:pool.append('snorunt')
@@ -212,13 +229,13 @@ def layout():
                 for spot in range(count):
                     if key=='mine':a,b=[(-4,-10),(4,-20),(-4,-27)][j]
                     elif key=='deep':a,b=8 if j==0 else -8,-10
-                    elif key in WET:a,b=(-14+spot*14 if count==3 else -15+j*5),9
+                    elif key in WET:a,b=(-24+spot*16 if count==3 else -20+j*7),-10-(j%2)*6
                     elif key=='temple':a,b=-7+14*j,12
                     elif count==3:a,b=[(-12,3),(9,-2),(0,16)][spot]
                     else:
                         theta=(j+.35)*math.tau/len(pool)
                         a,b=round(17*math.cos(theta)),round(17*math.sin(theta))
-                    x,y,z=here(r,key,a,b)
+                    x,y,z=wet_here(r,key,a,b) if key in WET else here(r,key,a,b)
                     if key=='mine': y=70-max(0,(-b-6)//3)
                     yield dict(r=r,site=key,name=name,kind='home',pos=(x,y,z),wild=f['wild'].split(','),stages=f['stages'].split(','),
                                behavior=f['behavior'],hunt=count>1)
