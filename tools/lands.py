@@ -30,7 +30,7 @@ REGIONS={
  'den':([(-840,17),(-636,87),(-562,2)],['Gruta de Pizarra','Cueva de la Bobina','Túnel de Basalto']),
  'grove':([(870,225),(590,610),(450,260)],['Caleta de las Auroras','Lago de la Lluvia','Termas del Espejo']),
  'cliff':([(807,-363),(621,-354),(586,-415)],['Balcón Boreal','Torre del Viento','Cornisa Solar']),
- 'estuary':([(1390,175),(1030,795),(1030,710)],['Fiordo de los Témpanos','Delta del Loto','Laguna de las Sales']),
+ 'estuary':([(1510,105),(1030,795),(1030,710)],['Fiordo de los Témpanos','Delta del Loto','Laguna de las Sales']),
  'thicket':([(-783,285),(-616,391),(-636,370)],['Pinar de la Lechuza','Bambusal de las Hoces','Jaral de Ceniza']),
  'marsh':([(260,495),(360,670),(470,720)],['Vega de las Nutrias','Ciénaga del Veneno','Cauce de Vapor']),
  'grave':([(907,-90),(673,-58),(701,-176)],['Necrópolis del Vigía','Catacumbas del Cobre','Campos de Escoria']),

@@ -28,7 +28,7 @@ def plots():
         def txt(x,y,s,n=20,c=INK,bold=False,serif=False,anchor='lm'):
             draw.text((x,y),s,font=font(n,bold,serif),fill=c,anchor=anchor)
         draw.rectangle((0,0,im.width,166),INK)
-        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.14      /      0'+str(r+1),21,GOLD,True)
+        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.15      /      0'+str(r+1),21,GOLD,True)
         txt(M,104,realm+'     /     '+['Tierras del deshielo','Cuenca del trueno','Dominio de la caldera'][r],54,PAPER,False,True)
         txt(im.width-M,46,'NORTE   ↑       •       1 px = 1 bloque',24,PAPER,True,anchor='rm')
         txt(im.width-M,107,'X aumenta al este     /     Z aumenta al sur     /     Coordenadas X, Z',23,GOLD,anchor='rm')
@@ -90,7 +90,7 @@ def continent(areas):
     def text(x,y,s,n,col=INK,b=False,serif=False,anchor='lm'):
         d.text((x,y),s,font=font(n,b,serif),fill=col,anchor=anchor)
     d.rectangle((0,0,3000,176),INK)
-    text(68,48,'O R I G I N S      /      A T L A S   D E   C A M P O      •      0.14',23,GOLD,True)
+    text(68,48,'O R I G I N S      /      A T L A S   D E   C A M P O      •      0.15',23,GOLD,True)
     text(65,116,'Tres Coronas',67,PAPER,False,True)
     text(2930,58,'21 SUBBIOMAS     /     3 REINOS      •      NORTE ↑',25,PAPER,True,False,'rm')
     text(2930,114,'4.096 × 4.096 bloques    ·    1 píxel por cada 2 bloques',29,GOLD,False,False,'rm')
@@ -161,7 +161,7 @@ def pilgrimage():
     for i in range(4):
         d.rectangle((55+45*i,1390,100+45*i,1400),GOLD if i%2 else PAPER)
     d.rectangle((side,0,2200,200),INK)
-    line(1502,49,'GUÍA DE CAMPO     /     VERSIÓN 0.14',22,GOLD,True)
+    line(1502,49,'GUÍA DE CAMPO     /     VERSIÓN 0.15',22,GOLD,True)
     line(1500,127,'La ruta de los alfas',55,PAPER,serif=True)
     line(1504,253,'0   Tres Alas     ·     A   Altar del reino',29,INK,True)
     line(1504,300,'Los números señalan el nivel de acceso.',26)
@@ -182,4 +182,4 @@ def pilgrimage():
             line(2144,h,f'{x}   /   {z}'.replace('-','−'),28,INK,False,'rm')
     line(1505,1353,'Nivel 3   ·   La marca indica la entrada de la mina.',24,INK,True)
     line(1505,1399,'Activa las dos luces en orden antes de combatir.',24)
-    chart.save(BUILD/'ORIGINS-Ruta-0.14.png')
+    chart.save(BUILD/'ORIGINS-Ruta-0.15.png')

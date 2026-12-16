@@ -35,6 +35,7 @@ jobs:
       - run: python3 tools/check_models.py
       - run: python3 tools/test_landcraft.py
       - run: python3 tools/test_world_design.py
+      - run: python3 tools/test_waterfronts.py
       - run: python3 tools/world.py
       - name: Render inspection plates from actual world
         if: always()

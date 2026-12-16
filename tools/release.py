@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.14.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.15.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -108,7 +108,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.writestr('SHA1-3D.txt',hashlib.sha1((BUILD/'ORIGINS-3D.zip').read_bytes()).hexdigest()+'\n')
     z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')
     z.write(BUILD/'Continente.png','Mapas/Continente.png')
-    z.write(BUILD/'ORIGINS-Ruta-0.14.png','Mapas/ORIGINS-Ruta-0.14.png')
+    z.write(BUILD/'ORIGINS-Ruta-0.15.png','Mapas/ORIGINS-Ruta-0.15.png')
     for name in REALMS:z.write(BUILD/(name+'.png'),'Mapas/'+name+'.png')
     z.write(world/'level.dat','Tres-Coronas/level.dat')
     for folder in ('region','entities'):

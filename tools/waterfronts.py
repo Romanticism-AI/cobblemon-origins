@@ -51,7 +51,10 @@ def sculpt(r,key,xx,zz,noise,height,water,protected,fixed,bankwalk):
     dist=distance_transform_edt(~(wet|walk))
     w=np.clip(1-dist/100,0,1)**1.8
     target=np.minimum(height,70+dist*.19)
-    height[:]=height*(1-w)+target*w
+    active=~(water|fixed)
+    height[active]=height[active]*(1-w[active])+target[active]*w[active]
+    wet&=~fixed
+    walk&=~water
     height[wet]=bed[wet]
     height[walk]=70
     water|=wet

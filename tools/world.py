@@ -58,9 +58,10 @@ def flatten(cx,cz,y,r,fade=10):
     a,d=patch(cx,cz,r+fade)
     w=np.clip((r+fade-d)/fade,0,1)
     w=w*w*(3-2*w)
-    height[a]=height[a]*(1-w)+w*y
-    protected[a]|=d<=r
-    fixed[a]|=d<=max(1,r-3)
+    active=~water[a]&~fixed[a]
+    height[a][active]=height[a][active]*(1-w[active])+w[active]*y
+    protected[a]|=(d<=r)&~water[a]
+    fixed[a]|=(d<=max(1,r-3))&~water[a]
 def route(points,width=3,trace=True):
     routes.append(points)
     for (a,y,b),(c,v,d) in zip(points,points[1:]):
@@ -90,7 +91,8 @@ def route(points,width=3,trace=True):
         # Endpoints merge into the site floors; the center follows topography.
         for i in range(N+1):
             l=max(0,1-i/48);r=max(0,1-(N-i)/48)
-            profile[i]=profile[i]*(1-max(l,r))+y*l*(1-r)+v*r*(1-l)
+            w=max(l,r)
+            profile[i]=profile[i]*(1-w)+(y*l+v*r)*w/max(.0001,l+r)
         profile[0]=y;profile[-1]=v
         for j,(X,Z) in enumerate(points2):
             h=round(profile[j]);q,dist=patch(X,Z,width+16)
@@ -146,7 +148,7 @@ for r in range(3):
         mask=(dist<=5)&~water[q]
         blend=np.clip((14-dist)/9,0,1)*(~water[q])*(~fixed[q])
         height[q]=height[q]*(1-blend)+70*blend
-        height[q][mask]=70
+        height[q][mask&~fixed[q]]=70
         protected[q]|=mask
         fixed[q]|=(dist<=2)&~water[q]
         # Connect to the dry bank through the shore-facing side.
@@ -200,7 +202,7 @@ from traversal import grade
 walk=protected & (~water | bridge)
 surface=np.rint(height).astype('int16')
 surface[bridge]=70
-deck=grade(surface,walk,(fixed&~water)|bridge)
+deck=grade(surface,walk,fixed&~water)
 height[walk&~water]=deck[walk&~water]
 del fixed,walk,surface
 riverdeck=rivers & protected
@@ -301,9 +303,9 @@ core=minimum_filter(paths,size=3)&paved
 for r,mat in enumerate(('gravel','coarse_dirt','sandstone')):
     paint(paved&(zone==r)&(core|heart|(mottle>.2)),mat)
 paint(core&(mottle>.72),'coarse_dirt')
-blocks[70-48,bridge]=block('spruce_planks')
+blocks[deck[bridge]-48,z[bridge]+HALF,x[bridge]+HALF]=block('spruce_planks')
 for a,b in zip(x[bridge],z[bridge]):
-    if a%5==0 and b%3==0:box(a,top(a,b),b,a,69,b,'spruce_log')
+    if a%5==0 and b%3==0:box(a,min(top(a,b),int(deck[b+HALF,a+HALF])-1),b,a,int(deck[b+HALF,a+HALF])-1,b,'spruce_log')
 blocks[deck[riverdeck]-48,z[riverdeck]+HALF,x[riverdeck]+HALF]=block('oak_planks')
 for a,b in zip(x[riverdeck],z[riverdeck]):
     if a%6==0 and b%4==0:box(a,60,b,a,int(deck[b+HALF,a+HALF])-1,b,'spruce_log')
@@ -506,8 +508,8 @@ def overview():
     lookup=np.zeros(256,dtype=bool)
     for k in ('air','fern','short_grass','azure_bluet','allium'):lookup[block(k)]=True
     # One layer at a time keeps the check below the heap budget.
-    safe=np.zeros((126,size,size),dtype=bool)
-    for idx,layer in enumerate(blocks[:126]):
+    safe=np.zeros((104,size,size),dtype=bool)
+    for idx,layer in enumerate(blocks[:104]):
         safe[idx]=lookup[blocks[idx+1]]&lookup[blocks[idx+2]]&~lookup[layer]&(layer!=block('water'))&corridor
     seen=set()
     queue=deque([(0,71,0)])
@@ -518,7 +520,7 @@ def overview():
         for p,q in ((a-1,b),(a+1,b),(a,b-1),(a,b+1)):
             if abs(p)>=BORDER//2 or abs(q)>=BORDER//2:continue
             for y in (h,h+1,h-1):
-                if y<49 or y>174 or not safe[y-49,q+HALF,p+HALF]:continue
+                if y<49 or y>152 or not safe[y-49,q+HALF,p+HALF]:continue
                 if y>h and not lookup[blocks[h-46,b+HALF,a+HALF]]:continue
                 if y<h and not lookup[blocks[h-47,q+HALF,p+HALF]]:continue
                 if (p,y,q) not in seen:queue.append((p,y,q))
