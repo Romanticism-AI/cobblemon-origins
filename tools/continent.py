@@ -5,19 +5,13 @@ from scipy.ndimage import distance_transform_edt,gaussian_filter
 from lands import SIZE,HALF
 # Headlands and drowned valleys clockwise from the glacial cape.
 SHORE=[
- (-310,-1890),(-130,-1740),(-52,-1920),(127,-1770),(287,-1820),(350,-1500),
- (478,-1678),(635,-1540),(792,-1755),(946,-1420),(1113,-1550),(1140,-1350),
- (1335,-1450),(1450,-1270),(1300,-1050),(1635,-1190),(1585,-910),(1755,-810),
- (1510,-585),(1720,-367),(1560,-225),(1825,-53),(1710,180),(1930,312),
- (1700,465),(1505,400),(1640,643),(1915,810),(1620,890),(1690,1130),
- (1480,1275),(1445,1520),(1180,1503),(1020,1745),(938,1580),(865,1895),(655,1715),
- (695,1510),(512,1455),(336,1740),(105,1565),(184,1395),(-63,1322),
- (-205,1520),(-201,1700),(-535,1570),(-646,1850),(-837,1505),(-944,1678),
- (-1060,1565),(-1250,1760),(-1310,1517),(-1575,1348),(-1487,1110),(-1800,1255),
- (-1615,882),(-1835,756),(-1587,494),(-1910,336),(-1745,115),(-1530,187),
- (-1565,-10),(-1790,-202),(-1555,-406),(-1645,-578),(-1790,-722),(-1580,-972),
- (-1730,-1240),(-1500,-1167),(-1410,-1430),(-1172,-1550),(-998,-1430),(-826,-1730),
- (-655,-1540),(-526,-1805),(-417,-1510)]
+ (-720,-1860),(-220,-1900),(340,-1870),(690,-1710),(870,-1490),
+ (1260,-1520),(1550,-1260),(1670,-880),(1470,-690),(1720,-420),
+ (1860,60),(1750,320),(1910,660),(1710,1050),(1540,1420),
+ (1160,1720),(730,1830),(300,1590),(80,1440),(-170,1580),
+ (-560,1840),(-1040,1720),(-1420,1460),(-1690,1150),(-1870,710),
+ (-1720,350),(-1900,-90),(-1760,-560),(-1790,-1020),(-1430,-1430),
+ (-1060,-1620)]
 def shore(wobble,strata,fine):
     # Signed distance at quarter-scale. Warped at three independent wavelengths.
     m=Image.new('1',(SIZE//4,)*2)
@@ -25,7 +19,7 @@ def shore(wobble,strata,fine):
     inside=np.asarray(m)
     s=gaussian_filter(distance_transform_edt(inside)-distance_transform_edt(~inside),5)
     result=np.asarray(Image.fromarray(s.astype('f')).resize((SIZE,SIZE),Image.Resampling.BILINEAR))*4
-    return result+34*wobble+13*strata+4*fine
+    return result+13*gaussian_filter(wobble,12)+4*strata
 def equalize(score,protected,zone,wet,heart):
     # Land quota counts horizontal columns. All dry corridor pads are mandatory.
     # Blend into the headlands over 92 blocks so they don't carve straight causeways.

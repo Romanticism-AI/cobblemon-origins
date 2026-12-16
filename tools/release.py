@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.13.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.14.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']

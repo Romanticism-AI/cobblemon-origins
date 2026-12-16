@@ -21,7 +21,7 @@ def read(x,z):
     assert codec==2
     payload=nbtlib.File.parse(io.BytesIO(zlib.decompress(buf[off+5:off+4+n])))
     assert int(payload['xPos'])==x and int(payload['zPos'])==z
-    grid=np.zeros((80,16,16),dtype='uint8')
+    grid=np.zeros((128,16,16),dtype='uint8')
     for s in payload['sections']:
         y=16*int(s['Y'])-48
         if y<0:continue
@@ -40,7 +40,7 @@ def read(x,z):
     return grid
 def volume(x,z):
     a,b=(x-64)//16,(z-64)//16
-    area=np.empty((80,144,144),dtype='uint8')
+    area=np.empty((128,144,144),dtype='uint8')
     for i in range(9):
         for j in range(9):
             area[:,16*i:16*i+16,16*j:16*j+16]=read(a+j,b+i)

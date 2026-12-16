@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import nbtlib as n
 from lands import *
-from continent import *
+from continent import PROFILES, shore, equalize
+from geography import masterplan, ecology, RIVER_LINES, channel_points
 from cosmetics import BUILD
 from models import png
 from nbtlib import Compound as C, String as S, Byte as B, Int as I, Long as L, Double as D, Float as F, List as A
@@ -33,23 +34,11 @@ south=np.repeat(np.array(CUTS['z'],dtype='i2'),16)[:,None]
 zone=np.where(z<north,0,np.where(x<south,1,2)).astype('uint8')
 
 heart=np.hypot(x,z)<=72
-hab=habitats(x,z,zone,wobble,canopy)
 coast=shore(wobble,strata,fine)
-# Small shelter belts follow springs and the orchard irrigation system.
-# These patches modify the actual soil, biome and canopy, not just site names.
-for r,k,grid,radius in [(0,'orchard',4,88),(0,'wood',1,84),(0,'mine',0,60),
-                        (1,'grove',11,102),(1,'peak',12,132),(1,'mine',7,70),
-                        (2,'orchard',19,124),(2,'pond',19,115),(2,'marsh',19,87),
-                        (2,'temple',18,95),(2,'mine',20,66),(2,'wood',19,69)]:
-    a,b=pos(r,k)
-    rad=radius+50
-    q=np.s_[b+HALF-rad:b+HALF+rad+1,a+HALF-rad:a+HALF+rad+1]
-    dist=np.hypot((x[q]-a)*.80,(z[q]-b)*1.23)+strata[q]*4+wobble[q]*6
-    hab[q][(dist<radius)&(zone[q]==r)]=grid
-height=reliefs(hab,x,z,field(128),strata,fine)
-soften_contacts(height,hab,wobble)
-divide_crest,floodplain,tributary=watersheds(height,x,z,wobble,strata,fine)
-height=np.where(heart,70+strata*.75,height)
+height,temp,humid,divide_crest,floodplain=masterplan(wobble,strata,fine)
+hab=ecology(PROFILES,x,z,zone,height,temp,humid)
+del temp,humid
+height=np.where(heart,70+strata*.4,height)
 print('21 geographic profiles',flush=True)
 paths=np.zeros_like(x,dtype=bool)
 protected=paths.copy()
@@ -68,14 +57,25 @@ def route(points,width=3,trace=True):
     routes.append(points)
     for (a,y,b),(c,v,d) in zip(points,points[1:]):
         N=max(abs(c-a),abs(d-b))
-        bend=min(N*.115,55)*(-1 if (a+b+c+d)%2 else 1)
+        # Pick the contour with least excavation out of several authored-width curves.
+        def cost(bend):
+            total=0
+            for j in range(0,N+1,12):
+                t=j/N
+                drift=bend*math.sin(math.pi*t)
+                X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
+                if max(abs(X),abs(Z))>1985:return 1e12
+                total+=(float(height[Z+HALF,X+HALF])-(y+(v-y)*t))**2
+            return total+abs(bend)*.20
+        spread=min(N*.24,150)
+        bend=min((0,-spread,-spread*.5,spread*.5,spread),key=cost)
         for j in range(N+1):
             t=j/N
-            drift=bend*(math.sin(math.pi*t)+.34*math.sin(math.pi*3*t)+.11*math.sin(math.pi*7*t))
+            drift=bend*math.sin(math.pi*t)
             X,Z=round(a+(c-a)*t+drift*(d-b)/N),round(b+(d-b)*t-drift*(c-a)/N)
             h=round(y+(v-y)*j/N)
-            q,dist=patch(X,Z,width+14)
-            weight=np.clip((width+14-dist)/14,0,1)
+            q,dist=patch(X,Z,width+22)
+            weight=np.clip((width+22-dist)/22,0,1)
             height[q]=height[q]*(1-weight)+h*weight
             if trace:paths[q]|=dist<=width
             protected[q]|=dist<=width+2
@@ -87,15 +87,11 @@ for r in range(3):
     # Long ascents and an eroded rim around each high sanctuary.
     q,d=patch(*pos(r,'peak'),202)
     crag=d+strata[q]*12+fine[q]*3
-    height[q]+=np.clip((190-d)/125,0,1)*(13+13*np.exp(-((crag-69)/22)**2))
-    for link in LINKS:
-        route([here(r,k) for k in link.split()])
+    height[q]+=np.clip((190-d)/125,0,1)*(8+9*np.exp(-((crag-69)/26)**2))
+    for link in REGIONAL_LINKS[r]:
+        route([here(r,k) for k in link.split()],4 if link.startswith('trail') else 3)
     route([(0,70,0),here(r,'trail')],4)
-    route([here(r,'trail'),here(r,'pasture')])
-    route([here(r,'brook'),here(r,'pass')])
-    route([here(r,'camp'),here(r,'pond')])
-    if r:
-        route([here(r,'lookout'),here(r,'ford'),here(r,'marsh')])
+    
 for d in EXTRA:
     a,h,b=d['pos']
     target=min((j['pos'] for j in LANDMARKS if j['r']==d['r'] and 'extra' not in j and j['site']!='deep'),key=lambda p:math.dist(p,d['pos']))
@@ -118,7 +114,8 @@ for r in range(3):
         # Sheltered pools, broader open lakes and two-lobed estuaries.
         theta=np.arctan2(z[q]-b,x[q]-a)
         rim={'brook':18,'pond':26,'grove':29,'marsh':24,'estuary':28,'spring':21}[key]
-        radius=rim+2.7*np.sin(3*theta+r)+2*np.cos(5*theta+len(key))-1.9*strata[q]-fine[q]
+        elong={'brook':.48,'pond':.24,'grove':.18,'marsh':.34,'estuary':.40,'spring':.12}[key]
+        radius=rim*(1+elong*np.cos(2*theta+r*1.8)) + 1.8*np.sin(3*theta+r)-.8*strata[q]
         lake=dist<=np.clip(radius,15,34)
         # A dry lip supports the crop plots on the inland side.
         xx,_,zz=here(r,key,0,-23)
@@ -135,25 +132,14 @@ for r in range(3):
             bridge[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]=water[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]
 # Meltwater and tributaries. Preserve the deck height where a route crosses a river.
 bank=np.zeros_like(x,dtype="float32")
-rivers=tributary
-for line in [[(-1630,-1670),(-950,-1030),(-610,-845),(-350,-600),(30,-480),(330,-370),(748,-410),(1280,-540),(1960,-692)],
-    [(-1980,155),(-1060,460),(-622,712),(-463,1070),(-320,1430),(-46,1712)],
-    [(1980,45),(1180,405),(1010,675),(638,923),(310,1150),(120,1900)]]:
-    for (a,b),(c,d) in zip(line,line[1:]):
-        length=math.hypot(c-a,d-b)
-        for i in range(0,int(length)+1,2):
-            t=i/length
-            w=math.sin(t*math.pi*4)*35+math.sin(t*math.pi*11)*8
-            X,Z=round(a+t*(c-a)+(d-b)*w/length),round(b+t*(d-b)-(c-a)*w/length)
-            if max(abs(X),abs(Z))>1990:continue
-            q,dist=patch(X,Z,30)
-            bank[q]=np.maximum(bank[q],np.clip((30-dist)/17,0,1))
-            rivers[q]|=dist<(10+5*math.cos(t*math.pi*5)+2*strata[q]+fine[q])
-# Marsh channels and intermittent brine pans; no direct spawn or quarry pads displaced.
-rivers|=((hab==11)&(wobble+.44*strata+.18*fine<-.58))|((hab==20)&(canopy+.37*strata<-.57))
-rivers|=(hab==6)&(wobble+.29*strata<-.9)
-rivers|=(hab==18)&(np.hypot(x-1440,z-961)+strata*18<127)
-
+rivers=np.zeros_like(paths)
+for line in RIVER_LINES:
+    for X,Z in channel_points(line):
+        if max(abs(X),abs(Z))>1990:continue
+        q,dist=patch(X,Z,42)
+        bank[q]=np.maximum(bank[q],np.clip((42-dist)/26,0,1))
+        rivers[q]|=dist<(12+2*strata[q])
+# Only authored wetland basins are flooded; no disconnected random pans.
 for r in range(3):
     for k in PLACES:
         q,d=patch(*pos(r,k),46)
@@ -176,7 +162,7 @@ height[coastal]=(64+(height[coastal]-64)*shelf[coastal])
 deck=np.rint(height).astype('int16')
 riverdeck=rivers & protected
 height[rivers&~sea]=60
-height=np.rint(np.minimum(106,height)).astype('int16')
+height=np.rint(np.minimum(148,height)).astype('int16')
 water|=height<63
 assert np.array_equal(~water,land)
 print('Land check',np.bincount(zone[land&~heart]),'Common',int(heart.sum()),flush=True)
@@ -190,15 +176,15 @@ with open(BUILD/'habitats.csv','w',encoding='utf-8') as out:
 from PIL import Image
 Image.fromarray(np.where(land,hab+1,0).astype('uint8')).save(BUILD/'hab.png')
 del coast,bank,shelf,depth
-# Y indexes represent actual world coordinates from 48 through 127.
-blocks=np.zeros((80,size,size),np.uint8)
+# Y indexes represent actual world coordinates from 48 through 175.
+blocks=np.zeros((128,size,size),np.uint8)
 ids={}
 def block(name):
     if name not in ids: ids[name]=len(ids)
     return ids[name]
 block('air')
-assert height.max()<110
-for y in range(48,110):
+assert height.max()<150
+for y in range(48,150):
     layer=blocks[y-48]
     layer[height>=y]=block('stone')
     layer[(height>=y)&(height<y+3)]=block('dirt')
@@ -220,7 +206,7 @@ for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
     paint(mask&(mottle>.33),cover)
     paint(mask&(slope>=2),bed)
     if profile in ('giants','rain','amber','pines','larch'):paint(mask&(canopy<-.23)&(slope<2),'grass_block')
-    if profile in ('ridge','ice','fjord','karst') and i<7:paint(mask&(height>91)&(slope<2),'snow_block')
+    if profile in ('ridge','ice','fjord','karst') and i<7:paint(mask&(height>103)&(slope<2),'snow_block')
     if profile in ('caldera','lava'):paint(mask&(mottle<-.73),'obsidian')
     if profile in ('mesa','salt','dune'):paint(mask&(height%9==0)&(slope>0),'yellow_terracotta')
     if profile=='delta':paint(mask&(mottle<-.4),'clay')
@@ -229,7 +215,7 @@ for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
     if i==3:paint(mask&(canopy<-.76),'podzol')
     if i>=14 and profile!='orchard':
         bnames=['brown_terracotta','terracotta','red_sandstone','white_terracotta','orange_terracotta','terracotta'] if profile not in ('caldera','lava') else ['tuff','basalt','blackstone']
-        for y in range(62,109):
+        for y in range(62,150):
             blocks[y-48,mask&(height>y)]=block(bnames[(y//3)%len(bnames)])
     else:
         for offset in range(1,5):
@@ -248,7 +234,7 @@ paint(alluvium,'coarse_dirt')
 paint(alluvium&(wobble+.4*strata<.25),'grass_block')
 paint(alluvium&(floodplain>.80),'gravel')
 paint(alluvium&(x<0)&(strata>.3),'mud')
-del scree,alluvium,floodplain,divide_crest,tributary
+del scree,alluvium,floodplain,divide_crest
 # The sheltered north banks stay green even beside the glacier. Exposed
 # earth at a waterhole follows the underlying deposit, above the water line.
 for r in range(3):
@@ -570,7 +556,7 @@ def chunk(cx,cz):
     biome='meadow' if heart[b+8,a+8] else PROFILES[hab[b+8,a+8]][6]
     if water[b+8,a+8]:biome=('cold_ocean' if t==0 else 'lukewarm_ocean') if sea[b+8,a+8] else 'river'
     sect=[section(-4,block('bedrock'),biome)]+[section(i,block('stone'),biome) for i in range(-3,3)]
-    for k in range(5):
+    for k in range(8):
         subset=blocks[k*16:k*16+16,b:b+16,a:a+16]
         if np.any(subset):sect.append(section(k+3,subset,biome))
     return C(DataVersion=I(3955),xPos=I(cx),zPos=I(cz),yPos=I(-4),Status=S('minecraft:full'),
@@ -628,8 +614,8 @@ def overview():
     lookup=np.zeros(256,dtype=bool)
     for k in ('air','fern','short_grass','azure_bluet','allium'):lookup[block(k)]=True
     # One layer at a time keeps the check below the heap budget.
-    safe=np.zeros((len(blocks)-2,size,size),dtype=bool)
-    for idx,layer in enumerate(blocks[:-2]):
+    safe=np.zeros((78,size,size),dtype=bool)
+    for idx,layer in enumerate(blocks[:78]):
         safe[idx]=lookup[blocks[idx+1]]&lookup[blocks[idx+2]]&~lookup[layer]&(layer!=block('water'))&corridor
     seen=set()
     queue=deque([(0,71,0)])

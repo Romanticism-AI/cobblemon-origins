@@ -8,18 +8,18 @@ nav,.line{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}b
 @media(max-width:920px){main{grid-template-columns:1fr;gap:10px;max-width:720px}header small{display:none}header{font-size:12px}strong{font-size:16px}.view span{font-size:11px}h1{font-size:28px}button{padding:7px;font-size:14px}.line select{flex-basis:40%}#list{max-height:310px}}
 select{appearance:none;font:15px Arial,sans-serif;padding:0 30px 0 9px;background:#fffdf8 url("data:image/svg+xml,%3Csvg width='14' height='9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23143c38' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center}
 </style>
-<header><strong>ORIGINS</strong> Tres Coronas　/　Relieve <small>EDICIÓN 0.13　·　MINECRAFT JAVA</small></header>
+<header><strong>ORIGINS</strong> Tres Coronas　/　Relieve <small>EDICIÓN 0.14　·　MINECRAFT JAVA</small></header>
 <main><section>
 <div class="view"><canvas width="1280" height="1000" id="map" aria-label="Corte isométrico del mundo"></canvas><span id="tag"></span><span id="north"></span><span id="coord"></span></div>
 <nav><button id="left" title="Girar hacia la izquierda">↶ 90°</button><button id="right" title="Girar hacia la derecha">↷ 90°</button><button id="out" aria-label="Alejar">−</button><button id="in" aria-label="Acercar">+</button><button id="home">Restablecer</button><button id="mine">Subsuelo</button></nav>
-<div class="line"><label for="cut">Corte Y</label><input type="range" id="cut" min="48" max="127" value="127"><b id="value">127</b></div>
+<div class="line"><label for="cut">Corte Y</label><input type="range" id="cut" min="48" max="175" value="175"><b id="value">175</b></div>
 <p class="tip">Arrastra para mover. La rueda cambia el zoom. Baja el corte para retirar las capas superiores. Pasa el cursor sobre un bloque para consultar sus coordenadas.</p>
 </section><aside>
 <small id="type"></small><h1 id="name"></h1><b id="pos"></b><p id="desc"></p>
 <hr><label for="q">Explorar el mundo</label><small id="cnt"></small><input type="search" id="q" placeholder="Busca una mina, una ruina o un paisaje">
 <div class="line"><select aria-label="Reino" id="realm"><option value="">Todos los reinos</option></select><select id="cat" aria-label="Tipo"><option value="">Todas las zonas</option></select></div>
 <div id="list"></div>
-<hr><p class="tip">Cada vista usa 128 × 128 columnas del mundo guardado, desde Y 48 hasta Y 127. Los colores son cartográficos. Las plantas, vallas y otros bloques parciales se dibujan como cubos. Se excluyen entidades y efectos de luz del cliente.</p>
+<hr><p class="tip">Cada vista usa 128 × 128 columnas del mundo guardado, desde Y 48 hasta Y 175. Los colores son cartográficos. Las plantas, vallas y otros bloques parciales se dibujan como cubos. Se excluyen entidades y efectos de luz del cliente.</p>
 </aside></main><script>
 const sites=/*DATA*/,keys=/*BLOCKS*/,$=id=>document.getElementById(id);
 const colors={stone:'8e8c88',gravel:'b4afa8',water:'328aaf',grass_block:'91b966',fern:'63934e',short_grass:'6eaa46',moss_block:'638741',moss_carpet:'81a449',spruce_leaves:'245d4d',jungle_leaves:'247731',dark_oak_leaves:'385622',birch_leaves:'8fba52',acacia_leaves:'899a42',mangrove_leaves:'518042',azalea_leaves:'477d40',oak_leaves:'477f2b',flowering_azalea_leaves:'ba80a1',cherry_leaves:'edbdbb',snow_block:'e1f6ff',blue_ice:'46a9ef',packed_ice:'87c7ee',clay:'93aab4',calcite:'e7e6de',diorite:'c8c5bb',andesite:'9b9b9c',sandstone:'efd694',smooth_sandstone:'f1dfa8',granite:'bf8973',yellow_terracotta:'e0a03e',terracotta:'c99072',orange_terracotta:'cf692f',white_terracotta:'e9c8b0',obsidian:'403452',coal_block:'363338',magma_block:'f07822',dead_bush:'af7437',podzol:'9e6839',coarse_dirt:'987050',rooted_dirt:'846245',mud:'594c47',dirt:'876442',copper_ore:'d6885b',iron_ore:'cb9c7a',iron_block:'c3d1ce',amethyst_block:'995bce',light_blue_stained_glass:'81dcee',sea_lantern:'d0fff5',soul_lantern:'74f0ff',red_concrete:'ba362c',poppy:'fa402e',allium:'cd80d7',dandelion:'ffd534',cornflower:'458cd7',cobweb:'e4e6df',dark_prismarine:'225954',prismarine:'6fbbac',tuff:'777864',oak_planks:'d6a766',spruce_planks:'a77849'};
@@ -68,7 +68,7 @@ function draw(){
  }
  tc.putImageData(frame,0,0);paint()
 }
-function reset(){turn=0;dx=0;dy=0;scale=1.12;$('cut').value=127;draw()}
+function reset(){turn=0;dx=0;dy=0;scale=1.12;$('cut').value=175;draw()}
 async function show(i){
  const tick=++epoch;selected=i;const d=sites[i];$('type').textContent=d.r+'　/　'+d.cat;$('name').textContent=d.title;
  $('desc').textContent=d.desc;$('pos').textContent='X '+d.x+(d.y===null?'':'　Y '+d.y)+'　Z '+d.z;$('coord').textContent='128 × 128 bloques';$('tag').textContent=d.title;
@@ -93,7 +93,7 @@ for(let [k,field] of [['cat','cat'],['realm','r']]){
  for(let n of new Set(sites.map(d=>d[field])))$(k).add(new Option(n,n));$(k).onchange=list
 }
 $('q').oninput=list;$('left').onclick=()=>{turn=(turn+3)%4;draw()};$('right').onclick=()=>{turn=(turn+1)%4;draw()};$('home').onclick=reset;
-$('cut').oninput=draw;$('mine').onclick=()=>{$('cut').value=+$('cut').value===63?127:63;draw()};
+$('cut').oninput=draw;$('mine').onclick=()=>{$('cut').value=+$('cut').value===63?175:63;draw()};
 function zoom(f){let s=scale;scale=Math.min(5,Math.max(.8,scale*f));dx*=scale/s;dy*=scale/s;paint()}
 $('out').onclick=()=>zoom(.8);$('in').onclick=()=>zoom(1.25);
 c.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.87:1.15)};

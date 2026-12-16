@@ -73,6 +73,22 @@ LINKS=['trail brook pasture pass meadow camp haven orchard pond marsh pass','pas
        'wood meadow','camp altar low','altar high','pass mine wood','den grotto ridge','grotto shelf','brook hollow pass','camp den thicket','wood den','low ridge den shelf roost ridge',
        'low peak high temple grave cliff peak','haven high','camp low','orchard temple cliff spring grave',
        'grave estuary lookout grove pond','estuary orchard','spring estuary','grove marsh','shelf thicket']
+# Distinct regional trail networks: a glacial fork, a western valley loop,
+# and an eastward caravan road. All sites remain reachable without a shortcut.
+REGIONAL_LINKS=(
+ ('trail brook hollow pass mine wood meadow camp altar low peak',
+  'brook pasture pass','wood thicket ford shelf grotto den ridge roost',
+  'den camp','ridge low','camp haven orchard temple grave cliff high peak',
+  'orchard pond marsh pass','pond grove lookout estuary spring grave','grove marsh'),
+ ('trail pasture brook hollow pass mine wood camp altar low high peak',
+  'pass meadow camp','wood thicket den grotto shelf roost ridge low',
+  'camp haven orchard pond marsh grove estuary temple grave cliff high',
+  'estuary spring lookout ford thicket','grove pond'),
+ ('trail brook pasture hollow pass mine wood camp altar low high peak',
+  'pass meadow camp','wood thicket den grotto shelf roost ridge low',
+  'camp haven orchard pond grove marsh ford lookout temple grave cliff high',
+  'orchard estuary spring grave','marsh pass'),
+)
 WET=('pond','grove','estuary','marsh','brook','spring')
 LANDSCAPES={
  'altar':'Ruina votiva del reino. Consulta el itinerario y vuelve tras vencer a los tres alfas.',
@@ -143,8 +159,8 @@ def xy(r,u,v):
 def local(r,key):return PLACES[key][0][r]
 def pos(r,key):return xy(r,*local(r,key))
 def level(key):
-    return {'deep':57,'mine':70,'peak':92,'ridge':79,'cliff':82,'temple':76,'den':70,'wood':72,'pass':73,
-        'shelf':80,'high':85,'low':78,'roost':89,'lookout':82,'thicket':74,'grave':74}.get(key,70)
+    return {'deep':57,'mine':70,'peak':115,'ridge':88,'cliff':94,'temple':76,'den':70,'wood':72,'pass':73,
+        'shelf':83,'high':99,'low':81,'roost':95,'lookout':86,'thicket':74,'grave':74}.get(key,70)
 def here(r,k,a=0,b=0):
     u,v=local(r,k)
     x,z=xy(r,u+a,v+b)

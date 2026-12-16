@@ -17,7 +17,7 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
     for _ in range(132000):
         x,z=rng.randrange(16,SIZE-16),rng.randrange(16,SIZE-16)
         a=x-HALF;b=z-HALF;y=int(height[z,x])
-        if y>100 or clearance[z,x] or water[z,x] or blocks[y-47,z,x]:continue
+        if y>121 or clearance[z,x] or water[z,x] or blocks[y-47,z,x]:continue
         local=height[z-3:z+4,x-3:x+4]
         if int(local.max())-int(local.min())>5:continue
         cell=(x//6,z//6)
@@ -67,7 +67,7 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
     for _ in range(740):
         x,z=rng.randrange(20,SIZE-20),rng.randrange(20,SIZE-20)
         a=x-HALF;b=z-HALF;y=int(height[z,x])
-        if clearance[z-12:z+13,x-12:x+13].any() or water[z-12:z+13,x-12:x+13].any() or y>97:continue
+        if clearance[z-12:z+13,x-12:x+13].any() or water[z-12:z+13,x-12:x+13].any() or y>138:continue
         kind=PROFILES[hab[z,x]][-1]
         if kind not in ('ice','caldera','karst','ridge','mesa','dune','heath','lava','fjord'):continue
         cold=hab[z,x]<7
@@ -76,7 +76,7 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
         for j in range(count):
             X,Z=a+rng.randrange(-5,6),b+rng.randrange(-5,6)
             h=int(height[Z+HALF,X+HALF])
-            if h>98 or h<64:continue
+            if h>138 or h<64:continue
             peak=(rng.randrange(3,8) if kind in ('karst','mesa','ridge','caldera') else rng.randrange(2,5))
             r=rng.randrange(3,6)
             for t in range(peak):
