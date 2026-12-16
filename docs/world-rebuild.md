@@ -15,3 +15,5 @@ Las nueve dungeons principales tienen geometrías separadas del paisaje y de sus
 La prueba geométrica comprueba el grafo regional, distancias entre hitos, espacio de arena, resonadores, conexión de sellos y corredor central. No añade combate nuevo, ni prueba dificultad con grupos. La inspección artística y la prueba integral del cliente siguen siendo condiciones de aceptación.
 
 La primera ejecución de la geografía detectó que la cuota de suelo podía excluir un corredor obligatorio cuando el umbral costero superaba 148. La selección ahora prioriza explícitamente los corredores y funde su costa según el umbral de cada reino; las cuotas exactas siguen comprobándose. El archivo de vistas de secciones permite escoger una muestra interior del bioma real si su centro nominal ha cambiado.
+
+La prueba integral encontró tres áreas aisladas en las alturas occidentales. El nuevo gradiente calcula dos envolventes de altura sobre las columnas transitables, preserva suelos fijos de los lugares y establece un máximo de un bloque entre vecinos. No sustituye la comprobación integral de bloques: la conectividad final sigue siendo obligatoria.

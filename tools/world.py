@@ -42,6 +42,7 @@ height=np.where(heart,70+strata*.4,height)
 print('21 geographic profiles',flush=True)
 paths=np.zeros_like(x,dtype=bool)
 protected=paths.copy()
+fixed=paths.copy()
 water=paths.copy()
 bridge=paths.copy()
 routes=[]
@@ -53,6 +54,7 @@ def flatten(cx,cz,y,r,fade=10):
     w=np.clip((r+fade-d)/fade,0,1)
     height[a]=height[a]*(1-w)+w*y
     protected[a]|=d<=r
+    fixed[a]|=d<=max(1,r-3)
 def route(points,width=3,trace=True):
     routes.append(points)
     for (a,y,b),(c,v,d) in zip(points,points[1:]):
@@ -159,7 +161,15 @@ height[sea]=63-depth[sea]
 shelf=np.clip(tide/75,0,1)
 coastal=land&~protected&(shelf<1)
 height[coastal]=(64+(height[coastal]-64)*shelf[coastal])
-deck=np.rint(height).astype('int16')
+# Grade the shared network after every site and coast has been shaped.
+# Wet bridge decks use the existing fishing pier elevation.
+from traversal import grade
+walk=protected & (~water | bridge)
+surface=np.rint(height).astype('int16')
+surface[bridge]=70
+deck=grade(surface,walk,(fixed&~water)|bridge)
+height[walk&~water]=deck[walk&~water]
+del fixed,walk,surface
 riverdeck=rivers & protected
 height[rivers&~sea]=60
 height=np.rint(np.minimum(148,height)).astype('int16')
