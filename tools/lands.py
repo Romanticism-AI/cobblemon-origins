@@ -272,7 +272,7 @@ VAULTS=[
  (0,575,-1260,'Coro de las Grietas','chime','chingling','misdreavus',2,'El viento atraviesa los tubos rotos. Las dos notas más graves proceden de abajo.'),
  (1,-1390,450,'Batán de las Raíces','mill','shroomish','joltik',4,'Una raíz frenó la rueda del batán. Los hongos prosperan en el lecho de fibra húmeda.'),
  (1,-935,850,'Colmenar Invertido','comb','weedle','gastly',7,'Sobre las antiguas cubas de cera cuelgan celdas vacías. El humo aún atrae sombras.'),
- (1,-182,1015,'Aljibe del Relámpago','coil','magnemite','duskull',1,'La lluvia unía las placas de cobre. Busca los bornes bajo el depósito partido.'),
+ (1,-500,970,'Aljibe del Relámpago','coil','magnemite','duskull',1,'La lluvia unía las placas de cobre. Busca los bornes bajo el depósito partido.'),
  (2,1370,210,'Secadero de las Mudas','shed','sandile','ekans',7,'Las pieles secaban al sol entre telas de arcilla. La sombra de los telares guarda madrigueras.'),
  (2,805,837,'Horno de Vidrio Negro','kiln','numel','houndour',2,'La última colada se enfrió en las chimeneas. Los respiraderos siguen calientes de noche.'),
  (2,195,680,'Costillas del Acueducto','arc','dwebble','ekans',5,'El agua escapó por la bóveda rota. Los caparazones se confunden con sus mosaicos.')]
@@ -291,7 +291,7 @@ WILDS=[
  (1,-288,544,'Catedral de las Lianas','bough',5,'sewaddle rowlet shroomish','joltik paras gastly','Las raíces se curvan sobre las sendas de los insectos. Los troncos viejos concentran Ironwood.'),
  (1,-1088,480,'Termiteros del Ámbar','spore',4,'weedle caterpie pikachu','shroomish paras joltik','Los termiteros retienen la humedad del bosque. Los hongos fructifican junto al cedro cuando oscurece.'),
  (1,-1184,960,'Lomas de la Magnetita','magnet',1,'beldum magnemite aron','joltik geodude duskull','Los filones de hierro atraen familias metálicas. Es fácil confundir los caparazones de roca con la mena.'),
- (1,-128,800,'Vivero de los Faroles','glow',8,'oddish chikorita budew','gastly rowlet croagunk','Las flores se abren bajo una cubierta de hojas luminosas. De noche el anfibio acecha desde los bordes.'),
+ (1,-530,820,'Vivero de los Faroles','glow',8,'oddish chikorita budew','gastly rowlet croagunk','Las flores se abren bajo una cubierta de hojas luminosas. De noche el anfibio acecha desde los bordes.'),
  (2,960,384,'Laberinto de Toba','tufa',0,'trapinch sandshrew dwebble','ekans sandile houndour','Entre los tabiques erosionados quedan pequeñas bolsas de cobre. Las madrigueras se vacían al anochecer.'),
  (2,1344,544,'Escalera de las Salinas','salt',2,'nacli rhyhorn dwebble','larvitar onix gible','Los cristales se acumulan al pie de las terrazas blancas. De noche emergen comedores de roca.'),
  (2,1056,992,'Vega de los Almendros','almond',7,'petilil cherubi ponyta','vulpix ekans houndour','Las raíces alcanzan el viejo canal. Hay salvia bajo los frutales y patrullas nocturnas en los márgenes.'),
@@ -304,7 +304,7 @@ def expansion():
         a,b=(u,v) if axis=='x' else (v,u)
         # Keep both home markers inside the receiving bank.
         if axis=='x':b+=27
-        else:a+=16
+        else:a+=112
         yield region(a,b),a,b,name,key,*COHORTS[key],ore,story
 def annex():
     for r,a,b,name,key,day,night,i,desc in VAULTS+list(expansion()):

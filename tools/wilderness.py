@@ -20,13 +20,13 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
         if y>121 or clearance[z,x] or water[z,x] or blocks[y-47,z,x]:continue
         local=height[z-3:z+4,x-3:x+4]
         if int(local.max())-int(local.min())>5:continue
-        cell=(x//6,z//6)
+        cell=(x//5,z//5)
         if any((cell[0]+u,cell[1]+v) in occupied for u in (-1,0,1) for v in (-1,0,1)):continue
         p=PROFILES[hab[z,x]][-1]
         f=canopy[z,x]*.45+wobble[z,x]*.55+fine[z,x]*.35
         chance=rng.random()
         if p in ('pines','larch','amber','rain','giants','orchard','delta','chaparral'):
-            if f<-.70 or chance<(.80 if p=='chaparral' else .39 if p in ('delta','orchard') else .08):continue
+            if f<-.70 or chance<(.80 if p=='chaparral' else .39 if p in ('delta','orchard') else .05):continue
             wood,leaf={'pines':('spruce','spruce'),'larch':('spruce','birch'),'amber':('oak','azalea'),
                 'rain':('jungle','jungle'),'giants':('dark_oak','dark_oak'),'orchard':('oak','flowering_azalea'),
                 'delta':('mangrove','mangrove'),'chaparral':('acacia','acacia')}[p]
@@ -37,6 +37,14 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
             if p in ('orchard','chaparral'):h-=1
             box(a,y,b,a,y+h,b,trunk)
             if p=='giants':box(a+1,y,b,a+1,y+h-2,b+1,trunk)
+            if p in ('giants','rain'):
+                # Buttress roots follow the actual hillside rather than hover.
+                for dx,dz in [(1,0),(-1,0),(0,1),(0,-1)]:
+                    for k in range(1,5):
+                        X,Z=a+k*dx,b+k*dz
+                        if clearance[Z+HALF,X+HALF] or water[Z+HALF,X+HALF]:break
+                        floor=int(height[Z+HALF,X+HALF])
+                        box(X,floor,Z,X,max(floor,y+4-k),Z,trunk)
             if p in ('pines','larch'):
                 for k in range(max(5,h-3)):
                     radius=min(5,1+k//3) if p=='pines' else min(4,1+k//4+(k%3==0))

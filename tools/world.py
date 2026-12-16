@@ -47,6 +47,7 @@ fixed=paths.copy()
 water=paths.copy()
 bridge=paths.copy()
 bankwalk=paths.copy()
+tracks=paths.copy()
 routes=[]
 def patch(cx,cz,r):
     a=np.s_[cz+HALF-r:cz+HALF+1+r,cx+HALF-r:cx+HALF+1+r]
@@ -100,6 +101,7 @@ def route(points,width=3,trace=True):
             weight=weight*weight*(3-2*weight)
             active=~water[q]&~fixed[q]
             height[q][active]=height[q][active]*(1-weight[active])+h*weight[active]
+            tracks[q]|=dist<=width
             if trace:paths[q]|=dist<=width
             protected[q]|=dist<=width+2
 
@@ -111,12 +113,12 @@ for r in range(3):
 
 for r in range(3):
     a,b=pos(r,'deep')
-    q,d=patch(a,b,80)
-    height[q]+=np.clip((80-d)*.42,0,22)
+    q,d=patch(a,b,110)
+    height[q]+=np.clip(1-d/110,0,1)**2*15
     # Long ascents and an eroded rim around each high sanctuary.
-    q,d=patch(*pos(r,'peak'),202)
-    crag=d+strata[q]*12+fine[q]*3
-    height[q]+=np.clip((190-d)/125,0,1)*(8+9*np.exp(-((crag-69)/26)**2))
+    # Existing mountain mass supplies the summit; avoid a circular mound/ring.
+    q,d=patch(*pos(r,'peak'),160)
+    height[q]+=np.clip(1-d/160,0,1)**2*5
     for link in REGIONAL_LINKS[r]:
         route([here(r,k) for k in link.split()],4 if link.startswith('trail') else 3)
     route([(0,70,0),here(r,'trail')],4)
@@ -154,7 +156,7 @@ for r in range(3):
         # Connect to the dry bank through the shore-facing side.
         route([here(r,d['site']),d['pos']],2,False)
 # Only actual intersections receive a bridge; no artificial X or plus-shaped piers.
-bridge|=water&paths
+bridge|=water&tracks
 protected|=bridge
 # Keep the natural casting strip open and do not build decks on casting cells.
 for d in DATA:
@@ -162,6 +164,7 @@ for d in DATA:
     a,h,b=d['pos'];q,dist=patch(a,b,2)
     bridge[q]&=dist>1.5
     paths[q]&=dist>1.5
+    tracks[q]&=dist>1.5
     water[b+HALF,a+HALF]=True
     height[b+HALF,a+HALF]=67
 # Meltwater and tributaries. Preserve the deck height where a route crosses a river.
@@ -205,7 +208,7 @@ surface[bridge]=70
 deck=grade(surface,walk,fixed&~water)
 height[walk&~water]=deck[walk&~water]
 del fixed,walk,surface
-riverdeck=rivers & protected
+riverdeck=rivers & tracks
 height[rivers&~sea]=60
 height=np.rint(np.minimum(148,height)).astype('int16')
 water|=height<63
@@ -303,6 +306,8 @@ core=minimum_filter(paths,size=3)&paved
 for r,mat in enumerate(('gravel','coarse_dirt','sandstone')):
     paint(paved&(zone==r)&(core|heart|(mottle>.2)),mat)
 paint(core&(mottle>.72),'coarse_dirt')
+# Faint animal tracks instead of full roads to every hidden habitat.
+paint(tracks&~paths&~water&~bankwalk&(mottle>.35),'coarse_dirt')
 blocks[deck[bridge]-48,z[bridge]+HALF,x[bridge]+HALF]=block('spruce_planks')
 for a,b in zip(x[bridge],z[bridge]):
     if a%5==0 and b%3==0:box(a,min(top(a,b),int(deck[b+HALF,a+HALF])-1),b,a,int(deck[b+HALF,a+HALF])-1,b,'spruce_log')
