@@ -19,7 +19,7 @@ def check(pack):
         (r'objectives add owz_realm_death deathCount','Missing death detector'),
         (r'objectives add owz_realm_pick trigger','Missing survival-client realm picker'),
         (r'owz_realm_pick matches 10\b','Missing real Articuno picker code'),
-        (r'owz_realm_death (?:matches |[=])1\.\.','Missing positive death dispatch'),
+        (r'owz_realm_death(?: matches |=)1\.\.','Missing positive death dispatch'),
         (r'(?:spawnpoint|respawn) [^\n]*\b158(?:\.5)? 112(?:\.0)? 116(?:\.5)?\b','Missing physical sanctuary respawn point'),
         (r'(?:tp|teleport) [^\n]*\b158(?:\.5)? 112(?:\.0)? 116(?:\.5)?\b','Missing explicit safe arrival'),
         (r'\bStillwing Sanctuary\b','Missing named in-game destination'),
@@ -36,7 +36,7 @@ def check(pack):
         body=fn('articuno/'+callback)
         assert body.index('realm/articuno/travel')<body.index('owz_realm_move matches 1')<body.index('set @s owz_realm_death 0')
     print('PASS pack structure: load/tick, realm picker, durable score, positive death detection, named Articuno destination and exact arrival/respawn coordinates.')
-    print('Not demonstrated by this audit: no teleport for unavailable realms, profile isolation, effective collision, real first join/rejoin/death, or item/health retention. Inspect branch returns and perform the native-client matrix.')
+    print('Not demonstrated by this audit: runtime no-teleport for unavailable realms and runtime profile isolation, effective collision, real first join/rejoin/death, or item/health retention. Inspect branch returns and perform the native-client matrix.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack');check(p.parse_args().pack)
