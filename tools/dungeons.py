@@ -12,7 +12,7 @@ STONE=('stone_bricks','tuff_bricks','polished_blackstone_bricks')
 ROCK=('andesite','deepslate','red_sandstone')
 TRIM=('calcite','oxidized_cut_copper','cut_red_sandstone')
 
-def mine(r,put,box):
+def mine(r,put,box,top=None):
     p,q=writer(r,'mine',put,box)
     # writer uses the mine surface Y70; all depths match the runtime anchors.
     for t in range(-1,94):
@@ -41,7 +41,11 @@ def mine(r,put,box):
             for side in (-1,1):
                 u=side*(half-1)
                 q(u,floor+head-2,-t,u,floor+head,-t,('blue_ice','raw_iron_block','calcite')[r])
-    mine_entry(r,put,box)
+    if r==0:
+        from echo_mine import form
+        form(put,box,top)
+    else:
+        mine_entry(r,put,box)
 
 def local_global(a,y,b,put,box):
     def p(u,h,v,m):put(a+u,y+h,b+v,m)

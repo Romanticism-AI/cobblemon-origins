@@ -56,6 +56,63 @@ def draw_site(blocks,ids,x,z,radius=36,cut=None):
                 if t:dr.polygon([(X,Y),(X+s,Y+s//2),(X,Y+s),(X-s,Y+s//2)],fill=c)
     return im
 
+def draw_eye(blocks,ids,eye,target,width=530,rows=300):
+    """Sample first solid voxels in a perspective frustum; approximate block colors."""
+    origin=np.array(eye,dtype=float)
+    forward=np.array(target,dtype=float)-origin
+    forward/=np.linalg.norm(forward)
+    right=np.cross(forward,(0,1,0));right/=np.linalg.norm(right)
+    up=np.cross(right,forward)
+    xx,yy=np.meshgrid(np.linspace(-.79,.79,width),np.linspace(.45,-.45,rows))
+    rays=forward+xx[:,:,None]*right+yy[:,:,None]*up
+    rays/=np.linalg.norm(rays,axis=2)[:,:,None]
+    rays=rays.reshape(-1,3)
+    hit=np.zeros(len(rays),dtype='uint8')
+    distance=np.zeros(len(rays),dtype='float32')
+    face=np.ones(len(rays),dtype='float32')
+    active=np.arange(len(rays))
+    for t in np.arange(.24,66,.24):
+        if not active.size:break
+        xyz=np.floor(origin+t*rays[active]).astype('int32')
+        x,y,z=xyz.T
+        now=blocks[y-48,z+HALF,x+HALF]
+        f=now!=0
+        if f.any():
+            done=active[f]
+            hit[done]=now[f];distance[done]=t
+            prev=np.floor(origin+(t-.24)*rays[done]).astype('int32')
+            faces=xyz[f]!=prev
+            face[done]=np.where(faces[:,1],1,np.where(faces[:,0],.82,.68))
+        active=active[~f]
+    names=list(ids)
+    pal={'air':'abbaC7','andesite':'8b8d8c','stone':'9b9b95','tuff':'777f7d','gravel':'a6a8a6',
+         'packed_ice':'8dbfcc','blue_ice':'569bc5','tuff_bricks':'7c888a','snow_block':'e9eff3',
+         'spruce_planks':'826245','stripped_spruce_log':'816345','lantern':'ffcb68',
+         'sea_lantern':'b5f3dc','chain':'343638','grass_block':'7e9568','dirt':'8d735b'}
+    colors=np.array([list(bytes.fromhex(pal.get(k,'3e5b4b' if 'leaves' in k else
+                       '6b5845' if 'log' in k else '827a73'))) for k in names])
+    color=colors[hit].astype(float)
+    light=(.9+.1*np.exp(-distance/30))*face
+    glow=hit==ids.get('lantern',-1)
+    light[glow]=1.06
+    return Image.fromarray(np.clip(color*light[:,None],0,255).astype('uint8').reshape(rows,width,3))
+
+def echo_eye_row(blocks,ids,height,font):
+    from echo_mine import CAMERAS
+    x,y,z=here(0,'mine')
+    col=Image.new('RGB',(1410,355),(238,241,238))
+    draw=ImageDraw.Draw(col)
+    for i,(u,h,v) in enumerate(CAMERAS):
+        floor=int(height[z+v+HALF,x+u+HALF]) if v>15 else y+h
+        frame=draw_eye(blocks,ids,(x+u+.5,floor+1.62,z+v+.5),(x+(-4 if i==0 else 0),y+2.8,z+6))
+        frame.thumbnail((450,295),Image.Resampling.LANCZOS)
+        text=('Camino desde el paso','Curva junto a la morrena','Boca y apoyos de la mina')[i]
+        draw.text((i*470+12,9),text,font=font,fill=(37,47,43))
+        draw.text((i*470+12,35),f'Ojos a 1.62 bloques · {x+u}, {floor}, {z+v}',fill=(64,76,76))
+        col.paste(frame,(i*470+(470-frame.width)//2,55))
+    draw.text((12,332),'Mina del Eco · Articuno, nivel 3 · Perspectivas de bloques reales, no capturas del cliente',font=font,fill=(37,47,43))
+    return col
+
 def export_review(build,blocks,ids,hab,height,land):
     with (build/'review-sites.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.writer(f);w.writerow(('realm','site','x','y','z','surface','biome','land'))
@@ -79,7 +136,12 @@ def export_review(build,blocks,ids,hab,height,land):
         x=i%3*470;y=i//3*505
         d.text((x+12,y+8),label,font=font,fill=(37,47,43))
         sheet.paste(image,(x+(470-image.width)//2,y+35))
-    sheet.save(build/'review-structures.jpg',quality=90)
+    echo=echo_eye_row(blocks,ids,height,font)
+    review=Image.new('RGB',(1410,1365),(238,241,238))
+    review.paste(sheet,(0,0))
+    review.paste(echo,(0,1010))
+    review.save(build/'review-structures.jpg',quality=90)
+    echo.save(build/'review-echo-mine.jpg',quality=91)
     # Review water/shore design as actual block geometry, not a map icon.
     sheet=Image.new('RGB',(1410,1515),(238,241,238))
     d=ImageDraw.Draw(sheet)
@@ -94,7 +156,7 @@ def export_review(build,blocks,ids,hab,height,land):
     print('Review plates and ecology table written',flush=True)
 
 def emit(build):
-    for filename in ('relief.png','review-structures.jpg','review-waterfronts.jpg'):
+    for filename in ('relief.png','review-structures.jpg','review-waterfronts.jpg','review-echo-mine.jpg'):
         path=build/filename
         if not path.exists():continue
         im=Image.open(path).convert('RGB')

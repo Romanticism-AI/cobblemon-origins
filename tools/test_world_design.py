@@ -5,6 +5,7 @@ from lands import (here, DATA, EXTRA, seals, resonators, REGIONAL_LINKS,
                    PLACES, BOSSES)
 from dungeons import mine, temple, peak, vault
 from architecture import hub
+from echo_mine import stair_cells, grade_clear, landmark_ray, clear_ray, CAMERAS, MOUTH, HOIST
 
 class Volume:
     def __init__(self):self.grid={}
@@ -57,6 +58,24 @@ class WorldDesign(unittest.TestCase):
                     seen.add((u,w));q.append((u,w))
             for x,h,z in seals(d):
                 self.assertIn((x-a,z-b),seen,d['site'])
+    def test_echo_mine_approach(self):
+        v=Volume()
+        a,y,b=here(0,'mine')
+        # Synthetic terrace provides natural side terrain; the world exporter
+        # repeats these checks against the actual generated volume and surface.
+        v.box(a-40,y-2,b-38,a+45,y,b+35,'stone')
+        mine(0,v.put,v.box)
+        def read(u,h,t):return v.grid.get((a+u,y+h,b+t),'air')
+        cells=stair_cells()
+        self.assertGreater(len(cells),33)
+        self.assertTrue(all(abs(u-U)+abs(t-T)==1 for (u,h,t),(U,H,T) in zip(cells,cells[1:])))
+        self.assertFalse(grade_clear(read,lambda u,t:0))
+        self.assertIn(read(*HOIST),('spruce_planks','stripped_spruce_log'))
+        u,h,t=CAMERAS[0]
+        self.assertTrue(landmark_ray(read,(u+.5,1.62,t+.5),tuple(k+.5 for k in HOIST)))
+        for u,h,t in CAMERAS[1:]:
+            self.assertTrue(clear_ray(read,(u+.5,1.62,t+.5),tuple(k+.5 for k in MOUTH)))
+        self.assertFalse(clear_ray(read,(15.5,4.0,10.5),(7.5,4.0,6.5)))
     def test_hub(self):
         v=Volume();people=[]
         hub(v.put,v.box,lambda *a:people.append(a),lambda *a:None,'Eira')

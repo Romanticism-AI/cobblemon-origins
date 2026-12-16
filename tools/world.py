@@ -7,6 +7,7 @@ import nbtlib as n
 from lands import *
 from continent import PROFILES, shore, equalize
 from geography import masterplan, ecology, RIVER_LINES, channel_points
+from echo_mine import approach_points, grade_clear, clear_ray, landmark_ray, CAMERAS, MOUTH, HOIST
 from waterfronts import sculpt, furnish as shore_furnish
 from cosmetics import BUILD
 from models import png
@@ -120,7 +121,10 @@ for r in range(3):
     q,d=patch(*pos(r,'peak'),160)
     height[q]+=np.clip(1-d/160,0,1)**2*5
     for link in REGIONAL_LINKS[r]:
-        route([here(r,k) for k in link.split()],4 if link.startswith('trail') else 3)
+        points=[approach_points()[0] if r==0 and k=='mine' else here(r,k) for k in link.split()]
+        route(points,4 if link.startswith('trail') else 3)
+    if r==0:
+        route(approach_points(),3)
     route([(0,70,0),here(r,'trail')],4)
     
 for d in EXTRA:
@@ -353,7 +357,7 @@ for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
     gateway(r,a,b,put,box,title)
     workshop(*here(r,'ford'),r,put,box,entity,title)
     workshop(*here(r,'camp'),r,put,box,entity,title)
-    build_mine(r,put,box)
+    build_mine(r,put,box,top)
     build_temple(r,put,box)
     build_peak(r,put,box)
     for idx,key in enumerate(BOSSES):
@@ -502,6 +506,20 @@ def overview():
     del surface
     from world_review import export_review
     export_review(BUILD,blocks,ids,hab,height,land)
+    mine_x,mine_y,mine_z=here(0,'mine')
+    names=list(ids)
+    def echo_read(u,h,v):return names[blocks[mine_y+h-48,mine_z+v+HALF,mine_x+u+HALF]]
+    def echo_top(u,v):return top(mine_x+u,mine_z+v)-mine_y
+    bad_echo=grade_clear(echo_read,echo_top)
+    visibility=[]
+    for u,h,v in CAMERAS:
+        eye=(u+.5,echo_top(u,v)+1.62 if v>15 else h+1.62,v+.5)
+        mouth=clear_ray(echo_read,eye,tuple(t+.5 for t in MOUTH))
+        hoist=landmark_ray(echo_read,eye,tuple(t+.5 for t in HOIST))
+        visibility.append((mouth,hoist))
+    assert not bad_echo,('Echo Mine exterior clearance',bad_echo[:24])
+    assert visibility[0][1] and all(view[0] for view in visibility[1:]),('Echo Mine visibility',visibility)
+    print('Echo Mine approach: three-wide clearance; first-person rays (mouth, hoist):',visibility,flush=True)
     # Walkable block at foot level, two blocks of clearance. Allow a one-block step.
     from collections import deque
     # Limit memory to corridors, protected areas and the mine shafts, not the whole wilderness.
