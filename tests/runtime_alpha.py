@@ -13,7 +13,8 @@ ROOT_REPAIRS = {'igglybuff', 'cleffa', 'pichu', 'happiny'}
 STALE_EVOLUTION = re.compile(r'scoreboard players set @s or\.mate (?!0\b)\d+')
 BOSS_LEVELS = (3, 6, 10)
 
-def run(pack, source, require_area=False, require_pidgey=False, models=None):
+def run(pack, source, require_area=False, require_pidgey=False, models=None,
+        deferred_roster=False, require_pidgey_action=False):
     failures = []
     def expect(check, label):
         if not check:
@@ -37,19 +38,30 @@ def run(pack, source, require_area=False, require_pidgey=False, models=None):
     expect('origins:challenge' in menu, 'Boss challenge no longer routed from menu')
     expect(not re.search(r'(Evolucionar v.nculo|/trigger origins set 73)', guide, re.I),
            'Player guide still advertises evolution')
-    expect(not any(key.startswith('next/') for key in commands),
+    def can_mutate(key, seen=None):
+        seen = set() if seen is None else seen
+        if key in seen:
+            return False
+        seen.add(key)
+        body = get(key)
+        return bool(STALE_EVOLUTION.search(body)
+                    or re.search(r'^\$.*function origins:next/', body, re.M)
+                    or any(can_mutate(target, seen) for target in re.findall(r'function origins:([\w/-]+)', body)))
+    expect(not any(can_mutate(key) for key in commands if key.startswith('next/')),
            'Evolution-stage mutation handlers still compiled')
     for line in menu.splitlines():
         if re.search(r'or\.temp matches 73\b', line):
             targets = re.findall(r'function origins:([\w/-]+)', line)
-            expect(all(not STALE_EVOLUTION.search(get(key)) and 'origins:advance' not in get(key)
-                       and key not in ('evolve', 'advance') for key in targets),
-                   'Trigger 73 still routes to an evolution mutator')
+            expect(not any(can_mutate(key) for key in targets), 'Trigger 73 still routes to an evolution mutator')
     for realm in ('articuno', 'zapdos', 'moltres'):
         prefix = f'rite/{realm}/'
         paths = sorted(k for k in commands if k.startswith(prefix))
-        expect(len(paths) == 6 and prefix+'guardian' in paths, f'{realm} does not offer six classes')
-        for number, role in enumerate(('warrior','rogue','hunter','mage','priest','guardian'), 1):
+        roles = ('warrior','rogue','hunter','mage','priest','guardian')
+        if not deferred_roster:
+            expect(len(paths) == 6 and prefix+'guardian' in paths, f'{realm} does not offer six classes')
+        for number, role in enumerate(roles, 1):
+            if deferred_roster and number == 6 and prefix+role not in paths:
+                continue
             cmd = get(prefix + role)
             expect(bool(re.search(rf'scoreboard players set @s or\.class {number}\b', cmd)),
                    f'Class {role} in {realm} does not use compatible ID {number}')
@@ -70,14 +82,38 @@ def run(pack, source, require_area=False, require_pidgey=False, models=None):
                 and (STALE_EVOLUTION.search(cmd) or
                      any(STALE_EVOLUTION.search(get(ref)) for ref in re.findall(r'function origins:([\w/-]+)',cmd)))}
     # Check reportable handler coverage. A missing habitat marker cannot be proved by a zip alone.
-    expect(ROOT_REPAIRS <= set(k.split('/',1)[1] for k in commands if k.startswith('study/')),
-           'Missing study handlers for new roots: ' + ', '.join(sorted(x for x in ROOT_REPAIRS if not get('study/'+x))))
+    missing_roots = sorted(x for x in ROOT_REPAIRS if not get('study/'+x))
+    if deferred_roster:
+        print('DEFERRED ROSTER: missing root handlers:', ', '.join(missing_roots) or 'none')
+        print('DEFERRED ROSTER: Guardian is optional in this test mode')
+    else:
+        expect(not missing_roots, 'Missing study handlers for new roots: ' + ', '.join(missing_roots))
     forbidden_aliases = {'jigglypuff','clefairy','pikachu','chansey','wartortle','blastoise','pidgeotto'}
     expect(not observed & forbidden_aliases, 'Evolved study handlers can pact: ' + ', '.join(sorted(observed & forbidden_aliases)))
     if source and observed:
         with (source/'content/families.tsv').open(encoding='utf-8') as file:
             canonical = {row['stages'].split(',')[0].lower() for row in csv.DictReader(file, delimiter='\t')}
         expect(not observed - canonical, 'Non-root handlers can pact: ' + ', '.join(sorted(observed-canonical)))
+    if require_pidgey_action:
+        with (source/'content/art.tsv').open(encoding='utf-8') as file:
+            pidgey = next(int(row['series']) * 10 + 1 for row in csv.DictReader(file, delimiter='\t')
+                          if row['family'] == 'pidgey')
+        expect('pidgey' in observed, 'Pidgey root study is not pact-capable')
+        expect('or.temp matches 41..45 run function origins:cast' in menu and
+               'or.temp matches 45 run function origins:slot/5' in get('cast'),
+               'Player action /trigger origins set 45 is not routed to slot 5')
+        slot5 = get('slot/5')
+        expect('or.cd5 matches 0' in slot5 and 'origins:special' in slot5, 'Slot 5 lost cooldown or species dispatch')
+        expect('Quick Attack' in get(f'show/{pidgey}') and 'origins:bond/quick_attack' in get(f'special/{pidgey}'),
+               'Pidgey Quick Attack not advertised and routed')
+        dash, action = get('bond/dash_step'), get('bond/quick_attack')
+        expect('unless loaded' in dash and '#origins:dash_air' in dash and '0.25' in dash and
+               'or.roll 12' in action and 'or.cd5 160' in action,
+               'Pidgey Quick Attack lost loaded space / sweep / three-block / 8s base checks')
+        expect(tick.find('origins:bond/migrate') < tick.find('origins:menu') and 'origins:bond/migrate' in tick,
+               'Old stale bonds may trigger before migration')
+        expect(not re.search(r'scoreboard players set @s or\.(?:lv|study|realm|class|xp)\b', get('bond/retire')),
+               'Migration changes a non-bond profile field')
     if require_pidgey:
         expect('origins:builditem/windfeather_bow' in menu, 'Windfeather Bow is not reachable from player menu')
         item = get('builditem/windfeather_bow')
@@ -116,5 +152,9 @@ if __name__ == '__main__':
                         help='Fail when legacy target caps remain; full Stage II acceptance only.')
     parser.add_argument('--require-pidgey-kit', action='store_true', help='Check Windfeather Bow release contract')
     parser.add_argument('--models', type=Path, help='Optional matching resource-pack ZIP')
+    parser.add_argument('--require-pidgey-action', action='store_true', help='Check the Pidgey Quick Attack prototype')
+    parser.add_argument('--allow-deferred-roster', action='store_true',
+                        help='First root-eligibility slice only: Guardian and four new roots may be absent')
     args=parser.parse_args()
-    raise SystemExit(run(args.pack, args.source, args.require_uncapped_area, args.require_pidgey_kit, args.models))
+    raise SystemExit(run(args.pack, args.source, args.require_uncapped_area, args.require_pidgey_kit, args.models,
+                         args.allow_deferred_roster, args.require_pidgey_action))
