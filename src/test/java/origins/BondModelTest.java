@@ -28,7 +28,19 @@ public class BondModelTest {
         var removed=new ArrayList<>(gear.pieces()); removed.removeFirst();
         rejects(()->new EquipmentCatalog(m,removed));
         for(var realm:BondModel.REALMS)for(var role:BondModel.CLASSES){
-            var options=m.candidates(realm,role); check(options.size()==6,"six local options");
+            // Stage I moved three families to permanent wetlands in Zapdos.
+            var moved=Map.of("Warrior","turtwig","Rogue","dreepy","Priest","lotad");
+            int delta=moved.containsKey(role)?switch(realm){
+                case "zapdos" -> 1;
+                case "moltres" -> -1;
+                default -> 0;
+            }:0;
+            var options=m.candidates(realm,role);
+            check(options.size()==6+delta,"Stage I local selection for "+realm+" "+role);
+            if(moved.containsKey(role)){
+                boolean present=options.stream().anyMatch(f->f.id().equals(moved.get(role)));
+                check(present==realm.equals("zapdos"),"wetland family in its assigned realm");
+            }
             Set<String> seen=new HashSet<>();
             for(int i=0;i<100;i++){
                 UUID id=UUID.nameUUIDFromBytes((realm+role+i).getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -53,7 +65,7 @@ public class BondModelTest {
                 check(!m.canUse(advanced,skill,new BondModel.Gear("other",true,true),true),"wrong family");
                 check(!m.canUse(advanced,skill,new BondModel.Gear(b.family(),true,true),false),"not learned");
             }
-            check(seen.size()==6,"all candidates drawn");
+            check(seen.equals(new HashSet<>(options.stream().map(BondModel.Family::id).toList())),"all local candidates drawn");
         }
         System.out.println("PASS: "+checks+" assertions; 1500 profiles; "+count+" historical species profiles (test fixture).");
     }

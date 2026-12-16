@@ -41,6 +41,7 @@ jobs:
         with:
           name: origins-packs
           path: |
-            build/ORIGINS-0.12.0-alpha.1.zip
+            build/ORIGINS-*-alpha.*.zip
+            build/ORIGINS-Ruta-*.png
             build/ORIGINS-Tres-Coronas.html
           if-no-files-found: error
