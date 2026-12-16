@@ -1,0 +1,1876 @@
+{
+  "version": "0.21",
+  "stage": "Alpha I / Stage II",
+  "statusDefinitions": {
+    "user_approved": "Dirección de diseño aceptada; no certifica coeficientes ni implementación.",
+    "agent_reviewed": "Propuesta revisada por especialistas independientes; no es aprobación del usuario.",
+    "pending": "Auditoría provisional; sin ficha consolidada."
+  },
+  "rules": [
+    "Solo las 90 primeras etapas registradas son elegibles; sin evolución ni vínculos evolucionados en Alpha I.",
+    "El jugador ejecuta 5 Bond Skills; la configuración final de slots, recursos y desbloqueos no está cerrada.",
+    "AoE: todos los objetivos elegibles en la geometría y línea de visión; deduplicar por objetivo y pulso. Primer impacto y blanco único siguen siendo definidos por la mecánica.",
+    "Mantener roles y tipos por identidad, no por cuotas. Los perfiles multirreino cuentan en cada reino donde aparecen.",
+    "Diseño únicamente. Los números son hipótesis de prueba. B = golpe de referencia de la clase, antes de mitigación y a equipo equivalente; H = curación directa de referencia Priest. Sin PvP validado."
+  ],
+  "registry": [
+    {
+      "id": "F001",
+      "species": "Geodude",
+      "types": [
+        "Rock",
+        "Ground"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Coraza y aguante mineral",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F002",
+      "species": "Igglybuff",
+      "types": [
+        "Normal",
+        "Fairy"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Priest",
+      "motif": "Voz y cuidado grupal",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F003",
+      "species": "Magikarp",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Resistencia y riesgo",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F004",
+      "species": "Pidgey",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Hunter",
+      "motif": "Tiro móvil y marcas",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F005",
+      "species": "Psyduck",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Cefalea y defensa reactiva",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F006",
+      "species": "Rattata",
+      "types": [
+        "Normal"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Escape y oportunismo",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F007",
+      "species": "Abra",
+      "types": [
+        "Psychic"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Mage",
+      "motif": "Teletransporte y control espacial",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F008",
+      "species": "Bergmite",
+      "types": [
+        "Ice"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Guardian",
+      "motif": "Regeneración glacial",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F009",
+      "species": "Buizel",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Warrior",
+      "motif": "Persecución con propulsión acuática",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F010",
+      "species": "Chingling",
+      "types": [
+        "Psychic"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Priest",
+      "motif": "Resonancia y apoyo",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F011",
+      "species": "Cleffa",
+      "types": [
+        "Fairy"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Guardian",
+      "motif": "Barrera astral",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F012",
+      "species": "Frillish",
+      "types": [
+        "Water",
+        "Ghost"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Guardian",
+      "motif": "Drenaje litoral y amenaza",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F013",
+      "species": "Hoothoot",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Caza nocturna y apoyo táctico",
+      "approval": "user_approved",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F014",
+      "species": "Litwick",
+      "types": [
+        "Ghost",
+        "Fire"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Mage",
+      "motif": "Llama espectral colocada",
+      "approval": "agent_reviewed",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F015",
+      "species": "Misdreavus",
+      "types": [
+        "Ghost"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Rogue",
+      "motif": "Sobresalto y emboscada",
+      "approval": "agent_reviewed",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F016",
+      "species": "Oshawott",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Warrior",
+      "motif": "Concha para parar y responder",
+      "approval": "agent_reviewed",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F017",
+      "species": "Piplup",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Disparo y reposicionamiento costero",
+      "approval": "agent_reviewed",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F018",
+      "species": "Ralts",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Priest",
+      "motif": "Protección empática de un aliado",
+      "approval": "agent_reviewed",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F019",
+      "species": "Rufflet",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Warrior",
+      "motif": "Desafío frontal y temeridad",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F020",
+      "species": "Seel",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Priest",
+      "motif": "Resistencia bajo hielo con apoyo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F021",
+      "species": "Shellder",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Valvas como puesto de proyectiles",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F022",
+      "species": "Sneasel",
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Rogue",
+      "motif": "Acecho y garras",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F023",
+      "species": "Snom",
+      "types": [
+        "Ice",
+        "Bug"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Mage",
+      "motif": "Seda y polvo helado",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F024",
+      "species": "Snorunt",
+      "types": [
+        "Ice"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Mage",
+      "motif": "Congelación en cavidades",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F025",
+      "species": "Spheal",
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Guardian",
+      "motif": "Inercia y cuerpo esférico",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F026",
+      "species": "Squirtle",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Guardian",
+      "motif": "Caparazón protector",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F027",
+      "species": "Starly",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Picado y puntería en bandada",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F028",
+      "species": "Swinub",
+      "types": [
+        "Ice",
+        "Ground"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Rastreo bajo nieve",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F029",
+      "species": "Togepi",
+      "types": [
+        "Fairy"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Priest",
+      "motif": "Calma y emociones positivas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F030",
+      "species": "Vanillite",
+      "types": [
+        "Ice"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Mage",
+      "motif": "Corrientes heladas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F031",
+      "species": "Zorua",
+      "types": [
+        "Dark"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Rogue",
+      "motif": "Ilusiones evasivas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F032",
+      "species": "Zubat",
+      "types": [
+        "Poison",
+        "Flying"
+      ],
+      "realms": [
+        "Articuno"
+      ],
+      "class": "Hunter",
+      "motif": "Ecolocalización y rastreo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F033",
+      "species": "Aron",
+      "types": [
+        "Steel",
+        "Rock"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Guardian",
+      "motif": "Caparazón metálico",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F034",
+      "species": "Beldum",
+      "types": [
+        "Steel",
+        "Psychic"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Magnetismo y proyección",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F035",
+      "species": "Budew",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Aromas y apoyo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F036",
+      "species": "Bulbasaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Semilla, toxinas y control de campo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F037",
+      "species": "Caterpie",
+      "types": [
+        "Bug"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Hunter",
+      "motif": "Hilo dirigido a distancia",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F038",
+      "species": "Chikorita",
+      "types": [
+        "Grass"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Aromas calmantes",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F039",
+      "species": "Croagunk",
+      "types": [
+        "Poison",
+        "Fighting"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Warrior",
+      "motif": "Golpe y toxina de contacto",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F040",
+      "species": "Dreepy",
+      "types": [
+        "Dragon",
+        "Ghost"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Hunter",
+      "motif": "Proyección espectral y puntería",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F041",
+      "species": "Duskull",
+      "types": [
+        "Ghost"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Guardian",
+      "motif": "Frontera espectral defensiva",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F042",
+      "species": "Fletchling",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Hunter",
+      "motif": "Hostigamiento aéreo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F043",
+      "species": "Gastly",
+      "types": [
+        "Ghost",
+        "Poison"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Gas y cortinas espectrales",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F044",
+      "species": "Joltik",
+      "types": [
+        "Bug",
+        "Electric"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Rogue",
+      "motif": "Anclaje y emboscada",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F045",
+      "species": "Lotad",
+      "types": [
+        "Water",
+        "Grass"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Adaptación húmeda y auxilio",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F046",
+      "species": "Machop",
+      "types": [
+        "Fighting"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Warrior",
+      "motif": "Técnica de fuerza cercana",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F047",
+      "species": "Magnemite",
+      "types": [
+        "Electric",
+        "Steel"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Campos magnéticos",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F048",
+      "species": "Mareep",
+      "types": [
+        "Electric"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Lana conductora y barrera de grupo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F049",
+      "species": "Oddish",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Polvos botánicos de área",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F050",
+      "species": "Pichu",
+      "types": [
+        "Electric"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Descarga eléctrica dirigida",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F051",
+      "species": "Riolu",
+      "types": [
+        "Fighting"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Warrior",
+      "motif": "Martillo de aura a corta distancia",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F052",
+      "species": "Rookidee",
+      "types": [
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Warrior",
+      "motif": "Valentía en contacto",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F053",
+      "species": "Rowlet",
+      "types": [
+        "Grass",
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Hunter",
+      "motif": "Acecho desde el follaje",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F054",
+      "species": "Scyther",
+      "types": [
+        "Bug",
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Rogue",
+      "motif": "Cortes de emboscada",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F055",
+      "species": "Sewaddle",
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Guardian",
+      "motif": "Seda y protección de hojas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F056",
+      "species": "Shinx",
+      "types": [
+        "Electric"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Rogue",
+      "motif": "Caza por rastreo eléctrico",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F057",
+      "species": "Shroomish",
+      "types": [
+        "Grass"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Esporas de alivio y control",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F058",
+      "species": "Solosis",
+      "types": [
+        "Psychic"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Mage",
+      "motif": "Presión psíquica",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F059",
+      "species": "Spearow",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Hunter",
+      "motif": "Tiro agresivo desde vuelo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F060",
+      "species": "Taillow",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Rogue",
+      "motif": "Tiro móvil por resistencia",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F061",
+      "species": "Turtwig",
+      "types": [
+        "Grass"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Guardian",
+      "motif": "Caparazón y cobertura",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F062",
+      "species": "Weedle",
+      "types": [
+        "Bug",
+        "Poison"
+      ],
+      "realms": [
+        "Zapdos"
+      ],
+      "class": "Rogue",
+      "motif": "Aguijón y sigilo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F063",
+      "species": "Axew",
+      "types": [
+        "Dragon"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Colmillos y avance frontal",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F064",
+      "species": "Bagon",
+      "types": [
+        "Dragon"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Carga de cráneo y perseverancia",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F065",
+      "species": "Charmander",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Mage",
+      "motif": "Llama corporal y control",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F066",
+      "species": "Cherubi",
+      "types": [
+        "Grass"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Priest",
+      "motif": "Luz solar y apoyo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F067",
+      "species": "Cyndaquil",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Humo evasivo y represalia",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F068",
+      "species": "Deino",
+      "types": [
+        "Dark",
+        "Dragon"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Mordida ciega de contacto",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F069",
+      "species": "Dwebble",
+      "types": [
+        "Bug",
+        "Rock"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Concha pétrea portátil",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F070",
+      "species": "Ekans",
+      "types": [
+        "Poison"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Serpenteo e infiltración",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F071",
+      "species": "Fuecoco",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Mage",
+      "motif": "Canto y llama de área",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F072",
+      "species": "Gible",
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Emboscada al ras del suelo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F073",
+      "species": "Growlithe",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Hunter",
+      "motif": "Rastreo por olfato y fuego",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F074",
+      "species": "Happiny",
+      "types": [
+        "Normal"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Priest",
+      "motif": "Cuidado y recuperación",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F075",
+      "species": "Houndour",
+      "types": [
+        "Dark",
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Hunter",
+      "motif": "Caza coordinada desde sombras",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F076",
+      "species": "Larvitar",
+      "types": [
+        "Rock",
+        "Ground"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Fuerza mineral cercana",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F077",
+      "species": "Nacli",
+      "types": [
+        "Rock"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Priest",
+      "motif": "Sal purificadora y sostén",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F078",
+      "species": "Numel",
+      "types": [
+        "Fire",
+        "Ground"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Mage",
+      "motif": "Calor interno y presión territorial",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F079",
+      "species": "Petilil",
+      "types": [
+        "Grass"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Priest",
+      "motif": "Alivio botánico",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F080",
+      "species": "Ponyta",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Hunter",
+      "motif": "Hostigamiento al galope",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F081",
+      "species": "Rhyhorn",
+      "types": [
+        "Ground",
+        "Rock"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Coraza y primera línea",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F082",
+      "species": "Sandile",
+      "types": [
+        "Ground",
+        "Dark"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Emboscada en arena",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F083",
+      "species": "Sandshrew",
+      "types": [
+        "Ground"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Enrollarse y bloquear",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F084",
+      "species": "Torchic",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Warrior",
+      "motif": "Acometida breve y calor",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F085",
+      "species": "Trapinch",
+      "types": [
+        "Ground"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Hunter",
+      "motif": "Fijación de presa en arena",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F086",
+      "species": "Vulpix",
+      "types": [
+        "Fire"
+      ],
+      "realms": [
+        "Moltres"
+      ],
+      "class": "Mage",
+      "motif": "Llamas evasivas dirigidas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F087",
+      "species": "Paras",
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos"
+      ],
+      "class": "Priest",
+      "motif": "Esporas, simbiosis y apoyo",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F088",
+      "species": "Poliwag",
+      "types": [
+        "Water"
+      ],
+      "realms": [
+        "Articuno",
+        "Zapdos"
+      ],
+      "class": "Warrior",
+      "motif": "Ritmo físico y oleadas",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F089",
+      "species": "Onix",
+      "types": [
+        "Rock",
+        "Ground"
+      ],
+      "realms": [
+        "Articuno",
+        "Moltres"
+      ],
+      "class": "Guardian",
+      "motif": "Anclaje rocoso y defensa de paso",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    },
+    {
+      "id": "F090",
+      "species": "Diglett",
+      "types": [
+        "Ground"
+      ],
+      "realms": [
+        "Zapdos",
+        "Moltres"
+      ],
+      "class": "Rogue",
+      "motif": "Ataques desde excavación",
+      "approval": "pending",
+      "implementation": "not_verified",
+      "validation": "not_verified"
+    }
+  ],
+  "risks": [
+    "Articuno tiene cuatro Rogue accesibles y ocho Guardian; comprobar acceso al primer Rogue local antes de mover clases.",
+    "Moltres tiene cuatro Mage accesibles. Distinguir acceso jugable (ruta, nivel y tipo) de cantidad total.",
+    "F015 Rogue/Mage; F017 Hunter/Mage; F021 Hunter/Guardian; F023 Mage/Priest; F041 Guardian/Rogue; F055 Guardian/Priest; F077 Priest/Guardian; F088 Warrior/Priest. No cambiar por cuota sin revisar juego y canon.",
+    "Repositorio base no es fuente de aprobación: usa cinco clases en la rama del mapa y habilita evolución; hay cuatro bases antiguas: Jigglypuff, Clefairy, Pikachu, Chansey. No corregir producción desde esta rama."
+  ],
+  "approvedNotes": [
+    "F001: conservar Sturdy, Rollout y Stealth Rock centrado al lanzar; sin obligar sinergias únicas en las 90 especies.",
+    "F002: Sing radial, amenaza de curación efectiva, Lullaby Microphone, Balloon Decoy y Topknot Pendant; no restaurar tambor/botas descartados.",
+    "F003: Warrior — Desperate Fighter; conservar tres piezas y riesgo de vida baja; nombres retrospectivos no ratificados.",
+    "F004: Keen Eye como marca personal; Quick Attack con daño y hacia la mirada; Amber Plumage y Colored Feather.",
+    "F005: Guardian — Psychic Reactive Tank, Headache, Amnesia, Confusion, Disable y Whirlpool; números del prototipo no verificados.",
+    "F006: Run Away bajo presión, Focus Energy, Sucker Punch dependiente de WINDUP y Super Fang con límites de tipo de enemigo.",
+    "F007: Mage con Rift Scepter / Spatial Anchor y Rift Ring / Blink. Blink 4 bloques, 25 s, sin invulnerabilidad; Teleport se mantiene distinto.",
+    "F008: Guardian — Glacial Bulwark; renombre Glacial Shard (no Rime Shard).",
+    "F009: Warrior — Tide Striker con materiales revisados; receta final diferida hasta definir materiales elementales.",
+    "F010: Priest — Resonance Support; Harmonic Resonance, Helping Hand ofensivo grupal, Heal Bell con curación y Harmony Ribbon / Harmonic Ward.",
+    "F011: Guardian — Astral Protector; Cute Charm mitiga en forma personal, Starfall y Lunar Reprisal. Su revisión elimina topes arbitrarios en 12 AoE previas; cuando un apéndice histórico muestra un tope, prevalece esta corrección.",
+    "F012: Guardian — Abyssal Warden; Hex sí interactúa con Abyssal Sting; Acid Armor en repertorio. No recuperar borrador Mage.",
+    "F013: base Hunter — Nocturnal Support. Dream Eater, Expose Weakness grupal del visor y ajustes de coeficientes siguen pendientes de validación/decisión específica; no se presume aprobación de cada cifra."
+  ],
+  "batch": [
+    {
+      "id": "F014",
+      "title": "Wickbinder",
+      "habitat": "Abandoned Buildings / Haunted Ruins",
+      "identity": "Engaño por luz y fuego espectral; Mage de terreno, no tanque de drenaje.",
+      "passive": {
+        "name": "Flash Fire",
+        "effect": "Cada 14 s, mitiga 20% del primer golpe de fuego enemigo y potencia +10% el siguiente hechizo Fire directo durante 6 s. Si no hay ataque de fuego, Wicklight habilita +5% al primer hechizo directo; ICD compartido, sin acumulación."
+      },
+      "skills": [
+        {
+          "name": "Wicklight",
+          "cooldown_s": 6,
+          "cast_s": 0.3,
+          "target": "Punto a 12 bloques",
+          "effect": "Linterna virtual única, vigente 9 s. Reemplazar no detona; desaparece al superar 14 bloques, perder línea de visión o invalidarse mundo, vínculo o propietario."
+        },
+        {
+          "name": "Ember Thread",
+          "cooldown_s": 4,
+          "cast_s": 0.25,
+          "target": "Primero en línea a 14 bloques",
+          "effect": "95% B Fire y 4 pulsos de 15% B cada segundo. Quemadura propia: conserva mayor potencia o renueva; no duplica ni activa procs."
+        },
+        {
+          "name": "Will-O-Wisp",
+          "cooldown_s": 9,
+          "cast_s": 0,
+          "target": "Radio 3 alrededor de linterna; radio 2 propio si falta",
+          "effect": "65% B Ghost. Normal: slow 20% 2 s; élite elegible: 10% 1 s; jefe: solo daño."
+        },
+        {
+          "name": "Hex",
+          "cooldown_s": 9,
+          "cast_s": 0.35,
+          "target": "Primer hostil a 14 bloques",
+          "effect": "135% B Ghost; 165% B con la quemadura propia. No multiplica por estados adicionales."
+        },
+        {
+          "name": "Snuff Burst",
+          "cooldown_s": 14,
+          "cast_s": 0.45,
+          "target": "Radio 3 de linterna o radio 2 propio",
+          "effect": "Consume la linterna para 150% B Fire; sin ella 105% B; no reenciende ni recrea."
+        }
+      ],
+      "equipment": [
+        {
+          "item": "Wickglass Lantern",
+          "slot": "Relic",
+          "interaction": "Shutter Focus",
+          "effect": "Modifica el estallido de la linterna a cuña direccional de 90° con previsualización, al mismo alcance máximo y daño por objetivo. Sin tope de enemigos. No duplica la detonación.",
+          "art": "Lámpara baja trapezoidal con asa cuadrada, vidrio ahumado y obturador de cobre; la cuña se distingue por silueta."
+        }
+      ],
+      "drops": [
+        {
+          "name": "Wick Wax",
+          "category": "common_specific",
+          "chance_pct": 65,
+          "units": 1
+        },
+        {
+          "name": "Emberglass Bead",
+          "category": "rare_signature",
+          "chance_pct": 5,
+          "units": 1
+        }
+      ],
+      "recipe": {
+        "profession": "Artisan",
+        "components": "Wick Wax ×4; Emberglass Bead ×1; componentes legado 4100×1 + 4150×1"
+      },
+      "group": "Presión a grupos y control de espacio; poca movilidad y pierde valor si el enemigo se desplaza fuera del foco.",
+      "dependencies": "Marcador único por propietario, pulsos deduplicados, limpieza al salir, cambiar vínculo o morir.",
+      "sources": [
+        "https://in.portal-pokemon.com/pokedex/0607/",
+        "https://americanhistory.si.edu/collections/object/nmah_872331"
+      ],
+      "reviews": [
+        "Canon validó el engaño por luz; Combate limitó la linterna a una instancia y la quemadura a cuatro pulsos; Sistemas añadió limpieza de propietario.",
+        "Arte cambió el área con obturador visible; Economía prohibió alcance extra o daño adicional por rareza."
+      ]
+    },
+    {
+      "id": "F015",
+      "title": "Dreadstalker",
+      "habitat": "Haunted Forest / Ruins",
+      "identity": "El sobresalto nocturno se traduce en emboscada y control de un lanzador, no en hechicería sostenida.",
+      "passive": {
+        "name": "Slipstream",
+        "effect": "Ataque por flanco o interrupción exitosa: +12% Movement Speed terrestre durante 2 s; ICD 8 s. Inspirada en Levitate, sin vuelo ni inmunidad."
+      },
+      "skills": [
+        {
+          "name": "Astonish",
+          "cooldown_s": 5,
+          "cast_s": 0,
+          "target": "Primer hostil a 3 bloques",
+          "effect": "95% B Ghost, o 120% B en arco trasero ±60°."
+        },
+        {
+          "name": "Shadow Slip",
+          "cooldown_s": 12,
+          "cast_s": 0.2,
+          "target": "Desplazamiento horizontal hasta 4 bloques",
+          "effect": "Barrido con colisiones; sin daño, invulnerabilidad ni reinicio de amenaza."
+        },
+        {
+          "name": "Echo Field",
+          "cooldown_s": 11,
+          "cast_s": 0.65,
+          "target": "Punto a 7 bloques; radio 2.5",
+          "effect": "Dura 5 s; al cruzar el primer hostil, un pulso visible de 65% B Ghost a todos los elegibles presentes; normal slow 20% 1.5 s, élite 10% 1 s, jefe solo daño."
+        },
+        {
+          "name": "Dread Call",
+          "cooldown_s": 15,
+          "cast_s": 0.2,
+          "target": "Un blanco a 6 bloques",
+          "effect": "85% B Ghost e interrumpe WINDUP elegible no guionado. Jefe o élite inmune: +8% daño directo personal contra este blanco durante 4 s, no acumulable."
+        },
+        {
+          "name": "Shadow Rend",
+          "cooldown_s": 10,
+          "cast_s": 0.25,
+          "target": "Primer hostil a 3 bloques",
+          "effect": "155% B Ghost, 180% B desde atrás; no gana el bonus frente a un inmóvil si se golpea de frente."
+        }
+      ],
+      "equipment": [
+        {
+          "item": "Hushbead Choker",
+          "slot": "Necklace",
+          "interaction": "Hushed Arming",
+          "effect": "Echo Field arma en 0.45 s y dura 3.5 s. Mantiene aviso legible; sin segunda zona ni miedo adicional.",
+          "art": "Banda grafito en herradura y tres cuentas oscuras asimétricas; destello de activación sin calavera."
+        }
+      ],
+      "drops": [
+        {
+          "name": "Dream Dust",
+          "category": "common_shared",
+          "chance_pct": 75,
+          "units": 1
+        },
+        {
+          "name": "Hollow Bead",
+          "category": "rare_signature",
+          "chance_pct": 5,
+          "units": 1
+        }
+      ],
+      "recipe": {
+        "profession": "Artisan",
+        "components": "Dream Dust ×4; Hollow Bead ×1; componentes legado 4140×1 + 4120×1"
+      },
+      "group": "Castiga lanzadores prioritarios; depende de flancos y tiene bajo daño de grupo. Sin vulnerabilidad grupal.",
+      "dependencies": "Estado WINDUP autoritativo, ventanas de interrupción explícitas, una zona por propietario y trayecto seguro.",
+      "sources": [
+        "https://in.portal-pokemon.com/pokedex/0200/",
+        "https://www.metmuseum.org/art/collection/search/919333"
+      ],
+      "reviews": [
+        "Canon adaptó Levitate sin vuelo; Combate reemplazó el fallo de interruptor en jefes por ventana personal no acumulable; Sistemas usa WINDUP del servidor.",
+        "Arte y Economía adelantaron armado con menor vida útil y aviso visible."
+      ]
+    },
+    {
+      "id": "F016",
+      "title": "Scalchop Duelist",
+      "habitat": "River Mouths / Sheltered Coasts",
+      "identity": "Warrior de parada breve y respuesta con concha, sin usurpar amenaza de Guardian.",
+      "passive": {
+        "name": "Scalchop Habit",
+        "effect": "Cada tercer básico cuerpo a cuerpo elegible en 7 s: +10% Movement Speed 2 s y +15% B al siguiente Scalchop Strike dentro de 5 s; ICD 8 s."
+      },
+      "skills": [
+        {
+          "name": "Scalchop Strike",
+          "cooldown_s": 4,
+          "cast_s": 0,
+          "target": "Primer enemigo a 3 bloques",
+          "effect": "115% B Water, más el bonus de la pasiva si existe."
+        },
+        {
+          "name": "Shell Guard",
+          "cooldown_s": 14,
+          "cast_s": 0,
+          "target": "Frontal ±55°; 0.8 s",
+          "effect": "Mitiga 40% del primer impacto hostil directo elegible. Excluye entorno, daño periódico y ataques guionados; concede un Riposte token de 2 s."
+        },
+        {
+          "name": "Shell Riposte",
+          "cooldown_s": 7,
+          "cast_s": 0,
+          "target": "Cono frontal ±35° a 3 bloques",
+          "effect": "100% B Water; 165% B con el token; consume una vez por lanzamiento, sin provocar ni reiniciar cooldown."
+        },
+        {
+          "name": "Scalchop Lunge",
+          "cooldown_s": 11,
+          "cast_s": 0.3,
+          "target": "Carga de hasta 4 bloques; primer impacto",
+          "effect": "90% B Water, sin invulnerabilidad; usa la lógica segura de Aqua Jet con parámetros propios, sin sustituir la versión aprobada de Buizel."
+        },
+        {
+          "name": "Razor Shell",
+          "cooldown_s": 12,
+          "cast_s": 0.35,
+          "target": "Cono frontal ±55° a 3 bloques",
+          "effect": "130% B Water; solo normales: slow 15% durante 2 s."
+        }
+      ],
+      "equipment": [
+        {
+          "item": "Ribshell Buckler",
+          "slot": "Shield",
+          "interaction": "Broad Reversal",
+          "effect": "El Riposte potenciado amplía su cono a ±55°, pero acorta el alcance a 2.5 bloques. Mismo token, sin mitigación extra; Shell Guard funciona sin equiparlo.",
+          "art": "Escudo convexo de abanico asimétrico, tres nervaduras claras y respaldo de madera con cuero."
+        }
+      ],
+      "drops": [
+        {
+          "name": "Shell Sliver",
+          "category": "common_specific",
+          "chance_pct": 75,
+          "units": 1
+        },
+        {
+          "name": "Ribbed Scute",
+          "category": "rare_signature",
+          "chance_pct": 5,
+          "units": 1
+        }
+      ],
+      "recipe": {
+        "profession": "Blacksmith",
+        "components": "Shell Sliver ×5; Ribbed Scute ×1; componentes legado 4110×1 + 4130×1"
+      },
+      "group": "Duelo y contraataque al frente; débil ante daño no bloqueable, ataques por detrás y sin provocación.",
+      "dependencies": "Hook direccional de daño, token de un solo uso; la guardia no se simula con Resistance global.",
+      "sources": [
+        "https://legends.arceus.pokemon.com/es-es/pokemon/oshawott/",
+        "https://www.metmuseum.org/art/collection/search/27019"
+      ],
+      "reviews": [
+        "Canon confirmó parar y responder con concha; Combate acotó guardia a 40%/0.8 s, un token; Sistemas exige ángulo real, no Resistance.",
+        "Arte y Economía conservaron escudo como opción, sin obligarlo ni agregar mitigación."
+      ]
+    },
+    {
+      "id": "F017",
+      "title": "Tide Marksman",
+      "habitat": "Cold Coasts / Islets",
+      "identity": "Hunter de disparo acuático y desplazamiento lateral, sin copiar el apoyo de Hoothoot.",
+      "passive": {
+        "name": "Sure-footed",
+        "effect": "Cada 9 s, primer básico a distancia acertado dentro de 2.5 s tras moverse por cuenta propia ≥3 bloques añade 12% B Water al mismo impacto; excluye empujón, montura, teletransporte y corrección."
+      },
+      "skills": [
+        {
+          "name": "Bubble Beam",
+          "cooldown_s": 5,
+          "cast_s": 0.25,
+          "target": "Primer enemigo a 14 bloques",
+          "effect": "105% B Water; slow normal 15% 2 s, élite elegible 8% 1 s, jefe sin control."
+        },
+        {
+          "name": "Tide Slide",
+          "cooldown_s": 13,
+          "cast_s": 0.35,
+          "target": "Lateral o hacia atrás; hasta 4 bloques",
+          "effect": "Trayecto barrido horizontal seguro; sin invulnerabilidad, quitar raíces ni reiniciar amenaza. Recuperación 0.45 s como hipótesis."
+        },
+        {
+          "name": "Peck Shot",
+          "cooldown_s": 7,
+          "cast_s": 0.3,
+          "target": "Primer enemigo a 15 bloques",
+          "effect": "125% B Water; +20% B tras disparo manual dentro de 2 s de aterrizar Tide Slide, sin tiro adicional."
+        },
+        {
+          "name": "Breaker Fan",
+          "cooldown_s": 10,
+          "cast_s": 0.45,
+          "target": "Cono ±28° a 8 bloques",
+          "effect": "120% B Water por enemigo elegible, una vez por enemigo."
+        },
+        {
+          "name": "Brine",
+          "cooldown_s": 14,
+          "cast_s": 0.5,
+          "target": "Primer enemigo a 15 bloques",
+          "effect": "145% B Water, 175% B si el blanco tenía menos de 40% HP antes del impacto; no se escala con vida total del jefe."
+        }
+      ],
+      "equipment": [
+        {
+          "item": "Breakwater Treads",
+          "slot": "Feet",
+          "interaction": "Shore Brake",
+          "effect": "Permite elegir aterrizaje válido a 3 bloques y reduce recuperación a 0.2 s; deja intactas las recargas, no libera otro disparo ni evita controles.",
+          "art": "Bota encerada azul con cuña ocre y salientes cortos de tracción, sin disfraz de pingüino."
+        }
+      ],
+      "drops": [
+        {
+          "name": "Waterproof Plumage",
+          "category": "common_shared",
+          "chance_pct": 75,
+          "units": 1
+        },
+        {
+          "name": "Keelplate",
+          "category": "rare_signature",
+          "chance_pct": 5,
+          "units": 1
+        }
+      ],
+      "recipe": {
+        "profession": "Artisan",
+        "components": "Waterproof Plumage ×5; Keelplate ×1; componentes legado 4170×2 + 4130×1"
+      },
+      "group": "Presión en carriles y reubicación; sin soporte grupal, frágil en espacio muy estrecho.",
+      "dependencies": "Trayectoria barrida y validación del suelo; los enemigos inmunes conservan el daño sin control.",
+      "sources": [
+        "https://diamondpearl.pokemon.com/en-us/story/",
+        "https://www.rmg.co.uk/collections/objects/rmgc-object-3822"
+      ],
+      "reviews": [
+        "Canon delimitó caza acuática sin rasgos heredados de Emperor; Combate y Sistemas quitaron invulnerabilidad y fijaron barrido real.",
+        "Arte y Economía condicionaron la frenada a aterrizaje, sin bypass ni tiros gratuitos."
+      ]
+    },
+    {
+      "id": "F018",
+      "title": "Empathic Warden",
+      "habitat": "Quiet Meadows / Woodland",
+      "identity": "Priest de triaje a un aliado inspirado en la sensibilidad emocional; no copia daño o estados.",
+      "passive": {
+        "name": "Empathic Sense",
+        "effect": "Tras curación directa genuina de al menos 10% de H a un aliado, +10% magnitud al siguiente hechizo protector que lo apunte durante 6 s (respeta cap de escudo). Un aliado, ICD 10 s; solo en solitario admite autocuración reducida."
+      },
+      "skills": [
+        {
+          "name": "Empathic Link",
+          "cooldown_s": 12,
+          "cast_s": 0,
+          "target": "Un aliado del grupo a 10 bloques con visión; propio solo sin grupo",
+          "effect": "Dura 8 s; termina al perder alcance, visión, mundo o vida. No transfiere daño."
+        },
+        {
+          "name": "Disarming Voice",
+          "cooldown_s": 6,
+          "cast_s": 0.25,
+          "target": "Cono ±35° a 7 bloques",
+          "effect": "100% B Fairy; slow normal 15% 1.5 s, élite elegible 8% 1 s, jefe sin control."
+        },
+        {
+          "name": "Heal Pulse",
+          "cooldown_s": 9,
+          "cast_s": 0.3,
+          "target": "Aliado a 10 bloques con visión; propio solo sin grupo",
+          "effect": "1.0 H de potencia base antes de límite de vida faltante; 1.10 H si enlazado. Propio: techo 0.65 H. Sobrecuración no activa pasiva."
+        },
+        {
+          "name": "Synchronize Ward",
+          "cooldown_s": 14,
+          "cast_s": 0.3,
+          "target": "Aliado a 10 bloques con visión; propio solo sin grupo",
+          "effect": "Absorbe 0.70 H, enlazado 0.80 H, limitado a 6% de HP máximo del receptor, durante 4 s. Solo 65% de base si propio; el escudo restante mayor prevalece."
+        },
+        {
+          "name": "Calm Mind",
+          "cooldown_s": 15,
+          "cast_s": 0.4,
+          "target": "Propio",
+          "effect": "En 5 s, el siguiente Disarming Voice manual gana +20% B o el siguiente Heal Pulse +15% potencia. No aumenta escudos, no acumula, no se guarda entre encuentros."
+        }
+      ],
+      "equipment": [
+        {
+          "item": "Concord Prism",
+          "slot": "Relic",
+          "interaction": "Transfer Attunement",
+          "effect": "Cambia Link una vez a otro aliado válido durante su duración restante; no reactiva pasiva, no copia escudos ni crea un segundo enlace.",
+          "art": "Horquilla simétrica de metal con cristal de jade lechoso partido y veta roja; hueco legible a 16 px."
+        }
+      ],
+      "drops": [
+        {
+          "name": "Dream Dust",
+          "category": "common_shared",
+          "chance_pct": 75,
+          "units": 1
+        },
+        {
+          "name": "Resonant Prism Shard",
+          "category": "rare_signature",
+          "chance_pct": 5,
+          "units": 1
+        }
+      ],
+      "recipe": {
+        "profession": "Artisan",
+        "components": "Dream Dust ×4; Resonant Prism Shard ×1; componentes legado 4140×1 + 4150×1"
+      },
+      "group": "Estabiliza al aliado prioritario; sin curación grupal sostenida, sensible a distancia y visión.",
+      "dependencies": "Identidad de grupo autoritativa; resolución de escudos de mayor magnitud restante, sin bucles.",
+      "sources": [
+        "https://www.pokemon.com/us/pokedex/0280",
+        "https://collections.st-andrews.ac.uk/item/optical-instrument/1005499"
+      ],
+      "reviews": [
+        "Canon orientó a triaje empático; Combate limitó escudo a 6%, duplicados sin sumar y 65% solo; Sistemas añadió control por grupo real.",
+        "Arte y Economía convirtieron el Prisma en transferencia única sin reiniciar efectos."
+      ]
+    }
+  ],
+  "acceptance": [
+    "Ejecutar pruebas PvE con enemigos normales, élites susceptibles e inmunes y jefes con y sin ataques guionados, con 1/3/8/20 blancos y dos vínculos idénticos.",
+    "Medir ráfaga 6 s, daño/curación/control 30 s y sostenibilidad 180 s a equipo igual; incluir tiempo de animación y básicos perdidos.",
+    "Medir derrotas elegibles por hora: 5% implica 20 intentos de media y P90 de 45. Contrato de mala racha a 30 es alternativa no aprobada, no implementación.",
+    "Ninguna pieza bloquea las habilidades base. CD pertenece a jugador y efecto; no puede resetearse mediante copias ni cambio de equipo."
+  ],
+  "resume": "Siguiente F019 Rufflet, F020 Seel, F021 Shellder, F022 Sneasel y F023 Snom; comprobar fronteras de clase y Articuno antes de consolidar."
+}
