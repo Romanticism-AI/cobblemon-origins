@@ -90,7 +90,7 @@ def setup():
        test('temp',6,call('bar/toggle')),test('temp',7,call('release')),
        test('temp','41..45',call('cast')),test('temp','51..58',call('choose')),
        test('temp','71..72',call('branch')),
-       test('temp',73,call('evolve')),test('temp',74,call('reset')),
+       test('temp',73,call('bond/evolution_disabled')),test('temp',74,call('reset')),
        test('temp','1',call('guide')))
     fn('guide',menu('ORIGINS  ·  Nv. ',score('lv'),'    Cobre ',score('ore'),'    Vínculo ',score('bond'),' / ',score('cap'),'%'),
        menu(button('Estudiar',2),button('Pactar',3),button('Liberar vínculo',4,'Pierdes el vínculo activo y su senda')),
@@ -176,7 +176,7 @@ def encounters():
        'execute unless entity @e[type=cobblemon:pokemon,tag=or.wild,tag=!or.bound,distance=..12] unless entity @e[type=cobblemon:pokemon,distance=..2] if entity @a[distance=..40] run function origins:home/spawn with entity @s data')
     fn('home/spawn','$spawnpokemon $(name) level=5 uncatchable',
        '$tag @e[type=cobblemon:pokemon,distance=..1.3,sort=nearest,limit=1,nbt={Pokemon:{Species:"cobblemon:$(name)",PokemonData:["uncatchable"],PokemonOriginalTrainerType:"NONE"}}] add or.wild')
-    fn('evolve',say('Los vínculos no evolucionan durante Alpha I.','yellow'))
+    fn('bond/evolution_disabled',say('Los vínculos no evolucionan durante Alpha I.','yellow'))
     for f in families.values():
         fam=f['id']
         group=artists[fam]
@@ -218,8 +218,6 @@ def encounters():
                'scoreboard players operation @s or.roll %= #four or.temp',
                test('ready',1,put('cap',62)),test('ready',1,test('roll',0,put('cap',94))),
                test('ready',2,put('cap',94)),test('perfect',n,put('cap',100)))
-            # Keep the generated IDs for compatibility; no binding upgrade is possible.
-            fn('next/'+str(n),call('evolve'))
 
 def build():
     BUILD.mkdir(exist_ok=True)

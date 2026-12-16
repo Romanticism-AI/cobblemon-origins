@@ -4,6 +4,7 @@ import re
 from zipfile import ZipFile
 from cosmetics import BUILD, designs, rows, slot
 from server import families, sid, PLAYABLE_BONDS
+from bond_rules import QUICK_ATTACK_ROOTS
 
 with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     assert pack.testzip() is None
@@ -34,7 +35,7 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         if slot(d['kind'])=='armor':assert 'origins_rpg:'+d['id'] in craft
     for tree in rows('species'):
         n=sid(families[tree['family']],tree['species'])
-        for folder in ('check','next','cap','link','show','special'):
+        for folder in ('check','cap','link','show','special'):
             assert f'{folder}/{n}' in functions
         for k in ('action','path_a','path_b','follow_a','follow_b'):
             assert 'origins:effect/'+tree[k] in functions[f'link/{n}']
@@ -192,9 +193,10 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     for mon in rows('species'):
         n=sid(families[mon['family']],mon['species'])
         special=functions[f'special/{n}']
-        if n==pidgey_id:
-            assert 'origins:bond/dash_step' in functions['bond/quick_attack']
-            assert 'or.cd5 160' in functions['bond/quick_attack']
+        if mon['species'] in QUICK_ATTACK_ROOTS:
+            assert special.strip()=='function origins:bond/quick_attack'
+            assert 'origins:bond/dash_step' in functions['bond/qa_sweep']
+            assert 'or.cd5 160' in functions['bond/qa_sweep']
             continue
         stage=n%10
         radius,limit,seconds=[(4,3,16),(5,4,18),(6,6,20)][stage-1]
@@ -226,13 +228,20 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         for mon in fam['wild'].split(','):
             study=functions['study/'+mon.lower()]
             assert ('or.mate ' in study)==(mon in PLAYABLE_BONDS),(mon,study)
-    assert 'origins:evolve' in functions['menu'] and '73,' not in functions['guide']
-    assert 'origins:advance' not in functions['evolve']
-    assert all('or.mate ' not in value for key,value in functions.items() if key.startswith('next/'))
+    assert 'origins:bond/evolution_disabled' in functions['menu'] and '73,' not in functions['guide']
+    assert 'origins:advance' not in functions['bond/evolution_disabled']
+    assert not any(key.startswith('next/') for key in functions)
     assert 'or.lv matches 2..' in functions['slot/5'] and 'or.cd5 matches 0' in functions['slot/5']
     dash=functions['bond/dash_step']
-    assert 'unless loaded' in dash and dash.count('#origins:dash_air')==11
+    assert 'unless loaded' in dash and dash.count('#origins:dash_air')==16
     assert dash.index('return 0')<dash.index('tp @s')
     assert 'origins:bond/quick_attack' in functions[f'special/{pidgey_id}']
-    assert 'origins:ray' in functions['bond/quick_attack']
-    print('PASS: 90 canonical roots, 76 pact-enabled; no evolution; Pidgey Quick Attack entry, collision guards and recarga checks')
+    assert 'or.qa_until 5' in functions['bond/quick_attack']
+    assert 'qa_resolve' in functions['tick'] and 'or.qa_bond = @s or.mate' in functions['bond/qa_resolve']
+    assert all(f'or.qa_u{i} = @s or.uuid{i}' in functions['bond/qa_resolve'] for i in range(4))
+    assert 'or.roll 16' in functions['bond/qa_sweep']
+    assert 'distance=..0.6] add or.target' in dash and 'limit=' not in dash
+    assert functions['bond/qa_sweep'].count('origins:damage_physical')==1
+    assert 'minecraft:player_attack' in functions['damage_physical'] and 'minecraft:magic' not in functions['damage_physical']
+    assert functions['bond/qa_sweep'].count('remove or.target')==2
+    print('PASS: 90 canonical roots, 76 pact-enabled; no evolution; shared Quick Attack entry, windup, deduplicated sweep and cooldown')
