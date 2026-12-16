@@ -6,28 +6,57 @@ WOOD=('spruce_planks','dark_oak_planks','acacia_planks')
 ROOF=('deepslate_tiles','dark_prismarine','red_sandstone')
 
 def hub(put,box,villager,title,sage):
-    # A former crossroads sanctuary, not a circular field of columns.
-    box(-17,68,-16,17,70,16,'stone_bricks')
-    for x in (-16,16):
-        for z in range(-15,16):
-            if abs(z)<5:continue
-            box(x,71,z,x,72+(z<-6)*2,z,'mossy_stone_bricks')
-    for x in range(-16,17):
-        if abs(x)<5:continue
-        box(x,71,-15,x,76-abs(x)//6,-14,'stone_bricks')
-    for x in (-13,13):
-        box(x-2,71,-15,x+2,78,-11,'stone_bricks')
-        box(x-3,78,-16,x+3,78,-10,'chiseled_stone_bricks')
-    # Two ruined side rooms retain the central crossing and the sage's approach.
+    """Remains of the old crossroad town: an open square surrounded by distinct former uses."""
+    box(-28,68,-26,28,70,27,'stone_bricks')
+    # The three radial exits and the south workshop lane remain open.
+    for x in range(-28,29):
+        for z in range(-26,28):
+            if (abs(x)<=5 or abs(z)<=5 or abs(z-x//2)<=3 or abs(z+x//2)<=3):
+                put(x,70,z,'smooth_stone' if (x+z)%13 else 'cracked_stone_bricks')
+            elif (x*x+z*z)>19**2:
+                put(x,70,z,'mossy_cobblestone')
+            elif (x*11+z*7)%23==0:
+                put(x,70,z,'cracked_stone_bricks')
+    # North-east: collapsed archive, roof beams still connected to load-bearing walls.
+    box(9,71,-25,25,76,-24,'stone_bricks')
+    box(24,71,-23,25,76,-10,'mossy_stone_bricks')
+    box(9,71,-23,10,74,-14,'stone_bricks')
+    for z in (-21,-15):
+        box(24,73,z-1,25,75,z+1,'air')
+    for x in (11,17,23):
+        box(x,71,-24,x,77,-24,'chiseled_stone_bricks')
+        box(x,76,-23,x,76,-13,'spruce_log')
+        box(x-1,77,-23,x+1,77,-17,'spruce_planks')
+    for x in (12,16,20):box(x,71,-22,x+1,73,-22,'bookshelf')
+    box(12,71,-17,15,71,-16,'stone_bricks')
+    # North-west: waystation with its store room, loading porch and broken gabled roof.
+    box(-25,71,-25,-9,74,-24,'stone_bricks')
+    box(-25,71,-23,-24,75,-10,'stone_bricks')
+    box(-10,71,-23,-9,74,-17,'mossy_stone_bricks')
+    for x in (-23,-15):
+        box(x,71,-12,x,75,-12,'spruce_log')
+        box(x,75,-23,x,75,-12,'spruce_log')
+    for t in range(4):
+        box(-24+t,75+t,-23,-24+t,75+t,-13,'deepslate_tiles')
+        if t<2:box(-10-t,75+t,-23,-10-t,75+t,-18,'deepslate_tiles')
+    for x,z in ((-22,-20),(-19,-20),(-22,-17)):
+        put(x,71,z,'barrel')
+    # Southern fragments: low houses and a well just off the main lane.
     for side in (-1,1):
-        x=side*13
-        box(x-3,70,8,x+3,70,14,'mossy_cobblestone')
-        box(x-3,71,8,x+3,73,8,'stone_bricks')
-        box(x-3,71,9,x-3,73,14,'stone_bricks')
-        box(x-3,74,8,x+3,74,10,'spruce_planks')
-    for x in range(-3,4):
-        for z in range(-12,17):
-            put(x,70,z,'smooth_stone' if abs(x)<3 else 'chiseled_stone_bricks')
+        x=side*21
+        box(x-5,71,13,x+5,74,14,'mossy_stone_bricks')
+        box(x-5,71,15,x-4,73,25,'stone_bricks')
+        box(x+4,71,20,x+5,74,25,'stone_bricks')
+        box(x-5,75,13,x+1,75,16,'spruce_planks')
+        for i in range(4):
+            put(x-4+i,71,19+i,'cobblestone')
+    # A ruined water cistern outside the central procession axis.
+    box(-13,70,7,-7,70,13,'stone_bricks')
+    for x in range(-13,-6):
+        for z in range(7,14):
+            if x in (-13,-7) or z in (7,13):put(x,71,z,'mossy_stone_bricks')
+            else:put(x,70,z,'water')
+    # Keep the actual tutorial interaction and three approaches unobstructed.
     villager(0,71,-3,sage+' · Sabia de las Tres Alas','or.sage')
     title(0,74,-3,'Hablar · /trigger origins set 80')
 

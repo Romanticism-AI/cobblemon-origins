@@ -130,48 +130,92 @@ def temple(r,put,box):
         p(u,0,v,s)
 
 def peak(r,put,box):
+    """Final pilgrimage destinations: distinct monumental silhouettes and usable rooms."""
     a,y,b=here(r,'peak')
     p,q=local_global(a,y,b,put,box)
     s,t=STONE[r],TRIM[r]
-    # No circular altar copied three times. All three allow groups to spread out.
     if r==0:
-        # Ice cirque. Continuous glacial walls stand behind the northern altar.
-        for u in range(-28,29):
-            for v in range(-29,-15):
-                if abs(u)<5:continue
-                h=max(1,round(5+6*math.cos((u+6)/15)**2+3*math.cos(v/5)))
+        # Ice cirque: layered moraine and two converging glacial walls,
+        # rising away from an open basin rather than rectangular ice props.
+        for u in range(-35,36):
+            for v in range(-35,-9):
+                d=math.hypot((u+3)*.82,(v+2)*1.13)
+                ridge=29+3*math.sin(u*.19)+2*math.cos(v*.27)
+                if not 22<d<41 or abs(u)<4:continue
+                h=max(0,round((1-abs(d-ridge)/13)*15+2*math.sin(u*.35)))
+                if not h:continue
                 q(u,1,v,u,h,v,'packed_ice')
-                p(u,h+1,v,'snow_block')
-        q(-10,0,-13,10,0,13,'andesite')
-        q(-5,0,-12,5,0,-8,t)
+                if h>5:p(u,h+1,v,'snow_block')
+                if h>9 and (u+v)%7==0:p(u,h-1,v,'blue_ice')
+        # Ruined pilgrimage gallery follows the left wall.
+        for u,v,h in [(-26,-19,9),(-26,-9,8),(-26,2,7),(-26,13,4)]:
+            q(u-1,1,v-1,u+1,h,v+1,'stone_bricks')
+            q(u-2,h,v-2,u+2,h,v+2,'calcite')
+        q(-27,8,-19,-25,8,-9,'stone_bricks')
+        q(-27,7,-9,-25,7,2,'stone_bricks')
+        q(-11,-1,-13,11,0,13,'andesite')
+        q(-6,0,-12,6,0,-8,'calcite')
+        q(-4,1,-8,4,2,-6,'stone_bricks')
     elif r==1:
-        # Exposed observatory. Two surviving relay towers flank a broken gallery.
-        q(-25,-2,-20,25,0,20,s)
-        for side in (-1,1):
-            for u in range(side*21-4,side*21+5):
-                for v in range(-20,-11):
-                    if abs(u-side*21)==4 or v in (-20,-12):
-                        q(u,1,v,u,12,v,s)
-            q(side*21-2,1,-12,side*21+2,4,-12,'air')
-            q(side*21-5,13,-21,side*21+5,13,-11,t)
-            q(side*21,14,-16,side*21,17,-16,'waxed_copper_block')
-            p(side*21,18,-16,'lightning_rod')
-        q(-16,0,-8,16,0,-6,t)
+        # Ruined observatory: open circular instrument court, west service
+        # wing and a single dominant lightning tower with accessible doorway.
+        q(-30,-2,-26,30,0,25,s)
+        for u in range(-29,30):
+            for v in range(-25,25):
+                d=math.hypot(u,v)
+                if 20<=d<=22 and abs(u)>5 and abs(v)>5:p(u,0,v,t)
+        # The high tower has thick walls, open windows and a roof with copper ribs.
+        for h in range(1,32):
+            for u in range(-29,-15):
+                for v in range(-25,-11):
+                    if min(u+29,-16-u,v+25,-12-v)>1:continue
+                    if h<=5 and v>=-13 and -25<=u<=-20:continue
+                    if 19<=h<=26 and ((u in (-29,-28,-17,-16) and -21<=v<=-16) or (v in (-25,-24,-13,-12) and -25<=u<=-20)):continue
+                    if h>26 and u>-19 and v<-20:continue
+                    p(u,h,v,s)
+        q(-30,32,-26,-15,32,-10,'oxidized_cut_copper')
+        q(-27,33,-23,-18,34,-13,'waxed_cut_copper')
+        q(-24,35,-20,-21,36,-17,'oxidized_cut_copper')
+        p(-23,37,-18,'lightning_rod')
+        # Instrument gallery to the east, with empty interior and missing bays.
+        for u in (15,28):
+            for v in (-23,-11,3):
+                q(u-1,1,v-1,u+1,9 if v<0 else 5,v+1,s)
+                q(u-2,9 if v<0 else 5,v-2,u+2,9 if v<0 else 5,v+2,t)
+        q(15,10,-24,29,10,-12,'oxidized_cut_copper')
+        q(15,10,-12,17,10,-3,'oxidized_cut_copper')
+        for v in range(-10,16):p(0,0,v,'chiseled_tuff')
     else:
-        # Caldera amphitheatre. Stone benches follow the north-east rim.
-        for side in (-1,1):
-            for v in range(-26,19):
-                if abs(v)<5:continue
-                for step in range(4):
-                    u=side*(18+step*2)
-                    q(u-1,1,v,u+1,step+1,v,'basalt')
-        q(-12,-1,-13,12,0,13,s)
-        q(-9,1,-24,9,2,-22,t)
-        q(-6,3,-24,6,4,-22,s)
-        q(-3,5,-24,3,6,-22,t)
+        # Caldera sanctuary: an asymmetric terraced rim, ancient heat vents
+        # off the combat floor, and a substantial ruined temple above the basin.
+        for u in range(-35,36):
+            for v in range(-34,29):
+                d=math.hypot(u*.90,v+4)
+                if d<24 or d>34 or v>11 and abs(u)<10:continue
+                h=max(1,round((1-abs(d-29)/7)*9+2*math.sin(u*.25+v*.12)))
+                if h<2:continue
+                q(u,1,v,u,h,v,'basalt')
+                if h>4:p(u,h,v,'blackstone')
+        q(-14,-2,-13,14,0,14,s)
+        # Tiered temple back wall, broad ceremonial staircase and side chambers.
+        for h in range(1,10):
+            w=17-h//2
+            q(-w,h,-30,w,h,-27+h//3,'polished_blackstone_bricks')
+        for step in range(7):
+            q(-5,step+1,-14-step,5,step+1,-13-step,'cut_red_sandstone')
+        for u in (-13,13):
+            q(u-2,1,-25,u+2,12,-21,'cut_red_sandstone')
+            q(u-3,13,-26,u+3,13,-20,'red_sandstone')
+        q(-14,14,-25,14,14,-21,'polished_blackstone_bricks')
+        q(-11,15,-24,11,15,-22,'cut_red_sandstone')
+        q(-8,16,-24,8,16,-22,'polished_blackstone')
+        for u,v in ((-28,-5),(27,7)):
+            q(u-2,1,v-2,u+2,2,v+2,'basalt')
+            q(u-1,2,v-1,u+1,2,v+1,'magma_block')
+    # Egg pedestal and combat anchors remain on a flat, generous shared floor.
     q(-1,1,-5,1,1,-3,s)
     for u,h,v in resonators(r,2):
-        q(u-a-1,1,v-b-1,u-a+1,4,v-b+1,'air')
+        q(u-a-2,1,v-b-2,u-a+2,4,v-b+2,'air')
         p(u-a,0,v-b,t)
 
 # Nine industrial interiors: each has a distinct footprint, but all connect
