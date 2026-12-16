@@ -47,3 +47,18 @@ Rows use Z, columns X. Every column fills stone from `base_y` to below the surfa
 No build runs simply because the pack is enabled. There is no dependency on WorldEdit, a previous save, or any Java mod for placing the slice. A game save produced after import is still a dedicated test artifact; the exporter does not certify runtime load compatibility, map quality, mob encounters, PvP, economy, multiplayer playability or any unseen areas. The final validation is real server log plus client traversal of the authored slice.
 
 References: [Mojang 1.21 pack format 48](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21); world preset `data/origins_zero/worldgen/world_preset/void.json` generated in the pack.
+
+## Santuario y selección de reino
+
+Un mapa con el objeto `realms` habilita la selección de reino. El mapa actual debe declarar los tres estados explícitamente: `articuno` construido y `zapdos` y `moltres` pendientes. Un reino pendiente no puede declarar ni mostrar una coordenada de llegada. La llegada de Stillwing es X158, Y112, Z116: Y111 es el piso y Y112 son los pies. La orientación viene de los campos de autoría opcionales `yaw` (−180…180) y `pitch` (−90…90). El punto personal vanilla guarda el yaw; el traslado aplica ambos ángulos. El importador valida el piso sólido de 3 × 3 y dos bloques libres de altura y vuelve a comprobar esos bloques antes de cualquier traslado.
+
+Para una instancia desechable con selección de reino, añade a la configuración de arriba:
+
+```properties
+gamemode=spectator
+force-gamemode=false
+```
+
+**Primero**, desde la consola, ejecuta `function origins_zero:admin/build` con todos los clientes desconectados. Espera a que `scoreboard players get #build owz_state` devuelva 2. El terreno de 320 × 256 se carga por ventanas de hasta 128 chunks. Conserva cargados solo los chunks de las anclas de los santuarios construidos. **Después**, entra con una cuenta sin permisos de operador. El menú aparece en espera neutral, en espectador, fuera del terreno; no es un reino jugable. `/trigger owz_realm_pick set 10` elige Articuno si su ancla actual es segura. Los códigos 20 (Zapdos) y 30 (Moltres) informan que no está abierto, sin asignar reino o traslado. El servidor fija el punto personal de reaparición y pasa al jugador a Adventure solo al llegar correctamente a su santuario. El reino persiste al reconectar y no permite selección duplicada.
+
+Al morir, el servidor revalida el ancla del reino elegido en el Overworld. Si está obstruida, conserva el reino y espera en espectador, sin enviar a otro reino. Esta protección comprueba colisión básica del ancla; **no** simula PvP, elimina mobs, otorga invulnerabilidad ni certifica que un cliente Fabric conserve el estado tras reiniciar. Prueba esos escenarios en una instancia que ya estés autorizado a ejecutar. No añadas el pack a una partida existente.

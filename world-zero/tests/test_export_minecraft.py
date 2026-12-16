@@ -9,6 +9,7 @@ import unittest
 from zipfile import ZipFile
 
 MODULE=Path(__file__).resolve().parents[1]/'export_minecraft.py'
+sys.path.insert(0,str(MODULE.parent))
 spec=importlib.util.spec_from_file_location('export_minecraft',MODULE)
 wz=importlib.util.module_from_spec(spec)
 sys.modules[spec.name]=wz
@@ -66,9 +67,10 @@ class FormatTest(unittest.TestCase):
         preflight=files['data/origins_zero/function/build/preflight.mcfunction']
         for x,z in [(0,0),(19,0),(0,16),(19,16)]:
             self.assertIn(f'unless block {x} 56 {z} minecraft:air',preflight)
-        self.assertIn('build/reject/occupied',preflight)
+        self.assertIn('execute if entity @a run return run function origins_zero:build/reject/0',preflight)
         self.assertNotIn('admin/build',files['data/origins_zero/function/load.mcfunction'])
-        self.assertIn('build/probe',files['data/origins_zero/function/build/finish.mcfunction'])
+        self.assertIn('probe_errors',files['data/origins_zero/function/build/finish.mcfunction'])
+        self.assertIn('unless block',files['data/origins_zero/function/build/probe/0.mcfunction'])
         self.assertIn('owz.site_gate',files['data/origins_zero/function/tick.mcfunction'])
         self.assertIn('site/gate/hook',files['data/origins_zero/function/site/gate/enter.mcfunction'])
         self.assertIn('scoreboard players set #build owz_state 2',files['data/origins_zero/function/build/finish.mcfunction'])
