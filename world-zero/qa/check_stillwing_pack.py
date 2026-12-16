@@ -24,6 +24,17 @@ def check(pack):
         (r'(?:tp|teleport) [^\n]*\b158(?:\.5)? 112(?:\.0)? 116(?:\.5)?\b','Missing explicit safe arrival'),
         (r'\bStillwing Sanctuary\b','Missing named in-game destination'),
     ):assert has(p),reason
+    def fn(key):return funcs[f'data/origins_zero/function/realm/{key}.mcfunction']
+    for realm in ('zapdos','moltres'):
+        rejected=fn(realm+'/pick')
+        assert not re.search(r'\b(?:function|teleport|tp|spawnpoint|gamemode)\b|set @s owz_realm \d', rejected)
+    init=fn('init');assert init.index('unless score @s owz_realm matches 0')<init.index('realm/neutral')
+    travel=fn('articuno/travel');safe=fn('articuno/safe')
+    assert travel.index('realm/articuno/safe')<travel.index('run spawnpoint')<travel.index('run teleport')
+    assert safe.count('unless block')>=27 and 'unless loaded' in safe
+    for callback in ('pick','respawn'):
+        body=fn('articuno/'+callback)
+        assert body.index('realm/articuno/travel')<body.index('owz_realm_move matches 1')<body.index('set @s owz_realm_death 0')
     print('PASS pack structure: load/tick, realm picker, durable score, positive death detection, named Articuno destination and exact arrival/respawn coordinates.')
     print('Not demonstrated by this audit: no teleport for unavailable realms, profile isolation, effective collision, real first join/rejoin/death, or item/health retention. Inspect branch returns and perform the native-client matrix.')
 
