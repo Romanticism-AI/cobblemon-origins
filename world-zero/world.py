@@ -183,11 +183,12 @@ def build():
         for y in range(66,73):
             for x in (27,28):
                 for z in (33,34):put(x,y,z,'red_sandstone')
+    from authored_content import load_for_world
     return dict(schema='origins-world-zero/1',title='Quebrada Ciega',width=WIDTH,depth=DEPTH,base_y=BASE,
                 terrain=ground,blocks=[[x,y,z,m] for (x,y,z),m in sorted(solid.items())],
                 spawn=[39,112],spawn_y=55,sites=SITES,return_deck=return_deck,
                 routes={k:[[x,z,h] for (x,z),h in v.items()] for k,v in route_cells.items()},
-                references=REFERENCES)
+                references=REFERENCES,**load_for_world())
 
 def voxel(d,layers,x,y,z):
     if not(0<=x<d['width'] and 0<=z<d['depth']) or y<d['base_y']:return 'void'
