@@ -69,39 +69,4 @@ def detail(put,box,circle,top,block,blocks,paths,protected,water):
                 if safe(x,z) and not protected[z+HALF,x+HALF] and abs(top(x,z)-70)<5:
                     if j%5==0:plant(x,z,r,rng.randint(7,12),'trail')
                     else:put(x,top(x,z),z,rng.choice([rim,'moss_block','gravel']))
-    for place in LANDMARKS[1:]:
-        x,h,z=place['pos']
-        r=place['r'];key=place['site']
-        if key in ('deep','mine') or r>2:continue
-        pads=[d['pos'][::2] for d in DATA if d['r']==r and d['site']==key]
-        def buffer(a,b):
-            return safe(a,b) and all((u-a)**2+(v-b)**2>36 for u,v in pads)
-        # In the first clearings, use the kingdom canopy even if the wider landscape is open.
-        if key in ('trail','pasture','meadow','brook','wood','orchard','thicket','pond','camp','ford'):
-            dense=key in ('wood','trail','thicket','orchard')
-            for th in range(7 if dense else 4):
-                theta=rng.uniform(0,6.28);radius=rng.randint(30,49)
-                a,b=x+round(radius*math.cos(theta)),z+round(radius*math.sin(theta))
-                planted=[]
-                for j in range(16 if dense else 7):
-                    u,v=a+rng.randint(-11,11),b+rng.randint(-11,11)
-                    if (u-x)**2+(v-z)**2<24**2 or not buffer(u,v) or protected[v+HALF,u+HALF]:continue
-                    if any((u-m)**2+(v-n)**2<38 for m,n in planted):continue
-                    if blocks[top(u,v)-47:top(u,v)-30,v+HALF-2:v+HALF+3,u+HALF-2:u+HALF+3].any():continue
-                    plant(u,v,r,rng.randint(8,15) if dense else rng.randint(7,10),key)
-                    planted.append((u,v))
-        if key in WET or key in BOSSES or 'extra' in place:continue
-        # Irregular clumps of mineral litter, moss, snow banks and low cover along clearings.
-        base=[['snow_block','podzol','grass_block'],['moss_block','grass_block','rooted_dirt'],['red_sandstone','coarse_dirt','terracotta']][r]
-        for j in range(24):
-            t=rng.uniform(0,6.28);radius=rng.randint(17,51)
-            a,b=x+round(radius*math.cos(t)),z+round(radius*math.sin(t))
-            mat=rng.choice(base)
-            for k in range(32):
-                u,v=a+round(rng.gauss(0,3)),b+round(rng.gauss(0,2))
-                if not buffer(u,v) or (u-x)**2+(v-z)**2<17**2:continue
-                y=top(u,v)
-                if y>100 or occ(u,y,v) not in {block(m) for m in base+['stone','gravel','sandstone','dirt','blackstone','basalt','orange_terracotta']}:continue
-                put(u,y,v,mat)
-                if k%9==0 and not protected[v+HALF,u+HALF]:
-                    put(u,y+1,v,['spruce_leaves','azalea_leaves','granite'][r] if k else ['andesite','mossy_cobblestone','acacia_leaves'][r])
+

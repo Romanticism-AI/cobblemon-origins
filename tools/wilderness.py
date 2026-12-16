@@ -1,11 +1,13 @@
 """Microrelief and object layers. Nothing is placed on harvest pads, bridges or paths."""
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import gaussian_filter, maximum_filter
 from continent import PROFILES
 from lands import HALF,SIZE
 
 def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,block):
+    clearance=maximum_filter(protected,size=17)
+    occupied=set()
     discs={r:[(i,j) for i in range(-r,r+1) for j in range(-r,r+1) if i*i+j*j<=r*r+r*.45] for r in range(8)}
     def crown(a,y,b,r,mat):
         for i,j in discs[r]:
@@ -15,7 +17,11 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
     for _ in range(132000):
         x,z=rng.randrange(16,SIZE-16),rng.randrange(16,SIZE-16)
         a=x-HALF;b=z-HALF;y=int(height[z,x])
-        if y>103 or protected[z,x] or water[z,x] or blocks[y-47,z,x]:continue
+        if y>100 or clearance[z,x] or water[z,x] or blocks[y-47,z,x]:continue
+        local=height[z-3:z+4,x-3:x+4]
+        if int(local.max())-int(local.min())>5:continue
+        cell=(x//6,z//6)
+        if any((cell[0]+u,cell[1]+v) in occupied for u in (-1,0,1) for v in (-1,0,1)):continue
         p=PROFILES[hab[z,x]][-1]
         f=canopy[z,x]*.45+wobble[z,x]*.55+fine[z,x]*.35
         chance=rng.random()
@@ -24,18 +30,20 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
             wood,leaf={'pines':('spruce','spruce'),'larch':('spruce','birch'),'amber':('oak','azalea'),
                 'rain':('jungle','jungle'),'giants':('dark_oak','dark_oak'),'orchard':('oak','flowering_azalea'),
                 'delta':('mangrove','mangrove'),'chaparral':('acacia','acacia')}[p]
+            occupied.add(cell)
             trunk=wood+'_log';leaves=leaf+'_leaves'
             h=rng.randrange(5,10)
             if p in ('giants','rain'):h+=rng.randrange(4,11)
             if p in ('orchard','chaparral'):h-=1
             box(a,y,b,a,y+h,b,trunk)
+            if p=='giants':box(a+1,y,b,a+1,y+h-2,b+1,trunk)
             if p in ('pines','larch'):
                 for k in range(h//2+1):
                     radius=1+(k//2 if p=='pines' else k%3)
                     crown(a,y+h-k,b,radius,leaves)
                     if p=='pines' and k%2==0:crown(a,y+h-k+1,b,radius-1,'snow_block')
             elif p in ('giants','rain','delta'):
-                for dx,dz in ((1,0),(-1,0),(0,-1),(0,1)):
+                for dx,dz in rng.sample([(1,0),(-1,0),(0,-1),(0,1),(1,1),(-1,1),(1,-1),(-1,-1)],3):
                     ext=rng.randrange(2,5)
                     for r in range(1,ext+1):
                         X,Z=a+r*dx,b+r*dz
@@ -47,33 +55,19 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
                 for k,r in enumerate((5,4,2)):crown(a,y+h+k,b,r,leaves)
             else:
                 for k,r in enumerate((2,3,3,2) if p!='chaparral' else (4,3)):crown(a,y+h-2+k,b,r,leaves)
-        elif p in ('ice','ridge','karst','fjord','caldera','mesa','lava','salt'):
-            if f<.42 or chance<.65:continue
-            rock=PROFILES[hab[z,x]][5]
-            if p=='salt':rock='calcite'
-            if p in ('ice','fjord'):rock='packed_ice'
-            h=rng.randrange(2,9) if p not in ('salt','mesa') else rng.randrange(1,5)
-            for j in range(h):
-                radius=max(0,2-(j*3//h))
-                if p=='mesa' and j==h-1:radius=2
-                material=rock
-                if p=='lava' and j%4==2:material='magma_block'
-                if p=='ice' and j==0:material='blue_ice'
-                for u,v in discs[radius]:
-                    X,Z=a+u+(j//4 if p=='ice' else 0),b+v
-                    box(X,y-2 if not j else y+j,Z,X,y+1+j,Z,material)
+        # Rock exposures are geological terrain, not isolated needle props.
         elif p=='heath' and f>.25:
             if chance<.07:
+                occupied.add(cell)
                 box(a,y,b,a,y+4,b,'birch_log')
                 for j in range(3):crown(a,y+4+j,b,3-j,'birch_leaves')
             elif chance<.42:crown(a,y+1,b,1,'azalea_leaves')
-        elif p=='dune' and chance<.054:
-            for j in range(3):crown(a,y+1+j,b,1 if j==0 else 0,'acacia_leaves')
+        # Dunes remain open; no disconnected leaf cubes.
     # Granite tors, striated sandstone tables and snow stacks with asymmetric skirts.
-    for _ in range(4800):
+    for _ in range(740):
         x,z=rng.randrange(20,SIZE-20),rng.randrange(20,SIZE-20)
         a=x-HALF;b=z-HALF;y=int(height[z,x])
-        if protected[z-12:z+13,x-12:x+13].any() or water[z,x] or y>97:continue
+        if clearance[z-12:z+13,x-12:x+13].any() or water[z-12:z+13,x-12:x+13].any() or y>97:continue
         kind=PROFILES[hab[z,x]][-1]
         if kind not in ('ice','caldera','karst','ridge','mesa','dune','heath','lava','fjord'):continue
         cold=hab[z,x]<7
@@ -83,8 +77,8 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
             X,Z=a+rng.randrange(-5,6),b+rng.randrange(-5,6)
             h=int(height[Z+HALF,X+HALF])
             if h>98 or h<64:continue
-            peak=(rng.randrange(6,18) if kind in ('karst','mesa','ridge','caldera') else rng.randrange(3,8))
-            r=rng.randrange(2,5)
+            peak=(rng.randrange(3,8) if kind in ('karst','mesa','ridge','caldera') else rng.randrange(2,5))
+            r=rng.randrange(3,6)
             for t in range(peak):
                 width=max(1,r-(t*3//peak)) if kind!='mesa' else r-int(peak*.24<t<peak*.82)
                 mat=material
@@ -107,7 +101,7 @@ def seed(rng,zone,hab,canopy,wobble,fine,protected,water,height,put,box,blocks,b
         for j in range(rng.randrange(3,12)):
             u=x+rng.randrange(-5,6);v=z+rng.randrange(-5,6)
             y=int(height[v,u])
-            if water[v,u] or protected[v,u] or blocks[y-47,v,u]:continue
+            if water[v,u] or protected[v,u] or hab[v,u]!=hab[z,x] or blocks[y-47,v,u]:continue
             if m=='dead_bush':
                 if blocks[y-48,v,u] not in [block('terracotta'),block('coarse_dirt')]:continue
             elif blocks[y-48,v,u] not in [block('grass_block'),block('podzol'),block('moss_block')]:continue

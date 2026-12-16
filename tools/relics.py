@@ -11,51 +11,7 @@ LIGHT = ('sea_lantern', 'verdant_froglight', 'shroomlight')
 STRATA = ('packed_ice', 'tuff', 'red_sandstone')
 
 
-def altar(r, put, box, circle, entity, title):
-    x,y,z = here(r,'altar')
-    base, trim, lamp = STONE[r], TRIM[r], LIGHT[r]
-    rng = random.Random(44+r)
-    # A snapped apse, three radial inlays and a wall relief of paired flight feathers.
-    # Gaps on the southern and lateral approaches leave room for groups.
-    for u in range(-25,26):
-        for v in range(-25,26):
-            d=math.hypot(u,v)
-            if d<9 or (d<20 and abs(d-14)<1 and rng.random()<.72):
-                put(x+u,y,z+v,base if rng.random()<.78 else STRATA[r])
-            if abs(u)<2 and -11<=v<=16 or abs(v)<2 and abs(u)<=17:
-                put(x+u,y,z+v,trim if (u+v)%4 else lamp)
-            if 19<=d<21 and v<-3 and abs(u)>3 and rng.random()<.91:
-                box(x+u,y+1,z+v,x+u,y+1+int(3*(1+math.sin(.36*u))),z+v,base)
-    for side in (-1,1):
-        for j in range(1,17):
-            # Serrated copper, curved ice and upturned sunstone have distinct silhouettes.
-            rise=[round(7*math.sin(j/8)),j//2+2*(j%3==0),j*j//20][r]
-            h=y+8+rise
-            a=x+side*j
-            b=z-10+j//4
-            box(a,h-2-j%4,b,a,h,b+1,trim)
-            put(a,h+1,b,lamp if j in (4,9,16) else base)
-            if j in (2,9,15):
-                box(a,y+1,b-1,a,h-1,b,base)
-                if r==1:put(a,h+2,b,'lightning_rod')
-        for j in range(4):
-            a=x+side*(17-j*3)
-            b=z+5+j*4
-            h=y+rng.randint(2,9)
-            box(a-1,y+1,b-1,a+1,y+2,b+1,base)
-            box(a,y+2,b,a,h,b,trim)
-            put(a,h+1,b,lamp if j==1 else STRATA[r])
-    box(x-1,y+1,z-11,x+1,y+10,z-9,base)
-    box(x,y+4,z-8,x,y+9,z-8,trim)
-    put(x,y+10,z-8,lamp)
-    # The plinth is behind the interaction point, so the center is walkable.
-    box(x-2,y+1,z-5,x+2,y+1,z-3,base)
-    box(x-1,y+2,z-4,x+1,y+2,z-4,trim)
-    put(x,y+3,z-4,lamp)
-    circle(x,y,z,4,trim,True)
-    entity('marker',x,y+1,z,['or.altar',f'or.altar{r}'])
-    title(x,y+5,z-3,'Altar de '+REALMS[r]+' · /trigger origins set 187','aqua')
-
+from landcraft import altar, cave, mine_entry
 
 def galleries(r, put, box):
     # Branches are bored perpendicular to the descent. Their steps match the
@@ -159,36 +115,10 @@ def courts(r, put, box, circle, arch, entity, title):
             entity('marker',u,w+1,v,['or.res',f'or.res{i}_{k}'])
 
 
-def caves(r, put, box):
-    # Two overlapping erosion basins pierced by a natural skylight. The second
-    # exposure opens toward the side, leaving a lower shelf for the ore nodes.
+def caves(r,put,box):
+    mine_entry(r,put,box)
     for key in ('grotto','den'):
-        x,y,z=here(r,key)
-        radius=30 if key=='grotto' else 24
-        for u in range(-radius,radius+1):
-            for v in range(-radius,radius+1):
-                d=math.hypot(u,v)+1.4*math.sin(.43*u)+1.6*math.cos(.32*v+r)
-                if d>radius:continue
-                depth=radius-d
-                h=min(17,round(1.5*depth+1.5*math.sin(u*.5)+math.cos(v*.7)))
-                if h<1:continue
-                skylight=math.hypot(u+5,v-4)<4.5
-                roof=min(h-2,6+round(2*math.cos(.3*u)+math.sin(v*.42)))
-                opening=abs(u)<4 or abs(v)<4 or d<radius-6 or u*u+v*v<19*19
-                if skylight:continue
-                a,b=x+u,z+v
-                if opening:
-                    roof=max(5,roof)
-                    box(a,y+1,b,a,y+roof,b,'air')
-                    if h<=roof:continue
-                    if (u*11+v*7)%59==0:put(a,y+roof,b,LIGHT[r])
-                box(a,y+1+(roof if opening else 0),b,a,y+h,b,STRATA[r])
-                put(a,y+h,b,('snow_block','moss_block','terracotta')[r])
-                if opening and r==1 and (u*5+v*7)%23==0:put(a,y+roof-1,b,'cobweb')
-        for dx,dz in ((-8,-7),(6,7),(8,-9)):
-            box(x+dx,y+1,z+dz,x+dx,y+4,z+dz,'spruce_log')
-            put(x+dx,y+5,z+dz,LIGHT[r])
-
+        cave(r,key,put,box)
 
 def habitat(r, put, box, circle):
     x,y,z=here(r,'hollow')
@@ -240,12 +170,11 @@ def habitat(r, put, box, circle):
 
 def furnish(put,box,circle,arch,entity,title):
     for r in range(3):
-        altar(r,put,box,circle,entity,title)
+        altar(r,put,box,entity,title)
         galleries(r,put,box)
         courts(r,put,box,circle,arch,entity,title)
         caves(r,put,box)
-        habitat(r,put,box,circle)
-        hunt_grounds(r,put,box,circle)
+        # Natural object layer supplies habitat vegetation and rock formations.
         remains(r,put,box,circle)
 
 

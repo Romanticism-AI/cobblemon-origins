@@ -44,7 +44,7 @@ for r,k,grid,radius in [(0,'orchard',4,88),(0,'wood',1,84),(0,'mine',0,60),
     a,b=pos(r,k)
     rad=radius+50
     q=np.s_[b+HALF-rad:b+HALF+rad+1,a+HALF-rad:a+HALF+rad+1]
-    dist=np.hypot(x[q]-a,z[q]-b)+strata[q]*10+fine[q]*4+wobble[q]*11
+    dist=np.hypot((x[q]-a)*.80,(z[q]-b)*1.23)+strata[q]*4+wobble[q]*6
     hab[q][(dist<radius)&(zone[q]==r)]=grid
 height=reliefs(hab,x,z,field(128),strata,fine)
 soften_contacts(height,hab,wobble)
@@ -328,19 +328,23 @@ def hut(a,h,b,r):
     wood=['spruce_planks','oak_planks','acacia_planks'][r]
     roof=['deepslate_tiles','dark_prismarine','polished_blackstone'][r]
     box(a-5,h,b-4,a+5,h,b+4,wood)
-    # Missing gable, splintered rafters, creeping vegetation.
-    for i,j,up in [(-4,-3,6),(-4,3,4),(4,-3,3),(4,3,1)]:
-        box(a+i,h+1,b+j,a+i,h+up,b+j,'stripped_spruce_log')
+    # Human-scale workshop with a continuous footing, walls and one fallen roof bay.
+    box(a-5,h-1,b-4,a+5,h-1,b+4,'stone_bricks')
+    for dx in (-5,5):
+        for dz in (-4,4):
+            box(a+dx,h+1,b+dz,a+dx,h+3,b+dz,'stripped_spruce_log')
+        for dz in range(-3,4):
+            if dx==5 and dz>=1:continue
+            box(a+dx,h+1,b+dz,a+dx,h+2,b+dz,wood)
     for dx in range(-4,5):
-        box(a+dx,h+1,b-3,a+dx,h+1+abs(dx-3)%3,b-3,'mossy_cobblestone')
+        box(a+dx,h+1,b-4,a+dx,h+2,b-4,'mossy_cobblestone')
+    for dx in (-4,-3,3,4):
+        box(a+dx,h+1,b+4,a+dx,h+2,b+4,wood)
     for j in range(5):
         for side in (-1,1):
-            end=rng.randint(-3,0) if side==1 else rng.randint(0,3)
-            box(a-5,h+4+j,b+(4-j)*side,a+end,h+4+j,b+(4-j)*side,roof)
-            if r==1:put(a+end,h+5+j,b+(4-j)*side,'azalea_leaves')
-    box(a-4,h+6,b-3,a-4,h+6,b+3,'spruce_log')
-    for dx,dz in [(5,1),(4,2),(3,3),(-5,3),(-3,-4)]:
-        put(a+dx,h+1,b+dz,['packed_ice','mossy_cobblestone','cracked_deepslate_bricks'][r])
+            end=1 if side==1 else 4
+            box(a-5,h+3+j,b+(4-j)*side,a+end,h+3+j,b+(4-j)*side,roof)
+    box(a-5,h+7,b,a+4,h+7,b,'spruce_log')
     put(a-4,h+1,b+1,'lantern')
     for i,m in enumerate(['smithing_table','anvil','loom','stonecutter','cartography_table','crafting_table']):put(a-3+i,h+1,b-2,m)
     entity('marker',a,h+1,b,['or.shop'])
@@ -428,15 +432,7 @@ for r in range(3):
         put(X-1,h+2,b-2,'grindstone')
         for dx,dz in [(2,0),(2,1),(1,2)]:put(X+dx,h+1,b+dz,'cracked_stone_bricks')
     a,h,b=here(r,'peak')
-    # Pillars frame the final seal. The three sanctuaries have different skylines.
-    for side in (-1,1):
-        for j in range(4):
-            X,Z=a+side*(10+j*2),b-7+j*4
-            high=[9+j*2,15-j,7+j*2][r]
-            mat=['packed_ice','cut_copper','blackstone'][r]
-            box(X-1,h+1,Z-1,X+1,h+high-3,Z+1,mat)
-            box(X,h+high-2,Z,X,h+high,Z,['blue_ice','lightning_rod','orange_stained_glass'][r])
-            put(X,h+high+1,Z,['sea_lantern','end_rod','shroomlight'][r])
+    # Sanctuary architecture is supplied by the encounter layer.
     if r==0:
         a,h,b=here(r,'temple')
         for y in range(1,21):circle(a+8,h+y,b-9,3 if y<18 else 4,'white_concrete' if y%5 else 'red_concrete',True)
@@ -534,6 +530,11 @@ for obj in DATA:
         assert column[h-48+(i<9)]==block(NODES[i][3] if i<9 else 'water'),obj
     else:
         assert column[h-48]!=block('air') and not column[h-47:h-45].any(),obj
+# Check clearance in the actual generated voxel grid.
+for r in range(3):
+    for key,offset in [('mine',(0,5)),('grotto',(0,19)),('den',(0,15))]:
+        a,h,b=here(r,key,*offset)
+        assert not blocks[h-47:h-44,b+HALF,a+HALF].any(),('blocked mouth',r,key)
 assert len(ids)<256
 assert len({tuple(e['UUID']) for batch in entities.values() for e in batch})==sum(map(len,entities.values()))
 assert sum(e['id']=='minecraft:villager' for batch in entities.values() for e in batch)==1

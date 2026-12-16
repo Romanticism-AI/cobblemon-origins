@@ -78,11 +78,13 @@ PATCHES=[
 def habitats(x,z,zone,wobble,canopy):
     out=np.zeros_like(zone)
     best=np.full_like(wobble,1e9)
-    u=x+68*wobble
-    v=z+66*canopy
+    u=x+24*gaussian_filter(wobble,18)
+    v=z+32*gaussian_filter(canopy,18)
     for r,batch in enumerate(PATCHES):
         for j,(a,b,*_) in enumerate(batch):
-            d=(u-a)**2+(v-b)**2
+            # Broad valley axes rather than noisy circular cells.
+            axis=(.78,1.18,1.05)[r]
+            d=(u-a)**2*axis+(v-b)**2/axis
             selected=(zone==r)&(d<best)
             best[selected]=d[selected]
             out[selected]=r*7+j
@@ -143,6 +145,6 @@ def soften_contacts(height,hab,wobble):
     # Blend the cliff at every profile change without erasing the mesa steps inside.
     from scipy.ndimage import maximum_filter,minimum_filter
     edge=maximum_filter(hab,5)!=minimum_filter(hab,5)
-    spread=gaussian_filter(edge.astype('f'),7)
-    weight=np.clip(spread*4,0,1)
-    height+=weight*(gaussian_filter(height,9)-height)
+    spread=gaussian_filter(edge.astype('f'),18)
+    weight=np.clip(spread*9,0,1)
+    height+=weight*(gaussian_filter(height,15)-height)

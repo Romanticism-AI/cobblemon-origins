@@ -5,46 +5,7 @@ from lands import EXTRA, seals, local, xy
 def carve(here,put,box,circle,arch,top):
     for r in range(3):
         rock,edge,light=[('packed_ice','blue_ice','sea_lantern'),('mossy_cobblestone','oxidized_copper','verdant_froglight'),('red_sandstone','basalt','shroomlight')][r]
-        # Distinguish hunting grounds from a distance. Preserve the center and three pack pads.
-        for k in ['grave','wood','ridge','meadow','pasture','den','orchard','pond','spring','grove']:
-            a,h,b=here(r,k)
-            for i in range(9):
-                t=i*.59+.24
-                u,v=round(22*math.cos(t)),round(22*math.sin(t))
-                if min(abs(u),abs(v))<4:continue
-                X,Z=a+u,b+v
-                ht=4+(i*7+len(k)*3)%13
-                if k in ('marsh','estuary','pond','spring','grove'):
-                    if r==0:
-                        for j in range(ht//2):
-                            circle(X,66+j,Z,max(1,4-j//2),'packed_ice')
-                    elif r==1:
-                        for n in range(4):
-                            box(X+n,65,Z,X+n,71+(n+i)%6,Z,'bamboo_block')
-                    else:
-                        for n in range(3):circle(X,68+n,Z,4-n,'calcite',True)
-                    continue
-                if k in ('pasture','meadow','orchard'):
-                    for n in range(4):
-                        circle(X+n,h,Z+n,2,['snow_block','moss_block','rooted_dirt'][r])
-                        put(X+n,h+1,Z+n,['spruce_leaves','flowering_azalea_leaves','acacia_leaves'][r])
-                    continue
-                if k=='grave':
-                    box(X-1,h+1,Z-1,X+1,h+1,Z+1,'cracked_stone_bricks')
-                    box(X,h+2,Z,X,h+2+i%3,Z,'chiseled_stone_bricks')
-                    put(X+1,h+2,Z,'soul_lantern')
-                elif r==0:
-                    for j in range(ht):
-                        circle(X+j//4,h+j+1,Z,max(0,3-j*4//ht),edge if j%5 else rock)
-                elif r==1:
-                    for j in range(ht):
-                        circle(X,h+j+1,Z,max(1,3-j//2),'dark_oak_log')
-                    for j in range(4):circle(X,h+ht+j,Z,5-j,'azalea_leaves')
-                    for m in (-1,1):
-                        for j in range(5):box(X+j*m,h+1,Z,X+j*m,h+5-j,Z,'mangrove_roots')
-                else:
-                    for j in range(ht):
-                        circle(X,h+j+1,Z,3 if j<3 or j>ht-3 else 1,edge if j%6==4 else rock)
+        # Natural features are handled by the ecological object layer.
         # Three mineral facies visible inside the sloping galleries.
         mu,mv=local(r,'mine')
         for t in range(9,90):
@@ -57,74 +18,13 @@ def carve(here,put,box,circle,arch,top):
                             put(X,base+j,Z,edge if (t//4+j)%5 else light if t%13==0 else rock)
                     elif t%7 and (t+dx*2)%9<4:
                         box(X,base+5-(t+dx)%3,Z,X,base+6,Z,['packed_ice','raw_iron_block','calcite'][r])
-        # Reclaimed aqueduct, stepped ridge and broken windbreak in the open country.
-        for key in ['ridge','wood','thicket']:
-            a,h,b=here(r,key)
-            for j in range(-15,16):
-                if r==0:
-                    y=round(math.sqrt(225-j*j))
-                    if key!='ridge' and abs(j)<4:continue
-                    box(a+j,h+max(1,y-2),b-18,a+j,h+y+3,b-16,'packed_ice')
-                elif r==1:
-                    y=round(5*math.sin((j+15)*math.pi/30))
-                    box(a+j,h+1+y,b-18,a+j,h+3+y,b-16,'dark_oak_log')
-                    if j%3==0:put(a+j,h+4+y,b-17,'moss_block')
-                elif abs(j)>2:
-                    box(a+j,h+9,b-18,a+j,h+10,b-16,'cut_red_sandstone')
-                    if abs(j)%9 in [4,5]:box(a+j,h+1,b-18,a+j,h+9,b-16,'red_sandstone')
+        # No repeated free-standing arches in natural hunting grounds.
     from lands import DATA
     pads={d['site']:[p['pos'][::2] for p in DATA if p['site']==d['site']] for d in EXTRA}
     for d in EXTRA:
         a,h,b=d['pos']
         k=d['site']
-        if d['extra']=='wild':
-            # Each outcrop follows the local ground instead of sitting on a common flat pad.
-            for i in range(29):
-                t=i*2.39996
-                radius=11+i*1.43
-                X,Z=a+round(math.cos(t)*radius),b+round(math.sin(t)*radius)
-                if any((X-u)**2+(Z-v)**2<65 for u,v in pads[k]):continue
-                y=top(X,Z)
-                ht=4+i*7%11
-                if k in ('teeth','tufa','salt','magnet'):
-                    base,cap={'teeth':('packed_ice','blue_ice'),'tufa':('red_sandstone','yellow_terracotta'),
-                              'salt':('calcite','smooth_quartz'),'magnet':('tuff','raw_iron_block')}[k]
-                    for j in range(ht):
-                        width=max(1,4-j//3) if k!='salt' else max(1,6-j//2)
-                        circle(X,y+j-2,Z,width,cap if j%5==2 else base)
-                elif k in ('thaw','bells'):
-                    circle(X,y,Z,3,'gravel' if k=='thaw' else 'moss_block')
-                    if k=='thaw' and i%2==0:circle(X,y,Z,2,'blue_ice')
-                    elif k=='bells':circle(X,y+1,Z,2,'andesite',True)
-                    else:put(X,y+1,Z,'flowering_azalea_leaves')
-                elif k=='spore':
-                    for j in range(ht//2):circle(X,y+j,Z,max(1,4-j),'packed_mud')
-                    circle(X,y+ht//2,Z,1,'shroomlight')
-                else:
-                    trunk,leaf={'glass':('spruce_log','packed_ice'),'bough':('dark_oak_log','azalea_leaves'),
-                        'glow':('oak_log','flowering_azalea_leaves'),'almond':('birch_log','cherry_leaves'),
-                        'char':('coal_block','acacia_leaves')}[k]
-                    if k=='bough':ht+=6
-                    for j in range(ht):circle(X,y+j,Z,2 if k in ('bough','char') else 1,trunk,k=='char')
-                    if k!='char' or i%3==0:
-                        for j in range(4):circle(X,y+ht+j,Z,5-j,leaf)
-                    if k=='glow':put(X+1,y+ht-1,Z,'shroomlight')
-                    if k=='bough':
-                        for dx in (-3,3):box(X+dx,y+3+i%6,Z,X+dx,y+ht,Z,'mangrove_roots')
-            continue
-        if d['extra']=='edge':
-            base,accent={'frost':('packed_ice','blue_ice'),'bog':('mangrove_roots','moss_block'),
-                'fume':('tuff','shroomlight'),'flint':('basalt','calcite'),'roots':('dark_oak_log','coal_block'),
-                'rain':('jungle_log','flowering_azalea_leaves')}[k]
-            for i in range(11):
-                t=i*math.tau/11
-                X,Z=a+round(math.cos(t)*19),b+round(math.sin(t)*19)
-                ht=4+i*11%10
-                if k in ('fume','bog'):ht//=2
-                for j in range(ht):
-                    circle(X+j//4,h+j+1,Z,max(1,3-j//3),base)
-                circle(X+ht//4,h+ht+1,Z,4 if k=='rain' else 1,accent)
-                if k=='fume':put(X+ht//4,h+ht+2,Z,'cobweb')
+        if d['extra'] in ('wild','edge'):
             continue
         # Industrial sites have distinct silhouettes and floor plans. Stair runs from south to north.
         wall,trim={'ice':('blue_ice','spruce_log'),'rib':('deepslate','bone_block'),
@@ -241,21 +141,4 @@ def sanctuaries(here,put,box,circle):
                     box(a+dx-1,h+1,b+dz-1,a+dx+1,h+1,b+dz+1,'cracked_polished_blackstone_bricks')
                     put(a+dx,h+2,b+dz,'chiseled_polished_blackstone')
                     put(a+dx,h+3,b+dz,'soul_lantern')
-        a,h,b=here(r,'peak')
-        for i in range(24):
-            dx=round(22*math.cos(i*math.pi/12))
-            dz=round(22*math.sin(i*math.pi/12))
-            if min(abs(dx),abs(dz))<5:continue
-            X,Z=a+dx,b+dz
-            if r==0:
-                for j in range(13+i%7):
-                    circle(X-round(dx*(j/30)**2),h+j,Z-round(dz*(j/30)**2),2-j//8,'blue_ice' if j%5 else 'packed_ice')
-            if r==1:
-                n=(i*7)%16+3
-                for j in range(n):
-                    circle(X,h+1+j,Z,1 if j<n//2 else 0,'oxidized_cut_copper')
-                put(X,h+1+n,Z,'lightning_rod')
-            if r==2:
-                for j in range(5+i%8):circle(X,h+1+j,Z,max(1,3-j//3),'basalt')
-                box(X,h+1,Z,X,h+5+i%8,Z,'shroomlight')
-                put(X,h+6+i%8,Z,'orange_stained_glass')
+
