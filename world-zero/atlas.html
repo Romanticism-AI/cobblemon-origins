@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIGINS | Atlas de las Tres Alas</title>
+<style>
+:root{color-scheme:dark;--ink:#e7e9d5;--muted:#a9b7ab;--bg:#151d1b;--panel:#1e2a25;--hair:#405048;--moss:#124432;--gold:#efc786}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}button,input{font:inherit}
+button,a,.switch{touch-action:manipulation}button{border:1px solid var(--hair);color:inherit;background:#26372c;border-radius:5px;padding:.52em .8em;font-weight:650;cursor:pointer}
+button:hover{background:#34483a}button[aria-current="true"],button[aria-pressed="true"]{background:#42533a;color:#ffe1a5;border-color:#879369}
+a{color:#f1d194}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #ffe297;outline-offset:2px}
+header{display:flex;justify-content:space-between;gap:18px;align-items:end;padding:14px clamp(14px,2.2vw,36px);border-bottom:1px solid var(--hair)}
+.kicker{font:700 10px/1.3 system-ui;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}h1{font:500 clamp(29px,4vw,49px)/1.05 Georgia,serif;margin:3px 0 4px}
+h2,h3{font:550 20px Georgia,serif;margin:.35em 0 .4em}p{margin:.25em 0 .8em}.muted,.subtle{color:var(--muted)}.subtle{font-size:12px}
+.nav{display:flex;gap:7px;flex-wrap:wrap}main{padding:14px clamp(10px,1.7vw,27px)}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,300px);gap:12px;min-height:72vh}
+.mapwrap{min-width:0;background:#131b18;border:1px solid var(--hair);border-radius:7px;position:relative;overflow:hidden;min-height:min(74vh,660px)}
+#atlasView{display:block;width:100%;height:100%;min-height:min(74vh,660px);touch-action:none;cursor:grab;outline-offset:-3px}
+#atlasView:active{cursor:grabbing}.zoom{position:absolute;left:12px;top:12px;display:grid;gap:6px}.zoom button{padding:5px 10px;min-width:38px}
+.compass{position:absolute;top:13px;right:12px;pointer-events:none;font:700 15px Georgia;color:#f1deb6;text-align:center;width:32px;text-shadow:0 1px 3px #101814}
+.compass span{display:block;font-size:29px;line-height:.9em}.northlegend{position:absolute;left:12px;bottom:12px;background:#141f19e8;border:1px solid var(--hair);border-radius:4px;padding:6px 9px;font-size:11px;min-width:130px;pointer-events:none}
+#scale{display:block;text-align:center;border:1px solid #d6d4af;border-top:0;margin:0 0 4px;height:16px;min-width:15px}.miniBox{position:absolute;right:12px;bottom:12px;background:#141f19ef;border:1px solid #899582;border-radius:4px;padding:5px}
+#mini{display:block;width:122px;height:109px;cursor:crosshair}#miniCaption{display:block;color:#c7c8b1;font-size:10px;text-align:center;padding-top:3px}
+aside{background:var(--panel);border:1px solid var(--hair);border-radius:7px;padding:14px;display:flex;flex-direction:column;max-height:min(76vh,750px);overflow:auto}
+fieldset{border:0;padding:0;margin:0}.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.switch{display:flex;align-items:center;gap:5px;padding:3px 6px;background:#293a30;border:1px solid #40564a;border-radius:4px;font-size:11px;cursor:pointer}
+input[type=checkbox]{accent-color:#d7b873}.line-key{display:flex;gap:6px;flex-wrap:wrap;color:#c3cbbd;font-size:11px;margin:4px 0 8px}.line-key b{display:inline-block;width:13px;border-top:2px solid var(--kind,#efc786);vertical-align:middle;margin-right:3px}.line-key .hint b{border-top-style:dashed}
+.detail{border-top:1px solid var(--hair);padding:8px 0;border-bottom:1px solid var(--hair);margin:6px 0 8px}.detail p{margin:4px 0;font-size:12px}
+.tag{display:inline-block;font-size:10px;border-radius:3px;border:1px solid #698571;padding:2px 5px;background:#304638;color:#dbeadc}.tag.plan{color:#f3d6a8;background:#4c3c25;border-color:#8a744f}.tag.option{color:#dad9e5;background:#3a3c4b;border-color:#636c89}
+.poi-list{display:grid;gap:5px;margin:6px 0 0}.poi-list button{font-size:12px;font-weight:600;width:100%;text-align:left}
+.notice{font-size:12px;color:#ead3a5;background:#3b3220;border:1px solid #736144;border-radius:4px;padding:9px;margin:5px 0 11px}
+#road{max-width:1180px;margin:auto}.realmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.realm{background:#223029;border:1px solid var(--hair);border-top:3px solid var(--accent);border-radius:6px;padding:12px}
+.tier{border-left:2px dotted var(--accent);padding:7px 0 8px 12px;margin:10px 0}.tier strong{display:block;color:#efe1bb}.tier p{font-size:12px;margin:.3em 0}.roadmap-schema{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 10px;border:1px dashed #867659;color:#ddcdac;margin-top:10px;text-align:center}
+[hidden]{display:none!important}footer{display:flex;justify-content:space-between;gap:10px;padding:0 7px;color:var(--muted);font-size:11px;margin:12px 0;flex-wrap:wrap}
+@media(max-width:760px){header{align-items:start;flex-direction:column;gap:8px}.atlas{grid-template-columns:1fr}.mapwrap,#atlasView{min-height:58vh}aside{max-height:none}.realmGrid{grid-template-columns:1fr}#mini{width:88px;height:79px}}
+</style></head>
+<body>
+<header><div><div class="kicker">Cartografía de ORIGINS</div><h1>Atlas de las Tres Alas</h1><div class="subtle">Terreno construido y plan del mundo, en vistas separadas.</div></div>
+<nav class="nav" aria-label="Vistas del atlas"><button id="localTab" aria-current="true">Quebrada Ciega</button><button id="roadTab" aria-current="false">Plan de los reinos</button></nav></header>
+<main><section id="local" class="atlas">
+<div class="mapwrap" id="mapwrap">
+<canvas id="atlasView" tabindex="0" aria-label="Mapa cenital interactivo. Usa flechas para desplazar y más o menos para acercar." width="900" height="640"></canvas>
+<div class="zoom"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="reset" aria-label="Recentrar mapa">⌂</button></div>
+<div class="compass" aria-label="Norte arriba">N<span>▴</span></div>
+<div class="northlegend"><span id="scale">20 bloques</span><span id="coords" aria-live="off">X — · Z — · Y terreno —</span></div>
+<div class="miniBox"><canvas id="mini" tabindex="0" width="122" height="109" aria-label="Minimapa. Selecciona un punto para mover el mapa principal."></canvas><span id="miniCaption">Minimapa del sector</span></div>
+</div>
+<aside><div class="kicker">Sector construido · muestra</div><h2>Quebrada Ciega</h2><p class="subtle">144 × 128 bloques. La cuadrícula del atlas es el área exportada, no un límite del reino.</p>
+<form><fieldset><legend class="kicker">Capas</legend><div class="filters" id="filters"></div></fieldset></form>
+<div class="line-key"><span><b></b> principal</span><span><b style="--kind:#efd88e"></b> alta</span><span><b style="--kind:#b1dce5"></b> baja</span><span class="hint"><b style="--kind:#d9d7dd"></b> retorno</span></div>
+<div id="detail" class="detail" aria-live="polite"></div><div id="flags" class="subtle"></div>
+<h3>En este sector</h3><div id="pois" class="poi-list"></div></aside>
+</section>
+<section id="road" hidden><div class="kicker">Documento de planificación · sin mapa geográfico</div>
+<h2>Plan de los tres reinos</h2><p class="notice"><strong>No construido.</strong> Las tarjetas describen una topología y nueve hitos de diseño. No tienen coordenadas ni escalas de viaje. Quebrada Ciega aún no está asignada a un reino.</p>
+<div class="roadmap-schema">Articuno ⇄ mercado neutral ⇄ Zapdos <span aria-hidden="true">·</span> mercado neutral ⇄ Moltres</div>
+<div class="realmGrid" id="realmGrid"></div><p class="subtle">El terreno de cada reino dependerá de sus divisorias, drenaje y relieve. Este esquema no simula esas geometrías.</p>
+</section>
+<footer><span>Relieve calculado desde bloques y alturas de World Zero. Sin conexiones de red ni capas del mapa descartado. Fuente: <code id="source-ref"></code></span><a target="_blank" rel="noopener noreferrer" href="https://github.com/Romanticism-AI/cobblemon-origins/blob/60be45099c46cc8125f817427e84147ce931d777/world-zero/preview/ORIGINS-Quebrada-Ciega.html">Visor aparte para recorrerlo a pie ↗</a></footer></main>
+<script>
+"use strict";
+const A=/* ATLAS_DATA */;
+const el=id=>document.getElementById(id);
+const canvas=el("atlasView"),box=el("mapwrap"),mini=el("mini"),ctx=canvas.getContext("2d"),mctx=mini.getContext("2d");
+const layers={landmarks:"Lugares",paths:"Caminos",hunts:"Hunts",resources:"Recursos",dungeons:"Mazmorras",contours:"Curvas",drafts:"Propuestas"};
+const enabled={landmarks:true,paths:true,hunts:false,resources:true,dungeons:true,contours:true,drafts:false};
+const rgb=A.palette.map(s=>[0,2,4].map(j=>parseInt(s.slice(j,j+2),16)));
+const decode=v=>Uint8Array.from(atob(v),c=>c.charCodeAt(0));
+const surf=decode(A.surface),high=decode(A.relief),ground=decode(A.ground),W=A.width,D=A.depth;
+const base=document.createElement("canvas");base.width=W;base.height=D;const b=base.getContext("2d"),ras=b.createImageData(W,D);
+const idx=(x,z)=>Math.max(0,Math.min(W-1,x))+W*Math.max(0,Math.min(D-1,z));
+for(let z=0;z<D;z++)for(let x=0;x<W;x++){
+ const i=idx(x,z),y=high[i],m=A.materials[surf[i]],k=i*4;
+ const light=.86+(y-48)*.008+Math.max(-.13,Math.min(.14,(high[idx(x-1,z)]+high[idx(x,z-1)]-2*y)*.032));
+ const v=m==="water"?1+(y-52)*.009:light+(((x*29+z*37+x*z*13)&7)-3)*.009;
+ for(let j=0;j<3;j++)ras.data[k+j]=rgb[surf[i]][j]*v;
+ ras.data[k+3]=255;
+}
+b.putImageData(ras,0,0);
+let cw=0,ch=0,scale=5,fit=5,ox=0,oz=0,chosen=null,hover=null,frame=0,first=true,didDrag=false;
+const P=new Map(),cap=(a,l,h)=>Math.min(h,Math.max(l,a));
+const kinds={principal:["#f8d4a2",[]],ribera:["#bfe0e8",[]],alta:["#f3d889",[]],vuelta:["#e4ddcf",[4,4]],cerrado:["#dad6df",[2,5]]};
+const icons={landmarks:"•",resources:"✦",dungeons:"◇",hunts:"×"};
+const inks={landmarks:"#f3d4a0",resources:"#d4eea1",dungeons:"#ecccff",hunts:"#ffb09f"};
+const normMarks=()=>A.markers.filter(m=>enabled[m.layer]&&(!m.draft||enabled.drafts));
+function resize(){
+ const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
+ const cx=first?W/2:(cw/2-ox)/scale,cz=first?D/2:(ch/2-oz)/scale,oldfit=fit;
+ cw=r.width;ch=r.height;const dpr=Math.min(2,devicePixelRatio||1);
+ canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ fit=Math.min((cw-34)/W,(ch-34)/D);
+ scale=first?fit:cap(scale*fit/oldfit,fit*.65,26);
+ ox=cw/2-cx*scale;oz=ch/2-cz*scale;first=false;later();
+}
+function later(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+function home(){scale=fit;ox=(cw-W*scale)/2;oz=(ch-D*scale)/2;later();}
+function zoom(k,sx=cw/2,sz=ch/2){const q=cap(scale*k,fit*.65,26);ox=sx-(sx-ox)*q/scale;oz=sz-(sz-oz)*q/scale;scale=q;clampPan();later();}
+function clampPan(){
+ ox=cap(ox,cw*.12-W*scale,cw*.88);
+ oz=cap(oz,ch*.12-D*scale,ch*.88);
+}
+function xy(x,z){return [ox+(x+.5)*scale,oz+(z+.5)*scale];}
+function draw(){
+ ctx.clearRect(0,0,cw,ch);ctx.fillStyle="#18231e";ctx.fillRect(0,0,cw,ch);
+ ctx.strokeStyle="#324237";ctx.lineWidth=.5;
+ for(let x=0;x<cw;x+=26){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ch);ctx.stroke();}
+ for(let z=0;z<ch;z+=26){ctx.beginPath();ctx.moveTo(0,z);ctx.lineTo(cw,z);ctx.stroke();}
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(base,ox,oz,W*scale,D*scale);
+ ctx.strokeStyle="#b8aa83";ctx.lineWidth=1.1;ctx.strokeRect(ox,oz,W*scale,D*scale);
+ if(enabled.contours&&scale>1.35){
+  ctx.strokeStyle="#242f22";ctx.globalAlpha=.28;ctx.lineWidth=.52;ctx.beginPath();
+  for(let z=0;z<D;z++)for(let x=0;x<W;x++){const i=idx(x,z);
+   if(A.materials[surf[i]]==="water")continue;
+   if(x&&Math.floor(ground[i]/4)!==Math.floor(ground[i-1]/4)){ctx.moveTo(ox+x*scale,oz+z*scale);ctx.lineTo(ox+x*scale,oz+(z+1)*scale);}
+   if(z&&Math.floor(ground[i]/4)!==Math.floor(ground[i-W]/4)){ctx.moveTo(ox+x*scale,oz+z*scale);ctx.lineTo(ox+(x+1)*scale,oz+z*scale);}
+  }
+  ctx.stroke();ctx.globalAlpha=1;
+ }
+ if(enabled.paths)for(const r of A.routes){const c=kinds[r.kind];ctx.beginPath();r.points.forEach(([x,z],i)=>i?ctx.lineTo(...xy(x,z)):ctx.moveTo(...xy(x,z)));
+  ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(c[1]);ctx.lineWidth=scale>5?4:3;ctx.strokeStyle="#343b30";ctx.stroke();
+  ctx.lineWidth=scale>5?2:1.5;ctx.strokeStyle=c[0];ctx.stroke();ctx.setLineDash([]);
+ }
+ const filled=[];
+ const all=normMarks().sort((a,b)=>Number(b.id===chosen)-Number(a.id===chosen));
+ for(const m of all){
+  const [x,z]=xy(m.x,m.z), selected=m.id===chosen;
+  if(x<-5||x>cw+5||z<-5||z>ch+5)continue;
+  ctx.beginPath();ctx.arc(x,z,selected?7:5.1,0,Math.PI*2);ctx.fillStyle="#223428";ctx.fill();ctx.lineWidth=selected?2.5:1.4;ctx.strokeStyle=inks[m.layer];ctx.stroke();
+  ctx.fillStyle=inks[m.layer];ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="700 9px system-ui";ctx.fillText(icons[m.layer],x,z);
+  if(scale<2.1&&!selected)continue;
+  ctx.textAlign="left";ctx.font=(selected?"700 ":"600 ")+"11px system-ui";
+  const w=ctx.measureText(m.name).width, rect=[x+8+w+7>cw-5?x-w-13:x+8,z-8,w+7,16];
+  if(!selected&&(rect[0]+rect[2]>cw-4||filled.some(([a,b,c,d])=>rect[0]<a+c&&a<rect[0]+rect[2]&&rect[1]<b+d&&b<rect[1]+rect[3])))continue;
+  filled.push(rect);ctx.fillStyle="#27372ce8";ctx.fillRect(...rect);ctx.fillStyle=inks[m.layer];ctx.fillText(m.name,rect[0]+3,z);
+ }
+ const mw=mini.width,mh=mini.height,ix=mw/W,iz=mh/D;mctx.imageSmoothingEnabled=false;mctx.drawImage(base,0,0,mw,mh);
+ mctx.strokeStyle="#fff0b5";mctx.lineWidth=1.8;const a=cap(-ox/scale,0,W),b=cap(-oz/scale,0,D),c=cap((cw-ox)/scale,0,W),d=cap((ch-oz)/scale,0,D);mctx.strokeRect(a*ix,b*iz,(c-a)*ix,(d-b)*iz);
+ const len=[2,5,10,20,40,80].reduce((s,l)=>l*scale<110?l:s,2);
+ el("scale").style.width=len*scale+"px";el("scale").textContent=len+" bloques";
+ if(hover){const [x,z]=world(...hover);el("coords").textContent=x>=0&&x<W&&z>=0&&z<D?`X ${x} · Z ${z} · Y terreno ${ground[idx(x,z)]}`:"Fuera de la geometría publicada";}
+}
+function world(x,z){return [Math.floor((x-ox)/scale),Math.floor((z-oz)/scale)];}
+function detail(m){
+ chosen=m?.id||null;const d=el("detail");d.replaceChildren();
+ if(m){const tit=document.createElement("strong"),p=document.createElement("p"),s=document.createElement("small"),tag=document.createElement("span");
+  tit.textContent=m.name;p.textContent=m.desc;s.textContent=`X ${m.x} · Z ${m.z} · Y ${m.yRole||"referencia"} ${m.y??"—"}`;s.className="subtle";tag.className="tag"+(m.draft?" plan":m.id==="return"?" option":"");tag.textContent=m.status;
+  d.append(tit,document.createElement("br"),tag,p,s);
+ }else{const text=document.createElement("p");text.textContent="Selecciona un símbolo para leer qué existe y qué sigue en diseño.";d.append(text);}
+ renderList();later();
+}
+function centre(m){ox=cw/2-(m.x+.5)*scale;oz=ch/2-(m.z+.5)*scale;clampPan();detail(m);}
+function renderList(){
+ const p=el("pois");p.replaceChildren();
+ for(const m of normMarks()){const b=document.createElement("button");b.textContent=icons[m.layer]+"  "+m.name+(m.draft?" · propuesta":"");b.setAttribute("aria-pressed",String(chosen===m.id));b.dataset.poi=m.id;b.onclick=()=>centre(m);p.append(b);}
+ const lack=[];
+ if(enabled.hunts)lack.push(A.markers.some(m=>m.layer==="hunts")?"Hunts: puntos candidatos; activa Propuestas si no los ves.":"No hay hunts implementados ni ubicaciones de caza publicadas.");
+ if(enabled.resources)lack.push("Ningún recurso es extraíble en este prototipo.");
+ if(enabled.dungeons)lack.push("La galería es una prueba de navegación, no una mazmorra con combate.");
+ el("flags").textContent=lack.join(" ");
+}
+for(const [key,name] of Object.entries(layers)){
+ const label=document.createElement("label"),input=document.createElement("input");label.className="switch";input.type="checkbox";input.checked=enabled[key];input.id="layer-"+key;label.append(input,name);el("filters").append(label);
+ input.onchange=()=>{enabled[key]=input.checked;const m=A.markers.find(m=>m.id===chosen);detail(m&&enabled[m.layer]&&(!m.draft||enabled.drafts)?m:null);};
+}
+function local(){el("local").hidden=false;el("road").hidden=true;el("localTab").setAttribute("aria-current","true");el("roadTab").setAttribute("aria-current","false");resize();}
+function road(){el("road").hidden=false;el("local").hidden=true;el("localTab").setAttribute("aria-current","false");el("roadTab").setAttribute("aria-current","true");}
+el("localTab").onclick=local;el("roadTab").onclick=road;el("plus").onclick=()=>zoom(1.3);el("minus").onclick=()=>zoom(1/1.3);el("reset").onclick=home;
+for(const re of A.roadmap){const a=document.createElement("article");a.className="realm";a.style.setProperty("--accent",re.color);const title=document.createElement("h3"),sub=document.createElement("p");title.textContent=re.name;sub.textContent=re.region;sub.className="subtle";a.append(title,sub);
+ for(const [lvl,n,des] of re.dungeons){const row=document.createElement("section"),name=document.createElement("strong"),label=document.createElement("small"),txt=document.createElement("p");label.textContent="Nivel "+lvl+" · propuesta";label.className="tag plan";name.textContent=n;txt.textContent=des;row.className="tier";row.append(label,name,txt);a.append(row);}
+ el("realmGrid").append(a);}
+function pos(e,dom=canvas){const r=dom.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom(Math.pow(1.0015,-e.deltaY),...pos(e));},{passive:false});
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);if(P.size===0)didDrag=false;else didDrag=true;P.set(e.pointerId,pos(e));};
+canvas.onpointermove=e=>{
+ const n=pos(e),p=P.get(e.pointerId);hover=n;
+ if(p){const other=[...P].find(([id])=>id!==e.pointerId)?.[1];
+  if(other){const from=Math.hypot(other[0]-p[0],other[1]-p[1]);const to=Math.hypot(other[0]-n[0],other[1]-n[1]);
+   if(from>8&&to>4){const [x,z]=[(p[0]+other[0])/2,(p[1]+other[1])/2];zoom(to/from,x,z);ox+=(n[0]-p[0])/2;oz+=(n[1]-p[1])/2;}
+  }else{ox+=n[0]-p[0];oz+=n[1]-p[1];}
+  if(Math.hypot(n[0]-p[0],n[1]-p[1])>.9)didDrag=true;
+  P.set(e.pointerId,n);clampPan();
+ }later();
+};
+canvas.onpointerup=e=>{P.delete(e.pointerId);if(!didDrag&&P.size===0){const n=pos(e);const m=normMarks().map(m=>{const p=xy(m.x,m.z);return [Math.hypot(n[0]-p[0],n[1]-p[1]),m];}).sort((a,b)=>a[0]-b[0])[0];if(m&&m[0]<15)detail(m[1]);} };
+canvas.onpointercancel=e=>P.delete(e.pointerId);canvas.onpointerleave=()=>{if(!P.size){hover=null;el("coords").textContent="X — · Z — · Y terreno —";}};
+function keyboard(e){const moves={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]};const mv=moves[e.key];if(mv){ox+=mv[0];oz+=mv[1];clampPan();later();}else if(e.key==="+"||e.key==="=")zoom(1.3);else if(e.key==="-")zoom(1/1.3);else if(e.key==="Home")home();else return;e.preventDefault();}
+canvas.onkeydown=keyboard;mini.onkeydown=keyboard;
+mini.onclick=e=>{const [x,z]=pos(e,mini),r=mini.getBoundingClientRect();ox=cw/2-x/r.width*W*scale;oz=ch/2-z/r.height*D*scale;clampPan();later();};
+el("source-ref").textContent=(A.sourceRef||"").slice(0,10);new ResizeObserver(resize).observe(box);detail(null);resize();
+</script>
+</body></html>
