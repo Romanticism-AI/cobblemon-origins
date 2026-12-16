@@ -12,7 +12,7 @@ python3 tests/runtime_alpha.py
 
 Para usar un paquete empaquetado, pasa `--pack ruta/ORIGINS-Data.zip --source ruta/al/checkout`. La prueba lee el ZIP generado, no una simulación del generador. Comprueba los ganchos load/tick, el comando de jugador, estudio y pacto, las seis clases y sus IDs, los handlers de las cuatro preevoluciones, ausencia del camino de evolución, la curva 1–10 y las nueve puertas de mazmorra. No confunde una habilidad de primer impacto con un AoE. `--require-uncapped-area` activa una puerta adicional para el catálogo completo; no la omitas al certificar la integración de Stage II.
 
-En el primer prototipo, `--allow-deferred-roster --require-pidgey-action` comprueba el pacto raíz, la migración y Quick Attack, sin exigir todavía los cuatro hábitats raíz ni Guardian. No uses este modo para aceptar Alpha I completa.
+En el primer prototipo, `--allow-deferred-roster --require-pidgey-action` comprueba el pacto raíz, la migración y Quick Attack (barrido de 4 bloques por pasos de 0,25, anchura 1,2, anticipación 0,25 s, 8 s de recarga base), sin exigir todavía los cuatro hábitats raíz ni Guardian. No uses este modo para aceptar Alpha I completa.
 
 Para el branch de integración de Pidgey, añade `--require-pidgey-kit --models build/ORIGINS-Models.zip`; confirma receta accesible desde el menú, requisito de estudio, arco con modelo 423202, recurso referenciado y sin anunciar Wind Barrage prematuramente.
 
