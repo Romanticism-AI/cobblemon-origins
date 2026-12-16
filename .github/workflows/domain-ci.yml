@@ -34,6 +34,7 @@ jobs:
       - run: python3 tools/models.py
       - run: python3 tools/check_models.py
       - run: python3 tools/test_landcraft.py
+      - run: python3 tools/test_world_design.py
       - run: python3 tools/world.py
       - run: python3 tools/sections.py
       - run: python3 tools/guide.py

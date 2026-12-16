@@ -7,3 +7,9 @@ Articuno tiene una cordillera glaciar longitudinal, dos valles de deshielo y una
 Referencias de método: https://www.worldpainter.net/trac/wiki/Manual/Concepts ; https://forums.wynncraft.com/threads/delving-into-the-details-of-the-map-rework.244232/ ; https://wynncraft.wiki.gg/wiki/Version_2.2.0
 
 La compatibilidad de los puntos X/Z existentes se conserva deliberadamente en esta rama. El nivel de agua de la red principal sigue siendo el nivel del mar; los lagos de pesca son cuencas separadas. La hidrología es diseñada, no una simulación erosiva física. La rama de reconstrucción se mantiene separada de la compilación estable.
+
+## Arquitectura de la segunda fase
+
+Las nueve dungeons principales tienen geometrías separadas del paisaje y de sus marcadores de servidor. Nivel 3: cavernas glaciares, galería ferroviaria y excavación salina. Nivel 6: faro con ala del vigía, archivo con biblioteca y cripta con nave abovedada. Nivel 10: circo glaciar, observatorio de relés y anfiteatro de caldera. Las nueve bóvedas pequeñas tienen nueve plantas de circulación distintas que conectan dos sellos y los puntos de campo. La ruina central es una encrucijada de piedra con alas derruidas y un solo NPC; los talleres tienen envolventes adaptadas a cada clima. Se eliminan las antiguas capas de círculos, arcos genéricos y santuarios repetidos del flujo de generación.
+
+La prueba geométrica comprueba el grafo regional, distancias entre hitos, espacio de arena, resonadores, conexión de sellos y corredor central. No añade combate nuevo, ni prueba dificultad con grupos. La inspección artística y la prueba integral del cliente siguen siendo condiciones de aceptación.

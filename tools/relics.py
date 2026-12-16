@@ -39,65 +39,9 @@ def galleries(r, put, box):
 
 
 def courts(r, put, box, circle, arch, entity, title):
-    # Each court has a different circulation pattern. Preserve the arena's
-    # central combat floor and the harvest strips along the outer wall.
-    x,y,z=here(r,'temple')
+    # Dungeon geometry is authored in dungeons.py; this layer only adds the
+    # interaction points and protects their exact runtime coordinates.
     stone,trim,lamp=STONE[r],TRIM[r],LIGHT[r]
-    if r==0:
-        # Storm-broken jetty, keeper's arcade and two missing spans.
-        for i in range(-25,26):
-            if abs(i)<6:continue
-            for k in range(5):
-                put(x+i,y,z+16+k,'spruce_planks' if (i+k)%8 else 'stripped_spruce_log')
-            if i%6==0:
-                box(x+i,y-1,z+20,x+i,y+2,z+20,'spruce_log')
-                put(x+i,y+3,z+20,'lantern')
-        for k in (-21,-13,-5):
-            arch(x-18,y,z+k,stone,trim)
-        for i in range(14):
-            box(x-22+i,y+1,z-23,x-22+i,y+2+i%4,z-23,stone)
-    elif r==1:
-        # Two reading courts around a roofless rotunda and an electric bus.
-        for angle in range(0,360,15):
-            if angle%90==0:continue
-            u,v=round(14*math.cos(math.radians(angle))),round(14*math.sin(math.radians(angle)))
-            box(x+u,y+1,z+v,x+u,y+6+angle%4,z+v,stone)
-            put(x+u,y+7+angle%4,z+v,trim)
-        for j in (-23,-18,18,23):
-            for v in range(-19,20):
-                if abs(v)<4 or 9<abs(v)<14:continue
-                box(x+j,y+1,z+v,x+j,y+3+(v+j)%3,z+v,'bookshelf')
-        for step in range(-23,24):
-            put(x+step,y,z-step,trim if step%5 else lamp)
-    else:
-        # Vaulted furnace nave and side aisles, with a collapsed eastern bay.
-        for u in (-22,-13,13,22):
-            for v in range(-17,18):
-                if u==22 and v>4:continue
-                h=round(3+10*math.sqrt(max(0,1-(v/17)**2)))
-                box(x+u,y+h,z+v,x+u+1,y+h+1,z+v,stone)
-                if abs(v)==17:box(x+u,y+1,z+v,x+u+1,y+h,z+v,stone)
-                if v%5==0:put(x+u,y+h-1,z+v,lamp)
-        for u in (-9,9):
-            for v in range(-25,26):
-                put(x+u,y,z+v,'orange_stained_glass')
-                put(x+u,y-1,z+v,lamp)
-    x,y,z=here(r,'peak')
-    # Intermittent hanging glacier, three radial conductors or two lava fissures.
-    for u in range(-28,29):
-        for v in range(-28,29):
-            d=math.hypot(u,v)
-            if not 10<d<28:continue
-            angle=math.atan2(v,u)
-            if r==0 and v<0 and abs(u)>6 and abs(d-24)<2:
-                h=round(8+5*math.sin(angle*9)+3*math.cos(u*.75))
-                box(x+u,y+1,z+v,x+u,y+h,z+v,'packed_ice')
-                put(x+u,y+h+1,z+v,'snow_block')
-            if r==1 and abs(math.sin(angle*3+.3))*d<1.9:
-                put(x+u,y,z+v,trim if int(d)%5 else lamp)
-            if r==2 and abs(abs(u)-14-3*math.sin(v*.4))<1.5:
-                put(x+u,y-1,z+v,lamp)
-                put(x+u,y,z+v,'orange_stained_glass')
     for j,key in enumerate(BOSSES):
         a,h,b=here(r,key)
         i=r*3+j

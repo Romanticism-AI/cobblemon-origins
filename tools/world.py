@@ -289,183 +289,38 @@ def arch(a,h,b,stone,cap):
         put(a+3*s,h+6,b,cap)
     box(a-4,h+7,b,a+4,h+7,b,cap)
     put(a,h+6,b,'sea_lantern')
-def ruin(a,h,b,r):
-    stone,cap,color=[('stone_bricks','packed_ice','light_blue_wool'),('mossy_stone_bricks','waxed_cut_copper','yellow_wool'),('polished_blackstone_bricks','red_sandstone','orange_wool')][r]
-    circle(a,h,b,16,stone)
-    for rad,mat in [(14,cap),(9,'chiseled_stone_bricks'),(7,cap),(3,'smooth_quartz')]: circle(a,h,b,rad,mat,True)
-    for i in range(16):
-        if i%4==0:continue
-        u,v=round(13*math.cos(i*math.pi/8)),round(13*math.sin(i*math.pi/8))
-        col=rng.choice([2,3,6,7,9])
-        box(a+u-1,h+1,b+v-1,a+u+1,h+1,b+v+1,cap)
-        box(a+u,h+1,b+v,a+u,h+col,b+v,stone)
-        if col>5:
-            box(a+u-1,h+col,b+v-1,a+u+1,h+col,b+v+1,cap)
-            put(a+u,h+col+1,b+v,'sea_lantern')
-            box(a+u,h+col-3,b+v+1,a+u,h+col-1,b+v+1,color)
-    arch(a,h,b-10,stone,cap)
-    # A pair of raised wings marks the patron of each court.
-    for side in (-1,1):
-        for j in range(7):
-            y=h+9+(j//2 if r==0 else j%3 if r==1 else (6-j)//2)
-            box(a+side*(j+1),y-1,b-10,a+side*(j+1),y+1,b-10,color)
-    box(a,h+8,b-10,a,h+10,b-10,'gold_block')
-    put(a,h+10,b-9,'sea_lantern')
-    villager(a,h+1,b-3,SAGE+' · Sabia de las Tres Alas','or.sage')
-    title(a,h+4,b-3,'Hablar · /trigger origins set 80')
-def hut(a,h,b,r):
-    wood=['spruce_planks','oak_planks','acacia_planks'][r]
-    roof=['deepslate_tiles','dark_prismarine','polished_blackstone'][r]
-    box(a-5,h,b-4,a+5,h,b+4,wood)
-    # Human-scale workshop with a continuous footing, walls and one fallen roof bay.
-    box(a-5,h-1,b-4,a+5,h-1,b+4,'stone_bricks')
-    for dx in (-5,5):
-        for dz in (-4,4):
-            box(a+dx,h+1,b+dz,a+dx,h+3,b+dz,'stripped_spruce_log')
-        for dz in range(-3,4):
-            if dx==5 and dz>=1:continue
-            box(a+dx,h+1,b+dz,a+dx,h+2,b+dz,wood)
-    for dx in range(-4,5):
-        box(a+dx,h+1,b-4,a+dx,h+2,b-4,'mossy_cobblestone')
-    for dx in (-4,-3,3,4):
-        box(a+dx,h+1,b+4,a+dx,h+2,b+4,wood)
-    for j in range(5):
-        for side in (-1,1):
-            end=1 if side==1 else 4
-            box(a-5,h+3+j,b+(4-j)*side,a+end,h+3+j,b+(4-j)*side,roof)
-    box(a-5,h+7,b,a+4,h+7,b,'spruce_log')
-    put(a-4,h+1,b+1,'lantern')
-    for i,m in enumerate(['smithing_table','anvil','loom','stonecutter','cartography_table','crafting_table']):put(a-3+i,h+1,b-2,m)
-    entity('marker',a,h+1,b,['or.shop'])
-
-    title(a,h+3,b+3,'Taller · /trigger origins set 81','aqua')
-ruin(0,70,0,1)
+from architecture import hub as build_hub, gateway, workshop, wayside
+from dungeons import mine as build_mine, temple as build_temple, peak as build_peak, vault as build_vault
+build_hub(put,box,villager,title,SAGE)
 title(0,77,0,HUB)
 title(0,73,5,'/trigger origins · Elige tu reino','aqua')
-hut(0,70,21,1)
+workshop(0,70,21,1,put,box,entity,title)
 entity('marker',0,71,0,['or.hub'])
 for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
-    stone=['packed_ice','waxed_cut_copper','red_sandstone'][r]
-    circle(a,70,b,6,stone,True)
-    for side in [-1,1]:
-        for j in range(5):
-            y=73+(j//2 if r==0 else j%3 if r==1 else (4-j)//2)
-            box(a+side*(j+1),y,b,a+side*(j+1),y+1,b,stone)
-    put(a,73,b,'glowstone')
-    title(a,77,b,REALMS[r]+' · Ala votiva')
-    hut(*here(r,'ford'),r)
-    hut(*here(r,'camp'),r)
-    # Descending timber-supported gallery with spillways into a circular boss chamber.
-    def slab(u,v,y,h,mat):
-        a,b=xy(r,u,v)
-        box(a,y,b,a,h,b,mat)
-    for t in range(-1,94):
-        floor=70-min(13,max(0,(t-6)//3))
-        half=7 if t<52 else 20
-        for du in range(-half-1,half+2):
-            mu,mv=local(r,'mine')
-            u,v=mu+du,mv-t
-            slab(u,v,floor-1,floor+9,'stone' if r==0 else 'andesite' if r==1 else 'polished_basalt')
-            if abs(du)>half:continue
-            slab(u,v,floor+1,floor+6,'air')
-            slab(u,v,floor,floor,'gravel' if abs(du)>2 else 'cobblestone')
-            if t%7==0:
-                slab(u,v,floor+6,floor+6,'spruce_log')
-                if abs(du)==half:slab(u,v,floor+1,floor+6,'spruce_log')
-                if abs(du)==3:slab(u,v,floor+5,floor+5,'sea_lantern')
-    for key in ('den','temple','cliff','pass','ridge'):
-        a,h,b=here(r,key)
-        if key not in ('den','temple'):
-            arch(a,h,b-6,'stone_bricks','chiseled_stone_bricks')
-            if key=='cliff':
-                for j in range(1,12):
-                    circle(a+8,h+j,b-9,4,'stone_bricks',True)
-                    box(a+7,h+j,b-5,a+9,h+j,b-5,'air') if j<4 else None
-                circle(a+8,h+12,b-9,5,'dark_prismarine')
-                put(a+8,h+13,b-9,'sea_lantern')
+    gateway(r,a,b,put,box,title)
+    workshop(*here(r,'ford'),r,put,box,entity,title)
+    workshop(*here(r,'camp'),r,put,box,entity,title)
+    build_mine(r,put,box)
+    build_temple(r,put,box)
+    build_peak(r,put,box)
     for idx,key in enumerate(BOSSES):
         a,h,b=here(r,key)
-        circle(a,h,b,8,'polished_deepslate',True)
-        circle(a,h,b,5,['blue_ice','raw_gold_block','magma_block'][r] if r!=2 else 'orange_terracotta',True)
+        # Arena is integrated with the room floor; no identical arena circles.
         entity('marker',a,h+1,b,['or.arena',f'or.boss{r*3+idx}'])
         title(a,h+3,b,BOSS_NAMES[r][idx]+' · /trigger origins set 84')
         if idx==2:
-            for i in range(8):
-                a1,b1=a+round(10*math.cos(math.pi*i/4)),b+round(10*math.sin(math.pi*i/4))
-                if i%2:
-                    box(a1,h+1,b1,a1,h+8,b1,'quartz_pillar')
-                    put(a1,h+9,b1,'sea_lantern')
-            box(a-1,h+1,b-5,a+1,h+1,b-3,'chiseled_quartz_block')
+            # The egg rests on the structure's own altar plinth.
             entity('block_display',a,h+2,b-4,['or.egg'],block_state=C(Name=S('minecraft:dragon_egg')),transformation=n.parse_nbt('{translation:[-0.5f,0f,-0.5f],scale:[1f,1f,1f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}'))
             title(a,h+4,b-4,'Huevo en letargo · '+REALMS[r],'aqua')
-# Regional landmarks, built away from the marked harvesting and encounter pads.
+# Fishing infrastructure is part of the shore and built along existing access.
 for r in range(3):
     for key in WET:
-        a,h,b=here(r,key)
         for u in range(-10,1):
             for v in (-3,-2):
                 xx,_,zz=here(r,key,u,v)
                 put(xx,70,zz,'spruce_planks')
                 box(xx,71,zz,xx,73,zz,'air')
-        for u in range(-16,17,8):
-            xx,zz=xy(r,local(r,key)[0]+u,local(r,key)[1]-1)
-            if paths[zz+HALF,xx+HALF]:continue
-            box(xx,66,zz,xx,72,zz,'spruce_log')
-            put(xx,73,zz,'lantern')
-    a,h,b=here(r,'camp')
-    for side in (-1,1):
-        X=a+side*12
-        for dz in (-2,2):box(X-2,h+1,b+dz,X-2,h+(4 if dz<0 else 1),b+dz,'stripped_oak_log')
-        box(X-2,h+1,b-2,X+2,h+1,b-2,'mossy_stone_bricks')
-        box(X-2,h+4,b-2,X+1,h+4,b-2,'spruce_log')
-        put(X-1,h+2,b-2,'grindstone')
-        for dx,dz in [(2,0),(2,1),(1,2)]:put(X+dx,h+1,b+dz,'cracked_stone_bricks')
-    a,h,b=here(r,'peak')
-    # Sanctuary architecture is supplied by the encounter layer.
-    if r==0:
-        a,h,b=here(r,'temple')
-        for y in range(1,21):circle(a+8,h+y,b-9,3 if y<18 else 4,'white_concrete' if y%5 else 'red_concrete',True)
-        circle(a+8,h+21,b-9,4,'sea_lantern')
-        circle(a+8,h+22,b-9,5,'dark_prismarine')
-        box(a+7,h+1,b-6,a+9,h+4,b-5,'air')
-        box(a+9,h+15,b-13,a+12,h+22,b-9,'air')
-    elif r==1:
-        a,h,b=here(r,'cliff')
-        for offset in (-9,9):
-            X=a+offset
-            box(X,h+1,b+8,X,h+15,b+8,'waxed_copper_block')
-            box(X-2,h+15,b+8,X+2,h+15,b+8,'waxed_copper_block')
-            put(X,h+16,b+8,'lightning_rod')
-        for j in range(-8,9):put(a+j,h+12+j*j//30,b+8,'iron_bars')
-    else:
-        a,h,b=here(r,'orchard')
-        for dx in (-13,-9,9,13):
-            for dz in range(-6,7):
-                if (dx,dz) in [(-9,-6),(-9,6)]:continue
-                put(a+dx,h,b+dz,'water' if abs(dx)==13 else 'moss_block')
-                if abs(dx)==9 and dz%2:put(a+dx,h+1,b+dz,'flowering_azalea')
-
-# Wayside structures and local contracts.
-for r in range(3):
-    accent=['blue_ice','waxed_cut_copper','red_sandstone'][r]
-    wall=['prismarine_bricks','deepslate_tiles','polished_blackstone_bricks'][r]
-    for k in ('haven','lookout','ford'):
-        a,h,b=here(r,k)
-        for j in range(8):
-            x1,z1=a+round(13*math.cos(j*.785+.36)),b+round(13*math.sin(j*.785+.36))
-            y1=h+{'haven':5,'lookout':9,'ford':3}[k]+j%3
-            mat=wall if k!='ford' else ['stone','andesite','terracotta'][r]
-            box(x1,h+1,z1,x1,y1,z1,mat)
-            if k!='ford':put(x1,y1+1,z1,'sea_lantern' if j%2 else accent)
-        if k=='haven':
-            circle(a,h,b,8,'mossy_stone_bricks',True)
-            arch(a,h,b+8,wall,accent)
-        if k=='lookout':
-            for j in range(10):
-                box(a+2,h+1,b+9-j,a+4,h+1+j,b+9-j,wall)
-            for dx,dz in [(-4,-6),(4,-6),(-4,0)]:
-                box(a+dx,h+1,b+dz,a+dx,h+9,b+dz,wall)
-            box(a-4,h+10,b-7,a+4,h+10,b,accent)
+    wayside(r,put,box)
     for k in HUNTS:
         a,h,b=here(r,k)
         title(a,h+4,b-3,'Caza · '+HUNTS[k][r].title()+' · /trigger origins set 131','yellow')
@@ -474,11 +329,8 @@ for r in range(3):
         a,h,b=here(r,k)
         entity('marker',a,h+1,b,['or.post',f'or.post{r*2+int(k=="ford")}'])
         title(a,h+3,b+6,'Viajes · /trigger origins set 132')
-from scenery import carve,sanctuaries
-carve(here,put,box,circle,arch,top)
-sanctuaries(here,put,box,circle)
-from margins import detail
-detail(put,box,circle,top,block,blocks,paths,protected,water)
+for d in EXTRA:
+    if d['extra']=='vault':build_vault(d,put,box)
 from relics import furnish
 furnish(put,box,circle,arch,entity,title)
 for row in DATA:
