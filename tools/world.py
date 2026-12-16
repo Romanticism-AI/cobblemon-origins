@@ -242,14 +242,14 @@ def paint(mask,m):
     blocks[height[mask]-48,z[mask]+HALF,x[mask]+HALF]=block(m)
 # Distinct rock beds and deposits from depth, slope and exposure masks.
 slope=np.maximum(abs(height-np.roll(height,1,0)),abs(height-np.roll(height,1,1)))
-mottle=strata*.24+fine*.08+wobble*.68
+mottle=strata*.40+fine*.16+wobble*.23
 for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
     mask=(hab==i)&land
     paint(mask,base)
-    paint(mask&(mottle>.33),cover)
+    paint(mask&(mottle>.56),cover)
     paint(mask&(slope>=2),bed)
     if profile in ('giants','rain','amber','pines','larch'):paint(mask&(canopy<-.23)&(slope<2),'grass_block')
-    if profile in ('ridge','ice','fjord','karst') and i<7:paint(mask&(height>103)&(slope<2),'snow_block')
+    if profile in ('ridge','ice','fjord','karst') and i<7:paint(mask&(height>91+strata*2)&(slope<3),'snow_block')
     if profile in ('caldera','lava'):paint(mask&(mottle<-.73),'obsidian')
     if profile in ('mesa','salt','dune'):paint(mask&(height%9==0)&(slope>0),'yellow_terracotta')
     if profile=='delta':paint(mask&(mottle<-.4),'clay')

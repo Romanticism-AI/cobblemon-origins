@@ -16,65 +16,128 @@ def writer(r,key,put,box):
     return p,q
 
 def altar(r,put,box,entity,title):
+    """Three different ruined civic complexes, with legible structural load paths."""
     p,q=writer(r,'altar',put,box)
     stone,trim=STONE[r],TRIM[r]
+    def pier(u,v,h,mat=stone):
+        q(u-2,0,v-2,u+2,1,v+2,stone)
+        q(u-1,2,v-1,u+1,h-1,v+1,mat)
+        q(u-2,h,v-2,u+2,h,v+2,trim)
+    def arch(u,v,U,V,h,mat=stone):
+        # A lintel with a corbelled underside, supported by the paired piers.
+        if u==U:
+            for j in range(v+2,V-1):
+                d=min(j-v,V-j)
+                q(u-1,h-min(3,d//2),j,u+1,h+1,j,mat)
+        else:
+            for j in range(u+2,U-1):
+                d=min(j-u,U-j)
+                q(j,h-min(3,d//2),v-1,j,h+1,v+1,mat)
     if r==0:
-        # Glacial processional chapel: buttresses and fractured apse.
-        q(-12,-2,-17,12,0,17,stone)
+        # Alpine monastery: processional stair, long nave, two damaged
+        # buttressed aisles and a high broken apse. Snow lies on ledges.
+        q(-16,-3,-25,16,0,23,'stone_bricks')
         for side in (-1,1):
-            for v in (-13,-6,4):
-                u=side*11
-                q(u-1,1,v-1,u+1,6 if v<0 else 3,v+1,stone)
-                q(u-2,0,v-1,u+2,1,v+1,trim)
-            for v in range(-15,8):
-                if not -4<=v<=1:q(side*11,1,v,side*11,3 if v<0 else 1,v,stone)
-        for u in range(-10,11):
-            if 3<u<8:continue
-            h=8-abs(u)//3
-            q(u,1,-15,u,h,-14,stone)
-            p(u,h+1,-15,trim)
+            for i,v in enumerate((-20,-9,2,13)):
+                u=side*13;h=(15,15,12,8)[i] if side<0 else (15,12,7,5)[i]
+                pier(u,v,h,'stone_bricks')
+                q(side*17-1,0,v-2,side*17+1,4,v+2,'andesite')
+                q(min(u,side*17),3,v-1,max(u,side*17),6,v+1,'stone_bricks')
+                if i<2:arch(u,v,u,(-9,2)[i],h-1)
+                for a in range(-1,2):p(u+a,h+1,v,'snow_block')
+            for v in range(-24,-12):
+                q(side*16,1,v,side*16,7,v,'stone_bricks')
+                if v%5==0:q(side*16,3,v,side*16,5,v,'air')
+        # Polygonal apse with tall windows and broken stone ribs.
+        for u in range(-12,13):
+            v=-24+abs(u)//4
+            h=16-abs(u)//3-(4 if 4<=u<=7 else 0)
+            q(u,1,v,u,h,v,'stone_bricks')
+            if abs(u) in (3,4,8,9):q(u,5,v,u,11,v,'air')
         for side in (-1,1):
-            for j in range(1,8):
-                p(side*j,4+j//2,-13,trim)
-                p(side*j,3+j//2,-13,trim)
-        q(-2,1,-10,2,2,-8,stone)
+            for j in range(12):
+                u=side*(13-j);v=-19
+                y=15+j//2
+                q(u,y,v-1,u,y+1,v+1,'calcite')
+                if side<0:q(u,y,v-5,u,y,v-2,'stone_bricks')
+        # Altar plinth sits behind the clear interaction aisle.
+        q(-5,1,-19,5,2,-14,'polished_andesite')
+        q(-3,3,-18,3,3,-15,'calcite')
+        # Weathered wing relief on the back wall, no floating decorations.
+        for side in (-1,1):
+            for j in range(1,10):
+                p(side*j,7+j//3,-21+abs(j)//4,'calcite')
+        p(0,4,-16,'sea_lantern')
+        for u in range(-15,16):
+            for v in range(15,23):
+                if (u+2*v)%11==0:p(u,0,v,'cracked_stone_bricks')
     elif r==1:
-        # Electrical basilica: surviving west aisle and collapsed east bays.
-        q(-14,-2,-16,14,0,15,stone)
+        # Storm observatory and basilica: west gallery, surviving copper
+        # lantern tower, open eastern courtyard, stone catchment drains.
+        q(-22,-3,-23,22,0,20,'mossy_stone_bricks')
         for side in (-1,1):
-            for idx,v in enumerate((-12,-5,3,11)):
-                u=side*11
-                h=(8,8,5,3)[idx] if side<0 else (7,4,2,2)[idx]
-                q(u-1,1,v-1,u+1,h,v+1,stone)
-                if h>=7:
-                    q(u-2,h,v-2,u+2,h,v+2,trim)
-                    p(u,h+1,v,'lightning_rod')
-        q(-12,7,-12,-10,8,-5,stone)
-        q(-11,9,-12,-11,9,-5,trim)
-        q(-11,1,-15,11,3,-14,stone)
-        q(-7,4,-15,-3,7,-14,stone)
-        q(3,4,-15,7,5,-14,stone)
-        for u in (-6,-3,0,3,6):p(u,4+int(u==0),-13,trim)
-        q(-3,1,-10,3,2,-8,stone)
+            for i,v in enumerate((-18,-6,6,17)):
+                u=side*15;h=(14,14,12,8)[i] if side<0 else (12,7,5,4)[i]
+                pier(u,v,h)
+                if side<0 and i<2:arch(u,v,u,(-6,6)[i],h-1)
+        q(-21,1,-22,-21,7,17,'stone_bricks')
+        for v in (-16,-4,8):q(-21,3,v-1,-21,6,v+1,'air')
+        q(-20,8,-21,-16,8,7,'dark_oak_planks')
+        for v in (-18,-6,6):
+            q(-21,9,v,-15,9,v,'oxidized_cut_copper')
+        # Tower is a hollow structure with doorway and open upper windows.
+        for y in range(1,23):
+            for u in range(7,18):
+                for v in range(-24,-13):
+                    if u not in (7,17) and v not in (-24,-14):continue
+                    if y<=4 and v==-14 and 10<=u<=14:continue
+                    if 15<=y<=19 and ((u in (7,17) and -21<=v<=-17) or (v in (-24,-14) and 10<=u<=14)):continue
+                    if y>19 and u>13 and v>-19:continue
+                    p(u,y,v,'mossy_stone_bricks' if y<13 else 'stone_bricks')
+        q(6,23,-25,18,23,-13,'oxidized_cut_copper')
+        q(8,24,-23,16,24,-15,'waxed_cut_copper')
+        q(10,25,-21,14,25,-17,'oxidized_cut_copper')
+        p(12,26,-19,'lightning_rod')
+        for u in (-11,0,11):
+            q(u,1,-21,u,7,-20,'stone_bricks')
+        q(-9,1,-20,5,2,-16,'tuff_bricks')
+        q(-3,3,-19,3,3,-16,'oxidized_cut_copper')
+        p(0,4,-17,'lantern')
+        for v in range(-17,19):
+            p(-19,0,v,'oxidized_copper')
+            p(19,0,v,'moss_block')
     else:
-        # Desert court: retaining masonry, stepped sun podium and sheltered niches.
-        q(-15,-2,-14,15,0,16,stone)
+        # Sun terrace: processional entrance flanked by ruined pylons,
+        # shaded colonnade, three high masonry terraces and a votive shrine.
+        q(-23,-3,-24,23,0,21,'cut_red_sandstone')
         for side in (-1,1):
-            u=side*13
-            for v in range(-12,10):
-                if not -1<=v<=4:q(u-1,1,v,u+1,2+(v<-4)*2,v,stone)
-            for v in (-12,-6,8):q(u-2,1,v-1,u+2,5 if v<0 else 2,v+1,trim)
-        q(-12,1,-14,12,3,-12,stone)
-        q(-8,4,-14,8,5,-12,trim)
-        q(-4,6,-14,4,7,-12,stone)
+            u=side*17
+            for y in range(1,13):
+                inset=y//5
+                q(u-5+inset,y,16+inset,u+5-inset,y,21-inset,'red_sandstone' if y%4 else 'cut_red_sandstone')
+            q(u-4,13,17,u+4,13,20,'cut_red_sandstone')
+            for i,v in enumerate((-12,-3,6)):
+                pier(side*19,v,(9,8,5)[i],'cut_red_sandstone')
+                if i<1:arch(side*19,v,side*19,-3,8,'cut_red_sandstone')
+            q(side*22,1,-21,side*22,5,12,'red_sandstone')
+        # Back terraces use thick battered walls, with central stair.
+        for step in range(6):
+            q(-18+step*2,step+1,-24,-5,step+1,-14-step,'cut_red_sandstone')
+            q(5,step+1,-24,18-step*2,step+1,-14-step,'cut_red_sandstone')
+            q(-4,step+1,-14-step,4,step+1,-13-step,'smooth_red_sandstone')
+        q(-8,7,-24,8,7,-19,'polished_blackstone_bricks')
+        for u in (-7,7):q(u-1,8,-23,u+1,13,-20,'cut_red_sandstone')
+        q(-8,14,-24,8,14,-19,'red_sandstone')
+        q(-6,15,-23,6,15,-20,'cut_red_sandstone')
         for side in (-1,1):
-            for j in range(1,7):p(side*j,3+j//2,-11,trim)
-        q(-4,1,-10,4,1,-7,trim)
-        q(-2,2,-10,2,2,-8,stone)
-    for u,v in ((-10,12),(-9,13),(11,9),(12,10),(-12,-11)):p(u,1,v,stone)
-    for u in range(-2,3):
-        for v in range(-5,16):p(u,0,v,trim if abs(u)==2 else stone)
-    p(0,3,-9,('sea_lantern','lantern','shroomlight')[r])
+            for j in range(1,7):p(side*j,10+j//3,-24,'polished_blackstone')
+        q(-3,8,-23,3,8,-21,'polished_blackstone')
+        p(0,9,-22,'shroomlight')
+        for v in range(-8,16):
+            for u in (-12,12):p(u,0,v,'chiseled_red_sandstone')
+    # All routes meet the open processional court at the existing altar anchor.
+    for u in range(-3,4):
+        for v in range(0,22):p(u,0,v,trim if abs(u)==3 else stone)
     x,y,z=here(r,'altar')
     entity('marker',x,y+1,z,['or.altar',f'or.altar{r}'])
     title(x,y+5,z,'Altar de '+REALMS[r]+' · /trigger origins set 187','aqua')

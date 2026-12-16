@@ -63,6 +63,7 @@ jobs:
             build/relief.png
             build/habitats.csv
             build/review-structures.jpg
+            build/review-waterfronts.jpg
             build/review-sites.csv
             build/viewer-*.png
           if-no-files-found: error

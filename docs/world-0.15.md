@@ -5,3 +5,5 @@ The 0.14 screenshot reveals a legitimate structural fault: repeated round pools 
 - Integrate lowland valleys at landscape scale before route shaping. Roads choose lower excavation cost and follow the actual terrain profile; preserve floor constraints where necessary.
 - Increase forest coverage and improve conifer profiles. This is not a replacement for hand-crafted review of every ruin.
 - Keep the world dimensions and 9 major dungeon centers for now, because the current encounter progression is tied to those coordinates. Do not claim a fully reauthored world until visual and play tests are complete.
+
+The prior generated inspection plates also showed under-scaled altars. Replaced the three small courts with an alpine monastery, a storm basilica with hollow tower, and a sun terrace with pylons and high shrine. Added nine actual-block shoreline review plates to CI; the plates are not proof of artistic acceptance.

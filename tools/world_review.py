@@ -80,10 +80,21 @@ def export_review(build,blocks,ids,hab,height,land):
         d.text((x+12,y+8),label,font=font,fill=(37,47,43))
         sheet.paste(image,(x+(470-image.width)//2,y+35))
     sheet.save(build/'review-structures.jpg',quality=90)
+    # Review water/shore design as actual block geometry, not a map icon.
+    sheet=Image.new('RGB',(1410,1515),(238,241,238))
+    d=ImageDraw.Draw(sheet)
+    for i,(r,key) in enumerate((r,key) for key in ('brook','pond','marsh') for r in range(3)):
+        a,h,b=here(r,key)
+        im=draw_site(blocks,ids,a,b,46)
+        im.thumbnail((470,470),Image.Resampling.LANCZOS)
+        x=i%3*470;y=i//3*505
+        d.text((x+12,y+8),REALMS[r]+' / '+key,font=font,fill=(37,47,43))
+        sheet.paste(im,(x+(470-im.width)//2,y+35))
+    sheet.save(build/'review-waterfronts.jpg',quality=90)
     print('Review plates and ecology table written',flush=True)
 
 def emit(build):
-    for filename in ('relief.png','review-structures.jpg'):
+    for filename in ('relief.png','review-structures.jpg','review-waterfronts.jpg'):
         path=build/filename
         if not path.exists():continue
         im=Image.open(path).convert('RGB')
