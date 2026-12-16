@@ -14,7 +14,7 @@ Para usar un paquete empaquetado, pasa `--pack ruta/ORIGINS-Data.zip --source ru
 
 En el primer prototipo, `--allow-deferred-roster --require-pidgey-action` comprueba el pacto raíz, la migración y Quick Attack (barrido de 4 bloques por pasos de 0,25, anchura 1,2, anticipación 0,25 s, 8 s de recarga base), sin exigir todavía los cuatro hábitats raíz ni Guardian. No uses este modo para aceptar Alpha I completa.
 
-Para el branch de integración de Pidgey, añade `--require-pidgey-kit --models build/ORIGINS-Models.zip`; confirma receta accesible desde el menú, requisito de estudio, arco con modelo 423202, recurso referenciado y sin anunciar Wind Barrage prematuramente.
+Para el branch de integración de Pidgey, añade `--require-pidgey-kit --models build/ORIGINS-Signature-Art-Overlay.zip`; confirma receta accesible desde el menú, requisito de estudio, arco con modelo 423202, recurso referenciado y sin anunciar Wind Barrage prematuramente. El overlay va encima del pack base; si las capas se fusionan, pasa en su lugar el ZIP fusionado.
 
 Límite: este guard no ejecuta el motor de comandos de Minecraft. Sus rutas de pacto descubiertas son los handlers con una escritura directa o a un paso, no una certificación de cobertura de las 90 especies, fauna en el mundo, colisiones, clientes o rendimiento.
 
