@@ -116,3 +116,33 @@ def reliefs(hab,x,z,warp,w,fine):
         Y[use]=y
     composite=gaussian_filter(Y,5)
     return np.clip(.52*Y+.48*composite,64,106)
+
+def watersheds(height,x,z,wobble,strata,fine):
+    """Continuous terrain around the two sides of the northern divide and southern river.
+
+    The administrative cuts are chunk based. Never turn them into block edges.
+    """
+    crest=-22-.43*np.abs(x)+31*np.sin(x/141)+15*np.sin(x/48)
+    across=z-crest-9*strata-4*fine
+    # Windward cirques, a broken ridge to leeward, and low saddles for the passes.
+    flank=np.exp(-(across/(46+9*np.tanh(wobble)))**2)
+    rise=np.clip((np.abs(x)-85)/220,0,1)
+    saddles=.5+.5*np.sin(x*.012+strata*.35)
+    ridge=flank*rise
+    height+=ridge*(13+16*saddles+4*wobble)
+    channel=x-42*np.sin(z/133)-17*np.sin(z/59)-7*strata-2*fine
+    flood=np.clip((z-95)/165,0,1)
+    bank=np.clip(1-np.abs(channel)/85,0,1)*flood
+    height+=(65+np.abs(strata)*1.3-height)*np.sqrt(bank)
+    # Wet rainforest side, dry alluvial fans on the east bank.
+    stream=(np.abs(channel)<(8+3*np.sin(z/73)+2*strata+fine)*flood)&(z>145)
+    braid=(np.abs(channel+18+5*wobble)<4+fine)&(z>330)&(strata<.5)
+    return ridge.astype('f'),bank.astype('f'),stream|braid
+
+def soften_contacts(height,hab,wobble):
+    # Blend the cliff at every profile change without erasing the mesa steps inside.
+    from scipy.ndimage import maximum_filter,minimum_filter
+    edge=maximum_filter(hab,5)!=minimum_filter(hab,5)
+    spread=gaussian_filter(edge.astype('f'),7)
+    weight=np.clip(spread*4,0,1)
+    height+=weight*(gaussian_filter(height,9)-height)

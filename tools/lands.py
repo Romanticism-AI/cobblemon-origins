@@ -10,6 +10,9 @@ SAGE='Eira'
 HUB='Ruina de las Tres Alas'
 # Local east / south pairs in each territory. The western and eastern valleys flow along X.
 REGIONS={
+ 'altar':([(0,-39),(0,0),(-5,5)],['Altar de Articuno','Altar de Zapdos','Altar de Moltres']),
+ 'hollow':([(187,584),(-167,560),(-432,450)],['Senda de las Garras','Claro de los Micelios','Barranco de las Huellas']),
+ 'grotto':([(-1050,77),(-494,22),(-469,65)],['Cueva de los Ecos','Sima de la Seda','Abrigo de los Caparazones']),
  'trail':([(0,826),(-506,845),(-506,845)],['Sendero del Abeto','Linde del Roble','Era del Cobre']),
  'brook':([(96,717),(-416,733),(-416,733)],['Arroyo de Agujas','Remanso de los Juncos','Alberca del Alfarero']),
  'pasture':([(-136,621),(-548,551),(-544,557)],['Pastos de la Escarcha','Prados del Alba','Sabana de Ocre']),
@@ -18,12 +21,12 @@ REGIONS={
  'meadow':([(-211,213),(-144,312),(-36,344)],['Prado de Campanillas','Llanura de la Lana','Pastizal del Mediodía']),
  'wood':([(-465,263),(-390,200),(-372,206)],['Bosque del Velo','Bosque del Relámpago','Palmeral del Viento']),
  'pond':([(425,266),(112,380),(235,276)],['Bahía del Deshielo','Marisma del Junco','Oasis del Cántaro']),
- 'mine':([(-1050,77),(-494,22),(-469,65)],['Mina del Eco','Mina del Imán','Mina de Sal Roja']),
- 'deep':([(-1050,5),(-494,-50),(-469,-7)],['Pozo de Cristal','Galería de Ferrita','Cámara de Halita']),
+ 'mine':([(-380,446),(-260,362),(-242,405)],['Mina del Eco','Mina del Imán','Mina de Sal Roja']),
+ 'deep':([(-380,374),(-260,290),(-242,333)],['Pozo de Cristal','Galería de Ferrita','Cámara de Halita']),
  'ridge':([(-780,-279),(-575,-286),(-540,-216)],['Morrena Blanca','Cantera de Ámbar','Cañón de los Dientes']),
- 'temple':([(1080,-35),(660,370),(740,290)],['Faro de las Ánimas','Archivo de la Tormenta','Cripta de Ceniza']),
+ 'temple':([(1120,-21),(875,425),(860,409)],['Faro de las Ánimas','Archivo de la Tormenta','Cripta de Ceniza']),
  'orchard':([(585,52),(355,152),(534,104)],['Huertos de la Niebla','Terrazas de Polen','Huertos del Sol']),
- 'peak':([(0,-447),(220,-490),(235,-490)],['Corona del Glaciar','Aguja de Tormenta','Boca de la Caldera']),
+ 'peak':([(80,-600),(205,-570),(292,-560)],['Corona del Glaciar','Aguja de Tormenta','Boca de la Caldera']),
  'den':([(-840,17),(-636,87),(-562,2)],['Gruta de Pizarra','Cueva de la Bobina','Túnel de Basalto']),
  'grove':([(695,373),(516,432),(555,442)],['Caleta de las Auroras','Lago de la Lluvia','Termas del Espejo']),
  'cliff':([(807,-363),(621,-354),(586,-415)],['Balcón Boreal','Torre del Viento','Cornisa Solar']),
@@ -41,19 +44,40 @@ REGIONS={
  'lookout':([(1070,338),(725,540),(754,418)],['Mirador de la Marea','Mirador de la Nube','Mirador del Humo'])}
 PLACES=REGIONS
 BOSSES=['deep','temple','peak']
-ALPHAS=[['Glalie','Chandelure','Mamoswine'],['Aggron','Gengar','Luxray'],['Garganacl','Houndoom','Hydreigon']]
+LEVELS=(3,6,10)
+# Local offsets, in activation order. Galleries use lateral and downhill coordinates.
+GALLERIES=(((12,21),(-13,43)),((-14,18),(13,40)),((14,23),(14,44)))
+COURTS=(
+    (((-19,-12),(17,16)), ((-21,9),(14,-18))),
+    (((-12,20),(18,-13)), ((-18,-15),(21,7))),
+    (((-21,-9),(12,21)), ((-14,19),(16,-17))))
+TRIALS=[
+ ['Entra por la mina. La primera lámpara está en el hielo del este y la segunda bajo el alud del oeste.',
+  'Sigue la luz de la lente rota al NO y cruza hasta el embarcadero SE.',
+  'Busca la aguja de poniente al SO y sube al espolón NE entre las costillas de hielo.'],
+ ['Entra por la mina. Recorre el desvío sur de los rieles y después el torno del norte.',
+  'Cruza el depósito SO. Sigue las estanterías hacia el pararrayos NE.',
+  'Conecta primero la toma NO y después el colector de cobre al SE.'],
+ ['Entra por la mina. Sigue las dos cubas del sur desde la más alta hasta la más profunda.',
+  'Entra en el nicho NO y busca al SE la urna de los hornos.',
+  'Empieza en la chimenea SO. Rodea la fisura hasta el respiradero NE.']]
+ALPHAS=[['Glalie','Chandelure','Mamoswine'],['Lairon','Gengar','Luxray'],['Naclstack','Houndoom','Hydreigon']]
 BOSS_NAMES=[['Alfa · '+s for s in batch] for batch in ALPHAS]
-HUNTS={'thicket':['hoothoot','scyther','growlithe'],'roost':['rufflet','taillow','bagon'],
+HUNTS={'hollow':['sneasel','shroomish','sandile'],'grotto':['zubat','joltik','dwebble'],
+       'thicket':['hoothoot','scyther','growlithe'],'roost':['rufflet','taillow','bagon'],
        'shelf':['swinub','machop','rhyhorn'],'grave':['misdreavus','gastly','houndour'],
        'marsh':['buizel','croagunk','fuecoco'],'high':['vanillite','magnemite','numel'],
-       'low':['geodude','aron','larvitar'],'estuary':['spheal','poliwag','lotad']}
+       'low':['geodude','aron','larvitar'],'estuary':['spheal','poliwag','psyduck']}
 # Field routes link landmarks in travel order. The mine ramp is the only access to deep.
 LINKS=['trail brook pasture pass meadow camp haven orchard pond marsh pass','pass wood thicket ford',
-       'wood meadow','camp mine den thicket','wood den','mine low ridge den shelf roost ridge',
+       'wood meadow','camp altar low','altar high','pass mine wood','den grotto ridge','grotto shelf','brook hollow pass','camp den thicket','wood den','low ridge den shelf roost ridge',
        'low peak high temple grave cliff peak','haven high','camp low','orchard temple cliff spring grave',
        'grave estuary lookout grove pond','estuary orchard','spring estuary','grove marsh','shelf thicket']
 WET=('pond','grove','estuary','marsh','brook','spring')
 LANDSCAPES={
+ 'altar':'Ruina votiva del reino. Consulta el itinerario y vuelve tras vencer a los tres alfas.',
+ 'hollow':'Coto de iniciación entre el arroyo y el paso. Hay lino y cobre cerca del refugio.',
+ 'grotto':'Coto de caverna con dos bocas, hierro y cuarzo entre los derrumbes.',
  'trail':'Borde del asentamiento · herramientas básicas y primer lote de materiales.',
  'brook':'Agua dulce somera y vegetación de ribera. Primer muelle de pesca.',
  'pasture':'Praderas abiertas donde se alimentan pequeños grupos y aves.',
@@ -97,7 +121,7 @@ NODES=[
  ('Alga de ribera','Fishing','fishing_rod fishing_rod fishing_rod','sea_lantern','prismarine',32),
  ('Nácar de remanso','Fishing','fishing_rod fishing_rod fishing_rod','prismarine_bricks','prismarine',50),
  ('Seda de corriente','Fishing','fishing_rod fishing_rod fishing_rod','pearlescent_froglight','prismarine',70)]
-SITES=['trail meadow mine den pasture','mine ridge shelf low','deep ridge high','trail meadow wood camp pasture','wood orchard thicket ford','cliff high roost','trail meadow camp wood brook','orchard temple marsh haven','peak cliff spring','brook pond grove marsh','pond grove estuary','grove spring estuary']
+SITES=['trail meadow mine den pasture hollow','mine ridge shelf low grotto','deep ridge high grotto','trail meadow wood camp pasture','wood orchard thicket ford','cliff high roost','trail meadow camp wood brook hollow','orchard temple marsh haven','peak cliff spring','brook pond grove marsh','pond grove estuary','grove spring estuary']
 PREF={
  'mine':'geodude zubat aron nacli','deep':'onix deino','den':'diglett snorunt joltik dwebble',
  'ridge':'larvitar rhyhorn charmander gible swinub machop sandshrew',
@@ -129,16 +153,16 @@ def available(f,r):
     return f['realms']=='all' or REALMS[r].lower() in f['realms'].split(',')
 # West shallows, backwater and east channel. Entries run from near to far on the pier.
 SCHOOLS={
- 'brook':{9:['Piplup Squirtle Oshawott','Poliwag Psyduck Magikarp','Lotad Magikarp Psyduck']},
- 'pond':{9:['Spheal Psyduck Seel','Magikarp Poliwag Psyduck','Psyduck Lotad Magikarp'],
-         10:['Buizel Prinplup Wartortle','Poliwhirl Psyduck Poliwag','Lombre Psyduck Lotad']},
- 'marsh':{9:['Poliwag Shellder Spheal','Psyduck Magikarp Poliwag','Magikarp Psyduck Lotad']},
- 'grove':{9:['Shellder Frillish Squirtle','Poliwag Magikarp Psyduck','Lotad Psyduck Magikarp'],
-          10:['Dewott Frillish Sealeo','Poliwhirl Poliwag Psyduck','Lombre Lotad Psyduck'],
-          11:['Cloyster Jellicent Samurott','Poliwrath Golduck Poliwhirl','Ludicolo Golduck Lombre']},
- 'estuary':{10:['Floatzel Sealeo Wartortle','Poliwhirl Magikarp Psyduck','Lombre Magikarp Psyduck'],
-            11:['Walrein Empoleon Dewgong','Gyarados Golduck Poliwrath','Gyarados Golduck Ludicolo']},
- 'spring':{11:['Blastoise Dewgong Cloyster','Golduck Poliwrath Poliwhirl','Golduck Ludicolo Lombre']}}
+ 'brook':{9:['Piplup Squirtle Oshawott','Poliwag Psyduck Magikarp','Psyduck Magikarp Psyduck']},
+ 'pond':{9:['Spheal Psyduck Seel','Lotad Poliwag Psyduck','Psyduck Magikarp Psyduck'],
+         10:['Buizel Prinplup Wartortle','Poliwhirl Lombre Poliwag','Golduck Psyduck Magikarp']},
+ 'marsh':{9:['Poliwag Shellder Spheal','Psyduck Magikarp Poliwag','Magikarp Psyduck Magikarp']},
+ 'grove':{9:['Shellder Frillish Squirtle','Poliwag Magikarp Psyduck','Magikarp Psyduck Magikarp'],
+          10:['Dewott Frillish Sealeo','Poliwhirl Poliwag Psyduck','Golduck Magikarp Psyduck'],
+          11:['Cloyster Jellicent Samurott','Poliwrath Golduck Ludicolo','Golduck Gyarados Golduck']},
+ 'estuary':{10:['Floatzel Sealeo Wartortle','Poliwhirl Magikarp Psyduck','Golduck Magikarp Psyduck'],
+            11:['Walrein Empoleon Dewgong','Gyarados Golduck Poliwrath','Gyarados Golduck Gyarados']},
+ 'spring':{11:['Blastoise Dewgong Cloyster','Golduck Poliwrath Poliwhirl','Golduck Gyarados Golduck']}}
 def layout():
     for r,realm in enumerate(REALMS):
         for key,(_,names) in PLACES.items():
@@ -161,6 +185,7 @@ def layout():
                         yield dict(r=r,site=key,name=NODES[i][0],kind='node',id=i,pos=here(r,key,dx+d,dz))
             pool=[s for s in PREF.get(key,'').split() if available(FAMILY[s],r)]
             if hunt and hunt not in pool:pool.append(hunt)
+            if key=='mine' and r==0:pool.append('snorunt')
             if key=='brook':pool+=['magikarp','psyduck']
             if key=='trail':pool+=['pidgey','rattata']
             if key=='ford':pool+=['jigglypuff','rattata']
@@ -184,11 +209,17 @@ def layout():
 DATA=list(layout())
 assert len({i['pos'] for i in DATA})==len(DATA)
 
+def boss_spawn(r,j):
+    # Keep the activation marker and the spawn inside one chunk.
+    x,h,z=here(r,BOSSES[j])
+    if z%16<=12:return x,h,z+3
+    return x+(3 if x%16<=12 else -3),h,z
+
 def resonators(r,j):
     x,h,z=here(r,BOSSES[j])
     if j:
-        return [(x+side*20,h,z) for side in (-1,1)]
-    return [(here(r,'mine',0,-t)[0],70-min(13,(t-6)//3),here(r,'mine',0,-t)[2]) for t in (21,47)]
+        return [(x+u,h,z+v) for u,v in COURTS[r][j-1]]
+    return [(here(r,'mine',u,-t)[0],70-min(13,(t-6)//3),here(r,'mine',u,-t)[2]) for u,t in GALLERIES[r]]
 
 # Contours sampled once per chunk. Terrain, title transitions and atlas use this same table.
 def divide(axis,c):
@@ -211,7 +242,7 @@ VAULTS=[
  (1,-182,1015,'Aljibe del Relámpago','coil','magnemite','duskull',1,'La lluvia unía las placas de cobre. Busca los bornes bajo el depósito partido.'),
  (2,1370,210,'Secadero de las Mudas','shed','sandile','ekans',7,'Las pieles secaban al sol entre telas de arcilla. La sombra de los telares guarda madrigueras.'),
  (2,805,837,'Horno de Vidrio Negro','kiln','numel','houndour',2,'La última colada se enfrió en las chimeneas. Los respiraderos siguen calientes de noche.'),
- (2,195,680,'Costillas del Acueducto','arc','dwebble','dreepy',5,'El agua escapó por la bóveda rota. Los caparazones se confunden con sus mosaicos.')]
+ (2,195,680,'Costillas del Acueducto','arc','dwebble','ekans',5,'El agua escapó por la bóveda rota. Los caparazones se confunden con sus mosaicos.')]
 EDGES=[
  ('x',-1200,'Garganta de la Piedra Azul','frost',2,'El hielo fractura la roca de cobre. Las geodas quedan expuestas junto a las láminas azules.'),
  ('x',-598,'Turbera de las Centellas','bog',7,'La nieve alimenta una turbera. Las hierbas crecen bajo los troncos carbonizados.'),
@@ -230,14 +261,17 @@ WILDS=[
  (1,-128,800,'Vivero de los Faroles','glow',8,'oddish chikorita budew','gastly rowlet croagunk','Las flores se abren bajo una cubierta de hojas luminosas. De noche el anfibio acecha desde los bordes.'),
  (2,960,384,'Laberinto de Toba','tufa',0,'trapinch sandshrew dwebble','ekans sandile houndour','Entre los tabiques erosionados quedan pequeñas bolsas de cobre. Las madrigueras se vacían al anochecer.'),
  (2,1344,544,'Escalera de las Salinas','salt',2,'nacli rhyhorn dwebble','larvitar onix gible','Los cristales se acumulan al pie de las terrazas blancas. De noche emergen comedores de roca.'),
- (2,1056,992,'Vega de los Almendros','almond',7,'petilil cherubi ponyta','vulpix dreepy houndour','Las raíces alcanzan el viejo canal. Hay salvia bajo los frutales y patrullas nocturnas en los márgenes.'),
+ (2,1056,992,'Vega de los Almendros','almond',7,'petilil cherubi ponyta','vulpix ekans houndour','Las raíces alcanzan el viejo canal. Hay salvia bajo los frutales y patrullas nocturnas en los márgenes.'),
  (2,320,480,'Pilares de la Brasa','char',3,'torchic cyndaquil numel','growlithe vulpix houndour','El fuego vació los troncos viejos. Entre sus restos crece una segunda generación de robles.')]
 COHORTS={'frost':('machop','joltik'),'bog':('budew','croagunk'),'fume':('numel','vulpix'),
-         'flint':('nacli','sandile'),'roots':('turtwig','houndour'),'rain':('cherubi','dreepy')}
+         'flint':('nacli','sandile'),'roots':('growlithe','houndour'),'rain':('cherubi','vulpix')}
 def expansion():
     for axis,u,name,key,ore,story in EDGES:
         v=divide(axis,u//16)
         a,b=(u,v) if axis=='x' else (v,u)
+        # Keep both home markers inside the receiving bank.
+        if axis=='x':b+=27
+        else:a+=16
         yield region(a,b),a,b,name,key,*COHORTS[key],ore,story
 def annex():
     for r,a,b,name,key,day,night,i,desc in VAULTS+list(expansion()):
@@ -301,6 +335,9 @@ TERRAIN_STORIES={
  'roost':['Las corrientes que suben del hielo sostienen el vuelo junto al risco.','Las golondrinas anidan debajo de las repisas más expuestas.','Las pequeñas alas se entrenan en el salto desde los bordes de la falla.'],
  'high':['Las agujas desprenden cristales helados que se confunden con la fauna.','Los pararrayos abandonados conservan carga y atraen grupos metálicos.','Las manadas duermen junto a las grietas calientes de las fumarolas.'],
  'marsh':['Un laberinto de hielo roto resguarda a las nutrias del viento.','El sotobosque inundado mantiene húmeda la piel de los anfibios.','La sal y las corrientes calientes dejan islotes aptos para los nidos.'],
- 'estuary':['Los témpanos varados son refugios de cría entre dos mareas.','Las puestas se agrupan cerca de la sombra de los cañaverales.','Las hojas flotantes se agrupan donde el agua dulce corta el saladar.']}
+ 'orchard':['La nieve entró por el tejado del invernadero. Los frutales que aún quedan protegen a las crías.','Una rueda rota detuvo el molino. Los antiguos canales riegan ahora el sotobosque.','Una brecha en el aljibe alimenta las acequias. Los frutales sirven de refugio entre los salares.'],
+ 'hollow':['Los cazadores esperan tras los troncos caídos del deshielo.','El micelio invade una carbonera que quedó a la sombra de los robles.','Los bancos de arena esconden madrigueras junto al cauce seco.'],
+ 'grotto':['Las colonias se refugian bajo las estalactitas de hielo.','Las telas aprovechan los antiguos soportes de la mina.','Lajas de arenisca se desprenden del techo y sirven de refugio.'],
+ 'estuary':['Los témpanos varados son refugios de cría entre dos mareas.','Las puestas se agrupan cerca de la sombra de los cañaverales.','Una acequia de agua dulce mantiene la colonia de Psyduck al margen de la sal.']}
 for d in LANDMARKS:
     if d['site'] in TERRAIN_STORIES:d['desc']=TERRAIN_STORIES[d['site']][d['r']]

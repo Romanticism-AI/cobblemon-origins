@@ -9,7 +9,7 @@ from lands import DATA,REALMS,PLACES,NODES,HUB,ALPHAS,BOSSES,BORDER,HUNTS,resona
 from pathlib import Path
 
 world=BUILD/'Tres-Coronas'
-release=BUILD/'ORIGINS-0.12.0-alpha.1.zip'
+release=BUILD/'ORIGINS-0.13.0-alpha.1.zip'
 level=nbtlib.load(world/'level.dat')['Data']
 assert 'Player' not in level and int(level['GameType'])==2 and int(level['BorderSize'])==BORDER
 assert 'file/ORIGINS-Data.zip' in level['DataPacks']['Enabled']
@@ -108,6 +108,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.writestr('SHA1-3D.txt',hashlib.sha1((BUILD/'ORIGINS-3D.zip').read_bytes()).hexdigest()+'\n')
     z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')
     z.write(BUILD/'Continente.png','Mapas/Continente.png')
+    z.write(BUILD/'ORIGINS-Ruta-0.13.png','Mapas/ORIGINS-Ruta-0.13.png')
     for name in REALMS:z.write(BUILD/(name+'.png'),'Mapas/'+name+'.png')
     z.write(world/'level.dat','Tres-Coronas/level.dat')
     for folder in ('region','entities'):
@@ -119,9 +120,9 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
     z.write(BUILD/'ORIGINS-Data.zip','Tres-Coronas/datapacks/ORIGINS-Data.zip')
     z.write(BUILD/'ORIGINS-Models.zip','Tres-Coronas/resources.zip')
     z.writestr('SHA1-recursos.txt',hashlib.sha1((BUILD/'ORIGINS-Models.zip').read_bytes()).hexdigest()+'\n')
-    assert [tags['or.'+t] for t in ('hab','node','sage','shop','arena','egg','res','post','hunt','hub')]==[283,495,1,7,9,3,18,6,24,1]
-    assert tags['or.pool']==90
-    assert tags['or.discovery']==len(LANDMARKS)==115 and tags['or.day']==tags['or.night']==51
+    assert [tags['or.'+t] for t in ('hab','node','sage','shop','arena','egg','res','post','hunt','hub')]==[302,531,1,7,9,3,18,6,30,1]
+    assert tags['or.pool']==90 and tags['or.altar']==3
+    assert tags['or.discovery']==len(LANDMARKS)==124 and tags['or.day']==tags['or.night']==51
     assert {('or.hab' if d['kind']=='home' else 'or.node',*d['pos']) for d in DATA if d['kind']!='site'}==places
 with ZipFile(release) as z:
     assert not z.testzip() and len(set(z.namelist()))==len(z.namelist())

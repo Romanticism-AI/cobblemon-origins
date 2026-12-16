@@ -31,11 +31,24 @@ canopy=field(128)
 north=np.repeat(np.array(CUTS['x'],dtype='i2'),16)[None,:]
 south=np.repeat(np.array(CUTS['z'],dtype='i2'),16)[:,None]
 zone=np.where(z<north,0,np.where(x<south,1,2)).astype('uint8')
-seam=np.minimum(abs(z-north),np.where(z>north,abs(x-south),4096))
+
 heart=np.hypot(x,z)<=72
 hab=habitats(x,z,zone,wobble,canopy)
 coast=shore(wobble,strata,fine)
+# Small shelter belts follow springs and the orchard irrigation system.
+# These patches modify the actual soil, biome and canopy, not just site names.
+for r,k,grid,radius in [(0,'orchard',4,88),(0,'wood',1,84),(0,'mine',0,60),
+                        (1,'grove',11,102),(1,'peak',12,132),(1,'mine',7,70),
+                        (2,'orchard',19,124),(2,'pond',19,115),(2,'marsh',19,87),
+                        (2,'temple',18,95),(2,'mine',20,66),(2,'wood',19,69)]:
+    a,b=pos(r,k)
+    rad=radius+50
+    q=np.s_[b+HALF-rad:b+HALF+rad+1,a+HALF-rad:a+HALF+rad+1]
+    dist=np.hypot(x[q]-a,z[q]-b)+strata[q]*10+fine[q]*4+wobble[q]*11
+    hab[q][(dist<radius)&(zone[q]==r)]=grid
 height=reliefs(hab,x,z,field(128),strata,fine)
+soften_contacts(height,hab,wobble)
+divide_crest,floodplain,tributary=watersheds(height,x,z,wobble,strata,fine)
 height=np.where(heart,70+strata*.75,height)
 print('21 geographic profiles',flush=True)
 paths=np.zeros_like(x,dtype=bool)
@@ -71,6 +84,10 @@ for r in range(3):
     a,b=pos(r,'deep')
     q,d=patch(a,b,80)
     height[q]+=np.clip((80-d)*.42,0,22)
+    # Long ascents and an eroded rim around each high sanctuary.
+    q,d=patch(*pos(r,'peak'),202)
+    crag=d+strata[q]*12+fine[q]*3
+    height[q]+=np.clip((190-d)/125,0,1)*(13+13*np.exp(-((crag-69)/22)**2))
     for link in LINKS:
         route([here(r,k) for k in link.split()])
     route([(0,70,0),here(r,'trail')],4)
@@ -94,24 +111,31 @@ for d in EXTRA:
 for r in range(3):
     for key in PLACES:
         a,b=pos(r,key)
-        if key!='deep':flatten(a,b,level(key),14 if key=='mine' else (33 if key in WET or key in BOSSES else 25),18)
+        if key!='deep':flatten(a,b,level(key),14 if key=='mine' else (37 if key in WET or key in BOSSES or key in ('grotto','altar') else 25),18)
     for key in WET:
         a,b=pos(r,key)
-        q,dist=patch(a,b,32)
-        lake=dist+2.4*strata[q]+1.75*fine[q]<=22+2*np.sin((x[q]-a)*.18+(r+1))
+        q,dist=patch(a,b,36)
+        # Sheltered pools, broader open lakes and two-lobed estuaries.
+        theta=np.arctan2(z[q]-b,x[q]-a)
+        rim={'brook':18,'pond':26,'grove':29,'marsh':24,'estuary':28,'spring':21}[key]
+        radius=rim+2.7*np.sin(3*theta+r)+2*np.cos(5*theta+len(key))-1.9*strata[q]-fine[q]
+        lake=dist<=np.clip(radius,15,34)
+        # A dry lip supports the crop plots on the inland side.
+        xx,_,zz=here(r,key,0,-23)
+        lake&=np.hypot(x[q]-xx,z[q]-zz)>5
         water[q]|=lake
         height[q]=np.where(lake,65+np.minimum(3,np.maximum(0,dist-17)),height[q])
         bridge[q]|=lake & paths[q]
-        for u in range(-27,28):
+        for u in range(-36,37):
             for v in (-1,0,1,2,3,7,8):
                 X,Z=here(r,key,u,v)[::2]
-                bridge[Z+HALF,X+HALF]=True
-        for v in range(-27,28):
+                bridge[Z+HALF,X+HALF]=water[Z+HALF,X+HALF]
+        for v in range(-36,37):
             X,Z=here(r,key,0,v)[::2]
-            bridge[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]=True
+            bridge[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]=water[Z+HALF-1:Z+HALF+2,X+HALF-1:X+HALF+2]
 # Meltwater and tributaries. Preserve the deck height where a route crosses a river.
 bank=np.zeros_like(x,dtype="float32")
-rivers=np.zeros_like(paths)
+rivers=tributary
 for line in [[(-1630,-1670),(-950,-1030),(-610,-845),(-350,-600),(30,-480),(330,-370),(748,-410),(1280,-540),(1960,-692)],
     [(-1980,155),(-1060,460),(-622,712),(-463,1070),(-320,1430),(-46,1712)],
     [(1980,45),(1180,405),(1010,675),(638,923),(310,1150),(120,1900)]]:
@@ -211,8 +235,31 @@ for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
         for offset in range(1,5):
             blocks[height[mask]-48-offset,z[mask]+HALF,x[mask]+HALF]=block(bed)
 for i,m in enumerate(['snow_block','moss_block','red_sandstone']):
-    paint((seam<6+fine*2)&(zone==i),m)
+
     paint((tide<16+fine*5)&land&~protected&(zone==i),['gravel','sandstone','smooth_red_sandstone'][i])
+# Shared deposits cross the actual boundary. Altitude determines the snow line.
+scree=land & (divide_crest+.12*strata+.075*fine>.28)
+paint(scree,'andesite')
+paint(scree&(mottle>.08),'tuff')
+paint(scree&(x>0)&(mottle<-.2),'basalt')
+paint(scree&(height+strata*3>91),'snow_block')
+alluvium=land & (floodplain+.1*fine>.24)
+paint(alluvium,'coarse_dirt')
+paint(alluvium&(wobble+.4*strata<.25),'grass_block')
+paint(alluvium&(floodplain>.80),'gravel')
+paint(alluvium&(x<0)&(strata>.3),'mud')
+del scree,alluvium,floodplain,divide_crest,tributary
+# The sheltered north banks stay green even beside the glacier. Exposed
+# earth at a waterhole follows the underlying deposit, above the water line.
+for r in range(3):
+    for k in WET:
+        q,dist=patch(*pos(r,k),48)
+        apron=land[q]&(dist+strata[q]*4+fine[q]*2<39)
+        u,v=np.nonzero(apron)
+        a,b=u+q[0].start,v+q[1].start
+        mat=['grass_block','moss_block','rooted_dirt'][r]
+        if k in ('spring','estuary'):mat=['gravel','clay','calcite'][r]
+        blocks[height[a,b]-48,a,b]=np.where(fine[a,b]>.57,block('gravel'),block(mat))
 paint(heart,'grass_block')
 paint(water,'gravel')
 # Only discontinuous remnants of paving survive outside the precinct.
@@ -220,6 +267,8 @@ paved=paths&~water&(heart|((canopy>.42)&(strata>-.3)))
 paint(paved,'coarse_dirt')
 paint(paved&(noise.random(zone.shape)<.23),'gravel')
 blocks[70-48,bridge]=block('spruce_planks')
+for a,b in zip(x[bridge],z[bridge]):
+    if a%5==0 and b%3==0:box(a,top(a,b),b,a,69,b,'spruce_log')
 blocks[deck[riverdeck]-48,z[riverdeck]+HALF,x[riverdeck]+HALF]=block('oak_planks')
 for a,b in zip(x[riverdeck],z[riverdeck]):
     if a%6==0 and b%4==0:box(a,60,b,a,int(deck[b+HALF,a+HALF])-1,b,'spruce_log')
@@ -333,15 +382,7 @@ for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
                 if abs(du)==3:slab(u,v,floor+5,floor+5,'sea_lantern')
     for key in ('den','temple','cliff','pass','ridge'):
         a,h,b=here(r,key)
-        if key=='den':
-            for u in range(-22,23):
-                for v in range(-22,23):
-                    if abs(u)<4 or abs(v)<4:continue
-                    roof=h+7
-                    box(a+u,h+1,b+v,a+u,roof,b+v,'stone')
-                    if u*u+v*v<400: box(a+u,h+1,b+v,a+u,roof-1,b+v,'air')
-            for t in [-9,9]: put(a+t,h+6,b+6,'sea_lantern')
-        else:
+        if key not in ('den','temple'):
             arch(a,h,b-6,'stone_bricks','chiseled_stone_bricks')
             if key=='cliff':
                 for j in range(1,12):
@@ -364,11 +405,6 @@ for r,(a,b) in enumerate([(0,-28),(-24,14),(24,14)]):
             box(a-1,h+1,b-5,a+1,h+1,b-3,'chiseled_quartz_block')
             entity('block_display',a,h+2,b-4,['or.egg'],block_state=C(Name=S('minecraft:dragon_egg')),transformation=n.parse_nbt('{translation:[-0.5f,0f,-0.5f],scale:[1f,1f,1f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}'))
             title(a,h+4,b-4,'Huevo en letargo · '+REALMS[r],'aqua')
-    for key in ['wood','meadow','orchard']:
-        a,h,b=here(r,key)
-        for u,v in [(4,4),(-6,2),(3,-6),(-7,-3)]:
-            box(a+u,h+1,b+v,a+u,h+5,b+v,'oak_log')
-            for j in range(3):circle(a+u,h+5+j,b+v,3-j,'oak_leaves')
 # Regional landmarks, built away from the marked harvesting and encounter pads.
 for r in range(3):
     for key in WET:
@@ -424,61 +460,26 @@ for r in range(3):
                 put(a+dx,h,b+dz,'water' if abs(dx)==13 else 'moss_block')
                 if abs(dx)==9 and dz%2:put(a+dx,h+1,b+dz,'flowering_azalea')
 
-# Vaults are traversable on both axes. Each alpha chamber has its own material palette.
+# Wayside structures and local contracts.
 for r in range(3):
     accent=['blue_ice','waxed_cut_copper','red_sandstone'][r]
     wall=['prismarine_bricks','deepslate_tiles','polished_blackstone_bricks'][r]
-    for key in ['temple','peak']:
-        a,h,b=here(r,key)
-        for radius in [15,26]:
-            for t in range(-radius,radius+1):
-                if abs(t)<=3: continue
-                for dx,dz in [(radius,t),(-radius,t),(t,radius),(t,-radius)]:
-                    if (t*7+dx*3+dz+r)%17<2 and abs(t)>5:continue
-                    rise=6 if (abs(t)%7==0 or abs(t)==radius) else 2 if key=='peak' else 4
-                    box(a+dx,h+1,b+dz,a+dx,h+rise,b+dz,wall)
-                    put(a+dx,h+rise+1,b+dz,'sea_lantern' if rise==6 else accent)
-            for dz in (-radius,radius):
-                arch(a,h,b+dz,wall,accent)
-        if key=='temple':
-            for dx,dz in [(9,9),(-9,-9),(9,-9),(-9,9)]:
-                box(a+dx,h+1,b+dz,a+dx,h+12,b+dz,wall)
-            for j in range(5):
-                circle(a,h+13+j,b,14-j,wall if j%2==0 else accent,True)
-            for side in [-1,1]:
-                box(a-9,h+12,b+9*side,a+9,h+12,b+9*side,accent)
-                box(a+9*side,h+12,b-9,a+9*side,h+12,b+9,accent)
-        # Mark two outer waypoints. Both are required to wake the guardian.
-        for side in (-1,1):
-            xx=a+side*20
-            circle(xx,h,b,3,accent)
-            put(xx,h,b,'sea_lantern')
-            title(xx,h+3,b,'Resonador · '+('Oeste' if side<0 else 'Este'))
-            entity('marker',xx,h+1,b,['or.res',f'or.res{r*3+BOSSES.index(key)}_{int(side>0)}'])
-    for idx,t in enumerate([21,47]):
-        xx,yy,zz=here(r,'mine',0,-t)
-        yy-=min(13,max(0,(t-6)//3))
-        put(xx,yy,zz,'sea_lantern')
-        title(xx,yy+3,zz,'Resonador de la mina · '+str(idx+1))
-        entity('marker',xx,yy+1,zz,['or.res',f'or.res{r*3}_{idx}'])
-    for k in ('roost','shelf','grave','haven','high','low','lookout','ford','thicket'):
+    for k in ('haven','lookout','ford'):
         a,h,b=here(r,k)
         for j in range(8):
             x1,z1=a+round(13*math.cos(j*.785+.36)),b+round(13*math.sin(j*.785+.36))
-            y1=h+{'grave':2,'haven':5,'lookout':9,'ford':3,'thicket':6,'high':7}.get(k,3)+j%3
-            mat='spruce_log' if k in ('roost','thicket') else wall if k in ('haven','grave','lookout') else ['stone','andesite','terracotta'][r]
+            y1=h+{'haven':5,'lookout':9,'ford':3}[k]+j%3
+            mat=wall if k!='ford' else ['stone','andesite','terracotta'][r]
             box(x1,h+1,z1,x1,y1,z1,mat)
-            if k=='roost':
-                circle(x1,y1,z1,2,'hay_block')
-                put(x1,y1+1,z1,'calcite')
-            if k=='thicket':circle(x1,y1,z1,3,'oak_leaves')
-            if k in ('grave','haven','lookout','high'):put(x1,y1+1,z1,'sea_lantern' if j%2 else accent)
+            if k!='ford':put(x1,y1+1,z1,'sea_lantern' if j%2 else accent)
         if k=='haven':
             circle(a,h,b,8,'mossy_stone_bricks',True)
             arch(a,h,b+8,wall,accent)
         if k=='lookout':
             for j in range(10):
-                box(a-1,h+1,b+9-j,a+1,h+1+j,b+9-j,wall)
+                box(a+2,h+1,b+9-j,a+4,h+1+j,b+9-j,wall)
+            for dx,dz in [(-4,-6),(4,-6),(-4,0)]:
+                box(a+dx,h+1,b+dz,a+dx,h+9,b+dz,wall)
             box(a-4,h+10,b-7,a+4,h+10,b,accent)
     for k in HUNTS:
         a,h,b=here(r,k)
@@ -493,6 +494,8 @@ carve(here,put,box,circle,arch,top)
 sanctuaries(here,put,box,circle)
 from margins import detail
 detail(put,box,circle,top,block,blocks,paths,protected,water)
+from relics import furnish
+furnish(put,box,circle,arch,entity,title)
 for row in DATA:
     a,h,b=row['pos']
     kind=row['kind']
@@ -512,12 +515,25 @@ for row in DATA:
             for j in (5,6):circle(a,h+j,b,2 if j==5 else 1,'oak_leaves')
         entity('interaction',a,h+1,b,['or.node','or.n'+str(i)],width=F(1.06),height=F(1.06),response=B(1))
     else:
-        if row['site'] not in WET:
-            box(a,h+1,b,a,h+3,b,'air')
+        box(a,h+1,b,a,h+3,b,'air')
+        if row['site'] in WET:
+            # Low vegetated spits, just above the water beside the fishing decks.
+            for u in range(-1,2):
+                for v in range(-1,2):
+                    box(a+u,h-3,b+v,a+u,h,b+v,['gravel','moss_block','sandstone'][row['r']])
         entity('marker',a,h+1,b,['or.hab']+(['or.pack'] if row['hunt'] else [])+(['or.'+row['phase']] if 'phase' in row else []),data=C(family=S(row['name'])))
 for i,d in enumerate(LANDMARKS):
     a,h,b=d['pos']
     entity('marker',a,h+1,b,['or.discovery'],data=C(idx=I(i)))
+# A navigable neighbour is insufficient if an atlas coordinate lies in a wall.
+for obj in DATA:
+    a,h,b=obj['pos']
+    column=blocks[:,b+HALF,a+HALF]
+    if obj['kind']=='node':
+        i=obj['id']
+        assert column[h-48+(i<9)]==block(NODES[i][3] if i<9 else 'water'),obj
+    else:
+        assert column[h-48]!=block('air') and not column[h-47:h-45].any(),obj
 assert len(ids)<256
 assert len({tuple(e['UUID']) for batch in entities.values() for e in batch})==sum(map(len,entities.values()))
 assert sum(e['id']=='minecraft:villager' for batch in entities.values() for e in batch)==1
@@ -607,8 +623,10 @@ def overview():
         corridor[min(b,d)+HALF-25:max(b,d)+HALF+26,min(a,c)+HALF-25:max(a,c)+HALF+26]=True
     lookup=np.zeros(256,dtype=bool)
     for k in ('air','fern','short_grass','azure_bluet','allium'):lookup[block(k)]=True
-    empty=lookup[blocks]
-    safe=empty[1:-1]&empty[2:]&~empty[:-2]&(blocks[:-2]!=block('water'))&corridor
+    # One layer at a time keeps the check below the heap budget.
+    safe=np.zeros((len(blocks)-2,size,size),dtype=bool)
+    for idx,layer in enumerate(blocks[:-2]):
+        safe[idx]=lookup[blocks[idx+1]]&lookup[blocks[idx+2]]&~lookup[layer]&(layer!=block('water'))&corridor
     seen=set()
     queue=deque([(0,71,0)])
     while queue:
@@ -619,14 +637,21 @@ def overview():
             if abs(p)>=BORDER//2 or abs(q)>=BORDER//2:continue
             for y in (h,h+1,h-1):
                 if y<49 or y>126 or not safe[y-49,q+HALF,p+HALF]:continue
-                if y>h and not empty[h-46,b+HALF,a+HALF]:continue
-                if y<h and not empty[h-47,q+HALF,p+HALF]:continue
+                if y>h and not lookup[blocks[h-46,b+HALF,a+HALF]]:continue
+                if y<h and not lookup[blocks[h-47,q+HALF,p+HALF]]:continue
                 if (p,y,q) not in seen:queue.append((p,y,q))
                 break
     bad=[]
     for obj in DATA+[dict(pos=(d["pos"][0],60,d["pos"][2]-6)) for d in EXTRA if d["extra"]=="vault"]+[dict(pos=p) for d in EXTRA if d["extra"]=="vault" for p in seals(d)]+[dict(pos=(int(e['Pos'][0]-.5),int(e['Pos'][1]-1),int(e['Pos'][2]-.5))) for batch in entities.values() for e in batch if 'or.res' in e['Tags'] or 'or.shop' in e['Tags']]:
         a,h,b=obj['pos']
         if not any((a+i,y,b+j) in seen for i in range(-2,3) for j in range(-2,3) for y in range(h,h+3)):bad.append(obj['pos'])
+    for r in range(3):
+        for k in ['altar',*BOSSES]:
+            a,h,b=here(r,k)
+            if (a,h+1,b) not in seen:bad.append((a,h,b))
+        for j in range(3):
+            for a,h,b in resonators(r,j):
+                if (a,h+1,b) not in seen:bad.append((a,h,b))
     print(len(seen),'reachable positions. Inaccessible locations:',bad,flush=True)
     if bad:raise RuntimeError('Routes need repair')
 if __name__=='__main__':

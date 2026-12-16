@@ -21,8 +21,11 @@ def settlement():
                menu(button('Primeros pasos',117),button('Reconstruir',130),button('Viajes',132),button('Caza',131)),
                say('Busca los dos resonadores de cada mazmorra y despierta a su alfa en el círculo.','aqua')]
         for j,key in enumerate(BOSSES):
-            bx,by,bz=here(r,key)
-            lines.append(say(f'Nv. {3+j*3} · {PLACES[key][1][r]} · {bx} / {by+1} / {bz} · '+BOSS_NAMES[r][j],'gray'))
+            bx,by,bz=here(r,'mine' if j==0 else key)
+            lines.append(say(f'Nv. {LEVELS[j]} · {PLACES[key][1][r]} · {bx} / {by+1} / {bz} · '+BOSS_NAMES[r][j],'gray'))
+        for k in ('hollow','altar'):
+            a,h,b=here(r,k)
+            lines.append(say(f'{PLACES[k][1][r]} · {a} / {h+1} / {b}','aqua'))
         fn('sage/'+str(r),*lines,menu('Victorias ',score('wins'),button('Guía',1)))
     fn('sage',close,*(test('realm',r+1,call('sage/'+str(r))) for r in range(3)))
     commons=dict(score=dict(name='#commons',objective='or.fund'))

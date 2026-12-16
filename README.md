@@ -1,10 +1,28 @@
-# Cobblemon ORIGINS · Tres Coronas · 0.12.0-alpha.1
+# Cobblemon ORIGINS · Tres Coronas · 0.13.0-alpha.1
 
 Los tres reinos parten de la **Ruina de las Tres Alas** en 0 / 71 / 0. Eira, la única sabia, orienta a todos junto al altar. La comunidad recupera el asentamiento con materiales de los ocho oficios. Cada reino tiene su propia cadena de mazmorras, cotos y recursos.
 
-El mundo ocupa 4.096 × 4.096 bloques pregenerados con un borde de 4.064. Incluye 115 lugares descubribles contando el asentamiento, 24 cotos de familias diferentes, 283 puntos de fauna, 495 nodos, nueve bóvedas menores y nueve Pokémon alfa. La entrega incluye un mundo limpio. Se conserva el relieve de la 0.9. Para las pruebas de esta versión usa la copia incluida y conserva las partidas anteriores por separado.
+El mundo ocupa 4.096 × 4.096 bloques pregenerados con un borde de 4.064. Incluye 124 lugares descubribles contando el asentamiento, 30 cotos de familias diferentes, 302 puntos de fauna, 531 nodos, nueve bóvedas menores y nueve Pokémon alfa. La entrega incluye un mundo limpio. Esta edición cambia el relieve, los accesos y las posiciones de los guardianes. Mezclar regiones antiguas con el nuevo datapack desajusta los encuentros. Para las pruebas de esta versión usa la copia incluida y conserva las partidas anteriores por separado.
 
 El océano rodea el continente. Cada reino recibe 3.000.000 de columnas de tierra y siete subbiomas. Se descuentan el agua y las 16.241 columnas del asentamiento compartido antes de levantar las estructuras. En el atlas, pulsa **Subbiomas** y selecciona una de las 21 marcas para ver el relieve, los recursos y los lugares de ese entorno.
+
+## Ruta de los tres altares
+
+Abre **ORIGINS-Tres-Coronas.html**, selecciona un reino y pulsa **Ruta 1–10**. El atlas marca nueve paradas en orden. La tercera señala la boca de la mina y la cuarta está en el subsuelo. Las coordenadas siguientes indican la posición de los pies del jugador.
+
+| Reino | Primer coto | Entrada de nivel 3 | Altar regional |
+|---|---|---|---|
+| Articuno | Senda de las Garras | −380 / 71 / −484 | 0 / 71 / −969 |
+| Zapdos | Claro de los Micelios | −578 / 71 / 300 | −940 / 71 / 560 |
+| Moltres | Barranco de las Huellas | 535 / 71 / 318 | 935 / 71 / 555 |
+
+1. **Niveles 1–3.** Sal por el ala de tu reino. Practica con la herramienta inicial, acepta la caza con `/trigger origins set 131` y entra en la mina cuando tengas nivel 3. Busca las dos galerías laterales. Sal del círculo de partículas cuando ataque el alfa.
+2. **Niveles 4–6.** Usa `/trigger origins set 187` para localizar el altar. Acércate a nueve bloques para consultar tu próximo destino. Puedes visitar el coto de caverna y fabricar suministros antes de ir al faro, al archivo o a la cripta. El segundo alfa lanza un anillo. Quédate en el centro o cruza el borde exterior.
+3. **Niveles 7–10.** Completa 45 acciones de progreso en total. Llega al huevo y evita los dos ejes de la cruz. Vuelve al altar de tu reino y usa `/trigger origins set 187` para recibir 24 fichas una vez por personaje.
+
+En cada recinto activa el resonador 1 y después el 2. El nivel, las victorias previas y ambas activaciones se comprueban por personaje. En el círculo usa `/trigger origins set 84`. Las salas son compartidas en el mundo. Puedes entrar solo o con un grupo del mismo reino.
+
+Se aplicó la distribución territorial de las 90 familias de la Etapa I a las apariciones, la pesca y los contratos. Esta versión conserva las 227 especies del sistema jugable anterior y sus reglas de vínculo. El catálogo de 231 especies y la revisión de las etapas vinculables siguen pendientes de integración.
 
 ## Instalación
 
@@ -74,7 +92,7 @@ Entra a un coto y abre `/trigger origins set 131`. Derrota a tres miembros de la
 
 ## Guías incluidas
 
-- **Mapas/** contiene una carta del continente y tres láminas regionales. Los números son referencias del índice, en orden independiente en cada lámina.
+- **Mapas/** contiene una carta del continente, un mapa de acceso a las mazmorras y tres láminas regionales. Los números son referencias del índice, en orden independiente en cada lámina.
 - **ORIGINS-Tres-Coronas.html** contiene el mapa interactivo. Pulsa **Explorar relieve 3D** en la ruina, en otro lugar o en un subbioma para girar la vista y cortar el terreno por altura. Busca una especie, pulsa una pieza y alterna entre el coste de la etapa y el total desde la base. Pulsa un componente para ver su profesión y llegar a sus recursos. Funciona sin conexión salvo los enlaces de referencia.
 - **ORIGINS-Atlas.html** describe las clases, vínculos y habilidades. **ORIGINS-Galeria.html** muestra la armería 3D. **ORIGINS-Blockbench.zip** contiene los proyectos editables.
 - **Tablas/** contiene siete CSV para revisar materiales, recetas, trabajos y posiciones. Para las partidas rigen esas tablas y el atlas de expedición. Los archivos TSV de diseño conservan nombres de familia históricos.

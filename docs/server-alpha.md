@@ -18,6 +18,7 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 | Consumir / vender un material especial | 86 / 87 | Sostén el objeto. La venta exige taller |
 | Especialidades / encargos de grado III | 88 / 98 | Taller |
 | Flechas / reparar equipo | 118 / 119 | Un listón I para 24 flechas. Un lingote I y un listón I para reparar una pieza dañada en la mano |
+| Consultar el altar y cerrar la ruta | 187 | Altar del reino a nueve bloques para recibir instrucciones o la recompensa |
 | Desafiar al guardián | 84 | A ocho bloques del centro del círculo, en tu reino |
 | Consultar obras / pedir ración | 130 / 134 | Eira / despensa terminada |
 | Caza / cancelar contrato | 131 / 135 | Dentro de un coto para aceptar |
@@ -28,7 +29,7 @@ Escribe `/trigger origins` para abrir la guía. Los números de esta página se 
 
 ## Recursos compartidos
 
-El mundo tiene 495 nodos en grupos de tres. Hay 159 en Articuno, 165 en Zapdos y 171 en Moltres si se cuentan las fronteras según la coordenada central de cada lugar. Golpea el bloque señalado con la herramienta de ORIGINS. En pesca, lanza la caña a las burbujas. No rompas el escenario.
+El mundo tiene 531 nodos en grupos de tres. Hay 171 en Articuno, 177 en Zapdos y 183 en Moltres si se cuentan las fronteras según la coordenada central de cada lugar. Golpea el bloque señalado con la herramienta de ORIGINS. En pesca, lanza la caña a las burbujas. No rompas el escenario.
 
 | Oficio | Grado I | Grado II | Grado III | Secundario |
 |---|---|---|---|---|
@@ -53,7 +54,7 @@ La tirada base de 1 a 100 suma 5 con una herramienta II o III y 7 a partir de 16
 
 ## Fauna y botín
 
-Hay 90 familias en 283 puntos de encuentro y 131 especies de aparición ordinaria. En minas, galerías y grutas puede aparecer un segundo ejemplar si hay espacio. La comprobación se repite cada 40 segundos con un jugador a 38 bloques o menos. Una familia ya presente a 36 bloques evita que se genere otra tanda. Los rastreos tienen 60 segundos de espera y atraen un ejemplar especial que no admite pacto.
+Hay 90 familias en 302 puntos de encuentro y 131 especies de aparición ordinaria. En minas, galerías y grutas puede aparecer un segundo ejemplar si hay espacio. La comprobación se repite cada 40 segundos con un jugador a 38 bloques o menos. Una familia ya presente a 36 bloques evita que se genere otra tanda. Los rastreos tienen 60 segundos de espera y atraen un ejemplar especial que no admite pacto.
 
 La baja directa atribuida al personaje sobre fauna marcada y sin entrenador tiene un 65 % de probabilidad de entregar una unidad de material propio, sin grado de calidad. Las victorias del sistema de combate por turnos de Cobblemon no forman parte de esta regla. Los Pokémon de otros jugadores y los ya vinculados quedan excluidos de los drops. Los materiales especiales se venden por 3, 7 o 15 fichas según su etapa.
 
@@ -61,7 +62,7 @@ Lleva las tijeras de Skinning en la mano secundaria al conseguir la baja para re
 
 ## Cotos y conducta
 
-Cada reino tiene ocho cotos con tres puntos de aparición de la familia destacada. En ellos la comprobación de reposición se hace cada 22 segundos. La generación se limita cuando ya hay tres ejemplares de esa familia cerca. Al aceptar un contrato a 30 bloques del centro, consigue tres bajas de la familia con tu personaje dentro de 33 bloques. Recibirás nueve fichas y podrás iniciar otro contrato tras un minuto.
+Cada reino tiene diez cotos con tres puntos de aparición de la familia destacada. En ellos la comprobación de reposición se hace cada 22 segundos. La generación se limita cuando ya hay tres ejemplares de esa familia cerca. Al aceptar un contrato a 30 bloques del centro, consigue tres bajas de la familia con tu personaje dentro de 33 bloques. Recibirás nueve fichas y podrás iniciar otro contrato tras un minuto.
 
 - Los agresivos se acercan desde 12 bloques y atacan por contacto.
 - Los territoriales reaccionan si te acercas a cuatro bloques o los hieres. Su persecución es más corta.
@@ -105,15 +106,15 @@ Los accesorios usan casillas existentes. Los efectos de acabado de mano o armadu
 
 Cada extracción o victoria válida avanza la experiencia. Los niveles 2 a 10 se alcanzan con 1, 3, 6, 10, 15, 21, 28, 36 y 45 acciones. El vínculo activo gana cinco puntos por acción hasta su tope personal.
 
-Antes de entrar al círculo de cada alfa, pasa a cuatro bloques o menos de sus dos resonadores. Los de la mina se encuentran en el túnel y los restantes al este y al oeste del círculo. Cada jugador conserva las activaciones. La persona que inicia el encuentro necesita ambas.
+Acércate a tres bloques o menos de cada resonador en orden. Las luces están numeradas. Cada jugador conserva las activaciones desde que cumple el nivel y las victorias de la etapa. El atlas muestra las coordenadas en el orden de paso. El resonador 2 se activa solo después del 1.
 
-| Reino | Nivel 3 | Nivel 6 | Nivel 9 |
+| Reino | Nivel 3 | Nivel 6 | Nivel 10 |
 |---|---|---|---|
 | Articuno | Glalie · Pozo de Cristal | Chandelure · Faro de las Ánimas | Mamoswine · Corona del Glaciar |
-| Zapdos | Aggron · Galería de Ferrita | Gengar · Archivo de la Tormenta | Luxray · Aguja de Tormenta |
-| Moltres | Garganacl · Cámara de Halita | Houndoom · Cripta de Ceniza | Hydreigon · Boca de la Caldera |
+| Zapdos | Lairon · Galería de Ferrita | Gengar · Archivo de la Tormenta | Luxray · Aguja de Tormenta |
+| Moltres | Naclstack · Cámara de Halita | Houndoom · Cripta de Ceniza | Hydreigon · Boca de la Caldera |
 
-Desafía a los alfas por orden. Sal del anillo de partículas antes de cada pulso. Cada alfa tiene su propio efecto. Si el personaje consigue la baja, los jugadores de esa corte en aventura dentro de 24 bloques del altar que cumplan el nivel y las victorias previas reciben 1, 2 o 3 sellos y 6, 12 o 18 fichas. La recompensa se basa en proximidad. El último alfa otorga un aura de 15 segundos. El huevo permanece en el santuario.
+Desafía a los alfas por orden. El primer pulso afecta un disco de radio 4. El segundo afecta la zona entre los radios 3 y 7. El tercero cubre una cruz de tres bloques de ancho. Cada alfa tiene su propio efecto. Si el personaje consigue la baja, los jugadores de esa corte en aventura dentro de 24 bloques del altar que cumplan el nivel, los dos resonadores y las victorias previas reciben 1, 2 o 3 sellos y 6, 12 o 18 fichas. La recompensa se basa en proximidad. El último alfa otorga un aura de 15 segundos. El huevo permanece en el santuario.
 
 ## La Ruina de las Tres Alas
 

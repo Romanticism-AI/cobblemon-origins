@@ -58,7 +58,7 @@ small{overflow-wrap:anywhere}#details h2{overflow-wrap:anywhere}.route{font-size
 button[data-slice]{background:#17463f;color:#fff9ea;border-color:#17463f}
 select{appearance:none;font:15px Arial,sans-serif;padding:0 30px 0 9px;background:#fffdf8 url("data:image/svg+xml,%3Csvg width='14' height='9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23143c38' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center}
 </style>
-<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.12</small></header>
+<header><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#f1cf91" stroke-width="1.7"><path d="M3 9 11 16 18 4 25 16 33 9 29 25 18 32 7 25Z M6 21 18 26 30 21 M18 13 21 18 18 21 15 18Z"/></svg><strong>ORIGINS</strong><span>Atlas de expedición</span><small>Minecraft 1.21.1　/　Alfa 0.13</small></header>
 <main><section>
 <div class="row spread"><h1>Tres Coronas</h1><small>4.096 × 4.096</small></div>
 <div class="row" id="realms"></div>
@@ -84,8 +84,9 @@ const attitude={passive:'Pasivo · no inicia ataques',hostile:'Agresivo · persi
 const homeLabel=s=>D.realms[s.r]+' · '+s.name;
 const neighbors=s=>s.pos[2]>0?[1,2]:s.pos[0]<0?[0,1]:[0,2];
 let selectedBio=-1;const terrain=atob(D.preview);
-const layers={all:'Panorama',bio:'Subbiomas',hunt:'Cotos',boss:'Alfas',vault:'Bóvedas',edge:'Fronteras',wild:'Hábitats',shops:'Talleres',ore:'Minería',wood:'Tala',crop:'Cultivo',fish:'Pesca'};
-const professions=['ore','wood','crop','fish'],within=(s,i)=>layer==='all'||layer==='hunt'&&s.hunt||layer==='boss'&&s.alpha||layer===s.extra||layer==='shops'&&['hub','camp','ford'].includes(s.site)||professions.includes(layer)&&nodes.some(n=>loc(n)===i&&Math.floor(n.id/3)===professions.indexOf(layer));
+const stages=['trail','hollow','mine','deep','altar','grotto','temple','high','peak'];
+const layers={all:'Panorama',route:'Ruta 1–10',bio:'Subbiomas',hunt:'Cotos',boss:'Alfas',altar:'Altares',vault:'Bóvedas',edge:'Fronteras',wild:'Hábitats',shops:'Talleres',ore:'Minería',wood:'Tala',crop:'Cultivo',fish:'Pesca'};
+const professions=['ore','wood','crop','fish'],within=(s,i)=>layer==='all'||layer==='route'&&stages.includes(s.site)||layer==='altar'&&s.site==='altar'||layer==='hunt'&&s.hunt||layer==='boss'&&s.alpha||layer===s.extra||layer==='shops'&&['hub','camp','ford'].includes(s.site)||professions.includes(layer)&&nodes.some(n=>loc(n)===i&&Math.floor(n.id/3)===professions.indexOf(layer));
 const shift=d=>d.phase==='day'?'Día':d.phase?'Noche':'Siempre';
 const crop=(v,min,max)=>Math.max(min,Math.min(max,v));
 function move(){
@@ -154,14 +155,15 @@ function markers(focus=[]){
  zoom=realm<0?1:[1.2,1.56,1.56][realm];ox=realm<0?0:[340,350,1210][realm];oz=realm<0?0:[150,1430,1430][realm];
  if(place&&tab==='sites'&&layer==='all'&&chosen.site!=='camp')center(chosen,3.4);else move();
  let style=([x,y,z])=>'left:'+((x+2048)/40.96)+'%;top:'+((z+2048)/40.96)+'%';
- el('path').style.visibility=layer==='bio'?'hidden':'visible';
+ el('path').style.visibility=layer==='edge'?'visible':'hidden';
  let h=sites.map((s,i)=>{
   let hub=s.site==='hub',boss=D.bosses.includes(s.site),shop=['camp','ford'].includes(s.site),mine=s.site==='mine';
   if(realm>=0&&s.r!==realm&&!hub&&!(s.extra==='edge'&&neighbors(s).includes(realm)))return '';
   if(!hub&&!within(s,i))return '';
-  let lab=hub?'✦':boss?'⚔':shop?'◆':mine?'⛏':s.hunt?'◈':({vault:'▣',edge:'◇',wild:'✣'})[s.extra]||'•',cl=hub?'hub':boss?'boss':shop?'strong':s.hunt?'hunt':s.extra||'';
+  let lab=s.site==='altar'?'✧':hub?'✦':boss?'⚔':shop?'◆':mine?'⛏':s.hunt?'◈':({vault:'▣',edge:'◇',wild:'✣'})[s.extra]||'•',cl=s.site==='altar'?'strong':hub?'hub':boss?'boss':shop?'strong':s.hunt?'hunt':s.extra||'';
+  if(layer==='route'&&!hub){lab=String(stages.indexOf(s.site)+1);cl=boss?'boss':'strong'}
   if(professions.includes(layer)&&!hub){lab=['⛏','♠','✿','≈'][professions.indexOf(layer)];cl='strong'}
-  if(realm<0&&layer==='all'&&!hub&&!boss&&!shop&&i!==place&&!s.hunt&&!['edge','vault'].includes(s.extra))cl+=' minor';
+  if(realm<0&&layer==='all'&&!hub&&s.site!=='altar'&&!boss&&!shop&&i!==place&&!s.hunt&&!['edge','vault'].includes(s.extra))cl+=' minor';
   return '<button title="'+s.name+'" aria-label="'+s.name+'" class="pin '+cl+(place===i?' current':'')+'" data-site="'+i+'" style="'+style(s.pos)+'">'+lab+'</button>'}).join('');
  if(layer==='bio'){
   h=D.biomes.map((d,i)=>realm>=0&&Math.floor(i/7)!==realm?'':'<button title="'+d.name+'" data-bio="'+i+'" class="district '+(i===selectedBio?'chosen':'')+'" style="'+style(d.pos)+'">'+(i+1)+'</button>').join('');
@@ -198,13 +200,26 @@ function sitesPanel(){
    return h
  }
  if(layer!=='all'){
+  if(layer==='route'){
+    let h='<small>Itinerario sugerido · 1 a 10</small><h2>De Tres Alas al huevo</h2><p>Elige un reino para ver sus nueve paradas. Los números indican el orden. Las marcas rojas son desafíos de grupo o en solitario.</p>';
+    const notes=['Ensaya las herramientas junto al sendero.','Acepta la primera caza. Tres bajas cuentan para el contrato.','Busca el descenso. Activa los dos resonadores en orden.','Nv. 3 · Sal del círculo.','Consulta la siguiente prueba con /trigger origins set 187.','Extrae hierro y cuarzo. Vuelve al taller para preparar la expedición.','Nv. 6 · Entra al ojo del anillo o aléjate.','Prepara las habilidades finales y alcanza 45 acciones de progreso.','Nv. 10 · Evita los dos ejes de la cruz. Regresa al altar para cerrar la ruta.'];
+    for(let r=0;r<3;r++){
+      if(realm!==-1&&r!==realm)continue;
+      h+='<h3>'+D.realms[r]+'</h3>';
+      stages.forEach((key,i)=>{
+        let id=loc({r,site:key}),t=sites[id];
+        h+=asRow(btn((i+1)+' · '+t.name+(t.alpha?' · '+t.alpha:''),'site',id))+'<p>'+notes[i]+'<br><small>'+xyz(t.pos)+'</small></p>';
+      });
+    }
+    return h;
+  }
   let matches=sites.filter((t,i)=>(realm<0||t.r===realm||t.extra==='edge'&&neighbors(t).includes(realm))&&within(t,i));
   let panel='<small>'+matches.length+' lugares</small><h2>'+(({hunt:'Cotos de caza',boss:'Mazmorras de Alfas',vault:'Bóvedas menores',edge:'Tierras de frontera',wild:'Hábitats de día y noche',shops:'Talleres y viajes',fish:'Muelles de pesca'})[layer]||layers[layer])+'</h2>';
   if(professions.includes(layer))panel+=asRow(D.nodes.map((t,i)=>Math.floor(i/3)===professions.indexOf(layer)?btn(icon(4000+i)+t[0],'mat',4000+i):'').join(''));
   if(layer==='fish')panel+='<div class="notice">Los 18 muelles albergan 90 remolinos. Abre un muelle para ver las especies, las coordenadas y los grados. En el juego consulta <code>/trigger origins set 185</code>.</div>';
   for(let r of [3,0,1,2]){
    let filtered=matches.filter(t=>t.r===r);if(!filtered.length)continue;
-   panel+='<h3>'+D.realms[r]+'</h3>'+filtered.map(t=>asRow(btn(t.name,'site',loc(t))+'<span class="muted">'+(t.alpha?'Alfa · '+t.alpha:t.hunt?t.hunt[0].toUpperCase()+t.hunt.slice(1):t.site==='hub'?'0 / 71 / 21':professions.includes(layer)?[...new Set(nodes.filter(u=>loc(u)===loc(t)&&Math.floor(u.id/3)===professions.indexOf(layer)).map(u=>u.name))].join(' · '):xyz(t.pos))+'</span>')).join('');
+   panel+='<h3>'+D.realms[r]+'</h3>'+filtered.map(t=>asRow(btn(t.name,'site',loc(t))+'<span class="muted">'+(t.alpha?'Nv. '+t.level+' · '+t.alpha:t.hunt?t.hunt[0].toUpperCase()+t.hunt.slice(1):t.site==='hub'?'0 / 71 / 21':professions.includes(layer)?[...new Set(nodes.filter(u=>loc(u)===loc(t)&&Math.floor(u.id/3)===professions.indexOf(layer)).map(u=>u.name))].join(' · '):xyz(t.pos))+'</span>')).join('');
   }
   return panel;
  }
@@ -216,7 +231,9 @@ function sitesPanel(){
  }
  let h='<small>'+D.realms[s.r]+'　/　X Y Z　'+xyz(s.pos)+'</small><h2>'+s.name+'</h2><p>'+s.desc+'</p>';
  h+=asRow(reliefButton(place+21)+btn(D.biomes[s.biome].name+' · Explorar subbioma','bio',s.biome));
- if(boss>=0)h+='<div class="notice">'+D.names[s.r][boss]+' · Nivel '+(3+3*boss)+'<p>Activa los dos resonadores y usa <code>/trigger origins set 84</code> en el círculo.</p>'+s.res.map(p=>'<div>✧ '+xyz(p)+'</div>').join('')+'</div>';
+ if(stages.includes(s.site))h+=asRow(btn('Ver ruta 1–10','layer','route'));
+ if(s.site==='altar')h+='<div class="notice">Consulta el siguiente desafío con <code>/trigger origins set 187</code>. Regresa tras tu tercera victoria para recibir 24 fichas una vez.</div>'+sites.filter(t=>t.r===s.r&&t.alpha).map(t=>asRow(btn('Nv. '+t.level+' · '+t.alpha,'site',loc(t))+' '+t.name)).join('');
+ if(boss>=0)h+='<div class="notice">'+D.names[s.r][boss]+' · Nivel '+s.level+'<p>Acceso · '+xyz(s.entry)+'</p><p>'+s.trial+'</p><p>Activa los resonadores en orden y usa <code>/trigger origins set 84</code> en el círculo.</p>'+s.res.map(p=>'<div>✧ '+xyz(p)+'</div>').join('')+'</div>';
  if(s.hunt)h+='<div class="notice"><b>Coto de '+s.hunt[0].toUpperCase()+s.hunt.slice(1)+'</b><p>'+attitude[D.behavior[s.hunt]]+'</p><code>/trigger origins set 131</code><p>Consigue tres bajas de la familia en el coto para recibir nueve fichas.</p></div>';
  if(['camp','ford'].includes(s.site))h+='<p>Descubre el puesto a pie. El viaje de vuelta a la ruina es gratuito. Usa <code>/trigger origins set 132</code>.</p>';
  h+='<div class="mapbar">'+btn('Plano local','zoom',0)+'<span class="muted">'+s.direction+' · '+s.distance+' bloques en línea recta desde Tres Alas</span></div>';
@@ -289,7 +306,7 @@ function choose(d){
  if(d.tab){tab=d.tab;layer='all'}
  if(d.layer){selectedBio=-1;layer=d.layer;tab='sites';place=realm<0?0:loc({site:'camp',r:realm})}
  if(d.site!==undefined){layer='all';tab='sites';place=+d.site;if(place===0)realm=-1;else if(realm>=0)realm=sites[place].r}
- if(d.realm!==undefined){realm=+d.realm;tab='sites';place=realm>=0?loc({r:realm,site:'camp'}):0;selectedBio=-1;if(layer!=='bio'||realm<0)layer='all'}
+ if(d.realm!==undefined){const route=layer==='route';realm=+d.realm;tab='sites';place=realm>=0?loc({r:realm,site:'camp'}):0;selectedBio=-1;if(!route&&(layer!=='bio'||realm<0))layer='all'}
  if(d.mon){realm=-1;layer='all';species=+d.mon;tab='dex'}
  if(d.cat)category=d.cat;
  if(d.mat){realm=-1;layer='all';if(+d.mat<1000){species=+d.mat;tab='dex'}else{material=+d.mat;tab='craft'}}

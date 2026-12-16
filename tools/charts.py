@@ -8,14 +8,14 @@ from cosmetics import BUILD
 PAPER='#f6f2e6'
 INK='#153a36'
 GOLD='#f7d499'
-colors={'Alfa':'#982f23','Coto':'#935414','Bóveda':'#60457e','Frontera':'#1b5e76','Hábitat':'#286641','Taller':'#2a414b','Paraje':'#2c524c'}
+colors={'Altar':'#116579','Alfa':'#982f23','Coto':'#935414','Bóveda':'#60457e','Frontera':'#1b5e76','Hábitat':'#286641','Taller':'#2a414b','Paraje':'#2c524c'}
 @lru_cache(None)
 def font(n,bold=False,serif=False):
     name='DejaVu'+('Serif' if serif else 'Sans')+('-Bold' if bold else '')+'.ttf'
     try:return ImageFont.truetype(name,n)
     except OSError:return ImageFont.load_default(size=n)
 def label(d):
-    return ('Alfa' if d['site'] in BOSSES else 'Coto' if d['hunt'] else 'Taller' if d['site'] in ('camp','ford')
+    return ('Altar' if d['site']=='altar' else 'Alfa' if d['site'] in BOSSES else 'Coto' if d['hunt'] else 'Taller' if d['site'] in ('camp','ford')
             else {'vault':'Bóveda','edge':'Frontera','wild':'Hábitat'}.get(d.get('extra'),'Paraje'))
 def plots():
     terrain=Image.open(BUILD/'relief.png').convert('RGB')
@@ -28,7 +28,7 @@ def plots():
         def txt(x,y,s,n=20,c=INK,bold=False,serif=False,anchor='lm'):
             draw.text((x,y),s,font=font(n,bold,serif),fill=c,anchor=anchor)
         draw.rectangle((0,0,im.width,166),INK)
-        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.12      /      0'+str(r+1),21,GOLD,True)
+        txt(M,38,'O R I G I N S     /     T R E S   C O R O N A S      •      0.13      /      0'+str(r+1),21,GOLD,True)
         txt(M,104,realm+'     /     '+['Tierras del deshielo','Cuenca del trueno','Dominio de la caldera'][r],54,PAPER,False,True)
         txt(im.width-M,46,'NORTE   ↑       •       1 px = 1 bloque',24,PAPER,True,anchor='rm')
         txt(im.width-M,107,'X aumenta al este     /     Z aumenta al sur     /     Coordenadas X, Z',23,GOLD,anchor='rm')
@@ -53,7 +53,7 @@ def plots():
         lx,ly=(M,T+H+70) if not r else (M+W+52,T+18)
         txt(lx,ly,'00    Ruina de las Tres Alas    /    Eira y taller compartido',25,INK,True)
         txt(lx,ly+45,'Los números identifican lugares. Los recursos corresponden a nodos activos o en regeneración.',21)
-        cols,count=(3,15) if not r else (2,21)
+        cols,count=(3,15) if not r else (2,23)
         assert len(local)<=cols*count
         def badge(x,y,id,color):
             draw.ellipse((x-21,y-21,x+21,y+21),color,'#fffaeb',3)
@@ -63,7 +63,7 @@ def plots():
             cat=label(d)
             color=colors[cat]
             badge(*mapxy(x,z),i+1,color)
-            a,b=lx+23+(i//count)*(1290 if not r else 660),ly+128+(i%count)*(68 if not r else 119)
+            a,b=lx+23+(i//count)*(1290 if not r else 660),ly+128+(i%count)*(68 if not r else 112)
             badge(a,b,i+1,color)
             X=a+(1190 if not r else 580)
             txt(a+35,b-12,d['name'],22,INK,True)
@@ -90,7 +90,7 @@ def continent(areas):
     def text(x,y,s,n,col=INK,b=False,serif=False,anchor='lm'):
         d.text((x,y),s,font=font(n,b,serif),fill=col,anchor=anchor)
     d.rectangle((0,0,3000,176),INK)
-    text(68,48,'O R I G I N S      /      A T L A S   D E   C A M P O      •      0.12',23,GOLD,True)
+    text(68,48,'O R I G I N S      /      A T L A S   D E   C A M P O      •      0.13',23,GOLD,True)
     text(65,116,'Tres Coronas',67,PAPER,False,True)
     text(2930,58,'21 SUBBIOMAS     /     3 REINOS      •      NORTE ↑',25,PAPER,True,False,'rm')
     text(2930,114,'4.096 × 4.096 bloques    ·    1 píxel por cada 2 bloques',29,GOLD,False,False,'rm')
@@ -132,3 +132,54 @@ def continent(areas):
     text(64,2360,'SUPERFICIE TERRESTRE    /    9.000.000 de bloques antes de las construcciones. Se excluyen el agua y el asentamiento común.',24,PAPER)
     text(2930,2360,'X  →  ESTE     •     Z  ↓  SUR',22,GOLD,True,False,'rm')
     im.save(BUILD/'Continente.png')
+
+
+def pilgrimage():
+    """Field reference for reaching a mine entrance, altar or open court."""
+    from lands import here,LEVELS
+    chart=Image.new('RGB',(2200,1450),PAPER)
+    side=1450
+    with Image.open(BUILD/'relief.png') as relief:
+        chart.paste(relief.resize((side,side),Image.Resampling.LANCZOS))
+    d=ImageDraw.Draw(chart)
+    hues=['#225476','#235239','#923b21']
+    def line(x,y,label,n,ink=INK,bold=False,anchor='lm',serif=False):
+        d.text((x,y),label,fill=ink,font=font(n,bold,serif),anchor=anchor)
+    def pin(x,y,tag,c,rad):
+        if tag=='A':
+            points=[(x-rad-5,y),(x,y-rad-5),(x+rad+5,y),(x,y+rad+5)]
+            d.polygon(points,fill=c,outline=GOLD,width=4)
+        else:
+            d.ellipse((x-rad,y-rad,x+rad,y+rad),fill=c,outline=PAPER,width=4)
+        line(x,y,tag,round(rad*1.05),PAPER,True,'mm')
+    def mark(a,b,tag,c):
+        pin(round((a+HALF)*side/4096),round((b+HALF)*side/4096),tag,c,30)
+    mark(0,0,'0',INK)
+    line(54,62,'O R I G I N S     /     T R E S   C O R O N A S',23,PAPER,True)
+    line(side-50,63,'N  ↑',31,PAPER,True,'rm')
+    line(55,1359,'512 bloques',24,PAPER)
+    for i in range(4):
+        d.rectangle((55+45*i,1390,100+45*i,1400),GOLD if i%2 else PAPER)
+    d.rectangle((side,0,2200,200),INK)
+    line(1502,49,'GUÍA DE CAMPO     /     VERSIÓN 0.13',22,GOLD,True)
+    line(1500,127,'La ruta de los alfas',55,PAPER,serif=True)
+    line(1504,253,'0   Tres Alas     ·     A   Altar del reino',29,INK,True)
+    line(1504,300,'Los números señalan el nivel de acceso.',26)
+    for r,name in enumerate(REALMS):
+        t=372+r*326
+        c=hues[r]
+        d.line((1504,t-23,2147,t-23),fill=c,width=3)
+        line(1502,t+23,name,42,c,False,'lm',True)
+        line(2145,t+26,'X    /    Z',23,c,True,'rm')
+        for j,k in enumerate(['mine','temple','peak','altar']):
+            x,_,z=here(r,k)
+            label=str(LEVELS[j]) if j<3 else 'A'
+            mark(x,z,label,c)
+            h=t+92+54*j
+            pin(1528,h,label,c,21)
+            desc=ALPHAS[r][j] if j<3 else 'Altar de '+name
+            line(1578,h,desc,29,INK,True)
+            line(2144,h,f'{x}   /   {z}'.replace('-','−'),28,INK,False,'rm')
+    line(1505,1353,'Nivel 3   ·   La marca indica la entrada de la mina.',24,INK,True)
+    line(1505,1399,'Activa las dos luces en orden antes de combatir.',24)
+    chart.save(BUILD/'ORIGINS-Ruta-0.13.png')

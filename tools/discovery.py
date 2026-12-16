@@ -64,7 +64,11 @@ def discovery():
         detail=d['desc']
         if d["hunt"]:detail+=" " + 'Coto de '+d['hunt'].title()+' · /trigger origins set 131'
         if cave:detail+=' Baja por la escalera del sur. Pisa las dos luces y vuelve al oro.'
-        if k in BOSSES:detail+=" " + 'Guardián · '+ALPHAS[r][BOSSES.index(k)]+' · /trigger origins set 84'
+        if k in BOSSES:
+            j=BOSSES.index(k)
+            detail+=f' Nv. {LEVELS[j]} · {ALPHAS[r][j]}. '+TRIALS[r][j]+' /trigger origins set 84'
+        if k=='mine':detail+=' Nv. 3. '+TRIALS[r][0]
+        if k=='altar':detail+=' /trigger origins set 187'
         fn('discover/first/'+str(i),f'tag @s add {tag}','scoreboard players add @s or.disc 1',
            test('muted',1,'return 0'),put('silence',16),*banner(d['name'],'✦ '+label,COLORS[r]),say(detail,'aqua'))
         if not cave:continue

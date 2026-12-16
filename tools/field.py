@@ -139,14 +139,30 @@ def boss_patterns():
         pts=[]
         techniques=['Helada','Lumbre espectral','Alud','Coraza de hierro','Maleficio','Descarga','Salmuera','Aullido','Tormenta oscura']
         ailments=['slowness 3 1','weakness 4 0','slowness 2 3','mining_fatigue 3 0','darkness 3 0','slowness 2 2','hunger 5 1','weakness 5 0','blindness 2 0']
-        pts.append('title @a[distance=..18,gamemode=adventure] actionbar '+json.dumps(dict(text=techniques[i]+' · ¡Sal del círculo!',color='gold'),ensure_ascii=False))
-        for k in range(20):
-            angle=math.pi*k/10
-            pts.append(f'particle minecraft:{["snowflake","electric_spark","flame"][r]} ~{math.cos(angle)*scale:.2f} ~0.7 ~{math.sin(angle)*scale:.2f} 0 0.2 0 0.02 2')
+        # The displayed geometry and the damage selectors share their radii.
+        # Mine: clear the center. Ruin: enter the eye or step out. Summit: leave both axes.
+        particle=['snowflake','electric_spark','flame'][r]
+        hint=['Sal del círculo','Entra al centro o aléjate','Sal de la cruz'][j]
+        pts.append('title @a[distance=..18,gamemode=adventure] actionbar '+json.dumps(dict(text=techniques[i]+' · '+hint,color='gold'),ensure_ascii=False))
+        if j<2:
+            radii=[scale] if not j else [3,7]
+            outline=[(math.cos(k*math.pi/12)*radius,math.sin(k*math.pi/12)*radius)
+                     for radius in radii for k in range(24)]
+            hit='@a[distance='+('..4' if not j else '3..7')+',gamemode=adventure]'
+        else:
+            outline=[p for k in range(-8,9) for t in (-1.5,1.5) for p in [(k,t),(t,k)]]
+            hit='@a[tag=or.cross,gamemode=adventure,distance=..10]'
+        for dx,dz in outline:
+            pts.append(f'particle minecraft:{particle} ~{dx:.2f} ~0.4 ~{dz:.2f} 0 0.15 0 0.02 2')
         fn('warning/'+str(i),*pts)
-        hit=f'@a[distance=..{scale},gamemode=adventure]'
-        fn('pulse/'+str(i),put('pulse',0),
+        mark=[]
+        if j==2:
+            mark=['tag @a[distance=..12] remove or.cross']
+            mark.extend(f'execute positioned ~{x} ~-2 ~{z} run tag @a[dx={w},dy=4,dz={d},gamemode=adventure] add or.cross'
+                        for x,z,w,d in [(-8.5,-1.5,16,2),(-1.5,-8.5,2,16)])
+        fn('pulse/'+str(i),put('pulse',0),*mark,
            f'effect give {hit} '+ailments[i]+' true',
-           f'execute as {hit} run damage @s {j+2} minecraft:magic')
+           f'execute as {hit} run damage @s {j+2} minecraft:magic',
+           'tag @a[distance=..12] remove or.cross' if j==2 else '')
         functions[f'boss/keep{i}'].extend([test('pulse',f'{24-j*3}..{31-j*3}',call('warning/'+str(i))),
             test('pulse',str(32-j*3)+'..',call('pulse/'+str(i)))])

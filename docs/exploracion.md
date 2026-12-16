@@ -1,4 +1,4 @@
-# Atlas de expedición · 0.12
+# Atlas de expedición · 0.13
 
 ## Cómo leer el continente
 
@@ -8,7 +8,7 @@ Abre **Subbiomas** en el atlas para aislar un distrito. El límite destacado y e
 
 ### Cortes de terreno
 
-Abre **Explorar relieve 3D** en el atlas con un navegador actualizado. Cada uno de los 115 lugares y los 21 subbiomas tiene una sección de 128 × 128 columnas leída de las regiones del guardado. La vista incluye los bloques de Y 48 a Y 127, con colores de mapa y cubos para formas parciales. Los personajes y la iluminación del cliente quedan fuera. En la Mina del Eco pulsa **Subsuelo** y ajusta el corte entre Y 58 e Y 69 para recorrer el descenso y observar las vigas. En las áreas abiertas usa la rueda y arrastra para ver las copas y los cambios de pendiente. Gira en pasos de 90°.
+Abre **Explorar relieve 3D** en el atlas con un navegador actualizado. Cada uno de los 124 lugares y los 21 subbiomas tiene una sección de 128 × 128 columnas leída de las regiones del guardado. La vista incluye los bloques de Y 48 a Y 127, con colores de mapa y cubos para formas parciales. Los personajes y la iluminación del cliente quedan fuera. En la Mina del Eco pulsa **Subsuelo** y ajusta el corte entre Y 58 e Y 69 para recorrer el descenso y observar las vigas. En las áreas abiertas usa la rueda y arrastra para ver las copas y los cambios de pendiente. Gira en pasos de 90°.
 
 La Ruina de las Tres Alas conserva tres arquerías interrumpidas. El hielo, el cobre oxidado y la arenisca señalan cada salida. Los claros de los primeros parajes respetan los grupos de fauna y las zonas de extracción. En sus márgenes crecen abetos, robles y acacias según el reino.
 
@@ -18,7 +18,7 @@ Para comparar territorios a pie, prueba estas tres lecturas del relieve.
 - **Zapdos**. La Dehesa de las abejas deja ver referencias lejanas. El Bosque de gigantes las oculta con varias alturas de copa y raíces anchas. En la Marisma del loto los bancos de arcilla, el manglar y los brazos de agua dividen el paso.
 - **Moltres**. Las dunas orientan por sus crestas paralelas. Las barrancas forman escalones de arenisca con estratos amarillos. La depresión de la caldera se distingue por su borde anular y las Salinas de nácar por las costras claras del litoral.
 
-Los biomas de Minecraft, la forma del terreno y los puntos de fauna son capas distintas. Los 21 nombres del atlas describen paisajes personalizados. El HUD del servidor registra los 115 lugares de interés y los reinos. Los 21 distritos no añaden recompensas repetibles.
+Los biomas de Minecraft, la forma del terreno y los puntos de fauna son capas distintas. Los 21 nombres del atlas describen paisajes personalizados. El HUD del servidor registra los 124 lugares de interés y los reinos. Los 21 distritos no añaden recompensas repetibles.
 
 ## Una ruina para tres comunidades
 
@@ -32,7 +32,7 @@ Los muros de las otras construcciones conservan la huella de su antigua función
 |---|---|---|
 | Articuno y Zapdos | Nieve y hielo azul dan paso a raíces, suelo de musgo y dosel | Star Quartz en la Garganta de la Piedra Azul. Sage en la Turbera de las Centellas |
 | Articuno y Moltres | Del nevero se pasa a escoria oscura, costras blancas y tierra roja | Sun Lily en el Jardín de Fumarolas. Iron en el Pedernal de la Nieve |
-| Zapdos y Moltres | La copa cerrada se interrumpe frente a las mesas de arenisca | Ironwood en Raíces de Carbón. Cedar en el Soto de las Dos Lluvias |
+| Zapdos y Moltres | Un cauce con brazos secundarios separa los suelos húmedos de los abanicos de grava y arenisca | Ironwood en Raíces de Carbón. Cedar en el Soto de las Dos Lluvias |
 
 Son lugares de encuentro opcionales. Los nodos funcionan con la misma reserva y regeneración que en el interior. Los seis tipos de material también aparecen lejos del límite. La persona que llegue primero puede ocupar un nodo, pero nadie debe controlar el paso para que su reino consiga un ingrediente.
 
@@ -68,7 +68,31 @@ La entrada de cada bóveda menor está en el lado sur. Los sellos del este y del
 | Zapdos | Rueda del batán, cubas del colmenar, bornes del aljibe | Cedar, Sage, Iron |
 | Moltres | Bastidores del secadero, chimeneas del horno, arcos del acueducto | Sage, Star Quartz, Ironwood |
 
-Los nueve guardianes principales están separados por al menos 838,69 bloques horizontales, redondeados a centésimas. La menor distancia se da entre la Galería de Ferrita y la Aguja de Tormenta. La progresión de desafíos sigue los niveles 3, 6 y 9 de cada reino. Puedes explorar antes. Usa los dos resonadores y el círculo para iniciar el combate. Se mantienen tres tipos de recinto compartidos entre reinos, con materiales y estructuras propias de cada lugar.
+## Ruta de los guardianes
+
+La distancia entre cámaras se mide en el plano horizontal. Los dos alfas más cercanos de todo el mapa son Glalie y Lairon, a 897,57 bloques. Dentro de un reino, la mínima es de 977,66 bloques entre la Galería de Ferrita y la Aguja de Tormenta. La primera cámara queda a 673–716 bloques de Tres Alas. El recorrido a pie es más largo por los cauces, desniveles y desvíos.
+
+| Reino y nivel | Lugar y alfa | Función en el paisaje | Recorrido de los resonadores |
+|---|---|---|---|
+| Articuno 3 | Pozo de Cristal · Glalie | El hielo invade una explotación al pie del circo. Snorunt ocupa la rampa de entrada. | Galería este y derrumbe oeste |
+| Articuno 6 | Faro de las Ánimas · Chandelure | La antigua luz guía a los viajeros hacia la colonia de Litwick que quedó en el fiordo. | Lente al NO y muelle al SE |
+| Articuno 10 | Corona del Glaciar · Mamoswine | El guardián protege el paso desde los pastos de Swinub hasta el hielo permanente. | Aguja SO y espolón NE |
+| Zapdos 3 | Galería de Ferrita · Lairon | El hierro de los rieles atrae a los Aron. Una rama del descenso lleva al torno. | Ramal sur y torno norte |
+| Zapdos 6 | Archivo de la Tormenta · Gengar | Una descarga abrió la cubierta. Las sombras se ocultan entre estantes y cobre. | Depósito SO y colector NE |
+| Zapdos 10 | Aguja de Tormenta · Luxray | El risco conductor domina las praderas de Shinx y el bosque húmedo. | Toma NO y colector SE |
+| Moltres 3 | Cámara de Halita · Naclstack | La concentración de sal alimenta una colonia de Nacli bajo las dunas. | Dos cubas del sur, de arriba abajo |
+| Moltres 6 | Cripta de Ceniza · Houndoom | La jauría de los Campos de Escoria ocupa los nichos cálidos de los hornos. | Nicho NO y urna SE |
+| Moltres 10 | Boca de la Caldera · Hydreigon | La roca negra prolonga hasta el cráter el hábitat subterráneo de Deino. | Chimenea SO y respiradero NE |
+
+El primer combate enseña a salir de un área. El segundo permite esquivar hacia el interior o hacia fuera. El tercero obliga a desplazarse en diagonal. La advertencia se dibuja alrededor del alfa, que puede moverse. Si el grupo abandona el recinto, el encuentro se reinicia tras 120 comprobaciones con la zona cargada. El huevo permanece en letargo. El altar regional reconoce las tres victorias y paga 24 fichas una vez.
+
+## Hábitats recuperados
+
+- **Articuno** conserva una ribera templada entre el bosque de alerces y el deshielo. En el antiguo invernadero la nieve atraviesa la techumbre de vidrio. En la Cueva de los Ecos, Zubat se refugia bajo el hielo y el cuarzo.
+- **Zapdos** recibe a Turtwig y Dreepy en el Lago de la Lluvia y a Lotad en la Marisma del Junco. Los remolinos se ajustaron a esa distribución. Los canales del molino sostienen el huerto. Joltik coloniza la Sima de la Seda.
+- **Moltres** conserva agua dulce en los oasis, la acequia y el borde de la laguna. Psyduck ocupa el coto de la laguna. Dwebble aprovecha las lajas de arenisca del Abrigo de los Caparazones. Los bancales de sal y los afloramientos de basalto mantienen abierta la vista entre bosquetes.
+
+Las capas de clima y relieve se mezclan cerca de las divisorias. El río, las crestas y los collados son transitables. El atlas solo dibuja los límites de registro del HUD cuando seleccionas **Fronteras**. Los turnos de aparición y los recursos renovables modelan la actividad local. Las especies carecen de una simulación de reproducción o de depredación autónoma.
 
 ## Referencias de diseño
 

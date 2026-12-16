@@ -36,28 +36,51 @@ def behavior():
        'damage '+target(2.1)+' 1 minecraft:mob_attack by @s')
     functions['boss/keep'].append(call('ai/think'))
 
+def shrines():
+    functions['menu'].append(test('temp',187,call('shrine')))
+    functions['guide'].append(menu(button('Altar de mi reino',187)))
+    fn('shrine',*(test('realm',r+1,call('shrine/'+str(r))) for r in range(3)))
+    for r,name in enumerate(REALMS):
+        x,y,z=here(r,'altar')
+        lines=[say(f'Altar de {name} · {x} / {y+1} / {z}','aqua'),
+               guard(f'entity @e[tag=or.altar{r},distance=..9]','Acércate a la ruina de tu reino.')]
+        for j,key in enumerate(BOSSES):
+            a,h,b=here(r,'mine' if j==0 else key)
+            text=f'Nv. {LEVELS[j]} · {ALPHAS[r][j]} · {a} / {h+1} / {b}. '+TRIALS[r][j]
+            lines.append(test('wins',j,'return run '+say(text,'gold')))
+        fn('shrine/'+str(r),*lines,guard('score @s or.wins matches 3..','Faltan desafíos.'),
+           'execute if entity @s[tag=or.consecrated] run return run '+say('Tu ofrenda ya protege este valle.'),
+           'tag @s add or.consecrated','scoreboard players add @s or.ore 24',
+           'playsound minecraft:block.beacon.activate player @s ~ ~ ~ 0.8 1',
+           'particle minecraft:happy_villager ~ ~1 ~ 1.5 1 1.5 0 50',
+           say('Juramento de '+name+' · Tres victorias. Recibes 24 fichas por tu primera ofrenda.','gold'))
+
+
 def guardians():
+    shrines()
     fn('challenge',*(f'execute if entity @e[tag=or.boss{i},distance=..8] run return run function origins:boss/start{i}' for i in range(9)),say('Acércate al círculo del alfa.'))
     for i in range(9):
         r,j=divmod(i,3)
         a,h,b=here(r,BOSSES[j])
         name=BOSS_NAMES[r][j]
         mon=ALPHAS[r][j].lower()
+        sx,_,sz=boss_spawn(r,j)
         for k in (0,1):
             mark=f'or.res{i}_{k}'
-            functions['tick'].append(f'execute if score #hud or.clock matches 0 as @e[tag={mark}] at @s as @a[tag=!{mark},distance=..4,gamemode=adventure,scores={{or.realm={r+1}}}] run function origins:res/{i}_{k}')
+            prior=f',tag=or.res{i}_0' if k else ''
+            functions['tick'].append(f'execute if score #hud or.clock matches 0 as @e[tag={mark}] at @s as @a[tag=!{mark}{prior},distance=..3,gamemode=adventure,scores={{or.realm={r+1},or.lv={LEVELS[j]}..,or.wins={j}..}}] run function origins:res/{i}_{k}')
             fn(f'res/{i}_{k}',f'tag @s add {mark}',say(name+' · Resonador '+str(k+1)+' activado.','aqua'),
                'playsound minecraft:block.amethyst_block.chime player @s ~ ~ ~ 0.8 1')
         # Use a separate boss tag. Never award ordinary drops, allow study or take a player's companion.
         selector='@e[type=cobblemon:pokemon,tag=!or.wild,tag=!or.bound,tag=!or.champion,distance=..1.45,limit=1,sort=nearest,nbt={Pokemon:{Species:"cobblemon:'+mon+'",PokemonData:["uncatchable"],PokemonOriginalTrainerType:"NONE"}}]'
         new='@e[type=cobblemon:pokemon,tag=or.champion'+str(i)+',distance=..2,limit=1]'
         fn(f'boss/start{i}',guard(f'score @s or.realm matches {r+1}','Este alfa custodia otro reino.'),
-           guard(f'score @s or.lv matches {3+j*3}..','Necesitas nivel '+str(3+j*3)+'.'),
+           guard(f'score @s or.lv matches {LEVELS[j]}..','Necesitas nivel '+str(LEVELS[j])+'.'),
            guard(f'score @s or.wins matches {j}..','Vence primero al alfa anterior.'),
-           guard(f'entity @s[tag=or.res{i}_0,tag=or.res{i}_1]','Activa ambos resonadores. '+('Recorre la galería señalizada.' if j==0 else 'Busca al este y al oeste del altar.')),
+           guard(f'entity @s[tag=or.res{i}_0,tag=or.res{i}_1]','Activa ambos resonadores. '+TRIALS[r][j]),
            'execute if entity @e[tag=or.champion,distance=..40] run return run '+say('Ya hay un desafío en curso.'),
            f'execute if entity @e[tag=or.boss{i},scores={{or.wait=1..}},distance=..8] run return run '+say('El altar recupera energía.'),
-           f'execute positioned {a+.5} {h+1} {b+3.5} run function origins:boss/birth{i}')
+           f'execute positioned {sx+.5} {h+1} {sz+.5} run function origins:boss/birth{i}')
         fn(f'boss/birth{i}',f'function origins:encounter/spawn {{species:"{mon}",level:{[9,15,22][j]}}}',
            guard('entity '+selector,'El alfa no pudo aparecer. Vuelve a intentarlo.'),
            f'tag {selector} add or.champion{i}',f'tag {new} add or.champion',f'tag {new} add or.hostile',
@@ -69,7 +92,7 @@ def guardians():
            'effect give @s instant_health 1 7 true','effect give @s glowing infinite 0 true',
            put('idle',0),put('pulse',0),put('bite',4))
         fn(f'boss/win{i}',f'advancement revoke @s only origins:boss/win{i}',
-           f'execute positioned {a} {h+1} {b} as @a[distance=..24,scores={{or.realm={r+1},or.lv={3+j*3}..,or.wins={j}..}},gamemode=adventure] run function origins:boss/reward{i}')
+           f'execute positioned {a} {h+1} {b} as @a[tag=or.res{i}_0,tag=or.res{i}_1,distance=..24,scores={{or.realm={r+1},or.lv={LEVELS[j]}..,or.wins={j}..}},gamemode=adventure] run function origins:boss/reward{i}')
         fn(f'boss/reward{i}',test('wins',j,put('wins',j+1)),give(4027,j+1),'scoreboard players add @s or.ore '+str(6+6*j),call('progress'),
            say(name+' · '+('El huevo permanece en letargo.' if j==2 else 'Sello recuperado.')),
            'effect give @s glowing 15 0 true' if j==2 else '')

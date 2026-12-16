@@ -72,11 +72,11 @@ rookidee	Priest	Flying	zapdos	Rookidee,Corvisquire,Corviknight	Rookidee,Corvisqu
 larvitar	Warrior	Rock,Ground	moltres	Larvitar,Pupitar,Tyranitar	Larvitar	Canteras rojas	territorial	Obsidian Plate	Rock Slide
 rhyhorn	Warrior	Ground,Rock	moltres	Rhyhorn,Rhydon,Rhyperior	Rhyhorn,Rhydon	Mesetas	territorial	Drill Shard	Rock Blast
 gible	Warrior	Dragon,Ground	moltres	Gible,Gabite,Garchomp	Gible,Gabite	Cañones	territorial	Jet Scale	Dragon Claw
-turtwig	Warrior	Grass	moltres	Turtwig,Grotle,Torterra	Turtwig	Oasis arbolados	territorial	Ancient Bark	Wood Hammer
+turtwig	Warrior	Grass	zapdos	Turtwig,Grotle,Torterra	Turtwig	Bosques ribereños	territorial	Ancient Bark	Wood Hammer
 cyndaquil	Rogue	Fire	moltres	Cyndaquil,Quilava,Typhlosion	Cyndaquil,Quilava	Respiraderos	evasive	Cinder Pelt	Flame Wheel
 houndour	Rogue	Dark,Fire	moltres	Houndour,Houndoom	Houndour	Páramo de ceniza	evasive	Ash Horn	Bite
 sandile	Rogue	Ground,Dark	moltres	Sandile,Krokorok,Krookodile	Sandile	Dunas	evasive	Dune Tooth	Crunch
-dreepy	Rogue	Dragon,Ghost	moltres	Dreepy,Drakloak,Dragapult	Dreepy,Drakloak	Lagos secos	evasive	Jet Membrane	Astonish
+dreepy	Rogue	Dragon,Ghost	zapdos	Dreepy,Drakloak,Dragapult	Dreepy,Drakloak	Lagos permanentes	evasive	Jet Membrane	Astonish
 trapinch	Hunter	Ground	moltres	Trapinch,Vibrava,Flygon	Trapinch,Vibrava	Tormentas de arena	hostile	Desert Lens	Sand Tomb
 bagon	Hunter	Dragon	moltres	Bagon,Shelgon,Salamence	Bagon	Cornisas	hostile	Crescent Scale	Dragon Breath
 axew	Hunter	Dragon	moltres	Axew,Fraxure,Haxorus	Axew,Fraxure	Barrancos de arcilla	hostile	Axe Tusk	Dragon Claw
@@ -85,7 +85,7 @@ torchic	Mage	Fire	moltres	Torchic,Combusken,Blaziken	Torchic	Praderas abrasadas	
 numel	Mage	Fire,Ground	moltres	Numel,Camerupt	Numel	Calderas	territorial	Lava Core	Lava Plume
 deino	Mage	Dark,Dragon	moltres	Deino,Zweilous,Hydreigon	Deino,Zweilous	Cavernas de basalto	territorial	Void Fang	Dark Pulse
 fuecoco	Mage	Fire	moltres	Fuecoco,Crocalor,Skeledirge	Fuecoco	Ríos termales	territorial	Song Ember	Ember
-lotad	Priest	Water,Grass	moltres	Lotad,Lombre,Ludicolo	Lotad,Lombre	Charcas de oasis	passive	Lily Cloth	Absorb
+lotad	Priest	Water,Grass	zapdos	Lotad,Lombre,Ludicolo	Lotad,Lombre	Marismas de agua dulce	passive	Lily Cloth	Absorb
 cherubi	Priest	Grass	moltres	Cherubi,Cherrim	Cherubi	Huertos soleados	passive	Sun Nectar	Morning Sun
 petilil	Priest	Grass	moltres	Petilil,Lilligant	Petilil	Terrazas fértiles	passive	Crown Petal	Synthesis
 nacli	Priest	Rock	moltres	Nacli,Naclstack,Garganacl	Nacli,Naclstack	Minas de sal	passive	Salt Crystal	Recover

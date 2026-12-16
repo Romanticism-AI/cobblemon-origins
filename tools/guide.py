@@ -1,9 +1,9 @@
 """Standalone field atlas generated from the actual world, item sprites and crafting tables."""
 from cosmetics import BUILD,ROOT
-from lands import DATA,REALMS,PLACES,NODES,BOSS_NAMES,BOSSES,HUB,ALPHAS,FAMILY,resonators,bearing,CUTS,LANDMARKS,seals
+from lands import DATA,REALMS,PLACES,NODES,BOSS_NAMES,BOSSES,HUB,ALPHAS,FAMILY,resonators,bearing,CUTS,LANDMARKS,seals,LEVELS,TRIALS,here
 from trades import CAT,RECIPES,GEAR,SPEC,skin
 from zipfile import ZipFile
-from charts import plots,continent
+from charts import plots,continent,pilgrimage
 import json,base64,csv
 from PIL import Image
 from continent import PROFILES
@@ -48,6 +48,9 @@ for d in DATA:
     if key in BOSSES:
         j=BOSSES.index(key)
         d['res']=resonators(r,j)
+        d['level']=LEVELS[j]
+        d['trial']=TRIALS[r][j]
+        d['entry']=here(r,'mine' if not j else key)
         d['alpha']=ALPHAS[r][j]
 central=LANDMARKS[0]
 data=dict(biomes=biomes,preview=preview,cuts=CUTS,land=[central,*DATA],realms=[*REALMS,'Asentamiento'],behavior={k:f['behavior'] for k,f in FAMILY.items()},nodes=NODES,cat=CAT,icons=icons,recipes=RECIPES,gear=GEAR,spec=SPEC,bosses=BOSSES,names=BOSS_NAMES,
@@ -57,3 +60,4 @@ html=(ROOT/'tools/guide.html').read_text().replace('/*SECTIONS*/',sections).repl
 (BUILD/'ORIGINS-Tres-Coronas.html').write_text(html,encoding='utf-8')
 print('Verified',len(GEAR),'equipment recipes and',len(icons),'unique sprites')
 plots()
+pilgrimage()

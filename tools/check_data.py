@@ -57,13 +57,13 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
         entries=json.loads(pack.read('data/minecraft/loot_table/gameplay/'+table+'.json'))['pools'][0]['entries']
         assert {e['name'] for e in entries}=={'minecraft:kelp','minecraft:seagrass','minecraft:lily_pad'}
     assert len(GEAR)==len({(g['n'],g['cat']) for g in GEAR})==len({g['model'] for g in GEAR})==12
-    assert len({d['pos'] for d in DATA})==len(DATA)==892
+    assert len({d['pos'] for d in DATA})==len(DATA)==956
     assert {d['name'] for d in DATA if d['kind']=='home'}==set(HOME)==set(families)
     assert len(RECIPES)==36 and len(CAT)==283
     for realm in range(3):
         local=[d for d in DATA if d['r']==realm]
-        assert len([d for d in local if d['kind']=='site'])==29+sum(d.get("extra") is not None for d in local)
-        assert len([d for d in local if d['kind']=='node'])==138+3*sum(d.get("extra") is not None for d in local)
+        assert len([d for d in local if d['kind']=='site'])==32+sum(d.get("extra") is not None for d in local)
+        assert len([d for d in local if d['kind']=='node'])==150+3*sum(d.get("extra") is not None for d in local)
         assert {d['id'] for d in local if d['kind']=='node'}==set(range(len(NODES)))
         for name,f in families.items():
             allowed=f['realms']=='all' or REALMS[realm].lower() in f['realms'].split(',')
@@ -103,9 +103,9 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     for i in range(9):
         for name in ('boss/win','boss/start','boss/keep','boss/reward','warning/','pulse/'):
             assert name+str(i) in functions
-    print('PASS: 227 species drops, 12 equipment recipes, 36 workshop recipes, 892 distinct points, 9 guardians')
+    print('PASS: 227 species drops, 12 equipment recipes, 36 workshop recipes, 956 distinct points, 9 guardians')
     from lands import ALPHAS,HUNTS,PLACES,BOSSES,FAMILY
-    assert len({n for targets in HUNTS.values() for n in targets})==24
+    assert len({n for targets in HUNTS.values() for n in targets})==30
     assert len({s for realm in ALPHAS for s in realm})==9
     for r in range(3):
         for j,s in enumerate(ALPHAS[r]):
@@ -120,7 +120,7 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
             assert 'add or.'+f['behavior'] in functions['birth/'+s.lower()]
     for name in ('ai/think','ai/guard','ai/hunt','ai/step','ai/melee','travel','town','hunt','guild'):
         assert name in functions
-    print('PASS: one shared settlement, 24 hunts, 18 resonance triggers, wild behaviors and alpha spawns')
+    print('PASS: one shared settlement, 30 hunts, 18 resonance triggers, wild behaviors and alpha spawns')
     assert 'as @e[tag=or.champion] at @s run function origins:boss/keep' in functions['tick']
     pools=[r for r in DATA if 'catch' in r]
     assert len(pools)==90 and len({(r['r'],r['site']) for r in pools})==18
@@ -148,15 +148,41 @@ with ZipFile(BUILD/'ORIGINS-Data.zip') as pack:
     import math,itertools
     guardians=[d['pos'][::2] for d in LANDMARKS if d['site'] in BOSSES]
     mindist=min(math.dist(a,b) for a,b in itertools.combinations(guardians,2))
-    assert mindist>830
-    assert len(EXTRA)==27 and len(LANDMARKS)==115
+    from lands import LEVELS,here,resonators,available,boss_spawn
+    assert mindist>890
+    assert LEVELS==(3,6,10)
+    assert all(region(*d['pos'][::2])==d['r'] for d in DATA)
+    assert all(FAMILY[key]['realms']=='zapdos' for key in ('lotad','turtwig','dreepy'))
+    for r in range(3):
+        local=[here(r,k)[::2] for k in BOSSES]
+        assert min(math.dist(a,b) for a,b in itertools.combinations(local,2))>970
+        radii=[math.hypot(*point) for point in local]
+        assert 600<radii[0]<750 and radii[0]<radii[1]<radii[2]
+        assert len([d for d in LANDMARKS if d['r']==r and d['hunt']])==10
+        assert sum(available(f,r) for f in FAMILY.values())==[35,39,32][r]
+        assert f'or.altar{r}' in functions[f'shrine/{r}']
+        assert 'or.consecrated' in functions[f'shrine/{r}']
+        for j,level in enumerate(LEVELS):
+            i=3*r+j
+            assert f'or.lv matches {level}..' in functions[f'boss/start{i}']
+            assert f'or.lv={level}..' in functions[f'boss/win{i}']
+            assert all(f'tag=or.res{i}_{k}' in functions[f'boss/win{i}'] for k in (0,1))
+            assert any(f'tag=or.res{i}_0' in line and f'origins:res/{i}_1' in line for line in functions['tick'].splitlines())
+            assert math.dist(*resonators(r,j))>16
+            sx,sy,sz=boss_spawn(r,j)
+            assert (sx//16,sz//16)==tuple(v//16 for v in local[j])
+            assert f'positioned {sx+.5} {sy+1} {sz+.5}' in functions[f'boss/start{i}']
+            mon=ALPHAS[r][j]
+            assert any(available(f,r) and mon in f['stages'].split(',') for f in FAMILY.values())
+    print('PASS: level gates, ordered seals, kingdom-specific habitats and altar rewards')
+    assert len(EXTRA)==27 and len(LANDMARKS)==124
     for i,d in enumerate(LANDMARKS):
         assert region(*d['pos'][::2])==d['r']
         assert f'discover/spot/{i}' in functions
         assert sum(f'tag=or.found{i}]' in line for p,f in functions.items() if p.startswith('discover/page/') for line in f.splitlines())==2
         if d.get('extra')=='vault':
             assert f'or.solved{i}' in functions[f'discover/solved/{i}']
-    print('PASS: 115 discoveries, 9 vaults, 6 frontiers, shortest alpha spacing',round(mindist,2))
+    print('PASS: 124 discoveries, 9 vaults, 6 frontiers, shortest alpha spacing',round(mindist,2))
     # Link the offline catalogue to the dispatch paths that actually run on the server.
     parts=rows('anatomy')
     assert len({p['species'] for p in parts})==len(parts)==81

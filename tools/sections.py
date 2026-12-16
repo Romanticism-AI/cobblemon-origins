@@ -62,7 +62,7 @@ for d in LANDMARKS:
     x,y,z=d['pos']
     typ='Alfa' if d['site'] in BOSSES else 'Coto' if d['hunt'] else {'vault':'Bóveda','edge':'Frontera','wild':'Hábitat'}.get(d.get('extra'),'Lugar')
     capture(d['name'],typ,d['r'],x,z,y+1,d['desc'])
-assert len(points)==136 and len(palette)<256
+assert len(points)==145 and len(palette)<256
 out=BUILD/'ORIGINS-Relieve.html'
 out.write_text((ROOT/'tools/sections.html').read_text().replace('/*DATA*/',json.dumps(points,ensure_ascii=False,separators=(',',':'))).replace('/*BLOCKS*/',json.dumps(list(palette))),encoding='utf8')
 print('Verified',len(points),'sections with',len(palette),'materials,',out.stat().st_size,'bytes')

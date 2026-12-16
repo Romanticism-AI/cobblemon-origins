@@ -2,7 +2,7 @@
 
 ## Lo que se puede jugar
 
-Un único asentamiento reúne a los jugadores en una ruina común. Su única habitante fija es Eira. Los siete talleres usan funciones de proximidad. El norte tiene pinares, lagunas, fiordos y cumbres. El sudoeste se organiza en torno a praderas, bosque, humedales y torres. Al sudeste dominan las canteras, las sales, los oasis y los respiraderos volcánicos. Cada región conserva materiales de los tres grados y dispone de ocho cotos. Los emplazamientos tienen coordenadas propias y varios tipos de construcción se reutilizan entre regiones.
+Un único asentamiento reúne a los jugadores en una ruina común. Su única habitante fija es Eira. Los siete talleres usan funciones de proximidad. El norte tiene pinares, lagunas, fiordos y cumbres. El sudoeste se organiza en torno a praderas, bosque, humedales y torres. Al sudeste dominan las canteras, las sales, los oasis y los respiraderos volcánicos. Cada región conserva materiales de los tres grados y dispone de diez cotos. Los emplazamientos tienen coordenadas propias y varios tipos de construcción se reutilizan entre regiones.
 
 La elección de clase es independiente del reino y de los oficios. La campaña de nivel 1 a 10 permite explorar, progresar en vínculo, fabricar, especializarse, aportar al asentamiento y desafiar a tres guardianes por reino. La cooperación se incentiva con aportes compartidos, intercambio y recompensas cercanas. Se puede jugar solo.
 

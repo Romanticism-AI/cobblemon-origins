@@ -1,12 +1,12 @@
 """Site-specific geology, vegetation, industrial remains and small underground chambers."""
 import math
-from lands import EXTRA, seals, local, xy, HUNTS
+from lands import EXTRA, seals, local, xy
 
 def carve(here,put,box,circle,arch,top):
     for r in range(3):
         rock,edge,light=[('packed_ice','blue_ice','sea_lantern'),('mossy_cobblestone','oxidized_copper','verdant_froglight'),('red_sandstone','basalt','shroomlight')][r]
         # Distinguish hunting grounds from a distance. Preserve the center and three pack pads.
-        for k in [*HUNTS,'wood','ridge','meadow','pasture','den','orchard','pond','spring','grove']:
+        for k in ['grave','wood','ridge','meadow','pasture','den','orchard','pond','spring','grove']:
             a,h,b=here(r,k)
             for i in range(9):
                 t=i*.59+.24
