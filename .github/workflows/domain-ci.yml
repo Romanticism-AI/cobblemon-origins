@@ -40,6 +40,10 @@ jobs:
         if: always()
         run: python3 tools/world_review.py
       - run: python3 tools/sections.py
+      - name: Install browser for offline 3D tests
+        run: npm install --no-save --no-package-lock playwright@1.57.0 && npx playwright install chromium
+      - name: Verify offline viewer in Chromium
+        run: node tools/test_visor.mjs
       - run: python3 tools/guide.py
       - run: python3 tools/release.py
       - uses: actions/upload-artifact@v4
@@ -50,8 +54,17 @@ jobs:
             build/ORIGINS-Ruta-*.png
             build/ORIGINS-Tres-Coronas.html
             build/ORIGINS-Relieve.html
+            build/ORIGINS-Visor-3D.html
             build/relief.png
             build/habitats.csv
             build/review-structures.jpg
             build/review-sites.csv
+            build/viewer-*.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: origins-visor-3d
+          path: |
+            build/ORIGINS-Visor-3D.html
+            build/viewer-*.png
           if-no-files-found: error

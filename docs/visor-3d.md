@@ -1,0 +1,3 @@
+# ORIGINS · visor 3D autónomo
+
+Abrir `ORIGINS-Visor-3D.html` en Edge, Chrome o Firefox reciente. No requiere servidor web ni Minecraft. El HTML contiene un mapa de superficie completo, 1024 sectores independientes de 128 × 128 × 128 bloques, materiales de pixel art originales y los 124 lugares del mundo. Los sectores se descomprimen cuando se selecciona una coordenada; la vista cercana usa las caras expuestas de los bloques reales. Vista general y local son diferentes niveles de detalle. Los colores y texturas son aproximaciones originales, no el resource pack de Minecraft; las entidades, partículas, colisiones y formas especiales de bloques no se simulan. Los cortes Y permiten retirar techo y subsuelo. El visor antiguo de cortes sigue disponible.

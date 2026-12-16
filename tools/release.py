@@ -103,7 +103,7 @@ with ZipFile(release,'w',ZIP_DEFLATED,compresslevel=6) as z:
         z.write(path,path.relative_to(ROOT).as_posix())
     for title,rows in [('Drops',drops),('Pesca',fishing),('Equipo',equipment),('Taller',materials),('Mapa',atlas),('Exploración',routes)]:
         z.writestr('Tablas/'+title+'.csv',csv_text(rows))
-    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip','ORIGINS-3D.zip']:
+    for name in ['ORIGINS-Atlas.html','ORIGINS-Galeria.html','ORIGINS-Tres-Coronas.html','ORIGINS-Visor-3D.html','ORIGINS-Relieve.html','ORIGINS-Blockbench.zip','ORIGINS-Volumen.zip','ORIGINS-Models.zip','ORIGINS-3D.zip']:
         z.write(BUILD/name,name)
     z.writestr('SHA1-3D.txt',hashlib.sha1((BUILD/'ORIGINS-3D.zip').read_bytes()).hexdigest()+'\n')
     z.write(BUILD/'habitats.csv','Tablas/Subbiomas.csv')

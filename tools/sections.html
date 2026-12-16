@@ -27,11 +27,11 @@ function color(k){
  let h=colors[k];if(!h)for(let [a,b] of [['red_sandstone','dd783a'],['blackstone','453b47'],['basalt','66606a'],['prismarine','5ba498'],['oxidized','4a9d8d'],['mossy','77846a'],['deepslate','505058'],['gold','ffcb38'],['copper','ca7141'],['light','ffe487'],['lantern','ffe385'],['glow','ffd06a'],['quartz','f6efde'],['white','ebe9e1'],['stone','939393'],['log','705139'],['wood','aa733e'],['iron','999594'],['planks','936633'],['tuff','757267'],['wool','ca902a']])if(k.includes(a)){h=b;break}
  let i=parseInt(h||'896e54',16);return [i>>16,(i>>8)&255,i&255]
 }
-const rgb=keys.map(color),c=$('map'),ctx=c.getContext('2d'),tile=document.createElement('canvas');tile.width=1024;tile.height=832;
-const tc=tile.getContext('2d'),frame=tc.createImageData(1024,832),px=frame.data,pick=new Int32Array(1024*832);
+const rgb=keys.map(color),c=$('map'),ctx=c.getContext('2d'),tile=document.createElement('canvas');tile.width=1024;tile.height=1024;
+const tc=tile.getContext('2d'),frame=tc.createImageData(1024,1024),px=frame.data,pick=new Int32Array(1024*1024);
 let selected=21,turn=0,scale=1.12,dx=0,dy=0,vox,epoch=0,drag;
 function paint(){
- ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(tile,640+dx-512*scale,500+dy-416*scale,1024*scale,832*scale)
+ ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;ctx.drawImage(tile,640+dx-512*scale,500+dy-512*scale,1024*scale,1024*scale)
 }
 function draw(){
  if(!vox)return;
@@ -44,7 +44,7 @@ function draw(){
    pick[t]=ix;t*=4;px[t]=R*b;px[t+1]=G*b;px[t+2]=B*b;px[t+3]=255
  }
  for(let v=0;v<128;v++)for(let u=0;u<128;u++){
-  let i=off+p*u+q*v,x=512+4*(u-v),y=316+2*(u+v);
+  let i=off+p*u+q*v,x=512+4*(u-v),y=520+2*(u+v);
   for(let j=0;j<=cut;j++){
    ix=i+16384*j;let id=vox[ix];if(!id)continue;
    let top=j===cut||!vox[ix+16384],east=u===127||!vox[ix+p],south=v===127||!vox[ix+q];
@@ -76,7 +76,7 @@ async function show(i){
  const data=Uint8Array.from(atob(d.src),v=>v.charCodeAt(0));
  let stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate'));
  let buf=await new Response(stream).arrayBuffer();if(tick!==epoch)return;
- if(buf.byteLength!==1310720)throw Error('Volumen incompleto');
+ if(buf.byteLength!==2097152)throw Error('Volumen incompleto');
  vox=new Uint8Array(buf);reset()
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -102,8 +102,8 @@ c.onlostpointercapture=()=>drag=null;
 c.onpointermove=e=>{
  const r=c.getBoundingClientRect(),f=1280/r.width;
  if(drag){dx=drag[2]+(e.clientX-drag[0])*f;dy=drag[3]+(e.clientY-drag[1])*f;paint();return}
- let x=Math.floor(((e.clientX-r.left)*f-640-dx)/scale+512),z=Math.floor(((e.clientY-r.top)*f-500-dy)/scale+416);
- const i=x<0||z<0||x>1023||z>831?-1:pick[x+1024*z],a=sites[selected];
+ let x=Math.floor(((e.clientX-r.left)*f-640-dx)/scale+512),z=Math.floor(((e.clientY-r.top)*f-500-dy)/scale+512);
+ const i=x<0||z<0||x>1023||z>1023?-1:pick[x+1024*z],a=sites[selected];
  $('coord').textContent=i<0||!vox?'128 × 128 bloques':'X '+(a.x-64+i%128)+'　Y '+(48+(i>>14))+'　Z '+(a.z-64+((i>>7)&127))+'　·　'+keys[vox[i]]
 };
 list();show(21).catch(()=>{$('desc').textContent='Abre este archivo en una versión reciente de Edge, Chrome o Firefox con descompresión local disponible.'});

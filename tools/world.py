@@ -464,6 +464,8 @@ def overview():
     palette.update(blue_ice='73b5d7',calcite='e4ebdf',azalea_leaves='35663f',birch_leaves='77a555',coarse_dirt='aa985c',orange_terracotta='ca7643',white_terracotta='e3b78a',blackstone='594546')
     from wilderness import render
     render(BUILD,blocks,surface,height,ids,palette,sea,hab)
+    from visor import export as export_visor
+    export_visor(BUILD,blocks,ids,surface)
     del surface
     from world_review import export_review
     export_review(BUILD,blocks,ids,hab,height,land)
