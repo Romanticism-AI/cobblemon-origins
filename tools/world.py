@@ -7,7 +7,7 @@ import nbtlib as n
 from lands import *
 from continent import PROFILES, shore, equalize
 from geography import masterplan, ecology, RIVER_LINES, channel_points
-from echo_mine import approach_points, grade_clear, clear_ray, landmark_ray, CAMERAS, MOUTH, HOIST
+from echo_mine import approach_points, grade_clear, clear_ray, landmark_ray, CAMERAS, MOUTH, HOIST, ORE_ACCESS
 from waterfronts import sculpt, furnish as shore_furnish
 from cosmetics import BUILD
 from models import png
@@ -125,6 +125,7 @@ for r in range(3):
         route(points,4 if link.startswith('trail') else 3)
     if r==0:
         route(approach_points(),3)
+        route(approach_points(ORE_ACCESS),2,False)
     route([(0,70,0),here(r,'trail')],4)
     
 for d in EXTRA:
@@ -514,7 +515,7 @@ def overview():
     assert echo_read(*HOIST)=='stripped_spruce_log','Echo Mine hoist landmark is absent'
     visibility=[]
     for u,h,v in CAMERAS:
-        eye=(u+.5,echo_top(u,v)+1.62 if v>15 else h+1.62,v+.5)
+        eye=(u+.5,echo_top(u,v)+2.62 if v>15 else h+2.62,v+.5)
         mouth=clear_ray(echo_read,eye,tuple(t+.5 for t in MOUTH))
         hoist=landmark_ray(echo_read,eye,tuple(t+.5 for t in HOIST))
         visibility.append((mouth,hoist))

@@ -104,11 +104,11 @@ def echo_eye_row(blocks,ids,height,font):
     draw=ImageDraw.Draw(col)
     for i,(u,h,v) in enumerate(CAMERAS):
         floor=int(height[z+v+HALF,x+u+HALF]) if v>15 else y+h
-        frame=draw_eye(blocks,ids,(x+u+.5,floor+1.62,z+v+.5),(x+(-4 if i==0 else 0),y+2.8,z+6))
+        frame=draw_eye(blocks,ids,(x+u+.5,floor+2.62,z+v+.5),(x+(-4 if i==0 else 0),y+2.8,z+6))
         frame.thumbnail((450,295),Image.Resampling.LANCZOS)
         text=('Camino desde el paso','Curva junto a la morrena','Boca y apoyos de la mina')[i]
         draw.text((i*470+12,9),text,font=font,fill=(37,47,43))
-        draw.text((i*470+12,35),f'Ojos a 1.62 bloques · {x+u}, {floor}, {z+v}',fill=(64,76,76))
+        draw.text((i*470+12,35),f'Ojos a 1.62 bloques · {x+u}, {floor+1}, {z+v}',fill=(64,76,76))
         col.paste(frame,(i*470+(470-frame.width)//2,55))
     draw.text((12,332),'Mina del Eco · Articuno, nivel 3 · Perspectivas de bloques reales, no capturas del cliente',font=font,fill=(37,47,43))
     return col

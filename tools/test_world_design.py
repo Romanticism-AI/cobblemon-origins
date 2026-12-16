@@ -70,14 +70,17 @@ class WorldDesign(unittest.TestCase):
         self.assertGreater(len(cells),33)
         self.assertTrue(all(abs(u-U)+abs(t-T)==1 for (u,h,t),(U,H,T) in zip(cells,cells[1:])))
         self.assertFalse(grade_clear(read,lambda u,t:0))
+        for u in (8,10,12):
+            self.assertTrue(v.floor(a+u,y,b+12))
+            self.assertTrue(v.clear(a+u,y,b+12))
         self.assertEqual(read(*HOIST),'stripped_spruce_log')
         v.put(a+34,y+1,b+27,'stone')
         self.assertIn((34,0,27,'clearance'),grade_clear(read,lambda u,t:0))
         v.put(a+34,y+1,b+27,'air')
         u,h,t=CAMERAS[0]
-        self.assertTrue(landmark_ray(read,(u+.5,1.62,t+.5),tuple(k+.5 for k in HOIST)))
+        self.assertTrue(landmark_ray(read,(u+.5,2.62,t+.5),tuple(k+.5 for k in HOIST)))
         for u,h,t in CAMERAS[1:]:
-            self.assertTrue(clear_ray(read,(u+.5,1.62,t+.5),tuple(k+.5 for k in MOUTH)))
+            self.assertTrue(clear_ray(read,(u+.5,2.62,t+.5),tuple(k+.5 for k in MOUTH)))
         self.assertFalse(clear_ray(read,(15.5,4.0,10.5),(7.5,4.0,6.5)))
     def test_hub(self):
         v=Volume();people=[]

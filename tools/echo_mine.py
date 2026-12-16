@@ -5,13 +5,14 @@ from landcraft import writer
 
 # Local coordinates, in walking order. Regional roads meet the first point.
 APPROACH=((34,0,26),(23,0,23),(14,0,20),(7,0,17),(2,0,14),(0,0,10),(0,0,5),(0,0,0))
+ORE_ACCESS=((9,0,18),(12,0,15),(13,0,12),(9,0,12))
 CAMERAS=((27,0,24),(13,0,20),(2,0,14))
 MOUTH=(0,2,7)
 HOIST=(-9,6,15)
 AIRLIKE={'air','short_grass','fern','azure_bluet','allium'}
 
-def approach_points():
-    return [(x,y+h,z) for u,h,v in APPROACH for x,y,z in [here(0,'mine',u,v)]]
+def approach_points(local=APPROACH):
+    return [(x,y+h,z) for u,h,v in local for x,y,z in [here(0,'mine',u,v)]]
 
 def stair_cells():
     """Four-connected centerline; short cuts from rounding diagonals are not valid."""
@@ -65,6 +66,15 @@ def form(put,box,top=None):
             if abs(u)==width and v<9:continue
             p(u,0,v,'gravel' if abs(u)>2 or (u+v)%7==0 else 'andesite')
             q(u,1,v,u,head,v,'air')
+    # Existing iron exposures are still at (8|10|12, 0, 11). Their outside
+    # working shelf is cut into the eastern flank, restoring access without
+    # a hole to the enclosed tunnel or changes to the node coordinates.
+    for v in range(10,19):
+        lo=8 if v<=13 or v>=16 else 10
+        hi=14 if v<=15 else 13
+        for u in range(lo,hi+1):
+            p(u,0,v,'andesite' if (u+v)%5 else 'gravel')
+            q(u,1,v,u,4 if v<=14 else 3,v,'air')
     # Frames follow the local narrowing and do not imitate another temple arch.
     for v,w,H in ((2,4,5),(7,5,6)):
         for u in (-w,w):
