@@ -22,7 +22,7 @@ Abre **ORIGINS-Tres-Coronas.html**, selecciona un reino y pulsa **Ruta 1–10**.
 
 En cada recinto activa el resonador 1 y después el 2. El nivel, las victorias previas y ambas activaciones se comprueban por personaje. En el círculo usa `/trigger origins set 84`. Las salas son compartidas en el mundo. Puedes entrar solo o con un grupo del mismo reino.
 
-Se aplicó la distribución territorial de las 90 familias de la Etapa I a las apariciones, la pesca y los contratos. Esta versión conserva las 227 especies del sistema jugable anterior y sus reglas de vínculo. El catálogo de 231 especies y la revisión de las etapas vinculables siguen pendientes de integración.
+Se aplicó la distribución territorial de las 90 familias de la Etapa I a las apariciones, la pesca y los contratos. Esta versión conserva las 227 especies y los drops anteriores. El pacto de Alpha I exige una de las 90 bases aprobadas; 76 cuentan con ruta de pacto en este incremento. Evoluciones y fauna siguen disponibles para estudio y botín, según hábitat.
 
 ## Instalación
 
@@ -44,7 +44,7 @@ Abre la armería con `/trigger origins set 97`. Los tres reinos ofrecen cuatro d
 4. En el taller central de 0 / 71 / 21, abre `/trigger origins set 323`. Reúne un lote de Placas del caparazón, dos Placas III, un Cuero tratado II y un Listón II. Puedes intercambiar componentes con otros jugadores. Cada Placa III exige un Lingote III y un Ironwood. El oficio Armorer prepara placas de grado III con nueve prácticas y especialización. También hay encargos al nivel 6.
 5. Confirma la fabricación. Equipa Rompeolas en la mano secundaria y agáchate para obtener Resistencia I. Puedes bloquear de forma normal. El escudo no altera el pacto.
 
-El vínculo tiene su propio coste. Para pasar de Wartortle a Blastoise entrega un lote adicional de Placas del caparazón con nivel 6 y 50 % de vínculo mediante `/trigger origins set 73`. La sintonía de Blastoise consume otro lote en el taller. En total necesitas tres lotes si quieres fabricar, evolucionar y sintonizar.
+En Alpha I puedes pactar con Squirtle, pero no con Wartortle o Blastoise. El escudo de Blastoise sigue siendo un diseño de taller asociado a su drop, no un vínculo. `/trigger origins set 73` informa que esta alfa no permite evolución.
 
 ## Aspecto del equipo
 
@@ -115,3 +115,13 @@ python3 tools/sections.py
 python3 tools/guide.py
 python3 tools/release.py
 ```
+
+
+## Prueba de desarrollo: pacto y Quick Attack
+
+- En una instancia de prueba, alcanza nivel 2, localiza a Pidgey, usa `/trigger origins set 2` para estudiarlo y `/trigger origins set 3` para confirmar un pacto elegible. Como en el sistema anterior, la afinidad puede denegar el pacto si no coincide la clase ni el elemento. Prueba en Hunter para utilizar esta condición.
+- El jugador ejecuta Quick Attack con `/trigger origins set 45` (también ranura 5). Desde terreno plano se desplaza hasta 3 bloques hacia la mirada y golpea al primer hostil visible al final. No usa a Pidgey para atacar. Una pared antes del primer paso no consume recarga; si hay recorrido válido el lanzamiento consume recarga, incluso sin blanco. La espera base es 8 s.
+- En el mismo mundo, estudia una evolución: su ficha no ofrece pacto. Comprueba `/trigger origins set 73` y vuelve a leer el perfil: no debe cambiar el vínculo ni descontar materiales.
+- Migración al cargar este datapack: un pacto antiguo con etapa no admitida se limpia al entrar; se conservan equipo, inventario, estudio, clase y nivel. Usa una copia de las partidas para probar migración. No se traslada la identidad de una criatura evolucionada a una inventada.
+
+Solo Pidgey tiene este nuevo prototipo de vínculo; la asignación de cinco habilidades por especie y Guardian como sexta clase requieren integración adicional. Cuatro bases no existen en los encuentros previos (Igglybuff, Cleffa, Pichu y Happiny) y diez carecen de rutas heredadas: Magikarp, Shellder, Caterpie, Oddish, Ponyta, Vulpix, Paras, Poliwag, Onix y Diglett. No se sustituyen por evoluciones. Los kits anteriores y la regla de afinidad siguen vigentes donde existían. La prueba automatizada verifica el datapack generado y no sustituye la entrada con un cliente Minecraft.

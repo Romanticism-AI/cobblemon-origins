@@ -14,13 +14,14 @@ def rows(name):
 
 
 families = {row['id']: row for row in rows('families')}
-paths = {row['species']: row for row in rows('species')}
+roots = {row['species'] for row in rows('alpha_bond_roots')}
+paths = {row['species']: row for row in rows('species') if row['species'] in roots}
 gear=[]
 pieces={d['species']:d for d in designs()}
 drops={d['species']:d['name'] for d in rows('drops')}
 for f in families.values():
     for i,s in enumerate(f['stages'].split(','),1):
-        assert (f['class']!='-')==(s in paths)
+        assert s not in paths or f['class']!='-'
         g=pieces.get(s)
         gear.append(dict(species=s,stage=i,family=f['id'],role=f['class'] if s in paths else 'Warrior',
                          name=drops[s],visual_direction=g['intent'] if g else '',kit=g))

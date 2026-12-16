@@ -272,7 +272,8 @@ function dexPanel(){
  if(v.ref!=='-')h+='<a target="_blank" rel="noopener" href="https://wiki.pokexgames.com/'+v.ref+'">Referencia de la familia en PxG ↗</a>';
  if(d.stage>1)h+='<p>Estudia primero la familia. Vuelve al marcador con nivel '+(d.stage*2)+' y usa <code>/trigger origins set '+(92+d.stage)+'</code>.</p>';
  h+=asRow(spots.map(d=>btn(sites[loc(d)].name+' · '+xyz(d.pos)+(d.phase?' · '+shift(d):''),'site',loc(d))).join(''));
- if(d.role!=='-')h+='<p>Sintonía · entrega una unidad en el taller para potenciar esta etapa del vínculo. '+(d.stage>1?'Evolucionar a esta especie requiere otra unidad.':'')+'</p>';
+ if(D.bondRoots.includes(d.s))h+='<p>Forma base con pacto. Sintonía: entrega una unidad en el taller.</p>';
+ else h+='<p>Sin pacto en esta versión; posible objeto, material o estudio según su ficha.</p>';
  if(!g)return h+'<p class="muted">Esta especie no tiene una pieza exclusiva. Puedes intercambiar el material.</p>';
  h+='<div class="panel">'+icon(g.icon,'preview')+'<small>'+g.profession+' · Nivel '+g.level+'</small><h3>'+g.name+'</h3><p>'+g.intent+'</p><b>'+g.perk+'</b><p>Estudia la familia en su hábitat. Revisa el diseño en el taller.</p><code>/trigger origins set '+(g.command+20)+'</code>'+Object.entries(g.cost).map(([k,b])=>row(k,b)).join('')+'</div>';
  let totals={};expand(g.cost,totals);
