@@ -1,0 +1,221 @@
+"""Stillwing Sanctuary: Articuno's first safe arrival court.
+Hand-authored sections around spawn, services and both daylight exits.
+architecture(put,top) writes integer, vanilla Minecraft blocks only.
+"""
+from collections import deque
+ANCHOR=(158,112,116)
+WEST=(143,112,113)
+SOUTH=(159,112,130)
+SERVICES={"Hearth & Bell":(154,112,120),"Keeper's Store":(151,112,106),"Trail Desk":(164,112,126)}
+FLOOR=111
+FOUND="cobbled_deepslate"
+STONE="andesite"
+ASHLAR="polished_andesite"
+PALE="calcite"
+RUBBLE="tuff"
+STAIR="stone_bricks"
+SLATE="deepslate_tiles"
+FRAME="stripped_spruce_log"
+WALK="spruce_planks"
+WARM="lantern"
+COPPER="oxidized_copper"
+BLUE="blue_ice"
+FROST="packed_ice"
+TINT="light_blue_stained_glass"
+
+# Each transverse edge is deliberately drawn, not a rectangular podium.
+DECK=((96,163,174),(97,158,175),(98,157,175),(99,154,175),
+ (100,153,175),(101,153,175),(102,151,175),(103,150,175),
+ (104,147,175),(105,146,175),(106,146,175),(107,145,175),
+ (108,144,175),(109,144,175),(110,143,175),(111,143,175),
+ (112,143,175),(113,143,175),(114,143,175),(115,143,175),
+ (116,143,175),(117,144,175),(118,145,175),(119,145,174),
+ (120,146,173),(121,146,172),(122,147,171),(123,148,171),
+ (124,149,170),(125,151,170),(126,152,169),(127,153,167),
+ (128,154,165),(129,155,164),(130,156,163))
+# (z, first x, last x, crest); north wing broad and raised, south wing shorter.
+CROWN=((99,172,173,120),(100,172,174,125),(101,172,174,129),(102,171,174,132),
+ (103,170,174,133),(104,170,174,133),(105,169,173,130),(106,169,173,129),
+ (107,169,173,127),(108,168,173,126),(109,168,173,125),(110,168,173,126),
+ (111,169,173,126),(112,169,173,128),(113,169,173,129),(114,169,173,129),
+ (115,168,173,127),(116,168,173,126),(117,167,172,126),(118,167,172,127),
+ (119,167,172,128),(120,168,172,129),(121,168,172,129),(122,169,171,127),
+ (123,169,171,123),(124,170,170,121))
+PLUMAGE=((169,123,105),(169,124,105),(169,125,104),(170,126,104),(170,127,103),(170,128,103),
+ (169,121,107),(169,122,107),(169,123,106),(169,124,106),(170,125,105),
+ (168,119,109),(168,120,109),(168,121,108),(169,122,108),(169,123,107),
+ (167,121,117),(167,122,117),(167,122,118),(167,123,118),(167,124,119),
+ (168,125,120),(168,126,120),(168,126,121),(168,123,121),(169,123,122))
+
+def architecture(put,top):
+    extent={(x,z) for z,a,b in DECK for x in range(a,b+1)}
+    layer={}
+    def s(x,y,z,b):
+        assert 143<=x<=175 and 96<=z<=130 and 100<=y<=134, (x,y,z,b)
+        layer[x,y,z]=b
+    def col(x,z,y0,y1,b):
+        for y in range(y0,y1+1):s(x,y,z,b)
+    def floor(x,z,b):
+        s(x,FLOOR,z,b)
+
+    # A tapered shelf protected by its necessary perimeter footings.
+    for x,z in sorted(extent):
+        edge=any(v not in extent for v in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)))
+        under=max(102,min(FLOOR,top(x,z)))
+        for y in range(under,FLOOR):
+            if edge or y>=FLOOR-2:s(x,y,z,FOUND if edge and y<FLOOR-1 else STONE)
+        aisle=(143<=x<=164 and 111<=z<=115) or (157<=x<=161 and 115<=z<=130)
+        pale=153<=x<=162 and 109<=z<=119
+        floor(x,z,STAIR if aisle else ASHLAR if pale else STONE if edge else RUBBLE)
+        for y in range(112,min(115,top(x,z)+1)+1):s(x,y,z,"air")
+    for x,z in ((147,110),(147,116),(155,109),(155,119),(161,109),(161,119),
+                (156,122),(162,122),(156,128),(162,128)):
+        floor(x,z,PALE)
+    for x,z in ((146,113),(151,113),(157,113),(162,113),(159,122),(159,127)):
+        floor(x,z,COPPER)
+    for x in range(156,161):
+        for z in range(114,119):
+            floor(x,z,ASHLAR if x%4 else STAIR)
+            col(x,z,112,115,"air")
+
+    # Dark west wind hood, cut stairs in the roof profile, stone arch beneath.
+    # Main opening z111–115 remains visually deep, not a false hole.
+    for x,z,h in ((144,109,115),(145,109,116),(146,109,118),
+                  (146,110,119),(147,110,120),(148,110,118),
+                  (145,117,115),(146,117,117),(146,116,119),
+                  (147,116,120),(148,116,118),(148,117,117)):
+        col(x,z,112,h,STAIR if z in (110,116) else STONE)
+        s(x,112,z,FOUND)
+    for x,z,y in ((145,110,118),(145,116,118),(146,111,118),(146,115,118),
+                  (146,112,119),(146,113,119),(146,114,119),(147,111,119),
+                  (147,115,119),(147,112,120),(147,113,120),(147,114,120)):
+        s(x,y,z,ASHLAR)
+    brow={146:(108,118),147:(107,119),148:(106,120),149:(106,120),
+          150:(106,120),151:(105,121),152:(106,121),153:(107,120)}
+    for x,(a,b) in brow.items():
+        for z in range(a,b+1):
+            y=119+int(109<=z<=117)+int(112<=z<=115)
+            s(x,y,z,SLATE)
+            if x in (148,152) and z in (108,117,118):s(x,y-1,z,FRAME)
+    for x,z,h in ((150,106,119),(152,107,119),(151,119,118),(153,120,118)):
+        col(x,z,112,114,FOUND)
+        col(x,z,115,h,FRAME)
+
+    # Dry north service recess: racks and loading table, not player loot.
+    for x in range(148,157):
+        for z in range(102,108):
+            if (z>=104 and x>=150) or 150<=x<=154:floor(x,z,WALK)
+            if z==102 and x>=150:col(x,z,112,117,STONE)
+            if z==103 and x in (149,153,156):col(x,z,112,118,FRAME)
+            if 149<=x<=156:s(x,117+(z>=105),z,SLATE)
+    for x,z,b in ((150,104,"barrel"),(151,104,"bookshelf"),(153,104,"barrel"),
+                  (155,104,"loom"),(151,105,"crafting_table"),(152,105,FRAME),
+                  (156,105,"spruce_slab"),(150,105,"spruce_trapdoor")):
+        s(x,112,z,b)
+    for x,z in ((150,103),(155,103)):
+        s(x,113,z,STAIR);s(x,114,z,WARM)
+
+    # The sheltered resting lane shares the bell and bench, not a fire hazard.
+    for x in range(148,156):
+        for z in range(119,125):
+            if (x>=150 and z>=120) or x>=153:
+                floor(x,z,WALK)
+                if z==124:col(x,z,112,116,STONE)
+                s(x,117+(z<=121),z,SLATE)
+    for x,z,h in ((150,122,117),(155,121,118),(155,124,117)):
+        col(x,z,112,113,STAIR);col(x,z,114,h,FRAME)
+    for x in (151,152,153):s(x,112,123,"spruce_slab")
+    s(154,112,123,STAIR);s(154,113,123,"bell")
+    s(151,112,121,STAIR);s(151,113,121,WARM)
+    s(154,112,124,FRAME);s(154,113,124,FRAME);s(153,113,124,WARM)
+
+    # Massive east crown, site landmark rather than a giant bird figurine.
+    for z,x1,x2,h in CROWN:
+        for x in range(x1,x2+1):
+            for y in range(112,h+1):
+                b=FOUND if y<115 else RUBBLE if y in (115,116) else (
+                    ASHLAR if x==x1 and y in (120,125) else STONE)
+                s(x,y,z,b)
+    for x,z,h in ((167,103,126),(168,102,127),(169,103,130),
+                  (168,105,126),(166,108,122),(166,109,124),(165,111,121),
+                  (165,116,120),(166,118,123),(167,120,125),(168,121,126)):
+        col(x,z,112,113,FOUND);col(x,z,114,h,STONE);s(x,h,z,PALE)
+    for v in PLUMAGE:s(*v,PALE)
+    for x,z,y0,y1 in ((169,106,118,120),(169,108,119,122),
+                      (170,107,120,123),(171,108,120,122),
+                      (168,118,118,120),(169,119,119,122),
+                      (169,120,120,123),(170,121,120,121)):
+        col(x,z,y0,y1,FROST)
+
+    # Inlaid aperture, not windows pasted on a flat filled cube.
+    for y,lo,hi in ((117,112,113),(118,111,114),(119,110,115),(120,110,115),
+                     (121,110,115),(122,111,114),(123,112,113)):
+        for z in range(lo,hi+1):
+            s(169,y,z,"air")
+            s(170,y,z,BLUE if y in (119,120,121) and z in (112,113) else TINT)
+            col(171,z,y,y,"air");col(172,z,y,y,"air");col(173,z,y,y,"air")
+        s(169,y,lo-1,PALE);s(169,y,hi+1,PALE)
+    for z in (106,119,122):
+        for y in (116,117,118):
+            for x in (171,172):s(x,y,z,"air")
+    for x,z,h in ((166,110,113),(165,112,112),(165,113,112),(165,114,112),
+                  (166,111,113),(166,112,113),(166,113,113),(166,114,113),
+                  (167,111,113),(167,112,114),(167,113,114),(167,114,113),
+                  (168,111,113),(168,114,113),(169,110,113),(169,115,113)):
+        col(x,z,112,h,STAIR)
+    for x,z in ((164,110),(164,116)):
+        s(x,112,z,ASHLAR);s(x,113,z,WARM)
+    # Low tail ledge with reflected ice, no hidden exit through the pedestal.
+    for z,a,b in ((109,173,175),(110,174,175),(111,174,175),(112,174,175),
+                  (113,174,175),(114,174,175),(115,173,175),(116,173,175)):
+        for x in range(a,b+1):s(x,112,z,RUBBLE)
+        s(b,113,z,STONE)
+    for x,z in ((146,107),(150,103),(156,100),(165,99),(174,102),(175,106),
+                (175,119),(166,125),(165,126),(154,127),(155,128)):
+        if (x,z) in extent and (x,112,z) not in layer:s(x,112,z,"snow_block")
+
+    # South release is a still-open shoulder, not another copy of the entry.
+    for x,z,h in ((153,124,113),(154,125,115),(155,126,116),(155,127,116),
+                  (155,128,114),(156,129,113),(163,129,113),(163,128,114),
+                  (164,127,114),(165,126,114),(166,126,113),(167,125,114)):
+        col(x,z,112,h,STAIR if h>114 else STONE)
+    s(165,112,125,"cartography_table");s(165,113,125,WARM)
+    s(166,112,124,"bookshelf");s(166,112,125,"spruce_slab")
+    s(162,112,128,ASHLAR);s(162,113,128,WARM)
+    for z in range(122,131):
+        for x in (158,159,160):col(x,z,112,114,"air")
+    for _,(x,y,z) in SERVICES.items():
+        floor(x,z,ASHLAR);col(x,z,y,y+2,"air")
+    for (x,y,z),b in sorted(layer.items()):put(x,y,z,b)
+    return {"name":"Stillwing Sanctuary","anchor":ANCHOR,"yaw":90,
+            "west":WEST,"south":SOUTH,"services":dict(SERVICES),
+            "written_voxels":len(layer),"crest_y":max(k[1] for k in layer)}
+
+def selftest():
+    extent={(x,z) for z,a,b in DECK for x in range(a,b+1)}
+    for rough in (False,True):
+        source=lambda x,z:111 if not rough else 110+(x+2*z)%3
+        b={}
+        out=architecture(lambda x,y,z,v:b.__setitem__((x,y,z),v),source)
+        assert out["crest_y"]==133 and out["written_voxels"]>4000
+        get=lambda x,y,z:b.get((x,y,z),"air" if y>source(x,z) else STONE)
+        def walk(x,z):
+            return (x,z) in extent and get(x,111,z) not in ("air",BLUE,FROST,"water") and all(
+                get(x,y,z)=="air" for y in (112,113))
+        reached={(ANCHOR[0],ANCHOR[2])}
+        q=deque(reached)
+        while q:
+            x,z=q.popleft()
+            for a,c in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)):
+                if (a,c) not in reached and walk(a,c):
+                    reached.add((a,c));q.append((a,c))
+        for _,(x,y,z) in (("west",WEST),("south",SOUTH),*SERVICES.items()):
+            assert (x,z) in reached,(x,z)
+        for x in range(156,161):
+            for z in range(114,119):
+                assert walk(x,z) and get(x,114,z)==get(x,115,z)=="air"
+        assert len(reached)>450
+    print("PASS: Stillwing authored roof/crown, dry 5x5 respawn, two exits and three service positions.")
+
+if __name__=="__main__":
+    selftest()
