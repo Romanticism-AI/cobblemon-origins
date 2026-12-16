@@ -17,7 +17,7 @@ jobs:
       - run: sh run-tests.sh
   server:
     needs: domain
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +40,11 @@ jobs:
         if: always()
         run: python3 tools/world_review.py
       - run: python3 tools/sections.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: origins-visor-html
+          path: build/ORIGINS-Visor-3D.html
+          if-no-files-found: error
       - name: Install browser for offline 3D tests
         run: npm install --no-save --no-package-lock playwright@1.57.0 && npx playwright install chromium
       - name: Verify offline viewer in Chromium
