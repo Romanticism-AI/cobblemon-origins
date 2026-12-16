@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORIGINS // Quebrada Ciega</title>
+<style>
+:root{font:16px ui-sans-serif,system-ui;color:#f0e9d4;background:#192122;--muted:#b8c2b1}
+*{box-sizing:border-box} body{max-width:1160px;margin:auto;padding:18px 16px}
+h1{font:650 clamp(24px,4vw,45px) Georgia;margin:5px 0} .kicker{letter-spacing:.16em;font-size:11px;color:#e8c181}
+p,.hint{color:var(--muted);line-height:1.45;margin:5px 0}
+main{display:grid;grid-template-columns:1fr minmax(210px,235px);gap:15px;margin-top:16px}
+canvas{display:block;width:100%;aspect-ratio:1.72;background:#a6bbc4;image-rendering:pixelated;border:1px solid #64786e;cursor:crosshair}
+aside{background:#263030;padding:15px;border:1px solid #445854;display:flex;flex-direction:column;gap:9px}
+aside strong{font:600 18px Georgia;color:#f2d99a}
+aside p{font-size:13px}.label{letter-spacing:.12em;font:600 11px system-ui;color:#e8c181}
+button{font:600 13px system-ui;color:#eee5d2;background:#364645;border:1px solid #688274;border-radius:4px;padding:8px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:#546654}
+.buttons{display:flex;flex-wrap:wrap;gap:6px}.mobile{display:none}.hint{font-size:12px}.stage{color:#ead8ac;color-scheme:dark}
+@media(max-width:730px){main{grid-template-columns:1fr}.mobile{display:flex;margin-top:8px;gap:5px}.mobile button{line-height:1.1;min-height:36px}}
+</style>
+<header><div class="kicker">COBBLEMON ORIGINS / LABORATORIO DE MUNDO</div>
+<h1>Quebrada Ciega</h1><p>Una cuenca de prueba. No es un reino terminado ni requiere instalar Minecraft.</p></header>
+<main>
+<section>
+<canvas tabindex="0" aria-label="Vista a pie, arquitectura y cuenca en bloques" id="view" width="310" height="180"></canvas>
+<div class="mobile" aria-label="Controles táctiles"><button data-key="arrowleft" aria-label="Girar izquierda">⟲</button><button data-key="w" aria-label="Avanzar">▲</button><button data-key="s" aria-label="Retroceder">▼</button><button data-key="arrowright" aria-label="Girar derecha">⟳</button><button id="touch-action" aria-label="Interactuar">E</button></div>
+<div class="hint">WASD para caminar · Flechas o clic en la vista y ratón para girar · E para interactuar.</div>
+</section>
+<aside>
+<label class="label">ENCARGO / RELEVO DEL CAUCE</label>
+<strong id="title">La señal del agua</strong>
+<p id="objective" class="stage"></p>
+<p id="prompt" aria-live="polite">Encuentra el refugio por el camino, sin marcadores flotantes.</p>
+<div class="buttons"><button id="action">Interactuar (E)</button><button id="atlas">Plano opcional</button><button id="reset">Reiniciar</button></div>
+<label class="label">LO QUE ENCUENTRAS</label>
+<p id="notes">A pie por terreno generado. El cauce, los dos itinerarios y el retorno son formas físicas, no teletransportes.</p>
+</aside></main>
+<script>
+"use strict";
+const W=/* WORLD_DATA */;
+const canvas=document.querySelector("#view"),ctx=canvas.getContext("2d",{alpha:false});
+const S=W.width,D=W.depth,Y0=W.base_y,YMAX=96,V=W.width*W.depth;
+const colorMap={air:"#a7bdc3",stone:"#696d73",dirt:"#80614a",grass_block:"#829960",tuff:"#626164",andesite:"#82868b",red_sandstone:"#b77652",terracotta:"#955642",water:"#4d8998",gravel:"#a1a39b",mud:"#705f4e",coarse_dirt:"#9a8466",podzol:"#72584a",reeds:"#72974b",sugar_cane:"#72974b",short_grass:"#789450",fern:"#698752",spruce_log:"#684c37",stripped_spruce_log:"#ab8659",spruce_leaves:"#415f48",spruce_planks:"#795e43",spruce_fence:"#795e43",crafting_table:"#99784f",granite:"#9b6c59",dark_oak_planks:"#544331",lantern:"#f1c467",copper_block:"#58a095",weathered_copper:"#639a85",oxidized_copper:"#528472",mossy_cobblestone:"#777f64",moss_block:"#6f8856",cobblestone:"#717473",calcite:"#c9bd9c",polished_andesite:"#8c8d88"};
+const mat=[],index={}; function id(k){if(index[k]===undefined){index[k]=mat.length;const v=(colorMap[k]||"#787569").slice(1);mat.push([parseInt(v.slice(0,2),16),parseInt(v.slice(2,4),16),parseInt(v.slice(4,6),16)]);}return index[k];}
+const air=id("air"),wet=id("water"),seeThrough=new Set(["air","water","reeds","short_grass","fern","sugar_cane"].map(id));
+const data=new Uint8Array((YMAX-Y0)*V);
+function at(x,y,z){if(x<0||z<0||x>=S||z>=D||y<Y0||y>=YMAX)return air;return data[(y-Y0)*V+z*S+x];}
+function set(x,y,z,who){data[(y-Y0)*V+z*S+x]=id(who);}
+function populate(){
+ for(let z=0;z<D;z++)for(let x=0;x<S;x++){
+  const [h,m,w]=W.terrain[z][x];
+  for(let y=Y0;y<=h;y++)set(x,y,z,y===h?m:(y>=h-2&&m==="grass_block"?"dirt":"stone"));
+  if(w!==null)for(let y=h+1;y<=w;y++)set(x,y,z,"water");
+ }
+ for(const o of W.blocks)set(...o);
+}
+populate();
+let x,z,h,yaw,pitch,eye,stage=0,reeds=false,atlas=false;
+const controls=new Set(),notes=document.querySelector("#notes"),prompt=document.querySelector("#prompt"),objective=document.querySelector("#objective");
+const OBJECTIVES=[
+ "Habla con la guardia del refugio.",
+ "Elige entre la ribera de los juncos y la senda alta del Diente Rojo. Cruza por el malacate y revisa el medidor.",
+ "Encuentra la boca de la compuerta en la ladera. Dentro, acciona el contrapeso.",
+ "El vado de servicio bajó. Vuelve al refugio por la ribera opuesta y cruza el retorno.",
+ "Relevo logrado. Las dos rutas y el retorno quedan abiertos para inspección."
+];
+const keysites=["guide","survey","lever","guide"];
+const text=[
+ "Guardia: la crecida trabó el paso de servicio. El medidor del otro lado dirá si podemos bajarlo.",
+ "Las marcas de crecida están por debajo de la viga. Puedes soltar el contrapeso en la galería seca.",
+ "La pasarela de servicio ha bajado: río abajo, sigue las pequeñas balizas de madera en la ribera.",
+ "Guardia: buen trabajo. Ya podemos llevar materiales entre las dos orillas por cualquiera de los pasos."
+];
+function status(){objective.textContent=OBJECTIVES[stage];}
+function reset(){
+ data.fill(0);populate();[x,z]=W.spawn.map(p=>p+.5);h=W.spawn_y-1;eye=h+2.62;yaw=0;pitch=-.03;stage=0;reeds=false;
+ notes.textContent="A pie por terreno generado. El cauce, los dos itinerarios y el retorno son formas físicas, no teletransportes.";
+ status();paint();
+}
+function floor(xx,zz,heel=h){
+ const u=Math.floor(xx),v=Math.floor(zz);
+ if(u<1||u>=S-1||v<1||v>=D-1)return null;
+ for(const f of [heel,heel+1,heel-1]){
+  const b=at(u,f,v),a=at(u,f+1,v),c=at(u,f+2,v);
+  if(!seeThrough.has(b)&&seeThrough.has(a)&&a!==wet&&seeThrough.has(c)&&c!==wet)return f;
+ }
+ return null;
+}
+function move(dx,dz){
+ for(const [a,b] of [[dx,0],[0,dz]]){
+  const xx=x+a,zz=z+b,f=floor(xx,zz);
+  if(f===null)continue;
+  // Shoulders, not just a center point; water and solid walls are real obstacles.
+  if([[.20,0],[-.20,0],[0,.20],[0,-.20]].some(([i,j])=>floor(xx+i,zz+j,f)===null))continue;
+  x=xx;z=zz;h=f;
+ }
+}
+function near(k){
+ const p=W.sites[k];if(!p||Math.hypot(x-p.x-.5,z-p.z-.5)>2.1)return false;
+ const u=p.x+.5-x,v=p.z+.5-z,n=Math.max(1,Math.ceil(Math.hypot(u,v)*8));
+ // Geometry interaction checks a horizontal line, and disallows triggering from the roof.
+ const ph=p.y??W.terrain[p.z][p.x][0];
+ if(Math.abs(h-ph)>1)return false;
+ for(let i=1;i<n;i++)if(!seeThrough.has(at(Math.floor(x+u*i/n),h+1,Math.floor(z+v*i/n))))return false;
+ return true;
+}
+function interact(){
+ if(stage<4&&near(keysites[stage])){
+  notes.textContent=text[stage++];
+  if(stage===3)for(const o of W.return_deck)set(...o);
+  status();
+ }else if(!reeds&&stage>0&&near("reedbed")){
+  reeds=true;notes.textContent="Las raíces de junco retienen limo en la curva del río. Lejos del agua dejan paso al matorral del sendero alto. No es un objetivo obligatorio.";
+ }else{notes.textContent="No tienes una interacción al alcance. Acércate por un paso despejado.";}
+}
+function ray(oX,oY,oZ,dx,dy,dz){
+ let ix=Math.floor(oX),iy=Math.floor(oY),iz=Math.floor(oZ);
+ const sx=Math.sign(dx),sy=Math.sign(dy),sz=Math.sign(dz),ux=Math.abs(1/dx),uy=Math.abs(1/dy),uz=Math.abs(1/dz);
+ let tx=dx>0?(ix+1-oX)*ux:(oX-ix)*ux,ty=dy>0?(iy+1-oY)*uy:(oY-iy)*uy,tz=dz>0?(iz+1-oZ)*uz:(oZ-iz)*uz;
+ if(!dx)tx=Infinity;if(!dy)ty=Infinity;if(!dz)tz=Infinity;
+ let d=0,face=1;
+ for(let n=0;n<165&&d<65;n++){
+  if(ix<0||iz<0||ix>=S||iz>=D||iy>=YMAX||iy<Y0)return null;
+  const c=at(ix,iy,iz);
+  if(c!==air)return [c,d,face,ix,iy,iz];
+  if(tx<ty&&tx<tz){ix+=sx;d=tx;tx+=ux;face=.76;}
+  else if(ty<tz){iy+=sy;d=ty;ty+=uy;face=sy<0?1.05:.52;}
+  else{iz+=sz;d=tz;tz+=uz;face=.88;}
+ }
+ return null;
+}
+const img=ctx.createImageData(canvas.width,canvas.height);
+function perspective(){
+ const cx=Math.sin(yaw),cz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
+ const H=canvas.height,P=canvas.width,ip=img.data;
+ for(let j=0;j<H;j++)for(let i=0;i<P;i++){
+  const q=(j*P+i)*4,u=(i/(P-1)-.5)*1.67,v=(.5-j/(H-1))*.96;
+  const r=ray(x,eye,z,cx+rx*u,v+pitch,cz+rz*u);
+  if(!r){ip[q]=157+j*.22;ip[q+1]=184+j*.16;ip[q+2]=194+j*.14;ip[q+3]=255;continue;}
+  const [k,d,f,a,b,c]=r,col=mat[k];
+  const bias=((a*13+b*7+c*17)&7)/112+.96;
+  const mix=Math.min(.73,Math.max(0,d-14)*.016);
+  const light=k===index.lantern?1.12:(f*bias);
+  ip[q]=col[0]*light*(1-mix)+159*mix;ip[q+1]=col[1]*light*(1-mix)+187*mix;ip[q+2]=col[2]*light*(1-mix)+194*mix;ip[q+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+}
+function plan(){
+ const p=canvas.width/S,q=canvas.height/D;
+ for(let j=0;j<D;j++)for(let i=0;i<S;i++){
+  const [y,m,w]=W.terrain[j][i],rgb=mat[id(w===null?m:"water")].map(v=>Math.min(255,Math.round(v*(.80+(y-46)*.011))));
+  ctx.fillStyle="rgb("+rgb.join(",")+")";ctx.fillRect(i*p,j*q,Math.ceil(p),Math.ceil(q));
+ }
+ ctx.fillStyle="#c3a16c";ctx.fillRect(51*p,29*q,29*p,3*q);
+ if(stage>=3)ctx.fillRect(51*p,74*q,26*p,3*q);
+ ctx.fillStyle="#faf8bd";ctx.fillRect(x*p-2,z*q-2,5,5);
+}
+function paint(){if(atlas)plan();else perspective();}
+function frame(t){
+ const seconds=Math.min(.05,(t-(frame.last||t))/1000);frame.last=t;
+ if(controls.has("arrowleft"))yaw-=1.85*seconds;if(controls.has("arrowright"))yaw+=1.85*seconds;
+ if(controls.has("arrowup"))pitch=Math.min(.62,pitch+seconds*.46);if(controls.has("arrowdown"))pitch=Math.max(-.60,pitch-seconds*.46);
+ const f=(controls.has("w")?1:0)-(controls.has("s")?1:0),s=(controls.has("d")?1:0)-(controls.has("a")?1:0);
+ if(f||s)move((Math.sin(yaw)*f+Math.cos(yaw)*s)*3.65*seconds,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*3.65*seconds);
+ eye+=(h+2.62-eye)*Math.min(1,seconds*11);
+ prompt.textContent=(stage<4&&near(keysites[stage])||!reeds&&stage>0&&near("reedbed"))?"E · Interactuar aquí":"Lee el terreno: la luz, las huellas y el cauce orientan el recorrido.";
+ if(!frame.rendered||t-frame.rendered>70){paint();frame.rendered=t;}
+ requestAnimationFrame(frame);
+}
+window.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(["w","a","s","d","arrowleft","arrowright","arrowup","arrowdown","e"].includes(k)){e.preventDefault();controls.add(k);if(k==="e"&&!e.repeat)interact();}});
+window.addEventListener("keyup",e=>controls.delete(e.key.toLowerCase()));
+window.addEventListener("blur",()=>controls.clear());
+canvas.addEventListener("click",()=>{canvas.focus();if(!atlas&&canvas.requestPointerLock)canvas.requestPointerLock();});
+document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas){yaw+=e.movementX*.0034;pitch=Math.max(-.6,Math.min(.62,pitch-e.movementY*.003));}});
+for(const b of document.querySelectorAll("[data-key]")){
+ b.addEventListener("pointerdown",e=>{b.setPointerCapture(e.pointerId);controls.add(b.dataset.key);});
+ for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>controls.delete(b.dataset.key));
+}
+document.querySelector("#atlas").onclick=()=>{atlas=!atlas;paint();};
+document.querySelector("#reset").onclick=reset;
+document.querySelector("#action").onclick=interact;
+document.querySelector("#touch-action").onclick=interact;
+reset();requestAnimationFrame(frame);
+</script>
+</html>
