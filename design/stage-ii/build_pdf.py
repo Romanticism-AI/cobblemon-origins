@@ -73,7 +73,8 @@ for name,subset in zip(('Global','Articuno','Zapdos','Moltres'),sets):
 title('Riesgos que la suma no muestra')
 for t in d['risks']: para(escape(t),8.5)
 title('Límite de esta edición')
-para('Ficha revisada no significa juego implementado o balance probado. El PDF histórico v0.20 no se recuperó como archivo: sus cambios rastreables se reconstruyen a partir del chat. Si se aporta el original, se incorporará como respaldo exacto.',8.8)
+para('Ficha revisada no significa juego implementado o balance probado. El PDF histórico v0.20 no se recuperó como archivo: sus cambios rastreables se reconstruyen a partir del chat. El texto histórico v0.07 se conserva en anexo; sus láminas originales y diagramas están en el PDF anterior.',8.8)
+link('Abrir respaldo original v0.07 y sus láminas en Library','https://chatgpt.com/library?file_id=libfile_4ccf472034a881918980c98e0bde9543&account_id=personal')
 new('Continuidad histórica','Decisiones conservadas','Prevalece la última corrección confirmada sobre tablas históricas')
 for t in d['approvedNotes']: para(escape(t),9.3)
 title('Siguiente bloque')
@@ -90,16 +91,18 @@ for k in range(0,90,30):
         item(r['id']+'  '+r['species'], f'·  {realm}  ·  {code}  ·  {r["class"]}  /  {r["motif"]}',8)
     para('A = dirección aceptada; R = revisión multiagente; P = pendiente. Reinos: A Articuno, Z Zapdos, M Moltres.',8)
 sprites=[["X262333 B774643 CBD7651 D402F54 E873F92 FDB7FE3 WF4DFCA","................/.....BBBBBB...../....XX....XX..../....XX....XX..../....XXXXXXXX..../...XBCCCCCCBX.../...XCDDDDDDBX.../...XCDDDEDDBX.../...XCDDEFEDBX.../...XCDEEFEDBX.../...XCDEFFEDBX.../...XBDDWWWDBX.../..XXXCCCCCCCXX../..XBBBBBBBBBBX../...XXXXXXXXXX.../................"],["X242431 B3D3548 C786C83 D7C2E53 ED96377 FF9A2A2","................/................/................/...XXCCXXCCXX.../..XBB......XBX../..XBX......XBX../..XB........BX../..XB........BX../...XB......BX.../...XC......CX.../....XEDBBDEX..../....XBDFEDBX..../......DEED....../......XDDX....../.......XX......./................"],["X323337 B654B48 C938B82 DC8C6A8 EF2E7C8 F727F83","................/................/....XXXXXXXX..../..XXEDXEDXEDXX../..XCEDCEDCEDED../.XDDEDCEDCEDEDX./.XDDDDCEDCEDDDX./.XDDDDCDDCDDCXX./..XCCCDDDCDDBX../..XXBCDCDCDBBX../...XBCCCDCDBB.../...XXXBFFFCBX.../.....XBBFFBB..../.......XBBX...../........XX....../................"],["X242733 B2D4261 C536C87 D745B43 EBA844C FE6B370","................/................/.......XXXXXX.../......XCCCCCCX../......XBBBBBBX../.......XCCBBBX../.......XCCBBBX../.......XCCBBBX../.....XXXBBBBBX../.....XCCBBBBBX../...XBBBBBBBBBX../...XCCCBXXXXXX../..XEFFFFFEEEEX../..XDEEDDEEDDEX../...XXXXXXXXXX.../................"],["X292D36 B586C72 C91A7A1 D4C877D EA1D5BB FE2F2D5 RBC5B74","................/................/..XXX......XXX../..XCX..XX..XCX../..XCX.XEDX.XCX../..XC..XFEX..CX../..XB..XFEX..BX../..XB..XFRX..BX../..XB..XEEX..BX../...XBBXDDXBBX.../...XXC.XX.CXX.../.....XBBBBX...../.....XBCCBX...../......XBBX....../......XXXX....../................"]]
-for b,sprite in zip(d['batch'],sprites):
+for idx,b in enumerate(d['batch']):
+    sprite = sprites[idx] if idx < len(sprites) and b['id'] == f'F{14+idx:03d}' else None
     r=roster[b['id']]
     new('Ficha revisada',b['id']+'  /  '+r['species'],r['class']+' — '+b['title']+'   ·   '+', '.join(r['types'])+'   ·   '+', '.join(r['realms']))
-    C.setFillColor(color(PALE)); C.roundRect(499,778,54,52,6,stroke=0,fill=1)
-    pal, grid = sprite
-    pal = {q[0]:q[1:] for q in pal.split()}
-    for sy,row in enumerate(grid.split('/')):
-        for sx,pix in enumerate(row):
-            if pix!='.':
-                C.setFillColor(color('#'+pal[pix])); C.rect(506+sx*2.5,784+(15-sy)*2.5,2.5,2.5,stroke=0,fill=1)
+    if sprite:
+        C.setFillColor(color(PALE)); C.roundRect(499,778,54,52,6,stroke=0,fill=1)
+        pal, grid = sprite
+        pal = {q[0]:q[1:] for q in pal.split()}
+        for sy,row in enumerate(grid.split('/')):
+            for sx,pix in enumerate(row):
+                if pix!='.':
+                    C.setFillColor(color('#'+pal[pix])); C.rect(506+sx*2.5,784+(15-sy)*2.5,2.5,2.5,stroke=0,fill=1)
     item('Hábitat:',b['habitat']); para(escape(b['identity']))
     title('Family Passive'); item(b['passive']['name']+':',b['passive']['effect'])
     title('Bond Skills')
@@ -120,7 +123,7 @@ for b,sprite in zip(d['batch'],sprites):
 if a.archive_text:
     for rec in json.loads(Path(a.archive_text).read_text()):
         new('Anexo recuperado',rec['title'],'Respaldo histórico · incluye propuestas superadas; no es validación')
-        link('Conversación original',rec['url'])
+        link('Abrir fuente original',rec['url'])
         for raw in rec['lines']:
             if y < 97: new('Anexo recuperado',rec['title'],'Continuación del respaldo histórico')
             if raw.startswith('#'):
