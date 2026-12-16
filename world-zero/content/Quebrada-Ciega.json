@@ -1,0 +1,67 @@
+{
+  "schema": "origins-authored-content/1",
+  "world_id": "quebrada_ciega",
+  "name": "Quebrada Ciega",
+  "coordinate_space": "local_x_z_support_y",
+  "terrain_commit": "60be45099c46cc8125f817427e84147ce931d777",
+  "status": "placements_validated_runtime_planned",
+  "habitats": [
+    {"id":"west_reed_bench","name":"Terraza de juncos","anchor":[52,55,55],"status":"built_geometry","substrates":["mud","gravel"],"description":"Franja lodosa alta entre el camino seco y el agua somera; no son juncos repartidos por todo el mapa."},
+    {"id":"west_spruce_edge","name":"Linde de la morrena","anchor":[32,45,65],"status":"built_geometry","substrates":["podzol"],"description":"Ramal alto seco: los troncos existentes se conservan en el suelo orgánico, detrás del Diente Rojo."},
+    {"id":"east_andesite_rib","name":"Costilla de andesita","anchor":[103,52,64],"status":"built_geometry","substrates":["andesite","grass_block"],"description":"Descanso seco sobre el paso de servicio, con afloramientos donde aflora la roca más arriba."}
+  ],
+  "hunts": [
+    {"id":"reed_bench_watch","name":"Orilla de los Renacuajos","anchor":[52,55,55],"status":"planned_only","habitat_id":"west_reed_bench",
+     "approach_route":"river","route_anchor":[49,54,55],"rule":"wade_and_watch","delivery":"planned_only",
+     "families":[{"registry_id":"F088","species":"Poliwag","permission":"encounter_candidate_not_spawned"}],
+     "cells":[[55,56,51],[56,56,50],[56,55,51],[57,56,50]],
+     "cell_kind":"aquatic","description":"Punto seco para observar desde la curva. El candidato se limita al canal somero fuera del camino; no se requiere nadar, pelear ni subir al terraplén."},
+    {"id":"andesite_rib_hunt","name":"Coto de la Costilla Viva","anchor":[103,52,64],"status":"planned_only","habitat_id":"east_andesite_rib",
+     "approach_route":"east_return","route_anchor":[86,53,58],"rule":"flank_territorial_rock","delivery":"planned_only",
+     "families":[{"registry_id":"F001","species":"Geodude","permission":"encounter_candidate_not_spawned"}],
+     "cells":[[102,50,64],[104,50,64],[103,51,64],[101,51,64]],
+     "cell_kind":"dry","description":"Bancal de andesita lateral al retorno. El candidato territorial se queda en este recinto; no ronda el aforo, la cueva ni la vía obligatoria."}
+  ],
+  "resource_rules": {
+    "status":"planned_only",
+    "ownership":"shared_first_valid_hit",
+    "reset_policy":"fixed_per_resource_type_unset",
+    "common_layout":"curated_stable_patches",
+    "rare_layout":"curated_candidate_cells_dynamic_future",
+    "terrain_protection":"no_real_block_break_by_player",
+    "counterweight_gate":false
+  },
+  "resource_patches": [
+    {"id":"reed_fiber","name":"Fibra de junco de ribera","anchor":[52,55,55],"status":"planned_only","habitat_id":"west_reed_bench","profession":"Herbalist",
+     "approach_route":"river","route_anchor":[49,54,55],"expected_evidence":"reeds_at_support_plus_one",
+     "cells":[[53,52,55],[53,53,55],[54,54,55]],
+     "potential_use":"Encargo opcional de amarres para el aforo o fibra común. No concede acceso a la galería.",
+     "description":"Tres juncos existentes de la terraza lodosa alcanzables desde suelo seco; no ocurrirá extracción real hasta el paso de runtime."},
+    {"id":"spruce_stock","name":"Madera de la Linde","anchor":[32,45,65],"status":"planned_only","habitat_id":"west_spruce_edge","profession":"Lumberjack",
+     "approach_route":"ridge","route_anchor":[29,37,66],"expected_evidence":"spruce_log_at_support_plus_one",
+     "cells":[[31,45,65],[34,43,64],[38,49,62]],
+     "potential_use":"Listón y repuestos de pasarela para contratos futuros; no reemplaza la reparación narrativa.",
+     "description":"Candidatos junto a tres pinos que ya forman el borde alto, cada tronco con alcance desde suelo vecino y fuera del eje."},
+    {"id":"andesite_exposure","name":"Frente de sillarejo","anchor":[115,39,70],"status":"planned_only","habitat_id":"east_andesite_rib","profession":"Miner",
+     "approach_route":"east","route_anchor":[83,41,57],"expected_evidence":"andesite_support",
+     "cells":[[114,38,70],[116,39,70],[114,41,69]],
+     "potential_use":"Piedra ordinaria para refuerzo y aperos; no se presenta como veta de cobre visible.",
+     "description":"Afloramiento de andesita al otro lado del sobrecimiento, separado del coto seco y de la galería. Ruta mineral larga, no recompensa obligatoria."}
+  ],
+  "pois": [
+    {"id":"refugio_cauce","name":"Refugio del Cauce","anchor":[39,94,54],"status":"browser_prototype","terrain_site":"guide","description":"Inicio de ruta en el umbral, con cobertizo y paso abierto de regreso."},
+    {"id":"cruce_huellas","name":"Cruce de las dos huellas","anchor":[41,84,55],"status":"built_geometry","terrain_site":"junction","description":"Bifurcación real: grava de ribera y subida del Diente Rojo."},
+    {"id":"diente_rojo","name":"Diente Rojo","anchor":[29,37,66],"status":"built_geometry","terrain_site":"watch","description":"Aguja mineral de la ladera occidental que da contexto al ramal alto."},
+    {"id":"junqueras_cuenco","name":"Junqueras del Cuenco","anchor":[48,63,54],"status":"built_geometry","terrain_site":"reedbed","description":"El camino de grava toca la franja baja sin exigir pisar el agua."},
+    {"id":"paso_malacate","name":"Paso del Malacate","anchor":[65,30,57],"status":"built_geometry","terrain_site":"ford","description":"El puente principal sigue siendo el cruce público inicial."},
+    {"id":"aforo","name":"Medidor de crecidas","anchor":[84,41,57],"status":"browser_prototype","terrain_site":"survey","description":"La lectura de agua enseña la secuencia antes del túnel oriental."},
+    {"id":"boca_galeria_servicio","name":"Boca de la galería de servicio","anchor":[89,42,57],"status":"built_geometry","expected_support":"gravel","description":"La garganta en andesita conduce mediante piso de grava y puntales a la galería."},
+    {"id":"contrapeso","name":"Contrapeso de la compuerta","anchor":[101,42,57],"status":"browser_prototype","terrain_site":"lever","description":"Opera en el prototipo web; no se anuncia mecanismo Vanilla o Cobblemon instalado."},
+    {"id":"pasarela_servicio","name":"Paso de servicio","anchor":[61,75,55],"status":"browser_prototype","terrain_site":"return","requires_return_open":true,"description":"El paso de retorno se materializa tras el contrapeso únicamente en el recorrido reproducido."}
+  ],
+  "scope_limits": {
+    "assigned_province":null,
+    "verified":["voxel_substrate","spawn_reachable_approaches","return_state_separation","nonintersection_main_walkways"],
+    "not_implemented":["cobblemon_spawns","combat_hunts","gathering_nodes","claim_timer_values","materials_or_prices","loot_tables"]
+  }
+}

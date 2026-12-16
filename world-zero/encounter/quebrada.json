@@ -1,0 +1,56 @@
+{
+  "title": "La galería del contrapeso",
+  "revision": "weatherfold-1",
+  "status": "browser_playable",
+  "minecraft_status": "planned_not_implemented",
+  "pressure_ms": 8000,
+  "points": {
+    "guide": {
+      "x": 39,
+      "y": 54,
+      "z": 94
+    },
+    "survey": {
+      "x": 84,
+      "y": 57,
+      "z": 41
+    },
+    "apply": {
+      "x": 97,
+      "y": 57,
+      "z": 43
+    },
+    "shelter": {
+      "x": 99,
+      "y": 57,
+      "z": 45
+    },
+    "lever": {
+      "x": 101,
+      "y": 57,
+      "z": 42
+    },
+    "deck_east": {
+      "x": 73,
+      "y": 55,
+      "z": 75
+    },
+    "deck_west": {
+      "x": 53,
+      "y": 55,
+      "z": 75
+    },
+    "deck_mid": {
+      "x": 61,
+      "y": 55,
+      "z": 75
+    }
+  },
+  "labels": {
+    "teach": "Aforo bajo el puente y lectura de bandas secas",
+    "apply": "Giro de la galería: marca de ensayo a ras de suelo",
+    "pressure": "Repisa lateral con un segundo mínimo de resguardo",
+    "return": "Pasarela de servicio hacia el refugio",
+    "progress": "Registro personal, sin botín ni divisa"
+  }
+}
