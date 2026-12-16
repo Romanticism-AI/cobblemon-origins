@@ -36,6 +36,9 @@ jobs:
       - run: python3 tools/test_landcraft.py
       - run: python3 tools/test_world_design.py
       - run: python3 tools/world.py
+      - name: Render inspection plates from actual world
+        if: always()
+        run: python3 tools/world_review.py
       - run: python3 tools/sections.py
       - run: python3 tools/guide.py
       - run: python3 tools/release.py
@@ -49,4 +52,6 @@ jobs:
             build/ORIGINS-Relieve.html
             build/relief.png
             build/habitats.csv
+            build/review-structures.jpg
+            build/review-sites.csv
           if-no-files-found: error

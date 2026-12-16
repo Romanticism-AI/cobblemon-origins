@@ -465,6 +465,8 @@ def overview():
     from wilderness import render
     render(BUILD,blocks,surface,height,ids,palette,sea,hab)
     del surface
+    from world_review import export_review
+    export_review(BUILD,blocks,ids,hab,height,land)
     # Walkable block at foot level, two blocks of clearance. Allow a one-block step.
     from collections import deque
     # Limit memory to corridors, protected areas and the mine shafts, not the whole wilderness.
