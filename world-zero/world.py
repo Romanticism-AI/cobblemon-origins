@@ -2,6 +2,7 @@
 import json, math, sys
 from collections import deque
 from pathlib import Path
+from hydraulic_gallery import handbuild_gallery
 
 WIDTH, DEPTH, BASE = 144, 128, 36
 # y below is the supporting voxel. Length and travel cost are distinct.
@@ -141,30 +142,25 @@ def build():
     # Small cave built around a drainage interruption, not a repetitious arena.
     # Verifiable first-person deep opening is interrupted only by its bend and
     # overlying native hillside. Human work is a timber brace and pipe/track.
-    for x in range(89,107):
+    for x in range(97,107):
         for z in range(37,48):
             d=abs(z-41)+.45*abs(z-43)
             ytop=round(63+1.5*math.sin(x*.51+z*.32)-d*.45+min(3,(x-89)*.22))
             if x<92 and d>3.7:continue
             for y in range(57,max(59,ytop)+1):put(x,y,z,'andesite' if (x+3*z+y)%7>1 else 'tuff')
-    for x in range(89,105):
+    for x in range(97,105):
         cz=42 if x<97 else 43
         for z in range(cz-2,cz+3):
             put(x,57,z,'gravel' if z==cz else 'andesite')
             for y in range(58,62 if x<92 else 63):put(x,y,z,'air')
-    for x,z in ((91,40),(91,44),(96,40),(96,44)):
-        put(x,57,z,'andesite')
-        for y in (58,59,60):put(x,y,z,'stripped_spruce_log')
-    for x in (91,96):
-        for z in range(40,45):put(x,61 if x==91 else 62,z,'spruce_planks')
-    for x,z in ((90,40),(94,44),(102,44),(85,39)):
-        put(x,59,z,'lantern')
-        put(x,58,z,'andesite')
+    # The front is a hand-cut taper and recessed maintenance bay. The deep
+    # cave bend, return control and markers retain the original design.
+    handbuild_gallery(put,top)
+    put(102,59,44,'lantern')
+    put(102,58,44,'andesite')
     for z in (38,39):
         for x in range(97,104):
             put(x,56,z,'andesite');put(x,57,z,'water');put(x,58,z,'air')
-    for x in range(88,93):put(x,57,43,'weathered_copper')
-    put(89,58,40,'andesite');put(89,59,40,'lantern')
     # Hazard doesn't count as a traversable floor. The chamber dry lane remains wide.
     put(103,58,43,'copper_block');put(103,59,43,'dark_oak_planks')
     # Refuge and lookout are reserved for separately authored art when supplied.
