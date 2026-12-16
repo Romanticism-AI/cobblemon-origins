@@ -59,5 +59,33 @@ class QuebradaCiega(unittest.TestCase):
     def test_deterministic(self):
         self.assertEqual(self.data,world.build())
 
+    def test_gallery_cut_tailrace_and_work_bay(self):
+        d=self.data
+        v=lambda x,y,z:world.voxel(d,self.layers,x,y,z)
+        # Water is functional floor-level geometry, not a full wall recolor.
+        # West, north and south boundaries remain closed; deep cave feeds it.
+        for x in range(86,104):
+            self.assertTrue(all(v(x,57,z)=='water' for z in (38,39)),x)
+            self.assertTrue(all(v(x,56,z) not in world.SOLID_EXCEPT for z in (38,39)),x)
+            self.assertFalse(v(x,57,37) in world.SOLID_EXCEPT,x)
+            self.assertFalse(v(x,57,40) in world.SOLID_EXCEPT,x)
+        for z in (38,39):
+            self.assertFalse(v(85,57,z) in world.SOLID_EXCEPT)
+        self.assertEqual(v(94,58,46),'crafting_table')
+        self.assertTrue(self.ray((88.5,59.62,41.5),(89.0,59.3,39.5)),'side water window')
+        self.assertEqual(v(85,59,39),'weathered_copper')
+        self.assertEqual(v(95,58,45),'barrel')
+        self.assertEqual(v(103,58,43),'copper_block')
+        self.assertIn((84,41,57),self.closed)
+        self.assertIn((101,42,57),self.closed)
+
+    def test_gallery_through_route_reverse_visibility(self):
+        self.assertTrue(self.ray((97.5,59.62,42.5),(86.5,59.5,41.5)))
+        for x in range(87,97):
+            self.assertIn((x,42,57),self.closed,x)
+        self.assertIn('tuff_bricks', {self.layers[(90,y,40)] for y in (58,59,60)})
+        self.assertEqual(self.layers[(91,63,42)],'polished_andesite')
+        self.assertEqual(self.layers[(96,57,44)],'weathered_copper')
+
 if __name__=='__main__':
     unittest.main()
