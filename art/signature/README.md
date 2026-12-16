@@ -17,7 +17,7 @@ Tres piezas de Stage II v0.22, sin cambios al combate, balance, drops, inventari
 
 ## Prueba en Minecraft
 
-1. Active primero el pack base de ORIGINS del mismo checkout y encima la capa Signature. En esta versión se comparte el archivo de predicados del arco con Loom; no se puede apilar sobre otro pack que sustituya los mismos predicados sin fusionarlos.
+1. **Opción de un solo archivo:** active ORIGINS-Models-Signature.zip, generado con el paso opcional de abajo. Sustituye al Models base y al overlay, no se activa junto a ellos. Como alternativa, active primero el pack base de ORIGINS del mismo checkout y encima la capa Signature. El archivo de predicados del arco se comparte con Loom; no se puede apilar sobre otro pack que sustituya los mismos predicados sin fusionarlos.
 2. En un mundo de prueba con permisos, conceda un elemento para previsualizar (estos stacks no representan un vínculo funcional):
    - /give @s minecraft:iron_ingot[minecraft:custom_model_data=423200]
    - /give @s minecraft:iron_axe[minecraft:custom_model_data=423201]
@@ -31,6 +31,13 @@ Desde la raíz, con Pillow instalado:
     python3 tools/models.py
     python3 tools/signature_art.py
     python3 tools/signature_art.py --verify-only
+
+Para el pack completo, sin sustituir el ZIP original:
+
+    python3 tools/signature_art.py --merge-base
+    python3 tools/signature_art.py --verify-only --merge-base
+
+Se escribe build/ORIGINS-Models-Signature.zip. Retiene pack.mcmeta y todos los demás archivos del pack base salvo los tres puntos de entrada de modelo que el overlay reemplaza; también conserva las reglas para otros CustomModelData, incluidas las de Loom y vanilla. La salida es determinista para las mismas entradas. No es una certificación de calidad artística final: todavía deben mejorarse materiales y siluetas a partir de feedback visual y medirse el encuadre dentro del juego.
 
 Para la prueba offline de interacciones del visor, con Node y @napi-rs/canvas disponible:
 

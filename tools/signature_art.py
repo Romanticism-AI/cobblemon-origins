@@ -9,7 +9,7 @@ import json
 from math import atan2, cos, sin, radians, degrees
 from pathlib import Path
 from uuid import uuid5, NAMESPACE_URL
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -433,12 +433,74 @@ def verify(root):
     print('PASS: 3 distinct art sets / 6 native model states / 6 PNG sprites; all IDs, UVs, transforms, textures and pack overrides verified.')
 
 
+def merged_files(base,overlay):
+    allowed={f'assets/minecraft/models/item/{params[2]}.json' for params in GEAR.values()}
+    edits=set(overlay.namelist())-{'pack.mcmeta'}
+    assert edits & set(base.namelist()) <= allowed, 'Signature model would replace an unrelated base entry'
+    assert allowed <= edits
+    return {name:(overlay if name in edits else base).read(name) for name in sorted(set(base.namelist())|edits)}
+
+
+def read_zip(path):
+    zipper=ZipFile(path)
+    assert zipper.testzip() is None and len(zipper.namelist())==len(set(zipper.namelist())), str(path)
+    return zipper
+
+
+def verify_merge(root):
+    with read_zip(root/'ORIGINS-Models.zip') as base, read_zip(root/'ORIGINS-Signature-Art-Overlay.zip') as ext, \
+         read_zip(root/'ORIGINS-Models-Signature.zip') as full:
+        intended=merged_files(base,ext)
+        assert full.namelist()==list(intended)
+        assert all(full.read(name)==data for name,data in intended.items())
+        assert full.read('pack.mcmeta')==base.read('pack.mcmeta')
+        for key,(_,_,kind,cmd) in GEAR.items():
+            location,original=legacy_model(kind,root)
+            prior=original.get('overrides',[])
+            rules=json.loads(full.read(location))['overrides']
+            wrapper=NS+':signature/vanilla_'+kind
+            if kind!='bow':
+                assert json.loads(full.read('assets/'+wrapper.replace(':','/models/')+'.json'))==original
+            props=({}, {'pulling':1}, {'pulling':1,'pull':.649}, {'pulling':1,'pull':.65},
+                   {'pulling':1,'pull':.899}, {'pulling':1,'pull':.9}, {'pulling':1,'pull':1})
+            ids=(None,0,421799,*range(421800,424003),500000)
+            for id_ in ids:
+                for pose_props in props if kind=='bow' else ({},):
+                    values=dict(pose_props,custom_model_data=id_) if id_ is not None else dict(pose_props)
+                    actual=resolved(rules,values)
+                    if id_==cmd:
+                        state=next(state for state,checks in reversed(states(kind))
+                                   if all(values.get(field,-1)>=value for field,value in checks.items()))
+                        assert actual==NS+':signature/'+entry(key,state),(key,values,actual)
+                        assert 'assets/'+actual.replace(':','/models/')+'.json' in intended
+                    else:
+                        expected=resolved(prior,values)
+                        assert actual==expected or (kind!='bow' and expected is None and actual==wrapper),(key,values,actual,expected)
+    print('PASS: combined pack preserves base metadata, files and unrelated custom-model fallbacks, including all Windfeather draw thresholds.')
+
+
+def merge_pack(root):
+    target=root/'ORIGINS-Models-Signature.zip'
+    with read_zip(root/'ORIGINS-Models.zip') as base, read_zip(root/'ORIGINS-Signature-Art-Overlay.zip') as ext:
+        contents=merged_files(base,ext)
+        with ZipFile(target,'w',ZIP_DEFLATED,compresslevel=9) as full:
+            for name,data in contents.items():
+                info=ZipInfo(name,date_time=(1980,1,1,0,0,0))
+                info.compress_type=ZIP_DEFLATED
+                info.create_system=3
+                info.external_attr=(0o100644 << 16)
+                full.writestr(info,data,compresslevel=9)
+    verify_merge(root)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build-dir',type=Path,default=BUILD)
     p.add_argument('--verify-only',action='store_true')
+    p.add_argument('--merge-base',action='store_true',help='Also produce a standalone ORIGINS-Models-Signature.zip from the matching base pack')
     args=p.parse_args()
     if args.verify_only: verify(args.build_dir)
     else: build(args.build_dir)
+    if args.merge_base:
+        (verify_merge if args.verify_only else merge_pack)(args.build_dir)
 
 if __name__=='__main__':main()
