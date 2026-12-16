@@ -1,0 +1,24 @@
+name: World Zero CI
+on:
+  push:
+    branches:
+      - work/origins-world-zero
+  pull_request:
+    branches:
+      - work/origins-world-zero
+permissions:
+  contents: read
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 world-zero/test_world.py
+      - run: python3 -m unittest discover -s world-zero/tests -v
+      - run: python3 world-zero/world.py
+      - run: cmp world-zero/build/ORIGINS-Quebrada-Ciega.html world-zero/preview/ORIGINS-Quebrada-Ciega.html
+      - run: python3 world-zero/export_minecraft.py world-zero/build/Quebrada-Ciega.json --output-dir world-zero/build/java
