@@ -1,7 +1,7 @@
 """Voxel fixture for authored entrances and altar interaction space."""
 import unittest
 from landcraft import altar,cave,mine_entry
-from lands import here
+from lands import here, DATA
 
 class Geometry(unittest.TestCase):
     def setUp(self):self.vox={}
@@ -19,6 +19,10 @@ class Geometry(unittest.TestCase):
                 for u,v in ((0,0),(0,rad-4),(rad-4,0),(-rad+4,0),(0,-rad+4)):
                     x,y,z=here(r,key,u,v)
                     self.assertTrue(all(self.free(x,y+k,z) for k in range(1,4)),(r,key,u,v))
+                for d in DATA:
+                    if d['r']!=r or d['site']!=key or d['kind']=='site':continue
+                    x,y,z=d['pos']
+                    self.assertTrue(all(self.free(x,y+k,z) for k in range(1,4)),(r,key,d))
                 x,y,z=here(r,key)
                 self.assertTrue(any(not self.free(x,y+k,z) for k in range(7,20)))
     def test_mine_and_altar(self):

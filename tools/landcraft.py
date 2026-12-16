@@ -93,9 +93,11 @@ def cave(r,key,put,box):
             mass=max(1,min(19,round((radius+1-d)*.92+2*math.sin(u*.18)+2)))
             axis_u=abs(v)<=(4 if main==0 else 2)
             axis_v=abs(u)<=(4 if main==1 else 2)
-            chamber=d<radius-7
+            chamber=d<radius-6 or math.hypot(u,v)<19
             corridor=axis_u or axis_v
             if chamber or corridor:
+                # Continuous floor beneath authored spawn pads.
+                p(u,0,v,rock)
                 head=7+round(1.5*math.cos(u*.2)+math.sin(v*.24)) if chamber else (6 if (axis_u and main==0 or axis_v and main==1) else 4)
                 head=max(4,head)
                 if d>radius-2 and corridor:
@@ -110,9 +112,13 @@ def cave(r,key,put,box):
                 p(u,mass+1,v,('snow_block','moss_block','terracotta')[r])
     for side in (-1,1):
         if main==0:
-            for v in (-5,5):p(side*(radius-4),2,v,'lantern')
+            for v in (-5,5):
+                p(side*(radius-4),1,v,rock)
+                p(side*(radius-4),2,v,'lantern')
         else:
-            for u in (-5,5):p(u,2,side*(radius-4),'lantern')
+            for u in (-5,5):
+                p(u,1,side*(radius-4),rock)
+                p(u,2,side*(radius-4),'lantern')
 
 def mine_entry(r,put,box):
     p,q=writer(r,'mine',put,box)
@@ -126,6 +132,7 @@ def mine_entry(r,put,box):
             q(-3,6,v,3,7,v,rock)
     for u in (-4,4):
         q(u,1,5,u,6,5,stone)
+        q(u,1,6,u,3,6,stone)
         p(u,4,6,'lantern')
     q(-4,6,5,4,6,5,stone)
     q(-3,1,1,3,5,1,'air')

@@ -17,3 +17,5 @@ Ejecutar python3 tools/test_landcraft.py, después tools/world.py y tools/sectio
 - Bethesda: https://www.gdcvault.com/play/1020171/Level-Design-in-a-Day
 
 Esta revisión modifica el generador; no certifica la estética. Las 21 provincias ecológicas aún usan campos de distancia; simulación hidrológica, macrogeografía, todas las bóvedas y revisión visual en cliente quedan pendientes. No se modifican modelos de equipamiento.
+
+La segunda iteración amplía las cámaras hasta cubrir los puntos de aparición, añade apoyos a las lámparas, sustituye crestas de ruido por ejes orográficos y define una huella de sendero continua con material regional. La cota vertical del guardado se mantiene; no se afirma que el relieve tenga todavía escala de montaña real.

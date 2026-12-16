@@ -98,10 +98,13 @@ def reliefs(hab,x,z,warp,w,fine):
         a,b=p[:2]
         u,v=x[use]-a,z[use]-b
         t,m,n=warp[use],w[use],fine[use]
-        ridge=np.maximum(0,1-abs(t+.23*m))
-        phi=np.sin(u*.026+v*.011+.48*m+.45*t)
+        # Long ridgelines run through the province rather than following the noise grid.
+        spine=u*.64+v*.36-58*np.sin(v/235)-28*t
+        ridge=np.exp(-(spine/122)**2)
+        shoulder=np.exp(-((spine-195-18*m)/86)**2)
+        phi=np.sin(u*.016+v*.008+.30*m+.30*t)
         f=p[-1]
-        if f=='ridge':y=72+ridge**3*36+m*4+n*1.5
+        if f=='ridge':y=71+31*ridge+16*shoulder+3*m+.8*n
         elif f=='ice':y=79+ridge*11+6*m-13*np.maximum(0,phi)**12
         elif f=='fjord':y=69+np.clip((t+.33*m)*31,0,31)+n
         elif f=='karst':y=72+np.clip((m+.25*t-.4)*34,0,29)+3*t+2*n
@@ -110,7 +113,7 @@ def reliefs(hab,x,z,warp,w,fine):
         elif f=='giants' or f=='rain':y=74+5*t+4*phi+1.3*n
         elif f=='delta':y=65+np.maximum(0,m+t*.5)*4+n*.5
         elif f=='dune':y=70+8*(.5+.5*phi)**1.8+4*t+.35*n
-        elif f=='mesa':y=70+np.round(np.clip((t+.46*m)*2.5,0,4))*8+1.75*m+n
+        elif f=='mesa':y=68+np.floor(np.clip((np.abs(spine)/210+.45*t),0,3))*9+1.5*m+.6*n
         elif f=='caldera':y=73+27*np.exp(-((np.hypot(u,v)+m*24-237)/56)**2)+3*t+2*n
         elif f=='salt':y=65+np.floor(np.clip(t+.5*m+.3,0,4))*2+.4*n
         elif f=='lava':y=73+21*ridge**3+4*m+1.8*n

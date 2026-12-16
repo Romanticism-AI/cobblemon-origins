@@ -213,7 +213,7 @@ def paint(mask,m):
     blocks[height[mask]-48,z[mask]+HALF,x[mask]+HALF]=block(m)
 # Distinct rock beds and deposits from depth, slope and exposure masks.
 slope=np.maximum(abs(height-np.roll(height,1,0)),abs(height-np.roll(height,1,1)))
-mottle=strata*.43+fine*.34+wobble*.5
+mottle=strata*.24+fine*.08+wobble*.68
 for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
     mask=(hab==i)&land
     paint(mask,base)
@@ -225,7 +225,7 @@ for i,(_,_,_,base,cover,bed,_,profile) in enumerate(PROFILES):
     if profile in ('mesa','salt','dune'):paint(mask&(height%9==0)&(slope>0),'yellow_terracotta')
     if profile=='delta':paint(mask&(mottle<-.4),'clay')
     if i in (1,3,4):
-        paint(mask&(canopy*.7+wobble*.25+fine*.13>-.14),'snow_block')
+        paint(mask&(height+canopy*2+strata*.7>(76 if i==1 else 82))&(slope<3),'snow_block')
     if i==3:paint(mask&(canopy<-.76),'podzol')
     if i>=14 and profile!='orchard':
         bnames=['brown_terracotta','terracotta','red_sandstone','white_terracotta','orange_terracotta','terracotta'] if profile not in ('caldera','lava') else ['tuff','basalt','blackstone']
@@ -263,9 +263,12 @@ for r in range(3):
 paint(heart,'grass_block')
 paint(water,'gravel')
 # Only discontinuous remnants of paving survive outside the precinct.
-paved=paths&~water&(heart|((canopy>.42)&(strata>-.3)))
-paint(paved,'coarse_dirt')
-paint(paved&(noise.random(zone.shape)<.23),'gravel')
+from scipy.ndimage import minimum_filter
+paved=paths&~water
+core=minimum_filter(paths,size=3)&paved
+for r,mat in enumerate(('gravel','coarse_dirt','sandstone')):
+    paint(paved&(zone==r)&(core|heart|(mottle>.2)),mat)
+paint(core&(mottle>.72),'coarse_dirt')
 blocks[70-48,bridge]=block('spruce_planks')
 for a,b in zip(x[bridge],z[bridge]):
     if a%5==0 and b%3==0:box(a,top(a,b),b,a,69,b,'spruce_log')
