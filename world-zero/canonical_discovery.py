@@ -7,6 +7,7 @@ import re
 from canonical_arrival import write, REALMS
 from expedition_brief import attach
 from private_entry_profile import emit as private_entry, SCORE as ENTRY_SCORE
+from stormlee_first_hunt import SCORE as TRAIL_SCORE, emit as emit_first_hunt_trail, verified as trail_verified
 from world_waypoints import FIELDS,DUNGEONS,HUNTS,slug
 
 N='origins_canonical_discovery'
@@ -41,11 +42,15 @@ def checked(doc):
 
 def build(doc, *, private_entry_profile=False, private_survey_brief=False):
     rows=checked(doc)
+    first_hunt=trail_verified(doc)
     files={}
     def json_(p,o):files[p]=json.dumps(o,ensure_ascii=False)+'\n'
     def fn(k,*lines):files[f'data/{N}/function/{k}.mcfunction']='\n'.join(lines)+'\n'
     def select(text):return 'tellraw @s '+json.dumps(text,ensure_ascii=False)
     def action(text):return 'title @s actionbar '+json.dumps(text,ensure_ascii=False)
+    trail_button='execute if score @s owz_realm matches 2 run '+select(
+        {'text':'[Stormlee First Hunt Trail]','color':'aqua','clickEvent':
+            {'action':'run_command','value':f'/trigger {INPUT} set 4'}})
     json_('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS – Canonical Discovery OFF'}})
     for k in ('load','tick'):json_(f'data/minecraft/tags/function/{k}.json',{'values':[f'{N}:{k}']})
     gates=[f'execute unless score #armed {ARM} matches 1 run return 0',
@@ -53,6 +58,7 @@ def build(doc, *, private_entry_profile=False, private_survey_brief=False):
     fn('load',f'scoreboard objectives add {ARM} dummy',f'scoreboard objectives add {TIME} dummy',
        f'scoreboard objectives add {INPUT} trigger',f'scoreboard players set #armed {ARM} 0',
        f'scoreboard players set #frame {TIME} 0',f'scoreboard players reset * {INPUT}',
+       *((f'scoreboard objectives add {TRAIL_SCORE} dummy',) if first_hunt else ()),
        *((f'scoreboard objectives add {ENTRY_SCORE} dummy',
           f'scoreboard players set #phase {ENTRY_SCORE} 0') if private_entry_profile else ()))
     fn('operator/arm','execute unless score #armed owca_gate matches 1 run return 0',
@@ -65,6 +71,8 @@ def build(doc, *, private_entry_profile=False, private_survey_brief=False):
     fn('player',f'execute if score @s {INPUT} matches 1 run function {N}:journal',
        f'execute if score @s {INPUT} matches 2 run function {N}:brief',
        *((f'execute if score @s {INPUT} matches 3 run function origins_canonical_survey:guide',) if private_survey_brief else ()),
+       *((f'execute if score @s {INPUT} matches 4 run function {N}:stormlee_trail/menu',
+          f'function {N}:stormlee_trail/advance') if first_hunt else ()),
        f'execute unless score @s {INPUT} matches 0 run scoreboard players set @s {INPUT} 0',
        f'scoreboard players enable @s {INPUT}',f'function {N}:scan')
     scans=[]
@@ -81,6 +89,7 @@ def build(doc, *, private_entry_profile=False, private_survey_brief=False):
         msg=[{'text':'Discovered: ','color':'gold'},{'text':w['name']+detail,'color':'aqua'}]
         fn('found/'+ident,f'execute if entity @s[tag={tag}] run return 0',
            f'tag @s add {tag}',action(msg),
+           *((trail_button,) if first_hunt and ident=='stormlee_sanctuary' else ()),
            'execute unless entity @s[tag=owdsc.intro] run '+select(
                {'text':'[Open Trail Journal]','color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {INPUT}'}}),
            'tag @s add owdsc.intro','return 1')
@@ -93,9 +102,11 @@ def build(doc, *, private_entry_profile=False, private_survey_brief=False):
                {'action':'run_command','value':f'/trigger {INPUT} set 2'}}),
        *((select({'text':'[Next survey checkpoint]','color':'aqua','clickEvent':
                  {'action':'run_command','value':f'/trigger {INPUT} set 3'}}),) if private_survey_brief else ()),
+       *((trail_button,) if first_hunt else ()),
        'execute unless entity @s[tag=owdsc.intro] run '+select({'text':'Visit a marked place to begin.','color':'gray'}),
        *entries)
     attach(rows,fn,select,lambda name:f'function {N}:{name}')
+    if first_hunt:emit_first_hunt_trail(first_hunt,fn,select,N)
     if private_entry_profile:private_entry(fn,N)
     return files
 

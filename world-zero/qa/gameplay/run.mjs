@@ -16,6 +16,7 @@ import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
+import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 
 const [rawRoot, output] = process.argv.slice(2)
 assert.ok(rawRoot && output && process.argv.length === 4, 'run.mjs FRESH_FIXTURE REPORT_JSON')
@@ -231,6 +232,7 @@ try {
         await consoleLine(from, text => text.endsWith(label), label)
       }
       receipt.checks.obstructedRespawn = await obstructedRespawn({ bot, command, score, check: assert.ok, waitUntil, witness })
+      receipt.checks.stormleeFirstHuntWalk = await firstHuntWalk({ bot, score, check: assert.ok, waitUntil })
       receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
       receipt.checks.reedglassDatum = await reedglassDatum({ bot, command, check: assert.ok, waitUntil })
     }

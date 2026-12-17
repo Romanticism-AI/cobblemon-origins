@@ -32,3 +32,34 @@ The Zapdos brief can display a locally recorded native Reedglass solo clear.
 It reads the fixed completion tag only; it never sets a completion tag, uses
 it for eligibility, or unlocks rewards, levels or exits. Authenticated native
 battle validation remains separate from the survey log.
+
+### Stormlee First Hunt Trail
+
+On the same private trial with Discovery enabled, bind Zapdos and stand on
+the Stormlee Sanctuary arrival pad. Open Trail Journal and choose **Stormlee
+First Hunt Trail**, or enter `/trigger owdsc_journal set 4`. It opens only at
+the real arrival pad on first use. Walk into the centre of each highlighted
+checkpoint in order (use F3 for your feet position). Reopening the guide
+shows your next stop, not a teleport. Arriving at a checkpoint only advances
+the trail when its floor and two air blocks still match the authored map.
+
+| Checkpoint | Feet (x, y, z) | Dry steps from last stop |
+| --- | --- | ---: |
+| Levee Desk | 678, 79, 301 | 17 |
+| South Court Gate | 672, 76, 320 | 25 |
+| Freight Road | 672, 78, 336 | 16 |
+| Upper Freight Bend | 730, 74, 452 | 174 |
+| Lower Freight Bend | 785, 72, 547 | 150 |
+| Rushwater Junction | 893, 71, 617 | 186 |
+| Rushwater Roadside | 919, 69, 615 | 28 |
+| Rushwater Entrance | 919, 69, 614 | 1 |
+
+This is one verified 597-step dry walking itinerary, not the shortest
+uninterrupted path or a hunt unlock. It does not give XP, combat credit,
+tools, items, spawns, or workshop access. Existing saves are not modified.
+To verify the route against the compiled native terrain:
+
+```sh
+ORIGINS_STORMLEE_TRAIL_REGION_ZIP=/path/to/Geometry.zip \
+  python3 world-zero/test_stormlee_first_hunt.py
+```

@@ -38,6 +38,7 @@ def summary(vanilla, fabric):
         ('frostpineContention', 'Frostpine: dos clientes y regeneración del recurso', 'secondHarvestExclusive'),
         ('iceglassOptics', 'Iceglass: observación y alineación de las lentes', None),
         ('moraineDescent', 'Moraine Intake: descenso desde la ruta y galería', None),
+        ('stormleeFirstHuntWalk', 'Stormlee: tramo a pie al Levee Desk, sin salto ni XP', None),
         ('reedglassDatum', 'Reedglass: baliza en línea de visión desde dos puntos del camino', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
         ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
@@ -68,6 +69,10 @@ def summary(vanilla, fabric):
                           and columns.get(-1105) == 84 and columns.get(-1084) == 83
                           and columns.get(-1075) == 82
                           and expected.difference(columns) <= {-1085, -1083})
+            elif key == 'stormleeFirstHuntWalk':
+                passed = (case.get('homeToDesk') is True and case.get('initialCheckpointVerified') is True
+                          and case.get('advancedExactlyOneCheckpoint') is True and case.get('nextStageVisible') is True
+                          and case.get('grantXp') is False and case.get('teleportsDuringWalk') == 0)
             elif key == 'reedglassDatum':
                 witnesses = case.get('witnesses')
                 if isinstance(witnesses, dict):

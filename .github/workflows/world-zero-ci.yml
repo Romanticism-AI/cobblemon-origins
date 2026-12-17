@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 -m unittest discover -s world-zero/tests -v
           python3 world-zero/test_stillwing_economy.py
+          python3 world-zero/test_stormlee_first_hunt.py
           python3 -m unittest discover -s world-zero -p "test_canonical_*.py"
           python3 world-zero/combat/test_combat_pilot.py
           python3 world-zero/test_forge_economy.py
@@ -160,6 +161,8 @@ jobs:
             --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
             --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons --fields world-zero/build/fields \
             --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
+          ORIGINS_STORMLEE_TRAIL_REGION_ZIP=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            python3 world-zero/test_stormlee_first_hunt.py
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
@@ -214,6 +217,7 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_mailbox.py
           python3 world-zero/wildlife/test_canonical_drop_evidence_gate.py
           python3 world-zero/wildlife/test_canonical_drop_spawn_ledger.py
+          python3 world-zero/wildlife/test_native_spawn_smoke.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
@@ -298,6 +302,18 @@ jobs:
         run: |
           python3 world-zero/qa/gameplay/summary.py "$RUNNER_TEMP/origins-vanilla-bot-proof.json" \
             "$RUNNER_TEMP/origins-fabric-no-client-proof.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Exercise the Frostpine spawn command with native Cobblemon and zero clients
+        run: |
+          python3 world-zero/wildlife/native_spawn_smoke.py \
+            --cache "$RUNNER_TEMP/origins-fabric-native" --java "$(command -v java)" \
+            --accept-eula-for-this-fixture > "$RUNNER_TEMP/origins-native-spawn-proof.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Fabric-Frostpine-Spawn-No-Client-Evidence
+          path: ${{ runner.temp }}/origins-native-spawn-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Compile and verify optional native Pidgey Bond without installing it
         run: |
           B="$RUNNER_TEMP/origins-party-bond"

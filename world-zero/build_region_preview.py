@@ -16,6 +16,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from moltres.scoria_survey_gantry import compose as scoria_survey
+from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
@@ -127,6 +128,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             raise ValueError(f'Dry connection is not reciprocal: {label}')
         by_home[realm]={tuple(v['feet']):v['approach_steps'] for v in walk['checked_decision_sites']}
     progression=home_routes(waypoints,by_home)
+    stormlee_route=stormlee_trail(dry) if hunts else None
     del dry
     with TemporaryDirectory(prefix='origins-native-wayfinding-') as tmp:
         export_jobs=list(jobs)
@@ -153,6 +155,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions)-bool(survey),
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
+    if stormlee_route:summary[STORMLEE_TRAIL]=stormlee_route
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if survey:summary['scoria_survey_gantry']=survey[1]
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')

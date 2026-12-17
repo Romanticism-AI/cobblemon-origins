@@ -23,6 +23,7 @@ class ReedglassLandmarks(unittest.TestCase):
         self.assertTrue(dest.isdisjoint((x,z) for x,y,z in self.water))
         self.assertTrue(set(self.changed.values())<=sparse_world.DRY)
         self.assertEqual(set(self.motifs),{'road_inlays','copper_gates','measure_racks','settling_gate',
+                                         'flood_datum','flood_datum_lead',
                                          'relief_pistons','relief_apron','return_lamps','return_seam'})
         self.assertGreaterEqual(len({p for p,v in self.changed.items() if self.base.get(p)!=v}),140)
 
