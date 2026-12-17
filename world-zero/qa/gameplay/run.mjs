@@ -8,6 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
@@ -144,7 +145,7 @@ try {
     await consoleLine(from, l => l.includes(username + ' left the game'), username + ' disconnect')
     active.delete(bot)
   }
-  for (const [username, code, name, position, roleId, role] of realms) {
+  async function adopt(username, code, name, position, roleId, role) {
     const { bot, awaiting, message, spawned } = joinBot(username)
     await awaiting(() => spawned() && near(bot, archive), 'spawn at Threshold Archive', 30000)
     assert.equal(bot.game.gameMode, 'adventure')
@@ -167,6 +168,10 @@ try {
     bot.chat('/trigger owpa_pick set ' + (roleId === 1 ? 2 : 1))
     await message('Your class is already bound.')
     assert.equal(await score(username, 'owzp_class'), roleId)
+    return { bot, awaiting }
+  }
+  for (const [username, code, name, position, roleId, role] of realms) {
+    const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
     if (code === 1) {
       let died = false, respawned = false
@@ -185,6 +190,9 @@ try {
       await sleep(4500)
       receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
       receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
+      const rival = await adopt('QAArticuno2', code, name, position, roleId, role)
+      receipt.checks.frostpineContention = await frostpineContention({ bot, rival: rival.bot, command, score, check: assert.ok, waitUntil })
+      await quitBot(rival.bot, 'QAArticuno2')
     }
     if (code === 2) receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
     if (code === 3) receipt.checks.blackglassMastery = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil })

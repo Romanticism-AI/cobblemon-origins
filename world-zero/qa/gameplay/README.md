@@ -35,6 +35,12 @@ y seleccionar la respuesta incorrecta no resuelven el puzle, y luego
 completa la alineación correcta. No es una victoria de mazmorra ni entrega
 premio; usa teletransporte de preparación entre puntos y no prueba la ruta.
 
+Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
+Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo
+al otro jugador, ausencia de desgaste o madera para el jugador bloqueado y
+entrega exclusiva. Tras la regeneración natural del nodo se invierten los
+papeles y se repiten las comprobaciones. No se adelanta el reloj del mundo.
+
 La copia de CI se destruye al terminar. Escucha sólo en `127.0.0.1` con un
 puerto temporal, no autentica cuentas y no incluye el pack de señales que
 necesita el registro de Cobblemon. **No** sustituye el protocolo autenticado,
