@@ -43,4 +43,29 @@ class Drills(unittest.TestCase):
   self.assertIn('dimension minecraft:overworld',self.f('session'))
   self.assertIn('function origins_canonical_drills:clear',self.f('tick'))
   self.assertNotIn('@a',self.f('impact'))
+ def test_baked_mode_real_witness_not_fake_install(self):
+  checks=witnesses(self.blocks)
+  self.assertGreaterEqual(len(checks),72)
+  fn=self.f('geometry/witness')
+  for (x,y,z),block in checks.items():
+   self.assertIn(f'unless loaded {x} {y} {z}',fn)
+   self.assertIn(f'unless block {x} {y} {z} minecraft:{block}',fn)
+  self.assertIn('in minecraft:overworld unless function origins_canonical_drills:geometry/witness',
+                self.f('operator/arm_baked'))
+  self.assertIn('owad_gate matches 1 unless function origins_canonical_drills:geometry/witness',
+                self.f('cast'))
+  self.assertNotIn('set #frostpine_hollow owzs_stage', ''.join(self.files.values()))
+  self.assertIn('#baked owad_gate 0',self.f('load'))
+  self.assertIn('#baked owad_gate 0',self.f('operator/disarm'))
+  self.assertIn('owzw_on matches 1..',self.f('operator/arm_baked'))
+ def test_feedback_is_based_on_success_without_xp(self):
+  for k in ('role/1','role/5','role/6'):
+   self.assertIn('store success score @s owad_valid run effect give @s',self.f(k))
+  for k in ('role/1','role/2','role/3','role/4'):
+   self.assertIn('owad_hit matches 1 run scoreboard players add @s owad_outcome 1',self.f(k))
+  self.assertIn('owad_outcome matches 0',self.f('feedback'))
+  self.assertIn('owad_outcome matches 1',self.f('feedback'))
+  self.assertIn('owad_outcome matches 2',self.f('feedback'))
+  self.assertIn('owad_outcome matches 3',self.f('feedback'))
+  self.assertIn('owad_use matches 2 run function origins_canonical_drills:status',self.f('player'))
 if __name__=='__main__':unittest.main()
