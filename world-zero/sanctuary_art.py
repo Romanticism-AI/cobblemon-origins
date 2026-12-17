@@ -51,7 +51,9 @@ def architecture(put,top):
     extent={(x,z) for z,a,b in DECK for x in range(a,b+1)}
     layer={}
     def s(x,y,z,b):
-        assert 143<=x<=175 and 96<=z<=130 and 100<=y<=134, (x,y,z,b)
+        in_court=143<=x<=175 and 96<=z<=130
+        in_relief=(154<=x<=156 and 136<=z<=140) or (167<=x<=170 and 137<=z<=141)
+        assert (in_court or in_relief) and 100<=y<=134, (x,y,z,b)
         layer[x,y,z]=b
     def col(x,z,y0,y1,b):
         for y in range(y0,y1+1):s(x,y,z,b)
@@ -194,6 +196,95 @@ def architecture(put,top):
         floor(x,z,PALE)
     for x,z in ((159,124),(159,125),(159,126),(159,127),(158,127),(160,127),(159,128)):
         floor(x,z,COPPER)
+
+    # Continuous course changes came from the site plan, not from speckles.
+    # The dark aisle and glacial knot are the room's horizontal counterweight
+    # to the crown; lofted spruce margins tie the two human-scale service bays.
+    for x in range(146,164):
+        floor(x,112,FOUND);floor(x,114,FOUND)
+    for x,z in ((146,111),(147,111),(148,111),(149,110),(150,110),(151,110),
+                (152,109),(153,109),(154,109),(155,109),(156,109),(157,109),
+                (159,109),(160,109),(161,109),(162,110),(163,110),
+                (146,115),(147,115),(148,115),(149,116),(150,116),(151,117),
+                (152,118),(153,118),(154,119),(155,119),(156,119),(157,119),
+                (161,119),(162,119),(163,118),(164,118)):
+        floor(x,z,PALE)
+    # Four broken arcs; the middle follows the walking line left by west
+    # pilgrims. Color is solid cut copper, never slippery ice in the pad.
+    shell={
+        111:(155,156,158,159,160,161,162),
+        112:(154,155,161,162,163),
+        113:(154,163,164),
+        114:(154,164),
+        115:(154,163,164),
+        116:(154,155,161,162,163),
+        117:(155,156,160,161,162),
+        118:(156,157,158,159,160,161),
+    }
+    for z,seq in shell.items():
+        for x in seq:floor(x,z,"waxed_oxidized_cut_copper" if z in (111,114,118) else ASHLAR)
+    for x,z in ((153,111),(153,115),(154,116),(156,117),(157,118),
+                (155,119),(155,120),(156,120),(157,120),(160,120),(161,120),(162,120)):
+        floor(x,z,FOUND)
+    for x in range(149,154):
+        floor(x,108,WALK);floor(x,118,WALK)
+    # Low hand-hewn benches. No upper geometry can enter the 5×5 respawn
+    # clearance; these are sheltered places to stop, not traffic obstacles.
+    for x in (153,154,155,156,157):
+        s(x,112,105,FOUND);s(x,113,105,"spruce_slab")
+    s(153,113,104,FRAME);s(157,113,104,FRAME)
+    for x in (146,147,148):
+        s(x,112,120,FOUND);s(x,113,120,"spruce_slab")
+    s(146,112,121,ASHLAR);s(146,113,121,WARM)
+    # Stone memory ledge and a frost runnel. Ice is behind stone curbs off
+    # routes, concentrating cool color below the raised ice aperture.
+    for x,y,z in ((164,112,105),(164,113,105),(164,114,105),(165,112,105),
+                  (165,113,105),(166,112,105),(166,113,105),(166,114,105),
+                  (166,115,105),(167,112,105),(167,113,105),(168,112,105)):
+        s(x,y,z,ASHLAR if y>112 else STONE)
+    for x,z in ((165,106),(166,106),(167,106),(166,107)):
+        s(x,112,z,FROST)
+    s(164,113,105,PALE);s(166,115,105,PALE)
+    s(164,112,107,STAIR);s(164,113,107,WARM)
+    # Snow settles in the leeward toe of the north wing only, visibly lapping
+    # into the dark lower courses. These shapes cannot be mistaken for floor ice.
+    for x,z,h in ((156,102,1),(157,102,2),(158,102,2),(159,102,1),
+                  (159,101,2),(160,101,2),(161,101,1),(163,101,2),
+                  (164,102,1),(164,103,1),(165,103,2),(166,102,1)):
+        for y in range(112,112+h):s(x,y,z,"snow_block")
+    # Continuous shoulder variation: the tall side groups reveal two reused
+    # stratum courses on the mass while the white raked sides remain unique.
+    for z,x1,x2,h in CROWN:
+        if z in range(101,108) or z in range(116,123):
+            for y in (114,115,116):
+                s(x1,y,z,FOUND if y<=115 else RUBBLE)
+    # Off-axis relief flanks the outbound sightline and stops short of its
+    # width and floor. Both are authored individually against actual terrain.
+    # A lower downwind wall and a taller exposed moraine are not a paired gate.
+    for x,z,height in (
+        (154,136,1),(155,136,2),(156,136,1),
+        (154,137,2),(155,137,3),(156,137,2),
+        (154,138,2),(155,138,4),(156,138,2),
+        (154,139,1),(155,139,3),(156,139,1),
+        (154,140,1),(155,140,2),
+        (167,137,2),(168,137,4),(169,137,5),(170,137,3),
+        (167,138,3),(168,138,6),(169,138,7),(170,138,4),
+        (167,139,2),(168,139,4),(169,139,6),(170,139,5),
+        (168,140,3),(169,140,4),(170,140,3),(169,141,2),(170,141,1),
+    ):
+        base=top(x,z)
+        for rise in range(0,height+1):
+            stone=FOUND if rise==0 else RUBBLE if rise in (1,2) else STONE
+            if x<160 and rise==height:stone=STAIR
+            if x>=167 and rise>=4 and (x,z) in ((168,138),(169,138),(169,139),(170,139)):stone=ASHLAR
+            if x>=167 and rise==height and (x,z) in ((168,138),(169,138),(169,139)):stone="snow_block"
+            s(x,base+rise,z,stone)
+    for x,z,rise in ((167,138,2),(168,137,3),(168,138,4),(169,137,4),(170,138,3)):
+        s(x,top(x,z)+rise,z,FROST)
+    s(155,top(155,138)+5,138,WARM)
+
+    for x in range(156,161):
+        for z in range(114,119):floor(x,z,ASHLAR if x%4 else STAIR)
     for _,(x,y,z) in SERVICES.items():
         floor(x,z,ASHLAR);col(x,z,y,y+2,"air")
     for (x,y,z),b in sorted(layer.items()):put(x,y,z,b)
@@ -225,6 +316,10 @@ def selftest():
             for z in range(114,119):
                 assert walk(x,z) and get(x,114,z)==get(x,115,z)=="air"
         assert len(reached)>450
+        assert b[(155,111,111)]=='waxed_oxidized_cut_copper'
+        assert b[(156,111,118)]=='stone_bricks'
+        assert b[(169,source(169,138)+7,138)]=='snow_block'
+        assert not any((x,y,z) in b for x in range(158,166) for z in range(131,142) for y in range(100,135))
     print("PASS: Stillwing authored roof/crown, dry 5x5 respawn, two exits and three service positions.")
 
 if __name__=="__main__":
