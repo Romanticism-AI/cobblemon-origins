@@ -1,4 +1,5 @@
 """Offline Blender review of the actual Minecraft model and atlas, not client footage."""
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -63,12 +64,29 @@ def area(point,energy,color,size):
 
 
 def run(package,out):
+    if not bpy.app.background:
+        raise SystemExit('Use a separate --background process; never reset an open Blender scene.')
+    model_path=PREFIX+'/models/item/rift_scepter.json'
+    texture_path=PREFIX+'/textures/item/rift_scepter.png'
+    limits={'Art-Candidate-Proof.json':4096,model_path:100_000,texture_path:16_000}
+    inputs={}
+    with ZipFile(package) as archive:
+        for name,limit in limits.items():
+            records=[r for r in archive.infolist() if r.filename==name]
+            if len(records)!=1 or not 1<=records[0].file_size<=limit:
+                raise ValueError('Missing, duplicated or oversized candidate member: '+name)
+            inputs[name]=archive.read(records[0])
+    identity=json.loads(inputs['Art-Candidate-Proof.json'])
+    if (identity.get('schema')!='origins/rift-scepter-art-candidate/1'
+            or identity.get('family')!='F007' or identity.get('item')!='Rift Scepter'
+            or identity.get('purely_artistic') is not True or identity.get('item_issued') is not False):
+        raise ValueError('Require the exact read-only Rift Scepter candidate format')
+    model=json.loads(inputs[model_path])
     out.mkdir(parents=True,exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    with TemporaryDirectory() as tmp, ZipFile(package) as archive:
-        model=json.loads(archive.read(PREFIX+'/models/item/rift_scepter.json'))
+    with TemporaryDirectory() as tmp:
         texture=Path(tmp)/'rift_scepter.png'
-        texture.write_bytes(archive.read(PREFIX+'/textures/item/rift_scepter.png'))
+        texture.write_bytes(inputs[texture_path])
         material=bpy.data.materials.new('Original pixel atlas · matte preview')
         material.use_nodes=True
         texture_node=material.node_tree.nodes.new('ShaderNodeTexImage')
@@ -110,6 +128,13 @@ def run(package,out):
             bpy.ops.render.render(write_still=True)
         (out/'README.txt').write_text(
             'Rendered from the exact Java item cubes and pixel atlas. Studio lights and camera; not a Minecraft screenshot or held-pose review.\n')
+        report={'schema':'origins/rift-scepter-blender-review/1',
+                'candidate_sha256':sha256(package.read_bytes()).hexdigest(),
+                'model_sha256':sha256(inputs[model_path]).hexdigest(),
+                'texture_sha256':sha256(inputs[texture_path]).hexdigest(),
+                'images':{name:sha256((out/name).read_bytes()).hexdigest() for name in ('front.png','reverse.png')},
+                'blender_version':bpy.app.version_string,'minecraft_render':False,'held_pose_verified':False}
+        (out/'Review-Evidence.json').write_text(json.dumps(report,indent=2)+'\n')
 
 
 if __name__=='__main__':

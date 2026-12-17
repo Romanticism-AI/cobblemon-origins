@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+
+// Keep each focused scenario in one explicit allowlist. The normal full run
+// takes no option; unrecognized/extra options fail before staging a server.
+const MODES = Object.freeze({
+  frostpineRodOnly: '--frostpine-wet-rod-only',
+  frostpineWetOnly: '--frostpine-wet-fixture-only',
+  aimOnly: '--hunter-aim-only',
+  priestOnly: '--priest-sanctuary-only',
+  priestAidOnly: '--priest-ally-aid-only',
+  talentsOnly: '--level-ten-talents-only',
+  moltresExpeditionOnly: '--moltres-expedition-only',
+  moltresServiceOnly: '--moltres-service-only',
+  fulgarOnly: '--fulgar-grounding-only',
+  zapdosExpeditionOnly: '--zapdos-expedition-only',
+  safePoulticeOnly: '--safe-poultice-only',
+  poulticeUseOnly: '--poultice-use-only',
+  zapdosServiceOnly: '--zapdos-service-only',
+  riftOnly: '--rift-profile-only',
+  wildWarningMockOnly: '--wildlife-warning-mock-only',
+  warriorOnly: '--warrior-guard-only',
+  guardTalentsOnly: '--front-guard-talents-only',
+  alphaRosterOnly: '--alpha-roster-only',
+  stormleeTrailOnly: '--stormlee-trail-only',
+  blackglassHoistOnly: '--blackglass-hoist-only',
+  blackglassAliasOnly: '--blackglass-alias-only',
+  whiteoutOnly: '--whiteout-roost-only',
+  whiteoutPairOnly: '--whiteout-pair-only',
+  hoistBearingOnly: '--blackglass-bearing-only',
+  rogueSidestepOnly: '--rogue-sidestep-only',
+  profileRestartOnly: '--profile-restart-only',
+})
+export const SCENARIOS = Object.freeze(Object.values(MODES))
+
+export function parseScenario(args) {
+  const [rawRoot, output, mode] = args
+  const focused = args.length === 3
+  assert.ok(typeof rawRoot === 'string' && rawRoot.length && typeof output === 'string' && output.length
+    && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
+    'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
+  const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
+  flags.frostpineWetOnly ||= flags.frostpineRodOnly
+  flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
+  flags.safePoulticeOnly ||= flags.poulticeUseOnly
+  flags.zapdosServiceOnly ||= flags.zapdosExpeditionOnly || flags.safePoulticeOnly
+  return { rawRoot, output, mode, focused, ...flags }
+}

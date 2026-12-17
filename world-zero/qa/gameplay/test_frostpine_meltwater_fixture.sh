@@ -15,11 +15,16 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 root, fixture=map(Path,sys.argv[1:])
-if (root/'source.sha256').read_text().strip()!='edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf':
-    raise SystemExit('Fixture requires the exact dry canonical rehearsal')
+reviewed_pairs={
+    'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf': '4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf',
+    '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6': 'a73dbeac51acbd04810eda49860e1a80cc31a76b2fec14563864d053630721aa',
+}
+expected=reviewed_pairs.get((root/'source.sha256').read_text().strip())
+if not expected:
+    raise SystemExit('Fixture requires an exact reviewed dry canonical rehearsal')
 data=fixture.read_bytes()
-if sha256(data).hexdigest()!='4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf':
-    raise SystemExit('Fixture requires the reviewed five-cell water-only pack')
+if sha256(data).hexdigest()!=expected:
+    raise SystemExit('Fixture requires the reviewed five-cell water-only pack paired with this rehearsal')
 with (root/'ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip').open('xb') as f:
     f.write(data)
 PY

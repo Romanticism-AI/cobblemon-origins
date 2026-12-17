@@ -265,6 +265,24 @@ jobs:
           path: ${{ runner.temp }}/origins-alpha-bond-gap.json
           retention-days: 14
           if-no-files-found: error
+      - name: Verify the separate Priest and Rogue court drills
+        run: |
+          ORIGINS_ARRIVAL_PROOF=world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json \
+            python3 world-zero/combat/test_private_priest_aid.py
+          ORIGINS_ARRIVAL_PROOF=world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json \
+            python3 world-zero/combat/test_private_rogue_sidestep.py
+          mkdir "$RUNNER_TEMP/origins-priest-aid-source"
+          cp world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json "$RUNNER_TEMP/origins-priest-aid-source/"
+          python3 world-zero/combat/private_priest_aid.py "$RUNNER_TEMP/origins-priest-aid-source/Canonical-Arrival-Proof.json" \
+            "$RUNNER_TEMP/origins-priest-aid-source/ORIGINS-Private-Priest-Aid-OFF.zip"
+          python3 world-zero/combat/private_rogue_sidestep.py "$RUNNER_TEMP/origins-priest-aid-source/Canonical-Arrival-Proof.json" \
+            "$RUNNER_TEMP/origins-priest-aid-source/ORIGINS-Private-Rogue-Sidestep-OFF.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Private-Class-Drills-and-Court-Proof
+          path: ${{ runner.temp }}/origins-priest-aid-source
+          retention-days: 14
+          if-no-files-found: error
       - name: Export the editable art candidate for the approved F007 identity
         run: |
           python3 world-zero/art/rift_scepter.py --catalog "$RUNNER_TEMP/stage-ii.json" \
@@ -292,6 +310,18 @@ jobs:
         with:
           name: ORIGINS-Private-Rehearsal-Local-Only
           path: world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify the off-by-default Front Guard talent alternatives
+        run: |
+          h=world-zero/build/hunts
+          ORIGINS_HUNTS="$h" python3 -m unittest discover -s world-zero/combat -p test_front_guard_talent_trial.py
+          python3 world-zero/combat/front_guard_talent_trial.py --proof "$h/Frostpine-Hollow-Proof.json" \
+            --job "$h/Frostpine-Hollow-Sparse-Job.json" --out "$RUNNER_TEMP/Front-Guard-Talent-Trial-OFF.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Front-Guard-Talent-Candidate-OFF
+          path: ${{ runner.temp }}/Front-Guard-Talent-Trial-OFF.zip
           retention-days: 14
           if-no-files-found: error
       - name: Compare realm reservations and authored approach parity separately
@@ -334,9 +364,7 @@ jobs:
           out="$RUNNER_TEMP/origins-blackglass-alias-offline"
           mkdir "$out"
           f=world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
-          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
-          actual="$(sha256sum "$f" | cut -d' ' -f1)"
-          if [[ "$actual" != "$expected" ]]; then
+          if ! python3 world-zero/qa/gameplay/reviewed_rehearsal.py "$f" > "$out/reviewed-fixture.json"; then
             printf '%s\n' "Blackglass replacement not built: unreviewed rehearsal bytes." > "$out/UNTESTED.txt"
             exit 0
           fi
@@ -359,9 +387,7 @@ jobs:
           out="$RUNNER_TEMP/origins-frostpine-wet"
           mkdir "$out"
           f=world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
-          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
-          actual="$(sha256sum "$f" | cut -d' ' -f1)"
-          if [[ "$actual" != "$expected" ]]; then
+          if ! python3 world-zero/qa/gameplay/reviewed_rehearsal.py "$f" > "$out/reviewed-fixture.json"; then
             printf '%s\n' "Meltwater not prepared: unreviewed rehearsal bytes." > "$out/UNTESTED.txt"
             exit 0
           fi
@@ -423,7 +449,7 @@ jobs:
       - name: Exercise the world with unprivileged Minecraft protocol bots
         run: |
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
-          node --test world-zero/qa/gameplay/test_protocol_diagnostics.mjs
+          node --test world-zero/qa/gameplay/test_protocol_diagnostics.mjs world-zero/qa/gameplay/test_scenarios.mjs
           bash world-zero/qa/gameplay/test.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
             "$RUNNER_TEMP/origins-vanilla-bot-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar"
@@ -556,6 +582,8 @@ jobs:
           curl --fail --silent --show-error --location --retry 2 \
             'https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar' \
             --output "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
+          python3 world-zero/qa/visual/check_client_gametest_capability.py "$B/mods/fabric-api-0.116.19+1.21.1.jar" \
+            > "$RUNNER_TEMP/origins-client-gametest-capability.json"
           python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
           python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"
@@ -575,6 +603,13 @@ jobs:
         with:
           name: ORIGINS-Rogue-Cobblemon-Target-ABI-Only
           path: ${{ runner.temp }}/origins-rogue-native-target-abi.json
+          retention-days: 14
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Pinned-Fabric-Graphic-Test-Capability
+          path: ${{ runner.temp }}/origins-client-gametest-capability.json
           retention-days: 14
           if-no-files-found: warn
       - name: Summarize what the world actually verified
@@ -752,24 +787,19 @@ jobs:
         with:
           name: ORIGINS-Private-Rehearsal-Local-Only
           path: ${{ runner.temp }}/origins-coop/base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Match immutable rehearsal before staging any client
         id: approved
         run: |
           path="$RUNNER_TEMP/origins-coop/base/ORIGINS-Private-Rehearsal.zip"
-          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
-          actual="$(sha256sum "$path" | cut -d' ' -f1)"
-          if [[ "$actual" == "$expected" ]]; then
+          if python3 world-zero/qa/gameplay/reviewed_rehearsal.py "$path" > "$RUNNER_TEMP/origins-coop-fixture.json"; then
             echo "match=yes" >> "$GITHUB_OUTPUT"
           else
             echo "match=no" >> "$GITHUB_OUTPUT"
-            printf '%s\n' "Private Fulgar, Blackglass, Whiteout and Meltwater tests were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
-            printf '{"schema":"origins/exact-cooperative-tests-skipped/1","passes":null,"expected":"%s","actual":"%s"}\n' \
-              "$expected" "$actual" > "$RUNNER_TEMP/origins-coop-skip.json"
+            printf '%s\n' "Private cooperative scenarios were not exercised: this archive is not a reviewed input." >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/setup-python@v5
-        if: steps.approved.outputs.match == 'yes'
-        with:
-          python-version: '3.12'
       - uses: actions/setup-java@v4
         if: steps.approved.outputs.match == 'yes'
         with:
@@ -799,6 +829,11 @@ jobs:
         with:
           name: ORIGINS-Meltwater-Private-Hydrology-OFF
           path: ${{ runner.temp }}/origins-coop/meltwater
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Private-Class-Drills-and-Court-Proof
+          path: ${{ runner.temp }}/origins-coop/priest
       - name: Prepare locked Minecraft server and unprivileged clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
@@ -847,6 +882,22 @@ jobs:
           bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-meltwater-proof.json" "$d/server.jar" \
             "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --rod-baseline
+      - name: Exercise a real Priest heal with explicit volunteer and unchanged bystander
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_priest_ally_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-priest-aid-proof.json" "$d/server.jar" \
+            "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
+      - name: Verify grounded Rogue sidestep and solid obstruction refusals
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_rogue_sidestep.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-rogue-sidestep-proof.json" "$d/server.jar" \
+            "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,14 @@
+{
+  "local-five-roles": {
+    "archive_sha256": "edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf",
+    "geometry_sha256": "721e1e6548046c1782d92af079e157b361b89af5b6283695221bfa350dcfb02e",
+    "blackglass_alias_sha256": "41cca0cfe10746a008a49f82f555a8e5d1afb56fdd288c58c57fe99ee6c26786",
+    "wet_fixture_sha256": "4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf"
+  },
+  "github-five-roles-clinker": {
+    "archive_sha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+    "geometry_sha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "blackglass_alias_sha256": "4ac79de3f20f603719782c9111dce39e4632059e96a4626e770268aab6a67e6b",
+    "wet_fixture_sha256": "a73dbeac51acbd04810eda49860e1a80cc31a76b2fec14563864d053630721aa"
+  }
+}

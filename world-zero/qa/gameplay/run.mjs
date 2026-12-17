@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { parseScenario } from './scenarios.mjs'
+import { ownedRestart, earnedBeforeStop, profileAfterRestart } from './profile_restart.mjs'
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:net'
 import { spawn } from 'node:child_process'
@@ -12,7 +14,9 @@ import { protocolDiagnostics, transportCoverage } from './protocol_diagnostics.m
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
+import { priestAllyAid } from './priest_ally_aid.mjs'
 import { warriorGuard } from './warrior_guard.mjs'
+import { rogueSidestep } from './rogue_sidestep.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
@@ -35,37 +39,22 @@ import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
 import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
 import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
+import { poulticeFieldUse, genuinePoulticeCount } from './poultice_field_use.mjs'
 import { prepareBlackglassAlias, blackglassAliasContention } from './blackglass_alias_contention.mjs'
 import { prepareFrostpineWetFixture, frostpineWetDryApproach } from './frostpine_meltwater_fixture.mjs'
 import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
-const [rawRoot, output, mode] = process.argv.slice(2)
-const frostpineRodOnly = mode === '--frostpine-wet-rod-only'
-const frostpineWetOnly = mode === '--frostpine-wet-fixture-only' || frostpineRodOnly
-const aimOnly = mode === '--hunter-aim-only'
-const priestOnly = mode === '--priest-sanctuary-only'
-const talentsOnly = mode === '--level-ten-talents-only'
-const moltresExpeditionOnly = mode === '--moltres-expedition-only'
-const moltresServiceOnly = mode === '--moltres-service-only' || moltresExpeditionOnly
-const fulgarOnly = mode === '--fulgar-grounding-only'
-const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
-const safePoulticeOnly = mode === '--safe-poultice-only'
-const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly || safePoulticeOnly
-const riftOnly = mode === '--rift-profile-only'
-const wildWarningMockOnly = mode === '--wildlife-warning-mock-only'
-const warriorOnly = mode === '--warrior-guard-only'
-const alphaRosterOnly = mode === '--alpha-roster-only'
-const stormleeTrailOnly = mode === '--stormlee-trail-only'
-const blackglassHoistOnly = mode === '--blackglass-hoist-only'
-const blackglassAliasOnly = mode === '--blackglass-alias-only'
-const whiteoutOnly = mode === '--whiteout-roost-only'
-const whiteoutPairOnly = mode === '--whiteout-pair-only'
-const hoistBearingOnly = mode === '--blackglass-bearing-only'
-const focused = hoistBearingOnly || frostpineWetOnly || whiteoutPairOnly || blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
-assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only|--whiteout-pair-only|--frostpine-wet-fixture-only|--frostpine-wet-rod-only|--blackglass-bearing-only]')
+import { frontGuardTalents } from './front_guard_talents.mjs'
+
+const { rawRoot, output, mode, focused,
+  frostpineRodOnly, frostpineWetOnly, aimOnly, priestOnly,
+  priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly,
+  fulgarOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
+  riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
+  stormleeTrailOnly, blackglassHoistOnly, blackglassAliasOnly, whiteoutOnly,
+  whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly, profileRestartOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -73,7 +62,22 @@ assert.match(hash, /^[a-f0-9]{64}$/)
 assert.equal(readFileSync(input('server.properties'), 'utf8'), readFileSync(input('server.properties.example'), 'utf8'))
 assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
+const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
+const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
+function requireReviewed() {
+  assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
+}
+
+const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
+const sidestepPackHash = '1a22717bfb4107bbd29e4aae2fd7db000f40665e3c201288c96f316586049247'
+if (rogueSidestepOnly) {
+  requireReviewed()
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${sidestepPack}`))).digest('hex'),
+    sidestepPackHash,'exact private Sidestep add-on required')
+}
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
+if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
+  'reviewed private archive and native geometry receipt disagree')
 const bearing = regionProof.blackglass_hoist_bearing
 assert.equal(Boolean(bearing),hoistBearingOnly,'bearing candidate may run only in its explicit private focused scenario')
 if (hoistBearingOnly) {
@@ -85,36 +89,45 @@ if (hoistBearingOnly) {
   assert.equal(bearing.overlay_sha256,'8a2f98b03c789f647305251204ebe2d16398d640d9164830df76362a7957b21f')
 }
 
-const wetFixtureHash='4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf'
+const wetFixtureHash = reviewedFixture?.wet_fixture_sha256
 if (frostpineWetOnly) {
-  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf')
+  requireReviewed()
   const supplied=input(`${world}/datapacks/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip`)
-  assert.equal(createHash('sha256').update(readFileSync(supplied)).digest('hex'),wetFixtureHash)
+  assert.equal(createHash('sha256').update(readFileSync(supplied)).digest('hex'),wetFixtureHash,
+    'only the paired reviewed Meltwater overlay can be used')
 }
 
-const replacementHash = '41cca0cfe10746a008a49f82f555a8e5d1afb56fdd288c58c57fe99ee6c26786'
+const replacementHash = reviewedFixture?.blackglass_alias_sha256
 const copperPack = input(`${world}/datapacks/ORIGINS-Canonical-Blackglass-Copper-OFF.zip`)
-const isExactAliasPack = createHash('sha256').update(readFileSync(copperPack)).digest('hex') === replacementHash
+const actualCopperHash = createHash('sha256').update(readFileSync(copperPack)).digest('hex')
+const isExactAliasPack = reviewedFixtures.some(item => item.blackglass_alias_sha256 === actualCopperHash)
 assert.equal(isExactAliasPack, blackglassAliasOnly, 'reviewed replacement runs only with explicit alias mode')
 if (blackglassAliasOnly) {
-  assert.equal(hash, 'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
-    'alias replacement mode requires the exact reviewed base rehearsal')
+  requireReviewed()
+  assert.equal(actualCopperHash,replacementHash,'only the paired reviewed Blackglass replacement can be used')
 }
+if (priestAidOnly) requireReviewed()
 
+const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c'
+const drillPackName = 'ORIGINS-Canonical-Drills-OFF.zip'
+const drillHash = createHash('sha256').update(readFileSync(input(`${world}/datapacks/${drillPackName}`))).digest('hex')
+assert.equal(drillHash===guardTalentsHash,guardTalentsOnly,'exact private Front Guard replacement cannot run outside its opt-in test')
+if (guardTalentsOnly) {
+  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    'Front Guard candidate requires the exact reviewed rehearsal')
+}
 const wildMockHash = 'ad88322f3ab00a00fa2b875b385e68d06121a9cf0261ccc4361c10c87f46f721'
 const fulgarHash = '6a19d3faa03e324073908077f8e3585ba1c17b4265cd3aca3df09e4691c667b9'
 const whiteoutPairHash = '41f32f247feb482877b7dd0334b6f943be85d4d66f95cf188996e4cf7b2a1f42'
 const whiteoutPairPack = 'ORIGINS-Whiteout-Paired-Crosswind-OFF.zip'
 if (whiteoutPairOnly) {
-  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
-    'only the reviewed five-roles rehearsal exercise supports this candidate')
+  requireReviewed()
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${whiteoutPairPack}`))).digest('hex'),
     whiteoutPairHash,'only the reviewed private Whiteout pair adapter can be used by this mode')
 }
 const fulgarPack = 'ORIGINS-Fulgar-Grounding-OFF.zip'
 if (fulgarOnly) {
-  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
-    'only the reviewed five-roles rehearsal can exercise this candidate')
+  requireReviewed()
   const selected = input(`${world}/datapacks/${fulgarPack}`)
   assert.equal(createHash('sha256').update(readFileSync(selected)).digest('hex'), fulgarHash,
     'only the reviewed private Fulgar adapter can be used by this mode')
@@ -127,6 +140,8 @@ if (wildWarningMockOnly) {
 for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `${world}/session.lock`]) {
   assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
 }
+
+const restart = profileRestartOnly ? ownedRestart(root,world,hash) : null
 
 const host = '127.0.0.1'
 const socket = createServer()
@@ -141,20 +156,35 @@ const settings = {
 }
 writeFileSync(input('server.properties'), Object.entries(settings).map(([k, v]) => `${k}=${v}\n`).join(''))
 writeFileSync(input('eula.txt'), 'eula=true\n', { flag: 'wx' })
-const java = spawn('java', ['-Xms600m', '-Xmx2300m', '-jar', 'server.jar', 'nogui'], {
-  cwd: root, stdio: ['pipe', 'pipe', 'pipe'],
-})
-const done = new Promise(ok => java.once('close', (code, signal) => ok({ code, signal })))
-let exit, processError
-done.then(status => { exit = status })
-java.on('error', error => { processError = error })
-java.stdin.on('error', error => { if (!exit) processError = error })
-const lines = []
-for (const stream of [java.stdout, java.stderr]) {
-  createInterface({ input: stream }).on('line', line => {
-    lines.push(line)
-    if (process.env.ORIGINS_QA_VERBOSE === '1') console.log(line)
+let java, done, exit, processError, lines
+function launchServer() {
+  const cp = spawn('java', ['-Xms600m', '-Xmx2300m', '-jar', 'server.jar', 'nogui'], {
+    cwd: root, stdio: ['pipe', 'pipe', 'pipe'],
   })
+  java=cp
+  exit=undefined
+  processError=undefined
+  const epochLines=[]
+  lines=epochLines
+  done=new Promise(ok=>cp.once('close',(code,signal)=>ok({code,signal})))
+  done.then(status=>{if(java===cp)exit=status})
+  cp.on('error',error=>{if(java===cp)processError=error})
+  cp.stdin.on('error',error=>{if(java===cp&&!exit)processError=error})
+  for(const stream of [cp.stdout,cp.stderr]) {
+    createInterface({input:stream}).on('line',line=>{
+      epochLines.push(line)
+      if(process.env.ORIGINS_QA_VERBOSE==='1')console.log(line)
+    })
+  }
+}
+launchServer()
+async function cleanStopServer() {
+  if (!exit && !processError) command('stop')
+  const stopping=java
+  const timer=setTimeout(()=>stopping.kill('SIGKILL'),25000)
+  const ended=await done
+  clearTimeout(timer)
+  return ended.code===0&&lines.some(l=>l.includes('All dimensions are saved'))
 }
 function command(line) {
   assert.ok(!exit && !processError && !/[\r\n]/.test(line), 'Console not available')
@@ -252,16 +282,19 @@ try {
     receipt.checks.frostpineMeltwater.fixtureSha256=wetFixtureHash
   }
   const entry = 'origins_canonical_discovery:entry/'
-  assert.equal(await score('#armed', 'owca_gate'), 0)
-  command('function ' + entry + 'prepare')
-  let passes = false
-  for (let i = 0; i < 30; i++) {
-    command('function ' + entry + 'arm')
-    if (await score('#armed', 'owca_gate') === 1) { passes = true; break }
-    await sleep(350)
+  async function armEntry() {
+    assert.equal(await score('#armed','owca_gate'),0)
+    command('function '+entry+'prepare')
+    let passes=false
+    for(let i=0;i<30;i++) {
+      command('function '+entry+'arm')
+      if(await score('#armed','owca_gate')===1) {passes=true;break}
+      await sleep(350)
+    }
+    assert.ok(passes,'Could not arm entry in the official world')
+    assert.equal(await score('#armed','owpa_gate'),1)
   }
-  assert.ok(passes, 'Could not arm entry without players in the official world')
-  assert.equal(await score('#armed', 'owpa_gate'), 1)
+  await armEntry()
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
   if (!focused) {
     await prepareStormfern({ command, enable, score, waitUntil })
@@ -520,7 +553,20 @@ try {
       receipt.checks.stormfernPoulticeAccepted = safePoultice
     }
     receipt.checks.zapdosFirstService.persistedOnReconnect = true
-    if (zapdosExpeditionOnly) {
+    if (poulticeUseOnly) {
+      receipt.checks.poulticeFieldUse = await poulticeFieldUse({ bot:again.bot, command, score, check:assert.ok,
+        waitUntil, logIndex:()=>lines.length, consoleLine })
+      await quitBot(again.bot, username)
+      const returnee = joinBot(username)
+      await returnee.awaiting(() => returnee.spawned() && near(returnee.bot, home), 'field-use rejoin at Stormlee')
+      assert.equal(genuinePoulticeCount(returnee.bot),0)
+      assert.equal(await score(username,'owzp_xp'),3)
+      assert.equal(await score(username,'owrp_2_alch'),1)
+      assert.equal(await score(username,'owrp_rank2'),4)
+      assert.equal(await score(username,'owrh_uses2'),7)
+      receipt.checks.poulticeFieldUse.consumptionPersistedOnReconnect = true
+      await quitBot(returnee.bot, username)
+    } else if (zapdosExpeditionOnly) {
       receipt.checks.zapdosExpedition = await zapdosExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor: verifySurveyFloor })
       await quitBot(again.bot, username)
       const returnee = joinBot(username)
@@ -575,12 +621,55 @@ try {
       const line = await consoleLine(from, l => pattern.test(l), name + ' native health')
       return Number(line.match(pattern)[1])
     }
+  if (rogueSidestepOnly) {
+    const art=realms[0]
+    const rogue=await adopt('QARogueStep',art[1],art[2],art[3],2,'Rogue')
+    const warrior=await adopt('QARogueWitness',art[1],art[2],art[3],1,'Warrior')
+    receipt.rogueSidestepPackSha256=sidestepPackHash
+    receipt.checks.rogueSidestep=await rogueSidestep({rogue,warrior,command,enable,score,consoleLine,logIndex:()=>lines.length})
+    await quitBot(warrior.bot,warrior.bot.username)
+    await quitBot(rogue.bot,rogue.bot.username)
+  }
+  if (guardTalentsOnly) {
+    const art = realms[0]
+    const [a,b] = [await adopt('QAGuardA',art[1],art[2],art[3],1,'Warrior'),
+      await adopt('QAGuardB',art[1],art[2],art[3],1,'Warrior')]
+    async function noDummy() {
+      const from=lines.length
+      command('execute in minecraft:overworld unless entity @e[type=minecraft:husk,tag=owad.frostpine_dummy] run say QA_GUARD_NO_TARGET')
+      await consoleLine(from,l=>l.endsWith('[Server] QA_GUARD_NO_TARGET'),'no practice dummy in disposable native world',4500)
+    }
+    receipt.checks.frontGuardTalents = { candidatePackSha256:guardTalentsHash,
+      ...await frontGuardTalents({ a:a.bot,b:b.bot,home:art[3], command, enable, score, check:assert.ok,
+        waitUntil, confirmStance, noDummy }) }
+    await quitBot(a.bot,a.bot.username)
+    await quitBot(b.bot,b.bot.username)
+  }
   if (warriorOnly) {
     const art = realms[0]
     const client = await adopt('QAWarrior', art[1], art[2], art[3], 1, 'Warrior')
     receipt.checks.warriorGuard = await warriorGuard({ ...client, command, enable, score,
       health, consoleLine, logIndex: () => lines.length })
     await quitBot(client.bot, client.bot.username)
+  }
+  if (priestAidOnly) {
+    const art = realms[0]
+    const priest = await adopt('QAPriestAid',art[1],art[2],art[3],5,'Priest')
+    const ally = await adopt('QAAidAlly',art[1],art[2],art[3],2,'Rogue')
+    const observer = await adopt('QAAidObserver',art[1],art[2],art[3],2,'Rogue')
+    const pack = input(world + '/datapacks/ORIGINS-Private-Priest-Aid-OFF.zip')
+    receipt.priestAidPackSha256 = createHash('sha256').update(readFileSync(pack)).digest('hex')
+    const health = async name => {
+      assert.match(name,/^[A-Za-z0-9_]{1,16}$/)
+      const pattern = new RegExp(name+' has the following entity data: ([0-9.]+)f$')
+      const from = lines.length
+      command(`data get entity ${name} Health`)
+      const line = await consoleLine(from,l=>pattern.test(l),name+' native health')
+      return Number(line.match(pattern)[1])
+    }
+    receipt.checks.priestAllyAid = await priestAllyAid({ priest,ally,observer,command,enable,score,
+      health,consoleLine,logIndex:()=>lines.length })
+    for (const {bot} of [observer,ally,priest]) await quitBot(bot,bot.username)
   }
   if (priestOnly) {
     const art = realms[0]
@@ -626,6 +715,26 @@ try {
     const { bot } = await adopt(...realms[1])
     receipt.checks.stormleeFirstHuntWalk = await firstHuntWalk({ bot, score, check: assert.ok, waitUntil })
     await quitBot(bot, bot.username)
+  }
+  if (profileRestartOnly) {
+    const home=realms[0]
+    const {bot}=await adopt(...home)
+    const service=await professionTalent({bot,command,score,check:assert.ok,enable,waitUntil,capacityControl:false})
+    const before=await earnedBeforeStop({bot,score,service,waitUntil})
+    await quitBot(bot,bot.username)
+    const firstPid=java.pid
+    const firstCleanStop=await cleanStopServer()
+    const first=receipt.checks.cleanProfileRestart={firstCleanStop,before}
+    const sameSave=restart({firstPid,firstCleanStop,before})
+    first.sameSavedFilesReadOnly= sameSave()
+    // No profile-disarming console command or edits between stops/starts.
+    // The second boot uses the same properties and official JAR, after close.
+    launchServer()
+    assert.ok(Number.isInteger(java.pid)&&java.pid!==firstPid,'a distinct Java process performed the second boot')
+    first.distinctProcesses=true
+    await consoleLine(0,l=>/Done \([\d.]+s\)!/.test(l),'official same-save Minecraft restart',120000)
+    assert.ok(!lines.some(line=>line.includes('Failed to load function')))
+    first.after=await profileAfterRestart({before,score,joinBot,quitBot,enable,armEntry,home:home[3],near})
   }
   if (talentsOnly) {
     const home = realms[0]
@@ -715,11 +824,9 @@ try {
   receipt.error = String(error)
 } finally {
   for (const bot of active) bot.quit()
-  if (!exit && !processError) command('stop')
-  const timer = setTimeout(() => java.kill('SIGKILL'), 25000)
-  const ended = await done
-  clearTimeout(timer)
-  receipt.cleanStop = ended.code === 0 && lines.some(l => l.includes('All dimensions are saved'))
+  receipt.cleanStop=await cleanStopServer()
+  if(receipt.checks.cleanProfileRestart) receipt.checks.cleanProfileRestart.secondCleanStop=
+    Boolean(receipt.checks.cleanProfileRestart.distinctProcesses&&receipt.cleanStop)
   receipt.protocolDiagnostics = transportCoverage(transportDiagnostics.snapshot())
   const transportPassed = receipt.protocolDiagnostics.unexpectedPartialReads === 0
   if (!transportPassed && !receipt.error) receipt.error = 'Bot transport discarded unexpected Minecraft packet types'

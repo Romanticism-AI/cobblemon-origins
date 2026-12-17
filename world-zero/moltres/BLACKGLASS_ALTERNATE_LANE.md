@@ -100,3 +100,9 @@ visual predicates after actual settlement, and an offline two-actor contract
 model with both physical faces, failed delivery, a single accepted harvest,
 shared renewal, and later reverse ownership. The candidate has not been
 loaded on a server or played with two clients.
+
+The separately reviewed hosted five-role rehearsal is also admitted, but only
+with its own exact survey and replacement ZIP. The archived geometry audit
+checks each retained floor and route witness; the hosted replacement differs
+from the local replacement only in its provenance JSON. Never cross-pair
+a local survey/pack and a hosted rehearsal.

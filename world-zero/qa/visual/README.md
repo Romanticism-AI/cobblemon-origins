@@ -189,3 +189,17 @@ Verified locally: the non-executing plan, nine Python tests, and a
 real process timeout/cleanup probe using only `sleep`. The orchestration
 mock creates no capture receipt and is rejected even after simulating a
 client exit code of zero. No native client was launched in this test.
+
+### Why this branch does not use Fabric Client GameTest for screenshots
+
+Fabric's [1.21.5 release notes](https://fabricmc.net/2025/03/24/1215.html#client-gametest)
+introduce the public Client GameTest API, including screenshot comparison and
+simulated input. That does not mean it is part of the approved 1.21.1/0.116.19
+platform. `check_client_gametest_capability.py` verifies the SHA-256 from
+the platform lock and checks the declared and embedded modules in that exact
+Fabric API JAR. No client GameTest module is present in the approved file.
+Do not upgrade the live dependency, use an unofficial backport, or change
+authentication merely to get screenshots. The existing separate authorized
+1.21.1 `runClient` visual runner remains appropriate; the registered
+Vanilla protocol-bot checks are not screenshots. Blockbench/Blender previews
+are offline source-model review only, not inspection of the running pack.

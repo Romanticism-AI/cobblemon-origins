@@ -19,6 +19,8 @@ import sparse_world
 SOURCE_SHA='823274f6aa44502162a47d7daa4042bad57d4af3309884aa998cbb36fd9c1155'
 PROOF_SHA='aac2c18bd2fbbe0c2ae55d17512739e1d9ac3ccf732f6f555fa1c56673f4e4f2'
 REHEARSAL_SHA='edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf'
+HOSTED_REHEARSAL_SHA='865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6'
+REVIEWED_REHEARSAL_SHAS=frozenset((REHEARSAL_SHA,HOSTED_REHEARSAL_SHA))
 AIR='minecraft:air'
 NEIGHBORS=((1,0),(-1,0),(0,1),(0,-1))
 # One irregular, one-block-deep miniature basin if separately approved.
@@ -79,7 +81,9 @@ def depressions(columns):
 def audit(hunts,rehearsal):
     source=(hunts/'Frostpine-Hollow-Sparse-Job.json').read_bytes()
     evidence=(hunts/'Frostpine-Hollow-Proof.json').read_bytes()
-    if (sha256(source).hexdigest(),sha256(evidence).hexdigest(),sha256(rehearsal.read_bytes()).hexdigest())!=(SOURCE_SHA,PROOF_SHA,REHEARSAL_SHA):
+    rehearsal_sha=sha256(rehearsal.read_bytes()).hexdigest()
+    if ((sha256(source).hexdigest(),sha256(evidence).hexdigest())!=(SOURCE_SHA,PROOF_SHA)
+            or rehearsal_sha not in REVIEWED_REHEARSAL_SHAS):
         raise ValueError('Need exact reviewed Frostpine source, proof, and five-role rehearsal')
     proof=json.loads(evidence)
     job=json.loads(source)
@@ -127,7 +131,7 @@ def audit(hunts,rehearsal):
         raise ValueError('Reviewed Hollow unexpectedly contains another closed flat basin; resurvey')
     return dict(site='Frostpine Hollow · Lower Meltwater Pocket (proposed)',
         status='dry substrate verified; not fishable; no terrain installer emitted',
-        reviewed=dict(source_sha256=SOURCE_SHA,proof_sha256=PROOF_SHA,rehearsal_sha256=REHEARSAL_SHA),
+        reviewed=dict(source_sha256=SOURCE_SHA,proof_sha256=PROOF_SHA,rehearsal_sha256=rehearsal_sha),
         exact_exported_hollow_columns=len(tops),existing_contained_basins=len(existing),
         existing_fluid_blocks=0,existing_reed_hosts=0,
         proposal=dict(tuff_cells_to_replace_in_a_separate_approved_hydrology_pass=sorted(BOWL),

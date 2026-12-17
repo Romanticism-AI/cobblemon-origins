@@ -167,3 +167,32 @@ enfocado para mantener separadas estas mediciones del cierre de la alfa.
 ```sh
 bash world-zero/qa/gameplay/test_whiteout_roost.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
+
+### Reviewed local and GitHub rehearsals
+
+There are only two permitted exact archives for the approved cooperative
+checks. The GitHub build includes the 42 authored Clinker Lee benchmark
+and settling-weir blocks not present in the earlier local review. Compare
+the originals with `audit_reviewed_clinker_delta.py LOCAL.zip HOSTED.zip`;
+it checks all archive members and the exact authored delta. The loaded
+canonical datapacks and native starting metadata are byte-identical.
+An unknown archive is reported as untested. For the Blackglass and
+Meltwater cases, the serializer additionally pins the matching overlay's
+full SHA-256 for each base; copying the other variant or any unknown
+replacement rejects before server startup. This is not a generic permission
+to run changed saves, and the default test world does not install overlays.
+
+**Persistencia con reinicio real.** El ensayo aislado de Stillwing parte
+de una copia nueva. El bot elige Articuno y Hunter, recoge tres maderas,
+paga el servicio, gana nivel 3 y activa la rama A de nivel 2 con
+acciones normales. Se detiene Java sin desarmar de antemano y se
+arranca un segundo proceso en la misma copia, sin tocar los datos.
+Se confirma que las puertas vuelven apagadas, que el mismo jugador
+aparece en Stillwing y que el menú sigue cerrado. Después de rearmar
+sólo las puertas de entrada y talento desde consola, el menú muestra la
+rama guardada y rechaza sustituirla. No prueba una partida existente,
+autenticación Microsoft ni efectos de combate.
+
+```sh
+bash world-zero/qa/gameplay/test_profile_restart.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```

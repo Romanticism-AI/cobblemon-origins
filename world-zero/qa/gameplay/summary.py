@@ -393,6 +393,25 @@ def summary(vanilla, fabric):
     rows.append(('Transporte Vanilla: sin pérdidas fuera del recetario no cubierto',
                  result(bool(vanilla), diag_pass)))
     rows.append(('Recetario Vanilla nativo', 'No comprobado'))
+    restart = keys.get('cleanProfileRestart')
+    restart_passed = None
+    if isinstance(restart, dict):
+        before = restart.get('before')
+        after = restart.get('after')
+        digest = restart.get('sameSavedFilesReadOnly')
+        flags = ('sameUuid', 'returnedToOriginalStillwingHome', 'lockedTalentDeniedAfterRestart',
+                 'menuReadEarnedLevel2BranchA', 'replayAndClassReselectDenied', 'profileUnchangedAfterMenuAndReplay')
+        restart_passed = (all(restart.get(k) is True for k in ('firstCleanStop', 'distinctProcesses', 'secondCleanStop'))
+                          and isinstance(digest, dict) and set(digest) == {'player.dat','level.dat','scoreboard.dat'}
+                          and all(isinstance(v, str) and re.fullmatch('[a-f0-9]{64}',v) for v in digest.values())
+                          and isinstance(before, dict) and isinstance(after, dict)
+                          and isinstance(before.get('earnedService'), dict) and before['earnedService'].get('paidService') is True
+                          and isinstance(before.get('profile'), dict)
+                          and before['profile'].get('owzp_lv') == 3 and before['profile'].get('owzp_t2') == 1
+                          and before['profile'] == after.get('profileReadOfflineBeforeRearm')
+                          and before.get('health') == after.get('healthOff') == after.get('healthAfterRearm') == 20
+                          and all(after.get(k) is True for k in flags))
+    rows.append(('Reinicio real: hogar, clase, nivel ganado y talento de Stillwing', result(bool(vanilla), restart_passed)))
     full_scope = vanilla.get('scope') == 'full-vanilla-core'
     historical_full = ('scope' not in vanilla and (vanilla.get('passes') is False or
                        all(k in keys for k in ('Stillwing Sanctuary','Stormlee Sanctuary',

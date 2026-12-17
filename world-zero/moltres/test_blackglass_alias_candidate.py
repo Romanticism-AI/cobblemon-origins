@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from audit_blackglass_alternate_lane import CANDIDATES, SUGGESTED_POOLS
 from blackglass_copper_hosts import NODES
 from canonical_blackglass import NS, build, write as write_legacy
-from blackglass_alias_candidate import ALIAS_GATE, BASE_PROOF_SHA, SURVEY_SHA, proven, replacement, write
+from blackglass_alias_candidate import ALIAS_GATE, BASE_PROOF_SHA, SURVEY_SHA, HOSTED_SURVEY_SHA, proven, replacement, write
 
 
 def record(spec):
@@ -133,7 +133,7 @@ class AliasCandidate(unittest.TestCase):
     def test_exact_provenance_default_bytes_and_pack_metadata(self):
         root=Path(os.environ['ORIGINS_EVIDENCE_ROOT'])
         survey=Path(os.environ['ORIGINS_BLACKGLASS_ALIAS_SURVEY'])
-        base,alt=proven(root,survey)
+        base,alt,survey_sha=proven(root,survey)
         with TemporaryDirectory() as tmp:
             out=Path(tmp)
             mutated=out/'bad.json'
@@ -141,12 +141,14 @@ class AliasCandidate(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'survey differs'):proven(root,mutated)
             self.assertEqual(write_legacy(out/'legacy.zip',base),
                              '7ffdf71aa3db2bd0f6f849b23a0ee3ac8a9921b43a79f62a360b5330752ffe83')
-            write(out/'candidate.zip',base,alt)
+            expected={SURVEY_SHA:'41cca0cfe10746a008a49f82f555a8e5d1afb56fdd288c58c57fe99ee6c26786',
+                      HOSTED_SURVEY_SHA:'4ac79de3f20f603719782c9111dce39e4632059e96a4626e770268aab6a67e6b'}
+            self.assertEqual(write(out/'candidate.zip',base,alt,survey_sha),expected[survey_sha])
             with ZipFile(out/'candidate.zip') as z:
                 meta=json.loads(z.read('origins-blackglass-alias-candidate.json'))
                 self.assertEqual((meta['physical_faces'],meta['productive_slots']),(5,3))
                 self.assertEqual(meta['original_proof_sha256'],BASE_PROOF_SHA)
-                self.assertEqual(meta['alternate_survey_sha256'],SURVEY_SHA)
+                self.assertEqual(meta['alternate_survey_sha256'],survey_sha)
                 self.assertTrue(meta['replace_existing_pack_never_coinstall'])
                 self.assertFalse(meta['server_tested'])
 

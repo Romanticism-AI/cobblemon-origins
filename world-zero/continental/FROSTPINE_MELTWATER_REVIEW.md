@@ -93,3 +93,8 @@ checks the final eleven dry bank steps, and inspects the water again. It
 does not initiate a cast. The first actual fishing QA must use genuine
 rod/bobber ownership and a separately reviewed native reel hook before
 asserting vanilla payout suppression, not a periodic bobber kill.
+
+The optional native fixture accepts only its exact reviewed local or hosted
+dry rehearsal with that rehearsal's own exact fixture ZIP. Both pass the
+same physical audit and compare byte-for-byte on commands. The two fixture
+ZIP digests differ because the JSON keeps the actual base archive identity.

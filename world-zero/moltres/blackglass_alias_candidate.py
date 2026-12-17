@@ -10,6 +10,11 @@ from blackglass_copper_hosts import NODES
 from canonical_blackglass import NS, bind, build
 
 SURVEY_SHA = '350182a879e1401d6a2eb1450cf2af7cd1c8f65b3323ed79b654835f705a7ef9'
+HOSTED_SURVEY_SHA = '3d7b42b626c3d64e9155955eeff87c0abf1949e6ce8efbc69827e4d7ad5dd6c3'
+SURVEY_PINS = {
+    'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf': SURVEY_SHA,
+    '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6': HOSTED_SURVEY_SHA,
+}
 BASE_PROOF_SHA = '1f5cef354231110e2f462c5a26c8bc20f9c6b6678bbc1d139243fd2c3a0f84be'
 ALIAS_CTL = 'owxb_alias'
 ALIAS_GATE = f'score #armed {ALIAS_CTL} matches 1'
@@ -21,15 +26,19 @@ def proven(root,survey):
     if sha256(json.dumps(base,sort_keys=True).encode()).hexdigest()!=BASE_PROOF_SHA:
         raise ValueError('Original three-site proof differs')
     raw=survey.read_bytes()
-    if sha256(raw).hexdigest()!=SURVEY_SHA:
+    survey_sha=sha256(raw).hexdigest()
+    if survey_sha not in SURVEY_PINS.values():
         raise ValueError('Alternate face survey differs from the reviewed authored/Anvil proof')
-    alt=json.loads(raw)['sites']
+    report=json.loads(raw)
+    if SURVEY_PINS.get(report['rehearsal_sha256'])!=survey_sha:
+        raise ValueError('Alternate face survey is not paired with its reviewed rehearsal')
+    alt=report['sites']
     for a,(name,host,stance,base_material) in zip(alt,CANDIDATES,strict=True):
         if (a['id'],tuple(a['host']),tuple(a['standing_feet']),a['host_base'])!=(name,host,stance,base_material):
             raise ValueError('Candidate face differs')
         if a['proposal_shares_existing_slot']!=SUGGESTED_POOLS[name] or not a['actual_export_air_before_placement']:
             raise ValueError('The survey does not identify an approved candidate pool')
-    return base,alt
+    return base,alt,survey_sha
 
 
 def replacement(base, aliases):
@@ -114,7 +123,8 @@ def replacement(base, aliases):
     return f
 
 
-def write(out,base,aliases):
+def write(out,base,aliases,survey_sha=SURVEY_SHA):
+    if survey_sha not in SURVEY_PINS.values(): raise ValueError('Only the exact reviewed survey digest may be emitted')
     commands=replacement(base['nodes'],aliases)
     def emit(z,name,content):
         z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),content,compress_type=ZIP_DEFLATED,compresslevel=9)
@@ -128,7 +138,7 @@ def write(out,base,aliases):
         emit(z,'origins-blackglass-alias-candidate.json',json.dumps({
             'replace_existing_pack_never_coinstall':True,'auto_enabled':False,'physical_faces':5,
             'productive_slots':3,'shared_pools':SUGGESTED_POOLS,'original_proof_sha256':BASE_PROOF_SHA,
-            'alternate_survey_sha256':SURVEY_SHA,'server_tested':False,'client_tested':False,
+            'alternate_survey_sha256':survey_sha,'server_tested':False,'client_tested':False,
         },sort_keys=True))
     return sha256(out.read_bytes()).hexdigest()
 

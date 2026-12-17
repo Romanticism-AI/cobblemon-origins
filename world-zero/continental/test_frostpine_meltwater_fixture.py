@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from frostpine_meltwater_fixture import BOWL, GATE, NS, WATER, build, proven, write
+from audit_frostpine_meltwater import REHEARSAL_SHA, HOSTED_REHEARSAL_SHA
 
 
 class PrivateHydrology(unittest.TestCase):
@@ -40,7 +41,9 @@ class PrivateHydrology(unittest.TestCase):
             self.assertNotIn(verb,''.join(f.values()))
         with TemporaryDirectory() as tmp:
             out=Path(tmp)/'pack.zip'
-            self.assertEqual(write(out,site),'4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf')
+            expected={REHEARSAL_SHA:'4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf',
+                      HOSTED_REHEARSAL_SHA:'a73dbeac51acbd04810eda49860e1a80cc31a76b2fec14563864d053630721aa'}
+            self.assertEqual(write(out,site),expected[site['pins']['rehearsal_sha256']])
 
 
 if __name__=='__main__':

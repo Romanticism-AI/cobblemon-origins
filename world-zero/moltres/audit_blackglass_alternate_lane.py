@@ -27,6 +27,11 @@ CANDIDATES = (
 )
 SUGGESTED_POOLS = {'ember_fan_apron':'dry_fan','calcite_tail':'calcite_rib'}
 AIR = 'minecraft:air'
+REVIEWED_REHEARSAL_SHAS = frozenset((
+    'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6',
+))
+
 
 
 def xy(p):
@@ -63,6 +68,9 @@ def compare_block(source,world,point):
 
 
 def audit(root,rehearsal):
+    rehearsal_sha=sha256(rehearsal.read_bytes()).hexdigest()
+    if rehearsal_sha not in REVIEWED_REHEARSAL_SHAS:
+        raise ValueError('Expected an exact reviewed rehearsal for this Blackglass survey')
     fields=root/'fields-six' if (root/'fields-six').is_dir() else root/'fields'
     source,spine,mask=load_field(fields/'Scoria-Foothills-Sparse-Job.json',
                                  fields/'Scoria-Foothills-Proof.json',
@@ -110,7 +118,7 @@ def audit(root,rehearsal):
             routes.append(dict(start=labels[a],end=labels[b],outbound_steps=len(outbound)-1,
                                inbound_steps=len(inbound)-1,exported_outbound=outbound,exported_inbound=inbound))
     return dict(status='offline alternate work faces only; no runtime or stock slots added',
-                region='Moltres / Scoria Foothills', rehearsal_sha256=sha256(rehearsal.read_bytes()).hexdigest(),
+                region='Moltres / Scoria Foothills', rehearsal_sha256=rehearsal_sha,
                 source_pins=dict(scoria_job=FIELD_JOB_SHA,scoria_proof=FIELD_PROOF_SHA,territorial_mask=mask),
                 original_approved_slots_unchanged=len(old), original_cross_field_steps=baseline,
                 counterfactual_cross_field_steps_all_faces_present=with_hosts,
