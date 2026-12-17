@@ -80,6 +80,24 @@ jobs:
           python3 -m pytest -q world-zero/moltres/test_emberwell.py
           python3 world-zero/atlas/topography.py world-zero/build/articuno \
             --output world-zero/build/articuno/ORIGINS-District-Atlas.html
+      - name: Audit the continent and compile only the authored sparse seam
+        run: |
+          python3 world-zero/continent/test_audit_layout.py
+          python3 world-zero/continental/test_continental.py
+          python3 world-zero/encounters/test_encounters.py world-zero
+          python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
+          python3 world-zero/wildlife/test_wildlife_bridge.py
+          python3 world-zero/test_fishing_probe.py
+          python3 world-zero/test_profession_chains.py
+          python3 world-zero/build_profession_trial.py --lab world-zero/build/articuno \
+            --output-dir world-zero/build/profession-proof --catalog "$RUNNER_TEMP/stage-ii.json"
+          python3 world-zero/build_continent_stage.py --output-dir world-zero/build/continent \
+            --lab world-zero/build/articuno --java java
+          python3 world-zero/continental/test_freight_and_outwash.py world-zero/build/continent/Continental-Masks.json.gz
+      - name: Build optional signage and regional profession art
+        run: |
+          python3 world-zero/regional/build_waycraft_art.py --output world-zero/build/waycraft \
+            --underlay world-zero/build/articuno/ORIGINS-Regional-Professions-Combined.zip
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -93,6 +111,17 @@ jobs:
             world-zero/PLAYTEST.md
             world-zero/LAB_EVIDENCE.md
             world-zero/ALPHA_GATES.md
+            world-zero/build/continent/Continental-Relief.svg
+            world-zero/build/continent/Continental-Audit.json
+            world-zero/build/continent/Moraine-Seam-Proof.json
+            world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip
+            world-zero/build/continent/Lockbank-Freight-Seam-Proof.json
+            world-zero/build/continent/Redwash-Quarry-Seam-Proof.json
+            world-zero/build/continent/Lockbank-Freight-Retained-Water-Preview.json
+            world-zero/build/continent/lockbank-freight/ORIGINS-Sparse-Terrain-Job.zip
+            world-zero/build/continent/redwash-quarry/ORIGINS-Sparse-Terrain-Job.zip
+            world-zero/build/profession-proof/*.zip
+            world-zero/build/waycraft/*.zip
             world-zero/platform/README.md
             world-zero/DISTRICT_COMPOSE.md
           retention-days: 7

@@ -13,3 +13,8 @@
 - [Laboratorio reproducible de los tres distritos](DISTRICT_COMPOSE.md): un solo paquete de composición, coordenadas de prueba, atlas offline derivado de los bloques, y Articuno como único candidato jugable. No se han activado las llegadas de Zapdos o Moltres.
 
 - [Criterios de cierre de la alfa](ALPHA_GATES.md) y [prueba privada real de Fabric](LAB_EVIDENCE.md).
+
+- [Continental scale and travel contract](continent/CONTINENT_CONTRACT.md); [deterministic reserve source](continental/README.md) and [bounded terrain jobs](SPARSE_WORLD.md). Continental reserves overlap nowhere and have comparable walk budgets. Three small landform jobs are authored in the larger allocation: Moraine Shelf Seam, Lockbank Freight, and Redwash Quarry. They do not relocate the laboratory or certify the broader continent.
+- The [dungeon compiler and durable proof model](encounters/README.md), [wildlife fixtures](wildlife/README.md), [Meltwater fishing probe](FISHING-PROBE.md), and [Waycraft signs](regional/WAYCRAFT_ART.md) are distinct workstreams. Their presence is not player or multiplayer verification.
+
+- [Cadenas de oficios](PROFESSION-CHAINS.md): prototipos ligados a materiales y estaciones reales, sin activar por defecto.

@@ -108,7 +108,7 @@ def item(p,kind,q=None):
 def build(sites=()):
     f={}
     def fn(k,*ls):f[k]='\n'.join(ls)+'\n'
-    keys='id rank owner lock last due hits now delta q swing okay input'.split()
+    keys='id rank uses3 owner lock last due hits now delta q swing okay input'.split()
     fn('load',*[f'scoreboard objectives add {O+k} '+('trigger' if k=='input' else 'dummy') for k in keys],
        'scoreboard objectives add owrh_enabled dummy',add('id',0,'#next'),*[f'scoreboard players add #{name} owrh_enabled 0' for name in PROFILES])
     tick=[]
@@ -120,7 +120,8 @@ def build(sites=()):
             f'execute in minecraft:overworld {gate} as @e[type=interaction,tag=owrh.r{r}] at @s run '+call('node/'+realm),
             f'execute {gate} as @a[gamemode=adventure,scores={{owz_realm={r}}}] at @s if dimension minecraft:overworld run '+call('player/'+realm)])
         sx,sy,sz=store
-        fn('player/'+realm,'scoreboard players enable @s owrh_input',
+        wear_init='execute if entity @s[tag=owrh.issued3] unless score @s owrh_uses3 matches 0..12 run '+setv('uses3',12)
+        fn('player/'+realm,'scoreboard players enable @s owrh_input',*[wear_init] if r==3 else [],
            'execute if score @s owrh_swing matches 1.. run scoreboard players remove @s owrh_swing 1',
            f'execute if entity @s[x={sx+.5},y={sy},z={sz+.5},distance=..3] if score @s owrh_input matches {r} run '+call('issue/'+realm),
            setv('input',0))
@@ -130,7 +131,7 @@ def build(sites=()):
            'execute store success score @s owrh_okay run give @s '+item(p,'tool')+' 1',
            'execute unless score @s owrh_okay matches 1 run return 0',
            f'execute unless score @s owrh_id matches 1.. run '+call('profile'),
-           f'tag @s add owrh.issued{r}',say(f'{p["tool_name"]} issued for {realm.title()} only.'))
+           f'tag @s add owrh.issued{r}',*[setv('uses3',12)] if r==3 else [],say(f'{p["tool_name"]} issued for {realm.title()} only.'))
         install=[]
         validate=[]
         for index,(block,foot) in enumerate(nodes):
@@ -156,11 +157,13 @@ def build(sites=()):
         tool=f'minecraft:{p["tool"]}[custom_data~{{origins_realm_harvest:{{realm:{r},tier:1,tool:1b}}}}]'
         fn('hit/'+realm,
            f'execute unless items entity @s weapon.mainhand {tool} run return 0',
+           *['execute unless score @s owrh_uses3 matches 1.. run return run '+say('The Ashford Pick needs a Cistern Fitting.')] if r==3 else [],
            'execute unless score @s owrh_id matches 1.. run return 0',
            f'execute if score {NODE} owrh_due matches 1.. run return 0',
            claim_denial(NODE,O,say('This shared patch has a current claimant.')),
            f'execute if score {NODE} owrh_hits matches 2 unless function {N}:space run return run '+say('Make room before harvesting.'),
            *claim_refresh(NODE,op,add,100),setv('swing',6),*precision(NODE,O,op,add),add('hits',1,NODE),
+           *['scoreboard players remove @s owrh_uses3 1'] if r==3 else [],
            f'execute if score {NODE} owrh_hits matches 3 run '+call('give/'+realm))
         fn('give/'+realm,
            *[f'execute if score {NODE} owrh_q matches {q} run give @s {item(p,"material",q)} 1' for q in (1,2,3)],

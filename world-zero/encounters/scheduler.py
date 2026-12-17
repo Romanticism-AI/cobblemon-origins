@@ -1,0 +1,179 @@
+"""Inactive durable encounter reference. Never grants Minecraft items directly.
+
+Fixture construction is only for offline tests. Adapter code and activation
+are deliberately not shipped. A native verifier must mint trusted evidence
+out-of-process; none of the classes in this file authenticate game traffic.
+"""
+from dataclasses import dataclass
+from pathlib import Path
+import hashlib
+import json
+import sqlite3
+import uuid
+
+PHASES=('prepare','test','combine','guardian','return')
+SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')
+
+@dataclass(frozen=True)
+class Participant:
+    player: str
+    level: int
+    realm: str
+
+@dataclass(frozen=True)
+class Proof:
+    event_id: str
+    encounter_id: str
+    actor: str
+    phase: str
+    source: str
+    observed_at: int
+    guardian_entity: str=''
+    participants: tuple=()
+
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, dungeon TEXT NOT NULL, world TEXT NOT NULL,
+  stage INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'running', expires INTEGER NOT NULL, started INTEGER NOT NULL, observed INTEGER NOT NULL,
+  native_entity TEXT UNIQUE, victory_event TEXT UNIQUE, policy TEXT);
+CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NULL DEFAULT 1,
+  qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
+CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
+CREATE TABLE IF NOT EXISTS proofs(id TEXT PRIMARY KEY, run TEXT, digest TEXT);
+CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT,
+  delivery TEXT, lease_until INTEGER);
+"""
+
+class Scheduler:
+    def __init__(self, path, catalog, *, fixture=False):
+        self.db=sqlite3.connect(path, timeout=10)
+        self.db.execute('PRAGMA journal_mode=WAL')
+        self.db.executescript(SCHEMA)
+        self.entries={d['id']:d for d in catalog['dungeons']}
+        self.fixture=fixture
+
+    def close(self):
+        self.db.close()
+
+    def _gate(self):
+        if not self.fixture:
+            raise PermissionError('native engagement, levels and authority not integrated')
+
+    def _begin(self):
+        # Serialize final receipts with lifetime transitions and worker retries.
+        self.db.execute('BEGIN IMMEDIATE')
+
+    def _end(self,run,status):
+        self.db.execute('UPDATE runs SET status=? WHERE id=?',(status,run))
+        self.db.execute('UPDATE roster SET present=0 WHERE run=?',(run,))
+
+    def _expire(self,now):
+        for (run,) in self.db.execute("SELECT id FROM runs WHERE status='running' AND expires<=?",(now,)).fetchall():
+            self._end(run,'expired')
+
+    def open(self,dungeon,world,party,now,expires,approved_policy=None):
+        self._gate()
+        d=self.entries[dungeon];m=d['admission']
+        if not world or expires<=now or not party or len({p.player for p in party})!=len(party):
+            raise ValueError('bad attempt')
+        if len(party)<m['partyMinimum'] or any(p.realm!=d['realm'] or p.level<m['minimumLevel'] for p in party):
+            raise PermissionError('not eligible')
+        # A policy token is only representable in fixture tests. Do not
+        # dispatch live without an approved policy registry + native evidence.
+        encounter_id=uuid.uuid4().hex
+        with self.db:
+            self._begin();self._expire(now)
+            self.db.execute('INSERT INTO runs(id,dungeon,world,expires,policy,started,observed) VALUES(?,?,?,?,?,?,?)',
+                            (encounter_id,dungeon,world,expires,approved_policy,now,now))
+            self.db.executemany('INSERT INTO roster(run,player) VALUES(?,?)',
+                                ((encounter_id,p.player) for p in party))
+        return encounter_id
+
+    def bind_native_entity(self,run,entity,world,now):
+        self._gate()
+        if not entity:raise ValueError('entity required')
+        with self.db:
+            self._begin();self._expire(now)
+            cur=self.db.execute("UPDATE runs SET native_entity=? WHERE id=? AND world=? AND stage=3 AND status='running' AND native_entity IS NULL",
+                                (entity,run,world))
+            return cur.rowcount==1
+
+    def record(self,p,world,now):
+        self._gate()
+        if not p.event_id or p.observed_at>now:
+            return 'rejected'
+        digest=hashlib.sha256(repr(p).encode()).hexdigest()
+        with self.db:
+            self._begin();self._expire(now)
+            old=self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(p.event_id,)).fetchone()
+            if old:return 'repeat' if old==(p.encounter_id,digest) else 'conflict'
+            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
+            if not run or run[3]!='running' or run[2]!=world:
+                return 'rejected'
+            dungeon,stage,_,_,native,policy,started,observed=run
+            if p.observed_at<started or p.observed_at<observed:return 'rejected'
+            phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
+            sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
+            roster={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1',(p.encounter_id,))}
+            if p.actor not in roster or p.phase!=phases[stage] or p.source!=sources[stage]:
+                return 'rejected'
+            # No group credit for a spectator, absent player, or cross-instance
+            # victory. The adapter must independently verify active contribution.
+            if p.phase=='guardian':
+                if (not native or native!=p.guardian_entity or p.actor not in p.participants
+                        or set(p.participants)-roster
+                        or len(set(p.participants))<self.entries[dungeon]['admission']['partyMinimum']):
+                    return 'rejected'
+                self.db.execute('UPDATE runs SET victory_event=? WHERE id=?',(p.event_id,p.encounter_id))
+                self.db.executemany('UPDATE roster SET qualified=1 WHERE run=? AND player=?',
+                                    ((p.encounter_id,player) for player in set(p.participants)))
+            if p.phase=='egg':
+                eligible={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,))}
+                if (p.actor not in p.participants or set(p.participants)-eligible or len(set(p.participants))<2):return 'rejected'
+            if p.phase=='return':
+                if not self.db.execute('SELECT qualified FROM roster WHERE run=? AND player=?',(p.encounter_id,p.actor)).fetchone()[0]:
+                    return 'rejected'
+                qualified=self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,)).fetchall()
+                if policy:
+                    for (player,) in qualified:
+                        key=hashlib.sha256((p.encounter_id+'\0'+player).encode()).hexdigest()
+                        self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy) VALUES(?,?,?,?)',
+                                        (key,p.encounter_id,player,policy))
+                self._end(p.encounter_id,'complete')
+            else:
+                self.db.execute('UPDATE runs SET stage=stage+1, observed=? WHERE id=?',(p.observed_at,p.encounter_id))
+            self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
+            return 'complete' if p.phase=='return' else 'advanced'
+
+    def leave(self,run,player,now):
+        self._gate()
+        with self.db:
+            self._begin();self._expire(now)
+            d=self.db.execute("SELECT dungeon FROM runs WHERE id=? AND status='running'",(run,)).fetchone()
+            if d:
+                self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=?',(run,player))
+                left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
+                if left<self.entries[d[0]]['admission']['partyMinimum']:self._end(run,'abandoned')
+        return 'unblocked'
+
+    def claim(self,now,lease):
+        self._gate()
+        if lease<=now:raise ValueError('expected future lease end')
+        with self.db:
+            self._begin()
+            row=self.db.execute('SELECT id,run,player,policy FROM outbox WHERE delivery IS NULL AND coalesce(lease_until,0)<=? ORDER BY id LIMIT 1',(now,)).fetchone()
+            if row:self.db.execute('UPDATE outbox SET lease_until=? WHERE id=?',(lease,row[0]))
+            return row
+
+    def acknowledge(self,receipt,delivery):
+        self._gate()
+        if not delivery:raise ValueError('idempotent sink receipt required')
+        with self.db:
+            self._begin()
+            p=self.db.execute('SELECT delivery FROM outbox WHERE id=?',(receipt,)).fetchone()
+            if not p:return False
+            if p[0] is not None:return p[0]==delivery
+            self.db.execute('UPDATE outbox SET delivery=? WHERE id=?',(delivery,receipt))
+            return True
+
+def catalog():
+    return json.loads(Path(__file__).with_name('milestones.json').read_text())

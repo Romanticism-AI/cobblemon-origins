@@ -1,0 +1,74 @@
+[
+  {
+    "id": "frostpine-pidgey",
+    "realm": "Articuno",
+    "site": "Frostpine Hollow",
+    "family": "F004",
+    "species": "pidgey",
+    "level": 2,
+    "medium": "land",
+    "behavior": "passive",
+    "local_anchor": [
+      119,
+      76,
+      307
+    ],
+    "world_status": "private_candidate_only",
+    "world_scope": null,
+    "behavior_status": "provisional_ecology"
+  },
+  {
+    "id": "reedfan-spearow",
+    "realm": "Zapdos",
+    "site": "Reedfan Bank",
+    "family": "F059",
+    "species": "spearow",
+    "level": 2,
+    "medium": "land",
+    "behavior": "aggressive",
+    "local_anchor": [
+      235,
+      73,
+      301
+    ],
+    "world_status": "planned_no_world_transform",
+    "world_scope": null,
+    "behavior_status": "provisional_ecology"
+  },
+  {
+    "id": "cinder-bench-numel",
+    "realm": "Moltres",
+    "site": "Cinder Bench",
+    "family": "F078",
+    "species": "numel",
+    "level": 2,
+    "medium": "land",
+    "behavior": "defensive",
+    "local_anchor": [
+      91,
+      51,
+      216
+    ],
+    "world_status": "planned_no_world_transform",
+    "world_scope": null,
+    "behavior_status": "provisional_ecology"
+  },
+  {
+    "id": "shared-geodude-defensive-fixture",
+    "realm": "Articuno",
+    "site": "Frostpine Hollow",
+    "family": "F001",
+    "species": "geodude",
+    "level": 3,
+    "medium": "land",
+    "behavior": "defensive",
+    "local_anchor": [
+      119,
+      76,
+      307
+    ],
+    "world_status": "private_candidate_only",
+    "world_scope": null,
+    "behavior_status": "private_test_fixture"
+  }
+]

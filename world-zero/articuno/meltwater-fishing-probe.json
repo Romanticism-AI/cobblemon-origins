@@ -1,0 +1,40 @@
+{
+  "bank_feet": [
+    198,
+    65,
+    335
+  ],
+  "catalog_sha256": "fd09e00e2bea16dc2cf96a8f3133c7b3c0fd883bd0a947f215959d6d63f9438d",
+  "compose_report": {
+    "districts": [
+      {
+        "id": "articuno",
+        "origin": [
+          0,
+          0
+        ],
+        "realm": "articuno",
+        "size": [
+          320,
+          432
+        ],
+        "status": "existing"
+      }
+    ],
+    "schema": "origins.world-zero.compose.v1"
+  },
+  "district": "articuno",
+  "geometry_sha256": "1198ee2e4597337e9a5a8f1578d435ff4200a24eaef617230110c9825a133da5",
+  "pith_source": [
+    198,
+    65,
+    340
+  ],
+  "schema": "origins.fishing-probe.v1",
+  "scope": "private placement only; never activates realm or fishing",
+  "water": [
+    198,
+    63,
+    334
+  ]
+}

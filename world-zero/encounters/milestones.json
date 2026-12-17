@@ -1,0 +1,491 @@
+{
+  "schema": "origins/encounters/1",
+  "activation": false,
+  "build": "World Zero authored realm-local coordinates, translate once at deployment",
+  "dungeons": [
+    {
+      "id": "moraine",
+      "name": "Moraine Intake",
+      "realm": "articuno",
+      "level": 3,
+      "entry": [
+        145,
+        73,
+        385
+      ],
+      "source": "moraine_dungeon.py",
+      "stages": {
+        "prepare": "Válvula segura; lee línea alta del agua.",
+        "test": "Cruza y marca el manómetro después de la crecida.",
+        "combine": "Lee el aviso y ataca sólo desde el borde expuesto.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Regreso por la misma boca o retorno opcional de ensayo."
+      },
+      "room": "Nicho alto, canal estrecho e iluminación que encuadra salidas.",
+      "guardian": {
+        "species": "Swinub",
+        "family": "F028",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Carga corta que deja al descubierto el costado al salir del lecho helado.",
+        "counterplay": "Golpea tras el compromiso; cualquier clase puede salir al borde transitable.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 3,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": null,
+        "previousMilestonePolicy": "not_required"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "iceglass",
+      "name": "Iceglass Relay",
+      "realm": "articuno",
+      "level": 6,
+      "entry": [
+        214,
+        79,
+        553
+      ],
+      "source": "iceglass_dungeon.py",
+      "stages": {
+        "prepare": "Mira el manómetro desde el descansillo.",
+        "test": "Prueba un circuito de una válvula.",
+        "combine": "Regula el ramal cruzado; coordina si vas con grupo.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Escalones de vuelta abiertos, retorno opcional al completar."
+      },
+      "room": "Galería estrecha y cámaras altas de vidrio, sin cronómetro.",
+      "guardian": {
+        "species": "Snorunt",
+        "family": "F024",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Se cubre tras un arco de hielo y cambia de lado según la presión del grupo.",
+        "counterplay": "Acércate por los dos accesos; una retirada corta devuelve lectura de la sala.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 6,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": "moraine",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "whiteout",
+      "name": "Whiteout Roost",
+      "realm": "articuno",
+      "level": 10,
+      "entry": [
+        95,
+        122,
+        744
+      ],
+      "source": "whiteout_roost.py",
+      "stages": {
+        "prepare": "Lee la cresta desde el mirador protegido.",
+        "test": "Ancla y portador se asignan voluntariamente.",
+        "combine": "Enciende tres refugios mientras el ancla sostiene el soporte.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Cornisa de inspección siempre practicable; no hay retorno de facción."
+      },
+      "room": "Silla abierta: pantallas de roca y cielo despejado por detrás.",
+      "guardian": {
+        "species": "Sneasel",
+        "family": "F022",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Cambios entre acecho y defensa de refugios, no un ciclo de daño permanente.",
+        "counterplay": "La primera retirada permite reagruparse en la cornisa; nichos nunca son puntos obligatorios para daño.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": true,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 10,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 2,
+        "scope": "frozen_roster",
+        "previousMilestone": "iceglass",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "reedglass",
+      "name": "Reedglass Sluice",
+      "realm": "zapdos",
+      "level": 3,
+      "entry": [
+        215,
+        73,
+        365
+      ],
+      "source": "reedglass_sluice.py",
+      "stages": {
+        "prepare": "Lee la toma desde el piso seco.",
+        "test": "Comprueba el nivel en el pasillo de inspección.",
+        "combine": "Cruza por el puente y verifica alivio elevado y cola.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Regresa a la entrada; la salida occidental es un mirador, no un atajo."
+      },
+      "room": "Canal bajo permanente, dos riberas secas y mirador ciego.",
+      "guardian": {
+        "species": "Poliwag",
+        "family": "F088",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Entradas rápidas al canal desde el borde seco y retirada por el paso inferior.",
+        "counterplay": "Leer la silueta de la ola; no saltar ni nadar para atacar al salir.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 3,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": null,
+        "previousMilestonePolicy": "not_required"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "fulgar",
+      "name": "Fulgar Runworks",
+      "realm": "zapdos",
+      "level": 6,
+      "entry": [
+        108,
+        84,
+        550
+      ],
+      "source": "fulgar_runworks.py",
+      "stages": {
+        "prepare": "Reconoce el eje cerámico claro.",
+        "test": "Distingue la toma de cresta de la derivación húmeda.",
+        "combine": "Aísla la carga y demuestra el retorno a tierra en tres bancos.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Eje claro permanente de ida y vuelta; sin puertas por error."
+      },
+      "room": "Eje cálido continuo y conductores empotrados en cámaras más altas.",
+      "guardian": {
+        "species": "Magnemite",
+        "family": "F047",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Alterna una trayectoria de barrido lateral y reposo encima del eje cerámico.",
+        "counterplay": "Pasa al lado aislado, vuelve cuando baja; ninguna clase necesita afinidad eléctrica.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 6,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": "reedglass",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "thunderhead",
+      "name": "Thunderhead Array",
+      "realm": "zapdos",
+      "level": 10,
+      "entry": [
+        203,
+        100,
+        725
+      ],
+      "source": "thunderhead_array.py",
+      "stages": {
+        "prepare": "Elige el grado protegido o travesía expuesta.",
+        "test": "Lee la veleta y el umbral de viento.",
+        "combine": "Usa la lectura para alcanzar el eco por la divisoria.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Descenso por la ruta de fleteros; la travesía rápida no es requisito."
+      },
+      "room": "Cielo dominante, garganta profunda con paso protegido alternativo.",
+      "guardian": {
+        "species": "Luxray",
+        "family": "F056",
+        "status": "proposed",
+        "wild_only": true,
+        "pressure": "Patrulla elevada, amenazas a la línea expuesta y recuperación próxima a un parapeto.",
+        "counterplay": "Usa cobertura y cruces claros; ningún salto sobre garganta habilita el daño.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": true,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 10,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 2,
+        "scope": "frozen_roster",
+        "previousMilestone": "fulgar",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "cinderline",
+      "name": "Cinderline Quarry",
+      "realm": "moltres",
+      "level": 3,
+      "entry": [
+        57,
+        53,
+        288
+      ],
+      "source": "cinderline_quarry.py",
+      "stages": {
+        "prepare": "Recibe el plano en el escritorio.",
+        "test": "Identifica una señal no peligrosa desde resguardo.",
+        "combine": "Reúne fractura, ventilación y veta fría en cualquier orden.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Vuelve al escritorio y al camino, sin teletransporte."
+      },
+      "room": "Visera oscura con lucerna real y veta clara expuesta al fondo.",
+      "guardian": {
+        "species": "Numel",
+        "family": "F078",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Estampa una zona corta junto a la pared de estratos y gira hacia el frente cálido.",
+        "counterplay": "Separa el combate del puesto de informe; protege retirada por la galería visible.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 3,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": null,
+        "previousMilestonePolicy": "not_required"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "blackglass",
+      "name": "Blackglass Hoist",
+      "realm": "moltres",
+      "level": 6,
+      "entry": [
+        73,
+        55,
+        421
+      ],
+      "source": "blackglass_hoist.py",
+      "stages": {
+        "prepare": "Observa la jaula y aprende el límite de dos piezas.",
+        "test": "Lee la masa en cada frente, sin extraer del mundo.",
+        "combine": "Dos tobas o una escoria y un vidrio equilibran 4; el fallo vacía la cesta.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Puedes volver en cualquier momento; el contrapeso no controla puertas."
+      },
+      "room": "Tres niveles de cantera seca, jaula de madera, aberturas de luz.",
+      "guardian": {
+        "species": "Rhyhorn",
+        "family": "F081",
+        "status": "proposed",
+        "wild_only": false,
+        "pressure": "Empuja por el carril de carga; al fallar la carrera, queda vulnerable en el descansillo.",
+        "counterplay": "Que lo esquive cualquier clase, sin empujarlo a un abismo ni pesar objetos durante el ataque.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": false,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 6,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 1,
+        "scope": "frozen_roster",
+        "previousMilestone": "cinderline",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    },
+    {
+      "id": "ashencrown",
+      "name": "Ashen Crown",
+      "realm": "moltres",
+      "level": 10,
+      "entry": [
+        76,
+        68,
+        566
+      ],
+      "source": "ashen_crown.py",
+      "stages": {
+        "prepare": "Lee el cráter en el mirador solitario.",
+        "test": "Cada persona elige una cornisa opuesta y registra el lado.",
+        "combine": "Ambos consultan el eco y confirman en el encuentro del huevo.",
+        "guardian": "Configured only after approved native roster, actual encounter callbacks and actor-specific contribution. No fixture result qualifies.",
+        "return": "Nunca bloquea ninguna cornisa ni manda al jugador a otro reino."
+      },
+      "room": "Doble cornisa a cielo abierto, recinto bajo visible desde el fondo.",
+      "guardian": {
+        "species": "Camerupt",
+        "family": "F078",
+        "status": "proposed",
+        "wild_only": true,
+        "pressure": "Defiende las dos cornisas alternando sectores de presión; será vulnerable al abandonar el centro.",
+        "counterplay": "Ambos participantes deben contribuir en la batalla acreditada; el encuentro del huevo queda fuera del combate.",
+        "evidence": "proposed native battle outcome bound to real entity UUID and live session"
+      },
+      "egg": true,
+      "admission": {
+        "power": "verified_character_level",
+        "minimumLevel": 10,
+        "profession": "optional_nonblocking",
+        "partyMinimum": 2,
+        "scope": "frozen_roster",
+        "previousMilestone": "blackglass",
+        "previousMilestonePolicy": "proposed_quest_unlock_only_after_native_level_and_clear_proof"
+      },
+      "rewardPolicy": null,
+      "activation": false,
+      "neverGate": [
+        "safe_return",
+        "read_only_landmark",
+        "accessible_class_counterplay"
+      ],
+      "lockouts": {
+        "worldGeometry": "never_mutate",
+        "credit": "one_assessment_per_player_per_instance",
+        "partyJoin": "before_start_only",
+        "repeatCadence": null
+      }
+    }
+  ],
+  "run": {
+    "phaseOrder": [
+      "prepare",
+      "test",
+      "combine",
+      "guardian",
+      "return"
+    ],
+    "spatialAuthority": "server adapter validates site, dimension, instance and distance",
+    "nativeAuthority": "only verified encounter callback, never datapack score or visual echo",
+    "locking": "one open instance per player; victory lock at instance+player; no geometry lock",
+    "alpha": "native qualified battle evidence plus subsequent egg confirmation; no boon without durable managed ownership transaction",
+    "safeExit": "exit available at all stages without any payout or progression side effect"
+  },
+  "authorshipBaseline": "727bd3389c8c96ef6b5d04a974db3c0bf8b33967",
+  "scope": "nine physically composable milestone approaches; expedition-scale macro not built"
+}
