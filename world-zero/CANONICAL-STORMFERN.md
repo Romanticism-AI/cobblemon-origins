@@ -5,3 +5,10 @@ This private pack closes the starter Herbalist → Artisan → Alchemist loop wi
 - Arm the add-on explicitly with `/function origins_canonical_stormfern:operator/arm`. At Stormlee Sanctuary, a properly enrolled Zapdos player can collect the genuine **Stormkeeper Shears** from the existing supply desk. In the field, stand on the dry adjacent shelf and cut a ready fern three times; follow the crit-particle beat for a higher grade. The fern remains rooted, the patch is shared and the score-based 500-tick existing rest window punches in only on successful delivery. The final cut does not spend wear if no normal inventory slot is free. Each successful cut uses one of the shears' existing 12 uses.
 - With the existing Stormlee workshop enabled, two Fiber produce the existing **Stormfern Wrap** (423241); sorting is optional when matching Fiber grades are available. A wrap plus another Fiber produces the existing **Reedlock Poultice** (423242) with the existing short Speed I effect. The first service circuit accepts all three Wrap grades for the same 8/10/12 uses. After completing it, stand at the authentic Stormlee court, hold the issued shears and offhand a genuine wrap of any grade, then use `/trigger owxsf_service`. Q1, Q2 and Q3 restore 8, 10 and 12 uses respectively. The action consumes exactly one wrap only when its full restoration fits the 12-use tool; otherwise the wrap is retained. For a sustained cycle, three completed sources cost 9 uses; pay two Fiber and retain one.
 - The no-evidence build is dormant. The evidence-backed pack still needs operator setup and real-player playtesting. No server or existing save has been modified or opened by this compiler; authored geometry and commands are verified offline only.
+
+For canonical harvesting, a genuine local harvest attempt now shows time
+left on cooldown or on another worker’s first-hit reservation, rounded up
+to the next game second. The same feedback applies to Frostpine Timber and
+Blackglass Copper. Sparks indicate the quality timing window. These are
+personal action-bar hints, not changes to respawn, reservation, wear,
+quality, yield, or rewards.

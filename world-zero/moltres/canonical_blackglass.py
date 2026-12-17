@@ -44,6 +44,7 @@ def bind(root):
                 runtime_armed=False, client_verified=False)
 
 
+from harvest_feedback import actionbar, countdown
 def build(sites=()):
     f = {}
     def put(k, *commands): f[k] = '\n'.join(commands) + '\n'
@@ -56,13 +57,14 @@ def build(sites=()):
         return f'scoreboard players operation {a} {O+k} {operator} {b} {O+j}'
     def gate(k): return f'score #armed {k} matches 1'
     def world(command): return 'execute in minecraft:overworld '+command
-    registered = 'gate now phase period owner lease due hits last delta quality next placed out'.split()
+    registered = 'gate now phase period owner lease due hits last delta quality next placed out wait'.split()
     load = [*(f'scoreboard objectives add {O+k} dummy' for k in registered if sites or k=='gate'),
             setv('gate',0,'#armed')]
     if not sites:
         put('load',*load)
         put('tick','return 0')
         return f
+    load.append(setv('wait',20,'#twenty'))
     if len(sites) != 3:
         raise ValueError('Require the three reviewed Scoria nodes')
     checks = [guard(gate(k)) for k in NEEDS]
@@ -115,18 +117,21 @@ def build(sites=()):
             f'execute if score #global {O}phase matches 0 if score {a} {O}owner matches 1.. if score {a} {O}delta matches 8..14 run particle minecraft:crit ~ ~0.6 ~ .08 .12 .08 0 2 normal @a[distance=..7]',
             f'execute if data entity @s attack on attacker if entity {work} if function origins_canonical_class:eligible/starter_slot_1 if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+k),
             'execute if data entity @s attack run data remove entity @s attack')
+        put('recovering/'+k,*countdown(O,a,O+'due','#global',O+'now','Blackglass vein · ready in '))
+        put('claimed/'+k,*countdown(O,a,O+'lease','#global',O+'now','Claimed by another worker · releases in '))
         put('hit/'+k,
             *checks,guard('function '+NS+':ore/'+k),
-            f'execute if score {a} {O}due matches 1.. run return 0',
+            f'execute if score {a} {O}due matches 1.. run return run '+call('recovering/'+k),
             f'execute if score @s {O}next > #global {O}now run return 0',
-            f'execute if score {a} {O}owner matches 1.. unless score {a} {O}owner = @s owrh_id run return run '+say('This vein has a current claimant.'),
+            f'execute if score {a} {O}owner matches 1.. unless score {a} {O}owner = @s owrh_id run return run '+call('claimed/'+k),
             f'execute unless score @s owrh_uses3 matches {WEAR}..12 run return run '+say('Your Ashford Pick needs a Cistern Fitting.'),
             f'execute if score {a} {O}hits matches {HITS-1} run return run '+call('harvest/'+k),
             f'execute if score {a} {O}owner matches 0 run '+call('release/'+k),
             f'scoreboard players operation {a} {O}owner = @s owrh_id',
             op(a,'lease','=','#global','now'),add('lease',LEASE,a),
             f'execute if score {a} {O}hits matches 1 if score {a} {O}delta matches 8..14 run '+add('quality',1,a),
-            add('hits',1,a), op(a,'last','=','#global','now'),call('swing'))
+            add('hits',1,a), op(a,'last','=','#global','now'),call('swing'),
+            actionbar('Work the node again when the sparks appear. Three hits harvest; the sparks mark the quality window.'))
         put('harvest/'+k,
             guard(f'score {a} {O}owner = @s owrh_id'),
             guard(f'score @s owrh_uses3 matches {WEAR}..12'),

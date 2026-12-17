@@ -7,3 +7,25 @@ The canonical seat is solo only and restricted to the Reedglass guardian pocket 
 The sidecar emits no gameplay reward or open-world spawn. A solo spooled observation cannot override an approved dungeon party minimum; a live scheduler consumer does not ship here.
 
 Verified: Java 21 compilation against pinned real Fabric Loader; exact Reedglass source hashes checked and existing sparse installer compiled to its expected score; original private/default tests passed; canonical seat tests negate individual score fields and independently corrupt or unload each of the nine live block witnesses and reject fake additional seats/off-pocket bounds. Build SHA-256 `fd7713a6ad0211cd14ea4ab53cadc793ed805cbd717a9ab07a573647aee4486c`. No launch, installation, EULA acceptance, native solo or native duo battle test.
+
+## Read-only audit after a real private trial
+
+Given the preserved **operator-owned** binding, 32-byte receipt key, and
+spool from that same private trial, verify one existing receipt locally:
+
+```sh
+python3 world-zero/wildlife/native/verify_reedglass_receipt.py \
+    --private-dir <private-guardian-config-directory> \
+    --run <trusted-existing-run-id> --opened-at <trusted-opening-epoch>
+```
+
+The trusted opening timestamp comes from the private trial record, not the
+receipt. The opening/expiry interval cannot exceed one hour. The verifier
+checks the read-only 0700 directory/0600 file contract, safe direct children,
+the sidecar's exact signed payload and one-seat Reedglass binding, and the
+event time. It reports a digest only, not the IDs or key. It neither adds
+evidence to a scheduler nor decides admission, victory, rewards, or progress.
+The holder of the private key is trusted; by itself an authenticated file
+does not replace independent evidence of who ran the trial. Keep the key and
+spool private, never run this on a production save, and never present unit
+fixtures as actual gameplay.

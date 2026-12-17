@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from export_minecraft import make_preset
 from world_waypoints import guide
+from private_rehearsal_policy import PACKS
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'platform'))
@@ -40,8 +41,10 @@ TRIAL_PACKS=frozenset(('ORIGINS-Canonical-Arrival-OFF.zip','ORIGINS-Canonical-Cl
                        'ORIGINS-Canonical-Room-Authority-OFF.zip','ORIGINS-Iceglass-Observation-Private.zip'))
 
 
-def make_level(spawn, *, survival_trial=False, pack_names=None):
-    if pack_names is not None and (not survival_trial or not set(pack_names)<=TRIAL_PACKS
+def make_level(spawn, *, survival_trial=False, pack_names=None, assembled_trial=False):
+    if assembled_trial and (not survival_trial or tuple(pack_names or ())!=PACKS):
+        raise ValueError('The assembled private trial requires the exact ordered pack policy')
+    if not assembled_trial and pack_names is not None and (not survival_trial or not set(pack_names)<=TRIAL_PACKS
                                    or len(pack_names)!=len(set(pack_names))):
         raise ValueError('Only the four reviewed private trial packages can be named')
     packs=['vanilla']

@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from harvest_feedback import actionbar, countdown
 from canonical_arrival import inputs
 from canonical_frostpine import walk
 from canonical_tool_issue import SLOTS
@@ -83,9 +84,9 @@ def build(nodes=(),court=None):
     def add(k,v,a='@s'):return f'scoreboard players add {a} {O+k} {v}'
     def op(a,k,sign,b,j):return f'scoreboard players operation {a} {O+k} {sign} {b} {O+j}'
     put('load',*(f'scoreboard objectives add {O+k} dummy' for k in
-                 ('gate','time','phase','owner','last','until','ready','hits','quality','next','delta','result')),
+                 ('gate','time','phase','owner','last','until','ready','hits','quality','next','delta','result','wait')),
         f'scoreboard objectives add {TRIGGER} trigger',setv('gate',0,'#armed'),
-        f'scoreboard players reset * {TRIGGER}')
+        f'scoreboard players reset * {TRIGGER}',*((setv('wait',20,'#twenty'),) if nodes else ()))
     if not nodes:
         put('tick','return 0')
         return f
@@ -138,8 +139,10 @@ def build(nodes=(),court=None):
             f'execute if data entity @s attack on attacker if entity {near} if function {NS}:eligible if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),
             'execute if data entity @s attack run data remove entity @s attack')
         put('release/'+key,*(setv(k,v,n) for k,v in (('owner',0),('until',0),('hits',0),('quality',1),('last',0))))
-        put('hit/'+key,need(f'score {n} {O}ready matches 0'),
-            f'execute if score {n} {O}owner matches 1.. unless score {n} {O}owner = @s owrh_id run return run '+say('This Stormfern patch is claimed. Look for another ready fern.'),
+        put('recovering/'+key,*countdown(O,n,O+'ready','#now',O+'time','Stormfern patch · ready in '))
+        put('claimed/'+key,*countdown(O,n,O+'until','#now',O+'time','Claimed by another worker · releases in '))
+        put('hit/'+key,f'execute if score {n} {O}ready matches 1.. run return run '+call('recovering/'+key),
+            f'execute if score {n} {O}owner matches 1.. unless score {n} {O}owner = @s owrh_id run return run '+call('claimed/'+key),
             f'execute unless score @s {wear} matches 1..12 run return run '+say('Your shears need a Stormfern Wrap at Stormlee.'),
             f'execute if score @s {O}next > #now {O}time run return 0',
             f'execute if score {n} {O}hits matches 2 run return run '+call('finish/'+key),
@@ -147,7 +150,8 @@ def build(nodes=(),court=None):
             f'scoreboard players operation {n} {O}owner = @s owrh_id',
             op(n,'until','=','#now','time'),add('until',LEASE,n),
             f'execute if score {n} {O}hits matches 1 if score {n} {O}delta matches 8..14 run '+add('quality',1,n),
-            op(n,'last','=','#now','time'),add('hits',1,n),call('wear'))
+            op(n,'last','=','#now','time'),add('hits',1,n),call('wear'),
+            actionbar('Work the node again when the sparks appear. Three hits harvest; the sparks mark the quality window.'))
         put('finish/'+key,need(f'score {n} {O}owner = @s owrh_id'),
             op('@s','quality','=',n,'quality'),
             f'execute if score {n} {O}delta matches 8..14 run '+add('quality',1),setv('result',0),

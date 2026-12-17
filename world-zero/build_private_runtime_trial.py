@@ -4,6 +4,7 @@ This compiler never opens or modifies a Minecraft save, installs a mod,
 accepts EULA terms, or arms a realm, class menu, or dungeon.
 """
 from argparse import ArgumentParser
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -104,6 +105,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             'unverified':['authenticated roster issuance','Pokémon battles','boss victory','rewards','respawn playtest'],
             'tested_sites':list(json.loads(placement.read_text())['rooms']),
             'packs':[path.name for path in archives],
+            'pack_sha256':{path.name:sha256(path.read_bytes()).hexdigest() for path in archives},
+            'region_sha256':json.loads(region_proof.read_text())['sha256'] if region_proof else None,
             'optional_client_assets':[path.name for path in client_assets]}
     (output/'Trial-Verification.json').write_text(json.dumps(report,indent=2)+'\n')
     # Preserve a single downloadable payload without exporting the old Lab

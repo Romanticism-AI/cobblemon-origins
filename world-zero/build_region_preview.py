@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'platform'))
@@ -13,6 +14,7 @@ sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
+from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
@@ -91,6 +93,12 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         dry.update(unpack(info))
     for _,source in neutral_pairs:
         dry.update(unpack(json.loads(source.read_text())))
+    overlay=None
+    if hunts:
+        overlay=ember_wayfinding(continent/'Continental-Masks.json.gz',
+                                 hunts/'Ashford-Ember-Scrape-Sparse-Job.json',
+                                 hunts/'Ashford-Ember-Scrape-Proof.json',dry)
+        dry.update(unpack(overlay[0]))
     sites={'stillwing':tuple(new_proof['stillwing']['arrival']),
            'stormlee':tuple(new_proof['folded_slate']['court_spawn']),
            'emberwell':tuple(new_proof['emberwell']['arrival'])}
@@ -113,7 +121,13 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         by_home[realm]={tuple(v['feet']):v['approach_steps'] for v in walk['checked_decision_sites']}
     progression=home_routes(waypoints,by_home)
     del dry
-    result=export(continent/'Continental-Masks.json.gz',jobs,output,neutral_pairs)
+    with TemporaryDirectory(prefix='origins-native-wayfinding-') as tmp:
+        export_jobs=list(jobs)
+        if overlay:
+            wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
+            wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
+            export_jobs.append(wayfinding)
+        result=export(continent/'Continental-Masks.json.gz',export_jobs,output,neutral_pairs)
     if java:
         argv=[sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),str(output),'--java',java]
         if server_jar:
@@ -128,6 +142,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions),
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
+    if overlay:summary['hunt_wayfinding']=overlay[1]
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

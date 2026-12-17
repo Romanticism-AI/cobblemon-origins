@@ -34,7 +34,7 @@ MAIN=(
 )
 MAT={'stone','tuff','polished_tuff','stone_bricks','andesite','calcite','deepslate',
      'deepslate_bricks','blackstone','smooth_basalt','cyan_terracotta','copper_block',
-     'stripped_spruce_log','spruce_planks','packed_ice','white_terracotta'}
+     'stripped_spruce_log','spruce_planks','packed_ice','white_terracotta','sea_lantern'}
 
 def world(local):return tuple(a+b for a,b in zip(ORIGIN,local))
 def axis(nodes):
@@ -48,7 +48,34 @@ def axis(nodes):
         result.extend(step)
     return result+[nodes[-1]]
 
-def craft(prior):
+def fixture_design():
+    # Rooms use their existing roof/sill positions. Each strip has a distinct
+    # silhouette: transverse timber, twin pale channels, then the runner fan.
+    return {
+        'screen_gantries':[(x,5,z,'sea_lantern' if x in (-2,2) else 'stripped_spruce_log')
+                           for z in (8,13,16) for x in range(-4,5)],
+        'settling_gauges':[(x,5+max(0,3-abs(x)//3)-1,z,
+                            'sea_lantern' if abs(x)==5 else 'calcite')
+                           for z in (24,29,33) for x in (-7,-6,-5,5,6,7)
+                           if abs(x)<={24:7,29:9,33:7}[z]],
+        'runner_hardware':[(x,y,z,material)
+                           for x in (10,14,18,22,26)
+                           for y,z,material in ((4,45,'copper_block'),(5,46,'sea_lantern'),
+                                                (5,47,'copper_block'),(5,48,'sea_lantern'))],
+        'inspection_return':[(27,-4,z,'cyan_terracotta') for z in range(-5,47)]+
+                            [(28,2,z,'sea_lantern') for z in (2,8,15,22,29,36,42)],
+    }
+
+
+def fit_fixtures(blocks):
+    for name, fixtures in fixture_design().items():
+        for x,y,z,material in fixtures:
+            p=world((x,y,z))
+            assert p in blocks,('Moraine fixture would change geometry',name,p)
+            blocks[p]=material
+
+
+def craft(prior, *, with_fixtures=True):
     b={};air=set()
     def put(x,y,z,m):
         assert -11<=x<=34 and -13<=y<=15 and -8<=z<=58 and m in MAT,(x,y,z,m)
@@ -183,6 +210,7 @@ def craft(prior):
     # These are explicit clear-space contracts, NOT air writes: carving prior
     # material is forbidden. Assert against our own final solids at end.
     assert not air & b.keys(),list(sorted(air & b.keys()))[:8]
+    if with_fixtures:fit_fixtures(b)
     return b
 
 def check(before,shelf,new):
@@ -242,7 +270,9 @@ def output_geo(mask,out):
         reports.append(dict(job=k,sha256=sha256(path.read_bytes()).hexdigest(),blocks=len(data),chunks=len(steps)))
     proof.update(schema='origins.world-zero.moraine-intake-canonical.v1',name='Moraine Intake',realm='articuno',
                   required_level=3,authored_blocks=len(delta),authored_columns=len({(x,z) for x,y,z in delta}),
-                  old_columns=len(used),reused_old_columns=0,prior_shelf_join=s['new_join'],
+                  old_columns=len(used),reused_old_columns=0,
+                  wayfinding={name:{'replaced_solids':len(f),'lamps':sum(q[3]=='sea_lantern' for q in f)}
+                              for name,f in fixture_design().items()},prior_shelf_join=s['new_join'],
                   geometry_only=True,runtime_installed=False,client_verified=False,mask_sha256=dig,jobs=reports)
     (out/'Moraine-Intake-Geometry-Proof.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof,indent=2))

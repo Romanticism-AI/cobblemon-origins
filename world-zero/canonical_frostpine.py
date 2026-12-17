@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from sparse_world import bounded_read, parse_masks, parse_job, strict, DRY
+from harvest_feedback import actionbar, countdown
 from stillwing_economy import give
 
 NS='origins_canonical_frostpine'
@@ -105,8 +106,8 @@ def build(sites=()):
     def add(key,value,owner='@s'):return f'scoreboard players add {owner} {O}{key} {value}'
     def op(a,ak,oper,b,bk):return f'scoreboard players operation {a} {O}{ak} {oper} {b} {O}{bk}'
     compiled='owner lock last due hits q now delta aim next paid phase'.split()
-    put('load',*(f'scoreboard objectives add {O+k} dummy' for k in ['gate',*(compiled if sites else [])]),
-        setv('gate',0,'#armed'))
+    put('load',*(f'scoreboard objectives add {O+k} dummy' for k in ['gate',*([*compiled,'wait'] if sites else [])]),
+        setv('gate',0,'#armed'),*((setv('wait',20,'#twenty'),) if sites else ()))
     if not sites:
         put('tick','return 0')
         return f
@@ -150,9 +151,11 @@ def build(sites=()):
             'execute if data entity @s attack run data remove entity @s attack')
         put('ready/'+k,setv('due',0,n),call('release/'+k))
         put('release/'+k,*(setv(s,v,n) for s,v in [('owner',0),('lock',0),('hits',0),('q',1),('last',0)]))
+        put('recovering/'+k,*countdown(O,n,O+'due','#global',O+'now','Frostpine source · ready in '))
+        put('claimed/'+k,*countdown(O,n,O+'lock','#global',O+'now','Claimed by another worker · releases in '))
         put('hit/'+k,
-            f'execute if score {n} {O}due matches 1.. run return 0',
-            f'execute if score {n} {O}owner matches 1.. unless score {n} {O}owner = @s owze_id run return run '+say('This Frostpine source is reserved.'),
+            f'execute if score {n} {O}due matches 1.. run return run '+call('recovering/'+k),
+            f'execute if score {n} {O}owner matches 1.. unless score {n} {O}owner = @s owze_id run return run '+call('claimed/'+k),
             'execute unless score @s owze_dur matches 1..12 run return run '+say('This axe needs repair.'),
             f'execute if score @s {O}next > #global {O}now run return 0',
             f'execute if score {n} {O}hits matches 2 run return run '+call('finish/'+k),
@@ -160,7 +163,8 @@ def build(sites=()):
             f'scoreboard players operation {n} {O}owner = @s owze_id',
             op(n,'lock','=','#global','now'),add('lock',LEASE,n),
             f'execute if score {n} {O}hits matches 1 if score {n} {O}delta matches 8..14 run '+add('q',1,n),
-            op(n,'last','=','#global','now'),add('hits',1,n),call('wear'))
+            op(n,'last','=','#global','now'),add('hits',1,n),call('wear'),
+            actionbar('Work the node again when the sparks appear. Three hits harvest; the sparks mark the quality window.'))
         put('finish/'+k,
             guard(f'score {n} {O}owner = @s owze_id'),op('@s','aim','=',n,'q'),
             f'execute if score {n} {O}delta matches 8..14 run '+add('aim',1),

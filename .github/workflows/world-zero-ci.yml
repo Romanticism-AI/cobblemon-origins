@@ -92,6 +92,7 @@ jobs:
           python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
           python3 world-zero/wildlife/test_wildlife_bridge.py
           python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
+          python3 -m unittest discover -s world-zero/wildlife/native -p test_verify_reedglass_receipt.py -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
           python3 world-zero/build_profession_trial.py --lab world-zero/build/articuno \
@@ -209,6 +210,21 @@ jobs:
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
             --evidence-root world-zero/build \
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
+      - name: Build the fresh local-only rehearsal save
+        run: |
+          mkdir -p world-zero/build/private-rehearsal
+          python3 world-zero/build_private_rehearsal_save.py --java java \
+            --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            --proof world-zero/build/regions/Region-Preview-Verification.json \
+            --runtime world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip \
+            --out world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Private-Rehearsal-Local-Only
+          path: world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify the separate opt-in Frostpine native pilot
         run: |
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json"\
