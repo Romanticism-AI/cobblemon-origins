@@ -72,6 +72,28 @@ class Discovery(unittest.TestCase):
             self.assertNotIn('grant',get('brief/tool/'+realm))
         self.assertIn('owdsc_journal matches 2 run function',get('player'))
 
+    def test_entry_profile_is_explicit_and_rolls_back_its_own_gates(self):
+        self.assertFalse(any('/entry/' in name for name in build(fixture())))
+        self.assertFalse(any('origins_canonical_survey:guide' in data for data in build(fixture()).values()))
+        files=build(fixture(),private_entry_profile=True,private_survey_brief=True)
+        self.assertIn('origins_canonical_survey:guide', files[f'data/{N}/function/player.mcfunction'])
+        self.assertIn('[Next survey checkpoint]',files[f'data/{N}/function/journal.mcfunction'])
+        def get(n):return files[f'data/{N}/function/{n}.mcfunction']
+        self.assertIn('set #phase owdsc_entry 0',get('load'))
+        self.assertNotIn('operator/arm',get('load'))
+        self.assertIn('if entity @a run return 0',get('entry/prepare'))
+        self.assertIn('if entity @a run return 0',get('entry/stop'))
+        self.assertEqual(get('entry/verify').count('origins_canonical_arrival:'),4)
+        a=get('entry/arm')
+        self.assertLess(a.index('entry/verify'),a.index('origins_canonical_arrival:operator/arm'))
+        self.assertEqual(a.count('return run function origins_canonical_discovery:entry/rollback'),4)
+        self.assertIn('ticket/release',get('entry/release'))
+        reverse=get('entry/rollback')
+        self.assertLess(reverse.index('origins_canonical_discovery:operator/disarm'),reverse.index('origins_canonical_arrival:operator/disarm'))
+        self.assertIn('set #phase owdsc_entry 0',reverse)
+        self.assertNotIn('forceload remove all',''.join(files.values()))
+        self.assertNotIn('owxw_xp_gate',''.join(files.values()))
+
     def test_home_chapters_use_their_own_three_proofs(self):
         rows=[dict(realm='articuno',category='dungeon',name=str(l),level=l,feet=(l,65,0)) for l in (3,6,10)]
         distances={'articuno':{(3,65,0):100,(6,65,0):300,(10,65,0):500}}

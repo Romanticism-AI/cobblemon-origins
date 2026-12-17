@@ -8,5 +8,5 @@ PACKS=(
     'ORIGINS-Canonical-Stormfern-OFF.zip','ORIGINS-Canonical-Blackglass-Copper-OFF.zip',
     'ORIGINS-Canonical-Starter-Service-OFF.zip','ORIGINS-Canonical-Repair-Kit-OFF.zip',
     'ORIGINS-Canonical-Drills-OFF.zip','ORIGINS-Field-Signs-OFF.zip',
-    'ORIGINS-Canonical-Discovery-OFF.zip',
+    'ORIGINS-Canonical-Discovery-OFF.zip','ORIGINS-Canonical-Expedition-XP-OFF.zip',
 )

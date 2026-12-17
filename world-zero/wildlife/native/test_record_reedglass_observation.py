@@ -35,7 +35,7 @@ class PrivateLedger(unittest.TestCase):
         with sqlite3.connect(self.root/LEDGER) as db:
             self.assertEqual([(RUN, 1100)], db.execute(
                 "SELECT run, recorded_at FROM solo_reedglass_observations").fetchall())
-            self.assertEqual([("solo_reedglass_observations",)], db.execute(
+            self.assertEqual([("solo_reedglass_observations",), ("solo_reedglass_observation_seals",)], db.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'").fetchall())
 
     def test_refuse_bad_receipt_before_ledger_creation(self):

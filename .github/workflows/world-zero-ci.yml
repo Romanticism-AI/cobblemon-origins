@@ -205,6 +205,8 @@ jobs:
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_EVIDENCE_ROOT=world-zero/build python3 world-zero/moltres/test_canonical_blackglass.py
+          ORIGINS_EXPEDITION_MANIFEST=world-zero/build/dungeons/Starter-Placement-Manifest.json \
+            python3 world-zero/test_canonical_exploration_xp.py
           python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
             --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \

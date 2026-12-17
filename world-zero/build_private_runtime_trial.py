@@ -90,8 +90,13 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         parser_substitutions[signs]=fixture
     if region_proof:
         discovery=output/'ORIGINS-Canonical-Discovery-OFF.zip'
-        command(ROOT/'canonical_discovery.py',discovery,'--region-proof',region_proof)
+        command(ROOT/'canonical_discovery.py',discovery,'--region-proof',region_proof,
+                *(('--private-entry-profile','--private-survey-brief') if evidence_root else ()))
         archives.append(discovery)
+        if evidence_root:
+            survey=output/'ORIGINS-Canonical-Expedition-XP-OFF.zip'
+            command(ROOT/'canonical_exploration_xp.py',placement,survey)
+            archives.append(survey)
     if java:
         if not core:
             raise ValueError('Parser-check requires already built exact World Zero reference core')
@@ -119,6 +124,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())
         zip_item(z,'READ-SOLO-ADMISSION.md',(ROOT/'encounters/starter/SOLO_ADMISSION.md').read_bytes())
         if region_proof:zip_item(z,'READ-DISCOVERY.md',(ROOT/'CANONICAL-DISCOVERY.md').read_bytes())
+        if region_proof and evidence_root:
+            zip_item(z,'READ-SURVEY-XP.md',(ROOT/'CANONICAL-EXPEDITION-XP.md').read_bytes())
         if parser_substitutions:zip_item(z,'READ-FIELD-SIGNS.md',(ROOT/'wildlife/CANONICAL_FIELD_SIGNS.md').read_bytes())
         if evidence_root:
             zip_item(z,'READ-STORMFERN.md',(ROOT/'CANONICAL-STORMFERN.md').read_bytes())

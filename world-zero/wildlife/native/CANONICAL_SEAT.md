@@ -78,3 +78,22 @@ available. This intentionally does **not** feed the legacy fixture inbox or
 update a dungeon stage, scoreboard, payout, egg, faction bonus, or XP. A game
 clear consumer still needs a separately authorized policy and integration
 test with a real authenticated participant, not just a receipt verifier.
+
+### Acknowledge the exact fresh observation for review
+
+The authorized operator may select the exact run and verified digest
+(explicitly, not the most recent receipt):
+
+```sh
+python world-zero/wildlife/native/ack_reedglass_observation.py \
+  --private-dir <run-config-dir> --run <exact-run-id> \
+  --opened-at <trusted-epoch> --receipt-sha256 <verified-native-receipt-digest>
+```
+
+This re-reads and verifies the original signed receipt and the private
+binding. It accepts only a recorded observation from the same sealed binding
+bytes, for up to five minutes from the native event and strictly before the
+binding expiry. Successful repetitions do not refresh the deadline or create
+a new row. Old ledger rows without an intake seal are not backfilled from
+replays. The optional acknowledgment is private bookkeeping only: it emits
+no game command, run clear, key, reward, XP, egg, or progression authority.

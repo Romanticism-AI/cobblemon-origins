@@ -6,6 +6,7 @@ import re
 
 from canonical_arrival import write, REALMS
 from expedition_brief import attach
+from private_entry_profile import emit as private_entry, SCORE as ENTRY_SCORE
 from world_waypoints import FIELDS,DUNGEONS,HUNTS,slug
 
 N='origins_canonical_discovery'
@@ -38,7 +39,7 @@ def checked(doc):
         if tiers!=[3,6,10]:raise ValueError(f"Invalid dungeon milestones for {realm}")
     return rows
 
-def build(doc):
+def build(doc, *, private_entry_profile=False, private_survey_brief=False):
     rows=checked(doc)
     files={}
     def json_(p,o):files[p]=json.dumps(o,ensure_ascii=False)+'\n'
@@ -51,7 +52,9 @@ def build(doc):
            'execute unless score #armed owca_gate matches 1 run return 0']
     fn('load',f'scoreboard objectives add {ARM} dummy',f'scoreboard objectives add {TIME} dummy',
        f'scoreboard objectives add {INPUT} trigger',f'scoreboard players set #armed {ARM} 0',
-       f'scoreboard players set #frame {TIME} 0',f'scoreboard players reset * {INPUT}')
+       f'scoreboard players set #frame {TIME} 0',f'scoreboard players reset * {INPUT}',
+       *((f'scoreboard objectives add {ENTRY_SCORE} dummy',
+          f'scoreboard players set #phase {ENTRY_SCORE} 0') if private_entry_profile else ()))
     fn('operator/arm','execute unless score #armed owca_gate matches 1 run return 0',
        f'scoreboard players set #armed {ARM} 1','return 1')
     fn('operator/disarm',f'scoreboard players set #armed {ARM} 0',f'scoreboard players reset * {INPUT}','return 1')
@@ -61,6 +64,7 @@ def build(doc):
        f'execute as @a[gamemode=adventure,scores={{owz_realm=1..3}}] at @s if dimension minecraft:overworld run function {N}:player')
     fn('player',f'execute if score @s {INPUT} matches 1 run function {N}:journal',
        f'execute if score @s {INPUT} matches 2 run function {N}:brief',
+       *((f'execute if score @s {INPUT} matches 3 run function origins_canonical_survey:guide',) if private_survey_brief else ()),
        f'execute unless score @s {INPUT} matches 0 run scoreboard players set @s {INPUT} 0',
        f'scoreboard players enable @s {INPUT}',f'function {N}:scan')
     scans=[]
@@ -87,14 +91,20 @@ def build(doc):
        select({'text':'Trail Journal · discovered places','color':'gold'}),
        select({'text':'[Expedition Brief]','color':'aqua','clickEvent':
                {'action':'run_command','value':f'/trigger {INPUT} set 2'}}),
+       *((select({'text':'[Next survey checkpoint]','color':'aqua','clickEvent':
+                 {'action':'run_command','value':f'/trigger {INPUT} set 3'}}),) if private_survey_brief else ()),
        'execute unless entity @s[tag=owdsc.intro] run '+select({'text':'Visit a marked place to begin.','color':'gray'}),
        *entries)
     attach(rows,fn,select,lambda name:f'function {N}:{name}')
+    if private_entry_profile:private_entry(fn,N)
     return files
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('output',type=Path)
     p.add_argument('--region-proof',required=True,type=Path)
+    p.add_argument('--private-entry-profile',action='store_true')
+    p.add_argument('--private-survey-brief',action='store_true')
     a=p.parse_args()
-    write(a.output,build(json.loads(a.region_proof.read_text())))
+    write(a.output,build(json.loads(a.region_proof.read_text()),private_entry_profile=a.private_entry_profile,
+                         private_survey_brief=a.private_survey_brief))

@@ -1,4 +1,5 @@
 """Inspect one private canonical Reedglass receipt; never write or advance a run."""
+from dataclasses import dataclass
 import argparse
 import hashlib
 import hmac
@@ -93,7 +94,20 @@ def read_private(parent, name, limit):
     return raw
 
 
-def inspect_observation(root, run, opened, now):
+@dataclass(frozen=True)
+class PrivateObservation:
+    run: str
+    event: str
+    digest: str
+    binding_digest: str
+    observed_at: int
+    expires_at: int
+
+    def identity(self):
+        return self.run, self.event, self.digest
+
+
+def inspect_proof(root, run, opened, now):
     require(re.fullmatch(r"[0-9a-f]{32}", run))
     parent = open_private(root, directory=True)
     try:
@@ -107,9 +121,15 @@ def inspect_observation(root, run, opened, now):
         digest = verify(row, binding, key, opened, now)
         fields = bytes.fromhex(row.split(b":")[0].decode()).decode("ascii").split("\n")
         require(fields[1] == run)
-        return run, fields[5], digest
+        observed = integer(fields[6])
+        expires = integer(parse_binding(binding, opened, observed)["expiresAt"])
+        return PrivateObservation(run, fields[5], digest, hashlib.sha256(binding).hexdigest(), observed, expires)
     finally:
         os.close(parent)
+
+
+def inspect_observation(root, run, opened, now):
+    return inspect_proof(root, run, opened, now).identity()
 
 
 def inspect(root, run, opened, now):

@@ -36,7 +36,7 @@ class Doctor(unittest.TestCase):
             p=Path(d);self.make(p)
             report=inspect(p)
             self.assertTrue(report['fresh_local_layout'])
-            self.assertEqual(report['reviewed_packs'],15)
+            self.assertEqual(report['reviewed_packs'],len(PACKS))
             self.assertFalse(report['whitelist_configured'])
             self.assertFalse(report['authenticated_join_tested'])
             self.assertFalse(report['native_combat_tested'])

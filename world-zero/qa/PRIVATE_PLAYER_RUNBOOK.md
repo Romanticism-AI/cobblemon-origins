@@ -39,6 +39,25 @@ EULA, autenticación, puertos, red, allowlist o despliegue para simular éxito.
 
 ## 1. Arrival ⇒ clase
 
+Si vas a usar el paquete ensamblado de ensayo, antes de que entre nadie
+puedes preparar y verificar los cuatro módulos de entrada con:
+
+```text
+function origins_canonical_discovery:entry/prepare
+function origins_canonical_discovery:entry/verify
+function origins_canonical_discovery:entry/arm
+function origins_canonical_discovery:entry/ready
+```
+
+No repitas el armado si `entry/ready` ya tiene éxito. Tras salir todos,
+`function origins_canonical_discovery:entry/stop` desarma los cuatro
+módulos y libera únicamente los tickets de Arrival que se solicitaron.
+Este perfil requiere Overworld vacío para preparar, armar y detenerse.
+No abre whitelist, no concede niveles, no habilita profesiones o
+recompensas y no activa guardianes. Los siguientes comandos manuales son
+la alternativa cuando no está incluido el perfil.
+
+
 Operador autorizado, sin jugadores conectados: solicitar únicamente
 los chunks de las cuatro plataformas con
 `execute in minecraft:overworld run function origins_canonical_arrival:operator/preload`.
@@ -87,9 +106,10 @@ reales de herramienta, recolección y taller, el gate local
 `function origins_canonical_contract:operator/arm_onboarding`.
 La aproximación, el margen y la reparación pagada pueden aportar tres
 hitos al personaje de prueba. Verificar el resultado desde el cliente
-sin editar scores. La progresión queda limitada a nivel 3 y no hay
-crédito retroactivo: dejar pendientes las pruebas de niveles 6/10,
-victoria, botín y huevo hasta que exista autoridad nativa real.
+sin editar scores. Esto no concede crédito retroactivo. La expedición opcional posterior
+se activa de forma independiente: revisar `CANONICAL-EXPEDITION-XP.md`
+antes de probar los hitos y comprobar desde el cliente los niveles 4–10.
+Un hito de reconocimiento no certifica victoria, botín o huevo.
 
 La versión canónica corregida requiere `#armed owca_gate=1`, no
 `#build owz_state` del Lab. Verificar revisión exacta del patch antes
