@@ -29,14 +29,13 @@ The exporter writes `ORIGINS-World-Zero-1.21.1.zip` and a report with the spawn,
 
 Rows use Z, columns X. Every column fills stone from `base_y` to below the surface; grass, mycelium, podzol and dirt paths get up to two soil blocks. Water is inclusive, above the surface only. Sparse overlay coordinates are absolute; the last edit to a block wins and `air` is a real authored carve. Vanilla block IDs are emitted with properties. `reeds` is translated to `minecraft:sugar_cane`. The optional `return_deck` is excluded by default; explicitly pass `--include-return-deck` to generate that alternate pack. Sites take optional `radius` (default 6); each has an arrival message and reserved function hook, not a completed quest or dungeon.
 
-To rebuild the exact Stillwing preview contents, including the editable packaging instructions:
+To rebuild the sanctuary-only preview from the current source:
 
 ```sh
-python3 world-zero/build_stillwing_preview.py --output-dir build/world-zero-release \
-  --verify-against world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip
+python3 world-zero/build_stillwing_preview.py --output-dir build/world-zero-release
 ```
 
-This is a local preview release command, not a deploy. GitHub CI checks the inner data files, installation instructions, reference properties and report against the committed download.
+This is a local preview reconstruction, not a deploy. See [PLAYTEST.md](PLAYTEST.md) to assemble the contiguous Articuno candidate instead. The superseded sanctuary-only archive is available from its original commit, not duplicated in the active branch.
 
 ## Import format baseline (without a realm roster)
 

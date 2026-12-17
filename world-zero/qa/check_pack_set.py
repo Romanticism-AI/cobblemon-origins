@@ -6,6 +6,7 @@ import re
 from zipfile import ZipFile
 
 FUNC_PATH = re.compile(r'data/([a-z0-9_.-]+)/function/([a-z0-9_./-]+)\.mcfunction\Z')
+ADV_PATH = re.compile(r'data/([a-z0-9_.-]+)/advancement/([a-z0-9_./-]+)[.]json\Z')
 FUNC_TAG = re.compile(r'data/([a-z0-9_.-]+)/tags/function/([a-z0-9_./-]+)\.json\Z')
 FUNC_CALL = re.compile(
     r'(?:^function|\s(?:run|if|unless) function|^schedule (?:function|clear)|\srun schedule (?:function|clear))'
@@ -49,6 +50,10 @@ def inspect(packs):
                 if name in resources:
                     raise ValueError(f'{pack.name} overrides {name} from {resources[name]}')
                 resources[name] = pack.name
+                if ADV_PATH.fullmatch(name):
+                    rewards = json.loads(body).get('rewards', {})
+                    if reward := rewards.get('function'):
+                        references.append((reward, f'{pack.name}:{name}:rewards.function'))
                 if match := FUNC_PATH.fullmatch(name):
                     func_id = ':'.join(match.groups())
                     functions[func_id] = pack.name

@@ -1,0 +1,10 @@
+{
+  "schema":"stillwing-frostpine-geometry/1",
+  "geometry_verified":true,
+  "provenance":"MMO geometry: Stillwing sanctuary base plus authored Articuno exterior sector and Moraine, checked reachable from sanctuary on dry terrain",
+  "nodes":[
+    {"id":"frostpine_1","feet":[102,89,278],"target_spruce":[103,89,278],"move_count_from_spawn":218},
+    {"id":"frostpine_2","feet":[106,88,283],"target_spruce":[107,88,283],"move_count_from_spawn":221},
+    {"id":"frostpine_3","feet":[106,88,289],"target_spruce":[107,88,289],"move_count_from_spawn":225}
+  ]
+}

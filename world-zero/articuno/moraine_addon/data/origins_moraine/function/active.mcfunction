@@ -1,0 +1,6 @@
+execute positioned 145 73 393 unless entity @e[type=minecraft:interaction,tag=om_drain,distance=..1] run summon minecraft:interaction 145.5 73 393.5 {Tags:["om_drain"],width:1.2f,height:2f,response:1b}
+execute positioned 135 70 405 unless entity @e[type=minecraft:interaction,tag=om_gauge,distance=..1] run summon minecraft:interaction 135.5 70 405.5 {Tags:["om_gauge"],width:1.2f,height:2f,response:1b}
+execute positioned 147 68 421 unless entity @e[type=minecraft:interaction,tag=om_boss,distance=..1] run summon minecraft:interaction 147.5 68 421.5 {Tags:["om_boss"],width:3.5f,height:2f,response:1b}
+execute positioned 152 68 425 unless entity @e[type=minecraft:interaction,tag=om_return,distance=..1] run summon minecraft:interaction 152.5 68 425.5 {Tags:["om_return"],width:1.2f,height:2f,response:1b}
+execute as @a[x=138,y=67,z=413,dx=15,dy=7,dz=15,scores={owz_realm=1,om_phase=2}] at @s run function origins_moraine:pulse
+execute positioned 147 68 421 unless entity @e[type=minecraft:block_display,tag=om_visual,distance=..2] run summon minecraft:block_display 146.5 68 420.5 {Tags:["om_visual"],block_state:{Name:"minecraft:packed_ice"},transformation:{translation:[0.0f,0.0f,0.0f],left_rotation:[0.0f,0.0f,0.0f,1.0f],scale:[2.0f,2.0f,2.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f]}}

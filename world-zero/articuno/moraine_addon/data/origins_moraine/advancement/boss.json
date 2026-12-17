@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:interaction",
+          "nbt": "{Tags:[\"om_boss\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "origins_moraine:boss"
+  }
+}

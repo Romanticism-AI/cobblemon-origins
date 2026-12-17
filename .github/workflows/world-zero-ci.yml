@@ -1,39 +1,54 @@
 name: World Zero CI
 on:
   push:
-    branches:
-      - work/origins-world-zero
+    branches: [work/origins-world-zero]
   pull_request:
-    branches:
-      - work/origins-world-zero
+    branches: [work/origins-world-zero]
 permissions:
   contents: read
 jobs:
-  sanctuary:
+  articuno:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m unittest discover -s world-zero/tests -v
-      - run: STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
-      - run: python3 world-zero/articuno/stillwing_terrain.py --architecture world-zero/sanctuary_art.py --output world-zero/build/Stillwing-Sanctuary.json
-      - run: |
-          python3 world-zero/qa/check_stillwing_geometry.py world-zero/build/Stillwing-Sanctuary.json \
-            --checkpoint 'West Gate=143,112,113' --checkpoint 'South Gate=159,112,130' \
-            --checkpoint 'Windbreak Approach=93,99,85' --checkpoint 'South Landing=162,106,157' \
-            --checkpoint 'Lee Overlook=112,94,168' --checkpoint 'Shelterwood Pass=96,82,223'
-      - run: python3 world-zero/export_minecraft.py world-zero/build/Stillwing-Sanctuary.json --output-dir world-zero/build/stillwing
-      - run: python3 world-zero/qa/check_stillwing_pack.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Parse shipped commands and world preset with Minecraft Java 1.21.1
-        run: python3 world-zero/qa/verify_with_minecraft.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
-      - name: Rebuild the full shipped preview bundle and compare payloads
+      - run: python3 -m pip install Pillow pytest
+      - name: Compiler, runtime contract, and authored geometry checks
         run: |
-          python3 world-zero/build_stillwing_preview.py --output-dir world-zero/build/release \
-            --verify-against world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip
+          python3 -m unittest discover -s world-zero/tests -v
+          python3 world-zero/test_stillwing_economy.py
+          python3 world-zero/combat/test_combat_pilot.py
+          python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py
+          STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
+      - name: Build the Articuno pack set and load its commands through Minecraft's parser
+        run: |
+          curl --fail --silent --show-error --location --retry 2 \
+            https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json \
+            --output "$RUNNER_TEMP/stage-ii.json"
+          python3 world-zero/build_articuno_playtest.py --output-dir world-zero/build/articuno \
+            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java
+      - name: Verify composed route, river grade, and exact interaction anchors
+        env:
+          STILLWING_GEOMETRY: world-zero/build/articuno/Stillwing-Source.json
+          STILLWING_PUBLISHED_ZIP: world-zero/build/articuno/source-reference/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip
+          STILLWING_REVISED: '1'
+          MORAINE_DUNGEON: world-zero/articuno/moraine_dungeon.py
+        run: python3 world-zero/articuno/test_shelterwood_sector.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: Articuno-private-test-candidate
+          path: |
+            world-zero/build/articuno/*.zip
+            world-zero/build/articuno/articuno-playtest-manifest.json
+            world-zero/PLAYTEST.md
+            world-zero/platform/README.md
+          retention-days: 7
+          if-no-files-found: error

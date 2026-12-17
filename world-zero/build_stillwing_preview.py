@@ -41,7 +41,7 @@ def verify(rebuilt, checked_in):
             raise ValueError(f'Release differs at {name}')
 
 
-def build(outdir):
+def build(outdir, *, architecture=ROOT / 'sanctuary_art.py', geometry_copy=None):
     outdir.mkdir(parents=True, exist_ok=True)
     release = outdir / OUTER
     with TemporaryDirectory(prefix='origins-preview-build-') as temp:
@@ -49,9 +49,11 @@ def build(outdir):
         geometry = scratch / 'Stillwing-Sanctuary.json'
         subprocess.run([
             sys.executable, str(ROOT / 'articuno/stillwing_terrain.py'),
-            '--architecture', str(ROOT / 'sanctuary_art.py'), '--output', str(geometry),
+            '--architecture', str(architecture), '--output', str(geometry),
         ], check=True)
         export(geometry, scratch)
+        if geometry_copy is not None:
+            geometry_copy.write_bytes(geometry.read_bytes())
         members = [(name, (ROOT / 'release' / name).read_bytes()) for name in DOCS]
         members += [(name, (scratch / name).read_bytes()) for name in (INNER, REPORT)]
     with ZipFile(release, 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "pack_format": 48,
+  "java_feature": 21,
+  "fabric_loader": "0.20.1",
+  "fabric_installer": "1.1.2",
+  "artifacts": [
+    {
+      "file": "fabric-server.jar",
+      "sha256": "7638dc69ef2cecb27d1cff1a1b0a6e2c3ced7ece0000d584039a3f4e1386123c",
+      "source": "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.2/server/jar"
+    },
+    {
+      "file": "mods/fabric-api-0.116.19+1.21.1.jar",
+      "id": "fabric-api",
+      "version": "0.116.19+1.21.1",
+      "sha256": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+      "source": "https://modrinth.com/mod/fabric-api/version/xAFIszFy"
+    },
+    {
+      "file": "mods/Cobblemon-fabric-1.8.4+1.21.1.jar",
+      "id": "cobblemon",
+      "version": "1.8.4+1.21.1",
+      "sha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+      "source": "https://modrinth.com/mod/cobblemon/version/PdOzYHKU"
+    }
+  ]
+}

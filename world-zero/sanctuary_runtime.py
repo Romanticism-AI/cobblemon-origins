@@ -87,14 +87,15 @@ def emit_realms(fn,obj,ns,realms):
     load=['scoreboard objectives add owz_realm dummy',
           'scoreboard objectives add owz_realm_pick trigger',
           'scoreboard objectives add owz_realm_death deathCount',
-          'scoreboard objectives add owz_realm_move dummy']
-    tick=[f'execute as @a[tag=!owz.realm_initialized] run function {ns}:realm/init',
+          'scoreboard objectives add owz_realm_move dummy',
+          'scoreboard objectives add owz_entry_safe dummy']
+    tick=['scoreboard players add @a owz_entry_safe 0',f'execute as @a[tag=!owz.realm_initialized] run function {ns}:realm/init',
           'scoreboard players enable @a[scores={owz_realm=0}] owz_realm_pick',
           f'execute as @a[scores={{owz_realm_pick=1..}}] run function {ns}:realm/choose',
           'scoreboard players set @a[scores={owz_realm_pick=..-1}] owz_realm_pick 0',
           f'execute as @a[scores={{owz_realm=0,owz_realm_death=1..}}] unless entity @s[nbt={{Health:0.0f}}] run function {ns}:realm/unassigned_respawn',
           'execute as @a[scores={owz_realm=0},gamemode=!spectator] run gamemode spectator @s']
-    finish=[ow+f'run setworldspawn {neutral}']
+    finish=[ow+f'run setworldspawn {neutral}',ow+'run gamerule doMobSpawning false']
     fn('realm/init',[
        'scoreboard players add @s owz_realm 0',
        'tag @s add owz.realm_initialized',
@@ -104,6 +105,7 @@ def emit_realms(fn,obj,ns,realms):
        f'function {ns}:realm/menu'])
     fn('realm/neutral',[
        'gamemode spectator @s',
+       'scoreboard players set @s owz_entry_safe 0',
        ow+f'run spawnpoint @s {neutral} 0',
        ow+f'run teleport @s {neutral} 0 0'])
     fn('realm/unassigned_respawn',[
@@ -153,6 +155,7 @@ def emit_realms(fn,obj,ns,realms):
              f'scoreboard players set @s owz_realm {code}',
              'scoreboard players set @s owz_realm_death 0',
              'gamemode adventure @s',
+             f'function {ns}:realm/arrived',
              chat(f'{realm.title()} · {s.label}'), 'return 1'])
         tick.append(f'execute as @a[scores={{owz_realm={code},owz_realm_death=1..}}] unless entity @s[nbt={{Health:0.0f}}] run function {ns}:{name}/respawn')
         fn(f'{name}/respawn',[
@@ -161,7 +164,16 @@ def emit_realms(fn,obj,ns,realms):
              f'execute unless score @s owz_realm_move matches 1 run return run function {ns}:realm/blocked_respawn',
              'tag @s remove owz.realm_blocked',
              'scoreboard players set @s owz_realm_death 0',
-             'gamemode adventure @s'])
+             'gamemode adventure @s',
+             f'function {ns}:realm/arrived'])
+        tick.append(f'execute as @a[scores={{owz_realm={code},owz_entry_safe=1..}}] at @s run function {ns}:{name}/protect')
+        fn(f'{name}/protect',[
+             'execute unless dimension minecraft:overworld run return run scoreboard players set @s owz_entry_safe 0',
+             f'execute positioned {x+.5:g} {y} {z+.5:g} unless entity @s[distance=..7,gamemode=adventure] run return run scoreboard players set @s owz_entry_safe 0',
+             'effect give @s minecraft:resistance 1 4 true',
+             'scoreboard players remove @s owz_entry_safe 1',
+        ])
+    fn('realm/arrived',['scoreboard players set @s owz_entry_safe 80','effect give @s minecraft:resistance 1 4 true'])
     fn('realm/choose',[
           f'execute unless score @s owz_realm matches 0 run return run function {ns}:realm/locked',
           *offers,'scoreboard players set @s owz_realm_pick 0',f'function {ns}:realm/menu'])

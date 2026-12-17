@@ -65,6 +65,16 @@ class SanctuaryTest(unittest.TestCase):
         self.assertTrue(self.fn('realm/blocked_respawn').strip().endswith('return 0'))
         self.assertTrue(self.fn('realm/failed_pick').strip().endswith('return 0'))
 
+    def test_landing_guard_is_bounded_by_realm_dimension_and_distance(self):
+        self.assertIn('objectives add owz_entry_safe dummy',self.fn('load'))
+        self.assertIn('players add @a owz_entry_safe 0',self.fn('tick'))
+        self.assertIn('players set @s owz_entry_safe 80',self.fn('realm/arrived'))
+        self.assertIn('unless dimension minecraft:overworld',self.fn('realm/articuno/protect'))
+        self.assertIn('distance=..7,gamemode=adventure',self.fn('realm/articuno/protect'))
+        self.assertIn('players set @s owz_entry_safe 0',self.fn('realm/neutral'))
+        self.assertIn('owz_entry_safe=1..',self.fn('tick'))
+        self.assertIn('doMobSpawning false',self.fn('build/finish'))
+
     def test_malformed_or_unsafe_authoring_fails_closed(self):
         for material,y in [('water',111),('stone_brick_slab',111),('stone',112),('torch',113)]:
             with self.subTest(material=material,y=y):

@@ -52,7 +52,8 @@ public class VanillaPackAudit {
         var ops = (DynamicOps<JsonElement>) Class.forName("akp")
             .getMethod("a", DynamicOps.class, lookupClass).invoke(null, JsonOps.INSTANCE, lookup); // RegistryOps.create
         var presetCodec = (Codec<?>) Class.forName("ejg").getField("a").get(null); // WorldPreset.DIRECT_CODEC
-        int files = 0, bad = 0, lines = 0;
+        var advancementCodec = (Codec<?>) Class.forName("af").getField("a").get(null); // Advancement.CODEC
+        int files = 0, bad = 0, lines = 0, advancements = 0;
         for (int packIndex = 0; packIndex < args.length; packIndex++) {
             try (var z = new ZipFile(args[packIndex])) {
                 if (packIndex == 0) {
@@ -60,6 +61,16 @@ public class VanillaPackAudit {
                         z.getEntry("data/origins_zero/worldgen/world_preset/void.json")), StandardCharsets.UTF_8)) {
                         presetCodec.parse(ops, JsonParser.parseReader(input)).getOrThrow();
                         System.out.println("World preset decoded with the Minecraft 1.21.1 registry.");
+                    }
+                }
+                for (var entry : z.stream().filter(e -> e.getName().matches(
+                    "data/[a-z0-9_.-]+/advancement/.*[.]json")).toList()) {
+                    try (var in = new InputStreamReader(z.getInputStream(entry), StandardCharsets.UTF_8)) {
+                        advancementCodec.parse(ops, JsonParser.parseReader(in)).getOrThrow();
+                        advancements++;
+                    } catch (RuntimeException e) {
+                        ++bad;
+                        System.out.println(args[packIndex] + ":" + entry.getName() + ": " + e);
                     }
                 }
                 for (var entry : z.stream().filter(e -> e.getName().endsWith(".mcfunction")).toList()) {
@@ -83,7 +94,7 @@ public class VanillaPackAudit {
                 }
             }
         }
-        System.out.printf("Parsed %d function files, %d lines; rejected %d%n", files,lines,bad);
+        System.out.printf("Parsed %d function files, %d lines, %d advancement files; rejected %d%n", files, lines, advancements, bad);
         if (files==0 || bad!=0) System.exit(1);
     }
 }
