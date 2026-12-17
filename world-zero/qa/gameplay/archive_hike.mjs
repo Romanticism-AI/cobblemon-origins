@@ -6,7 +6,7 @@ const dx=(a,b)=>b[0]-a[0], dy=(a,b)=>b[1]-a[1], dz=(a,b)=>b[2]-a[2]
 const sameC=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]
 const allEq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
 
-export function readBorderHike(plan,source,geometry) {
+export function readBorderHike(plan,source,geometry,{full=false}={}) {
   const p=plan?.routes?.zapdos, rows=p?.cells
   if (plan.schema!=='origins/archive-safe-hike-plan/1'||plan.source_archive_sha256!==source
       ||plan.geometry_sha256!==geometry||plan.player_walk_verified!==false||plan.route_geometry_only!==true
@@ -21,15 +21,15 @@ export function readBorderHike(plan,source,geometry) {
       ||(a&&(Math.abs(dx(a,p))+Math.abs(dz(a,p))!==1||Math.abs(dy(a,p))>1))) throw TypeError('invalid native hike cell')
     seen.add(k)
   }
-  return rows.slice(0,395)
+  return full ? rows : rows.slice(0,395)
 }
 
-export function groupHike(rows,maxSpan=18) {
+export function groupHike(rows,maxSpan=18,breakpoints=new Set()) {
   const groups=[]
   for(let i=0;i<rows.length-1;) {
     const a=rows[i],b=rows[i+1],dir=[dx(a,b),dy(a,b),dz(a,b)]
     let j=i+1
-    if(dir[1]===0) while(j-i<maxSpan&&j+1<rows.length&&allEq(
+    if(dir[1]===0) while(!breakpoints.has(j)&&j-i<maxSpan&&j+1<rows.length&&allEq(
        [dx(rows[j],rows[j+1]),dy(rows[j],rows[j+1]),dz(rows[j],rows[j+1])],dir)) j++
     groups.push({start:i,end:j,dir})
     i=j
@@ -53,18 +53,25 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
   command('tp '+name+' '+setup.join(' '))
   await waitUntil(()=>at(rows[0],.25)&&correct(rows[0]),'setup at the original Archive anchor',20000)
   await confirmStance(name,setup)
+  // Let the one declared initial teleport's movement acknowledgement drain.
+  // Navigation begins only after the bot again stands still on that block.
+  await pause(450)
+  await waitUntil(()=>at(rows[0],.28)&&correct(rows[0]),'stable native Archive stance after setup acknowledgement',6000)
   let corrections=0,currentStep=0
   const forced=()=>{corrections++}
   bot.on('forcedMove',forced)
   async function leg(path,label) {
-    const segments=groupHike(path)
+    const borderIndices=new Set(path.flatMap((p,i)=>
+       (sameC(p,[223,75,-99])||sameC(p,[224,75,-99]))?[i]:[]))
+    const segments=groupHike(path,18,borderIndices)
     const walked=new Set()
     const serverMarkers=[]
     let jumps=0, lastMarker=0
     for(const segment of segments) {
       const {start,end,dir}=segment, a=path[start],b=path[end]
       currentStep=start
-      check(at(a),label+' lost route handoff at '+a)
+      await waitUntil(()=>corrections||at(a),label+' grounded route handoff at '+a,4200)
+      check(!corrections&&at(a),label+' lost route handoff at '+a)
       await waitUntil(()=>path.slice(start,end+1).every(correct),'preloaded exact native '+label+' segment '+start,12000)
       const [gx,gy,gz]=center(b), p=bot.entity.position
       const along=()=>((gx-bot.entity.position.x)*dir[0]+(gz-bot.entity.position.z)*dir[2])
@@ -121,7 +128,7 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
           label+' out-of-order movement on '+a+'→'+b)
       } finally { bot.off('physicsTick',watch) }
       walked.add(start);walked.add(end)
-      if(end-lastMarker>=60||end===path.length-1||end===path.length-2) {
+      if(end-lastMarker>=60||borderIndices.has(end)||end===path.length-1||end===path.length-2) {
         await confirmStance(name,[bot.entity.position.x,gy,bot.entity.position.z])
         serverMarkers.push(end);lastMarker=end
       }
@@ -134,8 +141,10 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
     const returned=await leg([...rows].reverse(),'return')
     const after=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
     check(allEq(before,after)&&!corrections,'same profile and no corrections throughout')
-    return {scope:'Threshold Archive to Folded Slate border and back only',setupTeleport:setup,
-      outward,returned,forcedCorrections:corrections,profileBefore:before,profileAfter:after,fullArchiveToSanctuaryVerified:false}
+    const full=rows.length===1338 && sameC(rows.at(-1),[672,79,290])
+    return {scope:full?'Threshold Archive to Stormlee Sanctuary and back':'Threshold Archive to Folded Slate border and back only',
+      setupTeleport:setup,outward,returned,forcedCorrections:corrections,profileBefore:before,profileAfter:after,
+      fullArchiveToSanctuaryVerified:full}
   } catch(error) {
     throw Error('Archive hike failed at local segment '+currentStep+': '+error.message,{cause:error})
   } finally { bot.off('forcedMove',forced);bot.clearControlStates() }

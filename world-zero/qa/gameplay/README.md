@@ -232,3 +232,17 @@ geometrically. These are **route plans**, not long walks taken by clients.
 ```sh
 python3 world-zero/qa/gameplay/archive_hike_plan.py REHEARSAL_ZIP NEW_PLAN_JSON
 ```
+
+The first long client rehearsal covered the actual **first 394 blocks**
+of Folded Slate Road, from Threshold Archive to the Zapdos boundary and
+back. On the exact hosted archive, the same Adventure client crossed 395
+grounded route cells each way, used six rises outward and seven on the
+return, and reached 14 server-confirmed foot markers without a server
+position correction. Its initial placement is recorded; realm, class,
+level and XP stayed unchanged. There was no teleport during the hike.
+This did **not** reach Stormlee Sanctuary. The single reviewed archive is
+required; both walk launchers are opt-in and use a fresh loopback copy.
+
+```sh
+bash world-zero/qa/gameplay/test_archive_walk_to_border.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```

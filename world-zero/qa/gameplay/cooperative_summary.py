@@ -7,7 +7,11 @@ from reviewed_rehearsal import PIN_FILE
 
 # Filename on the owned runner, expected focused scope, required evidence key.
 CASES={
+  'stormcut':('Stormcut: escalada y retirada sin bloqueo','stormcut-handline-only','stormcutHandline'),
+  'gathering-practice':('Tier I: práctica persistente sin desbloquear rangos','gathering-practice-only','gatheringPractice'),
+  'stormfern-lease':('Stormfern: caducidad y extracción exclusiva','stormfern-lease-only','stormfernLease'),
   'fulgar':('Fulgar: dos jugadores, rótulos y retirada','fulgar-grounding-only','fulgarGrounding'),
+  'archive-zapdos-hike':('Folded Slate: recorrido al límite y regreso','archive-walk-to-zapdos-border-only','archiveBorderHike'),
   'archive-borders':('Threshold Archive: las tres fronteras a pie','archive-border-parity-only','archiveBorderParity'),
   'folded-slate':('Folded Slate: cruce natural en ambos sentidos','folded-slate-border-only','foldedSlateBorder'),
   'stillwing-workbench':('Stillwing: capacidad, pago y reparación','stillwing-workbench-only','stillwingWorkbench'),
@@ -19,6 +23,7 @@ CASES={
   'meltwater-marker':('Meltwater: burbujas y aviso en la orilla','frostpine-wet-marker-only','frostpineSurfaceMarker'),
   'priest-aid':('Priest: curación voluntaria','priest-ally-aid-only','priestAllyAid'),
   'rogue-sidestep':('Rogue: pasos laterales y obstrucciones','rogue-sidestep-only','rogueSidestep'),
+  'mage-burst':('Mage: daño, alcance, visión y recarga','mage-burst-only','mageBurst'),
   'guard-talents':('Warrior: diferencias de las ramas A/B','front-guard-talents-only','frontGuardTalents'),
   'profile-restart':('Hogar, clase y talento tras reinicio','profile-restart-only','cleanProfileRestart'),
 }
@@ -29,6 +34,70 @@ def safe_json(path):
         return json.loads(path.read_text())
     except (ValueError,OSError):
         return {}
+
+
+def all_true(row, items):
+    return all(row.get(item) is True for item in items)
+
+
+def same_profile(row):
+    before,after=row.get('profileBefore'),row.get('profileAfter')
+    return (isinstance(before,list) and len(before)==5 and
+            all(type(n) is int for n in before) and before==after)
+
+
+def credible(check,row):
+    """Additional native outcome constraints for the precise private lanes."""
+    if check=='archiveBorderHike':
+        return (row.get('fullArchiveToSanctuaryVerified') is False and row.get('forcedCorrections')==0
+                and same_profile(row) and all(
+                    row[t]['walkedEdges']==394 and row[t]['walkedCells']==395
+                    and row[t]['jumps']==jumps and row[t]['serverMarkers'][-1]==394
+                    for t,jumps in (('outward',6),('returned',7))))
+    if check=='archiveBorderParity':
+        return (set(row)=={'articuno','zapdos','moltres'} and all(
+            row[r].get('fullArchiveSanctuaryJourneyVerified') is False and row[r].get('forcedCorrections')==0
+            and all_true(row[r],('ordinaryForwardControl','twoWayDryCrossing','noJump')) and same_profile(row[r])
+            and all(row[r][d]['distance']==n and len(row[r][d]['groundedColumns'])==n+1
+                    and row[r][d]['serverConfirmedBoundaryBothSides'] is True for d in ('outward','returned'))
+            for r,n in (('articuno',4),('zapdos',30),('moltres',9))))
+    if check=='gatheringPractice':
+        p=row['professions']
+        return (row.get('privateCandidate') is True and row.get('unlocksTiers') is False
+                and row.get('approvedCurve') is False and set(p)=={'Lumberjack','Herbalist','Miner'}
+                and p['Lumberjack']['actualHarvestWithPracticeOff']==1 and all(
+                    p[k]['successfulHarvests']==attempts and p[k]['practice']==marks
+                    and p[k]['persistedOnReconnect'] is True and p[k]['gameplay']['paidService'] is True
+                    and p[k]['gameplay']['level']==3 and p[k]['gameplay']['xp']==3
+                    for k,attempts,marks in (('Lumberjack',3,2),('Herbalist',3,3),('Miner',4,4))))
+    if check=='stormfernLease':
+        return (row.get('firstWorkerRealHits')==2 and row.get('freshWorkerRealHits')==3
+                and row.get('exclusiveActualFiber')==1 and row.get('abandonedLeaseUntil')>row.get('observedAt')>=0
+                and all_true(row,('blockedSecondNoWear','noExtensionFromBlockedHit','naturalExpiryNoExtraWear',
+                                  'abandonedCutsAndQualityReset','actualDepletionAfterCompletion',
+                                  'classXpAndWorkshopRankUnchanged','noClockInjection')))
+    if check=='mageBurst':
+        marks=row['dummyHealth']
+        return (row.get('role')=='Mage' and row.get('level')==1 and row.get('stageIIBondVerified') is False
+                and all_true(row,('roleAdoptedThroughPlayerMenu','exactBakedLane','blockerOutsideGeometryWitnesses',
+                                  'blockerRemoved','earlyRepeatDenied','expiryByServerTicks','playerHealthUnchanged','disarmed'))
+                and all(marks[k]==20 for k in ('initial','wrongClass','outOfRange','obstructed','ordinary'))
+                and 17.04<=marks['first']<=17.08 and marks['first']==marks['immediate']
+                and 14.09<=marks['second']<=14.15)
+    if check=='stormcutHandline':
+        return (row.get('physicalCorrections')==0 and row['ascent']['verticalRise']==2
+                and row['ascent']['realRungContact'] is True and row['descent']['realRungContact'] is True
+                and row['leave']['changedOriginalCells']==0
+                and all_true(row,('earnedLevel6','initiallyOff','wrongStanceDenied','invalidShapeNoWrites',
+                                  'nativeLadderPhysics','deferredRetractionWhileOccupied','retractedWhileClear',
+                                  'noProgressNoReward','negativeProbeRestored','dungeonGateUntouched')))
+    if check=='stillwingWorkbench':
+        return (row.get('treesHarvested')==3 and row.get('timberEarned')==3 and row.get('timberUnspent')==1
+                and row.get('paidService') is True and row.get('level')==3 and row.get('xp')==3
+                and all_true(row['workbench'],('fullOutputPreservedThreeTimbers','slotReleaseDoesNotReplay',
+                    'retryConsumesExactlyTwo','onlyFreeSlotReceivedModel423212','shortStockReplayDenied',
+                    'workbenchClassLedgerUnchanged','plainOffhandDenied')))
+    return True
 
 
 def decision(receipt,archive_hash,scope,check):
@@ -45,7 +114,11 @@ def decision(receipt,archive_hash,scope,check):
             or not isinstance(receipt.get('checks'),dict)
             or not isinstance(receipt['checks'].get(check),dict) or not receipt['checks'][check]):
         return 'RECIBO INCOMPLETO'
-    return 'PASS'
+    try:
+        valid=credible(check,receipt['checks'][check])
+    except (KeyError,TypeError,IndexError,AttributeError):
+        valid=False
+    return 'PASS' if valid else 'RESULTADO INSUFICIENTE'
 
 
 def report(approved,work,cases):

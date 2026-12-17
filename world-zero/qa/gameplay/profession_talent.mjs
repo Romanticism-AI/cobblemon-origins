@@ -18,7 +18,7 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false}) {
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null}) {
   check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
   const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -128,6 +128,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
       await sleep(450);
       check(await current('owze_dur')===9 && count('stick')===1,'depleted trace yields no extra wear or wood');
     }
+    if(afterGather) await afterGather(n+1);
   }
   await wantScore('owze_dur',3);
   await at(HOME);

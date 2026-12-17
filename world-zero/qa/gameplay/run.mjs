@@ -12,6 +12,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
 import { protocolDiagnostics, transportCoverage } from './protocol_diagnostics.mjs'
+import { mageBurst } from './mage_burst.mjs'
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
@@ -29,6 +30,7 @@ import { moraineEastReturn } from './moraine_east_return.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
+import { stormfernLease } from './stormfern_lease.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
@@ -55,11 +57,12 @@ import { stormcutHandline } from './stormcut_handline.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 const { rawRoot, output, mode, focused,
-  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, priestOnly,
+  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, mageBurstOnly, priestOnly,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, stormcutOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, stormleeTrailOnly, blackglassHoistOnly,
+  archiveFullZapdosHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
+  gatheringPracticeOnly, stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
@@ -73,6 +76,14 @@ const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./review
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
 function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
+}
+
+const mageDrillPackSha = '4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
+if (mageBurstOnly) {
+  requireReviewed()
+  assert.equal(hash, '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  const pack = input(`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`)
+  assert.equal(createHash('sha256').update(readFileSync(pack)).digest('hex'),mageDrillPackSha)
 }
 
 const cinderlineSurveyPack = 'ORIGINS-Cinderline-Lost-Return-OFF.zip'
@@ -165,7 +176,8 @@ if (archiveHikeOnly) {
   const bytes=readFileSync(input('archive-hike-plan.json'))
   const exact='905477d6a5d67de9ba7a48904ebafeb9b0fcd8bebe6431be3a65f3038cca8574'
   assert.equal(createHash('sha256').update(bytes).digest('hex'),exact,'exact independently derived native path required')
-  hike=readBorderHike(JSON.parse(bytes.toString('utf8')),hash,reviewedFixture.geometry_sha256)
+  hike=readBorderHike(JSON.parse(bytes.toString('utf8')),hash,reviewedFixture.geometry_sha256,
+    {full:archiveFullZapdosHikeOnly})
 }
 
 const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c'
@@ -198,6 +210,17 @@ for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `$
   assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
 }
 
+if (stormfernLeaseOnly) requireReviewed()
+const gatheringPacks = [
+  ['Frostpine','frostpine','28b571654d41276c577c7fcbffb6c183d66e812d0142282fe7f4d62de34558bb'],
+  ['Stormfern','stormfern','a26a0ec896708a6d27658cb1f7a720d73c9750f7891b69537c362c7e3e8aee99'],
+  ['Blackglass-Copper','blackglass','59a2cfee916048c3a958988c83756cf2a9d12b2f7a5e4d20174efb7854c32d18'],
+]
+if (gatheringPracticeOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+for(const [label,,candidate] of gatheringPacks) {
+  const digest=createHash('sha256').update(readFileSync(input(`${world}/datapacks/ORIGINS-Canonical-${label}-OFF.zip`))).digest('hex')
+  assert.equal(digest===candidate,gatheringPracticeOnly,'candidate must use all three exact replacements only in explicit mode')
+}
 const restart = profileRestartOnly ? ownedRestart(root,world,hash) : null
 
 const host = '127.0.0.1'
@@ -357,6 +380,13 @@ try {
     await prepareStormfern({ command, enable, score, waitUntil })
     await prepareBlackglass({ command, enable, score, waitUntil })
   }
+  if(gatheringPracticeOnly) {
+    await prepareStormfern({command,enable,score,waitUntil})
+    await prepareBlackglass({command,enable,score,waitUntil})
+    await enable('origins_canonical_contract:operator/arm_onboarding')
+    for(const realm of ['zapdos','moltres']) command('scoreboard players set #'+realm+' owxw_gate 1')
+  }
+  if (stormfernLeaseOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
   if (moltresServiceOnly || cinderlineSurveyOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
@@ -433,7 +463,7 @@ try {
     bot.chat('/trigger owpa_pick set ' + (roleId === 1 ? 2 : 1))
     await message('Your class is already bound.')
     assert.equal(await score(username, 'owzp_class'), roleId)
-    return { bot, awaiting, message, roster }
+    return { bot, awaiting, message, messages, roster }
   }
   async function verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId) {
     let deaths = 0, respawns = 0, sawFallStart = false
@@ -691,6 +721,23 @@ try {
     receipt.checks.wildlifeWarningMock.addonSha256 = wildMockHash
     await quitBot(bot, bot.username)
   }
+  if (mageBurstOnly) {
+    const art = realms[0]
+    const mage = await adopt('QAMageBurst',art[1],art[2],art[3],4,'Mage')
+    const priest = await adopt('QABurstPriest',art[1],art[2],art[3],5,'Priest')
+    const readDummyHealth = async selector => {
+      const from = lines.length
+      command(`data get entity ${selector} Health`)
+      const pattern = /Husk has the following entity data: ([\d.]+)f$/
+      const line = await consoleLine(from,l=>pattern.test(l),'native practice husk health')
+      return Number(line.match(pattern)[1])
+    }
+    receipt.checks.mageBurst = { exactDrillPackSha256:mageDrillPackSha,
+      ...await mageBurst({mage,priest,command,enable,score,readDummyHealth,confirmStance,
+        consoleLine,logIndex:()=>lines.length}) }
+    await quitBot(priest.bot,priest.bot.username)
+    await quitBot(mage.bot,mage.bot.username)
+  }
   if (aimOnly) {
     const client = await adopt(...realms[0])
     const readDummyHealth = async selector => {
@@ -823,6 +870,48 @@ try {
     const {bot}=await adopt(...realms[1])
     receipt.checks.foldedSlateBorder=await foldedSlateBorder({bot,command,score,check:assert.ok,waitUntil,confirmStance})
     await quitBot(bot,bot.username)
+  }
+  if (gatheringPracticeOnly) {
+    const cases=[['Lumberjack',2,professionTalent,{capacityControl:true,talentControl:false}],
+      ['Herbalist',3,stormfernMastery,{firstService:true}],['Miner',4,blackglassMastery,{firstService:true}]]
+    const proof={}
+    for(const [i,[label,n,exercise,extra]] of cases.entries()) {
+      const realm=i+1
+      const [,kind,packSha256]=gatheringPacks[i]
+      const op='origins_canonical_'+kind+':operator/practice_'
+      const [username,,,home]=realms[i]
+      const measure=()=>score(username,'owgp_x'+realm)
+      assert.equal(await score('#armed','owgp_g'+realm),0,'practice starts OFF after loading')
+      const {bot}=await adopt(...realms[i])
+      assert.equal(await measure(),null,'no skill points on adoption')
+      await enable(op+'arm')
+      const afterGather=i===0?async step=>{
+        assert.equal(await measure(),step===3?2:1,'confirmed exact successful extraction with the current private gating state')
+        if(step===1) await enable(op+'disarm')
+        if(step===2) await enable(op+'arm')
+      }:undefined
+      const gameplay=await exercise({bot,command,enable,score,check:assert.ok,waitUntil,afterGather,...extra})
+      assert.equal(await measure(),n,'exactly one practice mark per genuine collected unit; no partial/depleted/denied/replay extras')
+      for(const other of [1,2,3].filter(k=>k!==realm)) assert.equal(await score(username,'owgp_x'+other),null)
+      assert.equal(await score(username,'owzp_xp'),3,'existing earned character payment remains unchanged')
+      await enable(op+'disarm')
+      assert.equal(await score('#armed','owgp_g'+realm),0)
+      await quitBot(bot,username)
+      const again=joinBot(username)
+      await again.awaiting(()=>again.spawned()&&near(again.bot,home),'same bound practice profile rejoined at home')
+      assert.equal(await measure(),n)
+      await quitBot(again.bot,username)
+      proof[label]={packSha256,successfulHarvests:i===0?3:n,practice:n,...(i===0?{actualHarvestWithPracticeOff:1}:{}),persistedOnReconnect:true,gameplay}
+    }
+    receipt.checks.gatheringPractice={privateCandidate:true,approvedCurve:false,unlocksTiers:false,professions:proof}
+  }
+  if (stormfernLeaseOnly) {
+    const home=realms[1]
+    const a=await adopt(...home)
+    const b=await adopt('QAZapdos2',...home.slice(1))
+    receipt.checks.stormfernLease=await stormfernLease({first:a.bot,second:b.bot,command,score,check:assert.ok,waitUntil})
+    await quitBot(b.bot,b.bot.username)
+    await quitBot(a.bot,a.bot.username)
   }
   if (stormleeTrailOnly) {
     receipt.scope = 'stormlee-first-hunt-trail-only'

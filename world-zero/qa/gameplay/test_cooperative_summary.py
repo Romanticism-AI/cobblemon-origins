@@ -22,5 +22,18 @@ class Cases(unittest.TestCase):
         self.assertEqual(self.read(dict(self.good,checks={'other':{}})),'RECIBO INCOMPLETO')
         self.assertEqual(self.read(dict(self.good,checks={'case':{}})),'RECIBO INCOMPLETO')
 
+    def test_named_case_demands_actual_grounded_edges(self):
+        def evidence(n):
+            return dict(walkedCells=n+1,walkedEdges=n,jumps=6,serverMarkers=[394])
+        long=dict(fullArchiveToSanctuaryVerified=False,forcedCorrections=0,
+                  profileBefore=[2,2,2,1,0],profileAfter=[2,2,2,1,0],
+                  outward=evidence(394),returned=dict(evidence(394),jumps=7))
+        good=dict(self.good,checks={'archiveBorderHike':long})
+        self.assertEqual(decision(good,self.pin,'native-case','archiveBorderHike'),'PASS')
+        bad=dict(self.good,checks={'archiveBorderHike':dict(long,returned=evidence(20))})
+        self.assertEqual(decision(bad,self.pin,'native-case','archiveBorderHike'),'RESULTADO INSUFICIENTE')
+        self.assertEqual(decision(dict(self.good,checks={'archiveBorderHike':{'status':True}}),
+                                  self.pin,'native-case','archiveBorderHike'),'RESULTADO INSUFICIENTE')
+
     def test_actual_failure_does_not_hide_behind_closed_server(self):
         self.assertEqual(self.read(dict(self.good,cleanStop=True,passes=False)),'FAIL')

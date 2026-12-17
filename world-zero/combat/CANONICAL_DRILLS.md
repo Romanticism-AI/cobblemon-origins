@@ -114,3 +114,29 @@ does not write damage, health, status or profile scores. Positioning
 above the pad is operator setup, not travel. This is a Vanilla
 self-mitigation check only, not testing the Warrior strike, threat,
 Bond, production effects, or authenticated Cobblemon.
+
+## Mage Burst Drill: focused scoped target scenario
+
+```sh
+bash world-zero/qa/gameplay/test_mage_burst.sh REHEARSAL.zip RECEIPT.json \
+  PINNED_JAVA_1.21.1_SERVER.jar --accept-eula-for-this-fixture
+```
+
+This accepts only the reviewed hosted Stage20 inner archive
+`865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6`
+and its byte-identical canonical drill pack. It uses temporary, local Vanilla
+Java 1.21.1 bots with no Microsoft credentials, no OP clients and no edited
+progression. The bots choose Articuno and their classes through the game menus.
+The operator only stages the canonical arm gate, practice dummies, and
+controlled test positions. For line of sight, one temporary stone is placed
+off the baked geometry witnesses, the witness command must still succeed,
+and the block is restored to air before replaying from the same stance.
+
+Native entity NBT readback distinguishes damage from a success message.
+A similarly inert but untagged husk, Priest at the practice point, Mage beyond
+9-block ray reach, Mage behind the temporary blocker, and immediate repeat
+must leave the target's health unchanged. Only the designated lootless husk
+may lose health on the authorized Mage cast and on recast after normal server
+ticks. After the fixtures spawn, no health, cooldown, or eligibility is set from the console; the
+scenario verifies disarm and leaves the original ZIP unchanged. This is not
+production balance, PvP, authenticated-Cobblemon or Stage II Bond evidence.

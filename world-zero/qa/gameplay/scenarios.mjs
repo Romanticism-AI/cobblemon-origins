@@ -7,6 +7,7 @@ const MODES = Object.freeze({
   frostpineRodOnly: '--frostpine-wet-rod-only',
   frostpineBiteOnly: '--frostpine-wet-bite-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
+  mageBurstOnly: '--mage-burst-only',
   aimOnly: '--hunter-aim-only',
   priestOnly: '--priest-sanctuary-only',
   priestAidOnly: '--priest-ally-aid-only',
@@ -25,9 +26,12 @@ const MODES = Object.freeze({
   warriorOnly: '--warrior-guard-only',
   guardTalentsOnly: '--front-guard-talents-only',
   alphaRosterOnly: '--alpha-roster-only',
+  archiveFullZapdosHikeOnly: '--archive-walk-to-zapdos-home-only',
   archiveHikeOnly: '--archive-walk-to-zapdos-border-only',
   archiveBorderParityOnly: '--archive-border-parity-only',
   foldedSlateBorderOnly: '--folded-slate-border-only',
+  gatheringPracticeOnly: '--gathering-practice-only',
+  stormfernLeaseOnly: '--stormfern-lease-only',
   stormleeTrailOnly: '--stormlee-trail-only',
   blackglassHoistOnly: '--blackglass-hoist-only',
   blackglassAliasOnly: '--blackglass-alias-only',
@@ -48,6 +52,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
+  flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly
   flags.frostpineWetOnly ||= flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
   flags.safePoulticeOnly ||= flags.poulticeUseOnly

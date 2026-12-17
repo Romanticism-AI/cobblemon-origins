@@ -154,3 +154,27 @@ Still open: the authenticated client journal for selection/respawn and
 concurrent party authority, complete walkable campaigns and eye-level
 art review, native guardian/egg payouts, activated Bond and signature
 equipment, and all profession tiers. Keep the alpha marked incomplete.
+
+The current reviewed terrain also supports two private native checks:
+Stormcut's optional two-rung climb works in both directions without closing
+the ordinary path, and Iceglass's new glacial shoulder remains visible from
+the existing descent without moving its optical facet. Neither enables a
+dungeon gate. The three local neutral-to-realm boundaries were walked in
+both directions; separately, a client completed 394 blocks from Threshold
+Archive to the Zapdos boundary and back. That is not a journey to all three
+sanctuaries. The long route planner remains geometry-only beyond the
+client's last documented boundary.
+
+The Mage drill now has a native positive damage case and negative controls
+for obstruction, range, class, target identity and immediate re-use.
+Stormfern's shared reservation was abandoned after two genuine cuts:
+another client could not inherit the cuts, and only its three fresh cuts
+consumed its tool and awarded one fiber. This does not yet establish
+gathering profession XP. All of these are local Vanilla protocol cases.
+
+The pinned native Cobblemon topology supports four real actors in a 2v2
+with a distinct guardian and escort, but an opponent's presence is not
+direct player contribution. Group victory and payout remain disabled.
+The private signed lifecycle journal now interoperates with its Python
+verifier for synthetic open/join/leave examples only. It is not installed,
+has collected no real players, and does not complete a gameplay case.
