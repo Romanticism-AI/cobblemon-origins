@@ -101,5 +101,15 @@ full economy. Managed wild-drop storage also now refuses to lease orphaned
 payout rows without a consumed encounter for that recipient. That is tested
 against its SQLite mailbox, not a live player grant.
 
+Two optional native puzzle overlays have separate evidence. **Fulgar Runworks**
+uses three grounded stations with a deliberate wrong choice; two independently
+earned level-6 profiles completed it, and Minecraft loaded all four names and
+colors after the alignment field was fixed. **Whiteout Crosswind** requires two
+separate sightlines and a synchronized choice by two independently earned
+level-10 Articuno profiles. Both private overlays remained outside the normal
+world save and recorded only puzzle state; no guardian, egg, reward, or
+authenticated production party was involved. Native route evidence also
+covers the Blackglass Hoist eastern exit and Whiteout Roost's sheltered loop.
+
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

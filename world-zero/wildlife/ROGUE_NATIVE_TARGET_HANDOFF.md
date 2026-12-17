@@ -39,3 +39,42 @@ python world-zero/wildlife/verify_rogue_target_abi.py EXACT_COBBLEMON.jar
 ORIGINS_CANONICAL_CATALOG=STAGE_II.json python -m unittest discover \
   -s world-zero/wildlife -p test_rogue_target_preflight.py
 ```
+
+## Short-lived pre-battle lease primitive (still OFF)
+
+`private_rogue_encounter_lease.py` adds an optional table to the **same**
+managed-spawn ledger via a foreign key to the original specimen. It does
+not add a second DB, alter wildcard spawn behavior, or change drop
+participants/reservations. The public opener always denies before creating
+anything. An optional internal primitive accepts only an opaque live host
+handle resolved on the private server thread to an authenticated, eligible
+Rogue and an exact current target. Encounter authority must never come
+from a packet, an entity tag, a Pokémon owner or the offline unit host.
+
+A lease identifies the managed encounter, original specimen, actual
+entity UUID, current world/realm, exact authenticated player, connection
+session, and server epoch. It has a short explicit lifetime (1–100 server
+ticks in the private storage contract, not game balance). An exact retry
+does not extend it. Another still-active player cannot take it. Unknown
+owner state cannot steal the reservation; confirmed logout or expiry can
+release it. A replacement must first be confirmed as the real current
+original by the host; the same entity UUID cannot name two specimens.
+Restart changes the epoch, reconnect changes the session, and battle
+reservation blocks ordinary use. SQLite serializes concurrent attempts
+and the lookup rechecks current binding without refreshing or writing.
+
+The live host remains missing: it must bind verified Fabric/Cobblemon
+entities and authenticated play channels to opaque handles, invalidate
+death/portal/rejoin/switch/capture/replacement, and make definitive
+incumbent-vs-disconnected decisions on the server thread. No live callback
+receives a lease from this patch. Any future action must additionally
+recheck the first unobstructed target and reviewed ordinary range
+synchronously, then hand the exact target to the separately approved
+optional damage provider. A lease is not damage permission, a fabricated
+combat result or authority for rewards/XP. Unit host simulation is not
+runtime ingress.
+
+```sh
+ORIGINS_CANONICAL_CATALOG=STAGE_II.json python -m unittest discover \
+  -s world-zero/wildlife -p test_private_rogue_encounter_lease.py
+```

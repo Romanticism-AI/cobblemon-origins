@@ -38,6 +38,7 @@ jobs:
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
+          python3 -m unittest discover -s world-zero/art -p test_rift_scepter.py
           python3 -m unittest discover -s world-zero/equipment -p 'test_*.py'
           node world-zero/combat/test_faction_milestone.mjs
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
@@ -224,6 +225,8 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_pipeline.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_rogue_target_preflight.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 -m unittest discover -s world-zero/wildlife -p test_private_rogue_encounter_lease.py
           python3 world-zero/wildlife/test_native_spawn_smoke.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
@@ -249,6 +252,16 @@ jobs:
         with:
           name: ORIGINS-Rift-Ring-Editable-Art
           path: world-zero/build/canonical-runtime/rift-ring-art
+          retention-days: 14
+          if-no-files-found: error
+      - name: Export the editable art candidate for the approved F007 identity
+        run: |
+          python3 world-zero/art/rift_scepter.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/ORIGINS-Rift-Scepter-Art-Candidate.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Rift-Scepter-Editable-Art-Candidate
+          path: ${{ runner.temp }}/ORIGINS-Rift-Scepter-Art-Candidate.zip
           retention-days: 14
           if-no-files-found: error
       - name: Build the fresh local-only rehearsal save
@@ -356,6 +369,21 @@ jobs:
         with:
           name: ORIGINS-Fulgar-Puzzle-OFF-and-Parser-Evidence
           path: ${{ runner.temp }}/origins-fulgar-offline
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify the optional Whiteout paired sightlines with the native parser
+        run: |
+          L=world-zero/build/landmarks
+          python3 world-zero/continental/test_whiteout_pair.py \
+            "$L/Whiteout-Gate-Disjoint-Sparse-Job.json" "$L/Whiteout-Gate-Disjoint-Proof.json"
+          python3 world-zero/continental/audit_whiteout_pair.py \
+            --job "$L/Whiteout-Gate-Disjoint-Sparse-Job.json" --proof "$L/Whiteout-Gate-Disjoint-Proof.json" \
+            --runtime world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --server-jar "$RUNNER_TEMP/origins-official-vanilla.jar" --out "$RUNNER_TEMP/origins-whiteout-pair-offline"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
+          path: ${{ runner.temp }}/origins-whiteout-pair-offline
           retention-days: 14
           if-no-files-found: error
       - name: Exercise the world with unprivileged Minecraft protocol bots
@@ -683,7 +711,7 @@ jobs:
     needs: articuno
     if: ${{ !cancelled() && github.event_name == 'push' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -700,7 +728,7 @@ jobs:
             echo "match=yes" >> "$GITHUB_OUTPUT"
           else
             echo "match=no" >> "$GITHUB_OUTPUT"
-            printf '%s\n' "Fulgar and alternate Blackglass faces were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' "Fulgar, alternate Blackglass faces and Whiteout were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
             printf '{"schema":"origins/exact-cooperative-tests-skipped/1","passes":null,"expected":"%s","actual":"%s"}\n' \
               "$expected" "$actual" > "$RUNNER_TEMP/origins-coop-skip.json"
           fi
@@ -727,6 +755,11 @@ jobs:
         with:
           name: ORIGINS-Blackglass-Shared-Pool-Candidate
           path: ${{ runner.temp }}/origins-coop/blackglass
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
+          path: ${{ runner.temp }}/origins-coop/whiteout
       - name: Prepare locked Minecraft server and unprivileged clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
@@ -759,6 +792,14 @@ jobs:
           bash world-zero/qa/gameplay/test_blackglass_alias.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-blackglass-proof.json" "$d/server.jar" \
             "$d/blackglass/ORIGINS-Blackglass-Alias-Candidate-OFF.zip" --accept-eula-for-this-fixture
+      - name: Exercise two legitimate level-ten Whiteout readers
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_whiteout_pair.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/whiteout/Whiteout-Paired-Crosswind-OFF.zip" "$RUNNER_TEMP/origins-coop-whiteout-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:

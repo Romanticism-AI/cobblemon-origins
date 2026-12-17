@@ -1,7 +1,7 @@
 import { EventEmitter } from 'node:events'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { protocolDiagnostics } from './protocol_diagnostics.mjs'
+import { protocolDiagnostics, transportCoverage } from './protocol_diagnostics.mjs'
 
 test('observes a decoder failure without altering its result or collecting payloads', () => {
   const seen = protocolDiagnostics()
@@ -33,4 +33,13 @@ test('keeps state transitions, normal errors and telemetry limits separate', () 
   assert.equal(report.packets.length, 20)
   assert.equal(report.unlistedPartialReads, 10)
   assert(report.packets.every(row => row.state === 'configuration'))
+})
+
+test('only the documented vanilla recipe book omission is outside fixture coverage', () => {
+  const book = {state:'play',packetId:119,packet:'declare_recipes',count:3}
+  const slot = {state:'play',packetId:84,packet:'entity_equipment',count:1}
+  const known=transportCoverage({partialReads:3,unlistedPartialReads:0,packets:[book]})
+  assert.equal(known.unexpectedPartialReads,0)
+  assert.equal(known.vanillaRecipeBookVerified,false)
+  assert.equal(transportCoverage({partialReads:5,unlistedPartialReads:1,packets:[book,slot]}).unexpectedPartialReads,2)
 })

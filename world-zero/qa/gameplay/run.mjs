@@ -8,7 +8,7 @@ import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
-import { protocolDiagnostics } from './protocol_diagnostics.mjs'
+import { protocolDiagnostics, transportCoverage } from './protocol_diagnostics.mjs'
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
@@ -37,6 +37,8 @@ import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
 import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
 import { prepareBlackglassAlias, blackglassAliasContention } from './blackglass_alias_contention.mjs'
 
+import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
+
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
@@ -55,9 +57,10 @@ const stormleeTrailOnly = mode === '--stormlee-trail-only'
 const blackglassHoistOnly = mode === '--blackglass-hoist-only'
 const blackglassAliasOnly = mode === '--blackglass-alias-only'
 const whiteoutOnly = mode === '--whiteout-roost-only'
-const focused = blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
+const whiteoutPairOnly = mode === '--whiteout-pair-only'
+const focused = whiteoutPairOnly || blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only|--whiteout-pair-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -76,6 +79,14 @@ if (blackglassAliasOnly) {
 
 const wildMockHash = 'ad88322f3ab00a00fa2b875b385e68d06121a9cf0261ccc4361c10c87f46f721'
 const fulgarHash = '6a19d3faa03e324073908077f8e3585ba1c17b4265cd3aca3df09e4691c667b9'
+const whiteoutPairHash = '41f32f247feb482877b7dd0334b6f943be85d4d66f95cf188996e4cf7b2a1f42'
+const whiteoutPairPack = 'ORIGINS-Whiteout-Paired-Crosswind-OFF.zip'
+if (whiteoutPairOnly) {
+  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    'only the reviewed five-roles rehearsal exercise supports this candidate')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${whiteoutPairPack}`))).digest('hex'),
+    whiteoutPairHash,'only the reviewed private Whiteout pair adapter can be used by this mode')
+}
 const fulgarPack = 'ORIGINS-Fulgar-Grounding-OFF.zip'
 if (fulgarOnly) {
   assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
@@ -176,6 +187,7 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
+  scope: focused ? mode.slice(2) : 'full-vanilla-core',
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -194,6 +206,14 @@ const transportDiagnostics = protocolDiagnostics()
 let success = false
 try {
   await consoleLine(0, l => /Done \([\d.]+s\)!/.test(l), 'official server startup', 120000)
+  if (whiteoutPairOnly) {
+    const from = lines.length
+    command('datapack list enabled')
+    await consoleLine(from,l=>l.includes('data pack')&&l.includes('file/'+whiteoutPairPack),
+      'exact Whiteout QA overlay enabled on this disposable save',5000)
+    assert.ok(!lines.some(l=>l.includes('Failed to parse')&&l.includes('origins_whiteout_pair')),
+      'Whiteout QA overlay must have no unresolved ray or function')
+  }
   if (fulgarOnly) {
     const from = lines.length
     command('datapack list enabled')
@@ -530,6 +550,24 @@ try {
     await quitBot(witness.bot, witness.bot.username)
     await quitBot(caster.bot, caster.bot.username)
   }
+  if (whiteoutPairOnly) {
+    receipt.scope = 'whiteout-local-articuno-survey-no-dungeon-authority'
+    const first = await adopt(...realms[0])
+    const second = await adopt('QAWhiteout2',...realms[0].slice(1))
+    const outsider = await adopt('QAWhiteoutGuest',...realms[1].slice(1))
+    const ctx = { command, score, check: assert.ok, enable, waitUntil, confirmStance, verifyFloor: verifySurveyFloor }
+    const closed = await whiteoutClosedControl({ ...ctx, bot: second.bot })
+    async function qualify(bot) {
+      const firstService=await professionTalent({ ...ctx, bot, username:bot.username,
+        capacityControl:false,talentControl:false,waitForRegrowth:true })
+      const expedition=await whiteoutEarnLevel({ ...ctx, bot, home:realms[0][3] })
+      return { firstService, expedition }
+    }
+    const earned=[await qualify(first.bot),await qualify(second.bot)]
+    receipt.checks.whiteoutPair = { packSha256:whiteoutPairHash, closed, earned,
+      ...await whiteoutPair({ ...ctx, wall:first.bot, vault:second.bot, outsider:outsider.bot }) }
+    for (const player of [first,second,outsider]) await quitBot(player.bot,player.bot.username)
+  }
   if (whiteoutOnly) {
     receipt.scope = 'whiteout-roost-physical-only'
     const { bot } = await adopt(...realms[0])
@@ -641,8 +679,10 @@ try {
   const ended = await done
   clearTimeout(timer)
   receipt.cleanStop = ended.code === 0 && lines.some(l => l.includes('All dimensions are saved'))
-  receipt.protocolDiagnostics = transportDiagnostics.snapshot()
-  receipt.passes = success && receipt.cleanStop
+  receipt.protocolDiagnostics = transportCoverage(transportDiagnostics.snapshot())
+  const transportPassed = receipt.protocolDiagnostics.unexpectedPartialReads === 0
+  if (!transportPassed && !receipt.error) receipt.error = 'Bot transport discarded unexpected Minecraft packet types'
+  receipt.passes = success && receipt.cleanStop && transportPassed
   writeFileSync(resolve(output), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify(receipt))
   process.exitCode = receipt.passes ? 0 : 1

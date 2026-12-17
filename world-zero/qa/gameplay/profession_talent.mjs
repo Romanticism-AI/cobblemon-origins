@@ -2,7 +2,6 @@
 // teleports position the bot at reviewed checkpoints; no path traversal,
 // reward/XP injection, or Minecraft/Cobblemon account behavior is proved.
 // The first tree uses inert inventory filler solely to test delivery capacity.
-const BOT = 'QAArticuno';
 const HOME = [-1176, 116, -502];
 const APPROACH = [-1285, 108, -473];
 const MARGIN = [-1285, 105, -436];
@@ -19,14 +18,14 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true}) {
-  check(bot.username === BOT, 'only run on the designated disposable QA player');
-  const current = objective => score(BOT,objective);
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false}) {
+  check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
+  const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
   const count = name => bot.inventory.items().filter(i => i.name === name).reduce((n,i) => n+i.count,0);
   const item = name => bot.inventory.items().find(i => i.name === name);
   async function at([x,y,z]) {
-    await command(`tp ${BOT} ${x+.5} ${y} ${z+.5}`);
+    await command(`tp ${username} ${x+.5} ${y} ${z+.5}`);
     await waitUntil(() => distance(bot.entity.position,[x+.5,y,z+.5]) < .65, `reachable feet ${x} ${y} ${z}`);
     await sleep(350); // client chunks/ground and server tick-gated triggers.
   }
@@ -77,11 +76,15 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
     await at(tree.feet);
     const lookup = () => Object.values(bot.entities).find(e => e.name==='interaction'&&distance(e.position,target)<.22);
     await waitUntil(() => Boolean(lookup()),`actual interaction entity at tree ${n+1}`);
+    if (waitForRegrowth) {
+      const source=['shoulder','kettle','outwash'][n];
+      await waitUntil(async()=>await score('#ft_'+source,'owxft_due')===0,'natural Frostpine renewal: '+source,65000);
+    }
     if (n===0 && capacityControl) {
       check(count('cobblestone')===0,'test filler absent before capacity setup');
       for (const [group,size] of [['hotbar',9],['inventory',27]]) {
         for (let slot=0;slot<size;slot++) {
-          await command(`execute unless items entity ${BOT} ${group}.${slot} * run item replace entity ${BOT} ${group}.${slot} with minecraft:cobblestone 64`);
+          await command(`execute unless items entity ${username} ${group}.${slot} * run item replace entity ${username} ${group}.${slot} with minecraft:cobblestone 64`);
         }
       }
       await waitUntil(()=>bot.inventory.slots.slice(9,45).every(Boolean) && count('cobblestone')===35*64,
@@ -106,7 +109,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
           check(await current('owze_dur')===10 && count('stick')===0,'full inventory charges no final wear and delivers no timber');
           check(await score('#ft_shoulder','owxft_due')===0 && await score('#ft_shoulder','owxft_hits')===2,
                 'capacity denial did not consume the node or its first two strikes');
-          await command(`item replace entity ${BOT} inventory.26 with minecraft:air`);
+          await command(`item replace entity ${username} inventory.26 with minecraft:air`);
           await waitUntil(()=>bot.inventory.slots[35]===null,'one filler slot freed');
         } finally { bot.off('messagestr',collect); }
         continue;
@@ -117,7 +120,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
     await waitUntil(() => count('stick') === n+1,`one earned Frostpine Timber from tree ${n+1}`);
     if (n===0 && capacityControl) {
       check(bot.inventory.slots[35]?.name==='stick','retry delivered timber into the only free slot');
-      await command(`clear ${BOT} minecraft:cobblestone`);
+      await command(`clear ${username} minecraft:cobblestone`);
       await waitUntil(()=>count('cobblestone')===0,'only marked fixture filler removed');
       const node=lookup();
       await bot.lookAt(node.position.offset(0,.58,0),true);

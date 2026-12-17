@@ -66,3 +66,14 @@ export function protocolDiagnostics() {
     },
   }
 }
+
+
+// The transport's known 1.21.1 recipe-book decoder defect is out of scope
+// for these custom NPC orders. No other unparsed play-state packet is safe
+// to ignore when reporting a successful fixture.
+export function transportCoverage(stats) {
+  const expected=stats.packets.filter(row => row.state==='play' && row.packetId===119
+    && row.packet==='declare_recipes').reduce((n,row) => n+row.count,0)
+  return { ...stats, vanillaRecipeBookVerified:false, excludedRecipeBookReads:expected,
+           unexpectedPartialReads:stats.partialReads-expected }
+}

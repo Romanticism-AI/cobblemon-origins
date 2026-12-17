@@ -48,6 +48,12 @@ class ReportBindingTest(unittest.TestCase):
                                           self.archive)
         self.assertEqual((v, f, len(findings)), ({}, {}, 2))
 
+    def test_focused_pass_is_not_a_full_vanilla_session(self):
+        actual = dict(self.vanilla, scope='alpha-roster-only')
+        self.assertIn('| Ensayo Vanilla de principio a fin | No comprobado |', summary(actual, {}))
+        self.assertIn('| Ensayo Vanilla de principio a fin | PASS |',
+                      summary(dict(actual, scope='full-vanilla-core'), {}))
+
     def test_missing_fixture_cannot_certify_any_claim(self):
         v, f, findings, digest = bind_receipts(self.vanilla, self.fabric,
                                                self.archive.with_name('missing.zip'))

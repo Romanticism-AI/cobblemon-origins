@@ -372,7 +372,17 @@ def summary(vanilla, fabric):
     vhash = vanilla.get('sourceZipSha256', '')
     fhash = fabric.get('sourceZipSha256', '')
     match = isinstance(vhash, str) and re.fullmatch('[a-f0-9]{64}', vhash) and vhash == fhash
-    full_suite = None if vanilla.get('scope') in ('stormlee-first-hunt-trail-only', 'blackglass-hoist-physical-only', 'whiteout-roost-physical-only') else vanilla.get('passes')
+    diag = vanilla.get('protocolDiagnostics')
+    diag_pass = (diag.get('unexpectedPartialReads') == 0
+                 if isinstance(diag, dict) and type(diag.get('unexpectedPartialReads')) is int else None)
+    rows.append(('Transporte Vanilla: sin pérdidas fuera del recetario no cubierto',
+                 result(bool(vanilla), diag_pass)))
+    rows.append(('Recetario Vanilla nativo', 'No comprobado'))
+    full_scope = vanilla.get('scope') == 'full-vanilla-core'
+    historical_full = ('scope' not in vanilla and (vanilla.get('passes') is False or
+                       all(k in keys for k in ('Stillwing Sanctuary','Stormlee Sanctuary',
+                                              'Emberwell Sanctuary','frostpineContention'))))
+    full_suite = vanilla.get('passes') if full_scope or historical_full else None
     rows.append(('Ensayo Vanilla de principio a fin', result(bool(vanilla), full_suite)))
     rows.append(('Listener de Reedglass en Fabric; cero jugadores', result(bool(fabric), fabric.get('passes'))))
     rows.append(('Ambos ensayos usaron el mismo ZIP de origen', 'PASS' if match else 'No comprobado'))
