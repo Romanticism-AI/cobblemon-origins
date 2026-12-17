@@ -218,6 +218,10 @@ jobs:
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --runtime world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip \
             --out world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          python3 -m zipfile -e world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip "$RUNNER_TEMP/rehearsal-fresh"
+          cp "$RUNNER_TEMP/rehearsal-fresh/server.properties.example" "$RUNNER_TEMP/rehearsal-fresh/server.properties"
+          cp "$RUNNER_TEMP/rehearsal-fresh/whitelist.json.example" "$RUNNER_TEMP/rehearsal-fresh/whitelist.json"
+          python3 world-zero/qa/rehearsal_doctor.py "$RUNNER_TEMP/rehearsal-fresh"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:

@@ -29,6 +29,9 @@ de ejemplo. Conserva online-mode, el perfil seguro y la lista blanca; empieza
 vacía. La dirección local 127.0.0.1 no admite jugadores remotos y no publica el
 servidor. Un operador debe añadir explícitamente cuentas de prueba autorizadas.
 
+Si tienes el código fuente, puedes revisar la copia recién extraída con
+`python world-zero/qa/rehearsal_doctor.py RUTA` antes del primer arranque.
+
 El punto de entrada es Threshold Archive. La preparación de santuarios y las
 funciones del juego arrancan desactivadas. Consulta el protocolo de prueba antes
 de activarlas. Este paquete comprueba montaje y preparación: no certifica que
@@ -79,7 +82,13 @@ def build(regions,proof,runtime,output,java,pinned=None):
         with ZipFile(regions) as src,ZipFile(temp,'x') as z:
             paths=[k for k in check_family(src,96_000_000) if REGION.fullmatch(k)]
             if len(paths)!=receipt['region_files']:raise ValueError('Region count differs from native audit')
-            for name in sorted(paths):zip_item(z,WORLD+'/'+name,src.read(name))
+            digests={}
+            for name in sorted(paths):
+                data=src.read(name)
+                zip_item(z,WORLD+'/'+name,data)
+                digests[name]=sha256(data).hexdigest()
+            zip_item(z,'World-Region-SHA256.json',json.dumps(
+                {'source_archive_sha256':rsha,'regions':digests},sort_keys=True,indent=2).encode())
             zip_item(z,WORLD+'/level.dat',level)
             for name,data in packs.items():zip_item(z,WORLD+'/datapacks/'+name,data)
             zip_item(z,'server.properties.example',''.join(f'{k}={v}\n' for k,v in CFG.items()).encode())

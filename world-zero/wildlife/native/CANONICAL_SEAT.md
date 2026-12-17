@@ -29,3 +29,32 @@ The holder of the private key is trusted; by itself an authenticated file
 does not replace independent evidence of who ran the trial. Keep the key and
 spool private, never run this on a production save, and never present unit
 fixtures as actual gameplay.
+
+### Bind a real solo attempt without restarting the world
+
+For an explicitly authorized disposable server only, start the sidecar with both
+`-Dorigins.native.guardian.private=true` and
+`-Dorigins.native.guardian.binding=canonical_late`. Prepare the exact two room
+source files, mode-0600 32-byte receipt key and mode-0700 inbox as before.
+`binding.properties` must **not** exist when the sidecar initializes. Without
+these startup switches nothing is enabled. The original static modes are
+unchanged.
+
+After the authenticated tester earns stage 4, read the actual live solo
+`ocs_nonce` and `ocs_group` and the fresh reviewed guardian's real Minecraft
+entity UUID and underlying Pokémon UUID. Use an independent authenticated
+player UUID. The authorized operator must deliberately provision that eligible
+guarded encounter; the sidecar does not spawn or relabel entities, modify
+scores, or let players install a binding. Before the battle, atomically rename
+a mode-0600 temporary file from the same private directory to
+`binding.properties`. It has the existing exact 18-field
+`canonical_starter` schema from `verify_reedglass_receipt.py`, an independent
+run ID, and an expiry within one hour. Record the real run-open time for the
+offline verifier, separately from the signing key.
+
+The sidecar queries only a real native wild encounter candidate. It latches
+the first trusted matching file only after the bound seat and guardian
+occupancy pass. The accepted binding is frozen until JVM restart; replacing
+the file cannot switch encounters or extend expiry. Keep the file unchanged
+for the offline verifier. A real winning battle with an eligible contributor
+is still required. There is no payout, grade change, or egg.

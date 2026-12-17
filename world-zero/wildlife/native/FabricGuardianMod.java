@@ -29,14 +29,26 @@ public final class FabricGuardianMod implements ModInitializer {
         try {
             verifyPin(loader);
             var root=loader.getConfigDir().resolve("origins-guardian-private");
-            var config=Config.read(root.resolve("binding.properties"),Instant.now());
-            if (config.mode()==SeatMode.CANONICAL_STARTER) verifyRoomProof(
+            var binding=root.resolve("binding.properties");
+            String timing=System.getProperty("origins.native.guardian.binding","startup");
+            boolean late=switch(timing) {
+                case "startup" -> false;
+                case "canonical_late" -> true;
+                default -> throw new IllegalArgumentException("unknown binding mode");
+            };
+            // Late mode demands a fresh run: no pre-existing or dangling binding.
+            if (late && Files.exists(binding,LinkOption.NOFOLLOW_LINKS)) throw new IOException("late binding already exists");
+            var config=late ? null : Config.read(binding,Instant.now());
+            if (late || config.mode()==SeatMode.CANONICAL_STARTER) verifyRoomProof(
                 root.resolve("Reedglass-Sluice-L3-Proof.json"),root.resolve("Reedglass-Sluice-L3-Sparse-Job.json"));
             byte[] key = privateFile(root.resolve("receipt.key"),32);
             var spool = new Spool(root.resolve("inbox"));
             installEvent("SERVER_STARTED","ServerStarted",server -> {
                 try {
-                    var view = new View(server,config);
+                    ReceiptAuthority.ServerView view = late
+                        ? new LateView(Instant::now,() -> View.serverThread(server),
+                            (now) -> new View(server,Config.parseLate(privateFile(binding,4096),now)))
+                        : new View(server,config);
                     subscription=GuardianEvidence.openPrivate(ReceiptAuthority.privateRuntime(view,spool,key),
                         FabricGuardianMod.class.getClassLoader());
                 } catch (ReflectiveOperationException|RuntimeException e) { fail(); }
@@ -103,6 +115,23 @@ public final class FabricGuardianMod implements ModInitializer {
             var p=new Properties();
             p.load(new java.io.ByteArrayInputStream(privateFile(path,4096)));
             return parse(p,now);
+        }
+        static Config parseLate(byte[] raw,Instant now) {
+            var p=new Properties();
+            for (String line:new String(raw,StandardCharsets.US_ASCII).split("\\r?\\n",-1)) {
+                if (line.isEmpty() || line.matches("#[ -~]*")) continue;
+                if (!line.matches("[A-Za-z][A-Za-z0-9]*=[-a-zA-Z0-9_:]+")) throw new IllegalArgumentException();
+                int i=line.indexOf('=');
+                if (p.putIfAbsent(line.substring(0,i),line.substring(i+1))!=null) throw new IllegalArgumentException();
+            }
+            if (!p.stringPropertyNames().equals(Set.of(("format mode run world firstPlayer expiresAt entity pokemon "+
+                "ticket group realm site minimumLevel minX minY minZ maxX maxY maxZ").split(" "))) ||
+                !"canonical_starter".equals(p.getProperty("mode"))) throw new IllegalArgumentException();
+            for(String n:"expiresAt ticket group realm site minimumLevel minX minY minZ maxX maxY maxZ".split(" "))
+                if (!p.getProperty(n).matches("[1-9][0-9]{0,10}")) throw new IllegalArgumentException();
+            var c=parse(p,now);
+            if (Set.of(c.first(),c.binding.guardian(),c.binding.pokemon()).size()!=3) throw new IllegalArgumentException();
+            return c;
         }
         static Config parse(Properties p,Instant now) {
             if (!"origins-guardian-private-v1".equals(p.getProperty("format"))) throw new IllegalArgumentException();
@@ -188,6 +217,39 @@ public final class FabricGuardianMod implements ModInitializer {
             return identifier==null ? null : identifier.toString();
         }
     }
+    @FunctionalInterface interface LateSource {
+        ReceiptAuthority.ServerView read(Instant now) throws IOException, ReflectiveOperationException;
+    }
+    /** Main-thread-only, one accepted trusted binding for this process. No event supplies a binding. */
+    static final class LateView implements ReceiptAuthority.ServerView {
+        private final java.util.function.Supplier<Instant> clock;
+        private final java.util.function.BooleanSupplier main;
+        private final LateSource source;
+        private ReceiptAuthority.ServerView accepted;
+        LateView(java.util.function.Supplier<Instant> clock,java.util.function.BooleanSupplier main,LateSource source) {
+            this.clock=clock;this.main=main;this.source=source;
+        }
+        @Override public Instant now(){ return clock.get(); }
+        @Override public boolean onServerThread(){ return main.getAsBoolean(); }
+        @Override public Optional<GuardianEvidence.Binding> active(UUID guardian,UUID pokemon) {
+            if (!onServerThread()) return Optional.empty();
+            if (accepted!=null) return accepted.active(guardian,pokemon);
+            try {
+                var candidate=source.read(now());
+                var result=candidate.active(guardian,pokemon).filter(candidate::guardianAtStart);
+                if (result.isPresent()) accepted=candidate;
+                return result;
+            } catch (IOException | ReflectiveOperationException | RuntimeException | LinkageError rejected) {
+                return Optional.empty(); // Absent, incomplete, or invalid binding never qualifies.
+            }
+        }
+        @Override public boolean guardianAtStart(GuardianEvidence.Binding b){
+            return onServerThread() && accepted!=null && accepted.guardianAtStart(b);
+        }
+        @Override public Optional<ReceiptAuthority.Seat> currentSeat(UUID id){
+            return onServerThread() && accepted!=null ? accepted.currentSeat(id) : Optional.empty();
+        }
+    }
     static final class View implements ReceiptAuthority.ServerView {
         private final Object server, board;
         private final Config config;
@@ -203,7 +265,8 @@ public final class FabricGuardianMod implements ModInitializer {
             fromName=holder.getMethod("method_55422",String.class);
         }
         @Override public Instant now(){ return Instant.now(); }
-        @Override public boolean onServerThread(){
+        @Override public boolean onServerThread(){return serverThread(server);}
+        static boolean serverThread(Object server){
             try { return Boolean.TRUE.equals(call(server,"method_18854")); }
             catch (ReflectiveOperationException|LinkageError e) { return false; }
         }

@@ -80,12 +80,16 @@ combate, efecto de talento ni Bond. Retener snapshots con posiciones.
 
 ## 2. Nueve recintos secos: readiness, no victoria
 
-**Bloqueo real en la rama actual:** las clases crean nivel 1 y no dan
-una fuente nativa de XP. No completar artificialmente 3/6/10. Registrar
-pendiente un caso hasta que exista un perfil canonical auténtico,
-con progreso ganado y verificable o registrado previamente por el
-adaptador autorizado. Tampoco hay comparación de victoria o botín
-auténtica en esta prueba.
+**Progresión y frontera del ensayo:** una clase crea nivel 1. En la
+copia privada, antes de aceptar el primer contrato, activar sus fuentes
+reales de herramienta, recolección y taller, el gate local
+`#<realm> owxw_gate` y después
+`function origins_canonical_contract:operator/arm_onboarding`.
+La aproximación, el margen y la reparación pagada pueden aportar tres
+hitos al personaje de prueba. Verificar el resultado desde el cliente
+sin editar scores. La progresión queda limitada a nivel 3 y no hay
+crédito retroactivo: dejar pendientes las pruebas de niveles 6/10,
+victoria, botín y huevo hasta que exista autoridad nativa real.
 
 La versión canónica corregida requiere `#armed owca_gate=1`, no
 `#build owz_state` del Lab. Verificar revisión exacta del patch antes

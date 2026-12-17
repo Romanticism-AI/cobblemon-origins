@@ -46,6 +46,48 @@ final class CanonicalSeatTest {
             require(!FabricGuardianMod.exactWitnesses((x,y,z)->point.equals(new Pos(x,y,z)) ? null : physical.get(new Pos(x,y,z))));
             require(!FabricGuardianMod.exactWitnesses((x,y,z)->point.equals(new Pos(x,y,z)) ? "minecraft:water" : physical.get(new Pos(x,y,z))));
         }
+        String raw=canonical.stringPropertyNames().stream().sorted()
+            .map(k->k+"="+canonical.getProperty(k)).collect(java.util.stream.Collectors.joining("\n"));
+        byte[] stable=raw.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+        require(FabricGuardianMod.Config.parseLate(stable,now).equals(c));
+        for (String invalid:List.of(raw+"\nsite=2",raw+"\nunknown=1",raw.replace("mode=canonical_starter","mode=duo_lab"),
+            raw.replace("minimumLevel=3","minimumLevel=03"),raw.replace("pokemon="+u(4),"pokemon="+u(3)))) {
+            try { FabricGuardianMod.Config.parseLate(invalid.getBytes(java.nio.charset.StandardCharsets.US_ASCII),now);
+                throw new AssertionError("invalid late binding accepted"); }
+            catch (IllegalArgumentException expected) {}
+        }
+        UUID entity=c.binding().guardian(), creature=c.binding().pokemon();
+        boolean[] main={false}, physicallyValid={false}, seatsValid={true};
+        Instant[] current={now};
+        int[] opens={0};
+        var candidate=new ReceiptAuthority.ServerView() {
+            public Instant now(){return current[0];}
+            public boolean onServerThread(){return main[0];}
+            public Optional<GuardianEvidence.Binding> active(UUID e,UUID p) {
+                return now().isBefore(c.binding().expires()) && e.equals(entity) && p.equals(creature) && seatsValid[0]
+                    ? Optional.of(c.binding()):Optional.empty();
+            }
+            public boolean guardianAtStart(GuardianEvidence.Binding b){ return physicallyValid[0] && b.equals(c.binding()); }
+            public Optional<ReceiptAuthority.Seat> currentSeat(UUID id) { return Optional.empty(); }
+        };
+        var late=new FabricGuardianMod.LateView(()->current[0],()->main[0],i->{
+            if(++opens[0]==1) throw new java.nio.file.NoSuchFileException("fixture");
+            return candidate;
+        });
+        require(late.active(entity,creature).isEmpty() && opens[0]==0);
+        main[0]=true;
+        require(late.active(entity,creature).isEmpty() && opens[0]==1); // No binding yet.
+        require(late.active(entity,creature).isEmpty() && opens[0]==2); // Same IDs, wrong physical room.
+        physicallyValid[0]=true;
+        require(late.active(entity,UUID.randomUUID()).isEmpty() && opens[0]==3);
+        require(late.active(entity,creature).filter(c.binding()::equals).isPresent() && opens[0]==4);
+        require(late.guardianAtStart(c.binding()));
+        require(late.active(UUID.randomUUID(),creature).isEmpty() && opens[0]==4); // Can't replace a binding.
+        seatsValid[0]=false;
+        require(late.active(entity,creature).isEmpty() && opens[0]==4); // Revoked during encounter.
+        seatsValid[0]=true;
+        current[0]=c.binding().expires();
+        require(late.active(entity,creature).isEmpty() && opens[0]==4); // Can't renew expired binding.
         canonical.setProperty("secondPlayer",u(2));
         try { FabricGuardianMod.Config.parse(canonical,now); throw new AssertionError("no native canonical duo");}
         catch(IllegalArgumentException expected) { }

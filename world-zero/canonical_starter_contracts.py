@@ -114,6 +114,13 @@ def bind(root):
     return out
 
 
+# Opt-in canonical onboarding uses only the first three units on the existing
+# [0,1,3,6,...,45] curve. No generic XP receiver or client-provided amount.
+BOOTSTRAP_GATE='owxw_xp_gate'
+BOOTSTRAP_LEDGER='owxw_xp_step'
+BOOTSTRAP_LEVELS=((1,2),(2,2),(2,3))
+
+
 def build(sites=None):
     f={}
     def put(key,*lines):f[key]='\n'.join(lines)+'\n'
@@ -125,10 +132,20 @@ def build(sites=None):
     put('load',f'scoreboard objectives add {INPUT} trigger',f'scoreboard objectives add {GATE} dummy',
         *(f'scoreboard objectives add {obj} dummy' for obj in (DEBIT,RESTORE,AFTER)),
         *(f'scoreboard objectives add owxw_r{r} dummy' for r in (1,2,3)),
-        *(f'scoreboard players set #{realm} {GATE} 0' for realm in SCOPE))
+        *(f'scoreboard players set #{realm} {GATE} 0' for realm in SCOPE),
+        *((
+            f'scoreboard objectives add {BOOTSTRAP_GATE} dummy',
+            f'scoreboard objectives add {BOOTSTRAP_LEDGER} dummy',
+            f'scoreboard players set #onboard {BOOTSTRAP_GATE} 0',
+        ) if sites else ()))
     if not sites:
         put('tick','return 0')
         return f
+    put('operator/arm_onboarding',
+        'execute unless score #armed owca_gate matches 1 run return 0',
+        'execute unless score #armed owpa_gate matches 1 run return 0',
+        f'scoreboard players set #onboard {BOOTSTRAP_GATE} 1','return 1')
+    put('operator/disarm_onboarding',f'scoreboard players set #onboard {BOOTSTRAP_GATE} 0','return 1')
     tick=[]
     for realm,site in sites.items():
         r,_,_,_,_,cargo,tool,wear,gain=SCOPE[realm]
@@ -147,6 +164,37 @@ def build(sites=None):
             return (f'if entity @s[x={x+.5},y={y},z={z+.5},distance=..0.9] if loaded {x} {y} {z} '
                     f'if block {x} {y-1} {z} minecraft:{site["floors"][i]} '
                     f'if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air')
+        for step,(old_level,new_level) in enumerate(BOOTSTRAP_LEVELS,1):
+            stance=(1,2,0)[step-1]
+            # A cancelled/restarted route does not reset the persistent ledger.
+            checks=[
+                f'execute unless score #onboard {BOOTSTRAP_GATE} matches 1 run return 0',
+                'execute unless score #armed owca_gate matches 1 run return 0',
+                'execute unless score #armed owpa_gate matches 1 run return 0',
+                f'execute unless score #{realm} {GATE} matches 1 run return 0',
+                'execute unless dimension minecraft:overworld run return 0',
+                f'execute unless entity @s[type=minecraft:player,gamemode=adventure,nbt={{DeathTime:0s}},scores={{owz_realm={r},owz_entry_safe=..0}}] run return 0',
+                f'execute unless score @s owpa_home matches {r} run return 0',
+                'execute unless score @s owzp_class matches 1..6 run return 0',
+                f'execute unless score @s {state} matches {step+1} run return 0',
+                f'execute unless function {NS}:onboarding/footing/{realm}/{step} run return 0',
+            ]
+            put(f'onboarding/footing/{realm}/{step}',f'execute {near(stance)} run return 1','return 0')
+            expected_points=old_level-1  # No existing talent node unlocks before 2.
+            # The level-2 talent may already have been spent; preserve its point ledger.
+            paid=[f'execute unless score @s {DEBIT} matches 1 run return 0'] if step==3 else []
+            put(f'onboarding/{realm}/{step}',*checks,*paid,
+                f'scoreboard players add @s {BOOTSTRAP_LEDGER} 0',
+                f'execute unless score @s {BOOTSTRAP_LEDGER} matches {step-1} run return 0',
+                f'execute unless score @s owzp_xp matches {step-1} run return 0',
+                f'execute unless score @s owzp_lv matches {old_level} run return 0',
+                f'execute unless score @s owzp_pt matches 0..{expected_points} run return 0',
+                f'scoreboard players set @s {BOOTSTRAP_LEDGER} {step}',
+                f'scoreboard players set @s owzp_xp {step}',
+                *((f'scoreboard players set @s owzp_lv {new_level}',
+                   'scoreboard players add @s owzp_pt 1') if new_level!=old_level else ()),
+                say(f'Onboarding milestone confirmed: +1 XP · Level {new_level}.'),
+                'return 1')
         tick.append(f'execute if score #armed owca_gate matches 1 if score #{realm} {GATE} matches 1 '
                     f'as @a[gamemode=adventure,scores={{owz_realm={r}}}] at @s if dimension minecraft:overworld run '+call('player/'+realm))
         put('player/'+realm,f'scoreboard players add @s {state} 0',f'scoreboard players enable @s {INPUT}',
@@ -163,8 +211,8 @@ def build(sites=None):
             f'execute if score @s {state} matches 3 {near(0)} run '+button('[Apply materials]',3),
             f'execute if score @s {state} matches 1..3 {near(0)} run '+button('[Cancel circuit]',9))
         put('start/'+realm,f'scoreboard players set @s {state} 1',say(f'Follow the road to {name}. Bring a workshop part back.'))
-        put('mouth/'+realm,f'scoreboard players set @s {state} 2',say(f'{name} approach logged. Travel to the surveyed margin.'))
-        put('field/'+realm,f'scoreboard players set @s {state} 3',say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
+        put('mouth/'+realm,f'scoreboard players set @s {state} 2',call('onboarding/'+realm+'/1'),say(f'{name} approach logged. Travel to the surveyed margin.'))
+        put('field/'+realm,f'scoreboard players set @s {state} 3',call('onboarding/'+realm+'/2'),say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
         put('cancel/'+realm,f'scoreboard players set @s {state} 0',say('Unfinished circuit canceled; no materials moved.'))
         guards=[need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
                 need(f'items entity @s weapon.mainhand {tool}','Hold the matching local tool.'),
@@ -188,7 +236,7 @@ def build(sites=None):
             f'execute store success score @s {DEBIT} run item modify entity @s weapon.offhand {NS}:consume_one',
             need(f'score @s {DEBIT} matches 1','No part was debited.'),
             f'scoreboard players operation @s {wear} = @s {AFTER}',
-            f'scoreboard players set @s {state} 4',say('First service complete. The actual worn tool was maintained; nothing else issued.'))
+            f'scoreboard players set @s {state} 4',call('onboarding/'+realm+'/3'),say('First service complete. The actual worn tool was maintained; nothing else issued.'))
     put('tick',*tick,*(f'scoreboard players set @a[scores={{{INPUT}={test}}}] {INPUT} 0' for test in ('..-1','1..')))
     return f
 
