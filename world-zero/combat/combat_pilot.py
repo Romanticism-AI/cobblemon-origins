@@ -12,7 +12,20 @@ def fncall(s):return 'function '+NS+':combat/'+s
 def fail_unless(expr,s):return 'execute unless '+expr+' run return run '+tell(s)
 def score(k,v):return f'scoreboard players set @s {k} {v}'
 
-def build(terrain, spec, catalog):
+def build(terrain, spec, catalog, *, allow_native=False):
+    backend=spec.get('backend')
+    if backend=='vanilla_training':
+        entity_type='minecraft:stray'
+        name='Moraine Watcher (training)'
+    elif backend=='cobblemon_experimental' and allow_native:
+        species=spec.get('species')
+        record=next((r for r in catalog['registry'] if str(r.get('species')).lower()==species),{})
+        if species not in ('swinub','sneasel','snorunt') or 'Articuno' not in record.get('realms',[]):
+            raise ValueError('Native test species must be an explicit Articuno base species')
+        entity_type='cobblemon:pokemon'
+        name=record['species']+' (experimental)'
+    else:
+        raise ValueError('Explicit vanilla_training backend or --allow-native with cobblemon_experimental required')
     identity=next((x for x in catalog['registry'] if x['id']==spec['family']),{})
     assert (identity.get('species'),identity.get('class'),identity.get('approval'))==('Pidgey','Hunter','user_approved')
     assert 'Articuno' in identity['realms'] and terrain['realms']['articuno']['status']=='built'
@@ -31,7 +44,9 @@ def build(terrain, spec, catalog):
     walk=['air','cave_air','void_air','short_grass','fern','snow']
     for i in range(x-1,x+2):
         for k in range(z-1,z+2):
-            assert block(i,y-1,k) in floors and all(block(i,y+n,k) in walk[:3] for n in (0,1)), (i,y,k)
+            candidates=(y,) if (i,k)==(x,z) else (y,y-1,y+1)
+            assert any(block(i,feet-1,k) in floors and all(block(i,feet+n,k) in walk for n in (0,1,2))
+                       for feet in candidates), (i,y,k)
     # Advancement rewards and command functions only. No migration or existing save writes.
     data={'pack.mcmeta':j({'pack':{'pack_format':48,'description':'Stillwing | Articuno Combat Pilot'}})}
     def entry(name,lines): data[F+'combat/'+name+'.mcfunction']='\n'.join(lines)+'\n'
@@ -42,7 +57,7 @@ def build(terrain, spec, catalog):
     box=f'x={a},y={b},z={c},dx={d-a},dy={e-b},dz={h-c}'
     field_score='owz_realm=1,owzc_class=1,owz_entry_safe=..0'
     player=f'@a[{box},gamemode=adventure,scores={{{field_score}}}]'
-    foe=f'@e[type=minecraft:stray,tag=owzc.foe,{box}]'
+    foe=f'@e[type={entity_type},tag=owzc.foe,{box}]'
     inner=f'x={a+1},y={b},z={c+1},dx={d-a-2},dy={e-b},dz={h-c-2}'
     want=f'entity @s[{box},gamemode=adventure,scores={{{field_score}}}]'
     hook('load',['scoreboard objectives add '+k+' '+o for k,o in (
@@ -59,7 +74,7 @@ def build(terrain, spec, catalog):
         f'execute as @a[scores={{owzc_input=1..,owz_realm=1}},gamemode=adventure] at @s run {fncall("dispatch")}',
         f'execute as @a[tag=owzc.queued] if score @s owzc_at < #field owzc_at run tag @s remove owzc.queued',
         f'execute as @a[tag=owzc.queued] if score @s owzc_at = #field owzc_at at @s run {fncall("resolve")}',
-        f'execute as @e[type=minecraft:stray,tag=owzc.foe] at @s unless entity @s[{box}] run kill @s',
+        f'execute as @e[type={entity_type},tag=owzc.foe] at @s unless entity @s[{box}] run kill @s',
         f'execute if entity {player} unless entity {foe} if score #field owzc_cd matches 0 positioned {x+.5} {y} {z+.5} run {fncall("spawn")}'])
     entry('dispatch',[
         'scoreboard players operation @s owzc_aux = @s owzc_input',score('owzc_input',0),
@@ -70,12 +85,21 @@ def build(terrain, spec, catalog):
     entry('menu',[tell('Moraine Field · Hunter/Pidgey. /trigger owzc_input set 2 en Trail Desk; /trigger owzc_input set 3 en el campo cuando alcances nivel 2. Al nivel 3 vuelve al escritorio con /trigger owzc_input set 4.'),
             'tellraw @s '+j(['Nivel ',{'score':{'name':'@s','objective':'owzc_level'}},' · victorias ',{'score':{'name':'@s','objective':'owzc_xp'}}])])
     entry('enroll',[fail_unless(desk,'Ve al Trail Desk.'),fail_unless('score @s owzc_class matches 0','Ya elegiste la clase piloto.'),score('owzc_class',1),score('owzc_level',1),score('owzc_xp',0),score('owzc_bond',0),score('owzc_reward',0),tell('Hunter inscrito. El primer Watcher de práctica habilita el Bond de Pidgey. Puedes golpear con el ataque básico de Minecraft.')])
+    if backend=='cobblemon_experimental':
+        exact='@e[type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"],PokemonOriginalTrainerType:"NONE"}}]'
+        # No retagging existing wild/captured Pokémon; the macro remains deferred to runtime registry load.
+        summon=[f'execute if entity {exact} run return 0',
+                f'function {NS}:combat/native_spawn {{species:"{species}"}}',
+                f'tag {exact[:-1]},sort=nearest,limit=1] add owzc.foe']
+        entry('native_spawn',['$spawnpokemon $(species) level=3 uncatchable'])
+    else:
+        summon=['summon minecraft:stray ~ ~ ~ {Tags:["owzc.foe"],CustomName:\'{"text":"Moraine Watcher (training)"}\',CustomNameVisible:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",HandItems:[{},{}],Health:12.0f,attributes:[{id:"minecraft:generic.max_health",base:12.0},{id:"minecraft:generic.attack_damage",base:2.0},{id:"minecraft:generic.follow_range",base:12.0}]}']
     entry('spawn',[f'execute unless loaded ~ ~ ~ run return 0',
         'execute unless block ~ ~ ~ minecraft:air run return 0','execute unless block ~ ~1 ~ minecraft:air run return 0',
         f'execute unless block ~ ~-1 ~ minecraft:{block(x,y-1,z)} run return 0',
-        'summon minecraft:stray ~ ~ ~ {Tags:["owzc.foe"],CustomName:\'{"text":"Moraine Watcher"}\',CustomNameVisible:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",HandItems:[{},{}],Health:12.0f,attributes:[{id:"minecraft:generic.max_health",base:12.0},{id:"minecraft:generic.attack_damage",base:2.0},{id:"minecraft:generic.follow_range",base:12.0}]}',
+        *summon,
         'scoreboard players set #field owzc_cd 200'])
-    data['data/'+NS+'/advancement/combat/watcher.json']=j({'criteria':{'kill':{'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':'minecraft:stray','nbt':'{Tags:["owzc.foe"]}'}}}},'rewards':{'function':NS+':combat/victory'}})
+    data['data/'+NS+'/advancement/combat/watcher.json']=j({'criteria':{'kill':{'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':entity_type,'nbt':'{Tags:["owzc.foe"]}'}}}},'rewards':{'function':NS+':combat/victory'}})
     entry('victory',[f'advancement revoke @s only {NS}:combat/watcher',
         f'execute unless score #build owz_state matches 2 run return 0',
         'execute unless dimension minecraft:overworld run return 0',
@@ -102,7 +126,7 @@ def build(terrain, spec, catalog):
         'execute rotated ~ 0 positioned ^ ^ ^0.25 run '+fncall('step'),
         fail_unless('score @s owzc_run matches 1','No hay espacio despejado para Quick Attack.'),
         score('owzc_cd',160),'tag @s add owzc.caster',
-        f'execute as @e[type=minecraft:stray,tag=owzc.hit,{box}] at @s run damage @s 4 minecraft:player_attack by @a[tag=owzc.caster,limit=1]',
+        f'execute as @e[type={entity_type},tag=owzc.hit,{box}] at @s run damage @s 4 minecraft:player_attack by @a[tag=owzc.caster,limit=1]',
         'tag @s remove owzc.caster',f'tag {foe} remove owzc.hit',tell('Quick Attack · Recarga base 8 s.')])
     data['data/'+NS+'/tags/block/combat_air.json']=j({'values':['minecraft:'+s for s in walk[:3]]})
     data['data/'+NS+'/tags/block/combat_floor.json']=j({'values':['minecraft:'+s for s in floors]})
@@ -115,7 +139,7 @@ def build(terrain, spec, catalog):
           for dx,dz in [('~','~'),('~-.3','~-.3'),('~-.3','~.3'),('~.3','~-.3'),('~.3','~.3')] for dy in ('~','~1','~1.8')],
         f'execute unless block ~ ~-1 ~ #{NS}:combat_floor run return 0',
         'tp @s ~ ~ ~',score('owzc_run',1),
-        'tag @e[type=minecraft:stray,tag=owzc.foe,distance=..0.6] add owzc.hit',
+        f'tag @e[type={entity_type},tag=owzc.foe,distance=..0.6] add owzc.hit',
         'scoreboard players remove @s owzc_steps 1',
         f'execute if score @s owzc_steps matches 1.. positioned ^ ^ ^0.25 run {fncall("step")}'])
     return data
@@ -123,9 +147,10 @@ def build(terrain, spec, catalog):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for x in ('geometry','manifest','catalog','out'):p.add_argument('--'+x,type=Path,required=True)
+    p.add_argument('--allow-native',action='store_true',help='Enable unverified native Cobblemon experimental hook')
     a=p.parse_args()
     specs=[json.loads(k.read_text()) for k in (a.geometry,a.manifest,a.catalog)]
-    data=build(*specs)
+    data=build(*specs,allow_native=a.allow_native)
     with ZipFile(a.out,'w',ZIP_DEFLATED) as z:
         for k,v in sorted(data.items()):z.writestr(k,v)
     print('Articuno pilot data pack:',a.out,'(',len(data),'new records )')
