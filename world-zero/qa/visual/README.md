@@ -1,0 +1,106 @@
+# Headless visual regression · Minecraft Java 1.21.1
+
+**Design verified against upstream interfaces, but not executed yet.** The
+existing Mineflayer proof checks actual walking and server replies but does not
+draw a framebuffer. Neither that proof, a geometry preview, nor an HTML render
+is a screenshot.
+
+## First test: two real frames from one approved map
+
+1. Start with the official creative inspection ZIP from the same commit, not a
+   new seed. Record its hash, unpack into a fresh client `run/saves`, and never
+   load the player's save. Name the staged save `ORIGINS-Visual-QA`. Smoke-test
+   the start screen first, then load it in singleplayer (never Open to LAN).
+   Yarn 1.21.1 has [Quick Play singleplayer support](https://maven.fabricmc.net/docs/yarn-1.21.1%2Bbuild.3/net/minecraft/client/RunArgs.QuickPlay.html);
+   validate the folder-based CLI before depending on it. Supported local world
+   menu selection is a fallback, not Microsoft sign-in automation.
+2. Use Java 21, Fabric Loom's pinned `1.10.5`
+   [release](https://maven.fabricmc.net/net/fabricmc/fabric-loom/1.10.5/),
+   [Gradle 8.12](https://raw.githubusercontent.com/FabricMC/fabric-loom/dev/1.10/gradle/wrapper/gradle-wrapper.properties),
+   Yarn `1.21.1+build.3`, and approved Fabric Loader/API
+   (current ORIGINS API `0.116.19+1.21.1`). Start with the
+   [versioned Fabric development `runClient`](https://github.com/FabricMC/fabric-docs/blob/main/versions/1.21.1/develop/getting-started/launching-the-game.md).
+   Run under `LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon runClient`.
+   Install distro `xvfb`, `xauth`, `mesa-utils` and Mesa software
+   DRI packages via a restricted visual QA job. Record `glxinfo -B` from that
+   X display. [LLVMpipe](https://docs.mesa3d.org/drivers/llvmpipe.html)
+   is the Mesa CPU rasterizer. Xvfb by itself isn't a renderer.
+   Alternative after the dev smoke passes: exact Loom
+   [ClientProductionRunTask](https://raw.githubusercontent.com/FabricMC/fabric-loom/dev/1.10/src/main/java/net/fabricmc/loom/task/prod/ClientProductionRunTask.java)
+   uses the downloaded client, Loader, assets and Xvfb. Pin distribution/guard
+   checks before enabling it; avoid double-wrapping Xvfb.
+3. Use a test-only client entrypoint, enabled only by an explicit JVM
+   property and an isolated world copy, with no listener/REST/API exposed.
+   The pinned Fabric API distribution does **not** bundle
+   `fabric-client-gametest-api-v1`. Don't copy newer ClientGameTest recipes.
+   The [1.21.1 lifecycle and render hooks](https://maven.fabricmc.net/docs/fabric-api-0.116.7%2B1.21.1/index-all.html)
+   give a smaller implementation: on an end-of-client-tick event, wait for a
+   real local world, then place the local QA camera at the scene using a
+   one-shot integrated-server task (client and integrated server threads
+   separate). Never mutate the source ZIP or use production OP. Track and
+   confirm the resulting pose from the client; this placement is a framing
+   step, not evidence of traversing to the shot.
+4. Take a Cinder Survey Gantry shot from `(-987.5,95,625.5)`, yaw `-90`,
+   pitch `9`, and a reverse shot looking back at yaw `90`. For each pose
+   pin first-person view, FOV 70, GUI hidden, window/backbuffer size
+   1280×720, render distance 6, fixed clear noon, clouds/particles off and
+   no shaders. Choose a consistent low/quiet vanilla graphics preset.
+   Wait for exact floor/headroom witnesses and
+   [`WorldRenderer.isRenderingReady(BlockPos)` and `isTerrainRenderComplete()`](https://maven.fabricmc.net/docs/yarn-1.21.1%2Bbuild.3/net/minecraft/client/render/WorldRenderer.html),
+   then for several completed frames at the intended pose. Fail with logs
+   on timeout; a menu/blank/sky-only image isn't a successful view.
+5. Capture Minecraft's real framebuffer on the render thread. 1.21.1
+   [`ScreenshotRecorder.takeScreenshot(Framebuffer)`](https://maven.fabricmc.net/docs/yarn-1.21.1%2Bbuild.3/net/minecraft/client/util/ScreenshotRecorder.html)
+   yields a closable image; the game's own `saveScreenshot` is an
+   alternative, but wait until the PNG is written before reporting success.
+   Exit the client normally after every expected non-empty PNG and JSON
+   record exists. Upload screenshots and diagnostic logs, never the game
+   binary, asset cache, authentication data or home directory. Each frame
+   record should include commit, input SHA, explicit camera coordinates and
+   direction, graphics settings/version, observed floor/headroom, dimensions,
+   and PNG SHA. Compare a small region of interest with a tolerance under
+   the same pinned renderer after reviewing the first real golden. Don't
+   gate on cross-driver pixel-exact equality. Start with a manual or
+   path-filtered job; a one-scene 12-minute job cap is an engineering budget,
+   not a measured build time. Budget 2–3 GiB Java heap and a serial launch on
+   standard `ubuntu-24.04` rather than running multiple software-rendered
+   clients concurrently. Track first cold/cache-hit times separately.
+
+## Accounts, isolation, and scope
+
+Use the supported local developer run with an entitled Java Edition
+installation; do not embed, collect, or route the owner's Microsoft
+session/credentials and do not change production authentication. Licensing
+and the technical need for an account token are different: a supported
+client development launch against its own disposable integrated world can
+be attempted without the owner's account in CI, but it still needs a valid
+licensed setup. If the default supported 1.21.1 launch cannot start the
+local world on the runner, stop and use an authorized licensed development
+machine or wait for an authorized visual review. No fake tokens, hacked
+launchers, sign-in bypass, external destinations, or modifying live saves.
+Use official Mojang/Fabric downloads and store only first-party test
+source and appropriately permitted result artifacts. See the
+[Minecraft EULA and usage guidelines pointer](https://www.minecraft.net/en-us/eula).
+
+Start with a client without Cobblemon joining a local creative **visual**
+fixture. It does not attest actual gameplay, authenticated players,
+modded HUDs, or Cobblemon entities. A later separate licensed Fabric
+visual job can add the already reviewed exact mod only after the simple
+vanilla-content shot passes. Existing gameplay and native structure checks
+stay separate and continue to run even when graphics prerequisites are missing.
+
+## Capture receipt validation
+
+Once a real client produces `capture.json` and the two PNGs in the same
+directory, run:
+
+```sh
+python3 world-zero/qa/visual/check_capture.py PATH --revision COMMIT --terrain-sha256 SHA256
+```
+
+The checker rejects blank/duplicate frames, wrong poses, mismatched hashes,
+and unverified readiness. The two files are `gantry-east.png` and
+`gantry-west.png`; see the checker for the explicit metadata fields.
+CI currently exercises the checker with labeled synthetic test images only.
+A passing checker does not authenticate the origin of an untrusted PNG,
+approve its aesthetic quality, or replace a real capture.
