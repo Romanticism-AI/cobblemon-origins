@@ -86,7 +86,7 @@ def build(terrain, spec, catalog, *, allow_native=False):
     desk=f'entity @s[x={rx+.5},y={ry},z={rz+.5},distance=..4,scores={{owz_realm=1}},gamemode=adventure]'
     entry('menu',[tell(site+' · Hunter/Pidgey. /trigger owzc_input set 2 en Trail Desk; /trigger owzc_input set 3 en el campo cuando alcances nivel 2. Al nivel 3 vuelve al escritorio con /trigger owzc_input set 4.'),
             'tellraw @s '+j(['Nivel ',{'score':{'name':'@s','objective':'owzc_level'}},' · victorias ',{'score':{'name':'@s','objective':'owzc_xp'}}])])
-    entry('enroll',[fail_unless(desk,'Ve al Trail Desk.'),fail_unless('score @s owzc_class matches 0','Ya elegiste la clase piloto.'),score('owzc_class',1),score('owzc_level',1),score('owzc_xp',0),score('owzc_bond',0),score('owzc_reward',0),tell('Hunter inscrito. El primer Watcher de práctica habilita el Bond de Pidgey. Puedes golpear con el ataque básico de Minecraft.')])
+    entry('enroll',[fail_unless(desk,'Ve al Trail Desk.'),'execute if score @s owzp_class matches 1..6 run return run '+tell('Tu perfil de clases ya está activo; prueba Hunter en un perfil nuevo.'),fail_unless('score @s owzc_class matches 0','Ya elegiste la clase piloto.'),score('owzc_class',1),score('owzc_level',1),score('owzc_xp',0),score('owzc_bond',0),score('owzc_reward',0),tell('Hunter inscrito. El primer Watcher de práctica habilita el Bond de Pidgey. Puedes golpear con el ataque básico de Minecraft.')])
     if backend=='cobblemon_experimental':
         exact='@e[type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"]}}]'
         # No retagging existing wild/captured Pokémon; the macro remains deferred to runtime registry load.

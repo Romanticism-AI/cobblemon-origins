@@ -47,3 +47,12 @@ district separately and deliberately does not pretend these fixture offsets are
 a live continent. For an offline lab CI artifact, the training-only Frostpine
 module is explicit and requires `--training-catalog` plus the pinned catalogue
 described in [PLAYTEST.md](PLAYTEST.md). Do not put these five packs in production.
+
+
+For the current expanded geometry add `--frostwake --reedlock --cinderline`
+and the pinned explicit training catalog. That reserves all of Articuno,
+builds Reedlock Fen and Cinderline Quarry without enabling either kingdom,
+and compiles their optional runtime fixtures with empty tick/load lists.
+The alternate [private realm registry](PRIVATE_REALM_TEST.md) is a **replacement**
+core, never included by default; it must be rebuilt against the matching
+manifest and supported core digest before interactive admission testing.

@@ -1,0 +1,12 @@
+{
+  "schema":"origins.realm-harvest.sites.v1",
+  "purpose":"Private placement candidate only; no approved production nodes or store",
+  "sites":[
+    {"district":"stormlee","service":"stormlee_service_1","keeper":[131,88,105],
+     "nodes":[{"host":[183,77,147],"feet":[182,77,147]},
+              {"host":[180,74,165],"feet":[179,74,165]},
+              {"host":[194,75,171],"feet":[193,75,171]}]},
+    {"district":"emberwell","service":"rain_cistern","keeper":[49,65,100],
+     "nodes":[{"host":[107,54,194],"feet":[106,54,194]}]}
+  ]
+}

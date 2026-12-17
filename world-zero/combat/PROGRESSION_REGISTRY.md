@@ -10,3 +10,11 @@ Run with Node 22+:
 node world-zero/combat/test_progression_registry.mjs design/stage-ii/catalog.json
 ```
 Use the catalog from the design branch at the exact pinned commit if it is not present in the runtime checkout.
+
+
+`class_gate.mjs` compiles a private, explicitly separate six-class choice pack:
+only real Articuno Adventure mode, at the authored Trail Desk, with a
+persistent non-reselectable profile. A hunter-training profile is mutually
+exclusive. Nothing is installed by default; no skill action, XP grant, combat,
+talent effect, or Pokémon spawn is added by this adapter. Use the two test paths
+on different private accounts; don't merge this addon into a production pack.

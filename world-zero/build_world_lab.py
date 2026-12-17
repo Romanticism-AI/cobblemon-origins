@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
-from build_articuno_playtest import ROOT, build as build_articuno, write_json
+from build_articuno_playtest import ROOT, build as build_articuno, write_json, zip_members
 from compose_districts import export as compose
 from qa.check_pack_set import inspect
 
@@ -19,7 +20,7 @@ def checked_local(out, argv):
     return json.loads(out.read_text(encoding='utf-8'))
 
 
-def build(out, *, training_catalog=None, java=None, server_jar=None, upper_pass=False, frostwake=False):
+def build(out, *, training_catalog=None, java=None, server_jar=None, upper_pass=False, frostwake=False, reedlock=False, cinderline=False):
     out = out.resolve()
     result = build_articuno(out, training_catalog=training_catalog, upper_pass=upper_pass,frostwake=frostwake)
     core = out/'ORIGINS-World-Zero-1.21.1.zip'
@@ -32,10 +33,17 @@ def build(out, *, training_catalog=None, java=None, server_jar=None, upper_pass=
     for ident, realm, argv, discard in (
         ('stormlee','zapdos',[ROOT/'zapdos/stormlee_terrain.py',
          '--architecture',ROOT/'zapdos/stormlee_art.py','--output',out/'Stormlee-Sanctuary.json'],False),
-        ('emberwell','moltres',[ROOT/'moltres/ashford_descent.py',out/'Emberwell-Ashford.json'],True),
+        ('emberwell','moltres',([ROOT/'moltres/cinderline_quarry.py',out/'Moltres-Emberwell-to-Cinderline.json']
+          if cinderline else [ROOT/'moltres/ashford_descent.py',out/'Emberwell-Ashford.json']),True),
     ):
         path = argv[-1]
         data = checked_local(path,argv)
+        if realm=='zapdos' and reedlock:
+            initial=path
+            path=out/'Zapdos-Stormlee-to-Reedglass.json'
+            data=checked_local(path,[ROOT/'zapdos/reedlock_fen.py','--stormlee',initial,
+                                     '--dungeon',ROOT/'zapdos/reedglass_sluice.py','--output',path,
+                                     '--manifest',out/'Reedlock-Fen-Content.json'])
         manifest['districts'].append({
             'id':ident,'realm':realm,'status':'preview','origin':TEST_ORIGINS[ident],
             'size':[data['width'],data['depth']], 'geometry':path.name,
@@ -47,6 +55,35 @@ def build(out, *, training_catalog=None, java=None, server_jar=None, upper_pass=
     if report['realms_activated'] or any(d['can_activate_realm'] for d in report['districts']):
         raise ValueError('Laboratory placement must not activate unready realms')
     packs.append(out/'ORIGINS-District-Composition.zip')
+    if reedlock and cinderline:
+        # Even the extra authored resource candidate ships disabled for both
+        # realms; a separate private selector build and explicit pin are required.
+        dormant_harvest=out/'ORIGINS-Realm-Harvest-Dormant.zip'
+        subprocess.run([sys.executable,str(ROOT/'realm_harvest.py'),str(dormant_harvest),
+                        '--composition',str(layout),'--sites',str(ROOT/'realm-harvest-preview-sites.json')],check=True)
+        packs.append(dormant_harvest)
+
+    optional = []
+    if reedlock:
+        optional.append(('stormlee','reedglass_sluice','zapdos/build_reedglass_pack.py',
+                         'ORIGINS-Reedglass-Sluice-Dormant.zip',['--face','west']))
+    if cinderline:
+        optional.append(('emberwell','cinderline_quarry','moltres/build_cinderline_pack.py',
+                         'ORIGINS-Cinderline-Quarry-Dormant.zip',[]))
+    district_reports={d['id']:d for d in report['districts']}
+    for district,site,script,filename,opts in optional:
+        site=district_reports[district]['world_sites'][site]
+        with TemporaryDirectory(prefix='origins-inactive-milestone-') as t:
+            p=Path(t)/'pack'
+            subprocess.run([sys.executable,str(ROOT/script),str(p),'--entry',
+                            str(site['x']),str(site['feet_y']),str(site['z']),*opts],check=True)
+            for hook in ('load','tick'):
+                record=json.loads((p/f'data/minecraft/tags/function/{hook}.json').read_text())
+                if record.get('values') != []:
+                    raise ValueError('Dormant district milestone has live runtime hooks')
+            addon=out/filename
+            zip_members(addon,{f.relative_to(p).as_posix():f.read_bytes() for f in p.rglob('*') if f.is_file()})
+            packs.append(addon)
     funcs,tags,references = inspect(packs)
     if java:
         validate = [sys.executable,str(ROOT/'qa/verify_with_minecraft.py'),str(core),'--java',java]
@@ -72,7 +109,9 @@ if __name__=='__main__':
     cli.add_argument('--training-catalog',type=Path)
     cli.add_argument('--java',help='JDK 21 executable for the Minecraft parser; never boots a server')
     cli.add_argument('--server-jar',type=Path)
+    cli.add_argument('--cinderline',action='store_true',help='Add dormant Moltres Cinderline Quarry geometry')
+    cli.add_argument('--reedlock',action='store_true',help='Add dormant Zapdos levels 1–3 geometry; no runtime activation')
     cli.add_argument('--frostwake',action='store_true')
     cli.add_argument('--upper-pass',action='store_true')
     args = cli.parse_args()
-    print(json.dumps(build(args.output_dir,training_catalog=args.training_catalog,java=args.java,server_jar=args.server_jar,upper_pass=args.upper_pass,frostwake=args.frostwake),indent=2))
+    print(json.dumps(build(args.output_dir,training_catalog=args.training_catalog,java=args.java,server_jar=args.server_jar,upper_pass=args.upper_pass,frostwake=args.frostwake,reedlock=args.reedlock,cinderline=args.cinderline),indent=2))

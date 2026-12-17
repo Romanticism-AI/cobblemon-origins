@@ -35,7 +35,7 @@ jobs:
             https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json \
             --output "$RUNNER_TEMP/stage-ii.json"
           python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
-            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake
+            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake --reedlock --cinderline
       - name: Verify composed route, river grade, and exact interaction anchors
         env:
           STILLWING_GEOMETRY: world-zero/build/articuno/Stillwing-Source.json
@@ -56,6 +56,15 @@ jobs:
         run: |
           python3 world-zero/zapdos/test_stormlee_terrain.py
           python3 world-zero/moltres/test_ashford_descent.py
+          python3 world-zero/moltres/test_cinderline_quarry.py
+          python3 world-zero/zapdos/test_reedglass_sluice.py
+          python3 world-zero/zapdos/test_reedlock_fen.py \
+            --stormlee world-zero/build/articuno/Stormlee-Sanctuary.json \
+            --world world-zero/build/articuno/Zapdos-Stormlee-to-Reedglass.json
+          python3 world-zero/central/threshold_archive.py
+          node world-zero/combat/test_class_gate.mjs "$RUNNER_TEMP/stage-ii.json" \
+            world-zero/build/articuno/Articuno-Stillwing-to-Whiteout-Roost.json
+          python3 world-zero/test_realm_harvest.py
           python3 -m pytest -q world-zero/moltres/test_emberwell.py
           python3 world-zero/atlas/topography.py world-zero/build/articuno \
             --output world-zero/build/articuno/ORIGINS-District-Atlas.html
