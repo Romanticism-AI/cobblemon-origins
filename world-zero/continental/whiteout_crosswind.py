@@ -110,7 +110,7 @@ scoreboard players set @s owf_done 0''')
         label=json.dumps({'text':LABELS[key],'color':'aqua'},ensure_ascii=False,separators=(',',':'))
         lines.extend([
             f'execute positioned {x+.5} {y} {z+.5} unless entity @e[type=interaction,tag={tag},distance=..0.2] run summon interaction ~ ~ ~ {{Tags:["{tag}"],width:1.0f,height:1.9f,response:1b}}',
-            f"execute positioned {x+.5} {y+1.5} {z+.5} unless entity @e[type=text_display,tag={tag}_label,distance=..0.2] run summon text_display ~ ~ ~ {{Tags:[\"{tag}_label\"],billboard:\"center\",text:'{label}'}}"])
+            f"execute positioned {x+.5} {y+1.5} {z+.5} unless entity @e[type=text_display,tag={tag}_label,distance=..0.2] run summon text_display ~ ~ ~ {{Tags:[\"{tag}_label\"],billboard:\"center\",alignment:\"center\",text:'{label}'}}"])
         js(f'data/{NS}/advancement/{key}.json',{'criteria':{'touch':{'trigger':'minecraft:player_interacted_with_entity','conditions':{'entity':{'nbt':'{Tags:["'+tag+'"]}','type':'minecraft:interaction'}}}},'rewards':{'function':NS+':'+key}})
         role=2 if key=='vault' else 1
         fn(key,f'advancement revoke @s only {NS}:{key}\nexecute at @s if dimension minecraft:overworld positioned {x+.5} {y} {z+.5} {ready} if entity @s[distance=..2.65,gamemode=!spectator,scores={{owz_realm=1,owf_group=1..,owf_run=1..,owf_role={role},owf_done=0}}] {fields} run function {NS}:event/{key}')

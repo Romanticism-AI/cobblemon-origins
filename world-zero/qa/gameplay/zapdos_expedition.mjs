@@ -22,11 +22,16 @@ const XP = [3,6,10,15,21,28,36,45];
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 
 export const zapdosExpedition = context => expedition(context, {username:'QAZapdos',realm:2,uses:11,stops:ZAPDOS});
+// In the private Fulgar suite, stop at level 6 without visiting Fulgar or earning level 7.
+export const zapdosEarnFulgarLevel = (context,username) => {
+  if (!['QAZapdos','QAFulgar2'].includes(username)) throw Error('unexpected Fulgar actor');
+  return expedition(context, {username,realm:2,uses:11,stops:ZAPDOS,limit:3});
+};
 export const moltresExpedition = context => expedition(context, {username:'QAMoltres',realm:3,uses:10,stops:MOLTRES,
   dungeonRooms:['cinderline','blackglass']});
 
 async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor},
-                          {username, realm, uses, stops, dungeonRooms=[]}) {
+                          {username, realm, uses, stops, dungeonRooms=[],limit=stops.length}) {
   check(bot.username===username&&bot.game.gameMode==='adventure','only the unprivileged native realm profile');
   const value=obj=>score(username,obj);
   async function expect(step) {
@@ -76,20 +81,21 @@ async function expedition({bot, home, command, enable, score, check, waitUntil, 
   await sleep(850);
   await expect(0);
 
-  for (const [i,stop] of stops.entries()) {
+  for (const [i,stop] of stops.slice(0,limit).entries()) {
     if(i) await guide([`Checkpoint ${i+1}/7`,stop.name,stop.feet.join(', '),'Reconnaissance only.']);
     await place(stop);
     await waitUntil(async()=>await value('owsuv_step')===i+1,'native survey step '+(i+1));
     await expect(i+1);
   }
-  await guide(['All seven survey checkpoints are recorded.']);
+  await guide([limit===stops.length?'All seven survey checkpoints are recorded.':'Checkpoint 4/7',
+    ...(limit===stops.length?[]:['Fulgar Runworks'])]);
   await place(stops[0]);
   await sleep(850);
-  await expect(7);
+  await expect(limit);
   check(await value('owrh_uses'+realm)===uses,'recognition did not change the repaired tool');
   await noDungeonAuthority();
   await at(home);
-  return {checkpoints:stops.length, firstSite:stops[0].name, secondSite:stops[6].name,
-    initiallyDisabled:true, skippedStepDenied:true, replayDenied:true, level:10,xp:45,unspentTalentPoints:9,
+  return {checkpoints:limit, firstSite:stops[0].name, secondSite:limit===stops.length?stops[6].name:null,
+    initiallyDisabled:true, skippedStepDenied:true, replayDenied:true, level:3+limit,xp:XP[limit],unspentTalentPoints:2+limit,
     ...(dungeonRooms.length?{dungeonAuthorityUnchanged:true}:{}),xpInjected:false, dungeonClear:false, guardianVictory:false, operatorWaypointPlacement:true, routeWalked:false};
 }

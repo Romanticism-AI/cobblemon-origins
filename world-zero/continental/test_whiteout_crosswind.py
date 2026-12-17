@@ -28,6 +28,9 @@ def test_authoring(job,proof):
         p=Path(d);build(p,outcome)
         for n in ('load','tick'):
             assert json.loads((p/f'data/minecraft/tags/function/{n}.json').read_text())=={'values':[]}
+        markers=(p/'data/origins_crosswind/function/markers.mcfunction').read_text().splitlines()
+        labels=[line for line in markers if 'run summon text_display' in line]
+        assert len(labels)==4 and all('alignment:"center"' in line for line in labels)
         functions=list(p.rglob('*.mcfunction'))
         assert not any('experience add' in f.read_text() or 'native-victory' in f.read_text()
             or 'execute in cobblemon' in f.read_text() for f in functions)

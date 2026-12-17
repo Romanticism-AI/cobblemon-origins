@@ -221,6 +221,45 @@ def summary(vanilla, fabric):
                     for i, leg in enumerate(legs)))
     rows.append(('Moraine: salida separada por East Inspection Return y regreso',
                  result(bool(vanilla), moraine_return_passed)))
+    whiteout = keys.get('whiteoutRoostWalk')
+    whiteout_passed = None
+    if isinstance(whiteout, dict):
+        witnesses = whiteout.get('witnesses')
+        cues = whiteout.get('cursor')
+        markers = ('LOWER_LEE_LINTEL', 'LEE_COURT', 'OLDER_ENTRY_JOIN', 'PRIMARY_MOUTH', 'GLACIER_REGISTER',
+                   'LENS_GALLERY', 'CROWN_PERCH', 'SOUTH_TURN', 'LEE_RETURN_SPINE', 'RETURN_MOUTH',
+                   'OLDER_RETURN_JOIN', 'LOWER_LEE_LINTEL_ON_RETURN')
+        whiteout_passed = (all(whiteout.get(flag) is True for flag in ('walkedAllThreeRooms', 'usedSeparateReturnMouth',
+                            'roomAuthorityStayedOff', 'noLevelXpOrExpeditionProgress'))
+                           and whiteout.get('midWalkCorrections') == 0
+                           and type(whiteout.get('roofedReturnGroundColumns')) is int
+                           and whiteout['roofedReturnGroundColumns'] > 100
+                           and isinstance(witnesses, dict) and all(isinstance(witnesses.get(k), dict)
+                               and witnesses[k].get('groundedOnServer') is True for k in markers)
+                           and isinstance(cues, dict) and all(isinstance(cues.get(k), dict)
+                               and cues[k].get('firstHit') is True and cues[k].get('lookAwayRejected') is True
+                               for k in ('lowerLeeLintel', 'crownPerchRoof', 'returnMouthRoof')))
+    rows.append(('Whiteout Roost: Crown Perch y vuelta por la galería sur techada', result(bool(vanilla), whiteout_passed)))
+    hoist = keys.get('blackglassHoistWalk')
+    hoist_passed = None
+    if isinstance(hoist, dict):
+        witnesses = hoist.get('witnesses')
+        cue = hoist.get('sight')
+        segments = hoist.get('segments')
+        markers = ('ORIGINAL_WEST_APPROACH', 'OLDER_WEST_ROAD_JOIN', 'DISTINCT_WEST_MOUTH',
+                   'ROOFED_ANCHOR_GALLERY', 'EAST_RETURN_GALLERY', 'DISTINCT_EAST_MOUTH',
+                   'OLDER_EAST_ROAD_JOIN', 'ORIGINAL_EAST_ROAD')
+        hoist_passed = (all(hoist.get(flag) is True for flag in ('separateEastMouth', 'reachedOlderEastRoad',
+                        'roomAuthorityStayedOff', 'noLevelXpOrExpeditionProgress'))
+                        and hoist.get('teleportsOrCorrectionsDuringWalk') == 0
+                        and isinstance(witnesses, dict) and all(isinstance(witnesses.get(k), dict)
+                           and witnesses[k].get('groundedOnServer') is True for k in markers)
+                        and isinstance(cue, dict) and cue.get('firstHit') is True
+                        and cue.get('lookAwayRejected') is True
+                        and isinstance(segments, list) and sum(isinstance(row, dict) and row.get('normalJump') is True
+                                                               for row in segments) == 1)
+    rows.append(('Blackglass Hoist: Anchor Gallery y regreso por boca oriental independiente',
+                 result(bool(vanilla), hoist_passed)))
     trail = keys.get('stormleeFirstHuntWalk')
     gate = trail.get('southGate') if isinstance(trail, dict) else None
     gate_passed = None
@@ -333,7 +372,7 @@ def summary(vanilla, fabric):
     vhash = vanilla.get('sourceZipSha256', '')
     fhash = fabric.get('sourceZipSha256', '')
     match = isinstance(vhash, str) and re.fullmatch('[a-f0-9]{64}', vhash) and vhash == fhash
-    full_suite = None if vanilla.get('scope') == 'stormlee-first-hunt-trail-only' else vanilla.get('passes')
+    full_suite = None if vanilla.get('scope') in ('stormlee-first-hunt-trail-only', 'blackglass-hoist-physical-only', 'whiteout-roost-physical-only') else vanilla.get('passes')
     rows.append(('Ensayo Vanilla de principio a fin', result(bool(vanilla), full_suite)))
     rows.append(('Listener de Reedglass en Fabric; cero jugadores', result(bool(fabric), fabric.get('passes'))))
     rows.append(('Ambos ensayos usaron el mismo ZIP de origen', 'PASS' if match else 'No comprobado'))

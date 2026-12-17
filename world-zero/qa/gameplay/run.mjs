@@ -8,6 +8,7 @@ import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
+import { protocolDiagnostics } from './protocol_diagnostics.mjs'
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
@@ -15,6 +16,8 @@ import { warriorGuard } from './warrior_guard.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { whiteoutRoostWalk } from './whiteout_roost_walk.mjs'
+import { blackglassHoistWalk } from './blackglass_hoist_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
 import { moraineDescent } from './moraine_descent.mjs'
 import { moraineEastReturn } from './moraine_east_return.mjs'
@@ -26,11 +29,13 @@ import { reedglassDatum } from './reedglass_datum.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
-import { zapdosExpedition, moltresExpedition } from './zapdos_expedition.mjs'
+import { fulgarGrounding, fulgarLevelDenial } from './fulgar_grounding.mjs'
+import { zapdosExpedition, moltresExpedition, zapdosEarnFulgarLevel } from './zapdos_expedition.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
 import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
 import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
+import { prepareBlackglassAlias, blackglassAliasContention } from './blackglass_alias_contention.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
@@ -38,6 +43,7 @@ const priestOnly = mode === '--priest-sanctuary-only'
 const talentsOnly = mode === '--level-ten-talents-only'
 const moltresExpeditionOnly = mode === '--moltres-expedition-only'
 const moltresServiceOnly = mode === '--moltres-service-only' || moltresExpeditionOnly
+const fulgarOnly = mode === '--fulgar-grounding-only'
 const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
 const safePoulticeOnly = mode === '--safe-poultice-only'
 const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly || safePoulticeOnly
@@ -46,9 +52,12 @@ const wildWarningMockOnly = mode === '--wildlife-warning-mock-only'
 const warriorOnly = mode === '--warrior-guard-only'
 const alphaRosterOnly = mode === '--alpha-roster-only'
 const stormleeTrailOnly = mode === '--stormlee-trail-only'
-const focused = stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
+const blackglassHoistOnly = mode === '--blackglass-hoist-only'
+const blackglassAliasOnly = mode === '--blackglass-alias-only'
+const whiteoutOnly = mode === '--whiteout-roost-only'
+const focused = blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -56,7 +65,25 @@ assert.match(hash, /^[a-f0-9]{64}$/)
 assert.equal(readFileSync(input('server.properties'), 'utf8'), readFileSync(input('server.properties.example'), 'utf8'))
 assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
+const replacementHash = '41cca0cfe10746a008a49f82f555a8e5d1afb56fdd288c58c57fe99ee6c26786'
+const copperPack = input(`${world}/datapacks/ORIGINS-Canonical-Blackglass-Copper-OFF.zip`)
+const isExactAliasPack = createHash('sha256').update(readFileSync(copperPack)).digest('hex') === replacementHash
+assert.equal(isExactAliasPack, blackglassAliasOnly, 'reviewed replacement runs only with explicit alias mode')
+if (blackglassAliasOnly) {
+  assert.equal(hash, 'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    'alias replacement mode requires the exact reviewed base rehearsal')
+}
+
 const wildMockHash = 'ad88322f3ab00a00fa2b875b385e68d06121a9cf0261ccc4361c10c87f46f721'
+const fulgarHash = '6a19d3faa03e324073908077f8e3585ba1c17b4265cd3aca3df09e4691c667b9'
+const fulgarPack = 'ORIGINS-Fulgar-Grounding-OFF.zip'
+if (fulgarOnly) {
+  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    'only the reviewed five-roles rehearsal can exercise this candidate')
+  const selected = input(`${world}/datapacks/${fulgarPack}`)
+  assert.equal(createHash('sha256').update(readFileSync(selected)).digest('hex'), fulgarHash,
+    'only the reviewed private Fulgar adapter can be used by this mode')
+}
 if (wildWarningMockOnly) {
   const selected = input(`${world}/datapacks/ORIGINS-QA-Mock-Warning-OFF.zip`)
   assert.equal(createHash('sha256').update(readFileSync(selected)).digest('hex'), wildMockHash,
@@ -163,9 +190,18 @@ function near(bot, [x, y, z]) {
   const p = bot.entity?.position
   return p && Math.hypot(p.x - x, p.y - y, p.z - z) < 1
 }
+const transportDiagnostics = protocolDiagnostics()
 let success = false
 try {
   await consoleLine(0, l => /Done \([\d.]+s\)!/.test(l), 'official server startup', 120000)
+  if (fulgarOnly) {
+    const from = lines.length
+    command('datapack list enabled')
+    await consoleLine(from,l=>l.includes('data pack')&&l.includes('file/'+fulgarPack),
+      'exact Fulgar QA overlay enabled on this disposable save',5000)
+    assert.ok(!lines.some(l=>l.includes('Failed to parse')&&l.includes('origins_fulgar_grounding')),
+      'Fulgar QA overlay must have no unresolved advancement or function')
+  }
   assert.ok(!lines.some(line => line.includes('Failed to load function')), 'Vanilla fixture has unresolved functions')
   const entry = 'origins_canonical_discovery:entry/'
   assert.equal(await score('#armed', 'owca_gate'), 0)
@@ -183,13 +219,14 @@ try {
     await prepareStormfern({ command, enable, score, waitUntil })
     await prepareBlackglass({ command, enable, score, waitUntil })
   }
+  if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
   if (moltresServiceOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
-  if (zapdosServiceOnly) {
+  if (zapdosServiceOnly || fulgarOnly) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
@@ -198,6 +235,7 @@ try {
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
+    transportDiagnostics.observe(bot._client)
     const messages = []
     let botError, spawned = false
     bot.on('error', error => { botError = error })
@@ -312,6 +350,16 @@ try {
       return false
     }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
   }
+  if (blackglassAliasOnly) {
+    const [username, code, name, home, cls, role] = realms[2]
+    const first = await adopt(username, code, name, home, cls, role)
+    const second = await adopt('QAMoltres2', code, name, home, cls, role)
+    receipt.checks.blackglassAliasContention = await blackglassAliasContention({ primary: first.bot,
+      alternate: second.bot, command, enable, score, check: assert.ok, waitUntil })
+    receipt.checks.blackglassAliasContention.replacementSha256 = replacementHash
+    await quitBot(second.bot, 'QAMoltres2')
+    await quitBot(first.bot, username)
+  }
   if (moltresServiceOnly) {
     const [username, , , home] = realms[2]
     const { bot } = await adopt(...realms[2])
@@ -350,6 +398,45 @@ try {
       receipt.checks.moltresExpedition.persistedOnReconnect = true
       await quitBot(returnee.bot, username)
     } else await quitBot(again.bot, username)
+  }
+  if (fulgarOnly) {
+    const full = realms[1], second = ['QAFulgar2',...full.slice(1)]
+    async function verifyPanelPress(port,[x,y,z]) {
+      assert.match(port,/^(intake|bypass|ground|release)$/)
+      assert.ok([x,y,z].every(Number.isFinite))
+      const from = lines.length
+      command(`execute in minecraft:overworld positioned ${x} ${y} ${z} run data get entity @e[type=minecraft:interaction,tag=ofrw.port.${port},distance=..0.1,limit=1] interaction`)
+      await consoleLine(from,l=>l.includes('has the following entity data')&&l.includes('timestamp:')&&l.includes('player:'),
+        'native Interaction recorded the negative-control click',3000)
+    }
+    async function verifyLabel(port,[x,y,z],[text,color]) {
+      assert.match(port,/^(intake|bypass|ground|release)$/)
+      assert.match(text,/^[A-Za-z ]+$/)
+      assert.match(color,/^(gold|red|aqua)$/)
+      const from = lines.length
+      command(`execute in minecraft:overworld positioned ${x} ${y+1.5} ${z} run data get entity @e[type=minecraft:text_display,tag=ofrw.label.${port},distance=..0.1,limit=1] text`)
+      await consoleLine(from,l=>l.includes('has the following entity data')&&l.includes(text)&&l.includes(color),
+        'native exact Fulgar label and color '+text,3000)
+    }
+    const common = { command, enable, score, check: assert.ok, waitUntil, confirmStance, verifyPanelPress, verifyLabel, verifyFloor: verifySurveyFloor }
+    const recruit = await adopt(...second)
+    const deniedBelowLevel = await fulgarLevelDenial({ ...common, bot: recruit.bot })
+    async function qualify(bot, home) {
+      const firstService = await stormfernMastery({ ...common, bot, username: bot.username, firstService: true, waitForRegrowth: true })
+      const survey = await zapdosEarnFulgarLevel({ ...common, bot, home },bot.username)
+      await enable('origins_canonical_survey:operator/disarm')
+      assert.equal(await score(bot.username,'owzp_lv'),6)
+      return { firstService, survey }
+    }
+    const secondEarned = await qualify(recruit.bot, full[3])
+    const first = await adopt(...full)
+    const firstEarned = await qualify(first.bot, full[3])
+    receipt.checks.fulgarGrounding = { packSHA256: fulgarHash, deniedBelowLevel, firstEarned, secondEarned,
+      ...await fulgarGrounding({ ...common, bot: first.bot, rival: recruit.bot }) }
+    assert.ok(!lines.some(l=>l.includes('ERROR')&&l.includes('Display entity')),
+      'no vanilla display NBT decoder errors')
+    await quitBot(first.bot,full[0])
+    await quitBot(recruit.bot,second[0])
   }
   if (zapdosServiceOnly) {
     const [username, , , home] = realms[1]
@@ -443,6 +530,18 @@ try {
     await quitBot(witness.bot, witness.bot.username)
     await quitBot(caster.bot, caster.bot.username)
   }
+  if (whiteoutOnly) {
+    receipt.scope = 'whiteout-roost-physical-only'
+    const { bot } = await adopt(...realms[0])
+    receipt.checks.whiteoutRoostWalk = await whiteoutRoostWalk({ bot, command, score, check: assert.ok, waitUntil })
+    await quitBot(bot, bot.username)
+  }
+  if (blackglassHoistOnly) {
+    receipt.scope = 'blackglass-hoist-physical-only'
+    const { bot } = await adopt(...realms[2])
+    receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil })
+    await quitBot(bot, bot.username)
+  }
   if (stormleeTrailOnly) {
     receipt.scope = 'stormlee-first-hunt-trail-only'
     const { bot } = await adopt(...realms[1])
@@ -523,6 +622,7 @@ try {
     if (code === 3) {
       receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
       receipt.checks.cinderlineWalk = await cinderlineWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
+      receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot: again.bot, command, score, check: assert.ok, waitUntil })
     }
     await quitBot(again.bot, username)
   }
@@ -541,6 +641,7 @@ try {
   const ended = await done
   clearTimeout(timer)
   receipt.cleanStop = ended.code === 0 && lines.some(l => l.includes('All dimensions are saved'))
+  receipt.protocolDiagnostics = transportDiagnostics.snapshot()
   receipt.passes = success && receipt.cleanStop
   writeFileSync(resolve(output), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify(receipt))

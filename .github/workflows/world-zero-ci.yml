@@ -33,7 +33,8 @@ jobs:
           python3 world-zero/test_forge_economy.py
           python3 world-zero/combat/private_lab/test_class_action_lab.py
           python3 world-zero/qa/test_private_player_journal.py
-          python3 -m unittest discover -s world-zero/qa -p test_reedglass_headless.py
+          python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
+          python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
@@ -269,6 +270,17 @@ jobs:
           path: world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Compare realm reservations and authored approach parity separately
+        run: |
+          python3 world-zero/qa/realm_route_parity.py world-zero/build/continent/Continental-Audit.json \
+            world-zero/build/regions/Region-Preview-Verification.json \
+            world-zero/build/regions/ORIGINS-Continental-Geometry.zip > "$RUNNER_TEMP/origins-realm-route-parity.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Realm-Route-Parity
+          path: ${{ runner.temp }}/origins-realm-route-parity.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Audit exact starter gathering and repair from the built rehearsal
         run: |
           python3 world-zero/qa/economy/starter_loop_audit.py \
@@ -292,6 +304,31 @@ jobs:
           path: ${{ runner.temp }}/origins-rogue-practice-scope.json
           retention-days: 14
           if-no-files-found: error
+      - name: Compile the separate Blackglass shared-pool candidate on its reviewed fixture
+        if: github.event_name == 'push'
+        run: |
+          out="$RUNNER_TEMP/origins-blackglass-alias-offline"
+          mkdir "$out"
+          f=world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
+          actual="$(sha256sum "$f" | cut -d' ' -f1)"
+          if [[ "$actual" != "$expected" ]]; then
+            printf '%s\n' "Blackglass replacement not built: unreviewed rehearsal bytes." > "$out/UNTESTED.txt"
+            exit 0
+          fi
+          python3 world-zero/moltres/audit_blackglass_alternate_lane.py --evidence-root world-zero/build \
+            --rehearsal "$f" > "$out/survey.json"
+          ORIGINS_EVIDENCE_ROOT=world-zero/build ORIGINS_BLACKGLASS_ALIAS_SURVEY="$out/survey.json" \
+            python3 world-zero/moltres/test_blackglass_alias_candidate.py
+          python3 world-zero/moltres/blackglass_alias_candidate.py "$out/ORIGINS-Blackglass-Alias-Candidate-OFF.zip" \
+            --evidence-root world-zero/build --reviewed-survey "$out/survey.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Blackglass-Shared-Pool-Candidate
+          path: ${{ runner.temp }}/origins-blackglass-alias-offline
+          retention-days: 14
+          if-no-files-found: error
       - name: Pin one verified Mojang server for all disposable Vanilla suites
         run: |
           PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-official-vanilla.jar" <<'PY'
@@ -305,9 +342,26 @@ jobs:
           with Path(sys.argv[1]).open("xb") as stream:
               stream.write(payload)
           PY
+      - name: Compile and verify the separate OFF-by-default Fulgar puzzle
+        run: |
+          F=world-zero/build/dungeons/fulgar
+          M=world-zero/build/continent/Continental-Masks.json.gz
+          python3 world-zero/encounters/test_fulgar_grounding.py "$M" \
+            "$F/Fulgar-Runworks-L6-Sparse-Job.json" "$F/Fulgar-Runworks-L6-Proof.json"
+          python3 world-zero/encounters/audit_fulgar_pack.py --mask "$M" \
+            --job "$F/Fulgar-Runworks-L6-Sparse-Job.json" --proof "$F/Fulgar-Runworks-L6-Proof.json" \
+            --runtime world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --server-jar "$RUNNER_TEMP/origins-official-vanilla.jar" --out "$RUNNER_TEMP/origins-fulgar-offline"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Fulgar-Puzzle-OFF-and-Parser-Evidence
+          path: ${{ runner.temp }}/origins-fulgar-offline
+          retention-days: 14
+          if-no-files-found: error
       - name: Exercise the world with unprivileged Minecraft protocol bots
         run: |
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
+          node --test world-zero/qa/gameplay/test_protocol_diagnostics.mjs
           bash world-zero/qa/gameplay/test.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
             "$RUNNER_TEMP/origins-vanilla-bot-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar"
@@ -623,3 +677,92 @@ jobs:
             world-zero/build/regions/Exploration-Save-Verification.json
           retention-days: 14
           if-no-files-found: error
+
+  cooperative:
+    name: Multiplayer checks on the exact reviewed private fixture
+    needs: articuno
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORIGINS-Private-Rehearsal-Local-Only
+          path: ${{ runner.temp }}/origins-coop/base
+      - name: Match immutable rehearsal before staging any client
+        id: approved
+        run: |
+          path="$RUNNER_TEMP/origins-coop/base/ORIGINS-Private-Rehearsal.zip"
+          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
+          actual="$(sha256sum "$path" | cut -d' ' -f1)"
+          if [[ "$actual" == "$expected" ]]; then
+            echo "match=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "match=no" >> "$GITHUB_OUTPUT"
+            printf '%s\n' "Fulgar and alternate Blackglass faces were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
+            printf '{"schema":"origins/exact-cooperative-tests-skipped/1","passes":null,"expected":"%s","actual":"%s"}\n' \
+              "$expected" "$actual" > "$RUNNER_TEMP/origins-coop-skip.json"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Fulgar-Puzzle-OFF-and-Parser-Evidence
+          path: ${{ runner.temp }}/origins-coop/fulgar
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Blackglass-Shared-Pool-Candidate
+          path: ${{ runner.temp }}/origins-coop/blackglass
+      - name: Prepare locked Minecraft server and unprivileged clients
+        id: transport
+        if: steps.approved.outputs.match == 'yes'
+        run: |
+          npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
+          PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-coop/server.jar" <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from verify_with_minecraft import SERVER_SHA256, server
+          jar = server()
+          if sha256(jar).hexdigest() != SERVER_SHA256:
+              raise SystemExit("Official Minecraft server checksum mismatch")
+          with Path(sys.argv[1]).open("xb") as output:
+              output.write(jar)
+          PYTHON
+      - name: Exercise two separate Fulgar progress ledgers and the dry retreat
+        timeout-minutes: 7
+        if: steps.approved.outputs.match == 'yes'
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_fulgar_grounding.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/fulgar/ORIGINS-Fulgar-Grounding-OFF.zip" "$RUNNER_TEMP/origins-coop-fulgar-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Exercise cross-face Blackglass competition and natural regeneration
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_blackglass_alias.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-blackglass-proof.json" "$d/server.jar" \
+            "$d/blackglass/ORIGINS-Blackglass-Alias-Candidate-OFF.zip" --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Exact-Cooperative-Evidence
+          path: ${{ runner.temp }}/origins-coop-*.json
+          retention-days: 14
+          if-no-files-found: warn

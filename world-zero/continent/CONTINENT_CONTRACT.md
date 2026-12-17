@@ -21,3 +21,26 @@ A content entry belongs to a confirmed surface/volume, not to a marker. A hunt p
 ## Check before composing
 
 `audit_layout.py` validates proposed signed masks, overlap and connected chunk edges, bounds/fill, adjacency graph parity, and milestone ordering. It is read-only: generates no land and enables no realms. Its reported steps are unverified estimates until the routes are walked through blocks and in Minecraft. Sparse authoring will load only proven placement chunks; territorial metadata must not generate an enormous slab across the ocean or outside authored geography. Actual cells, live progression, and visual/client evidence are tracked independently.
+
+
+## Current authored approach counts (not client travel times)
+
+The exact dry geometry rehearsal reports these as movement transitions
+from each sanctuary, using the authored columns. Mojang's decoder
+accepted the source geometry; a path solver, not a player, counted
+the transitions. This table does not mean the surrounding reserved
+territory is physically built.
+
+| Realm | Level 3 | Level 6 | Level 10 |
+|---|---:|---:|---:|
+| Articuno | 1,941 | 3,724 | 5,387 |
+| Zapdos | 2,076 | 4,100 | 6,287 |
+| Moltres | 2,023 | 4,040 | 6,257 |
+
+The largest/smallest gap at those milestones is 6.96%, 10.10% and
+16.71%, below the 30% approach target. The separate reserved irregular
+territory masks differ by 10.93%, below the 25% reserve target. GitHub
+CI recomputes both in separate named report sections via
+`qa/realm_route_parity.py`. A whole route under normal player control,
+density of interesting places, final client art and fights remain distinct
+checks, not outcomes inferred from these totals.

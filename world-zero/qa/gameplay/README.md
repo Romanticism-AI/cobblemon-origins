@@ -139,3 +139,31 @@ bash world-zero/qa/gameplay/test.sh /ruta/ORIGINS-Private-Rehearsal.zip /tmp/ori
 Opcional: tercer argumento con copia local del JAR oficial fijado. No se
 acepta una partida existente. El test escribe EULA sólo dentro de su carpeta
 temporal y esa carpeta no se distribuye.
+
+**Blackglass Hoist (Moltres)** comprueba el hito canónico L6, no el antiguo
+laboratorio local ni la mina de profesión. El cliente Adventure de nivel
+1 se coloca una vez en el camino oeste previo a ambas entradas. Baja a
+Anchor Gallery, atraviesa el ramal oriental y vuelve al camino anterior
+por una boca distinta, con un salto de un bloque en la galería. Se
+confirman ambos contactos por separado, con sus bloques reales de
+soporte, y se comprueban la cubierta de basalto, los dos pozos de luz y
+una veta de calcita desde los ojos del jugador. No hay atribución de
+nivel, XP, acceso, jefe ni victoria. El recorrido termina en el camino
+exterior oriental, no vuelve al punto inicial.
+
+```sh
+bash world-zero/qa/gameplay/test_blackglass_hoist.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```
+
+**Whiteout Roost (Articuno)** recorre las tres salas canónicas: Glacier
+Register, Lens Gallery y Crown Perch. Comienza con una sola colocación
+en el dintel inferior del camino previo, camina hasta la entrada y
+vuelve al mismo dintel por la galería sur techada y una boca separada.
+Las comprobaciones de posición y visión distinguen el dintel, la bóveda
+de Crown Perch y la cubierta de retorno. No prueba el sendero superior
+del circo, una tormenta, la admisión ni al guardián. Usa el ensayo
+enfocado para mantener separadas estas mediciones del cierre de la alfa.
+
+```sh
+bash world-zero/qa/gameplay/test_whiteout_roost.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```

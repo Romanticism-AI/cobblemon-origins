@@ -17,6 +17,33 @@ from rehearsal_doctor import inspect as inspect_rehearsal
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = json.loads((ROOT / 'platform/platform-lock.json').read_text())['artifacts']
 
+# Byte-identical launch artifacts from a previously verified Fabric 1.1.2
+# bootstrap. No remapped mods, config, world, keys or saved sessions are copied.
+BOOTSTRAP_CACHE = {
+    '1.21.1-server.jar': 'e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb',
+    'fabric-loader-server-0.20.1-minecraft-1.21.1.jar': '01e76d3036cf4634cc370258eef3cef8053b7a15de14e74244aedbb25b0a1f3e',
+}
+
+
+def stage_bootstrap_cache(substrate, root):
+    fabric = substrate / '.fabric'
+    location = fabric / 'server'
+    if fabric.is_symlink() or location.is_symlink():
+        raise ValueError('Fabric bootstrap cache cannot be redirected')
+    sources = {name: location/name for name in BOOTSTRAP_CACHE}
+    if not any(p.exists() or p.is_symlink() for p in sources.values()):
+        return False
+    for name, path in sources.items():
+        if path.is_symlink() or not path.is_file():
+            raise ValueError('Incomplete Fabric bootstrap cache')
+        evidence.exact(path, BOOTSTRAP_CACHE[name])
+    destination = root / '.fabric/server'
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, path in sources.items():
+        shutil.copyfile(path, destination/name)
+    return True
+
+
 
 def extract(archive, root):
     with ZipFile(archive) as source:
@@ -57,6 +84,7 @@ def run(archive, substrate, sidecar, dungeons):
             cached = substrate / folder
             if cached.is_dir():
                 shutil.copytree(cached, root / folder)
+        used_cache = stage_bootstrap_cache(substrate, root)
         digest = sha256(sidecar.read_bytes()).hexdigest()
         shutil.copyfile(sidecar, root / 'mods' / evidence.SIDECAR)
         config = root / 'config' / 'origins-guardian-private'
@@ -122,7 +150,7 @@ def run(archive, substrate, sidecar, dungeons):
         except ValueError as exc:
             raise RuntimeError(f'Native no-client evidence rejected: {exc}') from exc
         return {**report, 'sourceZipSha256': sha256(archive.read_bytes()).hexdigest(),
-                'sidecarSha256': digest}
+                'sidecarSha256': digest, 'verifiedBootstrapCacheUsed': used_cache}
 
 
 if __name__ == '__main__':

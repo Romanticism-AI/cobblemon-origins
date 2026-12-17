@@ -2,7 +2,6 @@
 // Console only arms approved packs, plants approved terrain hosts without a
 // connected client, and positions the unprivileged test character at reviewed
 // sites. No inventory, XP, profession, or wear ledger is written by console.
-const BOT = 'QAZapdos';
 const HOME = [672, 79, 290];
 // Points from the exact canonical first-service proof in the rehearsal.
 const CONTRACT_POINTS = {approach:[919,69,615],margin:[959,67,612]};
@@ -39,9 +38,9 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false}) {
-  check(bot.username===BOT && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
-  const current=obj=>score(BOT,obj);
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false}) {
+  check(['QAZapdos','QAFulgar2'].includes(username) && bot.username===username && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
+  const current=obj=>score(username,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
   const inventory=(name,model)=>bot.inventory.items().filter(e=>matches(e,name,model));
   const count=(name,model)=>inventory(name,model).reduce((n,e)=>n+e.count,0);
@@ -50,7 +49,7 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
   const poultice=()=>count('paper',423242);
   async function at(feet) {
     const target=centered(feet);
-    await command(`tp ${BOT} ${target.join(' ')}`);
+    await command(`tp ${username} ${target.join(' ')}`);
     await waitUntil(()=>dist(bot.entity.position,target)<.65,`reviewed feet ${feet.join(' ')}`);
     await sleep(350);
   }
@@ -110,7 +109,7 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     }
     await waitUntil(()=>fiber()===finalFiber,`genuine harvested Stormfern Fiber ${finalFiber}`);
   }
-  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1);
+  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1,waitForRegrowth);
   await at(HOME);
   const progression=await current('owzp_xp');
   const level=await current('owzp_lv');
