@@ -232,58 +232,6 @@ jobs:
           path: world-zero/build/canonical-runtime/rift-ring-art
           retention-days: 14
           if-no-files-found: error
-      - name: Compile and verify optional native Pidgey Bond without installing it
-        run: |
-          B="$RUNNER_TEMP/origins-party-bond"
-          LOADER="$RUNNER_TEMP/origins-guardian/loader.jar"
-          S=world-zero/wildlife/bond
-          R=world-zero/build/canonical-runtime
-          mkdir -p "$B/classes" "$B/payload"
-          python3 "$S/build_party_bond.py" --catalog "$RUNNER_TEMP/stage-ii.json" \
-            --loader "$LOADER" --javac "$(command -v javac)" \
-            --jar "$B/payload/ORIGINS-Pidgey-PartyBond-Optional.jar" \
-            --pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip"
-          javac -Werror -Xlint:all --release 21 -cp "$LOADER" -d "$B/classes" "$S"/*.java
-          java -cp "$B/classes:$LOADER" origins.partybond.PartyBondTest
-          java -cp "$B/classes:$LOADER" origins.partybond.AbraLeadTest
-          ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
-            python3 -m unittest discover -s "$S" -p 'test_*.py' -q
-          python3 "$S/build_quick_practice.py" --catalog "$RUNNER_TEMP/stage-ii.json" \
-            --proof world-zero/build/hunts/Frostpine-Hollow-Proof.json \
-            --job world-zero/build/hunts/Frostpine-Hollow-Sparse-Job.json \
-            --out "$B/payload/ORIGINS-Pidgey-Quick-Practice-OFF.zip"
-          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
-            --addon-pack "$R/ORIGINS-Canonical-Arrival-OFF.zip" \
-            --addon-pack "$R/ORIGINS-Canonical-Class-OFF.zip" \
-            --addon-pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip" \
-            --addon-pack "$B/payload/ORIGINS-Pidgey-Quick-Practice-OFF.zip"
-          cp "$S/PRIVATE_PARTY_BOND.md" "$S/PRIVATE_QUICK_PRACTICE.md" "$B/payload/"
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
-        with:
-          name: ORIGINS-Optional-Pidgey-Bond-Private-Only
-          path: ${{ runner.temp }}/origins-party-bond/payload
-          retention-days: 14
-          if-no-files-found: error
-      - name: Validate optional Abra ownership observation without granting equipment
-        run: |
-          B="$RUNNER_TEMP/origins-abra-observation"
-          R=world-zero/build/canonical-runtime
-          mkdir -p "$B"
-          python3 world-zero/wildlife/bond/build_abra_observation.py --catalog "$RUNNER_TEMP/stage-ii.json" \
-            --out "$B/ORIGINS-Abra-Observation-OFF.zip"
-          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
-            --addon-pack "$R/ORIGINS-Canonical-Arrival-OFF.zip" \
-            --addon-pack "$R/ORIGINS-Canonical-Class-OFF.zip" \
-            --addon-pack "$B/ORIGINS-Abra-Observation-OFF.zip"
-          cp world-zero/wildlife/bond/PRIVATE_ABRA_OBSERVATION.md "$B/"
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push'
-        with:
-          name: ORIGINS-Optional-Abra-Observation-Private-Only
-          path: ${{ runner.temp }}/origins-abra-observation
-          retention-days: 14
-          if-no-files-found: error
       - name: Build the fresh local-only rehearsal save
         run: |
           mkdir -p world-zero/build/private-rehearsal
@@ -345,6 +293,58 @@ jobs:
         run: |
           python3 world-zero/qa/gameplay/summary.py "$RUNNER_TEMP/origins-vanilla-bot-proof.json" \
             "$RUNNER_TEMP/origins-fabric-no-client-proof.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Compile and verify optional native Pidgey Bond without installing it
+        run: |
+          B="$RUNNER_TEMP/origins-party-bond"
+          LOADER="$RUNNER_TEMP/origins-guardian/loader.jar"
+          S=world-zero/wildlife/bond
+          R=world-zero/build/canonical-runtime
+          mkdir -p "$B/classes" "$B/payload"
+          python3 "$S/build_party_bond.py" --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --loader "$LOADER" --javac "$(command -v javac)" \
+            --jar "$B/payload/ORIGINS-Pidgey-PartyBond-Optional.jar" \
+            --pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip"
+          javac -Werror -Xlint:all --release 21 -cp "$LOADER" -d "$B/classes" "$S"/*.java
+          java -cp "$B/classes:$LOADER" origins.partybond.PartyBondTest
+          java -cp "$B/classes:$LOADER" origins.partybond.AbraLeadTest
+          ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 -m unittest discover -s "$S" -p 'test_*.py' -q
+          python3 "$S/build_quick_practice.py" --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --proof world-zero/build/hunts/Frostpine-Hollow-Proof.json \
+            --job world-zero/build/hunts/Frostpine-Hollow-Sparse-Job.json \
+            --out "$B/payload/ORIGINS-Pidgey-Quick-Practice-OFF.zip"
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
+            --addon-pack "$R/ORIGINS-Canonical-Arrival-OFF.zip" \
+            --addon-pack "$R/ORIGINS-Canonical-Class-OFF.zip" \
+            --addon-pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip" \
+            --addon-pack "$B/payload/ORIGINS-Pidgey-Quick-Practice-OFF.zip"
+          cp "$S/PRIVATE_PARTY_BOND.md" "$S/PRIVATE_QUICK_PRACTICE.md" "$B/payload/"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Optional-Pidgey-Bond-Private-Only
+          path: ${{ runner.temp }}/origins-party-bond/payload
+          retention-days: 14
+          if-no-files-found: error
+      - name: Validate optional Abra ownership observation without granting equipment
+        run: |
+          B="$RUNNER_TEMP/origins-abra-observation"
+          R=world-zero/build/canonical-runtime
+          mkdir -p "$B"
+          python3 world-zero/wildlife/bond/build_abra_observation.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$B/ORIGINS-Abra-Observation-OFF.zip"
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
+            --addon-pack "$R/ORIGINS-Canonical-Arrival-OFF.zip" \
+            --addon-pack "$R/ORIGINS-Canonical-Class-OFF.zip" \
+            --addon-pack "$B/ORIGINS-Abra-Observation-OFF.zip"
+          cp world-zero/wildlife/bond/PRIVATE_ABRA_OBSERVATION.md "$B/"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Optional-Abra-Observation-Private-Only
+          path: ${{ runner.temp }}/origins-abra-observation
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify the separate opt-in Frostpine native pilot
         run: |
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json"\

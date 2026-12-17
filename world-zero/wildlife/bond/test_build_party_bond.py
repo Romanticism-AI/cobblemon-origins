@@ -14,9 +14,9 @@ class PackTests(unittest.TestCase):
         for phrase in ("add owbo.ready","summon ","damage ","give ","teleport "," xp "):
             self.assertNotIn(phrase,actions)
 
-    @unittest.skipUnless(os.environ.get("ORIGINS_CANONICAL_ROOT"),"requires pinned catalogue")
+    @unittest.skipUnless(os.environ.get("ORIGINS_CANONICAL_CATALOG"),"requires pinned catalogue")
     def test_pinned_user_approved_catalogue(self):
-        row=catalogue(Path(os.environ["ORIGINS_CANONICAL_ROOT"])/"catalog.json")
+        row=catalogue(Path(os.environ["ORIGINS_CANONICAL_CATALOG"]))
         self.assertEqual((row["id"],row["approval"]),("F004","user_approved"))
         self.assertTrue(pack(row))
 
