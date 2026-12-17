@@ -132,6 +132,17 @@ def summary(vanilla, fabric):
                         and upper.get('grantXp') is False and upper.get('teleportsOrCorrections') == 0)
     rows.append(('Stormlee: Upper Freight Bend y regreso por cuatro tramos del camino',
                  result(bool(vanilla), upper_passed)))
+    turn = keys.get('rushwaterFloodscar')
+    scar = turn.get('chalkScar') if isinstance(turn, dict) else None
+    chalk_checked = None
+    if isinstance(scar, dict):
+        witnesses = scar.get('witnesses')
+        chalk_checked = (scar.get('calcite') == [928, 71, 586, 'calcite']
+                         and isinstance(witnesses, list) and len(witnesses) == 2
+                         and all(isinstance(row, dict) and row.get('firstHitCalcite') is True
+                                 and row.get('lookAwayRejected') is True for row in witnesses))
+    rows.append(('Rushwater: Chalk Scar visible en el desvío de recolección',
+                 result(bool(vanilla), chalk_checked)))
     iceglass = keys.get('iceglassOptics')
     expedition = iceglass.get('expedition') if isinstance(iceglass, dict) else None
     expedition_passed = None

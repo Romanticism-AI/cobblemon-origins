@@ -40,3 +40,22 @@ local reachable foot-cell count and distances to the habitat, exit, and
 every ground candidate before and after composing the snag. The original
 resource host/stance pairs, ground and dry retreat stay untouched. It
 does not add working water, creatures, resources, or services.
+
+## Chalk Scar: the Clay Shelf departure
+
+The snag identifies the hunt entrance, not a gatherable. Once inside the
+hunt, the first reachable Stormfern is the **Clay Shelf** stance
+`(928,71,580)`, 43 dry steps from the inner entrance. The other two
+stances are 50 and 69. Before that decision there is a short, separate
+faded calcite exposure in the clay/tuff bank. It rises toward the shelf,
+rather than adding another sign, snag, lamp, or path. The closest scar
+voxel is six blocks south of the stance, not on the resource.
+
+The scar adds 27 blocks in three previously unowned columns, outside the
+retained water preview. Its existing approach-eye stands are
+`(917,69,593)` and `(919,70,586)`, each with a clear block-space line
+to exposed calcite at `(928,71,586)`. The bank marker is not a resource
+or climbable ledge. The native builder proves unchanged dry access to the
+three exact Stormfern stances, all hunt candidates, and the separate
+retreat. It does not change any source-reviewed hunt, resource, or water
+pins. These checks do not claim a rendered client review.
