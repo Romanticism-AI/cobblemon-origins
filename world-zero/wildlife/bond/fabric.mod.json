@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1, "id": "origins_party_bond_private", "version": "0.1.0",
+  "name": "ORIGINS Private Pidgey Party Bond", "environment": "server",
+  "entrypoints": {"main": ["origins.partybond.PidgeyPartyBond"]},
+  "depends": {"fabricloader": ">=0.18.4", "minecraft": "=1.21.1", "java": ">=21",
+                "fabric-lifecycle-events-v1": "*", "cobblemon": "=1.8.4+1.21.1"}
+}

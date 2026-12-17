@@ -9,4 +9,5 @@ PACKS=(
     'ORIGINS-Canonical-Starter-Service-OFF.zip','ORIGINS-Canonical-Repair-Kit-OFF.zip',
     'ORIGINS-Canonical-Drills-OFF.zip','ORIGINS-Field-Signs-OFF.zip',
     'ORIGINS-Canonical-Discovery-OFF.zip','ORIGINS-Canonical-Expedition-XP-OFF.zip',
+    'ORIGINS-Canonical-Talents-OFF.zip','ORIGINS-Canonical-Rift-Ring-OFF.zip',
 )

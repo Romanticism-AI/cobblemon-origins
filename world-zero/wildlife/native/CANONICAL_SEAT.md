@@ -117,3 +117,22 @@ save can leave a receipt without the tag; no startup replay, backfill or
 re-mint is performed. The operator can retain the signed receipt separately
 for diagnosis. This is a private solo completion marker, not public raid,
 loot, XP, egg or faction progression.
+
+### Earned private return debrief
+
+In the existing opt-in `canonical_flag` rehearsal, a real, freshly receipted
+solo clear queues an in-memory return debrief for that exact participant.
+The debrief records `origins.reedglass_solo_debrief` and shows a short system
+notice only when that authenticated Adventure player is standing inside the
+exact reviewed return block **(1503, 69, 681)** in the Overworld. Loaded
+support and headroom, alive state, Zapdos allegiance, no arrival protection
+and current canonical Arrival/Class/room gates are rechecked. Merely reading
+a journal, changing a tag or step score, loading a historical receipt, or
+walking past that socket without such a victory does not queue a debrief.
+
+The tag survives normal player saves and makes a second notice impossible.
+An interrupted pending debrief is not reconstructed on restart. A later real
+newly receipted solo victory in an authorized private rehearsal can queue it
+again if the player has never completed it. This is a return recognition
+only: Reedglass's catalog has no approved reward policy or egg, and the
+proposed Fulgar unlock is not enabled.

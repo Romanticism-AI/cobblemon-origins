@@ -97,6 +97,16 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             survey=output/'ORIGINS-Canonical-Expedition-XP-OFF.zip'
             command(ROOT/'canonical_exploration_xp.py',placement,survey)
             archives.append(survey)
+            talents=output/'ORIGINS-Canonical-Talents-OFF.zip'
+            command(ROOT/'canonical_talent_tree.py',talents)
+            archives.append(talents)
+            ring=output/'ORIGINS-Canonical-Rift-Ring-OFF.zip'
+            command(ROOT/'canonical_rift_ring.py',catalog,ring)
+            archives.append(ring)
+            ring_art=output/'rift-ring-art'
+            command(ROOT/'regional/build_rift_ring_art.py','--gear',ring,'--out',ring_art)
+            client_assets.extend(ring_art/n for n in ('ORIGINS-Rift-Ring-Resource-Pack.zip',
+                                                       'ORIGINS-Rift-Ring-Blockbench.zip','Rift-Ring-Art-Proof.json'))
     if java:
         if not core:
             raise ValueError('Parser-check requires already built exact World Zero reference core')
@@ -126,6 +136,9 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         if region_proof:zip_item(z,'READ-DISCOVERY.md',(ROOT/'CANONICAL-DISCOVERY.md').read_bytes())
         if region_proof and evidence_root:
             zip_item(z,'READ-SURVEY-XP.md',(ROOT/'CANONICAL-EXPEDITION-XP.md').read_bytes())
+            zip_item(z,'READ-TALENTS.md',(ROOT/'CANONICAL-TALENTS.md').read_bytes())
+            zip_item(z,'READ-RIFT-RING.md',(ROOT/'CANONICAL-RIFT-RING.md').read_bytes())
+            zip_item(z,'READ-DROP-TABLES.md',(ROOT/'wildlife/CANONICAL_DROP_TABLES.md').read_bytes())
         if parser_substitutions:zip_item(z,'READ-FIELD-SIGNS.md',(ROOT/'wildlife/CANONICAL_FIELD_SIGNS.md').read_bytes())
         if evidence_root:
             zip_item(z,'READ-STORMFERN.md',(ROOT/'CANONICAL-STORMFERN.md').read_bytes())

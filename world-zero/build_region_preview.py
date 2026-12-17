@@ -15,6 +15,7 @@ from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
+from moltres.scoria_survey_gantry import compose as scoria_survey
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
@@ -99,6 +100,12 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                                  hunts/'Ashford-Ember-Scrape-Sparse-Job.json',
                                  hunts/'Ashford-Ember-Scrape-Proof.json',dry)
         dry.update(unpack(overlay[0]))
+    survey=None
+    if hunts and fields:
+        survey=scoria_survey(continent/'Continental-Masks.json.gz',named_sources['scoria_field'],
+                             hunts/'Ashford-Ember-Scrape-Sparse-Job.json',dry)
+        dry.update(unpack(survey[0]))
+        field_positions.append(tuple(survey[1]['feet']))
     sites={'stillwing':tuple(new_proof['stillwing']['arrival']),
            'stormlee':tuple(new_proof['folded_slate']['court_spawn']),
            'emberwell':tuple(new_proof['emberwell']['arrival'])}
@@ -127,6 +134,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
             wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
             export_jobs.append(wayfinding)
+        if survey:
+            gantry=Path(tmp)/'Scoria-Survey-Gantry-Sparse-Job.json'
+            gantry.write_text(json.dumps(survey[0],separators=(',',':'))+'\n')
+            export_jobs.append(gantry)
         result=export(continent/'Continental-Masks.json.gz',export_jobs,output,neutral_pairs)
     if java:
         argv=[sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),str(output),'--java',java]
@@ -140,9 +151,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    neutral_to_sanctuary_dry_steps=distances,milestone_approaches_reachable=len(milestones),
                    hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
-                   wilderness_fields=field_count,wilderness_walk_points=len(field_positions),
+                   wilderness_fields=field_count,wilderness_walk_points=len(field_positions)-bool(survey),
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
     if overlay:summary['hunt_wayfinding']=overlay[1]
+    if survey:summary['scoria_survey_gantry']=survey[1]
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

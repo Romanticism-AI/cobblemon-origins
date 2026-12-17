@@ -43,6 +43,8 @@ def attach(rows,fn,select,call):
             out.extend([
                 'execute if entity @s[tag=origins.reedglass_solo_clear] run '+
                 text('Reedglass Sluice · native solo clear recorded.','green'),
+                'execute if entity @s[tag=origins.reedglass_solo_debrief] run '+
+                text('Reedglass Sluice · return confirmed.','green'),
                 'execute unless entity @s[tag=origins.reedglass_solo_clear] run '+
                 text('Reedglass Sluice · no native solo clear recorded.')])
         for w in dungeon:

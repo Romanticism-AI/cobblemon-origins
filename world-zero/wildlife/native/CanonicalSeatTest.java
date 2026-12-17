@@ -88,6 +88,22 @@ final class CanonicalSeatTest {
         seatsValid[0]=true;
         current[0]=c.binding().expires();
         require(late.active(entity,creature).isEmpty() && opens[0]==4); // Can't renew expired binding.
+        var debrief=new FabricGuardianMod.ReturnDebrief();
+        UUID own=c.first(), outsider=UUID.fromString(u(99));
+        require(!debrief.ready(own,true,true)); // Geometry and hand-written tags cannot queue it.
+        debrief.earned(own,false);
+        require(debrief.pending()==null);
+        debrief.earned(own,true);
+        debrief.earned(outsider,true); // Cannot replace an existing solo return claim.
+        require(!debrief.ready(outsider,true,true) && !debrief.ready(own,false,true)
+            && !debrief.ready(own,true,false) && debrief.ready(own,true,true));
+        debrief.completed(outsider);
+        require(debrief.ready(own,true,true));
+        debrief.completed(own);
+        require(!debrief.ready(own,true,true));
+        require(FabricGuardianMod.foot(1503.0,1503) && FabricGuardianMod.foot(1503.999,1503)
+            && !FabricGuardianMod.foot(1504.0,1503) && !FabricGuardianMod.foot(Double.NaN,1503)
+            && !FabricGuardianMod.foot(-1503.0,1503));
         canonical.setProperty("secondPlayer",u(2));
         try { FabricGuardianMod.Config.parse(canonical,now); throw new AssertionError("no native canonical duo");}
         catch(IllegalArgumentException expected) { }

@@ -20,6 +20,7 @@ public final class FabricGuardianMod implements ModInitializer {
     private static final Set<PosixFilePermission> PRIVATE = Set.of(
         PosixFilePermission.OWNER_READ,PosixFilePermission.OWNER_WRITE);
     private AutoCloseable subscription;
+    private NativeFlag nativeDebrief;
     private static final System.Logger LOG = System.getLogger("ORIGINS guardian private");
 
     @Override public void onInitialize() {
@@ -49,6 +50,10 @@ public final class FabricGuardianMod implements ModInitializer {
                 root.resolve("Reedglass-Sluice-L3-Proof.json"),root.resolve("Reedglass-Sluice-L3-Sparse-Job.json"));
             byte[] key = privateFile(root.resolve("receipt.key"),32);
             var spool = new Spool(root.resolve("inbox"));
+            if (clear) installEvent("ServerTickEvents","END_SERVER_TICK","EndTick",server -> {
+                var flag=nativeDebrief;
+                if (flag!=null) flag.visitReturn(server);
+            });
             installEvent("SERVER_STARTED","ServerStarted",server -> {
                 try {
                     ReceiptAuthority.ServerView view = late
@@ -60,9 +65,11 @@ public final class FabricGuardianMod implements ModInitializer {
                         ? ReceiptAuthority.privateCanonicalClear(view,spool::persistFresh,key,flag::authenticated,flag::mark)
                         : ReceiptAuthority.privateRuntime(view,spool,key);
                     subscription=GuardianEvidence.openPrivate(authority,FabricGuardianMod.class.getClassLoader());
+                    nativeDebrief=flag;
                 } catch (ReflectiveOperationException|RuntimeException e) { fail(); }
             });
             installEvent("SERVER_STOPPING","ServerStopping",server -> {
+                nativeDebrief=null;
                 if (subscription!=null) try { subscription.close(); }
                 catch (Exception e) { fail(); }
                 finally { subscription=null; }
@@ -93,7 +100,10 @@ public final class FabricGuardianMod implements ModInitializer {
             throw new IOException("room evidence mismatch");
     }
     static void installEvent(String field,String name,Consumer<Object> listener) throws ReflectiveOperationException {
-        var c=Class.forName("net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents");
+        installEvent("ServerLifecycleEvents",field,name,listener);
+    }
+    static void installEvent(String family,String field,String name,Consumer<Object> listener) throws ReflectiveOperationException {
+        var c=Class.forName("net.fabricmc.fabric.api.event.lifecycle.v1."+family);
         var callback=Class.forName(c.getName()+"$"+name);
         var proxy=Proxy.newProxyInstance(callback.getClassLoader(),new Class<?>[]{callback},(self,method,args) -> {
             if (method.getDeclaringClass()==Object.class) return switch(method.getName()) {
@@ -193,17 +203,20 @@ public final class FabricGuardianMod implements ModInitializer {
     }
     /** Exact support coordinates from the hash-bound Reedglass sparse job. */
     record Pad(int x,int y,int z,String floor) {}
+    static final Pad REEDGLASS_RETURN=new Pad(1503,69,681,"minecraft:polished_tuff");
     static final List<Pad> REEDGLASS = List.of(
         new Pad(1499,69,673,"minecraft:polished_tuff"),
-        new Pad(1503,69,681,"minecraft:polished_tuff"),
+        REEDGLASS_RETURN,
         new Pad(1509,69,672,"minecraft:stone_bricks"));
     @FunctionalInterface interface BlockReader { String at(int x,int y,int z) throws ReflectiveOperationException; }
     static boolean exactWitnesses(BlockReader reader) throws ReflectiveOperationException {
-        for (var p:REEDGLASS)
-            if (!p.floor.equals(reader.at(p.x,p.y-1,p.z))
-                || !"minecraft:air".equals(reader.at(p.x,p.y,p.z))
-                || !"minecraft:air".equals(reader.at(p.x,p.y+1,p.z))) return false;
+        for (var p:REEDGLASS) if (!exactPad(reader,p)) return false;
         return true;
+    }
+    static boolean exactPad(BlockReader reader,Pad p) throws ReflectiveOperationException {
+        return p.floor.equals(reader.at(p.x,p.y-1,p.z))
+            && "minecraft:air".equals(reader.at(p.x,p.y,p.z))
+            && "minecraft:air".equals(reader.at(p.x,p.y+1,p.z));
     }
     static final class NativeBlocks {
         private final Constructor<?> pos;
@@ -368,12 +381,28 @@ public final class FabricGuardianMod implements ModInitializer {
             && p.applyAsInt("ocs_deaths")==p.applyAsInt("ocs_dm") && p.applyAsInt("ocs_stage")==4;
     }
     static final String REEDGLASS_CLEAR_TAG = "origins.reedglass_solo_clear";
+    static final String REEDGLASS_DEBRIEF_TAG = "origins.reedglass_solo_debrief";
+    private static final String DEBRIEF_MESSAGE="Reedglass Sluice: regresaste por la salida seca. "
+        + "Expedition Brief registra tu regreso tras la victoria en solitario.";
+    static final class ReturnDebrief {
+        private UUID pending;
+        UUID pending(){return pending;}
+        void earned(UUID id,boolean canDebrief){if (canDebrief && pending==null) pending=id;}
+        boolean ready(UUID id,boolean authorized,boolean exactReturn){
+            return id!=null && id.equals(pending) && authorized && exactReturn;
+        }
+        void completed(UUID id){if (id.equals(pending)) pending=null;}
+    }
 
     /** One fixed, idempotent vanilla player tag. No generic commands or rewards. */
     static final class NativeFlag {
         private final Object server;
         private final Field handler, connection, interactionManager;
-        private final Method local, open, addTag;
+        private final Method local, open, addTag, literal, chat, objective, score, readScore, namedHolder;
+        private final Object board;
+        private final NativeBlocks blocks;
+        private final ReturnDebrief debrief=new ReturnDebrief();
+        private int ticks;
         NativeFlag(Object server) throws ReflectiveOperationException {
             this.server=server;
             if (!Class.forName("net.minecraft.class_3176").isInstance(server)
@@ -387,6 +416,16 @@ public final class FabricGuardianMod implements ModInitializer {
             local=conn.getMethod("method_10756");
             open=conn.getMethod("method_10758");
             addTag=playerClass.getMethod("method_5780",String.class);
+            var text=Class.forName("net.minecraft.class_2561");
+            literal=text.getMethod("method_43470",String.class);
+            chat=playerClass.getMethod("method_7353",text,boolean.class);
+            blocks=new NativeBlocks();
+            board=View.call(server,"method_3845");
+            var holders=Class.forName("net.minecraft.class_9015");
+            namedHolder=holders.getMethod("method_55422",String.class);
+            objective=board.getClass().getMethod("method_1170",String.class);
+            score=board.getClass().getMethod("method_55430",holders,Class.forName("net.minecraft.class_266"));
+            readScore=Class.forName("net.minecraft.class_9013").getMethod("method_55397");
         }
         private Object authenticatedPlayer(UUID id) throws ReflectiveOperationException {
             if (!View.serverThread(server) || !Boolean.TRUE.equals(View.call(server,"method_3828"))) return null;
@@ -408,9 +447,50 @@ public final class FabricGuardianMod implements ModInitializer {
         void mark(UUID id) {
             try {
                 var player=authenticatedPlayer(id);
-                if (player!=null) addTag.invoke(player,REEDGLASS_CLEAR_TAG);
+                if (player==null) return;
+                var tags=(Set<?>)View.call(player,"method_5752");
+                boolean clear=tags.contains(REEDGLASS_CLEAR_TAG)
+                    || Boolean.TRUE.equals(addTag.invoke(player,REEDGLASS_CLEAR_TAG));
+                debrief.earned(id,clear && !tags.contains(REEDGLASS_DEBRIEF_TAG));
             } catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { fail(); }
         }
+        private boolean scoreIs(Object holder,String criterion,int expected) throws ReflectiveOperationException {
+            var obj=objective.invoke(board,criterion);
+            if (obj==null) return false;
+            var val=score.invoke(board,holder,obj);
+            return val!=null && Integer.valueOf(expected).equals(readScore.invoke(val));
+        }
+        void visitReturn(Object eventServer) {
+            var id=debrief.pending();
+            if (eventServer!=server || id==null || ++ticks!=10) return;
+            ticks=0;
+            try {
+                var player=authenticatedPlayer(id);
+                if (player==null || !Boolean.TRUE.equals(View.call(player,"method_5805"))) return;
+                var p=REEDGLASS_RETURN;
+                if (!foot(View.call(player,"method_23317"),p.x) || !foot(View.call(player,"method_23318"),p.y)
+                    || !foot(View.call(player,"method_23321"),p.z)) return;
+                var world=View.call(server,"method_30002");
+                if (View.call(player,"method_37908")!=world) return;
+                var armed=namedHolder.invoke(null,"#armed");
+                var tags=(Set<?>)View.call(player,"method_5752");
+                if (!debrief.ready(id,tags.contains(REEDGLASS_CLEAR_TAG)
+                        && scoreIs(player,"owz_realm",2) && scoreIs(player,"owz_entry_safe",0)
+                        && scoreIs(armed,"owca_gate",1) && scoreIs(armed,"owpa_gate",1)
+                        && scoreIs(armed,"ocs_ctl",1)
+                        && scoreIs(namedHolder.invoke(null,"#geometry"),"ocs_ctl",1)
+                        && scoreIs(namedHolder.invoke(null,"#room_reedglass"),"ocs_ctl",1),
+                    exactPad((x,y,z)->blocks.at(world,x,y,z),p))) return;
+                boolean hadDebrief=tags.contains(REEDGLASS_DEBRIEF_TAG);
+                if (hadDebrief || Boolean.TRUE.equals(addTag.invoke(player,REEDGLASS_DEBRIEF_TAG))) {
+                    debrief.completed(id);
+                    if (!hadDebrief) chat.invoke(player,literal.invoke(null,DEBRIEF_MESSAGE),false);
+                }
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { fail(); }
+        }
+    }
+    static boolean foot(Object coordinate,int block) {
+        return coordinate instanceof Double d && Double.isFinite(d) && d>=block && d<block+1;
     }
     static final class Spool implements ReceiptAuthority.Handoff {
         private final Path dir;

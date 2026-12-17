@@ -1,0 +1,40 @@
+# Private Pidgey starter Bond provider (OFF)
+
+F004 is the explicitly approved root Pidgey for Hunter. Swinub F028 is only
+agent-reviewed and is deliberately unsupported. This is the ownership and
+session-binding part of that path, **not Quick Attack or a combat build**.
+The canonical class profile does not expose a verified elemental affinity
+yet; no Normal/Flying affinity is granted or claimed here.
+
+The separate Fabric callback only activates with
+**origins.native.bond.private=true**, pinned Cobblemon 1.8.4, and an online-mode
+dedicated server. The pack starts off; also arm its private operator gate
+after canonical Arrival/Class, and enroll the single trial player with the
+private tester tag **owbo.tester**. At their verified sanctuary court,
+an Adventure Hunter of level 2–10 can request **/trigger owbo_offer set 1**.
+Use **/trigger owbo_offer set 2** at the court to inspect trial status.
+No default pack installs this module.
+
+The provider checks the real connected player, genuine player party store,
+and **lead party slot**. It requires both the store owner and the Pokémon's
+current owner to match the requesting player, and the exact root identifier
+**cobblemon:pidgey**. Binding stores the exact Pokémon UUID in memory; the
+provider rechecks it each active tick. Changing lead, changing ownership,
+disconnecting, losing the class condition, or disarming removes the provider
+binding; it must be requested again. No world Pokémon selection, spawn,
+wild kill, mutation, item, XP, damage, telemetry upload or invented owner.
+The visible readiness tag is diagnostic only and is not a trusted persisted
+proof or an action authorization. Do not consume it as victory or combat
+evidence; any future action must be dispatched synchronously by a fresh
+provider check and implement the approved affinity requirement.
+
+Build two separate fresh artifacts:
+
+    python world-zero/wildlife/bond/build_party_bond.py \
+      --catalog "$E/catalog.json" --loader /path/to/pinned-loader.jar \
+      --javac /path/to/javac --jar /tmp/PartyBond.jar --pack /tmp/PartyBond-OFF.zip
+
+Tests cover pinned catalogue, provider auth descriptors in actual jars, and
+deterministic wrong owner/slot/identity/root and no-credit cases. There was
+no actual player, ownership session, server launch, approval migration, or
+move behavior tested.

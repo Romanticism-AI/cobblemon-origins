@@ -18,6 +18,8 @@ FIELD_HINT={
  'reedlock_poultice':'Use during a run. Gives Speed I for 3/4/5 seconds.',
  'cistern_fitting':'Fit to your Ashford Pick. Restores 10/12/12 uses.',
 }
+CANONICAL_CHAINS={'stormfern_wrap','reedlock_poultice','blackglass_rivet','cistern_fitting'}
+CANONICAL_INGREDIENT_MODELS={'stormfern_fiber':423231,'blackglass_copper':423233}
 CONSUME_ONE=[{'function':'minecraft:set_count','count':-1,'add':True}]
 SORT_SOURCE={
  'articuno':(
@@ -68,7 +70,44 @@ def result(data,key,q):
     a=data['items'][key];text=snbt_string(json.dumps({'text':a['name']+f' Q{q}'},ensure_ascii=False))
     return f'minecraft:{a["base"]}[custom_model_data={a["cmd"]},custom_data={{origins_craft:{{key:"{key}",quality:{q}}}}},custom_name={text}]'
 
-def build(data,stations=None,*,cook_source=False,skin_source=False):
+def canonical_pred(data,key,q):
+    item=data['items'][key]
+    model=item.get('cmd',CANONICAL_INGREDIENT_MODELS.get(key))
+    if model is None:
+        raise ValueError('Canonical grade selection needs an approved model: '+key)
+    return pred(data,key,q)[:-1]+f',custom_model_data={model}]'
+
+
+def plan_mixed_stock(data,inputs,q,say):
+    # Queries touch no inventory. Check all material types before giving the
+    # distinct output. Then consume the least qualifying grades first. Trigger
+    # dispatch is synchronous per player, and the graph forbids self-input.
+    check=[]; consume=[]
+    for ingredient,count in inputs.items():
+        if count>4:
+            raise ValueError('Canonical workshop recipe exceeds bounded grade debits')
+        selectors=[canonical_pred(data,ingredient,grade) for grade in range(q,4)]
+        check.append('scoreboard players set @s owrp_count 0')
+        for selector in selectors:
+            check.extend(['scoreboard players set @s owrp_grade 0',
+                          f'execute store result score @s owrp_grade run clear @s {selector} 0',
+                          'scoreboard players operation @s owrp_count += @s owrp_grade'])
+        label=ingredient.replace('_',' ').title()
+        check.append(f'execute unless score @s owrp_count matches {count}.. run return run '+say(
+            f'Need {count} authentic {label} Q{q} or better. Nothing spent.'))
+        consume.append(f'scoreboard players set @s owrp_due {count}')
+        for selector in selectors:
+            for _ in range(count):
+                consume.extend(['scoreboard players set @s owrp_grade 0',
+                  f'execute if score @s owrp_due matches 1.. store result score @s owrp_grade run clear @s {selector} 1',
+                  'scoreboard players operation @s owrp_due -= @s owrp_grade'])
+        # An impossible debit cannot grant mastery. Do not blindly remove a
+        # crafted-looking item, which could be another authentic owned item.
+        consume.append('execute unless score @s owrp_due matches 0 run return 0')
+    return check,consume
+
+
+def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mastery=False):
     compile_graph(data)
     f={}
     def fn(k,*v):f[k]='\n'.join(v)+'\n'
@@ -84,6 +123,8 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
        'scoreboard objectives add owrp_count dummy','scoreboard objectives add owrp_gate dummy','scoreboard objectives add owrp_rank1 dummy',
        'scoreboard objectives add owrp_rank2 dummy','scoreboard objectives add owrp_rank3 dummy',
        *[f'scoreboard players add #{r} owrp_gate 0' for r in REALM],
+       *([f'scoreboard objectives add {n} dummy' for n in ('owrp_grade','owrp_due')]
+         if canonical_mastery else []),
        *[f'scoreboard objectives add {practice(r,p)} dummy' for r in REALM for p in PROFESSION])
     # Trusted native encounter adapter can set owrp_hide_ok=1 once after a
     # unique authoritative receipt. No player trigger routes here.
@@ -112,10 +153,18 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
         menu=[say(f'{realm.title()} Workshop · Select a result. Must have exact quality inputs.'),
               say('Q1 is open; Q2 requires one completed craft in that profession here; Q3 requires three.'),
               row(clickable('[Field Kit]',FIELD_MENU),{'text':' Workshop goods with an available field action.'})]
+        mixed=canonical_mastery and realm in ('zapdos','moltres')
+        if mixed:
+            menu[0]=say(f'{realm.title()} Workshop · Choose the result grade.')
+            menu.insert(2,say('Q+ accepts that grade or better. Lower eligible grades are used first.'))
         for profession in PROFESSION:
             obj=practice(realm,profession)
             commands.append(f'scoreboard players add @s {obj} 0')
-            menu.append(row({'text':profession+' practice: '},{'score':{'name':'@s','objective':obj}}))
+            menu.append(row({'text':profession+' completed crafts: '},{'score':{'name':'@s','objective':obj}}))
+            if mixed and any(rec['id'] in CANONICAL_CHAINS and rec['realm']==realm
+                             and rec['profession']==profession for rec in data['recipes']):
+                for progress,rank in [('0','Apprentice · Q1'),('1..2','Journeyman · Q2'),('3..','Specialist · Q3')]:
+                    menu.append(f'execute if score @s {obj} matches {progress} run '+say(f'{profession}: {rank}'))
 
         for rec in data['recipes']:
             if rec['realm']!=realm or (rec.get('dormant_source') and not (skin_source if rec.get('requires')=='skinning' else cook_source)):continue
@@ -130,13 +179,20 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
                     cmds.append(f'execute unless score @s {obj} matches {MASTER[q]}.. run return run '+say(f'Practice {rec["profession"]} here before crafting Q{q}.'))
                 if rec.get('requires')=='observed_fishing':cmds.append('execute unless score @s owrfish_seen matches 1 run return 0')
                 if rec['tier']==2:cmds.append(f'execute unless entity {FORGE} run return run '+say('Tier II workshop qualification required.'))
-                for ingredient,count in rec['inputs'].items():
-                    cmds.extend([f'execute store result score @s owrp_count run clear @s {pred(data,ingredient,q)} 0',
-                      f'execute unless score @s owrp_count matches {count}.. run return run '+say(f'Need {count} {ingredient} Q{q}.')])
+                if mixed and k in CANONICAL_CHAINS:
+                    check,debits=plan_mixed_stock(data,rec['inputs'],q,say)
+                    cmds.extend(check)
+                else:
+                    debits=[]
+                    for ingredient,count in rec['inputs'].items():
+                        selector=pred(data,ingredient,q)
+                        cmds.extend([f'execute store result score @s owrp_count run clear @s {selector} 0',
+                          f'execute unless score @s owrp_count matches {count}.. run return run '+say(f'Need {count} {ingredient} Q{q}.')])
+                        debits.append(f'clear @s {selector} {count}')
                 cmds.extend([f'execute unless function {N}:space run return run '+say('Make room for the crafted item.'),
                     f'execute store success score @s owrp_ok run give @s {result(data,rec["output"],q)} 1',
                     'execute unless score @s owrp_ok matches 1 run return 0',
-                    *[f'clear @s {pred(data,ingredient,q)} {count}' for ingredient,count in rec['inputs'].items()],
+                    *debits,
                     f'scoreboard players add @s owrp_rank{r} 1',f'scoreboard players add @s {obj} 1',say(f'{data["items"][rec["output"]]["name"]} Q{q} crafted.')])
                 if rec['output'] in FIELD_HINT:
                     cmds.append(row({'text':'Put the new item in your offhand then open '},clickable('[Field Kit]',FIELD_MENU)))

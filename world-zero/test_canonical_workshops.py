@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import unittest
 
 from canonical_arrival import inputs, REALMS
@@ -40,6 +41,63 @@ class CanonicalWorkshop(unittest.TestCase):
         self.assertNotIn('owzc_xp',f)
         self.assertNotIn('owzp_xp',f)
         self.assertNotIn('summon ',f)
+
+
+    def test_real_canonical_orders_keep_profession_threshold_and_input_cost(self):
+        expected={'stormfern_wrap':('owrp_2_art',[423231]),
+                  'reedlock_poultice':('owrp_2_alch',[423241,423231]),
+                  'blackglass_rivet':('owrp_3_black',[423233]),
+                  'cistern_fitting':('owrp_3_art',[423243,423233])}
+        for recipe,(score,models) in expected.items():
+            for grade in (1,2,3):
+                code=self.files[f'craft/{recipe}/{grade}'].splitlines()
+                probes=[x for x in code if 'clear @s' in x and x.endswith(' 0')]
+                actual=[tuple(map(int,re.search(r'quality:(\d+).*custom_model_data=(\d+)',x).groups()))
+                        for x in probes]
+                self.assertEqual(actual,[(q,m) for m in models for q in range(grade,4)])
+                if grade>1:
+                    self.assertIn(f'{score} matches {1 if grade==2 else 3}..',code[0])
+                award=code.index(f'scoreboard players add @s {score} 1')
+                self.assertLess(max(i for i,x in enumerate(code) if 'owrp_due matches 0' in x),award)
+                self.assertLess(max(i for i,x in enumerate(code) if x.endswith(' 0') and 'clear @s' in x),
+                                next(i for i,x in enumerate(code) if 'run give @s' in x))
+        self.assertNotIn('owrp_due',self.files['craft/frostiron_brace/1'])
+        self.assertNotIn('owrp_due',self.files['sort/copper/2'])
+        self.assertIn('Journeyman',self.files['menu/moltres'])
+
+    def test_lowest_eligible_grade_then_progress_only_on_paid_orders(self):
+        def simulate(supplies,free=True,practice=1):
+            code=self.files['craft/blackglass_rivet/2'].splitlines()
+            stock=dict(supplies);state={'owrp_3_black':practice};delivered=0
+            def match(name,n):return state.get(name,0)>=int(n)
+            for line in code:
+                if line.startswith('execute unless function') and not free:
+                    break
+                rule=re.search(r'execute unless score @s (\w+) matches (\d+)(\.\.)? run return',line)
+                if rule and not (match(rule[1],rule[2]) if rule[3] else state.get(rule[1],0)==int(rule[2])):
+                    break
+                if m:=re.fullmatch(r'scoreboard players (set|add) @s (\w+) (\d+)',line):
+                    state[m[2]]=(state.get(m[2],0) if m[1]=='add' else 0)+int(m[3])
+                if m:=re.fullmatch(r'scoreboard players operation @s (\w+) ([+-])= @s (\w+)',line):
+                    state[m[1]]=state.get(m[1],0)+(1 if m[2]=='+' else -1)*state.get(m[3],0)
+                if m:=re.search(r'clear @s .*quality:(\d+).*custom_model_data=(\d+)\] (0|1)$',line):
+                    key=tuple(map(int,m.groups()[:2]))
+                    if m[3]=='0':
+                        state['owrp_grade']=stock.get(key,0)
+                    elif state.get('owrp_due',0) and stock.get(key,0):
+                        state['owrp_grade']=1
+                        stock[key]-=1
+                if 'run give @s' in line:
+                    delivered+=1
+                    state['owrp_ok']=1
+            return stock,delivered,state['owrp_3_black']
+        q1,q2,q3,impostor=(1,423233),(2,423233),(3,423233),(3,1)
+        raw={q1:8,q2:1,q3:4,impostor:9}
+        self.assertEqual(simulate(raw),({q1:8,q2:0,q3:3,impostor:9},1,2))
+        self.assertEqual(simulate(raw,free=False),(raw,0,1))
+        self.assertEqual(simulate(raw,practice=0),(raw,0,0))
+        insufficient={q1:8,q2:1,impostor:9}
+        self.assertEqual(simulate(insufficient),(insufficient,0,1))
 
 
 if __name__=='__main__':

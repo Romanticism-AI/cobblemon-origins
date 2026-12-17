@@ -10,7 +10,7 @@ import profession_chains as recipes
 
 def build(data,realms):
     stations={realm:tuple(p['anchor']) for realm,p in realms.items()}
-    files=recipes.build(data,stations)
+    files=recipes.build(data,stations,canonical_mastery=True)
     gate='if score #build owz_state matches 2'
     text=files['tick']
     if text.count(gate)!=len(realms):

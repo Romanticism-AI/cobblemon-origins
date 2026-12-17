@@ -121,7 +121,20 @@ def build(regions,proof,landmarks,output,java=None,pinned=None):
             )
             zip_item(save,'LEEME.txt',note.encode())
             if verified.get('waypoints'):
-                zip_item(save,'RECORRIDO.txt',guide(verified['waypoints']).encode())
+                text=guide(verified['waypoints'])
+                if survey:=verified.get('scoria_survey_gantry'):
+                    pos=', '.join(map(str,survey['feet']))
+                    mouth=' / '.join(', '.join(map(str,x)) for x in survey['entries'])
+                    face=', '.join(map(str,survey['dry_fan_copper_stance']))
+                    text+=(
+                        f"\nMoltres · {survey['name']} (opcional)\n"
+                        f"- Mirador: {pos}. Dos accesos desde el borde de Ember Scrape: {mouth}.\n"
+                        f"- Desde el mirador: {survey['hunt_steps']} pasos a la zona de hunt; "
+                        f"{survey['dry_fan_steps']} pasos al punto de Dry Fan ({face}); "
+                        f"{survey['ashford_steps']} pasos hasta el acceso Ashford.\n"
+                        "- Solo recorrido: la visita no habilita minería ni encuentros.\n"
+                    )
+                zip_item(save,'RECORRIDO.txt',text.encode())
         if java:
             native_metadata(folder,level,spawn,java,pinned)
         os.link(temp,output)
