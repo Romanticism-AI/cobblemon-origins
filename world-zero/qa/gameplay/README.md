@@ -65,6 +65,15 @@ House. Cruza Screen Gallery y baja dos bloques por gravedad, sin saltar
 ni teletransportarse durante el tramo. Minecraft confirma ambos extremos.
 No se prueba el ascenso de vuelta, el acceso por misión o la claridad visual.
 
+En Zapdos, la prueba del **First Hunt Trail** sigue el diario desde
+Stormlee Sanctuary hasta Levee Desk y South Court Gate. Al dejar el
+escritorio, el cliente cruza seis bloques hasta el centro de la corte y
+camina diecinueve al sur, bajando tres niveles completos sin saltar ni
+teletransportarse. El servidor registra la llegada y muestra Freight Road
+como siguiente parada, no como alcanzada. La vuelta usa un salto normal
+por escalón y no otorga XP ni progresa el diario. Las seis etapas
+posteriores no forman parte de esta caminata automática.
+
 Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
 Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo
 al otro jugador, ausencia de desgaste o madera para el jugador bloqueado y

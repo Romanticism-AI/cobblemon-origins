@@ -88,6 +88,18 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    trail = keys.get('stormleeFirstHuntWalk')
+    gate = trail.get('southGate') if isinstance(trail, dict) else None
+    gate_passed = None
+    if isinstance(gate, dict):
+        gate_passed = (all(gate.get(flag) is True for flag in ('deskToGate', 'advancedExactlyOneCheckpoint',
+                       'freightRoadPromptVisible', 'returnedUpSameRamp'))
+                       and gate.get('rampSpan') == 19 and gate.get('verticalDescent') == 3
+                       and gate.get('descentGroundHeights') == [79, 78, 77, 76]
+                       and gate.get('traversedRampColumns') == 20 and gate.get('returnJumpCount') == 3
+                       and gate.get('grantXp') is False and gate.get('teleportsDuringWalk') == 0)
+    rows.append(('Stormlee: South Court Gate, descenso y regreso por la misma rampa',
+                 result(bool(vanilla), gate_passed)))
     obstruction = keys.get('obstructedRespawn')
     obstruction_passed = None
     if isinstance(obstruction, dict):

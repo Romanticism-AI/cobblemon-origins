@@ -35,6 +35,7 @@ jobs:
           python3 world-zero/qa/test_private_player_journal.py
           python3 -m unittest discover -s world-zero/qa -p test_reedglass_headless.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
+          python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
           node world-zero/combat/test_faction_milestone.mjs
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
             world-zero/articuno/test_iceglass_dungeon.py world-zero/articuno/test_whiteout_roost.py

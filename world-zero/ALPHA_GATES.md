@@ -34,3 +34,14 @@ claims an authenticated player.
 | Fabric | Exact locked Reedglass listener with online mode, zero clients, gates off and no fabricated receipt. | Authenticated battle, Bond, affinity, cast, victory, egg or payout. |
 
 Synthetic examples for the visual evidence checker do not replace [real client footage](qa/visual/README.md).
+
+## Verified on 2026-12-17: what advanced and what did not
+
+- The [green GitHub run for the workshop revision](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50055345762) exercised the three homes, native falling and respawn, Frostpine inventory capacity, Moraine's two-sill descent, and a closed Stormlee workshop discarding an already-authorized click without charging for it.
+- The revised Flood Datum map was built by the standard native compilers. A local protocol client found the lamp as the first block in its eye ray from the upper freight road and sluice contact; looking away did not find it. This does not assess brightness or aesthetics. The same rebuilt revision passed the closed-pad recovery and strict Reedglass Fabric listener (online, zero players, no clear or receipt).
+- The Stormlee first hunt guide has eight checkpoints and 597 dry, reciprocal steps verified on the exported Anvil geometry. A native protocol client verified the first two legs to Levee Desk and South Court Gate, return using three ordinary jumps, and no XP or teleports. Do not combine this with the geometric count to call the full player route verified.
+- The isolated native Frostpine macro caused exactly one Cobblemon Swinub with uncatchable NBT in a disposable world with zero players. No natural spawn, aggression, capture, fight, Bond or inventory payout was verified. The drop ledger now atomically stages and consumes a verified encounter at the storage layer; no player-facing grant is enabled.
+- [GitHub verified the visual runner prerequisites](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50057393450): software GLX, source staging/checking and client code compilation. No client footage was rendered. The runner requires an explicitly authorized development host with legitimate game access.
+
+A successful protocol-bot, command-only Fabric, data-compiler, or local render
+check is not an authenticated Cobblemon multiplayer playtest.

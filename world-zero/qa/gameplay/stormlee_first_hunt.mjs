@@ -1,3 +1,4 @@
+import { southGateWalk } from './stormlee_south_gate.mjs';
 const BOT='QAZapdos';
 const HOME=[672.5,79,290.5], BEND=[672.5,79,301.5], DESK=[678.5,79,301.5];
 const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
@@ -34,10 +35,11 @@ export async function firstHuntWalk({bot,check,score,waitUntil}) {
     check(await score(BOT,'owdsc_stormtrail')===2,'physical stop advances exactly one stage');
     check(messages.some(m=>m.includes('First Hunt Trail 2/8 · South Court Gate')),'next stage appears at the physical desk');
     await go(DESK,BEND);
+    const southGate=await southGateWalk({bot,check,score,waitUntil,messages});
     await go(BEND,HOME);
     check(await score(BOT,'owzp_xp')===0,'trail provided no XP');
     return {homeToDesk:true,initialCheckpointVerified:true,advancedExactlyOneCheckpoint:true,
-      nextStageVisible:true,grantXp:false,teleportsDuringWalk:corrections,remainingSevenClientWalksVerified:false};
+      nextStageVisible:true,grantXp:false,teleportsDuringWalk:corrections,southGate,remainingSixClientWalksVerified:false};
   } finally {
     bot.clearControlStates();
     bot.off('forcedMove',corrected);
