@@ -8,7 +8,8 @@ from pathlib import Path
 NS='origins_starter'
 # Site code is not a realm code above L3. Do not compare them directly.
 SITES={'moraine':(1,1,3),'reedglass':(2,2,3),'cinderline':(3,3,3),
-       'iceglass':(4,1,6),'fulgar':(5,2,6),'blackglass':(6,3,6)}
+       'iceglass':(4,1,6),'fulgar':(5,2,6),'blackglass':(6,3,6),
+       'whiteout':(7,1,10),'thunderhead':(8,2,10),'ashencrown':(9,3,10)}
 STAGES=('start','prepare','test','combine')
 REVIEWED={
 'moraine':{'proof':'e2dfcef302f8905893267a8510d271d3bdb42290b6118505d71c6c5b96d3307e',
@@ -28,7 +29,16 @@ REVIEWED={
 'fulgar':{'proof':'d0d7d57755b754c8e9daae75698e614755458d9d17b55a9b706edd47c541fec8',
  'jobs':['d85c95e09a53891ed865f377b99f46b4fb8b54002b15417f4f0fbe9afbaae3d5']},
 'blackglass':{'proof':'7b070bfac69f031ba27451c3e00e6a31722465d952e7607261e43c4e3b866319',
- 'jobs':['f4d457d061970182bdc846b06f7aeb2e22eb7c6814b00c01e4e24ab7b4c2b620']}}
+ 'jobs':['f4d457d061970182bdc846b06f7aeb2e22eb7c6814b00c01e4e24ab7b4c2b620']},
+'whiteout':{'proof':'53af2cf00e3904aa8d2d4823ebd813305c16ea498c060587ac611c6cd741062c',
+ 'jobs':['7563e36ddc34edc8cab97eead7137edb4c7175124d1eb4b5ecf0a2b963502051',
+         'fc72133cab076ed6d3132593a8276a4d97bc66d094438e7c766e79a9daa6870c'],
+ 'anchorPaths':{'start':'entry','prepare':'rooms.Glacier Register','test':'rooms.Lens Gallery',
+                'combine':'rooms.Crown Perch','return':'return'}},
+'thunderhead':{'proof':'5f112fa265b3a57a20b8ebd98e91db8d687b193b6b8e20ab14a01be97ccbcb68',
+ 'jobs':['ca076a661c89788f526bb9a7265171bf37518f5f44a963d943af635913182f24']},
+'ashencrown':{'proof':'14f347f164f0d43a47c2ed7117b3f36e49993674a654767351e42d2c39dbd6ca',
+ 'jobs':['f5fc6643384b52db4c73a3fdca46068ef43262f1faf9d970df6f892678af8718']}}
 
 HINT={
 'moraine':('Lee el agua desde el abrigo.','Compara la marca de agua desde el descanso seco.',
@@ -43,13 +53,19 @@ HINT={
 'fulgar':('Sigue el eje seco hacia Load Bay.','Sube al descansillo de Conductor Court.',
            'Reúnete antes de Runworks Chamber. El retorno sigue abierto.'),
 'blackglass':('Lee la jaula de carga desde el piso seco.','Avanza al banco inferior por la galería.',
-               'Reúnete frente al banco estable. La balanza independiente no cambia aquí.') }
+               'Reúnete frente al banco estable. La balanza independiente no cambia aquí.'),
+'whiteout':('Baja a Glacier Register por el paso seco.','Toma Lens Gallery y mira el camino de retorno.',
+               'Crown Perch es sólo reconocimiento; no hay guardián ni rito aquí.'),
+'thunderhead':('Lee la carta en el paso protegido.','Asciende a la veleta por el rumbo alto.',
+                    'Verifica el acceso al arreglo, no el combate. Regreso por el refugio de la cresta.'),
+'ashencrown':('Lee el terreno desde Crown Survey.','Cruza Feather Vault por el suelo seco.',
+                  'Confirma el acceso al observatorio. La ceremonia del huevo queda separada.') }
 UNSAFE={'water','lava','magma_block','powder_snow','fire','soul_fire','air','cave_air','void_air'}
 AIR={'air','cave_air','void_air'}
 
 def digest(p):return sha256(p.read_bytes()).hexdigest()
 
-def dry_positions(job,anchors):
+def dry_positions(job,anchors,late=False):
     blocks={}
     for chunk in job['chunks']:
         for x,z,y0,y1,m in chunk['columns']:
@@ -58,7 +74,7 @@ def dry_positions(job,anchors):
         return (blocks.get((x,y-1,z),'air') not in UNSAFE
                 and blocks.get((x,y,z),'air') in AIR
                 and blocks.get((x,y+1,z),'air') in AIR)
-    def walk(start,targets):
+    def walk(start,targets,blocked=()):
         if not dry(*start):raise ValueError(('not supported',start))
         seen={start};q=deque([start])
         while q and not targets.issubset(seen):
@@ -66,12 +82,20 @@ def dry_positions(job,anchors):
             for i,j in ((x-1,z),(x+1,z),(x,z-1),(x,z+1)):
                 for h in (y,y-1,y+1):
                     loc=(i,h,j)
-                    if loc in seen or not dry(*loc):continue
+                    if loc in seen or loc in blocked or not dry(*loc):continue
                     if h>y and blocks.get((x,h+1,z),'air') not in AIR:continue
                     if h<y and blocks.get((i,y+1,j),'air') not in AIR:continue
                     seen.add(loc);q.append(loc)
         if not targets.issubset(seen):raise ValueError(('no dry link',targets-seen))
     for p in anchors.values():walk(p,set(anchors.values()))
+    if late:
+        # Stronger for the L10 compiler: independent in-job retreat even
+        # when the entry column is deliberately removed from the walk graph.
+        x,y,z=anchors['start']
+        blocked={(x,k,z) for k in range(y-2,y+3)}
+        for k in ('prepare','test','combine'):
+            walk(anchors[k],{anchors['return']},blocked)
+            walk(anchors['return'],{anchors[k]},blocked)
     return {k:blocks[(x,y-1,z)] for k,(x,y,z) in anchors.items()}
 
 def load_manifest(path):
@@ -102,7 +126,7 @@ def load_manifest(path):
             raise ValueError('content changed from placement review')
         data=[json.loads(job.read_text()) for job in jobs];p=json.loads(proof.read_text())
         if (any(part.get('schema')!='origins.world-zero.sparse-job.v1' for part in data) or
-                any(p.get(k,False) is not False for k in ('new_runtime','installed','runtime_installed','live_mechanics','client_verified'))):
+                any(p.get(k,False) is not False for k in ('new_runtime','installed','runtime_installed','live_mechanics','live_runtime','guardian_installed','realm_activated','client_verified'))):
             raise ValueError('unexpected geometry proof')
         names=published.get('anchorPaths',{k:'anchors.'+('entry' if k=='start' else k) for k in a})
         def read_location(path):
@@ -111,7 +135,11 @@ def load_manifest(path):
             return tuple(node)
         if set(names)!=set(a) or any(read_location(v)!=a[k] for k,v in names.items()):
             raise ValueError('anchor mismatch against room proof')
-        room['supports']=dry_positions({'chunks':[chunk for part in data for chunk in part['chunks']]},a)
+        room['supports']=dry_positions({'chunks':[chunk for part in data for chunk in part['chunks']]},
+                                       a,late=min_level==10)
+        room['entryBlockedDryRetreat']=min_level==10
+        room['nativeVictory']=False
+        room['eggRitual']=False
         room['anchors']=a
     return manifest['rooms']
 
@@ -130,7 +158,7 @@ def build(out,rooms,*,verified=False,hooks=False):
     def fn(p,s):put(f'data/{NS}/function/'+p+'.mcfunction',s)
     def tell(s,color='aqua'):
         return 'title @s actionbar '+json.dumps({'text':s,'color':color},ensure_ascii=False)
-    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS canonical physical room readiness L3/L6, dormant'}})
+    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS canonical physical room readiness L3/L6/L10, dormant'}})
     js('room-contract.json',{'verifiedGeometry':verified,'privateHooks':hooks,
                                 'liveAuthority':False,'nativeVictory':False,'rooms':rooms})
     for n in ('load','tick'):js(f'data/minecraft/tags/function/{n}.json',{'values':[f'{NS}:{n}'] if hooks else []})
@@ -192,7 +220,9 @@ execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:clos
             guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
-            msg=(HINT[site][n] if n<3 else 'Ruta de control confirmada, sin guardianes ni pago.')
+            msg=(HINT[site][n] if n<3 else
+                 'Lectura del recorrido registrada; no hay victoria, huevo ni bono.' if min_level==10
+                 else 'Ruta de control confirmada, sin guardianes ni pago.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg))
             peers=f'@a[distance=..3.3,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor

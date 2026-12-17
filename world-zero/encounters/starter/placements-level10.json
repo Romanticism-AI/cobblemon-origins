@@ -1,0 +1,137 @@
+{
+  "schema": "origins/canonical-starter-room-contract/1",
+  "rooms": {
+    "whiteout": {
+      "job": [
+        "whiteout_l10a.json",
+        "whiteout_l10b.json"
+      ],
+      "proof": "Whiteout-Roost-L10-Proof.json",
+      "jobSha256": [
+        "7563e36ddc34edc8cab97eead7137edb4c7175124d1eb4b5ecf0a2b963502051",
+        "fc72133cab076ed6d3132593a8276a4d97bc66d094438e7c766e79a9daa6870c"
+      ],
+      "proofSha256": "53af2cf00e3904aa8d2d4823ebd813305c16ea498c060587ac611c6cd741062c",
+      "anchors": {
+        "start": [
+          -662,
+          156,
+          -2324
+        ],
+        "prepare": [
+          -645,
+          158,
+          -2298
+        ],
+        "test": [
+          -628,
+          159,
+          -2278
+        ],
+        "combine": [
+          -605,
+          162,
+          -2253
+        ],
+        "return": [
+          -675,
+          156,
+          -2326
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 10
+    },
+    "thunderhead": {
+      "job": [
+        "Thunderhead-Array-L10-Sparse-Job.json"
+      ],
+      "proof": "Thunderhead-Array-L10-Proof.json",
+      "jobSha256": [
+        "ca076a661c89788f526bb9a7265171bf37518f5f44a963d943af635913182f24"
+      ],
+      "proofSha256": "5f112fa265b3a57a20b8ebd98e91db8d687b193b6b8e20ab14a01be97ccbcb68",
+      "anchors": {
+        "start": [
+          1952,
+          137,
+          -918
+        ],
+        "prepare": [
+          1945,
+          137,
+          -918
+        ],
+        "test": [
+          1933,
+          139,
+          -924
+        ],
+        "combine": [
+          1924,
+          138,
+          -918
+        ],
+        "guardian": [
+          1913,
+          138,
+          -918
+        ],
+        "return": [
+          1918,
+          138,
+          -905
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 10
+    },
+    "ashencrown": {
+      "job": [
+        "Ashen-Crown-L10-Sparse-Job.json"
+      ],
+      "proof": "Ashen-Crown-L10-Proof.json",
+      "jobSha256": [
+        "f5fc6643384b52db4c73a3fdca46068ef43262f1faf9d970df6f892678af8718"
+      ],
+      "proofSha256": "14f347f164f0d43a47c2ed7117b3f36e49993674a654767351e42d2c39dbd6ca",
+      "anchors": {
+        "start": [
+          107,
+          161,
+          2144
+        ],
+        "prepare": [
+          132,
+          162,
+          2128
+        ],
+        "test": [
+          160,
+          164,
+          2143
+        ],
+        "combine": [
+          195,
+          161,
+          2141
+        ],
+        "guardian": [
+          198,
+          161,
+          2140
+        ],
+        "return": [
+          105,
+          165,
+          2160
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 10
+    }
+  }
+}

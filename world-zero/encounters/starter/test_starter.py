@@ -69,6 +69,18 @@ def test_roles():
     other_site=Seat('starter',2,2,51,36,2,level=6,size=2)
     assert not tr.advance(lead,[under],0) and not tr.advance(lead,[other_site],0)
     assert tr.advance(lead,[same],0)
+    late=Seat('late',7,1,52,40,1,level=9)
+    assert not tr.advance(late,[],0)
+    late.level=10
+    assert tr.advance(late,[],0)
+    wrong_late=Seat('cross',8,3,52,41,1,level=10)
+    assert not tr.advance(wrong_late,[],0)
+    late_lead=Seat('lead-10',9,3,58,50,1,level=10,size=2)
+    older=Seat('older-realm-ticket',6,3,58,50,2,level=10,size=2)
+    underskilled=Seat('under-10',9,3,58,50,2,level=9,size=2)
+    late_peer=Seat('peer',9,3,58,50,2,level=10,size=2)
+    assert not tr.advance(late_lead,[older],0) and not tr.advance(late_lead,[underskilled],0)
+    assert tr.advance(late_lead,[late_peer],0)
 
 def test_pack(actual=None):
     with TemporaryDirectory() as path:
@@ -91,6 +103,10 @@ def test_pack(actual=None):
         checks=(root/'check.mcfunction').read_text()
         assert 'iceglass_lens' not in checks and 'iceglass_lens' not in a
         assert 'owz_realm=1,ocs_site=4' in checks and 'ocs_level=6..' in checks
+        assert 'owz_realm=1,ocs_site=7' in checks and 'ocs_level=10..' in checks
+        assert not any('origins_crosswind:' in f.read_text() or 'origins_roost:' in f.read_text()
+                       or 'origins_ashencrown:' in f.read_text() or 'origins_thunderhead:' in f.read_text()
+                       for f in root.rglob('*.mcfunction'))
         assert all('ocs_group =' in f.read_text() and 'ocs_nonce =' in f.read_text() for f in (root/'pair').rglob('*.mcfunction'))
         assert not any(any(bad in f.read_text() for bad in ('experience add','native-victory','setblock','fill ~','tp @')) for f in root.rglob('*.mcfunction'))
         assert not json.loads((d/'room-contract.json').read_text())['liveAuthority']
@@ -105,6 +121,15 @@ def test_pack(actual=None):
                 room=data['rooms']['iceglass']
                 assert room['minimumLevel']==6 and room['realmCode']==1 and room['siteCode']==4
                 assert room['guardianStatus']=='unassigned' and 'guardian' not in room['anchors']
+            if 'whiteout' in data['rooms']:
+                room=data['rooms']['whiteout']
+                assert room['minimumLevel']==10 and room['realmCode']==1 and room['siteCode']==7
+                assert room['guardianStatus']=='unassigned' and 'guardian' not in room['anchors']
+            for key in ('whiteout','thunderhead','ashencrown'):
+                if key in data['rooms']:
+                    room=data['rooms'][key]
+                    assert room['minimumLevel']==10 and room['entryBlockedDryRetreat']
+                    assert not room['nativeVictory'] and not room['eggRitual']
         with TemporaryDirectory() as path:
             bad=Path(path)/'mismatch.json';obj=json.loads(actual.read_text())
             for r in obj['rooms'].values():

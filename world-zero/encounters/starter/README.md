@@ -1,4 +1,4 @@
-# Physical room authority L3/L6 (private, dormant)
+# Physical room authority L3/L6/L10 (private, dormant)
 
 El datapack implementa un flujo de Minecraft, sin abrir puertas ni
 invocar guardianes: entrar, preparar, probar y combinar. Los clientes
@@ -6,7 +6,8 @@ envían sólo intenciones: `/trigger ocs_request set 1` inicia,
 `set 2` confirma el siguiente punto, `set 3` abandona y
 `set 4` consulta. El servidor decide usando posición actual y el
 estado emitido por una autoridad, no argumentos del cliente. El paso 4
-indica **listo para un eventual enlace nativo**; no concede victoria,
+registra **sólo preparación física**. Una integración nativa independiente
+puede usarla como requisito, nunca como resultado. No concede victoria,
 ítems, XP, logro, facción, botín ni teletransporte.
 
 Las ramas de lectura/interior tienen camino permanente de ida y vuelta.
@@ -26,7 +27,8 @@ descubrir o invocar credenciales ajenas desde un trigger.
 Una futura integración del servidor debe autenticar roster, nivel y
 reino, fijar una modalidad y emitir `ocs_nonce` (entero; monotónico,
 mundial, nunca reutilizado), `ocs_group`, `ocs_site` (1 Moraine, 2
-Reedglass, 3 Cinderline, 4 Iceglass, 5 Fulgar, 6 Blackglass), `ocs_role`, `ocs_size` (1 o 2),
+Reedglass, 3 Cinderline, 4 Iceglass, 5 Fulgar, 6 Blackglass, 7 Whiteout, 8 Thunderhead,
+9 Ashen Crown), `ocs_role`, `ocs_size` (1 o 2),
 `ocs_level` (nivel real) y `ocs_exp` en la misma época de gametime.
 El adaptador debe autenticar el UUID real del jugador y su rol, conservar
 su mapa nonce→UUID de proceso y revocar activamente cuando cambia el
@@ -34,7 +36,7 @@ roster. Después llama `origins_starter:authority/admit` como jugador.
 El datapack compara y congela el sobre de entrada. El código de sitio y el de
 reino son dimensiones distintas: el progreso no se deduce de una etiqueta.
 Los códigos de reino son 1/2/3 y se inmovilizan en `ocs_bw`; `ocs_min` fija el
-piso verificado 3 o 6, y se vuelve a consultar en cada control y reconciliación. Nunca construir el
+piso verificado 3, 6 o 10, y se vuelve a consultar en cada control y reconciliación. Nunca construir el
 roster desde puntajes del cliente. No hay puente de identidades,
 persistencia UUID ni permiso de producción en este paquete.
 
@@ -59,8 +61,8 @@ Formato del manifest: `schema=origins/canonical-starter-room-contract/1`;
 `rooms` indexa recintos por ID y cada entrada tiene `job`, `proof`,
 `jobSha256`, `proofSha256`, `reviewedGeometry:true`,
 `publicActivation:false`, y `anchors` con start/prepare/test/combine/
-guardian/return en coordenadas de pies. Iceglass no declara guardian porque
-su actividad no lo incluye. Moraine usa dos trabajos (job y jobSha256, ambos arreglos en el orden
+guardian/return en coordenadas de pies. Iceglass y Whiteout no declaran
+guardian porque no hay uno proyectado en esos recintos. Moraine usa dos trabajos (job y jobSha256, ambos arreglos en el orden
 publicado). Los materiales de apoyo de cada control se prueban también
 en el comando del servidor; un bloque cambiado no acredita el control.
 El documento de prueba debe
@@ -69,8 +71,9 @@ corresponde con entry, y las etiquetas distintas de Moraine quedan fijadas en el
 junto con los mismos hashes revisados. Un subconjunto de recintos aprobado puede compilarse sin
 rellenar los demás. Si sólo se quiere inspeccionar la sintaxis general,
 omitir manifest genera un fixture sin hooks. El manifest `placements-level6.json` exige los tres pares exactos de fuentes
-comprobados. No combinar por simple superposición de ZIP: el mismo namespace
-compila una unión de las entradas de manifest para L3/L6.
+comprobados. El manifest `placements-level10.json` fija los tres finales.
+No combinar por superposición de ZIP: este namespace compila la unión de las
+entradas de los tres manifests sin repetir IDs ni inventar salas.
 
 Los tests de juego son
 modelo offline; el parser Mojang valida sintaxis, no clientes.
@@ -91,3 +94,21 @@ lentes separadas. Fulgar y Blackglass tienen anclas candidatas de guardián
 de la autoría, sin entidad instalada ni conectada. Cualquier combate/loot,
 ya sea real o de ensayo, debe venir de una integración distinta; la etapa
 4 no es un ticket de victoria, por diseño.
+
+
+## Reconocimiento de finales de reino
+
+| Recinto | Sitio / reino | Nivel | Entrada | Evidencia física |
+|---|---:|---:|---|---|
+| Whiteout Roost | 7 / 1 | 10 | (-662,156,-2324) | Prototipo de Crown Perch tras Glacier Register y Lens Gallery, con retorno en (-675,156,-2326). Los dos trabajos de roca se verifican juntos. Ausente cualquier guardián. |
+| Thunderhead Array | 8 / 2 | 10 | (1952,137,-918) | Carta, veleta y sillares abiertos. Retorno desde el refugio de la cresta (1918,138,-905). La ubicación candidata al guardián es geométrica, no una entidad. |
+| Ashen Crown | 9 / 3 | 10 | (107,161,2144) | Crown Survey, Feather Vault y observatorio. Retorno independiente (105,165,2160). El pedestal y el candidato no se activan. |
+
+Las tres pruebas L10 verifican ida y vuelta desde cada control interior al
+retorno **sin atravesar la columna de entrada**. Eso no simula combate
+ni certifica cierres fuera de la columna descrita. El nivel requerido es
+10 y lo suministra la autoridad del servidor; se vuelve a comprobar al
+acreditar cada control. Se permite reconocimiento solo o en dupla del
+mismo perfil, pero **ninguno** acredita un rito de huevo, derrota Alfa,
+propiedad de facción ni recompensa. Crosswind, las lentes y los ritos
+anteriores no reciben ni consultan los objetivos de estos recorridos.
