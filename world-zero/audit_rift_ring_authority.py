@@ -47,7 +47,15 @@ def inspect_functions(members):
         require((move in text) == (path == 'request'), 'Unexpected teleport path')
         require(('players enable @s owrg_blink' in text) == (path == 'interface'),
                 'Unexpected trigger enable path')
-        require((BOND in text) == (path == 'scope'), 'Unexpected native authority reference/writer')
+        if path == 'profile/requirements':
+            reads = [line for line in text.splitlines() if BOND in line]
+            require(len(reads) == 1 and reads[0].startswith(
+                f'execute unless entity @s[tag={BOND}] run tellraw @s '),
+                'Profile may only read native authority for its private gap explanation')
+            require('scoreboard players' not in text and 'clickEvent' not in text,
+                    'Profile may not mutate state or present an action')
+        else:
+            require((BOND in text) == (path == 'scope'), 'Unexpected native authority reference/writer')
         require((cooldown in text) == (path == 'request'), 'Unexpected Blink cooldown writer')
 
 

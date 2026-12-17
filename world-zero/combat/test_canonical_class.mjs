@@ -30,4 +30,9 @@ a.ok(fn('eligible/starter_slot_1').includes('owpa_slot1 matches 1'));
 let all=Object.values(data).join('\n');
 for(const key of ['owzc_xp',' damage ','effect give',' summon ','spawnpokemon','loot give','function origins_zero:combat/'])a.ok(!all.includes(key),key);
 a.ok(!fn('load').includes('set #armed owpa_gate 1'));
+a.deepEqual(JSON.parse(data['data/origins_canonical_class/tags/function/profile_details.json']),
+  {replace:false,values:['origins_canonical_class:profile/none']});
+a.equal(fn('profile/none'),'return 0\n');
+a.ok(fn('status').indexOf('eligible/starter_slot_1') < fn('status').indexOf('function #origins_canonical_class:profile_details'));
+a.ok(!all.includes('origins_canonical_rift_ring:'),'class profile must remain standalone');
 console.log('Six stable roles, three exact realm courts, reload/disarm, unsafe/foreign scope rejection, no combat state mutation.');

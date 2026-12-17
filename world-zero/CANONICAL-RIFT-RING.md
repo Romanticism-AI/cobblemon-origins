@@ -14,6 +14,17 @@ entry protection. Reload disarms the feature. The trigger stays disabled
 without those requirements. Recovery uses active game ticks; logging out does
 not reset it.
 
+## Private profile requirement explanation
+
+An Articuno Mage at levels 2–10 can open the existing class profile at the
+Stillwing desk with `/trigger owpa_pick set 10`. When the separately armed
+Rift Ring pack and its exact court checks are active, the profile distinguishes
+missing native Psychic Abra Bond evidence from the absence of the exact
+carrier in the offhand. It explicitly says the trial does not offer a way to
+acquire the ring or add Ring inventory slots. It neither authorizes a cast
+nor creates equipment, affinity, or a new trigger. A Class installation
+without the add-on retains its normal profile.
+
 The private command is /trigger owrg_blink. It samples the horizontal line
 every quarter block, requiring air and lateral clearance, then a safe full
 landing. No Blink into liquid, blocked or unloaded terrain, around walls, or
@@ -75,3 +86,25 @@ accept terms on its behalf without the appropriate approval:
 
 No signed-in negative has been performed here. No bot, tag, edited
 affinity, forged carrier, or headless player substitute is accepted.
+
+## Reproducible Vanilla profile and denied input check
+
+```sh
+bash world-zero/qa/gameplay/test_rift_profile.sh REHEARSAL.zip RECEIPT.json \
+  PINNED_JAVA_1.21.1_SERVER.jar --accept-eula-for-this-fixture
+```
+
+This loopback-only Vanilla scenario uses the real class desk and starter
+service. An unprivileged bot selects Articuno and Mage, uses the issued axe,
+earns three timbers, and crafts and pays the repair kit. The contract raises
+the Mage to level 3 without fixture items, XP or talent writes. Waypoint
+placement only arranges each starting stance; it is not proof of walking
+between them. The service paths are closed before the private Ring check.
+
+The profile must omit Blink while its gate is off, show both missing
+requirements and the explicit lack of acquisition/slots while armed, then
+omit the section again after disarm. Each of two real player Blink requests
+must return Minecraft's locked-trigger response; the actual court position,
+inventory, cooldown and movement result must not change. This proves the
+profile and refusal in Vanilla, not native authentication or Bond, and not
+that a real Ring inventory can refuse or equip a signature item.

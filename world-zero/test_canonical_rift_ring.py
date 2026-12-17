@@ -41,6 +41,26 @@ class RiftRing(unittest.TestCase):
             self.assertNotIn('give @s',''.join(files.values()))
             with self.assertRaises(ValueError):build(self.catalog(d,False))
 
+    def test_existing_profile_hook_only_reports_read_only_requirement_gaps(self):
+        with TemporaryDirectory() as d:
+            files=build(self.catalog(d))
+            tag=json.loads(files['data/origins_canonical_class/tags/function/profile_details.json'])
+            self.assertEqual(tag,{'replace':False,'values':[N+':profile/requirements']})
+            get=lambda p:files[f'data/{N}/function/{p}.mcfunction']
+            check=get('profile/requirements')
+            lines=check.splitlines()
+            self.assertEqual(lines[:7],get('scope').splitlines()[:4] + [
+                get('scope').splitlines()[4].replace(',tag='+BOND,''),
+                get('scope').splitlines()[5],
+                'tellraw @s {"text": "Rift Ring · Blink requirements (private trial)."}'])
+            self.assertIn(f'unless entity @s[tag={BOND}] run tellraw @s',check)
+            self.assertIn('unless items entity @s weapon.offhand minecraft:amethyst_shard',check)
+            self.assertIn('no way to acquire the ring and does not add Ring inventory slots',check)
+            self.assertIn('if function '+N+':scope run tellraw @s',check)
+            for forbidden in ('scoreboard players',' run teleport','item replace','tag @s add','give @','clickEvent'):
+                self.assertNotIn(forbidden,check)
+            self.assertNotIn(N+':profile/requirements',get('tick')+get('interface')+get('request'))
+
     def test_art_has_exact_selector_and_editable_matching_geometry(self):
         model,editable,tex,ico=assets()
         self.assertEqual(len(model['elements']),16)

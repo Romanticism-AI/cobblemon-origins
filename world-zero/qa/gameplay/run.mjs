@@ -11,6 +11,7 @@ import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
 import { professionTalent } from './profession_talent.mjs'
+import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
 import { moraineDescent } from './moraine_descent.mjs'
@@ -21,6 +22,7 @@ import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
+import { zapdosExpedition } from './zapdos_expedition.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
 
@@ -29,10 +31,12 @@ const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
 const talentsOnly = mode === '--level-ten-talents-only'
 const moltresServiceOnly = mode === '--moltres-service-only'
-const zapdosServiceOnly = mode === '--zapdos-service-only'
-const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly
+const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
+const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly
+const riftOnly = mode === '--rift-profile-only'
+const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--zapdos-service-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -267,7 +271,48 @@ try {
     assert.equal(await score(username, 'owxw_r2'), 4)
     assert.equal(await score(username, 'owrh_uses2'), 11)
     receipt.checks.zapdosFirstService.persistedOnReconnect = true
-    await quitBot(again.bot, username)
+    if (zapdosExpeditionOnly) {
+      const verifyFloor = async (x,y,z,floor) => {
+        assert.ok([x,y,z].every(Number.isInteger) && /^[a-z_]+$/.test(floor))
+        const from = lines.length
+        const stamp = `QA_ZAPDOS_NATIVE_FLOOR_${x}_${y}_${z}`
+        // Server terrain arrives asynchronously after a cross-region teleport.
+        let nextProbe = 0
+        await waitUntil(() => {
+          if (lines.slice(from).some(line => line.endsWith(stamp))) return true
+          if (Date.now() >= nextProbe) {
+            command(`execute in minecraft:overworld if loaded ${x} ${y} ${z} if block ${x} ${y-1} ${z} minecraft:${floor} run say ${stamp}`)
+            nextProbe = Date.now() + 250
+          }
+          return false
+        }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
+      }
+      receipt.checks.zapdosExpedition = await zapdosExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor })
+      await quitBot(again.bot, username)
+      const returnee = joinBot(username)
+      await returnee.awaiting(() => returnee.spawned() && near(returnee.bot, home), 'survey rejoin at Stormlee')
+      assert.equal(await score(username, 'owzp_lv'), 10)
+      assert.equal(await score(username, 'owzp_xp'), 45)
+      assert.equal(await score(username, 'owzp_pt'), 9)
+      assert.equal(await score(username, 'owsuv_step'), 7)
+      assert.equal(await score(username, 'owxw_r2'), 4)
+      receipt.checks.zapdosExpedition.persistedOnReconnect = true
+      await quitBot(returnee.bot, username)
+    } else await quitBot(again.bot, username)
+  }
+  if (riftOnly) {
+    const [name, code, label, home] = realms[0]
+    const { bot } = await adopt(name, code, label, home, 4, 'Mage')
+    receipt.checks.mageFirstService = await professionTalent({ bot, command, score, check: assert.ok,
+      enable, waitUntil, classId: 4, capacityControl: false, talentControl: false })
+    for (const name of ['tool_issue','frostpine','repair_kit']) {
+      await enable('origins_canonical_' + name + ':operator/disarm')
+    }
+    command('scoreboard players set #articuno owxw_gate 0')
+    await waitUntil(async () => (await score('#articuno','owxw_gate')) === 0, 'Articuno contract gate disarmed')
+    receipt.checks.riftProfile = await riftProfile({ bot, command, score, enable, waitUntil, consoleLine,
+      logIndex: () => lines.length })
+    await quitBot(bot, bot.username)
   }
   if (aimOnly) {
     const client = await adopt(...realms[0])

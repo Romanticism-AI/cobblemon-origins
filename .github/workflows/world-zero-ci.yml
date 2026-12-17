@@ -9,7 +9,7 @@ permissions:
 jobs:
   articuno:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -324,16 +324,28 @@ jobs:
           path: ${{ runner.temp }}/origins-moltres-first-service-proof.json
           retention-days: 14
           if-no-files-found: warn
-      - name: Complete the paid Zapdos service in a disposable vanilla fixture
+      - name: Complete the paid Zapdos service and reconnaissance in disposable Vanilla
         run: |
-          bash world-zero/qa/gameplay/test_zapdos_service.sh \
+          bash world-zero/qa/gameplay/test_zapdos_expedition.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-zapdos-first-service-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-zapdos-expedition-proof.json" - --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ORIGINS-Vanilla-Zapdos-First-Service-Evidence
-          path: ${{ runner.temp }}/origins-zapdos-first-service-proof.json
+          name: ORIGINS-Vanilla-Zapdos-Expedition-Evidence
+          path: ${{ runner.temp }}/origins-zapdos-expedition-proof.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Verify the real Mage profile without a signed Bond or ring
+        run: |
+          bash world-zero/qa/gameplay/test_rift_profile.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-rift-profile-denied-proof.json" - --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Rift-Profile-Denial-Evidence
+          path: ${{ runner.temp }}/origins-rift-profile-denied-proof.json
           retention-days: 14
           if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players

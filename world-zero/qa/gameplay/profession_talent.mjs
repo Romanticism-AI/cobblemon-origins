@@ -18,7 +18,8 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 }
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
-export async function professionTalent({bot,command,score,check,enable,waitUntil}) {
+export async function professionTalent({bot,command,score,check,enable,waitUntil,
+                                        classId=3,capacityControl=true,talentControl=true}) {
   check(bot.username === BOT, 'only run on the designated disposable QA player');
   const current = objective => score(BOT,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -50,14 +51,14 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
       'origins_canonical_frostpine:operator/arm',
       'origins_canonical_repair_kit:operator/arm',
       'origins_canonical_contract:operator/arm_onboarding',
-      'origins_canonical_talents:operator/arm'
+      ...(talentControl ? ['origins_canonical_talents:operator/arm'] : [])
     ]) await enable(fun);
     await command('scoreboard players set #articuno owxw_gate 1');
     await waitUntil(async () => (await score('#articuno','owxw_gate')) === 1,'Articuno service gate armed');
   }
 
   check(await current('owz_realm') === 1,'correct canonical home');
-  check(await current('owzp_class') === 3,'expected canonical Hunter already selected');
+  check([3,4].includes(classId) && await current('owzp_class') === classId,'expected canonical Hunter or Mage already selected');
   check(await current('owzp_lv') === 1,'fresh progression, no injected XP');
   check(await current('owzp_xp') === 0 && await current('owzp_pt') === 0,'fresh XP and points');
   check(!count('wooden_axe')&&!count('stick')&&!count('paper'),'fresh inventory; resources must be earned');
@@ -76,7 +77,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
     await at(tree.feet);
     const lookup = () => Object.values(bot.entities).find(e => e.name==='interaction'&&distance(e.position,target)<.22);
     await waitUntil(() => Boolean(lookup()),`actual interaction entity at tree ${n+1}`);
-    if (n===0) {
+    if (n===0 && capacityControl) {
       check(count('cobblestone')===0,'test filler absent before capacity setup');
       for (const [group,size] of [['hotbar',9],['inventory',27]]) {
         for (let slot=0;slot<size;slot++) {
@@ -92,7 +93,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
       check(Boolean(node),'real target remained visible');
       await bot.lookAt(node.position.offset(0,.58,0),true);
       bot.attack(node);
-      if (n===0 && strike===2) {
+      if (n===0 && strike===2 && capacityControl) {
         await wantScore('owze_dur',10);
         await sleep(420);
         const messages=[];
@@ -114,7 +115,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
       await sleep(420); // at least six game ticks after the prior accepted hit.
     }
     await waitUntil(() => count('stick') === n+1,`one earned Frostpine Timber from tree ${n+1}`);
-    if (n===0) {
+    if (n===0 && capacityControl) {
       check(bot.inventory.slots[35]?.name==='stick','retry delivered timber into the only free slot');
       await command(`clear ${BOT} minecraft:cobblestone`);
       await waitUntil(()=>count('cobblestone')===0,'only marked fixture filler removed');
@@ -133,21 +134,24 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   await wantScore('owxw_r1',2);
   await wantScore('owzp_lv',2);
   check(await current('owzp_xp')===1 && await current('owzp_pt')===1,'approach earned exact level and one talent point');
-  await runTrigger('owtal_tree',41,null,true); // Level 4 is still locked.
-  await sleep(250);
-  check(await current('owzp_t4')===0 && await current('owzp_pt')===1,'future-node request does not mutate ledger');
-  await runTrigger('owtal_tree',21);
-  await wantScore('owzp_t2',1);
-  await wantScore('owzp_pt',0);
-  await sleep(250);
-  await runTrigger('owtal_tree',22,null,true);
-  await sleep(250);
-  check(await current('owzp_t2')===1 && await current('owzp_pt')===0,'accepted replay cannot replace A or overdraw points');
+  if (talentControl) {
+    await runTrigger('owtal_tree',41,null,true); // Level 4 is still locked.
+    await sleep(250);
+    check(await current('owzp_t4')===0 && await current('owzp_pt')===1,'future-node request does not mutate ledger');
+    await runTrigger('owtal_tree',21);
+    await wantScore('owzp_t2',1);
+    await wantScore('owzp_pt',0);
+    await sleep(250);
+    await runTrigger('owtal_tree',22,null,true);
+    await sleep(250);
+    check(await current('owzp_t2')===1 && await current('owzp_pt')===0,'accepted replay cannot replace A or overdraw points');
+
+  }
 
   await at(MARGIN);
   await wantScore('owxw_r1',3);
   await wantScore('owzp_xp',2);
-  check(await current('owzp_lv')===2 && await current('owzp_pt')===0,'second milestone does not fabricate a talent point');
+  check(await current('owzp_lv')===2 && await current('owzp_pt')===(talentControl ? 0 : 1),'second milestone does not fabricate a talent point');
   await at(HOME);
   await bot.equip(item('paper'),'off-hand');
   await runTrigger('owxw_contract',3);
@@ -155,7 +159,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   await wantScore('owze_dur',12);
   await wantScore('owzp_lv',3);
   await wantScore('owzp_xp',3);
-  await wantScore('owzp_pt',1);
+  await wantScore('owzp_pt',talentControl ? 1 : 2);
   await waitUntil(() => !count('paper'),'paid repair kit was consumed');
   await sleep(250);
   await runTrigger('owxw_contract',3,null,true);
@@ -164,8 +168,8 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
         'accepted service replay after payment does not award extra XP');
   check(count('stick')===1 && !count('paper'),'only the legitimate unspent timber remains');
   return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
-          level:3,xp:3,remainingTalentPoints:1,talentL2:'A',
-          fullInventory:{inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
-                         nodeUnspent:true,retryTimber:1,retryWear:1},
+          level:3,xp:3,remainingTalentPoints:talentControl ? 1 : 2,talentL2:talentControl ? 'A' : null,
+          fullInventory:capacityControl ? {inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
+                         nodeUnspent:true,retryTimber:1,retryWear:1} : null,
           operatorWaypointPlacement:true,realWalkingVerified:false};
 }

@@ -61,6 +61,15 @@ class PackAuthorityAudit(unittest.TestCase):
             inspect_functions(self.alter('load','scoreboard players reset * owrg_blink',
                 'tag @a add origins.native.abra_psychic_bond'))
 
+    def test_diagnostic_authority_is_read_only(self):
+        with self.assertRaisesRegex(ValueError, 'Profile may only read'):
+            inspect_functions(self.alter('profile/requirements',
+                'execute unless entity @s[tag=origins.native.abra_psychic_bond] run',
+                'execute if entity @s[tag=origins.native.abra_psychic_bond] run'))
+        with self.assertRaisesRegex(ValueError, 'Profile may not mutate'):
+            inspect_functions(self.alter('profile/requirements','return 1',
+                'scoreboard players set @s owrg_cd 25'))
+
     def test_no_ring_grant_or_offhand_overwrite(self):
         for command in ('give @a minecraft:amethyst_shard',
                         'item replace entity @s weapon.offhand with minecraft:amethyst_shard'):

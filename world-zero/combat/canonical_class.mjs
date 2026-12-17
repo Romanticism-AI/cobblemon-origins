@@ -35,6 +35,9 @@ export function compileClass(source,arrivalBytes){
  const obj=(k,v)=>p[k]=json(v)+'\n';
  obj('pack.mcmeta',{pack:{pack_format:48,description:'Private canonical class adoption (OFF)'}});
  for(const k of ['load','tick']) obj('data/minecraft/tags/function/'+k+'.json',{replace:false,values:[FN+k]});
+ // Optional read-only pack contributions; a built-in harmless function keeps the class pack standalone.
+ obj('data/'+NS+'/tags/function/profile_details.json',{replace:false,values:[FN+'profile/none']});
+ fn('profile/none','return 0');
  obj('origins-class-capabilities.json',{sourceArrival:SHA,realms:w.realms,roleIds:IDS,
    unlock:{level:1,slot:1,executableEffects:false},nativeCombatVerified:false});
  const old=['class','lv','xp','pt','calc',...TALENT.map(n=>'t'+n)];
@@ -93,7 +96,8 @@ export function compileClass(source,arrivalBytes){
   deny('score @s owpa_slot1 matches 1'),'return 1');
  fn('status',deny(verify('eligible/starter_slot_1')),
   ...Object.entries(IDS).map(([name,i])=>'execute if score @s owzp_class matches '+i+
-   ' run '+msg(name+' · Starter slot 1 unlocked. No combat effect installed.')));
+   ' run '+msg(name+' · Starter slot 1 unlocked. No combat effect installed.')),
+  'function #'+FN+'profile_details');
  return p;
 }
 
