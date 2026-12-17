@@ -42,8 +42,10 @@ def compile_lab(spec):
     for k in ('load','tick'):put(f'data/minecraft/tags/function/{k}.json',{'replace':False,'values':[NS+':'+k]})
     fn('load',*[f'scoreboard objectives add {n} {k}' for n,k in (
         ('owzca_on','dummy'),('owzca_use','trigger'),('owzca_cd','dummy'),('owzca_steps','dummy'),
-        ('owzca_hit','dummy'),('owzca_type','dummy'),('owzca_power','dummy'))],
-        'scoreboard players add #private owzca_on 0')
+        ('owzca_hit','dummy'),('owzca_type','dummy'),('owzca_power','dummy'),('owzca_safe','dummy'),('owzca_busy','dummy'))],
+        'scoreboard players set #private owzca_on 0',
+        'scoreboard players reset * owzca_use',
+        'scoreboard players reset * owzca_busy')
     fn('tick','execute unless score #build owz_state matches 2 run return 0',
         'execute unless score #private owzca_on matches 1 run return 0',
         'execute as @a[tag=owzca.participant] at @s unless dimension minecraft:overworld run scoreboard players set @s owzca_use 0',
@@ -61,35 +63,51 @@ def compile_lab(spec):
             'execute if block ~ ~-1 ~ minecraft:air run return 0',
             'execute unless block ~ ~ ~ minecraft:air run return 0',
             'execute unless block ~ ~1 ~ minecraft:air run return 0']
-    fn('action',*common,
-        *[f'execute if score @s owzp_class matches {id} run return run '+call('role/'+role.lower())
-            for role,id in CLASS_IDS.items()])
+    fn('action','execute unless score #build owz_state matches 2 run return 0',*common,
+        'scoreboard players set @s owzca_busy 1',
+        *[f'execute if score @s owzp_class matches {id} run '+call('role/'+role.lower())
+            for role,id in CLASS_IDS.items()],
+        'scoreboard players set @s owzca_busy 0')
+    running=[
+        'execute unless score #build owz_state matches 2 run return 0',
+        'execute unless score #private owzca_on matches 1 run return 0',
+        'execute unless score @s owzca_busy matches 1 run return 0',
+        'execute unless dimension minecraft:overworld run return 0',
+        'execute positioned as @s unless entity '+player+' run return 0']
+    def role_scope(role):
+        return [*running, f'execute unless score @s owzp_class matches {CLASS_IDS[role]} run return 0']
     def begin(label,ticks):return [f'scoreboard players set @s owzca_cd {ticks}',text(label+' · private fixture')]
     def ray(power=3,range_q=10,minimum_q=0):
         return ['scoreboard players set @s owzca_hit 0',f'scoreboard players set @s owzca_type {minimum_q}',
           f'scoreboard players set @s owzca_steps {range_q+1}',f'scoreboard players set @s owzca_power {power}',
           'execute anchored eyes positioned ^ ^ ^0.5 anchored feet run '+call('trace')]
-    fn('trace','execute unless loaded ~ ~ ~ run return 0',
+    fn('trace',*running,'execute unless loaded ~ ~ ~ run return 0',
         'execute unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',
         'execute if entity '+target+' run return run '+call('try_hit'),
         'execute if score @s owzca_type matches 1.. run scoreboard players remove @s owzca_type 1',
         'scoreboard players remove @s owzca_steps 1',
         'execute if score @s owzca_steps matches 1.. positioned ^ ^ ^0.5 run '+call('trace'))
-    fn('try_hit','execute if score @s owzca_type matches 1.. run return run '+text('Dummy is too close for Aim Drill.'),
-        *[f'execute if score @s owzca_power matches {v} run damage {target} {v} minecraft:player_attack by @s' for v in (2,3,4)],
-        'scoreboard players set @s owzca_hit 1')
-    fn('role/warrior',*begin(*ACTIONS['Warrior'][:2]),'effect give @s minecraft:resistance 2 0 true',*ray(3,5))
-    fn('role/rogue',*begin(*ACTIONS['Rogue'][:2]),*ray(2,5),
+    fn('try_hit',*running,
+        # First select from the ray point, then make the selected entity validate its
+        # absolute arena box. Coordinate selectors used directly on a ray would change its origin.
+        'scoreboard players set @s owzca_safe 0',
+        f'execute store success score @s owzca_safe as {target} if entity @s[{area}]',
+        'execute unless score @s owzca_safe matches 1 run return 0',
+        'execute if score @s owzca_type matches 1.. run return run '+text('Dummy is too close for Aim Drill.'),
+        *[f'execute if score @s owzca_power matches {v} store success score @s owzca_hit run damage {target} {v} minecraft:player_attack by @s' for v in (2,3,4)])
+    fn('role/warrior',*role_scope('Warrior'),*begin(*ACTIONS['Warrior'][:2]),'effect give @s minecraft:resistance 2 0 true',*ray(3,5))
+    fn('role/rogue',*role_scope('Rogue'),*begin(*ACTIONS['Rogue'][:2]),*ray(2,5),
        'execute if score @s owzca_hit matches 1 run effect give @s minecraft:speed 2 0 true')
-    fn('role/hunter',*begin(*ACTIONS['Hunter'][:2]),*ray(4,23,13))
-    fn('role/mage',*begin(*ACTIONS['Mage'][:2]),*ray(3,17),
+    fn('role/hunter',*role_scope('Hunter'),*begin(*ACTIONS['Hunter'][:2]),*ray(4,23,13))
+    fn('role/mage',*role_scope('Mage'),*begin(*ACTIONS['Mage'][:2]),*ray(3,17),
        'execute if score @s owzca_hit matches 1 run particle minecraft:enchant ~ ~1 ~ 0.1 0.3 0.1 0.1 8 normal @s')
-    fn('role/priest',*begin(*ACTIONS['Priest'][:2]),'effect give @s minecraft:regeneration 3 0 true')
-    fn('role/guardian',*begin(*ACTIONS['Guardian'][:2]),'effect give @s minecraft:absorption 4 0 true')
+    fn('role/priest',*role_scope('Priest'),*begin(*ACTIONS['Priest'][:2]),'effect give @s minecraft:regeneration 3 0 true')
+    fn('role/guardian',*role_scope('Guardian'),*begin(*ACTIONS['Guardian'][:2]),'effect give @s minecraft:absorption 4 0 true')
     fn('arm_private', 'scoreboard players set #private owzca_on 1',
         'tellraw @a {"text":"ORIGINS private class lab armed by operator","color":"yellow"}')
     fn('disarm_private','scoreboard players set #private owzca_on 0',
-        'scoreboard players reset @a[tag=owzca.participant] owzca_use')
+        'scoreboard players reset * owzca_use',
+        'scoreboard players reset * owzca_busy')
     return rec
 
 def export(spec, out):

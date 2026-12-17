@@ -37,6 +37,21 @@ class TestLab(unittest.TestCase):
   self.assertIn('effect give @s',self.code('role/priest'))
   self.assertIn('add @s owzca_cd 0',self.code('player'))
   self.assertNotIn('summon ',str(self.records))
+ def test_runtime_scope_before_role_or_target(self):
+  self.assertIn('set #private owzca_on 0',self.code('load'))
+  for name in ('load','disarm_private'):
+   self.assertIn('reset * owzca_use',self.code(name))
+  for name in ('trace','try_hit',*('role/'+r.lower() for r in CLASS_IDS)):
+   code=self.code(name)
+   for gate in ('unless score #build owz_state matches 2','unless score #private owzca_on matches 1',
+     'unless score @s owzca_busy matches 1','unless dimension minecraft:overworld',
+     'positioned as @s unless entity','owz_realm=1','owz_entry_safe=..0'):
+    self.assertIn(gate,code,name)
+  code=self.code('try_hit')
+  self.assertIn('if entity @s[x=1214,y=120,z=1214,dx=20,dy=3,dz=20]',code)
+  self.assertLess(code.index('unless score @s owzca_safe matches 1'),code.index('run damage'))
+  self.assertIn('store success score @s owzca_hit run damage',code)
+  self.assertNotIn('set @s owzca_hit 1',code)
  def test_banned_production_scope(self):
   for spec in ({**manifest,'private_only':False},{**manifest,'origin':[120,120,300]},
                {**manifest,'dimension':'minecraft:the_nether'}):

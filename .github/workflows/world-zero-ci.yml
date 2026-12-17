@@ -127,6 +127,16 @@ jobs:
             --composition world-zero/build/articuno/non-canonical-layout.json \
             --articuno world-zero/build/articuno/Articuno-Stillwing-to-Whiteout-Roost.json
           python3 world-zero/test_starter_work_orders.py world-zero/build/profession-proof/ORIGINS-Starter-Work-Orders-OFF.zip
+      - name: Build and decode the connected native terrain preview
+        run: |
+          python3 world-zero/build_canonical_landmarks.py --continent world-zero/build/continent \
+            --macro world-zero/build/macro --neutral world-zero/build/neutral --out world-zero/build/landmarks
+          mkdir -p world-zero/build/regions
+          python3 world-zero/build_region_preview.py --continent world-zero/build/continent \
+            --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
+            --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
+          python3 world-zero/test_sparse_harvest_runtime.py world-zero/build/continent
+          python3 world-zero/sparse_harvest_runtime.py world-zero/build/profession-proof/ORIGINS-Sparse-Harvest-OFF.zip --proof-folder world-zero/build/continent
       - name: Verify the inactive three-realm playtest alternative
         run: |
           python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \
@@ -158,6 +168,10 @@ jobs:
             world-zero/build/capstone-art/*Verification.json
             world-zero/build/neutral/*.json
             world-zero/build/private-preview/private-playtest-manifest.json
+            world-zero/build/landmarks/*Proof.json
+            world-zero/build/landmarks/*Manifest.json
+            world-zero/build/regions/*.zip
+            world-zero/build/regions/Region-Preview-Verification.json
             world-zero/build/continent/Continental-Audit.json
             world-zero/build/continent/Moraine-Seam-Proof.json
             world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip

@@ -48,3 +48,23 @@ and changes to player speed. It is not a timing study with players.
 Do not install these packs in a user world or treat generated job archives as
 a playable release. The [acceptance gates](../ALPHA_GATES.md) state which
 tests still need authenticated game clients.
+
+## Connected terrain edition
+
+The second builder lays out three actual, differently built sanctuary courts
+(and dry 5×5 candidate arrival pads) and joins them to Threshold Archive on
+foot. Whiteout Roost has a lee gate and a dry return from its arrival hall.
+It is still not the final boss chamber. No kingdom is enabled by these effects.
+
+```sh
+python world-zero/continental/threshold_archive.py --mask build/continent/Continental-Masks.json.gz --out build/neutral
+python world-zero/build_canonical_landmarks.py --continent build/continent --macro build/macro --neutral build/neutral --out build/landmarks
+mkdir -p build/regions
+python world-zero/build_region_preview.py --continent build/continent --macro build/macro --neutral build/neutral --landmarks build/landmarks --output build/regions/ORIGINS-Continental-Geometry.zip --java java
+```
+
+The archive contains native Minecraft region data, with the archive-to-court
+distances measured directly on the emitted blocks. There is no level.dat or
+player data, nothing was overlaid on a previous save, and no runtime systems
+were enabled. The export fills the route and authored sights, not every block
+inside the planned territory.

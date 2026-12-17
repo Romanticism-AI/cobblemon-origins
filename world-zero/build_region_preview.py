@@ -1,0 +1,74 @@
+"""Bundle the terrain directly as native region geometry, without editing any save."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'platform'))
+from offline_anvil import export, job_dirs
+sys.path.insert(0,str(ROOT/'continental'))
+from threshold_archive import ARCHIVE
+from moraine_approach import unpack
+from moltres.ashford_channel import independent_walk
+
+
+def build(continent,macro,neutral,landmarks,output,java=None):
+    if not output.parent.is_dir():
+        raise ValueError('Choose an existing output folder; no save roots')
+    old=macro/'Macro-Corridor-Manifest.json'
+    new=landmarks/'Canonical-Landmarks-Manifest.json'
+    old_proof=json.loads(old.read_text())
+    new_proof=json.loads(new.read_text())
+    if old_proof['installed'] or new_proof['status']!='geometry_only_no_install':
+        raise ValueError('Archive builder only accepts uninstalled authoring sources')
+    jobs=job_dirs([continent,*sorted(p for p in macro.iterdir() if p.is_dir()),landmarks])
+    if len(jobs)!=new_proof['combined_normal_jobs']:
+        raise ValueError('Selected source count differs from composed audits')
+    neutral_pairs=[
+        (neutral/'Threshold-Archive-Neutral-Mask.json',neutral/'Threshold-Archive-Neutral-Job.json'),
+        (landmarks/'Redwater-Join-Neutral-Mask.json',landmarks/'Redwater-Join-Neutral-Job.json'),
+        (landmarks/'Folded-Slate-Neutral-Mask.json',landmarks/'Folded-Slate-Neutral-Job.json'),
+    ]
+    # Verify the emitted world network, independent of the individual source
+    # proofs and with the exact same materialized blocks given to Anvil.
+    dry={}
+    for source in [*jobs,*(j for _,j in neutral_pairs)]:
+        dry.update(unpack(json.loads(source.read_text())))
+    sites={'stillwing':tuple(new_proof['stillwing']['arrival']),
+           'stormlee':tuple(new_proof['folded_slate']['court_spawn']),
+           'emberwell':tuple(new_proof['emberwell']['arrival'])}
+    milestones=[tuple(anchor) for route in old_proof['verified_emitted_dry_chain'].values()
+                for anchor in route['candidate_anchors'][1:]]
+    main=independent_walk(dry,ARCHIVE,sites['stillwing'],
+                         [sites['stormlee'],sites['emberwell'],*milestones])
+    distances={'stillwing':main['shortest_four_neighbour_steps']}
+    distances.update({k:v['approach_steps'] for k, v in
+                      zip(('stormlee','emberwell'),main['checked_decision_sites'])})
+    for label,point in sites.items():
+        if independent_walk(dry,point,ARCHIVE,[])['shortest_four_neighbour_steps']!=distances[label]:
+            raise ValueError(f'Dry connection is not reciprocal: {label}')
+    del dry
+    result=export(continent/'Continental-Masks.json.gz',jobs,output,neutral_pairs)
+    if java:
+        subprocess.run([sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),
+                        str(output),'--java',java],check=True)
+    summary={key:result[key] for key in ('terrain_chunks','dry_columns','dry_blocks','has_world_metadata',
+                                         'region_readback_verified','runtime_client_verified')}
+    summary.update(native_minecraft_decode=bool(java),normal_and_neutral_jobs=len(result['jobs']),
+                   region_files=len(result['regions']),sha256=sha256(output.read_bytes()).hexdigest(),
+                   neutral_to_sanctuary_dry_steps=distances,milestone_approaches_reachable=len(milestones),
+                   complete_campaign_runtime=False)
+    (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    for name in ('continent','macro','neutral','landmarks','output'):
+        p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--java')
+    a=p.parse_args()
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java),indent=2))
