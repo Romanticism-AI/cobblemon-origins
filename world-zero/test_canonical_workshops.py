@@ -34,6 +34,24 @@ class CanonicalWorkshop(unittest.TestCase):
             for u,v,w,block in info['pad']:
                 self.assertIn(f'block {u} {v} {w} minecraft:{block}',self.files['court/'+realm])
 
+    def test_closed_stale_or_expired_requests_cannot_reenter_dispatch(self):
+        tick=self.files['tick']
+        self.assertIn('time query gametime',tick.splitlines()[0])
+        self.assertEqual(tick.splitlines()[-2:],[
+            'scoreboard players reset @a[scores={owrp_input=1..}] owrp_input',
+            'scoreboard players reset @a[scores={owrp_input=..-1}] owrp_input',
+        ])
+        checks=self.files['request/fresh']
+        self.assertIn('unless score @s owrp_seen matches 0..',checks)
+        self.assertIn('owrp_age -= @s owrp_seen',checks)
+        self.assertIn('unless score @s owrp_age matches 0..1',checks)
+        self.assertNotRegex(checks,r'\b(give|clear|advancement)\b')
+        for realm in REALMS:
+            player=self.files['player/'+realm].splitlines()
+            self.assertIn('function origins_professions:request/fresh',player[0])
+            self.assertIn('scoreboard players operation @s owrp_seen = #now owrp_seen',player[-1])
+        self.assertIn('reset * owrp_seen',self.files['load'])
+
     def test_uses_genuine_stock_and_no_xp(self):
         f=''.join(self.files.values())
         self.assertIn('origins_forge:',f)

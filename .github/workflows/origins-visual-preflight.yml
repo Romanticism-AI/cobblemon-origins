@@ -1,0 +1,47 @@
+name: ORIGINS Fabric visual preflight (no game launch)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/origins-world-zero']
+    paths:
+      - '.github/workflows/origins-visual-preflight.yml'
+      - 'world-zero/qa/visual/**'
+permissions:
+  contents: read
+jobs:
+  visual-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect staging and capture receipt contract
+        run: |
+          python -m pip install 'Pillow==11.3.0'
+          python -m unittest discover -s world-zero/qa/visual -p 'test_*.py' -v
+      - name: Probe hosted software GLX without starting Minecraft
+        run: |
+          set -o pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth mesa-utils libgl1-mesa-dri
+          LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s '-screen 0 1280x720x24' glxinfo -B | tee "$RUNNER_TEMP/origins-glx.txt"
+          grep -i 'OpenGL renderer.*llvmpipe' "$RUNNER_TEMP/origins-glx.txt"
+      - name: Compile against pinned Minecraft Fabric dev APIs only
+        run: |
+          curl --fail --silent --show-error --location --retry 2 https://downloads.gradle.org/distributions/gradle-8.12-bin.zip -o "$RUNNER_TEMP/origins-gradle.zip"
+          printf '%s  %s\n' 7a00d51fb93147819aab76024feece20b6b84e420694101f276be952e08bef03 "$RUNNER_TEMP/origins-gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/origins-gradle.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/gradle-8.12/bin/gradle" -p world-zero/qa/visual/client --no-daemon compileJava
+      - name: Preserve graphics probe only (not a screenshot)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: origins-visual-preflight-glx
+          path: ${{ runner.temp }}/origins-glx.txt
+          if-no-files-found: ignore

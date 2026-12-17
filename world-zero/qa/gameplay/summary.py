@@ -74,6 +74,10 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    workshop = keys.get('stormfernMastery')
+    stale = workshop.get('staleClosedOrderDiscarded') if isinstance(workshop, dict) else None
+    rows.append(('Stormlee: cierre de taller descarta pedidos sin cobrar',
+                 result(bool(vanilla), stale)))
     profession = keys.get('professionTalent')
     capacity = profession.get('fullInventory') if isinstance(profession, dict) else None
     capacity_passed = None

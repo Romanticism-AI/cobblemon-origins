@@ -211,6 +211,7 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_outbox.py
           python3 world-zero/wildlife/test_canonical_drop_delivery.py
           python3 world-zero/wildlife/test_canonical_drop_mailbox.py
+          python3 world-zero/wildlife/test_canonical_drop_evidence_gate.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
@@ -278,6 +279,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 2 \
             'https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar' \
             --output "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
+          python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
           python3 world-zero/qa/run_reedglass_headless.py \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip "$B" \
             "$RUNNER_TEMP/origins-guardian/private-guardian-OFF.jar" \

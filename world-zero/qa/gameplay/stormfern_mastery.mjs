@@ -90,6 +90,18 @@ export async function stormfernMastery({bot,command,score,check,waitUntil}) {
   const progression=await current('owzp_xp');
   const level=await current('owzp_lv');
   check(await current('owrp_2_art')===0 && await current('owrp_2_alch')===0,'fresh local professions');
+  await trigger('owrp_input',1,'Zapdos Workshop');
+  await sleep(250); // A normal active workshop tick enabled the next request.
+  await command('scoreboard players set #zapdos owrp_gate 0');
+  try {
+    await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===0,'workshop closed before click');
+    await trigger('owrp_input',21,'Triggered [owrp_input]'); // vanilla accepted the already-enabled request.
+    await waitUntil(async ()=>(await current('owrp_input'))===null,'closed workshop discarded the accepted stale order',5000);
+    check(fiber()===3&&wrap()===0&&await current('owrp_2_art')===0,'closed workshop retained money and practice');
+  } finally { await command('scoreboard players set #zapdos owrp_gate 1'); }
+  await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'workshop reopened for a fresh click');
+  await sleep(250);
+  check(fiber()===3&&wrap()===0&&await current('owrp_2_art')===0,'reopening does not execute the cancelled order');
   await trigger('owrp_input',22,UNQUALIFIED);
   check(fiber()===3 && wrap()===0 && await current('owrp_2_art')===0,'unqualified Q2 attempt changes neither stock nor Artisan mastery');
   await trigger('owrp_input',21,'Stormfern Wrap Q1 crafted.');
@@ -109,6 +121,6 @@ export async function stormfernMastery({bot,command,score,check,waitUntil}) {
   check(await current('owrh_uses2')===3,'no synthetic tool repair; nine accepted strikes consumed nine uses');
   return {patchesHarvested:3,fiberEarned:3,wrapCrafted:1,poulticeCrafted:1,
     artisanPractice:1,alchemistPractice:1,workshopRank:2,remainingShearsUses:3,
-    unqualifiedQ2Denied:true,insufficientStockDenied:true,classXpUnchanged:true,
+    unqualifiedQ2Denied:true,staleClosedOrderDiscarded:true,insufficientStockDenied:true,classXpUnchanged:true,
     operatorWaypointPlacement:true,realWalkingVerified:false};
 }

@@ -104,3 +104,41 @@ and unverified readiness. The two files are `gantry-east.png` and
 CI currently exercises the checker with labeled synthetic test images only.
 A passing checker does not authenticate the origin of an untrusted PNG,
 approve its aesthetic quality, or replace a real capture.
+
+## Reproducible scaffold and remaining proof
+
+`stage_visual_save.py` copies only the hash-checked native creative
+`level.dat` and region files into a **new** `client/run/` directory. It
+rejects private rehearsal packs, player data, arbitrary ZIP entries, and
+existing saves. Obtain the completed terrain-review artifact and its agreed
+digest for the exact source commit. Do not hash an arbitrary map and present
+it as an independently known source.
+
+```sh
+python world-zero/qa/visual/stage_visual_save.py \
+  --creative-archive /owned/source/ORIGINS-Terrain-Review-Java-1.21.1.zip \
+  --run-dir world-zero/qa/visual/client/run \
+  --revision "$TRUSTED_REVISION" --terrain-sha256 "$TRUSTED_ARCHIVE_SHA"
+# Run only on an authorized licensed dev setup with Java 21, Gradle 8.12 and Xvfb:
+LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe   xvfb-run -a -s '-screen 0 1280x720x24'   gradle -p world-zero/qa/visual/client --no-daemon -PoriginsVisual=true runClient
+python world-zero/qa/visual/check_capture.py world-zero/qa/visual/client/run/capture-results \
+  --revision "$TRUSTED_REVISION" --terrain-sha256 "$TRUSTED_ARCHIVE_SHA"
+```
+
+The optional client entry point uses Fabric's end-of-world-render event rather
+than a server/bot screenshot. It accepts only the staged local integrated
+world (not Open to LAN), schedules pose placement on its integrated server,
+checks the exact six calcite floors and twelve free cells on the client, and
+reads the native framebuffer only after ten ready frames at each pose.
+Particles are at the minimum vanilla preset, not a custom particle-removal
+mod. No API/session/token override is supplied. A launch that exits without
+the two verified PNGs and receipt is a failure even if its process exits 0.
+
+The path-scoped `ORIGINS Fabric visual preflight (no game launch)` workflow probes
+Xvfb + Mesa llvmpipe on a hosted runner and compiles the client project; it
+does **not** launch Minecraft. Local verification passed the six Python
+staging/capture-checker tests and staged a genuine creative archive. The
+isolated cloud executor lacks Xvfb/GLX tools and refused Java's AF_UNIX socket
+operation in Fabric Loom initialization even after normal HTTPS proxy
+configuration. Full Java compile, GLX on hosted GitHub, the supported
+Quick Play launch and both real frames remain unobserved here.

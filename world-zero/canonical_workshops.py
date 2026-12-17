@@ -15,7 +15,7 @@ def build(data,realms):
     text=files['tick']
     if text.count(gate)!=len(realms):
         raise ValueError('Unsupported upstream workshop dispatcher')
-    lines=[]
+    lines=['execute store result score #now owrp_seen run time query gametime']
     for realm,info in realms.items():
         code=info['code']
         # Craft/menu proximity remains the recipe compiler's exact court
@@ -31,6 +31,23 @@ def build(data,realms):
         lines.append(f'execute if score #armed owca_gate matches 1 if score #{realm} owrp_gate matches 1 '
                      f'as @a[gamemode=adventure,scores={{owz_realm={code},owz_entry_safe=..0}}] at @s '
                      f'if function {recipes.N}:court/{realm} run function {recipes.N}:player/{realm}')
+        # Real trigger authorization belongs to the preceding active tick,
+        # not to a cached click after a disconnect or a remote return.
+        player='player/'+realm
+        files[player]=(f'execute if score @s owrp_input matches 1.. run function {recipes.N}:request/fresh\n'
+                       +files[player]
+                       +'scoreboard players operation @s owrp_seen = #now owrp_seen\n')
+    files['request/fresh']='\n'.join((
+        'execute unless score @s owrp_seen matches 0.. run return run scoreboard players reset @s owrp_input',
+        'scoreboard players operation @s owrp_age = #now owrp_seen',
+        'scoreboard players operation @s owrp_age -= @s owrp_seen',
+        'execute unless score @s owrp_age matches 0..1 run scoreboard players reset @s owrp_input',
+        'return 0',
+    ))+'\n'
+    # Unprocessed clicks must not survive a closed gate, missing room,
+    # unauthorized mode/dimension or blocked physical court.
+    lines.extend('scoreboard players reset @a[scores={owrp_input='+span+'}] owrp_input'
+                 for span in ('1..','..-1'))
     files['tick']='\n'.join(lines)+'\n'
     # Respect the distinct live gate semantics. A restart cannot arm the
     # addon or carry over a queued craft request.
@@ -40,7 +57,10 @@ def build(data,realms):
         if files['load'].count(src)!=1:
             raise ValueError('Unsupported upstream workshop gate')
         files['load']=files['load'].replace(src,dst)
-    files['load']+='scoreboard players reset * owrp_input\n'
+    files['load']+=('scoreboard objectives add owrp_seen dummy\n'
+                    'scoreboard objectives add owrp_age dummy\n'
+                    'scoreboard players reset * owrp_input\n'
+                    'scoreboard players reset * owrp_seen\n')
     # No canonical authenticated hunt adapter exists for this slot yet.
     files['bridge/skinning']='return 0\n'
     return files
