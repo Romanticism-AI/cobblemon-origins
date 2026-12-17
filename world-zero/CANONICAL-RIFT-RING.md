@@ -24,3 +24,54 @@ cut stone and luminous fracture, plus a separately painted pixel icon. The
 Blockbench source has sixteen named parts in three editable groups and uses
 the same per-face UVs as the Minecraft model. Item acquisition, usable Ring
 slots, native Abra authorization and live client rendering remain unverified.
+
+## Packaged authorization audit and signed-in negative test boundary
+
+```sh
+python world-zero/audit_rift_ring_authority.py STAGE_II_CATALOG.json ORIGINS-Canonical-Rift-Ring-OFF.zip
+python world-zero/test_audit_rift_ring_authority.py
+```
+
+This read-only audit verifies the exact compiled archive. It checks that the
+trigger is gated, every request rechecks scope before sampling or moving,
+the cooldown is charged only after a successful reposition, and the archive
+has no alternate teleport, item grant, offhand writer, or Bond writer. It
+does not test a denied cast from a connected user.
+
+There is one actual input: `/trigger owrg_blink`. There is no command, menu,
+vendor, recipe, or equip/unequip handler for Rift Ring. A vanilla offhand
+check is not a logical Ring slot; a plain amethyst shard can still be
+placed in that slot and is not the signature carrier. The separate
+`/trigger owba_check` observation may confirm the signed-in user's owned
+Abra lead, but never grants Psychic affinity or the Blink authority.
+No trusted issuer of the exact carrier or linked/affinity authorization
+is present in this release.
+
+To test the real negative, use an explicitly authorized, signed-in
+Minecraft account on a disposable **online-mode** instance with the
+pinned Fabric/Cobblemon client and server. Do not reuse an account or
+accept terms on its behalf without the appropriate approval:
+
+1. Select Articuno and Mage through the real menus. Earn level 2 or higher
+   normally. Come to the exact Stillwing court in Adventure, alive,
+   grounded and outside arrival grace. With truthful ownership/affinity
+   unchanged, establish before-state: no canonical F007 carrier in
+   inventory/offhand, no native authorized proof, no Blink result, and no
+   active cooldown. Confirm that normal player commands/dialogue work so
+   a disconnected or inert client cannot pass.
+2. Have the operator explicitly arm the private pack and verify the
+   active gate and exact floor. Send the Blink trigger twice as the
+   player, capture the game's explicit rejection (not merely an absence
+   of movement), and verify unchanged position, inventory/offhand,
+   authority, cooldown and result after each request. A normal amethyst
+   shard, if earned independently, is an optional ordinary offhand
+   comparison, not a forged carrier.
+3. Disarm and cleanly stop. Report the actual input, rejection, and
+   unchanged state separately. This checks the denied use path; the
+   acquisition/equip claim is **missing surface**, not a test that a
+   real Ring inventory refused an item. Provider, exact authorized
+   carrier, and Ring slots still require separate implementation and
+   positive acceptance.
+
+No signed-in negative has been performed here. No bot, tag, edited
+affinity, forged carrier, or headless player substitute is accepted.

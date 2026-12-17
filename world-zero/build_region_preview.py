@@ -13,6 +13,7 @@ from offline_anvil import export, job_dirs
 sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
+from articuno.stillwing_windlip import compose as stillwing_windlip
 from moltres.ashford_channel import independent_walk
 from moltres.emberwell_firecrest import compose as emberwell_firecrest
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
@@ -98,6 +99,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         dry.update(unpack(info))
     for _,source in neutral_pairs:
         dry.update(unpack(json.loads(source.read_text())))
+    windlip=stillwing_windlip(continent/'Continental-Masks.json.gz',
+                              landmarks/'stillwing_court.json',landmarks/'Stillwing-Court-Proof.json',dry)
+    dry.update(unpack(windlip[0]))
     firecrest=emberwell_firecrest(continent/'Continental-Masks.json.gz',
                                  landmarks/'emberwell_court.json',landmarks/'Emberwell-Court-Proof.json',dry)
     dry.update(unpack(firecrest[0]))
@@ -150,6 +154,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     del dry
     with TemporaryDirectory(prefix='origins-native-wayfinding-') as tmp:
         export_jobs=list(jobs)
+        wind=Path(tmp)/'Stillwing-Windlip-Sparse-Job.json'
+        wind.write_text(json.dumps(windlip[0],separators=(',',':'))+'\n')
+        export_jobs.append(wind)
         relief=Path(tmp)/'Emberwell-Firecrest-Sparse-Job.json'
         relief.write_text(json.dumps(firecrest[0],separators=(',',':'))+'\n')
         export_jobs.append(relief)
@@ -185,6 +192,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions)-bool(survey),
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
     if stormlee_route:summary[STORMLEE_TRAIL]=stormlee_route
+    summary['stillwing_windlip']=windlip[1]
     summary['emberwell_firecrest']=firecrest[1]
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if rushwater:summary['rushwater_floodscar']=rushwater[1]

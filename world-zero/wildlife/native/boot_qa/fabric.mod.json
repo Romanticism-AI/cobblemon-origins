@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"origins_wild_boot_qa","version":"0.1.0","environment":"server","entrypoints":{"server":["origins.nativeproof.UncertifiedWildBoot"]},"depends":{"fabricloader":"=0.20.1","minecraft":"=1.21.1","java":">=21","fabric-lifecycle-events-v1":"*","cobblemon":"=1.8.4+1.21.1"}}

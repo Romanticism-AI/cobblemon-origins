@@ -235,6 +235,8 @@ jobs:
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
             --evidence-root world-zero/build \
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
+          python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
+            world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:

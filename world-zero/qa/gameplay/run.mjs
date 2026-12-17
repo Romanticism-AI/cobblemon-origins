@@ -22,6 +22,7 @@ import { reedglassDatum } from './reedglass_datum.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
+import { stillwingWindlip } from './stillwing_windlip.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
@@ -316,6 +317,7 @@ try {
   for (const [username, code, name, position, roleId, role] of focused ? [] : realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
+    if (code === 1) receipt.checks.stillwingWindlip = await stillwingWindlip({ bot, command, check: assert.ok, waitUntil })
     if (code === 3) receipt.checks.emberwellFirecrest = await emberwellFirecrest({ bot, command, check: assert.ok, waitUntil })
     receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
     if (code === 1) {
