@@ -47,7 +47,8 @@ def ore():
     # Raw rock silhouette leaves a dark uncut seam between its three pale inclusions.
     return [
       b('Main glacial shale','Ore mass','shale',(3.5,4.2,5.61),(12.57,10.6,10.4)),
-      b('Left detached-looking shoulder','Ore mass','shale',(2.2,5.02,6.82),(3.5,9.4,9.7)),
+      b('Left fractured shoulder','Ore mass','shale',(1.9,5.02,6.42),(4.0,9.4,9.8),-22.5),
+      b('Rime-clad cap offset','Ore mass','iron',(7.98,10.6,6.05),(10.42,12.29,8.35),22.5),
       b('Offset basal jaw','Ore mass','shale',(5.5,3.45,6.4),(10.9,4.2,10.87)),
       b('Upper ragged wedge','Ore mass','shale',(4.8,10.59,6.1),(8.9,11.85,9.41)),
       b('Right high side','Ore mass','shale',(9.4,10.6,6.45),(12.1,11.75,8.95)),
@@ -68,7 +69,7 @@ def pick_head():
       b('Heel cup','Haft','brass',(6.65,.95,6.8),(9.35,1.7,9.2)),
       b('Two-tone hinge cuff','Bridge','brass',(6.41,10.52,6.42),(9.59,12.75,9.58)),
       b('Inset keel','Bridge','shale',(5.92,11.44,6.15),(10.05,13.57,9.85)),
-      b('Long sloped arm','Ice-flecked fork','iron',(2.7,11.6,6.66),(6.22,13.41,9.34),22.5),
+      b('Long sloped arm','Ice-flecked fork','iron',(2.7,11.6,6.66),(6.65,13.41,9.34),22.5),
       b('Long pointed end','Ice-flecked fork','rime',(1.42,10.63,6.91),(3.55,12.12,9.09),22.5),
       b('Frost tip','Ice-flecked fork','rime',(.95,10.16,7.2),(2.24,11.47,8.8),22.5),
       b('Short check head','Ice-flecked fork','iron',(9.32,11.58,6.64),(12.22,13.23,9.36),-22.5),
@@ -106,7 +107,7 @@ def bow(state):
             p=[u+(v-u)*j/steps for u,v in zip(src,tip)]
             q=[u+(v-u)*(j+1)/steps for u,v in zip(src,tip)]
             ax,zx=sorted((p[0],q[0]));ay,zy=sorted((p[1],q[1]))
-            parts.append(b(f'{side} cord {j+1:02}','Draw cord','crease',(ax-.038,ay-.025,7.9),(zx+.038,zy+.025,8.1)))
+            parts.append(b(f'{side} cord {j+1:02}','Draw cord','crease',(ax-.09,ay-.03,7.84),(zx+.09,zy+.03,8.16)))
     return parts
 
 def pieces(key,state):return ore() if key=='frostiron_ore' else pick_head() if key=='moraine_pick' else bow(state)
@@ -171,6 +172,9 @@ def sprite(id,state):
         if stage:
             L([(16,15),(23+stage*2,15)],M['birch'][2])
             P([(13,15),(16,14),(16,16)],M['crease'][3])
+    if id=='windfeather_bow':
+        im=im.transform((32,32),Image.Transform.AFFINE,(1/1.34,0,20-16/1.34,0,1,0),
+                        resample=Image.Resampling.NEAREST)
     return png(im)
 
 def ref_name(id,state):return id if state=='idle' else id+'_'+state
@@ -179,7 +183,7 @@ def poses(id,state):
     bow=id=='windfeather_bow';ore=id=='frostiron_ore'
     stage={'idle':0,'pull0':1,'pull1':2,'pull2':3}[state]
     if bow:
-        right=pose([0,-90,20+stage*3],[1.2-stage*.3,2.1,1],.76)
+        right=pose([0,-70,20+stage*3],[1.2-stage*.3,2.1,1],.76)
         left=pose([0,-90,20+stage*3],[1.2-stage*.3,2.1,1],.76)
         third=pose([-75,255,-39],[-1,-1.5,2],.89)
     elif ore:
