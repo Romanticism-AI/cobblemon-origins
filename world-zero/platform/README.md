@@ -28,7 +28,7 @@
        --java /path/to/jdk21/bin/java --dry-run
    ```
 
-   El perfil solo escucha en `127.0.0.1:25565` (o el `--port` del paso anterior); conserva autenticación Mojang y lista blanca, y rechaza RCON, query, cambios en binarios y datapacks adicionales no registrados. No copies un mundo existente. Tampoco copies este directorio a un anfitrión de producción. Los módulos admitidos son datapacks Java formato 48, en espacios `origins_*` sin conflictos, sin generación de mundo ni reemplazo de las etiquetas vanilla. Para el paquete integrado, ejecuta también `world-zero/qa/check_pack_set.py` y la comprobación Brigadier/preset de la rama central.
+   El perfil solo escucha en `127.0.0.1:25565` (o el `--port` del paso anterior); conserva autenticación Mojang y lista blanca, y rechaza RCON, query, cambios en binarios y datapacks adicionales no registrados. No copies un mundo existente. Tampoco copies este directorio a un anfitrión de producción. Los módulos admitidos son datapacks Java formato 48, en espacios `origins_*` o `stillwing_economy`, sin conflictos, sin generación de mundo ni reemplazo de las etiquetas vanilla. Para el paquete integrado, ejecuta también `world-zero/qa/check_pack_set.py` y la comprobación Brigadier/preset de la rama central.
 
 3. Solo en una instancia que ya estás autorizado a ejecutar, usa el mismo comando `start` sin `--dry-run`. El lanzador comprueba que la instancia ya contiene una EULA aceptada. **No crea ni altera `eula.txt` y se detiene antes de lanzar el servidor si falta.** El servidor usa por defecto modo espectador, sin forzarlo al reingresar. No se necesita publicar la instancia en Internet. Añade por consola a los testers que corresponda a tu lista blanca; no les concedas operador.
 

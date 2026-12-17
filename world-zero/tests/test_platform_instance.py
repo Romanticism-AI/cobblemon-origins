@@ -91,7 +91,14 @@ class Platform(unittest.TestCase):
         a=self.root/'combat.zip'
         pack(a,{'data/origins_zero/function/combat/tick.mcfunction':'# module',
                 'data/minecraft/tags/function/tick.json':'{"values":["origins_zero:combat/tick"]}'})
-        self.assertIn('combat.zip',self.setup([a])['packs'])
+        economy=self.root/'economy.zip'
+        pack(economy,{'data/stillwing_economy/function/tick.mcfunction':'# addon',
+                      'data/minecraft/tags/function/tick.json':'{"values":["stillwing_economy:tick"]}',
+                      'origins-frostpine-geometry.json':'{"schema":1}'})
+        self.assertEqual(set(self.setup([a,economy])['packs']),{s.PACK,'combat.zip','economy.zip'})
+        t=self.root/'combat-tag.zip'
+        pack(t,{'data/origins_zero/tags/block/combat_air.json':'{"values":["minecraft:air"]}'})
+        self.assertIn('data/origins_zero/tags/block/combat_air.json',s.verified_pack(t,addon=True))
         root=self.root/'bad.zip'
         for path,text in [('data/origins_zero/function/realm/choose.mcfunction','# override'),
             ('data/minecraft/tags/function/tick.json','{"replace":true,"values":[] }'),

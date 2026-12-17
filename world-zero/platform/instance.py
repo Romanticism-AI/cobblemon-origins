@@ -18,7 +18,9 @@ LOCK=ROOT/'platform-lock.json'
 BUILD='world-zero/datapacks'
 PACK='ORIGINS-World-Zero-1.21.1.zip'
 LIFECYCLE={'data/minecraft/tags/function/load.json','data/minecraft/tags/function/tick.json'}
-TRUSTED_OVERRIDES=frozenset(('combat','economy','quests','dungeons','progression'))
+TRUSTED_OVERRIDES=frozenset(('combat','economy','quests','dungeons','progression','moraine','moraine_intake'))
+ADDON_NAMESPACES=r'(?:origins_[a-z0-9_]+|stillwing_economy)'
+ADDON_METADATA=frozenset(('origins-frostpine-geometry.json',))
 MARKER='.origins-test-instance.json'
 COBBLEMON={'enableSpawning':False,'playerDamagePokemon':True}
 REQUIRED_PROPERTIES={
@@ -135,16 +137,19 @@ def verified_pack(path, *, addon=False, existing=frozenset()):
                 if re.search(r'\b(?:teleport|tp|spawnpoint)\b',p):
                     raise Invalid(f'Unbuilt kingdom {realm} is selectable')
         else:
-            if (names & existing)-LIFECYCLE-{'pack.mcmeta'}:
+            if (names & existing)-LIFECYCLE-{'pack.mcmeta','pack.png'}:
                 raise Invalid(f'{path.name}: addon shadows an already installed file')
             for name in names:
                 parts=PurePosixPath(name).parts
                 if name in {'pack.mcmeta','pack.png'}:continue
+                if name in ADDON_METADATA:
+                    if not isinstance(strict_json(z.read(name)),dict):raise Invalid(f'{path.name}: malformed authored metadata')
+                    continue
                 if len(parts)<4 or parts[0]!='data':raise Invalid(f'{path.name}: outside datapack data tree')
                 if name in LIFECYCLE:
                     d=strict_json(z.read(name))
                     if d.get('replace',False) or not isinstance(d.get('values'),list) or not all(
-                            isinstance(x,str) and re.fullmatch(r'origins_(?:zero|[a-z0-9_]+):[a-z0-9_/.-]+',x)
+                            isinstance(x,str) and re.fullmatch(ADDON_NAMESPACES+r':[a-z0-9_/.-]+',x)
                             for x in d['values']):
                         raise Invalid(f'{path.name}: addon {name} must append only ORIGINS module functions')
                     continue
@@ -152,10 +157,13 @@ def verified_pack(path, *, addon=False, existing=frozenset()):
                     raise Invalid(f'{path.name}: worldgen or external/legacy namespace override refused')
                 if parts[1]=='origins_zero':
                     index=4 if parts[2]=='tags' else 3
-                    if len(parts)<=index+1 or parts[index] not in TRUSTED_OVERRIDES:
+                    matched=len(parts)>index and any(
+                        parts[index]==prefix or (len(parts)==index+1 and parts[index].startswith(prefix+'_'))
+                        for prefix in TRUSTED_OVERRIDES)
+                    if not matched:
                         raise Invalid(f'{path.name}: outside the origins_zero module prefixes')
-                if not parts[1].startswith('origins_'):
-                    raise Invalid(f'{path.name}: use an isolated origins_ module namespace')
+                if not re.fullmatch(ADDON_NAMESPACES,parts[1]):
+                    raise Invalid(f'{path.name}: use an isolated approved module namespace')
         return names
 
 def file_safely(root,rel):
