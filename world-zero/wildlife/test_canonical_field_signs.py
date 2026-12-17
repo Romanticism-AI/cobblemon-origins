@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import unittest
 
-from canonical_field_signs import NS, PADS, build, materialize, parser_fixture, verify
+from canonical_field_signs import NS, PADS, build, materialize, parser_fixture, retreat_route, RETREATS, verify
 
 
 class TestFieldSigns(unittest.TestCase):
@@ -72,6 +72,16 @@ class TestFieldSigns(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'overlapping habitat voxel'):
             materialize({'chunks':[{'cx':0,'cz':0,'columns':[[0,0,0,0,'stone'],[0,0,0,0,'stone']]}]})
 
+    def test_retreat_step_needs_head_clearance_and_dry_support(self):
+        block={(0,0,0):'tuff',(1,1,0):'polished_tuff',(2,1,0):'stone'}
+        route=retreat_route(block,(0,1,0),(2,2,0))
+        self.assertEqual(route['cells'],[(0,1,0),(1,2,0),(2,2,0)])
+        self.assertIn((0,3,0,'air'),route['witnesses'])
+        with self.assertRaisesRegex(ValueError,'not connected'):
+            retreat_route(block|{(0,3,0):'stone'},(0,1,0),(2,2,0))
+        with self.assertRaisesRegex(ValueError,'not connected'):
+            retreat_route(block|{(1,2,0):'water'},(0,1,0),(2,2,0))
+
     @unittest.skipUnless(os.getenv('ORIGINS_CANONICAL_ROOT'),'exact canonical evidence not staged')
     def test_real_six_sites(self):
         p=Path(os.environ['ORIGINS_CANONICAL_ROOT'])
@@ -81,7 +91,24 @@ class TestFieldSigns(unittest.TestCase):
         self.assertEqual([s['species'] for s in sites],['cobblemon:swinub','cobblemon:spearow','cobblemon:numel'])
         self.assertTrue(all(len(s['job_sha256'])==64 for s in sites))
         self.assertTrue(all(q['floor']!='air' for s in sites for q in s['pads']))
-        self.assertGreaterEqual(len(build(sites)),34)
+        pack=build(sites)
+        prefix=f'data/{NS}/function/'
+        for site,selected in zip(sites,RETREATS,strict=True):
+            for i,(pad,(_,landmark,destination)) in enumerate(zip(site['pads'],selected,strict=True),1):
+                route=pad['route']
+                self.assertEqual(route['cells'][0],pad['feet'])
+                self.assertEqual(route['checkpoints'][-1],destination)
+                self.assertEqual(route['steps'],len(route['cells'])-1)
+                for a,b in zip(route['cells'],route['cells'][1:]):
+                    self.assertEqual(abs(a[0]-b[0])+abs(a[2]-b[2]),1)
+                    self.assertLessEqual(abs(a[1]-b[1]),1)
+                sign=prefix+site['realm']+f'/sign_{i}/'
+                self.assertIn('unless loaded',pack[sign+'route_valid.mcfunction'])
+                self.assertEqual(pack[sign+'route_valid.mcfunction'].count('unless block'),len(route['witnesses']))
+                self.assertIn('if function '+NS,pack[sign+'route.mcfunction'])
+                self.assertIn(landmark,pack[sign+'route_show.mcfunction'])
+                self.assertNotIn('route_valid',pack[prefix+'tick.mcfunction'])
+
 
 
 if __name__=='__main__':

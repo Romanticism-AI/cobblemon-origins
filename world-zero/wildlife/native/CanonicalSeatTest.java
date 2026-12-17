@@ -18,7 +18,9 @@ final class CanonicalSeatTest {
         require(c.mode()==FabricGuardianMod.SeatMode.CANONICAL_STARTER&&c.binding().enrolled().size()==1);
         require(c.contains(1499,69,673)&&!c.contains(1509,69,672)); // Guardian/staging controls distinct.
         var m=Map.ofEntries(Map.entry("#now/ocs_clock",200),Map.entry("#armed/ocs_ctl",1),
-          Map.entry("#reedglass_l3/owzs_stage",2),Map.entry("#geometry/ocs_ctl",1),Map.entry("#room_reedglass/ocs_ctl",1),Map.entry("#r21/ocs_live",1),
+          Map.entry("#armed/owca_gate",1),Map.entry("#armed/owpa_gate",1),
+          Map.entry("@s/owpa_home",2),Map.entry("@s/owpa_slot1",1),Map.entry("@s/owzp_class",5),
+          Map.entry("@s/owzp_lv",3),Map.entry("@s/owca_death",0),Map.entry("#geometry/ocs_ctl",1),Map.entry("#room_reedglass/ocs_ctl",1),Map.entry("#r21/ocs_live",1),
           Map.entry("@s/ocs_exp",201),Map.entry("@s/ocs_level",3),Map.entry("@s/ocs_stage",4),
           Map.entry("@s/ocs_nonce",21),Map.entry("@s/ocs_seen",21),Map.entry("@s/ocs_group",8),Map.entry("@s/ocs_bg",8),
           Map.entry("@s/ocs_size",1),Map.entry("@s/ocs_bz",1),Map.entry("@s/ocs_role",1),Map.entry("@s/ocs_br",1),
@@ -29,6 +31,21 @@ final class CanonicalSeatTest {
             require(!FabricGuardianMod.eligibleScores(c,1,(h,o) -> key(h,o).equals(item.getKey()) ? -1 : m.get(key(h,o))));
         }
         require(!FabricGuardianMod.eligibleScores(c,1,(h,o)->key(h,o).equals("@s/ocs_exp")?200:m.get(key(h,o))));
+        require(!FabricGuardianMod.eligibleScores(c,1,(h,o)->key(h,o).equals("@s/owzp_lv")?2:m.get(key(h,o))));
+        require(!FabricGuardianMod.eligibleScores(c,1,(h,o)->key(h,o).equals("@s/owpa_home")?1:m.get(key(h,o))));
+        require(!FabricGuardianMod.eligibleScores(c,1,(h,o)->key(h,o).equals("@s/owca_death")?1:m.get(key(h,o))));
+        record Pos(int x,int y,int z) {}
+        var physical=new HashMap<Pos,String>();
+        for (var pad:FabricGuardianMod.REEDGLASS) {
+            physical.put(new Pos(pad.x(),pad.y()-1,pad.z()),pad.floor());
+            physical.put(new Pos(pad.x(),pad.y(),pad.z()),"minecraft:air");
+            physical.put(new Pos(pad.x(),pad.y()+1,pad.z()),"minecraft:air");
+        }
+        require(FabricGuardianMod.exactWitnesses((x,y,z)->physical.get(new Pos(x,y,z))));
+        for (var point:physical.keySet()) {
+            require(!FabricGuardianMod.exactWitnesses((x,y,z)->point.equals(new Pos(x,y,z)) ? null : physical.get(new Pos(x,y,z))));
+            require(!FabricGuardianMod.exactWitnesses((x,y,z)->point.equals(new Pos(x,y,z)) ? "minecraft:water" : physical.get(new Pos(x,y,z))));
+        }
         canonical.setProperty("secondPlayer",u(2));
         try { FabricGuardianMod.Config.parse(canonical,now); throw new AssertionError("no native canonical duo");}
         catch(IllegalArgumentException expected) { }

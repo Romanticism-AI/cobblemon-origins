@@ -21,6 +21,9 @@ NS='origins_canonical_contract'
 INPUT='owxw_contract'
 GATE='owxw_gate'
 DEBIT='owxw_debit'
+RESTORE='owxw_restore'
+AFTER='owxw_after'
+PARTS={1:STOCK[1],2:'Stormfern Wrap (Q1–Q3)',3:'Cistern Fitting (Q1–Q3)'}
 APPROACH={'articuno':'stillwing-moraine','zapdos':'stormlee-reedglass','moltres':'emberwell-cinderline'}
 SEAM={'articuno':'Moraine-Seam-Sparse-Job.json','zapdos':'Lockbank-Freight-Sparse-Job.json','moltres':'Redwash-Quarry-Sparse-Job.json'}
 
@@ -120,7 +123,7 @@ def build(sites=None):
         return 'tellraw @s '+json.dumps({'text':text,'color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {INPUT} set {i}'}})
     def need(cond,message):return f'execute unless {cond} run return run '+say(message)
     put('load',f'scoreboard objectives add {INPUT} trigger',f'scoreboard objectives add {GATE} dummy',
-        f'scoreboard objectives add {DEBIT} dummy',
+        *(f'scoreboard objectives add {obj} dummy' for obj in (DEBIT,RESTORE,AFTER)),
         *(f'scoreboard objectives add owxw_r{r} dummy' for r in (1,2,3)),
         *(f'scoreboard players set #{realm} {GATE} 0' for realm in SCOPE))
     if not sites:
@@ -154,7 +157,7 @@ def build(sites=None):
             f'execute if score @s {INPUT} matches 3 if score @s {state} matches 3 {near(0)} run '+call('finish/'+realm),
             f'execute if score @s {INPUT} matches 9 if score @s {state} matches 1..3 {near(0)} run '+call('cancel/'+realm))
         put('menu/'+realm,say(f'{home}: first service circuit to the known {name} margin and back.'),
-            say(f'Return with one {STOCK[r]} in your offhand and your issued tool in your main hand. No battle is required.'),
+            say(f'Return with one {PARTS[r]} in your offhand and your issued tool in your main hand. No battle is required.'),
             *(f'execute if score @s {state} matches {i} run '+say(note) for i,note in enumerate(('Available at your sanctuary.',f'Find the hunt approach at {route_pos(mouth)}.',f'Visit the surveyed hunt margin at {route_pos(field)}.','Return to your sanctuary for service.','Your first service circuit is already complete.'))),
             f'execute if score @s {state} matches 0 {near(0)} run '+button('[Accept]',2),
             f'execute if score @s {state} matches 3 {near(0)} run '+button('[Apply materials]',3),
@@ -165,16 +168,26 @@ def build(sites=None):
         put('cancel/'+realm,f'scoreboard players set @s {state} 0',say('Unfinished circuit canceled; no materials moved.'))
         guards=[need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
                 need(f'items entity @s weapon.mainhand {tool}','Hold the matching local tool.'),
-                need(f'items entity @s weapon.offhand {cargo}',f'Hold one {STOCK[r]} in your offhand.'),
-                need(f'score @s {wear} matches 0..{12-gain}',f'Wait until at least {gain} uses are worn. Nothing consumed.')]
+                f'scoreboard players set @s {RESTORE} 0']
         if r==1:
-            guards.extend(['execute if items entity @s weapon.offhand minecraft:paper[custom_data~{stillwing:{kit:1b,fine:1b}}] run return run '+say('Keep your Fine Kit. This circuit uses the basic repair kit only.')])
+            guards.extend(['execute if items entity @s weapon.offhand minecraft:paper[custom_data~{stillwing:{kit:1b,fine:1b}}] run return run '+say('Keep your Fine Kit. This circuit uses the basic repair kit only.'),
+                           f'execute if items entity @s weapon.offhand {cargo} run scoreboard players set @s {RESTORE} {gain}'])
+        else:
+            # Match the existing workshop tiers and cap; no alternate ID or made-up grade.
+            for q in (1,2,3):
+                graded=cargo.replace('quality:1',f'quality:{q}')
+                restore=min(12,gain+2*(q-1))
+                guards.append(f'execute if items entity @s weapon.offhand {graded} run scoreboard players set @s {RESTORE} {restore}')
         put('finish/'+realm,*guards,
+            need(f'score @s {RESTORE} matches 8..12',f'Hold one genuine {PARTS[r]} in your offhand.'),
+            need(f'score @s {wear} matches 0..12','The local tool wear could not be verified. Nothing consumed.'),
+            f'scoreboard players operation @s {AFTER} = @s {wear}',
+            f'scoreboard players operation @s {AFTER} += @s {RESTORE}',
+            need(f'score @s {AFTER} matches 0..12','Wait until the part can restore its full value. Nothing consumed.'),
             f'scoreboard players set @s {DEBIT} 0',
             f'execute store success score @s {DEBIT} run item modify entity @s weapon.offhand {NS}:consume_one',
             need(f'score @s {DEBIT} matches 1','No part was debited.'),
-            f'scoreboard players add @s {wear} {gain}',
-            f'execute if score @s {wear} matches 13.. run scoreboard players set @s {wear} 12',
+            f'scoreboard players operation @s {wear} = @s {AFTER}',
             f'scoreboard players set @s {state} 4',say('First service complete. The actual worn tool was maintained; nothing else issued.'))
     put('tick',*tick,*(f'scoreboard players set @a[scores={{{INPUT}={test}}}] {INPUT} 0' for test in ('..-1','1..')))
     return f

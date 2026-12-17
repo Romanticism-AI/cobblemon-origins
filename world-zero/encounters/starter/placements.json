@@ -97,9 +97,9 @@
       ],
       "proof": "Cinderline-Quarry-L3-Proof.json",
       "jobSha256": [
-        "f0a0b2c3cc2be4a11cd97ab883c22dc6ae88081d6ec377ca10dbbbae817db93c"
+        "5482f1b6e34b3b245aa9a4005da1dd748ed697c891db950323504e3a55c58c49"
       ],
-      "proofSha256": "da8f40c41946cf4eef8b6d54f1bd61d7b8211fa243e23da11c11dd78c2f72dd8",
+      "proofSha256": "466db0dc52ab3bdd6c97005944033a2e9f5d94990d62ea301abc12fb3130b792",
       "anchors": {
         "start": [
           -1784,

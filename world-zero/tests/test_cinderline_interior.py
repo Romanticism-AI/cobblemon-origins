@@ -32,4 +32,22 @@ class CinderlineTest(unittest.TestCase):
             x,y,z=connector[-1]
             self.assertEqual(heights[x,z],y)
 
+    def test_fixtures_preserve_old_floor_paths_and_have_measured_sight(self):
+        original,paths,rooms,feet,_=c.compiled({},with_fixtures=False)
+        new=dict(original)
+        fixtures=c.fit_quarry(new,feet,rooms,paths[1])
+        self.assertEqual(set(original)-set(new),set())
+        self.assertEqual({(x,z) for x,y,z in original},{(x,z) for x,y,z in new})
+        self.assertEqual(len(new)-len(original),17)
+        for a in c.ANCHORS.values():
+            x,y,z=a
+            for dx in (-1,0,1):
+                for dz in (-1,0,1):
+                    for dy in (-1,0,1,2):
+                        pos=(x+dx,y+dy,z+dz)
+                        self.assertEqual(original.get(pos),new.get(pos))
+        count={k:sum(p[3]=='sea_lantern' for p in v) for k,v in fixtures.items()}
+        self.assertEqual(count,{'survey_gauges':6,'tram_gantry':3,'kiln_flues':2,'return_trace':13})
+        self.assertEqual(c.fixture_sightlines(new,fixtures,paths),count)
+
 if __name__=='__main__':unittest.main()

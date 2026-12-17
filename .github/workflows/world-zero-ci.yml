@@ -178,6 +178,25 @@ jobs:
           python3 world-zero/continental/whiteout_crosswind.py \
             world-zero/build/landmarks/Whiteout-Gate-Disjoint-Sparse-Job.json world-zero/build/landmarks/Whiteout-Gate-Disjoint-Proof.json \
             world-zero/build/crosswind/ORIGINS-Crosswind-Survey-OFF.zip
+      - name: Compile the opt-in native guardian and verify the canonical seat
+        run: |
+          B="$RUNNER_TEMP/origins-guardian"
+          S=world-zero/wildlife/native
+          D=world-zero/build/dungeons/reedglass
+          mkdir -p "$B/classes"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.18.4/fabric-loader-0.18.4.jar \
+            --output "$B/loader.jar"
+          echo "ea300b841949a290641db8c137e3da205462a089a7472d8f1657179fd23bcf4a  $B/loader.jar" | sha256sum -c -
+          python3 "$S/build_private.py" --loader "$B/loader.jar" --javac "$(command -v javac)" --out "$B/private-guardian-OFF.jar"
+          javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" "$S"/*.java
+          for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest; do
+            java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
+          done
+          java -cp "$B/classes:$B/loader.jar" origins.nativeproof.CanonicalSeatTest \
+            "$D/Reedglass-Sluice-L3-Proof.json" "$D/Reedglass-Sluice-L3-Sparse-Job.json"
+          ORIGINS_REEDGLASS_REVIEW="$D" ORIGINS_REEDGLASS_REGION_ZIP=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            python3 world-zero/wildlife/native/test_guardian_native_room.py
       - name: Verify the assembled private canonical runtime
         run: |
           ORIGINS_EVIDENCE_ROOT=world-zero/build ORIGINS_CANONICAL_ROOT=world-zero/build \

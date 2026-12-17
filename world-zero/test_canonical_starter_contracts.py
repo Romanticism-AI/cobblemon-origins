@@ -45,6 +45,28 @@ class ContractTests(unittest.TestCase):
             self.assertGreater(finish.index(f'players set @s {state} 4'),change)
             self.assertNotIn('score #',finish)
 
+    def test_quality_dispatch_and_full_wear_fit_before_debit(self):
+        lines=build(fixture())
+        for realm,model,part,uses in (
+                ('zapdos',423241,'stormfern_wrap',(8,10,12)),
+                ('moltres',423244,'cistern_fitting',(10,12,12))):
+            finish=lines['finish/'+realm]
+            for q,gain in enumerate(uses,1):
+                line=next(s for s in finish.splitlines() if f'quality:{q}' in s)
+                self.assertIn(f'key:"{part}",quality:{q}',line)
+                self.assertIn(f'custom_model_data={model}',line)
+                self.assertTrue(line.endswith(f'owxw_restore {gain}'))
+            self.assertEqual(finish.count('quality:'),3)
+            debit=finish.index('item modify')
+            self.assertLess(finish.index('owxw_after += @s owxw_restore'),debit)
+            self.assertLess(finish.index('owxw_after matches 0..12'),debit)
+            wear=SCOPE[realm][-2]
+            self.assertLess(debit,finish.index(f'operation @s {wear} = @s owxw_after'))
+            self.assertLess(finish.index('owxw_restore 0'),finish.index('quality:1'))
+        self.assertNotIn('quality:',lines['finish/articuno'])
+        self.assertIn('fine:1b',lines['finish/articuno'])
+        self.assertIn('owxw_restore 9',lines['finish/articuno'])
+
     def test_dry_walk_rejects_gap_and_clearance(self):
         terrain={(i,0,0):'polished_andesite' for i in range(5)}
         self.assertEqual(dry_steps(terrain,(0,1,0),(4,1,0)),4)

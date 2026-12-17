@@ -5,10 +5,15 @@ from world_waypoints import attest, candidates, guide, home_routes
 
 
 def fixture():
-    return dict(native_minecraft_decode=True,region_readback_verified=True,complete_campaign_runtime=False,
-                waypoints=[dict(id=i,name=i.replace('_',' ').title(),realm=r,category=k,feet=[j,75,99],
-                                floor='tuff',steps_from_archive=50+j)
-                           for j,(i,(r,k)) in enumerate(EXPECTED.items())])
+    tiers={}
+    rows=[]
+    for j,(i,(r,k)) in enumerate(EXPECTED.items()):
+        w=dict(id=i,name=i.replace('_',' ').title(),realm=r,category=k,feet=[j,75,99],
+               floor='tuff',steps_from_archive=50+j)
+        if k=='dungeon':
+            count=tiers.get(r,0);w['level']=[3,6,10][count];tiers[r]=count+1
+        rows.append(w)
+    return dict(native_minecraft_decode=True,region_readback_verified=True,complete_campaign_runtime=False,waypoints=rows)
 
 
 class Discovery(unittest.TestCase):
@@ -48,6 +53,24 @@ class Discovery(unittest.TestCase):
         self.assertIn('no destinos de teletransporte',guide([w]))
         with self.assertRaises(ValueError):candidates({'stillwing':(0,70,0),'stormlee':(1,70,0),'emberwell':(2,70,0)},
                                                       fields={'Clinker Lee':[(0,70,0)]})
+
+    def test_brief_checks_real_gates_and_does_not_grant_authority(self):
+        files=build(fixture())
+        def get(name):return files[f'data/{N}/function/{name}.mcfunction']
+        for realm,code in (('articuno',1),('zapdos',2),('moltres',3)):
+            brief=get('brief/'+realm)
+            self.assertIn(f'owz_realm matches {code}',brief)
+            self.assertIn(f'unless score @s owxw_r{code} matches 4',brief)
+            self.assertIn('owzp_lv matches 6..',brief)
+            self.assertIn('owzp_lv matches 10..',brief)
+            self.assertIn('owpa_gate matches 1',get('brief/class/'+realm))
+            self.assertIn('owxt_gate matches 1',get('brief/tool/'+realm))
+            self.assertIn('origins_canonical_arrival:pad/'+realm,get('brief/tool/'+realm))
+            self.assertIn('/trigger owxt_tool',get('brief/tool/'+realm))
+            self.assertIn('/trigger owxw_contract',get('brief/service/'+realm))
+            self.assertNotIn('scoreboard players set',brief)
+            self.assertNotIn('grant',get('brief/tool/'+realm))
+        self.assertIn('owdsc_journal matches 2 run function',get('player'))
 
     def test_home_chapters_use_their_own_three_proofs(self):
         rows=[dict(realm='articuno',category='dungeon',name=str(l),level=l,feet=(l,65,0)) for l in (3,6,10)]

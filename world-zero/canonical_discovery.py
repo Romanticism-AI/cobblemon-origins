@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 from canonical_arrival import write, REALMS
+from expedition_brief import attach
 from world_waypoints import FIELDS,DUNGEONS,HUNTS,slug
 
 N='origins_canonical_discovery'
@@ -29,8 +30,12 @@ def checked(doc):
                 or type(p) is not list or len(p)!=3 or any(type(v) is not int for v in p)
                 or not -64<p[1]<319 or max(abs(p[0]),abs(p[2]))>10000
                 or not re.fullmatch(r'[a-z0-9_]+',row['floor'])
+                or (row['category']=='dungeon' and row.get('level') not in (3,6,10))
                 or type(row['steps_from_archive']) is not int or row['steps_from_archive']<=0):
             raise ValueError(f"Invalid physical waypoint: {row['id']}")
+    for realm in REALMS:
+        tiers=sorted(r["level"] for r in rows if r["realm"]==realm and r["category"]=="dungeon")
+        if tiers!=[3,6,10]:raise ValueError(f"Invalid dungeon milestones for {realm}")
     return rows
 
 def build(doc):
@@ -54,8 +59,9 @@ def build(doc):
        f'execute if score #frame {TIME} matches 10.. run function {N}:pulse')
     fn('pulse',f'scoreboard players set #frame {TIME} 0',
        f'execute as @a[gamemode=adventure,scores={{owz_realm=1..3}}] at @s if dimension minecraft:overworld run function {N}:player')
-    fn('player',f'execute if score @s {INPUT} matches 1.. run function {N}:journal',
-       f'execute if score @s {INPUT} matches ..-1 run scoreboard players set @s {INPUT} 0',
+    fn('player',f'execute if score @s {INPUT} matches 1 run function {N}:journal',
+       f'execute if score @s {INPUT} matches 2 run function {N}:brief',
+       f'execute unless score @s {INPUT} matches 0 run scoreboard players set @s {INPUT} 0',
        f'scoreboard players enable @s {INPUT}',f'function {N}:scan')
     scans=[]
     entries=[]
@@ -79,8 +85,11 @@ def build(doc):
     fn('scan',*scans)
     fn('journal',f'scoreboard players set @s {INPUT} 0',
        select({'text':'Trail Journal · discovered places','color':'gold'}),
+       select({'text':'[Expedition Brief]','color':'aqua','clickEvent':
+               {'action':'run_command','value':f'/trigger {INPUT} set 2'}}),
        'execute unless entity @s[tag=owdsc.intro] run '+select({'text':'Visit a marked place to begin.','color':'gray'}),
        *entries)
+    attach(rows,fn,select,lambda name:f'function {N}:{name}')
     return files
 
 if __name__=='__main__':

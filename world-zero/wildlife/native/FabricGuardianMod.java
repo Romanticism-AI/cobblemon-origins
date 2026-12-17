@@ -153,12 +153,49 @@ public final class FabricGuardianMod implements ModInitializer {
             default -> throw new IllegalArgumentException("invalid starter site");
         }; }
     }
+    /** Exact support coordinates from the hash-bound Reedglass sparse job. */
+    record Pad(int x,int y,int z,String floor) {}
+    static final List<Pad> REEDGLASS = List.of(
+        new Pad(1499,69,673,"minecraft:polished_tuff"),
+        new Pad(1503,69,681,"minecraft:polished_tuff"),
+        new Pad(1509,69,672,"minecraft:stone_bricks"));
+    @FunctionalInterface interface BlockReader { String at(int x,int y,int z) throws ReflectiveOperationException; }
+    static boolean exactWitnesses(BlockReader reader) throws ReflectiveOperationException {
+        for (var p:REEDGLASS)
+            if (!p.floor.equals(reader.at(p.x,p.y-1,p.z))
+                || !"minecraft:air".equals(reader.at(p.x,p.y,p.z))
+                || !"minecraft:air".equals(reader.at(p.x,p.y+1,p.z))) return false;
+        return true;
+    }
+    static final class NativeBlocks {
+        private final Constructor<?> pos;
+        private final Method chunks, loaded, state, block, id;
+        private final Object registry;
+        NativeBlocks() throws ReflectiveOperationException {
+            var position=Class.forName("net.minecraft.class_2338");
+            pos=position.getConstructor(int.class,int.class,int.class);
+            chunks=Class.forName("net.minecraft.class_3218").getMethod("method_14178");
+            loaded=Class.forName("net.minecraft.class_3215").getMethod("method_21730",int.class,int.class);
+            state=Class.forName("net.minecraft.class_2818").getMethod("method_8320",position);
+            block=Class.forName("net.minecraft.class_2680").getMethod("method_26204");
+            registry=Class.forName("net.minecraft.class_7923").getField("field_41175").get(null);
+            id=Class.forName("net.minecraft.class_2378").getMethod("method_10221",Object.class);
+        }
+        String at(Object world,int x,int y,int z) throws ReflectiveOperationException {
+            var chunk=loaded.invoke(chunks.invoke(world),x>>4,z>>4);
+            if (chunk==null) return null; // getChunkNow must never acquire tickets or generate terrain.
+            var identifier=id.invoke(registry,block.invoke(state.invoke(chunk,pos.newInstance(x,y,z))));
+            return identifier==null ? null : identifier.toString();
+        }
+    }
     static final class View implements ReceiptAuthority.ServerView {
         private final Object server, board;
         private final Config config;
         private final Method getScore, fromName;
+        private final NativeBlocks blocks;
         View(Object server,Config cfg) throws ReflectiveOperationException {
             this.server=server;config=cfg;
+            blocks=config.mode==SeatMode.CANONICAL_STARTER ? new NativeBlocks() : null;
             board=call(server,"method_3845");
             var holder=Class.forName("net.minecraft.class_9015");
             var objective=Class.forName("net.minecraft.class_266");
@@ -193,7 +230,7 @@ public final class FabricGuardianMod implements ModInitializer {
                 Object p=manager.getClass().getMethod("method_14602",UUID.class).invoke(manager,id);
                 if (p==null) return Optional.empty();
                 String world=call(call(call(p,"method_37908"),"method_27983"),"method_29177").toString();
-                if (!world.equals(config.binding.world()) || score(fake("#build"),"owz_state")!=2
+                if (!world.equals(config.binding.world())
                     || score(p,"owz_realm")!=config.realm || score(p,"owz_entry_safe")!=0
                     || Boolean.TRUE.equals(call(p,"method_7325")) || Boolean.TRUE.equals(call(p,"method_7337"))
                     || !Boolean.TRUE.equals(call(p,"method_5805"))
@@ -204,6 +241,8 @@ public final class FabricGuardianMod implements ModInitializer {
                     try { return score(h==null?p:fake(h), k); }
                     catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
                 })) return Optional.empty();
+                if (blocks!=null && !exactWitnesses((x,y,z) -> blocks.at(call(server,"method_30002"),x,y,z)))
+                    return Optional.empty();
                 return Optional.of(new ReceiptAuthority.Seat(config.binding.encounterId(),world,true,false,true,true));
             } catch (ReflectiveOperationException|RuntimeException|LinkageError fail) { return Optional.empty(); }
         }
@@ -228,7 +267,7 @@ public final class FabricGuardianMod implements ModInitializer {
         if (c.mode==SeatMode.DUO_LAB) {
             int now=get.read("#now","ogp_clock");
             int cl=p.applyAsInt("owzp_class");
-            return now>=0 && p.applyAsInt("ogp_expires")>now && cl>=1 && cl<=6
+            return get.read("#build","owz_state")==2 && now>=0 && p.applyAsInt("ogp_expires")>now && cl>=1 && cl<=6
                 && p.applyAsInt("owzp_lv")>=c.minimumLevel
                 && p.applyAsInt("ogp_seen")==c.ticket && p.applyAsInt("ogp_run")==c.ticket
                 && p.applyAsInt("ogp_group")==c.group && p.applyAsInt("ogp_boundg")==c.group
@@ -243,8 +282,12 @@ public final class FabricGuardianMod implements ModInitializer {
         return now>=0 && p.applyAsInt("ocs_exp")>now
             && get.read("#armed","ocs_ctl")==1 && get.read("#geometry","ocs_ctl")==1
             && get.read(c.roomControl(),"ocs_ctl")==1 && get.read("#r"+c.ticket,"ocs_live")==1
-            && get.read("#reedglass_l3","owzs_stage")==2
-            && p.applyAsInt("ocs_level")>=c.minimumLevel
+            && get.read("#armed","owca_gate")==1 && get.read("#armed","owpa_gate")==1
+            && p.applyAsInt("owpa_home")==c.realm && p.applyAsInt("owpa_slot1")==1
+            && p.applyAsInt("owzp_class")>=1 && p.applyAsInt("owzp_class")<=6
+            && p.applyAsInt("owzp_lv")>=c.minimumLevel && p.applyAsInt("owzp_lv")<=10
+            && p.applyAsInt("owca_death")==0
+            && p.applyAsInt("ocs_level")>=c.minimumLevel && p.applyAsInt("ocs_level")<=p.applyAsInt("owzp_lv")
             && p.applyAsInt("ocs_nonce")==c.ticket && p.applyAsInt("ocs_seen")==c.ticket
             && p.applyAsInt("ocs_group")==c.group && p.applyAsInt("ocs_bg")==c.group
             && p.applyAsInt("ocs_size")==size && p.applyAsInt("ocs_bz")==size

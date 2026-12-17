@@ -23,3 +23,13 @@ ORIGINS_CANONICAL_ROOT="$B" python world-zero/wildlife/test_canonical_field_sign
 ```
 
 The stock parser fixture substitutes only three Cobblemon type selectors with an existing vanilla type and strips auto-run tags. It validates commands, not native behavior, and is **not** a deployable substitute. Install only the native experiment into an isolated Fabric instance that already contains the canonical map and birth/arrival pack. The operator may arm the feature via `origins_field_signs:operator/arm` only once that canonical gate is ready. Coordinates, exact support blocks and clearance are rechecked. Reload or disarm clears queued requests. To prove the live trail, have admitted clients from each realm check a matching sign with and without a native nearby specimen, then verify no owned, fighting or fainted specimen counts. No authenticated client was used to build this package.
+
+### Retreat directions
+Reading a sign also gives terrain-checked checkpoints: Frostpine mouth or rear
+seam, Rushwater entrance or second bank, or Ember Scrape's internal regroup
+ledge. The ledge is not an exit. Each route is solved over actual pinned dry
+sparse voxels with one-block steps and clear headroom; changing an endpoint's
+proof is rejected. At read time every support and clearance witness must still
+match, and every route chunk must already be loaded, otherwise directions are
+withheld. Follow the listed X Y Z checkpoints in order. These are terrain
+directions, not safety guarantees or native AI controls.

@@ -16,3 +16,13 @@ realms. Discovery requires proximity and the exact loaded floor with clear
 standing space. It announces a location only the first time and keeps it in
 `/trigger owdsc_journal`. The journal lists only discovered places. It grants
 no XP, items, teleportation, hunt spawns, or dungeon authority.
+
+
+### Expedition Brief
+Open **Expedition Brief** from the Trail Journal, or use
+`/trigger owdsc_journal set 2` after canonical discovery is enabled. It reads
+the active class and supply desks, your realm, whether a tool was issued,
+the real first-service stage, existing tool wear and the dungeon level
+thresholds. It links to the owning menus and only shows the class and supply
+buttons on the physically verified court. Checking a level requirement does
+not give battle admission, credit, tools, materials, or XP.

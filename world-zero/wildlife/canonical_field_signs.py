@@ -1,10 +1,11 @@
 """Build private canonical Field Signs: documented habitat readings, never spawn or award."""
 from argparse import ArgumentParser
+from collections import deque
 from hashlib import sha256
 import json
 from pathlib import Path
 
-from continental_hunt import SEEDS, compile_inputs, read
+from continental_hunt import SEEDS, compile_inputs, read, read_habitat_proof
 from wildlife_bridge import AIR, CODES, FLOOR, export
 
 NS='origins_field_signs'
@@ -24,6 +25,67 @@ CLUES=(
      'The outer shelf looks back over the scrape. Follow the dry bench rather than the hot-looking gully.'),
 )
 
+# Names denote authored route landmarks, not PvE-safe zones. Ember's ledge is
+# inside the pocket; the road joins are beyond this pack's writable evidence.
+RETREATS=(
+    (('mouth','Frostpine mouth',(-1285,108,-472)),('rear','Frostpine rear seam',(-1285,105,-436))),
+    (('entry','Rushwater entrance bank',(919,69,614)),('retreat','Rushwater second bank',(959,67,612))),
+    (('quiet_ledge','Ember Scrape regroup ledge',(-1017,86,627)),)*2,
+)
+ROUTE_FLOOR=FLOOR|{'polished_tuff'}
+ROUTE_MAX=96
+
+
+def retreat_route(block,start,end):
+    """Exact standable cells; ascending/descending steps require extra headroom."""
+    def clear(p):
+        return p not in block or block[p]=='air'
+    def support(p):
+        x,y,z=p
+        return block.get((x,y-1,z))
+    def stand(p):
+        x,y,z=p
+        return support(p) in ROUTE_FLOOR and clear(p) and clear((x,y+1,z))
+    if not stand(start) or not stand(end):
+        raise ValueError('retreat endpoint is not standable')
+    prev={start:None}
+    pending=deque([start])
+    while pending:
+        p=pending.popleft()
+        if p==end:
+            break
+        x,y,z=p
+        for dx,dz in ((1,0),(0,1),(-1,0),(0,-1)):
+            for step in (0,1,-1):
+                n=(x+dx,y+step,z+dz)
+                if n not in prev and stand(n) and clear((x,max(y,n[1])+1,z)) and clear((n[0],max(y,n[1])+1,n[2])):
+                    prev[n]=p
+                    pending.append(n)
+    if end not in prev:
+        raise ValueError('retreat is not connected by dry terrain')
+    cells=[]
+    cur=end
+    while cur is not None:
+        cells.append(cur)
+        cur=prev[cur]
+    cells.reverse()
+    if not 1<len(cells)<=ROUTE_MAX:
+        raise ValueError('retreat length out of bounds')
+    witnesses={(x,y,z):'air' for x,y,z in cells}
+    for x,y,z in cells:
+        witnesses[x,y-1,z]=support((x,y,z))
+        witnesses[x,y+1,z]='air'
+    for a,b in zip(cells,cells[1:]):
+        hi=max(a[1],b[1])+1
+        for x,_,z in (a,b):
+            witnesses[x,hi,z]='air'
+    if any(block.get(pos,'air')!=material for pos,material in witnesses.items()):
+        raise ValueError('retreat witness contradicts sparse terrain')
+    checkpoints=[*cells[5:-1:5],cells[-1]]
+    return {'steps':len(cells)-1,'cells':cells,'checkpoints':checkpoints,
+            'witnesses':[(*pos,witnesses[pos]) for pos in sorted(witnesses)]}
+
+
 
 def materialize(raw):
     block={}
@@ -40,19 +102,23 @@ def materialize(raw):
 def verify(catalog,routes,hunts):
     report,_=compile_inputs(catalog,routes,hunts)
     profiles=[]
-    for row,seed,feet,clues in zip(report['sites'],SEEDS,PADS,CLUES,strict=True):
-        folder,_,_,realm,*_=seed
+    for row,seed,feet,clues,retreats in zip(report['sites'],SEEDS,PADS,CLUES,RETREATS,strict=True):
+        folder,proof_name,proof_key,realm,*_=seed
         if row['realm']!=realm or row['site']!=folder:
             raise ValueError('field report and source disagree')
         block=materialize(json.loads(read(hunts/(folder+'-Sparse-Job.json'),row['sparse_job_sha256'])))
+        proof,_=read_habitat_proof(hunts/proof_name,proof_key,realm,seed[-3])
         pads=[]
-        for (x,y,z),clue in zip(feet,clues,strict=True):
+        for (x,y,z),clue,(anchor,name,point) in zip(feet,clues,retreats,strict=True):
             if [x,y,z] not in [list(q) for q in row['candidate_feet']]:
                 raise ValueError('not an exact authored field cell')
             ground=block.get((x,y-1,z))
             if ground not in FLOOR or any(block.get((x,y+i,z),'air') not in AIR for i in range(3)):
                 raise ValueError('not a clear dry field reading')
-            pads.append({'feet':(x,y,z),'floor':ground,'clue':clue})
+            if proof.get(anchor)!=list(point):
+                raise ValueError('retreat landmark differs from reviewed proof')
+            route=retreat_route(block,(x,y,z),point)
+            pads.append({'feet':(x,y,z),'floor':ground,'clue':clue,'route':dict(route,name=name)})
         profiles.append(dict(realm=realm,site=folder.replace('-',' '),species=row['pokemon_id'],
                              behavior=row['behavior'],pads=pads,job_sha256=row['sparse_job_sha256']))
     return profiles,report
@@ -108,11 +174,31 @@ def build(profiles):
                     hear('Finish observing before taking another reading.','gray'),
                f'execute if score @s {P}read matches 1.. unless score @s {P}cool matches 1.. run '+call(base+'/read'),
                setv('read',0),'return 1')
+            route_read=[]
+            if 'route' in pad:
+                route=pad['route']
+                # Every witness is inspected only on an explicit sign read:
+                # no loaded-chunk assumptions, ongoing particles or native mutations.
+                chunk_pos={}
+                for px,py,pz,material in route['witnesses']:
+                    chunk_pos.setdefault((px//16,pz//16),(px,py,pz))
+                fn(base+'/route_valid',
+                   *(require(f'loaded {px} {py} {pz}') for px,py,pz in chunk_pos.values()),
+                   *(require(f'block {px} {py} {pz} minecraft:{material}') for px,py,pz,material in route['witnesses']),
+                   'return 1')
+                chain=' → '.join(f'{px} {py} {pz}' for px,py,pz in route['checkpoints'])
+                fn(base+'/route_show',
+                   hear(f'Terrain guide to {route["name"]} · {route["steps"]} steps. These are checkpoints, not guaranteed safe ground.'),
+                   hear(chain,'white'),'return 1')
+                fn(base+'/route',
+                   f'execute if {call(base+"/route_valid")} run return run {call(base+"/route_show")}',
+                   hear('Retreat not verified right now: a section is unloaded or changed.','yellow'))
+                route_read=[call(base+'/route')]
             native=f'@e[type=cobblemon:pokemon,distance=..12,nbt={{Pokemon:{{Species:"{info["species"]}"}}}}]'
             species=info['species'].split(':',1)[1].capitalize()
             fn(base+'/read',require(call('world')),require(call(base+'/valid')),
                require(f'entity @s[{admitted}]'),require(f'score @s owz_realm matches {code}'),
-               setv('cool',120),hear(pad['clue']),setv('seen',0),
+               setv('cool',120),hear(pad['clue']),*route_read,setv('seen',0),
                f'execute positioned {X} {y} {Z} if function {NS}:{realm}/presence run '+setv('seen',1),
                f'execute if score @s {P}seen matches 1 run '+hear(f'Nearby wild {species} present. You may not have a clear view.','yellow'),
                f'execute unless score @s {P}seen matches 1 run '+hear(f'No free-roaming {species} detected nearby right now.','gray'),
