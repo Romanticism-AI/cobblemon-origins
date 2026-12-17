@@ -7,6 +7,7 @@ perfil con comandos permitidos a jugadores, seleccionan menús, equipan objetos
 y atacan entidades de interacción; no son operadores. El proceso falla si
 cambia un resultado esperado. Actions conserva `ORIGINS-Vanilla-Bot-Gameplay-Evidence`
 y no sube mundos que ya hayan sido jugados, el JAR, claves ni logs de sesión.
+El resumen de Actions distingue los casos aprobados de los que faltan.
 
 La prueba cubre los tres hogares desde Threshold Archive, el alta de tres
 clases y el rechazo de cambios. En Articuno comprueba la emisión de una

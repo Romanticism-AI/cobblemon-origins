@@ -339,6 +339,11 @@ jobs:
           path: ${{ runner.temp }}/origins-fabric-no-client-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Summarize what the world actually verified
+        if: always()
+        run: |
+          python3 world-zero/qa/gameplay/summary.py "$RUNNER_TEMP/origins-vanilla-bot-proof.json" \
+            "$RUNNER_TEMP/origins-fabric-no-client-proof.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify the separate opt-in Frostpine native pilot
         run: |
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json"\
