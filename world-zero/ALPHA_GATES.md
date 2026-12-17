@@ -178,3 +178,11 @@ direct player contribution. Group victory and payout remain disabled.
 The private signed lifecycle journal now interoperates with its Python
 verifier for synthetic open/join/leave examples only. It is not installed,
 has collected no real players, and does not complete a gameplay case.
+
+The exact hosted copy now also passed the entire **Threshold Archive
+→ Stormlee Sanctuary → Threshold Archive** native Vanilla trip, at 1,337
+route blocks each way and zero corrections. The complete 21-case core
+suite also passed again on that hosted archive after distinguishing
+the Gantry setup acknowledgement from ordinary motion. The approved
+scope does not extend to the full sanctuary trips of the other two
+realms, authenticated accounts or native battle/reward systems.

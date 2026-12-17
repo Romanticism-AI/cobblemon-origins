@@ -5,8 +5,6 @@ import {parseScenario} from './scenarios.mjs'
 
 test('an observed border keeps both sides as separate physical walk targets',()=>{
   const rows=[[221,75,-99],[222,75,-99],[223,75,-99],[224,75,-99],[225,75,-99],[225,76,-98],[225,75,-97]]
-  // Use a valid orthogonal example when exercising vertical leg isolation.
-  rows[5]=[225,76,-98]
   const g=groupHike(rows,18,new Set([2,3]))
   assert.deepEqual(g.map(q=>[q.start,q.end]),[[0,2],[2,3],[3,4],[4,5],[5,6]])
   assert.deepEqual(g.map(q=>q.dir[1]),[0,0,0,1,-1])

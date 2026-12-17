@@ -9,7 +9,7 @@ const authentic=(i,name,model)=>i?.name===name&&i.componentMap?.get('custom_mode
   &&i.componentMap?.has('custom_data');
 const fibers=b=>b.inventory.items().filter(i=>authentic(i,'string',423231)).reduce((n,i)=>n+i.count,0);
 
-export async function stormfernLease({first,second,command,score,check,waitUntil}) {
+export async function stormfernLease({first,second,command,score,check,waitUntil,deferredWear=false}) {
   const read=(b,obj)=>score(b.username,obj);
   const site=n=>score(node,prefix+n);
   const until=(f,label,ms)=>waitUntil(f,label,ms);
@@ -44,11 +44,13 @@ export async function stormfernLease({first,second,command,score,check,waitUntil
   await until(()=>actualNode(first)?.id&&actualNode(first)?.id===actualNode(second)?.id,'both connected clients see one exact shelf marker');
   check(await site('owner')===0&&await site('ready')===0,'no stock depleted or held');
   await hit(first);
-  await wear(first,11);
+  await until(async()=>await site('hits')===1,'first native partial cut');
+  await wear(first,deferredWear?12:11);
   const firstHitAt=await site('last');
   await until(async()=>await clock()>=firstHitAt+9,'natural visible quality window');
   await hit(first);
-  await wear(first,10);
+  await until(async()=>await site('hits')===2,'second native partial cut');
+  await wear(first,deferredWear?12:10);
   check(await site('owner')===ids[0]&&await site('hits')===2&&await site('quality')===2&&!fibers(first),'two actual timed cuts reserve the node and earn partial Q2 without material');
   const expires=await site('until');
   const observed=await clock();
@@ -66,11 +68,33 @@ export async function stormfernLease({first,second,command,score,check,waitUntil
   await until(async()=>await site('owner')===0,'natural expiry while worker absent',8500);
   check(await clock()>=expires&&await site('until')===0&&await site('hits')===0&&await site('quality')===1&&await site('ready')===0,
     'expiry forgets partial cuts/quality but never starts depletion');
-  check(await read(first,'owrh_uses2')===10&&!fibers(first),'expiry costs no extra wear and has no retroactive payout/refund');
-  for (const [i,value] of [11,10,9].entries()) {
+  check(await read(first,'owrh_uses2')===(deferredWear?12:10)&&!fibers(first),'expiry costs no extra wear and has no retroactive payout/refund');
+  const actualExpiryTicks=[expires];
+  if(deferredWear) {
+    // Reproduce the exact legacy softlock sequence (ten accepted cuts with
+    // no payout) through normal gameplay, not cloned or scored reservations.
+    for(let cycle=1;cycle<5;cycle++) {
+      await at(first,[shelf[0]-.34,shelf[1],shelf[2]]);
+      for(let cut=1;cut<=2;cut++) {
+        await hit(first);
+        await until(async()=>await site('hits')===cut,'repeated genuine abandoned cut');
+        await wear(first,12);
+        if(cut===1) await sleep(440);
+      }
+      const deadline=await site('until');
+      actualExpiryTicks.push(deadline);
+      check(await site('owner')===ids[0]&&!fibers(first),'same owner actually claimed and left without stock');
+      await at(first,[672.5,79,290.5]);
+      await until(async()=>await site('owner')===0,'repeated natural expiry with rival keeping node loaded',8500);
+      check(await clock()>=deadline&&await site('hits')===0&&await site('ready')===0
+        &&await read(first,'owrh_uses2')===12&&!fibers(first),'five interruptions cannot reduce working reserve');
+    }
+  }
+  for (const [i,value] of (deferredWear?[12,12,9]:[11,10,9]).entries()) {
     await hit(second);
     await wear(second,value);
     if (i<2) {
+      await until(async()=>await site('hits')===i+1,'new worker partial strike actually accepted');
       check(await site('hits')===i+1&&await site('owner')===ids[1]&&!fibers(second),
         'new worker must complete all three fresh strikes');
       await sleep(440);
@@ -85,5 +109,6 @@ export async function stormfernLease({first,second,command,score,check,waitUntil
   return {firstWorkerRealHits:2,abandonedQualityBeforeExpiry:2,abandonedLeaseUntil:expires,observedAt:observed,blockedSecondNoWear:true,
     noExtensionFromBlockedHit:true,naturalExpiryNoExtraWear:true,abandonedCutsAndQualityReset:true,
     freshWorkerRealHits:3,exclusiveActualFiber:1,actualDepletionAfterCompletion:true,classXpAndWorkshopRankUnchanged:true,
+    ...(deferredWear?{abandonedReservations:actualExpiryTicks.length,actualExpiryTicks,abandonedAcceptedCuts:10,abandoningWorkerWearSpent:0,successfulWorkerWearSpent:3}:{}),
     noClockInjection:true,operatorPositioningOnly:true};
 }

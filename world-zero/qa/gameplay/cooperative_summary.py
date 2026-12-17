@@ -8,6 +8,7 @@ from reviewed_rehearsal import PIN_FILE
 # Filename on the owned runner, expected focused scope, required evidence key.
 CASES={
   'stormcut':('Stormcut: escalada y retirada sin bloqueo','stormcut-handline-only','stormcutHandline'),
+  'gathering-wear':('Extracción: el fallo no desgasta herramientas','gathering-wear-only','deferredGatheringWear'),
   'gathering-practice':('Tier I: práctica persistente sin desbloquear rangos','gathering-practice-only','gatheringPractice'),
   'stormfern-lease':('Stormfern: caducidad y extracción exclusiva','stormfern-lease-only','stormfernLease'),
   'fulgar':('Fulgar: dos jugadores, rótulos y retirada','fulgar-grounding-only','fulgarGrounding'),
@@ -68,6 +69,18 @@ def credible(check,row):
             and all(row[r][d]['distance']==n and len(row[r][d]['groundedColumns'])==n+1
                     and row[r][d]['serverConfirmedBoundaryBothSides'] is True for d in ('outward','returned'))
             for r,n in (('articuno',4),('zapdos',30),('moltres',9))))
+    if check=='deferredGatheringWear':
+        frost,fern=row['frostpine'],row['stormfern']
+        return (all_true(row,('privateCandidate','offOnLoad'))
+                and frost['fullInventory']['rejectedByServer'] is True
+                and frost['fullInventory']['blockedTimber']==0 and frost['fullInventory']['nodeUnspent'] is True
+                and frost['partialAndFullSlotDenialWear']==0 and frost['paidWearPerSuccessfulTimber']==3
+                and fern['abandonedReservations']==5 and fern['abandonedAcceptedCuts']==10
+                and fern['abandoningWorkerWearSpent']==0 and fern['successfulWorkerWearSpent']==3
+                and fern['freshWorkerRealHits']==3 and fern['exclusiveActualFiber']==1
+                and len(fern['actualExpiryTicks'])==5 and fern['actualExpiryTicks']==sorted(set(fern['actualExpiryTicks']))
+                and all_true(fern,('blockedSecondNoWear','noExtensionFromBlockedHit','naturalExpiryNoExtraWear',
+                                   'abandonedCutsAndQualityReset','actualDepletionAfterCompletion','noClockInjection')))
     if check=='gatheringPractice':
         p=row['professions']
         return (row.get('privateCandidate') is True and row.get('unlocksTiers') is False

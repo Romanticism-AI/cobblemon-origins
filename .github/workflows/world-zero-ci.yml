@@ -1001,6 +1001,13 @@ jobs:
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_gathering_practice.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-gathering-practice-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify tool conservation after failed or abandoned gathering
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_gathering_wear.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-gathering-wear-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify a genuine clean game server restart with earned progression
         timeout-minutes: 6
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
@@ -1083,7 +1090,7 @@ jobs:
           elif [[ "$LANE" == mobility ]]; then
             cases=(gantry archive-borders archive-zapdos-hike stormcut)
           else
-            cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep mage-burst guard-talents gathering-practice profile-restart)
+            cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep mage-burst guard-talents gathering-practice gathering-wear profile-restart)
           fi
           python3 world-zero/qa/gameplay/cooperative_summary.py "$RUNNER_TEMP/origins-coop-fixture.json" \
             "$RUNNER_TEMP" "${cases[@]}" >> "$GITHUB_STEP_SUMMARY"

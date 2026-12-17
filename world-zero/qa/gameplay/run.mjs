@@ -55,15 +55,17 @@ import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteo
 
 import { cinderlineLostSurvey } from './cinderline_lost_survey.mjs'
 import { stormcutHandline } from './stormcut_handline.mjs'
+import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 const { rawRoot, output, mode, focused,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, mageBurstOnly, priestOnly,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
-  fulgarOnly, stormcutOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
+  fulgarOnly, stormcutOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
-  gatheringPracticeOnly, stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
+  gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, gatheringPracticeOnly, gatheringWearOnly,
+  stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
@@ -79,6 +81,21 @@ function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
 
+const leeSpallMarker=input('Galespine-Lee-Spall-Evidence.json')
+const leeSpallRegionSha='4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a'
+if(galespineSpallOnly) {
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  const evidence=JSON.parse(readFileSync(leeSpallMarker,'utf8'))
+  assert.equal(evidence.hosted_rehearsal_sha256,hash)
+  assert.equal(evidence.candidate_region_sha256,leeSpallRegionSha)
+  assert.equal(evidence.added_count,42)
+  assert.equal(evidence.removed_or_replaced_original_blocks,0)
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.4.-2.mca`))).digest('hex'),
+    leeSpallRegionSha,'only the reviewed exact Galespine changed region is native QA eligible')
+} else {
+  assert.throws(()=>lstatSync(leeSpallMarker),{code:'ENOENT'},'private Galespine geometry cannot run as another mode')
+}
 const mageDrillPackSha = '4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
 if (mageBurstOnly) {
   requireReviewed()
@@ -224,6 +241,15 @@ for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `$
   assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
 }
 
+const wearCandidates = [
+  ['Frostpine','dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9'],
+  ['Stormfern','4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e244384d6'],
+]
+if(gatheringWearOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+for(const [label,candidate] of wearCandidates) {
+  const digest=createHash('sha256').update(readFileSync(input(`${world}/datapacks/ORIGINS-Canonical-${label}-OFF.zip`))).digest('hex')
+  assert.equal(digest===candidate,gatheringWearOnly,'candidate pair is admitted only in explicit deferred wear rehearsal')
+}
 if (stormfernLeaseOnly) requireReviewed()
 const gatheringPacks = [
   ['Frostpine','frostpine','28b571654d41276c577c7fcbffb6c183d66e812d0142282fe7f4d62de34558bb'],
@@ -400,7 +426,11 @@ try {
     await enable('origins_canonical_contract:operator/arm_onboarding')
     for(const realm of ['zapdos','moltres']) command('scoreboard players set #'+realm+' owxw_gate 1')
   }
-  if (stormfernLeaseOnly) await prepareStormfern({command,enable,score,waitUntil})
+  if(gatheringWearOnly) {
+    assert.equal(await score('#armed','owxft_gate'),0,'alternative Frostpine preserves OFF on load')
+    assert.equal(await score('#armed','owxsf_gate'),0,'alternative Stormfern preserves OFF on load')
+  }
+  if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
   if (moltresServiceOnly || cinderlineSurveyOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
@@ -617,6 +647,12 @@ try {
       receipt.checks.moltresExpedition.persistedOnReconnect = true
       await quitBot(returnee.bot, username)
     } else await quitBot(again.bot, username)
+  }
+  if(galespineSpallOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.galespineLeeSpall={ candidateRegionSha256:leeSpallRegionSha,
+      ...await galespineLeeSpall({bot,command,score,check:assert.ok,waitUntil,confirmStance}) }
+    await quitBot(bot,bot.username)
   }
   if (stormcutOnly) {
     const { bot } = await adopt(...realms[1])
@@ -929,6 +965,19 @@ try {
       proof[label]={packSha256,successfulHarvests:i===0?3:n,practice:n,...(i===0?{actualHarvestWithPracticeOff:1}:{}),persistedOnReconnect:true,gameplay}
     }
     receipt.checks.gatheringPractice={privateCandidate:true,approvedCurve:false,unlocksTiers:false,professions:proof}
+  }
+  if (gatheringWearOnly) {
+    const frost=await adopt(...realms[0])
+    const frostpine=await professionTalent({bot:frost.bot,command,score,enable,waitUntil,check:assert.ok,
+      capacityControl:true,talentControl:false,deferredWear:true})
+    await quitBot(frost.bot,frost.bot.username)
+    const home=realms[1]
+    const first=await adopt(...home)
+    const second=await adopt('QAZapdos2',...home.slice(1))
+    const stormfern=await stormfernLease({first:first.bot,second:second.bot,command,score,waitUntil,check:assert.ok,deferredWear:true})
+    await quitBot(second.bot,second.bot.username)
+    await quitBot(first.bot,first.bot.username)
+    receipt.checks.deferredGatheringWear={privateCandidate:true,offOnLoad:true,wearCandidates,frostpine,stormfern}
   }
   if (stormfernLeaseOnly) {
     const home=realms[1]

@@ -258,3 +258,22 @@ server independently confirmed each endpoint. This is not a map edit.
 ```sh
 bash world-zero/qa/gameplay/test_gantry_native.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
+
+**Threshold Archive ↔ Stormlee Sanctuary: verified full trip.** The
+hosted source `865e134a…` passed the 1,337-transition fixed dry route
+outward and the same 1,337 transitions back. The Adventure client crossed
+1,338 supported route cells in each direction, using 26 normal jumps
+outward and 23 on return. The game server confirmed 45 route stances.
+The single preparation teleport to the original Archive anchor preceded
+the walk; there were no forced corrections after the start. No switch of
+realm, home, class, level or XP, and no claimed encounter or plot clear.
+The actual walk does not establish aesthetic quality or a gameplay test
+for authenticated Cobblemon.
+
+```sh
+bash world-zero/qa/gameplay/test_archive_walk_to_realm_home.sh zapdos EXACT_HOSTED_REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```
+
+The launcher also accepts `articuno` and `moltres` against their exact
+route plans. That support is not evidence that either full walk has
+already passed.

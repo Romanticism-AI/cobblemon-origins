@@ -18,7 +18,7 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null}) {
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null,deferredWear=false}) {
   check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
   const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -96,8 +96,12 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
       check(Boolean(node),'real target remained visible');
       await bot.lookAt(node.position.offset(0,.58,0),true);
       bot.attack(node);
+      if (deferredWear && strike<3) {
+        const holder='#ft_'+['shoulder','kettle','outwash'][n];
+        await waitUntil(async()=>await score(holder,'owxft_hits')===strike,'native partial cut actually accepted without tool fee');
+      }
       if (n===0 && strike===2 && capacityControl) {
-        await wantScore('owze_dur',10);
+        await wantScore('owze_dur',deferredWear?12:10);
         await sleep(420);
         const messages=[];
         const collect=msg=>messages.push(String(msg));
@@ -106,7 +110,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
           bot.attack(node);
           await waitUntil(()=>messages.some(m=>m.includes('Free one inventory slot for timber; no wear spent.')),
                           'native inventory-full denial',4000);
-          check(await current('owze_dur')===10 && count('stick')===0,'full inventory charges no final wear and delivers no timber');
+          check(await current('owze_dur')===(deferredWear?12:10) && count('stick')===0,'full inventory charges no final wear and delivers no timber');
           check(await score('#ft_shoulder','owxft_due')===0 && await score('#ft_shoulder','owxft_hits')===2,
                 'capacity denial did not consume the node or its first two strikes');
           await command(`item replace entity ${username} inventory.26 with minecraft:air`);
@@ -114,7 +118,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
         } finally { bot.off('messagestr',collect); }
         continue;
       }
-      await wantScore('owze_dur',12-3*n-strike);
+      await wantScore('owze_dur',12-3*n-(deferredWear&&strike<3?0:strike));
       await sleep(420); // at least six game ticks after the prior accepted hit.
     }
     await waitUntil(() => count('stick') === n+1,`one earned Frostpine Timber from tree ${n+1}`);
@@ -222,7 +226,8 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
           level:3,xp:3,remainingTalentPoints:talentControl ? 1 : 2,talentL2:talentControl ? 'A' : null,
           ...(workbench ? {workbench} : {}),
+          ...(deferredWear ? {partialAndFullSlotDenialWear:0,paidWearPerSuccessfulTimber:3} : {}),
           fullInventory:capacityControl ? {inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
-                         nodeUnspent:true,retryTimber:1,retryWear:1} : null,
+                         nodeUnspent:true,retryTimber:1,retryWear:deferredWear?3:1} : null,
           operatorWaypointPlacement:true,realWalkingVerified:false};
 }
