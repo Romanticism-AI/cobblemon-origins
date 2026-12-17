@@ -14,6 +14,7 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
         Optional<GuardianEvidence.Binding> active(UUID entity, UUID pokemon);
         Optional<Seat> currentSeat(UUID player);
         boolean onServerThread();
+        default boolean guardianAtStart(GuardianEvidence.Binding binding) { return false; }
         Instant now();
     }
     @FunctionalInterface
@@ -33,8 +34,14 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
     public static ReceiptAuthority forOfflineVerification(ServerView server, Handoff sink, byte[] key) {
         return new ReceiptAuthority(server,sink,key);
     }
+    @Override public boolean guardianAtStart(GuardianEvidence.Binding binding) {
+        return serverThread() && server.guardianAtStart(binding);
+    }
     @Override public boolean serverThread() { return server.onServerThread(); }
     @Override public Instant now() { return server.now(); }
+    static ReceiptAuthority privateRuntime(ServerView server, Handoff sink, byte[] key) {
+        return new ReceiptAuthority(server,sink,key);
+    }
     @Override public Optional<GuardianEvidence.Binding> lookup(UUID e, UUID p) {
         if (!serverThread()) return Optional.empty();
         return server.active(e,p).filter(b -> b.guardian().equals(e) && b.pokemon().equals(p)
@@ -53,6 +60,7 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
             || proof.observedAt().isAfter(now()) || !proof.source().equals("native-victory")
             || !proof.phase().equals("guardian") || !proof.participants().contains(proof.actor())
             || proof.participants().size()>16
+            || !proof.participants().equals(run.enrolled())
             || proof.participants().stream().anyMatch(p -> !eligible(run,p))) return;
         byte[] payload = canonical(run, proof);
         sink.persist(payload, mac(payload));
