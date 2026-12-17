@@ -61,6 +61,22 @@ def trace(d,start=FAR,finish=TARGET,max_steps=24,radius=.62):
   if math.dist(pos,feet)<=radius:return samples
  return []
 
+def witnesses(blocks):
+ positions={}
+ for x,y,z in (FAR,TARGET):
+  for i in range(x-1,x+2):
+   for k in range(z-1,z+2):
+    floor=blocks.get((i,y-1,k))
+    if floor not in FLOOR:raise ValueError('3x3 practice pad floor must be authored')
+    positions[i,y-1,k]=floor
+    for j in range(y,y+3):
+     if blocks.get((i,j,k),'air') not in AIR:raise ValueError('practice pad ceiling obstruction')
+     positions[i,j,k]='air'
+ for point in trace(blocks):
+  if positions.get(point,'air')!='air':raise ValueError('conflicting line witness')
+  positions[point]='air'
+ return positions
+
 def build(blocks):
  files={}
  def js(p,o):files[p]=json.dumps(o,separators=(',',':'))+'\n'
@@ -78,30 +94,51 @@ def build(blocks):
  for name in ('load','tick'):js(f'data/minecraft/tags/function/{name}.json',{'replace':False,'values':[NS+':'+name]})
  fn('load',*(f'scoreboard objectives add owad_{key} {kind}' for key,kind in (
        ('gate','dummy'),('use','trigger'),('cool','dummy'),('cast','dummy'),('hit','dummy'),
-       ('power','dummy'),('steps','dummy'),('minimum','dummy'),('valid','dummy'))),
-    'scoreboard players set #armed owad_gate 0','scoreboard players reset * owad_use','scoreboard players reset * owad_cast')
+       ('power','dummy'),('steps','dummy'),('minimum','dummy'),('valid','dummy'),('outcome','dummy')) ),
+    'scoreboard players set #armed owad_gate 0','scoreboard players set #baked owad_gate 0','scoreboard players reset * owad_use','scoreboard players reset * owad_cast')
  options=['execute if score #private owzw_on matches 1.. run return 0',
-          req('score #armed owpa_gate matches 1'),req('score #armed owca_gate matches 1'),
-          req('score #frostpine_hollow owzs_stage matches 2')]
- fn('operator/arm',*options,'scoreboard players set #armed owad_gate 1','return 1')
- fn('operator/disarm','scoreboard players set #armed owad_gate 0',
+          req('score #armed owpa_gate matches 1'),req('score #armed owca_gate matches 1')]
+ installer=req('score #frostpine_hollow owzs_stage matches 2')
+ geometry=witnesses(blocks)
+ fn('geometry/witness',req('dimension minecraft:overworld'),
+    *(q for (x,y,z),b in sorted(geometry.items()) for q in
+       (req(f'loaded {x} {y} {z}'),req(f'block {x} {y} {z} minecraft:{b}'))),
+    'return 1')
+ fn('operator/arm',*options,installer,'scoreboard players set #baked owad_gate 0',
+    'scoreboard players set #armed owad_gate 1','return 1')
+ fn('operator/arm_baked',*options,
+    'execute in minecraft:overworld unless '+call('geometry/witness')+' run return 0',
+    'scoreboard players set #baked owad_gate 1','scoreboard players set #armed owad_gate 1','return 1')
+ fn('operator/disarm','scoreboard players set #armed owad_gate 0','scoreboard players set #baked owad_gate 0',
     'scoreboard players reset * owad_use','scoreboard players reset * owad_cast','return 1')
- fn('world',req('score #armed owad_gate matches 1'),*options,'return 1')
+ fn('world',req('score #armed owad_gate matches 1'),*options,
+    'execute if score #baked owad_gate matches 1 run return 1',installer,'return 1')
  fn('tick','execute unless '+call('world')+' run return run '+call('clear'),
     'execute as @a[scores={owad_use=1..}] at @s unless '+call('session')+' run scoreboard players set @s owad_use 0',
     'scoreboard players remove @a[scores={owad_cool=1..}] owad_cool 1',
     'execute as @a[scores={owz_realm=1}] at @s run '+call('player'))
  fn('clear','execute if entity @a[scores={owad_use=1..}] run scoreboard players reset * owad_use','return 0')
- fn('player','execute if score @s owad_use matches 1 run '+call('cast'),set('use',0),
+ fn('player','execute if score @s owad_use matches 1 run '+call('cast'),
+    'execute if score @s owad_use matches 2 run '+call('status'),set('use',0),
     'execute if '+call('session')+' run scoreboard players enable @s owad_use')
  fn('session',req(call('world')),req('dimension minecraft:overworld'),req('entity '+player),
     req('function origins_canonical_class:eligible/starter_slot_1'),'return 1')
  fn('cast',req(call('session')),
-    'scoreboard players add @s owad_cool 0',req('score @s owad_cool matches 0'),
+    'execute if score #baked owad_gate matches 1 unless '+call('geometry/witness')+' run return run '+chat('The baked Frostpine lane no longer matches its geometry.'),
+    'scoreboard players add @s owad_cool 0',
+    'execute unless score @s owad_cool matches 0 run return run '+chat('Your starter drill is still recovering.'),
     req('loaded ~ ~ ~'),req('block ~ ~ ~ minecraft:air'),req('block ~ ~1 ~ minecraft:air'),
     'execute if block ~ ~-1 ~ minecraft:air run return 0',
-    set('cast',1),*(f'execute if score @s owzp_class matches {i} run '+call(f'role/{i}') for i,*_ in DRILLS),
-    set('cast',0))
+    set('outcome',0),set('cast',1),*(f'execute if score @s owzp_class matches {i} run '+call(f'role/{i}') for i,*_ in DRILLS),
+    set('cast',0),call('feedback'))
+ fn('status',req(call('session')),'scoreboard players add @s owad_cool 0',
+    *(f'execute if score @s owzp_class matches {i} run '+chat(name+' · Use /trigger owad_use set 1') for i,name,*_ in DRILLS),
+    'tellraw @s '+json.dumps(['Remaining cooldown (ticks): ',{'score':{'name':'@s','objective':'owad_cool'}}]))
+ fn('feedback',
+    'execute if score @s owad_outcome matches 0 run '+chat('No effect registered. Check the target, range, and line of sight.'),
+    'execute if score @s owad_outcome matches 1 run '+chat('The practice target registered a hit.'),
+    'execute if score @s owad_outcome matches 2 run '+chat('Your self-effect was applied.'),
+    'execute if score @s owad_outcome matches 3 run '+chat('Hit registered and your self-effect was applied.'))
  fn('bound_cast',req('score @s owad_cast matches 1'),
     'execute positioned as @s unless '+call('session')+' run return 0','return 1')
  fn('trace',req(call('bound_cast')),req('loaded ~ ~ ~'),
@@ -118,14 +155,17 @@ def build(blocks):
  for i,name,cool,power,reach,minimum,buff in DRILLS:
   lines=[req(call('bound_cast')),req(f'score @s owzp_class matches {i}'),
          set('cool',cool),chat(name+' · private practice')]
-  if buff:lines.append(f'effect give @s minecraft:{buff} true')
+  if buff:lines += [f'execute store success score @s owad_valid run effect give @s minecraft:{buff} true',
+                     'execute if score @s owad_valid matches 1 run '+set('outcome',2)]
   if power:lines += [set('hit',0),set('minimum',minimum),set('steps',reach+1),set('power',power),
-                     'execute anchored eyes positioned ^ ^ ^0.5 anchored feet run '+call('trace')]
-  if i==2:lines.append('execute if score @s owad_hit matches 1 run effect give @s minecraft:speed 2 0 true')
+                     'execute anchored eyes positioned ^ ^ ^0.5 anchored feet run '+call('trace'),
+                     'execute if score @s owad_hit matches 1 run scoreboard players add @s owad_outcome 1']
+  if i==2:lines += ['execute if score @s owad_hit matches 1 store success score @s owad_valid run effect give @s minecraft:speed 2 0 true',
+                    'execute if score @s owad_hit matches 1 if score @s owad_valid matches 1 run '+set('outcome',3)]
   if i==4:lines.append('execute if score @s owad_hit matches 1 run particle minecraft:enchant ~ ~1 ~ 0.1 0.3 0.1 0.1 8 normal @s')
   fn(f'role/{i}',*lines)
  js('origins-drill-proof.json',{'fixture':True,'nativeCombat':False,'articunoOnly':True,'area':LANE,'target':TARGET,
-                              'farPoint':FAR,'aimSamples':len(trace(blocks)),'proofSha256':PROOF,'jobSha256':JOB})
+                              'farPoint':FAR,'bakedWitnesses':len(geometry),'aimSamples':len(trace(blocks)),'proofSha256':PROOF,'jobSha256':JOB})
  return files
 
 if __name__=='__main__':
