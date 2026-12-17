@@ -142,3 +142,50 @@ isolated cloud executor lacks Xvfb/GLX tools and refused Java's AF_UNIX socket
 operation in Fabric Loom initialization even after normal HTTPS proxy
 configuration. Full Java compile, GLX on hosted GitHub, the supported
 Quick Play launch and both real frames remain unobserved here.
+
+## Bounded single-run executor
+
+The hosted visual preflight (job 50055345861) confirmed Java source compilation
+and Xvfb/LLVMpipe setup. It did not open Minecraft. Inspect this runner's
+non-executing plan at any time:
+
+```sh
+python world-zero/qa/visual/run_native_capture.py --plan
+```
+
+On a Linux host whose operator has confirmed this specific local developer
+setup is authorized and licensed, run the single bounded command:
+
+```sh
+python world-zero/qa/visual/run_native_capture.py \
+  --creative-archive /owned/source/ORIGINS-Terrain-Review-Java-1.21.1.zip \
+  --out /owned/qa/new-gantry-capture \
+  --revision "$TRUSTED_REVISION" --terrain-sha256 "$TRUSTED_ARCHIVE_SHA" \
+  --gradle /owned/tools/gradle-8.12/bin/gradle --timeout-seconds 900 \
+  --confirm-environment owned-licensed-dev-client
+```
+
+This stages into a fresh directory and runs native Fabric on a single
+1280×720 Xvfb display; `glxinfo` verifies the same display before starting
+the actual client. The wrapper stops the entire native process group on
+timeout. A successful process exit is not enough: it calls the real PNG and
+receipt checker before writing an audit. Console and GLX files are private
+diagnostics inside the disposable workspace, not result assets to publish.
+Keep only the two owned screenshots and capture/audit receipts as intended
+deliverables. The checker still does not approve their aesthetic quality.
+
+[Fabric's versioned documentation](https://docs.fabricmc.net/1.21.1/develop/getting-started/launching-the-game)
+describes `runClient` as a technical developer invocation. It is not a
+license, account login, or proof of entitlement. The
+[Minecraft EULA](https://www.minecraft.net/en-us/eula) separately explains
+the right to download, install, and play on purchase. The confirmation
+argument is an explicit operator checkpoint, not an entitlement detector.
+No credentials or launcher session are accepted or read; the launch uses
+a fresh local profile/cache, rather than the operator's home. If the
+supported developer invocation needs additional access on that host,
+stop. This is not an authenticated multiplayer or Cobblemon session.
+
+Verified locally: the non-executing plan, nine Python tests, and a
+real process timeout/cleanup probe using only `sleep`. The orchestration
+mock creates no capture receipt and is rejected even after simulating a
+client exit code of zero. No native client was launched in this test.

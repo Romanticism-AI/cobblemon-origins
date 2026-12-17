@@ -66,6 +66,7 @@ def footprint():
 PRESS_BEARINGS=((1495,670),(1495,675))
 RETURN_LINE=tuple((x,y,z) for (x,z),y in cross(RETURN).items())
 RETURN_STATIONS=tuple(sorted({*range(0,len(RETURN_LINE),6),len(RETURN_LINE)-1}))
+DATUM_LAMP=(1551,72,670)
 CUES=(
     ('intake crown',(1547.5,70.62,672.5),(1542,72,672)),
     ('measuring rack',(1534.5,70.62,672.5),(1534,71,668)),
@@ -108,6 +109,24 @@ def dress(cells,opened):
             stamp('copper_gates',x,74,z,'copper_block' if z==672 else 'deepslate_bricks')
         # Lower front lamp clears both lintels from the outward approach.
         stamp('copper_gates',x+1,72,672,'sea_lantern')
+    # Flood Datum, outside the gate: a surveying bench tied into the exposed
+    # north bank. Its short-to-tall buttresses show the rise of the road; the
+    # fixed cyan course is the comparison datum, not a second path or control.
+    # Highest brass mast and a single bright face read before the uphill turn.
+    for x, z, top in ((1552,670,71),(1551,670,72),(1550,670,74),
+                      (1549,670,75),(1548,670,73),(1547,670,72),
+                      (1551,669,72),(1550,669,74),(1549,669,75),
+                      (1548,669,73),(1547,669,72),
+                      (1550,668,72),(1549,668,73),(1548,668,72)):
+        stamp('flood_datum',x,70,z,'polished_tuff',ground=True)
+        for y in range(71,top+1):
+            material=('copper_block' if y==top and x in (1549,1550)
+                      else 'smooth_basalt' if y==top
+                      else 'cyan_terracotta' if y==72 and z==670
+                      else 'deepslate_bricks')
+            stamp('flood_datum',x,y,z,'sea_lantern' if (x,y,z)==DATUM_LAMP else material)
+    for x in (1552,1551,1550,1548,1545):
+        stamp('flood_datum_lead',x,68,671,'cyan_terracotta',ground=True)
     # Two intake gauges flank the player stance. The graph of the sill is inset
     # in the walking floor; the props stay out of the actual control footbed.
     for z in (668,676):
@@ -257,18 +276,32 @@ def verify(raw):
         for i in range(1,100):
             p=tuple(floor(a+(b-a)*i/100) for a,b in zip(obs,target))
             if p!=t and p in all_dry:raise ValueError(('Hidden wayfinding fixture',name,p))
+    sight_solids={**all_dry,**water}
+    datum_views={}
+    for label,(x,y,z) in (('upper_freight_road',ROAD),('sluice_contact',CONTACT)):
+        eye=(x+.5,y+1.62,z+.5)
+        target=tuple(k+.5 for k in DATUM_LAMP)
+        if new.get(DATUM_LAMP)!='sea_lantern':
+            raise ValueError('Flood Datum lacks its fixed survey light')
+        for i in range(1,200):
+            p=tuple(floor(a+(b-a)*i/200) for a,b in zip(eye,target))
+            if p!=DATUM_LAMP and p in sight_solids:
+                raise ValueError(('Flood Datum hidden from approach',label,p))
+        datum_views[label]=(x,y,z)
     job=sparse.job_for('zapdos','reedglass_l3',new,raw)
     proof=dict(schema='origins.world-zero.canonical-dungeon-terrain.v1',name='Reedglass Sluice',
         realm='zapdos',level=3,status='authored_dry_interior_no_runtime_no_install',
         old_road_anchor=ROAD,existing_road_contact=CONTACT,first_new_foot=JOIN,
         rooms=ROOMS,anchors=ACTORS,gate_planes=dict(intake=[1541,69,672],encounter=[1507,69,672]),
-        entrance_faces='west',dry_return_path=[(x,y,z) for (x,z),y in cross(RETURN).items()],
+        entrance_faces='east',dry_return_path=[(x,y,z) for (x,z),y in cross(RETURN).items()],
         physical_road_to_entry_steps=from_road[PORTAL],
         physical_road_to_guardian_steps=from_road[ACTORS['guardian']],
         physical_return_road_steps_when_gate_blocked=retreat[ROAD],
         reached_identically_with_prior_water_preview=all(from_road[v]==wet[v] for v in ACTORS.values()),
         verified_eye_rays=rays,visible_markers={name:target for name,_,target in CUES},
         authored_motifs={key:len(v) for key,v in motifs.items()},
+        flood_datum=dict(lamp=DATUM_LAMP,observers=datum_views,eye_rays_clear=True,
+                         static_geometry_only=True),
         return_lamps=[(x,y+3,z) for i,(x,y,z) in enumerate(RETURN_LINE) if i in RETURN_STATIONS],
         unchanged_previous_road_voxels=len(old),
         previous_water_preview_preserved=len(water),new_voxels=len(new),selected_chunks=len(job['chunks']))

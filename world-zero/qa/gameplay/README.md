@@ -13,7 +13,11 @@ La prueba cubre los tres hogares desde Threshold Archive, el alta de tres
 clases y el rechazo de cambios. En cada reino verifica caída y muerte
 nativas a partir de una posición controlada fuera del hogar, reaparición
 en el santuario elegido, conservación de reino, clase e inicio de habilidades,
-y fin natural de la protección. En Articuno comprueba la emisión de una
+y fin natural de la protección. En Zapdos también obstruye temporalmente las dos
+celdas centrales de aire de Stormlee: el jugador reaparece a salvo en
+Threshold Archive sin perder su reino ni borrar la muerte pendiente, y
+retorna automáticamente a Stormlee al restaurar el paso. La copia
+desechable revierte ambos bloques incluso si falla una aserción. En Articuno comprueba la emisión de una
 herramienta, nueve golpes de extracción contra tres nodos, el rechazo de
 una segunda extracción de un nodo agotado, una receta y su consumo al
 pagar una reparación, XP de nivel 1 a 3 sin inyectar scores ni ítems, y
@@ -41,6 +45,11 @@ bloques de ida y treinta de regreso, cruzando la garganta estrecha, con
 confirmaciones del suelo, el espacio libre y las posiciones por Minecraft.
 Se prepara el punto de partida una sola vez. No comprueba acceso por nivel,
 ascenso, batalla, salida alternativa ni la ruta completa desde el santuario.
+
+En Reedglass Sluice, el bot comprueba que la lámpara de Flood Datum es
+el primer bloque en su línea de visión desde dos puntos reales del camino.
+Mirar en dirección contraria no la detecta. Son colocaciones de prueba,
+no un recorrido real ni un juicio de iluminación o calidad artística.
 
 Un segundo escenario de Articuno obtiene niveles 4, 5 y 6 a través de
 tres puntos de reconocimiento de Moraine. En Iceglass Relay apunta a

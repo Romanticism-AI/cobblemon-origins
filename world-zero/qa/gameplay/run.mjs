@@ -5,6 +5,7 @@ import { createInterface } from 'node:readline'
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
@@ -14,6 +15,7 @@ import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
+import { reedglassDatum } from './reedglass_datum.mjs'
 
 const [rawRoot, output] = process.argv.slice(2)
 assert.ok(rawRoot && output && process.argv.length === 4, 'run.mjs FRESH_FIXTURE REPORT_JSON')
@@ -221,7 +223,17 @@ try {
       receipt.checks.frostpineContention = await frostpineContention({ bot, rival: rival.bot, command, score, check: assert.ok, waitUntil })
       await quitBot(rival.bot, 'QAArticuno2')
     }
-    if (code === 2) receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
+    if (code === 2) {
+      const witness = async (query, label) => {
+        assert.match(label, /^QA_OBSTRUCTED_[A-Z_]+$/)
+        const from = lines.length
+        command(query + ' run say ' + label)
+        await consoleLine(from, text => text.endsWith(label), label)
+      }
+      receipt.checks.obstructedRespawn = await obstructedRespawn({ bot, command, score, check: assert.ok, waitUntil, witness })
+      receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
+      receipt.checks.reedglassDatum = await reedglassDatum({ bot, command, check: assert.ok, waitUntil })
+    }
     if (code === 3) receipt.checks.blackglassMastery = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil })
     await quitBot(bot, username)
     const again = joinBot(username)

@@ -39,7 +39,12 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil})
     }
     await sleep(120);
   }
-  async function use(n,regex,label) {
+  async function use(n,regex,label,site) {
+    // The server only exposes the native trigger once the entire geometry
+    // is loaded and this exact physical stance is eligible. A client-side
+    // teleport acknowledgment or a fixed delay is not that witness.
+    await waitUntil(async()=>await read('owio_site')===site && await read('owio_use')===0,
+                    'native Iceglass stance and trigger ready: '+label,25000);
     const lines=[];
     const observe=msg=>lines.push(String(msg));
     bot.on('messagestr',observe);
@@ -69,26 +74,26 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil})
   try {
     await at(ICE.ground.feet);
     await aim(null);
-    await use(1,/Aim at the engraved block/,'mis-aim rejected by native ray');
+    await use(1,/Aim at the engraved block/,'mis-aim rejected by native ray',1);
     check(await read('owio_ok')===0,'look-away ray fails');
     await aim(ICE.ground.target);
-    await use(1,/Observation started/,'ground lens opens exercise');
+    await use(1,/Observation started/,'ground lens opens exercise',1);
     await want('owio_stage',1);
     await at(ICE.west.feet);
     await aim(ICE.west.target);
-    west=(await use(1,/West Lens: reading (I{1,2})\./,'actual west reading'))[1];
+    west=(await use(1,/West Lens: reading (I{1,2})\./,'actual west reading',2))[1];
     await want('owio_wr',1);
     await at(ICE.east.feet);
     await aim(ICE.east.target);
-    east=(await use(1,/East Lens: reading (I{1,2})\./,'actual east reading'))[1];
+    east=(await use(1,/East Lens: reading (I{1,2})\./,'actual east reading',3))[1];
     await want('owio_er',1);
     await at(ICE.rail.feet);
     await aim(ICE.rail.target);
     correct=west===east?2:3;
-    await use(5-correct,/That line does not match your readings/,'wrong alignment rejected by native optics');
+    await use(5-correct,/That line does not match your readings/,'wrong alignment rejected by native optics',4);
     check(await read('owio_stage')===1 && await read('owio_wr')===1 && await read('owio_er')===1,
           'wrong answer preserves attempt and both legitimate readings');
-    await use(correct,/Iceglass Relay aligned/,'correct alignment confirmed by real client message');
+    await use(correct,/Iceglass Relay aligned/,'correct alignment confirmed by real client message',4);
     await want('owio_stage',2);
     check(await read('owio_wr')===0 && await read('owio_er')===0,'confirmed optics consumed observations');
     check(await read('owzp_lv')===6 && await read('owzp_xp')===15 && await read('owzp_pt')===before+3,

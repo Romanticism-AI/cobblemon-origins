@@ -28,12 +28,29 @@ class ReedglassPhysicalAcceptance(unittest.TestCase):
         old,w,cells,_=a.build()
         self.assertTrue({(x,z) for x,y,z in {*old,*w}}.isdisjoint({(x,z) for x,y,z in cells}))
         self.assertEqual(cells,packed.unpack(self.job))
-        self.assertEqual(len(cells),19837)
+        self.assertEqual(len(cells),19877)
         self.assertEqual(len(self.p['return_lamps']),15)
         self.assertEqual(len(self.p['visible_markers']),5)
         self.assertEqual({v['realm'] for v in self.job['chunks']},{'zapdos'})
         self.assertTrue(self.job['private_test'])
         self.assertEqual(self.p['status'],'authored_dry_interior_no_runtime_no_install')
+
+    def test_flood_datum_is_supported_and_readable_before_turn(self):
+        self.assertEqual(self.p['entrance_faces'],'east')
+        datum=self.p['flood_datum']
+        self.assertEqual(datum['observers'],{'upper_freight_road':a.ROAD,'sluice_contact':a.CONTACT})
+        self.assertTrue(datum['eye_rays_clear'])
+        self.assertEqual(self.p['physical_road_to_entry_steps'],27)
+        self.assertEqual(self.p['physical_road_to_guardian_steps'],70)
+        self.assertEqual(self.p['physical_return_road_steps_when_gate_blocked'],98)
+        cells=packed.unpack(self.job)
+        self.assertEqual(cells[datum['lamp']],'sea_lantern')
+        self.assertEqual([cells[1549,y,670] for y in range(70,76)],
+                         ['polished_tuff','deepslate_bricks','cyan_terracotta',
+                          'deepslate_bricks','deepslate_bricks','copper_block'])
+        for x in (1552,1551,1550,1548,1545):
+            self.assertEqual(cells[x,68,671],'cyan_terracotta')
+            self.assertTrue(all((x,y,z) not in cells for y in (69,70) for z in (671,672,673)))
 
     def test_real_settling_channel_floors_and_adjacent_old_stitch(self):
         _,_,terrain,rooms=a.build()

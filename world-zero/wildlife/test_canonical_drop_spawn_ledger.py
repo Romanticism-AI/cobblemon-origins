@@ -1,0 +1,109 @@
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import sqlite3
+import unittest
+from uuid import UUID
+
+from canonical_drop_evidence_gate import End, Start
+from canonical_drop_outbox import Conflict, Plan
+from canonical_drop_spawn_ledger import _SpawnLedger, open_spawn_ledger
+from canonical_drop_tables import Species, claim_identity
+
+
+class TestLedger(unittest.TestCase):
+    # Test identifiers and observations exercise the storage contract only.
+    native = Species('F028','cobblemon:swinub',('Articuno',),'agent_reviewed',())
+
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name)/'ledger.sqlite'
+
+    def open(self):
+        ledger = _SpawnLedger(self.path)
+        self.addCleanup(ledger.close)
+        return ledger
+
+    def setup_encounter(self):
+        q = self.open()
+        binding = q.assign(UUID(int=1),'test-world','Articuno',self.native,base_wild_original=True)
+        start = Start(UUID(int=2),UUID(int=3),binding,True)
+        end = End(start.battle,start.participant,binding.specimen,1,1,'VICTORY',True,True,True,True)
+        plan = Plan(claim_identity(start.battle,binding.specimen),start.participant,'c'*64,(('origins:test_resource',1),))
+        return q,binding,start,end,plan
+
+    def consume(self,q,start,end,plan):
+        return q.consume(start,end,self.native,plan,won_in_current_instance=True)
+
+    def test_runtime_entry_disabled_without_writes(self):
+        with self.assertRaises(PermissionError):
+            open_spawn_ledger(self.path)
+        self.assertFalse(self.path.exists())
+
+    def test_reopened_reservation_and_consume_are_idempotent(self):
+        q,binding,start,end,plan = self.setup_encounter()
+        self.assertTrue(q.reserve(start))
+        fresh = self.open()
+        self.assertEqual(fresh.assign(binding.specimen,binding.world,binding.realm,self.native,base_wild_original=True),binding)
+        self.assertFalse(fresh.reserve(start))
+        self.assertEqual(self.consume(fresh,start,end,plan),'pending')
+        self.assertEqual(self.consume(self.open(),start,end,plan),'pending')
+        self.assertEqual(fresh.db.execute('SELECT count(*) FROM claims').fetchone(),(1,))
+        with self.assertRaises(Conflict):
+            self.consume(fresh,start,end,replace(plan,policy_digest='d'*64))
+
+    def test_empty_claim_is_consumed_without_delivery(self):
+        q,_,start,end,plan = self.setup_encounter()
+        q.reserve(start)
+        self.assertEqual(self.consume(q,start,end,replace(plan,items=())),'empty')
+        self.assertIsNone(self.open().lease(0))
+        with self.assertRaises(Conflict):
+            self.consume(self.open(),start,end,plan)
+
+    def test_mismatched_binding_result_and_player_fail_closed(self):
+        q,binding,start,end,plan = self.setup_encounter()
+        with self.assertRaises(Conflict):
+            self.consume(q,start,end,plan)
+        q.reserve(start)
+        with self.assertRaises(Conflict):
+            q.assign(binding.specimen,'different',binding.realm,self.native,base_wild_original=True)
+        with self.assertRaises(Conflict):
+            q.reserve(replace(start,participant=UUID(int=99)))
+        with self.assertRaises(Conflict):
+            q.reserve(replace(start,battle=UUID(int=99)))
+        with self.assertRaises(ValueError):
+            self.consume(q,start,replace(end,result='CAPTURE'),plan)
+        with self.assertRaises(Conflict):
+            self.consume(q,start,end,replace(plan,recipient=UUID(int=99)))
+        self.assertIsNone(q.lease(0))
+
+    def test_consumption_write_failure_rolls_back_outbox_staging(self):
+        q,_,start,end,plan = self.setup_encounter()
+        q.reserve(start)
+        q.db.execute("""CREATE TRIGGER fail_consume BEFORE UPDATE OF staged_claim ON drop_spawns
+                        BEGIN SELECT RAISE(ABORT,'forced consume failure'); END""")
+        with self.assertRaisesRegex(sqlite3.IntegrityError,'forced consume failure'):
+            self.consume(q,start,end,plan)
+        self.assertIsNone(self.open().lease(0))
+        q.db.execute('DROP TRIGGER fail_consume')
+        self.assertEqual(self.consume(self.open(),start,end,plan),'pending')
+
+    def test_simultaneous_first_reservation_has_one_owner(self):
+        q,_,start,_,_ = self.setup_encounter()
+        def operation(n):
+            local = _SpawnLedger(self.path)
+            try:
+                return local.reserve(replace(start,participant=UUID(int=n)))
+            except Conflict:
+                return False
+            finally:
+                local.close()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(operation,(40,50)))
+        self.assertEqual(sorted(results),[False,True])
+        self.assertEqual(q.db.execute('SELECT count(*) FROM drop_spawns WHERE battle IS NOT NULL').fetchone(),(1,))
+
+if __name__=='__main__':
+    unittest.main()

@@ -95,17 +95,22 @@ class _Outbox:
             raise
 
     def stage(self, plan: Plan) -> str:
+        with self._txn():
+            return self._stage_in_transaction(plan)
+
+    def _stage_in_transaction(self, plan: Plan) -> str:
+        if not self.db.in_transaction:
+            raise RuntimeError('drop staging needs an active write transaction')
         body = plan.payload()
         digest = sha256(body).hexdigest()
         state = 'pending' if plan.items else 'empty'
-        with self._txn():
-            row = self.db.execute('SELECT payload,state FROM claims WHERE claim=?', (plan.claim,)).fetchone()
-            if row:
-                if row[0] != body:
-                    raise Conflict('native claim cannot be rebound or rerolled')
-                return row[1]
-            self.db.execute('INSERT INTO claims VALUES(?,?,?,?,?,NULL,NULL)',
-                            (plan.claim, body, digest, plan.recipient.hex, state))
+        row = self.db.execute('SELECT payload,state FROM claims WHERE claim=?', (plan.claim,)).fetchone()
+        if row:
+            if row[0] != body:
+                raise Conflict('native claim cannot be rebound or rerolled')
+            return row[1]
+        self.db.execute('INSERT INTO claims VALUES(?,?,?,?,?,NULL,NULL)',
+                        (plan.claim, body, digest, plan.recipient.hex, state))
         return state
 
     def lease(self, now: int, ttl: int = 30) -> Lease | None:

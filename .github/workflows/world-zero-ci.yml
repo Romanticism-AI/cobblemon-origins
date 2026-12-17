@@ -106,6 +106,7 @@ jobs:
           python3 world-zero/continent/coverage_overlay.py world-zero/build/continent \
             --output world-zero/build/continent/Continental-Coverage.svg
           python3 world-zero/continental/test_reedglass_approach.py world-zero/build/continent/Continental-Masks.json.gz
+          python3 world-zero/continental/test_reedglass_sluice_l3.py world-zero/build/continent/Continental-Masks.json.gz
           python3 world-zero/continental/test_fulgar_approach.py world-zero/build/continent/Continental-Masks.json.gz
           python3 world-zero/continental/test_thunderhead_approach.py world-zero/build/continent/Continental-Masks.json.gz
           python3 world-zero/build_macro_corridors.py --continent world-zero/build/continent \
@@ -212,6 +213,7 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_delivery.py
           python3 world-zero/wildlife/test_canonical_drop_mailbox.py
           python3 world-zero/wildlife/test_canonical_drop_evidence_gate.py
+          python3 world-zero/wildlife/test_canonical_drop_spawn_ledger.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \

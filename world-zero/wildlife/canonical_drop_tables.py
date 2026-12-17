@@ -119,6 +119,15 @@ def _roll(key: bytes, identity: bytes, category: str) -> int:
     raise RuntimeError('roll did not converge')
 
 
+def _claim_input(battle: UUID, specimen: UUID) -> bytes:
+    """The planner's canonical claim domain, not a spawn binding."""
+    return b'ORIGINS/stage-ii/drop-plan/v1\0' + battle.bytes + specimen.bytes
+
+
+def claim_identity(battle: UUID, specimen: UUID) -> str:
+    return sha256(_claim_input(battle, specimen)).hexdigest()
+
+
 def _plan(victory: Victory, table: Species, world_salt: bytes) -> tuple[str, tuple[Drop, ...]]:
     """Dry-run only. Does not verify native evidence and cannot award any item."""
     ids = (victory.battle, victory.specimen, victory.player)
@@ -131,11 +140,11 @@ def _plan(victory: Victory, table: Species, world_salt: bytes) -> tuple[str, tup
             or type(victory.enrolled_winners) is not int or victory.enrolled_winners != 1
             or not table.drops):
         raise ValueError('ineligible dry-run evidence')
-    identity = b'ORIGINS/stage-ii/drop-plan/v1\0' + victory.battle.bytes + victory.specimen.bytes
+    identity = _claim_input(victory.battle, victory.specimen)
     # The roll excludes player, realm and other mutable fields, so retries or
     # transfer cannot reroll. The future host must persist this key atomically
     # with its recipient binding, once per real defeated specimen and battle.
-    claim = sha256(identity).hexdigest()
+    claim = claim_identity(victory.battle, victory.specimen)
     return claim, tuple(d for d in table.drops if _roll(world_salt, identity, d.category) < d.chance_percent)
 
 

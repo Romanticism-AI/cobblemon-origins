@@ -31,9 +31,11 @@ class GuardianPhysicalWitness(unittest.TestCase):
                     for c in json.loads(geometry)['chunks'] for x,z,a,b,name in c['columns']
                     for y in range(a,b+1)}
         with zipfile.ZipFile(os.environ['ORIGINS_REEDGLASS_REGION_ZIP']) as archive:
-            for x, y, z, mat in constants:
-                with self.subTest(feet=(x,y,z)):
-                    cx, cz = x//16, z//16
+            decoded = {}
+
+            def exact_cell(x, y, z, expected):
+                cx, cz = x//16, z//16
+                if (cx, cz) not in decoded:
                     region = archive.read(f'region/r.{cx//32}.{cz//32}.mca')
                     i = 4*((cx%32)+32*(cz%32))
                     sector = int.from_bytes(region[i:i+3], 'big')
@@ -41,10 +43,25 @@ class GuardianPhysicalWitness(unittest.TestCase):
                     offset = 4096*sector
                     length = int.from_bytes(region[offset:offset+4],'big')
                     self.assertEqual(region[offset+4],2)
-                    cells = parse_chunk(zlib.decompress(region[offset+5:offset+4+length]), cx, cz)
-                    for v, expected in ((y-1,'minecraft:'+mat),(y,'minecraft:air'),(y+1,'minecraft:air')):
-                        self.assertEqual(expected,authored.get((x,v,z),'minecraft:air'))
-                        self.assertEqual(expected,cells.get((x%16,v,z%16),'minecraft:air'))
+                    decoded[cx, cz] = parse_chunk(zlib.decompress(region[offset+5:offset+4+length]), cx, cz)
+                self.assertEqual(expected, authored.get((x,y,z),'minecraft:air'))
+                self.assertEqual(expected, decoded[cx,cz].get((x%16,y,z%16),'minecraft:air'))
+
+            for x, y, z, mat in constants:
+                with self.subTest(feet=(x,y,z)):
+                    exact_cell(x,y-1,z,'minecraft:'+mat)
+                    exact_cell(x,y,z,'minecraft:air')
+                    exact_cell(x,y+1,z,'minecraft:air')
+
+            self.assertEqual(json.loads(evidence)['flood_datum']['lamp'],[1551,72,670])
+            exact_cell(1551,72,670,'minecraft:sea_lantern')
+            exact_cell(1549,75,670,'minecraft:copper_block')
+            for x in (1552,1551,1550,1548,1545):
+                exact_cell(x,68,671,'minecraft:cyan_terracotta')
+                for z in (671,672,673):
+                    exact_cell(x,69,z,'minecraft:air')
+                    exact_cell(x,70,z,'minecraft:air')
+
 
 
 if __name__=='__main__':

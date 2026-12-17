@@ -38,6 +38,7 @@ def summary(vanilla, fabric):
         ('frostpineContention', 'Frostpine: dos clientes y regeneración del recurso', 'secondHarvestExclusive'),
         ('iceglassOptics', 'Iceglass: observación y alineación de las lentes', None),
         ('moraineDescent', 'Moraine Intake: descenso desde la ruta y galería', None),
+        ('reedglassDatum', 'Reedglass: baliza en línea de visión desde dos puntos del camino', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
         ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
     ]:
@@ -46,7 +47,7 @@ def summary(vanilla, fabric):
         if isinstance(case, dict):
             if flag == 'persistedOnReconnect':
                 fall = case.get('fallRespawn')
-                if isinstance(fall, dict):
+                if isinstance(fall, dict) and flag in case:
                     passed = (case.get(flag) is True and fall.get('vanillaDeath') is True
                               and fall.get('returnedHome') is True
                               and fall.get('protectionExpiredNaturally') is True)
@@ -67,6 +68,14 @@ def summary(vanilla, fabric):
                           and columns.get(-1105) == 84 and columns.get(-1084) == 83
                           and columns.get(-1075) == 82
                           and expected.difference(columns) <= {-1085, -1083})
+            elif key == 'reedglassDatum':
+                witnesses = case.get('witnesses')
+                if isinstance(witnesses, dict):
+                    passed = (case.get('lamp') == [1551, 72, 670]
+                              and all(isinstance(witnesses.get(point), dict)
+                                      and witnesses[point].get('firstHitLamp') is True
+                                      and witnesses[point].get('lookAwayRejected') is True
+                                      for point in ('upperFreightRoad', 'sluiceContact')))
             elif key == 'cinderlineWalk':
                 passed = (case.get('teleportsOrCorrectionsDuringWalk') == 0
                           and case.get('horizontalSpan', 0) >= 30 and len(case.get('legs', [])) == 2
@@ -74,6 +83,16 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    obstruction = keys.get('obstructedRespawn')
+    obstruction_passed = None
+    if isinstance(obstruction, dict):
+        flags = ['nativeDeath', 'safeArchiveFallback', 'retainedDeathMarker',
+                 'originalBindingPreserved', 'blocksRestored', 'automaticHomeReturn',
+                 'markerClearedAfterReturn', 'protectionExpiredNaturally']
+        obstruction_passed = (all(obstruction.get(flag) is True for flag in flags)
+                              and obstruction.get('additionalDeaths') == 0)
+    rows.append(('Stormlee: plataforma bloqueada, espera y regreso seguro',
+                 result(bool(vanilla), obstruction_passed)))
     workshop = keys.get('stormfernMastery')
     stale = workshop.get('staleClosedOrderDiscarded') if isinstance(workshop, dict) else None
     rows.append(('Stormlee: cierre de taller descarta pedidos sin cobrar',
