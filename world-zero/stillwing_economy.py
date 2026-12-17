@@ -18,8 +18,12 @@ def fn(k,*ls): FUNCTIONS[k]='\n'.join(ls)+'\n'
 def call(k):return 'function '+N+':'+k
 def tell(s):return 'tellraw @s '+json.dumps({'text':s},ensure_ascii=False)
 def guard(c,msg):return 'execute unless '+c+' run return run '+tell(msg)
+def snbt_string(value):
+    # SNBT quoted strings accept an escaped delimiter or backslash, but not JSON's \u.
+    return "'" + value.replace(chr(92), chr(92)*2).replace("'", chr(92)+"'") + "'"
 def give(base,cmd,payload,name,extra=''):
-    return f"give @s minecraft:{base}[custom_model_data={cmd},custom_data={{stillwing:{{{payload}}}}},custom_name='{json.dumps({'text':name},separators=(',',':'))}'{extra}] 1"
+    text=snbt_string(json.dumps({'text':name},ensure_ascii=False,separators=(',',':')))
+    return f"give @s minecraft:{base}[custom_model_data={cmd},custom_data={{stillwing:{{{payload}}}}},custom_name={text}{extra}] 1"
 def setv(key,n,target='@s'):return f'scoreboard players set {target} {O}{key} {n}'
 def add(key,n,target='@s'):return f'scoreboard players add {target} {O}{key} {n}'
 def sub(key,n,target='@s'):return f'scoreboard players remove {target} {O}{key} {n}'

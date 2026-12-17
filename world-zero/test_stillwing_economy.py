@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from stillwing_economy import build, NODE
+from stillwing_economy import build, NODE, give
 
 
 class NodePolicy:
@@ -44,6 +44,12 @@ class EconomyTests(unittest.TestCase):
         self.assertEqual(saved.hit('B',620,True),'working')
         self.assertEqual(saved.hit('A',629,True),'reserved')
         self.assertEqual(saved.hit('A',720,True),'working')
+
+    def test_names_use_native_unicode_and_valid_snbt_escapes(self):
+        self.assertIn('Frostpine Timber · Q1',self.functions['harvest'])
+        self.assertNotIn(chr(92)+'u00b7',self.functions['harvest'])
+        command=give('stick',423211,'timber:1b',"Keeper's · "+chr(92)+' branch')
+        self.assertIn("Keeper"+chr(92)+"'s · "+chr(92)*4+" branch",command)
 
     def test_commands_preserve_invariants(self):
         f=self.functions
