@@ -8,9 +8,59 @@ from canonical_arrival import inputs
 import profession_chains as recipes
 
 
+def protect_zapdos_repair(data,files):
+    recipes_by_id={rec['id']:rec for rec in data['recipes']}
+    wrap=recipes_by_id['stormfern_wrap']
+    poultice=recipes_by_id['reedlock_poultice']
+    if (wrap['inputs']!={'stormfern_fiber':2} or wrap['output']!='stormfern_wrap'
+            or poultice['inputs']!={'stormfern_wrap':1,'stormfern_fiber':1}):
+        raise ValueError('Review the genuine Stormfern repair reserve if recipe inputs change')
+    # A completed Stormfern node gives one Fiber for three uses. Q1 is open
+    # and accepts every authentic grade. Count zero-use clear queries only.
+    # Preflight has already proven the exact one-Wrap / one-Fiber debit, so
+    # it is immaterial which qualifying grade the order will consume: all
+    # remaining Wrap grades are usable at 0 uses and all Fiber grades feed Q1.
+    fn=recipes.N+':safety/stormfern_reserve'
+    f=[
+        'execute unless entity @s[tag=owrh.issued2] run return 1',
+        'execute unless score @s owrh_uses2 matches 0..12 run return 1',
+    ]
+    for ingredient,objective in (('stormfern_wrap','owrp_reserve'),('stormfern_fiber','owrp_nextfiber')):
+        f.append(f'scoreboard players set @s {objective} -1')
+        for q in (1,2,3):
+            selector=recipes.canonical_pred(data,ingredient,q)
+            f.extend((
+                'scoreboard players set @s owrp_grade 0',
+                f'execute store result score @s owrp_grade run clear @s {selector} 0',
+                f'scoreboard players operation @s {objective} += @s owrp_grade',
+            ))
+        if ingredient=='stormfern_wrap':
+            f.append('execute if score @s owrp_reserve matches 1.. run return 1')
+    f.extend((
+        'scoreboard players operation @s owrp_reserve = @s owrh_uses2',
+        'scoreboard players operation @s owrp_reserve /= #cut_uses owrp_reserve',
+        'scoreboard players operation @s owrp_nextfiber += @s owrp_reserve',
+        'execute if score @s owrp_nextfiber matches 2.. run return 1',
+        'return 0',
+    ))
+    files['safety/stormfern_reserve']='\n'.join(f)+'\n'
+    caution=json.dumps({'text':'Keep a Stormfern Wrap for your shears, or gather enough Fiber first. Nothing spent.'})
+    for q in (1,2,3):
+        key=f'craft/reedlock_poultice/{q}'
+        old=f'execute unless function {recipes.N}:space'
+        if files[key].count(old)!=1:
+            raise ValueError('Review the reserve guard against the workshop craft transaction')
+        files[key]=files[key].replace(old,f'execute unless function {fn} run return run tellraw @s {caution}\n'+old)
+    files['load']+=('scoreboard objectives add owrp_reserve dummy\n'
+                    'scoreboard objectives add owrp_nextfiber dummy\n'
+                    'scoreboard players set #cut_uses owrp_reserve 3\n')
+
+
 def build(data,realms):
     stations={realm:tuple(p['anchor']) for realm,p in realms.items()}
     files=recipes.build(data,stations,canonical_mastery=True)
+    if "zapdos" in realms:
+        protect_zapdos_repair(data,files)
     gate='if score #build owz_state matches 2'
     text=files['tick']
     if text.count(gate)!=len(realms):

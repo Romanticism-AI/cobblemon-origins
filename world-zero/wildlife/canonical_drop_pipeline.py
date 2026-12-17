@@ -61,6 +61,8 @@ def _stage_bound_result(ledger: _SpawnLedger, start: Start, end: End, policy: _P
 
 def _drain_one(ledger: _SpawnLedger, mailbox: _Mailbox, now: int, ttl: int = 30) -> Result:
     """Process at most one pending staged receipt through the concrete private SQLite sink."""
+    if not isinstance(ledger,_SpawnLedger):
+        raise TypeError('managed delivery requires its encounter ledger, not a generic outbox')
     return _step(ledger,mailbox,now,ttl)
 
 

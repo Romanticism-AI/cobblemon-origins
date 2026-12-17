@@ -34,6 +34,7 @@ jobs:
           python3 world-zero/combat/private_lab/test_class_action_lab.py
           python3 world-zero/qa/test_private_player_journal.py
           python3 -m unittest discover -s world-zero/qa -p test_reedglass_headless.py
+          python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
           python3 -m unittest discover -s world-zero/equipment -p 'test_*.py'
@@ -264,6 +265,29 @@ jobs:
           path: world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Audit exact starter gathering and repair from the built rehearsal
+        run: |
+          python3 world-zero/qa/economy/starter_loop_audit.py \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip > "$RUNNER_TEMP/origins-starter-economy-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Starter-Economy-Audit
+          path: ${{ runner.temp }}/origins-starter-economy-audit.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Prove Rogue practice scope without claiming ordinary target combat
+        run: |
+          ORIGINS_HUNTS=world-zero/build/hunts python3 world-zero/combat/test_rogue_practice_authority.py
+          python3 world-zero/combat/audit_rogue_practice_authority.py \
+            world-zero/build/hunts/Frostpine-Hollow-Proof.json \
+            world-zero/build/hunts/Frostpine-Hollow-Sparse-Job.json \
+            world-zero/build/canonical-runtime/ORIGINS-Canonical-Drills-OFF.zip > "$RUNNER_TEMP/origins-rogue-practice-scope.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Rogue-Practice-Scope
+          path: ${{ runner.temp }}/origins-rogue-practice-scope.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Pin one verified Mojang server for all disposable Vanilla suites
         run: |
           PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-official-vanilla.jar" <<'PY'
@@ -350,6 +374,19 @@ jobs:
           path: ${{ runner.temp }}/origins-zapdos-expedition-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Verify denied and safe Stormfern Poultice orders on the same earned profile
+        timeout-minutes: 5
+        run: |
+          bash world-zero/qa/gameplay/test_stormfern_poultice.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-stormfern-poultice-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Stormfern-Poultice-Evidence
+          path: ${{ runner.temp }}/origins-stormfern-poultice-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify the real Mage profile without a signed Bond or ring
         run: |
           bash world-zero/qa/gameplay/test_rift_profile.sh \
@@ -372,6 +409,18 @@ jobs:
         with:
           name: ORIGINS-Vanilla-Wildlife-Warning-Mock-Evidence
           path: ${{ runner.temp }}/origins-wildlife-warning-mock-proof.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Exercise Warrior Front Guard on controlled Vanilla fall damage
+        run: |
+          bash world-zero/qa/gameplay/test_warrior_guard.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-warrior-guard-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Warrior-Guard-Evidence
+          path: ${{ runner.temp }}/origins-warrior-guard-proof.json
           retention-days: 14
           if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players
@@ -403,7 +452,8 @@ jobs:
         if: always()
         run: |
           python3 world-zero/qa/gameplay/summary.py "$RUNNER_TEMP/origins-vanilla-bot-proof.json" \
-            "$RUNNER_TEMP/origins-fabric-no-client-proof.json" >> "$GITHUB_STEP_SUMMARY"
+            "$RUNNER_TEMP/origins-fabric-no-client-proof.json" \
+            --archive world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip >> "$GITHUB_STEP_SUMMARY"
       - name: Exercise the Frostpine spawn command with native Cobblemon and zero clients
         run: |
           python3 world-zero/wildlife/native_spawn_smoke.py \

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { setTimeout as sleep } from 'node:timers/promises'
 
 const target = [-1294.5, 105, -446.5]
 const shooter = [-1293.5, 105, -454.5]
@@ -8,7 +9,7 @@ const ns = 'origins_canonical_drills'
 const dummy = '@e[type=minecraft:husk,tag=qa.origins_aim,limit=1]'
 const use = '/trigger owad_use set 1'
 
-export async function hunterAim({ bot, awaiting, message, command, enable, score, readDummyHealth }) {
+export async function hunterAim({ bot, awaiting, message, command, enable, score, readDummyHealth, confirmStance }) {
   const username = bot.username
   const initialPlayerHealth = bot.health
   assert.equal(await score('#armed', 'owad_gate'), 0, 'Drill must start disarmed')
@@ -18,7 +19,10 @@ export async function hunterAim({ bot, awaiting, message, command, enable, score
   await awaiting(async () => (await score(username, 'owz_entry_safe')) === 0, 'natural arrival grace expires')
   const moveTo = async (point, label) => {
     command('tp ' + username + ' ' + point.join(' '))
-    await awaiting(() => bot.entity.position.distanceTo(bot.entity.position.clone().set(...point)) < .08, label)
+    await awaiting(() => bot.entity.onGround
+      && bot.entity.position.distanceTo(bot.entity.position.clone().set(...point)) < .08, label)
+    await confirmStance(username,point)
+    await sleep(300); // let setup confirmations settle before aiming or firing
   }
   const aim = () => bot.lookAt(bot.entity.position.clone().set(target[0], target[1] + .15, target[2]), true)
   await moveTo(shooter, 'loads the exact Frostpine pad by moving the bot')
@@ -60,6 +64,7 @@ export async function hunterAim({ bot, awaiting, message, command, enable, score
   await recovered()
   await moveTo(tooClose, 'stands three blocks from the same dummy')
   await aim()
+  await sleep(250) // send the native look update before the trigger
   bot.chat(use)
   await message('The practice target is too close for Aim Drill.')
   const belowMinimum = await readDummyHealth(dummy)

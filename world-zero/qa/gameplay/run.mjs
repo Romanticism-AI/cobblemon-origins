@@ -11,6 +11,7 @@ import mineflayer from 'mineflayer'
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
+import { warriorGuard } from './warrior_guard.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
@@ -22,6 +23,7 @@ import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
+import { reedglassDryReturn } from './reedglass_dry_return.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { zapdosExpedition, moltresExpedition } from './zapdos_expedition.mjs'
@@ -37,12 +39,14 @@ const talentsOnly = mode === '--level-ten-talents-only'
 const moltresExpeditionOnly = mode === '--moltres-expedition-only'
 const moltresServiceOnly = mode === '--moltres-service-only' || moltresExpeditionOnly
 const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
-const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly
+const safePoulticeOnly = mode === '--safe-poultice-only'
+const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly || safePoulticeOnly
 const riftOnly = mode === '--rift-profile-only'
 const wildWarningMockOnly = mode === '--wildlife-warning-mock-only'
-const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
+const warriorOnly = mode === '--warrior-guard-only'
+const focused = aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -331,7 +335,7 @@ try {
   if (zapdosServiceOnly) {
     const [username, , , home] = realms[1]
     const { bot } = await adopt(...realms[1])
-    receipt.checks.zapdosFirstService = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
+    receipt.checks.zapdosFirstService = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true, safePoultice: safePoulticeOnly })
     await quitBot(bot, username)
     const again = joinBot(username)
     await again.awaiting(() => again.spawned() && near(again.bot, home), 'first service rejoin at Stormlee')
@@ -339,7 +343,15 @@ try {
     assert.equal(await score(username, 'owzp_xp'), 3)
     assert.equal(await score(username, 'owzp_pt'), 2)
     assert.equal(await score(username, 'owxw_r2'), 4)
-    assert.equal(await score(username, 'owrh_uses2'), 11)
+    assert.equal(await score(username, 'owrh_uses2'), safePoulticeOnly ? 7 : 11)
+    if (safePoulticeOnly) {
+      assert.equal(await score(username, 'owrp_2_alch'), 1)
+      assert.equal(await score(username, 'owrp_rank2'), 4)
+      const { safePoultice, unsafePoultice } = receipt.checks.zapdosFirstService
+      assert.ok(unsafePoultice?.unsafeOrderDenied && safePoultice?.safeOrderAccepted)
+      receipt.checks.stormfernPoulticeDenied = unsafePoultice
+      receipt.checks.stormfernPoulticeAccepted = safePoultice
+    }
     receipt.checks.zapdosFirstService.persistedOnReconnect = true
     if (zapdosExpeditionOnly) {
       receipt.checks.zapdosExpedition = await zapdosExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor: verifySurveyFloor })
@@ -385,13 +397,9 @@ try {
       const line = await consoleLine(from, l => pattern.test(l), 'native practice husk health')
       return Number(line.match(pattern)[1])
     }
-    receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth })
+    receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth, confirmStance })
     await quitBot(client.bot, client.bot.username)
   }
-  if (priestOnly) {
-    const art = realms[0]
-    const caster = await adopt('QAPriest', art[1], art[2], art[3], 5, 'Priest')
-    const witness = await adopt('QAPriestWitness', art[1], art[2], art[3], 5, 'Priest')
     const health = async name => {
       assert.match(name, /^[A-Za-z0-9_]{1,16}$/)
       const pattern = new RegExp(name + ' has the following entity data: ([0-9.]+)f$')
@@ -400,6 +408,17 @@ try {
       const line = await consoleLine(from, l => pattern.test(l), name + ' native health')
       return Number(line.match(pattern)[1])
     }
+  if (warriorOnly) {
+    const art = realms[0]
+    const client = await adopt('QAWarrior', art[1], art[2], art[3], 1, 'Warrior')
+    receipt.checks.warriorGuard = await warriorGuard({ ...client, command, enable, score,
+      health, consoleLine, logIndex: () => lines.length })
+    await quitBot(client.bot, client.bot.username)
+  }
+  if (priestOnly) {
+    const art = realms[0]
+    const caster = await adopt('QAPriest', art[1], art[2], art[3], 5, 'Priest')
+    const witness = await adopt('QAPriestWitness', art[1], art[2], art[3], 5, 'Priest')
     receipt.checks.priestSanctuary = await priestSanctuary({ caster, witness, command, enable, score,
       health, consoleLine, logIndex: () => lines.length })
     await quitBot(witness.bot, witness.bot.username)
@@ -462,6 +481,7 @@ try {
       assert.equal(await score(username, 'owsuv_step'), 7)
     }
     receipt.checks[name].persistedOnReconnect = true
+    if (code === 2) receipt.checks.reedglassDryReturn = await reedglassDryReturn({ bot: again.bot, command, score, check: assert.ok, waitUntil })
     if (code === 1) {
       receipt.checks.moraineDescent = await moraineDescent({ bot: again.bot, command, check: assert.ok, waitUntil })
       receipt.checks.moraineEastReturn = await moraineEastReturn({ bot: again.bot, command, check: assert.ok, waitUntil })

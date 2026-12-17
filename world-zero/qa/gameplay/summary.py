@@ -1,5 +1,6 @@
 """Render a short GitHub Actions summary from the two owned test receipts."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -13,6 +14,49 @@ def receipt(path, schema):
     if isinstance(data, dict) and data.get('schema') == schema:
         return data
     return {}
+
+
+def bind_receipts(vanilla, fabric, archive):
+    """A partial run can be reported, but never attribute a result to another ZIP."""
+    if archive is None:
+        return vanilla, fabric, (), None
+    try:
+        with archive.open('rb') as source:
+            expected = hashlib.file_digest(source, 'sha256').hexdigest()
+    except OSError:
+        return {}, {}, ('No está disponible el ZIP de esta ejecución.',), None
+    findings = []
+    trusted = []
+    for label, data in (('Vanilla', vanilla), ('Fabric', fabric)):
+        if not data:
+            trusted.append({})
+            continue
+        if data.get('sourceZipSha256') != expected:
+            findings.append(f'{label}: el recibo no corresponde al ZIP de esta ejecución.')
+            trusted.append({})
+            continue
+        scope = (
+            {'runtime': 'vanilla-java-1.21.1', 'transport': 'loopback-disposable-offline',
+             'microsoftAuthenticated': False, 'cobblemonLoaded': False}
+            if label == 'Vanilla' else
+            {'zero_players': True, 'canonical_gates_off': True,
+             'authentication_verified': False, 'native_battle_verified': False,
+             'clear_verified': False, 'debrief_verified': False}
+        )
+        if any(data.get(k) != value or type(data.get(k)) is not type(value) for k, value in scope.items()):
+            findings.append(f'{label}: el recibo no respeta el alcance de este ensayo.')
+            trusted.append({})
+            continue
+        if data.get('passes') is True:
+            required = ('cleanStop',) if label == 'Vanilla' else (
+                'fabric_listener_registered', 'no_binding_or_receipts')
+            if any(data.get(k) is not True for k in required):
+                findings.append(f'{label}: falta evidencia obligatoria para declarar PASS.')
+                trusted.append({})
+                continue
+        trusted.append(data)
+    return *trusted, tuple(findings), expected
+
 
 
 def result(valid, flag):
@@ -119,6 +163,23 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    reed = keys.get('reedglassDryReturn')
+    reed_passed = None
+    if isinstance(reed, dict):
+        hall, slope, cues = reed.get('hall'), reed.get('slope'), reed.get('witnesses')
+        reed_passed = (
+            all(reed.get(flag) is True for flag in ('separateDryGallery', 'olderRoadSeamReached',
+                                                   'returnedToRelief', 'roomAuthorityUnchanged'))
+            and reed.get('verifiedRoadDrop') == 4 and reed.get('returnJumps') == 4
+            and reed.get('teleportsOrCorrections') == 0
+            and type(reed.get('horizontalSpanPlanned')) in (float, int) and reed['horizontalSpanPlanned'] >= 79
+            and isinstance(hall, list) and len(hall) == 16
+            and isinstance(slope, list) and len(slope) == 10
+            and isinstance(cues, dict) and all(isinstance(cues.get(k), dict) and
+                cues[k].get('firstHit') is True and cues[k].get('lookAwayRejected') is True
+                for k in ('reliefReturnLamp', 'southernGalleryLamp', 'floodDatumOutside')))
+    rows.append(('Reedglass: galería seca, salida al camino antiguo y vuelta',
+                 result(bool(vanilla), reed_passed)))
     quarry = keys.get('cinderlineWalk')
     high = quarry.get('highReturn') if isinstance(quarry, dict) else None
     high_passed = None
@@ -225,6 +286,9 @@ def summary(vanilla, fabric):
                   if all(key in blackglass for key in repair_flags) else None)
         rows.append(('Blackglass: reparación ganada y no duplicable', result(bool(vanilla), repair)))
     workshop = keys.get('stormfernMastery')
+    reserve = workshop.get('unsafePoulticeDenied') if isinstance(workshop, dict) else None
+    rows.append(('Stormlee: conserva la última reparación antes de preparar Poultice',
+                 result(bool(vanilla), reserve)))
     stale = workshop.get('staleClosedOrderDiscarded') if isinstance(workshop, dict) else None
     rows.append(('Stormlee: cierre de taller descarta pedidos sin cobrar',
                  result(bool(vanilla), stale)))
@@ -257,6 +321,15 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('vanilla', type=Path)
     p.add_argument('fabric', type=Path)
+    p.add_argument('--archive', type=Path, help='Bind both receipts to the actual input ZIP in CI')
     a = p.parse_args()
-    print(summary(receipt(a.vanilla, 'origins/vanilla-bot-gameplay/1'),
-                  receipt(a.fabric, 'origins/headless-reedglass-no-client/1')))
+    vanilla, fabric, findings, digest = bind_receipts(
+        receipt(a.vanilla, 'origins/vanilla-bot-gameplay/1'),
+        receipt(a.fabric, 'origins/headless-reedglass-no-client/1'), a.archive)
+    print(summary(vanilla, fabric))
+    if digest is not None:
+        print(f'ZIP de esta ejecución (SHA-256): `{digest}`')
+    for finding in findings:
+        print(f'- Evidencia excluida: {finding}')
+    if findings and (vanilla or fabric or digest is not None):
+        raise SystemExit(1)

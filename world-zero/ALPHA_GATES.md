@@ -7,7 +7,7 @@ A successful data parser, local server build, or geometry walk is not a player p
 | Arrival and death | Three real clients, start unaffiliated, select different realms, cannot change a selected realm, die and return, reconnect after restart. Temporarily obstruct one pad: its player must wait without being assigned another realm. Keep server online mode and whitelist. |
 | Coherent world | Actual Minecraft path walkthroughs from each sanctuary, all realm approaches, each dungeon door from the approach and a complete walk back. Real terrain inspection at player eye and in hand. Separate those views from the offline atlas. Preserve natural boundaries and connect the map where claimed; placeholder lab coordinates are not world geography. |
 | Milestones | Per realm: three distinct dungeons with normal walk-out, real synchronized multiplayer goals, a final native guardian and an egg milestone. A placeholder, survey receipt, or echo is not a native fight. Validate individual payout, nonparticipants, retries, and realm-scoped faction effects explicitly. |
-| Character systems | Six classes use their saved level, skills and choices consistently. Cooldowns, targeting, party attribution, death and cross-realm restrictions verified with two clients, not merely a mock entity. Show one skill proof per runtime and do not label dormant Stage II data as active. |
+| Character systems | The five agreed base classes (Warrior, Rogue, Hunter, Mage, Priest) use their saved level, skills and choices consistently. The private six-ID registry also reserves Guardian; that is not a sixth approved base class. Cooldowns, targeting, party attribution, death and cross-realm restrictions verified with two clients, not merely a mock entity. Show one skill proof per runtime and do not label dormant Stage II data as active. |
 | Cobblemon | Verify each enabled base species against the approved realm/ecology/class/Bond rules. No evolution or evolved bond in Alpha I. Verify ownership, affinity, signature item/equipment and reward boundaries; enable only tested native behaviors. |
 | Professions/economy | Starter accessibility, first-hit reservation as observed by the server, regeneration, quality, tier unlock, repair and inventory-full handling. Run same-node two-player test and verify neither realm nor profession can grant cross-site free materials. |
 | Presentation | English location names, meaningful roles and signs, material transitions guided by geography, art pack ID stability, held silhouettes, recognizable landmarks. Visual approval requires actual Java client footage with the matching pack. |
@@ -74,6 +74,32 @@ both missing conditions; two attempts were denied without movement,
 inventory change or cooldown. No equipped ring under legitimate ownership
 has been demonstrated, and there is still no acquisition or Ring slot
 authority in this private module.
+
+The same source ZIP was also exercised by Vanilla bots and by a zero-client
+Fabric server; CI now recomputes the exact archive hash before showing either
+receipt as current. A different ZIP's green result stays excluded rather than
+being reused. All three controlled falls returned to the correct home; the
+separate Stormlee pad obstruction deferred return until the original pad
+was restored. This does not establish realm selection or reconnect after
+restart for authenticated players.
+
+Focused private combat checks now cover Hunter (actual Vanilla damage on
+a practice target, range refusal and cooldown), Priest (self-heal only) and Warrior (4.0 fall damage
+without guard, 3.2 during guard, 4.0 after it ended, recast denied during
+cooldown). This does not establish live target ownership, party attribution,
+species effects or the five complete class kits. Rogue's current practice
+drill can only hit the one reviewed inert Frostpine target. The packaged
+selector and Speed-on-hit rule are covered by compiler checks; there is no
+positive native ordinary-target Rogue proof or active adapter to claim.
+
+The Stormlee workshop now protects a gatherer's last viable route to a
+repair. A native bot kept its inputs and earned no Alchemist practice when
+consuming the last Wrap would strand it; another native run earned the same
+inputs by gathering and repairing normally and crafted one Poultice with
+enough remaining durability to obtain a replacement. Neither run tested a
+full economy. Managed wild-drop storage also now refuses to lease orphaned
+payout rows without a consumed encounter for that recipient. That is tested
+against its SQLite mailbox, not a live player grant.
 
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

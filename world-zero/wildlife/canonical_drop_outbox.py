@@ -113,14 +113,20 @@ class _Outbox:
                         (plan.claim, body, digest, plan.recipient.hex, state))
         return state
 
+    def _pending_in_transaction(self, now: int):
+        return self.db.execute(
+            """SELECT claim,payload,digest FROM claims
+               WHERE state='pending' AND (lease_until IS NULL OR lease_until<=?)
+               ORDER BY rowid LIMIT 1""",(now,)).fetchone()
+
+    def _allow_ack_in_transaction(self, receipt: Receipt) -> bool:
+        return True
+
     def lease(self, now: int, ttl: int = 30) -> Lease | None:
         if type(now) is not int or not 0 <= now < (1 << 62) or type(ttl) is not int or not 1 <= ttl <= 300:
             raise ValueError('invalid recovery time or lease duration')
         with self._txn():
-            row = self.db.execute(
-                '''SELECT claim,payload,digest FROM claims
-                   WHERE state='pending' AND (lease_until IS NULL OR lease_until<=?) ORDER BY rowid LIMIT 1''',
-                (now,)).fetchone()
+            row = self._pending_in_transaction(now)
             if not row:
                 return None
             claim, payload, digest = row
@@ -137,6 +143,8 @@ class _Outbox:
                 or not isinstance(receipt.recipient, UUID)):
             raise Conflict('receipt differs from leased plan')
         with self._txn():
+            if not self._allow_ack_in_transaction(receipt):
+                raise Conflict('receipt has no consumed reservation')
             row = self.db.execute('SELECT digest,recipient,state,lease_token FROM claims WHERE claim=?',
                                   (lease.claim,)).fetchone()
             if not row or row[:2] != (receipt.digest, receipt.recipient.hex):

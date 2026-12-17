@@ -26,6 +26,22 @@ class _SpawnLedger(_Outbox):
            CHECK (staged_claim IS NULL OR battle IS NOT NULL)
         )''')
 
+    def stage(self, plan: Plan) -> str:
+        # The generic offline outbox API cannot mint managed wild claims.
+        raise Conflict('managed staging requires exact native reservation consumption')
+
+    def _pending_in_transaction(self, now: int):
+        return self.db.execute(
+            """SELECT c.claim,c.payload,c.digest FROM claims c
+               JOIN drop_spawns s ON s.staged_claim=c.claim AND s.participant=c.recipient
+               WHERE c.state='pending' AND (c.lease_until IS NULL OR c.lease_until<=?)
+               ORDER BY c.rowid LIMIT 1""",(now,)).fetchone()
+
+    def _allow_ack_in_transaction(self, receipt) -> bool:
+        return self.db.execute(
+            'SELECT 1 FROM drop_spawns WHERE staged_claim=? AND participant=?',
+            (receipt.claim,receipt.recipient.hex)).fetchone() is not None
+
     @staticmethod
     def _uuid(x):
         if not isinstance(x, UUID) or x.int == 0:
@@ -89,6 +105,9 @@ class _SpawnLedger(_Outbox):
                     or plan.recipient != start.participant
                     or (staged is not None and staged != plan.claim)):
                 raise Conflict('result does not match reserved native route and claim')
+            exists = self.db.execute('SELECT 1 FROM claims WHERE claim=?',(plan.claim,)).fetchone() is not None
+            if exists != (staged is not None):
+                raise Conflict('managed claim is orphaned or missing; refusing adoption or recreation')
             state = self._stage_in_transaction(plan)
             if staged is None:
                 self.db.execute('UPDATE drop_spawns SET staged_claim=? WHERE encounter=?',

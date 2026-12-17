@@ -12,3 +12,7 @@ Test: `python world-zero/wildlife/test_canonical_drop_spawn_ledger.py`. The publ
 entry point remains off. Operations are unregistered storage primitives; this
 code does not authenticate callbacks, approve loot tables, write game inventory,
 or provide a battle restart replay. Mock UUIDs in tests are not native evidence.
+
+Managed delivery will not lease or acknowledge a generic/orphaned outbox row.
+Consumption refuses to adopt an unlinked row from an earlier run, even with
+identical bytes. Nor can it recreate a missing row for a consumed encounter.

@@ -11,6 +11,31 @@ To reproduce, pass the exact terrain job and proof to `canonical_drills.py --pro
 Verification: four offline geometry and output tests, including every tested sample on the aimed line independently blocked and the same route too far for melee; exact combined canonical arrival, canonical class, Frostpine sparse installer and drill package passed Mojang 1.21.1 parser (2,348 functions, 156,613 lines, zero rejects). No server, EULA, manual fixture install, live cast or client session.
 
 
+## Rogue ordinary-target boundary
+
+Incision Drill is implemented only as the private, short practice strike.
+The ray check, fixed target-pocket authorization and damage command all
+require the same tagged inert, lootless Vanilla husk. A normal husk,
+a Pokémon, a different mob, or a player does not qualify. Speed is a
+secondary effect of successful damage, not an independent action. The
+Mage Burst and Hunter Aim share the same target authority. There is no
+ordinary-target Rogue attack adapter to test without a managed fixture;
+a player standing in an empty lane or a mock result cannot establish a hit.
+
+Check the packaged authority without booting or manufacturing a target:
+
+```sh
+python world-zero/combat/audit_rogue_practice_authority.py \
+  Frostpine-Hollow-Proof.json Frostpine-Hollow-Sparse-Job.json DRILLS.zip
+ORIGINS_HUNTS=/path/to/approved/hunts python -m unittest discover \
+  -s world-zero/combat -p 'test_rogue_practice_authority.py'
+```
+
+This checks byte-for-byte source composition and refuses broader target
+selectors, unchecked damage, a bypass of fresh cast authority, unconditional
+Rogue Speed, and cooldown mutation. It does not prove ordinary-target combat,
+measured native damage, or recast timing.
+
 ## Baked-terrain qualification and feedback
 
 `origins_canonical_drills:operator/arm_baked` is separate from sparse installation. It makes no world edits, issues no fake installer score, and requires all 79 loaded block/material and clearance witnesses at the exact two Frostpine practice beds and aimed ray. The world operator must have privately armed canonical arrival and classes. Native wildlife and the drills remain mutually exclusive regardless of arming order. Each attempted baked cast rechecks geometry, and loss of authorization closes casts. Reload disarms both modes. No force-loading.
@@ -65,3 +90,27 @@ complete regeneration window.
 The test is deliberately limited to the existing self-only drill.
 It is not a party-healing implementation, a balance approval, a
 Cobblemon battle or authenticated-native Bond proof.
+
+## Warrior Front Guard Drill: targeted mitigation scenario
+
+```sh
+bash world-zero/qa/gameplay/test_warrior_guard.sh REHEARSAL.zip RECEIPT.json \
+  PINNED_JAVA_1.21.1_SERVER.jar --accept-eula-for-this-fixture
+```
+
+The same grounded Frostpine pad and a controlled seven-block fall
+separate actual mitigation from the profile's success message. The
+unprivileged bot becomes a level-1 Warrior through the class menu and
+takes an ordinary fall first. The private operator then arms the
+existing baked-witness gate. A player cast must deliver Resistance I
+(amplifier 0, 40 ticks) and reduce damage for the exact same fall.
+An immediate cast must be refused during cooldown. Repeat the fall
+after resistance expires while cooldown is still active to check
+that the unmitigated damage returns, then confirm a new cast succeeds
+after ordinary server ticks end the cooldown.
+
+The fixture turns off food-based healing, uses no dummy/tag, and
+does not write damage, health, status or profile scores. Positioning
+above the pad is operator setup, not travel. This is a Vanilla
+self-mitigation check only, not testing the Warrior strike, threat,
+Bond, production effects, or authenticated Cobblemon.

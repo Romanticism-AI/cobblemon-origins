@@ -7,9 +7,9 @@ const HOME = [672, 79, 290];
 // Points from the exact canonical first-service proof in the rehearsal.
 const CONTRACT_POINTS = {approach:[919,69,615],margin:[959,67,612]};
 const PATCHES = [
-  {feet:[923,70,568],host:[923,70,567]},
-  {feet:[928,71,580],host:[929,71,580]},
-  {feet:[944,71,570],host:[943,71,570]},
+  {id:"shelf",feet:[923,70,568],host:[923,70,567]},
+  {id:"clay",feet:[928,71,580],host:[929,71,580]},
+  {id:"bank",feet:[944,71,570],host:[943,71,570]},
 ];
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 const dist = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
@@ -39,7 +39,7 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false}) {
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false}) {
   check(bot.username===BOT && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
   const current=obj=>score(BOT,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -93,21 +93,24 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     await stage(3,2,2,1);
     check(await current('owrh_uses2')===12,'unpaid contract leaves untouched shears and cannot finish');
   }
-  for(let i=0;i<PATCHES.length;i++) {
-    const site=PATCHES[i],pos=marker(site);
+  async function harvest(site, startUses, finalFiber, renewal=false) {
+    const pos=marker(site);
     await at(site.feet);
     const node=()=>Object.values(bot.entities).find(e=>e.name==='interaction'&&dist(e.position,pos)<.21);
-    await waitUntil(()=>Boolean(node()),`real interaction entity at Stormfern patch ${i+1}`);
+    await waitUntil(()=>Boolean(node()),`real interaction entity at Stormfern patch ${site.id}`);
+    if(renewal) await waitUntil(async()=>await score('#sf_'+site.id,'owxsf_ready')===0,
+      `natural Stormfern renewal: ${site.id}`,55000);
     for(let hit=1;hit<=3;hit++) {
       const entity=node();
       check(Boolean(entity),'approved Stormfern interaction remained visible');
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
-      await wantScore('owrh_uses2',12-3*i-hit);
+      await wantScore('owrh_uses2',startUses-hit);
       if(hit<3) await sleep(1500); // deliberately miss the Q2/Q3 timing window.
     }
-    await waitUntil(()=>fiber()===i+1,`genuine harvested Stormfern Fiber ${i+1}`);
+    await waitUntil(()=>fiber()===finalFiber,`genuine harvested Stormfern Fiber ${finalFiber}`);
   }
+  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1);
   await at(HOME);
   const progression=await current('owzp_xp');
   const level=await current('owzp_lv');
@@ -134,7 +137,25 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
   // could also mean the trigger never fired.
   await trigger('owrp_input',21,CLEAR);
   check(fiber()===1&&wrap()===1&&await current('owrp_2_art')===1,'insufficient-stock attempt cannot produce a wrap or practice');
+  async function denyUnsafePoultice() {
+    const before={fiber:fiber(),wraps:wrap(),wear:await current('owrh_uses2'),
+      level:await current('owzp_lv'),xp:await current('owzp_xp'),points:await current('owzp_pt')};
+    check(before.fiber===1&&before.wraps===1&&before.wear===3&&poultice()===0,
+      'genuine negative case would leave fewer than two replacement harvests');
+    await trigger('owrp_input',31,'Keep a Stormfern Wrap for your shears');
+    check(fiber()===before.fiber&&wrap()===before.wraps&&poultice()===0,
+      'unsafe Poultice leaves the real last Wrap and Fiber intact');
+    await wantScore('owrp_2_alch',0);
+    await wantScore('owrp_rank2',1);
+    await wantScore('owrp_2_art',1);
+    check(await current('owrh_uses2')===before.wear&&await current('owzp_lv')===before.level
+       &&await current('owzp_xp')===before.xp&&await current('owzp_pt')===before.points,
+      'denial changed neither wear nor class progression');
+    return {unsafeOrderDenied:true,wrapsRetained:before.wraps,fiberRetained:before.fiber,
+      availableShearsUses:before.wear,eligibleFutureHarvests:1,poultices:0,completedAlchemistOrders:0};
+  }
   if(firstService) {
+    const unsafePoulticeEvidence=safePoultice?await denyUnsafePoultice():null;
     check(await current('owrh_uses2')===3,'nine actual strikes wore shears down to three uses');
     check(await current('owzp_lv')===2&&await current('owzp_xp')===2,'crafting did not mint contract XP');
     await bot.equip(inventory('paper',423241)[0],'off-hand');
@@ -149,19 +170,53 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     await stage(4,3,3,2);
     check(await current('owrh_uses2')===11&&fiber()===1&&!heldWrap()&&wrap()===0,
       'replay changes neither wear nor stock; unrelated fiber remains');
+    let safePoulticeEvidence;
+    if(safePoultice) {
+      const exhausted=[];
+      for(const site of PATCHES) {
+        const timer=await score('#sf_'+site.id,'owxsf_ready');
+        check(timer>0,'first harvest cooldown was charged normally');
+        exhausted.push(timer);
+      }
+      for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],11-3*i,2+i,true);
+      await at(HOME);
+      await trigger('owrp_input',21,'Stormfern Wrap Q1 crafted.');
+      await waitUntil(()=>wrap()===1&&fiber()===2,'first replacement Wrap paid with genuine Fiber');
+      await bot.equip(inventory('paper',423241)[0],'off-hand');
+      await waitUntil(()=>Boolean(bot.inventory.slots[45]&&matches(bot.inventory.slots[45],'paper',423241)),
+        'genuine crafted Wrap ready for routine repair');
+      await trigger('owxsf_service',1,'Stormkeeper Shears serviced: +8 uses.');
+      await wantScore('owrh_uses2',10);
+      await waitUntil(()=>wrap()===0&&!bot.inventory.slots[45],'routine repair spends exactly one Wrap');
+      await trigger('owrp_input',21,'Stormfern Wrap Q1 crafted.');
+      await waitUntil(()=>wrap()===1&&fiber()===0,'second replacement Wrap paid with genuine Fiber');
+      const renewed=await score('#sf_'+PATCHES[0].id,'owxsf_ready');
+      check(renewed>exhausted[0],'second cooldown naturally began after the second harvest');
+      await harvest(PATCHES[0],10,1,true);
+      await at(HOME);
+      check(await current('owrh_uses2')===7&&wrap()===1&&fiber()===1&&poultice()===0,
+        'with 7 uses, two further complete harvests remain mathematically possible');
+      await trigger('owrp_input',31,'Reedlock Poultice Q1 crafted.');
+      await waitUntil(()=>wrap()===0&&fiber()===0&&poultice()===1,'a safe order delivered one genuine Poultice');
+      await wantScore('owrp_2_alch',1);
+      await wantScore('owrp_2_art',3);
+      await wantScore('owrp_rank2',4);
+      await stage(4,3,3,2);
+      await wantScore('owrh_uses2',7);
+      safePoulticeEvidence={safeOrderAccepted:true,patchHarvests:7,
+        fullNaturalRegrowths:4,routineWrapRepair:true,eligibleFutureHarvests:2,
+        completedAlchemistOrders:1,poultices:1,materialsInjected:false,wearBeforeCraft:7,wearAfterCraft:7};
+    }
     return {contractAccepted:true,approachAwarded:true,marginAwarded:true,unpaidServiceDenied:true,paidService:true,
       fabricatedProgression:false,replayedServiceDenied:true,level:3,xp:3,talentPoints:2,
-      remainingShearsUses:11,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false};
+      remainingShearsUses:safePoultice?7:11,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false,
+      ...(safePoulticeEvidence?{safePoultice:safePoulticeEvidence,unsafePoultice:unsafePoulticeEvidence}:{})};
   }
-  await trigger('owrp_input',31,'Reedlock Poultice Q1 crafted.');
-  await waitUntil(()=>fiber()===0&&wrap()===0&&poultice()===1,'one real fiber and wrap consumed for one genuine Reedlock Poultice');
-  await wantScore('owrp_2_alch',1);
-  await wantScore('owrp_rank2',2);
-  check(await current('owrp_2_art')===1,'Alchemist craft did not grant Artisan practice');
+  await denyUnsafePoultice();
   check(await current('owzp_xp')===progression&&await current('owzp_lv')===level,'professions did not mint class XP or levels');
   check(await current('owrh_uses2')===3,'no synthetic tool repair; nine accepted strikes consumed nine uses');
-  return {patchesHarvested:3,fiberEarned:3,wrapCrafted:1,poulticeCrafted:1,
-    artisanPractice:1,alchemistPractice:1,workshopRank:2,remainingShearsUses:3,
+  return {patchesHarvested:3,fiberEarned:3,wrapCrafted:1,unsafePoulticeDenied:true,
+    artisanPractice:1,alchemistPractice:0,workshopRank:1,remainingShearsUses:3,
     unqualifiedQ2Denied:true,staleClosedOrderDiscarded:true,insufficientStockDenied:true,classXpUnchanged:true,
     operatorWaypointPlacement:true,realWalkingVerified:false};
 }

@@ -83,6 +83,50 @@ class CanonicalWorkshop(unittest.TestCase):
         self.assertNotIn('owrp_due',self.files['sort/copper/2'])
         self.assertIn('Journeyman',self.files['menu/moltres'])
 
+    def test_poultice_preserves_a_viable_owner_repair_before_debit(self):
+        key='safety/stormfern_reserve'
+        guard='execute unless function origins_professions:'+key
+        for name,body in self.files.items():
+            if name.startswith('craft/reedlock_poultice/'):
+                self.assertLess(body.index(guard),body.index('run give @s'))
+                self.assertLess(body.index(guard),body.index('owrp_due'))
+                self.assertLess(body.index(guard),body.index('add @s owrp_2_alch'))
+            else:
+                self.assertNotIn(guard,body)
+        commands=self.files[key].splitlines()
+        denominator=int(re.search(r'set #cut_uses owrp_reserve (\d+)',self.files['load'])[1])
+        self.assertEqual(denominator,3)
+        def evaluate(uses,wrap,fiber,issued=True):
+            # Evaluate the actual emitted scoreboard/query subset against
+            # authentic stock only; no Minecraft client or inventory mutation.
+            state={'owrh_uses2':uses, '#cut_uses':denominator}
+            stock={423241:wrap,423231:fiber}
+            for line in commands:
+                if line.startswith('execute unless entity') and not issued:
+                    return True
+                if line.startswith('execute unless score @s owrh_uses2') and not 0<=uses<=12:
+                    return True
+                if m:=re.fullmatch(r'scoreboard players set @s (\w+) (-?\d+)',line):
+                    state[m[1]]=int(m[2])
+                if 'run clear' in line:
+                    grade,model=map(int,re.search(r'quality:(\d).*custom_model_data=(\d+)\] 0$',line).groups())
+                    state['owrp_grade']=stock[model].get(grade,0)
+                if m:=re.fullmatch(r'scoreboard players operation @s (\w+) ([+/]?=) (@s|#cut_uses) (\w+)',line):
+                    target,operator,holder,source=m.groups()
+                    v=state['#cut_uses' if holder=='#cut_uses' else source]
+                    state[target]=v if operator=='=' else state.get(target,0)+v if operator=='+=' else state[target]//v
+                if m:=re.fullmatch(r'execute if score @s (\w+) matches (\d+)\.\. run return 1',line):
+                    if state[m[1]]>=int(m[2]):return True
+                if line=='return 0':return False
+            self.fail('No explicit result from reserve guard')
+        self.assertFalse(evaluate(3,{1:1},{1:1})) # unsafe exactly at first branch
+        self.assertFalse(evaluate(5,{3:1},{3:1})) # premium grade still one unit
+        self.assertTrue(evaluate(6,{1:1},{1:1})) # two possible complete cuts
+        self.assertTrue(evaluate(3,{1:1},{1:1,2:1})) # one left plus one cut
+        self.assertTrue(evaluate(0,{1:1},{1:1,3:2})) # 2 authentic Fiber remain
+        self.assertTrue(evaluate(0,{1:1,3:1},{1:1})) # spare premium Wrap usable
+        self.assertTrue(evaluate(0,{1:1},{1:1},issued=False)) # no local shears to strand
+
     def test_lowest_eligible_grade_then_progress_only_on_paid_orders(self):
         def simulate(supplies,free=True,practice=1):
             code=self.files['craft/blackglass_rivet/2'].splitlines()

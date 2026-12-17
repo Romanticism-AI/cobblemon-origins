@@ -9,7 +9,7 @@ from uuid import UUID
 from canonical_drop_delivery import Result
 from canonical_drop_evidence_gate import End, Start
 from canonical_drop_mailbox import _Mailbox
-from canonical_drop_outbox import Conflict
+from canonical_drop_outbox import Conflict, Plan, _Outbox
 from canonical_drop_pipeline import _drain_one, _Policy, _stage_bound_result, open_pipeline
 from canonical_drop_spawn_ledger import _SpawnLedger
 from canonical_drop_tables import Drop, Species, _roll, _claim_input
@@ -104,6 +104,17 @@ class PipelineTest(unittest.TestCase):
                 _stage_bound_result(ledger,start,e,policy,salt,won_in_current_instance=True)
         self.assertIs(_drain_one(ledger,mail,10),Result.IDLE)
         self.assertEqual(ledger.db.execute('SELECT count(*) FROM claims').fetchone(),(0,))
+
+
+    def test_runtime_drain_refuses_generic_outbox_and_filters_unbound_rows(self):
+        ledger,mail,start,_ = self.context()
+        generic = _Outbox(self.ledger_path)
+        self.addCleanup(generic.close)
+        generic.stage(Plan('a'*64,start.participant,'b'*64,(('origins:test_resource',1),)))
+        with self.assertRaisesRegex(TypeError,'encounter ledger'):
+            _drain_one(generic,mail,0)
+        self.assertIs(_drain_one(ledger,mail,0),Result.IDLE)
+        self.assertEqual(mail.db.execute('SELECT count(*) FROM drop_receipts').fetchone(),(0,))
 
 
 if __name__=='__main__':

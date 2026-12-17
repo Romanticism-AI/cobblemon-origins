@@ -105,6 +105,17 @@ presencia en los puntos declarados. El suelo seco, la banda cerámica y
 el contacto exterior pertenecen al mapa real. No se prueba acceso por
 nivel, victoria, iluminación ni la lectura visual durante un combate.
 
+**Reedglass Sluice** prueba la retirada desde la parte posterior de
+Relief Chamber por el corredor de inspección sur. La galería no usa el
+paso de Diversion Gallery ni la puerta de combate. Dos lámparas físicas
+y Flood Datum se comprueban con el primer bloque alcanzado por el rayo
+de la mirada. El cliente cruza la junta de ladrillo y toba hasta Freight
+Road, baja cuatro desniveles y vuelve con cuatro saltos normales. Son
+unos ochenta bloques de ida y otros tantos de regreso. La autoridad de
+la sala permanece desactivada; la única colocación previa es al inicio.
+No se verifica acceso por nivel, victoria, recompensa ni aspecto en un
+cliente gráfico.
+
 Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
 Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo
 al otro jugador, ausencia de desgaste o madera para el jugador bloqueado y

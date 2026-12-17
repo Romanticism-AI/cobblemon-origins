@@ -7,7 +7,7 @@ import unittest
 from uuid import UUID
 
 from canonical_drop_evidence_gate import End, Start
-from canonical_drop_outbox import Conflict, Plan
+from canonical_drop_outbox import Conflict, Plan, Receipt, _Outbox
 from canonical_drop_spawn_ledger import _SpawnLedger, open_spawn_ledger
 from canonical_drop_tables import Species, claim_identity
 
@@ -104,6 +104,31 @@ class TestLedger(unittest.TestCase):
             results = list(pool.map(operation,(40,50)))
         self.assertEqual(sorted(results),[False,True])
         self.assertEqual(q.db.execute('SELECT count(*) FROM drop_spawns WHERE battle IS NOT NULL').fetchone(),(1,))
+
+    def test_generic_claim_cannot_enter_managed_drain_or_ack(self):
+        ledger,_,start,end,plan = self.setup_encounter()
+        ledger.reserve(start)
+        with self.assertRaisesRegex(Conflict,'managed staging'):
+            ledger.stage(plan)
+        generic = _Outbox(self.path)
+        self.addCleanup(generic.close)
+        self.assertEqual(generic.stage(plan),'pending')
+        self.assertIsNone(ledger.lease(0))
+        lease = generic.lease(0)
+        with self.assertRaisesRegex(Conflict,'no consumed reservation'):
+            ledger.acknowledge(lease,Receipt(lease.claim,lease.digest,plan.recipient))
+        with self.assertRaisesRegex(Conflict,'orphaned'):
+            self.consume(ledger,start,end,plan)
+        self.assertIsNone(self.open().lease(1000))
+
+    def test_older_unbound_claim_does_not_starve_reviewed_claim(self):
+        ledger,_,start,end,plan = self.setup_encounter()
+        ledger.reserve(start)
+        generic = _Outbox(self.path)
+        self.addCleanup(generic.close)
+        generic.stage(replace(plan,claim='f'*64))
+        self.assertEqual(self.consume(ledger,start,end,plan),'pending')
+        self.assertEqual(self.open().lease(0).claim,plan.claim)
 
 if __name__=='__main__':
     unittest.main()
