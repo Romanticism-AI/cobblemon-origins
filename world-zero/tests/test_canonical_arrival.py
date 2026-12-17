@@ -40,10 +40,28 @@ class TerrainAndBinding(unittest.TestCase):
         self.assertIn('#armed owca_gate 0',load)
         self.assertNotIn('reset * owz_realm',load)
         self.assertIn('reset * owca_input',load)
-        self.assertNotIn('forceload','\n'.join(self.files.values()))
+        self.assertNotIn('forceload add',load)
+        self.assertIn('function origins_canonical_arrival:ticket/release',load)
+        self.assertNotIn('forceload',self.cmd('tick'))
+        self.assertIn('@a[gamemode=adventure]',self.cmd('tick'))
         self.assertIn('minecraft:overworld',self.cmd('player/input'))
         self.assertIn('DeathTime:0s',self.cmd('player/tick'))
         self.assertIn('setworldspawn',self.cmd('operator/set_entry_spawn'))
+
+    def test_bounded_pads_and_existing_operator_tickets(self):
+        a0={'anchor':(0,62,0),'pad':[(-1,61,-1,'stone'),(0,61,0,'stone'),(1,61,1,'stone')]}
+        self.assertEqual(a.ticket_origins({},a0),[(-16,-16),(0,0)])
+        cmd=self.cmd('operator/preload')
+        self.assertLess(cmd.index('if entity @a'),cmd.index('ticket/take/0'))
+        claim=self.cmd('ticket/take/0')
+        self.assertLess(claim.index('forceload query'),claim.index('#seen owca_ticket matches 1'))
+        self.assertLess(claim.index('#seen owca_ticket matches 1'),claim.index('forceload add'))
+        self.assertIn('store success score #pad0 owca_ticket',claim)
+        release=self.cmd('ticket/release')
+        self.assertIn('if score #pad0 owca_ticket matches 1 in minecraft:overworld run forceload remove',release)
+        self.assertIn('ticket/release',self.cmd('operator/disarm'))
+        self.assertNotIn('forceload remove all',release)
+        self.assertNotIn('#armed owca_gate 1',cmd)
 
 
 if __name__=='__main__':

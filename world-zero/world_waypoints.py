@@ -4,6 +4,8 @@ import json
 import re
 from canonical_arrival import REALMS
 
+REALM_SITE={'articuno':'stillwing','zapdos':'stormlee','moltres':'emberwell'}
+
 FIELDS={
     'Frostpine Woodland':('articuno','early'),
     'Rushwater Washlands':('zapdos','early'),
@@ -33,7 +35,7 @@ def candidates(sites, hunts=None, dungeons=(), fields=None):
             raise ValueError(f'Invalid waypoint: {name}')
         out.append(dict(id=slug(name),realm=realm,category=category,name=name,feet=list(point),**extra))
     for r,info in REALMS.items():
-        add(r,'sanctuary',info[1],sites[{'articuno':'stillwing','zapdos':'stormlee','moltres':'emberwell'}[r]])
+        add(r,'sanctuary',info[1],sites[REALM_SITE[r]])
     if hunts:
         for r,name,filename,anchor in HUNTS:
             proof=json.loads((hunts/filename).read_text())
@@ -72,11 +74,26 @@ def attest(rows,dry,decisions):
         out.append(dict(item,floor=ground,steps_from_archive=distances[x,y,z]))
     return out
 
+def home_routes(rows, distances):
+    progression={r:{} for r in REALMS}
+    for w in rows:
+        realm=w['realm']
+        steps=distances[realm][tuple(w['feet'])]
+        if steps<0 or (steps==0)!=(w['category']=='sanctuary'):
+            raise ValueError(f"Invalid home route for {w['name']}")
+        w['steps_from_sanctuary']=steps
+        if w['category']=='dungeon':
+            progression[realm][w['level']]=steps
+    for realm,tiers in progression.items():
+        if tiers and (set(tiers)!={3,6,10} or not tiers[3]<tiers[6]<tiers[10]):
+            raise ValueError(f"Non-progressive dungeon route from {realm} sanctuary")
+    return progression
+
 def guide(rows):
     if not rows:return ''
     out=['RECORRIDO DE ORIGINS · Java 1.21.1', '',
          'Usa F3 para ver X, Y, Z. Estas coordenadas son puntos de pie, no destinos de teletransporte.',
-         'Los pasos son el mínimo calculado desde Threshold Archive por suelo seco, no una ruta recta.',
+         'Los pasos son el mínimo por suelo seco desde el santuario de cada reino, no una ruta recta.',
          'La visita es creativa: no habilita encuentros, recompensas ni profesiones.','']
     order={'sanctuary':0,'hunt':1,'field':2,'dungeon':3}
     for r in REALMS:
@@ -85,6 +102,7 @@ def guide(rows):
                         key=lambda a:(order[a['category']],a.get('level',0),a.get('band',''),a['name'])):
             detail=f" [level {w['level']}]" if 'level' in w else ''
             xyz=', '.join(map(str,w['feet']))
-            out.append(f"- {w['name']}{detail}: {xyz} · {w['steps_from_archive']} pasos")
+            steps=w.get('steps_from_sanctuary',w['steps_from_archive'])
+            out.append(f"- {w['name']}{detail}: {xyz} · {steps} pasos")
         out.append('')
     return '\n'.join(out)+'\n'

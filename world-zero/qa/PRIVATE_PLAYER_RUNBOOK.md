@@ -39,9 +39,11 @@ EULA, autenticación, puertos, red, allowlist o despliegue para simular éxito.
 
 ## 1. Arrival ⇒ clase
 
-Operador autorizado: cargar la huella de Archive y de las tres cortes sin
-mover jugadores (si es necesario, `execute in minecraft:overworld run forceload add <X> <Z>`;
-anotar/retirar sólo tickets propios y no los preexistentes). Los centros
+Operador autorizado, sin jugadores conectados: solicitar únicamente
+los chunks de las cuatro plataformas con
+`execute in minecraft:overworld run function origins_canonical_arrival:operator/preload`.
+No arma Arrival. Repetir los cuatro diagnósticos hasta que respondan.
+`operator/disarm` o una recarga libera solo los tickets que agregó el paquete. Los centros
 son Archive `(-90,76,-101)`, Articuno `(-1176,116,-502)`, Zapdos
 `(672,79,290)` y Moltres `(-896,104,673)`.
 Validaciones **sólo de diagnóstico**:

@@ -30,7 +30,19 @@ TAIL_LANE=((0,0,29),(0,0,32),(0,1,33),(0,1,36),(4,1,36),
            (30,1,11),(30,0,9),(30,0,2),(30,-1,0),(30,-1,-5),OUT)
 BLOCKS={'stone','stone_bricks','tuff','polished_tuff','andesite','polished_andesite','calcite',
         'cyan_terracotta','packed_ice','blue_ice','copper_block','deepslate','deepslate_bricks',
-        'dark_oak_planks','smooth_basalt','snow_block'}
+        'dark_oak_planks','smooth_basalt','snow_block','sea_lantern','white_terracotta'}
+
+# Grounded fixtures guide choice at the actual fork. Brightness in a live
+# client is not inferred from the presence of luminous source blocks.
+LIGHTS={
+    'Prism intake':((0,4,7),(0,4,15)),
+    'West lens':((-6,3,20),(-6,3,24),(-6,3,28)),
+    'East lens':((6,3,20),(6,3,24),(6,3,28)),
+    'High Relay':((10,5,43),(16,5,43),(23,5,43),(27,5,43)),
+    'Return line':tuple((28,y+1,z) for y,z in ((2,35),(2,29),(2,24),(1,19),(1,14),(0,9),(0,3),(-1,-1)))+
+                  ((25,2,-7),(20,2,-7),(15,2,-7),(10,2,-7)),
+}
+LANES=(((-4,0,18),'cyan_terracotta'),((4,0,18),'white_terracotta'))
 
 def world(v):return tuple(a+b for a,b in zip(ORIGIN,v))
 def trace(nodes):
@@ -158,6 +170,31 @@ def geometry(occupied):
             fill(x,x,-4,1,-7,-7,'stone_bricks')
             fill(x,x,-4,1,-3,-3,'stone_bricks')
             if x in (10,15,20,25):cover(x,x,3,-5,'calcite')
+    # The two occupied lens stances retain polished tuff and their exact
+    # optical targets. The inlaid rails track the existing fork centerlines.
+    for (x,y,start),mat in LANES:
+        for z in range(start,29):
+            put(x,y-1,z,mat)
+    for x in (-6,6):
+        for z in (20,24,28):
+            put(x,4,z,'deepslate_bricks')
+            put(x,5,z,'deepslate_bricks')
+    for z in (7,15):
+        fill(-2,2,5,5,z,z,'deepslate_bricks')
+        for x in (-2,2):
+            put(x,4,z,'calcite')
+    # Four coil gantries above the floor; keep western/eastern retreat open.
+    for x in (10,16,23,27):
+        fill(x,x,6,8,40,45,'deepslate_bricks')
+        put(x,6,43,'copper_block')
+    for z in range(-5,40):
+        y=y_at[z]
+        put(30,y-1,z,'cyan_terracotta')
+    for x in range(5,30):
+        put(x,-2,-5,'cyan_terracotta')
+    for group in LIGHTS.values():
+        for x,y,z in group:
+            put(x,y,z,'sea_lantern')
     for nodes in (TRUNK,*BRANCHES,TAIL_LANE):
         for x,y,z in trace(nodes):
             clear.update(world((x,y+h,z)) for h in (0,1,2))
@@ -186,16 +223,27 @@ def load_old(raw,attachments):
         hashes[path.name]=sha256(blob).hexdigest()
     return install,guard,hashes
 
+def walkable_palette(cells):
+    # The shared regional walker has a deliberately narrow terrain palette.
+    # Cyan and white terracotta are both dry, full collision cubes; only
+    # normalize the authored Iceglass cells for its independent route check.
+    return {p: ('white_terracotta' if m=='cyan_terracotta' else m) for p,m in cells.items()}
+
+
+def walk_iceglass(cells,start):
+    return vox_walk(walkable_palette(cells),start)
+
+
 def validate(existing,delta,guard):
     assert not guard&{(x,z) for x,y,z in delta}
     old=vox_walk(existing,TAIL)
     assert old[OLD_ENTRY]==17 and OLD_RETURN in old
-    mixed=vox_walk(existing|delta,TAIL)
+    mixed=vox_walk(existing|walkable_palette(delta),TAIL)
     assert old.keys()<=mixed.keys()
     def safe(p):
         x,y,z=p
         return delta.get((x,y-1,z)) in BLOCKS and all((x,y+i,z) not in delta for i in range(3))
-    f=vox_walk(delta,ORIGIN);r=vox_walk(delta,world(OUT))
+    f=walk_iceglass(delta,ORIGIN);r=walk_iceglass(delta,world(OUT))
     assert f[world(OUT)]==r[ORIGIN] and all(p in mixed for p in (ORIGIN,world(OUT)))
     for seq in [TRUNK,*BRANCHES,TAIL_LANE]:
         for local in trace(seq):
@@ -205,13 +253,24 @@ def validate(existing,delta,guard):
         p=world(local);assert p in f and p in r and safe(p),(label,local,p)
     branch_pts=[set(trace(t)) for t in BRANCHES]
     assert len(branch_pts[0]&branch_pts[1])==2
+    by_group={n:[world(p) for p in positions] for n,positions in LIGHTS.items()}
+    assert all(delta.get(p)=='sea_lantern' for group in by_group.values() for p in group)
+    # Simulate the front lip no longer being crossable, without any changes
+    # to the installed job. Check a return from all three room feet.
+    cut={p:m for p,m in delta.items() if not (p[2]==ORIGIN[2] and ORIGIN[0]<=p[0]<=ORIGIN[0]+2)}
+    escape=walk_iceglass(cut,world(OUT))
+    assert ORIGIN not in escape
+    assert all(world(p) in escape for p in ROOMS.values())
+    for (x,y,start),mat in LANES:
+        assert all(delta.get(world((x,y-1,z)))==mat for z in range(start,29))
     return dict(old_route_anchor=TAIL,old_entry_contact=OLD_ENTRY,front_threshold=ORIGIN,
         old_return_contact=OLD_RETURN,return_socket=world(OUT),
         previous_reachable_retained=len(old),old_entry_steps=old[OLD_ENTRY],old_return_steps=old[OLD_RETURN],
         through_steps=f[world(OUT)],reverse_steps=r[ORIGIN],fork_route_samples=list(map(len,branch_pts)),
         chambers={n:dict(feet=world(p),inside_steps=f[world(p)]) for n,p in ROOMS.items()},
         role_stances={n:world(p) for n,p in MARKS.items()},new_columns=len({(x,z) for x,y,z in delta}),
-        reused_columns=0,guard_columns=len(guard),authored_blocks=len(delta))
+        reused_columns=0,guard_columns=len(guard),authored_blocks=len(delta),
+        light_fixtures=by_group,front_lip_cut_return_steps={n:escape[world(p)] for n,p in ROOMS.items()})
 
 def build(mask,out,attachments):
     raw=decompress(mask.read_bytes());dig=sha256(raw).hexdigest()

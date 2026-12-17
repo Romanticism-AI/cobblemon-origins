@@ -20,7 +20,7 @@ TIME=1800
 COOLDOWN=25
 STEPS=24
 STEP=.2
-PIN='4c3ba5635d82aa3103c10da0bfd79569a456e24cdf893c3839534e4318276c84'
+PIN='bbc2ad11fd68b11dd99b5233a27e52d2f6cc13072c7e5b163acc426f5392f193'
 
 def audit(geometry,proof):
     raw=geometry.read_bytes();digest=sha256(raw).hexdigest()

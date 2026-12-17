@@ -77,8 +77,21 @@ class StormfernTests(unittest.TestCase):
         srv=f['service/apply']
         self.assertIn('owxw_r2 matches 4',srv)
         self.assertIn('423241',srv)
-        self.assertIn('owrh_uses2 matches 0..4',srv)
-        self.assertLess(srv.index('item modify'),srv.index('owrh_uses2 8'))
+        self.assertNotIn('item modify',srv)
+        for grade,gain in ((1,8),(2,10),(3,12)):
+            with self.subTest(grade=grade):
+                expected=fern.wrap(grade)
+                self.assertIn(f'{expected} run return run function {fern.NS}:service/grade/{grade}',srv)
+                service=f[f'service/grade/{grade}']
+                self.assertIn('owxw_r2 matches 4',service)
+                self.assertIn(expected,service)
+                self.assertEqual(service.count('item modify'),1)
+                self.assertLess(service.index(f'owrh_uses2 matches 0..{12-gain}'),service.index('item modify'))
+                self.assertLess(service.index('item modify'),service.index(f'owxsf_result matches 1'))
+                self.assertLess(service.index('owxsf_result matches 1'),service.index(f'scoreboard players add @s owrh_uses2 {gain}'))
+                self.assertNotIn('inventory.',service)
+                self.assertNotIn('hotbar.',service)
+                self.assertNotIn(' give ',service)
         merged='\n'.join(f.values())
         self.assertNotIn(' give @s minecraft:',merged)
         self.assertNotIn('owzp_xp',merged)

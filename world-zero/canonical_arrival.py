@@ -85,6 +85,12 @@ def inputs(landmarks, neutral):
                         source_sha256=sha256(raw).hexdigest())
 
 
+def ticket_origins(realm_info, archive):
+    """The smallest whole-chunk set containing the audited three-by-three pads."""
+    return sorted({(x//16*16,z//16*16) for info in (archive,*realm_info.values())
+                   for x,_,z,_ in info['pad']})
+
+
 def pack(realm_info, archive):
     files={}
     def js(path,obj):files[path]=json.dumps(obj,ensure_ascii=False,sort_keys=True)+'\n'
@@ -110,19 +116,45 @@ def pack(realm_info, archive):
     fn('load','scoreboard objectives add owca_gate dummy','scoreboard objectives add owca_input trigger',
        'scoreboard objectives add owz_realm dummy','scoreboard objectives add owca_death deathCount',
        'scoreboard objectives add owca_move dummy','scoreboard objectives add owz_entry_safe dummy','scoreboard players set #armed owca_gate 0',
-       'scoreboard players reset * owca_input')
+       'scoreboard players reset * owca_input',
+       'scoreboard objectives add owca_ticket dummy',
+       f'function {obj("ticket/release")}')
+    prepare=[]
+    release=[]
+    status=[]
+    for i,(cx,cz) in enumerate(ticket_origins(realm_info,archive)):
+        slot=f'#pad{i}'
+        coords=f'{cx} {cz}'
+        prepare.append(f'function {obj("ticket/take/"+str(i))}')
+        # A vanilla forced ticket already present belongs to its operator.
+        # Store ownership only after our own successful addition.
+        fn('ticket/take/'+str(i),
+           f'execute if score {slot} owca_ticket matches 1 run return 0',
+           f'execute in minecraft:overworld store success score #seen owca_ticket run forceload query {coords}',
+           'execute if score #seen owca_ticket matches 1 run return 0',
+           f'execute in minecraft:overworld store success score {slot} owca_ticket run forceload add {coords}')
+        release += [
+            f'execute if score {slot} owca_ticket matches 1 in minecraft:overworld run forceload remove {coords}',
+            f'scoreboard players reset {slot} owca_ticket']
+        status.append(f'execute in minecraft:overworld run forceload query {coords}')
+    fn('ticket/release',*release,'return 1')
+    fn('operator/preload','execute unless dimension minecraft:overworld run return 0',
+       'execute if entity @a run return 0',*prepare,
+       'say Arrival preflight requested. Check the four pads before arming.','return 1')
+    fn('operator/ticket_status',*status,'return 1')
     x,y,z=archive['anchor']
     near=f'x={x+0.5},y={y},z={z+0.5},distance=..6'
     fn('archive/valid',*guard(archive),'return 1')
     fn('operator/arm',f'execute unless function {obj("archive/valid")} run return 0',
        *(f'execute unless function {obj("pad/"+r)} run return 0' for r in REALMS),
        'scoreboard players set #armed owca_gate 1','return 1')
-    fn('operator/disarm','scoreboard players set #armed owca_gate 0','return 1')
+    fn('operator/disarm','scoreboard players set #armed owca_gate 0',
+       'scoreboard players reset * owca_input',f'function {obj("ticket/release")}', 'return 1')
     fn('operator/set_entry_spawn','execute unless score #armed owca_gate matches 1 run return 0',
       f'execute unless function {obj("archive/valid")} run return 0',
       f'setworldspawn {xyz(archive["anchor"])} 0','gamerule spawnRadius 0','return 1')
     fn('tick','execute unless score #armed owca_gate matches 1 run return 0',
-       f'execute as @a at @s run function {obj("player/tick")}')
+       f'execute as @a[gamemode=adventure] at @s run function {obj("player/tick")}')
     fn('player/tick','scoreboard players add @s owz_realm 0',
        'scoreboard players add @s owz_entry_safe 0',
        f'execute if score @s owz_entry_safe matches 1.. run function {obj("player/protection")}',

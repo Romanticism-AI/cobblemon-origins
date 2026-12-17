@@ -33,4 +33,17 @@ class ClinkerTest(unittest.TestCase):
                 for h in range(90,96):
                     for edge in (False,True):
                         self.assertIn(c.strata(x,z,h,95,edge,3.7),sparse.DRY)
+    def test_eye_level_ray_rejects_hidden_target(self):
+        feet=(0,64,0);target=(4,66,0)
+        self.assertTrue(c.ray_clear({target:'calcite'},feet,target))
+        self.assertFalse(c.ray_clear({target:'calcite',(2,66,0):'basalt'},feet,target))
+
+    def test_construction_refuses_route_clearance(self):
+        feet={c.BENCHMARKS['Clinker Bowl'][0]:64}
+        x,z=next(iter(feet))
+        blocks={(x,63,z):'stone'}
+        with self.assertRaisesRegex(ValueError,'reserved travel corridor'):
+            c.landmark_works(blocks,feet,[[(x,64,z)]],set())
+        self.assertEqual(blocks,{(x,63,z):'stone'})
+
 if __name__=='__main__':unittest.main()

@@ -13,7 +13,7 @@ sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
-from world_waypoints import attest, candidates
+from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
 def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None):
@@ -104,9 +104,14 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     distances={'stillwing':main['shortest_four_neighbour_steps']}
     distances.update({k:v['approach_steps'] for k, v in
                       zip(('stormlee','emberwell'),main['checked_decision_sites'])})
-    for label,point in sites.items():
-        if independent_walk(dry,point,ARCHIVE,[])['shortest_four_neighbour_steps']!=distances[label]:
+    by_home={}
+    for realm,label in REALM_SITE.items():
+        home=[tuple(w['feet']) for w in waypoints if w['realm']==realm]
+        walk=independent_walk(dry,sites[label],ARCHIVE,home)
+        if walk['shortest_four_neighbour_steps']!=distances[label]:
             raise ValueError(f'Dry connection is not reciprocal: {label}')
+        by_home[realm]={tuple(v['feet']):v['approach_steps'] for v in walk['checked_decision_sites']}
+    progression=home_routes(waypoints,by_home)
     del dry
     result=export(continent/'Continental-Masks.json.gz',jobs,output,neutral_pairs)
     if java:
@@ -122,7 +127,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions),
-                   complete_campaign_runtime=False,waypoints=waypoints)
+                   complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

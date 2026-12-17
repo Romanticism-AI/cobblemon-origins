@@ -1,7 +1,7 @@
 # Trail Journal
 
 The terrain archive now supplies a real footing, floor material, and shortest
-dry approach from Threshold Archive for each of 21 destinations. That is three
+dry approach from its own sanctuary and from Threshold Archive for each of 21 destinations. That is three
 sanctuaries, three starter hunt grounds, six wilderness fields, and nine dungeon
 entries. The creative review ZIP contains `RECORRIDO.txt` for use with the F3
 coordinates. These are positions on actual terrain; they are not a teleport

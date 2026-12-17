@@ -26,7 +26,8 @@ ANCHORS=(('shelf',(923,70,567),(923,70,568)),
 GROUND={'tuff','clay','andesite','polished_tuff'}
 DEPS=('owca_gate','owpa_gate','owxt_gate')
 TOOL='minecraft:shears[custom_model_data=423230,custom_data~{origins_realm_harvest:{realm:2,tier:1,tool:1b}}]'
-WRAP='minecraft:paper[custom_model_data=423241,custom_data~{origins_craft:{key:"stormfern_wrap",quality:1}}]'
+def wrap(grade):
+    return 'minecraft:paper[custom_model_data=423241,custom_data~{origins_craft:{key:"stormfern_wrap",quality:%d}}]' % grade
 LEASE=100
 
 
@@ -174,17 +175,27 @@ def build(nodes=(),court=None):
         f'execute if score @s {TRIGGER} matches ..-1 run scoreboard players set @s {TRIGGER} 0',
         f'execute if score @s {TRIGGER} matches 1.. run scoreboard players set @s {TRIGGER} 0',
         f'execute if function {NS}:court run '+call('service/prompt'))
-    put('service/prompt',need('score #zapdos owxw_gate matches 1'),need('score @s owxw_r2 matches 4'),
+    first_service=(need('score #zapdos owxw_gate matches 1'),need('score @s owxw_r2 matches 4'))
+    put('service/prompt',*first_service,
         f'scoreboard players enable @s {TRIGGER}',
-        'execute unless entity @s[tag=owxsf.intro] run '+say('Stormkeeper service: hold the issued shears and a Q1 Stormfern Wrap. /trigger '+TRIGGER),
+        'execute unless entity @s[tag=owxsf.intro] run '+say('Stormkeeper service: offhand a Stormfern Wrap (Q1/Q2/Q3 restore 8/10/12 uses). /trigger '+TRIGGER),
         'tag @s add owxsf.intro')
-    put('service/apply',need(call('court')),need('score #zapdos owxw_gate matches 1'),need('score @s owxw_r2 matches 4'),
-        f'execute unless items entity @s weapon.mainhand {TOOL} run return run '+say('Hold your issued Stormkeeper Shears.'),
-        f'execute unless items entity @s weapon.offhand {WRAP} run return run '+say('Hold one genuine Q1 Stormfern Wrap in your offhand.'),
-        f'execute unless score @s {wear} matches 0..{12-gain} run return run '+say('Wait until at least 8 uses are worn. No wrap spent.'),
-        setv('result',0),f'execute store success score @s {O}result run item modify entity @s weapon.offhand {NS}:consume_one',
-        need(f'score @s {O}result matches 1'),f'scoreboard players add @s {wear} {gain}',
-        say('Stormkeeper Shears serviced: +8 uses. One wrap spent.'))
+
+    # Each tier applies its entire value or consumes nothing. No partial
+    # restore, silent cap, or substitution for the first Q1 contract.
+    service_guards=(need(call('court')),*first_service,
+                    f'execute unless items entity @s weapon.mainhand {TOOL} run return run '+say('Hold your issued Stormkeeper Shears.'))
+    put('service/apply',*service_guards,
+        *(f'execute if items entity @s weapon.offhand {wrap(q)} run return run '+call(f'service/grade/{q}') for q in (1,2,3)),
+        say('Hold one genuine Stormfern Wrap (Q1–Q3) in your offhand.'))
+    for q in (1,2,3):
+        restore=min(12,gain+2*(q-1))
+        put(f'service/grade/{q}',*service_guards,
+            need(f'items entity @s weapon.offhand {wrap(q)}'),
+            f'execute unless score @s {wear} matches 0..{12-restore} run return run '+say(f'Wait until at least {restore} uses are worn. No wrap spent.'),
+            setv('result',0),f'execute store success score @s {O}result run item modify entity @s weapon.offhand {NS}:consume_one',
+            need(f'score @s {O}result matches 1'),f'scoreboard players add @s {wear} {restore}',
+            say(f'Stormkeeper Shears serviced: +{restore} uses. One Q{q} wrap spent.'))
     tick.append('execute as @a at @s run '+call('service/player'))
     put('tick',*tick)
     return f

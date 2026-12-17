@@ -5,7 +5,7 @@ import argparse
 from collections import defaultdict
 from hashlib import sha256
 import json
-from math import exp, hypot, sin
+from math import ceil, exp, floor, hypot, sin
 from pathlib import Path
 
 import ashford_channel as ash
@@ -40,7 +40,7 @@ NEAR=((-1,0),(1,0),(0,-1),(0,1))
 SOURCE_ROOTS=('continent','dungeons','hunts','landmarks','macro','neutral','fields')
 COLORS={'tuff':'#555359','blackstone':'#232328','basalt':'#3c3d42','obsidian':'#18182a',
         'calcite':'#aaa492','clay':'#655956','smooth_basalt':'#4a3e4b',
-        'polished_tuff':'#79727d','andesite':'#6b6770'}
+        'polished_tuff':'#79727d','andesite':'#6b6770','copper_block':'#b16a50'}
 
 
 def owned(mask,x,z):
@@ -99,6 +99,67 @@ def strata(x,z,h,top,edge,lane):
     return ('basalt','blackstone','tuff','stone','basalt','andesite','blackstone')[(h+x//6-z//4)%7]
 
 
+# Through-road cues are tall paired cut-stone benchmarks. The optional spur is
+# visibly different: a low broken clinker weir, with no implied continuation.
+BENCHMARKS={
+    'Clinker Bowl': ((-1184,2418),(-1174,2418),(-1178,2414)),
+    'Glassbank Basin': ((-1093,2461),(-1093,2470),(-1098,2465)),
+}
+WEIR=((-1156,2490,2),(-1155,2491,3),(-1154,2492,3),(-1153,2492,2),
+      (-1152,2493,1),(-1150,2493,1),(-1149,2493,2),(-1148,2492,3),
+      (-1147,2491,3),(-1146,2490,2))
+
+
+def ray_clear(blocks,feet,target):
+    start=(feet[0]+.5,feet[1]+1.62,feet[2]+.5)
+    end=tuple(x+.5 for x in target)
+    n=16*(1+ceil(max(abs(a-b) for a,b in zip(start,end))))
+    for i in range(1,n+1):
+        voxel=tuple(floor(a+(b-a)*i/n) for a,b in zip(start,end))
+        if voxel==target:return True
+        if voxel in blocks:return False
+    raise AssertionError('Ray did not reach its exact target')
+
+
+def landmark_works(blocks,feet,paths,rim):
+    protected={(x+dx,z+dz) for line in paths for x,_,z in line
+               for dx,dz in ((0,0),*NEAR)}
+    placed=set()
+    evidence={}
+
+    def build_stack(x,z,materials):
+        if (x,z) in protected or (x,z) in rim or (x,z) not in feet:
+            raise ValueError(f'Landmark breaches the reserved travel corridor: {(x,z)}')
+        height=feet[x,z]
+        if (x,height-1,z) not in blocks:
+            raise ValueError(f'Landmark lacks original support: {(x,z)}')
+        out=[]
+        for i,material in enumerate(materials):
+            q=x,height+i,z
+            if q in blocks or material not in sparse.DRY:
+                raise ValueError(f'Landmark placement collides or is not stable dry stone: {q}')
+            blocks[q]=material
+            placed.add(q)
+            out.append(q)
+        return out
+
+    for label,(left,right,sight) in BENCHMARKS.items():
+        stacks=[build_stack(*p,('blackstone','polished_tuff','calcite','calcite','copper_block'))
+                for p in (left,right)]
+        view=(sight[0],feet[sight],sight[1])
+        evidence[label]={'silhouette':'paired haulroad benchmarks','view_feet':view,
+                         'visible_targets':[s[-2] for s in stacks],'added_blocks':sum(map(len,stacks))}
+    stacks=[build_stack(x,z,('blackstone','obsidian','calcite')[:height]) for x,z,height in WEIR]
+    evidence['Black Drain']={'silhouette':'broken settling weir with open center','view_feet':DRAIN,
+                            'visible_targets':[stacks[1][-1],stacks[-2][-1]],'added_blocks':sum(map(len,stacks))}
+    for label,review in evidence.items():
+        if not all(ray_clear(blocks,review['view_feet'],q) for q in review['visible_targets']):
+            raise ValueError(f'Missing eye-level sightline: {label}')
+    if sum(r['added_blocks'] for r in evidence.values())!=len(placed):
+        raise AssertionError('Duplicate landmark voxel')
+    return evidence
+
+
 def geometry(mask,locked,prior_cols):
     def blank(p):return (p[0]//16,p[1]//16) not in locked and owned(mask,*p)
     lanes=[ash.interpolate(r) for r in TRACKS]
@@ -147,6 +208,7 @@ def geometry(mask,locked,prior_cols):
 
 def audit(old,top,mask,locked,prior_cols):
     blocks,feet,paths,rim,aprons=geometry(mask,locked,prior_cols)
+    features=landmark_works(blocks,feet,paths,rim)
     left=ash.exposed_join(top,LEFT_SOURCE,LEFT)
     right=ash.exposed_join(top,RIGHT_SOURCE,RIGHT)
     for e,n in ((left[-1],LEFT),(right[-1],RIGHT)):
@@ -162,7 +224,9 @@ def audit(old,top,mask,locked,prior_cols):
     for p in sites.values():
         navigation.navigate(blocks,LEFT,p)
         navigation.navigate(blocks,p,RIGHT)
-    reachable=scoria.flood(feet,BOWL)
+    clear_feet={(x,z):y for (x,z),y in feet.items()
+                if (x,y,z) not in blocks and (x,y+1,z) not in blocks}
+    reachable=scoria.flood(clear_feet,BOWL)
     if reachable&rim:raise ValueError(f'Reachable uncontrolled edge: {min(reachable&rim)}')
     if any((p[0],p[2]) not in reachable for p in (LEFT,RIGHT)):raise ValueError('Field does not reach both exterior gates')
     rows=defaultdict(list)
@@ -181,7 +245,7 @@ def audit(old,top,mask,locked,prior_cols):
            'field_foot_cells':len(reachable),'width_max_contiguous':max(lengths),
            'rows_with_130_plus':sum(x>=130 for x in lengths),'unbuilt_perimeter_cells':len(rim),
            'unbuilt_perimeter_reachable':len(reachable&rim),'gate_apron_openings':len(aprons&reachable),
-           'sector_waypoints':sites}
+           'sector_waypoints':sites,'landmark_sightlines':features}
 
 
 def jobs_for(cells,sha,masks):
@@ -203,8 +267,12 @@ def vector(feet,blocks,marks):
     width=max(x for x,z in feet)-x0+5;height=max(z for x,z in feet)-z0+7
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {z0} {width} {height}">',
          f'<rect x="{x0}" y="{z0}" width="{width}" height="{height}" fill="#211f28"/>']
+    crests={}
+    for (x,y,z),material in blocks.items():
+        if y>=feet[x,z] and ((x,z) not in crests or y>crests[x,z][0]):
+            crests[x,z]=(y,material)
     for (x,z),y in sorted(feet.items(),key=lambda q:(q[0][1],q[0][0])):
-        shade=COLORS[blocks[x,y-1,z]]
+        shade=COLORS[crests.get((x,z),(y-1,blocks[x,y-1,z]))[1]]
         out.append(f'<rect x="{x}" y="{z}" width="1" height="1" fill="{shade}"/>')
     for name,(x,y,z) in marks.items():
         out.append(f'<circle cx="{x}" cy="{z}" r="2" fill="#dbb09a"/>')

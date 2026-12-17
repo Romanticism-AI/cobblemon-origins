@@ -13,3 +13,12 @@ Existing Iceglass outdoor TAIL stays (−1456,131,−1926). Dry exterior contact
     python3 world-zero/continental/iceglass_relay_canonical.py       --mask /path/to/Continental-Masks.json.gz       --guard /path/to/moraine_rooms.json --guard /path/to/moraine_return.json       --out build/iceglass-canonical
 
 Native sparse job and proof only. The builder rebuilds exact Moraine, Hangingwater and Whiteout legs as strict no-overlap X/Z guards and additionally accepts explicit compiled source jobs to protect. The native parser accepts the exact job and verifies its budgets. Named room stations are dry review positions, not spawned puzzle entities or a promise of tuning. Check the JSON for stances. Nothing here tests real client lighting, in-game challenge design, or placement over preexisting generated substrate.
+
+The west lane has a cyan floor lead; the east lane uses white ceramic. Fixed
+light ribs announce the intake and both lens wings without changing their
+working stances or the exact blocks targeted by the optical exercise. Four
+suspended copper-and-stone assemblies mark High Relay. A continuous cyan floor
+stripe and twelve recessed lights identify the return even after it turns
+across the ridge. The exporter validates return access from all three halls with
+the front lip removed in the test only. No statement is made about ambient
+brightness in a live client.

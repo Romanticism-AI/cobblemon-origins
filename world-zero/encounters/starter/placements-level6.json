@@ -7,9 +7,9 @@
       ],
       "proof": "Iceglass-Relay-Geometry-Proof.json",
       "jobSha256": [
-        "4c3ba5635d82aa3103c10da0bfd79569a456e24cdf893c3839534e4318276c84"
+        "bbc2ad11fd68b11dd99b5233a27e52d2f6cc13072c7e5b163acc426f5392f193"
       ],
-      "proofSha256": "89a8ec57a24438d68ea718a0f6d038507032f0d113f83149dcbe31c4404e7e06",
+      "proofSha256": "dbde126b20869d1cf5b4e96e2cdb4ba90c0864b5276952bc8f8672680ad8dcd7",
       "anchors": {
         "start": [
           -1450,

@@ -190,6 +190,24 @@ jobs:
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
             --evidence-root world-zero/build \
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
+      - name: Verify the separate opt-in Frostpine native pilot
+        run: |
+          ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json"\
+            python3 world-zero/wildlife/test_canonical_hunt_pilot.py
+          mkdir -p "$RUNNER_TEMP/origins-frostpine-pilot"
+          python3 world-zero/wildlife/canonical_hunt_pilot.py --catalog "$RUNNER_TEMP/stage-ii.json"\
+            --routes world-zero/build/continent/Continental-Routes.json --hunts world-zero/build/hunts\
+            --out "$RUNNER_TEMP/origins-frostpine-pilot/ORIGINS-Frostpine-Pilot-OFF.zip"\
+            --parser-fixture "$RUNNER_TEMP/Frostpine-PARSER-DO-NOT-INSTALL.zip"
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip\
+            --addon-pack "$RUNNER_TEMP/Frostpine-PARSER-DO-NOT-INSTALL.zip" --java java
+          cp world-zero/wildlife/CANONICAL_HUNT_PILOT.md "$RUNNER_TEMP/origins-frostpine-pilot/"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-disposable-opt-in-Frostpine-pilot
+          path: ${{ runner.temp }}/origins-frostpine-pilot
+          retention-days: 14
       - name: Verify the inactive three-realm playtest alternative
         run: |
           python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \

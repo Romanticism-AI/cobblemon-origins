@@ -1,7 +1,7 @@
 import unittest
 
 from canonical_discovery import build, EXPECTED, N
-from world_waypoints import attest, candidates, guide
+from world_waypoints import attest, candidates, guide, home_routes
 
 
 def fixture():
@@ -48,5 +48,13 @@ class Discovery(unittest.TestCase):
         self.assertIn('no destinos de teletransporte',guide([w]))
         with self.assertRaises(ValueError):candidates({'stillwing':(0,70,0),'stormlee':(1,70,0),'emberwell':(2,70,0)},
                                                       fields={'Clinker Lee':[(0,70,0)]})
+
+    def test_home_chapters_use_their_own_three_proofs(self):
+        rows=[dict(realm='articuno',category='dungeon',name=str(l),level=l,feet=(l,65,0)) for l in (3,6,10)]
+        distances={'articuno':{(3,65,0):100,(6,65,0):300,(10,65,0):500}}
+        self.assertEqual(home_routes(rows,distances)['articuno'],{3:100,6:300,10:500})
+        distances['articuno'][10,65,0]=150
+        with self.assertRaisesRegex(ValueError,'Non-progressive'):
+            home_routes(rows,distances)
 
 if __name__=='__main__':unittest.main()

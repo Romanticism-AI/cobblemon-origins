@@ -1,0 +1,128 @@
+"""Single explicitly requested native Frostpine specimen, in a disposable world only."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from canonical_field_signs import materialize
+from continental_hunt import TRIAL, compile_inputs, read
+from wildlife_bridge import FLOOR, export
+
+NS = 'origins_frostpine_pilot'
+STAND = (-1294, 105, -455)
+ACTOR = 'gamemode=adventure,tag=owze.issued,tag=owhe.opt_in,scores={owz_entry_safe=..0,owz_realm=1}'
+OBJECTIVES = {'owhe_gate': 'dummy', 'owhe_spent': 'dummy', 'owhe_result': 'dummy', 'owhe_request': 'trigger'}
+
+
+def point(p):
+    return ' '.join(str(v) for v in p)
+
+
+def verify(catalog, routes, hunts):
+    source,_ = compile_inputs(catalog,routes,hunts)
+    frostpine = source['sites'][0]
+    if (frostpine['pokemon_id'] != 'cobblemon:swinub' or frostpine['realm'] != 'articuno'
+            or frostpine['status'] != 'warning_only_private_trial_not_installed'
+            or tuple(source['articuno_trial_feet']) != TRIAL or STAND not in frostpine['candidate_feet']):
+        raise ValueError('Wrong private Frostpine source identity')
+    blocks = materialize(json.loads(read(hunts/'Frostpine-Hollow-Sparse-Job.json',frostpine['sparse_job_sha256'])))
+    x,y,z = TRIAL
+    pads = [(i,y,k) for i in range(x-1,x+2) for k in range(z-1,z+2)]
+    pins = []
+    for i,j,k in [STAND,*pads]:
+        floor = blocks.get((i,j-1,k))
+        if floor not in FLOOR or any((i,j+dy,k) in blocks for dy in range(3)):
+            raise ValueError('Proposed pilot footing changed')
+        pins.append([i,j,k,floor])
+    return {'catalog_sha256':source['catalog_sha256'], 'habitat_sha256':frostpine['sparse_job_sha256'],
+            'coordinates_verified':True, 'pins':pins}
+
+
+def build(proof):
+    if [tuple(p[:3]) for p in proof['pins']] != [STAND,*[(i,TRIAL[1],k) for i in range(TRIAL[0]-1,TRIAL[0]+2)
+                                                         for k in range(TRIAL[2]-1,TRIAL[2]+2)]]:
+        raise ValueError('Wrong fixed footing sequence')
+    if any(p[3] not in FLOOR for p in proof['pins']):
+        raise ValueError('Invalid floor')
+    out={}
+    def js(n,v):out[n]=json.dumps(v,ensure_ascii=False,sort_keys=True)+'\n'
+    def fn(n,*l):out[f'data/{NS}/function/{n}.mcfunction']='\n'.join(l)+'\n'
+    def guard(condition):return f'execute unless {condition} run return 0'
+    def say(s):return 'tellraw @s '+json.dumps({'text':s})
+    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'Private Frostpine native pilot, OFF'}})
+    for hook in ('load','tick'):
+        js(f'data/minecraft/tags/function/{hook}.json',{'values':[f'{NS}:{hook}']})
+    js('origins-frostpine-pilot-proof.json',dict(proof,default_off=True,verified_native_player=False))
+    off=('scoreboard players set #pilot owhe_gate 0','scoreboard players reset * owhe_request')
+    fn('load',*(f'scoreboard objectives add {n} {t}' for n,t in OBJECTIVES.items()),
+       'scoreboard players add #pilot owhe_spent 0','scoreboard players add #pilot owhe_result 0',*off)
+    fn('operator/arm',guard('score #armed owca_gate matches 1'),guard('score #pilot owhe_spent matches 0'),
+       'scoreboard players set #pilot owhe_gate 1','return 1')
+    fn('operator/disarm',*off,'return 1')
+    ready=[guard('score #armed owca_gate matches 1'),guard('score #pilot owhe_gate matches 1'),
+           guard('score #pilot owhe_spent matches 0')]
+    fn('tick',guard('score #pilot owhe_gate matches 1'),
+       f'execute unless score #armed owca_gate matches 1 run return run function {NS}:operator/disarm',
+       f'execute as @a[{ACTOR}] at @s run function {NS}:player',
+       'scoreboard players reset @a[scores={owhe_request=1..}] owhe_request',
+       'scoreboard players reset @a[scores={owhe_request=..-1}] owhe_request')
+    x,y,z=STAND
+    def footprint(pins):
+        for a,b,c,floor in pins:
+            yield guard(f'loaded {a} {b} {c}')
+            yield guard(f'block {a} {b-1} {c} minecraft:{floor}')
+            for dy in range(3):yield guard(f'block {a} {b+dy} {c} minecraft:air')
+    fn('eligible',*ready,guard('dimension minecraft:overworld'),guard(f'entity @s[{ACTOR},x={x+.5},y={y},z={z+.5},distance=..1.25]'),
+       'execute if entity @s[nbt={Health:0.0f}] run return 0',*footprint(proof['pins'][:1]),'return 1')
+    fn('player',guard(f'function {NS}:eligible'),
+       'execute unless entity @s[tag=owhe.hint] run '+say('Frostpine field pilot. /trigger owhe_request to request one observed visit.'),
+       'tag @s add owhe.hint',
+       f'execute if score @s owhe_request matches 1 run function {NS}:request',
+       guard('score #pilot owhe_spent matches 0'),
+       'scoreboard players set @s owhe_request 0','scoreboard players enable @s owhe_request')
+    x,y,z=TRIAL
+    fn('request',guard(f'function {NS}:eligible'),
+       guard('score @s owhe_request matches 1'),
+       f'execute positioned {x+.5} {y} {z+.5} run return run function {NS}:bed')
+    exactly='type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:swinub",PokemonData:["uncatchable"]}}'
+    fn('bed',guard(f'function {NS}:eligible'),guard('score @s owhe_request matches 1'),
+       *footprint(proof['pins'][1:]),
+       f'execute positioned {x+.5} {y} {z+.5} if entity @a[distance=..4] run return 0',
+       f'execute positioned {x+.5} {y} {z+.5} if entity @e[type=cobblemon:pokemon,distance=..8] run return 0',
+       'scoreboard players set #pilot owhe_spent 1',
+       'scoreboard players set #pilot owhe_result -1',
+       f'execute positioned {x+.5} {y} {z+.5} run function {NS}:native_spawn {{species:"swinub"}}',
+       f'execute positioned {x+.5} {y} {z+.5} store result score #pilot owhe_result if entity @e[{exactly}]',
+       'execute if score #pilot owhe_result matches 1 run '+say('One uncatchable Swinub was detected at the bed. No custom aggression is active.'),
+       'execute unless score #pilot owhe_result matches 1 run '+say('No unique matching specimen could be confirmed. Ask staff; this attempt will not repeat.'),
+       f'function {NS}:operator/disarm','return 1')
+    fn('native_spawn','$spawnpokemon $(species) level=3 uncatchable')
+    return out
+
+
+def parser_fixture(pack):
+    out={k:v.replace('type=cobblemon:pokemon','type=minecraft:husk')
+         for k,v in pack.items() if not k.startswith('data/minecraft/tags/function/')}
+    out['pack.mcmeta']='{"pack":{"pack_format":48,"description":"Syntax only; DO NOT INSTALL"}}'
+    out[f'data/{NS}/function/native_spawn.mcfunction']='return 0\n'
+    return out
+
+
+def main():
+    p=ArgumentParser(description=__doc__)
+    for k in ('catalog','routes','hunts','out'):
+        p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--parser-fixture',type=Path)
+    a=p.parse_args()
+    if a.out.exists():
+        raise FileExistsError(a.out)
+    if a.parser_fixture and (a.parser_fixture==a.out or a.parser_fixture.exists()
+                             or not a.parser_fixture.name.endswith('DO-NOT-INSTALL.zip')):
+        raise ValueError('Need a separate new DO-NOT-INSTALL.zip path')
+    pack=build(verify(a.catalog,a.routes,a.hunts))
+    export(pack,a.out)
+    if a.parser_fixture:export(parser_fixture(pack),a.parser_fixture)
+    print(sha256(a.out.read_bytes()).hexdigest())
+
+
+if __name__=='__main__':main()
