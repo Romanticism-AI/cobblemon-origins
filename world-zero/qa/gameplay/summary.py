@@ -412,6 +412,24 @@ def summary(vanilla, fabric):
                           and before.get('health') == after.get('healthOff') == after.get('healthAfterRearm') == 20
                           and all(after.get(k) is True for k in flags))
     rows.append(('Reinicio real: hogar, clase, nivel ganado y talento de Stillwing', result(bool(vanilla), restart_passed)))
+    shoulder = keys.get('iceglassShoulderWalk')
+    shoulder_passed = None
+    if isinstance(shoulder, dict):
+        checkpoints = shoulder.get('receipts')
+        cues = shoulder.get('cues')
+        expected = ('HANGINGWATER_WAYPOINT', 'ORDINARY_DESCENT', 'OLD_FRONT', 'NEW_FRONT', 'PRISM_LANDING',
+                    'GROUNDING_SHELF', 'RETRACE_FRONT', 'RETRACE_OLD_FRONT', 'OLD_RETURN', 'RETURN_SOCKET')
+        shoulder_passed = (all(shoulder.get(k) is True for k in ('walkedFromOriginalWaypoint',
+                           'visitedPrismAndOriginalOptics', 'reachedOldReturnAndSocket', 'noJumpOrParkour',
+                           'unchangedProgressionAndAuthority'))
+                           and shoulder.get('midWalkCorrections') == 0 and shoulder.get('horizontalBlocks') == 56
+                           and isinstance(checkpoints, dict) and set(checkpoints) == set(expected)
+                           and all(isinstance(v, dict) and v.get('serverGrounded') is True for v in checkpoints.values())
+                           and isinstance(cues, dict) and all(isinstance(cues.get(name), dict)
+                               and cues[name].get('firstHit') is True and cues[name].get('lookAwayRejected') is True
+                               for name in ('calvingFace', 'originalGroundingFacet')))
+    rows.append(('Iceglass Relay: hombro glaciar y contacto de salida sin saltos (candidato privado)',
+                 result(bool(vanilla), shoulder_passed)))
     full_scope = vanilla.get('scope') == 'full-vanilla-core'
     historical_full = ('scope' not in vanilla and (vanilla.get('passes') is False or
                        all(k in keys for k in ('Stillwing Sanctuary','Stormlee Sanctuary',

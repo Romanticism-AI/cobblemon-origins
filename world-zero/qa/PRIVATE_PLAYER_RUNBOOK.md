@@ -36,6 +36,9 @@ EULA, autenticación, puertos, red, allowlist o despliegue para simular éxito.
    en eventos del colector. La clave HMAC del colector queda separada
    del operador de consola. La verificación autentica al colector
    configurado, no a un emisor arbitrario con acceso a esa clave.
+   Existe un [adaptador nativo de ciclo de conexión](native/private_lifecycle/README.md)
+   que no se registra ni firma recibos: JOIN/LEAVE por sí solos no prueban
+   etapas, persistencia ni una sesión de ensayo completa.
 
 ## 1. Arrival ⇒ clase
 

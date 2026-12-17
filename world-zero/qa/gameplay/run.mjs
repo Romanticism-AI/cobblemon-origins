@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { parseScenario } from './scenarios.mjs'
+import { iceglassShoulderWalk } from './iceglass_shoulder_walk.mjs'
 import { ownedRestart, earnedBeforeStop, profileAfterRestart } from './profile_restart.mjs'
 import { createHash } from 'node:crypto'
 import { createServer } from 'node:net'
@@ -31,7 +32,8 @@ import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
-import { foldedSlateBorder } from './folded_slate_border.mjs'
+import { archiveBorderHike, readBorderHike } from './archive_hike.mjs'
+import { foldedSlateBorder, realmBorder } from './folded_slate_border.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { fulgarGrounding, fulgarLevelDenial } from './fulgar_grounding.mjs'
@@ -49,16 +51,17 @@ import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
 import { cinderlineLostSurvey } from './cinderline_lost_survey.mjs'
+import { stormcutHandline } from './stormcut_handline.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 const { rawRoot, output, mode, focused,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, priestOnly,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
-  fulgarOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
+  fulgarOnly, stormcutOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  foldedSlateBorderOnly, stormleeTrailOnly, blackglassHoistOnly, blackglassAliasOnly, whiteoutOnly,
-  whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly, stillwingWorkbenchOnly,
-  profileRestartOnly } = parseScenario(process.argv.slice(2))
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, stormleeTrailOnly, blackglassHoistOnly,
+  blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
+  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -85,6 +88,16 @@ if (cinderlineSurveyOnly) {
   assert.throws(()=>lstatSync(cinderlineSurveyPath),{ code:'ENOENT' }, 'Cinderline private survey must not appear in another mode')
 }
 
+const stormcutHash = '5177e4044b4760da96c1ccfc6cb9908d5dfae2b23f29476ad772f6d8704be3a0'
+const stormcutName = 'ORIGINS-Stormcut-Handline-OFF.zip'
+const stormcutPath = input(`${world}/datapacks/${stormcutName}`)
+if (stormcutOnly) {
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(stormcutPath)).digest('hex'),stormcutHash)
+} else {
+  assert.throws(()=>lstatSync(stormcutPath),{ code:'ENOENT' },'private handline cannot load in any other scenario')
+}
 const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
 const sidestepPackHash = '1a22717bfb4107bbd29e4aae2fd7db000f40665e3c201288c96f316586049247'
 if (rogueSidestepOnly) {
@@ -95,6 +108,18 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
+const iceglassShoulder = regionProof.iceglass_calving_shoulder
+assert.equal(Boolean(iceglassShoulder),iceglassShoulderOnly,
+  'calving candidate may run only in its explicit private focused scenario')
+if(iceglassShoulderOnly) {
+  const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
+  const exactGeometry='128584ff4b641a8c10da447f137e840d719443c93ac24a52a3059d993aa55597'
+  assert.equal(regionProof.sha256,exactGeometry)
+  assert.equal(regionDigests.source_archive_sha256,exactGeometry)
+  assert.equal(regionProof.native_minecraft_decode,true)
+  assert.equal(iceglassShoulder.blocks,1674)
+  assert.equal(iceglassShoulder.no_existing_voxel_or_column_changed,true)
+}
 const bearing = regionProof.blackglass_hoist_bearing
 assert.equal(Boolean(bearing),hoistBearingOnly,'bearing candidate may run only in its explicit private focused scenario')
 if (hoistBearingOnly) {
@@ -131,7 +156,17 @@ if (blackglassAliasOnly) {
   requireReviewed()
   assert.equal(actualCopperHash,replacementHash,'only the paired reviewed Blackglass replacement can be used')
 }
-if (priestAidOnly || foldedSlateBorderOnly || stillwingWorkbenchOnly) requireReviewed()
+if (priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || stillwingWorkbenchOnly)
+  requireReviewed()
+let hike=null
+if (archiveHikeOnly) {
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6',
+    'only the exact reviewed hosted archive is admitted to this physical hike')
+  const bytes=readFileSync(input('archive-hike-plan.json'))
+  const exact='905477d6a5d67de9ba7a48904ebafeb9b0fcd8bebe6431be3a65f3038cca8574'
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),exact,'exact independently derived native path required')
+  hike=readBorderHike(JSON.parse(bytes.toString('utf8')),hash,reviewedFixture.geometry_sha256)
+}
 
 const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c'
 const drillPackName = 'ORIGINS-Canonical-Drills-OFF.zip'
@@ -329,7 +364,7 @@ try {
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
-  if (zapdosServiceOnly || fulgarOnly) {
+  if (zapdosServiceOnly || fulgarOnly || stormcutOnly) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
@@ -539,6 +574,15 @@ try {
       await quitBot(returnee.bot, username)
     } else await quitBot(again.bot, username)
   }
+  if (stormcutOnly) {
+    const { bot } = await adopt(...realms[1])
+    const service = await stormfernMastery({ bot, command, enable, score, check: assert.ok, waitUntil, firstService:true })
+    const ctx = { bot, command, enable, score, check: assert.ok, waitUntil, confirmStance, verifyFloor:verifySurveyFloor }
+    const rank = await zapdosEarnFulgarLevel({ ...ctx, home:realms[1][3] },bot.username)
+    await enable('origins_canonical_survey:operator/disarm')
+    receipt.checks.stormcutHandline = { packSha256:stormcutHash, service, rank, ...await stormcutHandline(ctx) }
+    await quitBot(bot,bot.username)
+  }
   if (fulgarOnly) {
     const full = realms[1], second = ['QAFulgar2',...full.slice(1)]
     async function verifyPanelPress(port,[x,y,z]) {
@@ -744,6 +788,11 @@ try {
       ...await whiteoutPair({ ...ctx, wall:first.bot, vault:second.bot, outsider:outsider.bot }) }
     for (const player of [first,second,outsider]) await quitBot(player.bot,player.bot.username)
   }
+  if (iceglassShoulderOnly) {
+    const { bot }=await adopt(...realms[0])
+    receipt.checks.iceglassShoulderWalk=await iceglassShoulderWalk({bot,command,score,check:assert.ok,waitUntil})
+    await quitBot(bot,bot.username)
+  }
   if (whiteoutOnly) {
     receipt.scope = 'whiteout-roost-physical-only'
     const { bot } = await adopt(...realms[0])
@@ -755,6 +804,20 @@ try {
     const { bot } = await adopt(...realms[2])
     receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil, withBearing: hoistBearingOnly })
     await quitBot(bot, bot.username)
+  }
+  if (archiveHikeOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.archiveBorderHike=await archiveBorderHike({bot,rows:hike,command,score,check:assert.ok,waitUntil,confirmStance})
+    await quitBot(bot,bot.username)
+  }
+  if (archiveBorderParityOnly) {
+    receipt.checks.archiveBorderParity={}
+    for (const [i,realm] of ['articuno','zapdos','moltres'].entries()) {
+      const {bot}=await adopt(...realms[i])
+      receipt.checks.archiveBorderParity[realm]=await realmBorder({bot,command,score,
+        check:assert.ok,waitUntil,confirmStance,realm})
+      await quitBot(bot,bot.username)
+    }
   }
   if (foldedSlateBorderOnly) {
     const {bot}=await adopt(...realms[1])

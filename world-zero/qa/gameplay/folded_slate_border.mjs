@@ -1,27 +1,35 @@
-// Focused native physical projection of the real central–Zapdos border.
-const Y=75, Z=-99, WEST=208, EAST=238, BOUNDARY=[223,224]
-const xyz=(x)=>[x+.5,Y,Z+.5]
+// Exact short slices of the three authored neutral–realm seams.
+const ROUTES=Object.freeze({
+  zapdos:{region:'Folded Slate Road',profile:[2,2,2,1,0],user:'QAZapdos',y:75,z:-99,start:208,end:238,boundary:[223,224]},
+  articuno:{region:'Threshold–Stillwing',profile:[1,1,3,1,0],user:'QAArticuno',y:80,z:-227,start:-221,end:-225,boundary:[-222,-223],neutralTuff:[-221,-222]},
+  moltres:{region:'Redwater Join',profile:[3,3,4,1,0],user:'QAMoltres',y:79,z:301,start:-144,end:-153,boundary:[-147,-148]},
+})
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 
-export async function foldedSlateBorder({bot,command,score,check,waitUntil,confirmStance}) {
+export async function realmBorder({bot,command,score,check,waitUntil,confirmStance,realm}) {
+  check(Object.hasOwn(ROUTES,realm),'explicit reviewed authored border')
+  const {region,profile,user,y:Y,z:Z,start,end,boundary,neutralTuff=[]}=ROUTES[realm]
+  const min=Math.min(start,end), max=Math.max(start,end)
+  const ascending=end>start
+  const xyz=x=>[x+.5,Y,Z+.5]
   const name=bot.username
-  check(name==='QAZapdos'&&bot.game.gameMode==='adventure','ordinary Zapdos Adventure client')
+  check(name===user&&bot.game.gameMode==='adventure','ordinary matching Adventure client')
   const state=()=>Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
   const before=await state()
-  check(before.join(',')==='2,2,2,1,0','normally earned Zapdos home and Rogue class before border route')
+  check(before.join(',')===profile.join(','),'normally selected home and class before border route')
   const position=()=>bot.entity.position
   const floor=(x,y)=>{
     const p=position()
     return bot.blockAt(p.offset(x-p.x,y-p.y,Z-p.z))?.name
   }
-  const strip=()=>range(WEST,EAST).every(x=>floor(x,Y-1)==='polished_tuff'&&floor(x,Y)==='air'&&floor(x,Y+1)==='air')
+  const strip=()=>range(min,max).every(x=>floor(x,Y-1)===(neutralTuff.includes(x)?'tuff':'polished_tuff')&&floor(x,Y)==='air'&&floor(x,Y+1)==='air')
   const at=(x,tolerance=.48)=>bot.entity.onGround&&
     Math.abs(position().x-x-.5)<=tolerance&&Math.abs(position().z-Z-.5)<.34&&Math.abs(position().y-Y)<.08
 
   // Starting placement is not evidence of travel from Threshold Archive or a sanctuary.
-  await command('tp '+name+' '+xyz(WEST).join(' '))
-  await waitUntil(()=>at(WEST,.25)&&strip(),'loaded the exact dry 31-column Folded Slate crossing',18000)
-  await confirmStance(name,xyz(WEST))
+  await command('tp '+name+' '+xyz(start).join(' '))
+  await waitUntil(()=>at(start,.25)&&strip(),'loaded the exact dry crossing at '+region,18000)
+  await confirmStance(name,xyz(start))
   let corrections=0
   const forced=()=>corrections++
   bot.on('forcedMove',forced)
@@ -31,11 +39,12 @@ export async function foldedSlateBorder({bot,command,score,check,waitUntil,confi
     let outside=false
     const watch=()=>{
       const p=position()
-      if(!bot.entity.onGround||p.x<WEST+.1||p.x>EAST+.9||Math.abs(p.z-Z-.5)>.34||Math.abs(p.y-Y)>.08) outside=true
+      if(!bot.entity.onGround||p.x<min+.1||p.x>max+.9||Math.abs(p.z-Z-.5)>.34||Math.abs(p.y-Y)>.08) outside=true
       const x=Math.floor(p.x)
       if(samples.at(-1)!==x)samples.push(x)
     }
-    const pieces=to>from?[223,224,to]:[224,223,to]
+    const witnessed=from===start?boundary:[...boundary].reverse()
+    const pieces=[...witnessed,to]
     const sign=Math.sign(to-from)
     bot.on('physicsTick',watch)
     try {
@@ -55,18 +64,21 @@ export async function foldedSlateBorder({bot,command,score,check,waitUntil,confi
     check(samples.length===requiredOrder.length&&samples.every((x,i)=>x===requiredOrder[i]),
       'all expected columns were crossed on foot, exactly in order')
     return {from:xyz(from),to:xyz(to),distance:Math.abs(to-from),groundedColumns:samples,
-      boundaryWitness:sign>0?BOUNDARY:[...BOUNDARY].reverse(),serverConfirmedBoundaryBothSides:true}
+      boundaryWitness:witnessed,serverConfirmedBoundaryBothSides:true}
   }
   try {
-    const outward=await leg(WEST,EAST,range(WEST,EAST))
-    const returned=await leg(EAST,WEST,range(WEST,EAST).reverse())
+    const order=ascending?range(min,max):range(min,max).reverse()
+    const outward=await leg(start,end,order)
+    const returned=await leg(end,start,[...order].reverse())
     const after=await state()
     check(strip()&&!corrections&&before.join(',')===after.join(','),'untouched physical crossing and original profile')
-    return {region:'Folded Slate Road',localSeamOnly:true,fullArchiveSanctuaryJourneyVerified:false,twoWayDryCrossing:true,
-      ordinaryForwardControl:true,noJump:true,setupTeleport:xyz(WEST),forcedCorrections:corrections,outward,returned,
+    return {region,localSeamOnly:true,fullArchiveSanctuaryJourneyVerified:false,twoWayDryCrossing:true,
+      ordinaryForwardControl:true,noJump:true,setupTeleport:xyz(start),forcedCorrections:corrections,outward,returned,
       profileBefore:before,profileAfter:after,inventoryOrEconomyTested:false}
   } finally {
     bot.off('forcedMove',forced)
     bot.clearControlStates()
   }
 }
+
+export const foldedSlateBorder=ctx=>realmBorder({...ctx,realm:'zapdos'})

@@ -14,6 +14,7 @@ sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from articuno.stillwing_windlip import compose as stillwing_windlip
+from articuno.iceglass_calving_shoulder import compose as iceglass_calving
 from moltres.ashford_channel import independent_walk
 from moltres.emberwell_firecrest import compose as emberwell_firecrest
 from moltres.blackglass_bearing import compose as blackglass_bearing
@@ -26,7 +27,7 @@ from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None,hoist_bearing=False):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None,hoist_bearing=False,iceglass_shoulder=False):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -118,6 +119,14 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                                   named_sources['blackglass_l6'],
                                   dungeons/'blackglass'/'Blackglass-Hoist-L6-Proof.json',dry)
         dry.update(unpack(bearing[0]))
+    calving=None
+    if iceglass_shoulder:
+        if not dungeons or 'iceglass_relay' not in named_sources:
+            raise ValueError('--iceglass-calving-shoulder requires the exact canonical dungeon bundle')
+        calving=iceglass_calving(continent/'Continental-Masks.json.gz',
+                                 named_sources['iceglass_relay'],
+                                 dungeons/'iceglass'/'Iceglass-Relay-Geometry-Proof.json',dry)
+        dry.update(unpack(calving[0]))
     overlay=None
     if hunts:
         overlay=ember_wayfinding(continent/'Continental-Masks.json.gz',
@@ -181,6 +190,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             collar.write_text(json.dumps(bearing[2],separators=(',',':'))+'\n')
             # Same original column owner; the standard exporter still rejects any overlap.
             export_jobs[export_jobs.index(named_sources['blackglass_l6'])]=collar
+        if calving:
+            shoulder=Path(tmp)/'Iceglass-Calving-Shoulder-Sparse-Job.json'
+            shoulder.write_text(json.dumps(calving[0],separators=(',',':'))+'\n')
+            export_jobs.append(shoulder)
         if overlay:
             wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
             wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
@@ -217,6 +230,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     summary['emberwell_firecrest']=firecrest[1]
     summary['stormlee_rainshoe']=rainshoe[1]
     if bearing:summary['blackglass_hoist_bearing']=bearing[1]
+    if calving:summary['iceglass_calving_shoulder']=calving[1]
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if chalk:summary['rushwater_chalk_scar']=chalk[1]
@@ -236,5 +250,7 @@ if __name__=='__main__':
     p.add_argument('--server-jar',type=Path)
     p.add_argument('--hoist-bearing',action='store_true',
                    help='review-only additive geometry for the exact canonical Blackglass Anchor Gallery')
+    p.add_argument('--iceglass-calving-shoulder',action='store_true',
+                   help='review-only Articuno landform at the preserved Iceglass entrance')
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields,a.hoist_bearing),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields,a.hoist_bearing,a.iceglass_calving_shoulder),indent=2))

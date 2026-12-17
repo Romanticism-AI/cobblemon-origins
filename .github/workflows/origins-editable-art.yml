@@ -1,0 +1,39 @@
+name: ORIGINS editable art
+on:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/art/**'
+      - '.github/workflows/origins-editable-art.yml'
+  pull_request:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/art/**'
+      - '.github/workflows/origins-editable-art.yml'
+permissions:
+  contents: read
+jobs:
+  boulder-mace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Pillow==11.3.0
+      - name: Verify and export the non-installable Boulder Mace project
+        run: |
+          art="$RUNNER_TEMP/origins-boulder"
+          python3 -m unittest discover -s world-zero/art -p test_boulder_mace.py
+          python3 world-zero/art/boulder_mace.py --out "$art"
+          cp world-zero/art/BOULDER_MACE.md "$art/README.md"
+          cd "$art"
+          python3 -m zipfile -c "$RUNNER_TEMP/ORIGINS-Boulder-Mace-Editable.zip" README.md             boulder_mace.bbmodel boulder_mace_sprite_32.png assets
+          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Boulder-Mace-Editable.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Boulder-Mace-Editable
+          path: ${{ runner.temp }}/ORIGINS-Boulder-Mace-Editable.zip
+          retention-days: 14
+          if-no-files-found: error

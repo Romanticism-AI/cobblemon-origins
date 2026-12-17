@@ -8,6 +8,7 @@ from reviewed_rehearsal import PIN_FILE
 # Filename on the owned runner, expected focused scope, required evidence key.
 CASES={
   'fulgar':('Fulgar: dos jugadores, rótulos y retirada','fulgar-grounding-only','fulgarGrounding'),
+  'archive-borders':('Threshold Archive: las tres fronteras a pie','archive-border-parity-only','archiveBorderParity'),
   'folded-slate':('Folded Slate: cruce natural en ambos sentidos','folded-slate-border-only','foldedSlateBorder'),
   'stillwing-workbench':('Stillwing: capacidad, pago y reparación','stillwing-workbench-only','stillwingWorkbench'),
   'whiteout':('Whiteout: dos lectores y acuerdo con plazo','whiteout-local-articuno-survey-no-dungeon-authority','whiteoutPair'),

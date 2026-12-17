@@ -209,3 +209,26 @@ reviewed fresh rehearsal:
 ```sh
 bash world-zero/qa/gameplay/test_folded_slate_border.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
+
+The companion `test_archive_border_parity.sh` repeats the Folded Slate
+check with the same sandbox and independently selected profiles in all
+three realms. On exact hosted world `865e134a…`, the local spans were
+4 blocks for Threshold–Stillwing, 30 for Folded Slate Road and 9 for
+Redwater Join, in each direction. The player retained the same realm,
+class, level and XP. The server confirmed each side with no jump
+or position correction; setup placed each client once near its border.
+Unlike the realm-scale geometric route proof, these spans measure actual
+ordinary native movement, not the full journeys or realm sizing.
+
+For a future full route rehearsal, the read-only `archive_hike_plan.py`
+derives long routes from the actual Anvil blocks of an exact reviewed
+archive. It keeps both sides of each authored border, excludes water and
+non-full supports, and reserves extra overhead on both sides of a jump.
+It weighs turns and rises, so its lengths are not the minimum grid
+distances from the world generator. The exact hosted copy yields 1,539
+Articuno transitions, 1,337 Zapdos and 1,616 Moltres, all reversible
+geometrically. These are **route plans**, not long walks taken by clients.
+
+```sh
+python3 world-zero/qa/gameplay/archive_hike_plan.py REHEARSAL_ZIP NEW_PLAN_JSON
+```
