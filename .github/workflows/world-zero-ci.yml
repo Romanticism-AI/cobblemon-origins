@@ -94,6 +94,12 @@ jobs:
           python3 world-zero/build_continent_stage.py --output-dir world-zero/build/continent \
             --lab world-zero/build/articuno --java java
           python3 world-zero/continental/test_freight_and_outwash.py world-zero/build/continent/Continental-Masks.json.gz
+          python3 world-zero/continental/test_moraine_approach.py world-zero/build/continent/Continental-Masks.json.gz
+          python3 world-zero/continent/coverage_overlay.py world-zero/build/continent \
+            --output world-zero/build/continent/Continental-Coverage.svg
+          python3 world-zero/build_approach_stage.py --continent world-zero/build/continent \
+            --output-dir world-zero/build/approach
+          python3 world-zero/test_sparse_resource_binding.py world-zero/build/continent
       - name: Build optional signage and regional profession art
         run: |
           python3 world-zero/regional/build_waycraft_art.py --output world-zero/build/waycraft \
@@ -112,6 +118,9 @@ jobs:
             world-zero/LAB_EVIDENCE.md
             world-zero/ALPHA_GATES.md
             world-zero/build/continent/Continental-Relief.svg
+            world-zero/build/continent/Continental-Coverage.svg
+            world-zero/build/approach/Stillwing-Moraine-Approach-Proof.json
+            world-zero/build/approach/*/ORIGINS-Sparse-Terrain-Job.zip
             world-zero/build/continent/Continental-Audit.json
             world-zero/build/continent/Moraine-Seam-Proof.json
             world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip
