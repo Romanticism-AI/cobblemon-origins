@@ -1,0 +1,58 @@
+import copy
+import json
+import unittest
+
+from profession_chains import BASE, build, compile_graph
+from fishing_probe import build as fishing
+from realm_harvest import build as harvest
+
+
+class ProfessionTests(unittest.TestCase):
+    def setUp(self):
+        self.data=json.loads(BASE.read_text())
+        self.stations={'articuno':(188,76,490),'zapdos':(-893,88,873),'moltres':(1073,65,868)}
+
+    def test_graph_dormant_and_no_loops_or_free_conversion(self):
+        f=build(self.data)
+        self.assertEqual(f['tick'],'return 0\n')
+        for r in self.stations:
+            self.assertIn(f'add #{r} owrp_gate 0',f['load'])
+        bad=copy.deepcopy(self.data);bad['recipes'][0]['inputs']={'frostiron_brace':2}
+        with self.assertRaises(ValueError):compile_graph(bad)
+        bad=copy.deepcopy(self.data);bad['recipes'][0]['inputs']={'frostpine_timber':1}
+        with self.assertRaises(ValueError):compile_graph(bad)
+
+    def test_outputs_are_realm_matched_quality_conserving_use(self):
+        f=build(self.data,self.stations)
+        for key,value in f.items():
+            if not key.startswith('craft/'):continue
+            before,after=value.split('run give @s ',1)
+            self.assertIn(' run clear @s ',before)
+            self.assertIn('clear @s ',after)
+            q=int(key[-1])
+            self.assertIn(f'quality:{q}',before)
+            self.assertIn(f'quality:{q}',after)
+        self.assertIn('owzf.qualified',f['craft/frostiron_brace/1'])
+        self.assertIn('owze_dur 8',f['use/frostiron_brace/3'])
+        self.assertIn('owrh_uses3 10',f['use/cistern_fitting/1'])
+        self.assertIn('minecraft:speed 5',f['use/reedlock_poultice/3'])
+        self.assertNotIn('craft/meltwater_cake/1',f)
+        for q in (2,3):
+            self.assertIn('quality:1,gather:1b',f[f'sort/copper/{q}'])
+            self.assertIn(f'gather:1b,quality:{q}',f[f'sort/copper/{q}'])
+        self.assertLess(3*3,8+2*1)  # Three ore, three valid blows each; Q1 restores ten.
+        h=harvest([('moltres',(0,70,0),[((11,75,0),(10,75,0))])])
+        self.assertIn('owrh_uses3 matches 1..',h['hit/moltres'])
+        self.assertIn('remove @s owrh_uses3 1',h['hit/moltres'])
+
+    def test_fishing_pith_path_and_cook_are_separately_disabled(self):
+        fish=fishing(((198,63,334),(198,65,335),'Psyduck',(198,65,340)))
+        self.assertIn('if score #pith owrfish_gate matches 1',fish['signal'])
+        self.assertIn('if block 198 65 340 minecraft:sugar_cane',fish['signal'])
+        self.assertIn('set #pith owrfish_stock 600',fish['pith'])
+        self.assertNotIn('summon','\n'.join(fish.values()))
+        f=build(self.data,self.stations,cook_source=True)
+        self.assertIn('owrfish_seen matches 1',f['craft/meltwater_cake/1'])
+        self.assertIn('river_pith',f['craft/meltwater_cake/1'])
+
+if __name__=='__main__':unittest.main()

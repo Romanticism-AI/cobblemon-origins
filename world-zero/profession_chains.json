@@ -1,0 +1,253 @@
+{
+  "schema": "origins.professions.recipes/1",
+  "tiers": [
+    1,
+    2
+  ],
+  "collection": {
+    "Miner": {
+      "common": "fixed_authored_shared",
+      "rare": "dynamic_curated_inactive",
+      "quality": [
+        1,
+        2,
+        3
+      ],
+      "source": "verified_ore"
+    },
+    "Lumberjack": {
+      "common": "fixed_authored_shared",
+      "rare": "dynamic_curated_inactive",
+      "quality": [
+        1,
+        2,
+        3
+      ],
+      "source": "verified_tree"
+    },
+    "Herbalist": {
+      "common": "fixed_authored_shared",
+      "rare": "dynamic_curated_inactive",
+      "quality": [
+        1,
+        2,
+        3
+      ],
+      "source": "verified_plant"
+    },
+    "Skinning": {
+      "common": "encounter_receipt_inactive",
+      "rare": "encounter_receipt_inactive",
+      "quality": null,
+      "source": "eligible_authoritative_receipt_only"
+    },
+    "Fishing": {
+      "common": "cast_observation_only",
+      "rare": "inactive",
+      "quality": null,
+      "source": "approved_water_probe"
+    }
+  },
+  "items": {
+    "frostpine_timber": {
+      "base": "stick",
+      "tier": 1,
+      "realm": "articuno",
+      "producer": "Lumberjack",
+      "external": "stillwing:{timber:1b,quality:%q}"
+    },
+    "frostiron_ingot": {
+      "base": "iron_ingot",
+      "tier": 2,
+      "realm": "articuno",
+      "producer": "Blacksmith",
+      "external": "origins_forge:{realm:1,ingot:1b,quality:%q}"
+    },
+    "stormfern_fiber": {
+      "base": "string",
+      "tier": 1,
+      "realm": "zapdos",
+      "producer": "Herbalist",
+      "external": "origins_realm_harvest:{realm:2,gather:1b,quality:%q}"
+    },
+    "blackglass_copper": {
+      "base": "raw_copper",
+      "tier": 1,
+      "realm": "moltres",
+      "producer": "Miner",
+      "external": "origins_realm_harvest:{realm:3,gather:1b,quality:%q}"
+    },
+    "frostiron_brace": {
+      "base": "iron_ingot",
+      "name": "Frostiron Brace",
+      "cmd": 423240,
+      "tier": 2,
+      "realm": "articuno",
+      "producer": "Artisan"
+    },
+    "stormfern_wrap": {
+      "base": "paper",
+      "name": "Stormfern Wrap",
+      "cmd": 423241,
+      "tier": 1,
+      "realm": "zapdos",
+      "producer": "Artisan"
+    },
+    "reedlock_poultice": {
+      "base": "paper",
+      "name": "Reedlock Poultice",
+      "cmd": 423242,
+      "tier": 1,
+      "realm": "zapdos",
+      "producer": "Alchemist"
+    },
+    "blackglass_rivet": {
+      "base": "copper_ingot",
+      "name": "Blackglass Rivet",
+      "cmd": 423243,
+      "tier": 1,
+      "realm": "moltres",
+      "producer": "Blacksmith"
+    },
+    "cistern_fitting": {
+      "base": "copper_ingot",
+      "name": "Cistern Fitting",
+      "cmd": 423244,
+      "tier": 1,
+      "realm": "moltres",
+      "producer": "Artisan"
+    },
+    "meltwater_cake": {
+      "base": "bread",
+      "name": "Meltwater Trail Cake",
+      "cmd": 423245,
+      "tier": 1,
+      "realm": "articuno",
+      "producer": "Cook"
+    },
+    "river_pith": {
+      "base": "wheat",
+      "tier": 1,
+      "realm": "articuno",
+      "producer": "Fishing",
+      "external": "origins_seed:{key:\"river_pith\",quality:%q}"
+    },
+    "cured_hide": {
+      "base": "leather",
+      "tier": 1,
+      "realm": "articuno",
+      "producer": "Skinning",
+      "external": "origins_skin:{key:\"cured_hide\"}",
+      "quality": null
+    },
+    "frostpine_binding": {
+      "base": "string",
+      "name": "Frostpine Binding",
+      "cmd": 423246,
+      "tier": 1,
+      "realm": "articuno",
+      "producer": "Artisan"
+    }
+  },
+  "recipes": [
+    {
+      "id": "frostiron_brace",
+      "code": 10,
+      "realm": "articuno",
+      "profession": "Artisan",
+      "tier": 2,
+      "inputs": {
+        "frostpine_timber": 1,
+        "frostiron_ingot": 1
+      },
+      "output": "frostiron_brace"
+    },
+    {
+      "id": "stormfern_wrap",
+      "code": 20,
+      "realm": "zapdos",
+      "profession": "Artisan",
+      "tier": 1,
+      "inputs": {
+        "stormfern_fiber": 2
+      },
+      "output": "stormfern_wrap"
+    },
+    {
+      "id": "reedlock_poultice",
+      "code": 30,
+      "realm": "zapdos",
+      "profession": "Alchemist",
+      "tier": 1,
+      "inputs": {
+        "stormfern_wrap": 1,
+        "stormfern_fiber": 1
+      },
+      "output": "reedlock_poultice"
+    },
+    {
+      "id": "blackglass_rivet",
+      "code": 40,
+      "realm": "moltres",
+      "profession": "Blacksmith",
+      "tier": 1,
+      "inputs": {
+        "blackglass_copper": 2
+      },
+      "output": "blackglass_rivet"
+    },
+    {
+      "id": "cistern_fitting",
+      "code": 50,
+      "realm": "moltres",
+      "profession": "Artisan",
+      "tier": 1,
+      "inputs": {
+        "blackglass_rivet": 1,
+        "blackglass_copper": 1
+      },
+      "output": "cistern_fitting"
+    },
+    {
+      "id": "meltwater_cake",
+      "code": 60,
+      "realm": "articuno",
+      "profession": "Cook",
+      "tier": 1,
+      "inputs": {
+        "river_pith": 2
+      },
+      "output": "meltwater_cake",
+      "requires": "observed_fishing",
+      "dormant_source": true
+    },
+    {
+      "id": "frostpine_binding",
+      "code": 110,
+      "realm": "articuno",
+      "profession": "Artisan",
+      "tier": 1,
+      "inputs": {
+        "cured_hide": 1,
+        "frostpine_timber": 1
+      },
+      "output": "frostpine_binding",
+      "requires": "skinning",
+      "dormant_source": true
+    }
+  ],
+  "uses": {
+    "frostiron_brace": {
+      "code": 70,
+      "effect": "frostpine_maintenance"
+    },
+    "reedlock_poultice": {
+      "code": 80,
+      "effect": "short_speed"
+    },
+    "cistern_fitting": {
+      "code": 90,
+      "effect": "ashford_maintenance"
+    }
+  }
+}

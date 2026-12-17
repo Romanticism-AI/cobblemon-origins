@@ -1,0 +1,181 @@
+"""Conservative recipe graph compiler; disabled until a live realm opts in."""
+import argparse
+import json
+from pathlib import Path
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+from realm_harvest import dry_reachable, resolve
+from stillwing_economy import snbt_string
+
+N='origins_professions'
+REALM={'articuno':1,'zapdos':2,'moltres':3}
+FORGE='@s[tag=owzf.qualified,scores={owzf_mining=1..}]'
+BASE=Path(__file__).with_name('profession_chains.json')
+
+def compile_graph(data):
+    if data['schema']!='origins.professions.recipes/1':raise ValueError('Unknown graph')
+    items=data['items']; recipes=data['recipes']; used=set();made={}
+    identifiers=[i['cmd'] for i in items.values() if 'cmd' in i]
+    if len(identifiers)!=len(set(identifiers)) or any(not 423240<=v<=423248 for v in identifiers):raise ValueError('Reserved items only')
+    for rec in recipes:
+        code=rec['code']
+        if type(code) is not int or (not 10<=code<=110 or code==100) or code%10 or code in used:raise ValueError('Bad recipe code')
+        used.add(code)
+        out=rec['output']; target=items[out]
+        if out in made or 'external' in target or target['producer']!=rec['profession'] or target['realm']!=rec['realm'] or target['tier']!=rec['tier']:
+            raise ValueError('Invalid output identity')
+        if not rec['inputs'] or any(type(n) is not int or n<1 for n in rec['inputs'].values()) or sum(rec['inputs'].values())<2:
+            raise ValueError('No empty, free or neutral conversion')
+        if all(items[k].get('quality','graded') is None for k in rec['inputs']):raise ValueError('An ungraded-only input set cannot establish crafted grade')
+        for k in rec['inputs']:
+            i=items[k]
+            if i['realm']!=rec['realm'] or i['tier']>rec['tier']:raise ValueError('Realm or tier mixing')
+        made[out]=rec
+    def visit(k,stack):
+        if k in stack:raise ValueError('Recipe cycle')
+        if k not in made:
+            if 'external' not in items[k]:raise ValueError('Missing source')
+            return
+        for child in made[k]['inputs']:visit(child,(*stack,k))
+    for k in made:visit(k,())
+    for k,use in data['uses'].items():
+        if k not in made or use['code'] in used or use['code']%10 or use['code']>=100:raise ValueError('Use collision or undefined producer')
+        used.add(use['code'])
+    return data
+
+def pred(data,key,q):
+    a=data['items'][key]
+    tags=a.get('external',f'origins_craft:{{key:"{key}",quality:%q}}').replace('%q',str(q))
+    return f'minecraft:{a["base"]}[custom_data~{{{tags}}}]'
+
+def result(data,key,q):
+    a=data['items'][key];text=snbt_string(json.dumps({'text':a['name']+f' Q{q}'},ensure_ascii=False))
+    return f'minecraft:{a["base"]}[custom_model_data={a["cmd"]},custom_data={{origins_craft:{{key:"{key}",quality:{q}}}}},custom_name={text}]'
+
+def build(data,stations=None,*,cook_source=False,skin_source=False):
+    compile_graph(data)
+    f={}
+    def fn(k,*v):f[k]='\n'.join(v)+'\n'
+    def say(msg):return 'tellraw @s '+json.dumps({'text':msg},ensure_ascii=False)
+    def call(name):return f'function {N}:{name}'
+    fn('load','scoreboard objectives add owrp_input trigger','scoreboard objectives add owrp_ok dummy',
+       'scoreboard objectives add owrp_hide_ok dummy','scoreboard objectives add owrp_hide_paid dummy','scoreboard players add #skinning owrp_gate 0',
+       'scoreboard objectives add owrp_count dummy','scoreboard objectives add owrp_gate dummy','scoreboard objectives add owrp_rank1 dummy',
+       'scoreboard objectives add owrp_rank2 dummy','scoreboard objectives add owrp_rank3 dummy',
+       *[f'scoreboard players add #{r} owrp_gate 0' for r in REALM])
+    # Trusted native encounter adapter can set owrp_hide_ok=1 once after a
+    # unique authoritative receipt. No player trigger routes here.
+    fn('bridge/skinning',
+       'execute unless score #skinning owrp_gate matches 1 run return 0',
+       'execute unless score #build owz_state matches 2 run return 0','execute unless dimension minecraft:overworld run return 0',
+       'execute unless entity @s[gamemode=adventure,scores={owz_realm=1,owrp_hide_ok=1}] run return 0',
+       'execute if score @s owrp_hide_paid matches 1.. run return 0',
+       'execute unless function origins_professions:skin_space run return 0',
+       'execute store success score @s owrp_ok run give @s minecraft:leather[custom_data={origins_skin:{key:"cured_hide"}}] 1',
+       'execute unless score @s owrp_ok matches 1 run return 0',
+       'scoreboard players set @s owrp_hide_ok 0','scoreboard players set @s owrp_hide_paid 1')
+    skin_slots=[f'{kind}.{i}' for kind,n in [('hotbar',9),('inventory',27)] for i in range(n)]
+    fn('skin_space','scoreboard players set @s owrp_ok 0',
+       *[f'execute unless items entity @s {slot} * run scoreboard players set @s owrp_ok 1' for slot in skin_slots],
+       'return run scoreboard players get @s owrp_ok')
+    if not stations:
+        fn('tick','return 0')
+        return f
+    for realm,xyz in stations.items():
+        r=REALM[realm];x,y,z=xyz
+        station=f'x={x+.5},y={y},z={z+.5},distance=..3'
+        commands=['scoreboard players enable @s owrp_input']
+        for rec in data['recipes']:
+            if rec['realm']!=realm or (rec.get('dormant_source') and not (skin_source if rec.get('requires')=='skinning' else cook_source)):continue
+            k=rec['id']
+            for q in (1,2,3):
+                cmds=[]
+                if rec.get('requires')=='observed_fishing':cmds.append('execute unless score @s owrfish_seen matches 1 run return 0')
+                if rec['tier']==2:cmds.append(f'execute unless entity {FORGE} run return run '+say('Tier II workshop qualification required.'))
+                for ingredient,count in rec['inputs'].items():
+                    cmds.extend([f'execute store result score @s owrp_count run clear @s {pred(data,ingredient,q)} 0',
+                      f'execute unless score @s owrp_count matches {count}.. run return run '+say(f'Need {count} {ingredient} Q{q}.')])
+                cmds.extend([f'execute unless function {N}:space run return run '+say('Make room for the crafted item.'),
+                    f'execute store success score @s owrp_ok run give @s {result(data,rec["output"],q)} 1',
+                    'execute unless score @s owrp_ok matches 1 run return 0',
+                    *[f'clear @s {pred(data,ingredient,q)} {count}' for ingredient,count in rec['inputs'].items()],
+                    f'scoreboard players add @s owrp_rank{r} 1',say(f'{data["items"][rec["output"]]["name"]} Q{q} crafted.')])
+                fn(f'craft/{k}/{q}',*cmds)
+                commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {rec["code"]+q} run '+call(f'craft/{k}/{q}'))
+        if realm=='moltres':
+            # One-way sorting lets a starter sustain the Q1 loop after any mix of
+            # naturally harvested grades; preserves item count and cannot upgrade.
+            for q in (2,3):
+                before=pred(data,'blackglass_copper',q)
+                txt=snbt_string(json.dumps({'text':'Blackglass Copper Q1'}))
+                low=f'minecraft:raw_copper[custom_model_data=423233,custom_data={{origins_realm_harvest:{{realm:3,quality:1,gather:1b}}}},custom_name={txt}]'
+                fn(f'sort/copper/{q}',
+                   f'execute store result score @s owrp_count run clear @s {before} 0',
+                   'execute unless score @s owrp_count matches 1.. run return 0',
+                   f'execute unless function {N}:space run return 0',
+                   'execute store success score @s owrp_ok run give @s '+low+' 1',
+                   'execute unless score @s owrp_ok matches 1 run return 0',
+                   f'clear @s {before} 1',say('Sorted one higher-grade copper into Q1; its old grade was consumed.'))
+                commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {100+q} run '+call(f'sort/copper/{q}'))
+        for k,use in data['uses'].items():
+            if data['items'][k]['realm']!=realm:continue
+            for q in (1,2,3):
+                payload=pred(data,k,q)
+                cmds=[f'execute unless items entity @s weapon.offhand {payload} run return 0']
+                effect=use['effect']
+                if effect=='frostpine_maintenance':
+                    cmds+=['execute unless items entity @s weapon.mainhand minecraft:wooden_axe[custom_data~{stillwing:{tool:1b}}] run return 0',
+                           'execute unless score @s owze_dur matches 0..11 run return 0',f'clear @s {payload} 1',
+                           f'scoreboard players add @s owze_dur {2+2*q}',
+                           'execute if score @s owze_dur matches 13.. run scoreboard players set @s owze_dur 12']
+                elif effect=='ashford_maintenance':
+                    cmds+=['execute unless items entity @s weapon.mainhand minecraft:wooden_pickaxe[custom_data~{origins_realm_harvest:{realm:3,tier:1,tool:1b}}] run return 0',
+                           'execute unless score @s owrh_uses3 matches 0..11 run return 0',f'clear @s {payload} 1',
+                           f'scoreboard players add @s owrh_uses3 {8+2*q}',
+                           'execute if score @s owrh_uses3 matches 13.. run scoreboard players set @s owrh_uses3 12']
+                elif effect=='short_speed':
+                    cmds += [f'clear @s {payload} 1',f'effect give @s minecraft:speed {2+q} 0 true']
+                else:raise ValueError('Unapproved use handler')
+                fn(f'use/{k}/{q}',*cmds,say('Used one prepared item.'))
+                commands.append(f'execute if score @s owrp_input matches {use["code"]+q} run '+call(f'use/{k}/{q}'))
+        fn('player/'+realm,*commands,'scoreboard players set @s owrp_input 0')
+    slots=[f'{kind}.{i}' for kind,n in [('hotbar',9),('inventory',27)] for i in range(n)]
+    fn('space','scoreboard players set @s owrp_ok 0',
+       *[f'execute unless items entity @s {slot} * run scoreboard players set @s owrp_ok 1' for slot in slots],
+       'return run scoreboard players get @s owrp_ok')
+    fn('tick',*[f'execute if score #build owz_state matches 2 if score #{r} owrp_gate matches 1 as @a[gamemode=adventure,scores={{owz_realm={REALM[r]}}}] at @s if dimension minecraft:overworld run '+call('player/'+r) for r in stations])
+    return f
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('output',type=Path)
+    p.add_argument('--composition',type=Path)
+    p.add_argument('--sites',type=Path)
+    p.add_argument('--articuno',type=Path)
+    p.add_argument('--articuno-proof',type=Path)
+    p.add_argument('--fish-pith',action='store_true',help='Allow Cook routes only with the optional verified Meltwater byproduct pack')
+    p.add_argument('--skinning-receipt',action='store_true',help='Compile candidate Artisan hide recipe; does not enable receipt bridge')
+    a=p.parse_args()
+    params=(a.composition,a.sites,a.articuno,a.articuno_proof)
+    if any(params) and not all(params):p.error('Provide all four geometry-anchored inputs, or build dormant.')
+    stations={}
+    if all(params):
+        manifest=json.loads(a.composition.read_text()); auth=json.loads(a.sites.read_text())
+        for realm,station,_ in resolve(manifest,auth,a.composition.parent):stations[realm]=station
+        from hashlib import sha256
+        g=a.articuno.read_bytes()
+        proof=json.loads(a.articuno_proof.read_text())
+        if proof['geography_sha256']!=sha256(g).hexdigest() or len(proof['reachable_feet'])<1:
+            p.error('Forge placement proof does not match supplied Articuno geometry.')
+        station=tuple(proof['reachable_feet'][0]);dry_reachable(json.loads(g),[station])
+        districts=[d for d in manifest['districts'] if d['realm']=='articuno' and d['status']=='existing']
+        if len(districts)!=1 or districts[0]['size']!=[json.loads(g)['width'],json.loads(g)['depth']]:
+            p.error('The composition lacks the exact Articuno extent; do not silently bind other realms.')
+        dx,dz=districts[0]['origin'];stations['articuno']=(station[0]+dx,station[1],station[2]+dz)
+    if (a.fish_pith or a.skinning_receipt) and not stations:p.error('Cook routes require actual station/terrain proofs.')
+    f=build(json.loads(BASE.read_text()),stations,cook_source=a.fish_pith,skin_source=a.skinning_receipt)
+    with ZipFile(a.output,'w',ZIP_DEFLATED) as z:
+        def write(name,data):z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),data,ZIP_DEFLATED,compresslevel=9)
+        write('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS · Profession chains, disabled by default'}}))
+        for tag in ('load','tick'):write(f'data/minecraft/tags/function/{tag}.json',json.dumps({'values':[N+':'+tag]}))
+        for k,v in sorted(f.items()):write(f'data/{N}/function/{k}.mcfunction',v)
+if __name__=='__main__':main()

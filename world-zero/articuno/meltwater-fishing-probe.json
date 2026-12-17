@@ -25,6 +25,11 @@
   },
   "district": "articuno",
   "geometry_sha256": "1198ee2e4597337e9a5a8f1578d435ff4200a24eaef617230110c9825a133da5",
+  "pith_source": [
+    198,
+    65,
+    340
+  ],
   "schema": "origins.fishing-probe.v1",
   "scope": "private placement only; never activates realm or fishing",
   "water": [
