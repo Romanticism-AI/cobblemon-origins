@@ -7,6 +7,8 @@ import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
+import { gantryWalk } from './gantry_walk.mjs'
+import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 
 const [rawRoot, output] = process.argv.slice(2)
 assert.ok(rawRoot && output && process.argv.length === 4, 'run.mjs FRESH_FIXTURE REPORT_JSON')
@@ -115,7 +117,8 @@ try {
   }
   assert.ok(passes, 'Could not arm entry without players in the official world')
   assert.equal(await score('#armed', 'owpa_gate'), 1)
-  command('function origins_canonical_arrival:operator/set_entry_spawn')
+  await enable('origins_canonical_arrival:operator/set_entry_spawn')
+  await prepareStormfern({ command, enable, score, waitUntil })
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
@@ -162,7 +165,24 @@ try {
     await message('Your class is already bound.')
     assert.equal(await score(username, 'owzp_class'), roleId)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
-    if (code === 1) receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+    if (code === 1) {
+      let died = false, respawned = false
+      bot.once('death', () => { died = true })
+      bot.once('spawn', () => { respawned = true })
+      // Set up a controlled fall over the archive. Gravity and the client
+      // respawn packet are real; no /kill, no health/score/respawn injection.
+      command(`tp ${username} ${archive[0]} 150 ${archive[2]}`)
+      await awaiting(() => died, 'native death from test-fixture fall')
+      await awaiting(() => respawned && near(bot, position), 'respawn at bound Stillwing Sanctuary')
+      assert.equal(await score(username, 'owz_realm'), code)
+      assert.equal(await score(username, 'owzp_class'), roleId)
+      assert.equal(await score(username, 'owca_death'), 0)
+      receipt.checks[name].fallRespawn = { controlledSetup: true, vanillaDeath: true, returnedHome: true }
+      // Re-use the normal arrival protection timeout rather than altering it.
+      await sleep(4500)
+      receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+    }
+    if (code === 2) receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
     await quitBot(bot, username)
     const again = joinBot(username)
     await again.awaiting(() => again.spawned() && near(again.bot, position), 'rejoin at persisted home checkpoint')
@@ -174,6 +194,7 @@ try {
       assert.equal(await score(username, 'owzp_pt'), 1)
     }
     receipt.checks[name].persistedOnReconnect = true
+    if (code === 3) receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
     await quitBot(again.bot, username)
   }
   command('function ' + entry + 'stop')

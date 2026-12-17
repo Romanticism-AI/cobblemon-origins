@@ -25,6 +25,10 @@ class HeadlessEvidence(TestCase):
 online-mode=true
 white-list=true
 enforce-whitelist=true
+enforce-secure-profile=true
+query.port=25565
+rcon.port=25575
+rcon.password=
 enable-query=false
 enable-rcon=false
 enable-command-block=false
@@ -94,7 +98,7 @@ resource-pack-sha1=
                 file.write_bytes(original)
         props=self.root/"server.properties"
         baseline=props.read_text()
-        for invalid in ("server-ip=0.0.0.0","online-mode=false","enable-rcon=true"):
+        for invalid in ("server-ip=0.0.0.0","online-mode=false","enforce-secure-profile=false","enable-rcon=true"):
             name=invalid.split("=")[0]
             props.write_text("\n".join(invalid if l.startswith(name+"=") else l for l in baseline.splitlines()))
             self.assertRaises(ValueError,self.audit,self.good)

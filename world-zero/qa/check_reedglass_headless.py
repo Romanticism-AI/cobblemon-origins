@@ -30,7 +30,7 @@ def properties(path):
         if not line or line.startswith("#"):
             continue
         name, sep, val = line.partition("=")
-        require(sep and re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", name) and name not in result,
+        require(sep and re.fullmatch(r"[A-Za-z][A-Za-z0-9.-]*", name) and name not in result,
                 "ambiguous server.properties")
         result[name] = val
     return result
@@ -57,7 +57,7 @@ def inspect(root, console_log, sidecar_sha256):
     require(re.fullmatch(r"[0-9a-f]{64}", sidecar_sha256), "expected retained exact sidecar digest")
     props = properties(root / "server.properties")
     must = {"server-ip": "127.0.0.1", "online-mode": "true",
-            "white-list": "true", "enforce-whitelist": "true",
+            "white-list": "true", "enforce-whitelist": "true", "enforce-secure-profile": "true",
             "enable-query": "false", "enable-rcon": "false", "enable-command-block": "false"}
     require(all(props.get(k)==v for k,v in must.items()), "not the isolated online rehearsal")
     level = props.get("level-name", "")

@@ -13,10 +13,17 @@ clases y el rechazo de cambios. En Articuno comprueba la emisión de una
 herramienta, nueve golpes de extracción contra tres nodos, el rechazo de
 una segunda extracción de un nodo agotado, una receta y su consumo al
 pagar una reparación, XP de nivel 1 a 3 sin inyectar scores ni ítems, y
-el rechazo de un talento futuro y de cambiar una rama ya elegida. Comprueba
-que los perfiles sobreviven a una reconexión. Las posiciones del circuito de
+el rechazo de un talento futuro y de cambiar una rama ya elegida. En
+Zapdos recoge tres fibras de Stormfern y obtiene un vendaje y un cataplasma
+reales a través de Artisan y Alchemist, verificando que las recetas rechazan
+rango insuficiente y falta de insumos sin otorgar XP de clase. Comprueba
+que los perfiles sobreviven a una reconexión. En Articuno también se provoca
+una caída de prueba y se comprueba la muerte y la reaparición reales. En
+Moltres el bot camina cinco bloques de ida y cinco de vuelta sobre Cinder
+Survey Gantry, con confirmación del servidor y sin teletransporte durante
+la caminata. Las posiciones del circuito de
 profesión se colocan con consola sobre puntos revisados: no es una prueba de
-recorrido, reaparición por muerte, ni de la calidad visual del mapa.
+recorrido completo ni de la calidad visual del mapa.
 
 La copia de CI se destruye al terminar. Escucha sólo en `127.0.0.1` con un
 puerto temporal, no autentica cuentas y no incluye el pack de señales que

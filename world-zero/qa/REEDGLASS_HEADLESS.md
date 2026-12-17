@@ -31,6 +31,12 @@ exact native sidecar is optional, not in the ordinary player/mod bundles.
    text is **not** authenticated player, native receipt, or victory evidence.
    Unit tests use labeled mock log grammar and mock file digests.
 
+GitHub Actions runs this with `qa/run_reedglass_headless.py` using the same
+rehearsal archive as the separate Vanilla check. It publishes only
+`ORIGINS-Fabric-Reedglass-No-Client-Evidence` (not a world, key, binary,
+or log). If a source hash changes, the test rejects it instead of
+lowering the native trust boundary.
+
 ## Positive real-client test is separate and still open
 
 Minecraft's native completion guard checks dedicated online mode, current

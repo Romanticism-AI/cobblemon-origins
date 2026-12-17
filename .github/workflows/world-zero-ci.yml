@@ -9,7 +9,7 @@ permissions:
 jobs:
   articuno:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -292,6 +292,30 @@ jobs:
         with:
           name: ORIGINS-Vanilla-Bot-Gameplay-Evidence
           path: ${{ runner.temp }}/origins-vanilla-bot-proof.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Verify the locked native Reedglass Fabric listener without players
+        run: |
+          B="$RUNNER_TEMP/origins-fabric-native"
+          mkdir -p "$B/mods"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.2/server/jar \
+            --output "$B/fabric-server.jar"
+          curl --fail --silent --show-error --location --retry 2 \
+            'https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar' \
+            --output "$B/mods/fabric-api-0.116.19+1.21.1.jar"
+          curl --fail --silent --show-error --location --retry 2 \
+            'https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar' \
+            --output "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
+          python3 world-zero/qa/run_reedglass_headless.py \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip "$B" \
+            "$RUNNER_TEMP/origins-guardian/private-guardian-OFF.jar" \
+            world-zero/build/dungeons/reedglass "$RUNNER_TEMP/origins-fabric-no-client-proof.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Fabric-Reedglass-No-Client-Evidence
+          path: ${{ runner.temp }}/origins-fabric-no-client-proof.json
           retention-days: 14
           if-no-files-found: warn
       - name: Verify the separate opt-in Frostpine native pilot
