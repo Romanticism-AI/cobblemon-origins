@@ -27,6 +27,12 @@ jobs:
             --checkpoint 'Lee Overlook=112,94,168' --checkpoint 'Shelterwood Pass=96,82,223'
       - run: python3 world-zero/export_minecraft.py world-zero/build/Stillwing-Sanctuary.json --output-dir world-zero/build/stillwing
       - run: python3 world-zero/qa/check_stillwing_pack.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Parse shipped commands and world preset with Minecraft Java 1.21.1
+        run: python3 world-zero/qa/verify_with_minecraft.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
       - name: Verify the shipped datapack exactly matches emitted files
         run: |
           python3 - <<'PY'

@@ -62,3 +62,11 @@ force-gamemode=false
 **Primero**, desde la consola, ejecuta `function origins_zero:admin/build` con todos los clientes desconectados. Espera a que `scoreboard players get #build owz_state` devuelva 2. El terreno de 320 × 256 se carga por ventanas de hasta 128 chunks. Conserva cargados solo los chunks de las anclas de los santuarios construidos. **Después**, entra con una cuenta sin permisos de operador. El menú aparece en espera neutral, en espectador, fuera del terreno; no es un reino jugable. `/trigger owz_realm_pick set 10` elige Articuno si su ancla actual es segura. Los códigos 20 (Zapdos) y 30 (Moltres) informan que no está abierto, sin asignar reino o traslado. El servidor fija el punto personal de reaparición y pasa al jugador a Adventure solo al llegar correctamente a su santuario. El reino persiste al reconectar y no permite selección duplicada.
 
 Al morir, el servidor revalida el ancla del reino elegido en el Overworld. Si está obstruida, conserva el reino y espera en espectador, sin enviar a otro reino. Esta protección comprueba colisión básica del ancla; **no** simula PvP, elimina mobs, otorga invulnerabilidad ni certifica que un cliente Fabric conserve el estado tras reiniciar. Prueba esos escenarios en una instancia que ya estés autorizado a ejecutar. No añadas el pack a una partida existente.
+
+## Compatibility check using the real 1.21.1 data parser
+
+```sh
+python3 world-zero/qa/verify_with_minecraft.py build/world-zero-java/ORIGINS-World-Zero-1.21.1.zip
+```
+
+Requires JDK 21 and downloads the exact official Minecraft Java 1.21.1 JAR (or accepts a local copy with `--server-jar`). It checks the pinned SHA-256, calls Minecraft's native function parser and decodes the void world preset against the vanilla registry. It rejects invalid commands and block states before a new package is delivered. This check neither starts a server nor executes the generated commands. It does not replace the in-game import, reconnect and death tests or the visual review.
