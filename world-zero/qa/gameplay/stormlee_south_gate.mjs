@@ -1,3 +1,4 @@
+import { freightRoadWalk } from './stormlee_freight_road.mjs';
 // Continue the real journal at Levee Desk; the first leg established stage 2.
 const GATE=[672.5,76,320.5];
 const BEND=[672.5,79,301.5];
@@ -69,16 +70,19 @@ export async function southGateWalk({bot,check,score,waitUntil,messages}) {
     check(ticks>=70&&[79,78,77,76].every(y=>heights.has(y))&&
       Array.from({length:20},(_,i)=>301+i).every(z=>ramp.has(z)),
     'traversed each ramp column and grounded on four different heights without jumping on descent');
+    bot.off('physicsTick',physics);
+    const freightRoad=await freightRoadWalk({bot,check,score,waitUntil,messages});
+    bot.on('physicsTick',physics);
     ascending=true;
     await go(BEND,-1);
     check(jumps.size===3,'return climbed the same three grade changes with normal client jumps');
-    check(await score(USER,'owdsc_stormtrail')===3,'return did not advance the journal');
+    check(await score(USER,'owdsc_stormtrail')===5,'return did not advance beyond Upper Freight Bend');
     check(await score(USER,'owzp_xp')===0,'gate and return granted no XP');
     check(!forced&&!leftLane,'no forced displacement before final confirmation');
     return { deskToGate:true,advancedExactlyOneCheckpoint:true,freightRoadPromptVisible:true,
       rampSpan:19,verticalDescent:3,descentTicks:ticks,descentGroundHeights:[...heights],
       traversedRampColumns:ramp.size,returnedUpSameRamp:true,returnJumpCount:jumps.size,
-      grantXp:false,teleportsDuringWalk:forced };
+      grantXp:false,teleportsDuringWalk:forced,freightRoad };
   } finally {
     bot.off('physicsTick',physics);
     bot.off('forcedMove',correction);

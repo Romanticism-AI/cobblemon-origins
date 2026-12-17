@@ -100,6 +100,29 @@ def summary(vanilla, fabric):
                        and gate.get('grantXp') is False and gate.get('teleportsDuringWalk') == 0)
     rows.append(('Stormlee: South Court Gate, descenso y regreso por la misma rampa',
                  result(bool(vanilla), gate_passed)))
+    freight = gate.get('freightRoad') if isinstance(gate, dict) else None
+    freight_passed = None
+    if isinstance(freight, dict):
+        freight_passed = (freight.get('gateToFreight') is True and freight.get('returnedToGate') is True
+                          and freight.get('rampSpan') == 16 and freight.get('columnsCrossed') == 17
+                          and freight.get('stageBefore') == 3 and freight.get('stageAfter') == 4
+                          and freight.get('outboundJumpCount') == 3 and freight.get('returnJumpCount') == 1
+                          and freight.get('grantXp') is False and freight.get('teleportsOrCorrections') == 0)
+    rows.append(('Stormlee: South Court Gate a Freight Road y regreso',
+                 result(bool(vanilla), freight_passed)))
+    upper = freight.get('upperFreight') if isinstance(freight, dict) else None
+    upper_passed = None
+    if isinstance(upper, dict):
+        legs = upper.get('checkedCurveLegs')
+        upper_passed = (upper.get('freightToUpperBend') is True and upper.get('returnedToFreight') is True
+                        and upper.get('stageAfter') == 5 and upper.get('nextPrompt') == 'Lower Freight Bend'
+                        and type(upper.get('outwardSpan')) in (int, float) and upper['outwardSpan'] > 140
+                        and isinstance(legs, list) and len(legs) == 8
+                        and all(isinstance(leg, dict) and leg.get('reverse') is (i >= 4)
+                                and leg.get('jumped') is (i >= 4) for i, leg in enumerate(legs))
+                        and upper.get('grantXp') is False and upper.get('teleportsOrCorrections') == 0)
+    rows.append(('Stormlee: Upper Freight Bend y regreso por cuatro tramos del camino',
+                 result(bool(vanilla), upper_passed)))
     obstruction = keys.get('obstructedRespawn')
     obstruction_passed = None
     if isinstance(obstruction, dict):
@@ -110,6 +133,14 @@ def summary(vanilla, fabric):
                               and obstruction.get('additionalDeaths') == 0)
     rows.append(('Stormlee: plataforma bloqueada, espera y regreso seguro',
                  result(bool(vanilla), obstruction_passed)))
+    blackglass = keys.get('blackglassMastery')
+    if isinstance(blackglass, dict):
+        rows.append(('Blackglass: inventario lleno no consume ingredientes',
+                     result(bool(vanilla), blackglass.get('fullInventoryPreservesIngredients'))))
+        repair_flags = ('earlyRepairDenied', 'naturallyWornPickRepaired', 'replayedRepairDenied')
+        repair = (all(blackglass.get(key) is True for key in repair_flags)
+                  if all(key in blackglass for key in repair_flags) else None)
+        rows.append(('Blackglass: reparación ganada y no duplicable', result(bool(vanilla), repair)))
     workshop = keys.get('stormfernMastery')
     stale = workshop.get('staleClosedOrderDiscarded') if isinstance(workshop, dict) else None
     rows.append(('Stormlee: cierre de taller descarta pedidos sin cobrar',

@@ -1,0 +1,110 @@
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from uuid import UUID
+
+from canonical_drop_delivery import Result
+from canonical_drop_evidence_gate import End, Start
+from canonical_drop_mailbox import _Mailbox
+from canonical_drop_outbox import Conflict
+from canonical_drop_pipeline import _drain_one, _Policy, _stage_bound_result, open_pipeline
+from canonical_drop_spawn_ledger import _SpawnLedger
+from canonical_drop_tables import Drop, Species, _roll, _claim_input
+
+
+class PipelineTest(unittest.TestCase):
+    # End-to-end local storage, using synthetic battle inputs and non-production item IDs.
+    table = Species('F028','cobblemon:swinub',('Articuno',),'agent_reviewed',
+                    (Drop('Test Common','common_shared',75,1),Drop('Test Rare','rare_signature',5,1)))
+    policy = _Policy(table,'a'*64,(('Test Common','origins:test_common'),('Test Rare','origins:test_rare')))
+
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.ledger_path = Path(tmp.name)/'ledger.sqlite'
+        self.mailbox_path = Path(tmp.name)/'mailbox.sqlite'
+
+    def store(self):
+        q,m = _SpawnLedger(self.ledger_path),_Mailbox(self.mailbox_path)
+        self.addCleanup(q.close)
+        self.addCleanup(m.close)
+        return q,m
+
+    def context(self):
+        q,m = self.store()
+        bind = q.assign(UUID(int=101),'test-world','Articuno',self.table,base_wild_original=True)
+        s = Start(UUID(int=102),UUID(int=103),bind,True)
+        e = End(s.battle,s.participant,bind.specimen,1,1,'VICTORY',True,True,True,True)
+        q.reserve(s)
+        return q,m,s,e
+
+    def salt(self,s,*,empty=False):
+        ident = _claim_input(s.battle,s.binding.specimen)
+        for n in range(1024):
+            key = n.to_bytes(32,'big')
+            hits = [_roll(key,ident,d.category) < d.chance_percent for d in self.table.drops]
+            if (not any(hits) if empty else all(hits)):
+                return key
+        self.fail('test could not find deterministic outcome')
+
+    def test_public_factory_does_not_write(self):
+        with self.assertRaises(PermissionError):
+            open_pipeline(self.ledger_path,self.mailbox_path)
+        self.assertFalse(self.ledger_path.exists())
+        self.assertFalse(self.mailbox_path.exists())
+
+    def test_full_result_resume_after_lost_ack_never_duplicates_mail(self):
+        ledger,mail,start,end = self.context()
+        salt = self.salt(start)
+        args = (start,end,self.policy,salt)
+        self.assertEqual(_stage_bound_result(ledger,*args,won_in_current_instance=True),'pending')
+        with patch.object(ledger,'acknowledge',side_effect=OSError('durable receipt lost en route')):
+            with self.assertRaises(OSError):
+                _drain_one(ledger,mail,0,ttl=2)
+        resumed,mail_reopened = self.store()
+        self.assertIs(_drain_one(resumed,mail_reopened,2),Result.RECOVERED)
+        self.assertEqual(_stage_bound_result(resumed,*args,won_in_current_instance=True),'done')
+        self.assertIs(_drain_one(resumed,mail_reopened,4),Result.IDLE)
+        self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_receipts').fetchone(),(1,))
+        self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_entitlements').fetchone(),(2,))
+
+    def test_empty_roll_is_consumed_cannot_restart_into_reward(self):
+        ledger,mail,start,end = self.context()
+        empty = self.salt(start,empty=True)
+        self.assertEqual(_stage_bound_result(ledger,start,end,self.policy,empty,won_in_current_instance=True),'empty')
+        fresh,fresh_mail = self.store()
+        self.assertIs(_drain_one(fresh,fresh_mail,5),Result.IDLE)
+        with self.assertRaises(Conflict):
+            _stage_bound_result(fresh,start,end,self.policy,self.salt(start),won_in_current_instance=True)
+        self.assertEqual(fresh_mail.db.execute('SELECT count(*) FROM drop_receipts').fetchone(),(0,))
+
+    def test_two_matching_durable_consumers_stage_once(self):
+        ledger,mail,start,end = self.context()
+        salt = self.salt(start)
+        def operation(_):
+            fresh = _SpawnLedger(self.ledger_path)
+            try:
+                return _stage_bound_result(fresh,start,end,self.policy,salt,won_in_current_instance=True)
+            finally:
+                fresh.close()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(list(pool.map(operation,range(2))),['pending','pending'])
+        self.assertEqual(ledger.db.execute('SELECT count(*) FROM claims').fetchone(),(1,))
+        self.assertIs(_drain_one(ledger,mail,0),Result.INSERTED_OR_ALREADY_PRESENT)
+
+    def test_bad_native_shape_or_mapping_never_stages(self):
+        ledger,mail,start,end = self.context()
+        salt = self.salt(start)
+        wrong = replace(self.policy,items=(('Test Common','origins:test_common'),))
+        for e,policy in ((replace(end,result='CAPTURE'),self.policy),(end,wrong)):
+            with self.assertRaises(ValueError):
+                _stage_bound_result(ledger,start,e,policy,salt,won_in_current_instance=True)
+        self.assertIs(_drain_one(ledger,mail,10),Result.IDLE)
+        self.assertEqual(ledger.db.execute('SELECT count(*) FROM claims').fetchone(),(0,))
+
+
+if __name__=='__main__':
+    unittest.main()

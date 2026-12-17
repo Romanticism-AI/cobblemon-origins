@@ -70,9 +70,17 @@ Stormlee Sanctuary hasta Levee Desk y South Court Gate. Al dejar el
 escritorio, el cliente cruza seis bloques hasta el centro de la corte y
 camina diecinueve al sur, bajando tres niveles completos sin saltar ni
 teletransportarse. El servidor registra la llegada y muestra Freight Road
-como siguiente parada, no como alcanzada. La vuelta usa un salto normal
-por escalón y no otorga XP ni progresa el diario. Las seis etapas
-posteriores no forman parte de esta caminata automática.
+como siguiente parada. El cliente continúa otros dieciséis bloques a
+Freight Road, sale de la corte por la costura de arcilla y sube tres
+peldaños hacia el terraplén, incluidos dos consecutivos de toba, con
+saltos normales. El diario avanza otra etapa y orienta a Upper Freight
+Bend. La prueba sigue cuatro rectas conectadas del camino, con cuatro
+descensos naturales durante unos 147 bloques, y llega a Upper Freight
+Bend. El servidor indica Lower Freight Bend como la siguiente parada. Al
+volver por la misma ruta, el cliente sube los cuatro cambios de nivel del
+distrito, el borde de arcilla y los tres escalones de la corte sin progresar
+el diario ni recibir XP. Las cuatro etapas posteriores no forman parte
+de esta caminata automática.
 
 Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
 Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo

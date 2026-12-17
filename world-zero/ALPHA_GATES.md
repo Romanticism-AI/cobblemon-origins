@@ -43,5 +43,17 @@ Synthetic examples for the visual evidence checker do not replace [real client f
 - The isolated native Frostpine macro caused exactly one Cobblemon Swinub with uncatchable NBT in a disposable world with zero players. No natural spawn, aggression, capture, fight, Bond or inventory payout was verified. The drop ledger now atomically stages and consumes a verified encounter at the storage layer; no player-facing grant is enabled.
 - [GitHub verified the visual runner prerequisites](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50057393450): software GLX, source staging/checking and client code compilation. No client footage was rendered. The runner requires an explicitly authorized development host with legitimate game access.
 
+The third Stormlee leg from South Court Gate to Freight Road has a focused
+native protocol receipt: the client crossed 17 columns, climbed three
+individual risers and used one normal jump to return; the diary advanced
+3 to 4. In the same focused proof the client then walked 147.26 horizontal
+blocks via all four curving downhill legs to Upper Freight Bend, advanced
+to stage 5 and returned using four ordinary jumps. These are focused route
+results, not a completed eight-stage or all-kingdom test. The internal drop
+pipeline has an integration test from reserved evidence through the
+transactional ledger to the mailbox: replay after a lost acknowledgement
+delivers one mailbox receipt, and an empty roll cannot be repeated for a prize.
+No connector to a live player's inventory is installed.
+
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

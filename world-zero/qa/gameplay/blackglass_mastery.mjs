@@ -48,7 +48,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
     return record?.realm?.value===3 && record.gather?.value===1 && record.quality?.value===q;
   }).reduce((n,i)=>n+i.count,0);
   const rivet=()=>count('copper_ingot',423243);
-  const fitting=()=>count('copper_ingot',423244);
+  const fitting=()=>count('copper_ingot',423244)+(bot.inventory.slots[45]&&matches(bot.inventory.slots[45],'copper_ingot',423244)?bot.inventory.slots[45].count:0);
   async function at(feet) {
     const target=centered(feet);
     command(`tp ${BOT} ${target.join(' ')}`);
@@ -73,8 +73,8 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
   await waitUntil(()=>count('wooden_pickaxe',423232)===1,'one genuine issued Ashford Pick');
   await bot.equip(inventory('wooden_pickaxe',423232)[0],'hand');
   await waitUntil(()=>Boolean(bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232)),'genuine Ashford Pick main hand');
-  for(let j=0;j<DEPOSITS.length;j++) {
-    const site=DEPOSITS[j],point=marker(site),holder='#'+site.id;
+  async function mine(site, expectedOre, remainingUses) {
+    const point=marker(site),holder='#'+site.id;
     await at(site.feet);
     const node=()=>Object.values(bot.entities).find(e=>e.name==='interaction'&&dist(e.position,point)<.21);
     await waitUntil(()=>Boolean(node()),`authored Blackglass interaction at ${site.id}`);
@@ -97,9 +97,10 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
     check(await score(holder,'owxb_quality')===site.grade,`earned expected grade Q${site.grade} on exact node`);
     await sleep(1500);
     await strike();
-    await want('owrh_uses3',12-3*(j+1));
-    await waitUntil(()=>ore()===j+1,`one genuine Blackglass Copper from deposit ${j+1}`);
+    await want('owrh_uses3',remainingUses);
+    await waitUntil(()=>ore()===expectedOre,`genuine Blackglass Copper received at ${site.id}`);
   }
+  for(let j=0;j<DEPOSITS.length;j++) await mine(DEPOSITS[j],j+1,12-3*(j+1));
   check(grade(1)===2&&grade(2)===1&&grade(3)===0,'actual harvest yielded two Q1 and one Q2 tagged copper');
   await at(HOME);
   const xp=await current('owzp_xp'),lv=await current('owzp_lv');
@@ -111,14 +112,55 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
   await want('owrp_rank3',1);
   await trigger('owrp_input',41,'Need 2 authentic Blackglass Copper Q1 or better.');
   check(ore()===1&&rivet()===1&&await current('owrp_3_black')===1,'insufficient-stock response preserves inventory and practice');
+  // Fill only genuinely empty normal inventory slots. The ore and rivet
+  // were earned above; no operator command touches either ingredient.
+  for(const [group,size] of [['hotbar',9],['inventory',27]]) {
+    for(let slot=0;slot<size;slot++) {
+      command(`execute unless items entity ${BOT} ${group}.${slot} * run item replace entity ${BOT} ${group}.${slot} with minecraft:cobblestone 64`);
+    }
+  }
+  await waitUntil(()=>bot.inventory.slots.slice(9,45).every(Boolean),'full real workshop inventory');
+  await trigger('owrp_input',51,'Make room for the crafted item.');
+  check(grade(2)===1&&rivet()===1&&fitting()===0
+     &&(await current('owrp_3_art')??0)===0&&await current('owrp_rank3')===1,
+    'full inventory debits neither copper nor rivet and grants no practice');
+  check(bot.inventory.slots[35]?.name==='cobblestone','verified designated filler slot');
+  command(`item replace entity ${BOT} inventory.26 with minecraft:air`);
+  await waitUntil(()=>!bot.inventory.slots[35],'exactly one normal slot freed');
+  check(ore()===1&&fitting()===0&&(await current('owrp_3_art')??0)===0,
+    'opening a slot does not replay the refused order');
   await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+  await waitUntil(()=>bot.inventory.slots[35]?.componentMap?.get('custom_model_data')?.data===423244,
+    'one fitting delivered to the only initially free slot');
+  command(`clear ${BOT} minecraft:cobblestone`);
+  await waitUntil(()=>bot.inventory.items().every(i=>i.name!=='cobblestone'),'fixture filler removed');
   await waitUntil(()=>ore()===0&&rivet()===0&&fitting()===1,'real mixed Q2 copper and Q1 rivet produce one Cistern Fitting');
   await want('owrp_3_art',1);
   await want('owrp_rank3',2);
   check(await current('owrp_3_black')===1&&await current('owrh_uses3')===3,'Artisan did not advance Blacksmith or repair the pick');
   check(await current('owzp_xp')===xp&&await current('owzp_lv')===lv,'crafts did not mint class XP or levels');
-  return {depositsMined:3,copperEarned:{q1:2,q2:1},rivetCrafted:1,fittingCrafted:1,
+  await bot.equip(inventory('copper_ingot',423244)[0],'off-hand');
+  await waitUntil(()=>bot.inventory.slots[45]?.componentMap?.get('custom_model_data')?.data===423244,
+    'genuinely crafted Cistern Fitting equipped offhand');
+  await trigger('owrp_input',91,'Wait until the tool has at least 10 uses of wear. No item spent.');
+  check(fitting()===1&&await current('owrh_uses3')===3,'premature maintenance preserves exact fitting and wear');
+  // Revisit the first public deposit after natural renewal. No timer, gear,
+  // wear score or inventory is fabricated by the operator.
+  await waitUntil(async ()=>{
+    const due=await score('#'+DEPOSITS[0].id,'owxb_due');
+    return due===0 || (due!==null && (await score('#global','owxb_now'))>=due);
+  },'first Blackglass deposit cooldown elapsed',75000);
+  await mine(DEPOSITS[0],1,0);
+  await trigger('owrp_input',91,'Used one prepared item.');
+  await want('owrh_uses3',10);
+  await waitUntil(()=>!bot.inventory.slots[45]&&fitting()===0,'valid maintenance consumes exactly the one fitting');
+  await trigger('owrp_input',91,'Hold that exact grade in your offhand.');
+  check(await current('owrh_uses3')===10&&fitting()===0,'second repair cannot restore wear without a fitting');
+  // Run the existing reconnect check from its declared home checkpoint.
+  await at(HOME);
+  return {depositsMined:3,harvests:4,copperEarned:{q1:3,q2:1},rivetCrafted:1,fittingCrafted:1,
     cheapestEligibleConsumed:true,mixedGradeFitting:true,blacksmithPractice:1,artisanPractice:1,
-    workshopRank:2,remainingPickUses:3,unqualifiedQ2Denied:true,insufficientStockDenied:true,
+    workshopRank:2,remainingPickUses:10,fullInventoryPreservesIngredients:true,
+    earlyRepairDenied:true,naturallyWornPickRepaired:true,replayedRepairDenied:true,unqualifiedQ2Denied:true,insufficientStockDenied:true,
     classXpUnchanged:true,operatorWaypointPlacement:true,realWalkingVerified:false};
 }
