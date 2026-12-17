@@ -1,0 +1,135 @@
+{
+  "schema": "origins/canonical-starter-room-contract/1",
+  "rooms": {
+    "iceglass": {
+      "job": [
+        "Iceglass-Relay-Sparse-Job.json"
+      ],
+      "proof": "Iceglass-Relay-Geometry-Proof.json",
+      "jobSha256": [
+        "4c3ba5635d82aa3103c10da0bfd79569a456e24cdf893c3839534e4318276c84"
+      ],
+      "proofSha256": "89a8ec57a24438d68ea718a0f6d038507032f0d113f83149dcbe31c4404e7e06",
+      "anchors": {
+        "start": [
+          -1450,
+          123,
+          -1914
+        ],
+        "prepare": [
+          -1450,
+          123,
+          -1902
+        ],
+        "test": [
+          -1450,
+          123,
+          -1885
+        ],
+        "combine": [
+          -1431,
+          125,
+          -1872
+        ],
+        "return": [
+          -1445,
+          122,
+          -1919
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 6
+    },
+    "fulgar": {
+      "job": [
+        "Fulgar-Runworks-L6-Sparse-Job.json"
+      ],
+      "proof": "Fulgar-Runworks-L6-Proof.json",
+      "jobSha256": [
+        "d85c95e09a53891ed865f377b99f46b4fb8b54002b15417f4f0fbe9afbaae3d5"
+      ],
+      "proofSha256": "d0d7d57755b754c8e9daae75698e614755458d9d17b55a9b706edd47c541fec8",
+      "anchors": {
+        "start": [
+          2374,
+          113,
+          227
+        ],
+        "prepare": [
+          2381,
+          113,
+          227
+        ],
+        "test": [
+          2402,
+          115,
+          219
+        ],
+        "combine": [
+          2417,
+          113,
+          227
+        ],
+        "guardian": [
+          2426,
+          113,
+          227
+        ],
+        "return": [
+          2425,
+          113,
+          238
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 6
+    },
+    "blackglass": {
+      "job": [
+        "Blackglass-Hoist-L6-Sparse-Job.json"
+      ],
+      "proof": "Blackglass-Hoist-L6-Proof.json",
+      "jobSha256": [
+        "f4d457d061970182bdc846b06f7aeb2e22eb7c6814b00c01e4e24ab7b4c2b620"
+      ],
+      "proofSha256": "7b070bfac69f031ba27451c3e00e6a31722465d952e7607261e43c4e3b866319",
+      "anchors": {
+        "start": [
+          -1204,
+          102,
+          2075
+        ],
+        "prepare": [
+          -1208,
+          101,
+          2053
+        ],
+        "test": [
+          -1223,
+          96,
+          2024
+        ],
+        "combine": [
+          -1198,
+          92,
+          1991
+        ],
+        "guardian": [
+          -1195,
+          92,
+          1990
+        ],
+        "return": [
+          -1175,
+          101,
+          2071
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false,
+      "minimumLevel": 6
+    }
+  }
+}

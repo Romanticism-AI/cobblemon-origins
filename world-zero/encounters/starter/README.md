@@ -1,4 +1,4 @@
-# Starter chamber authority (private, dormant)
+# Physical room authority L3/L6 (private, dormant)
 
 El datapack implementa un flujo de Minecraft, sin abrir puertas ni
 invocar guardianes: entrar, preparar, probar y combinar. Los clientes
@@ -26,12 +26,15 @@ descubrir o invocar credenciales ajenas desde un trigger.
 Una futura integración del servidor debe autenticar roster, nivel y
 reino, fijar una modalidad y emitir `ocs_nonce` (entero; monotónico,
 mundial, nunca reutilizado), `ocs_group`, `ocs_site` (1 Moraine, 2
-Reedglass, 3 Cinderline), `ocs_role`, `ocs_size` (1 o 2),
+Reedglass, 3 Cinderline, 4 Iceglass, 5 Fulgar, 6 Blackglass), `ocs_role`, `ocs_size` (1 o 2),
 `ocs_level` (nivel real) y `ocs_exp` en la misma época de gametime.
 El adaptador debe autenticar el UUID real del jugador y su rol, conservar
 su mapa nonce→UUID de proceso y revocar activamente cuando cambia el
 roster. Después llama `origins_starter:authority/admit` como jugador.
-El datapack compara y congela el sobre de entrada. Nunca construir el
+El datapack compara y congela el sobre de entrada. El código de sitio y el de
+reino son dimensiones distintas: el progreso no se deduce de una etiqueta.
+Los códigos de reino son 1/2/3 y se inmovilizan en `ocs_bw`; `ocs_min` fija el
+piso verificado 3 o 6, y se vuelve a consultar en cada control y reconciliación. Nunca construir el
 roster desde puntajes del cliente. No hay puente de identidades,
 persistencia UUID ni permiso de producción en este paquete.
 
@@ -56,7 +59,8 @@ Formato del manifest: `schema=origins/canonical-starter-room-contract/1`;
 `rooms` indexa recintos por ID y cada entrada tiene `job`, `proof`,
 `jobSha256`, `proofSha256`, `reviewedGeometry:true`,
 `publicActivation:false`, y `anchors` con start/prepare/test/combine/
-guardian/return en coordenadas de pies. Moraine usa dos trabajos (job y jobSha256, ambos arreglos en el orden
+guardian/return en coordenadas de pies. Iceglass no declara guardian porque
+su actividad no lo incluye. Moraine usa dos trabajos (job y jobSha256, ambos arreglos en el orden
 publicado). Los materiales de apoyo de cada control se prueban también
 en el comando del servidor; un bloque cambiado no acredita el control.
 El documento de prueba debe
@@ -64,6 +68,26 @@ contener esas mismas posiciones en `anchors`; por defecto start se
 corresponde con entry, y las etiquetas distintas de Moraine quedan fijadas en el código
 junto con los mismos hashes revisados. Un subconjunto de recintos aprobado puede compilarse sin
 rellenar los demás. Si sólo se quiere inspeccionar la sintaxis general,
-omitir manifest genera un fixture sin hooks. Los tests de juego son
+omitir manifest genera un fixture sin hooks. El manifest `placements-level6.json` exige los tres pares exactos de fuentes
+comprobados. No combinar por simple superposición de ZIP: el mismo namespace
+compila una unión de las entradas de manifest para L3/L6.
+
+Los tests de juego son
 modelo offline; el parser Mojang valida sintaxis, no clientes.
 
+
+
+## Hitos intermedios
+
+| Recinto | Sitio / reino | Nivel | Ancla de entrada | Finalidad |
+|---|---:|---:|---|---|
+| Iceglass Relay | 4 / 1 | 6 | (-1450,123,-1914) | Tránsito físico por Prism Landing, la reunión de Split Lens Gallery y High Relay. Sin tocar la actividad de lentes ni crear un guardián. |
+| Fulgar Runworks | 5 / 2 | 6 | (2374,113,227) | Tránsito hacia Load Bay, Conductor Court y la boca de la cámara final. No hay corriente activa. |
+| Blackglass Hoist | 6 / 3 | 6 | (-1204,102,2075) | Tránsito de la jaula y banco seco hacia el frente. No mueve el hoist ni pretende resolver la balanza. |
+
+La cooperación se limita al recorrido y la lectura del espacio. No altera
+otros datapacks ni sus objetivos; en particular Iceglass conserva las
+lentes separadas. Fulgar y Blackglass tienen anclas candidatas de guardián
+de la autoría, sin entidad instalada ni conectada. Cualquier combate/loot,
+ya sea real o de ensayo, debe venir de una integración distinta; la etapa
+4 no es un ticket de victoria, por diseño.

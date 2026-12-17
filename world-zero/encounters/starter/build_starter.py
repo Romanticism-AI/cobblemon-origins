@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 
 NS='origins_starter'
-REGIONS={'moraine':1,'reedglass':2,'cinderline':3}
+# Site code is not a realm code above L3. Do not compare them directly.
+SITES={'moraine':(1,1,3),'reedglass':(2,2,3),'cinderline':(3,3,3),
+       'iceglass':(4,1,6),'fulgar':(5,2,6),'blackglass':(6,3,6)}
 STAGES=('start','prepare','test','combine')
 REVIEWED={
 'moraine':{'proof':'e2dfcef302f8905893267a8510d271d3bdb42290b6118505d71c6c5b96d3307e',
@@ -17,7 +19,16 @@ REVIEWED={
 'reedglass':{'proof':'dcc8ac996851e8cb2fd19d2caba432d685b1b028a2add74e86f1b3a10fbf12a7',
  'jobs':['dc38b662eb5f2635c08c66b065d9f70f6a74bff8ac33577af15345f965ea5b43']},
 'cinderline':{'proof':'da8f40c41946cf4eef8b6d54f1bd61d7b8211fa243e23da11c11dd78c2f72dd8',
- 'jobs':['f0a0b2c3cc2be4a11cd97ab883c22dc6ae88081d6ec377ca10dbbbae817db93c']}}
+ 'jobs':['f0a0b2c3cc2be4a11cd97ab883c22dc6ae88081d6ec377ca10dbbbae817db93c']},
+'iceglass':{'proof':'89a8ec57a24438d68ea718a0f6d038507032f0d113f83149dcbe31c4404e7e06',
+ 'jobs':['4c3ba5635d82aa3103c10da0bfd79569a456e24cdf893c3839534e4318276c84'],
+ 'anchorPaths':{'start':'front_threshold','prepare':'chambers.Prism Landing.feet',
+                'test':'chambers.Split Lens Gallery.feet','combine':'chambers.High Relay.feet',
+                'return':'return_socket'}},
+'fulgar':{'proof':'d0d7d57755b754c8e9daae75698e614755458d9d17b55a9b706edd47c541fec8',
+ 'jobs':['d85c95e09a53891ed865f377b99f46b4fb8b54002b15417f4f0fbe9afbaae3d5']},
+'blackglass':{'proof':'7b070bfac69f031ba27451c3e00e6a31722465d952e7607261e43c4e3b866319',
+ 'jobs':['f4d457d061970182bdc846b06f7aeb2e22eb7c6814b00c01e4e24ab7b4c2b620']}}
 
 HINT={
 'moraine':('Lee el agua desde el abrigo.','Compara la marca de agua desde el descanso seco.',
@@ -25,7 +36,14 @@ HINT={
 'reedglass':('Lee el caudal desde la pasarela seca.','Comprueba ambos ramales desde el alivio.',
               'Reúnete en la ribera seca antes de cualquier combate.'),
 'cinderline':('Revisa la cantera desde el primer abrigo.','Comprueba fractura y ventilación.',
-              'Reúnete junto al frente estable; no se concede victoria por inspeccionar.')}
+              'Reúnete junto al frente estable; no se concede victoria por inspeccionar.'),
+'iceglass':('Sube por Prism Landing. Las lentes pertenecen a una actividad independiente.',
+             'Toma el descansillo central de Split Lens Gallery.',
+             'Reúnete en High Relay. Esto no activa las lentes ni invoca un guardián.'),
+'fulgar':('Sigue el eje seco hacia Load Bay.','Sube al descansillo de Conductor Court.',
+           'Reúnete antes de Runworks Chamber. El retorno sigue abierto.'),
+'blackglass':('Lee la jaula de carga desde el piso seco.','Avanza al banco inferior por la galería.',
+               'Reúnete frente al banco estable. La balanza independiente no cambia aquí.') }
 UNSAFE={'water','lava','magma_block','powder_snow','fire','soul_fire','air','cave_air','void_air'}
 AIR={'air','cave_air','void_air'}
 
@@ -58,12 +76,18 @@ def dry_positions(job,anchors):
 
 def load_manifest(path):
     manifest=json.loads(path.read_text())
-    if manifest.get('schema')!='origins/canonical-starter-room-contract/1' or not set(manifest['rooms']) or set(manifest['rooms'])-set(REGIONS):
+    if manifest.get('schema')!='origins/canonical-starter-room-contract/1' or not set(manifest['rooms']) or set(manifest['rooms'])-set(SITES):
         raise ValueError('requires named canonical starter room jobs')
     for name,room in manifest['rooms'].items():
         if room['publicActivation'] is not False or room['reviewedGeometry'] is not True:
             raise ValueError('not an inactive reviewed room')
-        if set(room['anchors'])!=set((*STAGES,'return','guardian')):raise ValueError('incomplete placements')
+        review=REVIEWED[name]
+        expected=set(review.get('anchorPaths',(*STAGES,'return','guardian')))
+        if set(room['anchors'])!=expected:raise ValueError('incomplete or invented placements')
+        site,realm,min_level=SITES[name]
+        if room.get('minimumLevel',min_level)!=min_level:raise ValueError('level policy mismatch')
+        room.update(siteCode=site,realmCode=realm,minimumLevel=min_level,
+                    guardianStatus='candidate_unbound' if 'guardian' in expected else 'unassigned')
         a={k:tuple(v) for k,v in room['anchors'].items()}
         if (len(set(a.values()))!=len(a) or any(len(p)!=3 or any(type(x)!=int for x in p) for p in a.values())):
             raise ValueError('ambiguous anchor')
@@ -78,7 +102,7 @@ def load_manifest(path):
             raise ValueError('content changed from placement review')
         data=[json.loads(job.read_text()) for job in jobs];p=json.loads(proof.read_text())
         if (any(part.get('schema')!='origins.world-zero.sparse-job.v1' for part in data) or
-                any(p.get(k,False) is not False for k in ('new_runtime','installed','runtime_installed','client_verified'))):
+                any(p.get(k,False) is not False for k in ('new_runtime','installed','runtime_installed','live_mechanics','client_verified'))):
             raise ValueError('unexpected geometry proof')
         names=published.get('anchorPaths',{k:'anchors.'+('entry' if k=='start' else k) for k in a})
         def read_location(path):
@@ -93,8 +117,10 @@ def load_manifest(path):
 
 def fixture_rooms():
     # Syntax fixture only. Never eligible for hooks or admission.
-    return {n:{'anchors':{k:(1000*code+5*i,80,1000*code) for i,k in enumerate((*STAGES,'return','guardian'))}}
-            for n,code in REGIONS.items()}
+    return {n:{'anchors':{k:(1000*code+5*i,80,1000*code) for i,k in
+                          enumerate(REVIEWED[n].get('anchorPaths',(*STAGES,'return','guardian')))},
+               'siteCode':code,'realmCode':realm,'minimumLevel':level}
+            for n,(code,realm,level) in SITES.items()}
 
 def build(out,rooms,*,verified=False,hooks=False):
     if hooks and not verified:raise ValueError('fixtures cannot enable private hooks')
@@ -104,12 +130,12 @@ def build(out,rooms,*,verified=False,hooks=False):
     def fn(p,s):put(f'data/{NS}/function/'+p+'.mcfunction',s)
     def tell(s,color='aqua'):
         return 'title @s actionbar '+json.dumps({'text':s,'color':color},ensure_ascii=False)
-    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS canonical ordinary starter authority, dormant'}})
+    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS canonical physical room readiness L3/L6, dormant'}})
     js('room-contract.json',{'verifiedGeometry':verified,'privateHooks':hooks,
                                 'liveAuthority':False,'nativeVictory':False,'rooms':rooms})
     for n in ('load','tick'):js(f'data/minecraft/tags/function/{n}.json',{'values':[f'{NS}:{n}'] if hooks else []})
     objs=('ctl','clock','nonce','group','size','site','role','level','exp','stage','seen',
-          'bg','bz','bs','br','dm','live')
+          'bg','bz','bs','br','bw','min','dm','live')
     fn('load','\n'.join([*(f'scoreboard objectives add ocs_{s} dummy' for s in objs),
             'scoreboard objectives add ocs_request trigger','scoreboard objectives add ocs_deaths deathCount',
             'scoreboard players set #armed ocs_ctl 0','scoreboard players set #geometry ocs_ctl 0',*(f'scoreboard players set #room_{k} ocs_ctl 0' for k in rooms)]))
@@ -135,21 +161,22 @@ execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. r
     # Untrusted players can only send a request, never issue a ticket. Nonce
     # lifetime is persisted as its own scoreboard holder for offline revocation.
     fn('close',snapshot+f'\nfunction {NS}:macro/cancel with storage origins_starter:tmp\nfunction {NS}:drop')
-    fn('drop','\n'.join([*(f'scoreboard players reset @s ocs_{k}' for k in ('nonce','group','size','site','role','level','exp','stage','bg','bz','bs','br','dm')),
+    fn('drop','\n'.join([*(f'scoreboard players reset @s ocs_{k}' for k in ('nonce','group','size','site','role','level','exp','stage','bg','bz','bs','br','bw','min','dm')),
                          tell('Intento cerrado. El camino de regreso sigue libre.','yellow')]))
     fn('reconcile',f'''execute unless score @s ocs_nonce = @s ocs_seen run return run function {NS}:drop
 function {NS}:authority/read
 execute if score #alive ocs_ctl matches 0 run return run function {NS}:drop
 execute unless score #now ocs_clock matches 0.. run return run function {NS}:close
 execute unless score @s ocs_exp > #now ocs_clock run return run function {NS}:close
-execute unless score @s owz_realm = @s ocs_bs run return run function {NS}:close
+execute unless score @s owz_realm = @s ocs_bw run return run function {NS}:close
+execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close
 execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:close''')
-    guards='if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
+    guards='if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
     common='if score #build owz_state matches 2 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
     fns=[]; admissions=[]
     for site in rooms:
-        code=REGIONS[site]
+        code,realm_code,min_level=SITES[site]
         anchors=rooms[site]['anchors']
         def pos(pos):x,y,z=pos;return f'{x+.5} {y} {z+.5}'
         siteguard=f'{common} {verified_guard} if score #room_{site} ocs_ctl matches 1'
@@ -157,17 +184,17 @@ execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:clos
             x,y,z=anchors[label];material=rooms[site].get('supports',{}).get(label,'stone')
             mat=material if ':' in material else 'minecraft:'+material
             return f'if block {x} {y-1} {z} {mat} if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air'
-        realm=f'owz_realm={code},ocs_site={code}'
-        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,gamemode=!spectator,scores={{{realm},ocs_level=3..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified')
+        realm=f'owz_realm={realm_code},ocs_site={code}'
+        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,gamemode=!spectator,scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
         for n,label in enumerate(STAGES):
             point=pos(anchors[label]);requested=1 if n==0 else 2
             a=2 if n==2 else 1;b=3-a
-            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level=3..}}] {guards}'
+            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
             msg=(HINT[site][n] if n<3 else 'Ruta de control confirmada, sin guardianes ni pago.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg))
-            peers=f'@a[distance=..3.3,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level=3..}}]'
+            peers=f'@a[distance=..3.3,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
@@ -180,8 +207,13 @@ tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
 function {NS}:step/{site}/{label}''')
     fn('authority/admit','\n'.join(admissions))
-    fn('authority/admit_verified',f'''execute unless score @s ocs_seen matches 0.. run scoreboard players set @s ocs_seen 0
-execute if score @s ocs_nonce > @s ocs_seen run function {NS}:authority/bind''')
+    for site in rooms:
+        _,bound_realm,required_level=SITES[site]
+        fn('authority/admit_verified/'+site,f'''execute unless score @s ocs_seen matches 0.. run scoreboard players set @s ocs_seen 0
+execute if score @s ocs_nonce > @s ocs_seen run function {NS}:authority/bind/{site}''')
+        fn('authority/bind/'+site,f'''scoreboard players set @s ocs_bw {bound_realm}
+scoreboard players set @s ocs_min {required_level}
+function {NS}:authority/bind''')
     fn('authority/bind',snapshot+f'''\nfunction {NS}:macro/admit with storage origins_starter:tmp
 function {NS}:authority/read
 execute unless score #alive ocs_ctl matches 1 run return 0
