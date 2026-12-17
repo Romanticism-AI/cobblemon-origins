@@ -71,7 +71,20 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const center=([x,y,z])=>[x+.5,y,z+.5];
 const badFloor=new Set(['magma_block','lava','water','fire','soul_fire','campfire','soul_campfire','powder_snow']);
 
-export async function blackglassHoistWalk({bot,command,score,check,waitUntil}) {
+const BEARING_STOPS={
+  '-1208,101,2065':{name:'WEST_BEARING_CLAMP',before:'-1208,101,2053',floor:'smooth_basalt',
+    feet:[-1208,101,2065],target:[-1208,105,2052]},
+  '-1197,101,2053':{name:'EAST_BEARING_CLAMP',before:'-1192,101,2053',floor:'tuff',
+    feet:[-1197,101,2053],target:[-1202,105,2053]},
+};
+const BEARING_FEET=FEET.flatMap(pt=>{
+  const cue=Object.values(BEARING_STOPS).find(row=>row.before===pt.join(','));
+  return cue?[cue.feet,pt]:[pt];
+});
+
+export async function blackglassHoistWalk({bot,command,score,check,waitUntil,withBearing=false}) {
+  const feet=withBearing?BEARING_FEET:FEET;
+  const bearingCues={};
   const p=()=>bot.entity.position;
   const cell=(x,y,z)=>bot.blockAt(p().offset(x-p().x,y-p().y,z-p().z));
   const near=(q,t=.36)=>Math.hypot(p().x-q[0],p().y-q[1],p().z-q[2])<=t;
@@ -107,7 +120,7 @@ export async function blackglassHoistWalk({bot,command,score,check,waitUntil}) {
   async function view() {
     const roof=[-1208,106,2053],calcite=[-1208,100,2050],wells=[[-1210,2050],[-1210,2051]];
     check(cell(...roof)?.name==='basalt'&&wells.every(([x,z])=>
-      [106,107,108,109,110,111,112].every(y=>cell(x,y,z)?.name==='air')),
+      [105,106,107,108,109,110,111,112].every(y=>cell(x,y,z)?.name==='air')),
       'native basalt roof, two genuine shaft columns and daylight above Anchor Gallery');
     const match=b=>b?.name==='calcite'&&arr(b.position).every((n,i)=>n===calcite[i]);
     check(match(cell(...calcite)),'native calcite strip at foot of gallery shaft');
@@ -117,8 +130,38 @@ export async function blackglassHoistWalk({bot,command,score,check,waitUntil}) {
     check(!match(bot.blockAtCursor(10)),'looking away does not report the calcite cue');
     sight={basaltCeiling:roof,openShafts:wells,calciteStrip:calcite,firstHit:true,lookAwayRejected:true};
   }
+  async function bearingEye({name,target,feet}) {
+    const match=b=>b?.name==='copper_block'&&arr(b.position).every((n,i)=>n===target[i]);
+    check(match(cell(...target)),'exact placed copper bearing clamp '+name);
+    const [x,y,z]=target;
+    let forwardCone;
+    if(name==='WEST_BEARING_CLAMP') {
+      // The corridor is due north. Keep the ordinary head level; query one ray
+      // above the crosshair *inside* a normal walking view rather than turning the bot up.
+      await bot.lookAt(p().offset(0,bot.entity.eyeHeight,-8),true);
+      const eye=p().offset(0,bot.entity.eyeHeight,0);
+      const ray=eye.offset(x+.5-eye.x,y+.04-eye.y,z+.5-eye.z).minus(eye).normalize();
+      const pitch=Math.asin(ray.y)*180/Math.PI;
+      const yawError=Math.abs(Math.atan2(ray.x,-ray.z))*180/Math.PI;
+      const headPitch=Math.abs(bot.entity.pitch)*180/Math.PI;
+      check(headPitch<.3&&pitch>0&&pitch<=12&&yawError<2&&match(bot.world.raycast(eye,ray,19)),
+        'visible first hit within a level forward-facing walking view');
+      check(!match(bot.world.raycast(eye,eye.offset(0,0,-1).minus(eye),19)),
+        'copper is a reveal above the crosshair, not a road sign');
+      forwardCone={ordinaryNorthFacing:true,headPitchDegrees:headPitch,rayAboveCenterDegrees:pitch,
+        rayOffAxisDegrees:yawError,forwardConeFirstHitCopper:true,notOnLevelCrosshair:true};
+    }
+    await bot.lookAt(p().offset(x+.5-p().x,y+.04-p().y,z+.5-p().z),true);
+    await waitUntil(()=>match(bot.blockAtCursor(19)),'first eye hit on bearing clamp '+name,2200);
+    await bot.lookAt(p().offset(p().x-x-.5,bot.entity.eyeHeight+.25,p().z-z-.5),true);
+    const eye=p().offset(0,bot.entity.eyeHeight,0);
+    const {yaw,pitch}=bot.entity;
+    const away=eye.offset(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)).minus(eye);
+    check(!match(bot.world.raycast(eye,away,19)),'real rotated ray rejects '+name);
+    bearingCues[name]={target,expectedFeet:feet,actualFeet:arr(p()),firstHitCopper:true,lookAwayRejected:true,...(forwardCone?{forwardCone}:{})};
+  }
   async function go(i) {
-    const a=center(FEET[i]),b=center(FEET[i+1]);
+    const a=center(feet[i]),b=center(feet[i+1]);
     check(bot.entity.onGround&&near(a,.39),'grounded start for Blackglass leg '+i);
     const {x:ax,z:az}=p();
     const dx=b[0]-ax,dz=b[2]-az,len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
@@ -160,7 +203,7 @@ export async function blackglassHoistWalk({bot,command,score,check,waitUntil}) {
       bot.clearControlStates();
     }
     await sleep(160);
-    const data={from:FEET[i],to:FEET[i+1],actualFeet:arr(p()),physicsTicks:ticks,normalJump:jumped};
+    const data={from:feet[i],to:feet[i+1],actualFeet:arr(p()),physicsTicks:ticks,normalJump:jumped};
     check(near(b,.37)&&bot.entity.onGround&&!invalid&&!forced&&jumped===(rise>0),
       'native Blackglass leg '+i+' not settled '+JSON.stringify({...data,invalid,forced}));
     segments.push(data);
@@ -174,17 +217,27 @@ export async function blackglassHoistWalk({bot,command,score,check,waitUntil}) {
   } finally {bot.off('forcedMove',tp);}
   bot.on('forcedMove',corrected);
   try {
-    for(let i=0;i<FEET.length;i++) {
+    for(let i=0;i<feet.length;i++) {
       if(i) await go(i-1);
-      const here=FEET[i];
+      const here=feet[i];
       const witness=WITNESSES[here.join(',')];
       if(witness) await confirm(witness,here);
       if(witness?.[0]==='ROOFED_ANCHOR_GALLERY') await view();
+      const cue=withBearing&&BEARING_STOPS[here.join(',')];
+      if(cue) {
+        await confirm([cue.name,cue.floor],here);
+        await bearingEye(cue);
+      }
     }
     const after=await criteria();
     check(!forced&&JSON.stringify(before)===JSON.stringify(after),'ordinary approach and separate return granted no progress or authority');
     check(segments.filter(s=>s.normalJump).length===1,'one legitimate jump at the east return stair');
-    return {scope:'Blackglass Hoist L6 physical approach, Anchor Gallery, independent dry eastern egress; no boss or admission',
+    if(withBearing) {
+      check(Object.keys(bearingCues).length===2&&segments.length===53&&
+        segments.reduce((n,s)=>n+Math.hypot(s.to[0]-s.from[0],s.to[2]-s.from[2]),0)===115,
+        'same canonical 115-block route, split only at the two real ground witnesses');
+    }
+    return {...(withBearing?{bearingCues,same115BlockRoute:true,originalWellsObserved:true}:{}),scope:'Blackglass Hoist L6 physical approach, Anchor Gallery, independent dry eastern egress; no boss or admission',
       setupPlacement:FEET[0],separateEastMouth:true,reachedOlderEastRoad:true,
       roomAuthorityStayedOff:true,noLevelXpOrExpeditionProgress:true,teleportsOrCorrectionsDuringWalk:forced,
       totalHorizontalSpan:segments.reduce((n,s)=>n+Math.hypot(s.to[0]-s.from[0],s.to[2]-s.from[2]),0),

@@ -36,10 +36,14 @@ import { stillwingWindlip } from './stillwing_windlip.mjs'
 import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
 import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
 import { prepareBlackglassAlias, blackglassAliasContention } from './blackglass_alias_contention.mjs'
+import { prepareFrostpineWetFixture, frostpineWetDryApproach } from './frostpine_meltwater_fixture.mjs'
+import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
+const frostpineRodOnly = mode === '--frostpine-wet-rod-only'
+const frostpineWetOnly = mode === '--frostpine-wet-fixture-only' || frostpineRodOnly
 const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
 const talentsOnly = mode === '--level-ten-talents-only'
@@ -58,9 +62,10 @@ const blackglassHoistOnly = mode === '--blackglass-hoist-only'
 const blackglassAliasOnly = mode === '--blackglass-alias-only'
 const whiteoutOnly = mode === '--whiteout-roost-only'
 const whiteoutPairOnly = mode === '--whiteout-pair-only'
-const focused = whiteoutPairOnly || blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
+const hoistBearingOnly = mode === '--blackglass-bearing-only'
+const focused = hoistBearingOnly || frostpineWetOnly || whiteoutPairOnly || blackglassAliasOnly || whiteoutOnly || fulgarOnly || blackglassHoistOnly || stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only|--whiteout-pair-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only|--blackglass-hoist-only|--fulgar-grounding-only|--whiteout-roost-only|--blackglass-alias-only|--whiteout-pair-only|--frostpine-wet-fixture-only|--frostpine-wet-rod-only|--blackglass-bearing-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -68,6 +73,25 @@ assert.match(hash, /^[a-f0-9]{64}$/)
 assert.equal(readFileSync(input('server.properties'), 'utf8'), readFileSync(input('server.properties.example'), 'utf8'))
 assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
+const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
+const bearing = regionProof.blackglass_hoist_bearing
+assert.equal(Boolean(bearing),hoistBearingOnly,'bearing candidate may run only in its explicit private focused scenario')
+if (hoistBearingOnly) {
+  const regionDigests = JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
+  const exactGeometry='65c982a77335a9153bb94945b7e2b2eda6a92cc2c08d2097e799dbd78fd9a921'
+  assert.equal(regionProof.sha256,exactGeometry)
+  assert.equal(regionDigests.source_archive_sha256,exactGeometry)
+  assert.equal(regionProof.native_minecraft_decode,true)
+  assert.equal(bearing.overlay_sha256,'8a2f98b03c789f647305251204ebe2d16398d640d9164830df76362a7957b21f')
+}
+
+const wetFixtureHash='4f3541f9cb468ca03feddd251a1757272f251e5b03af0acbbf7b79733c3a5bdf'
+if (frostpineWetOnly) {
+  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf')
+  const supplied=input(`${world}/datapacks/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip`)
+  assert.equal(createHash('sha256').update(readFileSync(supplied)).digest('hex'),wetFixtureHash)
+}
+
 const replacementHash = '41cca0cfe10746a008a49f82f555a8e5d1afb56fdd288c58c57fe99ee6c26786'
 const copperPack = input(`${world}/datapacks/ORIGINS-Canonical-Blackglass-Copper-OFF.zip`)
 const isExactAliasPack = createHash('sha256').update(readFileSync(copperPack)).digest('hex') === replacementHash
@@ -223,6 +247,10 @@ try {
       'Fulgar QA overlay must have no unresolved advancement or function')
   }
   assert.ok(!lines.some(line => line.includes('Failed to load function')), 'Vanilla fixture has unresolved functions')
+  if (frostpineWetOnly) {
+    receipt.checks.frostpineMeltwater = await prepareFrostpineWetFixture({command,score,check:assert.ok,waitUntil,logIndex:()=>lines.length,consoleLine})
+    receipt.checks.frostpineMeltwater.fixtureSha256=wetFixtureHash
+  }
   const entry = 'origins_canonical_discovery:entry/'
   assert.equal(await score('#armed', 'owca_gate'), 0)
   command('function ' + entry + 'prepare')
@@ -369,6 +397,19 @@ try {
       }
       return false
     }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
+  }
+  if (frostpineWetOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.frostpineMeltwater.dryApproach=await frostpineWetDryApproach({bot,command,check:assert.ok,waitUntil,
+      logIndex:()=>lines.length,consoleLine})
+    if(frostpineRodOnly) {
+      const [,code,name,home,classId,role]=realms[0]
+      const second=await adopt('QAArticuno2',code,name,home,classId,role)
+      receipt.checks.frostpineRodBaseline=await frostpineRodBaseline({angler:bot,observer:second.bot,command,
+        check:assert.ok,waitUntil,consoleLine,logIndex:()=>lines.length})
+      await quitBot(second.bot,second.bot.username)
+    }
+    await quitBot(bot,bot.username)
   }
   if (blackglassAliasOnly) {
     const [username, code, name, home, cls, role] = realms[2]
@@ -574,10 +615,10 @@ try {
     receipt.checks.whiteoutRoostWalk = await whiteoutRoostWalk({ bot, command, score, check: assert.ok, waitUntil })
     await quitBot(bot, bot.username)
   }
-  if (blackglassHoistOnly) {
-    receipt.scope = 'blackglass-hoist-physical-only'
+  if (blackglassHoistOnly || hoistBearingOnly) {
+    receipt.scope = hoistBearingOnly ? 'blackglass-bearing-private-only' : 'blackglass-hoist-physical-only'
     const { bot } = await adopt(...realms[2])
-    receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil })
+    receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil, withBearing: hoistBearingOnly })
     await quitBot(bot, bot.username)
   }
   if (stormleeTrailOnly) {

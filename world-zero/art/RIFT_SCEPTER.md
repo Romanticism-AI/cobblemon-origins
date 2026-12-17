@@ -18,3 +18,15 @@ inventory sprite keep the original editable-facing UVs and art. No
 `pack.mcmeta`, registry number, override, recipe, award or effects are
 exported. Actual first-person clipping and held readability in the
 matching Java client remain untested.
+
+
+To review the same mesh and pixel atlas from the front and rear, without
+a game account, use Blender 4.x in its offline renderer:
+
+```sh
+blender --background --factory-startup --python art/render_rift_scepter.py -- \
+  Rift-Scepter-Art-Candidate.zip NEW_PREVIEW_DIRECTORY
+```
+
+Run from `world-zero`. This preview exposes the actual relief and open
+aperture; its lights and camera are studio conditions, not Minecraft.

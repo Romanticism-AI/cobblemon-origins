@@ -16,6 +16,7 @@ from moraine_approach import unpack
 from articuno.stillwing_windlip import compose as stillwing_windlip
 from moltres.ashford_channel import independent_walk
 from moltres.emberwell_firecrest import compose as emberwell_firecrest
+from moltres.blackglass_bearing import compose as blackglass_bearing
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from moltres.scoria_survey_gantry import compose as scoria_survey
 from zapdos.stormlee_rainshoe import compose as stormlee_rainshoe
@@ -25,7 +26,7 @@ from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None,hoist_bearing=False):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -109,6 +110,14 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     rainshoe=stormlee_rainshoe(continent/'Continental-Masks.json.gz',
                               landmarks/'Stormlee-Court-Sparse-Job.json',landmarks/'Stormlee-Court-Proof.json',dry)
     dry.update(unpack(rainshoe[0]))
+    bearing=None
+    if hoist_bearing:
+        if not dungeons or 'blackglass_l6' not in named_sources:
+            raise ValueError('--hoist-bearing requires the exact canonical dungeon bundle')
+        bearing=blackglass_bearing(continent/'Continental-Masks.json.gz',
+                                  named_sources['blackglass_l6'],
+                                  dungeons/'blackglass'/'Blackglass-Hoist-L6-Proof.json',dry)
+        dry.update(unpack(bearing[0]))
     overlay=None
     if hunts:
         overlay=ember_wayfinding(continent/'Continental-Masks.json.gz',
@@ -167,6 +176,11 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         relief=Path(tmp)/'Emberwell-Firecrest-Sparse-Job.json'
         relief.write_text(json.dumps(firecrest[0],separators=(',',':'))+'\n')
         export_jobs.append(relief)
+        if bearing:
+            collar=Path(tmp)/'Blackglass-Hoist-L6-With-Bearing-Sparse-Job.json'
+            collar.write_text(json.dumps(bearing[2],separators=(',',':'))+'\n')
+            # Same original column owner; the standard exporter still rejects any overlap.
+            export_jobs[export_jobs.index(named_sources['blackglass_l6'])]=collar
         if overlay:
             wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
             wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
@@ -202,6 +216,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     summary['stillwing_windlip']=windlip[1]
     summary['emberwell_firecrest']=firecrest[1]
     summary['stormlee_rainshoe']=rainshoe[1]
+    if bearing:summary['blackglass_hoist_bearing']=bearing[1]
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if chalk:summary['rushwater_chalk_scar']=chalk[1]
@@ -219,5 +234,7 @@ if __name__=='__main__':
     p.add_argument('--dungeons',type=Path)
     p.add_argument('--fields',type=Path)
     p.add_argument('--server-jar',type=Path)
+    p.add_argument('--hoist-bearing',action='store_true',
+                   help='review-only additive geometry for the exact canonical Blackglass Anchor Gallery')
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields,a.hoist_bearing),indent=2))

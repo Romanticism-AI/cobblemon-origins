@@ -62,3 +62,34 @@ python3 world-zero/continental/audit_frostpine_meltwater.py \
   leave the fishing source disabled. Learn/catch proof and payload issuance
   must precede enabling that single private route; do not arm the old Lab
   scoreboard or activate the full Cook line based on this dry proof.
+
+## Separate private hydrology fixture
+
+The dry archive above stays unchanged. The optional **Lower Meltwater
+Pocket** pack is a five-cell operator-only wet fixture for that exact archive,
+not a new source format or production initializer:
+
+```sh
+python3 world-zero/continental/frostpine_meltwater_fixture.py Lower-Meltwater-Pocket-OFF.zip \
+  --hunts PATH/TO/REVIEWED/hunts --rehearsal PATH/TO/FIVE-ROLE-REHEARSAL.zip \
+  --mask PATH/TO/REVIEWED/continent/Continental-Masks.json.gz
+```
+
+The compiler rechecks the untouched bank, five stone floors, nine tuff walls,
+and full clear headsheets, even above the standing tiles, against both the
+exact exported Anvil and the territorial mask. The pack loads with placement
+OFF. An operator alone can run `origins_meltwater_fixture:operator/arm` and
+then `origins_meltwater_fixture:operator/place` in the Overworld. Both require
+no logged-in players and all read-only witnesses before any block write. A
+successful placement writes exactly five `minecraft:water[level=0]` sources
+and disarms. There is no draining routine, chunk-load handler, ticking
+function, ore/catch, tool issuance, reward, or installed target. Test only on
+a fresh disposable copy and never coerce the expected dry blocks into place.
+
+The optional QA wrapper pins the exact dry archive and exact fixture pack
+before Java, observes water settle and survive datapack reload, releases only
+its own temporary chunk ticket before joining a normal Articuno client,
+checks the final eleven dry bank steps, and inspects the water again. It
+does not initiate a cast. The first actual fishing QA must use genuine
+rod/bobber ownership and a separately reviewed native reel hook before
+asserting vanilla payout suppression, not a periodic bobber kill.

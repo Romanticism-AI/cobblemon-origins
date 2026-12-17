@@ -30,6 +30,7 @@ jobs:
           python3 world-zero/test_stormlee_first_hunt.py
           python3 -m unittest discover -s world-zero -p "test_canonical_*.py"
           python3 world-zero/combat/test_combat_pilot.py
+          python3 -m unittest discover -s world-zero/combat -p test_audit_alpha_bonds.py
           python3 world-zero/test_forge_economy.py
           python3 world-zero/combat/private_lab/test_class_action_lab.py
           python3 world-zero/qa/test_private_player_journal.py
@@ -254,6 +255,16 @@ jobs:
           path: world-zero/build/canonical-runtime/rift-ring-art
           retention-days: 14
           if-no-files-found: error
+      - name: Report differences between the approved Bond designs and the class menu
+        run: |
+          python3 world-zero/combat/audit_alpha_bonds.py "$RUNNER_TEMP/stage-ii.json" \
+            world-zero/build/canonical-runtime/ORIGINS-Canonical-Class-OFF.zip > "$RUNNER_TEMP/origins-alpha-bond-gap.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Alpha-Bond-Roster-Gap
+          path: ${{ runner.temp }}/origins-alpha-bond-gap.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Export the editable art candidate for the approved F007 identity
         run: |
           python3 world-zero/art/rift_scepter.py --catalog "$RUNNER_TEMP/stage-ii.json" \
@@ -340,6 +351,29 @@ jobs:
         with:
           name: ORIGINS-Blackglass-Shared-Pool-Candidate
           path: ${{ runner.temp }}/origins-blackglass-alias-offline
+          retention-days: 14
+          if-no-files-found: error
+      - name: Compile the isolated Meltwater hydrology fixture against the exact dry Anvil
+        if: github.event_name == 'push'
+        run: |
+          out="$RUNNER_TEMP/origins-frostpine-wet"
+          mkdir "$out"
+          f=world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          expected=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
+          actual="$(sha256sum "$f" | cut -d' ' -f1)"
+          if [[ "$actual" != "$expected" ]]; then
+            printf '%s\n' "Meltwater not prepared: unreviewed rehearsal bytes." > "$out/UNTESTED.txt"
+            exit 0
+          fi
+          ORIGINS_EVIDENCE_ROOT=world-zero/build ORIGINS_FROSTPINE_MELTWATER_REHEARSAL="$f" \
+            python3 world-zero/continental/test_frostpine_meltwater_fixture.py
+          python3 world-zero/continental/frostpine_meltwater_fixture.py "$out/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" \
+            --hunts world-zero/build/hunts --rehearsal "$f" --mask world-zero/build/continent/Continental-Masks.json.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Meltwater-Private-Hydrology-OFF
+          path: ${{ runner.temp }}/origins-frostpine-wet
           retention-days: 14
           if-no-files-found: error
       - name: Pin one verified Mojang server for all disposable Vanilla suites
@@ -728,7 +762,7 @@ jobs:
             echo "match=yes" >> "$GITHUB_OUTPUT"
           else
             echo "match=no" >> "$GITHUB_OUTPUT"
-            printf '%s\n' "Fulgar, alternate Blackglass faces and Whiteout were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' "Private Fulgar, Blackglass, Whiteout and Meltwater tests were not exercised: this archive is not the reviewed input." >> "$GITHUB_STEP_SUMMARY"
             printf '{"schema":"origins/exact-cooperative-tests-skipped/1","passes":null,"expected":"%s","actual":"%s"}\n' \
               "$expected" "$actual" > "$RUNNER_TEMP/origins-coop-skip.json"
           fi
@@ -760,6 +794,11 @@ jobs:
         with:
           name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
           path: ${{ runner.temp }}/origins-coop/whiteout
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Meltwater-Private-Hydrology-OFF
+          path: ${{ runner.temp }}/origins-coop/meltwater
       - name: Prepare locked Minecraft server and unprivileged clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
@@ -800,6 +839,14 @@ jobs:
           bash world-zero/qa/gameplay/test_whiteout_pair.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$d/whiteout/Whiteout-Paired-Crosswind-OFF.zip" "$RUNNER_TEMP/origins-coop-whiteout-proof.json" \
             "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify the contained Meltwater sources and two real Vanilla rods
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-meltwater-proof.json" "$d/server.jar" \
+            "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --rod-baseline
       - uses: actions/upload-artifact@v4
         if: always()
         with:

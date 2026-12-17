@@ -260,6 +260,21 @@ def summary(vanilla, fabric):
                                                                for row in segments) == 1)
     rows.append(('Blackglass Hoist: Anchor Gallery y regreso por boca oriental independiente',
                  result(bool(vanilla), hoist_passed)))
+    bearing_passed = None
+    if isinstance(hoist, dict) and isinstance(hoist.get('bearingCues'), dict):
+        cues = hoist['bearingCues']
+        west = cues.get('WEST_BEARING_CLAMP')
+        forward = west.get('forwardCone') if isinstance(west, dict) else None
+        bearing_passed = (hoist_passed is True and hoist.get('same115BlockRoute') is True
+                          and hoist.get('originalWellsObserved') is True
+                          and all(isinstance(cues.get(k), dict) and cues[k].get('firstHitCopper') is True
+                                  and cues[k].get('lookAwayRejected') is True
+                                  for k in ('WEST_BEARING_CLAMP','EAST_BEARING_CLAMP'))
+                          and isinstance(forward, dict) and forward.get('ordinaryNorthFacing') is True
+                          and forward.get('forwardConeFirstHitCopper') is True
+                          and forward.get('notOnLevelCrosshair') is True)
+    rows.append(('Blackglass Hoist: abrazaderas del soporte y luz preservada (candidato privado)',
+                 result(bool(vanilla), bearing_passed)))
     trail = keys.get('stormleeFirstHuntWalk')
     gate = trail.get('southGate') if isinstance(trail, dict) else None
     gate_passed = None
