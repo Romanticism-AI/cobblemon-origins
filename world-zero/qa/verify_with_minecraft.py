@@ -11,7 +11,10 @@ import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile
 
-from check_pack_set import inspect
+if __package__:
+    from .check_pack_set import inspect
+else:
+    from check_pack_set import inspect
 
 VERSION = '1.21.1'
 MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'

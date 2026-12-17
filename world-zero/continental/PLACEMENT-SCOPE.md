@@ -1,0 +1,50 @@
+# The authored continental spine
+
+This is the physical outer-route skeleton, not an installable MMORPG release.
+The three realm masks remain equal-scale, irregular and disjoint. All three
+mandatory spine routes use exact dry blocks rather than interpolating a line
+between destinations. Cliffs, lookouts and branches come from separate local
+landforms. The adjoining open country, true cross-realm joins and most
+architectural volumes are not part of these sparse placement jobs.
+
+| Realm | Mandatory route |
+|---|---|
+| Articuno | Stillwing Sanctuary → Moraine Intake → Iceglass Relay → Whiteout Roost |
+| Zapdos | Stormlee Sanctuary → Reedglass Sluice → Fulgar Runworks → Thunderhead Array |
+| Moltres | Emberwell Sanctuary → Cinderline Quarry → Blackglass Hoist → Ashen Crown |
+
+The names above identify **candidate anchors**. They are not a claim that the
+separately built sanctuary or dungeon has been moved to its continental
+anchor, that a boss occupies it, or that players can see it on a live server.
+
+## Rebuild and measure
+
+```sh
+python world-zero/build_continent_stage.py --output-dir build/continent
+python world-zero/build_macro_corridors.py --continent build/continent --output-dir build/macro
+```
+
+Add `--lab <existing full lab output> --java java` for the official 1.21.1
+parser. It does not boot Minecraft. The resulting `Macro-Corridor-Manifest.json`
+shows each job's checksum, column ownership, counts, bounds on loading, and
+the exact one-way and return steps across the emitted stable-block set. It
+rejects jobs that touch a column owned by another job, even when written at a
+different height. The reported pace excludes sprinting, combat, quest delays
+and changes to player speed. It is not a timing study with players.
+
+## Gameplay evidence
+
+- [Field-work orders](../STARTER-WORK-ORDERS.md) bind existing crafting and repair
+  to three known laboratory routes. No free resources or default activation.
+- [Cooperative starter chambers](../encounters/DUO_LAB.md) bind actual dry
+  controls to same-group and same-realm proofs. The fixtures do not replace
+  an actual battle, victory, or authenticated multiplayer test.
+- [Wildlife native outcome handoff](../wildlife/NATIVE_OUTCOME.md) and the
+  [dungeon contract](../encounters/README.md) keep native evidence, egg return
+  and faction effects separate. The live hookup is not installed.
+- [Milestone art](../regional/MILESTONE_ART.md) and [capstone waymarks](../regional/CAPSTONE_ART.md)
+  have local or explicitly verified laboratory offsets only.
+
+Do not install these packs in a user world or treat generated job archives as
+a playable release. The [acceptance gates](../ALPHA_GATES.md) state which
+tests still need authenticated game clients.

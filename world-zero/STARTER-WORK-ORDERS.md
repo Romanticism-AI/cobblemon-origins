@@ -1,0 +1,15 @@
+# Starter Work Orders (private, off by default)
+
+This layer joins real starter routes to the existing profession items. There is no created delivery token, worker NPC, new item ID, XP or currency. Existing recipes and verified gathering supply the required items; a finished local order consumes exactly one and maintains the owner’s already-issued tool. The route stamp is account-local scoreboard state and cannot be traded or reused after completion.
+
+| Realm | Author-verified route | Existing delivery → actual effect |
+| --- | --- | --- |
+| Articuno | Keeper’s Store → Shelterwood Pass → Frostpine Hollow | Stillwing Repair Kit → +9 working axe uses, capped at 12; existing Fine Kit instead restores 12. |
+| Zapdos | Stormkeeper’s Bench → Reedlock Causeway → Tollreed Exchange | Stormfern Wrap Q1 → +8 working shears uses, capped at 12. So six valid gathering blows supply two Stormfern Fiber, the existing Artisan recipe returns one Wrap, and a full service can fund the next cycle. |
+| Moltres | Old Rain Cistern → Ashford Rise → Blackglass Cut | Cistern Fitting Q1 → +10 working Ashford Pick uses, capped at 12. It comes from Blackglass Copper → Blacksmith Rivet → Artisan Fitting, not from delivery. |
+
+The three home, observation and field-work points must be known distinct authored sites, no less than twelve horizontal blocks apart and reachable dry from each sanctuary. The exporter reuses the reviewed district offset manifest, and hashes the actual geometries. It rejects unsupported realm states or overlapping translated points. If current active terrain differs from the preview, the runtime must not activate this pack. No production POIs, unseen actors or simulated kills were asserted.
+
+Use `/trigger owsr_order` at the maker’s bench for instructions; a clickable option accepts the work while checking the stock already in your inventory. Walking through the midpoint records it automatically for an open order. Hold the owned matching tool at the field endpoint and use `/trigger owsr_order set 3`; the function checks the realm, stage, issued item, wear and stock before clearing exactly one repair object. Fully repaired tools consume nothing. Cancel with 9 without losing stock. Existing independent workshop and item-use routes are deliberately retained. Changing realms cannot complete an order because per-player state, item checks and `owz_realm` are separately scoped.
+
+Both the compiler’s baseline and its sited variant remain off by default. `python3 world-zero/starter_work_orders.py <zip>` emits inert tick; optional `--composition <manifest> --articuno <exact-authored-world-json>` binds matching existing/preview geometry for the three routes. Requires the same version of the harvest, economy and crafting providers. Zapdos shears work wear is only enforced if the private field-work gate is explicitly integrated/enabled; when off, the previous harvest behavior remains. Candidate does not open a realm or mutate the active server. Command parser and source contracts do not certify play with several actual players. No EULA change, live server launch or global economy balances.

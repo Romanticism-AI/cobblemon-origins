@@ -11,6 +11,8 @@ import json
 import sqlite3
 import uuid
 
+from ownership_gate import OWNERSHIP_SCHEMA
+
 PHASES=('prepare','test','combine','guardian','return')
 SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')
 
@@ -47,7 +49,7 @@ class Scheduler:
     def __init__(self, path, catalog, *, fixture=False):
         self.db=sqlite3.connect(path, timeout=10)
         self.db.execute('PRAGMA journal_mode=WAL')
-        self.db.executescript(SCHEMA)
+        self.db.executescript(SCHEMA+OWNERSHIP_SCHEMA)
         self.entries={d['id']:d for d in catalog['dungeons']}
         self.fixture=fixture
 
@@ -72,6 +74,13 @@ class Scheduler:
 
     def open(self,dungeon,world,party,now,expires,approved_policy=None):
         self._gate()
+        with self.db:
+            self._begin();self._expire(now)
+            return self._open_locked(dungeon,world,party,now,expires,approved_policy)
+
+    def _open_locked(self,dungeon,world,party,now,expires,approved_policy=None):
+        self._gate()
+        if not self.db.in_transaction:raise RuntimeError('require owning transaction')
         d=self.entries[dungeon];m=d['admission']
         if not world or expires<=now or not party or len({p.player for p in party})!=len(party):
             raise ValueError('bad attempt')
@@ -80,12 +89,10 @@ class Scheduler:
         # A policy token is only representable in fixture tests. Do not
         # dispatch live without an approved policy registry + native evidence.
         encounter_id=uuid.uuid4().hex
-        with self.db:
-            self._begin();self._expire(now)
-            self.db.execute('INSERT INTO runs(id,dungeon,world,expires,policy,started,observed) VALUES(?,?,?,?,?,?,?)',
-                            (encounter_id,dungeon,world,expires,approved_policy,now,now))
-            self.db.executemany('INSERT INTO roster(run,player) VALUES(?,?)',
-                                ((encounter_id,p.player) for p in party))
+        self.db.execute('INSERT INTO runs(id,dungeon,world,expires,policy,started,observed) VALUES(?,?,?,?,?,?,?)',
+                        (encounter_id,dungeon,world,expires,approved_policy,now,now))
+        self.db.executemany('INSERT INTO roster(run,player) VALUES(?,?)',
+                            ((encounter_id,p.player) for p in party))
         return encounter_id
 
     def bind_native_entity(self,run,entity,world,now):
@@ -129,10 +136,23 @@ class Scheduler:
             if p.phase=='egg':
                 eligible={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,))}
                 if (p.actor not in p.participants or set(p.participants)-eligible or len(set(p.participants))<2):return 'rejected'
+                victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
+                if not victory:return 'rejected'
+                self.db.execute('INSERT INTO egg_seals(run,event,native_victory) VALUES(?,?,?)',
+                                (p.encounter_id,p.event_id,victory))
+                self.db.executemany('INSERT INTO egg_witness VALUES(?,?)',
+                                    ((p.encounter_id,player) for player in set(p.participants)))
             if p.phase=='return':
                 if not self.db.execute('SELECT qualified FROM roster WHERE run=? AND player=?',(p.encounter_id,p.actor)).fetchone()[0]:
                     return 'rejected'
                 qualified=self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,)).fetchall()
+                if self.entries[dungeon]['egg']:
+                    witnesses={player for (player,) in self.db.execute(
+                        'SELECT player FROM egg_witness WHERE run=?',(p.encounter_id,))}
+                    if p.actor not in witnesses or len(witnesses.intersection(player for (player,) in qualified))<2:
+                        return 'rejected'
+                    self.db.execute('UPDATE egg_seals SET sealed=1 WHERE run=?',(p.encounter_id,))
+                    qualified=[(player,) for (player,) in qualified if player in witnesses]
                 if policy:
                     for (player,) in qualified:
                         key=hashlib.sha256((p.encounter_id+'\0'+player).encode()).hexdigest()

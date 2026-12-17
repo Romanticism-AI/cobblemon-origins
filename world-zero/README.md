@@ -20,3 +20,5 @@
 - [Cadenas de oficios](PROFESSION-CHAINS.md): prototipos ligados a materiales y estaciones reales, sin activar por defecto.
 
 - [Acceso macro Stillwing–Moraine](continental/STILLWING-MORAINE-APPROACH.md): un tramo proyectado construido por tandas en el continente, con 1.869 pasos secos verificados en geometría. Se mantiene como instalación privada explícita, sin mover santuarios, ni activar combate o recursos. [Recursos ligados a los tramos](SPARSE-RESOURCES.md).
+
+- [Nueve tramos continentales y límites de la prueba](continental/PLACEMENT-SCOPE.md): geometría recorrible en los tres reinos, reconstrucción reproducible y separación estricta de los sistemas de laboratorio.

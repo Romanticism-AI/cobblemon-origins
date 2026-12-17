@@ -22,7 +22,7 @@ def validate(catalog,profile,spec,g,actual_sha):
     if spec.get('private_only') is not True or spec.get('realm')!=profile['realm'] or spec.get('dimension')!='minecraft:overworld' or spec.get('terrain_sha256')!=actual_sha or not re.fullmatch(r'[a-f0-9]{64}',actual_sha):
         raise ValueError('scope must be explicit private realm placement on exact geometry')
     if spec.get('backend') not in ('mock','native'):raise ValueError('backend must be explicit')
-    if spec['backend']=='native' and spec.get('native_console_proof')!='cobblemon-1.8.4-swinub-nbt-only':raise ValueError('unpinned native experiment')
+    if spec['backend']=='native' and (spec.get('native_console_proof'), profile['family'], profile['species'], profile['level']) != ('cobblemon-1.8.4-swinub-nbt-only','F028','swinub',3):raise ValueError('unpinned native experiment')
     lowx,lowz,highx,highz=spec['world_box']
     x,y,z=spec['anchor']
     bounds=spec.get('protected_boxes',[])
@@ -95,13 +95,16 @@ def build(catalog,profile,spec,g,actual_sha):
     confirm_root=([
        f'execute unless entity {proof_pred} run tag @s remove owzw.local',
        f'execute unless entity {proof_pred} run return 0'] if native else [])
-    fn('validate_entity',*detach,*owner_guard,*confirm_root,
+    # Native ordinary battles are not MMO encounters. BattleId is optional root NBT
+    # in the pinned 1.8.4 entity serializer. Do not repurpose or move a fighting specimen.
+    no_battle = ['execute if data entity @s BattleId run return 0'] if native else []
+    fn('validate_entity',*detach,*owner_guard,*confirm_root,*no_battle,
        f'execute unless entity @s[{arena}] run return run '+call('leash'),
        'tag @s add owzw.valid')
-    fn('leash',*owner_guard,*confirm_root,
+    fn('leash',*owner_guard,*confirm_root,*no_battle,
        f'execute unless loaded {x} {y} {z} run return 0',
        f'execute positioned {X} {y} {Z} run '+call('return_to_anchor'))
-    fn('return_to_anchor',*owner_guard,*confirm_root,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
+    fn('return_to_anchor',*owner_guard,*confirm_root,*no_battle,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
     if native:
        exact=f'@e[type={et},distance=..1.4,nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'
        fn('native_spawn',['$spawnpokemon $(species) level='+str(profile['level'])+' uncatchable'][0])
@@ -164,6 +167,7 @@ def build(catalog,profile,spec,g,actual_sha):
           f'execute unless entity {close} run return 0',
           'execute unless score @s owzw_pair matches 1 run return 0',
           *capture(close,candidate),*compare(candidate,'reset_player'),
+          *([f'execute if data entity {close} BattleId run return run '+call('reset_player')] if native else []),
           f'damage @s 1 minecraft:mob_attack by {close}')
     fn('forget','scoreboard players set @s owzw_warn 0')
     fn('reset_player',call('forget'),'scoreboard players set @s owzw_prov 0','scoreboard players set @s owzw_pair 0')

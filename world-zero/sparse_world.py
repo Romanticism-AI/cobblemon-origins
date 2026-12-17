@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 from hashlib import sha256
 import gzip
 import json
@@ -258,8 +259,8 @@ def bounded_read(path):
     return raw
 
 
-def run(mask_file,job_file=None,destination=None,minimum_ratio=None):
-    raw=bounded_read(mask_file)
+@lru_cache(maxsize=1)
+def _mask_basis(raw):
     mask_sha=sha256(raw).hexdigest()
     masks=parse_masks(strict(raw))
     report={'schema':'origins.world-zero.sparse-report.v1','mask_sha256':mask_sha,
@@ -269,8 +270,15 @@ def run(mask_file,job_file=None,destination=None,minimum_ratio=None):
     count=[v['columns'] for v in report['realms'].values()]
     report['realm_area_spread_columns']=max(count)-min(count)
     report['smallest_to_largest_realm_area_ratio']=round(min(count)/max(count),6)
+    return mask_sha,masks,report,min(count)/max(count)
+
+
+def run(mask_file,job_file=None,destination=None,minimum_ratio=None):
+    # Cache only the exact decompressed source, not the file path or mtime.
+    mask_sha,masks,metadata,ratio=_mask_basis(bounded_read(mask_file))
+    report=json.loads(json.dumps(metadata))
     if minimum_ratio is not None and not 0 < minimum_ratio <= 1:raise ValueError('Minimum realm area ratio must be in (0,1]')
-    if minimum_ratio is not None and min(count)/max(count)<minimum_ratio:raise ValueError('Realm mask areas fall below requested balance ratio')
+    if minimum_ratio is not None and ratio<minimum_ratio:raise ValueError('Realm mask areas fall below requested balance ratio')
     if job_file is None:return report
     job,chunks=parse_job(strict(bounded_read(job_file)),mask_sha,masks)
     files=compile_files(job,chunks)

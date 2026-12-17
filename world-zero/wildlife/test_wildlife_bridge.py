@@ -64,10 +64,15 @@ class Native(unittest.TestCase):
    self.assertFalse(permits(alice,other))
  def test_native_fail_closed(self):
   with self.assertRaises(ValueError):build(c,p,dict(s,backend='native'),g,sha)
-  z=build(c,p,dict(s,backend='native',native_console_proof='cobblemon-1.8.4-swinub-nbt-only'),g,sha)
-  self.assertIn('$spawnpokemon $(species) level=2 uncatchable',cmd(z,'native_spawn'))
+  private=dict(s,backend='native',native_console_proof='cobblemon-1.8.4-swinub-nbt-only')
+  with self.assertRaises(ValueError):build(c,p,private,g,sha)
+  c2={'registry':[dict(id='F028',species='Swinub',realms=['Articuno'])]}
+  z=build(c2,dict(p,family='F028',species='swinub',level=3),private,g,sha)
+  for name in ('validate_entity','leash','return_to_anchor','paired_pulse'):
+   self.assertIn('BattleId',cmd(z,name))
+  self.assertIn('$spawnpokemon $(species) level=3 uncatchable',cmd(z,'native_spawn'))
   self.assertIn('#new owzw_spawn matches 1',cmd(z,'spawn'))
   self.assertIn('PokemonOwnerId',cmd(z,'tag_new'));self.assertIn('PokemonOwnerId',cmd(z,'leash'))
-  self.assertIn('Species:"cobblemon:geodude"',cmd(z,'spawn'))
+  self.assertIn('Species:"cobblemon:swinub"',cmd(z,'spawn'))
   self.assertNotIn('PokemonOriginalTrainerType:"NONE"',str(z))
 if __name__=='__main__':unittest.main()
