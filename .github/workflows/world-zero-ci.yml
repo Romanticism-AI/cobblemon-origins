@@ -135,6 +135,10 @@ jobs:
           python3 world-zero/build_region_preview.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
             --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
+          python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            --proof world-zero/build/regions/Region-Preview-Verification.json \
+            --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
+            --output world-zero/build/regions/ORIGINS-Terrain-Review-Java-1.21.1.zip --java java
           python3 world-zero/test_sparse_harvest_runtime.py world-zero/build/continent
           python3 world-zero/sparse_harvest_runtime.py world-zero/build/profession-proof/ORIGINS-Sparse-Harvest-OFF.zip --proof-folder world-zero/build/continent
       - name: Verify the inactive three-realm playtest alternative
@@ -171,7 +175,7 @@ jobs:
             world-zero/build/landmarks/*Proof.json
             world-zero/build/landmarks/*Manifest.json
             world-zero/build/regions/*.zip
-            world-zero/build/regions/Region-Preview-Verification.json
+            world-zero/build/regions/*Verification.json
             world-zero/build/continent/Continental-Audit.json
             world-zero/build/continent/Moraine-Seam-Proof.json
             world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip
@@ -185,4 +189,13 @@ jobs:
             world-zero/platform/README.md
             world-zero/DISTRICT_COMPOSE.md
           retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Terrain-Review-Java-1.21.1
+          path: |
+            world-zero/build/regions/ORIGINS-Terrain-Review-Java-1.21.1.zip
+            world-zero/build/regions/Exploration-Save-Verification.json
+          retention-days: 14
           if-no-files-found: error
