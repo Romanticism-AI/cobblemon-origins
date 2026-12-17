@@ -11,7 +11,10 @@ from export_minecraft import SOIL
 from sanctuary_runtime import REALMS, parse_realms, emit_realms, AIR
 
 # Deliberately do not accept a generic "compatible" core or a second runtime overlay.
-CORE_SHA = 'aac612ea18ae83b5f212398670c00145be8169f34b4f1ce2e22232f991598055'
+CORE_SHA = frozenset((
+    'aac612ea18ae83b5f212398670c00145be8169f34b4f1ce2e22232f991598055',
+    'f68df4e8379f1f8dc04651264d5a75265543ca4a15a7a15f1d06572c1a95ffdf',
+))
 NS = 'origins_zero'
 PREFIX = f'data/{NS}/function/'
 SCHEMA = 'origins.world-zero.private-realms.v1'
@@ -32,6 +35,9 @@ def check_registry(doc, districts):
         realm=e['realm']
         if d is None or realm not in REALMS[1:] or d.realm!=realm or realm in out:
             raise ValueError('Requires one exact authored preview per newly admitted realm')
+        claimed=(e['sanctuary'],e['local_anchor'],e['yaw'],e['pitch'])
+        if d.authored_arrival!=claimed:
+            raise ValueError('Registry must match explicit source sanctuary, anchor and facing')
         p=d.geometry
         def block_at(x,y,z):
             top,surface,water=p.terrain[z][x]
@@ -64,7 +70,7 @@ def check_registry(doc, districts):
 
 def build_core(raw, registry):
     from io import BytesIO
-    if sha256(raw).hexdigest()!=CORE_SHA:
+    if sha256(raw).hexdigest() not in CORE_SHA:
         raise ValueError('Pinned Stillwing core SHA256 does not match')
     with ZipFile(BytesIO(raw)) as z:
         files={n:z.read(n) for n in z.namelist()}
@@ -145,12 +151,13 @@ def write_zip(path, files):
 def run(core, manifest, registry_file, destination):
     districts=read_manifest(json.loads(manifest.read_text()),manifest.parent)
     registry=check_registry(json.loads(registry_file.read_text()),districts)
-    files=build_core(core.read_bytes(),registry)
+    raw=core.read_bytes()
+    files=build_core(raw,registry)
     placed=compile_districts(districts)
     destination.mkdir(parents=True,exist_ok=False)
     write_zip(destination/'ORIGINS-Private-Realm-Core.zip',files)
     write_zip(destination/'ORIGINS-District-Composition.zip',placed)
-    info={'private_test':True,'client_verified':False,'production_realms_activated':[],
+    info={'private_test':True,'client_verified':False,'production_realms_activated':[],'input_core_sha256':sha256(raw).hexdigest(),
           'candidates':{r:{'district':d.name,'source_sha256':d.digest,'absolute_anchor':s.anchor,
                            'local_anchor':d.geometry.spawn,'yaw':s.yaw,'pitch':s.pitch,
                            'runtime_status':'dormant_until_console_pin_enable'} for r,(d,s) in registry.items()}}

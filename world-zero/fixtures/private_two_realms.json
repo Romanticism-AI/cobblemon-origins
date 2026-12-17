@@ -1,0 +1,26 @@
+{
+  "schema": "origins.world-zero.private-realms.v1",
+  "private_test": true,
+  "sanctuaries": [
+    {
+      "status": "built_verified",
+      "district": "stormlee",
+      "realm": "zapdos",
+      "sanctuary": "Stormlee Sanctuary",
+      "local_anchor": [132, 88, 113],
+      "absolute_anchor": [-892, 88, 881],
+      "yaw": -79,
+      "pitch": -3
+    },
+    {
+      "status": "built_verified",
+      "district": "emberwell",
+      "realm": "moltres",
+      "sanctuary": "Emberwell Sanctuary",
+      "local_anchor": [65, 67, 81],
+      "absolute_anchor": [1089, 67, 849],
+      "yaw": -43,
+      "pitch": 0
+    }
+  ]
+}

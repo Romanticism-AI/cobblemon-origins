@@ -27,6 +27,7 @@ class District:
     geometry:object=None
     digest:str|None=None
     discarded_realm_marker:bool=False
+    authored_arrival:tuple|None=None
     @property
     def box(self):
         if self.origin is None:return None
@@ -68,6 +69,7 @@ def read_manifest(doc,parent):
             raise ValueError(f'{name}: outside bounded Minecraft coordinates')
         plan=h=None
         discarded=False
+        authored_arrival=None
         if status=='existing':
             if realm!='articuno' or origin!=(0,0):raise ValueError('Only the existing Articuno layout at [0,0] is supported')
             if size[0]<320 or size[1]<432:raise ValueError('Reserve the complete current Articuno footprint (320×432 minimum)')
@@ -89,12 +91,19 @@ def read_manifest(doc,parent):
             if type(ignored) is not bool or (built and not ignored) or (ignored and (built!={realm} or realm=='articuno')):
                 raise ValueError(f'{name}: local fixture realm requires explicit discard; cannot import an active realm')
             discarded=ignored
+            fixture=authored_realms.get(realm) if ignored else None
+            sandbox=geom.get('sandbox_arrival')
+            if fixture is not None:
+                authored_arrival=(fixture.get('sanctuary'),fixture.get('anchor'),fixture.get('yaw'),fixture.get('pitch'))
+            elif (isinstance(sandbox,dict) and str(sandbox.get('realm','')).lower()==realm
+                  and sandbox.get('status')=='isolated_architecture'):
+                authored_arrival=(sandbox.get('name'),sandbox.get('anchor'),sandbox.get('yaw'),sandbox.get('pitch'))
             plan=read_plan({k:v for k,v in geom.items() if k!='realms'})
             if (plan.width,plan.depth)!=size:raise ValueError(f'{name}: claimed footprint differs from geometry')
             top=max(max(r[0] if r[2] is None else r[2] for r in row) for row in plan.terrain)
             top=max(top,max((y for _,y,_ in plan.overlays),default=top))
             if top>=REFERENCE_Y:raise ValueError(f'{name}: authored blocks enter the reserved empty reference plane')
-        districts.append(District(name,realm,status,origin,size,plan,h,discarded))
+        districts.append(District(name,realm,status,origin,size,plan,h,discarded,authored_arrival))
     if len(existing)!=1:raise ValueError('Exactly one reserved existing Articuno district is required')
     for i,a in enumerate(districts):
         for b in districts[i+1:]:
