@@ -125,7 +125,7 @@ def generate(base,dungeon=None):
             for u in range(x-8,x+9):
                 for v in range(max(SEAM,z-8),z+9):
                     d=hypot(u-x,v-z)
-                    if d>7 or tiles[v][u][2] is not None:continue
+                    if d>7 or tiles[v][u][2] is not None or (194<=u<=235 and 554<=v<=604):continue
                     candidate=d,y,key
                     if (u,v) not in paths or candidate<paths[u,v]:paths[u,v]=candidate
     for (x,z),(distance,y,name) in paths.items():
