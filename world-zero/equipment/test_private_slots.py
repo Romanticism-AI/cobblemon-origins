@@ -29,7 +29,7 @@ class OfflineAuthority:
         return self.proofs.get(item.instance)
 
 
-class Slots(unittest.TestCase):
+class SlotFixture(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -54,6 +54,8 @@ class Slots(unittest.TestCase):
         return SignatureEvidence(item.owner, item.instance, item.item_key,
                                  item.family, item.species, 'e'*64)
 
+
+class Slots(SlotFixture):
     def test_default_off_does_not_create_a_database(self):
         with self.assertRaisesRegex(PermissionError, 'no reviewed live'):
             open_equipment_slots(self.path)

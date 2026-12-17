@@ -1,5 +1,6 @@
+import re
 import unittest
-from wildlife_bridge import build,check
+from wildlife_bridge import _emit,build,check
 F='data/origins_wild/function/'
 sha='ab'*32
 c={'registry':[dict(id='F001',species='Geodude',realms=['Articuno'])]}
@@ -30,6 +31,69 @@ class Native(unittest.TestCase):
   self.assertIn('damage @s 1',cmd(z,'paired_pulse'))
   self.assertNotIn('set #private owzw_on 1',str(z))
   self.assertIn('unless loaded',cmd(z,'leash'))
+ def test_warning_requires_continuous_visibility_without_harm(self):
+  for behavior in ('defensive','aggressive'):
+   z=_emit(dict(p,species='swinub',behavior=behavior),{'backend':'native'},(30,66,50,86,40,81,76,'stone'),warning_only=True)
+   actor=cmd(z,'player')
+   probe='unless function origins_wild:visible run return run function origins_wild:forget'
+   self.assertLess(actor.index(probe),actor.index('owzw_warn 1'))
+   self.assertLess(actor.index('owzw_warn 1'),actor.index('Wildlife warning'))
+   self.assertLess(actor.index('Wildlife warning'),actor.index('owzw_warn matches 40..'))
+   self.assertNotIn('owzw_prov',cmd(z,'forget'))
+   visible=cmd(z,'visible')
+   self.assertIn('owzw_steps 10',visible)
+   self.assertIn('anchored eyes facing entity',visible)
+   self.assertIn('feet positioned ^ ^ ^0.5 anchored feet',visible)
+   self.assertNotIn('owzw_harm',''.join(cmd(z,k) for k in ('visible','ray_visible','paired_visible')))
+   ray=cmd(z,'ray_visible')
+   self.assertLess(ray.index('unless loaded'),ray.index('unless block'))
+   self.assertLess(ray.index('unless block'),ray.index('if entity'))
+   self.assertIn('owzw_steps matches 1..',ray)
+   self.assertTrue(ray.endswith('return 0\n'))
+   paired=cmd(z,'paired_visible')
+   for i in range(4):
+    self.assertIn(f'unless score @s owzw_u{i} = @s owzw_c{i} run return 0',paired)
+   self.assertIn('BattleId run return 0',paired)
+   self.assertTrue(paired.endswith('return 1\n'))
+   self.assertNotIn('damage @s',str(z))
+  passive=build(c,dict(p,behavior='passive'),s,g,sha)
+  self.assertNotIn(F+'visible.mcfunction',passive)
+ def test_occlusion_clear_and_reacquire_contract(self):
+  # Exercise the emitted warning/ray subset with deterministic cell and
+  # UUID inputs; this is not Minecraft physics or Cobblemon client testing.
+  pack=build(c,p,s,g,sha)
+  actor=cmd(pack,'player')
+  ray=cmd(pack,'ray_visible')
+  reject=cmd(pack,'paired_visible')
+  max_steps=int(re.search(r'owzw_steps (\d+)',cmd(pack,'visible'))[1])
+  forget=int(re.search(r'owzw_warn (\d+)',cmd(pack,'forget'))[1])
+  advance=int(re.search(r'add @s owzw_warn (\d+)',actor)[1])
+  lead=int(re.search(r'owzw_warn matches (\d+) run tellraw',actor)[1])
+  checked=[int(i) for i in re.findall(r'owzw_u(\d+) = @s owzw_c\d+',reject)]
+  self.assertEqual(checked,[0,1,2,3])
+  self.assertIn('unless function origins_wild:visible run return run function origins_wild:forget',actor)
+  self.assertIn('remove @s owzw_prov 1',actor)
+  self.assertIn('unless loaded ~ ~ ~ run return 0',ray)
+  self.assertIn('unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',ray)
+  self.assertNotIn('owzw_prov',cmd(pack,'forget'))
+  def step(warn, provocation, cells, owned, candidate):
+   visible=False
+   for cell in cells[:max_steps]:
+    if cell not in ('air','cave_air','target'):break
+    if cell=='target':
+     visible=all(owned[i]==candidate[i] for i in checked)
+     break
+   return (warn+advance if visible else forget,provocation-1)
+  wall=['air','stone','target']; clear=['air','cave_air','target']
+  owner=(11,22,33,44); nearby=(11,22,33,45)
+  self.assertEqual(step(0,100,wall,owner,owner),(0,99))
+  self.assertEqual(step(0,99,wall,owner,owner),(0,98))
+  self.assertEqual(step(0,98,clear,owner,owner),(lead,97))
+  self.assertEqual(step(25,97,wall,owner,owner),(0,96))
+  self.assertEqual(step(0,96,clear,owner,nearby),(0,95))
+  self.assertEqual(step(0,95,['air','unloaded','target'],owner,owner),(0,94))
+  self.assertEqual(step(0,94,['air']*max_steps+['target'],owner,owner),(0,93))
+  self.assertEqual(step(0,93,clear,owner,owner),(lead,92))
  def test_passive_and_aggressive_are_distinct(self):
   passive=build(c,dict(p,behavior='passive'),s,g,sha);self.assertNotIn(F+'pressure.mcfunction',passive)
   aggressive=build(c,dict(p,behavior='aggressive'),s,g,sha)

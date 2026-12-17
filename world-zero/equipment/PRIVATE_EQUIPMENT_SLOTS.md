@@ -49,3 +49,17 @@ Tests cover all ten slots, two genuinely distinct Ring instances of the
 same definition, identity/owner/slot mismatch, explicit signature proof,
 durable replay and compare-and-remove, atomic rollback, and two connections
 racing to equip one instance. They do not verify an item or slot in Minecraft.
+
+## Private read-only profile view
+
+`validated_profile(owner)` returns all ten positions in canonical order:
+`empty`, `verified`, or `unavailable`. The trusted host still authenticates
+the requesting owner. The view consults the external identity/possession
+authority at read time for each occupied slot, and verifies signature
+eligibility again for that same instance. It reports a binding only when
+the current item definition, family and species match the recorded intent.
+Loss of ownership, revocation, changed definition, stale local changes or a
+failed external lookup hides the binding in that slot only; other verified
+slots remain visible. The view is an observation at the time of the read,
+not an authorization, cache or GUI. It performs no slot, request-log,
+inventory, progression or effect writes.

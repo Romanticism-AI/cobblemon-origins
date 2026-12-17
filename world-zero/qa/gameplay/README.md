@@ -51,6 +51,15 @@ el primer bloque en su línea de visión desde dos puntos reales del camino.
 Mirar en dirección contraria no la detecta. Son colocaciones de prueba,
 no un recorrido real ni un juicio de iluminación o calidad artística.
 
+La misma visita de Cinderline toma además la salida alta, sin repetir
+el teletransporte de preparación. Desde Survey Cut se comprueban con el
+cursor la lámpara de agrimensura, el primer tramo de techo cian y una
+lámpara de retorno. El cliente asciende tres peldaños naturales hasta
+la terraza y pisa el basalto de la conexión exterior independiente.
+Son 62 bloques de ida y 62 de vuelta. El retorno baja por gravedad
+hasta Survey Cut. Las consultas de consola sólo verifican ubicación;
+no se carga ni se simula un guardián, premio o despeje.
+
 Un segundo escenario de Articuno obtiene niveles 4, 5 y 6 a través de
 tres puntos de reconocimiento de Moraine. En Iceglass Relay apunta a
 bloques reales, lee ambas lentes, comprueba que mirar al lugar equivocado

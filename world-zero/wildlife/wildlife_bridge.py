@@ -150,6 +150,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
              'execute unless score @s owzw_pair matches 1 run return run '+call('reset_player')] if mode=='defensive' else
             ['execute unless score @s owzw_pair matches 1 run '+call('pair_target')]),
           *capture(tag_window,candidate),*compare(candidate,'reset_player'),
+          'execute unless function '+NS+':visible run return run '+call('forget'),
           'scoreboard players add @s owzw_warn 1',
           'execute if score @s owzw_warn matches 1 run tellraw @s {"text":"Wildlife warning · step back from this animal.","color":"yellow"}',
           'execute if score @s owzw_warn matches 40.. run '+call('pressure'))
@@ -163,6 +164,22 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
           'scoreboard players set @s owzw_steps 10',
           f'execute anchored eyes facing entity {tag_window} eyes positioned ^ ^ ^0.5 anchored feet run '+call('ray'))
        close=f'@e[type={et},tag=owzw.valid,distance=..0.65,sort=nearest,limit=1]'
+       # Do not accrue warning time through obstruction, including on the
+       # warning-only pack (whose separate damage ray is never invoked).
+       # Sample conservatively from the player eyes to the paired entity's
+       # feet using the same limited block traversal as the pressure probe.
+       fn('visible','scoreboard players set @s owzw_steps 10',
+          f'execute anchored eyes facing entity {tag_window} feet positioned ^ ^ ^0.5 anchored feet run return run '+call('ray_visible'),
+          'return 0')
+       fn('ray_visible','execute unless loaded ~ ~ ~ run return 0',
+          'execute unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',
+          f'execute if entity {close} run return run '+call('paired_visible'),
+          'scoreboard players remove @s owzw_steps 1',
+          'execute if score @s owzw_steps matches 1.. positioned ^ ^ ^0.5 run return run '+call('ray_visible'),
+          'return 0')
+       fn('paired_visible',*capture(close,candidate),
+          *(f'execute unless score @s {held} = @s {seen} run return 0' for held,seen in zip(pair,candidate)),
+          *([f'execute if data entity {close} BattleId run return 0'] if native else []),'return 1')
        fn('ray','execute unless loaded ~ ~ ~ run return 0',
           'execute unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',
           f'execute if entity {close} run return run '+call('paired_pulse'),

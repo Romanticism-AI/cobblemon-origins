@@ -119,6 +119,23 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    quarry = keys.get('cinderlineWalk')
+    high = quarry.get('highReturn') if isinstance(quarry, dict) else None
+    high_passed = None
+    if isinstance(high, dict):
+        quarries = ('surveyGauge', 'cyanCeilingTrace', 'returnLantern')
+        cues = high.get('cues')
+        legs = high.get('legs')
+        high_passed = (all(high.get(flag) is True for flag in ('distinctHighExit', 'reachedOlderExteriorRoad',
+                                                               'returnedToSurvey'))
+                       and high.get('spanEachWay') == 62 and high.get('ascentOutward') == 3
+                       and high.get('outwardOrdinaryJumps') == 3 and high.get('returnOrdinaryJumps') == 0
+                       and high.get('teleportsOrCorrections') == 0 and isinstance(legs, list) and len(legs) == 12
+                       and isinstance(cues, dict) and all(isinstance(cues.get(k), dict)
+                           and cues[k].get('firstHit') is True and cues[k].get('lookAwayRejected') is True
+                           for k in quarries))
+    rows.append(('Cinderline: salida alta independiente, tres pistas y vuelta a Survey Cut',
+                 result(bool(vanilla), high_passed)))
     moraine_return = keys.get('moraineEastReturn')
     moraine_return_passed = None
     if isinstance(moraine_return, dict):

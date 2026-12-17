@@ -32,6 +32,16 @@ def extract(archive, root):
     inspect_rehearsal(root)
 
 
+class IncompleteDiagnostic(RuntimeError):
+    def __init__(self, status, ready, listener, sent, refused, timed_out):
+        self.summary = {
+            'processExitCode': status, 'reachedMinecraftReady': bool(ready),
+            'listenerReady': bool(listener), 'sentDiagnosticCommands': bool(sent),
+            'listenerRefused': bool(refused), 'probeWallTimeout': bool(timed_out),
+        }
+        super().__init__('Fabric server did not complete the diagnostic run: ' + json.dumps(self.summary))
+
+
 def run(archive, substrate, sidecar, dungeons):
     with tempfile.TemporaryDirectory(prefix='origins-fabric-reedglass-') as tmp:
         root = Path(tmp)
@@ -77,8 +87,10 @@ def run(archive, substrate, sidecar, dungeons):
                 ['java', '-Xmx3200m', *flags, '-jar', 'fabric-server.jar', 'nogui'],
                 cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             ) as proc:
+                expired = threading.Event()
                 def expire():
                     if proc.poll() is None:
+                        expired.set()
                         proc.kill()
                 timer = threading.Timer(240, expire)
                 timer.start()
@@ -98,8 +110,9 @@ def run(archive, substrate, sidecar, dungeons):
                                 proc.stdin.write('stop\n')
                                 proc.stdin.flush()
                                 sent = True
-                    if proc.wait() != 0 or not sent:
-                        raise RuntimeError('Fabric server did not complete the diagnostic run')
+                    status = proc.wait()
+                    if status != 0 or not sent:
+                        raise IncompleteDiagnostic(status, ready, listener, sent, refusal, expired.is_set())
                 finally:
                     timer.cancel()
         finally:
@@ -120,8 +133,12 @@ if __name__ == '__main__':
     try:
         report = run(args.archive, args.substrate, args.sidecar, args.dungeons)
     except Exception as exc:
-        args.output.write_text(json.dumps({'schema': 'origins/headless-reedglass-no-client/1',
-                                            'passes': False, 'reason': type(exc).__name__}, indent=2) + '\n')
+        failed = {'schema': 'origins/headless-reedglass-no-client/1', 'passes': False,
+                  'reason': type(exc).__name__}
+        if isinstance(exc, IncompleteDiagnostic):
+            # Record only owned process facts, never console/session content or keys.
+            failed['diagnostics'] = exc.summary
+        args.output.write_text(json.dumps(failed, indent=2) + '\n')
         raise
     args.output.write_text(json.dumps({**report, 'passes': True}, indent=2) + '\n')
     print(json.dumps(report, indent=2))

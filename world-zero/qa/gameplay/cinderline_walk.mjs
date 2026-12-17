@@ -1,3 +1,4 @@
+import { cinderlineHighReturn } from './cinderline_high_return.mjs'
 // Physical Cinderline Quarry entry -> Survey Cut -> same exterior contact.
 // One setup positioning command only. No story-clear, door, lease or XP writes.
 const USER = 'QAMoltres'
@@ -31,6 +32,7 @@ export async function cinderlineWalk({bot, command, check, waitUntil}) {
     'loaded Cinderline quarry floor/headroom and exact throat wall',20000)
   await confirm('QA_CINDERLINE_OUTSIDE',START)
   const legs = []
+  let highReturn
   let forcedMoves = 0
   const forced = () => { forcedMoves += 1 }
   bot.on('forcedMove',forced)
@@ -67,9 +69,10 @@ export async function cinderlineWalk({bot, command, check, waitUntil}) {
       'walk crossed every authored corridor column without displacement, jump or lateral detour')
       await confirm(label,goal)
       legs.push({label,from,to,ticks,traversed:[...seen],confirmedByServer:true})
+      if (direction===1) highReturn=await cinderlineHighReturn({bot,command,check,waitUntil})
     }
   } finally { bot.off('forcedMove',forced);bot.clearControlStates() }
   return {landmark:'Cinderline Quarry · Survey Cut',setupTeleport:START,teleportsOrCorrectionsDuringWalk:forcedMoves,
-    horizontalSpan:30,verifiedColumns:F.length,throatWitness:[-1773,96,1250],legs,
-    scope:'vanilla physical corridor and same-mouth retreat only; no stair ascent, battle, admission, auth, or independent-return claim'}
+    horizontalSpan:30,verifiedColumns:F.length,throatWitness:[-1773,96,1250],legs,highReturn,
+    scope:'outer legs: Vanilla same-mouth access; alternate physical return and ascent are reported separately in highReturn; no battle, admission or auth'}
 }

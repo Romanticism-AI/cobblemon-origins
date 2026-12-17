@@ -1,7 +1,7 @@
 """OFF: persistent equipment intentions, never the Minecraft inventory."""
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Literal, Protocol
 from uuid import UUID
 import re
 import sqlite3
@@ -42,7 +42,7 @@ class SignatureEvidence:
 
 
 class _Authority(Protocol):
-    """Future server host's trusted verification boundary, not a packet schema."""
+    """Future host's trusted, read-only verification boundary; never a packet schema."""
 
     def owned_item(self, owner: UUID, instance: UUID) -> OwnedItem | None: ...
     def signature_eligibility(self, item: OwnedItem) -> SignatureEvidence | None: ...
@@ -55,6 +55,13 @@ class SlotBinding:
     item_key: str
     family: str | None
     species: str | None
+
+
+@dataclass(frozen=True)
+class ProfileSlot:
+    slot: str
+    status: Literal['empty', 'verified', 'unavailable']
+    binding: SlotBinding | None = None
 
 
 def open_equipment_slots(path: Path):
@@ -181,3 +188,31 @@ class _EquipmentSlots:
                                 (_uuid(owner),)).fetchall()
         current = {r[0]: SlotBinding(r[0], UUID(hex=r[1]), *r[2:]) for r in rows}
         return tuple(current[slot] for slot in SLOTS if slot in current)
+
+
+    def validated_profile(self, owner: UUID) -> tuple[ProfileSlot, ...]:
+        """Describe all slots using live read-only authority. Not an equip or use permission."""
+        old = {row.slot: row for row in self.snapshot(owner)}
+        valid = {}
+        for slot, binding in old.items():
+            try:
+                item, _ = self._validate_item(owner, slot, binding.instance)
+            except Exception:
+                # Refusal, transport failure or malformed authority response affects this slot
+                # only. Do not expose stale item identifiers, proof contents or provider errors.
+                continue
+            if (item.item_key, item.family, item.species) == (binding.item_key,binding.family,binding.species):
+                valid[slot] = binding
+        now = {row.slot: row for row in self.snapshot(owner)}
+        rows = []
+        for slot in SLOTS:
+            if old.get(slot) != now.get(slot):
+                # Concurrent local changes make the observation stale; refresh to validate them.
+                rows.append(ProfileSlot(slot, 'unavailable'))
+            elif slot not in now:
+                rows.append(ProfileSlot(slot, 'empty'))
+            elif slot in valid:
+                rows.append(ProfileSlot(slot, 'verified', valid[slot]))
+            else:
+                rows.append(ProfileSlot(slot, 'unavailable'))
+        return tuple(rows)
