@@ -44,6 +44,8 @@ SITES={
  'meltwater_bank':{'name':'Meltwater Bank','x':180,'z':337,'feet_y':70,'kind':'hunt','radius':4},
  'moraine_intake':{'name':'Moraine Intake','x':145,'z':385,'feet_y':73,'kind':'dungeon','radius':5},
 }
+FROSTPINE_RETAINED_FOOT_POSITIONS={(112,301),(113,302),(117,303),(118,304),(122,305),(111,306),
+                                    (123,306),(116,308),(117,309),(121,310),(122,311)}
 NODES=[
  ('frostpine_1',103,278,'Frostpine Timber'),
  ('frostpine_2',107,283,'Frostpine Timber'),
@@ -156,15 +158,29 @@ def generate(base, dungeon=None, provenance=None):
             ground[z][x]=[y,mat,None]
         else:
             ground[z][x][0]=round(y+(h-y)*fade((d-1.7)/2.8))
+    # Ease the short cut at the boundary into its existing low contour. Edit
+    # only this side of the seam and end before the authored Frostpine stands.
+    for z in range(SEAM,275):
+        mids=[(x,y) for (x,v),y in routes['frostpine_trail'].items() if v==z]
+        mid,level=mids[len(mids)//2]
+        attenuation=fade((275-z)/6)
+        for x in range(mid-15,mid+16):
+            dis=abs(x-mid)
+            orig,mat,wet=ground[z][x]
+            if (x,z) in chosen and chosen[x,z][0]<=1.7 or wet is not None:continue
+            low=level+max(1,round((dis-1)*.49))
+            work=attenuation*fade((15-dis)/7)
+            if orig>low:ground[z][x][0]=round(orig*(1-work)+low*work)
     # Uneven western forest-edge pen: slopes are rounded and outside the trail
     # where possible, not circled by temporary fences or new opaque borders.
-    for z in range(300,316):
-        for x in range(108,132):
+    for z in range(293,322):
+        for x in range(103,137):
             dist=hypot((x-119)/1.28,z-307)
-            if dist>11 or (x,z) in chosen:continue
+            if dist>14 or (x,z) in FROSTPINE_RETAINED_FOOT_POSITIONS:continue
+            if (x,z) in chosen and chosen[x,z][0]<=1.7:continue
             h,m,w=ground[z][x]
             if w is None:
-                a=fade((11-dist)/5)
+                a=fade((14-dist)/9)
                 ground[z][x]=[round(h*(1-a)+(75+sin((x+z)/4)*1.15)*a),m,None]
     for z in range(333,345):
         for x in range(169,187):
