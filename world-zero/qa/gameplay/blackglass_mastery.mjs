@@ -75,6 +75,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   await waitUntil(()=>count('wooden_pickaxe',423232)===1,'one genuine issued Ashford Pick');
   await bot.equip(inventory('wooden_pickaxe',423232)[0],'hand');
   await waitUntil(()=>Boolean(bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232)),'genuine Ashford Pick main hand');
+  let unissuedToolDenied = null;
   async function mine(site, expectedOre, remainingUses) {
     const point=marker(site),holder='#'+site.id;
     await at(site.feet);
@@ -85,6 +86,37 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       check(Boolean(entity),'real ore marker remains available');
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
+    }
+    if (firstService && expectedOre===1 && remainingUses===9) {
+      // A plain wooden pick is an inert negative control: same vanilla item as
+      // the Ashford Pick, but deliberately no ORIGINS identity components.
+      // Console does not issue authentic gear, wear, resources, or XP.
+      const markerId=node().id;
+      const plainPick=i=>i.name==='wooden_pickaxe'&&!i.componentMap?.has('custom_data')
+        &&!i.componentMap?.has('custom_model_data');
+      const snapshot=async()=>[
+        await score(holder,'owxb_owner'),await score(holder,'owxb_hits'),
+        await score(holder,'owxb_due'),await current('owrh_uses3'),
+        await current('owzp_xp'),await current('owzp_lv'),await current('owzp_pt'),ore(),
+      ];
+      const before=await snapshot();
+      check(before[0]===0&&before[1]===0&&before[2]===0&&before[3]===12&&before[7]===0,
+        'first untouched deposit has no owner/strikes/cooldown and full-wear issued pick');
+      command(`give ${BOT} minecraft:wooden_pickaxe 1`);
+      const plain=await waitUntil(()=>bot.inventory.items().find(plainPick),'plain unissued wooden pick');
+      await bot.equip(plain,'hand');
+      await waitUntil(()=>bot.heldItem&&plainPick(bot.heldItem),'unissued pick in native main hand');
+      for(let i=0;i<3;i++) {
+        check(node()?.id===markerId,'the exact deposit is still present after invalid tool hits');
+        await strike();
+        await sleep(450);
+      }
+      check(JSON.stringify(await snapshot())===JSON.stringify(before),
+        'wrong-tool hits cannot reserve or exhaust the node, change uses, yield material, or grant XP/talent');
+      await bot.equip(inventory('wooden_pickaxe',423232)[0],'hand');
+      await waitUntil(()=>Boolean(bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232)),'issued Ashford Pick in native main hand');
+      check(node()?.id===markerId,'retry uses the same physical interaction');
+      unissuedToolDenied={sameVanillaBase:true,materialDelta:0,xpDelta:0,wearDelta:0,nodeUnreserved:true,sameMarker:true};
     }
     await strike();
     await waitUntil(async ()=>(await score(holder,'owxb_hits'))===1,'first real mining strike recorded');
@@ -101,6 +133,9 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await strike();
     await want('owrh_uses3',remainingUses);
     await waitUntil(()=>ore()===expectedOre,`genuine Blackglass Copper received at ${site.id}`);
+    if(unissuedToolDenied && expectedOre===1 && remainingUses===9) {
+      unissuedToolDenied.realIssuedToolRetry=true;
+    }
   }
   async function stage(step, level, xp, points) {
     await want('owxw_r3',step);
@@ -181,7 +216,8 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
     return {contractAccepted:true,approachAwarded:true,marginAwarded:true,paidService:true,
       fabricatedProgression:false,replayedServiceDenied:true,level:3,xp:3,talentPoints:2,
-      remainingPickUses:10,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false};
+      remainingPickUses:10,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false,
+      unissuedToolDenied};
   }
 
   await trigger('owrp_input',91,'Used one prepared item.');

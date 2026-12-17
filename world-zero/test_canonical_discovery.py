@@ -73,6 +73,10 @@ class Discovery(unittest.TestCase):
         self.assertIn('owdsc_journal matches 2 run function',get('player'))
         self.assertIn('tag=origins.reedglass_solo_clear',get('brief/zapdos'))
         self.assertNotIn('tag=origins.reedglass_solo_clear',get('brief/articuno'))
+        self.assertIn('if entity @s[x=-1771.5,y=81,z=-1055.5,distance=..4]',get('brief/articuno'))
+        self.assertIn('The cyan strip comes into view after the bend.',get('brief/articuno'))
+        for realm in ('zapdos','moltres'):
+            self.assertNotIn('East Inspection Return',get('brief/'+realm))
         self.assertNotIn('tag @s add origins.reedglass_solo_clear',''.join(files.values()))
 
     def test_entry_profile_is_explicit_and_rolls_back_its_own_gates(self):

@@ -119,6 +119,20 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    moraine_return = keys.get('moraineEastReturn')
+    moraine_return_passed = None
+    if isinstance(moraine_return, dict):
+        legs = moraine_return.get('legs')
+        moraine_return_passed = (
+            all(moraine_return.get(flag) is True for flag in ('distinctReturnExit', 'reachedOlderExteriorBank',
+                                                              'settlingHouseRoundTrip'))
+            and moraine_return.get('spanEachWay') == 124 and moraine_return.get('teleportsOrCorrections') == 0
+            and moraine_return.get('oneBlockDrop') == 1 and moraine_return.get('outboundJumps') == 0
+            and moraine_return.get('returnJumps') == 1 and isinstance(legs, list) and len(legs) == 8
+            and all(isinstance(leg, dict) and leg.get('reverse') is (i >= 4) and leg.get('jumped') is (i == 7)
+                    for i, leg in enumerate(legs)))
+    rows.append(('Moraine: salida separada por East Inspection Return y regreso',
+                 result(bool(vanilla), moraine_return_passed)))
     trail = keys.get('stormleeFirstHuntWalk')
     gate = trail.get('southGate') if isinstance(trail, dict) else None
     gate_passed = None

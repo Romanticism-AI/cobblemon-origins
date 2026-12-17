@@ -15,6 +15,7 @@ import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
 import { moraineDescent } from './moraine_descent.mjs'
+import { moraineEastReturn } from './moraine_east_return.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
@@ -445,7 +446,10 @@ try {
       assert.equal(await score(username, 'owsuv_step'), 7)
     }
     receipt.checks[name].persistedOnReconnect = true
-    if (code === 1) receipt.checks.moraineDescent = await moraineDescent({ bot: again.bot, command, check: assert.ok, waitUntil })
+    if (code === 1) {
+      receipt.checks.moraineDescent = await moraineDescent({ bot: again.bot, command, check: assert.ok, waitUntil })
+      receipt.checks.moraineEastReturn = await moraineEastReturn({ bot: again.bot, command, check: assert.ok, waitUntil })
+    }
     if (code === 3) {
       receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
       receipt.checks.cinderlineWalk = await cinderlineWalk({ bot: again.bot, command, check: assert.ok, waitUntil })

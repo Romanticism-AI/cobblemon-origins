@@ -52,6 +52,14 @@ def attach(rows,fn,select,call):
             out.extend([
                 f'execute if score @s owzp_lv matches {level}.. run '+text(f'Level {level} · '+facts(w),'aqua'),
                 f'execute unless score @s owzp_lv matches {level}.. run '+text(f'Level {level} · {w["name"]} (level required)')])
+        if realm == 'articuno':
+            # An existing bend hides the return stripe from the center of
+            # Runner Vault. This nearby, opt-in text guides the player without
+            # repinning floors, changing admissions, or revealing it remotely.
+            out.append('execute if score @s owzp_lv matches 3.. '
+                       'if entity @s[x=-1771.5,y=81,z=-1055.5,distance=..4] run '+
+                       text('Runner Vault: take the east aisle to the East Inspection Return. '
+                            'The cyan strip comes into view after the bend.','aqua'))
         fn('brief/'+realm,*out,'return 1')
         fn('brief/class/'+realm,'execute unless score #armed owpa_gate matches 1 run return run '+
            text('Class selection is inactive in this trial.','yellow'),

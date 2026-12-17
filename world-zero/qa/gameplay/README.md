@@ -86,6 +86,16 @@ distrito, el borde de arcilla y los tres escalones de la corte sin progresar
 el diario ni recibir XP. Las cuatro etapas posteriores no forman parte
 de esta caminata automática.
 
+Desde Settling House se comprueba un segundo tramo de **Moraine Intake**:
+el bot baja el umbral de drenaje hacia Runner Vault, gira en el extremo
+este, sigue la galería de inspección y sale por el contacto exterior
+original del retorno. Recorre 124 bloques de ida y 124 de vuelta; la
+subida exige un salto normal. No se recoloca al cliente entre las dos
+pruebas, no se invoca ningún guardián, y la consola sólo comprueba la
+presencia en los puntos declarados. El suelo seco, la banda cerámica y
+el contacto exterior pertenecen al mapa real. No se prueba acceso por
+nivel, victoria, iluminación ni la lectura visual durante un combate.
+
 Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
 Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo
 al otro jugador, ausencia de desgaste o madera para el jugador bloqueado y

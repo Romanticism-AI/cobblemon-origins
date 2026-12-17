@@ -1,0 +1,51 @@
+# Private equipment slot ledger (OFF)
+
+This is a server-only domain module following the private drop ledger's
+split between a tested storage primitive and a refused runtime opener.
+`open_equipment_slots` always refuses and does not create a database. There
+is no plugin, command, datapack, process, or default provider that can
+reach it. Neither the Rift Ring profile nor its vanilla offhand test changes.
+
+| Alpha slot | Ledger ID | Piece kind |
+|---|---|---|
+| Head, Chest, Legs, Feet | `head`, `chest`, `legs`, `feet` | Matching slot |
+| Necklace | `necklace` | `necklace` |
+| Two Ring positions | `ring_1`, `ring_2` | `ring` |
+| Relic, Weapon, Shield | `relic`, `weapon`, `shield` | Matching slot |
+
+Two rings may share an item definition but must carry different verified
+instance UUIDs. One instance can occupy at most one slot across the entire
+ledger. No automatic replacement: explicit compare-and-remove prevents a
+stale request from removing a newer piece. A successful request and its
+slot mutation commit together. Reusing the same accepted request returns
+`replay` without changing current state (even after reconnect/reopen);
+reusing it with different inputs refuses. A denied attempt does not reserve
+a request ID and may be retried if authority later exists.
+
+The future **trusted host**, not a client or item label, must resolve its
+authenticated caller, account-bound instance identity, possession and item
+definition/slot type. To equip signature gear it must also supply explicit
+current eligibility, verified for the same owner, exact instance, item
+definition, F001–F090 family and Cobblemon species. Hash fields reference
+verified host evidence; a hash or a pair of Python data objects is not
+independent authentication. No species affinity is calculated or granted.
+The fixture provider used by unit tests is not eligible for live use.
+
+The module persists **requested slot bindings**, not Minecraft inventory,
+item transfer or authorization to apply stats. Existing rows must not be
+used as gameplay permission: any future native host must recheck possession,
+eligibility, revocation and current profile before effects. The conservative
+domain does not automatically transfer a stored binding on sale/trade;
+removing the old binding is allowed after ownership/affinity changes, and
+the new owner must be verified independently. The host owns storage directory
+security and eventual schema/accepted-request retention policy; do not
+delete the request log to free space without a reviewed replay policy.
+
+```sh
+python -m unittest discover -s world-zero/equipment -v
+```
+
+Tests cover all ten slots, two genuinely distinct Ring instances of the
+same definition, identity/owner/slot mismatch, explicit signature proof,
+durable replay and compare-and-remove, atomic rollback, and two connections
+racing to equip one instance. They do not verify an item or slot in Minecraft.
