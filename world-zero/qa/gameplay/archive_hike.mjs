@@ -87,7 +87,7 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
         if(dir[1]===-1 && !brake && (!bot.entity.onGround||along()<=.18)) {
           brake=true
           bot.setControlState('forward',false)
-        } else if (dir[1]>=0 && along()<=.12) {
+        } else if (!brake && dir[1]>=0 && along()<=.12) {
           brake=true
           bot.setControlState('forward',false)
         }
@@ -121,8 +121,28 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
         bot.setControlState('sneak',false)
       }
       try {
-        await pause(150)
-        await waitUntil(()=>failed||corrections||at(b),'land on '+label+' '+b,3500)
+        await pause(200)
+        const supported=()=>{
+          const p=bot.entity.position
+          return Math.floor(p.x)===b[0]&&Math.floor(p.z)===b[2]&&Math.abs(p.y-b[1])<.08&&bot.entity.onGround
+        }
+        await waitUntil(()=>failed||corrections||supported(),
+          'land on '+label+' '+b+' from current '+JSON.stringify(bot.entity.position),3500)
+        if(!failed&&!corrections&&supported()&&!at(b)) {
+          // Normal motion can land off-center but on the exact tile.
+          // Crouch and walk toward its center without leaving the tile.
+          const pos=bot.entity.position
+          await bot.lookAt(pos.offset(gx-pos.x,1.62,gz-pos.z),true)
+          try {
+            bot.setControlState('sneak',true)
+            bot.setControlState('forward',true)
+            await waitUntil(()=>failed||corrections||!supported()||at(b,.23),'center on proven tile '+b,4500)
+          } finally {
+            bot.setControlState('forward',false)
+            bot.setControlState('sneak',false)
+          }
+          await pause(150)
+        }
         check(!failed&&!corrections&&at(b),label+' excursion/correction on '+a+'→'+b+' samples='+samples.join(',')+' first='+JSON.stringify(failed)+' corrections='+corrections+' final='+JSON.stringify(bot.entity.position))
         check(samples.every((n,i)=>i===0||n>=samples[i-1])&&samples.includes(end),
           label+' out-of-order movement on '+a+'→'+b)

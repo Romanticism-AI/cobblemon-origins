@@ -5,6 +5,7 @@ const START = [-987.5, 95, 625.5]
 const END = [-982.5, 95, 625.5]
 const close = (p, q, tolerance) => p && Math.hypot(p.x-q[0], p.y-q[1], p.z-q[2]) <= tolerance
 const pArray = p => [p.x,p.y,p.z]
+const pause = ms => new Promise(resolve=>setTimeout(resolve,ms))
 
 export async function gantryWalk({bot, command, check, waitUntil}) {
   check(bot.username === USER && bot.game.gameMode === 'adventure', 'designated local Adventure test client')
@@ -24,12 +25,38 @@ export async function gantryWalk({bot, command, check, waitUntil}) {
     } finally { bot.off('messagestr', collect) }
   }
 
-  await command(`tp ${USER} ${START.join(' ')}`)
-  await waitUntil(() => close(bot.entity?.position,START,.25) && bot.entity.onGround &&
-    Array.from({length:6},(_,i)=>i-988).every(x =>
-      at(x,94,625)?.name==='calcite' && at(x,95,625)?.name==='air' && at(x,96,625)?.name==='air'),
-    'loaded flat native Gantry calcite strip (6 floors, 12 air cells)', 12000)
-  await confirm('QA_GANTRY_SETUP', START)
+  let setupAcks=0, settledTicks=0
+  const admitSetup=()=>{
+    if(close(bot.entity.position,START,.25)){
+      setupAcks++
+      settledTicks=0
+    }
+  }
+  const settling=()=>{
+    if(setupAcks>0&&close(bot.entity.position,START,.25)&&bot.entity.onGround)++settledTicks
+    else settledTicks=0
+  }
+  bot.on('forcedMove',admitSetup)
+  bot.on('physicsTick',settling)
+  try {
+    await command(`tp ${USER} ${START.join(' ')}`)
+    await waitUntil(() => setupAcks>0&&settledTicks>=6&&Array.from({length:6},(_,i)=>i-988).every(x =>
+      at(x,94,625)?.name==='calcite'&&at(x,95,625)?.name==='air'&&at(x,96,625)?.name==='air'),
+      'exact setup acknowledgement and grounded Gantry support',16000)
+    await confirm('QA_GANTRY_SETUP', START)
+    // Loaded positions alone can precede the next server tick. Recheck the
+    // idle pose before opening the ordinary-movement measurement window.
+    await pause(400)
+    // Vanilla can acknowledge a correction caused by its setup teleport as
+    // well as the first packet. Both precede the measurement window.
+    check(setupAcks>0&&setupAcks<=3&&settledTicks>=6,'bounded confirmed setup acknowledgement only')
+  } catch(error) {
+    throw Error(error.message+'; setupAcks='+setupAcks+' stationaryTicks='+settledTicks+
+      ' feet='+JSON.stringify(bot.entity?.position)+' grounded='+bot.entity?.onGround,{cause:error})
+  } finally {
+    bot.off('forcedMove',admitSetup)
+    bot.off('physicsTick',settling)
+  }
   const legs = []
   let corrections = 0
   const forced = () => { corrections += 1 }
@@ -39,13 +66,20 @@ export async function gantryWalk({bot, command, check, waitUntil}) {
       const begin = pArray(bot.entity.position)
       const samples = []
       const sequence = new Set()
-      let unsafe = false
+      let unsafe = null
+      let braked=false
       const watch = () => {
         const p = bot.entity?.position
-        if (!p) { unsafe = true; return }
-        if (Math.abs(p.y-95)>.08 || Math.abs(p.z-625.5)>.32 || !bot.entity.onGround) unsafe = true
+        if (!p) { unsafe??={missing:true}; return }
+        const x=Math.floor(p.x)
+        if (Math.abs(p.y-95)>.08 || Math.abs(p.z-625.5)>.32 || x< -988 || x> -983)
+          unsafe??={feet:pArray(p),grounded:bot.entity.onGround}
         samples.push(pArray(p))
-        sequence.add(Math.floor(p.x))
+        if (bot.entity.onGround) sequence.add(x)
+        if (!braked&&(p.x-goal[0])*direction>=-.24) {
+          braked=true
+          bot.setControlState('forward',false)
+        }
       }
       // Looking along the exact center of the one-block line gives the
       // normal forward input an X-axis component without drifting to a wall.
@@ -54,21 +88,27 @@ export async function gantryWalk({bot, command, check, waitUntil}) {
       bot.on('physicsTick',watch)
       try {
         bot.setControlState('forward',true)
-        await waitUntil(() => unsafe || corrections || (bot.entity.position.x-goal[0])*direction>=-.24,
+        await waitUntil(() => unsafe || corrections || braked,
           'walk along Gantry '+label, 12000)
+        bot.setControlState('forward',false)
+        await waitUntil(()=>unsafe||corrections||(close(bot.entity.position,goal,.60)&&bot.entity.onGround
+          &&Math.hypot(bot.entity.velocity.x,bot.entity.velocity.z)<.035),
+          'grounded resting Gantry endpoint '+label,4500)
+        if (!unsafe&&!corrections) await confirm(label,goal)
+        const end = pArray(bot.entity.position)
+        check(!unsafe && !corrections, 'no falls, collision detours or server correction during '+label+'; first='+
+          JSON.stringify(unsafe)+' corrections='+corrections+' endpoint='+JSON.stringify(end))
+        const crossedFloorColumns=[...sequence]
+        const expected=Array.from({length:6},(_,i)=>direction===1?-988+i:-983-i)
+        check(close(bot.entity.position,goal,.65)&&(end[0]-begin[0])*direction>=4.25&&samples.length>=8&&
+          crossedFloorColumns.join(',')===expected.join(','),'all six deck columns supported ordered native movement')
+        legs.push({from:begin,to:end,physicsTicks:samples.length,crossedFloorColumns,targetConfirmedByServer:true})
       } finally {
         bot.setControlState('forward',false)
         bot.off('physicsTick',watch)
       }
-      const end = pArray(bot.entity.position)
-      check(!unsafe && !corrections, 'no falls, collision detours or server correction during the walk')
-      check(close(bot.entity.position,goal,.65) && (end[0]-begin[0])*direction>=4.25 &&
-        samples.length>=8 && sequence.size>=5, 'continuous deck walking, not just arriving at the finish')
-      await confirm(label,goal)
-      legs.push({from:begin, to:end, physicsTicks:samples.length, crossedFloorColumns:[...sequence],
-        targetConfirmedByServer:true})
     }
   } finally { bot.off('forcedMove',forced); bot.clearControlStates() }
   return {landmark:'Cinder Survey Gantry',setupTeleport:START,teleportsDuringWalk:corrections,
-    expectedFeetY:95,plan:{start:START,end:END},legs,scope:'local physical stride and server endpoint only; no hunt, harvest, or authentication claim'}
+    setupTeleportSettled:true,setupAcknowledgements:setupAcks,expectedFeetY:95,plan:{start:START,end:END},legs,scope:'local physical stride and server endpoint only; no hunt, harvest, or authentication claim'}
 }

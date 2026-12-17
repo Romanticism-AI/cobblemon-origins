@@ -11,6 +11,7 @@ CASES={
   'gathering-practice':('Tier I: práctica persistente sin desbloquear rangos','gathering-practice-only','gatheringPractice'),
   'stormfern-lease':('Stormfern: caducidad y extracción exclusiva','stormfern-lease-only','stormfernLease'),
   'fulgar':('Fulgar: dos jugadores, rótulos y retirada','fulgar-grounding-only','fulgarGrounding'),
+  'gantry':('Cinder Survey Gantry: ida y vuelta tras preparar el punto','gantry-native-only','gantryWalk'),
   'archive-zapdos-hike':('Folded Slate: recorrido al límite y regreso','archive-walk-to-zapdos-border-only','archiveBorderHike'),
   'archive-borders':('Threshold Archive: las tres fronteras a pie','archive-border-parity-only','archiveBorderParity'),
   'folded-slate':('Folded Slate: cruce natural en ambos sentidos','folded-slate-border-only','foldedSlateBorder'),
@@ -48,6 +49,12 @@ def same_profile(row):
 
 def credible(check,row):
     """Additional native outcome constraints for the precise private lanes."""
+    if check=='gantryWalk':
+        legs=row['legs']
+        return (row.get('setupTeleportSettled') is True and 1<=row.get('setupAcknowledgements')<=3
+                and row.get('teleportsDuringWalk')==0 and len(legs)==2
+                and all(leg['crossedFloorColumns']==wanted and leg['targetConfirmedByServer'] is True
+                    for leg,wanted in zip(legs,(list(range(-988,-982)),list(range(-983,-989,-1))))))
     if check=='archiveBorderHike':
         return (row.get('fullArchiveToSanctuaryVerified') is False and row.get('forcedCorrections')==0
                 and same_profile(row) and all(

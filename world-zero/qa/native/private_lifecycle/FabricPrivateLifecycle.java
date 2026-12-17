@@ -16,6 +16,8 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.class_2535;
 import net.minecraft.class_3176;
 import net.minecraft.class_3244;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 
@@ -23,7 +25,8 @@ import net.minecraft.server.MinecraftServer;
 final class FabricPrivateLifecycle {
     private static final String HOSTED="865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6";
     private static final String LEVEL="ORIGINS-Private-Rehearsal";
-    record Callbacks(ServerPlayConnectionEvents.Join join,ServerPlayConnectionEvents.Disconnect disconnect) {}
+    record Callbacks(ServerPlayConnectionEvents.Join join,ServerPlayConnectionEvents.Disconnect disconnect,
+                     FabricArrivalClassSnapshot.Admission profileAdmission) {}
     private final MinecraftServer instance;
     private final Field playChannel;
     private final PrivateLifecycle state;
@@ -39,7 +42,7 @@ final class FabricPrivateLifecycle {
     static Callbacks candidateOnly(boolean armed, MinecraftServer instance,Path exactHostedArchive,
                 boolean independentlyReviewedDeployment,Set<UUID> testRoster,UUID run,byte[] pseudonymKey,
                 PrivateLifecycle.Sink sink) throws IOException,ReflectiveOperationException {
-        if(!armed) return new Callbacks((handler,sender,server)->{},(handler,server)->{});
+        if(!armed) return new Callbacks((handler,sender,server)->{},(handler,server)->{},(server,world,player,handler,elapsedTick)->null);
         if(!independentlyReviewedDeployment || !runtimePrivate(instance) || instance.method_3788()!=0
                 || testRoster==null || testRoster.isEmpty() || testRoster.size()>4
                 || testRoster.contains(new UUID(0,0)) || !hostedArchive(exactHostedArchive)
@@ -51,7 +54,7 @@ final class FabricPrivateLifecycle {
         if(f.getType()!=class_2535.class || !f.trySetAccessible()) throw new IOException("no exact native play channel");
         var bridge=new FabricPrivateLifecycle(instance,f,new PrivateLifecycle(run,pseudonymKey,sink),
                                                Set.copyOf(testRoster));
-        return new Callbacks((handler,sender,server)->bridge.join(handler,server),bridge::leave);
+        return new Callbacks((handler,sender,server)->bridge.join(handler,server),bridge::leave,bridge::profileAdmission);
     }
     private static boolean loaded(String id,String expected) {
         return FabricLoader.getInstance().getModContainer(id)
@@ -87,16 +90,32 @@ final class FabricPrivateLifecycle {
             var channel=(class_2535)playChannel.get(handler);
             var actor=handler.method_32311();
             if(channel==null || actor==null || actor.field_13987!=handler) return;
-            var profile=actor.method_7334();
-            if(profile==null || !actor.method_5667().equals(profile.getId())) return;
-            var peer=channel.method_10755();
-            var mgr=server.method_3760();
-            boolean loop=peer instanceof InetSocketAddress ip && ip.getAddress()!=null && ip.getAddress().isLoopbackAddress();
-            state.join(channel,profile.getId(),server.method_3780(),new PrivateLifecycle.Facts(true,true,true,true,
-                loop,channel.method_10758(),channel.method_10771(),channel.method_10756(),
-                mgr.method_14587(profile),mgr.method_14569(profile),
-                namedPrivateRoster.contains(profile.getId())));
+            state.join(channel,actor.method_5667(),server.method_3780(),facts(server,actor,channel));
         } catch(ReflectiveOperationException | RuntimeException | LinkageError failed) { state.invalidate(); }
+    }
+    private PrivateLifecycle.Facts facts(MinecraftServer server,class_3222 actor,class_2535 channel) {
+        var profile=actor.method_7334();
+        if(profile==null || !actor.method_5667().equals(profile.getId())) return null;
+        var peer=channel.method_10755();
+        var mgr=server.method_3760();
+        boolean loop=peer instanceof InetSocketAddress ip && ip.getAddress()!=null && ip.getAddress().isLoopbackAddress();
+        return new PrivateLifecycle.Facts(true,true,true,true,loop,channel.method_10758(),channel.method_10771(),
+                    channel.method_10756(),mgr.method_14587(profile),mgr.method_14569(profile),
+                    namedPrivateRoster.contains(profile.getId()));
+    }
+    private ArrivalClassSnapshot.Session profileAdmission(MinecraftServer server,class_3218 world,
+                                    class_3222 actor,class_3244 handler,int elapsedTick) {
+        if(server!=instance || world==null || actor==null || handler==null || !runtimePrivate(server)
+                || elapsedTick!=server.method_3780() || server!=world.method_8503() || actor.method_37908()!=world
+                || actor.field_13987!=handler || handler.method_32311()!=actor) return null;
+        try {
+            var channel=(class_2535)playChannel.get(handler);
+            var allowed=channel==null?null:facts(server,actor,channel);
+            var seat=allowed==null || !allowed.eligible()?null:state.current(channel);
+            return seat==null?null:new ArrivalClassSnapshot.Session(seat.actor(),seat.session());
+        } catch(ReflectiveOperationException | RuntimeException | LinkageError failed) {
+            state.invalidate(); return null;
+        }
     }
     private void leave(class_3244 handler,MinecraftServer server) {
         if(server!=instance || handler==null) return;

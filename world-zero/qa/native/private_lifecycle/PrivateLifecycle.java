@@ -25,7 +25,7 @@ final class PrivateLifecycle {
     }
     record Event(long tick,String type,Map<String,Object> payload) {}
     @FunctionalInterface interface Sink { void observe(Event event); }
-    private record Seat(String actor,String session) {}
+    record Seat(String actor,String session) {}
     private final IdentityHashMap<Object,Seat> byChannel=new IdentityHashMap<>();
     private final Set<String> sessions=new HashSet<>();
     private final Set<String> activeActors=new HashSet<>();
@@ -68,6 +68,9 @@ final class PrivateLifecycle {
         } catch(RuntimeException failure) { invalidate(); return false; }
         seenTick=now;
         return true;
+    }
+    synchronized Seat current(Object exactChannel) {
+        return invalid || exactChannel==null?null:byChannel.get(exactChannel);
     }
     synchronized void invalidate() {
         invalid=true;

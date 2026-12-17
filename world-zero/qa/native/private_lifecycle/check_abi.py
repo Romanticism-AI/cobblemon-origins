@@ -44,6 +44,14 @@ def run(server,fabric,libraries,jdk,archive):
             need(part in secure,'native effective secure-profile witness missing '+part)
         channel=abi(server,'net.minecraft.class_2535')
         need('Cipher' in channel and 'boolean method_10771()' in channel,'encrypted native transport unsupported')
+        scores=abi(server,'net.minecraft.class_269')
+        readonly=scores.split('method_55430(',1)[1].split('public ',1)[0]
+        need('Map.get:' in readonly and 'method_55389:' in readonly
+             and 'computeIfAbsent' not in readonly and 'Map.put:' not in readonly,
+             'scoreboard API must only resolve an existing score')
+        row=abi(server,'net.minecraft.class_9012').split('method_55389(',1)[1].split('public ',1)[0]
+        need('Reference2ObjectOpenHashMap.get:' in row and 'computeIfAbsent' not in row,
+             'score holder row API must only read')
         classes=root/'classes'
         deps=[server,root/'net.jar',root/'base.jar',*sorted(libraries.rglob('*.jar'))]
         cp=':'.join(map(str,deps))
@@ -51,11 +59,19 @@ def run(server,fabric,libraries,jdk,archive):
                      '-cp',cp,'-d',str(classes),*map(str,sorted(HERE.glob('*.java')))],check=True,timeout=35)
         typed=abi(classes,'origins.qa.lifecycle.FabricPrivateLifecycle')
         need('Event.register' not in typed and 'onInitialize' not in typed,'candidate cannot activate itself')
+        observer=abi(classes,'origins.qa.lifecycle.FabricArrivalClassSnapshot')
+        for symbol in ('method_1170','method_55430','method_55397','method_3780','method_8510'):
+            need(symbol in observer,'missing exact observation API '+symbol)
+        for setter in ('method_1180','method_55425','method_1155','Event.register','executeCommand'):
+            need(setter not in observer,'observer contains mutating path: '+setter)
+        snapshots=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,
+                    'origins.qa.lifecycle.ArrivalClassSnapshotTest'],text=True,timeout=15)
         tests=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,
                     'origins.qa.lifecycle.PrivateLifecycleTest',str(archive)],text=True,timeout=15)
     return {'typedCompiled':True,'guardedOnlineLoginFallbackReviewed':True,
             'effectiveSecureProfileReviewed':True,'legacyAuthNeverSimulated':True,'activated':False,
-            'minecraftStarted':False,'peopleObserved':False,'fullJournal':False,'tests':tests.strip()}
+            'minecraftStarted':False,'peopleObserved':False,'fullJournal':False,'tests':tests.strip(),
+            'nativeScoreboardLookupReadOnly':True,'snapshotTests':snapshots.strip()}
 
 if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)

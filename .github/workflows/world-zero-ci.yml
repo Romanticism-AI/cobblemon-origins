@@ -1022,6 +1022,13 @@ jobs:
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_archive_border_parity.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-archive-borders-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify the Cinder Survey Gantry after its native setup acknowledges
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'mobility' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_gantry_native.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-gantry-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Walk from Threshold Archive to the Zapdos border and back
         timeout-minutes: 10
         if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'mobility' }}
@@ -1073,7 +1080,7 @@ jobs:
           if [[ "$LANE" == world ]]; then
             cases=(fulgar whiteout cinderline stillwing-workbench stormfern-lease)
           elif [[ "$LANE" == mobility ]]; then
-            cases=(archive-borders archive-zapdos-hike stormcut)
+            cases=(gantry archive-borders archive-zapdos-hike stormcut)
           else
             cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep mage-burst guard-talents gathering-practice profile-restart)
           fi

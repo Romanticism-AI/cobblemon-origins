@@ -430,6 +430,25 @@ def summary(vanilla, fabric):
                                for name in ('calvingFace', 'originalGroundingFacet')))
     rows.append(('Iceglass Relay: hombro glaciar y contacto de salida sin saltos (candidato privado)',
                  result(bool(vanilla), shoulder_passed)))
+    ashen = keys.get('ashenCrownCollapseWalk')
+    ashen_passed = None
+    if isinstance(ashen, dict):
+        poses = ashen.get('stands')
+        rays = ashen.get('cues')
+        expected = ('ORIGINAL_WAYPOINT', 'CREST_SPALL', 'OLDER_FRONT_ROAD', 'FRONT_MOUTH',
+                    'CROWN_SURVEY', 'PROTECTED_RIM_JUNCTION', 'RIM_RETURN_MOUTH', 'OLDER_RIM_ROAD',
+                    'ORIGINAL_WAYPOINT_AGAIN')
+        ashen_passed = (all(ashen.get(k) is True for k in ('walkedOriginalFrontThroughCrownSurvey',
+                        'returnedThroughIndependentRim', 'returnedToInitialRoad', 'gatesAndProgressUnchanged'))
+                        and ashen.get('midWalkCorrections') == 0 and ashen.get('horizontalBlocks') == 174
+                        and ashen.get('normalOneBlockJumps') == 8
+                        and isinstance(poses, dict) and set(poses) == set(expected)
+                        and all(isinstance(v, dict) and v.get('serverGrounded') is True for v in poses.values())
+                        and isinstance(rays, dict) and all(isinstance(rays.get(k), dict)
+                            and rays[k].get('firstHit') is True and rays[k].get('lookAwayRejected') is True
+                            for k in ('crestSpall','entryHinge')))
+    rows.append(('Ashen Crown: frente, Crown Survey y vuelta por el borde separado (candidato privado)',
+                 result(bool(vanilla), ashen_passed)))
     full_scope = vanilla.get('scope') == 'full-vanilla-core'
     historical_full = ('scope' not in vanilla and (vanilla.get('passes') is False or
                        all(k in keys for k in ('Stillwing Sanctuary','Stormlee Sanctuary',

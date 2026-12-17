@@ -13,27 +13,44 @@ on:
 permissions:
   contents: read
 jobs:
-  boulder-mace:
+  editable:
+    name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: boulder_mace
+            label: Boulder Mace
+            file: ORIGINS-Boulder-Mace-Editable
+            readme: BOULDER_MACE.md
+          - name: nightglass_visor
+            label: Nightglass Visor
+            file: ORIGINS-Nightglass-Visor-Editable
+            readme: NIGHTGLASS_VISOR.md
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python3 -m pip install Pillow==11.3.0
-      - name: Verify and export the non-installable Boulder Mace project
+      - name: Verify and export the non-installable art project
+        env:
+          ORIGINS_MODEL: ${{ matrix.name }}
+          ORIGINS_ART_FILE: ${{ matrix.file }}
+          ORIGINS_ART_README: ${{ matrix.readme }}
         run: |
-          art="$RUNNER_TEMP/origins-boulder"
-          python3 -m unittest discover -s world-zero/art -p test_boulder_mace.py
-          python3 world-zero/art/boulder_mace.py --out "$art"
-          cp world-zero/art/BOULDER_MACE.md "$art/README.md"
+          art="$RUNNER_TEMP/origins-art"
+          python3 -m unittest discover -s world-zero/art -p "test_$ORIGINS_MODEL.py"
+          python3 "world-zero/art/$ORIGINS_MODEL.py" --out "$art"
+          cp "world-zero/art/$ORIGINS_ART_README" "$art/README.md"
           cd "$art"
-          python3 -m zipfile -c "$RUNNER_TEMP/ORIGINS-Boulder-Mace-Editable.zip" README.md             boulder_mace.bbmodel boulder_mace_sprite_32.png assets
-          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Boulder-Mace-Editable.zip"
+          python3 -m zipfile -c "$RUNNER_TEMP/$ORIGINS_ART_FILE.zip" README.md "$ORIGINS_MODEL.bbmodel" "${ORIGINS_MODEL}_sprite_32.png" assets
+          python3 -m zipfile -t "$RUNNER_TEMP/$ORIGINS_ART_FILE.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORIGINS-Boulder-Mace-Editable
-          path: ${{ runner.temp }}/ORIGINS-Boulder-Mace-Editable.zip
+          name: ${{ matrix.file }}
+          path: ${{ runner.temp }}/${{ matrix.file }}.zip
           retention-days: 14
           if-no-files-found: error

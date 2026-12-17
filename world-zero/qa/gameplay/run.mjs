@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { parseScenario } from './scenarios.mjs'
+import { ashenCrownCollapseWalk } from './ashen_crown_collapse_walk.mjs'
 import { iceglassShoulderWalk } from './iceglass_shoulder_walk.mjs'
 import { ownedRestart, earnedBeforeStop, profileAfterRestart } from './profile_restart.mjs'
 import { createHash } from 'node:crypto'
@@ -61,10 +62,10 @@ const { rawRoot, output, mode, focused,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, stormcutOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  archiveFullZapdosHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
+  gantryOnly, archiveFullZapdosHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
   gatheringPracticeOnly, stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -119,6 +120,18 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
+const ashenCollapse = regionProof.ashen_crown_collapse
+assert.equal(Boolean(ashenCollapse),ashenCrownCollapseOnly,
+  'Ashen Crown candidate may run only in its explicit private focused scenario')
+if(ashenCrownCollapseOnly) {
+  const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
+  const exactGeometry='1b69a8e24fbe70696c31df43f9f7cfbfcee349a5e33dfff9d62867c886cb722d'
+  assert.equal(regionProof.sha256,exactGeometry)
+  assert.equal(regionDigests.source_archive_sha256,exactGeometry)
+  assert.equal(regionProof.native_minecraft_decode,true)
+  assert.equal(ashenCollapse.blocks,2658)
+  assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
+}
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
 assert.equal(Boolean(iceglassShoulder),iceglassShoulderOnly,
   'calving candidate may run only in its explicit private focused scenario')
@@ -167,7 +180,7 @@ if (blackglassAliasOnly) {
   requireReviewed()
   assert.equal(actualCopperHash,replacementHash,'only the paired reviewed Blackglass replacement can be used')
 }
-if (priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || stillwingWorkbenchOnly)
+if (priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || gantryOnly || stillwingWorkbenchOnly)
   requireReviewed()
 let hike=null
 if (archiveHikeOnly) {
@@ -835,6 +848,11 @@ try {
       ...await whiteoutPair({ ...ctx, wall:first.bot, vault:second.bot, outsider:outsider.bot }) }
     for (const player of [first,second,outsider]) await quitBot(player.bot,player.bot.username)
   }
+  if (ashenCrownCollapseOnly) {
+    const { bot }=await adopt(...realms[2])
+    receipt.checks.ashenCrownCollapseWalk=await ashenCrownCollapseWalk({bot,command,score,check:assert.ok,waitUntil})
+    await quitBot(bot,bot.username)
+  }
   if (iceglassShoulderOnly) {
     const { bot }=await adopt(...realms[0])
     receipt.checks.iceglassShoulderWalk=await iceglassShoulderWalk({bot,command,score,check:assert.ok,waitUntil})
@@ -851,6 +869,11 @@ try {
     const { bot } = await adopt(...realms[2])
     receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil, withBearing: hoistBearingOnly })
     await quitBot(bot, bot.username)
+  }
+  if (gantryOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.gantryWalk=await gantryWalk({bot,command,check:assert.ok,waitUntil})
+    await quitBot(bot,bot.username)
   }
   if (archiveHikeOnly) {
     const {bot}=await adopt(...realms[1])

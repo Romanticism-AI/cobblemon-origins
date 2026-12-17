@@ -246,3 +246,15 @@ required; both walk launchers are opt-in and use a fresh loopback copy.
 ```sh
 bash world-zero/qa/gameplay/test_archive_walk_to_border.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
+
+GitHub detected a timing problem at the first Gantry movement after the
+test's one setup teleport. The isolated version now records the setup
+acknowledgements before timing walking. In the exact hosted retest, one
+setup move generated two acknowledgements; both completed while still at
+the start. During the actual test there were zero corrections, and all
+six calcite columns were crossed grounded, in order, each way. The
+server independently confirmed each endpoint. This is not a map edit.
+
+```sh
+bash world-zero/qa/gameplay/test_gantry_native.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```
