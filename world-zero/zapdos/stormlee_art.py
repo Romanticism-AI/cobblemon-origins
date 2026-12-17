@@ -145,7 +145,27 @@ def architecture(put,top,*,anchor=ORIGIN):
     for x,z,h in ((9,6,3),(10,5,4),(11,6,2),(12,10,2)):
         col(x,z,0,h-1,BASE)
         write(x,h,z,BEAM if z<6 else PATINA)
-    write(10,2,6,LAMP);write(11,2,10,LAMP)
+    write(10,1,6,ASH);write(10,2,6,LAMP)
+    write(11,1,10,ASH);write(11,2,10,LAMP)
+    # Static wind-reading weight at the right edge of the first vista. It
+    # never closes the open east threshold or conducts game lightning.
+    for y in range(0,3):write(10,y,4,BASE if y<2 else PATINA)
+    write(11,2,4,FRESH);write(11,3,4,OLD)
+    write(10,3,4,BEAM)
+    # The weather reader sits to the left of the first east-facing view.
+    # A hanging amber glass weight and copper scales contrast the open meadow
+    # without becoming a central altar or an obstacle in the departure lane.
+    col(8,-3,0,3,STRATA)
+    write(8,4,-3,BEAM)
+    write(7,4,-3,BEAM)
+    write(7,3,-3,FRESH)
+    write(7,2,-3,AMBER)
+    write(7,1,-3,PATINA)
+    write(8,2,-2,PATINA)
+    write(8,1,-2,OLD)
+    # Work-side floor seam, away from the initial dry pad.
+    for x,z in ((7,4),(8,4),(9,4),(10,4),(11,5),(12,6)):
+        floor(x,z,'waxed_weathered_cut_copper')
 
     # Sheltered catchment: sealed behind glass, not running flood water.
     # Dark lips and a pale inspection ledge distinguish a working basin.
@@ -170,7 +190,7 @@ def architecture(put,top,*,anchor=ORIGIN):
     write(8,0,5,'cartography_table')
     write(8,1,5,LAMP)
     write(6,0,5,'spruce_slab');write(7,0,5,'bookshelf')
-    write(10,0,4,'spruce_trapdoor')
+    write(11,0,5,'spruce_trapdoor')
 
     # Keep all safe pad and dry journey tests independent of furnishings.
     # The small turn through the shelter is part of the designed reveal.
