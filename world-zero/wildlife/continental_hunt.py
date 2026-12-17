@@ -25,6 +25,7 @@ SEEDS=[
   'ee53d7f726ab8585664bbbf2daf9912f6958889a354bd6f93ebc2bf0f9d42a0d',
   'c9c4157b794aa2502f4046a72b0ed33c8bf3a44faf6e2652fa1bfbc61f268971'),
 ]
+FROSTPINE_BEDS=[[-1294,105,-455],[-1295,105,-447],[-1277,105,-449],[-1276,105,-440]]
 TRIAL=(-1295,105,-447)
 STAGE='execute unless score #frostpine_hollow owzs_stage matches 2 run return 0'
 
@@ -33,6 +34,26 @@ def read(path,digest):
     b=path.read_bytes()
     if sha256(b).hexdigest()!=digest:raise ValueError(f'unreviewed input: {path.name}')
     return b
+
+
+def read_habitat_proof(path, key, realm, digest):
+    if realm != 'articuno':
+        data=read(path,digest)
+        return json.loads(data),sha256(data).hexdigest()
+    # The audit includes human-readable paths to other jobs. Those paths change
+    # when the exact route is rebuilt under a CI workdir. Bind the safety-relevant
+    # claims and approved pads, not local filenames. Raw jobs and installed pack
+    # payloads still require exact digests below.
+    data=path.read_bytes()
+    proof=json.loads(data)
+    expected={'schema':'origins.world-zero.frostpine-hollow.v1','realm':'articuno',
+              'installed':False,'mobs_registered':False,'resources_registered':False,
+              'parser_verified':True,'overlap_columns':0,'blocks':6759,
+              'mouth':[-1285,108,-472],key:FROSTPINE_BEDS}
+    if any(type(proof.get(k))!=type(value) or proof.get(k)!=value
+           for k,value in expected.items()):
+        raise ValueError('unreviewed input: Frostpine-Hollow-Proof.json')
+    return proof,sha256(data).hexdigest()
 
 
 def compile_inputs(catalog_path, routes_path, hunts):
@@ -44,7 +65,7 @@ def compile_inputs(catalog_path, routes_path, hunts):
     reports=[]
     trial=None
     for folder,proofname,key,realm,job,family,species,behavior,ph,jh,zh in SEEDS:
-        proof=json.loads(read(hunts/proofname,ph))
+        proof,proof_sha=read_habitat_proof(hunts/proofname,key,realm,ph)
         raw=json.loads(read(hunts/(folder+'-Sparse-Job.json'),jh))
         zpath=hunts/folder/'ORIGINS-Sparse-Terrain-Job.zip'
         read(zpath,zh)
@@ -70,7 +91,7 @@ def compile_inputs(catalog_path, routes_path, hunts):
         profile=dict(family=family,species=species,level=3 if realm=='articuno' else 2,
                      realm=realm.title(),behavior=behavior,medium='land')
         row=check(catalog,profile)
-        reports.append(dict(realm=realm,proof_sha256=ph,sparse_job_sha256=jh,sparse_zip_sha256=zh,
+        reports.append(dict(realm=realm,proof_sha256=proof_sha,sparse_job_sha256=jh,sparse_zip_sha256=zh,
                             terrain_job=job,site=folder,registry_family=family,class_name=row['class'],
                             pokemon_id='cobblemon:'+species,behavior=behavior,medium='dry_land',
                             candidate_feet=legal,status='warning_only_private_trial_not_installed' if realm=='articuno'

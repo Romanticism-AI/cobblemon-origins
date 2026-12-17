@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 
-from profession_chains import BASE, build, compile_graph
+from profession_chains import BASE, CONSUME_ONE, build, compile_graph
 from fishing_probe import build as fishing
 from realm_harvest import build as harvest
 
@@ -61,6 +61,33 @@ class ProfessionTests(unittest.TestCase):
             self.assertIn('quality:1',f['sort/'+raw+'/3'])
             self.assertNotIn('add @s owrp_',f['sort/'+raw+'/3'])
         self.assertNotIn('craft/meltwater_cake/2', build(self.data,self.stations,cook_source=True))
+
+    def test_crafted_field_kit_routes_and_exact_slot_consumption(self):
+        f=build(self.data,self.stations)
+        self.assertEqual(CONSUME_ONE,[{'function':'minecraft:set_count','count':-1,'add':True}])
+        matrix=(('articuno','frostiron_brace',70,'owze.issued','owze_dur',8),
+                ('zapdos','reedlock_poultice',80,None,None,None),
+                ('moltres','cistern_fitting',90,'owrh.issued3','owrh_uses3',12))
+        for realm,key,code,issued,wear,maximum_gain in matrix:
+            self.assertIn('/trigger owrp_input set 8',f[f'menu/{realm}'])
+            self.assertIn(f'function origins_professions:field/{realm}',f[f'player/{realm}'])
+            self.assertIn('/trigger owrp_input set 8',f[f'craft/{key}/3'])
+            self.assertIn(f'/trigger owrp_input set {code+3}',f[f'field/{realm}'])
+            use=f[f'use/{key}/3']
+            self.assertIn(f'quality:3}}}},custom_model_data={self.data["items"][key]["cmd"]}',use)
+            self.assertNotIn('clear @s',use)
+            debit=use.index('run item modify entity @s weapon.offhand')
+            self.assertLess(use.index('items entity @s weapon.offhand'),debit)
+            if wear:
+                self.assertLess(use.index(f'tag={issued}'),debit)
+                self.assertLess(use.index(f'{wear} matches 0..{12-maximum_gain}'),debit)
+                self.assertGreater(use.index(f'add @s {wear} {maximum_gain}'),debit)
+            else:
+                self.assertLess(use.index('active_effects'),debit)
+                self.assertGreater(use.index('effect give @s'),debit)
+            for other,*_ in matrix:
+                if other!=realm:
+                    self.assertNotIn(key,f[f'player/{other}'])
 
     def test_fishing_pith_path_and_cook_are_separately_disabled(self):
         fish=fishing(((198,63,334),(198,65,335),'Psyduck',(198,65,340)))

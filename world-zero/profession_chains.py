@@ -12,6 +12,13 @@ FORGE='@s[tag=owzf.qualified,scores={owzf_mining=1..}]'
 BASE=Path(__file__).with_name('profession_chains.json')
 PROFESSION={'Artisan':'art','Blacksmith':'black','Alchemist':'alch','Cook':'cook'}
 MASTER={1:0,2:1,3:3}
+FIELD_MENU=8
+FIELD_HINT={
+ 'frostiron_brace':'Fit to your Stillwing Hand Axe. Restores 4/6/8 uses.',
+ 'reedlock_poultice':'Use during a run. Gives Speed I for 3/4/5 seconds.',
+ 'cistern_fitting':'Fit to your Ashford Pick. Restores 10/12/12 uses.',
+}
+CONSUME_ONE=[{'function':'minecraft:set_count','count':-1,'add':True}]
 SORT_SOURCE={
  'articuno':(
    ('frostpine_timber',120,423211,'Frostpine Timber · Q1','stillwing:{timber:1b,quality:1}'),
@@ -48,7 +55,7 @@ def compile_graph(data):
         for child in made[k]['inputs']:visit(child,(*stack,k))
     for k in made:visit(k,())
     for k,use in data['uses'].items():
-        if k not in made or use['code'] in used or use['code']%10 or use['code']>=100:raise ValueError('Use collision or undefined producer')
+        if k not in made or use['code'] in used or use['code']%10 or not 10<=use['code']<100:raise ValueError('Use collision or undefined producer')
         used.add(use['code'])
     return data
 
@@ -100,9 +107,11 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
         r=REALM[realm];x,y,z=xyz
         station=f'x={x+.5},y={y},z={z+.5},distance=..3'
         commands=['scoreboard players enable @s owrp_input',
-                  f'execute if entity @s[{station}] if score @s owrp_input matches 1 run '+call('menu/'+realm)]
+                  f'execute if entity @s[{station}] if score @s owrp_input matches 1 run '+call('menu/'+realm),
+                  f'execute if score @s owrp_input matches {FIELD_MENU} run '+call('field/'+realm)]
         menu=[say(f'{realm.title()} Workshop · Select a result. Must have exact quality inputs.'),
-              say('Q1 is open; Q2 requires one completed craft in that profession here; Q3 requires three.')]
+              say('Q1 is open; Q2 requires one completed craft in that profession here; Q3 requires three.'),
+              row(clickable('[Field Kit]',FIELD_MENU),{'text':' Workshop goods with an available field action.'})]
         for profession in PROFESSION:
             obj=practice(realm,profession)
             commands.append(f'scoreboard players add @s {obj} 0')
@@ -129,6 +138,8 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
                     'execute unless score @s owrp_ok matches 1 run return 0',
                     *[f'clear @s {pred(data,ingredient,q)} {count}' for ingredient,count in rec['inputs'].items()],
                     f'scoreboard players add @s owrp_rank{r} 1',f'scoreboard players add @s {obj} 1',say(f'{data["items"][rec["output"]]["name"]} Q{q} crafted.')])
+                if rec['output'] in FIELD_HINT:
+                    cmds.append(row({'text':'Put the new item in your offhand then open '},clickable('[Field Kit]',FIELD_MENU)))
                 fn(f'craft/{k}/{q}',*cmds)
                 commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {rec["code"]+q} run '+call(f'craft/{k}/{q}'))
         for raw,sort_code,cmd,name,tags in SORT_SOURCE[realm]:
@@ -148,27 +159,41 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
                    'execute unless score @s owrp_ok matches 1 run return 0',
                    f'clear @s {before} 1',say(f'Sorted one {raw.replace("_"," ")} to Q1. The original grade was consumed.'))
                 commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {sort_code+q} run '+call(key))
+        field=[say('Field Kit: put a local crafted item in your offhand to see the exact available action.')]
         for k,use in data['uses'].items():
             if data['items'][k]['realm']!=realm:continue
             for q in (1,2,3):
                 payload=pred(data,k,q)
-                cmds=[f'execute unless items entity @s weapon.offhand {payload} run return 0']
+                payload=payload[:-1]+f',custom_model_data={data["items"][k]["cmd"]}]'
+                code=use['code']+q
+                field.append(f'execute if items entity @s weapon.offhand {payload} run '+
+                             row({'text':FIELD_HINT[k]+' '},clickable(f'[Use {data["items"][k]["name"]} Q{q}]',code)))
+                def need(condition,note):
+                    return 'execute unless '+condition+' run return run '+say(note)
+                cmds=[need(f'items entity @s weapon.offhand {payload}', 'Hold that exact grade in your offhand.')]
                 effect=use['effect']
+                wear=None
                 if effect=='frostpine_maintenance':
-                    cmds+=['execute unless items entity @s weapon.mainhand minecraft:wooden_axe[custom_data~{stillwing:{tool:1b}}] run return 0',
-                           'execute unless score @s owze_dur matches 0..11 run return 0',f'clear @s {payload} 1',
-                           f'scoreboard players add @s owze_dur {2+2*q}',
-                           'execute if score @s owze_dur matches 13.. run scoreboard players set @s owze_dur 12']
+                    tool='minecraft:wooden_axe[custom_data~{stillwing:{tool:1b}}]'
+                    tag,wear,gain='owze.issued','owze_dur',2+2*q
                 elif effect=='ashford_maintenance':
-                    cmds+=['execute unless items entity @s weapon.mainhand minecraft:wooden_pickaxe[custom_data~{origins_realm_harvest:{realm:3,tier:1,tool:1b}}] run return 0',
-                           'execute unless score @s owrh_uses3 matches 0..11 run return 0',f'clear @s {payload} 1',
-                           f'scoreboard players add @s owrh_uses3 {8+2*q}',
-                           'execute if score @s owrh_uses3 matches 13.. run scoreboard players set @s owrh_uses3 12']
+                    tool='minecraft:wooden_pickaxe[custom_data~{origins_realm_harvest:{realm:3,tier:1,tool:1b}}]'
+                    tag,wear,gain='owrh.issued3','owrh_uses3',min(12,8+2*q)
                 elif effect=='short_speed':
-                    cmds += [f'clear @s {payload} 1',f'effect give @s minecraft:speed {2+q} 0 true']
+                    cmds.append('execute if data entity @s active_effects[{id:"minecraft:speed"}] run return run '+say('Your current Speed is still active. No poultice used.'))
+                    apply=f'effect give @s minecraft:speed {2+q} 0 true'
                 else:raise ValueError('Unapproved use handler')
+                if wear:
+                    cmds.extend([need(f'entity @s[tag={tag}]','First obtain the locally issued tool.'),
+                                 need(f'items entity @s weapon.mainhand {tool}','Hold the matching tool in your main hand.'),
+                                 need(f'score @s {wear} matches 0..{12-gain}',f'Wait until the tool has at least {gain} uses of wear. No item spent.')])
+                    apply=f'scoreboard players add @s {wear} {gain}'
+                cmds.extend(['scoreboard players set @s owrp_ok 0',
+                             f'execute store success score @s owrp_ok run item modify entity @s weapon.offhand {N}:consume_one',
+                             'execute unless score @s owrp_ok matches 1 run return 0',apply])
                 fn(f'use/{k}/{q}',*cmds,say('Used one prepared item.'))
-                commands.append(f'execute if score @s owrp_input matches {use["code"]+q} run '+call(f'use/{k}/{q}'))
+                commands.append(f'execute if score @s owrp_input matches {code} run '+call(f'use/{k}/{q}'))
+        fn('field/'+realm,*field)
         fn('menu/'+realm,*menu)
         fn('player/'+realm,*commands,'scoreboard players set @s owrp_input 0')
     slots=[f'{kind}.{i}' for kind,n in [('hotbar',9),('inventory',27)] for i in range(n)]
@@ -211,4 +236,5 @@ def main():
         write('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS · Profession chains, disabled by default'}}))
         for tag in ('load','tick'):write(f'data/minecraft/tags/function/{tag}.json',json.dumps({'values':[N+':'+tag]}))
         for k,v in sorted(f.items()):write(f'data/{N}/function/{k}.mcfunction',v)
+        if stations:write(f'data/{N}/item_modifier/consume_one.json',json.dumps(CONSUME_ONE))
 if __name__=='__main__':main()

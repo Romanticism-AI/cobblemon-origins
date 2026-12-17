@@ -1,6 +1,6 @@
-import os,tempfile,unittest
+import json,os,tempfile,unittest
 from pathlib import Path
-from continental_hunt import compile_inputs, STAGE
+from continental_hunt import compile_inputs, read_habitat_proof, STAGE
 from wildlife_bridge import NS
 
 class ExactHunts(unittest.TestCase):
@@ -35,6 +35,19 @@ class ExactHunts(unittest.TestCase):
         all_commands='\n'.join(trial.values())
         for banned in ('owzw_on 1','damage @s ','forceload add','give @s ','effect give'):
             self.assertNotIn(banned,all_commands)
+    def test_provenance_can_be_relocated_but_habitat_cannot(self):
+        source=Path(os.environ['ORIGINS_HUNTS'])/'Frostpine-Hollow-Proof.json'
+        proof=json.loads(source.read_bytes())
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/source.name
+            proof['additional_guard_sha256']={'another/ci/workdir': 'audit-provenance'}
+            p.write_text(json.dumps(proof))
+            read_habitat_proof(p,'bed_candidates','articuno','not-a-hardcoded-file-hash')
+            proof['bed_candidates'][0][0]+=1
+            p.write_text(json.dumps(proof))
+            with self.assertRaisesRegex(ValueError,'unreviewed input'):
+                read_habitat_proof(p,'bed_candidates','articuno','not-a-hardcoded-file-hash')
+
     def test_unreviewed_catalog_fails_closed(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'catalog.json';p.write_text('{}')

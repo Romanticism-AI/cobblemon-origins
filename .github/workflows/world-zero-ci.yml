@@ -151,6 +151,15 @@ jobs:
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
             --output world-zero/build/regions/ORIGINS-Terrain-Review-Java-1.21.1.zip --java java
+          mkdir -p world-zero/build/canonical-playtest
+          python3 world-zero/canonical_arrival.py --landmarks world-zero/build/landmarks --neutral world-zero/build/neutral \
+            --output world-zero/build/canonical-playtest/ORIGINS-Canonical-Arrival-OFF.zip \
+            --proof world-zero/build/canonical-playtest/Canonical-Arrival-Proof.json
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack world-zero/build/canonical-playtest/ORIGINS-Canonical-Arrival-OFF.zip --java java
+          python3 world-zero/build_canonical_playtest.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            --verified world-zero/build/regions/Region-Preview-Verification.json --landmarks world-zero/build/landmarks \
+            --neutral world-zero/build/neutral --output world-zero/build/canonical-playtest/ORIGINS-Private-Canonical-Arrival.zip --java java
           python3 world-zero/test_sparse_harvest_runtime.py world-zero/build/continent
           python3 world-zero/sparse_harvest_runtime.py world-zero/build/profession-proof/ORIGINS-Sparse-Harvest-OFF.zip --proof-folder world-zero/build/continent
           ORIGINS_SEAM_PROOFS=world-zero/build/continent python3 world-zero/test_sparse_field_service.py
@@ -195,6 +204,8 @@ jobs:
             world-zero/build/landmarks/*Manifest.json
             world-zero/build/regions/*.zip
             world-zero/build/regions/*Verification.json
+            world-zero/build/canonical-playtest/Canonical-Arrival-Proof.json
+            world-zero/build/canonical-playtest/ORIGINS-Canonical-Arrival-OFF.zip
             world-zero/build/hunts/*Proof.json
             world-zero/build/hunts/Continental-Habitats.json
             world-zero/build/hunts/ORIGINS-Frostpine-Warning-OFF.zip

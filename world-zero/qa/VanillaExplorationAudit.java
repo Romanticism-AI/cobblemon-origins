@@ -19,7 +19,7 @@ public class VanillaExplorationAudit {
         for (int i=0;i<3;i++)
             if ((int)integer.invoke(data,"Spawn"+"XYZ".charAt(i))!=Integer.parseInt(args[i+1]))
                 throw new IllegalStateException("Unsafe or unexpected destination");
-        if ((int)integer.invoke(data,"DataVersion")!=3955 || (int)integer.invoke(data,"GameType")!=1)
+        if ((int)integer.invoke(data,"DataVersion")!=3955 || (int)integer.invoke(data,"GameType")!=(args.length==5 ? Integer.parseInt(args[4]) : 1))
             throw new IllegalStateException("Wrong version or game type");
         Class<?> provider = Class.forName("jo$a");
         Object lookup = Class.forName("pd").getMethod("a").invoke(null);
@@ -28,6 +28,6 @@ public class VanillaExplorationAudit {
             .getMethod("a",DynamicOps.class,provider).invoke(null,rawNbtOps,lookup);
         var codec = (Codec<Object>)Class.forName("dzu").getField("a").get(null);
         codec.parse(ops,sub.invoke(data,"WorldGenSettings")).getOrThrow();
-        System.out.println("Mojang 1.21.1 decoded the fresh inspection save metadata, creative mode and Stillwing spawn.");
+        System.out.println("Mojang 1.21.1 decoded fresh save metadata, expected game mode and exact spawn.");
     }
 }

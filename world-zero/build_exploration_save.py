@@ -35,21 +35,36 @@ def serialize(name, val):
     raise ValueError('Unsupported metadata type')
 
 
-def make_level(spawn):
+def make_level(spawn, *, survival_trial=False):
     x,y,z=spawn
     return gzip.compress(root([serialize('Data',dict(
-        DataVersion=3955, version=19133, LevelName='ORIGINS | Terrain Review',
+        DataVersion=3955, version=19133, LevelName='ORIGINS | Private Canonical Arrival' if survival_trial else 'ORIGINS | Terrain Review',
         Version={'Name':'1.21.1','Id':3955,'Snapshot':False,'Series':'main'},
-        GameType=1, Difficulty=0, difficultyLocked=True, allowCommands=False,
+        GameType=0 if survival_trial else 1, Difficulty=0, difficultyLocked=True, allowCommands=False,
         initialized=True, hardcore=False, WasModded=False,
         SpawnX=x, SpawnY=y, SpawnZ=z, Time=6000, DayTime=6000,
         LastPlayed=0,
         GameRules={'spawnRadius':'0','doMobSpawning':'false','doDaylightCycle':'false',
                    'doWeatherCycle':'false','doFireTick':'false'},
-        DataPacks={'Enabled':['vanilla'],'Disabled':[]},
+        DataPacks={'Enabled':['vanilla','file/ORIGINS-Canonical-Arrival-OFF.zip'] if survival_trial else ['vanilla'],'Disabled':[]},
         WorldGenSettings={'seed':0,'generate_features':False,'bonus_chest':False,
                           'dimensions':make_preset()['dimensions']},
     ))]),mtime=0)
+
+
+def native_metadata(folder,level,spawn,java,pinned=None,mode=1):
+    from qa.verify_with_minecraft import SERVER_SHA256,server,JAR_PATH
+    blob=pinned.read_bytes() if pinned else server()
+    if sha256(blob).hexdigest()!=SERVER_SHA256:
+        raise ValueError('Official Minecraft Java 1.21.1 binary digest mismatch')
+    jar=folder/'server.jar'
+    jar.write_bytes(blob)
+    level_path=folder/'level.dat';level_path.write_bytes(level)
+    with ZipFile(jar) as bundled:
+        cp=os.pathsep.join(bundled.extract(p,folder) for p in bundled.namelist()
+                           if JAR_PATH.fullmatch(p) and '..' not in Path(p).parts)
+    subprocess.run([java,'-Xmx900m','-cp',cp,str(ROOT/'qa/VanillaExplorationAudit.java'),
+                    str(level_path),*map(str,spawn),str(mode)],cwd=folder,check=True,timeout=70)
 
 
 def build(regions,proof,landmarks,output,java=None,pinned=None):
@@ -87,18 +102,7 @@ def build(regions,proof,landmarks,output,java=None,pinned=None):
             )
             zip_item(save,'LEEME.txt',note.encode())
         if java:
-            from qa.verify_with_minecraft import SERVER_SHA256,server,JAR_PATH
-            blob=pinned.read_bytes() if pinned else server()
-            if sha256(blob).hexdigest()!=SERVER_SHA256:
-                raise ValueError('Official Minecraft Java 1.21.1 binary digest mismatch')
-            jar=folder/'server.jar'
-            jar.write_bytes(blob)
-            level_path=folder/'level.dat';level_path.write_bytes(level)
-            with ZipFile(jar) as bundled:
-                cp=os.pathsep.join(bundled.extract(p,folder) for p in bundled.namelist()
-                                   if JAR_PATH.fullmatch(p) and '..' not in Path(p).parts)
-            subprocess.run([java,'-Xmx900m','-cp',cp,str(ROOT/'qa/VanillaExplorationAudit.java'),
-                            str(level_path),*map(str,spawn)],cwd=folder,check=True,timeout=70)
+            native_metadata(folder,level,spawn,java,pinned)
         os.link(temp,output)
     result=dict(sha256=sha256(output.read_bytes()).hexdigest(),official_metadata_parser=bool(java),
                 java_version='1.21.1',starter_spawn=spawn,creative_inspection_only=True,
