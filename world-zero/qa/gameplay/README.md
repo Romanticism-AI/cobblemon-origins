@@ -78,22 +78,19 @@ House. Cruza Screen Gallery y baja dos bloques por gravedad, sin saltar
 ni teletransportarse durante el tramo. Minecraft confirma ambos extremos.
 No se prueba el ascenso de vuelta, el acceso por misión o la claridad visual.
 
-En Zapdos, la prueba del **First Hunt Trail** sigue el diario desde
-Stormlee Sanctuary hasta Levee Desk y South Court Gate. Al dejar el
-escritorio, el cliente cruza seis bloques hasta el centro de la corte y
-camina diecinueve al sur, bajando tres niveles completos sin saltar ni
-teletransportarse. El servidor registra la llegada y muestra Freight Road
-como siguiente parada. El cliente continúa otros dieciséis bloques a
-Freight Road, sale de la corte por la costura de arcilla y sube tres
-peldaños hacia el terraplén, incluidos dos consecutivos de toba, con
-saltos normales. El diario avanza otra etapa y orienta a Upper Freight
-Bend. La prueba sigue cuatro rectas conectadas del camino, con cuatro
-descensos naturales durante unos 147 bloques, y llega a Upper Freight
-Bend. El servidor indica Lower Freight Bend como la siguiente parada. Al
-volver por la misma ruta, el cliente sube los cuatro cambios de nivel del
-distrito, el borde de arcilla y los tres escalones de la corte sin progresar
-el diario ni recibir XP. Las cuatro etapas posteriores no forman parte
-de esta caminata automática.
+En Zapdos, **First Hunt Trail** prueba las ocho paradas del diario desde
+Stormlee Sanctuary hasta Rushwater Entrance. Adventure sigue el camino
+seco y sube los desniveles mediante controles normales del cliente. Cada
+parada debe avanzar exactamente una etapa y anunciar la siguiente; la
+última confirma Rushwater Flats. El cliente vuelve caminando al santuario
+sin correcciones del servidor, XP ni progreso adicional. La suite no
+incluye una cacería de Cobblemon ni una inspección gráfica.
+
+Para repetir solo este itinerario en una copia Vanilla nueva y privada:
+
+```sh
+bash world-zero/qa/gameplay/test_stormlee_trail.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```
 
 Desde Settling House se comprueba un segundo tramo de **Moraine Intake**:
 el bot baja el umbral de drenaje hacia Runner Vault, gira en el extremo

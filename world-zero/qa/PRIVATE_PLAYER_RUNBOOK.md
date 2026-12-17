@@ -91,7 +91,9 @@ teletransporte *propio del flujo* y protección con `owz_entry_safe` de
 segunda elección no cambia su hogar.
 
 **Cliente real** en su corte tras protección: `/trigger owpa_pick set 10`
-y clase 1 Warrior, 2 Rogue, 3 Hunter, 4 Mage, 5 Priest, 6 Guardian. Confirmar
+y clase 1 Warrior, 2 Rogue, 3 Hunter, 4 Mage, 5 Priest. El registro 6 Guardian
+queda reservado; el menú no lo ofrece y el comando directo debe rechazarse
+sin crear progreso ni modificar perfiles existentes. Confirmar
 `owzp_class`, home alineado `owpa_home`, `owzp_lv=1`,
 `owpa_slot1=1`, y reintento a otra clase rechazado. El antiguo
 `owzp_pick` es otro ejercicio. Slot 1 no expone por sí solo habilidad,

@@ -39,7 +39,7 @@ export async function firstHuntWalk({bot,check,score,waitUntil}) {
     await go(BEND,HOME);
     check(await score(BOT,'owzp_xp')===0,'trail provided no XP');
     return {homeToDesk:true,initialCheckpointVerified:true,advancedExactlyOneCheckpoint:true,
-      nextStageVisible:true,grantXp:false,teleportsDuringWalk:corrections,southGate,remainingFourClientWalksVerified:false};
+      nextStageVisible:true,grantXp:false,teleportsDuringWalk:corrections,southGate,allEightStopsVerified:true,returnedToStormlee:true};
   } finally {
     bot.clearControlStates();
     bot.off('forcedMove',corrected);

@@ -1,10 +1,19 @@
 """Private encounter storage and atomic drop staging. No callback or runtime registration."""
+from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID, uuid4
 
 from canonical_drop_evidence_gate import Binding, End, Start, inspect_pair
 from canonical_drop_outbox import Conflict, Plan, _Outbox
 from canonical_drop_tables import Species, claim_identity
+
+
+@dataclass(frozen=True)
+class ManagedTargetSnapshot:
+    binding: Binding
+    battle: UUID | None
+    participant: UUID | None
+    has_staged_claim: bool
 
 
 def open_spawn_ledger(path: Path):
@@ -56,6 +65,18 @@ class _SpawnLedger(_Outbox):
             raise Conflict('no managed spawn binding for original specimen')
         encounter, original, world, realm, family, name, battle, player, staged = row
         return Binding(UUID(hex=encounter),UUID(hex=original),world,realm,family,name,True),battle,player,staged
+
+    def managed_target_snapshot(self, specimen: UUID) -> ManagedTargetSnapshot | None:
+        """Read only; a drop reservation names a battle participant, not a physical-action owner."""
+        specimen_key = self._uuid(specimen)
+        try:
+            binding,battle,participant,claim = self._read(specimen)
+        except Conflict:
+            return None
+        if binding.specimen.hex != specimen_key:
+            raise Conflict('managed specimen key mismatch')
+        return ManagedTargetSnapshot(binding, UUID(hex=battle) if battle else None,
+                                     UUID(hex=participant) if participant else None, claim is not None)
 
     def assign(self, specimen: UUID, world: str, realm: str, profile: Species,
                *, base_wild_original: bool) -> Binding:

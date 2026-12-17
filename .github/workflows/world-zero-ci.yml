@@ -221,6 +221,8 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_evidence_gate.py
           python3 world-zero/wildlife/test_canonical_drop_spawn_ledger.py
           python3 world-zero/wildlife/test_canonical_drop_pipeline.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 world-zero/wildlife/test_rogue_target_preflight.py
           python3 world-zero/wildlife/test_native_spawn_smoke.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
@@ -237,6 +239,8 @@ jobs:
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
             --evidence-root world-zero/build \
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
+          node world-zero/combat/test_canonical_class.mjs "$RUNNER_TEMP/stage-ii.json" \
+            world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json
           python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip
       - uses: actions/upload-artifact@v4
@@ -437,6 +441,8 @@ jobs:
             'https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar' \
             --output "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
           python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
+          python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
+            > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"
           python3 world-zero/qa/run_reedglass_headless.py \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip "$B" \
             "$RUNNER_TEMP/origins-guardian/private-guardian-OFF.jar" \
@@ -446,6 +452,13 @@ jobs:
         with:
           name: ORIGINS-Fabric-Reedglass-No-Client-Evidence
           path: ${{ runner.temp }}/origins-fabric-no-client-proof.json
+          retention-days: 14
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Rogue-Cobblemon-Target-ABI-Only
+          path: ${{ runner.temp }}/origins-rogue-native-target-abi.json
           retention-days: 14
           if-no-files-found: warn
       - name: Summarize what the world actually verified

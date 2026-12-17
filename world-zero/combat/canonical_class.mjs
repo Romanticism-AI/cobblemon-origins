@@ -4,6 +4,9 @@ import { createHash } from 'node:crypto';
 import { IDS, TALENT, SLOTS, registry } from './progression_registry.mjs';
 
 const NS='origins_canonical_class', FN=NS+':';
+const ALPHA_ROLES=Object.freeze(Object.entries(IDS).filter(([,id])=>id>=1&&id<=5));
+const LEGACY_ROLE=IDS.Guardian;
+const RESERVED='Guardian is reserved for private testing; choose one of the five Alpha classes.';
 const SHA='3d3a3cb2f405d6c983b935a2a328b9cbfe88d4619c9c22c98e3a4b964ab52317';
 const COURTS={
  articuno:[1,'Stillwing Sanctuary',[-1176,116,-502]],
@@ -38,7 +41,7 @@ export function compileClass(source,arrivalBytes){
  // Optional read-only pack contributions; a built-in harmless function keeps the class pack standalone.
  obj('data/'+NS+'/tags/function/profile_details.json',{replace:false,values:[FN+'profile/none']});
  fn('profile/none','return 0');
- obj('origins-class-capabilities.json',{sourceArrival:SHA,realms:w.realms,roleIds:IDS,
+ obj('origins-class-capabilities.json',{sourceArrival:SHA,realms:w.realms,roleIds:IDS,selectableRoleIds:Object.fromEntries(ALPHA_ROLES),reservedRoleIds:[LEGACY_ROLE],
    unlock:{level:1,slot:1,executableEffects:false},nativeCombatVerified:false});
  const old=['class','lv','xp','pt','calc',...TALENT.map(n=>'t'+n)];
  fn('load',...old.map(n=>'scoreboard objectives add owzp_'+n+' dummy'),
@@ -70,15 +73,16 @@ export function compileClass(source,arrivalBytes){
  fn('input','scoreboard players operation @s owpa_request = @s owpa_pick',set('owpa_pick',0),
   deny(verify('court')),
   'execute if score @s owpa_request matches 10 run return run '+pf('menu'),
-  ...Object.values(IDS).map(i=>'execute if score @s owpa_request matches '+i+' run return run '+pf('adopt/'+i)),
+  ...ALPHA_ROLES.map(([,i])=>'execute if score @s owpa_request matches '+i+' run return run '+pf('adopt/'+i)),
+  'execute if score @s owpa_request matches '+LEGACY_ROLE+' run return run '+msg(RESERVED,'yellow'),
   'return 0');
  const options=[{text:'Choose a class at your sanctuary: ',color:'aqua'},
-  ...Object.entries(IDS).map(([name,i])=>({text:' ['+name+'] ',color:'gold',
+  ...ALPHA_ROLES.map(([name,i])=>({text:' ['+name+'] ',color:'gold',
    clickEvent:{action:'run_command',value:'/trigger owpa_pick set '+i}}))];
  fn('menu',deny(verify('court')),
   'execute if score @s owzp_class matches 1..6 run return run '+pf('status'),
   'tellraw @s '+json(options), msg('Your choice is permanent in this trial. Slot 1 unlocks at level 1; no combat effect is included.','gray'));
- for (const [name,i] of Object.entries(IDS)){
+ for (const [name,i] of ALPHA_ROLES){
   fn('adopt/'+i,deny(verify('court')),deny('score @s owpa_request matches '+i),
    ...['owzp_class','owpa_home','owpa_slot1'].map(o=>'scoreboard players add @s '+o+' 0'),
    'execute unless score @s owzp_class matches 0 run return run '+msg('Your class is already bound.','yellow'),
@@ -95,7 +99,8 @@ export function compileClass(source,arrivalBytes){
   deny('score @s owzp_class matches 1..6'),deny('score @s owzp_lv matches 1..10'),
   deny('score @s owpa_slot1 matches 1'),'return 1');
  fn('status',deny(verify('eligible/starter_slot_1')),
-  ...Object.entries(IDS).map(([name,i])=>'execute if score @s owzp_class matches '+i+
+  'execute if score @s owzp_class matches '+LEGACY_ROLE+' run '+msg('Guardian · Reserved legacy fixture; existing profile preserved.','yellow'),
+  ...ALPHA_ROLES.map(([name,i])=>'execute if score @s owzp_class matches '+i+
    ' run '+msg(name+' · Starter slot 1 unlocked. No combat effect installed.')),
   'function #'+FN+'profile_details');
  return p;

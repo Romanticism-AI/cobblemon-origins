@@ -1,3 +1,4 @@
+import { lowerFreightWalk } from './stormlee_lower_freight.mjs';
 // Follow the authored Stormlee freight curve in four continuous control legs.
 // The reverse riser position is a projected fraction of the corresponding leg.
 const POINTS=[[672.5,78,336.5],[706.5,77,358.5],[728.5,76,396.5],
@@ -58,12 +59,13 @@ export async function upperFreightWalk({bot,check,score,waitUntil,messages}) {
     check(await score(USER,'owdsc_stormtrail')===5&&
       messages.some(m=>m.includes('First Hunt Trail 5/8 · Lower Freight Bend')),
       'fourth physical stop advances exactly once');
+    const lowerFreight=await lowerFreightWalk({bot,check,score,waitUntil,messages});
     for(let i=3;i>=0;i--) await go(i,true);
-    check(!forced&&await score(USER,'owdsc_stormtrail')===5&&await score(USER,'owzp_xp')===0,
+    check(!forced&&await score(USER,'owdsc_stormtrail')===9&&await score(USER,'owzp_xp')===0,
       'return to Freight Road grants no XP or extra trail progress');
     return {freightToUpperBend:true,stageAfter:5,checkedCurveLegs:legs,nextPrompt:'Lower Freight Bend',
       outwardSpan:POINTS.slice(1).reduce((n,b,i)=>n+xyDist({x:POINTS[i][0],z:POINTS[i][2]},b),0),
-      returnedToFreight:true,grantXp:false,teleportsOrCorrections:forced};
+      returnedToFreight:true,grantXp:false,teleportsOrCorrections:forced,lowerFreight};
   } finally {
     bot.off('forcedMove',onForced);
     bot.clearControlStates();

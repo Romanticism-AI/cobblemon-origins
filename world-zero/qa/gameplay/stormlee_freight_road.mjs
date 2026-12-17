@@ -78,7 +78,7 @@ export async function freightRoadWalk({bot,check,score,waitUntil,messages}) {
     await go(322);
     await go(321,{jump:true});
     await go(320);
-    check(await score(USER,'owdsc_stormtrail')===5&&await score(USER,'owzp_xp')===0,
+    check(await score(USER,'owdsc_stormtrail')===9&&await score(USER,'owzp_xp')===0,
       'return did not advance from Freight Road or grant XP');
     check(!outside&&!corrections,'the server applied no correction during the full road traverse and retreat');
     return {gateToFreight:true,rampSpan:16,stageBefore:3,stageAfter:4,nextPrompt:'Upper Freight Bend',

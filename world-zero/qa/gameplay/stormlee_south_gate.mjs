@@ -76,7 +76,7 @@ export async function southGateWalk({bot,check,score,waitUntil,messages}) {
     ascending=true;
     await go(BEND,-1);
     check(jumps.size===3,'return climbed the same three grade changes with normal client jumps');
-    check(await score(USER,'owdsc_stormtrail')===5,'return did not advance beyond Upper Freight Bend');
+    check(await score(USER,'owdsc_stormtrail')===9,'return preserves the completed trail');
     check(await score(USER,'owzp_xp')===0,'gate and return granted no XP');
     check(!forced&&!leftLane,'no forced displacement before final confirmation');
     return { deskToGate:true,advancedExactlyOneCheckpoint:true,freightRoadPromptVisible:true,

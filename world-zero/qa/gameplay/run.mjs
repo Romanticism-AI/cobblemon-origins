@@ -44,9 +44,11 @@ const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOn
 const riftOnly = mode === '--rift-profile-only'
 const wildWarningMockOnly = mode === '--wildlife-warning-mock-only'
 const warriorOnly = mode === '--warrior-guard-only'
-const focused = aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
+const alphaRosterOnly = mode === '--alpha-roster-only'
+const stormleeTrailOnly = mode === '--stormlee-trail-only'
+const focused = stormleeTrailOnly || alphaRosterOnly || aimOnly || warriorOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--safe-poultice-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only|--warrior-guard-only|--alpha-roster-only|--stormlee-trail-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -207,7 +209,7 @@ try {
       return p()
     }, username + ' ' + name, ms)
     const message = part => awaiting(() => messages.some(line => line.includes(part)), part, 25000)
-    return { bot, awaiting, message, spawned: () => spawned }
+    return { bot, awaiting, message, messages, spawned: () => spawned }
   }
   async function quitBot(bot, username) {
     const from = lines.length
@@ -215,8 +217,8 @@ try {
     await consoleLine(from, l => l.includes(username + ' left the game'), username + ' disconnect')
     active.delete(bot)
   }
-  async function adopt(username, code, name, position, roleId, role) {
-    const { bot, awaiting, message, spawned } = joinBot(username)
+  async function adopt(username, code, name, position, roleId, role, verifyRoster = false) {
+    const { bot, awaiting, message, messages, spawned } = joinBot(username)
     await awaiting(() => spawned() && near(bot, archive), 'spawn at Threshold Archive', 30000)
     assert.equal(bot.game.gameMode, 'adventure')
     await message('Archive Sage')
@@ -230,6 +232,23 @@ try {
     await message('Sanctuary class desk')
     bot.chat('/trigger owpa_pick set 10')
     await message('Choose a class at your sanctuary')
+    let roster
+    if (verifyRoster) {
+      const menu = messages.find(line => line.includes('Choose a class at your sanctuary'))
+      assert.ok(menu, 'witness the actual menu on the connected client')
+      const found = Array.from(menu.matchAll(/\[([A-Za-z]+)\]/g), match => match[1])
+      assert.deepEqual(found, ['Warrior','Rogue','Hunter','Mage','Priest'])
+      const objectives = ['owzp_class','owzp_lv','owzp_xp','owzp_pt','owpa_home','owpa_slot1']
+      const before = []
+      for (const objective of objectives) before.push(await score(username, objective))
+      assert.ok(before.every(value => value === null || value === 0), 'fresh player starts without class progression')
+      bot.chat('/trigger owpa_pick set 6')
+      await message('Guardian is reserved for private testing')
+      const after = []
+      for (const objective of objectives) after.push(await score(username, objective))
+      assert.deepEqual(after, before, 'a direct reserved-role attempt cannot adopt or record progress')
+      roster = { offered: found, guardianDirectTriggerDenied: true, progressionUnchanged: true }
+    }
     bot.chat('/trigger owpa_pick set ' + roleId)
     await message('Class chosen: ' + role)
     assert.equal(await score(username, 'owzp_class'), roleId)
@@ -238,7 +257,7 @@ try {
     bot.chat('/trigger owpa_pick set ' + (roleId === 1 ? 2 : 1))
     await message('Your class is already bound.')
     assert.equal(await score(username, 'owzp_class'), roleId)
-    return { bot, awaiting, message }
+    return { bot, awaiting, message, roster }
   }
   async function verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId) {
     let deaths = 0, respawns = 0, sawFallStart = false
@@ -424,6 +443,12 @@ try {
     await quitBot(witness.bot, witness.bot.username)
     await quitBot(caster.bot, caster.bot.username)
   }
+  if (stormleeTrailOnly) {
+    receipt.scope = 'stormlee-first-hunt-trail-only'
+    const { bot } = await adopt(...realms[1])
+    receipt.checks.stormleeFirstHuntWalk = await firstHuntWalk({ bot, score, check: assert.ok, waitUntil })
+    await quitBot(bot, bot.username)
+  }
   if (talentsOnly) {
     const home = realms[0]
     const { bot } = await adopt(...home)
@@ -440,9 +465,18 @@ try {
     assert.equal(await score('#talents', 'owtal_gate'), 0)
     await quitBot(returned.bot, returned.bot.username)
   }
+  if (alphaRosterOnly) {
+    const records = []
+    for (const [username, code, name, position, roleId, role] of realms) {
+      const client = await adopt(username, code, name, position, roleId, role, true)
+      records.push({...client.roster, home:name, allowedRoleAdopted:role, level:1})
+      await quitBot(client.bot, username)
+    }
+    receipt.checks.alphaClassRoster = {homes:records, threeSanctuariesVerified:true}
+  }
   for (const [username, code, name, position, roleId, role] of focused ? [] : realms) {
-    const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
-    receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
+    const { bot, awaiting, roster } = await adopt(username, code, name, position, roleId, role, true)
+    receipt.checks[name] = { roster, realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
     if (code === 1) receipt.checks.stillwingWindlip = await stillwingWindlip({ bot, command, check: assert.ok, waitUntil })
     if (code === 2) receipt.checks.stormleeRainshoe = await stormleeRainshoe({ bot, command, check: assert.ok, waitUntil })
     if (code === 3) receipt.checks.emberwellFirecrest = await emberwellFirecrest({ bot, command, check: assert.ok, waitUntil })

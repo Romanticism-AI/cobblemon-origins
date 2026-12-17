@@ -163,6 +163,16 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    roster_passed = []
+    for home in ('Stillwing Sanctuary','Stormlee Sanctuary','Emberwell Sanctuary'):
+        case = keys.get(home)
+        roster = case.get('roster') if isinstance(case, dict) else None
+        if isinstance(roster, dict):
+            roster_passed.append(roster.get('offered') == ['Warrior','Rogue','Hunter','Mage','Priest']
+                                 and roster.get('guardianDirectTriggerDenied') is True
+                                 and roster.get('progressionUnchanged') is True)
+    rows.append(('Tres santuarios: cinco clases; el ID reservado no afecta el perfil',
+                 result(bool(vanilla), all(roster_passed) if len(roster_passed) == 3 else None)))
     reed = keys.get('reedglassDryReturn')
     reed_passed = None
     if isinstance(reed, dict):
@@ -246,6 +256,24 @@ def summary(vanilla, fabric):
                         and upper.get('grantXp') is False and upper.get('teleportsOrCorrections') == 0)
     rows.append(('Stormlee: Upper Freight Bend y regreso por cuatro tramos del camino',
                  result(bool(vanilla), upper_passed)))
+    lower = upper.get('lowerFreight') if isinstance(upper, dict) else None
+    lower_passed = None
+    if isinstance(lower, dict):
+        stops = lower.get('checkpoints')
+        segments = lower.get('segments')
+        names = ('Lower Freight Bend', 'Rushwater Junction', 'Rushwater Roadside', 'Rushwater Entrance')
+        lower_passed = (trail.get('allEightStopsVerified') is True and trail.get('returnedToStormlee') is True
+                        and lower.get('finishedAtStage') == 9 and lower.get('returnedToUpperBend') is True
+                        and lower.get('grantXp') is False and lower.get('teleportsOrCorrections') == 0
+                        and isinstance(stops, list) and len(stops) == len(names)
+                        and all(isinstance(row, dict) and row.get('label') == name
+                                and row.get('stageBefore') == i + 5 and row.get('stageAfter') == i + 6
+                                for i, (row, name) in enumerate(zip(stops, names)))
+                        and isinstance(segments, list) and len(segments) == 24
+                        and all(isinstance(segment, dict) and segment.get('reverse') is (i >= 12)
+                                for i, segment in enumerate(segments)))
+    rows.append(('Stormlee: ocho paradas del First Hunt Trail y vuelta sin teletransporte',
+                 result(bool(vanilla), lower_passed)))
     turn = keys.get('rushwaterFloodscar')
     scar = turn.get('chalkScar') if isinstance(turn, dict) else None
     chalk_checked = None
@@ -305,7 +333,8 @@ def summary(vanilla, fabric):
     vhash = vanilla.get('sourceZipSha256', '')
     fhash = fabric.get('sourceZipSha256', '')
     match = isinstance(vhash, str) and re.fullmatch('[a-f0-9]{64}', vhash) and vhash == fhash
-    rows.append(('Ensayo Vanilla de principio a fin', result(bool(vanilla), vanilla.get('passes'))))
+    full_suite = None if vanilla.get('scope') == 'stormlee-first-hunt-trail-only' else vanilla.get('passes')
+    rows.append(('Ensayo Vanilla de principio a fin', result(bool(vanilla), full_suite)))
     rows.append(('Listener de Reedglass en Fabric; cero jugadores', result(bool(fabric), fabric.get('passes'))))
     rows.append(('Ambos ensayos usaron el mismo ZIP de origen', 'PASS' if match else 'No comprobado'))
     rows += [('Autenticación Microsoft y batalla real de Cobblemon', 'No comprobado'),
