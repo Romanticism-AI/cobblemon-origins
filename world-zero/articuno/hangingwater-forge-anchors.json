@@ -1,0 +1,11 @@
+{
+  "schema":"articuno-forge-candidate/1",
+  "level_band":[4,6],
+  "forge_feet":[188,76,490],
+  "forge_bench":[190,76,492],
+  "seams":[
+    {"id":"frostiron_1","ore":[152,80,475],"feet":[152,81,476]},
+    {"id":"frostiron_2","ore":[150,80,480],"feet":[151,80,480]},
+    {"id":"frostiron_3","ore":[147,79,486],"feet":[148,80,486]}
+  ]
+}

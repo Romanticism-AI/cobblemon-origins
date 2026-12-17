@@ -46,7 +46,7 @@ def placements(manifest, checked_voxels):
         if forge not in reached or not site['seams']:raise ValueError('Forge and at least one seam must be verified')
         for seam in site['seams']:
             target=tuple(seam['ore']);feet=tuple(seam['feet'])
-            if target in seen or vox.get(target)!=ORE[realm][2] or feet not in reached or feet[1]!=target[1] or sum(abs(a-b) for a,b in zip(target,feet))!=1:
+            if target in seen or vox.get(target)!=ORE[realm][2] or feet not in reached or feet[1]-target[1] not in (0,1) or abs(target[0]-feet[0])+abs(target[2]-feet[2])!=1:
                 raise ValueError(f'Illegal vein {target} or approach {feet}')
             seen.add(target);nodes.append((target,feet))
         found.append((realm,forge,nodes))
@@ -56,7 +56,7 @@ def build(sites=()):
     f={}
     def fn(k,*ls):f[k]='\n'.join(ls)+'\n'
     keys='id mining uses owner lock last due hits now delta q swing count okay work'.split()
-    fn('load',*[f'scoreboard objectives add {O+k} '+('trigger' if k=='work' else 'dummy') for k in keys],add('id',0,'#next'))
+    fn('load',*[f'scoreboard objectives add {O+k} '+('trigger' if k=='work' else 'dummy') for k in keys],add('id',0,'#next'),setv('now',10,'#step'))
     work=[]; install=[]
     for realm,forge,nodes in sites:
         r=REALMS[realm]
@@ -91,6 +91,7 @@ def build(sites=()):
                f'clear @s {ore} 2',say('Blacksmith: one finished ingot.'))
     fn('install',*install) if sites else fn('install',say('Forge is dormant: no verified 4–6 placements.'))
     fn('tick','execute store result score #global owzf_now run time query gametime',
+       op('#global','delta','=','#global','now'),op('#global','delta','%=','#step','now'),
        'execute if score #build owz_state matches 2 in minecraft:overworld run '+call('install'),
        'execute if score #build owz_state matches 2 in minecraft:overworld as @e[type=minecraft:interaction,tag=owzf.seam] at @s run '+call('node'),
        'execute if score #build owz_state matches 2 as @a[gamemode=adventure,scores={owz_realm=1..3}] at @s if dimension minecraft:overworld run '+call('player')) if sites else fn('tick','return 0')
@@ -101,10 +102,12 @@ def build(sites=()):
     fn('node',
       'execute if score @s owzf_due matches 1.. if score @s owzf_due <= #global owzf_now run '+call('reset'),
       'execute if score @s owzf_owner matches 1.. if score @s owzf_lock <= #global owzf_now run '+call('release'),
-      'execute if score @s owzf_due matches 0 run particle minecraft:happy_villager ~ ~0.35 ~ .15 .16 .15 0 1 normal @a[distance=..7]',
-      'execute if score @s owzf_due matches 1.. run particle minecraft:smoke ~ ~0.35 ~ .15 .16 .15 0 1 normal @a[distance=..7]',
+      'execute if score #global owzf_delta matches 0 if score @s owzf_due matches 0 unless score @s owzf_owner matches 1.. run particle minecraft:happy_villager ~ ~0.35 ~ .15 .16 .15 0 1 normal @a[distance=..7]',
+      'execute if score #global owzf_delta matches 0 if score @s owzf_due matches 1.. run particle minecraft:smoke ~ ~0.35 ~ .15 .16 .15 0 1 normal @a[distance=..7]',
       *[f'execute if entity @s[tag=owzf.realm{r}] if data entity @s attack on attacker if entity @s[tag=owzf.qualified,gamemode=adventure,distance=..4.5,scores={{owz_realm={r}}}] run '+call(f'hit/{r}') for r in REALMS.values()],
-      'data remove entity @s attack')
+      'data remove entity @s attack',
+      op('@s','delta','=','#global','now'),op('@s','delta','-=','@s','last'),
+      'execute if score @s owzf_owner matches 1.. if score @s owzf_delta matches 7..13 run particle minecraft:crit ~ ~0.75 ~ .08 .14 .08 0 2 normal @a[distance=..7]')
     for realm,r in REALMS.items():
         fn(f'hit/{r}',
            f'execute unless items entity @s weapon.mainhand {PICK} run return 0',

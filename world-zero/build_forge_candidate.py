@@ -23,12 +23,19 @@ def build(geometry, anchors, out):
     audit(terrain,(158,112,116),(143,96,175,130),[('forge',sites[0]),*[('seam',p) for p in sites[1:]]],
           route_bounds=(1,1,terrain['width']-2,terrain['depth']-2))
     at,_=voxels(terrain)
+    bench=tuple(layout['forge_bench'])
+    if at(*bench).split('[',1)[0].removeprefix('minecraft:')!='blast_furnace' or sum(abs(x-y) for x,y in zip(bench,sites[0]))>4:
+        raise ValueError('Forge must stand beside a real authored blast furnace')
     ores=[]
     for s in layout['seams']:
         target=s['ore']
         material='minecraft:'+at(*target).split('[',1)[0].removeprefix('minecraft:')
         if material!=ORE['Articuno'][2]:
             raise ValueError(f'{target} is not authored Frostiron host ore')
+        fx,fy,fz=s['feet']
+        test=(fx,target[1],fz) if fy==target[1] else (target[0],target[1]+1,target[2])
+        if at(*test).split('[',1)[0].removeprefix('minecraft:') not in {'air','cave_air','void_air'}:
+            raise ValueError(f'{target} has no exposed face toward player approach or above the low outcrop')
         ores.append([*target,material])
     out.mkdir(parents=True,exist_ok=True)
     audited=out/'forge-checked-voxels.json'
