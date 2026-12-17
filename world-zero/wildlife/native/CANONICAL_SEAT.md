@@ -6,7 +6,7 @@ The canonical seat is solo only and restricted to the Reedglass guardian pocket 
 
 The sidecar emits no gameplay reward or open-world spawn. A solo spooled observation cannot override an approved dungeon party minimum; a live scheduler consumer does not ship here.
 
-Verified: Java 21 compilation against pinned real Fabric Loader; exact Reedglass source hashes checked and existing sparse installer compiled to its expected score; original private/default tests passed; canonical seat tests negate individual score fields and independently corrupt or unload each of the nine live block witnesses and reject fake additional seats/off-pocket bounds. Build SHA-256 `fd7713a6ad0211cd14ea4ab53cadc793ed805cbd717a9ab07a573647aee4486c`. No launch, installation, EULA acceptance, native solo or native duo battle test.
+Verified: Java 21 compilation against pinned real Fabric Loader; exact Reedglass source hashes checked and existing sparse installer compiled to its expected score; original private/default tests passed; canonical seat tests negate individual score fields and independently corrupt or unload each of the nine live block witnesses and reject fake additional seats/off-pocket bounds. Build SHA-256 `78dbb99e611e30fd2a1310c90fe8de173e6bca5e6a3416cb412470801c002012`. No launch, installation, EULA acceptance, native solo or native duo battle test.
 
 ## Read-only audit after a real private trial
 
@@ -97,3 +97,23 @@ binding expiry. Successful repetitions do not refresh the deadline or create
 a new row. Old ledger rows without an intake seal are not backfilled from
 replays. The optional acknowledgment is private bookkeeping only: it emits
 no game command, run clear, key, reward, XP, egg, or progression authority.
+
+### Optional native solo completion flag
+
+On a separate, expressly authorized dedicated online-mode rehearsal only,
+`-Dorigins.native.guardian.completion=canonical_flag` permits one fixed player
+tag, `origins.reedglass_solo_clear`. It requires strict `canonical_late` and
+the private sidecar switch; default receipt-only behavior is unchanged. Only
+the verified native battle callback can reach the writer. The current solo
+seat, expiry, authenticated open non-memory server connection and Adventure
+mode must be valid before spooling, after spooling, and when applying the tag.
+An ordinary authenticated TCP connection to 127.0.0.1 is supported.
+
+A new byte-exact receipt must be file- and directory-synced first. Pre-existing,
+duplicate, conflicting or failed receipt writes never grant the flag. There
+are no server commands or reward side effects. The tag is a fixed, idempotent
+vanilla player property saved with normal player saves. A crash before player
+save can leave a receipt without the tag; no startup replay, backfill or
+re-mint is performed. The operator can retain the signed receipt separately
+for diagnosis. This is a private solo completion marker, not public raid,
+loot, XP, egg or faction progression.

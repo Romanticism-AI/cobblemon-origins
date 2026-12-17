@@ -71,6 +71,9 @@ class Discovery(unittest.TestCase):
             self.assertNotIn('scoreboard players set',brief)
             self.assertNotIn('grant',get('brief/tool/'+realm))
         self.assertIn('owdsc_journal matches 2 run function',get('player'))
+        self.assertIn('tag=origins.reedglass_solo_clear',get('brief/zapdos'))
+        self.assertNotIn('tag=origins.reedglass_solo_clear',get('brief/articuno'))
+        self.assertNotIn('tag @s add origins.reedglass_solo_clear',''.join(files.values()))
 
     def test_entry_profile_is_explicit_and_rolls_back_its_own_gates(self):
         self.assertFalse(any('/entry/' in name for name in build(fixture())))

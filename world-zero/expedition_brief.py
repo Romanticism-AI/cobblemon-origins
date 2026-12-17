@@ -39,6 +39,12 @@ def attach(rows,fn,select,call):
              text('Hunt approach: '+facts(hunt)),
              text('Workshop material: '+material+' → '+part),
              text('Dungeon routes · no admission or completion granted','gold')]
+        if realm=='zapdos':
+            out.extend([
+                'execute if entity @s[tag=origins.reedglass_solo_clear] run '+
+                text('Reedglass Sluice · native solo clear recorded.','green'),
+                'execute unless entity @s[tag=origins.reedglass_solo_clear] run '+
+                text('Reedglass Sluice · no native solo clear recorded.')])
         for w in dungeon:
             level=w['level']
             out.extend([

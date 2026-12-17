@@ -15,7 +15,7 @@ final class ReceiptAuthorityTest {
         var live = new AtomicReference<>(binding);
         var view = new ReceiptAuthority.ServerView() {
             public Optional<GuardianEvidence.Binding> active(UUID e,UUID p) { return Optional.ofNullable(live.get()); }
-            public Optional<ReceiptAuthority.Seat> currentSeat(UUID p) { return Optional.of(seat.get()); }
+            public Optional<ReceiptAuthority.Seat> currentSeat(UUID p) { return Optional.ofNullable(seat.get()); }
             public Instant now() { return now; }
             public boolean onServerThread() { return true; }
         };
@@ -39,6 +39,34 @@ final class ReceiptAuthorityTest {
         seat.set(new ReceiptAuthority.Seat(run,world,true,false,true,true));
         live.set(null); authority.submit(binding,proof); expect(seen.isEmpty());
         live.set(binding); authority.submit(binding,proof); expect(seen.size()==1);
+        // Fake authority inputs only; this path never observes a native game.
+        var solo=new GuardianEvidence.Binding(run,world,u(11),u(12),Set.of(u(1)),now.plusSeconds(30));
+        var soloProof=new GuardianEvidence.Proof("cobblemon:"+u(13),run,u(1),"guardian","native-victory",now,u(11),Set.of(u(1)));
+        var marks=new ArrayList<UUID>();
+        int[] writes={0};
+        boolean[] authentic={false}, durable={false}, revoke={false};
+        var clear=ReceiptAuthority.privateCanonicalClear(view,(payload,mac)->{
+            writes[0]++;
+            if(revoke[0]) seat.set(null);
+            return durable[0];
+        },key,p->authentic[0],marks::add);
+        live.set(binding);
+        clear.submit(binding,proof);
+        expect(writes[0]==0); // Cannot mark a duo.
+        live.set(solo);
+        clear.submit(solo,soloProof);
+        expect(writes[0]==0 && marks.isEmpty()); // No authenticated client, no receipt or mark.
+        authentic[0]=true;
+        clear.submit(solo,soloProof);
+        expect(writes[0]==1 && marks.isEmpty()); // Duplicate or failed fsync.
+        durable[0]=true;
+        revoke[0]=true;
+        clear.submit(solo,soloProof);
+        expect(writes[0]==2 && marks.isEmpty()); // Seat invalid after durable I/O.
+        revoke[0]=false;
+        seat.set(new ReceiptAuthority.Seat(run,world,true,false,true,true));
+        clear.submit(solo,soloProof);
+        expect(writes[0]==3 && marks.equals(List.of(u(1))));
         System.out.println(seen.getFirst());
     }
 }

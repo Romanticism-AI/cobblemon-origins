@@ -22,12 +22,20 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
         /** Persistence owns replay checks. No gameplay side effects on rejected or duplicate receipt. */
         void persist(byte[] canonical, String authentication);
     }
+    @FunctionalInterface interface FreshHandoff { boolean persistFresh(byte[] canonical,String mac); }
+    @FunctionalInterface interface NativeClear { void mark(UUID eligiblePlayer); }
     private final ServerView server;
     private final Handoff sink;
     private final byte[] key;
+    private final FreshHandoff fresh;
+    private final NativeClear clear;
+    private final java.util.function.Predicate<UUID> authenticated;
     private ReceiptAuthority(ServerView server, Handoff sink, byte[] key) {
+        this(server,Objects.requireNonNull(sink),key,null,null,null);
+    }
+    private ReceiptAuthority(ServerView server,Handoff sink,byte[] key,FreshHandoff fresh,NativeClear clear,java.util.function.Predicate<UUID> authenticated) {
         this.server=Objects.requireNonNull(server);
-        this.sink=Objects.requireNonNull(sink);
+        this.sink=sink;this.fresh=fresh;this.clear=clear;this.authenticated=authenticated;
         if (key.length < 32) throw new IllegalArgumentException("key length");
         this.key=key.clone();
     }
@@ -42,9 +50,15 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
     static ReceiptAuthority privateRuntime(ServerView server, Handoff sink, byte[] key) {
         return new ReceiptAuthority(server,sink,key);
     }
+    static ReceiptAuthority privateCanonicalClear(ServerView server,FreshHandoff fresh,byte[] key,
+                                                   java.util.function.Predicate<UUID> authenticated,NativeClear clear) {
+        return new ReceiptAuthority(server,null,key,Objects.requireNonNull(fresh),Objects.requireNonNull(clear),
+            Objects.requireNonNull(authenticated));
+    }
     @Override public Optional<GuardianEvidence.Binding> lookup(UUID e, UUID p) {
         if (!serverThread()) return Optional.empty();
         return server.active(e,p).filter(b -> b.guardian().equals(e) && b.pokemon().equals(p)
+            && (authenticated==null || (b.enrolled().size()==1 && b.enrolled().stream().allMatch(authenticated)))
             && b.expires().isAfter(now()) && b.encounterId().matches("[0-9a-f]{32}")
             && b.world().matches("[a-z0-9_.-]+:[a-z0-9_./-]+"));
     }
@@ -63,7 +77,12 @@ public final class ReceiptAuthority implements GuardianEvidence.Authority {
             || !proof.participants().equals(run.enrolled())
             || proof.participants().stream().anyMatch(p -> !eligible(run,p))) return;
         byte[] payload = canonical(run, proof);
-        sink.persist(payload, mac(payload));
+        if (fresh==null) { sink.persist(payload,mac(payload)); return; }
+        if (run.enrolled().size()!=1 || !authenticated.test(proof.actor()) || !fresh.persistFresh(payload,mac(payload))) return;
+        // File I/O doesn't grant authority: recheck the exact current seat,
+        // same run, and expiry before marking anything in the server world.
+        if (lookup(run.guardian(),run.pokemon()).filter(run::equals).isPresent()
+            && eligible(run,proof.actor()) && authenticated.test(proof.actor())) clear.mark(proof.actor());
     }
     static byte[] canonical(GuardianEvidence.Binding run, GuardianEvidence.Proof p) {
         UUID battle = UUID.fromString(p.eventId().substring("cobblemon:".length()));

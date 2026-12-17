@@ -36,6 +36,12 @@ public final class FabricGuardianMod implements ModInitializer {
                 case "canonical_late" -> true;
                 default -> throw new IllegalArgumentException("unknown binding mode");
             };
+            boolean clear=switch(System.getProperty("origins.native.guardian.completion","receipt_only")) {
+                case "receipt_only" -> false;
+                case "canonical_flag" -> true;
+                default -> throw new IllegalArgumentException("unknown completion mode");
+            };
+            if (clear && !late) throw new IllegalArgumentException("completion requires strict late binding");
             // Late mode demands a fresh run: no pre-existing or dangling binding.
             if (late && Files.exists(binding,LinkOption.NOFOLLOW_LINKS)) throw new IOException("late binding already exists");
             var config=late ? null : Config.read(binding,Instant.now());
@@ -49,8 +55,11 @@ public final class FabricGuardianMod implements ModInitializer {
                         ? new LateView(Instant::now,() -> View.serverThread(server),
                             (now) -> new View(server,Config.parseLate(privateFile(binding,4096),now)))
                         : new View(server,config);
-                    subscription=GuardianEvidence.openPrivate(ReceiptAuthority.privateRuntime(view,spool,key),
-                        FabricGuardianMod.class.getClassLoader());
+                    var flag=clear ? new NativeFlag(server) : null;
+                    var authority=flag!=null
+                        ? ReceiptAuthority.privateCanonicalClear(view,spool::persistFresh,key,flag::authenticated,flag::mark)
+                        : ReceiptAuthority.privateRuntime(view,spool,key);
+                    subscription=GuardianEvidence.openPrivate(authority,FabricGuardianMod.class.getClassLoader());
                 } catch (ReflectiveOperationException|RuntimeException e) { fail(); }
             });
             installEvent("SERVER_STOPPING","ServerStopping",server -> {
@@ -358,6 +367,51 @@ public final class FabricGuardianMod implements ModInitializer {
             && p.applyAsInt("ocs_site")==c.site && p.applyAsInt("ocs_bs")==c.site
             && p.applyAsInt("ocs_deaths")==p.applyAsInt("ocs_dm") && p.applyAsInt("ocs_stage")==4;
     }
+    static final String REEDGLASS_CLEAR_TAG = "origins.reedglass_solo_clear";
+
+    /** One fixed, idempotent vanilla player tag. No generic commands or rewards. */
+    static final class NativeFlag {
+        private final Object server;
+        private final Field handler, connection, interactionManager;
+        private final Method local, open, addTag;
+        NativeFlag(Object server) throws ReflectiveOperationException {
+            this.server=server;
+            if (!Class.forName("net.minecraft.class_3176").isInstance(server)
+                || !Boolean.TRUE.equals(View.call(server,"method_3828"))) throw new IllegalStateException("online dedication required");
+            var playerClass=Class.forName("net.minecraft.class_3222");
+            handler=playerClass.getField("field_13987");
+            interactionManager=playerClass.getField("field_13974");
+            connection=Class.forName("net.minecraft.class_8609").getDeclaredField("field_45013");
+            if (!connection.trySetAccessible()) throw new IllegalAccessException("connection evidence unavailable");
+            var conn=Class.forName("net.minecraft.class_2535");
+            local=conn.getMethod("method_10756");
+            open=conn.getMethod("method_10758");
+            addTag=playerClass.getMethod("method_5780",String.class);
+        }
+        private Object authenticatedPlayer(UUID id) throws ReflectiveOperationException {
+            if (!View.serverThread(server) || !Boolean.TRUE.equals(View.call(server,"method_3828"))) return null;
+            var players=View.call(server,"method_3760");
+            var player=players.getClass().getMethod("method_14602",UUID.class).invoke(players,id);
+            if (player==null) return null;
+            var mode=View.call(interactionManager.get(player),"method_14257");
+            if (!Integer.valueOf(2).equals(View.call(mode,"method_8379"))) return null; // Adventure.
+            var listener=handler.get(player);
+            if (listener==null) return null;
+            var channel=connection.get(listener);
+            return channel!=null && Boolean.FALSE.equals(local.invoke(channel)) && Boolean.TRUE.equals(open.invoke(channel))
+                ? player : null;
+        }
+        boolean authenticated(UUID id) {
+            try { return authenticatedPlayer(id)!=null; }
+            catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { return false; }
+        }
+        void mark(UUID id) {
+            try {
+                var player=authenticatedPlayer(id);
+                if (player!=null) addTag.invoke(player,REEDGLASS_CLEAR_TAG);
+            } catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { fail(); }
+        }
+    }
     static final class Spool implements ReceiptAuthority.Handoff {
         private final Path dir;
         Spool(Path d) throws IOException {
@@ -366,11 +420,13 @@ public final class FabricGuardianMod implements ModInitializer {
                 || !Files.getPosixFilePermissions(dir).equals(Set.of(PosixFilePermission.OWNER_EXECUTE,
                     PosixFilePermission.OWNER_READ,PosixFilePermission.OWNER_WRITE))) throw new IOException("private inbox required");
         }
-        @Override public void persist(byte[] raw,String mac) {
+        @Override public void persist(byte[] raw,String mac) { persistFresh(raw,mac); }
+        boolean persistFresh(byte[] raw,String mac) {
+            if (raw.length>4096) return false;
             Path t=null;
             try {
                 String[] payload=new String(raw,StandardCharsets.US_ASCII).split("\n");
-                if (payload.length!=9 || !payload[1].matches("[0-9a-f]{32}") || !mac.matches("[0-9a-f]{64}")) return;
+                if (payload.length!=9 || !payload[1].matches("[0-9a-f]{32}") || !mac.matches("[0-9a-f]{64}")) return false;
                 String row=HexFormat.of().formatHex(raw)+":"+mac+"\n";
                 Path finalPath=dir.resolve(payload[1]+".receipt");
                 t=Files.createTempFile(dir,"receipt-",".tmp",
@@ -383,9 +439,13 @@ public final class FabricGuardianMod implements ModInitializer {
                 try {Files.createLink(finalPath,t);}
                 catch(FileAlreadyExistsException ex) {
                     if (!row.equals(new String(privateFile(finalPath,8193),StandardCharsets.US_ASCII))) fail();
+                    return false; // Never award from a pre-existing receipt, even an exact repeat.
                 }
+                Files.delete(t);
+                t=null;
                 try (FileChannel d=FileChannel.open(dir,StandardOpenOption.READ)) { d.force(true); }
-            } catch(IOException|UnsupportedOperationException ex) { fail(); }
+                return true;
+            } catch(IOException|UnsupportedOperationException ex) { fail(); return false; }
             finally { if(t!=null) try { Files.deleteIfExists(t); } catch(IOException ex) { fail(); } }
         }
     }

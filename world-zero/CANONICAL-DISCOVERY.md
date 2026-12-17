@@ -26,3 +26,9 @@ the real first-service stage, existing tool wear and the dungeon level
 thresholds. It links to the owning menus and only shows the class and supply
 buttons on the physically verified court. Checking a level requirement does
 not give battle admission, credit, tools, materials, or XP.
+
+
+The Zapdos brief can display a locally recorded native Reedglass solo clear.
+It reads the fixed completion tag only; it never sets a completion tag, uses
+it for eligibility, or unlocks rewards, levels or exits. Authenticated native
+battle validation remains separate from the survey log.

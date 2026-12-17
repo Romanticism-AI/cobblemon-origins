@@ -38,13 +38,13 @@ final class FabricGuardianModTest {
             var spool=new FabricGuardianMod.Spool(dir);
             var first=String.join("\n","ORIGINS-GUARDIAN-1",run,"minecraft:overworld","a","b","c","200","d","e").getBytes(StandardCharsets.US_ASCII);
             var later=first.clone();later[later.length-1]='f';
-            spool.persist(first,"a".repeat(64));
+            require(spool.persistFresh(first,"a".repeat(64)));
             var path=dir.resolve(run+".receipt");
             require(Files.exists(path));
             var content=Files.readString(path);
             require(Files.getPosixFilePermissions(path).equals(PosixFilePermissions.fromString("rw-------")));
-            new FabricGuardianMod.Spool(dir).persist(first,"a".repeat(64));
-            spool.persist(later,"b".repeat(64));
+            require(!new FabricGuardianMod.Spool(dir).persistFresh(first,"a".repeat(64)));
+            require(!spool.persistFresh(later,"b".repeat(64)));
             require(content.equals(Files.readString(path)));
             require(Files.list(dir).count()==1L);
             new FabricGuardianMod().onInitialize();  // Unarmed: no Fabric manager or Minecraft calls.
