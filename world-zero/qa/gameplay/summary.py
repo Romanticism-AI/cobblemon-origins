@@ -30,23 +30,43 @@ def summary(vanilla, fabric):
         keys = {}
     for key, label, flag in [
         ('Stillwing Sanctuary', 'Articuno: hogar, reaparición y reconexión', 'persistedOnReconnect'),
-        ('Stormlee Sanctuary', 'Zapdos: hogar y reconexión', 'persistedOnReconnect'),
-        ('Emberwell Sanctuary', 'Moltres: hogar y reconexión', 'persistedOnReconnect'),
+        ('Stormlee Sanctuary', 'Zapdos: hogar, reaparición y reconexión', 'persistedOnReconnect'),
+        ('Emberwell Sanctuary', 'Moltres: hogar, reaparición y reconexión', 'persistedOnReconnect'),
         ('professionTalent', 'Stillwing: extracción, reparación y talento', 'paidService'),
         ('stormfernMastery', 'Stormlee: fibra y fabricación', 'insufficientStockDenied'),
         ('blackglassMastery', 'Emberwell: cobre y fabricación de calidades mixtas', 'mixedGradeFitting'),
         ('frostpineContention', 'Frostpine: dos clientes y regeneración del recurso', 'secondHarvestExclusive'),
         ('iceglassOptics', 'Iceglass: observación y alineación de las lentes', None),
+        ('moraineDescent', 'Moraine Intake: descenso desde la ruta y galería', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
         ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
     ]:
         case = keys.get(key)
         passed = None
         if isinstance(case, dict):
-            if flag:
+            if flag == 'persistedOnReconnect':
+                fall = case.get('fallRespawn')
+                if isinstance(fall, dict):
+                    passed = (case.get(flag) is True and fall.get('vanillaDeath') is True
+                              and fall.get('returnedHome') is True
+                              and fall.get('protectionExpiredNaturally') is True)
+            elif flag:
                 passed = case.get(flag)
             elif key == 'iceglassOptics':
                 passed = case.get('realIceglassOpticsStage') == 2
+            elif key == 'moraineDescent':
+                witness = case.get('groundedColumns')
+                columns = dict(pair for pair in witness
+                               if isinstance(pair, list) and len(pair) == 2
+                               and type(pair[0]) is int) if isinstance(witness, list) else {}
+                expected = set(range(-1105, -1074))
+                passed = (case.get('confirmedByServer') is True
+                          and case.get('teleportsOrCorrectionsDuringWalk') == 0
+                          and case.get('horizontalSpan') == 30 and case.get('verticalDescent') == 2
+                          and case.get('expectedColumnCount') == 31
+                          and columns.get(-1105) == 84 and columns.get(-1084) == 83
+                          and columns.get(-1075) == 82
+                          and expected.difference(columns) <= {-1085, -1083})
             elif key == 'cinderlineWalk':
                 passed = (case.get('teleportsOrCorrectionsDuringWalk') == 0
                           and case.get('horizontalSpan', 0) >= 30 and len(case.get('legs', [])) == 2
@@ -54,6 +74,16 @@ def summary(vanilla, fabric):
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))
+    profession = keys.get('professionTalent')
+    capacity = profession.get('fullInventory') if isinstance(profession, dict) else None
+    capacity_passed = None
+    if isinstance(capacity, dict):
+        capacity_passed = (capacity.get('rejectedByServer') is True
+                           and capacity.get('nodeUnspent') is True
+                           and capacity.get('blockedWear') == 0 and capacity.get('blockedTimber') == 0
+                           and capacity.get('retryTimber') == 1 and capacity.get('retryWear') == 1)
+    rows.append(('Frostpine: inventario lleno, sin cobro; reintento entrega una vez',
+                 result(bool(vanilla), capacity_passed)))
     vhash = vanilla.get('sourceZipSha256', '')
     fhash = fabric.get('sourceZipSha256', '')
     match = isinstance(vhash, str) and re.fullmatch('[a-f0-9]{64}', vhash) and vhash == fhash

@@ -10,17 +10,23 @@ y no sube mundos que ya hayan sido jugados, el JAR, claves ni logs de sesión.
 El resumen de Actions distingue los casos aprobados de los que faltan.
 
 La prueba cubre los tres hogares desde Threshold Archive, el alta de tres
-clases y el rechazo de cambios. En Articuno comprueba la emisión de una
+clases y el rechazo de cambios. En cada reino verifica caída y muerte
+nativas a partir de una posición controlada fuera del hogar, reaparición
+en el santuario elegido, conservación de reino, clase e inicio de habilidades,
+y fin natural de la protección. En Articuno comprueba la emisión de una
 herramienta, nueve golpes de extracción contra tres nodos, el rechazo de
 una segunda extracción de un nodo agotado, una receta y su consumo al
 pagar una reparación, XP de nivel 1 a 3 sin inyectar scores ni ítems, y
-el rechazo de un talento futuro y de cambiar una rama ya elegida. En
+el rechazo de un talento futuro y de cambiar una rama ya elegida. Con
+todos los espacios ocupados por la herramienta y bloques inertes de la
+prueba, Minecraft rechaza el último golpe: no entrega madera, no desgasta
+el hacha y no agota el árbol. Al liberar un espacio, el reintento entrega
+una madera y descuenta un solo uso. En
 Zapdos recoge tres fibras de Stormfern y obtiene un vendaje y un cataplasma
 reales a través de Artisan y Alchemist, verificando que las recetas rechazan
 rango insuficiente y falta de insumos sin otorgar XP de clase. Comprueba
-que los perfiles sobreviven a una reconexión. En Articuno también se provoca
-una caída de prueba y se comprueba la muerte y la reaparición reales. En
-Moltres el bot mina cobre de dos calidades y fabrica Blackglass Rivet y
+que los perfiles sobreviven a una reconexión. En Moltres el bot mina cobre
+de dos calidades y fabrica Blackglass Rivet y
 Cistern Fitting: primero gasta la calidad menor y luego combina dos
 calidades, sin conceder XP de clase ni saltarse requisitos de taller. También
 camina cinco bloques de ida y cinco de vuelta sobre Cinder
@@ -42,6 +48,13 @@ bloques reales, lee ambas lentes, comprueba que mirar al lugar equivocado
 y seleccionar la respuesta incorrecta no resuelven el puzle, y luego
 completa la alineación correcta. No es una victoria de mazmorra ni entrega
 premio; usa teletransporte de preparación entre puntos y no prueba la ruta.
+
+La prueba física de Moraine Intake es independiente del reconocimiento.
+Después de volver a conectar en Stillwing, el cliente Adventure se coloca
+una vez en el contacto exterior y camina treinta bloques hasta Settling
+House. Cruza Screen Gallery y baja dos bloques por gravedad, sin saltar
+ni teletransportarse durante el tramo. Minecraft confirma ambos extremos.
+No se prueba el ascenso de vuelta, el acceso por misión o la claridad visual.
 
 Dos clientes conectados al mismo tiempo compiten por el mismo árbol en
 Frostpine Hollow. Se comprueban reserva por primer golpe, aviso de rechazo

@@ -49,3 +49,14 @@ contains a live seed or reveals the full deck to the client. This pure helper
 does not trust, discover or mutate Minecraft ownership; a future native caller
 must verify it before using the family-specific cap. The current Pidgey provider
 and private Quick Attack lane do not read this model as live affinity.
+
+## Connection continuity and practice effect
+
+Each active lease is tied to both the exact native player object and open
+play channel. Reconnection on the same Minecraft account never inherits the
+old lease, even if it happens between consecutive server observations.
+A deliberate new bond request can establish a fresh lease but cannot cast
+in that same tick. Wrong exact lead UUID/owner, precondition loss, disarm,
+or disconnect invalidates the lease before an attempted effect.
+The Java offline state-contract test calls the very transition used by the
+provider's server tick. It does not assert a network connection was made.

@@ -210,6 +210,7 @@ jobs:
             python3 world-zero/wildlife/test_canonical_drop_tables.py
           python3 world-zero/wildlife/test_canonical_drop_outbox.py
           python3 world-zero/wildlife/test_canonical_drop_delivery.py
+          python3 world-zero/wildlife/test_canonical_drop_mailbox.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
@@ -306,6 +307,7 @@ jobs:
             --pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip"
           javac -Werror -Xlint:all --release 21 -cp "$LOADER" -d "$B/classes" "$S"/*.java
           java -cp "$B/classes:$LOADER" origins.partybond.PartyBondTest
+          java -cp "$B/classes:$LOADER" origins.partybond.PartyBondSessionTest
           java -cp "$B/classes:$LOADER" origins.partybond.AbraLeadTest
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 -m unittest discover -s "$S" -p 'test_*.py' -q

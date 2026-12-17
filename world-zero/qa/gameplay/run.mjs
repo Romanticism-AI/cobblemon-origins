@@ -9,6 +9,7 @@ import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
+import { moraineDescent } from './moraine_descent.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
@@ -171,24 +172,49 @@ try {
     assert.equal(await score(username, 'owzp_class'), roleId)
     return { bot, awaiting }
   }
+  async function verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId) {
+    let deaths = 0, respawns = 0, sawFallStart = false
+    const onMove = () => {
+      const p = bot.entity?.position
+      if (p && p.y > 130 && Math.hypot(p.x - archive[0], p.z - archive[2]) < 1) sawFallStart = true
+    }
+    const onDeath = () => { deaths++ }
+    const onSpawn = () => { if (deaths > 0) respawns++ }
+    bot.on('move', onMove)
+    bot.on('death', onDeath)
+    bot.on('spawn', onSpawn)
+    try {
+      // The only setup is moving above the non-home archive. Gravity,
+      // damage, death and the client's eventual respawn are all native.
+      command(`tp ${username} ${archive[0]} 150 ${archive[2]}`)
+      await awaiting(() => sawFallStart, 'controlled native fall observed above Threshold Archive')
+      await awaiting(() => deaths === 1, 'one native death from test-fixture fall')
+      await awaiting(() => respawns === 1 && near(bot, position) && bot.health > 0,
+        'alive again at bound ' + name)
+      await awaiting(async () => (await score(username, 'owca_death')) === 0,
+        'canonical death marker cleared after return')
+      // Let protection expire through ordinary game ticks, not console writes.
+      await awaiting(async () => (await score(username, 'owz_entry_safe')) === 0,
+        'native sanctuary protection expired')
+      assert.equal(deaths, 1)
+      assert.equal(respawns, 1)
+      assert.equal(await score(username, 'owz_realm'), code)
+      assert.equal(await score(username, 'owzp_class'), roleId)
+      assert.equal(await score(username, 'owpa_slot1'), 1)
+      assert.ok(near(bot, position), 'survived at the bound sanctuary after protection')
+      return { controlledSetup: true, vanillaDeath: true, returnedHome: true, deathMarkerCleared: true,
+        protectionExpiredNaturally: true, realmAndClassPreserved: true, starterSlotPreserved: true }
+    } finally {
+      bot.off('move', onMove)
+      bot.off('death', onDeath)
+      bot.off('spawn', onSpawn)
+    }
+  }
   for (const [username, code, name, position, roleId, role] of realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
+    receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
     if (code === 1) {
-      let died = false, respawned = false
-      bot.once('death', () => { died = true })
-      bot.once('spawn', () => { respawned = true })
-      // Set up a controlled fall over the archive. Gravity and the client
-      // respawn packet are real; no /kill, no health/score/respawn injection.
-      command(`tp ${username} ${archive[0]} 150 ${archive[2]}`)
-      await awaiting(() => died, 'native death from test-fixture fall')
-      await awaiting(() => respawned && near(bot, position), 'respawn at bound Stillwing Sanctuary')
-      assert.equal(await score(username, 'owz_realm'), code)
-      assert.equal(await score(username, 'owzp_class'), roleId)
-      assert.equal(await score(username, 'owca_death'), 0)
-      receipt.checks[name].fallRespawn = { controlledSetup: true, vanillaDeath: true, returnedHome: true }
-      // Re-use the normal arrival protection timeout rather than altering it.
-      await sleep(4500)
       receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
       receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
       const rival = await adopt('QAArticuno2', code, name, position, roleId, role)
@@ -208,6 +234,7 @@ try {
       assert.equal(await score(username, 'owzp_pt'), 4)
     }
     receipt.checks[name].persistedOnReconnect = true
+    if (code === 1) receipt.checks.moraineDescent = await moraineDescent({ bot: again.bot, command, check: assert.ok, waitUntil })
     if (code === 3) {
       receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
       receipt.checks.cinderlineWalk = await cinderlineWalk({ bot: again.bot, command, check: assert.ok, waitUntil })

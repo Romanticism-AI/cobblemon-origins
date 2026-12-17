@@ -16,7 +16,12 @@ public final class PidgeyPartyBond implements ModInitializer {
     static final String ATTACK = "owbq.request", CAST = "owbq.native_cast";
     record Lead(UUID partyOwner, UUID pokemonOwner, UUID pokemon, String species) {}
     static final String ABRA_REQUEST = "owba.request", ABRA_TESTER = "owba.tester";
-    private final Map<UUID,UUID> bound = new HashMap<>();
+    record Session(Object player,Object channel) {
+        boolean same(Session other) { return other!=null && player==other.player && channel==other.channel; }
+    }
+    record Lease(UUID pokemon,Session session) {}
+    record Decision(Lease lease,boolean cast) {}
+    private final Map<UUID,Lease> bound = new HashMap<>();
     private Object lastServer;
     private boolean failed;
 
@@ -66,6 +71,17 @@ public final class PidgeyPartyBond implements ModInitializer {
         return ownedRoot(player,observed,"cobblemon:abra");
     }
 
+    /** Production tick consumes the same state transition tested offline. No lease crosses a play connection. */
+    static Decision advance(UUID player, Lease old, Session session, boolean reset,
+                            boolean request, boolean attack, Lead observed) {
+        if (reset || session==null || session.player()==null || session.channel()==null)
+            return new Decision(null,false);
+        Lease incumbent=old!=null && session.same(old.session()) ? old : null;
+        UUID pokemon=binding(player,incumbent==null?null:incumbent.pokemon(),request,observed);
+        return pokemon==null ? new Decision(null,false)
+            : new Decision(new Lease(pokemon,session),attack && incumbent!=null);
+    }
+
     static Object invoke(Object target, String method) throws ReflectiveOperationException {
         return target.getClass().getMethod(method).invoke(target);
     }
@@ -81,15 +97,19 @@ public final class PidgeyPartyBond implements ModInitializer {
     }
 
     static boolean authenticated(Object player) throws ReflectiveOperationException {
+        return openPlayChannel(player)!=null;
+    }
+
+    static Object openPlayChannel(Object player) throws ReflectiveOperationException {
         var klass=Class.forName("net.minecraft.class_3222");
         Object mode=invoke(klass.getField("field_13974").get(player),"method_14257");
         if (!Integer.valueOf(2).equals(invoke(mode,"method_8379"))
-            || !Boolean.TRUE.equals(invoke(player,"method_5805"))) return false;
+            || !Boolean.TRUE.equals(invoke(player,"method_5805"))) return null;
         var field=Class.forName("net.minecraft.class_8609").getDeclaredField("field_45013");
-        if (!field.trySetAccessible()) return false;
+        if (!field.trySetAccessible()) return null;
         Object channel=field.get(klass.getField("field_13987").get(player));
         return channel!=null && Boolean.FALSE.equals(invoke(channel,"method_10756"))
-            && Boolean.TRUE.equals(invoke(channel,"method_10758"));
+            && Boolean.TRUE.equals(invoke(channel,"method_10758")) ? channel : null;
     }
 
     private static void practice(Object server,Object player,UUID id) throws ReflectiveOperationException {
@@ -138,12 +158,14 @@ public final class PidgeyPartyBond implements ModInitializer {
                 if (enabled && observeAbra && authenticated(p)) reportAbra(server,p,uid);
                 if (reset) { bound.remove(uid); continue; }
                 if (!request && !bound.containsKey(uid)) continue;
-                UUID old=bound.get(uid);
-                UUID verified=authenticated(p) ? binding(uid,old,request,lead(p)) : null;
-                if (verified==null) { bound.remove(uid); continue; }
-                bound.put(uid,verified);
+                Object play=openPlayChannel(p);
+                Session session=play==null ? null : new Session(p,play);
+                Decision result=advance(uid,bound.get(uid),session,false,request,attack,
+                                        session==null?null:lead(p));
+                if (result.lease()==null) { bound.remove(uid); continue; }
+                bound.put(uid,result.lease());
                 p.getClass().getMethod("method_5780",String.class).invoke(p,READY);
-                if (attack && old!=null) practice(server,p,uid);
+                if (result.cast()) practice(server,p,uid);
             }
             bound.keySet().retainAll(online);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {

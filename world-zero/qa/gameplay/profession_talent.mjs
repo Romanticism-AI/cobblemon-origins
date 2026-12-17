@@ -1,6 +1,7 @@
 // Opt-in native scenario on the disposable Articuno QA character. Console
 // teleports position the bot at reviewed checkpoints; no path traversal,
-// item/XP injection, or Minecraft/Cobblemon account behavior is proved.
+// reward/XP injection, or Minecraft/Cobblemon account behavior is proved.
+// The first tree uses inert inventory filler solely to test delivery capacity.
 const BOT = 'QAArticuno';
 const HOME = [-1176, 116, -502];
 const APPROACH = [-1285, 108, -473];
@@ -75,16 +76,48 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
     await at(tree.feet);
     const lookup = () => Object.values(bot.entities).find(e => e.name==='interaction'&&distance(e.position,target)<.22);
     await waitUntil(() => Boolean(lookup()),`actual interaction entity at tree ${n+1}`);
+    if (n===0) {
+      check(count('cobblestone')===0,'test filler absent before capacity setup');
+      for (const [group,size] of [['hotbar',9],['inventory',27]]) {
+        for (let slot=0;slot<size;slot++) {
+          await command(`execute unless items entity ${BOT} ${group}.${slot} * run item replace entity ${BOT} ${group}.${slot} with minecraft:cobblestone 64`);
+        }
+      }
+      await waitUntil(()=>bot.inventory.slots.slice(9,45).every(Boolean) && count('cobblestone')===35*64,
+                      'every normal inventory slot occupied by axe or inert filler');
+      check(bot.inventory.slots[35]?.name==='cobblestone','retry slot holds only filler');
+    }
     for (let strike=1;strike<=3;strike++) {
       const node=lookup();
       check(Boolean(node),'real target remained visible');
       await bot.lookAt(node.position.offset(0,.58,0),true);
       bot.attack(node);
+      if (n===0 && strike===2) {
+        await wantScore('owze_dur',10);
+        await sleep(420);
+        const messages=[];
+        const collect=msg=>messages.push(String(msg));
+        bot.on('messagestr',collect);
+        try {
+          bot.attack(node);
+          await waitUntil(()=>messages.some(m=>m.includes('Free one inventory slot for timber; no wear spent.')),
+                          'native inventory-full denial',4000);
+          check(await current('owze_dur')===10 && count('stick')===0,'full inventory charges no final wear and delivers no timber');
+          check(await score('#ft_shoulder','owxft_due')===0 && await score('#ft_shoulder','owxft_hits')===2,
+                'capacity denial did not consume the node or its first two strikes');
+          await command(`item replace entity ${BOT} inventory.26 with minecraft:air`);
+          await waitUntil(()=>bot.inventory.slots[35]===null,'one filler slot freed');
+        } finally { bot.off('messagestr',collect); }
+        continue;
+      }
       await wantScore('owze_dur',12-3*n-strike);
       await sleep(420); // at least six game ticks after the prior accepted hit.
     }
     await waitUntil(() => count('stick') === n+1,`one earned Frostpine Timber from tree ${n+1}`);
     if (n===0) {
+      check(bot.inventory.slots[35]?.name==='stick','retry delivered timber into the only free slot');
+      await command(`clear ${BOT} minecraft:cobblestone`);
+      await waitUntil(()=>count('cobblestone')===0,'only marked fixture filler removed');
       const node=lookup();
       await bot.lookAt(node.position.offset(0,.58,0),true);
       bot.attack(node);
@@ -132,5 +165,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   check(count('stick')===1 && !count('paper'),'only the legitimate unspent timber remains');
   return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
           level:3,xp:3,remainingTalentPoints:1,talentL2:'A',
+          fullInventory:{inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
+                         nodeUnspent:true,retryTimber:1,retryWear:1},
           operatorWaypointPlacement:true,realWalkingVerified:false};
 }

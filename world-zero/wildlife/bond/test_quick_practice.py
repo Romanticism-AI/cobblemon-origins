@@ -36,7 +36,7 @@ class PracticeTests(unittest.TestCase):
         self.assertIn("owbq_cool 160",cast)
         self.assertNotIn("summon","\n".join(files.values()))
         source=Path(__file__).with_name("PidgeyPartyBond.java").read_text()
-        self.assertLess(source.index("binding(uid,old,request,lead(p))"),source.index("practice(server,p,uid)"))
+        self.assertLess(source.index("Decision result=advance(uid,bound.get(uid),session,false,request,attack,"),source.index("practice(server,p,uid)"))
         self.assertIn("finally { remove.invoke(player,CAST); }",source)
 
     @unittest.skipUnless(os.environ.get("ORIGINS_CANONICAL_ROOT"),"requires pinned geometry")
