@@ -8,4 +8,6 @@ La primera zona construida es **Stillwing Sanctuary**, punto de llegada y reapar
 - [Instalación en una instancia de pruebas de Java 1.21.1](world-zero/MINECRAFT_IMPORT.md)
 - [Dirección del mundo](world-zero/DIRECTION.md) y [criterios del futuro atlas](world-zero/ATLAS-CONTENT.md)
 
+- [Pruebas jugables automáticas en GitHub Actions](world-zero/qa/gameplay/README.md)
+
 No es una alfa terminada. Los nombres propios del mundo van en inglés y el resto de la documentación en español. Las vistas sintéticas no son capturas de Minecraft.

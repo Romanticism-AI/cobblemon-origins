@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:net'
+import { spawn } from 'node:child_process'
+import { createInterface } from 'node:readline'
+import { lstatSync, readFileSync, writeFileSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
+import mineflayer from 'mineflayer'
+import { professionTalent } from './profession_talent.mjs'
+
+const [rawRoot, output] = process.argv.slice(2)
+assert.ok(rawRoot && output && process.argv.length === 4, 'run.mjs FRESH_FIXTURE REPORT_JSON')
+const root = resolve(rawRoot)
+const input = name => join(root, name)
+const hash = readFileSync(input('source.sha256'), 'utf8').trim()
+assert.match(hash, /^[a-f0-9]{64}$/)
+assert.equal(readFileSync(input('server.properties'), 'utf8'), readFileSync(input('server.properties.example'), 'utf8'))
+assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
+const world = 'ORIGINS-Private-Rehearsal'
+for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `${world}/session.lock`]) {
+  assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
+}
+
+const host = '127.0.0.1'
+const socket = createServer()
+await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
+const port = socket.address().port
+await new Promise((ok, fail) => socket.close(error => error ? fail(error) : ok()))
+const settings = {
+  'server-ip': host, 'server-port': port, 'online-mode': false, 'white-list': false,
+  'enforce-whitelist': false, 'enforce-secure-profile': false, 'enable-command-block': false,
+  'enable-rcon': false, 'enable-query': false, 'gamemode': 'adventure', 'force-gamemode': true,
+  'level-name': world, 'max-players': 3, 'view-distance': 5, 'simulation-distance': 3,
+}
+writeFileSync(input('server.properties'), Object.entries(settings).map(([k, v]) => `${k}=${v}\n`).join(''))
+writeFileSync(input('eula.txt'), 'eula=true\n', { flag: 'wx' })
+const java = spawn('java', ['-Xms600m', '-Xmx2300m', '-jar', 'server.jar', 'nogui'], {
+  cwd: root, stdio: ['pipe', 'pipe', 'pipe'],
+})
+const done = new Promise(ok => java.once('close', (code, signal) => ok({ code, signal })))
+let exit, processError
+done.then(status => { exit = status })
+java.on('error', error => { processError = error })
+java.stdin.on('error', error => { if (!exit) processError = error })
+const lines = []
+for (const stream of [java.stdout, java.stderr]) {
+  createInterface({ input: stream }).on('line', line => {
+    lines.push(line)
+    if (process.env.ORIGINS_QA_VERBOSE === '1') console.log(line)
+  })
+}
+function command(line) {
+  assert.ok(!exit && !processError && !/[\r\n]/.test(line), 'Console not available')
+  java.stdin.write(line + '\n')
+}
+async function waitUntil(predicate, label, ms = 15000) {
+  const until = Date.now() + ms
+  do {
+    if (processError) throw processError
+    if (exit) throw Error(`Minecraft exited before ${label}: ${JSON.stringify(exit)}`)
+    const result = await predicate()
+    if (result) return result
+    await sleep(50)
+  } while (Date.now() < until)
+  throw Error(`Timeout: ${label}`)
+}
+const consoleLine = (from, match, label, ms) => waitUntil(() => lines.slice(from).find(match), label, ms)
+async function score(player, objective) {
+  assert.match(player, /^[a-zA-Z0-9#_]+$/)
+  assert.match(objective, /^[a-zA-Z0-9_]+$/)
+  const from = lines.length
+  command(`scoreboard players get ${player} ${objective}`)
+  const prefix = `${player} has `
+  const suffix = ` [${objective}]`
+  const missing = `Can't get value of ${objective} for ${player}`
+  const line = await consoleLine(from, l => l.includes(missing) || (l.includes(prefix) && l.endsWith(suffix)), `score ${player}/${objective}`)
+  if (line.includes(missing)) return null
+  const value = Number(line.split(prefix).at(-1).split(' ')[0])
+  assert.ok(Number.isInteger(value), line)
+  return value
+}
+const archive = [-89.5, 76, -100.5]
+const realms = [
+  ['QAArticuno', 1, 'Stillwing Sanctuary', [-1175.5, 116, -501.5], 3, 'Hunter'],
+  ['QAZapdos', 2, 'Stormlee Sanctuary', [672.5, 79, 290.5], 2, 'Rogue'],
+  ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
+]
+const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
+  runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
+  cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
+const active = new Set()
+async function enable(fn) {
+  assert.match(fn, /^[a-z0-9_]+:[a-z0-9_/]+$/)
+  const from = lines.length
+  command('function ' + fn)
+  const line = await consoleLine(from, text => text.includes('Function ' + fn + ' returned '), fn)
+  assert.ok(line.endsWith(' returned 1'), line)
+}
+function near(bot, [x, y, z]) {
+  const p = bot.entity?.position
+  return p && Math.hypot(p.x - x, p.y - y, p.z - z) < 1
+}
+let success = false
+try {
+  await consoleLine(0, l => /Done \([\d.]+s\)!/.test(l), 'official server startup', 120000)
+  assert.ok(!lines.some(line => line.includes('Failed to load function')), 'Vanilla fixture has unresolved functions')
+  const entry = 'origins_canonical_discovery:entry/'
+  assert.equal(await score('#armed', 'owca_gate'), 0)
+  command('function ' + entry + 'prepare')
+  let passes = false
+  for (let i = 0; i < 30; i++) {
+    command('function ' + entry + 'arm')
+    if (await score('#armed', 'owca_gate') === 1) { passes = true; break }
+    await sleep(350)
+  }
+  assert.ok(passes, 'Could not arm entry without players in the official world')
+  assert.equal(await score('#armed', 'owpa_gate'), 1)
+  command('function origins_canonical_arrival:operator/set_entry_spawn')
+  function joinBot(username) {
+    const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
+    active.add(bot)
+    const messages = []
+    let botError, spawned = false
+    bot.on('error', error => { botError = error })
+    bot.on('kicked', reason => { botError = Error(username + ' kicked: ' + JSON.stringify(reason)) })
+    bot.on('messagestr', message => messages.push(message))
+    bot.once('spawn', () => { spawned = true })
+    const awaiting = (p, name, ms) => waitUntil(() => {
+      if (botError) throw botError
+      return p()
+    }, username + ' ' + name, ms)
+    const message = part => awaiting(() => messages.some(line => line.includes(part)), part, 25000)
+    return { bot, awaiting, message, spawned: () => spawned }
+  }
+  async function quitBot(bot, username) {
+    const from = lines.length
+    bot.quit()
+    await consoleLine(from, l => l.includes(username + ' left the game'), username + ' disconnect')
+    active.delete(bot)
+  }
+  for (const [username, code, name, position, roleId, role] of realms) {
+    const { bot, awaiting, message, spawned } = joinBot(username)
+    await awaiting(() => spawned() && near(bot, archive), 'spawn at Threshold Archive', 30000)
+    assert.equal(bot.game.gameMode, 'adventure')
+    await message('Archive Sage')
+    assert.equal(await score(username, 'owz_realm'), 0)
+    bot.chat('/trigger owca_input set 1')
+    await message('Choose your home sanctuary')
+    bot.chat('/trigger owca_input set ' + 10 * code)
+    await message('Home bound: ' + name)
+    await awaiting(() => near(bot, position), 'at home sanctuary')
+    assert.equal(await score(username, 'owz_realm'), code)
+    await message('Sanctuary class desk')
+    bot.chat('/trigger owpa_pick set 10')
+    await message('Choose a class at your sanctuary')
+    bot.chat('/trigger owpa_pick set ' + roleId)
+    await message('Class chosen: ' + role)
+    assert.equal(await score(username, 'owzp_class'), roleId)
+    assert.equal(await score(username, 'owzp_lv'), 1)
+    assert.equal(await score(username, 'owpa_slot1'), 1)
+    bot.chat('/trigger owpa_pick set ' + (roleId === 1 ? 2 : 1))
+    await message('Your class is already bound.')
+    assert.equal(await score(username, 'owzp_class'), roleId)
+    receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
+    if (code === 1) receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+    await quitBot(bot, username)
+    const again = joinBot(username)
+    await again.awaiting(() => again.spawned() && near(again.bot, position), 'rejoin at persisted home checkpoint')
+    assert.equal(await score(username, 'owz_realm'), code)
+    assert.equal(await score(username, 'owzp_class'), roleId)
+    assert.equal(await score(username, 'owzp_lv'), code === 1 ? 3 : 1)
+    if (code === 1) {
+      assert.equal(await score(username, 'owzp_t2'), 1)
+      assert.equal(await score(username, 'owzp_pt'), 1)
+    }
+    receipt.checks[name].persistedOnReconnect = true
+    await quitBot(again.bot, username)
+  }
+  command('function ' + entry + 'stop')
+  assert.equal(await score('#armed', 'owca_gate'), 0)
+  assert.equal(await score('#armed', 'owpa_gate'), 0)
+  success = true
+} catch (error) {
+  console.error(error)
+  console.error(lines.slice(-70).join('\n'))
+  receipt.error = String(error)
+} finally {
+  for (const bot of active) bot.quit()
+  if (!exit && !processError) command('stop')
+  const timer = setTimeout(() => java.kill('SIGKILL'), 25000)
+  const ended = await done
+  clearTimeout(timer)
+  receipt.cleanStop = ended.code === 0 && lines.some(l => l.includes('All dimensions are saved'))
+  receipt.passes = success && receipt.cleanStop
+  writeFileSync(resolve(output), JSON.stringify(receipt, null, 2) + '\n')
+  console.log(JSON.stringify(receipt))
+  process.exitCode = receipt.passes ? 0 : 1
+}

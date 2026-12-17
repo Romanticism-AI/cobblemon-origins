@@ -1,0 +1,136 @@
+// Opt-in native scenario on the disposable Articuno QA character. Console
+// teleports position the bot at reviewed checkpoints; no path traversal,
+// item/XP injection, or Minecraft/Cobblemon account behavior is proved.
+const BOT = 'QAArticuno';
+const HOME = [-1176, 116, -502];
+const APPROACH = [-1285, 108, -473];
+const MARGIN = [-1285, 105, -436];
+// Feet/host witnesses in origins-canonical-frostpine-evidence.json.
+const TREES = [
+  {feet: [-1253,107,-434], host: [-1252,107,-434]},
+  {feet: [-1294,102,-421], host: [-1294,102,-420]},
+  {feet: [-1251,101,-377], host: [-1250,101,-377]},
+];
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
+  return [x+.5+.31*(hx-x),y,z+.5+.31*(hz-z)];
+}
+const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
+
+export async function professionTalent({bot,command,score,check,enable,waitUntil}) {
+  check(bot.username === BOT, 'only run on the designated disposable QA player');
+  const current = objective => score(BOT,objective);
+  const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
+  const count = name => bot.inventory.items().filter(i => i.name === name).reduce((n,i) => n+i.count,0);
+  const item = name => bot.inventory.items().find(i => i.name === name);
+  async function at([x,y,z]) {
+    await command(`tp ${BOT} ${x+.5} ${y} ${z+.5}`);
+    await waitUntil(() => distance(bot.entity.position,[x+.5,y,z+.5]) < .65, `reachable feet ${x} ${y} ${z}`);
+    await sleep(350); // client chunks/ground and server tick-gated triggers.
+  }
+  async function runTrigger(objective,value,observed,negative=false) {
+    const messages=[];
+    const collect = msg => messages.push(String(msg));
+    bot.on('messagestr',collect);
+    try {
+      bot.chat(`/trigger ${objective} set ${value}`);
+      if (negative) {
+        // An unchanged ledger on its own is insufficient: prove vanilla
+        // accepted this trigger, not merely that cooldown disabled the input.
+        await waitUntil(() => messages.some(m => m.includes('Triggered')&&m.includes(objective)),
+                        `server accepted negative control ${objective}=${value}`);
+      }
+      if (observed) await waitUntil(() => messages.some(m => m.includes(observed)),observed);
+    } finally { bot.off('messagestr',collect); }
+  }
+  async function on() {
+    for (const fun of [
+      'origins_canonical_tool_issue:operator/arm',
+      'origins_canonical_frostpine:operator/arm',
+      'origins_canonical_repair_kit:operator/arm',
+      'origins_canonical_contract:operator/arm_onboarding',
+      'origins_canonical_talents:operator/arm'
+    ]) await enable(fun);
+    await command('scoreboard players set #articuno owxw_gate 1');
+    await waitUntil(async () => (await score('#articuno','owxw_gate')) === 1,'Articuno service gate armed');
+  }
+
+  check(await current('owz_realm') === 1,'correct canonical home');
+  check(await current('owzp_class') === 3,'expected canonical Hunter already selected');
+  check(await current('owzp_lv') === 1,'fresh progression, no injected XP');
+  check(await current('owzp_xp') === 0 && await current('owzp_pt') === 0,'fresh XP and points');
+  check(!count('wooden_axe')&&!count('stick')&&!count('paper'),'fresh inventory; resources must be earned');
+  await on();
+  await at(HOME);
+  await runTrigger('owxt_tool',1);
+  await wantScore('owze_dur',12);
+  await waitUntil(() => count('wooden_axe') === 1,'one issued Stillwing axe in client inventory');
+  await bot.equip(item('wooden_axe'),'hand');
+  await waitUntil(() => bot.heldItem?.name === 'wooden_axe','equipped tool');
+  await runTrigger('owxw_contract',2);
+  await wantScore('owxw_r1',1);
+
+  for (let n=0;n<TREES.length;n++) {
+    const tree=TREES[n], target=markerPosition(tree);
+    await at(tree.feet);
+    const lookup = () => Object.values(bot.entities).find(e => e.name==='interaction'&&distance(e.position,target)<.22);
+    await waitUntil(() => Boolean(lookup()),`actual interaction entity at tree ${n+1}`);
+    for (let strike=1;strike<=3;strike++) {
+      const node=lookup();
+      check(Boolean(node),'real target remained visible');
+      await bot.lookAt(node.position.offset(0,.58,0),true);
+      bot.attack(node);
+      await wantScore('owze_dur',12-3*n-strike);
+      await sleep(420); // at least six game ticks after the prior accepted hit.
+    }
+    await waitUntil(() => count('stick') === n+1,`one earned Frostpine Timber from tree ${n+1}`);
+    if (n===0) {
+      const node=lookup();
+      await bot.lookAt(node.position.offset(0,.58,0),true);
+      bot.attack(node);
+      await sleep(450);
+      check(await current('owze_dur')===9 && count('stick')===1,'depleted trace yields no extra wear or wood');
+    }
+  }
+  await wantScore('owze_dur',3);
+  await at(HOME);
+  await runTrigger('owxk_input',2);
+  await waitUntil(() => count('stick')===1 && count('paper')===1,'two genuine timbers converted to exactly one repair kit');
+  await at(APPROACH);
+  await wantScore('owxw_r1',2);
+  await wantScore('owzp_lv',2);
+  check(await current('owzp_xp')===1 && await current('owzp_pt')===1,'approach earned exact level and one talent point');
+  await runTrigger('owtal_tree',41,null,true); // Level 4 is still locked.
+  await sleep(250);
+  check(await current('owzp_t4')===0 && await current('owzp_pt')===1,'future-node request does not mutate ledger');
+  await runTrigger('owtal_tree',21);
+  await wantScore('owzp_t2',1);
+  await wantScore('owzp_pt',0);
+  await sleep(250);
+  await runTrigger('owtal_tree',22,null,true);
+  await sleep(250);
+  check(await current('owzp_t2')===1 && await current('owzp_pt')===0,'accepted replay cannot replace A or overdraw points');
+
+  await at(MARGIN);
+  await wantScore('owxw_r1',3);
+  await wantScore('owzp_xp',2);
+  check(await current('owzp_lv')===2 && await current('owzp_pt')===0,'second milestone does not fabricate a talent point');
+  await at(HOME);
+  await bot.equip(item('paper'),'off-hand');
+  await runTrigger('owxw_contract',3);
+  await wantScore('owxw_r1',4);
+  await wantScore('owze_dur',12);
+  await wantScore('owzp_lv',3);
+  await wantScore('owzp_xp',3);
+  await wantScore('owzp_pt',1);
+  await waitUntil(() => !count('paper'),'paid repair kit was consumed');
+  await sleep(250);
+  await runTrigger('owxw_contract',3,null,true);
+  await sleep(250);
+  check(await current('owxw_xp_step')===3 && await current('owzp_xp')===3,
+        'accepted service replay after payment does not award extra XP');
+  check(count('stick')===1 && !count('paper'),'only the legitimate unspent timber remains');
+  return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
+          level:3,xp:3,remainingTalentPoints:1,talentL2:'A',
+          operatorWaypointPlacement:true,realWalkingVerified:false};
+}

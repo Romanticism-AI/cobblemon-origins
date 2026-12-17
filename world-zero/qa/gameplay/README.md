@@ -1,0 +1,40 @@
+# Pruebas jugables automáticas de ORIGINS
+
+**GitHub Actions**, no una extensión instalada en la cuenta del jugador. El
+job `World Zero CI` construye el mundo y ejecuta [Mineflayer](https://github.com/PrismarineJS/mineflayer)
+contra el servidor oficial Java 1.21.1, validado por SHA-256. Los bots mueven el
+perfil con comandos permitidos a jugadores, seleccionan menús, equipan objetos
+y atacan entidades de interacción; no son operadores. El proceso falla si
+cambia un resultado esperado. Actions conserva `ORIGINS-Vanilla-Bot-Gameplay-Evidence`
+y no sube mundos que ya hayan sido jugados, el JAR, claves ni logs de sesión.
+
+La prueba cubre los tres hogares desde Threshold Archive, el alta de tres
+clases y el rechazo de cambios. En Articuno comprueba la emisión de una
+herramienta, nueve golpes de extracción contra tres nodos, el rechazo de
+una segunda extracción de un nodo agotado, una receta y su consumo al
+pagar una reparación, XP de nivel 1 a 3 sin inyectar scores ni ítems, y
+el rechazo de un talento futuro y de cambiar una rama ya elegida. Comprueba
+que los perfiles sobreviven a una reconexión. Las posiciones del circuito de
+profesión se colocan con consola sobre puntos revisados: no es una prueba de
+recorrido, reaparición por muerte, ni de la calidad visual del mapa.
+
+La copia de CI se destruye al terminar. Escucha sólo en `127.0.0.1` con un
+puerto temporal, no autentica cuentas y no incluye el pack de señales que
+necesita el registro de Cobblemon. **No** sustituye el protocolo autenticado,
+no representa un pase de Cobblemon y no altera la configuración del ZIP original.
+No certifica capturas, Bond, efectos de habilidades o talentos, batallas,
+recompensas, ni la pantalla de recetas vanilla. Para esa frontera, consulta
+[el ensayo privado](../PRIVATE_PLAYER_RUNBOOK.md) y
+[el control separado de Fabric/Reedglass](../REEDGLASS_HEADLESS.md).
+
+Reproducir con Java 21, Node 22+, Python 3 y el ZIP de ensayo del mismo commit,
+sólo para la instancia de prueba autorizada:
+
+```bash
+npm ci --prefix world-zero/qa/gameplay --ignore-scripts
+bash world-zero/qa/gameplay/test.sh /ruta/ORIGINS-Private-Rehearsal.zip /tmp/origins-proof.json
+```
+
+Opcional: tercer argumento con copia local del JAR oficial fijado. No se
+acepta una partida existente. El test escribe EULA sólo dentro de su carpeta
+temporal y esa carpeta no se distribuye.

@@ -66,6 +66,8 @@ public final class FabricGuardianMod implements ModInitializer {
                         : ReceiptAuthority.privateRuntime(view,spool,key);
                     subscription=GuardianEvidence.openPrivate(authority,FabricGuardianMod.class.getClassLoader());
                     nativeDebrief=flag;
+                    if (flag!=null) LOG.log(System.Logger.Level.INFO,
+                        "ORIGINS_NATIVE_REEDGLASS_READY; no battle or player verified");
                 } catch (ReflectiveOperationException|RuntimeException e) { fail(); }
             });
             installEvent("SERVER_STOPPING","ServerStopping",server -> {
