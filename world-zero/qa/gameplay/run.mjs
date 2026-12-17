@@ -62,7 +62,7 @@ const { rawRoot, output, mode, focused,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, stormcutOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  gantryOnly, archiveFullZapdosHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
+  gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly, archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly,
   gatheringPracticeOnly, stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly } = parseScenario(process.argv.slice(2))
@@ -182,6 +182,7 @@ if (blackglassAliasOnly) {
 }
 if (priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || gantryOnly || stillwingWorkbenchOnly)
   requireReviewed()
+const hikeRealm=archiveFullArticunoHikeOnly?'articuno':archiveFullMoltresHikeOnly?'moltres':'zapdos'
 let hike=null
 if (archiveHikeOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6',
@@ -190,7 +191,7 @@ if (archiveHikeOnly) {
   const exact='905477d6a5d67de9ba7a48904ebafeb9b0fcd8bebe6431be3a65f3038cca8574'
   assert.equal(createHash('sha256').update(bytes).digest('hex'),exact,'exact independently derived native path required')
   hike=readBorderHike(JSON.parse(bytes.toString('utf8')),hash,reviewedFixture.geometry_sha256,
-    {full:archiveFullZapdosHikeOnly})
+    {full:archiveFullZapdosHikeOnly||hikeRealm!=='zapdos',realm:hikeRealm})
 }
 
 const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c'
@@ -876,8 +877,9 @@ try {
     await quitBot(bot,bot.username)
   }
   if (archiveHikeOnly) {
-    const {bot}=await adopt(...realms[1])
-    receipt.checks.archiveBorderHike=await archiveBorderHike({bot,rows:hike,command,score,check:assert.ok,waitUntil,confirmStance})
+    const {bot}=await adopt(...realms[['articuno','zapdos','moltres'].indexOf(hikeRealm)])
+    receipt.checks.archiveBorderHike=await archiveBorderHike({
+      bot,rows:hike,realm:hikeRealm,command,score,check:assert.ok,waitUntil,confirmStance})
     await quitBot(bot,bot.username)
   }
   if (archiveBorderParityOnly) {

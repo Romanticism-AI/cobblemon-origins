@@ -1,13 +1,28 @@
 # Cobblemon ORIGINS · World Zero
 
-La primera zona construida es **Stillwing Sanctuary**, punto de llegada y reaparición de Articuno. La selección de reino no presenta como disponibles santuarios que aún no existen. No se necesita ni se construye el prototipo anterior; los antiguos enlaces por commit no son la entrega actual.
+ORIGINS es un MMO en desarrollo para **Minecraft Java 1.21.1 con Fabric
+y Cobblemon**. La meta de la alfa es nivel 10, cinco clases base y tres
+reinos con santuarios, rutas de exploración, profesiones y mazmorras
+propias. Los nombres de lugares e ítems se mantienen en inglés.
 
-- [Descargar Stillwing Sanctuary para una instancia de prueba Java 1.21.1](world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip)
-- [Stillwing Sanctuary: alcance, geometría y desarrollo](world-zero/articuno/README.md)
-- [Criterios de llegada](world-zero/STILLWING.md) y [control de calidad](world-zero/qa/STILLWING_ACCEPTANCE.md)
-- [Instalación en una instancia de pruebas de Java 1.21.1](world-zero/MINECRAFT_IMPORT.md)
-- [Dirección del mundo](world-zero/DIRECTION.md) y [criterios del futuro atlas](world-zero/ATLAS-CONTENT.md)
+| Reino | Punto de llegada y retorno |
+|---|---|
+| Articuno | **Stillwing Sanctuary** |
+| Zapdos | **Stormlee Sanctuary** |
+| Moltres | **Emberwell Sanctuary** |
 
-- [Pruebas jugables automáticas en GitHub Actions](world-zero/qa/gameplay/README.md)
+**La alfa aún no está lista para jugadores.** Los recorridos nativos de
+Vanilla verifican terreno y sistemas concretos; no certifican combates
+autenticados de Cobblemon, guardianes, huevos, Bond ni recompensas. La
+copia creativa es para inspección; no habilita progresión. Las vistas de
+Blender y el atlas tampoco son capturas en Minecraft.
 
-No es una alfa terminada. Los nombres propios del mundo van en inglés y el resto de la documentación en español. Las vistas sintéticas no son capturas de Minecraft.
+- [Terreno creativo descargable](https://github.com/Romanticism-AI/cobblemon-origins/actions/workflows/origins-terrain-review.yml):
+  abre una ejecución aprobada de la rama de desarrollo y busca
+  `ORIGINS-Terrain-Review-Java-1.21.1`. [Guía de importación para una copia de prueba](world-zero/MINECRAFT_IMPORT.md).
+- [Pruebas automatizadas en Minecraft Java](https://github.com/Romanticism-AI/cobblemon-origins/actions/workflows/world-zero-ci.yml)
+  y [cómo interpretar los recibos de Vanilla](world-zero/qa/gameplay/README.md).
+- [Modelos Blockbench y sprites editables](https://github.com/Romanticism-AI/cobblemon-origins/actions/workflows/origins-editable-art.yml).
+  Son recursos de arte no instalables por sí solos.
+- [Criterios vigentes para aprobar la alfa](world-zero/ALPHA_GATES.md),
+  [dirección del mundo](world-zero/DIRECTION.md) y [profesiones](world-zero/PROFESSION-CHAINS.md).

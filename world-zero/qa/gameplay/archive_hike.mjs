@@ -1,18 +1,27 @@
 // Long-travel rehearsal for the exact native route plan, without teleports
-// after a single declared setup placement. The probe stops at the border.
+// after a single declared setup placement.
 const pause=ms=>new Promise(ok=>setTimeout(ok,ms))
 const center=([x,y,z])=>[x+.5,y,z+.5]
 const dx=(a,b)=>b[0]-a[0], dy=(a,b)=>b[1]-a[1], dz=(a,b)=>b[2]-a[2]
 const sameC=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]
 const allEq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i])
+const realms=Object.freeze({
+  zapdos:{cells:1338,edge:394,border:[[223,75,-99],[224,75,-99]],home:[672,79,290],
+    sanctuary:'Stormlee Sanctuary',user:'QAZapdos',profile:[2,2,2,1,0]},
+  articuno:{cells:1540,edge:259,border:[[-222,80,-227],[-223,80,-227]],home:[-1176,116,-502],
+    sanctuary:'Stillwing Sanctuary',user:'QAArticuno',profile:[1,1,3,1,0]},
+  moltres:{cells:1617,edge:484,border:[[-147,79,301],[-148,79,301]],home:[-896,104,673],
+    sanctuary:'Emberwell Sanctuary',user:'QAMoltres',profile:[3,3,4,1,0]},
+})
 
-export function readBorderHike(plan,source,geometry,{full=false}={}) {
-  const p=plan?.routes?.zapdos, rows=p?.cells
-  if (plan.schema!=='origins/archive-safe-hike-plan/1'||plan.source_archive_sha256!==source
+export function readBorderHike(plan,source,geometry,{full=false,realm='zapdos'}={}) {
+  if(!Object.hasOwn(realms,realm)||(realm!=='zapdos'&&!full)) throw TypeError('unknown exact Archive travel mode')
+  const meta=realms[realm], p=plan?.routes?.[realm], rows=p?.cells
+  if (plan?.schema!=='origins/archive-safe-hike-plan/1'||plan.source_archive_sha256!==source
       ||plan.geometry_sha256!==geometry||plan.player_walk_verified!==false||plan.route_geometry_only!==true
-      ||!Array.isArray(rows)||rows.length!==1338||p.border_step!==394
-      ||!sameC(rows[0],[-90,76,-101])||!sameC(rows[393],[223,75,-99])
-      ||!sameC(rows[394],[224,75,-99])||!sameC(rows.at(-1),[672,79,290])) throw TypeError('unexpected exact Archive hike plan')
+      ||!Array.isArray(rows)||rows.length!==meta.cells||p.border_step!==meta.edge
+      ||!sameC(rows[0],[-90,76,-101])||!sameC(rows[meta.edge-1],meta.border[0])
+      ||!sameC(rows[meta.edge],meta.border[1])||!sameC(rows.at(-1),meta.home)) throw TypeError('unexpected exact Archive hike plan')
   const seen=new Set()
   for(let i=0;i<rows.length;i++) {
     const p=rows[i],a=rows[i-1],k=p?.slice(0,3).join(',')
@@ -21,7 +30,7 @@ export function readBorderHike(plan,source,geometry,{full=false}={}) {
       ||(a&&(Math.abs(dx(a,p))+Math.abs(dz(a,p))!==1||Math.abs(dy(a,p))>1))) throw TypeError('invalid native hike cell')
     seen.add(k)
   }
-  return full ? rows : rows.slice(0,395)
+  return full ? rows : rows.slice(0,meta.edge+1)
 }
 
 export function groupHike(rows,maxSpan=18,breakpoints=new Set()) {
@@ -37,9 +46,11 @@ export function groupHike(rows,maxSpan=18,breakpoints=new Set()) {
   return groups
 }
 
-export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,confirmStance}) {
+export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,check,waitUntil,confirmStance}) {
+  check(Object.hasOwn(realms,realm),'named reviewed Archive travel realm')
+  const meta=realms[realm]
   const name=bot.username, before=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
-  check(name==='QAZapdos'&&bot.game.gameMode==='adventure'&&allEq(before,[2,2,2,1,0]),'real canonical Zapdos profile, no XP')
+  check(name===meta.user&&bot.game.gameMode==='adventure'&&allEq(before,meta.profile),'real canonical realm profile, no XP')
   const at=([x,y,z],d=.34)=>{
     const p=bot.entity.position
     return Math.hypot(p.x-x-.5,p.z-z-.5)<=d&&Math.abs(p.y-y)<.08&&bot.entity.onGround
@@ -62,7 +73,7 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
   bot.on('forcedMove',forced)
   async function leg(path,label) {
     const borderIndices=new Set(path.flatMap((p,i)=>
-       (sameC(p,[223,75,-99])||sameC(p,[224,75,-99]))?[i]:[]))
+       meta.border.some(b=>sameC(p,b))?[i]:[]))
     const segments=groupHike(path,18,borderIndices)
     const walked=new Set()
     const serverMarkers=[]
@@ -151,6 +162,7 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
       if(end-lastMarker>=60||borderIndices.has(end)||end===path.length-1||end===path.length-2) {
         await confirmStance(name,[bot.entity.position.x,gy,bot.entity.position.z])
         serverMarkers.push(end);lastMarker=end
+        console.info('ORIGINS_NATIVE_HIKE_WITNESS',realm,label,end,path.length-1)
       }
     }
     check(walked.size===path.length,label+' did not register all actual foot columns')
@@ -161,8 +173,8 @@ export async function archiveBorderHike({bot,rows,command,score,check,waitUntil,
     const returned=await leg([...rows].reverse(),'return')
     const after=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
     check(allEq(before,after)&&!corrections,'same profile and no corrections throughout')
-    const full=rows.length===1338 && sameC(rows.at(-1),[672,79,290])
-    return {scope:full?'Threshold Archive to Stormlee Sanctuary and back':'Threshold Archive to Folded Slate border and back only',
+    const full=rows.length===meta.cells && sameC(rows.at(-1),meta.home)
+    return {scope:full?'Threshold Archive to '+meta.sanctuary+' and back':'Threshold Archive to Folded Slate border and back only',realm,
       setupTeleport:setup,outward,returned,forcedCorrections:corrections,profileBefore:before,profileAfter:after,
       fullArchiveToSanctuaryVerified:full}
   } catch(error) {

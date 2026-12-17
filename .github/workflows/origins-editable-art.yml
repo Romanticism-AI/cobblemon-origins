@@ -4,11 +4,15 @@ on:
     branches: [work/origins-world-zero]
     paths:
       - 'world-zero/art/**'
+      - 'world-zero/qa/visual/item_art_pack.py'
+      - 'world-zero/qa/visual/test_item_art_pack.py'
       - '.github/workflows/origins-editable-art.yml'
   pull_request:
     branches: [work/origins-world-zero]
     paths:
       - 'world-zero/art/**'
+      - 'world-zero/qa/visual/item_art_pack.py'
+      - 'world-zero/qa/visual/test_item_art_pack.py'
       - '.github/workflows/origins-editable-art.yml'
 permissions:
   contents: read
@@ -56,5 +60,27 @@ jobs:
         with:
           name: ${{ matrix.file }}
           path: ${{ runner.temp }}/${{ matrix.file }}.zip
+          retention-days: 14
+          if-no-files-found: error
+
+  private-visual-review:
+    name: Optional 1.21.1 item-art review
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Pillow==11.3.0
+      - name: Verify and package without opening a game
+        run: |
+          python3 -m unittest discover -s world-zero/qa/visual -p test_item_art_pack.py
+          python3 world-zero/qa/visual/item_art_pack.py --out "$RUNNER_TEMP/ORIGINS-Local-Item-Art-QA-1.21.1.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Local-Item-Art-QA-1.21.1.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Local-Item-Art-QA-1.21.1
+          path: ${{ runner.temp }}/ORIGINS-Local-Item-Art-QA-1.21.1.zip
           retention-days: 14
           if-no-files-found: error

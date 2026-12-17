@@ -203,3 +203,78 @@ authentication merely to get screenshots. The existing separate authorized
 1.21.1 `runClient` visual runner remains appropriate; the registered
 Vanilla protocol-bot checks are not screenshots. Blockbench/Blender previews
 are offline source-model review only, not inspection of the running pack.
+
+## Optional item-art review: three separate sprites and models
+
+Create just the opt-in resource ZIP (Python + Pillow):
+
+```sh
+python world-zero/qa/visual/item_art_pack.py --out /new/ORIGINS-Local-Item-Art-QA-1.21.1.zip
+```
+
+Or stage it in a **fresh** disposable visual workspace with the same
+independently pinned creative terrain archive as above:
+
+```sh
+python world-zero/qa/visual/item_art_pack.py --stage-review /owned/qa/new-item-review \
+  --creative-archive /owned/source/ORIGINS-Terrain-Review-Java-1.21.1.zip \
+  --revision "$TRUSTED_REVISION" --terrain-sha256 "$TRUSTED_ARCHIVE_SHA"
+```
+
+Neither command launches a game, enables the pack, touches an existing run,
+adds a datapack, or uses the release resource pack. The automated Gantry
+capture still never loads this pack. Only on the separately authorized
+licensed Java 1.21.1 developer setup, open the disposable project in manual
+`gradle -p /owned/qa/new-item-review/project --no-daemon runClient`
+mode (omit `-PoriginsVisual=true`, which would run the automated terrain-only
+capture and close). Use the native Resource Packs screen to enable this pack
+alone; do not stack it with another paper model replacement. For item setup
+use commands only inside the disposable local Creative world. If it does
+not allow commands, use a newly created local Creative sandbox with commands
+allowed; do not open the visual save to LAN or put it on a server.
+
+| Visual check | Disposable command |
+|---|---|
+| Boulder Mace 3D | `/give @s minecraft:paper[minecraft:custom_model_data=12012001]` |
+| Boulder Mace original sprite | `/give @s minecraft:paper[minecraft:custom_model_data=12012003]` |
+| Nightglass Visor 3D | `/give @s minecraft:paper[minecraft:custom_model_data=12012005]` |
+| Nightglass Visor original sprite | `/give @s minecraft:paper[minecraft:custom_model_data=12012007]` |
+| Wraithsilk Mantle 3D | `/give @s minecraft:paper[minecraft:custom_model_data=12012009]` |
+| Wraithsilk Mantle original sprite | `/give @s minecraft:paper[minecraft:custom_model_data=12012011]` |
+| Ordinary paper / adjacent-ID controls | `/give @s minecraft:paper`; `/give @s minecraft:paper[minecraft:custom_model_data=12012008]` |
+
+Compare inventory tiles under the same scale, light direction and background.
+For model checks, drop the QA item on a neutral surface for the ground pose
+and use a local item display in the `fixed` transform, e.g.
+`/summon minecraft:item_display ~ ~1 ~ {item:{id:"minecraft:paper",count:1,components:{"minecraft:custom_model_data":12012005}},item_display:"fixed"}`.
+The Mace's existing hand transforms may be inspected as geometry only.
+The Visor and Mantle deliberately have no head or body pose, equippable
+override, or fitting claim. The carrier is plain paper, never a functioning weapon, headpiece,
+night-vision effect, attribute modifier, or live signature item.
+
+This pack is for Java 1.21.1 only. Mojang's exact public client JAR and
+mappings statically verify resource-pack format 34, unchanged stock paper,
+the legacy integer-to-float property, and reverse-ordered minimum
+predicates. The following integer after each QA value restores the exact
+plain-paper model; a bare minimum predicate would incorrectly capture
+every higher item value. The new
+[Java 1.21.4 model dispatch](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-4)
+does not consume these overrides. Run `audit_legacy_item_art.py --help` to
+repeat the read-only original-JAR inspection (no JVM game launch).
+A staged pack and passing tests are not screenshots or production approval.
+
+
+### Head-scale review plan (not staged by this pack)
+
+The vanilla `minecraft:mannequin` entity is not available in the pinned version:
+[Mojang introduced it in Java 1.21.9](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9).
+The exact 1.21.1 JAR does expose the `armor_stand` renderer's head-item layer
+and a separate `item_display` entity with a `head` item transform. A future
+licensed run can use a **static armor stand as a scale reference** and a
+separate fixed-mode item display, visually aligned at head height without
+equipping anything. Record the stand's pose, the display transform and
+front/profile/rear viewpoints. The head transform alone does not attach a
+display to the stand; and forced HEAD equipment would apply the native head
+layer's own offset/scale without a calibrated `display.head` on the model.
+Neither path establishes wearable armor, an authored fitted head pose,
+rendered compatibility with player skins, or any gameplay.

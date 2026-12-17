@@ -27,6 +27,8 @@ const MODES = Object.freeze({
   guardTalentsOnly: '--front-guard-talents-only',
   alphaRosterOnly: '--alpha-roster-only',
   gantryOnly: '--gantry-native-only',
+  archiveFullArticunoHikeOnly: '--archive-walk-to-articuno-home-only',
+  archiveFullMoltresHikeOnly: '--archive-walk-to-moltres-home-only',
   archiveFullZapdosHikeOnly: '--archive-walk-to-zapdos-home-only',
   archiveHikeOnly: '--archive-walk-to-zapdos-border-only',
   archiveBorderParityOnly: '--archive-border-parity-only',
@@ -54,7 +56,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
-  flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly
+  flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
   flags.frostpineWetOnly ||= flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
   flags.safePoulticeOnly ||= flags.poulticeUseOnly
