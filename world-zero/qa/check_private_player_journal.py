@@ -17,6 +17,8 @@ ARCHIVE=(-90,76,-101)
 COURTS={'articuno':(1,(-1176,116,-502)),'zapdos':(2,(672,79,290)),'moltres':(3,(-896,104,673))}
 LENS=((-1448,123,-1902),(-1456,123,-1890),(-1444,123,-1890),(-1430,125,-1870))
 XP=(0,1,3,6,10,15,21,28,36,45)
+PLAYABLE_CLASSES=frozenset(range(1,6))
+RESERVED_GUARDIAN=6
 WORLD='minecraft:overworld'
 HEX64=re.compile('[0-9a-f]{64}')
 HEX32=re.compile('[0-9a-f]{32}')
@@ -83,6 +85,7 @@ class Verification:
         self.t,self.key,self.rows=trust,key,rows
         self.seq=0;self.tick=-1;self.prev=ZERO;self.online={};self.seen_sessions=set()
         self.seen_challenges=set();self.challenge={};self.passed={};self.events={};self.sealed=False
+        self.actor_classes={};self.closed_room_nonces=set()
 
     def submit(self,record):
         need(isinstance(record,dict) and set(record)=={'event','mac'},'bad record wrapper')
@@ -175,12 +178,14 @@ class Verification:
         elif mode=='class':
             code,home=COURTS[name];self.checked_home(c,name)
             role=e.get('class');rejected=e.get('attempted_second_class')
-            need(int_range(role,1,6) and int_range(rejected,1,6) and role!=rejected
+            need(type(role) is int and role in PLAYABLE_CLASSES
+                 and int_range(rejected,1,RESERVED_GUARDIAN) and role!=rejected
                  and intents==['trigger owpa_pick set 10',f'trigger owpa_pick set {role}',f'trigger owpa_pick set {rejected}']
                  and near(e.get('feet'),home,2.1) and within_expected(e.get('home'),code)
                  and within_expected(e.get('before_class'),0) and within_expected(e.get('after_second'),role)
                  and within_expected(e.get('level'),1) and within_expected(e.get('protect'),0)
                  and within_expected(e.get('slot1'),1),'missing actual class adoption/reselect rejection')
+            self.actor_classes[c['a']]=role
         elif mode=='room':
             a=self.rows[name];self.checked_home(c,a['realm'])
             need(self.passed.get('class/'+a['realm'])==c['a'],'missing canonical class for this actor')
@@ -189,6 +194,7 @@ class Verification:
                  and e.get('native_level_origin')=='verified-earned-character-progression'
                  and int_range(e.get('level'),a['level'],10)
                  and int_range(e.get('xp'),XP[e['level']-1],2**31-1) and int_range(e.get('nonce'),1,2**31-1)
+                 and e['nonce'] not in self.closed_room_nonces
                  and within_expected(e.get('size'),1) and within_expected(e.get('role'),1)
                  and e.get('ordinary_walk') is True and e.get('no_reward_or_victory') is True
                  and e.get('closed') is True,'missing authoritative walk/ticket result')
@@ -203,6 +209,7 @@ class Verification:
                      and sample['tick']<=self.tick,'unverified stage sample')
             need([s['tick'] for s in samples]==sorted(set(s['tick'] for s in samples))
                  and samples[-1]['tick']<=c['inputs'][-1][2],'incorrect phase or retreat timing')
+            self.closed_room_nonces.add(e['nonce'])
         elif case=='iceglass/align':
             self.checked_home(c,'articuno')
             bits=e.get('readings')
@@ -233,7 +240,9 @@ class Verification:
             n=e.get('left_seq');m=e.get('joined_seq')
             need(int_range(n,c['issued_seq']+1,self.seq-1) and int_range(m,n+1,self.seq-1)
                  and self.events.get(n)==('leave',a,c['s']) and self.events.get(m)==('join',a,s) and s!=c['s']
-                 and not intents and int_range(e.get('realm_before'),1,3) and int_range(e.get('class_before'),1,6)
+                 and not intents and int_range(e.get('realm_before'),1,3)
+                 and self.actor_classes.get(a) is not None
+                 and within_expected(e.get('class_before'),self.actor_classes[a])
                  and within_expected(e.get('realm_after'),e['realm_before']) and within_expected(e.get('class_after'),e['class_before'])
                  and e.get('ticket_reissued_automatically') is False,'missing actual network reconnect')
             realm=tuple(COURTS)[e['realm_before']-1]

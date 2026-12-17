@@ -39,7 +39,7 @@ class Writer:
     def end(self,who,t,**ev):
         self.emit('result',dict(self.id(who),token=t,observed=dict(ev,world=WORLD)))
 
-def complete_fixture():
+def complete_fixture(*,role=3,rejected=4,rejoin_role=None):
     w=Writer();rows=dataset();who=dict(zip(COURTS,(A,B,C)))
     for actor in who.values():w.bind(actor)
     completed=[]
@@ -49,9 +49,9 @@ def complete_fixture():
         w.end(a,t,before_feet=centre(ARCHIVE),after_feet=centre(home),realm_before=0,realm_after=code,protect=72,server_transfer='owca')
         completed.append(case)
         case='class/'+realm;t=w.start(a,case)
-        for n in (10,3,4):w.cmd(a,t,f'trigger owpa_pick set {n}')
-        w.end(a,t,**{'class':3,'attempted_second_class':4,'feet':centre(home),'home':code,
-                     'before_class':0,'after_second':3,'level':1,'protect':0,'slot1':1})
+        for n in (10,role,rejected):w.cmd(a,t,f'trigger owpa_pick set {n}')
+        w.end(a,t,**{'class':role,'attempted_second_class':rejected,'feet':centre(home),'home':code,
+                     'before_class':0,'after_second':role,'level':1,'protect':0,'slot1':1})
         completed.append(case)
     for i,(room,r) in enumerate(rows.items(),100):
         a=who[r['realm']];case='room/'+room;t=w.start(a,case);s=[]
@@ -75,7 +75,8 @@ def complete_fixture():
           foreign_advance_rejected=True,source_independent_online_pair=True)
     completed.append(case)
     case='lifecycle/rejoin';t=w.start(A,case);a=w.emit('leave',w.id(A));b=w.bind(A)
-    w.end(A,t,left_seq=a,joined_seq=b,realm_before=1,realm_after=1,class_before=3,class_after=3,
+    resumed_role=role if rejoin_role is None else rejoin_role
+    w.end(A,t,left_seq=a,joined_seq=b,realm_before=1,realm_after=1,class_before=resumed_role,class_after=resumed_role,
           ticket_reissued_automatically=False);completed.append(case)
     case='lifecycle/death';t=w.start(A,case);a=w.emit('death',w.id(A));b=w.emit('respawn',w.id(A))
     w.end(A,t,realm='articuno',death_seq=a,respawn_seq=b,return_feet=centre(COURTS['articuno'][1]),
@@ -100,8 +101,9 @@ def test():
     summary=accept(rs)
     assert summary['fixture_verified'] and not summary['authenticated_client_verified'] and len(summary['completed'])==19
     assert not accept(rs[:15])['fixture_verified'] and accept(rs[:15])['pending']
+    assert accept(complete_fixture(role=5,rejected=6))['fixture_verified'] # Guardian may be a rejected attempt
     assert not accept(rs[:-1])['fixture_verified'] # full activity is not a sealed audit
-    for change in ('tamper','console','replay','wrong_level','gps','untrusted_mode','op','rejoin'):
+    for change in ('tamper','console','replay','wrong_level','gps','untrusted_mode','op','rejoin','reserved_role','rejoin_class_drift','closed_nonce_replay'):
         bad=deepcopy(rs);scope=TRUST
         source=next(r for r in bad if r['event']['type']=='intent')
         room=next(r for r in bad if r['event']['type']=='result' and r['event']['payload']['observed'].get('site'))
@@ -112,12 +114,18 @@ def test():
         if change=='gps':room['event']['payload']['observed']['samples'][0]['feet']=[0,0,0];resign(bad)
         if change=='untrusted_mode':scope=dict(TRUST,mode='authenticated')
         if change=='op':bad[1]['event']['payload']['operator']=True;resign(bad)
+        if change=='reserved_role':bad=complete_fixture(role=6,rejected=5)
+        if change=='rejoin_class_drift':bad=complete_fixture(role=3,rejoin_role=2)
+        if change=='closed_nonce_replay':
+            rooms=[r['event']['payload']['observed'] for r in bad
+                   if r['event']['type']=='result' and 'site' in r['event']['payload']['observed']]
+            rooms[1]['nonce']=rooms[0]['nonce'];resign(bad)
         if change=='rejoin':
             result=next(r for r in bad if r['event']['type']=='result' and 'joined_seq' in r['event']['payload']['observed'])
             result['event']['payload']['observed']['joined_seq']=1;resign(bad)
         try:accept(bad,scope)
         except Invalid:pass
         else:raise AssertionError(change)
-    print('19 resumable fixture cases; no authenticated proof; forged console, replay, false location, stale session and altered level rejected')
+    print('19 fixture cases; no authenticated proof; reserved class, class drift, closed room nonce replay and invalid events rejected')
 
 if __name__=='__main__':test()

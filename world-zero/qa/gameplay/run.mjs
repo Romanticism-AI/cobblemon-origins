@@ -31,6 +31,7 @@ import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
+import { foldedSlateBorder } from './folded_slate_border.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { fulgarGrounding, fulgarLevelDenial } from './fulgar_grounding.mjs'
@@ -55,8 +56,9 @@ const { rawRoot, output, mode, focused,
   priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
-  stormleeTrailOnly, blackglassHoistOnly, blackglassAliasOnly, whiteoutOnly,
-  whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly, profileRestartOnly } = parseScenario(process.argv.slice(2))
+  foldedSlateBorderOnly, stormleeTrailOnly, blackglassHoistOnly, blackglassAliasOnly, whiteoutOnly,
+  whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly, stillwingWorkbenchOnly,
+  profileRestartOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -129,7 +131,7 @@ if (blackglassAliasOnly) {
   requireReviewed()
   assert.equal(actualCopperHash,replacementHash,'only the paired reviewed Blackglass replacement can be used')
 }
-if (priestAidOnly) requireReviewed()
+if (priestAidOnly || foldedSlateBorderOnly || stillwingWorkbenchOnly) requireReviewed()
 
 const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c'
 const drillPackName = 'ORIGINS-Canonical-Drills-OFF.zip'
@@ -754,11 +756,23 @@ try {
     receipt.checks.blackglassHoistWalk = await blackglassHoistWalk({ bot, command, score, check: assert.ok, waitUntil, withBearing: hoistBearingOnly })
     await quitBot(bot, bot.username)
   }
+  if (foldedSlateBorderOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.foldedSlateBorder=await foldedSlateBorder({bot,command,score,check:assert.ok,waitUntil,confirmStance})
+    await quitBot(bot,bot.username)
+  }
   if (stormleeTrailOnly) {
     receipt.scope = 'stormlee-first-hunt-trail-only'
     const { bot } = await adopt(...realms[1])
     receipt.checks.stormleeFirstHuntWalk = await firstHuntWalk({ bot, score, check: assert.ok, waitUntil })
     await quitBot(bot, bot.username)
+  }
+  if (stillwingWorkbenchOnly) {
+    const [name,code,label,home]=realms[0]
+    const {bot}=await adopt(name,code,label,home,4,'Mage')
+    receipt.checks.stillwingWorkbench=await professionTalent({bot,command,score,check:assert.ok,enable,waitUntil,
+      classId:4,capacityControl:false,talentControl:false,workbenchControl:true})
+    await quitBot(bot,bot.username)
   }
   if (profileRestartOnly) {
     const home=realms[0]

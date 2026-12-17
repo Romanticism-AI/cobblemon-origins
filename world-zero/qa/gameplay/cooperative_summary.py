@@ -8,6 +8,8 @@ from reviewed_rehearsal import PIN_FILE
 # Filename on the owned runner, expected focused scope, required evidence key.
 CASES={
   'fulgar':('Fulgar: dos jugadores, rótulos y retirada','fulgar-grounding-only','fulgarGrounding'),
+  'folded-slate':('Folded Slate: cruce natural en ambos sentidos','folded-slate-border-only','foldedSlateBorder'),
+  'stillwing-workbench':('Stillwing: capacidad, pago y reparación','stillwing-workbench-only','stillwingWorkbench'),
   'whiteout':('Whiteout: dos lectores y acuerdo con plazo','whiteout-local-articuno-survey-no-dungeon-authority','whiteoutPair'),
   'cinderline':('Cinderline: dos pistas y salidas distintas','cinderline-lost-survey-only','cinderlineLostReturn'),
   'blackglass':('Blackglass: dos caras y una reserva','blackglass-alias-only','blackglassAliasContention'),
@@ -40,7 +42,7 @@ def decision(receipt,archive_hash,scope,check):
         return 'FAIL'
     if (receipt.get('passes') is not True or receipt.get('cleanStop') is not True
             or not isinstance(receipt.get('checks'),dict)
-            or not isinstance(receipt['checks'].get(check),dict)):
+            or not isinstance(receipt['checks'].get(check),dict) or not receipt['checks'][check]):
         return 'RECIBO INCOMPLETO'
     return 'PASS'
 

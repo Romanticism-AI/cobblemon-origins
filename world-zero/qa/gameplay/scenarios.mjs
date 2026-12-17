@@ -24,6 +24,7 @@ const MODES = Object.freeze({
   warriorOnly: '--warrior-guard-only',
   guardTalentsOnly: '--front-guard-talents-only',
   alphaRosterOnly: '--alpha-roster-only',
+  foldedSlateBorderOnly: '--folded-slate-border-only',
   stormleeTrailOnly: '--stormlee-trail-only',
   blackglassHoistOnly: '--blackglass-hoist-only',
   blackglassAliasOnly: '--blackglass-alias-only',
@@ -31,6 +32,7 @@ const MODES = Object.freeze({
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',
   rogueSidestepOnly: '--rogue-sidestep-only',
+  stillwingWorkbenchOnly: '--stillwing-workbench-only',
   profileRestartOnly: '--profile-restart-only',
 })
 export const SCENARIOS = Object.freeze(Object.values(MODES))

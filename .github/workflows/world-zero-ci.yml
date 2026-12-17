@@ -967,6 +967,20 @@ jobs:
           bash world-zero/qa/gameplay/test_cinderline_lost_survey.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$d/cinderline/Cinderline-Lost-Return-OFF-v2.zip" "$RUNNER_TEMP/origins-coop-cinderline-proof.json" \
             "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Walk the exact neutral–Zapdos border both ways
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_folded_slate_border.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-folded-slate-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Exercise full Stillwing workshop output and paid repair
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_stillwing_workbench.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-stillwing-workbench-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify actual localized Meltwater bubbles and the rod-only bank hint
         timeout-minutes: 6
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
@@ -987,7 +1001,7 @@ jobs:
           LANE: ${{ matrix.lane }}
         run: |
           if [[ "$LANE" == world ]]; then
-            cases=(fulgar whiteout cinderline)
+            cases=(fulgar whiteout cinderline folded-slate stillwing-workbench)
           else
             cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep guard-talents profile-restart)
           fi

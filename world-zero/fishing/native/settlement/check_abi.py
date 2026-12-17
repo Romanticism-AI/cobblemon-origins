@@ -1,0 +1,50 @@
+"""Compile exact unregistered settlement with pinned native ABI; no server run."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+HERE=Path(__file__).resolve().parent
+sys.path[:0]=[str(HERE.parent/'psyduck'),str(HERE.parent)]
+from check_psyduck_abi import COBBLEMON, exact
+from check_reel_abi import SERVER, need
+
+
+def check(server,cobblemon,libraries,jdk):
+    exact(server,SERVER)
+    exact(cobblemon,COBBLEMON)
+    def abi(path,klass):
+        return subprocess.check_output([str(jdk/'javap'),'-c','-p','-classpath',str(path),klass],
+                                       text=True,timeout=20)
+    native=abi(server,'net.minecraft.class_1297')
+    discard=native.split('public final void method_31472();',1)[1].split('return',1)[0]
+    need(discard,'field_26999','method_5650')
+    bobber=abi(server,'net.minecraft.class_1536')
+    remove=bobber.split('public void method_5650(',1)[1].split('return',1)[0]
+    owner_bind=bobber.split('private void method_36210(',1)[1].split('return',1)[0]
+    need(remove,'aconst_null','method_36210:')
+    need(owner_bind,'method_6947:','field_7513:')
+    with TemporaryDirectory(prefix='origins-reel-settlement-') as out:
+        files=[*HERE.glob('*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
+        jars=[server,cobblemon,*libraries.rglob('*.jar')]
+        subprocess.run([str(jdk/'javac'),'-proc:none','-Werror','-Xlint:all,-classfile','--release','21',
+            '-cp',':'.join(map(str,jars)),'-d',out,*map(str,sorted(files))],check=True,timeout=35)
+        entry=abi(out,'origins.fishing.FrostpineReelSettlement$PreparedCall')
+        need(entry,'method_31472','method_35049','method_3780','field_7513','FrostpineNativeBite.readCurrent')
+        for classname in ('origins.fishing.FrostpineReelSettlement','origins.fishing.FrostpineReelSettlement$PreparedCall',
+                          'origins.fishing.ReelSettlement'):
+            d=abi(out,classname)
+            if any(word in d for word in ('createEntity','method_8649','method_6957','executeCommand','giveItem','EVENT')):
+                raise ValueError('settlement must not register, retrieve loot, or spawn')
+        test=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.ReelSettlementTest'],
+                                      text=True,timeout=10)
+    return {'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,
+            'serverBooted':False,'spawnOrReward':False,'tests':test.strip()}
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    for arg in ('server','cobblemon','libraries','jdk'): p.add_argument('--'+arg,required=True,type=Path)
+    print(json.dumps(check(**vars(p.parse_args())),indent=2))

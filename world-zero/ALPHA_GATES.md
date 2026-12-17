@@ -122,3 +122,35 @@ resolved explicitly before broad Alpha activation.
 
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.
+
+## Current private slices (same exact hosted rehearsal)
+
+The `0133227` source revision promotes optional test recipes, not player
+authority. The declared hosted edition is `865e134a…`. A different archive,
+a skipped optional case, or a green bootstrap is not accepted as its evidence.
+
+- **World:** Cinderline's authentic cursor inputs accept the raised cyan
+  clue then the gauge. The lower exit permits a retry without losing both
+  clues; a separate walk through the high exit, over its actual basalt
+  contact, closes the private survey. The two exits do not award loot or XP.
+- **Fishing:** two real Vanilla rods in the exact five-cell optional pool
+  keep their own bobbers. One natural bite appeared and expired; waiting
+  or reeling after expiry produced no reward. Shore bubbles match the
+  indicated cells and do not count as a bite. Separately, Fabric measured
+  one native unowned Psyduck in the physical envelope, removed it and
+  restored the dry cells. This is not a fish-to-encounter path, normal
+  swimming, capture, battle, or connected reward.
+- **Systems:** the loaded private effects include consenting Priest aid,
+  Rogue's physical sidestep and two Warrior talent durations under native
+  motion/effect checks. A genuine two-process clean restart retained a
+  previously earned Hunter profile and did not auto-rearm the gates.
+  These cases are not complete skill kits or authenticated multiplayer.
+- **Boot and presentation:** Fabric recognized all three homes and
+  workshop sites in one clean online-mode listener with no players. The
+  editable Rift Scepter, sprite and studio renders do not substitute for
+  matching footage of the equipped item in Minecraft.
+
+Still open: the authenticated client journal for selection/respawn and
+concurrent party authority, complete walkable campaigns and eye-level
+art review, native guardian/egg payouts, activated Bond and signature
+equipment, and all profession tiers. Keep the alpha marked incomplete.

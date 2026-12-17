@@ -196,3 +196,16 @@ autenticación Microsoft ni efectos de combate.
 ```sh
 bash world-zero/qa/gameplay/test_profile_restart.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
+
+**Folded Slate Road** focuses on the small native seam, not the whole
+Archive–Stormlee hike. A real Java 1.21.1 Adventure protocol client
+crossed all 31 consecutive dry road columns in both directions,
+including the neutral/Zapdos boundary, using only ordinary walking.
+The server confirmed both sides. One initial QA placement was recorded;
+during the 30-block out-and-back legs there were no jumps, position
+corrections, realm/class changes, or XP. Run only against an exactly
+reviewed fresh rehearsal:
+
+```sh
+bash world-zero/qa/gameplay/test_folded_slate_border.sh REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
+```

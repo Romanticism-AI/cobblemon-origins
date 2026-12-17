@@ -18,7 +18,7 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false}) {
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false}) {
   check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
   const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -131,7 +131,41 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   }
   await wantScore('owze_dur',3);
   await at(HOME);
-  await runTrigger('owxk_input',2);
+  let workbench=null;
+  const actualKit=i=>i?.name==='paper'&&i.componentMap?.get('custom_model_data')?.data===423212&&i.componentMap?.get('custom_data')?.data?.value?.stillwing?.value?.kit?.value===1;
+  if(workbenchControl) {
+    // Inputs came from the three real Frostpine trees. Fill only empty slots
+    // with inert cobblestone; this creates no valid material or output.
+    check(count('stick')===3&&count('paper')===0&&count('cobblestone')===0,'three harvested inputs, no kit before crafting');
+    const timberSlots=()=>bot.inventory.slots.slice(9,45).flatMap((i,n)=>i?.name==='stick'?[[n,i.count]]:[]);
+    const stock=JSON.stringify(timberSlots());
+    for(const [group,size] of [['hotbar',9],['inventory',27]]) {
+      for(let slot=0;slot<size;slot++) {
+        command(`execute unless items entity ${username} ${group}.${slot} * run item replace entity ${username} ${group}.${slot} with minecraft:cobblestone 64`);
+      }
+    }
+    await waitUntil(()=>bot.inventory.slots.slice(9,45).every(Boolean),'full Stillwing output inventory');
+    const spare=bot.inventory.slots.findIndex((i,n)=>n>=9&&n<36&&i?.name==='cobblestone');
+    check(spare>=9,'free only a known inert filler slot');
+    const before=[await current('owze_dur'),await current('owzp_xp'),await current('owzp_pt'),await current('owxw_r1')];
+    await runTrigger('owxk_input',2,'No timber was spent.');
+    check(JSON.stringify(timberSlots())===stock&&count('paper')===0,'full workbench preserves all three exact harvested inputs');
+    command(`item replace entity ${username} inventory.${spare-9} with minecraft:air`);
+    await waitUntil(()=>!bot.inventory.slots[spare],'one inert filler removed');
+    await sleep(400);
+    check(JSON.stringify(timberSlots())===stock&&count('paper')===0,'free space does not silently replay the denied request');
+    await runTrigger('owxk_input',2,'Both Timber units were consumed.');
+    await waitUntil(()=>actualKit(bot.inventory.slots[spare]),'genuine model 423212 kit delivered to only free slot');
+    check(count('stick')===1&&count('paper')===1,'craft charged exactly two timber, yielded one kit');
+    command(`clear ${username} minecraft:cobblestone`);
+    await waitUntil(()=>!count('cobblestone'),'only inert filler removed');
+    await runTrigger('owxk_input',2,'Bring two genuine Frostpine Timber.');
+    check(count('stick')===1&&count('paper')===1,'replayed craft with one timber changes no materials');
+    const after=[await current('owze_dur'),await current('owzp_xp'),await current('owzp_pt'),await current('owxw_r1')];
+    check(JSON.stringify(before)===JSON.stringify(after),'workbench attempts do not mint contract progress, wear, class XP or talent');
+    workbench={fullOutputPreservedThreeTimbers:true,slotReleaseDoesNotReplay:true,retryConsumesExactlyTwo:true,
+      onlyFreeSlotReceivedModel423212:true,shortStockReplayDenied:true,workbenchClassLedgerUnchanged:true};
+  } else await runTrigger('owxk_input',2);
   await waitUntil(() => count('stick')===1 && count('paper')===1,'two genuine timbers converted to exactly one repair kit');
   await at(APPROACH);
   await wantScore('owxw_r1',2);
@@ -156,7 +190,21 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   await wantScore('owzp_xp',2);
   check(await current('owzp_lv')===2 && await current('owzp_pt')===(talentControl ? 0 : 1),'second milestone does not fabricate a talent point');
   await at(HOME);
-  await bot.equip(item('paper'),'off-hand');
+  if(workbenchControl) {
+    command(`give ${username} minecraft:paper 1`); // ordinary wrong-item input, never a genuine kit.
+    const plain=await waitUntil(()=>bot.inventory.items().find(i=>i.name==='paper'&&!actualKit(i)),'plain unmarked rejected control');
+    await bot.equip(plain,'off-hand');
+    await runTrigger('owxw_contract',3,'Hold one genuine Stillwing Repair Kit');
+    check(await current('owxw_r1')===3&&await current('owzp_xp')===2&&await current('owze_dur')===3
+      && bot.inventory.slots[45]?.name==='paper'&&!actualKit(bot.inventory.slots[45])
+      && bot.inventory.items().some(actualKit),'wrong offhand paper debits nothing and pays no XP/wear');
+    workbench.plainOffhandDenied=true;
+    await bot.equip(bot.inventory.items().find(actualKit),'off-hand');
+    // Once swapped back, remove the ordinary control via its exact vanilla
+    // predicates, never a model-bearing legitimate kit.
+    command(`clear ${username} minecraft:paper[!minecraft:custom_model_data] 1`);
+    await waitUntil(()=>!bot.inventory.items().some(i=>i.name==='paper'&&!actualKit(i)),'removed only the plain control');
+  } else await bot.equip(item('paper'),'off-hand');
   await runTrigger('owxw_contract',3);
   await wantScore('owxw_r1',4);
   await wantScore('owze_dur',12);
@@ -172,6 +220,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   check(count('stick')===1 && !count('paper'),'only the legitimate unspent timber remains');
   return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
           level:3,xp:3,remainingTalentPoints:talentControl ? 1 : 2,talentL2:talentControl ? 'A' : null,
+          ...(workbench ? {workbench} : {}),
           fullInventory:capacityControl ? {inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
                          nodeUnspent:true,retryTimber:1,retryWear:1} : null,
           operatorWaypointPlacement:true,realWalkingVerified:false};
