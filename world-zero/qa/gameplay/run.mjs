@@ -8,6 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
 import { hunterAim } from './hunter_aim.mjs'
+import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
@@ -24,9 +25,11 @@ import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
-const focused = aimOnly || priestOnly
+const talentsOnly = mode === '--level-ten-talents-only'
+const moltresServiceOnly = mode === '--moltres-service-only'
+const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -137,6 +140,12 @@ try {
     await prepareStormfern({ command, enable, score, waitUntil })
     await prepareBlackglass({ command, enable, score, waitUntil })
   }
+  if (moltresServiceOnly) {
+    await prepareBlackglass({ command, enable, score, waitUntil })
+    await enable('origins_canonical_contract:operator/arm_onboarding')
+    command('scoreboard players set #moltres owxw_gate 1')
+    await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
+  }
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
@@ -222,6 +231,20 @@ try {
       bot.off('spawn', onSpawn)
     }
   }
+  if (moltresServiceOnly) {
+    const [username, , , home] = realms[2]
+    const { bot } = await adopt(...realms[2])
+    receipt.checks.moltresFirstService = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
+    await quitBot(bot, username)
+    const again = joinBot(username)
+    await again.awaiting(() => again.spawned() && near(again.bot, home), 'first service rejoin at Emberwell')
+    assert.equal(await score(username, 'owzp_lv'), 3)
+    assert.equal(await score(username, 'owzp_xp'), 3)
+    assert.equal(await score(username, 'owxw_r3'), 4)
+    assert.equal(await score(username, 'owrh_uses3'), 10)
+    receipt.checks.moltresFirstService.persistedOnReconnect = true
+    await quitBot(again.bot, username)
+  }
   if (aimOnly) {
     const client = await adopt(...realms[0])
     const readDummyHealth = async selector => {
@@ -250,6 +273,22 @@ try {
       health, consoleLine, logIndex: () => lines.length })
     await quitBot(witness.bot, witness.bot.username)
     await quitBot(caster.bot, caster.bot.username)
+  }
+  if (talentsOnly) {
+    const home = realms[0]
+    const { bot } = await adopt(...home)
+    receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+    receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
+    const branch = await levelTenTalent({ bot, score, waitUntil })
+    await quitBot(bot, bot.username)
+    const returned = joinBot(home[0])
+    await returned.awaiting(() => returned.spawned() && near(returned.bot, home[3])
+      && returned.bot.game.gameMode === 'adventure', 'rejoin at bound Stillwing checkpoint')
+    branch.persistedOnReconnect = await levelTenTalentReconnect({ ...returned, score })
+    receipt.checks.levelTenTalent = branch
+    await enable('origins_canonical_talents:operator/disarm')
+    assert.equal(await score('#talents', 'owtal_gate'), 0)
+    await quitBot(returned.bot, returned.bot.username)
   }
   for (const [username, code, name, position, roleId, role] of focused ? [] : realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)

@@ -3,6 +3,8 @@
 // player at verified feet. It never grants items, XP, skill ranks, or wear.
 const BOT = 'QAMoltres';
 const HOME = [-896,104,673];
+// Verified landmarks from the canonical first-service evidence in the rehearsal.
+const CONTRACT_POINTS = {approach:[-991,90,598],margin:[-1017,86,627]};
 const DEPOSITS = [
   {id:'basalt_shoulder',feet:[-1077,99,664],host:[-1077,99,665],grade:1},
   {id:'calcite_rib',feet:[-1032,94,713],host:[-1031,94,713],grade:2},
@@ -36,7 +38,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false}) {
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
   const current=obj=>score(BOT,obj);
   const want=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -100,6 +102,22 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
     await want('owrh_uses3',remainingUses);
     await waitUntil(()=>ore()===expectedOre,`genuine Blackglass Copper received at ${site.id}`);
   }
+  async function stage(step, level, xp, points) {
+    await want('owxw_r3',step);
+    await want('owzp_lv',level);
+    check(await current('owzp_xp')===xp&&await current('owzp_pt')===points,
+      'contract milestone respects the canonical curve and talent ledger');
+  }
+  if(firstService) {
+    await stage(0,1,0,0);
+    await trigger('owxw_contract',1,'first service circuit');
+    await trigger('owxw_contract',2,'Follow the road');
+    await stage(1,1,0,0);
+    await at(CONTRACT_POINTS.approach);
+    await stage(2,2,1,1);
+    await at(CONTRACT_POINTS.margin);
+    await stage(3,2,2,1);
+  }
   for(let j=0;j<DEPOSITS.length;j++) await mine(DEPOSITS[j],j+1,12-3*(j+1));
   check(grade(1)===2&&grade(2)===1&&grade(3)===0,'actual harvest yielded two Q1 and one Q2 tagged copper');
   await at(HOME);
@@ -151,6 +169,21 @@ export async function blackglassMastery({bot,command,score,check,waitUntil}) {
     return due===0 || (due!==null && (await score('#global','owxb_now'))>=due);
   },'first Blackglass deposit cooldown elapsed',75000);
   await mine(DEPOSITS[0],1,0);
+  if(firstService) {
+    await at(HOME);
+    await trigger('owxw_contract',3,'First service complete.');
+    await stage(4,3,3,2);
+    await want('owxw_xp_step',3);
+    await want('owrh_uses3',10);
+    await waitUntil(()=>fitting()===0,'one genuine fitting spent by the first-service order');
+    await trigger('owxw_contract',3,'Triggered [owxw_contract]');
+    await stage(4,3,3,2);
+    check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
+    return {contractAccepted:true,approachAwarded:true,marginAwarded:true,paidService:true,
+      fabricatedProgression:false,replayedServiceDenied:true,level:3,xp:3,talentPoints:2,
+      remainingPickUses:10,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false};
+  }
+
   await trigger('owrp_input',91,'Used one prepared item.');
   await want('owrh_uses3',10);
   await waitUntil(()=>!bot.inventory.slots[45]&&fitting()===0,'valid maintenance consumes exactly the one fitting');

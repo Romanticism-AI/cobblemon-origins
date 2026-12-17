@@ -28,3 +28,26 @@ python world-zero/test_canonical_talent_tree.py
 
 The pack is off by default and requires the companion canonical Class pack.
 No player session or combat is implied by offline parsing.
+
+## Level-10 branch acceptance in the private Vanilla rehearsal
+
+```sh
+bash world-zero/qa/gameplay/test_level_ten_talent.sh REHEARSAL.zip RECEIPT.json \
+  PINNED_JAVA_1.21.1_SERVER.jar --accept-eula-for-this-fixture
+```
+
+A fresh unprivileged bot chooses Articuno and Hunter, earns Stillwing's
+first service milestones and the reviewed Moraine/Iceglass survey, and
+reaches level 10 at 45 XP. Test placement at surveyed waypoints is an
+operator action, not proof of travel between them. Neither XP nor talent
+points are initialized or edited by the operator. The bot opens the
+canonical menu at Stillwing, selects level-10 B, and sees one point charged
+(8 to 7). It then attempts level-10 A and repeats B: explicit refusals
+must preserve both the earlier level-2 A choice and the remaining points.
+Levels 4 and 7 stay available; they are not prerequisites.
+
+A fresh client connection under the same disposable profile must see
+level-10 B and seven remaining points in the actual menu and in the native
+ledger. This proves selection cost, exclusivity, replay rejection and
+reconnect persistence. It does not prove restart persistence, a combat
+effect, authenticated Minecraft ownership, or Cobblemon gameplay.
