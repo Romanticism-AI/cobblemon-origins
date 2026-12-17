@@ -39,3 +39,22 @@ Output includes `Private-Reviewed-Terrain-Triple-Proof.json`, both new ZIPs
 and the three unchanged native contour receipts. This offline compiler does not
 boot a gameplay server, accept an EULA, alter the paired artifact, admit the
 triple to a gameplay runner, or verify graphical quality/authenticated Cobblemon.
+
+## Separately authorized native follow-up
+
+```sh
+bash world-zero/qa/gameplay/test_reviewed_terrain_triple.sh \
+  EXACT_TRIPLE_REHEARSAL_ZIP REPORT_JSON MOJANG_SERVER_JAR --accept-eula-for-this-fixture
+```
+
+The distinct private mode requires the pinned source archive, geometry and
+region manifest and all three literal region digests before EULA creation or
+Java startup. It runs only in a fresh disposable Vanilla Java 1.21.1 copy with
+loopback bots, using the existing level-one home/class adoption and disarming
+it at exit. Three ordinary bot sessions are sequential in the same process and
+world: Ashen Crown entrance and rim return, Iceglass descent and optics, then
+Galespine contour and six first-hit sightlines. The inherited scenarios place
+bots at the established approach points before checking movement; they do not
+walk between kingdoms. No dungeon authority, hunting, battle, reward or
+authenticated graphical client is required or claimed. The preflight test
+uses a deliberately inert Java sentinel and never boots a world.

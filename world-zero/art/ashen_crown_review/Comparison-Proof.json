@@ -1,0 +1,29 @@
+{
+  "source_view_bounds": [
+    48,
+    147,
+    -64,
+    319,
+    2096,
+    2191
+  ],
+  "sha256": {
+    "hosted_before": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+    "candidate_after": "1b69a8e24fbe70696c31df43f9f7cfbfcee349a5e33dfff9d62867c886cb722d"
+  },
+  "extracted_blocks": [
+    22186,
+    24844
+  ],
+  "added": 2658,
+  "replaced_or_removed": 0,
+  "render": "Blender 4.3.2 / Cycles CPU / 90 samples / original procedural materials / no reconstructed terrain",
+  "not_a_minecraft_capture": true,
+  "renders": {
+    "slope-before.png": "d502003f1ea2fcb26567f7ca0f3f0775cb0e78819008f273097c16f33643bf55",
+    "slope-candidate.png": "d3cb6e8f73f1b3732836c14efc5622c9ee88b818d7982b20346a36af920d048e",
+    "approach-before.png": "fa4b07b95c922f828c4e2ee6d131443510ac1f23b15e222c912eb8c21141cea2",
+    "approach-candidate.png": "77311256fd4ee4dd786ee773b8847feae191ef4697cc87063e3579692bfafe44",
+    "ORIGINS-Ashen-Crown-Comparacion-3D.jpg": "6bb4ba26b183cc85f6ebe14c475d557ff14946d10339152313be52de573e2ddb"
+  }
+}

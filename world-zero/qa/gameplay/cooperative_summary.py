@@ -7,6 +7,7 @@ from reviewed_rehearsal import PIN_FILE
 
 # Filename on the owned runner, expected focused scope, required evidence key.
 CASES={
+  'reedglass-gangboard':('Reedglass: pasarela, bloqueo y retirada','reedglass-gangboard-only','reedglassGangboard'),
   'stormcut':('Stormcut: escalada y retirada sin bloqueo','stormcut-handline-only','stormcutHandline'),
   'gathering-wear':('Extracción: el fallo no desgasta herramientas','gathering-wear-only','deferredGatheringWear'),
   'gathering-practice':('Tier I: práctica persistente sin desbloquear rangos','gathering-practice-only','gatheringPractice'),
@@ -25,6 +26,8 @@ CASES={
   'meltwater-marker':('Meltwater: burbujas y aviso en la orilla','frostpine-wet-marker-only','frostpineSurfaceMarker'),
   'priest-aid':('Priest: curación voluntaria','priest-ally-aid-only','priestAllyAid'),
   'rogue-sidestep':('Rogue: pasos laterales y obstrucciones','rogue-sidestep-only','rogueSidestep'),
+  'priest-cleanse':('Priest: limpia Slowness con consentimiento','priest-cleanse-only','priestCleanse'),
+  'hunter-talents':('Hunter: daño y recuperación distintos','hunter-aim-talents-only','hunterAimTalents'),
   'mage-burst':('Mage: daño, alcance, visión y recarga','mage-burst-only','mageBurst'),
   'guard-talents':('Warrior: diferencias de las ramas A/B','front-guard-talents-only','frontGuardTalents'),
   'profile-restart':('Hogar, clase y talento tras reinicio','profile-restart-only','cleanProfileRestart'),
@@ -96,6 +99,28 @@ def credible(check,row):
                 and all_true(row,('blockedSecondNoWear','noExtensionFromBlockedHit','naturalExpiryNoExtraWear',
                                   'abandonedCutsAndQualityReset','actualDepletionAfterCompletion',
                                   'classXpAndWorkshopRankUnchanged','noClockInjection')))
+    if check=='priestCleanse':
+        return (row.get('role')=='Priest' and row.get('realm')=='Articuno' and row.get('level')==1
+                and row.get('bondTested') is False and all_true(row,('noVolunteerRejected','wrongDebuffRejectedAndPreserved',
+                    'consentingSelfRejected','ambiguousRejected','distinctPriestAllySlownessCleared',
+                    'withdrawnAllyNotCleared','cooldownRejected','expiryByNativeTicks','oneShotConsentConsumed',
+                    'observedNativeNbt','playerHealthUnchanged','noXpAwarded','disarmed')))
+    if check=='hunterAimTalents':
+        v=row['damageAndCooldown']
+        damage=lambda k:v[k]['before']-v[k]['after']
+        return (row.get('cobblemonCombatVerified') is False and row.get('alphaBalanceApproved') is False
+                and all_true(row,('privateCandidate','officialCharacterPointsEarned','unchangedProgression','disarmed'))
+                and all(3.8<=damage(n)<=4.001 for n in ('off','measured')) and 4.8<=damage('pierced')<=5.001
+                and 165<=v['pierced']['cooldownNearStart']<=180 and 135<=v['measured']['cooldownNearStart']<=150
+                and 165<=v['missCooldown']<=180 and v['earlyRepeatDenied'] is True)
+    if check=='reedglassGangboard':
+        m,e=row['mechanics'],row['normalEscape']
+        return (m.get('forcedMoves')==0 and m.get('guardianOrRewardUsed') is False and
+                all_true(m,('bothEarnedLevel3','originallyOffAndAir','occupancyBlocked','vacancySwitched',
+                   'reloadRestoredOffAndDeferredOccupied','automaticVacantRetraction','fiveOriginalAirCellsRestored'))
+                and len(row['earned'])==2 and all(a['paidService'] is True and a['level']==3 and a['xp']==3 for a in row['earned'])
+                and e.get('teleportsOrCorrections')==0 and e.get('returnJumps')==4
+                and all_true(e,('separateDryGallery','olderRoadSeamReached','returnedToRelief','roomAuthorityUnchanged')))
     if check=='mageBurst':
         marks=row['dummyHealth']
         return (row.get('role')=='Mage' and row.get('level')==1 and row.get('stageIIBondVerified') is False

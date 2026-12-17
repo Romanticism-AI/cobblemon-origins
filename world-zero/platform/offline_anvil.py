@@ -84,19 +84,28 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False):
     sections=defaultdict(dict)
     height=[0]*256
+    solid_height=[0]*256
     for (x,y,z),material in cells.items():
         if not 0<=x<16 or not 0<=z<16 or not MIN_Y<=y<=318:
             raise ValueError('Chunk cell outside dry build envelope')
         sections[y//16][x+(z<<4)+((y%16)<<8)]=material
         col=x+(z<<4);height[col]=max(height[col],y-MIN_Y+1)
+        if not (persistent_spruce and material=='minecraft:spruce_leaves'):
+            solid_height[col]=max(solid_height[col],y-MIN_Y+1)
     encoded=[]
     for sy,voxels in sorted(sections.items()):
         palette=([AIR] if len(voxels)!=4096 else [])+sorted(set(voxels.values()))
         indices={b:i for i,b in enumerate(palette)}
-        entries=[compound([field(8,'Name',string(v))]) for v in palette]
+        def entry(v):
+            props=[]
+            if v=='minecraft:spruce_leaves' and persistent_spruce:
+                props=[field(10,'Properties',compound([field(8,k,string(val))
+                    for k,val in (('distance','7'),('persistent','true'),('waterlogged','false'))]))]
+            return compound([field(8,'Name',string(v)),*props])
+        entries=[entry(v) for v in palette]
         data=[]
         if len(palette)>1:
             values=[indices[voxels[i]] if i in voxels else indices[AIR] for i in range(4096)]
@@ -105,6 +114,7 @@ def chunk_nbt(cx,cz,cells):
         biome=compound([field(9,'palette',tag_list(8,[string('minecraft:plains')]))])
         encoded.append(compound([field(1,'Y',struct.pack('>b',sy)),field(10,'block_states',states),field(10,'biomes',biome)]))
     hm=tag_array(padded_words(height,9))
+    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce else hm
     return root([
         field(3,'DataVersion',i32(VERSION)),field(3,'xPos',i32(cx)),field(3,'zPos',i32(cz)),
         field(3,'yPos',i32(-4)),field(8,'Status',string('minecraft:full')),
@@ -113,7 +123,7 @@ def chunk_nbt(cx,cz,cells):
         field(9,'block_entities',tag_list(10,[])),field(9,'block_ticks',tag_list(10,[])),
         field(9,'fluid_ticks',tag_list(10,[])),
         field(9,'PostProcessing',tag_list(9,[tag_list(2,[]) for _ in range(24)])),
-        field(10,'Heightmaps',compound([field(12,n,hm) for n in HEIGHTS])),
+        field(10,'Heightmaps',compound([field(12,n,below_leaves if n=='MOTION_BLOCKING_NO_LEAVES' else hm) for n in HEIGHTS])),
         field(10,'structures',compound([field(10,'starts',b'\0'),field(10,'References',b'\0')])),
     ])
 
@@ -126,13 +136,13 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset()):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False):
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)
     if not extra<={'moss_block'}:
         raise ValueError('Unreviewed opt-in full-cube palette')
-    allowed=sparse.DRY|extra
+    allowed=sparse.DRY|extra|({'spruce_leaves','spruce_log'} if persistent_spruce else set())
     stream=NBT(raw);c=stream.root()
     if stream.s.read(1) or (c.get('DataVersion'),c.get('xPos'),c.get('zPos'),c.get('yPos'),c.get('Status'))!=(VERSION,cx,cz,-4,'minecraft:full'):
         raise ValueError('Chunk identity/version mismatch')
@@ -146,6 +156,10 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset()):
         p=s['block_states'];pal=[i['Name'] for i in p['palette']]
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
+        for entry in p['palette']:
+            if entry['Name']=='minecraft:spruce_leaves' and (not persistent_spruce or
+                    entry.get('Properties')!={'distance':'7','persistent':'true','waterlogged':'false'}):
+                raise ValueError('New spruce leaves must be persistent, dry and fully specified')
         if len(pal)==1:
             if 'data' in p:raise ValueError('Single palette must be implicit')
             values=(0,)*4096
@@ -158,12 +172,16 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset()):
                 x=i&15;z=(i>>4)&15;y=sy*16+(i>>8)
                 cells[x,y,z]=m
     heights=[0]*256
-    for x,y,z in cells:
+    solid_heights=[0]*256
+    for (x,y,z),m in cells.items():
         i=x+16*z;heights[i]=max(heights[i],y-MIN_Y+1)
+        if not (persistent_spruce and m=='minecraft:spruce_leaves'):
+            solid_heights[i]=max(solid_heights[i],y-MIN_Y+1)
     if set(c['Heightmaps'])!=set(HEIGHTS):
         raise ValueError('Incomplete heightmaps')
-    for raw_height in c['Heightmaps'].values():
-        if decode_words(raw_height,9,256)!=heights:raise ValueError('Heightmap differs from authored dry solids')
+    for name,raw_height in c['Heightmaps'].items():
+        expected=solid_heights if name=='MOTION_BLOCKING_NO_LEAVES' else heights
+        if decode_words(raw_height,9,256)!=expected:raise ValueError('Heightmap differs from authored solids')
     return cells
 
 

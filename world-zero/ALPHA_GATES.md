@@ -183,6 +183,26 @@ The exact hosted copy now also passed the entire **Threshold Archive
 → Stormlee Sanctuary → Threshold Archive** native Vanilla trip, at 1,337
 route blocks each way and zero corrections. The complete 21-case core
 suite also passed again on that hosted archive after distinguishing
-the Gantry setup acknowledgement from ordinary motion. The approved
-scope does not extend to the full sanctuary trips of the other two
-realms, authenticated accounts or native battle/reward systems.
+the Gantry setup acknowledgement from ordinary motion. Subsequently,
+the exact same baseline passed the full native journeys to Stillwing
+(1,539 per direction) and Emberwell (1,616 per direction). The three
+routes are independently witnessed, not a single authenticated party;
+they do not validate native battle/reward systems or graphical polish.
+
+### Native terrain footprint is not a territorial reservation
+
+`qa/realm_footprint.py` counts occupied x/z columns from the exact hosted
+Anvil. It counts a cliff column once, even when it has many solid layers.
+The current baseline has **181,993** authored columns in Articuno,
+**210,500** in Zapdos, and **231,700** in Moltres. The largest existing
+footprint is about **27%** larger than the smallest, while the original
+reserved masks have a gap of about **11%**. Only about **2.6–3.3%** of each
+reserved realm has authored columns. This is evidence of the authored
+footprint, not the remaining workload in percent, how much a player can
+reach, travel time, or map quality.
+
+The next appropriate allocation is meaningful Articuno terrain that makes
+an existing route or hunt better. A wider rectangular pad would improve a
+number while making the world worse. Keep the original border shapes and
+check each addition against real entrances, reciprocal routes and usable
+habitat.

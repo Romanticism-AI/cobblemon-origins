@@ -274,6 +274,17 @@ for authenticated Cobblemon.
 bash world-zero/qa/gameplay/test_archive_walk_to_realm_home.sh zapdos EXACT_HOSTED_REHEARSAL_ZIP REPORT_JSON PINNED_OFFICIAL_SERVER_JAR --accept-eula-for-this-fixture
 ```
 
-The launcher also accepts `articuno` and `moltres` against their exact
-route plans. That support is not evidence that either full walk has
-already passed.
+The same launcher independently passed the exact **Stillwing Sanctuary**
+route (1,539 transitions each way) and **Emberwell Sanctuary** route
+(1,616 each way). All three actual clients returned to the same planted
+starting anchor; no commands moved them after preparation. Across the
+six legs, the exact receipts record 8,984 route transitions and 150
+server-confirmed stances, with class/realm/XP unchanged. This travel
+evidence doesn't determine visual polish, quest content or the
+proportion of the whole reserve already authored.
+
+To validate the three complete receipts together without opening a game:
+
+```sh
+python3 world-zero/qa/gameplay/full_hike_summary.py --articuno ARTICUNO.json --zapdos ZAPDOS.json --moltres MOLTRES.json
+```

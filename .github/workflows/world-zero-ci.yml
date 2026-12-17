@@ -267,12 +267,14 @@ jobs:
           path: ${{ runner.temp }}/origins-alpha-bond-gap.json
           retention-days: 14
           if-no-files-found: error
-      - name: Verify the separate Priest and Rogue court drills
+      - name: Verify the separate Priest and Rogue court candidates
         run: |
           ORIGINS_ARRIVAL_PROOF=world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json \
             python3 world-zero/combat/test_private_priest_aid.py
           ORIGINS_ARRIVAL_PROOF=world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json \
             python3 world-zero/combat/test_private_rogue_sidestep.py
+          ORIGINS_ARRIVAL_PROOF=world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json \
+            python3 -m unittest discover -s world-zero/combat -p test_private_priest_cleanse.py
           mkdir "$RUNNER_TEMP/origins-priest-aid-source"
           cp world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json "$RUNNER_TEMP/origins-priest-aid-source/"
           python3 world-zero/combat/private_priest_aid.py "$RUNNER_TEMP/origins-priest-aid-source/Canonical-Arrival-Proof.json" \
@@ -335,6 +337,27 @@ jobs:
           path: ${{ runner.temp }}/origins-stormcut
           retention-days: 14
           if-no-files-found: error
+      - name: Build the standalone Reedglass gangboard for the same exact hosted source
+        if: steps.stormcut.outputs.match == 'yes'
+        run: |
+          base=world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
+          d=world-zero/build/dungeons/reedglass
+          out="$RUNNER_TEMP/origins-reedglass-gangboard"
+          mkdir "$out"
+          python3 world-zero/continental/test_reedglass_gangboard.py "$d/Reedglass-Sluice-L3-Sparse-Job.json" \
+            "$d/Reedglass-Sluice-L3-Proof.json" "$base"
+          python3 world-zero/continental/reedglass_gangboard.py "$d/Reedglass-Sluice-L3-Sparse-Job.json" \
+            "$d/Reedglass-Sluice-L3-Proof.json" "$base" "$out/Reedglass-Gangboard-OFF-v2.zip" \
+            > "$out/Reedglass-Gangboard-Geometry.json"
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack "$out/Reedglass-Gangboard-OFF-v2.zip" --java java
+      - uses: actions/upload-artifact@v4
+        if: steps.stormcut.outputs.match == 'yes'
+        with:
+          name: ORIGINS-Reedglass-Gangboard-Private
+          path: ${{ runner.temp }}/origins-reedglass-gangboard
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -352,6 +375,18 @@ jobs:
         with:
           name: ORIGINS-Front-Guard-Talent-Candidate-OFF
           path: ${{ runner.temp }}/Front-Guard-Talent-Trial-OFF.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify the off-by-default Hunter talent alternatives
+        run: |
+          h=world-zero/build/hunts
+          ORIGINS_HUNTS="$h" python3 -m unittest discover -s world-zero/combat -p test_hunter_aim_talent_trial.py
+          python3 world-zero/combat/hunter_aim_talent_trial.py --proof "$h/Frostpine-Hollow-Proof.json" \
+            --job "$h/Frostpine-Hollow-Sparse-Job.json" --out "$RUNNER_TEMP/Hunter-Aim-Talent-Trial-OFF.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Hunter-Aim-Talent-Candidate-OFF
+          path: ${{ runner.temp }}/Hunter-Aim-Talent-Trial-OFF.zip
           retention-days: 14
           if-no-files-found: error
       - name: Compare realm reservations and authored approach parity separately
@@ -837,7 +872,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [world, systems, mobility]
+        lane: [world, systems, mobility, combat]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -889,12 +924,12 @@ jobs:
           name: ORIGINS-Meltwater-Private-Hydrology-OFF
           path: ${{ runner.temp }}/origins-coop/meltwater
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'combat'
         with:
           name: ORIGINS-Private-Class-Drills-and-Court-Proof
           path: ${{ runner.temp }}/origins-coop/priest
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'combat'
         with:
           name: ORIGINS-Front-Guard-Talent-Candidate-OFF
           path: ${{ runner.temp }}/origins-coop/guard
@@ -908,6 +943,16 @@ jobs:
         with:
           name: ORIGINS-Stormcut-Handline-Private
           path: ${{ runner.temp }}/origins-coop/stormcut
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.edition == 'github-five-roles-clinker' && matrix.lane == 'world'
+        with:
+          name: ORIGINS-Reedglass-Gangboard-Private
+          path: ${{ runner.temp }}/origins-coop/reedglass-gangboard
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.edition == 'github-five-roles-clinker' && matrix.lane == 'combat'
+        with:
+          name: ORIGINS-Hunter-Aim-Talent-Candidate-OFF
+          path: ${{ runner.temp }}/origins-coop/hunter-talents
       - name: Prepare locked Minecraft server and unprivileged clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
@@ -958,7 +1003,7 @@ jobs:
             "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --rod-baseline
       - name: Exercise a real Priest heal with explicit volunteer and unchanged bystander
         timeout-minutes: 6
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_priest_ally_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -966,7 +1011,7 @@ jobs:
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
       - name: Verify grounded Rogue sidestep and solid obstruction refusals
         timeout-minutes: 5
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_rogue_sidestep.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -974,18 +1019,34 @@ jobs:
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
       - name: Exercise Mage Burst damage and exact target eligibility
         timeout-minutes: 6
-        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_mage_burst.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-mage-burst-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify the different effects of two genuinely earned Warrior talents
         timeout-minutes: 7
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_front_guard_talents.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$d/guard/Front-Guard-Talent-Trial-OFF.zip" "$RUNNER_TEMP/origins-coop-guard-talents-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Check single-target consenting Priest cleanse on native effects
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_priest_cleanse.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-priest-cleanse-proof.json" "$d/server.jar" \
+            "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
+      - name: Verify actual Hunter damage and recovery choice effects
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_hunter_aim_talents.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/hunter-talents/Hunter-Aim-Talent-Trial-OFF.zip" "$RUNNER_TEMP/origins-coop-hunter-talents-proof.json" \
             "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify a native bite and deliberately empty manual reel
         timeout-minutes: 6
@@ -1045,6 +1106,14 @@ jobs:
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_archive_walk_to_border.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-archive-zapdos-hike-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Rehearse the real Reedglass crossings, occupied reload and dry escape
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_reedglass_gangboard.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/reedglass-gangboard/Reedglass-Gangboard-OFF-v2.zip" "$RUNNER_TEMP/origins-coop-reedglass-gangboard-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
       - name: Exercise full Stillwing workshop output and paid repair
         timeout-minutes: 6
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
@@ -1087,11 +1156,13 @@ jobs:
           LANE: ${{ matrix.lane }}
         run: |
           if [[ "$LANE" == world ]]; then
-            cases=(fulgar whiteout cinderline stillwing-workbench stormfern-lease)
+            cases=(fulgar whiteout cinderline reedglass-gangboard stillwing-workbench stormfern-lease)
           elif [[ "$LANE" == mobility ]]; then
             cases=(gantry archive-borders archive-zapdos-hike stormcut)
+          elif [[ "$LANE" == combat ]]; then
+            cases=(priest-aid priest-cleanse rogue-sidestep mage-burst guard-talents hunter-talents)
           else
-            cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep mage-burst guard-talents gathering-practice gathering-wear profile-restart)
+            cases=(blackglass meltwater bite meltwater-marker gathering-practice gathering-wear profile-restart)
           fi
           python3 world-zero/qa/gameplay/cooperative_summary.py "$RUNNER_TEMP/origins-coop-fixture.json" \
             "$RUNNER_TEMP" "${cases[@]}" >> "$GITHUB_STEP_SUMMARY"
