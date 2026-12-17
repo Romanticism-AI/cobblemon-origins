@@ -21,15 +21,17 @@ import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
+import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
 const talentsOnly = mode === '--level-ten-talents-only'
 const moltresServiceOnly = mode === '--moltres-service-only'
-const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly
+const zapdosServiceOnly = mode === '--zapdos-service-only'
+const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--zapdos-service-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -146,6 +148,12 @@ try {
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
+  if (zapdosServiceOnly) {
+    await prepareStormfern({ command, enable, score, waitUntil })
+    await enable('origins_canonical_contract:operator/arm_onboarding')
+    command('scoreboard players set #zapdos owxw_gate 1')
+    await waitUntil(async () => (await score('#zapdos', 'owxw_gate')) === 1, 'Zapdos first service gate armed')
+  }
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
@@ -245,6 +253,21 @@ try {
     receipt.checks.moltresFirstService.persistedOnReconnect = true
     await quitBot(again.bot, username)
   }
+  if (zapdosServiceOnly) {
+    const [username, , , home] = realms[1]
+    const { bot } = await adopt(...realms[1])
+    receipt.checks.zapdosFirstService = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
+    await quitBot(bot, username)
+    const again = joinBot(username)
+    await again.awaiting(() => again.spawned() && near(again.bot, home), 'first service rejoin at Stormlee')
+    assert.equal(await score(username, 'owzp_lv'), 3)
+    assert.equal(await score(username, 'owzp_xp'), 3)
+    assert.equal(await score(username, 'owzp_pt'), 2)
+    assert.equal(await score(username, 'owxw_r2'), 4)
+    assert.equal(await score(username, 'owrh_uses2'), 11)
+    receipt.checks.zapdosFirstService.persistedOnReconnect = true
+    await quitBot(again.bot, username)
+  }
   if (aimOnly) {
     const client = await adopt(...realms[0])
     const readDummyHealth = async selector => {
@@ -293,6 +316,7 @@ try {
   for (const [username, code, name, position, roleId, role] of focused ? [] : realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
+    if (code === 3) receipt.checks.emberwellFirecrest = await emberwellFirecrest({ bot, command, check: assert.ok, waitUntil })
     receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
     if (code === 1) {
       receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })

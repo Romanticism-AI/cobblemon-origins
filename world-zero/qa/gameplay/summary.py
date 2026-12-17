@@ -41,6 +41,7 @@ def summary(vanilla, fabric):
         ('stormleeFirstHuntWalk', 'Stormlee: tramo a pie al Levee Desk, sin salto ni XP', None),
         ('reedglassDatum', 'Reedglass: baliza en línea de visión desde dos puntos del camino', None),
         ('rushwaterFloodscar', 'Rushwater: marca visible desde tres posiciones nativas', None),
+        ('emberwellFirecrest', 'Emberwell: cabeza y dos alas visibles desde llegada y patio', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
         ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
     ]:
@@ -90,6 +91,13 @@ def summary(vanilla, fabric):
                           and len(witnesses) == 3
                           and all(isinstance(row, dict) and row.get('firstHitTie') is True
                                   and row.get('lookAwayRejected') is True for row in witnesses))
+            elif key == 'emberwellFirecrest':
+                witnesses = case.get('witnesses')
+                views = {row.get('from'): row.get('firstHitParts') for row in witnesses
+                         if isinstance(row, dict)} if isinstance(witnesses, list) else {}
+                passed = (case.get('nativeArrivalFirstView') is True
+                          and all(views.get(point) == ['head', 'leftQuill', 'rightQuill']
+                                  for point in ('arrivalPad', 'forecourt')))
             elif key == 'cinderlineWalk':
                 passed = (case.get('teleportsOrCorrectionsDuringWalk') == 0
                           and case.get('horizontalSpan', 0) >= 30 and len(case.get('legs', [])) == 2

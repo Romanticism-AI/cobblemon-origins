@@ -55,5 +55,13 @@ transactional ledger to the mailbox: replay after a lost acknowledgement
 delivers one mailbox receipt, and an empty roll cannot be repeated for a prize.
 No connector to a live player's inventory is installed.
 
+The first paid service has now been exercised in all three realms by native
+Vanilla protocol clients. Articuno uses two real timbers for its kit; Moltres
+crafts and consumes a Cistern Fitting; Zapdos crafts a Stormfern Wrap from
+real harvests and consumes it once to repair the shears. Landing at the two
+reviewed field positions was fixture setup, not a walk. Each reached level 3
+without operator-issued XP. This is not the full profession economy or a
+Cobblemon playtest.
+
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

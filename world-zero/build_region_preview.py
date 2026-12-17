@@ -14,6 +14,7 @@ sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
+from moltres.emberwell_firecrest import compose as emberwell_firecrest
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from moltres.scoria_survey_gantry import compose as scoria_survey
 from zapdos.rushwater_chalk_scar import compose as rushwater_chalk_scar
@@ -97,6 +98,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         dry.update(unpack(info))
     for _,source in neutral_pairs:
         dry.update(unpack(json.loads(source.read_text())))
+    firecrest=emberwell_firecrest(continent/'Continental-Masks.json.gz',
+                                 landmarks/'emberwell_court.json',landmarks/'Emberwell-Court-Proof.json',dry)
+    dry.update(unpack(firecrest[0]))
     overlay=None
     if hunts:
         overlay=ember_wayfinding(continent/'Continental-Masks.json.gz',
@@ -146,6 +150,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     del dry
     with TemporaryDirectory(prefix='origins-native-wayfinding-') as tmp:
         export_jobs=list(jobs)
+        relief=Path(tmp)/'Emberwell-Firecrest-Sparse-Job.json'
+        relief.write_text(json.dumps(firecrest[0],separators=(',',':'))+'\n')
+        export_jobs.append(relief)
         if overlay:
             wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
             wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
@@ -178,6 +185,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions)-bool(survey),
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
     if stormlee_route:summary[STORMLEE_TRAIL]=stormlee_route
+    summary['emberwell_firecrest']=firecrest[1]
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if chalk:summary['rushwater_chalk_scar']=chalk[1]

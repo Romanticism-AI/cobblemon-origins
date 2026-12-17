@@ -4,6 +4,8 @@
 // sites. No inventory, XP, profession, or wear ledger is written by console.
 const BOT = 'QAZapdos';
 const HOME = [672, 79, 290];
+// Points from the exact canonical first-service proof in the rehearsal.
+const CONTRACT_POINTS = {approach:[919,69,615],margin:[959,67,612]};
 const PATCHES = [
   {feet:[923,70,568],host:[923,70,567]},
   {feet:[928,71,580],host:[929,71,580]},
@@ -37,7 +39,7 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil}) {
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false}) {
   check(bot.username===BOT && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
   const current=obj=>score(BOT,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -71,6 +73,26 @@ export async function stormfernMastery({bot,command,score,check,waitUntil}) {
   await bot.equip(inventory('shears',423230)[0],'hand');
   await waitUntil(()=>Boolean(bot.heldItem&&matches(bot.heldItem,'shears',423230)),'genuine shears equipped');
 
+  async function stage(step, level, xp, points) {
+    await wantScore('owxw_r2',step);
+    await wantScore('owzp_lv',level);
+    check(await current('owzp_xp')===xp&&await current('owzp_pt')===points,
+      'contract milestone respects the canonical curve and talent ledger');
+  }
+  if(firstService) {
+    await stage(0,1,0,0);
+    await trigger('owxw_contract',1,'first service circuit');
+    await trigger('owxw_contract',2,'Follow the road');
+    await stage(1,1,0,0);
+    await at(CONTRACT_POINTS.approach);
+    await stage(2,2,1,1);
+    await at(CONTRACT_POINTS.margin);
+    await stage(3,2,2,1);
+    await at(HOME);
+    await trigger('owxw_contract',3,'Hold one genuine Stormfern Wrap');
+    await stage(3,2,2,1);
+    check(await current('owrh_uses2')===12,'unpaid contract leaves untouched shears and cannot finish');
+  }
   for(let i=0;i<PATCHES.length;i++) {
     const site=PATCHES[i],pos=marker(site);
     await at(site.feet);
@@ -112,6 +134,25 @@ export async function stormfernMastery({bot,command,score,check,waitUntil}) {
   // could also mean the trigger never fired.
   await trigger('owrp_input',21,CLEAR);
   check(fiber()===1&&wrap()===1&&await current('owrp_2_art')===1,'insufficient-stock attempt cannot produce a wrap or practice');
+  if(firstService) {
+    check(await current('owrh_uses2')===3,'nine actual strikes wore shears down to three uses');
+    check(await current('owzp_lv')===2&&await current('owzp_xp')===2,'crafting did not mint contract XP');
+    await bot.equip(inventory('paper',423241)[0],'off-hand');
+    const heldWrap=()=>Boolean(bot.inventory.slots[45]&&matches(bot.inventory.slots[45],'paper',423241));
+    await waitUntil(heldWrap,'genuine crafted Stormfern Wrap in offhand');
+    await trigger('owxw_contract',3,'First service complete.');
+    await stage(4,3,3,2);
+    await wantScore('owxw_xp_step',3);
+    await wantScore('owrh_uses2',11);
+    await waitUntil(()=>!heldWrap()&&wrap()===0,'one genuine wrap spent by the first-service order');
+    await trigger('owxw_contract',3,'Triggered [owxw_contract]');
+    await stage(4,3,3,2);
+    check(await current('owrh_uses2')===11&&fiber()===1&&!heldWrap()&&wrap()===0,
+      'replay changes neither wear nor stock; unrelated fiber remains');
+    return {contractAccepted:true,approachAwarded:true,marginAwarded:true,unpaidServiceDenied:true,paidService:true,
+      fabricatedProgression:false,replayedServiceDenied:true,level:3,xp:3,talentPoints:2,
+      remainingShearsUses:11,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false};
+  }
   await trigger('owrp_input',31,'Reedlock Poultice Q1 crafted.');
   await waitUntil(()=>fiber()===0&&wrap()===0&&poultice()===1,'one real fiber and wrap consumed for one genuine Reedlock Poultice');
   await wantScore('owrp_2_alch',1);

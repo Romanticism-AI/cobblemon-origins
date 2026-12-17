@@ -322,6 +322,18 @@ jobs:
           path: ${{ runner.temp }}/origins-moltres-first-service-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Complete the paid Zapdos service in a disposable vanilla fixture
+        run: |
+          bash world-zero/qa/gameplay/test_zapdos_service.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-zapdos-first-service-proof.json" - --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Zapdos-First-Service-Evidence
+          path: ${{ runner.temp }}/origins-zapdos-first-service-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players
         run: |
           B="$RUNNER_TEMP/origins-fabric-native"
