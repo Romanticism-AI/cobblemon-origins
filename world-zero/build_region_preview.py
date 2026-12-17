@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/'continental'))
 from threshold_archive import ARCHIVE
 from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
+from world_waypoints import attest, candidates
 
 
 def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None):
@@ -32,6 +33,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         if {json.loads(p.read_text())['job_id'] for p in new_hunts}!={'frostpine_hollow','rushwater_flats','ember_scrape'}:
             raise ValueError('Three exact starter geometry pockets required')
         jobs.extend(new_hunts)
+    dungeon_rows=[]
     interior_rooms=[]
     interior_count=0
     if dungeons:
@@ -47,10 +49,12 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                 raise ValueError(f'Unexpected dungeon job: {job}')
         if len(djobs)!=len(expected):
             raise ValueError('Missing exact interior geometry')
-        for site in dproof['rooms']:
+        dungeon_rows=dproof['rooms']
+        for site in dungeon_rows:
             interior_rooms.extend(tuple(p) for p in site['rooms'])
         interior_count=len(dproof['rooms'])
         jobs.extend(djobs)
+    field_waypoints={}
     field_positions=[]
     field_count=0
     if fields:
@@ -63,7 +67,8 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             j=json.loads(raw)['job_id']
             if sha256(raw).hexdigest()!=fw['sources'][j]['sha256']:
                 raise ValueError(f'Unexpected wilderness job: {j}')
-        field_count=len(fw['visited_waypoints'])
+        field_waypoints=fw['visited_waypoints']
+        field_count=len(field_waypoints)
         if field_count not in (3,6):
             raise ValueError('Expected three or six reviewed wilderness fields')
         for points in fw['visited_waypoints'].values():field_positions.extend(tuple(p) for p in points)
@@ -91,8 +96,11 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
            'emberwell':tuple(new_proof['emberwell']['arrival'])}
     milestones=[tuple(anchor) for route in old_proof['verified_emitted_dry_chain'].values()
                 for anchor in route['candidate_anchors'][1:]]
+    waypoints=candidates(sites,hunts,dungeon_rows,field_waypoints)
     main=independent_walk(dry,ARCHIVE,sites['stillwing'],
-                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms,*field_positions])
+                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms,*field_positions,
+                          *(tuple(w['feet']) for w in waypoints)])
+    waypoints=attest(waypoints,dry,main['checked_decision_sites'])
     distances={'stillwing':main['shortest_four_neighbour_steps']}
     distances.update({k:v['approach_steps'] for k, v in
                       zip(('stormlee','emberwell'),main['checked_decision_sites'])})
@@ -114,7 +122,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
                    wilderness_fields=field_count,wilderness_walk_points=len(field_positions),
-                   complete_campaign_runtime=False)
+                   complete_campaign_runtime=False,waypoints=waypoints)
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

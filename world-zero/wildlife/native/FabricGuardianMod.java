@@ -62,8 +62,8 @@ public final class FabricGuardianMod implements ModInitializer {
         }
     }
     static void verifyRoomProof(Path proof,Path job) throws IOException,NoSuchAlgorithmException {
-        requireHash(proof,65536,"dcc8ac996851e8cb2fd19d2caba432d685b1b028a2add74e86f1b3a10fbf12a7");
-        requireHash(job,262144,"dc38b662eb5f2635c08c66b065d9f70f6a74bff8ac33577af15345f965ea5b43");
+        requireHash(proof,65536,"ae20220aced1673750f41c857d1654349453fcd5a4e9cf46a65f7304cac67be9");
+        requireHash(job,262144,"1d54c70e746aa436f6bd973891109defe657c0130c4100062da4a9cd787b9a8e");
     }
     static void requireHash(Path p,int max,String digest) throws IOException,NoSuchAlgorithmException {
         if (!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>max) throw new IOException("invalid room evidence");

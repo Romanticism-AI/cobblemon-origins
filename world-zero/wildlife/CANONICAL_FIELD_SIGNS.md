@@ -1,0 +1,25 @@
+# ORIGINS: Field Signs for the canonical hunt pockets
+
+This private, dormant datapack **adds a scout action, not a spawn or aggression system**. An issued Adventure character of the local realm can read a ground clue and check whether the area's species is roaming within 12 blocks of that sign. It doesn't point at an individual or imply a clear line of sight; absence means no eligible native entity detected at that moment, not an empty spawn table. It never alters animals, starts battles or issues rewards or XP.
+
+| Pocket | Site feet coordinates | Reading |
+|---|---|---|
+| Frostpine Hollow | `-1294 105 -455`, `-1276 105 -440` | Snow beds and low ledges; look for Swinub and avoid crowding them. |
+| Rushwater Flats | `925 70 571`, `942 70 576` | Dry ledges and the bend; look for territorial Spearow from the bank. |
+| Ashford Ember Scrape | `-1004 87 619`, `-1012 86 623` | Shaded rock benches; look for Numel without blocking the retreat. |
+
+Read with `/trigger owfs_read` within about one block of a sign, with a six-second in-game cooldown. Clues differ at the two stands; the read reports actual local presence only if the pinned Cobblemon root NBT identifies an eligible live specimen. No owner, trainer, fainted entity or specimen in a battle counts. The text describes approved behavior design; this pack does not change native Pokémon AI. Tools, loot, registry spawns and combat are out of scope.
+
+## Private package and regression path
+
+Build from evaluated canonical inputs:
+
+```sh
+python world-zero/wildlife/canonical_field_signs.py \
+  --catalog "$B/catalog.json" --routes "$B/continent/Continental-Routes.json" \
+  --hunts "$B/hunts" --out "$B/ORIGINS-Field-Signs-OFF.zip" \
+  --parser-fixture "$B/Field-Signs-PARSER-DO-NOT-INSTALL.zip"
+ORIGINS_CANONICAL_ROOT="$B" python world-zero/wildlife/test_canonical_field_signs.py
+```
+
+The stock parser fixture substitutes only three Cobblemon type selectors with an existing vanilla type and strips auto-run tags. It validates commands, not native behavior, and is **not** a deployable substitute. Install only the native experiment into an isolated Fabric instance that already contains the canonical map and birth/arrival pack. The operator may arm the feature via `origins_field_signs:operator/arm` only once that canonical gate is ready. Coordinates, exact support blocks and clearance are rechecked. Reload or disarm clears queued requests. To prove the live trail, have admitted clients from each realm check a matching sign with and without a native nearby specimen, then verify no owned, fighting or fainted specimen counts. No authenticated client was used to build this package.

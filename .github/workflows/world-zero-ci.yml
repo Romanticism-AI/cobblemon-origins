@@ -180,10 +180,16 @@ jobs:
             world-zero/build/crosswind/ORIGINS-Crosswind-Survey-OFF.zip
       - name: Verify the assembled private canonical runtime
         run: |
+          ORIGINS_EVIDENCE_ROOT=world-zero/build ORIGINS_CANONICAL_ROOT=world-zero/build \
+            python3 -m unittest discover -s world-zero -p 'test_canonical_*.py'
+          ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 world-zero/wildlife/test_canonical_field_signs.py
+          ORIGINS_EVIDENCE_ROOT=world-zero/build python3 world-zero/moltres/test_canonical_blackglass.py
           python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
             --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
-            --evidence-root world-zero/build
+            --evidence-root world-zero/build \
+            --region-proof world-zero/build/regions/Region-Preview-Verification.json
       - name: Verify the inactive three-realm playtest alternative
         run: |
           python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \

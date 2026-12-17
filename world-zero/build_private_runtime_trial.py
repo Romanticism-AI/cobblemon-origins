@@ -21,7 +21,7 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None):
     output.mkdir(parents=True,exist_ok=False)
     realms,archive=inputs(landmarks,neutral)
     arrival=output/'ORIGINS-Canonical-Arrival-OFF.zip'
@@ -50,6 +50,7 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             if path.is_file():zip_item(z,path.relative_to(solo_source).as_posix(),path.read_bytes())
     archives=[arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo]
     client_assets=[]
+    parser_substitutions={}
     if evidence_root:
         issuer=output/'ORIGINS-Canonical-Tools-OFF.zip'
         command(ROOT/'canonical_tool_issue.py',issuer,'--evidence-root',evidence_root)
@@ -64,6 +65,11 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         timber=output/'ORIGINS-Canonical-Frostpine-OFF.zip'
         command(ROOT/'canonical_frostpine.py',timber,'--evidence-root',evidence_root)
         archives.append(timber)
+        for name,script in (('Stormfern','canonical_stormfern.py'),
+                            ('Blackglass-Copper','moltres/canonical_blackglass.py')):
+            regional=output/f'ORIGINS-Canonical-{name}-OFF.zip'
+            command(ROOT/script,regional,'--evidence-root',evidence_root)
+            archives.append(regional)
         service=output/'ORIGINS-Canonical-Starter-Service-OFF.zip'
         command(ROOT/'canonical_starter_contracts.py',service,'--evidence-root',evidence_root)
         archives.append(service)
@@ -74,14 +80,26 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         command(ROOT/'combat/canonical_drills.py','--proof',evidence_root/'hunts/Frostpine-Hollow-Proof.json',
                 '--job',evidence_root/'hunts/Frostpine-Hollow-Sparse-Job.json','--out',drills)
         archives.append(drills)
+        signs=output/'ORIGINS-Field-Signs-OFF.zip'
+        fixture=output/'Field-Signs-PARSER-DO-NOT-INSTALL.zip'
+        command(ROOT/'wildlife/canonical_field_signs.py','--catalog',catalog,
+                '--routes',evidence_root/'continent/Continental-Routes.json','--hunts',evidence_root/'hunts',
+                '--out',signs,'--parser-fixture',fixture)
+        archives.append(signs)
+        parser_substitutions[signs]=fixture
+    if region_proof:
+        discovery=output/'ORIGINS-Canonical-Discovery-OFF.zip'
+        command(ROOT/'canonical_discovery.py',discovery,'--region-proof',region_proof)
+        archives.append(discovery)
     if java:
         if not core:
             raise ValueError('Parser-check requires already built exact World Zero reference core')
         args=[ROOT/'qa/verify_with_minecraft.py',core,'--java',java]
         if server_jar:args+=['--server-jar',server_jar]
-        for path in archives:args+=['--addon-pack',path]
+        for path in archives:args+=['--addon-pack',parser_substitutions.get(path,path)]
         command(*args)
     report={'schema':'origins/private-runtime-trial/1','verified_native_parser':bool(java),
+            'parser_syntax_only_substitutions':[p.name for p in parser_substitutions],
             'live_server':False,'live_client':False,'all_default_gates_unarmed':True,
             'unverified':['authenticated roster issuance','Pokémon battles','boss victory','rewards','respawn playtest'],
             'tested_sites':list(json.loads(placement.read_text())['rooms']),
@@ -97,6 +115,11 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         zip_item(z,'READ-ARRIVAL.md',(ROOT/'CANONICAL_ARRIVAL.md').read_bytes())
         zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())
         zip_item(z,'READ-SOLO-ADMISSION.md',(ROOT/'encounters/starter/SOLO_ADMISSION.md').read_bytes())
+        if region_proof:zip_item(z,'READ-DISCOVERY.md',(ROOT/'CANONICAL-DISCOVERY.md').read_bytes())
+        if parser_substitutions:zip_item(z,'READ-FIELD-SIGNS.md',(ROOT/'wildlife/CANONICAL_FIELD_SIGNS.md').read_bytes())
+        if evidence_root:
+            zip_item(z,'READ-STORMFERN.md',(ROOT/'CANONICAL-STORMFERN.md').read_bytes())
+            zip_item(z,'READ-BLACKGLASS-COPPER.md',(ROOT/'moltres/CANONICAL_BLACKGLASS.md').read_bytes())
     return report
 
 
@@ -108,5 +131,6 @@ if __name__=='__main__':
     p.add_argument('--java')
     p.add_argument('--server-jar',type=Path)
     p.add_argument('--evidence-root',type=Path)
+    p.add_argument('--region-proof',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root),indent=2))
+    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root,a.region_proof),indent=2))

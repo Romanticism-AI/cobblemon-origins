@@ -59,7 +59,95 @@ def footprint():
     return floors
 
 
-def build():
+
+# The sluice still reads like a waterwork with no actual fluid source or
+# runtime on. Place furniture inside owned columns and keep each datum, room
+# controller support and authored walking line independent of the scenery.
+PRESS_BEARINGS=((1495,670),(1495,675))
+RETURN_LINE=tuple((x,y,z) for (x,z),y in cross(RETURN).items())
+RETURN_STATIONS=tuple(sorted({*range(0,len(RETURN_LINE),6),len(RETURN_LINE)-1}))
+CUES=(
+    ('intake crown',(1547.5,70.62,672.5),(1542,72,672)),
+    ('measuring rack',(1534.5,70.62,672.5),(1534,71,668)),
+    ('settling gallery',(1520.5,69.62,667.5),(1520,69,673)),
+    ('relief crown',(1510.5,70.62,672.5),(1508,72,672)),
+    ('relief piston',(1499.5,70.62,673.5),(1495,71,675)),
+)
+
+
+def dress(cells,opened):
+    owned={(x,z) for x,y,z in cells}
+    actors=set(ACTORS.values())|{v['stand'] for v in ROOMS.values()}|{JOIN}
+    supports={(x,y-1,z) for x,y,z in actors}
+    legal_walk=set().union(*(set((x,y,z) for (x,z),y in cross(k).items()) for k in (SILL,LOWER,RETURN)))
+    clearance={(x,y+h,z) for x,y,z in legal_walk|actors for h in (0,1)}
+    protected=supports|clearance
+    motifs={}
+    def stamp(kind,x,y,z,material,ground=False):
+        if (x,z) not in owned or (x,y,z) in protected:
+            raise ValueError(('Sluice fixture crosses a protected cell',kind,x,y,z))
+        if ground and (x,y,z) not in cells:
+            raise ValueError(('Sluice inset must replace existing support',kind,x,y,z))
+        cells[x,y,z]=material
+        motifs.setdefault(kind,{})[x,y,z]=material
+
+    # Flush guide strips and tall ribbed intake / pressure lintels. The entry
+    # pulls the eye from exposed road into the shadow of the three-block mouth.
+    for x in (1550,1549,1546,1544,1542):
+        for z in (671,673):
+            stamp('road_inlays',x,68,z,'polished_tuff',ground=True)
+    for x in (1541,1507):
+        for z in (669,675):
+            for y in (69,70,71,72,73):
+                stamp('copper_gates',x,y,z,['deepslate_bricks','copper_block','smooth_basalt',
+                                            'sea_lantern','deepslate_bricks'][y-69])
+        for z in range(670,675):
+            stamp('copper_gates',x,73,z,'sea_lantern' if z==672 else 'copper_block' if z in (671,673)
+                  else 'deepslate_bricks')
+        for z in range(670,675):
+            stamp('copper_gates',x,74,z,'copper_block' if z==672 else 'deepslate_bricks')
+        # Lower front lamp clears both lintels from the outward approach.
+        stamp('copper_gates',x+1,72,672,'sea_lantern')
+    # Two intake gauges flank the player stance. The graph of the sill is inset
+    # in the walking floor; the props stay out of the actual control footbed.
+    for z in (668,676):
+        for x in (1533,1534,1535):
+            stamp('measure_racks',x,69,z,'polished_tuff')
+            stamp('measure_racks',x,70,z,'basalt')
+            stamp('measure_racks',x,71,z,'sea_lantern' if x==1534 else 'copper_block')
+        stamp('measure_racks',1534,72,z,'smooth_basalt')
+    for x,z in ((1532,671),(1532,673),(1534,671),(1534,673),(1536,671),(1536,673)):
+        stamp('measure_racks',x,opened[x,z][0]-1,z,'cyan_terracotta',ground=True)
+    # A low copper crossbeam spans the dry catch basin. Clay remains visible on
+    # either side; the level footpath stays split around the workings.
+    for x in range(1518,1523):
+        stamp('settling_gate',x,69,673,'sea_lantern' if x==1520 else 'copper_block')
+    for x in (1518,1522):
+        for y in (66,67,68):
+            stamp('settling_gate',x,y,673,'tuff_bricks' if y<68 else 'smooth_basalt')
+    for x in (1517,1519,1521,1523):
+        stamp('settling_gate',x,66,674,'cyan_terracotta',ground=True)
+    # Large pistons sit behind the chamber floor rather than blocking the
+    # guardian seat or the return fork. The low copper apron is passable.
+    for x,z in PRESS_BEARINGS:
+        for y in (69,70,71,72):
+            stamp('relief_pistons',x,y,z,['deepslate_bricks','smooth_basalt','sea_lantern','copper_block'][y-69])
+    for z in range(670,676):
+        stamp('relief_pistons',1495,73,z,'copper_block' if z in (670,675) else 'deepslate_bricks')
+    for x in (1496,1497,1498):
+        for z in (671,675):
+            stamp('relief_apron',x,68,z,'polished_tuff',ground=True)
+    # Blue seams point into a discrete return lane. Lighting crosses the path
+    # at three blocks high instead of turning navigational fixtures into steps.
+    for i,(x,y,z) in enumerate(RETURN_LINE):
+        if i>=3 and i%2==0 and (x,y-1,z) not in supports:
+            stamp('return_seam',x,y-1,z,'cyan_terracotta',ground=True)
+        if i in RETURN_STATIONS:
+            stamp('return_lamps',x,y+3,z,'sea_lantern')
+    return motifs
+
+
+def build_details(detail=True):
     old_dry,old_wet,nearby,*_=later.terrain()
     earlier={**old_dry,**nearby}
     reserved={(x,z) for x,y,z in earlier}|{(x,z) for x,y,z in old_wet}
@@ -117,8 +205,14 @@ def build():
         for z in zset:
             if (x,z) in reserved:raise ValueError('Gate overlaps exterior route')
             cells[x,h,z]='tuff_bricks'
+    motifs=dress(cells,opened) if detail else {}
     if reserved&{(x,z) for x,y,z in cells}:raise ValueError('Would change approved continental road')
-    return earlier,old_wet,cells,opened
+    return earlier,old_wet,cells,opened,motifs
+
+
+def build():
+    """Existing geometry interface used by downstream districts."""
+    return build_details()[:4]
 
 
 def vox_dist(cells,start):
@@ -127,7 +221,7 @@ def vox_dist(cells,start):
 
 
 def verify(raw):
-    old,water,new,openfloor=build()
+    old,water,new,_,motifs=build_details()
     owner,_=geo.ownership(json.loads(geo.PLAN.read_text()))
     if any(geo.realm_at(owner,x,z)!='zapdos' for x,y,z in new):raise ValueError('Reedglass outside realm ownership')
     all_dry={**old,**new}
@@ -155,6 +249,14 @@ def verify(raw):
             c=tuple(floor(a+(b-a)*i/100) for a,b in zip(obs,target))
             if c in new:raise ValueError(('Doorway not visible at eye level',name,c))
         rays.append(name)
+    # Sight checks are made toward the actual decorative lamp, not a point
+    # somewhere in the aisle. Skip only that target block itself.
+    for name,obs,t in CUES:
+        target=tuple(i+.5 for i in t)
+        if new.get(t)!='sea_lantern':raise ValueError(('Missing fixed wayfinding marker',name,t))
+        for i in range(1,100):
+            p=tuple(floor(a+(b-a)*i/100) for a,b in zip(obs,target))
+            if p!=t and p in all_dry:raise ValueError(('Hidden wayfinding fixture',name,p))
     job=sparse.job_for('zapdos','reedglass_l3',new,raw)
     proof=dict(schema='origins.world-zero.canonical-dungeon-terrain.v1',name='Reedglass Sluice',
         realm='zapdos',level=3,status='authored_dry_interior_no_runtime_no_install',
@@ -165,7 +267,10 @@ def verify(raw):
         physical_road_to_guardian_steps=from_road[ACTORS['guardian']],
         physical_return_road_steps_when_gate_blocked=retreat[ROAD],
         reached_identically_with_prior_water_preview=all(from_road[v]==wet[v] for v in ACTORS.values()),
-        verified_eye_rays=rays,unchanged_previous_road_voxels=len(old),
+        verified_eye_rays=rays,visible_markers={name:target for name,_,target in CUES},
+        authored_motifs={key:len(v) for key,v in motifs.items()},
+        return_lamps=[(x,y+3,z) for i,(x,y,z) in enumerate(RETURN_LINE) if i in RETURN_STATIONS],
+        unchanged_previous_road_voxels=len(old),
         previous_water_preview_preserved=len(water),new_voxels=len(new),selected_chunks=len(job['chunks']))
     return job,proof
 

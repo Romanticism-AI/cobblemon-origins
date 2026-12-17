@@ -39,7 +39,7 @@ DRY=frozenset('stone granite polished_granite diorite polished_diorite andesite 
               'deepslate cobbled_deepslate deepslate_bricks tuff polished_tuff tuff_bricks stone_bricks '
               'cobblestone basalt smooth_basalt blackstone calcite bedrock snow_block '
               'obsidian packed_ice blue_ice spruce_planks dark_oak_planks stripped_spruce_log clay copper_block '
-              'terracotta white_terracotta yellow_terracotta cyan_terracotta'.split())
+              'terracotta white_terracotta yellow_terracotta cyan_terracotta sea_lantern'.split())
 
 
 

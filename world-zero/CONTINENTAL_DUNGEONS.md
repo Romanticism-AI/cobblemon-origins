@@ -32,3 +32,20 @@ starter zones. The continental archive combines all six against the same
 territorial mask, validates distinct source IDs without overwriting terrain,
 and checks their approach waypoints on the merged blocks. This is still not
 a fully populated, playable campaign.
+
+### Reedglass Sluice: durable wayfinding
+
+In Zapdos's level-three waterwork, the intake reads as a dry hydraulic ruin
+instead of a continuous tuff passage. Road inlays lead into a ribbed copper
+intake, with paired measuring racks set aside from the actual player stance.
+A low copper assembly divides the clay catch basin from the two traversable
+banks. In the final relief chamber, the pistons stay behind the open floor.
+Cyan floor seams and fifteen overhead lamps carry the separate return lane
+through to the outer forecourt, including when the main gate is sealed.
+
+All fixtures use native 1.21.1 blocks inside the existing dungeon footprint;
+the dry landscape, exact runtime anchors and anchor supports are unchanged.
+The compiler checks visible light fixtures from five reachable viewpoints in
+addition to its two unobstructed doorway rays. Build evidence checks geometry,
+not in-client presentation, actual block light or combat. There are no fluids,
+moving gates, rewards, or installed encounters in the inspection save.

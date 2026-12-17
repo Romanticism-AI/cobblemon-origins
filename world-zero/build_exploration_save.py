@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from export_minecraft import make_preset
+from world_waypoints import guide
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'platform'))
@@ -116,6 +117,8 @@ def build(regions,proof,landmarks,output,java=None,pinned=None):
                 'Emberwell Sanctuary: -896, 104, 673\n'
             )
             zip_item(save,'LEEME.txt',note.encode())
+            if verified.get('waypoints'):
+                zip_item(save,'RECORRIDO.txt',guide(verified['waypoints']).encode())
         if java:
             native_metadata(folder,level,spawn,java,pinned)
         os.link(temp,output)

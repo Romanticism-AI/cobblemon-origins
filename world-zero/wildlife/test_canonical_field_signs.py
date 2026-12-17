@@ -1,0 +1,88 @@
+import os
+from pathlib import Path
+import unittest
+
+from canonical_field_signs import NS, PADS, build, materialize, parser_fixture, verify
+
+
+class TestFieldSigns(unittest.TestCase):
+    def setUp(self):
+        self.three=[dict(realm=realm,site='Test',species='cobblemon:'+species,behavior=behavior,
+                         pads=[dict(feet=q,floor='stone',clue='fixture') for q in pads])
+                    for realm,species,behavior,pads in zip(
+                        ('articuno','zapdos','moltres'),('swinub','spearow','numel'),
+                        ('defensive','aggressive','defensive'),PADS,strict=True)]
+        self.files=build(self.three)
+
+    def function(self,field):
+        return self.files[f'data/{NS}/function/{field}.mcfunction']
+
+    def test_off_and_arm_continuous_canonical(self):
+        self.assertIn('set #armed owfs_gate 0',self.function('load'))
+        self.assertIn('reset * owfs_read',self.function('operator/disarm'))
+        self.assertNotIn('set #armed owfs_gate 1',self.function('tick'))
+        self.assertIn('owca_gate matches 1',self.function('operator/arm'))
+        self.assertIn(f'function {NS}:operator/disarm',self.function('tick'))
+        self.assertIn('dimension minecraft:overworld',self.function('world'))
+
+    def test_only_admitted_local_clients_and_deliberate_read(self):
+        self.assertIn('tag=owze.issued,scores={owz_entry_safe=..0,owz_realm=1..3}',self.function('dispatch'))
+        self.assertIn('Health:0.0f',self.function('dispatch'))
+        for code,realm in enumerate(self.three,1):
+            r=realm['realm']
+            self.assertIn(f'score @s owz_realm matches {code}',self.function('dispatch'))
+            for i,pad in enumerate(realm['pads'],1):
+                x,y,z=pad['feet']; prefix=f'{r}/sign_{i}'
+                valid=self.function(prefix+'/valid')
+                self.assertIn(f'loaded {x} {y} {z}',valid)
+                self.assertIn(f'block {x} {y-1} {z} minecraft:stone',valid)
+                self.assertIn(f'block {x} {y+2} {z} minecraft:air',valid)
+                self.assertIn('distance=..1.15',valid)
+                self.assertIn('owfs_read matches 1.. unless score @s owfs_cool matches 1..',self.function(prefix+'/ready'))
+                reading=self.function(prefix+'/read')
+                self.assertIn('set @s owfs_cool 120',reading)
+                self.assertIn(f'positioned {x+.5} {y} {z+.5}',reading)
+                self.assertIn(f'function {NS}:{r}/presence',reading)
+
+    def test_strict_native_species_and_wild_not_fighting(self):
+        for realm in self.three:
+            text=self.function(realm['realm']+'/presence')
+            self.assertIn('type=cobblemon:pokemon,distance=..12',text)
+            self.assertIn(f'Species:"{realm["species"]}"',text)
+            self.assertIn('if function '+NS+':eligible_specimen',text)
+        strict=self.function('eligible_specimen')
+        for guard in ('PokemonOwnerId','Pokemon.PokemonOriginalTrainer','PokemonOriginalTrainerType:"NPC"',
+                      'PokemonOriginalTrainerType:"PLAYER"','BattleId','Health:0.0f'):
+            self.assertIn(guard,strict)
+        text=''.join(self.files.values())
+        for avoid in ('spawnpokemon',' summon ',' damage ',' give ','experience ',' tag ','forceload add',
+                      ' setblock ',' tp ','minecraft:player_hurt_entity','#build owz_state','owsz_stage'):
+            self.assertNotIn(avoid,text)
+
+    def test_parser_fixture_is_separate_inert_and_preserves_native_source(self):
+        fixture=parser_fixture(self.files)
+        self.assertFalse(any(p.startswith('data/minecraft/tags/function/') for p in fixture))
+        self.assertIn('DO NOT INSTALL',fixture['pack.mcmeta'])
+        for realm in self.three:
+            key=f'data/{NS}/function/{realm["realm"]}/presence.mcfunction'
+            self.assertIn('type=cobblemon:pokemon',self.files[key])
+            self.assertEqual(fixture[key],self.files[key].replace('type=cobblemon:pokemon','type=minecraft:husk'))
+
+    def test_duplicate_geometry_rejected(self):
+        with self.assertRaisesRegex(ValueError,'overlapping habitat voxel'):
+            materialize({'chunks':[{'cx':0,'cz':0,'columns':[[0,0,0,0,'stone'],[0,0,0,0,'stone']]}]})
+
+    @unittest.skipUnless(os.getenv('ORIGINS_CANONICAL_ROOT'),'exact canonical evidence not staged')
+    def test_real_six_sites(self):
+        p=Path(os.environ['ORIGINS_CANONICAL_ROOT'])
+        catalog=Path(os.environ.get('ORIGINS_CANONICAL_CATALOG',p/'catalog.json'))
+        sites,_=verify(catalog,p/'continent/Continental-Routes.json',p/'hunts')
+        self.assertEqual(tuple(tuple(q['feet'] for q in s['pads']) for s in sites),PADS)
+        self.assertEqual([s['species'] for s in sites],['cobblemon:swinub','cobblemon:spearow','cobblemon:numel'])
+        self.assertTrue(all(len(s['job_sha256'])==64 for s in sites))
+        self.assertTrue(all(q['floor']!='air' for s in sites for q in s['pads']))
+        self.assertGreaterEqual(len(build(sites)),34)
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -1,0 +1,91 @@
+"""Discover physically audited ORIGINS places; no rewards, spawn, or progression mutation."""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import re
+
+from canonical_arrival import write, REALMS
+from world_waypoints import FIELDS,DUNGEONS,HUNTS,slug
+
+N='origins_canonical_discovery'
+ARM='owdsc_gate'
+INPUT='owdsc_journal'
+TIME='owdsc_clock'
+EXPECTED={slug(x[1]):(r,'sanctuary') for r,x in REALMS.items()}
+EXPECTED.update({slug(n):(r,'field') for n,(r,_) in FIELDS.items()})
+EXPECTED.update({slug(n):(r,'dungeon') for n,r in DUNGEONS.items()})
+EXPECTED.update({slug(n):(r,'hunt') for r,n,*_ in HUNTS})
+
+def checked(doc):
+    if (doc.get('native_minecraft_decode') is not True or doc.get('region_readback_verified') is not True
+            or doc.get('complete_campaign_runtime') is not False):
+        raise ValueError('A native source-only region audit is required')
+    rows=doc['waypoints']
+    if {r['id'] for r in rows}!=set(EXPECTED) or len(rows)!=len(EXPECTED):
+        raise ValueError('Expected the exact three-realm waypoint set')
+    for row in rows:
+        p=row['feet']
+        if (row['id']!=slug(row['name']) or (row['realm'],row['category'])!=EXPECTED[row['id']]
+                or type(p) is not list or len(p)!=3 or any(type(v) is not int for v in p)
+                or not -64<p[1]<319 or max(abs(p[0]),abs(p[2]))>10000
+                or not re.fullmatch(r'[a-z0-9_]+',row['floor'])
+                or type(row['steps_from_archive']) is not int or row['steps_from_archive']<=0):
+            raise ValueError(f"Invalid physical waypoint: {row['id']}")
+    return rows
+
+def build(doc):
+    rows=checked(doc)
+    files={}
+    def json_(p,o):files[p]=json.dumps(o,ensure_ascii=False)+'\n'
+    def fn(k,*lines):files[f'data/{N}/function/{k}.mcfunction']='\n'.join(lines)+'\n'
+    def select(text):return 'tellraw @s '+json.dumps(text,ensure_ascii=False)
+    def action(text):return 'title @s actionbar '+json.dumps(text,ensure_ascii=False)
+    json_('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS – Canonical Discovery OFF'}})
+    for k in ('load','tick'):json_(f'data/minecraft/tags/function/{k}.json',{'values':[f'{N}:{k}']})
+    gates=[f'execute unless score #armed {ARM} matches 1 run return 0',
+           'execute unless score #armed owca_gate matches 1 run return 0']
+    fn('load',f'scoreboard objectives add {ARM} dummy',f'scoreboard objectives add {TIME} dummy',
+       f'scoreboard objectives add {INPUT} trigger',f'scoreboard players set #armed {ARM} 0',
+       f'scoreboard players set #frame {TIME} 0',f'scoreboard players reset * {INPUT}')
+    fn('operator/arm','execute unless score #armed owca_gate matches 1 run return 0',
+       f'scoreboard players set #armed {ARM} 1','return 1')
+    fn('operator/disarm',f'scoreboard players set #armed {ARM} 0',f'scoreboard players reset * {INPUT}','return 1')
+    fn('tick',*gates,f'scoreboard players add #frame {TIME} 1',
+       f'execute if score #frame {TIME} matches 10.. run function {N}:pulse')
+    fn('pulse',f'scoreboard players set #frame {TIME} 0',
+       f'execute as @a[gamemode=adventure,scores={{owz_realm=1..3}}] at @s if dimension minecraft:overworld run function {N}:player')
+    fn('player',f'execute if score @s {INPUT} matches 1.. run function {N}:journal',
+       f'execute if score @s {INPUT} matches ..-1 run scoreboard players set @s {INPUT} 0',
+       f'scoreboard players enable @s {INPUT}',f'function {N}:scan')
+    scans=[]
+    entries=[]
+    for w in rows:
+        ident=w['id'];x,y,z=w['feet'];tag=f'owdsc.{ident}'
+        scan=f'execute if entity @s[tag=!{tag},x={x+.5},y={y+.1},z={z+.5},distance=..2.25,nbt={{OnGround:1b}}] '
+        scans.append(scan+f'if function {N}:check/{ident} run return run function {N}:found/{ident}')
+        fn('check/'+ident,f'execute unless loaded {x} {y-1} {z} run return 0',
+           f'execute unless block {x} {y-1} {z} minecraft:{w["floor"]} run return 0',
+           f'execute unless block {x} {y} {z} minecraft:air run return 0',
+           f'execute unless block {x} {y+1} {z} minecraft:air run return 0','return 1')
+        detail=f' · Level {w["level"]}' if 'level' in w else ''
+        msg=[{'text':'Discovered: ','color':'gold'},{'text':w['name']+detail,'color':'aqua'}]
+        fn('found/'+ident,f'execute if entity @s[tag={tag}] run return 0',
+           f'tag @s add {tag}',action(msg),
+           'execute unless entity @s[tag=owdsc.intro] run '+select(
+               {'text':'[Open Trail Journal]','color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {INPUT}'}}),
+           'tag @s add owdsc.intro','return 1')
+        entries.append(f'execute if entity @s[tag={tag}] run '+select(
+            {'text':f'{w["name"]}{detail} · {x}, {y}, {z}','color':'gray'}))
+    fn('scan',*scans)
+    fn('journal',f'scoreboard players set @s {INPUT} 0',
+       select({'text':'Trail Journal · discovered places','color':'gold'}),
+       'execute unless entity @s[tag=owdsc.intro] run '+select({'text':'Visit a marked place to begin.','color':'gray'}),
+       *entries)
+    return files
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    p.add_argument('output',type=Path)
+    p.add_argument('--region-proof',required=True,type=Path)
+    a=p.parse_args()
+    write(a.output,build(json.loads(a.region_proof.read_text())))
