@@ -15,3 +15,5 @@ python3 world-zero/combat/combat_pilot.py \
   --catalog path/to/design/stage-ii/catalog.json \
   --out ORIGINS-Articuno-Hunter-Pilot.zip
 ```
+
+Manifest backend must explicitly select `vanilla_training` for a temporary, opt-in Watcher fixture. No fixture or specialty is enabled in the regular sanctuary launch. `cobblemon_experimental` additionally requires `--allow-native` and an explicit approved Articuno base species `swinub`, `sneasel` or `snorunt`. Native hook compiles a delayed `/spawnpokemon` command and exact unowned/uncatchable NBT guard. It does not guarantee natural aggression or wildlife encounter balance. Verify actual spawning, damage, ownership and XP with exact Cobblemon before enabling. The downloaded official 1.8.4 Fabric Jar was inspected: `SpawnPokemon` registers `spawnpokemon` via `PokemonPropertiesArgumentType`, `UncatchableProperty` exists, and species configs are bundled. This is compatibility evidence, not server/client execution.
