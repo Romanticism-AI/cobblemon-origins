@@ -1,0 +1,24 @@
+{
+  "backend": "vanilla_training",
+  "family": "F004",
+  "site": "Frostpine Hollow",
+  "bounds": [
+    111,
+    70,
+    301,
+    128,
+    84,
+    313
+  ],
+  "foe": [
+    119,
+    76,
+    307
+  ],
+  "desk": [
+    164,
+    112,
+    126
+  ],
+  "opt_in_only": true
+}
