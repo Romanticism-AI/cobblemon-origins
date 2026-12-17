@@ -10,19 +10,17 @@ class FishingProof(unittest.TestCase):
         f=build()
         self.assertEqual(f['tick'],'return 0\n')
         self.assertEqual(set(f),{'load','tick'})
-        self.assertIn('add #probe owrfish_gate 0',f['load'])
+        self.assertIn('set #probe owrfish_gate 0',f['load'])
 
     def test_bound_commands_gate_and_do_not_reward(self):
         f=build(((198,63,334),(198,65,335),'Psyduck'))
         self.assertIn('in minecraft:overworld if score #build owz_state matches 2 if score #probe owrfish_gate matches 1',f['tick'])
         self.assertIn('if block 198 63 334 minecraft:water',f['tick'])
         self.assertIn('minecraft:bubble_column_up',f['spot'])
-        self.assertIn('execute on owner if entity @s[x=198.5,y=65,z=335.5',f['bobber'])
-        self.assertIn('owz_realm=1',f['bobber'])
-        self.assertIn('if items entity @s weapon.mainhand minecraft:fishing_rod',f['bobber'])
-        self.assertIn('if score @s owrfish_hit matches 1 run kill @s',f['bobber'])
-        self.assertIn('owrfish_cd 200',f['signal'])
-        self.assertNotRegex('\n'.join(f.values()),r'\b(?:give|loot|summon|spawnpokemon)\b')
+        self.assertEqual(set(f),{'load','tick','spot'})
+        self.assertNotRegex('\n'.join(f.values()),r'\b(?:give|kill|loot|summon|spawnpokemon|owrfish_seen)\b')
+        with self.assertRaisesRegex(ValueError,'cannot authorize'):
+            build(((198,63,334),(198,65,335),'Psyduck',(197,65,335)))
 
     def test_exact_catalog_water_and_composition(self):
         g={'spawn':[1,2,1],'width':6,'depth':5,'base_y':0,'blocks':[],

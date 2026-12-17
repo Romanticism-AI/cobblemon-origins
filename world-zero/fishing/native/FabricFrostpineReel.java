@@ -80,8 +80,10 @@ public final class FabricFrostpineReel implements UseItemCallback {
                     || !authority.allows(player,level,hook) || player.field_7513!=hook
                     || player.method_5998(hand)!=stack || hook.method_6947()!=player
                     || hook.method_31481() || hook.method_26957()!=null) return pass;
-            decision = gate.decide(new FrostpineReelGate.Reel(true,true,true,true,true,true,true,true,
-                true,cell,hook,hook.method_5667()));
+            var accepted = gate.evaluate(new FrostpineReelGate.Reel(true,true,true,true,true,true,true,true,
+                true,cell,hook,hook.method_5667()), FrostpineNativeBite.readCurrent(player,hook));
+            // Remains a no-loot suppression-only trial. Native bite state must not authorize a catch.
+            decision = accepted.action();
         } catch (IllegalAccessException | RuntimeException | LinkageError unavailable) {
             return pass; // Scope not proved: nothing is intercepted, including other anglers.
         }

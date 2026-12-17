@@ -1,7 +1,23 @@
-# Meltwater Bank fishing probe (dormant)
+# Historical Meltwater watermarker preview (dormant)
 
-Default compile is inert: `python3 world-zero/fishing_probe.py output.zip`. The private positioned flavor accepts `--site articuno/meltwater-fishing-probe.json --terrain <exact Shelterwood Basin JSON> --catalog <pinned Stage II v0.22 catalogue>`. It rechecks input digests and Articuno, verifies an authored open-water surface and dry reachability from the original spawn, and transforms local coordinates through the composition entry only. Its current private bank feet are `198,65,335`, water surface `198,63,334`. Stage II F005 Psyduck is an explicitly approved Articuno Water root and appears only in the status text. No other dex, spawn, challenge or item IDs change.
+The old laboratory survey selected its own reviewed Articuno dry bank
+and water surface. It is not the canonical Lower Meltwater Pocket.
+The optional sited pack now only displays bubbles at the checked water
+surface while deliberately enabled. Default load clears the gate.
+The pack neither scans or moves fishing bobbers nor grants items, XP,
+Psyduck spawns, capture or fishing-observation score. Stock behavior is
+unchanged.
 
-Even the sited pack starts disabled and never enables itself. A future isolated authorized test needs the normal ready-world state plus separate `#probe owrfish_gate = 1`. The bubble column should be visible from the dry bank; an Adventure Articuno player with an ordinary rod can cast onto it. If an eligible owner is close to the bank, the probe consumes **that bobber only**, emits a Psyduck ripple hint no more than once every 200 game ticks per player, and gives **no fish, loot, items, XP, mob or capture**. Others’ bobbers are not taken. The command owner relation, signal, position and automatic no-reward outcome still need a joined-client playtest.
+The earlier tick-driven reward idea is retired. A nearby bobber is not
+a manually reeled catch; on a real 1.21.1 bobber the `execute on origin`
+witness matched the owner, while the historical `on owner` witness did
+not. Simply changing selectors would make the unapproved automatic
+byproduct path work without a real reel. Both `--pith` and the old
+`--fish-pith` recipe-export option explicitly refuse now. No native
+Cook source is implied by the displayed bubbles.
 
-There is no vanilla global fish suppression, no new capture rule, no Cobblemon species spawn, no interference outside the selected pool, and no promised drop rate. Native parser verification is not a server launch. This does not add an EULA or runtime schedule.
+The canonical exact water fixture and actual two-client rod QA are
+separate. A trusted native companion provider still needs to verify the
+owner's real reel, apply the rule only inside the approved spot, and
+commit any catch or ingredient under its own reviewed reward policy.
+See `fishing/native/FROSTPINE_REEL.md` for scope.

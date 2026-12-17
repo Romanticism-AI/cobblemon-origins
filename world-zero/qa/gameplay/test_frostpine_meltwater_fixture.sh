@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ ( $# != 5 && $# != 6 ) || "$5" != '--accept-eula-for-this-fixture' || ( $# == 6 && "$6" != '--rod-baseline' ) ]]; then
-  echo "Usage: $0 EXACT_REHEARSAL_ZIP REPORT_JSON PINNED_SERVER_JAR_OR_DASH REVIEWED_WET_FIXTURE_ZIP --accept-eula-for-this-fixture [--rod-baseline]" >&2
+marker=""
+if [[ $# == 7 && "$6" == '--surface-marker' ]]; then
+  marker="$7"
+  set -- "$1" "$2" "$3" "$4" "$5"
+fi
+if [[ ( $# != 5 && $# != 6 ) || "$5" != '--accept-eula-for-this-fixture' || ( $# == 6 && "$6" != '--rod-baseline' && "$6" != '--natural-bite' ) ]]; then
+  echo "Usage: $0 EXACT_REHEARSAL_ZIP REPORT_JSON PINNED_SERVER_JAR_OR_DASH REVIEWED_WET_FIXTURE_ZIP --accept-eula-for-this-fixture [--rod-baseline|--natural-bite|--surface-marker MARKER_ZIP]" >&2
   exit 64
 fi
 suite="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -29,5 +34,22 @@ with (root/'ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Lower-Meltwater-Pocket-P
     f.write(data)
 PY
 mode='--frostpine-wet-fixture-only'
-if [[ $# == 6 ]]; then mode='--frostpine-wet-rod-only'; fi
+if [[ "${6:-}" == '--rod-baseline' ]]; then mode='--frostpine-wet-rod-only'; fi
+if [[ "${6:-}" == '--natural-bite' ]]; then mode='--frostpine-wet-bite-only'; fi
+if [[ -n "${marker:-}" ]]; then
+  python3 - "$root/fresh" "$marker" <<'PYMARKER'
+from hashlib import sha256
+from pathlib import Path
+import sys
+root, marker=map(Path, sys.argv[1:])
+if (root/'source.sha256').read_text().strip()!='865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6':
+    raise SystemExit('Surface marker requires its exact reviewed hosted archive')
+data=marker.read_bytes()
+if sha256(data).hexdigest()!='7884ee21d048b3799b3512507abeb765de74beca15feac876d1ad79ef3cee040':
+    raise SystemExit('Surface marker requires the exact reviewed OFF package')
+with (root/'ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Lower-Meltwater-Marker-Hosted-OFF.zip').open('xb') as stream:
+    stream.write(data)
+PYMARKER
+  mode='--frostpine-wet-marker-only'
+fi
 node "$suite/run.mjs" "$root/fresh" "$2" "$mode"

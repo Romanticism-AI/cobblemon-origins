@@ -10,7 +10,7 @@ const near=(p,q,t)=>p&&Math.hypot(p.x-q[0],p.y-q[1],p.z-q[2])<t
 const xyz=p=>[p.x,p.y,p.z]
 const yAt=(seg,k)=>seg===0?(k<1261?96:97):seg===1?(k<=-1779?99:k<=-1769?98:97):99
 
-export async function cinderlineHighReturn({bot,command,check,waitUntil}) {
+export async function cinderlineHighReturn({bot,command,check,waitUntil,shortGallery=false,onGallery,onOldRoad}) {
   const point=()=>bot.entity.position
   let forced=0
   const correction=()=>forced++
@@ -97,19 +97,26 @@ export async function cinderlineHighReturn({bot,command,check,waitUntil}) {
   try {
     await observed('QA_CINDERLINE_ALT_SURVEY',POINTS[0])
     await eyeCue('surveyGauge',SURVEY,'sea_lantern')
-    for(let j=0;j<6;j++) {
+    const segmentCount=shortGallery?1:6
+    for(let j=0;j<segmentCount;j++) {
       await walk(j,false)
       if(j===0) {
         await observed('QA_CINDERLINE_ALT_GALLERY',POINTS[1])
         await eyeCue('cyanCeilingTrace',TILE,'cyan_terracotta')
         await eyeCue('returnLantern',TRACE,'sea_lantern')
+        if(onGallery) await onGallery()
       }
     }
-    await observed('QA_CINDERLINE_ALT_OLDER_ROAD',POINTS[6])
-    check(blockAt(-1789,98,1269)?.name==='basalt','stood on the exact old-road basalt after the separate mouth')
-    for(let j=5;j>=0;j--) await walk(j,true)
+    if(!shortGallery) {
+      await observed('QA_CINDERLINE_ALT_OLDER_ROAD',POINTS[6])
+      check(blockAt(-1789,98,1269)?.name==='basalt','stood on the exact old-road basalt after the separate mouth')
+      if(onOldRoad) await onOldRoad()
+    }
+    for(let j=segmentCount-1;j>=0;j--) await walk(j,true)
     await observed('QA_CINDERLINE_ALT_BACK_TO_SURVEY',POINTS[0])
     check(!forced,'no correction during the actual alternate exit or reverse')
+    if(shortGallery) return {scope:'Measured rise to the cyan gallery and back, no outside-road claim',
+      spanEachWay:24, ascentOutward:1, returnedToSurvey:true, teleportsOrCorrections:forced, legs, cues}
     return {distinctHighExit:true,reachedOlderExteriorRoad:true,returnedToSurvey:true,
       spanEachWay:62,ascentOutward:3,outwardOrdinaryJumps:3,returnOrdinaryJumps:0,
       teleportsOrCorrections:forced,legs,cues,olderRoad:[-1789,99,1269],

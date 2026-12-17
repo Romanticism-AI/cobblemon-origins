@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  frostpineMarkerOnly: '--frostpine-wet-marker-only',
   frostpineRodOnly: '--frostpine-wet-rod-only',
+  frostpineBiteOnly: '--frostpine-wet-bite-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
   aimOnly: '--hunter-aim-only',
   priestOnly: '--priest-sanctuary-only',
@@ -11,6 +13,7 @@ const MODES = Object.freeze({
   talentsOnly: '--level-ten-talents-only',
   moltresExpeditionOnly: '--moltres-expedition-only',
   moltresServiceOnly: '--moltres-service-only',
+  cinderlineSurveyOnly: '--cinderline-lost-survey-only',
   fulgarOnly: '--fulgar-grounding-only',
   zapdosExpeditionOnly: '--zapdos-expedition-only',
   safePoulticeOnly: '--safe-poultice-only',
@@ -39,7 +42,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
-  flags.frostpineWetOnly ||= flags.frostpineRodOnly
+  flags.frostpineWetOnly ||= flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
   flags.safePoulticeOnly ||= flags.poulticeUseOnly
   flags.zapdosServiceOnly ||= flags.zapdosExpeditionOnly || flags.safePoulticeOnly

@@ -37,10 +37,10 @@ def build(lab, out, catalog):
     fishing=out/'ORIGINS-Fishing-Candidate-OFF.zip'
     trade=out/'ORIGINS-Profession-Chains-Candidate-OFF.zip'
     subprocess.run([sys.executable,str(ROOT/'fishing_probe.py'),str(fishing),
-                    '--site',str(exact_siting),'--terrain',str(stage),'--catalog',str(catalog),'--pith'],check=True)
+                    '--site',str(exact_siting),'--terrain',str(stage),'--catalog',str(catalog)],check=True)
     subprocess.run([sys.executable,str(ROOT/'profession_chains.py'),str(trade),
                     '--composition',str(composition),'--sites',str(ROOT/'realm-harvest-preview-sites.json'),
-                    '--articuno',str(stage),'--articuno-proof',str(anchors),'--fish-pith'],check=True)
+                    '--articuno',str(stage),'--articuno-proof',str(anchors)],check=True)
     packs=[]
     for p,expected in manifest['pack_files'].items():
         path=lab/p
@@ -50,7 +50,7 @@ def build(lab, out, catalog):
     inspect([*packs,fishing,trade])
     return {'status':'dormant','source_world_digest':sha256(ground).hexdigest(),
             'packs':{p.name:sha256(p.read_bytes()).hexdigest() for p in (fishing,trade)},
-            'cook_enabled':False,'skinning_receipt_producer':False,'client_gameplay_verified':False}
+            'visual_watermarker_only':True,'cook_enabled':False,'skinning_receipt_producer':False,'client_gameplay_verified':False}
 
 
 if __name__=='__main__':

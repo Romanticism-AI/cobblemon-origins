@@ -8,9 +8,8 @@ if [[ $# != 5 || "$5" != --accept-eula-for-this-fixture ]]; then
 fi
 suite="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 candidate=dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb6d40163a7c
-base=edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf
 base_drills=4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291
-test "$(sha256sum -- "$1" | cut -d' ' -f1)" = "$base"
+python3 "$suite/reviewed_rehearsal.py" "$1" > /dev/null
 test "$(sha256sum -- "$2" | cut -d' ' -f1)" = "$candidate"
 root="$(mktemp -d -t origins-front-guard-talents.XXXXXXXX)"
 trap 'rm -rf -- "$root"' EXIT

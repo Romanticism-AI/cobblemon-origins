@@ -266,7 +266,7 @@ def main():
     p.add_argument('--sites',type=Path)
     p.add_argument('--articuno',type=Path)
     p.add_argument('--articuno-proof',type=Path)
-    p.add_argument('--fish-pith',action='store_true',help='Allow Cook routes only with the optional verified Meltwater byproduct pack')
+    p.add_argument('--fish-pith',action='store_true',help='Retired until there is a verified native River Pith provider')
     p.add_argument('--skinning-receipt',action='store_true',help='Compile candidate Artisan hide recipe; does not enable receipt bridge')
     a=p.parse_args()
     params=(a.composition,a.sites,a.articuno,a.articuno_proof)
@@ -285,8 +285,9 @@ def main():
         if len(districts)!=1 or districts[0]['size']!=[json.loads(g)['width'],json.loads(g)['depth']]:
             p.error('The composition lacks the exact Articuno extent; do not silently bind other realms.')
         dx,dz=districts[0]['origin'];stations['articuno']=(station[0]+dx,station[1],station[2]+dz)
-    if (a.fish_pith or a.skinning_receipt) and not stations:p.error('Cook routes require actual station/terrain proofs.')
-    f=build(json.loads(BASE.read_text()),stations,cook_source=a.fish_pith,skin_source=a.skinning_receipt)
+    if a.fish_pith:p.error('Cook preview stays off until River Pith has a verified native provider.')
+    if a.skinning_receipt and not stations:p.error('Skinning requires actual station/terrain proofs.')
+    f=build(json.loads(BASE.read_text()),stations,skin_source=a.skinning_receipt)
     with ZipFile(a.output,'w',ZIP_DEFLATED) as z:
         def write(name,data):z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),data,ZIP_DEFLATED,compresslevel=9)
         write('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS · Profession chains, disabled by default'}}))

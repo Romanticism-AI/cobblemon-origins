@@ -37,6 +37,7 @@ jobs:
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
+          python3 -m unittest discover -s world-zero/qa/gameplay -p test_cooperative_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
           python3 -m unittest discover -s world-zero/art -p test_rift_scepter.py
@@ -395,6 +396,13 @@ jobs:
             python3 world-zero/continental/test_frostpine_meltwater_fixture.py
           python3 world-zero/continental/frostpine_meltwater_fixture.py "$out/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" \
             --hunts world-zero/build/hunts --rehearsal "$f" --mask world-zero/build/continent/Continental-Masks.json.gz
+          wet="$out/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip"
+          export PYTHONPATH=world-zero:world-zero/platform:world-zero/moltres
+          ORIGINS_WET_FIXTURE="$wet" python3 -m unittest discover -s world-zero/continental -p test_meltwater_surface_marker.py
+          if python3 -c 'import json,sys;raise SystemExit(json.load(open(sys.argv[1]))["reviewed"]!="github-five-roles-clinker")' "$out/reviewed-fixture.json"; then
+            python3 world-zero/continental/meltwater_surface_marker.py "$out/Lower-Meltwater-Marker-Hosted-OFF.zip" \
+              --wet-fixture "$wet"
+          fi
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -444,6 +452,22 @@ jobs:
         with:
           name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
           path: ${{ runner.temp }}/origins-whiteout-pair-offline
+          retention-days: 14
+          if-no-files-found: error
+      - name: Compile the separate Cinderline high-return journal
+        run: |
+          f=world-zero/build/dungeons/cinderline
+          python3 world-zero/encounters/test_cinderline_lost_survey.py \
+            "$f/Cinderline-Quarry-L3-Sparse-Job.json" "$f/Cinderline-Quarry-L3-Proof.json"
+          python3 world-zero/encounters/cinderline_lost_survey.py "$f/Cinderline-Quarry-L3-Sparse-Job.json" \
+            "$f/Cinderline-Quarry-L3-Proof.json" "$RUNNER_TEMP/Cinderline-Lost-Return-OFF-v2.zip" \
+            > "$RUNNER_TEMP/ORIGINS-Cinderline-Lost-Return-Geometry.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Cinderline-Lost-Return-OFF
+          path: |
+            ${{ runner.temp }}/Cinderline-Lost-Return-OFF-v2.zip
+            ${{ runner.temp }}/ORIGINS-Cinderline-Lost-Return-Geometry.json
           retention-days: 14
           if-no-files-found: error
       - name: Exercise the world with unprivileged Minecraft protocol bots
@@ -776,11 +800,15 @@ jobs:
           if-no-files-found: error
 
   cooperative:
-    name: Multiplayer checks on the exact reviewed private fixture
+    name: Exact private checks (${{ matrix.lane }})
     needs: articuno
     if: ${{ !cancelled() && github.event_name == 'push' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [world, systems]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -810,30 +838,40 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
         with:
           name: ORIGINS-Fulgar-Puzzle-OFF-and-Parser-Evidence
           path: ${{ runner.temp }}/origins-coop/fulgar
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
         with:
           name: ORIGINS-Blackglass-Shared-Pool-Candidate
           path: ${{ runner.temp }}/origins-coop/blackglass
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
         with:
           name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
           path: ${{ runner.temp }}/origins-coop/whiteout
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
         with:
           name: ORIGINS-Meltwater-Private-Hydrology-OFF
           path: ${{ runner.temp }}/origins-coop/meltwater
       - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
         with:
           name: ORIGINS-Private-Class-Drills-and-Court-Proof
           path: ${{ runner.temp }}/origins-coop/priest
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
+        with:
+          name: ORIGINS-Front-Guard-Talent-Candidate-OFF
+          path: ${{ runner.temp }}/origins-coop/guard
+      - uses: actions/download-artifact@v4
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
+        with:
+          name: ORIGINS-Cinderline-Lost-Return-OFF
+          path: ${{ runner.temp }}/origins-coop/cinderline
       - name: Prepare locked Minecraft server and unprivileged clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
@@ -852,7 +890,7 @@ jobs:
           PYTHON
       - name: Exercise two separate Fulgar progress ledgers and the dry retreat
         timeout-minutes: 7
-        if: steps.approved.outputs.match == 'yes'
+        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_fulgar_grounding.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -860,7 +898,7 @@ jobs:
             "$d/server.jar" --accept-eula-for-this-fixture
       - name: Exercise cross-face Blackglass competition and natural regeneration
         timeout-minutes: 7
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_blackglass_alias.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -868,7 +906,7 @@ jobs:
             "$d/blackglass/ORIGINS-Blackglass-Alias-Candidate-OFF.zip" --accept-eula-for-this-fixture
       - name: Exercise two legitimate level-ten Whiteout readers
         timeout-minutes: 7
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_whiteout_pair.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -876,7 +914,7 @@ jobs:
             "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify the contained Meltwater sources and two real Vanilla rods
         timeout-minutes: 5
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -884,7 +922,7 @@ jobs:
             "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --rod-baseline
       - name: Exercise a real Priest heal with explicit volunteer and unchanged bystander
         timeout-minutes: 6
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_priest_ally_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
@@ -892,16 +930,73 @@ jobs:
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
       - name: Verify grounded Rogue sidestep and solid obstruction refusals
         timeout-minutes: 5
-        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_rogue_sidestep.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-rogue-sidestep-proof.json" "$d/server.jar" \
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
+      - name: Verify the different effects of two genuinely earned Warrior talents
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_front_guard_talents.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/guard/Front-Guard-Talent-Trial-OFF.zip" "$RUNNER_TEMP/origins-coop-guard-talents-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify a native bite and deliberately empty manual reel
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-bite-proof.json" "$d/server.jar" \
+            "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --natural-bite
+      - name: Verify a genuine clean game server restart with earned progression
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_profile_restart.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-profile-restart-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Exercise two existing Cinderline clues and both real exits
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_cinderline_lost_survey.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/cinderline/Cinderline-Lost-Return-OFF-v2.zip" "$RUNNER_TEMP/origins-coop-cinderline-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify actual localized Meltwater bubbles and the rod-only bank hint
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          marker="$d/meltwater/Lower-Meltwater-Marker-Hosted-OFF.zip"
+          if [[ ! -f "$marker" ]]; then
+            echo "Meltwater marker not run: available only for the reviewed hosted pair." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-meltwater-marker-proof.json" "$d/server.jar" \
+            "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture \
+            --surface-marker "$marker"
+      - name: Report only results actually witnessed on this exact save
+        if: always()
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          if [[ "$LANE" == world ]]; then
+            cases=(fulgar whiteout cinderline)
+          else
+            cases=(blackglass meltwater bite meltwater-marker priest-aid rogue-sidestep guard-talents profile-restart)
+          fi
+          python3 world-zero/qa/gameplay/cooperative_summary.py "$RUNNER_TEMP/origins-coop-fixture.json" \
+            "$RUNNER_TEMP" "${cases[@]}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ORIGINS-Exact-Cooperative-Evidence
+          name: ORIGINS-Exact-Cooperative-Evidence-${{ matrix.lane }}
           path: ${{ runner.temp }}/origins-coop-*.json
           retention-days: 14
           if-no-files-found: warn

@@ -5,6 +5,9 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 
 export const EXACT_REHEARSAL='edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf'
+const REVIEWED_RESTARTS=Object.values(JSON.parse(readFileSync(
+  new URL('./reviewed_rehearsals.json',import.meta.url),'utf8'))).map(r=>r.archive_sha256)
+
 export const PLAYER='QAArticuno'
 const TUPLE=Object.freeze({owz_realm:1,owzp_class:3,owpa_slot1:1,owzp_lv:3,owzp_xp:3,owzp_pt:1,
   owzp_t2:1,owzp_t4:0,owzp_t7:0,owzp_t10:0,owxw_r1:4,owxw_xp_step:3,owze_dur:12})
@@ -25,7 +28,7 @@ const plainDirectory=dir=>{
 // in-memory continuation. No resume argument, external token, score write,
 // user save selection, or bypass of the normal validator is provided.
 export function ownedRestart(root,world,hash) {
-  assert.equal(hash,EXACT_REHEARSAL,'only the reviewed Five Roles source rehearsal')
+  assert.ok(REVIEWED_RESTARTS.includes(hash),'only reviewed Five Roles source rehearsals')
   assert.equal(world,'ORIGINS-Private-Rehearsal')
   const parent=dirname(root)
   assert.equal(realpathSync(root),root,'no symlinked fixture paths')

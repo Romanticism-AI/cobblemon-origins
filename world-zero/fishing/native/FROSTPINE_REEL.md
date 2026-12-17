@@ -74,3 +74,39 @@ Reference: [Fabric UseItemCallback API](https://maven.fabricmc.net/docs/fabric-a
 and [1.21.1 mapped FishingBobberEntity](https://maven.fabricmc.net/docs/yarn-1.21.1%2Bbuild.1/net/minecraft/entity/projectile/FishingBobberEntity.html).
 The exact version evidence is from the pinned installed bytes, not a claim
 inferred from adjacent API documentation.
+
+## Native bite is separate from a manual reel
+
+Pinned 1.21.1 has no public bite-window getter. Vanilla retrieve checks
+the private `hookCountdown` (`field_7173`) is **positive** before the
+fish-loot branch. This is distinct from a hooked entity, water contact,
+float motion, particles and a person's reel click. Vanilla sets this
+counter to 20–40 ticks together with tracked `CAUGHT_FISH`
+(`field_23234`), decrements it, and clears the tracker on expiration.
+The ordinary `caughtFish` member (`field_23232`) mirrors that actual
+tracker through the normal tracked-data handler.
+
+The separately declared tiny getter-only Mixin accessor is **not
+registered**. The read-only API `FrostpineNativeBite.readCurrent` verifies
+the exact owner's current live unhooked native float on the same world
+server thread, and classifies:
+
+- `READY_TO_REEL`: 1–40 ticks remain **and** the native tracker mirror is true.
+- `WAITING`: zero ticks and the mirror is false.
+- `UNKNOWN`: missing accessor, stale/foreign/removed bobber, no water,
+  invalid count, or conflicting native fields.
+
+The private callback only inspects it after the existing pool/seat checks.
+The actual discard/cancel selection remains separate from this observation:
+a plain valid manual reel can suppress ordinary Vanilla retrieval in that
+private trial without evidence of a bite. Replaying or failing scope yields
+no bite witness through the callback gate. A live native bite fact would
+still not be a custom catch, role/stock entitlement, item award or evidence
+of a completed reel. No setter, reflection-based bite access, listener,
+Mixin config, mod artifact, fish/loot change or catch path is shipped.
+
+The offline checker inspects exact branch, activation/expiry and mirror
+bytecode and compiles the getter-only accessor using the pinned cache. Its
+pure tests separate manual/unknown/conflicting states, true native-window
+shape, revoked scope and duplicate requests. No accessor was loaded
+into a game; a real client bite remains a separate test.

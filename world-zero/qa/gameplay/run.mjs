@@ -42,15 +42,17 @@ import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
 import { poulticeFieldUse, genuinePoulticeCount } from './poultice_field_use.mjs'
 import { prepareBlackglassAlias, blackglassAliasContention } from './blackglass_alias_contention.mjs'
 import { prepareFrostpineWetFixture, frostpineWetDryApproach } from './frostpine_meltwater_fixture.mjs'
+import { frostpineSurfaceMarker } from './frostpine_surface_marker.mjs'
 import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
+import { cinderlineLostSurvey } from './cinderline_lost_survey.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 const { rawRoot, output, mode, focused,
-  frostpineRodOnly, frostpineWetOnly, aimOnly, priestOnly,
-  priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly,
+  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, priestOnly,
+  priestAidOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   stormleeTrailOnly, blackglassHoistOnly, blackglassAliasOnly, whiteoutOnly,
@@ -66,6 +68,19 @@ const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./review
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
 function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
+}
+
+const cinderlineSurveyPack = 'ORIGINS-Cinderline-Lost-Return-OFF.zip'
+const cinderlineSurveyHash = '51a3d6297d2e6d683d6b6446c861f76bed835aad4586323797ac2fecf6dc2f71'
+const cinderlineSurveyPath = input(`${world}/datapacks/${cinderlineSurveyPack}`)
+if (cinderlineSurveyOnly) {
+  requireReviewed()
+  assert.ok(['edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
+    '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6'].includes(hash),
+    'only the two reviewed Cinderline base archives are eligible')
+  assert.equal(createHash('sha256').update(readFileSync(cinderlineSurveyPath)).digest('hex'),cinderlineSurveyHash)
+} else {
+  assert.throws(()=>lstatSync(cinderlineSurveyPath),{ code:'ENOENT' }, 'Cinderline private survey must not appear in another mode')
 }
 
 const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
@@ -97,6 +112,14 @@ if (frostpineWetOnly) {
     'only the paired reviewed Meltwater overlay can be used')
 }
 
+const markerFile='ORIGINS-Lower-Meltwater-Marker-Hosted-OFF.zip'
+const markerSha='7884ee21d048b3799b3512507abeb765de74beca15feac876d1ad79ef3cee040'
+if(frostpineMarkerOnly) {
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${markerFile}`))).digest('hex'),markerSha,
+    'exact hosted reviewed visuals-only pack required')
+}
+
 const replacementHash = reviewedFixture?.blackglass_alias_sha256
 const copperPack = input(`${world}/datapacks/ORIGINS-Canonical-Blackglass-Copper-OFF.zip`)
 const actualCopperHash = createHash('sha256').update(readFileSync(copperPack)).digest('hex')
@@ -112,10 +135,7 @@ const guardTalentsHash = 'dfe2ac3493931af13fd1c799f9ab8402ace7fa5276730ae2b645eb
 const drillPackName = 'ORIGINS-Canonical-Drills-OFF.zip'
 const drillHash = createHash('sha256').update(readFileSync(input(`${world}/datapacks/${drillPackName}`))).digest('hex')
 assert.equal(drillHash===guardTalentsHash,guardTalentsOnly,'exact private Front Guard replacement cannot run outside its opt-in test')
-if (guardTalentsOnly) {
-  assert.equal(hash,'edf83174c81ecc372ed3e0a6c9a34b5420af8883395c769edaf7422c8fac02cf',
-    'Front Guard candidate requires the exact reviewed rehearsal')
-}
+if (guardTalentsOnly) requireReviewed()
 const wildMockHash = 'ad88322f3ab00a00fa2b875b385e68d06121a9cf0261ccc4361c10c87f46f721'
 const fulgarHash = '6a19d3faa03e324073908077f8e3585ba1c17b4265cd3aca3df09e4691c667b9'
 const whiteoutPairHash = '41f32f247feb482877b7dd0334b6f943be85d4d66f95cf188996e4cf7b2a1f42'
@@ -301,7 +321,7 @@ try {
     await prepareBlackglass({ command, enable, score, waitUntil })
   }
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
-  if (moltresServiceOnly) {
+  if (moltresServiceOnly || cinderlineSurveyOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
@@ -435,12 +455,27 @@ try {
     const {bot}=await adopt(...realms[0])
     receipt.checks.frostpineMeltwater.dryApproach=await frostpineWetDryApproach({bot,command,check:assert.ok,waitUntil,
       logIndex:()=>lines.length,consoleLine})
+    if(frostpineMarkerOnly) {
+      const second=await adopt(...realms[1])
+      receipt.checks.frostpineSurfaceMarker=await frostpineSurfaceMarker({banker:bot,visitor:second.bot,command,score,
+        check:assert.ok,waitUntil,consoleLine,logIndex:()=>lines.length})
+      receipt.checks.frostpineSurfaceMarker.markerSha256=markerSha
+      await quitBot(second.bot,second.bot.username)
+    }
     if(frostpineRodOnly) {
       const [,code,name,home,classId,role]=realms[0]
       const second=await adopt('QAArticuno2',code,name,home,classId,role)
       receipt.checks.frostpineRodBaseline=await frostpineRodBaseline({angler:bot,observer:second.bot,command,
         check:assert.ok,waitUntil,consoleLine,logIndex:()=>lines.length})
       await quitBot(second.bot,second.bot.username)
+    }
+    if (frostpineBiteOnly) {
+      receipt.checks.frostpineNaturalBite=await frostpineRodBaseline({angler:bot,command,
+        check:assert.ok,waitUntil,consoleLine,logIndex:()=>lines.length,waitForNaturalBite:true})
+      assert.ok(receipt.checks.frostpineNaturalBite.naturalBiteObserved,
+        'no authentic biting transition within bounded game-time budget; see recorded no-bite result')
+      assert.ok(receipt.checks.frostpineNaturalBite.independentBiteWitness,
+        'native biting transition lacked a simultaneous splash, ripple or independently observed dip')
     }
     await quitBot(bot,bot.username)
   }
@@ -453,6 +488,15 @@ try {
     receipt.checks.blackglassAliasContention.replacementSha256 = replacementHash
     await quitBot(second.bot, 'QAMoltres2')
     await quitBot(first.bot, username)
+  }
+  if (cinderlineSurveyOnly) {
+    const { bot } = await adopt(...realms[2])
+    const paid = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
+    receipt.checks.cinderlineLostReturn = {
+      packSha256:cinderlineSurveyHash, paid,
+      ...await cinderlineLostSurvey({ bot, command, score, check: assert.ok, enable, waitUntil, confirmStance })
+    }
+    await quitBot(bot,bot.username)
   }
   if (moltresServiceOnly) {
     const [username, , , home] = realms[2]

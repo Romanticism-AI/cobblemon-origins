@@ -89,12 +89,13 @@ class ProfessionTests(unittest.TestCase):
                 if other!=realm:
                     self.assertNotIn(key,f[f'player/{other}'])
 
-    def test_fishing_pith_path_and_cook_are_separately_disabled(self):
-        fish=fishing(((198,63,334),(198,65,335),'Psyduck',(198,65,340)))
-        self.assertIn('if score #pith owrfish_gate matches 1',fish['signal'])
-        self.assertIn('if block 198 65 340 minecraft:sugar_cane',fish['signal'])
-        self.assertIn('set #pith owrfish_stock 600',fish['pith'])
-        self.assertNotIn('summon','\n'.join(fish.values()))
+    def test_legacy_bubbles_cannot_supply_the_future_cook_contract(self):
+        site=((198,63,334),(198,65,335),'Psyduck')
+        fish=fishing(site)
+        self.assertNotRegex('\n'.join(fish.values()),r'\b(?:give|kill|loot|summon|owrfish_seen)\b')
+        with self.assertRaisesRegex(ValueError,'cannot authorize'):
+            fishing((*site,(198,65,340)))
+        self.assertNotIn('craft/meltwater_cake/1',build(self.data,self.stations))
         f=build(self.data,self.stations,cook_source=True)
         self.assertIn('owrfish_seen matches 1',f['craft/meltwater_cake/1'])
         self.assertIn('river_pith',f['craft/meltwater_cake/1'])

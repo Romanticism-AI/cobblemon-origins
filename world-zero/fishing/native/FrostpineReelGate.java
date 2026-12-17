@@ -14,8 +14,17 @@ final class FrostpineReelGate {
     record Reel(boolean armed, boolean exactPlayer, boolean exactWorld, boolean actualRod,
                 boolean liveCurrentFloat, boolean ownedByCaller, boolean unhooked,
                 boolean wet, boolean exactSourceWaterPool, Cell at, Object bobber, UUID bobberId) {}
+    record Observation(Decision action, FrostpineBiteState nativeBite) {}
     private record Seen(WeakReference<Object> bobber, UUID id) {}
     private final List<Seen> seen = new ArrayList<>();
+
+    /** Scope once per float; ordinary reels still suppress stock retrieval only in the private trial.
+     * The bite classification is not permission to catch. Pass/replay decisions have no witness. */
+    Observation evaluate(Reel r, FrostpineBiteState bite) {
+        var action = decide(r);
+        var witness = action==Decision.CANCEL_AND_DISCARD && bite!=null ? bite : FrostpineBiteState.UNKNOWN;
+        return new Observation(action,witness);
+    }
 
     /** Caller must be on the single server thread and attest the native object identities. */
     Decision decide(Reel r) {
