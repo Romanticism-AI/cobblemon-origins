@@ -1,0 +1,18 @@
+{
+  "id": "frostpine-swinub-native-defense",
+  "realm": "Articuno",
+  "site": "Frostpine Hollow",
+  "family": "F028",
+  "species": "swinub",
+  "level": 3,
+  "medium": "land",
+  "behavior": "defensive",
+  "local_anchor": [
+    119,
+    76,
+    307
+  ],
+  "world_status": "private_candidate_only",
+  "world_scope": null,
+  "behavior_status": "scripted_experimental_not_cobblemon_ai"
+}
