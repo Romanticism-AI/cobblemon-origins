@@ -113,7 +113,7 @@ def build(nodes):
        'execute if score @s owze_owner matches 1.. if score @s owze_delta matches 7..12 run particle minecraft:happy_villager ~ ~0.7 ~ .12 .18 .12 0 3 normal @a[distance=..18]')
     commands=[]
     for i,(x,y,z) in enumerate(nodes):
-        loc=f'{x+.5:g} {y:g} {z+.5:g}'; tag=f'owze.tree{i}'
+        loc=f'{x+.9:g} {y:g} {z+.5:g}'; tag=f'owze.tree{i}'
         commands.extend([f'execute positioned {loc} unless entity @e[type=minecraft:interaction,tag={tag},distance=..0.2] run summon minecraft:interaction ~ ~ ~ {{width:0.8f,height:1.35f,response:1b,Tags:["owze.tree","{tag}"]}}',
             f'execute positioned {loc} as @e[type=minecraft:interaction,tag={tag},distance=..0.2] unless score @s owze_due matches 0.. run '+call('initialize')])
     fn('install',f'execute unless score #build owz_state matches 2 run return run '+tell('Stillwing geometry is not ready.'),*commands)
@@ -129,6 +129,8 @@ def main():
     nodes=[tuple(row['feet']) for row in config['nodes']]
     if config['schema']!='stillwing-frostpine-geometry/1' or not config['geometry_verified'] or len(set(nodes))!=len(nodes) or len(nodes)!=3:
         p.error('Supply three unique terrain-verified Frostpine node positions.')
+    if any(row.get('target_spruce') != [x+1,y,z] for row,(x,y,z) in zip(config['nodes'],nodes)):
+        p.error('Each interaction must face the documented east-adjacent Frostpine trunk.')
     if any(not all(type(v) is int for v in a) or not (0<=a[0]<320 and 256<=a[2]<432 and -64<=a[1]<=310) for a in nodes):
         p.error('Frostpine belongs to the exterior Articuno slice, never inside the sanctuary.')
     with ZipFile(args.target,'w',ZIP_DEFLATED) as pack:
