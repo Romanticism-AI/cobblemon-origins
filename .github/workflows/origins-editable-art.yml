@@ -29,6 +29,10 @@ jobs:
             label: Nightglass Visor
             file: ORIGINS-Nightglass-Visor-Editable
             readme: NIGHTGLASS_VISOR.md
+          - name: wraithsilk_mantle
+            label: Wraithsilk Mantle
+            file: ORIGINS-Wraithsilk-Mantle-Editable
+            readme: WRAITHSILK_MANTLE.md
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -126,7 +126,13 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset()):
+    # Exact candidate-only readers may supply additional full-cube materials.
+    # Default production/native verification retains the reviewed dry palette.
+    extra=frozenset(extra_dry)
+    if not extra<={'moss_block'}:
+        raise ValueError('Unreviewed opt-in full-cube palette')
+    allowed=sparse.DRY|extra
     stream=NBT(raw);c=stream.root()
     if stream.s.read(1) or (c.get('DataVersion'),c.get('xPos'),c.get('zPos'),c.get('yPos'),c.get('Status'))!=(VERSION,cx,cz,-4,'minecraft:full'):
         raise ValueError('Chunk identity/version mismatch')
@@ -138,7 +144,7 @@ def parse_chunk(raw,cx,cz):
         seen.add(sy)
         if s['biomes']!={'palette':['minecraft:plains']}:raise ValueError('Unexpected biome palette')
         p=s['block_states'];pal=[i['Name'] for i in p['palette']]
-        if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in sparse.DRY for k in pal):
+        if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
         if len(pal)==1:
             if 'data' in p:raise ValueError('Single palette must be implicit')

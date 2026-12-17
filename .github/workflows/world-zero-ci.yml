@@ -325,7 +325,8 @@ jobs:
           python3 world-zero/continental/thunderhead_handline.py "$d/storm_12.json" \
             "$d/Fulgar-Thunderhead-Approach-Proof.json" "$base" "$out/Stormcut-Handline-OFF-v2.zip" \
             > "$out/Stormcut-Handline-Geometry.json"
-          python3 world-zero/qa/verify_with_minecraft.py "$out/Stormcut-Handline-OFF-v2.zip" --java java
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack "$out/Stormcut-Handline-OFF-v2.zip" --java java
       - uses: actions/upload-artifact@v4
         if: steps.stormcut.outputs.match == 'yes'
         with:
