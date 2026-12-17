@@ -1,0 +1,44 @@
+name: ORIGINS vanilla terrain review
+on:
+  push:
+    branches: [work/origins-world-zero]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Verify each region and create a separate Java 1.21.1 inspection save
+        run: |
+          export B="$RUNNER_TEMP/origins-terrain-review"
+          mkdir -p "$B/release"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar \
+            --output "$B/pinned.jar"
+          echo "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb  $B/pinned.jar" | sha256sum -c -
+          python3 world-zero/build_continent_stage.py --output-dir "$B/continent"
+          python3 world-zero/build_macro_corridors.py --continent "$B/continent" --output-dir "$B/macro"
+          python3 world-zero/continental/threshold_archive.py --mask "$B/continent/Continental-Masks.json.gz" --out "$B/neutral"
+          python3 world-zero/build_canonical_landmarks.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --out "$B/landmarks"
+          python3 world-zero/build_hunt_terrain.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --out "$B/hunts"
+          python3 world-zero/build_region_preview.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --landmarks "$B/landmarks" --hunts "$B/hunts" \
+            --output "$B/ORIGINS-Continental-Geometry.zip" --java java --server-jar "$B/pinned.jar"
+          python3 world-zero/build_exploration_save.py --regions "$B/ORIGINS-Continental-Geometry.zip" --proof "$B/Region-Preview-Verification.json" \
+            --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --output "$B/release/ORIGINS-Terrain-Review-Java-1.21.1.zip" --java java --server-jar "$B/pinned.jar"
+          cp "$B/Region-Preview-Verification.json" "$B/release/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Terrain-Review-Java-1.21.1
+          path: ${{ runner.temp }}/origins-terrain-review/release
+          retention-days: 14
+          if-no-files-found: error

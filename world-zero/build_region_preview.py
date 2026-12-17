@@ -15,7 +15,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -58,8 +58,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None):
     del dry
     result=export(continent/'Continental-Masks.json.gz',jobs,output,neutral_pairs)
     if java:
-        subprocess.run([sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),
-                        str(output),'--java',java],check=True)
+        argv=[sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),str(output),'--java',java]
+        if server_jar:
+            argv.extend(('--server-jar',str(server_jar)))
+        subprocess.run(argv,check=True)
     summary={key:result[key] for key in ('terrain_chunks','dry_columns','dry_blocks','has_world_metadata',
                                          'region_readback_verified','runtime_client_verified')}
     summary.update(native_minecraft_decode=bool(java),normal_and_neutral_jobs=len(result['jobs']),
@@ -77,5 +79,6 @@ if __name__=='__main__':
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--java')
     p.add_argument('--hunts',type=Path)
+    p.add_argument('--server-jar',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar),indent=2))
