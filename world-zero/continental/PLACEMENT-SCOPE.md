@@ -75,3 +75,10 @@ in Stillwing, uses vanilla data only, and contains no player identity or
 server/gameplay permissions. It was read by the pinned vanilla metadata
 codec, not opened in the graphical client. Extract as a new save; do not
 replace a world. The versioned CI artifact contains the exact ZIP and receipt.
+
+The optional authored starter-zone build adds Frostpine Hollow (Articuno),
+Rushwater Flats (Zapdos) and Ember Scrape (Moltres), with separate relief and
+verified approaches/retreats. Their habitat candidates are not spawned mobs,
+and the Rushwater water preview remains outside the dry save. Whiteout's
+Crosswind Survey is a separate inactive two-player experiment. Neither a
+claim nor an item reward is awarded by geometry files.

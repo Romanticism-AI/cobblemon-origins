@@ -15,7 +15,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 
 
-def build(continent,macro,neutral,landmarks,output,java=None):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -27,6 +27,11 @@ def build(continent,macro,neutral,landmarks,output,java=None):
     jobs=job_dirs([continent,*sorted(p for p in macro.iterdir() if p.is_dir()),landmarks])
     if len(jobs)!=new_proof['combined_normal_jobs']:
         raise ValueError('Selected source count differs from composed audits')
+    if hunts:
+        new_hunts=job_dirs([hunts])
+        if {json.loads(p.read_text())['job_id'] for p in new_hunts}!={'frostpine_hollow','rushwater_flats','ember_scrape'}:
+            raise ValueError('Three exact starter geometry pockets required')
+        jobs.extend(new_hunts)
     neutral_pairs=[
         (neutral/'Threshold-Archive-Neutral-Mask.json',neutral/'Threshold-Archive-Neutral-Job.json'),
         (landmarks/'Redwater-Join-Neutral-Mask.json',landmarks/'Redwater-Join-Neutral-Job.json'),
@@ -60,6 +65,7 @@ def build(continent,macro,neutral,landmarks,output,java=None):
     summary.update(native_minecraft_decode=bool(java),normal_and_neutral_jobs=len(result['jobs']),
                    region_files=len(result['regions']),sha256=sha256(output.read_bytes()).hexdigest(),
                    neutral_to_sanctuary_dry_steps=distances,milestone_approaches_reachable=len(milestones),
+                   hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
                    complete_campaign_runtime=False)
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
@@ -70,5 +76,6 @@ if __name__=='__main__':
     for name in ('continent','macro','neutral','landmarks','output'):
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--java')
+    p.add_argument('--hunts',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts),indent=2))

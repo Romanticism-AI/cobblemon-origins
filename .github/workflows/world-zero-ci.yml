@@ -89,6 +89,7 @@ jobs:
           python3 world-zero/encounters/test_duo_enrollment.py
           python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
           python3 world-zero/wildlife/test_wildlife_bridge.py
+          python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
           python3 world-zero/build_profession_trial.py --lab world-zero/build/articuno \
@@ -131,16 +132,26 @@ jobs:
         run: |
           python3 world-zero/build_canonical_landmarks.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --neutral world-zero/build/neutral --out world-zero/build/landmarks
+          python3 world-zero/build_hunt_terrain.py --continent world-zero/build/continent \
+            --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/hunts
           mkdir -p world-zero/build/regions
+          mkdir -p world-zero/build/crosswind
           python3 world-zero/build_region_preview.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
-            --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
+            --hunts world-zero/build/hunts --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
             --output world-zero/build/regions/ORIGINS-Terrain-Review-Java-1.21.1.zip --java java
           python3 world-zero/test_sparse_harvest_runtime.py world-zero/build/continent
           python3 world-zero/sparse_harvest_runtime.py world-zero/build/profession-proof/ORIGINS-Sparse-Harvest-OFF.zip --proof-folder world-zero/build/continent
+          ORIGINS_SEAM_PROOFS=world-zero/build/continent python3 world-zero/test_sparse_field_service.py
+          python3 world-zero/sparse_field_service.py world-zero/build/profession-proof/ORIGINS-Sparse-Field-Service-OFF.zip --proof-folder world-zero/build/continent
+          python3 world-zero/continental/test_whiteout_crosswind.py \
+            world-zero/build/landmarks/Whiteout-Gate-Disjoint-Sparse-Job.json world-zero/build/landmarks/Whiteout-Gate-Disjoint-Proof.json
+          python3 world-zero/continental/whiteout_crosswind.py \
+            world-zero/build/landmarks/Whiteout-Gate-Disjoint-Sparse-Job.json world-zero/build/landmarks/Whiteout-Gate-Disjoint-Proof.json \
+            world-zero/build/crosswind/ORIGINS-Crosswind-Survey-OFF.zip
       - name: Verify the inactive three-realm playtest alternative
         run: |
           python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \
@@ -176,6 +187,8 @@ jobs:
             world-zero/build/landmarks/*Manifest.json
             world-zero/build/regions/*.zip
             world-zero/build/regions/*Verification.json
+            world-zero/build/hunts/*Proof.json
+            world-zero/build/crosswind/*.zip
             world-zero/build/continent/Continental-Audit.json
             world-zero/build/continent/Moraine-Seam-Proof.json
             world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip
