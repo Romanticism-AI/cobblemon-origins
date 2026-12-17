@@ -2,7 +2,7 @@
 import unittest
 from combat_pilot import build
 t=dict(width=145,depth=320,terrain=[[(75,'stone',None)]*145 for _ in range(320)],blocks=[],realms={'articuno':{'status':'built','anchor':[158,112,116]}})
-s=dict(family='F004',bounds=[110,70,299,130,81,314],foe=[120,76,306],desk=[164,112,126])
+s=dict(backend='vanilla_training',family='F004',bounds=[110,70,299,130,81,314],foe=[120,76,306],desk=[164,112,126])
 c={'registry':[dict(id='F004',species='Pidgey',**{'class':'Hunter'},approval='user_approved',realms=['Articuno'])],
    'approvedNotes':['F004: Keen Eye; Quick Attack.']}
 F='data/origins_zero/function/combat/'
@@ -23,6 +23,8 @@ class Guard(unittest.TestCase):
   self.assertNotIn('owz_realm set',str(z))
   self.assertNotIn('data/origins_zero/function/tick.mcfunction',z)
   self.assertNotIn('keen_eye',str(z))
+ def test_no_native_by_default(self):
+  with self.assertRaises(ValueError):build(t,dict(s,backend='cobblemon_experimental',species='swinub'),c)
  def test_stops_if_hazard(self):
   with self.assertRaises(AssertionError):build(dict(t,blocks=[[120,75,306,'lava']]),s,c)
  def test_no_unapproved_pact(self):
