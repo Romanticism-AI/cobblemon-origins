@@ -110,6 +110,15 @@ class District:
                     for yy in range(max(nat,y-8),y):put(x,yy,z,'tuff')
                 for yy in (y+1,y+2,y+3):put(x,yy,z,'air')
 
+        # Feather high excavated faces into scored bedding. Purely subtractive,
+        # outside paving: a ledge 4–5 blocks out, then a steeper inner bench.
+        for name,radius in (('west',12),('east',8),('south',7)):
+            for (x,z),(d,index,h) in road_profile(self.route[name],lambda *_:radius).items():
+                if (x,z) in self.roads or abs(x)<=25 and -24<=z<=25:continue
+                if d<4:continue
+                y=h+1+max(0,d-4)//2+max(0,d-8)
+                self.terrain[x,z]=min(self.terrain[x,z],y)
+
         # The terrain cap of the ruin is paved support or a cut foundation,
         # never earth through the windows and functional inspection basin.
         for x in range(-23,25):
