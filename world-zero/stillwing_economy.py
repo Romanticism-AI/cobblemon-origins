@@ -3,6 +3,8 @@ import argparse, json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from profession_node import claim_denial, claim_refresh, precision
+
 N='stillwing_economy'
 O='owze_'
 READY='if score #build owz_state matches 2'
@@ -69,16 +71,12 @@ def build(nodes):
        'execute unless score @s owze_swing matches 0 run return 0',
        f'execute if score {NODE} owze_due matches 1.. run return run '+tell('Frostpine exhausted.'),
        # Check ownership before paying durability. Credentials survive leaving/rejoining.
-       f'execute if score {NODE} owze_owner matches 1.. unless score {NODE} owze_owner = @s owze_id run return run '+tell('That Frostpine is reserved.'),
+       claim_denial(NODE,O,tell('That Frostpine is reserved.')),
        guard('score @s owze_id matches 1..','Obtain a starter axe at Stillwing.'),
        # Require a free output slot on the final hit; no loose timber spills to the ground.
        f'execute if score {NODE} owze_hits matches 2 unless function {N}:space run return run '+tell('Make room for timber.'),
-       op(NODE,'owner','=','@s','id'),
-       op(NODE,'lock','=','#global','now'),add('lock',100,NODE),
-       setv('swing',6),
-       op('@s','delta','=','#global','now'),op('@s','delta','-=',NODE,'last'),
-       f'execute if score {NODE} owze_hits matches 1.. if score @s owze_delta matches 8..14 run '+add('q',1,NODE),
-       op(NODE,'last','=','#global','now'),add('hits',1,NODE),sub('dur',1),
+       *claim_refresh(NODE,op,add,100),setv('swing',6),
+       *precision(NODE,O,op,add),add('hits',1,NODE),sub('dur',1),
        f'execute if score {NODE} owze_hits matches 3 run '+call('harvest'))
     fn('harvest',
        *[f'execute if score {NODE} owze_q matches {q} run '+give('stick',423211,f'timber:1b,quality:{q}',f'Frostpine Timber · Q{q}') for q in (1,2,3)],
