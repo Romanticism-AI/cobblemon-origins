@@ -29,6 +29,15 @@ The exporter writes `ORIGINS-World-Zero-1.21.1.zip` and a report with the spawn,
 
 Rows use Z, columns X. Every column fills stone from `base_y` to below the surface; grass, mycelium, podzol and dirt paths get up to two soil blocks. Water is inclusive, above the surface only. Sparse overlay coordinates are absolute; the last edit to a block wins and `air` is a real authored carve. Vanilla block IDs are emitted with properties. `reeds` is translated to `minecraft:sugar_cane`. The optional `return_deck` is excluded by default; explicitly pass `--include-return-deck` to generate that alternate pack. Sites take optional `radius` (default 6); each has an arrival message and reserved function hook, not a completed quest or dungeon.
 
+To rebuild the exact Stillwing preview contents, including the editable packaging instructions:
+
+```sh
+python3 world-zero/build_stillwing_preview.py --output-dir build/world-zero-release \
+  --verify-against world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip
+```
+
+This is a local preview release command, not a deploy. GitHub CI checks the inner data files, installation instructions, reference properties and report against the committed download.
+
 ## Import format baseline (without a realm roster)
 
 1. Prepare a separate 1.21.1 Java instance with Java 21. Fabric and Cobblemon can be installed for the test target, but the importer itself has no mod-dependent block/material or command. Reserve a fresh save named `world-zero`; never point this at an existing or migrated production save.

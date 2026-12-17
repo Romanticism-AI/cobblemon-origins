@@ -12,7 +12,7 @@ SAFE_FLOOR={'stone','tuff','andesite','polished_andesite','cobblestone','gravel'
 def base_id(b):
     return b.split('[',1)[0].removeprefix('minecraft:')
 
-def audit(data, spawn, bounds, checkpoints):
+def audit(data, spawn, bounds, checkpoints, *, route_bounds=None):
     layers={(x,y,z):base_id(b) for x,y,z,b in data['blocks']}
     terrain=data['terrain']
     w,d=data['width'],data['depth']
@@ -50,7 +50,11 @@ def audit(data, spawn, bounds, checkpoints):
         return seen
     safe=component(spawn,bounds)
     assert len(safe)>=25,'Protected court does not contain the safe arrival pad'
-    ext=component(spawn,(max(1,x0-75),max(1,z0-30),min(w-2,x1+30),min(d-2,z1+110)))
+    if route_bounds is None:
+        route_bounds=(max(1,x0-75),max(1,z0-30),min(w-2,x1+30),min(d-2,z1+110))
+    rx0,rz0,rx1,rz1=route_bounds
+    assert 0<=rx0<=sx<=rx1<w and 0<=rz0<=sz<=rz1<d, 'Route bounds must contain spawn and stay on the map'
+    ext=component(spawn,route_bounds)
     for label,xyz in checkpoints:
         assert xyz in ext, f'Unreachable no-jump checkpoint {label}: {xyz}'
     return len(safe),len(ext)
@@ -61,8 +65,9 @@ if __name__=='__main__':
     p.add_argument('world',type=Path)
     p.add_argument('--spawn',default=(158,112,116),type=parse_xyz)
     p.add_argument('--court',default=(143,96,175,130),type=parse_xyz)
+    p.add_argument('--route-bounds',type=parse_xyz,help='xmin,zmin,xmax,zmax; optionally include adjoining regions')
     p.add_argument('--checkpoint',action='append',default=[],help='English name=x,y,z (feet)')
     a=p.parse_args()
     cp=[(name,parse_xyz(coordinates)) for name,coordinates in (v.split('=',1) for v in a.checkpoint)]
-    n,m=audit(json.loads(a.world.read_text(encoding='utf8')),a.spawn,a.court,cp)
+    n,m=audit(json.loads(a.world.read_text(encoding='utf8')),a.spawn,a.court,cp,route_bounds=a.route_bounds)
     print(f'PASS voxel audit only: 25 flat dry spawn cells, {n} connected court cells, {m} route cells, {len(cp)} requested exits. Minecraft runtime NOT checked.')

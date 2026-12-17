@@ -33,15 +33,7 @@ jobs:
           java-version: '21'
       - name: Parse shipped commands and world preset with Minecraft Java 1.21.1
         run: python3 world-zero/qa/verify_with_minecraft.py world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip
-      - name: Verify the shipped datapack exactly matches emitted files
+      - name: Rebuild the full shipped preview bundle and compare payloads
         run: |
-          python3 - <<'PY'
-          from io import BytesIO
-          from zipfile import ZipFile
-          with ZipFile('world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip') as release:
-              assert release.testzip() is None
-              data = release.read('ORIGINS-World-Zero-1.21.1.zip')
-          with ZipFile(BytesIO(data)) as shipped, ZipFile('world-zero/build/stillwing/ORIGINS-World-Zero-1.21.1.zip') as regenerated:
-              assert set(shipped.namelist()) == set(regenerated.namelist())
-              assert all(shipped.read(name) == regenerated.read(name) for name in shipped.namelist())
-          PY
+          python3 world-zero/build_stillwing_preview.py --output-dir world-zero/build/release \
+            --verify-against world-zero/preview/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip

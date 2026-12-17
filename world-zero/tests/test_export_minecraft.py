@@ -74,6 +74,20 @@ class FormatTest(unittest.TestCase):
         self.assertIn('owz.site_gate',files['data/origins_zero/function/tick.mcfunction'])
         self.assertIn('site/gate/hook',files['data/origins_zero/function/site/gate/enter.mcfunction'])
         self.assertIn('scoreboard players set #build owz_state 2',files['data/origins_zero/function/build/finish.mcfunction'])
+    def test_sanctuary_and_adjoining_basin_stay_within_window_budget(self):
+        plan = wz.read_plan(fixture(320, 432))
+        files, meta = wz.compile_pack(plan)
+        self.assertEqual(meta['terrain_columns'], 138240)
+        self.assertEqual(meta['chunk_count'], 540)
+        self.assertEqual(meta['load_windows'], 5)
+        self.assertLessEqual(meta['max_forceload_chunks'], wz.LOAD_BUDGET)
+        self.assertIn('forceload add 0 384 319 431',
+                      files['data/origins_zero/function/window/build/4.mcfunction'])
+        self.assertIn('forceload remove 0 384 319 431',
+                      files['data/origins_zero/function/build/539.mcfunction'])
+        with self.assertRaises(ValueError):
+            wz.read_plan(fixture(320, 433))
+
     def test_malformed_geometry_rejected(self):
         for malformed in ('wet','obstructed','outside','injection','wrong_shape','bool'):
             with self.subTest(malformed=malformed):

@@ -1,0 +1,30 @@
+ORIGINS · STILLWING SANCTUARY · PREVISUALIZACIÓN MINECRAFT JAVA 1.21.1
+========================================================================
+Es un datapack instalable, no un mundo .mca, no un instalador automático y no una alfa jugable completa.
+Se verificó la exportación y, de forma estática, la selección de reino y reaparición.
+Todavía no se ejecutó en Minecraft, Fabric o Cobblemon ni se recorrió desde un cliente real.
+
+REQUIERE
+Servidor de pruebas Java 1.21.1 / Java 21 que ya estés autorizado a ejecutar.
+No requiere otra modificación para colocar el terreno. No usar en una partida existente.
+
+1. Crea una instancia de prueba desechable y separada.
+2. Antes del primer arranque, copia SIN EXTRAER el ZIP interior
+   ORIGINS-World-Zero-1.21.1.zip a world-zero/datapacks/ de esa instancia.
+3. Copia los cinco valores de server.properties.referencia.txt a la configuración
+   de esa instancia de prueba, dejando las otras opciones existentes.
+4. Arranca el servidor de prueba sin jugadores conectados. En la consola ejecuta:
+   function origins_zero:admin/build
+5. Espera hasta que este comando responda 2:
+   scoreboard players get #build owz_state
+   0 = no se instaló/rechazado; 1 = continúa; 3 = falló una muestra de superficie.
+   Si responde 0 o 3, no abras la instancia a jugadores ni reutilices otro guardado.
+6. Entra con un cliente Java 1.21.1 sin permisos de operador. En la espera
+   neutral (espectador) elige Articuno en el chat o escribe:
+   /trigger owz_realm_pick set 10
+   Tu primera ubicación jugable es Stillwing Sanctuary (158 / 112 / 116).
+   Zapdos y Moltres no están disponibles. No hay reaparición cruzada.
+   Después de elegir reino, puedes abrir /trigger owz_enter.
+
+La seguridad del ancla comprueba el piso y la altura de llegada;
+no crea una zona invulnerable ni valida combates o multijugador.

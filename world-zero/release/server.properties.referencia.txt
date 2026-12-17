@@ -1,0 +1,5 @@
+level-name=world-zero
+level-type=origins_zero:void
+initial-enabled-packs=vanilla,file/ORIGINS-World-Zero-1.21.1.zip
+gamemode=spectator
+force-gamemode=false

@@ -28,7 +28,9 @@ ATTACHABLE = {'minecraft:lantern','minecraft:soul_lantern','minecraft:sugar_cane
               'minecraft:wall_torch','minecraft:vine','minecraft:rail'}
 SUPPORT_EXCEPTIONS = AIR | {WATER, 'minecraft:lava', 'minecraft:powder_snow'}
 # Keep single-platform command volume bounded and within Java 1.21.1 coordinates.
-MAX_COLUMNS = 131072
+# 320 x 432 admits Stillwing and the first adjoining basin in one import.
+# Bound the total footprint independently of the much smaller loaded windows.
+MAX_COLUMNS = 138240
 MAX_AXIS = 512
 LOAD_BUDGET = 128
 MIN_Y, MAX_Y = -64, 319
