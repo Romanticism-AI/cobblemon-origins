@@ -68,3 +68,26 @@ Pokémon nativos, progresión o grupos reales.
 python -B world-zero/encounters/test_encounters.py world-zero
 python -B world-zero/encounters/compile_encounters.py world-zero /tmp/dungeon-plans.json
 ```
+
+## Cierre del huevo y bono de reino
+
+El resultado nativo, la ceremonia y el retorno son tres comprobaciones
+separadas. El intento conserva un sello del huevo con los IDs del callback
+nativo y de la ceremonia, y los testigos. No queda sellado hasta que al
+menos dos testigos de ese mismo grupo sigan presentes y uno valide el
+retorno. Si se pierde esa evidencia, la salida física sigue abierta;
+no se completa el hito ni se emite recompensa del encuentro.
+
+La autoridad de reino puede aceptar un sello cerrado en una transacción
+que persiste juntos titular, política aprobada y derecho al bono. En esta
+versión no existe transferencia implícita. No se concede propiedad por
+pulsar un display, pertenecer al mismo reino o repetir un evento. Un
+derecho persistido se puede leer por mundo, reino y facción autenticada,
+pero no dice que el bono se entregó. No se conectó un efecto de juego ni
+se definió su magnitud, duración o alcance. Toda mutación sigue desactivada
+fuera del fixture de prueba. Los intentos históricos sin sello no se
+retrovalidan.
+
+`python -B world-zero/encounters/test_ownership_gate.py` verifica rechazo de
+un eco, un tercero, una política desconocida, pérdida de testigo, cambio
+de dueño por replay, retraso antes del retorno y persistencia tras reinicio.
