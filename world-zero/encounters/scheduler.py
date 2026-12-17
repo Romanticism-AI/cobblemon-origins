@@ -11,7 +11,10 @@ import json
 import sqlite3
 import uuid
 
-from ownership_gate import OWNERSHIP_SCHEMA
+if __package__:
+    from .ownership_gate import OWNERSHIP_SCHEMA
+else:
+    from ownership_gate import OWNERSHIP_SCHEMA
 
 PHASES=('prepare','test','combine','guardian','return')
 SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')

@@ -4,7 +4,10 @@ from collections import deque
 from hashlib import sha256
 import json
 from pathlib import Path
-from compile_encounters import compile_contracts
+if __package__:
+    from .compile_encounters import compile_contracts
+else:
+    from compile_encounters import compile_contracts
 
 STAGES=('prepare','test','combine')
 REALM_CODE={'articuno':1,'zapdos':2,'moltres':3}

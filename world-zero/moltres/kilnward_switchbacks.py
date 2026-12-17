@@ -8,7 +8,10 @@ import json
 from math import hypot, sin
 from pathlib import Path
 
-import ashford_channel as ash
+if __package__:
+    from . import ashford_channel as ash
+else:
+    import ashford_channel as ash
 import sparse_world as sparse
 
 START=(-1187,111,2083)
@@ -168,7 +171,10 @@ def partition(solid,mask_sha,masks):
 
 
 def whole_chain(redwash,ashford,quarry_cells,new,digest,area):
-    from quarry_drifts import source_ashford
+    if __package__:
+        from .quarry_drifts import source_ashford
+    else:
+        from quarry_drifts import source_ashford
     red_raw=sparse.bounded_read(redwash)
     if sha256(red_raw).hexdigest()!=ash.REDWASH_SHA:
         raise ValueError('Redwash source changed')

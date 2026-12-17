@@ -105,6 +105,9 @@ jobs:
           python3 world-zero/build_macro_corridors.py --continent world-zero/build/continent \
             --output-dir world-zero/build/macro --lab world-zero/build/articuno --java java
           python3 world-zero/test_sparse_resource_binding.py world-zero/build/continent
+          python3 world-zero/continental/test_threshold_archive.py world-zero/build/continent/Continental-Masks.json.gz
+          python3 world-zero/continental/threshold_archive.py --mask world-zero/build/continent/Continental-Masks.json.gz \
+            --out world-zero/build/neutral
       - name: Build optional signage and regional profession art
         run: |
           python3 world-zero/regional/build_waycraft_art.py --output world-zero/build/waycraft \
@@ -124,6 +127,10 @@ jobs:
             --composition world-zero/build/articuno/non-canonical-layout.json \
             --articuno world-zero/build/articuno/Articuno-Stillwing-to-Whiteout-Roost.json
           python3 world-zero/test_starter_work_orders.py world-zero/build/profession-proof/ORIGINS-Starter-Work-Orders-OFF.zip
+      - name: Verify the inactive three-realm playtest alternative
+        run: |
+          python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \
+            --catalog "$RUNNER_TEMP/stage-ii.json" --output-dir world-zero/build/private-preview --java java
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -149,6 +156,8 @@ jobs:
             world-zero/build/duo-proof/**
             world-zero/build/capstone-art/*.zip
             world-zero/build/capstone-art/*Verification.json
+            world-zero/build/neutral/*.json
+            world-zero/build/private-preview/private-playtest-manifest.json
             world-zero/build/continent/Continental-Audit.json
             world-zero/build/continent/Moraine-Seam-Proof.json
             world-zero/build/continent/moraine-shelf-seam/ORIGINS-Sparse-Terrain-Job.zip

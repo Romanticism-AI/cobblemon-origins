@@ -8,7 +8,10 @@ from hashlib import sha256
 from math import hypot, sin
 from pathlib import Path
 
-import ashford_channel as ash
+if __package__:
+    from . import ashford_channel as ash
+else:
+    import ashford_channel as ash
 import sparse_world as sparse
 
 START=ash.END

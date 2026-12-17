@@ -42,3 +42,11 @@ For an independently authorized Java 21 / Fabric 1.21.1 test server, prepare a f
 The account's kingdom score is saved only on successful first travel. Rejoining does not move an enrolled player or reopen their choice. Death uses only the chosen realm, waits in neutral spectator if that pad fails and retries until safe; there is no other-kingdom fallback. The normal Articuno function files and geometry are retained byte-for-byte. Native vanilla can briefly place a player at the world's neutral spawn before datapack respawn checks; tests must distinguish that waiting point from another sanctuary. Arrival short mitigation is unchanged (not blanket invulnerability). Tests should use two accounts, introduce a pad obstruction before a death, confirm neutral waiting without realm change, repair the pad, then confirm same-realm recovery without affecting the other account.
 
 The reviewed disposable two-annex fixture is `fixtures/private_two_realms.json`. It requires the matching laboratory non-canonical compose manifest and both exact source files; source sanctuary name, facing, anchor and declared fixture provenance must match. The second admission follows the same install/status/pin/enable sequence under `emberwell` and `moltres` and uses trigger 30. Each realm checks its own placement proof and pad; enabling one does not enable the other. Demonstrate this by choosing Zapdos while Moltres remains unavailable, enabling Moltres separately in a later empty-server window, and confirming each account remains bound to its own realm through restart and death. Neither the fixture nor the produced core is a replacement for the already completed dormant-annex acceptance run.
+
+For the current full authored lab, build one coherent alternative with
+`python world-zero/build_multirealm_playtest.py --lab LAB --catalog CATALOG --output-dir FRESH_OUTPUT --java java`.
+It checks each original archive hash, replaces (never overlays) the core and
+composer, binds the original workshop and field order anchors, and includes
+only the **dormant** version of the duo proof. Its manifest distinguishes that
+offline evidence from a server/client playtest. The default laboratory and
+the continental geometry are unchanged.

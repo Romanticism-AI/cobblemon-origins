@@ -4,7 +4,10 @@ import ast
 import hashlib
 import json
 from pathlib import Path
-from scheduler import catalog
+if __package__:
+    from .scheduler import catalog
+else:
+    from scheduler import catalog
 
 def tuples(p):
     tree=ast.parse(p.read_text())
