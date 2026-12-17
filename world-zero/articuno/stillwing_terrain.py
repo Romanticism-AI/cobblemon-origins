@@ -2,7 +2,7 @@
 from collections import deque
 import argparse
 import json
-from math import exp, hypot, floor, ceil, sin, sqrt
+from math import exp, hypot, floor, ceil, sin, cos, sqrt
 from pathlib import Path
 
 WIDTH, DEPTH, BASE = 320, 256, 48
@@ -98,8 +98,13 @@ def bedrock(x,z):
         c='snow_block' if (5*x+2*z)%49>2 else 'gneiss'
     else:
         dx=abs(d)
-        if h<94 or h<102 and x<130 and z>118:c='grass_block' if z>185 else 'podzol'
-        elif h<112 and z>138 and x<174:c='coarse_dirt'
+        # Tune the snowmelt woodland edge by elevation, wind shelter and a
+        # broad oblique drainage contour rather than a north/south block row.
+        lee_edge=125+7*sin(z*.041)-5*cos(z*.087)
+        forest_reach=(h<94 or h<102 and x<lee_edge and z>118+7*sin(x*.063))
+        open_slope=(z-185)/24+(98-h)/19+.41*sin(x*.083+z*.035)+.22*cos(z*.23-x*.19)
+        if forest_reach:c='grass_block' if open_slope>.35 else 'podzol'
+        elif h<112 and z>137+11*sin(x*.057) and x<173+8*cos(z*.047):c='coarse_dirt'
         elif abs((h+x*.13-z*.24)%18-8)<2.3:c='andesite'
         else:c='gneiss'
     return [round(h),('stone' if c=='gneiss' else c),w]

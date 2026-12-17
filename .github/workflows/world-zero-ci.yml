@@ -25,7 +25,9 @@ jobs:
           python3 -m unittest discover -s world-zero/tests -v
           python3 world-zero/test_stillwing_economy.py
           python3 world-zero/combat/test_combat_pilot.py
-          python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py
+          python3 world-zero/test_forge_economy.py
+          python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
+            world-zero/articuno/test_iceglass_dungeon.py world-zero/articuno/test_whiteout_roost.py
           STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
       - name: Build the World Zero lab and validate with Minecraft Java
         run: |
@@ -33,14 +35,21 @@ jobs:
             https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json \
             --output "$RUNNER_TEMP/stage-ii.json"
           python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
-            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java
+            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake
       - name: Verify composed route, river grade, and exact interaction anchors
         env:
           STILLWING_GEOMETRY: world-zero/build/articuno/Stillwing-Source.json
           STILLWING_PUBLISHED_ZIP: world-zero/build/articuno/source-reference/ORIGINS-Stillwing-Sanctuary-Minecraft-1.21.1.zip
           STILLWING_REVISED: '1'
           MORAINE_DUNGEON: world-zero/articuno/moraine_dungeon.py
-        run: python3 world-zero/articuno/test_shelterwood_sector.py
+        run: |
+          python3 world-zero/articuno/test_shelterwood_sector.py
+          HANGINGWATER_SOURCE=world-zero/build/articuno/Shelterwood-Basin.json \
+          ICEGLASS_DUNGEON=world-zero/articuno/iceglass_dungeon.py \
+          python3 world-zero/articuno/test_hangingwater_pass.py
+          HANGINGWATER_GEOMETRY=world-zero/build/articuno/Articuno-Hangingwater-Pass.json \
+          WHITEOUT_DUNGEON=world-zero/articuno/whiteout_roost.py \
+          python3 world-zero/articuno/test_frostwake_ascent.py
       - name: Verify dormant Zapdos and Moltres geometry
         env:
           STORMLEE_ARCHITECTURE: world-zero/zapdos/stormlee_art.py

@@ -25,3 +25,23 @@ Para una prueba **privada** de la progresión Hunter/Pidgey, pasa `--training-ca
 6. En **Moraine Intake**, opera válvula y manómetro. Confirma que el aviso de crecida se puede reconocer sin depender del color, que el borde seguro evita daño y que los tres golpes válidos cierran el encuentro. La salida debe seguir accesible durante el intento. Prueba que el retorno no paga XP de nuevo ni modifica el registro del segundo jugador.
 
 Registra commit, manifiesto y log, recorrido continuo a altura de jugador, resultado por paso y defectos encontrados. No promuevas este paquete a alfa si faltan evidencias.
+
+
+## Candidate of the full Articuno route through Whiteout Roost
+
+Use `--frostwake --training-catalog <catalog.json>` for the explicitly private,
+fresh-save laboratory through Hangingwater Pass and Frostwake Ascent. It adds
+Iceglass Relay, an audited Tier II forge, Whiteout Roost, and the Trail Journal
+(`/trigger owz_journal`, using milestone evidence, not granting power). It does
+not update a previously generated test save; never copy a larger terrain pack
+over a used world. Frostpine is still a vanilla training fixture by default
+when this explicit build flag is selected; do not advertise live Bond balance.
+
+Check the second milestone with two players independently operating the valve
+circuits. Obtain the Moraine Pick at Hangingwater Forge after the Moraine
+and training requirements; verify the three exposed ore approaches and
+same-grade ore/ingot repair. For Whiteout Roost, verify the upper traverse and
+the leeward path separately; the solo lookout and return remain open. Test the
+ritual with two distinct players, including interruption/rejoin, and verify an
+unrelated or unassigned third player cannot receive completion. The current
+guardian is a provisional echo, and there is no production faction reward.

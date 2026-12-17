@@ -19,14 +19,14 @@ def checked_local(out, argv):
     return json.loads(out.read_text(encoding='utf-8'))
 
 
-def build(out, *, training_catalog=None, java=None, server_jar=None):
+def build(out, *, training_catalog=None, java=None, server_jar=None, upper_pass=False, frostwake=False):
     out = out.resolve()
-    result = build_articuno(out, training_catalog=training_catalog)
+    result = build_articuno(out, training_catalog=training_catalog, upper_pass=upper_pass,frostwake=frostwake)
     core = out/'ORIGINS-World-Zero-1.21.1.zip'
     packs = [core, *(out/n for n in result['pack_files'] if n != core.name)]
 
     manifest = {'schema':'origins.world-zero.compose.v1','districts':[]}
-    primary = json.loads((out/'Shelterwood-Basin.json').read_text(encoding='utf-8'))
+    primary = json.loads((out/result['geometry_file']).read_text(encoding='utf-8'))
     manifest['districts'].append({'id':'articuno','realm':'articuno','status':'existing','origin':[0,0],
                                   'size':[primary['width'],primary['depth']]})
     for ident, realm, argv, discard in (
@@ -72,5 +72,7 @@ if __name__=='__main__':
     cli.add_argument('--training-catalog',type=Path)
     cli.add_argument('--java',help='JDK 21 executable for the Minecraft parser; never boots a server')
     cli.add_argument('--server-jar',type=Path)
+    cli.add_argument('--frostwake',action='store_true')
+    cli.add_argument('--upper-pass',action='store_true')
     args = cli.parse_args()
-    print(json.dumps(build(args.output_dir,training_catalog=args.training_catalog,java=args.java,server_jar=args.server_jar),indent=2))
+    print(json.dumps(build(args.output_dir,training_catalog=args.training_catalog,java=args.java,server_jar=args.server_jar,upper_pass=args.upper_pass,frostwake=args.frostwake),indent=2))

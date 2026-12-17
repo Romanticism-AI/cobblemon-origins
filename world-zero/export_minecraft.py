@@ -28,10 +28,10 @@ ATTACHABLE = {'minecraft:lantern','minecraft:soul_lantern','minecraft:sugar_cane
               'minecraft:wall_torch','minecraft:vine','minecraft:rail'}
 SUPPORT_EXCEPTIONS = AIR | {WATER, 'minecraft:lava', 'minecraft:powder_snow'}
 # Keep single-platform command volume bounded and within Java 1.21.1 coordinates.
-# 320 x 608 admits first and second connected Articuno districts in one import.
+# 320 x 800 admits the authored Articuno route through its three milestones.
 # Bound the total footprint independently of the much smaller loaded windows.
-MAX_COLUMNS = 194560
-MAX_AXIS = 640
+MAX_COLUMNS = 256000
+MAX_AXIS = 800
 LOAD_BUDGET = 128
 MIN_Y, MAX_Y = -64, 319
 

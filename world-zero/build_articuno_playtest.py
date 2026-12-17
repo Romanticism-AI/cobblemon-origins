@@ -29,7 +29,10 @@ def zip_members(target, files):
             pack.writestr(info, payload, ZIP_DEFLATED, compresslevel=9)
 
 
-def build(out, training_catalog=None, java=None, server_jar=None):
+def build(out, training_catalog=None, java=None, server_jar=None, *, upper_pass=False, frostwake=False):
+    upper_pass = upper_pass or frostwake
+    if upper_pass and training_catalog is None:
+        raise ValueError('The isolated Tier II trial requires the explicit training catalog so Hunter level 3 is available')
     out.mkdir(parents=True, exist_ok=True)
     base_geometry = out/'Stillwing-Source.json'
     base_zip = baseline_bundle(out/'source-reference', architecture=ROOT/'sanctuary_art.py',
@@ -58,6 +61,27 @@ def build(out, training_catalog=None, java=None, server_jar=None):
     checkpoints.extend(('Frostpine Timber', tuple(p)) for p in actual)
     audit(geom, (158,112,116), (143,96,175,130), checkpoints, route_bounds=(1,1,318,430))
 
+    if upper_pass:
+        # Terrain growth is an explicit private test option, never a migration
+        # of an existing test/production save.
+        old_world=world
+        world=out/'Articuno-Hangingwater-Pass.json'
+        subprocess.run([sys.executable, str(ROOT/'articuno/hangingwater_pass.py'),
+                        '--shelterwood',str(old_world),'--dungeon',str(ROOT/'articuno/iceglass_dungeon.py'),
+                        '--output',str(world),'--manifest',str(out/'Hangingwater-Content.json')], check=True)
+        geom=json.loads(world.read_text(encoding='utf-8'))
+    if frostwake:
+        previous = world
+        world = out/'Articuno-Stillwing-to-Whiteout-Roost.json'
+        subprocess.run([sys.executable,str(ROOT/'articuno/frostwake_ascent.py'),
+                        '--hangingwater',str(previous),'--dungeon',str(ROOT/'articuno/whiteout_roost.py'),
+                        '--output',str(world),'--manifest',str(out/'Whiteout-Roost-Content.json')],check=True)
+        geom=json.loads(world.read_text(encoding='utf-8'))
+        cap=geom['articuno_capstone']
+        entry=tuple(cap['entrance']['feet'])
+        cap_points=[('Whiteout Roost',entry),('First threshold',tuple(cap['entrance']['next']))]
+        cap_points += [(key,tuple(p)) for key,p in cap['chamber_anchors'].items()]
+        audit(geom,(158,112,116),(143,96,175,130),cap_points,route_bounds=(1,1,318,798))
     name, meta = export(world, out)
     core = out/name
     economy = out/'ORIGINS-Frostpine-Economy.zip'
@@ -80,6 +104,31 @@ def build(out, training_catalog=None, java=None, server_jar=None):
         zip_members(training, {name:data.encode('utf-8') for name,data in
                               combat_pilot.build(geom,spec,json.loads(approved)).items()})
         packs.append(training)
+    if upper_pass:
+        from build_forge_candidate import build as build_forge
+        packs.append(build_forge(world,ROOT/'articuno/hangingwater-forge-anchors.json',out))
+        iceglass = out/'ORIGINS-Iceglass-Relay.zip'
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(prefix='origins-iceglass-') as td:
+            package = Path(td)/'datapack'
+            x,y,z=geom['articuno_upper_pass']['entrance']['feet']
+            subprocess.run([sys.executable,str(ROOT/'articuno/build_iceglass_pack.py'),str(package),
+                            str(x),str(y),str(z),'--face','south'],check=True)
+            zip_members(iceglass,{p.relative_to(package).as_posix():p.read_bytes() for p in package.rglob('*') if p.is_file()})
+        packs.append(iceglass)
+    if frostwake:
+        whiteout = out/'ORIGINS-Whiteout-Roost.zip'
+        with TemporaryDirectory(prefix='origins-whiteout-') as td:
+            package = Path(td)/'datapack'
+            x,y,z=geom['articuno_capstone']['entrance']['feet']
+            subprocess.run([sys.executable,str(ROOT/'articuno/build_whiteout_pack.py'),str(package),
+                            '--entry',str(x),str(y),str(z),'--face','west'],check=True)
+            zip_members(whiteout,{p.relative_to(package).as_posix():p.read_bytes() for p in package.rglob('*') if p.is_file()})
+        packs.append(whiteout)
+        from articuno.trail_journal import pack as journal_records
+        journal=out/'ORIGINS-Articuno-Trail-Journal.zip'
+        zip_members(journal,{name:source.encode('utf-8') for name,source in journal_records(geom).items()})
+        packs.append(journal)
     counts = inspect(packs)
     if java:
         command = [sys.executable, str(ROOT/'qa/verify_with_minecraft.py'), str(core), '--java', java]
@@ -89,8 +138,11 @@ def build(out, training_catalog=None, java=None, server_jar=None):
             command += ['--server-jar', str(server_jar)]
         subprocess.run(command, check=True)
     subprocess.run([sys.executable, str(ROOT/'articuno/build_starter_art.py'), '--output', str(out)], check=True)
+    if upper_pass:
+        subprocess.run([sys.executable,str(ROOT/'articuno/build_frostpine_art.py'),'--combined',
+                        '--underlay',str(out/'ORIGINS-Stillwing-Starter-Pack.zip'),'--output',str(out)],check=True)
     manifest = {'scope':'private Articuno integration candidate, not playable alpha certification',
-                'world':'Shelterwood Basin','levels_under_development':[1,2,3],
+                'world':geom.get('title','Shelterwood Basin'),'levels_under_development':list(range(1,11 if frostwake else 7 if upper_pass else 4)), 'geometry_file':world.name,
                 'spawn':meta['spawn'], 'terrain_columns':meta['terrain_columns'],
                 'core_chunk_count':meta['chunk_count'], 'load_windows':meta['load_windows'],
                 'pack_files':{p.name:sha256(p.read_bytes()).hexdigest() for p in packs},
@@ -106,5 +158,7 @@ if __name__ == '__main__':
     parser.add_argument('--training-catalog', type=Path, help='explicit optional vanilla training fixture with pinned Stage II JSON')
     parser.add_argument('--java', help='validate full pack set with Minecraft when given a JDK 21 java executable')
     parser.add_argument('--server-jar', type=Path)
+    parser.add_argument('--frostwake',action='store_true',help='explicit 1–10 Articuno route through Whiteout Roost')
+    parser.add_argument('--upper-pass',action='store_true',help='explicit levels 4–6 candidate, needs training catalog')
     args = parser.parse_args()
-    print(json.dumps(build(args.output_dir, args.training_catalog, args.java, args.server_jar), indent=2))
+    print(json.dumps(build(args.output_dir, args.training_catalog, args.java, args.server_jar,upper_pass=args.upper_pass,frostwake=args.frostwake), indent=2))

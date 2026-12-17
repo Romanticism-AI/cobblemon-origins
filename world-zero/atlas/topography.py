@@ -112,8 +112,11 @@ if __name__=='__main__':
     p.add_argument('lab_folder',type=Path)
     p.add_argument('--output',required=True,type=Path)
     a=p.parse_args()
+    primary = a.lab_folder/'Articuno-Stillwing-to-Whiteout-Roost.json'
+    if not primary.is_file(): primary = a.lab_folder/'Articuno-Hangingwater-Pass.json'
+    if not primary.is_file(): primary = a.lab_folder/'Shelterwood-Basin.json'
     build([
-        (a.lab_folder/'Shelterwood-Basin.json','Stillwing Sanctuary','Articuno • integrated test build'),
+        (primary,'Stillwing Sanctuary','Articuno • integrated test build'),
         (a.lab_folder/'Stormlee-Sanctuary.json','Stormlee Sanctuary','Zapdos • inactive district'),
         (a.lab_folder/'Emberwell-Ashford.json','Emberwell Sanctuary','Moltres • inactive district'),
     ],a.output)

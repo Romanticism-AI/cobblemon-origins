@@ -61,7 +61,7 @@ def read_manifest(doc,parent):
         permitted={'id','realm','status','origin','size'}|({'geometry','sha256','discard_local_fixture_realm'} if status=='preview' else set())
         if set(d)-permitted:raise ValueError(f'{name}: unexpected field; no runtime activation through composer')
         origin=None if d.get('origin') is None else pair(d['origin'],name+'.origin',-ABS_LIMIT,ABS_LIMIT,16)
-        size=None if d.get('size') is None else pair(d['size'],name+'.size',1,640)
+        size=None if d.get('size') is None else pair(d['size'],name+'.size',1,800)
         if (origin is None)!=(size is None) or (status!='planned' and origin is None):
             raise ValueError(f'{name}: give a complete origin and size or no planned allocation')
         if origin is not None and max(origin[i]+size[i]-1 for i in (0,1))>ABS_LIMIT:

@@ -8,7 +8,7 @@ AIR={'air','cave_air','void_air'}
 SAFE_FLOOR={'stone','tuff','andesite','polished_andesite','cobblestone','gravel','grass_block','dirt',
             'coarse_dirt','podzol','snow_block','spruce_planks','stripped_spruce_log','stone_bricks',
             'mossy_stone_bricks','calcite','smooth_stone','cobbled_deepslate','deepslate_bricks',
-            'packed_mud','mud_bricks','packed_ice','blue_ice','dirt_path','moss_block'}
+            'oxidized_copper','packed_mud','mud_bricks','packed_ice','blue_ice','dirt_path','moss_block'}
 def base_id(b):
     return b.split('[',1)[0].removeprefix('minecraft:')
 

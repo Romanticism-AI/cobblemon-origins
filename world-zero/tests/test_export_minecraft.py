@@ -86,7 +86,7 @@ class FormatTest(unittest.TestCase):
         self.assertIn('forceload remove 0 384 319 431',
                       files['data/origins_zero/function/build/539.mcfunction'])
         with self.assertRaises(ValueError):
-            wz.read_plan(fixture(320, 609))
+            wz.read_plan(fixture(320, 801))
 
     def test_upper_pass_does_not_grow_force_load_windows(self):
         obj = fixture(320, 608)
