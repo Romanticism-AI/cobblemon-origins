@@ -19,13 +19,18 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: python3 -m pip install Pillow pytest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python3 -m pip install Pillow==11.3.0 pytest
       - name: Compiler, runtime contract, and authored geometry checks
         run: |
           python3 -m unittest discover -s world-zero/tests -v
           python3 world-zero/test_stillwing_economy.py
           python3 world-zero/combat/test_combat_pilot.py
           python3 world-zero/test_forge_economy.py
+          python3 world-zero/combat/private_lab/test_class_action_lab.py
+          node world-zero/combat/test_faction_milestone.mjs
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
             world-zero/articuno/test_iceglass_dungeon.py world-zero/articuno/test_whiteout_roost.py
           STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
@@ -35,7 +40,7 @@ jobs:
             https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json \
             --output "$RUNNER_TEMP/stage-ii.json"
           python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
-            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake --reedlock --cinderline
+            --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake --full-zapdos --full-moltres
       - name: Verify composed route, river grade, and exact interaction anchors
         env:
           STILLWING_GEOMETRY: world-zero/build/articuno/Stillwing-Source.json
@@ -58,6 +63,13 @@ jobs:
           python3 world-zero/moltres/test_ashford_descent.py
           python3 world-zero/moltres/test_cinderline_quarry.py
           python3 world-zero/zapdos/test_reedglass_sluice.py
+          python3 world-zero/zapdos/test_fulgar_runworks.py
+          python3 world-zero/zapdos/thunderhead_array.py
+          python3 world-zero/zapdos/test_thunderhead_divide.py \
+            --galescar world-zero/build/articuno/Zapdos-Stormlee-to-Galescar.json \
+            --world world-zero/build/articuno/Zapdos-Stormlee-to-Thunderhead.json
+          python3 world-zero/moltres/test_blackglass_hoist.py
+          python3 world-zero/moltres/test_ashen_crown.py
           python3 world-zero/zapdos/test_reedlock_fen.py \
             --stormlee world-zero/build/articuno/Stormlee-Sanctuary.json \
             --world world-zero/build/articuno/Zapdos-Stormlee-to-Reedglass.json
@@ -76,8 +88,11 @@ jobs:
             world-zero/build/articuno/*.zip
             world-zero/build/articuno/world-lab-manifest.json
             world-zero/build/articuno/district-composition.json
+            world-zero/build/articuno/world-route-coverage.json
             world-zero/build/articuno/ORIGINS-District-Atlas.html
             world-zero/PLAYTEST.md
+            world-zero/LAB_EVIDENCE.md
+            world-zero/ALPHA_GATES.md
             world-zero/platform/README.md
             world-zero/DISTRICT_COMPOSE.md
           retention-days: 7

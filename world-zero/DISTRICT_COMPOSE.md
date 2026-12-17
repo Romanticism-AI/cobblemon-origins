@@ -56,3 +56,12 @@ and compiles their optional runtime fixtures with empty tick/load lists.
 The alternate [private realm registry](PRIVATE_REALM_TEST.md) is a **replacement**
 core, never included by default; it must be rebuilt against the matching
 manifest and supported core digest before interactive admission testing.
+
+
+Use `--frostwake --full-zapdos --full-moltres --training-catalog <pinned.json>`
+to assemble all nine authored dungeon approaches in one disposable build. The
+export emits a route-coverage report and fails on unreachable or too closely
+spaced milestones. This does **not** enable Zapdos or Moltres, connect the
+three test allocations geographically, implement the live Alpha guardians,
+or certify a completed MMO. Independently verify gameplay before permitting
+any private realm admission.

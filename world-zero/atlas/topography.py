@@ -115,9 +115,12 @@ if __name__=='__main__':
     primary = a.lab_folder/'Articuno-Stillwing-to-Whiteout-Roost.json'
     if not primary.is_file(): primary = a.lab_folder/'Articuno-Hangingwater-Pass.json'
     if not primary.is_file(): primary = a.lab_folder/'Shelterwood-Basin.json'
-    zapdos=a.lab_folder/'Zapdos-Stormlee-to-Reedglass.json'
+    zapdos=a.lab_folder/'Zapdos-Stormlee-to-Thunderhead.json'
+    if not zapdos.is_file(): zapdos=a.lab_folder/'Zapdos-Stormlee-to-Reedglass.json'
     if not zapdos.is_file(): zapdos=a.lab_folder/'Stormlee-Sanctuary.json'
-    moltres=a.lab_folder/'Moltres-Emberwell-to-Cinderline.json'
+    moltres=a.lab_folder/'Moltres-Emberwell-to-Ashen-Crown.json'
+    if not moltres.is_file(): moltres=a.lab_folder/'Moltres-Emberwell-to-Blackglass.json'
+    if not moltres.is_file(): moltres=a.lab_folder/'Moltres-Emberwell-to-Cinderline.json'
     if not moltres.is_file(): moltres=a.lab_folder/'Emberwell-Ashford.json'
     build([
         (primary,'Stillwing Sanctuary','Articuno • integrated test build'),

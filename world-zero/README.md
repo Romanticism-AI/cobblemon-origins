@@ -8,6 +8,8 @@
 - [Hangingwater Pass](articuno/HANGINGWATER_PASS.md): minería, herrería e [Iceglass Relay](articuno/ICEGLASS_RELAY.md), segundo hito.
 - [Frostwake Ascent](articuno/FROSTWAKE_ASCENT.md) y [Whiteout Roost](articuno/WHITEOUT_ROOST.md), tercer hito de Articuno. El encuentro cooperativo usa un guardián provisional, no un Alfa vivo validado.
 - [Plataforma de laboratorio](platform/README.md) y [criterios de aceptación](STILLWING.md).
-- Zapdos: [Stormlee Sanctuary](zapdos/README.md), con salida hacia Reedlock Causeway y Tollreed Exchange, y primer recinto en [Reedglass Sluice](zapdos/REEDGLASS_SLUICE.md).
-- Moltres: Emberwell Sanctuary, Ashford Descent y [Cinderline Quarry](moltres/CINDERLINE_QUARRY.md), con acceso y geometría de prueba todavía inactivos.
+- Zapdos: [Stormlee Sanctuary](zapdos/README.md), con salida hasta [Reedglass Sluice](zapdos/REEDGLASS_SLUICE.md), [Fulgar Runworks](zapdos/FULGAR_RUNWORKS.md) y [Thunderhead Array](zapdos/THUNDERHEAD-DIVIDE.md).
+- Moltres: Emberwell Sanctuary comunica con [Cinderline Quarry](moltres/CINDERLINE_QUARRY.md), [Blackglass Hoist](moltres/BLACKGLASS_HOIST.md) y [Ashen Crown](moltres/ASHEN_CROWN.md). Acceso y pruebas de juego aún inactivos.
 - [Laboratorio reproducible de los tres distritos](DISTRICT_COMPOSE.md): un solo paquete de composición, coordenadas de prueba, atlas offline derivado de los bloques, y Articuno como único candidato jugable. No se han activado las llegadas de Zapdos o Moltres.
+
+- [Criterios de cierre de la alfa](ALPHA_GATES.md) y [prueba privada real de Fabric](LAB_EVIDENCE.md).
