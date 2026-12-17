@@ -27,13 +27,41 @@ class Native(unittest.TestCase):
   self.assertIn('owzw_warn matches 40..',cmd(z,'player'));self.assertIn('owzw_prov matches 1..',cmd(z,'player'))
   self.assertIn('owz_entry_safe=..0',cmd(z,'pressure'));self.assertIn('owzw_harm matches 1',cmd(z,'pressure'))
   self.assertIn('unless loaded',cmd(z,'ray'))
-  self.assertIn('damage @s 1',cmd(z,'ray'))
+  self.assertIn('damage @s 1',cmd(z,'paired_pulse'))
   self.assertNotIn('set #private owzw_on 1',str(z))
   self.assertIn('unless loaded',cmd(z,'leash'))
  def test_passive_and_aggressive_are_distinct(self):
   passive=build(c,dict(p,behavior='passive'),s,g,sha);self.assertNotIn(F+'pressure.mcfunction',passive)
   aggressive=build(c,dict(p,behavior='aggressive'),s,g,sha)
   self.assertNotIn(F+'provoke.mcfunction',aggressive);self.assertIn(F+'ray.mcfunction',aggressive)
+ def test_uuid_isolation_and_resets(self):
+  z=build(c,p,s,g,sha)
+  pair=cmd(z,'pair_target');pulse=cmd(z,'paired_pulse');actor=cmd(z,'player')
+  self.assertIn('unless score @s owzw_steps matches 1',pair)
+  for idx in range(4):
+   self.assertIn(f'score @s owzw_u{idx}',pair)
+   self.assertIn(f'UUID[{idx}] 1',pair)
+   self.assertIn(f'unless score @s owzw_u{idx} = @s owzw_c{idx}',pulse)
+  self.assertLess(pulse.index('owzw_u3 = @s owzw_c3'),pulse.index('damage @s'))
+  self.assertNotIn('@a',pair+pulse)
+  self.assertIn('owzw_death deathCount',cmd(z,'load'))
+  self.assertIn('add #private owzw_epoch 1',cmd(z,'load'))
+  self.assertIn('owzw_death matches 1..',actor)
+  self.assertIn('unless dimension minecraft:overworld',actor)
+  self.assertIn('unless score @s owzw_local = #private owzw_epoch',actor)
+  self.assertIn('owzw_pair 0',cmd(z,'reset_player'))
+ def test_two_actor_uuid_replay(self):
+  z=build(c,p,s,g,sha);pulse=cmd(z,'paired_pulse')
+  import re
+  gates=re.findall(r'unless score @s owzw_u(\d) = @s owzw_c(\d)',pulse)
+  def permits(player,candidate):
+   return all(player[int(a)]==candidate[int(b)] for a,b in gates)
+  alice=(11,22,33,44);bob=(11,22,33,45)
+  self.assertTrue(permits(alice,alice));self.assertTrue(permits(bob,bob))
+  self.assertFalse(permits(alice,bob));self.assertFalse(permits(bob,alice))
+  for i in range(4):
+   other=list(alice);other[i]+=1
+   self.assertFalse(permits(alice,other))
  def test_native_fail_closed(self):
   with self.assertRaises(ValueError):build(c,p,dict(s,backend='native'),g,sha)
   z=build(c,p,dict(s,backend='native',native_console_proof='cobblemon-1.8.4-swinub-nbt-only'),g,sha)
