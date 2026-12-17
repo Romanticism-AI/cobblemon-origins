@@ -142,6 +142,10 @@ G={
  ('Sheared seam face','Exposed metallic seam','forge',(8.8,7.7,5.25),(11.5,8.8,5.72)),
  ('Edge deposit','Exposed metallic seam','forge',(11.02,7.65,5.5),(11.95,8.7,7.4)),
  ('Faint secondary glint','Exposed metallic seam','forge',(9.1,5.3,5.19),(11.7,5.85,5.44)),
+ ('Opposed cleft heel','Exposed metallic seam','forge',(4.8,6.2,11.43),(8.25,7.05,11.72)),
+ ('Opposed cleft climb','Exposed metallic seam','forge',(7.6,6.85,11.48),(9.1,8.24,11.72)),
+ ('Center cleft continuation','Exposed metallic seam','forge',(8.45,8.15,10.75),(9.9,9.09,11.15)),
+ ('Center cleft flick','Exposed metallic seam','forge',(9.55,8.84,10.68),(10.95,9.44,11.03)),
 ],
 }
 
