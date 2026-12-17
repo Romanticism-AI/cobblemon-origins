@@ -1,0 +1,11 @@
+# ORIGINS private guardian Fabric sidecar
+
+This repository contains a buildable server-side Fabric adapter; it is not part of the player client or standard package. Default startup returns before Fabric/Minecraft calls. The adapter was neither installed nor armed.
+
+The compiled adapter requires exact Minecraft 1.21.1 intermediary names and the tested Cobblemon 1.8.4 artifact hash. It requires an explicit private JVM setting, a trusted single-run binding file, a private 32-byte receipt key and a private inbox. No config or keys are generated. Setup provenance is the operator/orchestrator's responsibility; no datapack scores or client input can generate a run ID or mint a victory.
+
+Authority checks: the bound UUIDs (native entity and Pokémon) and live native entity room occupancy at battle begin. Both exact enrolled players must be alive, noncreative, nonspectating, in the same bounded overworld room, have the expected realm, level, class, active nonprotected state, and matching bound group/site/role/ticket, active game clock and stage. The configured wall-clock expiration independently gates submission. The stage score only qualifies a seat for a callback; no room clearing, mock defeat, Faint alone, captured creature or score can seal a victory. The exact Cobblemon ended event must be VICTORY, exact guardian fainted, and both winners contribute through native faced-opponent evidence. The receipt is written atomically and privately once per run; the scheduler still needs a separately authorized durable consumer (with unique event dedupe).
+
+Verified offline: Java 21 against real Fabric Loader 0.18.4; exact 1.21.1 Yarn intermediary method names; pinned Fabric API lifecycle listener descriptors; unarmed entrypoint, exact room/config rejection, temp spool permissions and idempotency/restart conflict, Java/Python canonical receipt interop. Reproducible package SHA-256 `c6da1bd59e2d09a5e200dcb1e40fbb22cf090b58976782affb917f6708e4f287`.
+
+Not proven: actual binding issuance from the final authored starter room; actual server callback and real duo native PVE. Cobblemon's ordinary BattleBuilder.pve overload takes one player, which this adapter refuses as a duo victory. No scheduler consumption, world launch, or EULA change.

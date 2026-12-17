@@ -24,9 +24,9 @@ class ExplorationMeta(unittest.TestCase):
             data['WorldGenSettings']['dimensions']['minecraft:overworld']['generator']['type'])
 
 
-    def test_private_survival_is_separate_and_single_pack(self):
+    def test_private_adventure_is_separate_and_single_pack(self):
         data=NBT(gzip.decompress(make_level((-90,76,-101),survival_trial=True))).root()['Data']
-        self.assertEqual(0,data['GameType'])
+        self.assertEqual(2,data['GameType'])
         self.assertEqual([-90,76,-101],[data['Spawn'+x] for x in 'XYZ'])
         self.assertEqual(['vanilla','file/ORIGINS-Canonical-Arrival-OFF.zip'],data['DataPacks']['Enabled'])
         self.assertEqual(0,data['allowCommands'])

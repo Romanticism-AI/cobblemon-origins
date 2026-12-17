@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_guardian_private",
+  "version": "0.1.0",
+  "name": "ORIGINS Private Guardian Evidence",
+  "environment": "server",
+  "entrypoints": {"main": ["origins.nativeproof.FabricGuardianMod"]},
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "=1.21.1",
+    "java": ">=21",
+    "fabric-lifecycle-events-v1": "*",
+    "cobblemon": "=1.8.4+1.21.1"
+  }
+}

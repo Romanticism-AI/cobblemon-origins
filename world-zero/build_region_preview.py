@@ -15,7 +15,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -32,6 +32,25 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         if {json.loads(p.read_text())['job_id'] for p in new_hunts}!={'frostpine_hollow','rushwater_flats','ember_scrape'}:
             raise ValueError('Three exact starter geometry pockets required')
         jobs.extend(new_hunts)
+    interior_rooms=[]
+    interior_count=0
+    if dungeons:
+        dproof=json.loads((dungeons/'Canonical-Dungeon-Geometry.json').read_text())
+        djobs=job_dirs([dungeons])
+        if dproof.get('installed') or dproof.get('client_tested'):
+            raise ValueError('Expected dormant source-only dungeon geometry')
+        expected=dproof['jobs']
+        for p in djobs:
+            data=p.read_bytes()
+            job=json.loads(data)['job_id']
+            if job not in expected or sha256(data).hexdigest()!=expected[job]['sha256']:
+                raise ValueError(f'Unexpected dungeon job: {job}')
+        if len(djobs)!=len(expected):
+            raise ValueError('Missing exact interior geometry')
+        for site in dproof['rooms']:
+            interior_rooms.extend(tuple(p) for p in site['rooms'])
+        interior_count=len(dproof['rooms'])
+        jobs.extend(djobs)
     neutral_pairs=[
         (neutral/'Threshold-Archive-Neutral-Mask.json',neutral/'Threshold-Archive-Neutral-Job.json'),
         (landmarks/'Redwater-Join-Neutral-Mask.json',landmarks/'Redwater-Join-Neutral-Job.json'),
@@ -48,7 +67,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     milestones=[tuple(anchor) for route in old_proof['verified_emitted_dry_chain'].values()
                 for anchor in route['candidate_anchors'][1:]]
     main=independent_walk(dry,ARCHIVE,sites['stillwing'],
-                         [sites['stormlee'],sites['emberwell'],*milestones])
+                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms])
     distances={'stillwing':main['shortest_four_neighbour_steps']}
     distances.update({k:v['approach_steps'] for k, v in
                       zip(('stormlee','emberwell'),main['checked_decision_sites'])})
@@ -68,6 +87,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    region_files=len(result['regions']),sha256=sha256(output.read_bytes()).hexdigest(),
                    neutral_to_sanctuary_dry_steps=distances,milestone_approaches_reachable=len(milestones),
                    hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
+                   dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
                    complete_campaign_runtime=False)
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
@@ -79,6 +99,7 @@ if __name__=='__main__':
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--java')
     p.add_argument('--hunts',type=Path)
+    p.add_argument('--dungeons',type=Path)
     p.add_argument('--server-jar',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons),indent=2))

@@ -1,0 +1,139 @@
+{
+  "schema": "origins/canonical-starter-room-contract/1",
+  "rooms": {
+    "moraine": {
+      "job": [
+        "moraine_rooms.json",
+        "moraine_return.json"
+      ],
+      "proof": "Moraine-Intake-Geometry-Proof.json",
+      "jobSha256": [
+        "53501d1d17685fe95304251664d3e93df15e18ea201b2b36eac132cc7e1e032a",
+        "19f8e3332e4a519b284d504352d8c038ab498f41e03480fb1307cc37f7bf7fe7"
+      ],
+      "proofSha256": "e2dfcef302f8905893267a8510d271d3bdb42290b6118505d71c6c5b96d3307e",
+      "anchors": {
+        "start": [
+          -1791,
+          84,
+          -1104
+        ],
+        "prepare": [
+          -1794,
+          84,
+          -1091
+        ],
+        "test": [
+          -1783,
+          82,
+          -1076
+        ],
+        "combine": [
+          -1770,
+          81,
+          -1057
+        ],
+        "guardian": [
+          -1772,
+          81,
+          -1056
+        ],
+        "return": [
+          -1785,
+          81,
+          -1110
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false
+    },
+    "reedglass": {
+      "job": [
+        "Reedglass-Sluice-L3-Sparse-Job.json"
+      ],
+      "proof": "Reedglass-Sluice-L3-Proof.json",
+      "jobSha256": [
+        "dc38b662eb5f2635c08c66b065d9f70f6a74bff8ac33577af15345f965ea5b43"
+      ],
+      "proofSha256": "dcc8ac996851e8cb2fd19d2caba432d685b1b028a2add74e86f1b3a10fbf12a7",
+      "anchors": {
+        "start": [
+          1541,
+          69,
+          672
+        ],
+        "prepare": [
+          1534,
+          69,
+          672
+        ],
+        "test": [
+          1520,
+          68,
+          667
+        ],
+        "combine": [
+          1509,
+          69,
+          672
+        ],
+        "guardian": [
+          1499,
+          69,
+          673
+        ],
+        "return": [
+          1503,
+          69,
+          681
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false
+    },
+    "cinderline": {
+      "job": [
+        "Cinderline-Quarry-L3-Sparse-Job.json"
+      ],
+      "proof": "Cinderline-Quarry-L3-Proof.json",
+      "jobSha256": [
+        "f0a0b2c3cc2be4a11cd97ab883c22dc6ae88081d6ec377ca10dbbbae817db93c"
+      ],
+      "proofSha256": "da8f40c41946cf4eef8b6d54f1bd61d7b8211fa243e23da11c11dd78c2f72dd8",
+      "anchors": {
+        "start": [
+          -1784,
+          96,
+          1249
+        ],
+        "prepare": [
+          -1755,
+          96,
+          1249
+        ],
+        "test": [
+          -1727,
+          94,
+          1247
+        ],
+        "combine": [
+          -1698,
+          95,
+          1249
+        ],
+        "guardian": [
+          -1695,
+          95,
+          1248
+        ],
+        "return": [
+          -1788,
+          99,
+          1269
+        ]
+      },
+      "reviewedGeometry": true,
+      "publicActivation": false
+    }
+  }
+}

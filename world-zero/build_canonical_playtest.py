@@ -1,4 +1,4 @@
-"""Package private, unarmed canonical arrival as a separate fresh survival save."""
+"""Package private, unarmed canonical arrival as a separate fresh adventure save."""
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
@@ -36,13 +36,13 @@ def build(regions,verified,landmarks,neutral,out,java=None,pinned=None):
             zip_item(dst,prefix+'/datapacks/'+source.name,source.read_bytes())
             zip_item(dst,'LEEME.txt',(
                 'PRUEBA PRIVADA: Minecraft Java 1.21.1, partida nueva en Threshold Archive.\n'
-                'No reemplazar una partida ni usar en un servidor público. La selección y reaparición '
+                'Modo aventura para proteger la arquitectura. No reemplazar una partida ni usar en un servidor público. La selección y reaparición '
                 'están apagadas. Lee CANONICAL_ARRIVAL.md de la rama antes de la prueba autorizada.\n'
                 'No incluye clases, oficios, monstruos, combate, recompensas ni mazmorras activadas.\n'
                 'No se ha abierto con jugadores reales. No es la alfa del MMO.\n'
             ).encode())
         if java:
-            native_metadata(temp,meta,ARCHIVE,java,pinned,mode=0)
+            native_metadata(temp,meta,ARCHIVE,java,pinned,mode=2)
         os.link(candidate,out)
     result={'archive_sha256':sha256(out.read_bytes()).hexdigest(),'arrival_pack_armed':False,
             'metadata_parser_verified':bool(java),'live_client_verified':False,'server_started':False,

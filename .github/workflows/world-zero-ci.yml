@@ -9,7 +9,7 @@ permissions:
 jobs:
   articuno:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -142,11 +142,15 @@ jobs:
             --routes world-zero/build/continent/Continental-Routes.json --hunts world-zero/build/hunts \
             --report world-zero/build/hunts/Continental-Habitats.json \
             --private-warning-trial world-zero/build/hunts/ORIGINS-Frostpine-Warning-OFF.zip
+          python3 world-zero/build_dungeon_terrain.py --continent world-zero/build/continent \
+            --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/dungeons
+          python3 world-zero/encounters/starter/test_starter.py world-zero/build/dungeons/Starter-Placement-Manifest.json
           mkdir -p world-zero/build/regions
           mkdir -p world-zero/build/crosswind
           python3 world-zero/build_region_preview.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
-            --hunts world-zero/build/hunts --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
+            --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons \
+            --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
@@ -169,6 +173,11 @@ jobs:
           python3 world-zero/continental/whiteout_crosswind.py \
             world-zero/build/landmarks/Whiteout-Gate-Disjoint-Sparse-Job.json world-zero/build/landmarks/Whiteout-Gate-Disjoint-Proof.json \
             world-zero/build/crosswind/ORIGINS-Crosswind-Survey-OFF.zip
+      - name: Verify the assembled private canonical runtime
+        run: |
+          python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
+            --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java
       - name: Verify the inactive three-realm playtest alternative
         run: |
           python3 world-zero/build_multirealm_playtest.py --lab world-zero/build/articuno \
@@ -202,10 +211,14 @@ jobs:
             world-zero/build/private-preview/private-playtest-manifest.json
             world-zero/build/landmarks/*Proof.json
             world-zero/build/landmarks/*Manifest.json
+            world-zero/build/dungeons/Canonical-Dungeon-Geometry.json
+            world-zero/build/dungeons/*/*Proof.json
             world-zero/build/regions/*.zip
             world-zero/build/regions/*Verification.json
             world-zero/build/canonical-playtest/Canonical-Arrival-Proof.json
             world-zero/build/canonical-playtest/ORIGINS-Canonical-Arrival-OFF.zip
+            world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
+            world-zero/build/canonical-runtime/Trial-Verification.json
             world-zero/build/hunts/*Proof.json
             world-zero/build/hunts/Continental-Habitats.json
             world-zero/build/hunts/ORIGINS-Frostpine-Warning-OFF.zip

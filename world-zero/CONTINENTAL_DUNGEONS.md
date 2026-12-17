@@ -1,0 +1,21 @@
+# Canonical dungeon structure, not a completion claim
+
+Nine interiors derive from the authored continental paths, not the separate laboratory. Each has three actual physical spaces. Entries, terrain ownership, clearance and independent return branches are checked over the exact placed blocks. The candidate gameplay packs are distinct from the creative review save.
+
+| Realm | Level 3 | Level 6 | Level 10 |
+|---|---|---|---|
+| Articuno | Moraine Intake | Iceglass Relay | Whiteout Roost |
+| Zapdos | Reedglass Sluice | Fulgar Runworks | Thunderhead Array |
+| Moltres | Cinderline Quarry | Blackglass Hoist | Ashen Crown |
+
+The continental assembler rebuilds source-linked packages, compares duplicate column claims, and checks that every chamber can be reached from the real Archive in the combined world. No geometry-only outcome is a Cobblemon victory, and a physically reachable guardian anchor creates no entity.
+
+The creative export is for inspecting map scale, terrain and room shapes. The private room authority may check a real authenticated roster, realm, level, position and short-lived nonce after explicit operator opt-in. Default exports do not arm play, award items or XP, place a creature, or edit a live server. The guardian Fabric adapter is experimental and has not seen a real server battle. Multiplayer testing, true native bosses and campaign reward/progression integration remain open.
+
+Rebuild native terrain with `build_dungeon_terrain.py`, then pass the output as
+`--dungeons` to `build_region_preview.py`. Its report separately counts
+the reachable outdoor approaches and interior chambers. Gameplay controllers
+for all three tiers use source-pinned positions and keep physical readiness
+separate from victory. Iceglass also has an optional real two-lens inspection.
+The opt-in trial packs can be compiled together with
+`build_private_runtime_trial.py`. Never put them in the creative inspection save.

@@ -40,7 +40,7 @@ def make_level(spawn, *, survival_trial=False):
     return gzip.compress(root([serialize('Data',dict(
         DataVersion=3955, version=19133, LevelName='ORIGINS | Private Canonical Arrival' if survival_trial else 'ORIGINS | Terrain Review',
         Version={'Name':'1.21.1','Id':3955,'Snapshot':False,'Series':'main'},
-        GameType=0 if survival_trial else 1, Difficulty=0, difficultyLocked=True, allowCommands=False,
+        GameType=2 if survival_trial else 1, Difficulty=0, difficultyLocked=True, allowCommands=False,
         initialized=True, hardcore=False, WasModded=False,
         SpawnX=x, SpawnY=y, SpawnZ=z, Time=6000, DayTime=6000,
         LastPlayed=0,

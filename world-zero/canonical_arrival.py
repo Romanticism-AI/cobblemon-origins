@@ -125,6 +125,7 @@ def pack(realm_info, archive):
        f'execute as @a at @s run function {obj("player/tick")}')
     fn('player/tick','scoreboard players add @s owz_realm 0',
        f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[{near}] run scoreboard players enable @s owca_input',
+       f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[tag=!owca_intro,{near}] if function {obj("archive/valid")} run function {obj("archive/introduce")}',
        f'execute if score @s owca_input matches 1.. run function {obj("player/input")}',
        f'execute if score @s owca_death matches 1.. if entity @s[nbt={{DeathTime:0s}}] run function {obj("player/respawn")}')
     fn('player/input',
@@ -136,6 +137,11 @@ def pack(realm_info, archive):
        f'execute if score @s owca_input matches 1 run return run function {obj("archive/menu")}',
        *(f'execute if score @s owca_input matches {10*v["code"]} run return run function {obj("choose/"+r)}' for r,v in realm_info.items()),
        'scoreboard players set @s owca_input 0','return 0')
+    fn('archive/introduce',chat([{'text':'Archive Sage: ','color':'gold'},
+             {'text':'Choose a home before heading out. ','color':'white'},
+             {'text':'[View sanctuaries]','color':'aqua','clickEvent':
+                 {'action':'run_command','value':'/trigger owca_input set 1'}}]),
+       'tag @s add owca_intro')
     fn('archive/menu','scoreboard players set @s owca_input 0',chat({'text':'Choose your home sanctuary. This binds your return point.','color':'gold'}),
        *(chat({'text':v['label'],'color':'aqua','clickEvent':{'action':'run_command',
                    'value':f'/trigger owca_input set {10*v["code"]}'}}) for v in realm_info.values()))

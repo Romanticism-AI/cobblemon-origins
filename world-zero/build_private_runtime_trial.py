@@ -1,0 +1,77 @@
+"""Produce one source-verified pack set for a private, opt-in ORIGINS playtest.
+
+This compiler never opens or modifies a Minecraft save, installs a mod,
+accepts EULA terms, or arms a realm, class menu, or dungeon.
+"""
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile
+
+from build_exploration_save import zip_item
+from canonical_arrival import inputs, pack, write
+
+
+ROOT=Path(__file__).resolve().parent
+
+
+def command(*args):
+    subprocess.run([sys.executable,*map(str,args)],check=True)
+
+
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None):
+    output.mkdir(parents=True,exist_ok=False)
+    realms,archive=inputs(landmarks,neutral)
+    arrival=output/'ORIGINS-Canonical-Arrival-OFF.zip'
+    receipt=output/'Canonical-Arrival-Proof.json'
+    write(arrival,pack(realms,archive))
+    receipt.write_text(json.dumps({'runtime_armed':False,'canon':True,'realms':realms,
+                                   'archive':archive,'client_verified':False,'server_started':False},indent=2)+'\n')
+    classes=output/'ORIGINS-Canonical-Class-OFF.zip'
+    command(ROOT/'combat/pack_canonical_class.py','--catalog',catalog,'--arrival-proof',receipt,'--out',classes)
+    placement=dungeons/'Starter-Placement-Manifest.json'
+    room=output/'room-authority'
+    command(ROOT/'encounters/starter/test_starter.py',placement)
+    command(ROOT/'encounters/starter/build_starter.py',room,'--manifest',placement,'--private-hooks')
+    rooms=output/'ORIGINS-Canonical-Room-Authority-OFF.zip'
+    with ZipFile(rooms,'x') as z:
+        for path in sorted(room.rglob('*')):
+            if path.is_file():zip_item(z,path.relative_to(room).as_posix(),path.read_bytes())
+    lens=output/'iceglass'
+    command(ROOT/'continental/iceglass_observation.py','--geometry',dungeons/'iceglass/Iceglass-Relay-Sparse-Job.json',
+            '--proof',dungeons/'iceglass/Iceglass-Relay-Geometry-Proof.json','--out',lens)
+    archives=(arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip')
+    if java:
+        if not core:
+            raise ValueError('Parser-check requires already built exact World Zero reference core')
+        args=[ROOT/'qa/verify_with_minecraft.py',core,'--java',java]
+        if server_jar:args+=['--server-jar',server_jar]
+        for path in archives:args+=['--addon-pack',path]
+        command(*args)
+    report={'schema':'origins/private-runtime-trial/1','verified_native_parser':bool(java),
+            'live_server':False,'live_client':False,'all_default_gates_unarmed':True,
+            'unverified':['authenticated roster issuance','Pokémon battles','boss victory','rewards','respawn playtest'],
+            'tested_sites':list(json.loads(placement.read_text())['rooms']),
+            'packs':[path.name for path in archives]}
+    (output/'Trial-Verification.json').write_text(json.dumps(report,indent=2)+'\n')
+    # Preserve a single downloadable payload without exporting the old Lab
+    # reference world, binaries, or duplicate packs.
+    with ZipFile(output/'ORIGINS-Private-Canonical-Runtime.zip','x') as z:
+        for path in archives:zip_item(z,'datapacks/'+path.name,path.read_bytes())
+        zip_item(z,'Trial-Verification.json',(output/'Trial-Verification.json').read_bytes())
+        zip_item(z,'READ-ARRIVAL.md',(ROOT/'CANONICAL_ARRIVAL.md').read_bytes())
+        zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())
+    return report
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    for x in ('landmarks','neutral','dungeons','catalog','out'):
+        p.add_argument('--'+x,type=Path,required=True)
+    p.add_argument('--core',type=Path)
+    p.add_argument('--java')
+    p.add_argument('--server-jar',type=Path)
+    a=p.parse_args()
+    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar),indent=2))

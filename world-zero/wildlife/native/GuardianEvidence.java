@@ -20,6 +20,7 @@ public final class GuardianEvidence {
         Optional<Binding> lookup(UUID guardianEntity, UUID pokemon);
         // Includes online, same instance, world, party membership, and respawn protection.
         boolean eligible(Binding run, UUID player);
+        default boolean guardianAtStart(Binding run) { return false; }
         // Persist and deduplicate atomically before driving the scheduler; may reject stale bindings.
         void submit(Binding run, Proof proof);
         boolean serverThread();
@@ -89,7 +90,7 @@ public final class GuardianEvidence {
             battle.values().removeIf(x -> !x.run.expires.isAfter(now));
             Binding run = host.lookup(guardian, pokemon).orElse(null);
             if (run == null || !run.guardian.equals(guardian) || !run.pokemon.equals(pokemon)
-                || !run.expires.isAfter(now) || !run.enrolled.containsAll(players)
+                || !run.expires.isAfter(now) || !host.guardianAtStart(run) || !run.enrolled.containsAll(players)
                 || players.stream().anyMatch(p -> !host.eligible(run,p))
                 || battle.size() >= 128 || battle.values().stream().anyMatch(x -> x.run.guardian.equals(run.guardian))) return;
             battle.putIfAbsent(id, new Active(run, Set.copyOf(players), wildActor));
