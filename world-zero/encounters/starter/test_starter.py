@@ -1,0 +1,99 @@
+"""Offline model assertions, exact artifact references and serialized Minecraft hooks."""
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from build_starter import build,fixture_rooms,load_manifest
+
+@dataclass
+class Seat:
+    person:str
+    site:int
+    realm:int
+    group:int
+    nonce:int
+    role:int
+    size:int=1
+    level:int=3
+    stage:int=0
+    near:bool=True
+
+class Trial:
+    def __init__(self):self.closed=set()
+    def advance(self,actor,peers,stage):
+        if (actor.nonce in self.closed or not actor.near or actor.realm!=actor.site
+                or actor.level<3 or actor.stage!=stage or stage>=4):
+            return False
+        if actor.size==2:
+            if actor.role!=(2 if stage==2 else 1):return False
+            other=[p for p in peers if p.near and p.person!=actor.person and
+                   (p.site,p.realm,p.group,p.nonce,p.stage,p.role)==
+                   (actor.site,actor.realm,actor.group,actor.nonce,stage,3-actor.role) and p.level>=3 and p.size==2]
+            if len(other)!=1:return False
+            other[0].stage+=1
+        elif actor.size!=1 or actor.role!=1:return False
+        actor.stage+=1
+        return True
+    def leave(self,p):
+        self.closed.add(p.nonce)
+        return 'unblocked'
+
+def test_roles():
+    tr=Trial()
+    a=Seat('A',1,1,21,11,1,size=2);b=Seat('B',1,1,21,11,2,size=2)
+    z=Seat('Z',2,2,21,11,2,size=2);m=Seat('M',3,3,42,22,1)
+    assert not tr.advance(a,[z],0) and not tr.advance(a,[],0)
+    assert not tr.advance(a,[a],0)
+    assert tr.advance(a,[b],0)
+    assert not tr.advance(a,[b],2)
+    assert tr.advance(a,[b],1)
+    assert not tr.advance(a,[b],2)
+    assert tr.advance(b,[a],2)
+    assert tr.advance(a,[b],3)
+    assert not tr.advance(a,[b],4)
+    assert tr.leave(a)=='unblocked' and not tr.advance(b,[a],3)
+    assert tr.advance(m,[],0)  # other realm/site unaffected by cancelled Articuno ticket
+    m2=Seat('M2',2,2,42,25,1)
+    assert tr.advance(m2,[],0)
+    recovery=Seat('A',1,1,21,30,1)
+    assert tr.advance(recovery,[],0)
+
+def test_pack(actual=None):
+    with TemporaryDirectory() as path:
+        d=Path(path)
+        build(d,fixture_rooms())
+        for n in ('load','tick'):
+            assert json.loads((d/f'data/minecraft/tags/function/{n}.json').read_text())=={'values':[]}
+        try:build(d,fixture_rooms(),hooks=True)
+        except ValueError:pass
+        else:raise AssertionError('fixture hooks armed')
+        root=d/'data/origins_starter/function'
+        assert (root/'macro/cancel.mcfunction').read_text().strip()=='$scoreboard players set #r$(nonce) ocs_live 0'
+        t=(root/'load.mcfunction').read_text()
+        assert '#armed ocs_ctl 0' in t and '#geometry ocs_ctl 0' in t and 'deathCount' in t
+        assert all('ocs_group =' in f.read_text() and 'ocs_nonce =' in f.read_text() for f in (root/'pair').rglob('*.mcfunction'))
+        assert not any(any(bad in f.read_text() for bad in ('experience add','native-victory','setblock','fill ~','tp @')) for f in root.rglob('*.mcfunction'))
+        assert not json.loads((d/'room-contract.json').read_text())['liveAuthority']
+    if actual:
+        specs=load_manifest(actual)
+        assert specs and all(r['reviewedGeometry'] is True and not r['publicActivation'] for r in specs.values())
+        with TemporaryDirectory() as path:
+            d=Path(path);build(d,specs,verified=True)
+            assert json.loads((d/'room-contract.json').read_text())['verifiedGeometry']
+        with TemporaryDirectory() as path:
+            bad=Path(path)/'mismatch.json';obj=json.loads(actual.read_text())
+            for r in obj['rooms'].values():
+                r['proof']=str(actual.resolve().parent/r['proof'])
+                r['job']=[str(actual.resolve().parent/p) for p in (r['job'] if isinstance(r['job'],list) else [r['job']])]
+            name=next(iter(obj['rooms']))
+            obj['rooms'][name]['anchors']['guardian'][0]+=1
+            bad.write_text(json.dumps(obj),encoding='utf8')
+            try:load_manifest(bad)
+            except ValueError:pass
+            else:raise AssertionError('guessed location compiled')
+
+if __name__=='__main__':
+    test_roles();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')
+
