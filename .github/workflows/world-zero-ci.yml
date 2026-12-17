@@ -27,12 +27,12 @@ jobs:
           python3 world-zero/combat/test_combat_pilot.py
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py
           STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
-      - name: Build the Articuno pack set and load its commands through Minecraft's parser
+      - name: Build the World Zero lab and validate with Minecraft Java
         run: |
           curl --fail --silent --show-error --location --retry 2 \
             https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json \
             --output "$RUNNER_TEMP/stage-ii.json"
-          python3 world-zero/build_articuno_playtest.py --output-dir world-zero/build/articuno \
+          python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
             --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java
       - name: Verify composed route, river grade, and exact interaction anchors
         env:
@@ -41,14 +41,26 @@ jobs:
           STILLWING_REVISED: '1'
           MORAINE_DUNGEON: world-zero/articuno/moraine_dungeon.py
         run: python3 world-zero/articuno/test_shelterwood_sector.py
+      - name: Verify dormant Zapdos and Moltres geometry
+        env:
+          STORMLEE_ARCHITECTURE: world-zero/zapdos/stormlee_art.py
+        run: |
+          python3 world-zero/zapdos/test_stormlee_terrain.py
+          python3 world-zero/moltres/test_ashford_descent.py
+          python3 -m pytest -q world-zero/moltres/test_emberwell.py
+          python3 world-zero/atlas/topography.py world-zero/build/articuno \
+            --output world-zero/build/articuno/ORIGINS-District-Atlas.html
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
-          name: Articuno-private-test-candidate
+          name: World-Zero-laboratory-not-a-release
           path: |
             world-zero/build/articuno/*.zip
-            world-zero/build/articuno/articuno-playtest-manifest.json
+            world-zero/build/articuno/world-lab-manifest.json
+            world-zero/build/articuno/district-composition.json
+            world-zero/build/articuno/ORIGINS-District-Atlas.html
             world-zero/PLAYTEST.md
             world-zero/platform/README.md
+            world-zero/DISTRICT_COMPOSE.md
           retention-days: 7
           if-no-files-found: error

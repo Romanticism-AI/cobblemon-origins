@@ -28,10 +28,10 @@ ATTACHABLE = {'minecraft:lantern','minecraft:soul_lantern','minecraft:sugar_cane
               'minecraft:wall_torch','minecraft:vine','minecraft:rail'}
 SUPPORT_EXCEPTIONS = AIR | {WATER, 'minecraft:lava', 'minecraft:powder_snow'}
 # Keep single-platform command volume bounded and within Java 1.21.1 coordinates.
-# 320 x 432 admits Stillwing and the first adjoining basin in one import.
+# 320 x 608 admits first and second connected Articuno districts in one import.
 # Bound the total footprint independently of the much smaller loaded windows.
-MAX_COLUMNS = 138240
-MAX_AXIS = 512
+MAX_COLUMNS = 194560
+MAX_AXIS = 640
 LOAD_BUDGET = 128
 MIN_Y, MAX_Y = -64, 319
 
@@ -122,6 +122,8 @@ def read_plan(obj, *, include_return_deck=False) -> Plan:
             raise ValueError(f'{key}: site name requires 1–72 characters')
         integer(site.get('x'),f'{key} x',0,w-1)
         integer(site.get('z'),f'{key} z',0,d-1)
+        if 'feet_y' in site:
+            integer(site['feet_y'],f'{key} feet_y',base+1,MAX_Y-1)
         if 'radius' in site:
             integer(site['radius'],f'{key} radius',2,32)
     def block_at(a,h,b):
@@ -213,7 +215,7 @@ def compile_pack(plan: Plan):
         *realm_tick,
         'scoreboard players enable '+('@a[scores={owz_realm=1..3}]' if realm_selector else '@a')+' owz_enter',
         f'execute as @a[scores={{{guide_scores}}},gamemode=!spectator] at @s run function {NS}:player/guide',
-        *(f'execute in minecraft:overworld positioned {site["x"]} {plan.terrain[site["z"]][site["x"]][0]+1} {site["z"]} '
+        *(f'execute in minecraft:overworld positioned {site["x"]} {site.get("feet_y", plan.terrain[site["z"]][site["x"]][0]+1)} {site["z"]} '
           f'as @a[tag=!owz.site_{key},gamemode=!spectator,distance=..{site.get("radius",6)}{realm_selector}] at @s run function {NS}:site/{key}/enter'
           for key,site in sorted(plan.sites.items())),
     ])

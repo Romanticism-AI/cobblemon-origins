@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIGINS | District Atlas</title>
+<style>
+:root{color-scheme:dark;--ink:#10211f;--panel:#152824;--paper:#f6eed8;--muted:#a6b9aa;--gold:#d9b378;--line:#365449}
+*{box-sizing:border-box}body{margin:0;background:#0b1717;color:var(--paper);font:15px/1.45 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:25px 28px 20px}header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:14px}
+.kicker{color:var(--gold);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:720}
+h1{font:500 clamp(2.1rem,5vw,3.5rem)/1 Georgia,serif;margin:.2em 0 .1em}p{margin:0}.intro{color:var(--muted);max-width:37ch}
+nav,.tools,.filters{display:flex;gap:7px;flex-wrap:wrap}nav{margin:16px 0}
+button,select{font:inherit;border:1px solid var(--line);background:var(--ink);color:var(--paper);border-radius:5px;padding:.38rem .65rem;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--gold);outline:1px solid var(--gold);outline-offset:1px}
+button[aria-pressed=true]{background:#365847;color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(270px,1fr);gap:16px}
+.viewer,aside{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tools{padding:10px;align-items:center}.tools label{margin-left:auto;color:var(--muted);font-size:.84rem}.tools button{min-width:35px}
+#viewport{position:relative;overflow:hidden;height:62vh;min-height:390px;max-height:720px;background:#132825;touch-action:none;
+background-image:linear-gradient(#29423b55 1px,transparent 1px),linear-gradient(90deg,#29423b55 1px,transparent 1px);background-size:35px 35px;cursor:grab}
+#viewport:active{cursor:grabbing}#plane{position:absolute;left:50%;top:50%;transform-origin:50% 50%}#plane img{display:block;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;border:1px solid #7e9c86}
+#markers{position:absolute;inset:0}.marker{position:absolute;width:16px;height:16px;border:2px solid #fffae8;padding:0;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 1px #14211f;transform:scale(var(--inv));z-index:1}
+.marker[aria-current=true]{z-index:3;box-shadow:0 0 0 3px #0a181a,0 0 0 5px var(--gold)}.marker[hidden]{display:none}
+.marklabel{pointer-events:none;display:none;position:absolute;left:23px;top:-7px;min-width:max-content;background:#0d1f1eea;border:1px solid #a6b9aa80;padding:2px 6px;border-radius:3px;color:var(--paper);font-size:12px}
+.marker[aria-current=true] .marklabel,.marker:hover .marklabel{display:block}.north{pointer-events:none;position:absolute;z-index:4;right:12px;top:14px;text-align:center;color:#f9e4b6;font-weight:bold;background:#142824cb;border:1px solid #a6b9aa55;border-radius:4px;padding:4px 9px}
+.statusline{padding:9px 11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;font-size:.82rem}
+aside{padding:15px 16px;display:flex;flex-direction:column}.eyebrow{color:var(--gold);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}.chosen{font:500 1.46rem Georgia,serif;margin:.32em 0}.small{color:var(--muted);font-size:.84rem}
+#list{max-height:48vh;min-height:175px;overflow:auto;list-style:none;padding:0;margin:.9rem 0 0;display:flex;flex-direction:column;gap:3px}
+#list button{width:100%;text-align:left;display:flex;gap:9px;align-items:center;background:#1a302a;border-color:transparent}
+#list button[aria-current=true]{border-color:var(--gold)}.dot{height:9px;width:9px;border-radius:50%;flex:none}.lay{padding:12px 0 0;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+@media(max-width:780px){main{padding:15px}header{display:block}.grid{grid-template-columns:1fr}#viewport{height:53vh;min-height:320px}#list{max-height:210px}}
+</style></head>
+<body><main>
+<header><div><p class="kicker">Field survey • World Zero</p><h1>District Atlas</h1></div><p class="intro">Terrain and landmarks from the blocks used by the build. Districts are shown separately; this is not a connected world map or a client screenshot.</p></header>
+<nav id="tabs" aria-label="Select a realm"></nav>
+<div class="grid">
+<section class="viewer" aria-label="Map viewer">
+<div class="tools"><button id="back" title="Zoom out" aria-label="Zoom out">−</button><button id="forward" title="Zoom in" aria-label="Zoom in">+</button><button id="reset">Fit map</button><label>Show <select id="filter"><option value="all">All landmarks</option></select></label></div>
+<div id="viewport" tabindex="0" aria-label="Map. Drag or use arrow keys to pan. Plus and minus to zoom."><div class="north">▲<br>N</div><div id="plane"><img id="terrain" alt=""><div id="markers"></div></div></div>
+<div class="statusline"><span id="coords">Local X — · Z —</span><span id="scale"></span></div>
+</section>
+<aside><p class="eyebrow" id="state"></p><h2 class="chosen" id="chosen"></h2><p class="small" id="detail"></p><ul id="list" aria-label="Landmarks"></ul><p class="lay" id="source"></p></aside>
+</div></main>
+<script id="map-data" type="application/json">ATLAS_PAYLOAD</script>
+<script>
+'use strict';
+const data=JSON.parse(document.querySelector('#map-data').textContent), $=id=>document.getElementById(id);
+const realmNames=['Articuno','Zapdos','Moltres'];
+const tones={arrival:'#d9b378',dungeon:'#ec9568',hunt:'#df8ba1',resource:'#8fc28e',trail:'#e8cd99',route:'#e8cd99',
+ service:'#87c8c7',view:'#a3b0d4',habitat:'#8ab6b0',shrine:'#ce99d2'};
+const labels={arrival:'Arrival',dungeon:'Dungeon',hunt:'Hunt area',resource:'Resource',trail:'Trail',route:'Route',
+ service:'Service',view:'Lookout',habitat:'Habitat',shrine:'Shrine'};
+let active=0,map=null,scale=1,fitScale=1,dx=0,dy=0,selected='',drag=null;
+function button(label, action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b}
+function transform(){$('plane').style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${scale})`;$('plane').style.setProperty('--inv',1/scale);$('scale').textContent=`${scale.toFixed(2)} px / block · ${map.width} × ${map.depth}`;}
+function resize(){fitScale=Math.min(($('viewport').clientWidth-36)/map.width,($('viewport').clientHeight-30)/map.depth)}
+function reset(){resize();scale=fitScale;dx=0;dy=0;transform()}
+function zoom(f,x=0,y=0){const old=scale;scale=Math.max(fitScale*.65,Math.min(fitScale*7,old*f));const r=scale/old;dx=x+(dx-x)*r;dy=y+(dy-y)*r;transform()}
+function choose(m,center){selected=m.id;$('chosen').textContent=m.name;$('detail').textContent=`${labels[m.kind]||'Landmark'} · Local X ${m.x} · Y ${m.y} · Z ${m.z}`;if(center){scale=Math.max(fitScale*1.75,scale);dx=(map.width/2-m.x-.5)*scale;dy=(map.depth/2-m.z-.5)*scale;transform()} document.querySelectorAll('[data-landmark]').forEach(b=>b.setAttribute('aria-current',b.dataset.landmark===selected?'true':'false'))}
+function refresh(){const kind=$('filter').value;$('markers').replaceChildren();$('list').replaceChildren();
+ for(const m of map.markers){if(kind!=='all'&&kind!==m.kind)continue;const b=button('',()=>choose(m,false));b.className='marker';b.style.left=`${100*(m.x+.5)/map.width}%`;b.style.top=`${100*(m.z+.5)/map.depth}%`;b.style.background=tones[m.kind]||'#93a59f';b.dataset.landmark=m.id;b.setAttribute('aria-label',m.name);const l=document.createElement('span');l.className='marklabel';l.textContent=m.name;b.append(l);$('markers').append(b);
+ const li=document.createElement('li'),a=button(m.name,()=>choose(m,true));a.dataset.landmark=m.id;
+ const c=document.createElement('span');c.className='dot';c.style.background=tones[m.kind]||'#93a59f';a.prepend(c);li.append(a);$('list').append(li)}
+ const m=map.markers.find(q=>q.id===selected && (kind==='all'||q.kind===kind))||map.markers.find(q=>kind==='all'||q.kind===kind);
+ if(m)choose(m,false)
+}
+function load(i){active=i;map=data.maps[i];selected='arrival_preview';$('state').textContent=map.state;$('source').textContent='Source SHA-256 '+map.source.slice(0,16)+'… · locally authored voxels';
+ $('plane').style.width=map.width+'px';$('plane').style.height=map.depth+'px';$('terrain').src='data:image/png;base64,'+map.image;
+ $('terrain').alt='Topographic preview of '+map.title;const menu=$('filter');menu.replaceChildren(new Option('All landmarks','all'));
+ for(const k of [...new Set(map.markers.map(x=>x.kind))].sort())menu.add(new Option(labels[k]||k,k));
+ document.querySelectorAll('#tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===active?'true':'false'));refresh();reset()
+}
+for(const [i,n] of realmNames.entries())$('tabs').append(button(n,()=>load(i)));
+$('filter').onchange=refresh;$('back').onclick=()=>zoom(.8);$('forward').onclick=()=>zoom(1.25);$('reset').onclick=reset;
+const view=$('viewport');
+view.onpointerdown=e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,dx,dy];view.setPointerCapture(e.pointerId)};
+view.onpointerup=view.onpointercancel=()=>{drag=null};
+view.onpointermove=e=>{if(drag){dx=drag[2]+e.clientX-drag[0];dy=drag[3]+e.clientY-drag[1];transform()}
+ const b=$('plane').getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/scale),z=Math.floor((e.clientY-b.top)/scale);$('coords').textContent=(x>=0&&x<map.width&&z>=0&&z<map.depth)?`Local X ${x} · Z ${z}`:'Local X — · Z —';};
+view.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==view)return;e.preventDefault();const r=view.getBoundingClientRect();zoom(e.deltaY>0?.86:1.16,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)},{passive:false});
+view.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();if(e.key.startsWith('Arrow')){dx+=e.key==='ArrowLeft'?38:e.key==='ArrowRight'?-38:0;dy+=e.key==='ArrowUp'?38:e.key==='ArrowDown'?-38:0;transform()}else zoom(e.key==='-'?.8:1.25)}};
+new ResizeObserver(()=>{if(map){resize();transform()}}).observe(view);load(0);
+</script></body></html>

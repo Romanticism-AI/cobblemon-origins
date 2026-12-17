@@ -86,7 +86,18 @@ class FormatTest(unittest.TestCase):
         self.assertIn('forceload remove 0 384 319 431',
                       files['data/origins_zero/function/build/539.mcfunction'])
         with self.assertRaises(ValueError):
-            wz.read_plan(fixture(320, 433))
+            wz.read_plan(fixture(320, 609))
+
+    def test_upper_pass_does_not_grow_force_load_windows(self):
+        obj = fixture(320, 608)
+        obj['sites']['gate']['feet_y'] = 67
+        plan = wz.read_plan(obj)
+        files, meta = wz.compile_pack(plan)
+        self.assertEqual(meta['terrain_columns'], 194560)
+        self.assertEqual(meta['chunk_count'], 760)
+        self.assertEqual(meta['load_windows'], 7)
+        self.assertLessEqual(meta['max_forceload_chunks'], wz.LOAD_BUDGET)
+        self.assertIn('positioned 3 67 4', files['data/origins_zero/function/tick.mcfunction'])
 
     def test_malformed_geometry_rejected(self):
         for malformed in ('wet','obstructed','outside','injection','wrong_shape','bool'):

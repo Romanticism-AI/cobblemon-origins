@@ -53,7 +53,8 @@ def architecture(put,top):
     def s(x,y,z,b):
         in_court=143<=x<=175 and 96<=z<=130
         in_relief=(154<=x<=156 and 136<=z<=140) or (167<=x<=170 and 137<=z<=141)
-        assert (in_court or in_relief) and 100<=y<=134, (x,y,z,b)
+        in_moraine=169<=x<=184 and 158<=z<=183
+        assert ((in_court or in_relief) and 100<=y<=134) or (in_moraine and 72<=y<=122), (x,y,z,b)
         layer[x,y,z]=b
     def col(x,z,y0,y1,b):
         for y in range(y0,y1+1):s(x,y,z,b)
@@ -283,6 +284,70 @@ def architecture(put,top):
         s(x,top(x,z)+rise,z,FROST)
     s(155,top(155,138)+5,138,WARM)
 
+
+    # The first-spawn focus gains real depth: remove flat front jambs and
+    # reveal a stepped ice rib behind three different courses of stone.
+    # Shallow passage between the cheeks is still a recess/altar, not an exit.
+    for x,z,lo,hi in ((168,110,116,119),(168,111,117,120),(168,114,116,120),(168,115,115,119),
+                      (168,116,115,118),(169,110,116,120),(169,115,115,119),(169,116,116,119),
+                      (170,110,117,120),(170,115,116,119)):
+        col(x,z,lo,hi,"air")
+    # Offset white ribs project toward the eye, leaving a black return on each.
+    for x,z,ylo,yhi in ((166,110,115,117),(167,110,117,119),(168,110,119,121),
+                        (168,111,120,122),(169,111,121,122),
+                        (166,116,115,116),(167,116,116,118),(168,116,118,120),
+                        (168,115,119,121)):
+        col(x,z,ylo,yhi,PALE)
+        if ylo>=116:s(x+1,ylo-1,z,FOUND)
+    # Paler convex facet, cooler and higher behind, held between those returns.
+    for y,z_start,z_end,x,b in ((115,112,113,169,FROST),(116,111,114,169,BLUE),
+                                 (117,111,114,168,BLUE),(118,112,113,168,FROST),
+                                 (119,112,113,169,BLUE),(120,112,113,169,FROST),
+                                 (116,110,110,170,TINT),(118,115,115,170,TINT)):
+        for z in range(z_start,z_end+1):s(x,y,z,b)
+    # Borrowed dark seam of the framing follows actual shadow lines.
+    for x,z,y in ((166,111,114),(167,111,114),(168,111,115),
+                  (167,115,114),(168,115,114),(169,115,115),
+                  (169,112,114),(169,113,114),(169,114,114)):
+        s(x,y,z,FOUND)
+
+    # A single continuous mid-distance moraine scarp replaces the empty
+    # south skyline; section endpoints feather into the existing basin.
+    # The levee beside it is terrain-owned. No earth or stone from this
+    # feature is put within three blocks of any existing departure edge.
+    # z, west toe, crest x, east toe, crest Y, maximum rise on this section.
+    moraine=(
+        (146,177,181,185,108,6),(147,176,181,186,110,7),(148,175,180,187,112,9),
+        (149,174,179,187,114,11),(150,174,178,187,116,13),(151,173,177,187,117,14),
+        (152,172,176,187,118,15),(153,172,176,187,119,16),(154,172,176,187,119,17),
+        (155,172,176,187,119,17),(156,172,177,187,118,17),(157,173,177,187,117,17),
+        (158,173,178,187,116,17),(159,174,178,187,115,17),(160,174,179,187,114,17),
+        (161,175,180,187,113,16),(162,176,181,187,112,16),(163,176,181,187,111,16),
+        (164,177,181,187,109,15),(165,178,182,187,107,14),(166,179,182,187,105,13),
+        (167,179,183,187,103,12),(168,180,183,187,101,11),(169,181,183,187,99,10),
+        (170,182,184,187,97,8),(171,183,184,187,95,7),
+    )
+    for index,west,crown,east,crest,rise_limit in moraine:
+        # Take the tongue down-valley off the levee instead of crowding the
+        # immediate door frame; the near anchors and far range read separately.
+        z=index+12
+        west,crown,east=west-3,crown-3,east-3
+        rise_limit+=5 if 149<=index<=163 else 2
+        for x in range(west,east+1):
+            bed=top(x,z)
+            span=(x-west)/(crown-west) if x<=crown else (east-x)/(east-crown)
+            # Broad upper lip and a soft convex load-bearing toe. Heights
+            # come from these authored sections, not scatter/density noise.
+            shelf=span*(1.25-.25*span)
+            high=bed+round(shelf*max(0,min(crest-bed,rise_limit)))
+            if high<=bed:continue
+            for y in range(bed,high+1):
+                mineral=FOUND if y<=bed+1 else RUBBLE if y in (106,107,108,112) else STONE
+                if y==high and high>=114 and x>=crown: mineral="snow_block"
+                elif y==high and x in (crown-1,crown) and 163<=z<=169 and y in (110,111,113,114):
+                    mineral=FROST
+                s(x,y,z,mineral)
+
     for x in range(156,161):
         for z in range(114,119):floor(x,z,ASHLAR if x%4 else STAIR)
     for _,(x,y,z) in SERVICES.items():
@@ -318,6 +383,9 @@ def selftest():
         assert len(reached)>450
         assert b[(155,111,111)]=='waxed_oxidized_cut_copper'
         assert b[(156,111,118)]=='stone_bricks'
+        assert b[(168,117,112)]==BLUE
+        assert b[(173,119,165)]=='snow_block'
+        assert not any(x<169 and z in range(158,184) for x,y,z in b)
         assert b[(169,source(169,138)+7,138)]=='snow_block'
         assert not any((x,y,z) in b for x in range(158,166) for z in range(131,142) for y in range(100,135))
     print("PASS: Stillwing authored roof/crown, dry 5x5 respawn, two exits and three service positions.")
