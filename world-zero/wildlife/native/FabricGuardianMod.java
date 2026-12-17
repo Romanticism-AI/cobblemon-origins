@@ -30,6 +30,8 @@ public final class FabricGuardianMod implements ModInitializer {
             verifyPin(loader);
             var root=loader.getConfigDir().resolve("origins-guardian-private");
             var config=Config.read(root.resolve("binding.properties"),Instant.now());
+            if (config.mode()==SeatMode.CANONICAL_STARTER) verifyRoomProof(
+                root.resolve("Reedglass-Sluice-L3-Proof.json"),root.resolve("Reedglass-Sluice-L3-Sparse-Job.json"));
             byte[] key = privateFile(root.resolve("receipt.key"),32);
             var spool = new Spool(root.resolve("inbox"));
             installEvent("SERVER_STARTED","ServerStarted",server -> {
@@ -59,6 +61,16 @@ public final class FabricGuardianMod implements ModInitializer {
             if (!PIN.equals(HexFormat.of().formatHex(d.digest()))) throw new IOException("unsupported Cobblemon JAR");
         }
     }
+    static void verifyRoomProof(Path proof,Path job) throws IOException,NoSuchAlgorithmException {
+        requireHash(proof,65536,"dcc8ac996851e8cb2fd19d2caba432d685b1b028a2add74e86f1b3a10fbf12a7");
+        requireHash(job,262144,"dc38b662eb5f2635c08c66b065d9f70f6a74bff8ac33577af15345f965ea5b43");
+    }
+    static void requireHash(Path p,int max,String digest) throws IOException,NoSuchAlgorithmException {
+        if (!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>max) throw new IOException("invalid room evidence");
+        byte[] b=Files.readAllBytes(p);
+        if(b.length>max || !digest.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b))))
+            throw new IOException("room evidence mismatch");
+    }
     static void installEvent(String field,String name,Consumer<Object> listener) throws ReflectiveOperationException {
         var c=Class.forName("net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents");
         var callback=Class.forName(c.getName()+"$"+name);
@@ -84,7 +96,8 @@ public final class FabricGuardianMod implements ModInitializer {
         return b;
     }
 
-    record Config(GuardianEvidence.Binding binding, int ticket, int group, int realm, int site,
+    enum SeatMode { DUO_LAB, CANONICAL_STARTER }
+    record Config(GuardianEvidence.Binding binding, SeatMode mode, int ticket, int group, int realm, int site,
                   int minimumLevel, UUID first, UUID second, int x, int y, int z, int x2, int y2, int z2) {
         static Config read(Path path,Instant now) throws IOException {
             var p=new Properties();
@@ -97,17 +110,29 @@ public final class FabricGuardianMod implements ModInitializer {
             if (run==null || !run.matches("[0-9a-f]{32}") || !"minecraft:overworld".equals(world))
                 throw new IllegalArgumentException();
             var a=id(p,"firstPlayer");
-            var b=id(p,"secondPlayer");
+            var mode=switch(p.getProperty("mode","duo_lab")) {
+                case "duo_lab" -> SeatMode.DUO_LAB;
+                case "canonical_starter" -> SeatMode.CANONICAL_STARTER;
+                default -> throw new IllegalArgumentException("unsupported private seat contract");
+            };
+            if (mode==SeatMode.CANONICAL_STARTER && p.containsKey("secondPlayer"))
+                throw new IllegalArgumentException("native canonical trial is one seat only");
+            var b=mode==SeatMode.DUO_LAB ? id(p,"secondPlayer") : null;
             var expires=Instant.ofEpochSecond(Long.parseLong(p.getProperty("expiresAt")));
             if (!expires.isAfter(now) || expires.isAfter(now.plusSeconds(3600))) throw new IllegalArgumentException();
-            var binding=new GuardianEvidence.Binding(run,world,id(p,"entity"),id(p,"pokemon"),Set.of(a,b),expires);
+            var binding=new GuardianEvidence.Binding(run,world,id(p,"entity"),id(p,"pokemon"),b==null?Set.of(a):Set.of(a,b),expires);
             int x=num(p,"minX",-29_999_900,29_999_900),y=num(p,"minY",-63,318),z=num(p,"minZ",-29_999_900,29_999_900);
             int x2=num(p,"maxX",x+1,x+48),y2=num(p,"maxY",y+1,Math.min(y+24,319)),
                 z2=num(p,"maxZ",z+1,z+48);
             int realm=num(p,"realm",1,3), site=num(p,"site",1,3);
             if (realm!=site) throw new IllegalArgumentException();
-            return new Config(binding,num(p,"ticket",1,Integer.MAX_VALUE),num(p,"group",1,Integer.MAX_VALUE),
-                realm,site,num(p,"minimumLevel",1,10),a,b,x,y,z,x2,y2,z2);
+            if (mode==SeatMode.CANONICAL_STARTER &&
+                (site!=2 || x<1491 || x>1499 || x2<1500 || x2>1508
+                    || y<65 || y>69 || y2<71 || y2>75
+                    || z<665 || z>673 || z2<674 || z2>682))
+                throw new IllegalArgumentException("not the reviewed Reedglass guardian pocket");
+            return new Config(binding,mode,num(p,"ticket",1,Integer.MAX_VALUE),num(p,"group",1,Integer.MAX_VALUE),
+                realm,site,num(p,"minimumLevel",mode==SeatMode.CANONICAL_STARTER?3:1,10),a,b,x,y,z,x2,y2,z2);
         }
         static UUID id(Properties p,String k) {
             UUID id=UUID.fromString(p.getProperty(k));
@@ -123,6 +148,10 @@ public final class FabricGuardianMod implements ModInitializer {
             return x<=a&&a<x2&&y<=b&&b<y2&&z<=c&&c<z2;
         }
         int role(UUID p) {return p.equals(first)?1:p.equals(second)?2:0;}
+        String roomControl() { return switch(site) {
+            case 1 -> "#room_moraine"; case 2 -> "#room_reedglass"; case 3 -> "#room_cinderline";
+            default -> throw new IllegalArgumentException("invalid starter site");
+        }; }
     }
     static final class View implements ReceiptAuthority.ServerView {
         private final Object server, board;
@@ -145,7 +174,7 @@ public final class FabricGuardianMod implements ModInitializer {
             var b=config.binding;
             if (!onServerThread() || !b.expires().isAfter(now()) || !b.guardian().equals(guardian)
                 || !b.pokemon().equals(pokemon) || currentSeat(config.first).isEmpty()
-                || currentSeat(config.second).isEmpty()) return Optional.empty();
+                || (config.second!=null && currentSeat(config.second).isEmpty())) return Optional.empty();
             return Optional.of(b);
         }
         @Override public boolean guardianAtStart(GuardianEvidence.Binding binding) {
@@ -164,22 +193,22 @@ public final class FabricGuardianMod implements ModInitializer {
                 Object p=manager.getClass().getMethod("method_14602",UUID.class).invoke(manager,id);
                 if (p==null) return Optional.empty();
                 String world=call(call(call(p,"method_37908"),"method_27983"),"method_29177").toString();
-                Object clock=fromName.invoke(null,"#now");
-                int now=score(clock,"ogp_clock");
-                if (!world.equals(config.binding.world()) || now<0 || score(p,"ogp_expires")<=now
-                    || score(fromName.invoke(null,"#build"),"owz_state")!=2
+                if (!world.equals(config.binding.world()) || score(fake("#build"),"owz_state")!=2
                     || score(p,"owz_realm")!=config.realm || score(p,"owz_entry_safe")!=0
-                    || score(p,"owzp_lv")<config.minimumLevel || score(p,"owzp_class")<1 || score(p,"owzp_class")>6
-                    || score(p,"ogp_seen")!=config.ticket || score(p,"ogp_run")!=config.ticket
-                    || score(p,"ogp_group")!=config.group || score(p,"ogp_boundg")!=config.group
-                    || score(p,"ogp_site")!=config.site || score(p,"ogp_bounds")!=config.site
-                    || score(p,"ogp_role")!=config.role(id) || score(p,"ogp_boundr")!=config.role(id)
-                    || score(p,"ogp_stage")!=3 || Boolean.TRUE.equals(call(p,"method_7325"))
-                    || Boolean.TRUE.equals(call(p,"method_7337")) || !Boolean.TRUE.equals(call(p,"method_5805"))
+                    || Boolean.TRUE.equals(call(p,"method_7325")) || Boolean.TRUE.equals(call(p,"method_7337"))
+                    || !Boolean.TRUE.equals(call(p,"method_5805"))
                     || !config.contains((double)call(p,"method_23317"),(double)call(p,"method_23318"),(double)call(p,"method_23321")))
                     return Optional.empty();
+                int role=config.role(id);
+                if (!eligibleScores(config,role,(h,k) -> {
+                    try { return score(h==null?p:fake(h), k); }
+                    catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+                })) return Optional.empty();
                 return Optional.of(new ReceiptAuthority.Seat(config.binding.encounterId(),world,true,false,true,true));
             } catch (ReflectiveOperationException|RuntimeException|LinkageError fail) { return Optional.empty(); }
+        }
+        private Object fake(String holder) throws ReflectiveOperationException {
+            return fromName.invoke(null,holder);
         }
         private int score(Object holder,String key) throws ReflectiveOperationException {
             var obj=board.getClass().getMethod("method_1170",String.class).invoke(board,key);
@@ -191,6 +220,37 @@ public final class FabricGuardianMod implements ModInitializer {
         private static Object call(Object x,String m) throws ReflectiveOperationException {
             return x.getClass().getMethod(m).invoke(x);
         }
+    }
+    @FunctionalInterface interface Scores { int read(String holder,String objective); }
+    static boolean eligibleScores(Config c,int role,Scores get) {
+        if (role<1 || role>c.binding.enrolled().size()) return false;
+        java.util.function.ToIntFunction<String> p=o->get.read(null,o);
+        if (c.mode==SeatMode.DUO_LAB) {
+            int now=get.read("#now","ogp_clock");
+            int cl=p.applyAsInt("owzp_class");
+            return now>=0 && p.applyAsInt("ogp_expires")>now && cl>=1 && cl<=6
+                && p.applyAsInt("owzp_lv")>=c.minimumLevel
+                && p.applyAsInt("ogp_seen")==c.ticket && p.applyAsInt("ogp_run")==c.ticket
+                && p.applyAsInt("ogp_group")==c.group && p.applyAsInt("ogp_boundg")==c.group
+                && p.applyAsInt("ogp_site")==c.site && p.applyAsInt("ogp_bounds")==c.site
+                && p.applyAsInt("ogp_role")==role && p.applyAsInt("ogp_boundr")==role
+                && p.applyAsInt("ogp_stage")==3;
+        }
+        int now=get.read("#now","ocs_clock");
+        int size=c.binding.enrolled().size();
+        // A held capability plus frozen seat snapshot is mandatory; stage 4 is
+        // control readiness only. It cannot confer native victory or an egg.
+        return now>=0 && p.applyAsInt("ocs_exp")>now
+            && get.read("#armed","ocs_ctl")==1 && get.read("#geometry","ocs_ctl")==1
+            && get.read(c.roomControl(),"ocs_ctl")==1 && get.read("#r"+c.ticket,"ocs_live")==1
+            && get.read("#reedglass_l3","owzs_stage")==2
+            && p.applyAsInt("ocs_level")>=c.minimumLevel
+            && p.applyAsInt("ocs_nonce")==c.ticket && p.applyAsInt("ocs_seen")==c.ticket
+            && p.applyAsInt("ocs_group")==c.group && p.applyAsInt("ocs_bg")==c.group
+            && p.applyAsInt("ocs_size")==size && p.applyAsInt("ocs_bz")==size
+            && p.applyAsInt("ocs_role")==role && p.applyAsInt("ocs_br")==role
+            && p.applyAsInt("ocs_site")==c.site && p.applyAsInt("ocs_bs")==c.site
+            && p.applyAsInt("ocs_deaths")==p.applyAsInt("ocs_dm") && p.applyAsInt("ocs_stage")==4;
     }
     static final class Spool implements ReceiptAuthority.Handoff {
         private final Path dir;
