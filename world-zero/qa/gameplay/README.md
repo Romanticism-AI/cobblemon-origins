@@ -19,11 +19,21 @@ reales a través de Artisan y Alchemist, verificando que las recetas rechazan
 rango insuficiente y falta de insumos sin otorgar XP de clase. Comprueba
 que los perfiles sobreviven a una reconexión. En Articuno también se provoca
 una caída de prueba y se comprueba la muerte y la reaparición reales. En
-Moltres el bot camina cinco bloques de ida y cinco de vuelta sobre Cinder
+Moltres el bot mina cobre de dos calidades y fabrica Blackglass Rivet y
+Cistern Fitting: primero gasta la calidad menor y luego combina dos
+calidades, sin conceder XP de clase ni saltarse requisitos de taller. También
+camina cinco bloques de ida y cinco de vuelta sobre Cinder
 Survey Gantry, con confirmación del servidor y sin teletransporte durante
 la caminata. Las posiciones del circuito de
 profesión se colocan con consola sobre puntos revisados: no es una prueba de
 recorrido completo ni de la calidad visual del mapa.
+
+Un segundo escenario de Articuno obtiene niveles 4, 5 y 6 a través de
+tres puntos de reconocimiento de Moraine. En Iceglass Relay apunta a
+bloques reales, lee ambas lentes, comprueba que mirar al lugar equivocado
+y seleccionar la respuesta incorrecta no resuelven el puzle, y luego
+completa la alineación correcta. No es una victoria de mazmorra ni entrega
+premio; usa teletransporte de preparación entre puntos y no prueba la ruta.
 
 La copia de CI se destruye al terminar. Escucha sólo en `127.0.0.1` con un
 puerto temporal, no autentica cuentas y no incluye el pack de señales que

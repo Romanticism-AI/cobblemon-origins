@@ -208,6 +208,7 @@ jobs:
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_drop_tables.py
           python3 world-zero/wildlife/test_canonical_drop_outbox.py
+          python3 world-zero/wildlife/test_canonical_drop_delivery.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
@@ -243,6 +244,7 @@ jobs:
             --pack "$B/payload/ORIGINS-Pidgey-PartyBond-OFF.zip"
           javac -Werror -Xlint:all --release 21 -cp "$LOADER" -d "$B/classes" "$S"/*.java
           java -cp "$B/classes:$LOADER" origins.partybond.PartyBondTest
+          java -cp "$B/classes:$LOADER" origins.partybond.AbraLeadTest
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 -m unittest discover -s "$S" -p 'test_*.py' -q
           python3 "$S/build_quick_practice.py" --catalog "$RUNNER_TEMP/stage-ii.json" \
@@ -260,6 +262,25 @@ jobs:
         with:
           name: ORIGINS-Optional-Pidgey-Bond-Private-Only
           path: ${{ runner.temp }}/origins-party-bond/payload
+          retention-days: 14
+          if-no-files-found: error
+      - name: Validate optional Abra ownership observation without granting equipment
+        run: |
+          B="$RUNNER_TEMP/origins-abra-observation"
+          R=world-zero/build/canonical-runtime
+          mkdir -p "$B"
+          python3 world-zero/wildlife/bond/build_abra_observation.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$B/ORIGINS-Abra-Observation-OFF.zip"
+          python3 world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
+            --addon-pack "$R/ORIGINS-Canonical-Arrival-OFF.zip" \
+            --addon-pack "$R/ORIGINS-Canonical-Class-OFF.zip" \
+            --addon-pack "$B/ORIGINS-Abra-Observation-OFF.zip"
+          cp world-zero/wildlife/bond/PRIVATE_ABRA_OBSERVATION.md "$B/"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: ORIGINS-Optional-Abra-Observation-Private-Only
+          path: ${{ runner.temp }}/origins-abra-observation
           retention-days: 14
           if-no-files-found: error
       - name: Build the fresh local-only rehearsal save

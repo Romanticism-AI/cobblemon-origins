@@ -1,0 +1,104 @@
+// Native private opt-in puzzle only. Operator TP arranges starting stances,
+// not access, scores, ray hits, player actions, or puzzle results.
+const BOT='QAArticuno';
+const HOME=[-1176,116,-502];
+const SURVEY=[
+  {feet:[-1794,84,-1091],level:4,xp:6},
+  {feet:[-1783,82,-1076],level:5,xp:10},
+  {feet:[-1770,81,-1057],level:6,xp:15},
+];
+const ICE={
+  ground:{feet:[-1448,123,-1902],target:[-1447,124,-1902]},
+  west:{feet:[-1456,123,-1890],target:[-1457,124,-1890]},
+  east:{feet:[-1444,123,-1890],target:[-1443,124,-1890]},
+  rail:{feet:[-1430,125,-1870],target:[-1431,126,-1869]},
+};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+export async function iceglassOptics({bot,command,score,check,enable,waitUntil}) {
+  check(bot.username===BOT,'only the disposable Articuno QA actor');
+  const read=k=>score(BOT,k);
+  const before=await read('owzp_pt');
+  check(await read('owzp_lv')===3 && await read('owzp_xp')===3,'earned first service level');
+  check(await read('owxw_r1')===4 && await read('owxw_xp_step')===3,'canonical service real receipt');
+  const want=(objective,n)=>waitUntil(async()=>(await read(objective))===n,`${objective}=${n}`);
+  async function at([x,y,z]) {
+    await command(`tp ${BOT} ${x+.5} ${y} ${z+.5}`);
+    await waitUntil(()=> {
+      const p=bot.entity?.position;
+      return p && Math.hypot(p.x-x-.5,p.y-y,p.z-z-.5)<.4;
+    },`physical feet ${x} ${y} ${z}`);
+    await sleep(450);
+  }
+  async function aim(target) {
+    const p=bot.entity.position;
+    if(!target) await bot.lookAt(p.offset(0,8,0),true);
+    else {
+      const [x,y,z]=target;
+      await bot.lookAt(p.offset(x+.5-p.x,y+.5-p.y,z+.5-p.z),true);
+    }
+    await sleep(120);
+  }
+  async function use(n,regex,label) {
+    const lines=[];
+    const observe=msg=>lines.push(String(msg));
+    bot.on('messagestr',observe);
+    try {
+      bot.chat(`/trigger owio_use set ${n}`);
+      const m=await waitUntil(()=>lines.map(msg=>msg.match(regex)).find(Boolean),label);
+      await want('owio_cd',0);
+      await sleep(160); // next eligible tick enables the trigger again
+      return m;
+    } finally {bot.off('messagestr',observe);}
+  }
+
+  await enable('origins_canonical_survey:operator/arm');
+  try {
+    for(const stop of SURVEY) {
+      await at(stop.feet);
+      await want('owzp_lv',stop.level);
+      await want('owzp_xp',stop.xp);
+    }
+    check(await read('owsuv_step')===3 && await read('owzp_pt')===before+3,
+          'three physically grounded route milestones earned three levels and points');
+  } finally { await enable('origins_canonical_survey:operator/disarm'); }
+
+  let west,east,correct;
+  await command('scoreboard players set #private owio_gate 1');
+  await waitUntil(async()=>await score('#private','owio_gate')===1,'private Iceglass gate');
+  try {
+    await at(ICE.ground.feet);
+    await aim(null);
+    await use(1,/Aim at the engraved block/,'mis-aim rejected by native ray');
+    check(await read('owio_ok')===0,'look-away ray fails');
+    await aim(ICE.ground.target);
+    await use(1,/Observation started/,'ground lens opens exercise');
+    await want('owio_stage',1);
+    await at(ICE.west.feet);
+    await aim(ICE.west.target);
+    west=(await use(1,/West Lens: reading (I{1,2})\./,'actual west reading'))[1];
+    await want('owio_wr',1);
+    await at(ICE.east.feet);
+    await aim(ICE.east.target);
+    east=(await use(1,/East Lens: reading (I{1,2})\./,'actual east reading'))[1];
+    await want('owio_er',1);
+    await at(ICE.rail.feet);
+    await aim(ICE.rail.target);
+    correct=west===east?2:3;
+    await use(5-correct,/That line does not match your readings/,'wrong alignment rejected by native optics');
+    check(await read('owio_stage')===1 && await read('owio_wr')===1 && await read('owio_er')===1,
+          'wrong answer preserves attempt and both legitimate readings');
+    await use(correct,/Iceglass Relay aligned/,'correct alignment confirmed by real client message');
+    await want('owio_stage',2);
+    check(await read('owio_wr')===0 && await read('owio_er')===0,'confirmed optics consumed observations');
+    check(await read('owzp_lv')===6 && await read('owzp_xp')===15 && await read('owzp_pt')===before+3,
+          'optics alignment did not pay XP or talent points');
+  } finally {
+    await command('scoreboard players set #private owio_gate 0');
+    await at(HOME);
+  }
+  return {earnedLevel:6,xp:15,realMoraineSurveyMilestones:3,targetRayNegative:true,
+          west,east,alignment:correct===2?'parallel':'crossed',wrongAlignmentRetainedReads:true,
+          realIceglassOpticsStage:2,operatorWaypointPlacement:true,returnWalkVerified:false,
+          guardianVictory:false,dungeonClear:false,progressionPayout:false};
+}

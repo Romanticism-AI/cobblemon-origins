@@ -8,6 +8,8 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
+import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 
 const [rawRoot, output] = process.argv.slice(2)
@@ -119,6 +121,7 @@ try {
   assert.equal(await score('#armed', 'owpa_gate'), 1)
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
   await prepareStormfern({ command, enable, score, waitUntil })
+  await prepareBlackglass({ command, enable, score, waitUntil })
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
@@ -181,17 +184,19 @@ try {
       // Re-use the normal arrival protection timeout rather than altering it.
       await sleep(4500)
       receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+      receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
     }
     if (code === 2) receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
+    if (code === 3) receipt.checks.blackglassMastery = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil })
     await quitBot(bot, username)
     const again = joinBot(username)
     await again.awaiting(() => again.spawned() && near(again.bot, position), 'rejoin at persisted home checkpoint')
     assert.equal(await score(username, 'owz_realm'), code)
     assert.equal(await score(username, 'owzp_class'), roleId)
-    assert.equal(await score(username, 'owzp_lv'), code === 1 ? 3 : 1)
+    assert.equal(await score(username, 'owzp_lv'), code === 1 ? 6 : 1)
     if (code === 1) {
       assert.equal(await score(username, 'owzp_t2'), 1)
-      assert.equal(await score(username, 'owzp_pt'), 1)
+      assert.equal(await score(username, 'owzp_pt'), 4)
     }
     receipt.checks[name].persistedOnReconnect = true
     if (code === 3) receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })

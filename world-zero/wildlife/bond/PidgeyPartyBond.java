@@ -15,6 +15,7 @@ public final class PidgeyPartyBond implements ModInitializer {
     static final String PULSE = "owbo.tick";
     static final String ATTACK = "owbq.request", CAST = "owbq.native_cast";
     record Lead(UUID partyOwner, UUID pokemonOwner, UUID pokemon, String species) {}
+    static final String ABRA_REQUEST = "owba.request", ABRA_TESTER = "owba.tester";
     private final Map<UUID,UUID> bound = new HashMap<>();
     private Object lastServer;
     private boolean failed;
@@ -50,10 +51,19 @@ public final class PidgeyPartyBond implements ModInitializer {
     }
 
     static UUID binding(UUID player, UUID existing, boolean request, Lead observed) {
-        if (observed==null || !player.equals(observed.partyOwner()) || !player.equals(observed.pokemonOwner())
-            || observed.pokemon()==null || !"cobblemon:pidgey".equals(observed.species())) return null;
+        if (ownedRoot(player,observed,"cobblemon:pidgey")==null) return null;
         if (existing==null) return request ? observed.pokemon() : null;
         return existing.equals(observed.pokemon()) ? existing : null;
+    }
+
+    private static UUID ownedRoot(UUID player,Lead observed,String exactSpecies) {
+        return observed==null || player==null || !player.equals(observed.partyOwner()) ||
+            !player.equals(observed.pokemonOwner()) || !exactSpecies.equals(observed.species()) ?
+            null : observed.pokemon();
+    }
+
+    static UUID observeAbra(UUID player,Lead observed) {
+        return ownedRoot(player,observed,"cobblemon:abra");
     }
 
     static Object invoke(Object target, String method) throws ReflectiveOperationException {
@@ -96,6 +106,17 @@ public final class PidgeyPartyBond implements ModInitializer {
         } finally { remove.invoke(player,CAST); }
     }
 
+    private static void reportAbra(Object server,Object player,UUID id) throws ReflectiveOperationException {
+        boolean owned=observeAbra(id,lead(player))!=null;
+        String text=owned
+            ? "Owned lead Abra confirmed for this session. Psychic affinity and Rift Ring Blink remain unverified."
+            : "Lead Abra ownership was not verified. Check your own lead party slot.";
+        // Constant feedback only; no tag, attribute, ring, or permission is created.
+        Object manager=invoke(server,"method_3734");
+        manager.getClass().getMethod("method_44252",Class.forName("net.minecraft.class_2168"),String.class)
+            .invoke(manager,invoke(server,"method_3739"),"tellraw "+id+" {\"text\":\""+text+"\"}");
+    }
+
     private void tick(Object server) {
         try {
             if (server!=lastServer) { bound.clear(); lastServer=server; }
@@ -107,11 +128,14 @@ public final class PidgeyPartyBond implements ModInitializer {
                 UUID uid=(UUID)invoke(p,"method_5667");
                 online.add(uid);
                 Set<?> tags=(Set<?>)invoke(p,"method_5752");
+                boolean observeAbra=tags.contains(ABRA_REQUEST) && tags.contains(ABRA_TESTER);
                 boolean attack=tags.contains(ATTACK) && tags.contains("owbq.practice");
                 boolean request=tags.contains(REQUEST), reset=tags.contains(OFF) || !enabled || !tags.contains(TESTER) || !tags.contains(PULSE);
                 var remover=p.getClass().getMethod("method_5738",String.class);
                 remover.invoke(p,REQUEST); remover.invoke(p,OFF); remover.invoke(p,READY); remover.invoke(p,PULSE);
                 remover.invoke(p,ATTACK); remover.invoke(p,CAST);
+                remover.invoke(p,ABRA_REQUEST);
+                if (enabled && observeAbra && authenticated(p)) reportAbra(server,p,uid);
                 if (reset) { bound.remove(uid); continue; }
                 if (!request && !bound.containsKey(uid)) continue;
                 UUID old=bound.get(uid);
