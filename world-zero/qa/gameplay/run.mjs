@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { createServer } from 'node:net'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
@@ -27,6 +28,7 @@ import { zapdosExpedition, moltresExpedition } from './zapdos_expedition.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
 import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
+import { wildlifeWarningMock } from './wildlife_warning_mock.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
@@ -37,9 +39,10 @@ const moltresServiceOnly = mode === '--moltres-service-only' || moltresExpeditio
 const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
 const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly
 const riftOnly = mode === '--rift-profile-only'
-const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly
+const wildWarningMockOnly = mode === '--wildlife-warning-mock-only'
+const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly || wildWarningMockOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only|--wildlife-warning-mock-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -47,6 +50,12 @@ assert.match(hash, /^[a-f0-9]{64}$/)
 assert.equal(readFileSync(input('server.properties'), 'utf8'), readFileSync(input('server.properties.example'), 'utf8'))
 assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
+const wildMockHash = 'ad88322f3ab00a00fa2b875b385e68d06121a9cf0261ccc4361c10c87f46f721'
+if (wildWarningMockOnly) {
+  const selected = input(`${world}/datapacks/ORIGINS-QA-Mock-Warning-OFF.zip`)
+  assert.equal(createHash('sha256').update(readFileSync(selected)).digest('hex'), wildMockHash,
+    'only the reviewed Vanilla inert wildlife mock can be used by this mode')
+}
 for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `${world}/session.lock`]) {
   assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
 }
@@ -358,6 +367,13 @@ try {
     await waitUntil(async () => (await score('#articuno','owxw_gate')) === 0, 'Articuno contract gate disarmed')
     receipt.checks.riftProfile = await riftProfile({ bot, command, score, enable, waitUntil, consoleLine,
       logIndex: () => lines.length })
+    await quitBot(bot, bot.username)
+  }
+  if (wildWarningMockOnly) {
+    const { bot } = await adopt(...realms[0])
+    receipt.checks.wildlifeWarningMock = await wildlifeWarningMock({ bot, command, score, check: assert.ok, waitUntil,
+      consoleLine, logIndex: () => lines.length })
+    receipt.checks.wildlifeWarningMock.addonSha256 = wildMockHash
     await quitBot(bot, bot.username)
   }
   if (aimOnly) {

@@ -4,9 +4,13 @@ from collections import deque
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 from continental_hunt import SEEDS, compile_inputs, read, read_habitat_proof
 from wildlife_bridge import AIR, CODES, FLOOR, export
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from canonical_tool_issue import TAGS as TOOL_ISSUED_TAGS
 
 NS='origins_field_signs'
 P='owfs_'
@@ -146,7 +150,7 @@ def build(profiles):
     fn('operator/disarm',*dormancy,'return 1')
     fn('world',require('score #armed owca_gate matches 1'),require(f'score #armed {P}gate matches 1'),
        require('dimension minecraft:overworld'),'return 1')
-    admitted='gamemode=adventure,tag=owze.issued,scores={owz_entry_safe=..0,owz_realm=1..3}'
+    admitted='gamemode=adventure,scores={owz_entry_safe=..0,owz_realm=1..3}'
     fn('tick',require(f'score #armed {P}gate matches 1'),
        f'execute unless score #armed owca_gate matches 1 run return run {call("operator/disarm")}',
        f'scoreboard players remove @a[scores={{{P}cool=1..}}] {P}cool 1',
@@ -156,7 +160,13 @@ def build(profiles):
     paths=[]
     for info in profiles:
         realm=info['realm']; code=CODES[realm.title()]
-        paths.append(f'execute if score @s owz_realm matches {code} run '+call('realm/'+realm))
+        rank='owze_lvl' if code==1 else 'owrh_rank'
+        local=(f'gamemode=adventure,tag=owxt.issued,tag={TOOL_ISSUED_TAGS[realm]},'
+               f'scores={{owz_entry_safe=..0,owz_realm={code},{rank}=1..}}')
+        local_scope=realm+'/admitted'
+        fn(local_scope,require(call('world')),require(f'entity @s[{local}]'),
+           'execute if entity @s[nbt={Health:0.0f}] run return 0','return 1')
+        paths.append(f'execute if {call(local_scope)} run '+call('realm/'+realm))
         pairs=[]
         for i,pad in enumerate(info['pads'],1):
             base=f'{realm}/sign_{i}'
@@ -166,7 +176,7 @@ def build(profiles):
                require(f'loaded {x} {y} {z}'),require(f'block {x} {y-1} {z} minecraft:{pad["floor"]}'),
                *(require(f'block {x} {y+i} {z} minecraft:air') for i in range(3)),'return 1')
             hint=code*10+i
-            fn(base+'/ready',
+            fn(base+'/ready',require(call(local_scope)),require(call(base+'/valid')),
                f'execute unless score @s {P}hint matches {hint} run '+hear(f'{info["site"]} · Field Signs. /trigger {P}read'),
                setv('hint',hint),
                f'scoreboard players enable @s {P}read',
@@ -196,14 +206,13 @@ def build(profiles):
                 route_read=[call(base+'/route')]
             native=f'@e[type=cobblemon:pokemon,distance=..12,nbt={{Pokemon:{{Species:"{info["species"]}"}}}}]'
             species=info['species'].split(':',1)[1].capitalize()
-            fn(base+'/read',require(call('world')),require(call(base+'/valid')),
-               require(f'entity @s[{admitted}]'),require(f'score @s owz_realm matches {code}'),
+            fn(base+'/read',require(call(local_scope)),require(call(base+'/valid')),
                setv('cool',120),hear(pad['clue']),*route_read,setv('seen',0),
                f'execute positioned {X} {y} {Z} if function {NS}:{realm}/presence run '+setv('seen',1),
                f'execute if score @s {P}seen matches 1 run '+hear(f'Nearby wild {species} present. You may not have a clear view.','yellow'),
                f'execute unless score @s {P}seen matches 1 run '+hear(f'No free-roaming {species} detected nearby right now.','gray'),
                setv('seen',0),'return 1')
-        fn('realm/'+realm,*pairs,setv('hint',0),'return 0')
+        fn('realm/'+realm,require(call(local_scope)),*pairs,setv('hint',0),'return 0')
         fn(realm+'/presence',f'execute as {native} if {call("eligible_specimen")} run return 1','return 0')
     fn('eligible_specimen',
        'execute if data entity @s PokemonOwnerId run return 0',

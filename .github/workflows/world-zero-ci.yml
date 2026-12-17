@@ -362,6 +362,18 @@ jobs:
           path: ${{ runner.temp }}/origins-rift-profile-denied-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Verify the wall and re-acquisition warning commands on an inert Vanilla fixture
+        run: |
+          bash world-zero/qa/gameplay/test_wildlife_warning_mock.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-wildlife-warning-mock-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Wildlife-Warning-Mock-Evidence
+          path: ${{ runner.temp }}/origins-wildlife-warning-mock-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players
         run: |
           B="$RUNNER_TEMP/origins-fabric-native"

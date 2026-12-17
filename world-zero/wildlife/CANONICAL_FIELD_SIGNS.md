@@ -33,3 +33,24 @@ proof is rejected. At read time every support and clearance witness must still
 match, and every route chunk must already be loaded, otherwise directions are
 withheld. Follow the listed X Y Z checkpoints in order. These are terrain
 directions, not safety guarantees or native AI controls.
+
+### Realm entitlement and population boundary
+
+Signs acknowledge the shared canonical tool-issuance marker, the matching
+realm-specific tool marker and a recorded local gathering rank of at least one.
+Previously, checking only Articuno's marker barred legitimately issued Zapdos
+and Moltres characters from their own stands. The correction does not alter
+tool issuance, arming, terrain witnesses, retreat checks, or species selection.
+An Articuno-issued marker cannot substitute for the local Zapdos or Moltres
+marker, even on the corresponding stand.
+
+| Habitat | Native species identity | What this private pack provides |
+|---|---|---|
+| Frostpine Hollow | Swinub | OFF observation gate. The separately built one-shot Swinub pilot is not bundled. |
+| Rushwater Flats | Spearow | OFF observation gate, exact terrain and ecological audit only; no native encounter authorization. |
+| Ashford Ember Scrape | Numel | OFF observation gate, exact terrain and ecological audit only; no native encounter authorization. |
+
+The other registry entries are design/roster evidence, not automatically
+placed populations. No species is spawned by this pack, and native presence
+still needs a real qualifying entity at runtime. A clean build does not
+establish admitted client interaction or a combat test.

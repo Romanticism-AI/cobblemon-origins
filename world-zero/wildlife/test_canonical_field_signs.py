@@ -3,6 +3,8 @@ from pathlib import Path
 import unittest
 
 from canonical_field_signs import NS, PADS, build, materialize, parser_fixture, retreat_route, RETREATS, verify
+from canonical_tool_issue import build as issue_build
+from canonical_arrival import REALMS
 
 
 class TestFieldSigns(unittest.TestCase):
@@ -26,11 +28,28 @@ class TestFieldSigns(unittest.TestCase):
         self.assertIn('dimension minecraft:overworld',self.function('world'))
 
     def test_only_admitted_local_clients_and_deliberate_read(self):
-        self.assertIn('tag=owze.issued,scores={owz_entry_safe=..0,owz_realm=1..3}',self.function('dispatch'))
+        self.assertNotIn('tag=owze.issued',self.function('dispatch'))
+        self.assertNotIn('tag=owze.issued',self.function('tick'))
+        bare_sites={key:dict(anchor=anchor,code=code,pad=[(anchor[0]+i,anchor[1]-1,anchor[2]+j,'stone')
+                       for i in (-1,0,1) for j in (-1,0,1)])
+                    for key,(code,_,_,_,anchor,_) in REALMS.items()}
+        issue=issue_build(bare_sites)
         self.assertIn('Health:0.0f',self.function('dispatch'))
         for code,realm in enumerate(self.three,1):
             r=realm['realm']
-            self.assertIn(f'score @s owz_realm matches {code}',self.function('dispatch'))
+            self.assertIn(f'function {NS}:{r}/admitted',self.function('dispatch'))
+            who=self.function(r+'/admitted')
+            rank='owze_lvl' if code==1 else 'owrh_rank'
+            self.assertIn(f'scores={{owz_entry_safe=..0,owz_realm={code},{rank}=1..}}',who)
+            self.assertIn(f'scoreboard players set @s {rank} 1',issue['init/'+r])
+            self.assertIn('tag=owxt.issued',who)
+            self.assertIn('Health:0.0f',who)
+            local={'articuno':'owze.issued','zapdos':'owrh.issued2','moltres':'owrh.issued3'}[r]
+            self.assertIn('tag='+local+',',who)
+            self.assertIn('tag @s add '+local+'\n',issue['issue/'+r])
+            self.assertIn('tag @s add owxt.issued\n',issue['issue/'+r])
+            for foreign in {'owze.issued','owrh.issued2','owrh.issued3'}-{local}:
+                self.assertNotIn('tag='+foreign+',',who)
             for i,pad in enumerate(realm['pads'],1):
                 x,y,z=pad['feet']; prefix=f'{r}/sign_{i}'
                 valid=self.function(prefix+'/valid')
@@ -40,6 +59,8 @@ class TestFieldSigns(unittest.TestCase):
                 self.assertIn('distance=..1.15',valid)
                 self.assertIn('owfs_read matches 1.. unless score @s owfs_cool matches 1..',self.function(prefix+'/ready'))
                 reading=self.function(prefix+'/read')
+                self.assertTrue(reading.startswith(f'execute unless function {NS}:{r}/admitted run return 0'))
+                self.assertTrue(self.function(prefix+'/ready').startswith(f'execute unless function {NS}:{r}/admitted run return 0'))
                 self.assertIn('set @s owfs_cool 120',reading)
                 self.assertIn(f'positioned {x+.5} {y} {z+.5}',reading)
                 self.assertIn(f'function {NS}:{r}/presence',reading)

@@ -1,0 +1,76 @@
+// Strictly an isolated Vanilla fixture: a NoAI husk is the generated mock
+// specimen. No Cobblemon, damage permission, real wildlife or live world.
+const USER='QAArticuno';
+const FEET=[38.5,81,76.5];
+const WALL='39 81 75 39 83 77';
+const SIGHT_STAMP='QA_WILD_MOCK_CHAMBER_READY';
+const WARNING='Wildlife warning · step back from this animal.';
+const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+
+export async function wildlifeWarningMock({bot,command,score,check,waitUntil,consoleLine,logIndex}) {
+  check(bot.username===USER && bot.game.gameMode==='adventure','normal unprivileged local test player');
+  check(await score(USER,'owz_realm')===1,'ordinary Stillwing arrival');
+  check(await score('#private','owzw_on')===0 && await score('#private','owzw_harm')===0,'mock gates load OFF');
+  const progress=()=>score(USER,'owzw_warn');
+  const prov=()=>score(USER,'owzw_prov');
+  const scenarioTick=()=>score('#private','owzw_seen');
+  const HP=bot.health;
+  const messages=[];
+  const listen=m=>{if(m===WARNING)messages.push(m);};
+  bot.on('messagestr',listen);
+  try {
+    command('forceload add 35 72 45 80'); // Only ephemeral fixture chunks.
+    let nextProbe=0;
+    const from=logIndex();
+    await waitUntil(async ()=>{
+      if(Date.now()>=nextProbe) {
+        command('execute if loaded 35 80 72 if loaded 45 84 80 run say '+SIGHT_STAMP);
+        nextProbe=Date.now()+300;
+        try { await consoleLine(from,line=>line.endsWith(SIGHT_STAMP),SIGHT_STAMP,250); return true; } catch(e) {
+          if(!String(e).includes('Timeout: '+SIGHT_STAMP)) throw e;
+        }
+      }
+      return false;
+    },'test chamber chunks loaded');
+    command('fill 35 80 72 45 80 80 minecraft:stone');
+    command('fill 35 81 72 45 84 80 minecraft:air');
+    command(`tp ${USER} ${FEET.join(' ')}`);
+    await waitUntil(()=>FEET.every((n,i)=>Math.abs(n-bot.entity.position[['x','y','z'][i]])<.25)&&bot.entity.onGround,
+      'client grounded in chamber');
+    command('scoreboard objectives add owz_state dummy'); // mock installation contract only
+    command('scoreboard players set #build owz_state 2');
+    command(`tag ${USER} add owzw.opt_in`);
+    command('scoreboard players set #private owzw_on 1');
+    const mock=await waitUntil(()=>Object.values(bot.entities).find(e=>e.name==='husk'&&
+      Math.hypot(e.position.x-40.5,e.position.y-81,e.position.z-76.5)<.35),'real inert mock husk at authored pad');
+    await waitUntil(async()=>await progress()===0,'unprovoked defensive specimen has no warning');
+    check(messages.length===0,'nearby defensive specimen gave no unprovoked warning');
+
+    await bot.lookAt(mock.position.offset(0,1,0),true);
+    bot.attack(mock); // one real native direct provocation, no damage to player
+    await waitUntil(()=>messages.length===1,'actual first warning on clear line of sight');
+    await waitUntil(async()=> (await progress())>=5,'warning has accrued across several live ticks');
+    check((await prov())>=75,'defensive provocation is still active');
+    command(`fill ${WALL} minecraft:stone`);
+    await waitUntil(async()=>await progress()===0,'solid intervening wall resets active warning');
+    const blockedStart=await scenarioTick();
+    await waitUntil(async()=> (await scenarioTick())-blockedStart>=45,'behind wall across the entire original warning interval');
+    check(await progress()===0&&messages.length===1&&(await prov())>0,
+      'wall prevents warning accumulation for this same still-provoked player');
+
+    command(`fill ${WALL} minecraft:air`);
+    await waitUntil(()=>messages.length===2,'real fresh warning after line of sight returns');
+    const restarted=await progress();
+    check(restarted>0&&restarted<15,'fresh lead-in starts from zero, not retained warning time');
+    check((await prov())>0,'warning reacquired without a second attack');
+    check(await score('#private','owzw_harm')===0&&bot.health===HP,'damage opt-in stayed off and client never lost health');
+    return {unprovokedSilent:true,clearWarning:true,wallReset:true,noNewWarningBehindWall:true,
+      blockedForTicks:45,uninterruptedDefensiveProvocation:true,reexposureFreshWarning:true,
+      harmGateOff:true,simulatedSpecies:false,vanillaMockHusk:true};
+  } finally {
+    bot.off('messagestr',listen);
+    command('scoreboard players set #private owzw_on 0');
+    command(`tag ${USER} remove owzw.opt_in`);
+    command('forceload remove 35 72 45 80');
+  }
+}
