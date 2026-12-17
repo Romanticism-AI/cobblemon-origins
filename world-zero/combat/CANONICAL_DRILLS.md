@@ -18,3 +18,33 @@ Verification: four offline geometry and output tests, including every tested sam
 Use `/trigger owad_use set 2` for your current drill and cooldown in ticks. Cast feedback distinguishes a registered target hit, an applied self-effect, both, and no registered effect. Hit/effect flags come from the actual command success values, not target proximity or attempted damage. These are practice results only: no XP, Watcher progress, native victories, or reward are issued.
 
 Six offline tests passed with regenerated canonical Frostpine source via the shared path-independent habitat proof checker. The exact new drill commands passed the Mojang 1.21.1 parser in a parser-only assembly with the canonical class add-on and source-derived arrival pad functions (2,312 functions / 145,847 lines, zero rejects). No live player, world launch, EULA, installs, or combat validation.
+
+## Hunter Aim Drill: targeted bot scenario
+
+Run on a fresh private rehearsal ZIP that contains the canonical Frostpine
+drill and the baked practice lane, with Java 21 and the gameplay runner's
+lockfile dependencies installed:
+
+```sh
+bash world-zero/qa/gameplay/test_hunter_aim.sh REHEARSAL.zip RECEIPT.json \
+  PINNED_JAVA_1.21.1_SERVER.jar --accept-eula-for-this-fixture
+```
+
+Pass `-` instead of a JAR path to download and verify the official pinned server.
+This opt-in does not add a drill to the standard rehearsal run or arm a live
+save. The existing prepare step validates the ZIP and Mojang JAR, and excludes
+the native field signs for Vanilla. The unprivileged bot selects Articuno and
+Hunter through the canonical menus and waits out arrival protection. Operator
+setup only moves the bot to the verified lane, waits for chunk delivery, arms
+the existing baked witness gate, and places one inert, lootless, knockback-
+resistant vanilla husk. It never grants eligibility, writes cooldowns/health
+after spawn, or runs a damage command from the console. All shots are the
+player-facing trigger and all health checks are native entity NBT readback.
+
+The receipt checks a valid hit from approximately eight blocks, unchanged
+dummy health on an immediate repeat, a second hit after server ticks exhaust
+cooldown, and a no-damage rejection from three blocks; the operator disarms
+the drill and the server is stopped and removed. The configured four-point
+hit is subject to Vanilla armor calculations. This is an offline-auth test
+client on Vanilla, not production combat, a Microsoft-authenticated
+Cobblemon test, or validation of native Bond/Quick Attack.

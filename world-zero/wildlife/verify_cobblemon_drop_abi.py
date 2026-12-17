@@ -18,8 +18,9 @@ SIGNATURES = {
     'battles.pokemon.BattlePokemon': ('getOriginalPokemon();', 'getUuid();', 'getHealth();',
                                       'getFacedOpponents();', 'getFaintedAt();'),
     'pokemon.Pokemon': ('getUuid();','getOwnerUUID();','getOriginalTrainerType();','getSpecies();','getForm();'),
-    'pokemon.Species': ('getResourceIdentifier();',),
-    'entity.pokemon.PokemonEntity': ('isBattleClone();',),
+    'pokemon.Species': ('getResourceIdentifier();','getStandardForm();'),
+    'entity.pokemon.PokemonEntity': ('isBattleClone();','getPokemon();'),
+    'api.reactive.SimpleObservable': ('subscribe(java.util.function.Consumer<T>);','unsubscribe('),
 }
 
 

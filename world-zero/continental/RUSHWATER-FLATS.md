@@ -14,3 +14,29 @@ python3 world-zero/continental/test_rushwater_flats.py build/continent/Continent
 ```
 
 The v1 sparse job is dry; the retained-water report is not compiler input. Existing Stormlee–Reedglass terrain and territory masks stay unchanged. No installation or live activation.
+
+
+## Floodscar Snag: the first hunt turn
+
+Where the old road meets the dry tuff shelf, the main road and the first
+hunt tread originally shared a flat, unmarked seam. The turn is marked
+by one weathered snag set into the clay bank east of the join. Its
+broken pale branch leans toward the opening; the hunter's weathered
+pale tie identifies it without a light tower, arch, or extra path.
+
+The marker is a separate **33-block**, four-column job inside Zapdos.
+All four columns were unowned; there are no substitutions in the
+existing continental or Rushwater jobs. The tie at `(923,72,615)` has
+clear block-space sightlines from approach feet `(914,68,615)`,
+`(916,68,616)` and `(919,69,615)`. This is geometry evidence, not
+a claim about in-client lighting or visual acceptance.
+
+The exact Rushwater sparse job retains SHA-256
+`cd0c4888871e18a009aab1ff5d69dfe1c29071313486411ff9bdefb98f52a1f8`
+and its original hunt proof retains
+`2ac6a61a4056792a9dcde105408b1af57e83090aeb716f6dbc3d3830e6b2d81a`.
+No witness or doorway is re-pinned. The generator requires identical
+local reachable foot-cell count and distances to the habitat, exit, and
+every ground candidate before and after composing the snag. The original
+resource host/stance pairs, ground and dry retreat stay untouched. It
+does not add working water, creatures, resources, or services.

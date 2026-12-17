@@ -40,6 +40,7 @@ def summary(vanilla, fabric):
         ('moraineDescent', 'Moraine Intake: descenso desde la ruta y galería', None),
         ('stormleeFirstHuntWalk', 'Stormlee: tramo a pie al Levee Desk, sin salto ni XP', None),
         ('reedglassDatum', 'Reedglass: baliza en línea de visión desde dos puntos del camino', None),
+        ('rushwaterFloodscar', 'Rushwater: marca visible desde tres posiciones nativas', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
         ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
     ]:
@@ -81,6 +82,14 @@ def summary(vanilla, fabric):
                                       and witnesses[point].get('firstHitLamp') is True
                                       and witnesses[point].get('lookAwayRejected') is True
                                       for point in ('upperFreightRoad', 'sluiceContact')))
+            elif key == 'rushwaterFloodscar':
+                witnesses = case.get('witnesses')
+                passed = (case.get('tie') == [923, 72, 615, 'white_terracotta']
+                          and case.get('snag') == [922, 74, 615, 'stripped_spruce_log']
+                          and isinstance(witnesses, list)
+                          and len(witnesses) == 3
+                          and all(isinstance(row, dict) and row.get('firstHitTie') is True
+                                  and row.get('lookAwayRejected') is True for row in witnesses))
             elif key == 'cinderlineWalk':
                 passed = (case.get('teleportsOrCorrectionsDuringWalk') == 0
                           and case.get('horizontalSpan', 0) >= 30 and len(case.get('legs', [])) == 2

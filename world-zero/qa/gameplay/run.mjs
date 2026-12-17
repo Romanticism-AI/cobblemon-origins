@@ -7,6 +7,7 @@ import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
+import { hunterAim } from './hunter_aim.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
@@ -17,9 +18,12 @@ import { iceglassOptics } from './iceglass_optics.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
+import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 
-const [rawRoot, output] = process.argv.slice(2)
-assert.ok(rawRoot && output && process.argv.length === 4, 'run.mjs FRESH_FIXTURE REPORT_JSON')
+const [rawRoot, output, mode] = process.argv.slice(2)
+const aimOnly = mode === '--hunter-aim-only'
+assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && aimOnly)),
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -126,8 +130,10 @@ try {
   assert.ok(passes, 'Could not arm entry without players in the official world')
   assert.equal(await score('#armed', 'owpa_gate'), 1)
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
-  await prepareStormfern({ command, enable, score, waitUntil })
-  await prepareBlackglass({ command, enable, score, waitUntil })
+  if (!aimOnly) {
+    await prepareStormfern({ command, enable, score, waitUntil })
+    await prepareBlackglass({ command, enable, score, waitUntil })
+  }
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
     active.add(bot)
@@ -173,7 +179,7 @@ try {
     bot.chat('/trigger owpa_pick set ' + (roleId === 1 ? 2 : 1))
     await message('Your class is already bound.')
     assert.equal(await score(username, 'owzp_class'), roleId)
-    return { bot, awaiting }
+    return { bot, awaiting, message }
   }
   async function verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId) {
     let deaths = 0, respawns = 0, sawFallStart = false
@@ -213,7 +219,19 @@ try {
       bot.off('spawn', onSpawn)
     }
   }
-  for (const [username, code, name, position, roleId, role] of realms) {
+  if (aimOnly) {
+    const client = await adopt(...realms[0])
+    const readDummyHealth = async selector => {
+      const from = lines.length
+      command(`data get entity ${selector} Health`)
+      const pattern = /Husk has the following entity data: ([\d.]+)f$/
+      const line = await consoleLine(from, l => pattern.test(l), 'native practice husk health')
+      return Number(line.match(pattern)[1])
+    }
+    receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth })
+    await quitBot(client.bot, client.bot.username)
+  }
+  for (const [username, code, name, position, roleId, role] of aimOnly ? [] : realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
     receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
@@ -235,6 +253,7 @@ try {
       receipt.checks.stormleeFirstHuntWalk = await firstHuntWalk({ bot, score, check: assert.ok, waitUntil })
       receipt.checks.stormfernMastery = await stormfernMastery({ bot, command, score, check: assert.ok, waitUntil })
       receipt.checks.reedglassDatum = await reedglassDatum({ bot, command, check: assert.ok, waitUntil })
+      receipt.checks.rushwaterFloodscar = await rushwaterFloodscar({ bot, command, check: assert.ok, waitUntil })
     }
     if (code === 3) receipt.checks.blackglassMastery = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil })
     await quitBot(bot, username)

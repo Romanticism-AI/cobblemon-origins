@@ -274,6 +274,18 @@ jobs:
           path: ${{ runner.temp }}/origins-vanilla-bot-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Exercise Hunter Aim Drill on a private vanilla practice target
+        run: |
+          bash world-zero/qa/gameplay/test_hunter_aim.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-hunter-aim-proof.json" - --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Hunter-Aim-Evidence
+          path: ${{ runner.temp }}/origins-hunter-aim-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players
         run: |
           B="$RUNNER_TEMP/origins-fabric-native"

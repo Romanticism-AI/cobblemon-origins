@@ -16,6 +16,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from moltres.scoria_survey_gantry import compose as scoria_survey
+from zapdos.rushwater_floodscar import compose as rushwater_floodscar
 from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
@@ -101,6 +102,12 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                                  hunts/'Ashford-Ember-Scrape-Sparse-Job.json',
                                  hunts/'Ashford-Ember-Scrape-Proof.json',dry)
         dry.update(unpack(overlay[0]))
+    rushwater=None
+    if hunts:
+        rushwater=rushwater_floodscar(continent/'Continental-Masks.json.gz',
+                                    hunts/'Rushwater-Flats-Sparse-Job.json',
+                                    hunts/'Rushwater-Flats-Hunt-Proof.json',dry)
+        dry.update(unpack(rushwater[0]))
     survey=None
     if hunts and fields:
         survey=scoria_survey(continent/'Continental-Masks.json.gz',named_sources['scoria_field'],
@@ -136,6 +143,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             wayfinding=Path(tmp)/'Ember-Scrape-Wayfinders-Sparse-Job.json'
             wayfinding.write_text(json.dumps(overlay[0],separators=(',',':'))+'\n')
             export_jobs.append(wayfinding)
+        if rushwater:
+            snag=Path(tmp)/'Rushwater-Floodscar-Snag-Sparse-Job.json'
+            snag.write_text(json.dumps(rushwater[0],separators=(',',':'))+'\n')
+            export_jobs.append(snag)
         if survey:
             gantry=Path(tmp)/'Scoria-Survey-Gantry-Sparse-Job.json'
             gantry.write_text(json.dumps(survey[0],separators=(',',':'))+'\n')
@@ -157,6 +168,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    complete_campaign_runtime=False,waypoints=waypoints,home_progression_steps=progression)
     if stormlee_route:summary[STORMLEE_TRAIL]=stormlee_route
     if overlay:summary['hunt_wayfinding']=overlay[1]
+    if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if survey:summary['scoria_survey_gantry']=survey[1]
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
