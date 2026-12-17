@@ -93,7 +93,7 @@ def read_private(parent, name, limit):
     return raw
 
 
-def inspect(root, run, opened, now):
+def inspect_observation(root, run, opened, now):
     require(re.fullmatch(r"[0-9a-f]{32}", run))
     parent = open_private(root, directory=True)
     try:
@@ -105,10 +105,15 @@ def inspect(root, run, opened, now):
         finally:
             os.close(inbox)
         digest = verify(row, binding, key, opened, now)
-        require(bytes.fromhex(row.split(b":")[0].decode()).split(b"\n")[1] == run.encode())
-        return digest
+        fields = bytes.fromhex(row.split(b":")[0].decode()).decode("ascii").split("\n")
+        require(fields[1] == run)
+        return run, fields[5], digest
     finally:
         os.close(parent)
+
+
+def inspect(root, run, opened, now):
+    return inspect_observation(root, run, opened, now)[2]
 
 
 def main():

@@ -58,3 +58,23 @@ occupancy pass. The accepted binding is frozen until JVM restart; replacing
 the file cannot switch encounters or extend expiry. Keep the file unchanged
 for the offline verifier. A real winning battle with an eligible contributor
 is still required. There is no payout, grade change, or egg.
+
+### Record the authenticated observation, not a player clear
+
+After a real battle has generated the signed spool file, an authorized
+operator can explicitly record the strictly verified receipt (no live
+connections, not part of server startup):
+
+```sh
+python world-zero/wildlife/native/record_reedglass_observation.py \
+  --private-dir <run-config-dir> --run <exact-run-id> --opened-at <trusted-epoch>
+```
+
+The writer touches only `verified-private-observations.sqlite3` in the
+private intake directory. One transaction records the verified run, battle
+UUID and digest; identical retries keep the original record, conflicting
+run/battle reuse is refused. The previous read-only verifier remains
+available. This intentionally does **not** feed the legacy fixture inbox or
+update a dungeon stage, scoreboard, payout, egg, faction bonus, or XP. A game
+clear consumer still needs a separately authorized policy and integration
+test with a real authenticated participant, not just a receipt verifier.

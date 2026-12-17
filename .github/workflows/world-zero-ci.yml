@@ -92,7 +92,7 @@ jobs:
           python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
           python3 world-zero/wildlife/test_wildlife_bridge.py
           python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
-          python3 -m unittest discover -s world-zero/wildlife/native -p test_verify_reedglass_receipt.py -q
+          python3 -m unittest discover -s world-zero/wildlife/native -p 'test_*reedglass*.py' -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
           python3 world-zero/build_profession_trial.py --lab world-zero/build/articuno \
