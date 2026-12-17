@@ -30,6 +30,8 @@ def build(terrain, spec, catalog, *, allow_native=False):
     assert (identity.get('species'),identity.get('class'),identity.get('approval'))==('Pidgey','Hunter','user_approved')
     assert 'Articuno' in identity['realms'] and terrain['realms']['articuno']['status']=='built'
     assert any('F004' in n and 'Keen Eye' in n and 'Quick Attack' in n for n in catalog['approvedNotes'])
+    site=spec.get('site','Frostpine Hollow')
+    assert isinstance(site,str) and 1<=len(site)<=48
     a,b,c,d,e,h=spec['bounds']
     x,y,z=spec['foe']
     assert a+4<=x<=d-4 and b+1<=y<=e and c+4<=z<=h-4
@@ -82,7 +84,7 @@ def build(terrain, spec, catalog, *, allow_native=False):
         tell('Trail Desk: 1 menú · 2 unirse a la prueba Hunter · 3 Quick Attack · 4 cerrar parte.')])
     rx,ry,rz=spec['desk']
     desk=f'entity @s[x={rx+.5},y={ry},z={rz+.5},distance=..4,scores={{owz_realm=1}},gamemode=adventure]'
-    entry('menu',[tell('Moraine Field · Hunter/Pidgey. /trigger owzc_input set 2 en Trail Desk; /trigger owzc_input set 3 en el campo cuando alcances nivel 2. Al nivel 3 vuelve al escritorio con /trigger owzc_input set 4.'),
+    entry('menu',[tell(site+' · Hunter/Pidgey. /trigger owzc_input set 2 en Trail Desk; /trigger owzc_input set 3 en el campo cuando alcances nivel 2. Al nivel 3 vuelve al escritorio con /trigger owzc_input set 4.'),
             'tellraw @s '+j(['Nivel ',{'score':{'name':'@s','objective':'owzc_level'}},' · victorias ',{'score':{'name':'@s','objective':'owzc_xp'}}])])
     entry('enroll',[fail_unless(desk,'Ve al Trail Desk.'),fail_unless('score @s owzc_class matches 0','Ya elegiste la clase piloto.'),score('owzc_class',1),score('owzc_level',1),score('owzc_xp',0),score('owzc_bond',0),score('owzc_reward',0),tell('Hunter inscrito. El primer Watcher de práctica habilita el Bond de Pidgey. Puedes golpear con el ataque básico de Minecraft.')])
     if backend=='cobblemon_experimental':
@@ -114,9 +116,9 @@ def build(terrain, spec, catalog, *, allow_native=False):
     entry('reward',[fail_unless(desk,'Ve al Trail Desk.'),fail_unless('score @s owzc_level matches 3..','Completa las tres derrotas del piloto.'),
         fail_unless('score @s owzc_reward matches 0','Parte ya cerrado.'),
         score('owzc_reward',1), 'tag @s add owzc.moraine_complete',
-        tell('Parte de Moraine Field registrado una sola vez. Sin botín monetario repetible.')])
+        tell('Parte de '+site+' registrado una sola vez. Sin botín monetario repetible.')])
     use=['execute unless dimension minecraft:overworld run return 0',
-         fail_unless(want,'Quick Attack está habilitado solo dentro de Moraine Field.'),
+         fail_unless(want,'Quick Attack está habilitado solo dentro de '+site+'.'),
          fail_unless('score @s owzc_bond matches 1','Necesitas el Bond de Pidgey de nivel 2.'),
          fail_unless('score @s owzc_cd matches 0','Quick Attack se está recuperando.')]
     entry('queue',use+['execute if entity @s[tag=owzc.queued] run return 0',
