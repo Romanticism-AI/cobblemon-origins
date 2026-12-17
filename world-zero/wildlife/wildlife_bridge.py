@@ -76,9 +76,12 @@ def build(catalog,profile,spec,g,actual_sha):
         passage += ['execute unless block ~ ~ ~ minecraft:air run return 0','execute unless block ~ ~1 ~ minecraft:air run return 0',f'execute unless block ~ ~-1 ~ minecraft:{floor} run return 0']
     obj('pack.mcmeta',{'pack':{'pack_format':48,'description':'Private wildlife test, disabled by default'}})
     for k in ('load','tick'):obj(f'data/minecraft/tags/function/{k}.json',{'replace':False,'values':[NS+':'+k]})
-    fn('load',*[f'scoreboard objectives add {n} dummy' for n in ('owzw_on','owzw_harm','owzw_spawn','owzw_steps','owzw_warn','owzw_prov','owzw_seen','owzw_epoch','owzw_local')],
+    pair=tuple(f'owzw_u{i}' for i in range(4))
+    candidate=tuple(f'owzw_c{i}' for i in range(4))
+    fn('load',*[f'scoreboard objectives add {n} dummy' for n in ('owzw_on','owzw_harm','owzw_spawn','owzw_steps','owzw_warn','owzw_prov','owzw_seen','owzw_epoch','owzw_local','owzw_pair',*pair,*candidate)],
+       'scoreboard objectives add owzw_death deathCount',
        'scoreboard players set #private owzw_on 0','scoreboard players set #private owzw_harm 0',
-       'scoreboard players add #private owzw_spawn 0','scoreboard players add #private owzw_epoch 0','scoreboard players add #private owzw_seen 0')
+       'scoreboard players add #private owzw_spawn 0','scoreboard players add #private owzw_epoch 1','scoreboard players add #private owzw_seen 0')
     fn('tick','execute unless score #build owz_state matches 2 run return 0',
        'execute unless score #private owzw_on matches 1 run return 0',
        'execute in minecraft:overworld run '+call('tick_world'))
@@ -88,13 +91,17 @@ def build(catalog,profile,spec,g,actual_sha):
        f'execute if entity @a[{arena},tag=owzw.opt_in,gamemode=adventure,scores={{owz_realm={CODES[profile["realm"]]},owz_entry_safe=..0}}] unless entity {entity} if score #private owzw_spawn matches 0 positioned {X} {y} {Z} run '+call('spawn'),
        'execute as @a[tag=owzw.opt_in] at @s run '+call('player'))
     detach=[q.replace('run return 0','run tag @s remove owzw.local') for q in owner_guard]
-    fn('validate_entity',*detach,*owner_guard,
+    proof_pred=f'@s[nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'
+    confirm_root=([
+       f'execute unless entity {proof_pred} run tag @s remove owzw.local',
+       f'execute unless entity {proof_pred} run return 0'] if native else [])
+    fn('validate_entity',*detach,*owner_guard,*confirm_root,
        f'execute unless entity @s[{arena}] run return run '+call('leash'),
        'tag @s add owzw.valid')
-    fn('leash',*owner_guard,
+    fn('leash',*owner_guard,*confirm_root,
        f'execute unless loaded {x} {y} {z} run return 0',
        f'execute positioned {X} {y} {Z} run '+call('return_to_anchor'))
-    fn('return_to_anchor',*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
+    fn('return_to_anchor',*owner_guard,*confirm_root,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
     if native:
        exact=f'@e[type={et},distance=..1.4,nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'
        fn('native_spawn',['$spawnpokemon $(species) level='+str(profile['level'])+' uncatchable'][0])
@@ -108,7 +115,14 @@ def build(catalog,profile,spec,g,actual_sha):
        spawn=['summon minecraft:husk ~ ~ ~ {Tags:["owzw.local"],NoAI:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty"}']
     fn('spawn',*passage,'scoreboard players set #private owzw_spawn 900',*spawn,
        f'execute positioned {X} {y} {Z} if entity @e[tag=owzw.local,type={et},distance=..2] run scoreboard players add #private owzw_epoch 1')
+    def capture(selector,keys):
+       return [f'execute store result score @s {key} run data get entity {selector} UUID[{i}] 1' for i,key in enumerate(keys)]
+    def compare(keys,fail):
+       return [f'execute unless score @s {held} = @s {seen} run return run '+call(fail)
+               for held,seen in zip(pair,keys)]
     safe=[
+       'execute if entity @s[nbt={Health:0.0f}] run return run '+call('reset_player'),
+       'execute if score @s owzw_death matches 1.. run return run '+call('after_death'),
        'execute unless dimension minecraft:overworld run return run '+call('reset_player'),
        'execute unless entity '+user+' run return run '+call('reset_player'),
        'scoreboard players add @s owzw_seen 0',
@@ -123,11 +137,18 @@ def build(catalog,profile,spec,g,actual_sha):
        fn('player',*safe)
     else:
        fn('player',*safe,
-          f'execute unless entity {tag_window} run return run {call("forget")}',
-          *(['execute unless score @s owzw_prov matches 1.. run return run '+call('forget')] if mode=='defensive' else []),
+          f'execute unless entity {tag_window} run return run {call("reset_player")}',
+          *(['execute unless score @s owzw_prov matches 1.. run return run '+call('reset_player'),
+             'execute unless score @s owzw_pair matches 1 run return run '+call('reset_player')] if mode=='defensive' else
+            ['execute unless score @s owzw_pair matches 1 run '+call('pair_target')]),
+          *capture(tag_window,candidate),*compare(candidate,'reset_player'),
           'scoreboard players add @s owzw_warn 1',
           'execute if score @s owzw_warn matches 1 run tellraw @s {"text":"Wildlife warning · step back from this animal.","color":"yellow"}',
           'execute if score @s owzw_warn matches 40.. run '+call('pressure'))
+       fn('pair_target',
+          f'execute store result score @s owzw_steps if entity @e[type={et},tag=owzw.valid,distance=..4]',
+          'execute unless score @s owzw_steps matches 1 run return run '+call('reset_player'),
+          *capture(tag_window,pair),'scoreboard players set @s owzw_pair 1')
        fn('pressure','scoreboard players set @s owzw_warn 0',
           'execute unless score #private owzw_harm matches 1 run return 0',
           'execute unless entity '+user+' run return 0',
@@ -136,11 +157,17 @@ def build(catalog,profile,spec,g,actual_sha):
        close=f'@e[type={et},tag=owzw.valid,distance=..0.65,sort=nearest,limit=1]'
        fn('ray','execute unless loaded ~ ~ ~ run return 0',
           'execute unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',
-          f'execute if entity {close} run return run damage @s 1 minecraft:mob_attack by {close}',
+          f'execute if entity {close} run return run '+call('paired_pulse'),
           'scoreboard players remove @s owzw_steps 1',
           'execute if score @s owzw_steps matches 1.. positioned ^ ^ ^0.5 run '+call('ray'))
+       fn('paired_pulse',
+          f'execute unless entity {close} run return 0',
+          'execute unless score @s owzw_pair matches 1 run return 0',
+          *capture(close,candidate),*compare(candidate,'reset_player'),
+          f'damage @s 1 minecraft:mob_attack by {close}')
     fn('forget','scoreboard players set @s owzw_warn 0')
-    fn('reset_player',call('forget'),'scoreboard players set @s owzw_prov 0')
+    fn('reset_player',call('forget'),'scoreboard players set @s owzw_prov 0','scoreboard players set @s owzw_pair 0')
+    fn('after_death',call('reset_player'),'scoreboard players set @s owzw_death 0')
     if mode=='defensive':
        obj(f'data/{NS}/advancement/provoke.json',
            {'criteria':{'near_attack':{'trigger':'minecraft:player_hurt_entity','conditions':{'entity':{'type':et,'nbt':'{Tags:["owzw.valid"]}'}}}},'rewards':{'function':NS+':provoke'}})
@@ -151,6 +178,7 @@ def build(catalog,profile,spec,g,actual_sha):
           f'execute unless entity {tag_window} run return 0',
           'scoreboard players operation @s owzw_local = #private owzw_epoch',
           'scoreboard players operation @s owzw_seen = #private owzw_seen',
+          call('pair_target'),
           'scoreboard players set @s owzw_prov 100')
     return data
 
