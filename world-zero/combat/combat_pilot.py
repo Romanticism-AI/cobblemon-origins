@@ -65,7 +65,7 @@ def build(terrain, spec, catalog, *, allow_native=False):
     hook('load',['scoreboard objectives add '+k+' '+o for k,o in (
         ('owzc_input','trigger'),('owzc_class','dummy'),('owzc_bond','dummy'),('owzc_level','dummy'),
         ('owzc_xp','dummy'),('owzc_cd','dummy'),('owzc_at','dummy'),('owzc_steps','dummy'),
-        ('owzc_run','dummy'),('owzc_aux','dummy'),('owzc_reward','dummy'))]+['scoreboard players add #field owzc_cd 0','scoreboard players add #field owzc_at 0'])
+        ('owzc_run','dummy'),('owzc_aux','dummy'),('owzc_reward','dummy'),('owzc_epoch','dummy'))]+['scoreboard players add #field owzc_cd 0','scoreboard players add #field owzc_at 0','scoreboard players add #field owzc_epoch 0','scoreboard players add #claimed owzc_epoch 0'])
     hook('tick',[gate(f'in minecraft:overworld run {fncall("tick_ready")}')])
     entry('tick_ready',[
         'scoreboard players add #field owzc_at 1',
@@ -88,11 +88,15 @@ def build(terrain, spec, catalog, *, allow_native=False):
             'tellraw @s '+j(['Nivel ',{'score':{'name':'@s','objective':'owzc_level'}},' · victorias ',{'score':{'name':'@s','objective':'owzc_xp'}}])])
     entry('enroll',[fail_unless(desk,'Ve al Trail Desk.'),fail_unless('score @s owzc_class matches 0','Ya elegiste la clase piloto.'),score('owzc_class',1),score('owzc_level',1),score('owzc_xp',0),score('owzc_bond',0),score('owzc_reward',0),tell('Hunter inscrito. El primer Watcher de práctica habilita el Bond de Pidgey. Puedes golpear con el ataque básico de Minecraft.')])
     if backend=='cobblemon_experimental':
-        exact='@e[type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"],PokemonOriginalTrainerType:"NONE"}}]'
+        exact='@e[type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"]}}]'
         # No retagging existing wild/captured Pokémon; the macro remains deferred to runtime registry load.
-        summon=[f'execute if entity {exact} run return 0',
+        summon=['execute if entity @e[type=cobblemon:pokemon,distance=..2.0] run return 0',
+                'scoreboard players set #field owzc_cd 200',
                 f'function {NS}:combat/native_spawn {{species:"{species}"}}',
-                f'tag {exact[:-1]},sort=nearest,limit=1] add owzc.foe']
+                f'execute store result score #new owzc_aux if entity {exact}',
+                'execute unless score #new owzc_aux matches 1 run return 0',
+                f'execute as {exact} unless data entity @s PokemonOwnerId unless data entity @s Pokemon.PokemonOriginalTrainer unless entity @s[nbt={{Pokemon:{{PokemonOriginalTrainerType:"PLAYER"}}}}] unless entity @s[nbt={{Pokemon:{{PokemonOriginalTrainerType:"NPC"}}}}] run tag @s add owzc.foe',
+                'execute unless entity @e[tag=owzc.foe,type=cobblemon:pokemon,distance=..1.4] run return 0']
         entry('native_spawn',['$spawnpokemon $(species) level=3 uncatchable'])
     else:
         summon=['summon minecraft:stray ~ ~ ~ {Tags:["owzc.foe"],CustomName:\'{"text":"Moraine Watcher (training)"}\',CustomNameVisible:1b,PersistenceRequired:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty",HandItems:[{},{}],Health:12.0f,attributes:[{id:"minecraft:generic.max_health",base:12.0},{id:"minecraft:generic.attack_damage",base:2.0},{id:"minecraft:generic.follow_range",base:12.0}]}']
@@ -100,12 +104,15 @@ def build(terrain, spec, catalog, *, allow_native=False):
         'execute unless block ~ ~ ~ minecraft:air run return 0','execute unless block ~ ~1 ~ minecraft:air run return 0',
         f'execute unless block ~ ~-1 ~ minecraft:{block(x,y-1,z)} run return 0',
         *summon,
-        'scoreboard players set #field owzc_cd 200'])
-    data['data/'+NS+'/advancement/combat/watcher.json']=j({'criteria':{'kill':{'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':entity_type,'nbt':'{Tags:["owzc.foe"]}'}}}},'rewards':{'function':NS+':combat/victory'}})
+        'scoreboard players set #field owzc_cd 200',
+        'scoreboard players add #field owzc_epoch 1'])
+    data['data/'+NS+'/advancement/combat/watcher.json']=j({'criteria':{'kill':{'trigger':'minecraft:player_killed_entity','conditions':{'entity':{'type':entity_type,'nbt':'{Tags:["owzc.foe"]}','location':{'dimension':'minecraft:overworld','position':{'x':{'min':a,'max':d},'y':{'min':b,'max':e},'z':{'min':c,'max':h}}}}}}},'rewards':{'function':NS+':combat/victory'}})
     entry('victory',[f'advancement revoke @s only {NS}:combat/watcher',
         f'execute unless score #build owz_state matches 2 run return 0',
         'execute unless dimension minecraft:overworld run return 0',
         f'execute unless {want} run return 0',
+        'execute unless score #field owzc_epoch > #claimed owzc_epoch run return 0',
+        'scoreboard players operation #claimed owzc_epoch = #field owzc_epoch',
         'execute if score @s owzc_level matches 3.. run return 0',
         'scoreboard players add @s owzc_xp 1',
         'execute if score @s owzc_xp matches 1 run '+score('owzc_level',2),
