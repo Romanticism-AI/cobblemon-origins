@@ -47,3 +47,16 @@ remaining harvests plus retained authentic Fiber could not fund a replacement.
 It does not change recipes, prices, quality, yield, other recipes or workshop
 progress. The JSON separately identifies whether the audited rehearsal pack
 contains the guard; the softlock trace represents the unguarded commands.
+
+### Private candidate for interrupted Tier-I work
+
+The numbers above still describe the stock pack. In that pack, five expired
+two-hit reservations can leave an Articuno or Zapdos player with 2 uses
+and no authentic ingredient, too few for a completed extraction and no
+way to pay the ordinary repair. See
+[the separate opt-in alternative](../../GATHERING-DEFERRED-WEAR.md).
+Its native test kept all 12 uses after five expired reservations and did
+not charge or deplete a node when output delivery failed. A real successful
+extraction still consumes exactly 3 uses and gives exactly 1 item. The
+private alternative preserves existing loot and workshop amounts. It is
+not combined with the separate gathering-practice test or shipped as stock.

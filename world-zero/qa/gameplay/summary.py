@@ -449,6 +449,15 @@ def summary(vanilla, fabric):
                             for k in ('crestSpall','entryHinge')))
     rows.append(('Ashen Crown: frente, Crown Survey y vuelta por el borde separado (candidato privado)',
                  result(bool(vanilla), ashen_passed)))
+    terrain_pair = keys.get('reviewedTerrainPair')
+    pair_passed = None
+    if isinstance(terrain_pair, dict):
+        pair_passed = (terrain_pair.get('bothWalksInOnePrivateFixture') is True
+                       and terrain_pair.get('realms') == ['Articuno','Moltres']
+                       and terrain_pair.get('galespineIncluded') is False
+                       and terrain_pair.get('defaultGatesOrProgressChanged') is False
+                       and shoulder_passed is True and ashen_passed is True)
+    rows.append(('Iceglass y Ashen Crown: ambas rutas en una sola copia privada', result(bool(vanilla), pair_passed)))
     full_scope = vanilla.get('scope') == 'full-vanilla-core'
     historical_full = ('scope' not in vanilla and (vanilla.get('passes') is False or
                        all(k in keys for k in ('Stillwing Sanctuary','Stormlee Sanctuary',

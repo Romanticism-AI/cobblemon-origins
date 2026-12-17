@@ -52,6 +52,22 @@ def run(server,fabric,libraries,jdk,archive):
         row=abi(server,'net.minecraft.class_9012').split('method_55389(',1)[1].split('public ',1)[0]
         need('Reference2ObjectOpenHashMap.get:' in row and 'computeIfAbsent' not in row,
              'score holder row API must only read')
+        handler=abi(server,'net.minecraft.class_3244',('-v','-c','-p'))
+        for signature in ('REF_invokeVirtual net/minecraft/class_3244.method_44356:(Lnet/minecraft/class_7472;)V',
+                          'REF_invokeVirtual net/minecraft/class_3244.method_58588:(Lnet/minecraft/class_9449;Ljava/util/Optional;)V'):
+            need(signature in handler,'missing exact packet runnable '+signature)
+        plain=handler.split('public void method_43667(net.minecraft.class_7472);',1)[1].split('private void method_58590(',1)[0]
+        signed=handler.split('public void method_58580(net.minecraft.class_9449);',1)[1].split('private void method_45010(',1)[0]
+        outer=handler.split('private void method_44337(',1)[1].split('private java.util.Optional',1)[0]
+        body=handler.split('private void method_44356(net.minecraft.class_7472);',1)[1].split('private void method_44900(',1)[0]
+        need('class_7472.comp_808' in plain and 'method_44337:' in plain,'plain packet path changed')
+        need('class_9449.comp_2532' in signed and 'method_45169:' in signed and 'method_44337:' in signed,'signed path changed')
+        need('illegal_characters' in outer and 'chat.disabled.options' in outer and 'MinecraftServer.execute:' in outer,
+             'validation/executor ordering unavailable')
+        need('class_7472.comp_808' in body and 'method_58590:' in body,'plain executor no longer sees original packet')
+        trigger=abi(server,'net.minecraft.class_3153').split('public static void method_13813(',1)[1].split('public static ',1)[0]
+        for token in ('String trigger','String objective','String set','IntegerArgumentType.integer:','class_2214.method_9391:'):
+            need(token in trigger,'native built-in trigger shape missing '+token)
         classes=root/'classes'
         deps=[server,root/'net.jar',root/'base.jar',*sorted(libraries.rglob('*.jar'))]
         cp=':'.join(map(str,deps))
@@ -64,6 +80,13 @@ def run(server,fabric,libraries,jdk,archive):
             need(symbol in observer,'missing exact observation API '+symbol)
         for setter in ('method_1180','method_55425','method_1155','Event.register','executeCommand'):
             need(setter not in observer,'observer contains mutating path: '+setter)
+        packet_candidate=abi(classes,'origins.qa.lifecycle.FabricPlainTriggerIntent')
+        need('class_7472.comp_808:' in packet_candidate and 'method_3780:' in packet_candidate,
+             'missing typed packet text or executor tick witness')
+        for forbidden in ('class_9449','Event.register','method_58590','method_44356','method_9249','executeCommand'):
+            need(forbidden not in packet_candidate,'packet observer activated or invoking native code: '+forbidden)
+        intents=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,
+                    'origins.qa.lifecycle.PlainTriggerIntentTest'],text=True,timeout=15)
         snapshots=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,
                     'origins.qa.lifecycle.ArrivalClassSnapshotTest'],text=True,timeout=15)
         tests=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,
@@ -71,7 +94,8 @@ def run(server,fabric,libraries,jdk,archive):
     return {'typedCompiled':True,'guardedOnlineLoginFallbackReviewed':True,
             'effectiveSecureProfileReviewed':True,'legacyAuthNeverSimulated':True,'activated':False,
             'minecraftStarted':False,'peopleObserved':False,'fullJournal':False,'tests':tests.strip(),
-            'nativeScoreboardLookupReadOnly':True,'snapshotTests':snapshots.strip()}
+            'nativeScoreboardLookupReadOnly':True,'snapshotTests':snapshots.strip(),
+            'plainAndSignedNativeExecutorBytecode':True,'inputTests':intents.strip()}
 
 if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)

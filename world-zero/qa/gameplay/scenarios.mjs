@@ -43,6 +43,7 @@ const MODES = Object.freeze({
   whiteoutOnly: '--whiteout-roost-only',
   iceglassShoulderOnly: '--iceglass-shoulder-only',
   ashenCrownCollapseOnly: '--ashen-crown-collapse-only',
+  reviewedTerrainPairOnly: '--reviewed-terrain-pair-only',
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',
   rogueSidestepOnly: '--rogue-sidestep-only',

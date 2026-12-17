@@ -1,6 +1,32 @@
 # ORIGINS World Zero: import to Minecraft Java 1.21.1
 
-For the current Stillwing build, follow the dedicated section below. This exporter consumes authored JSON from the new World Zero prototype. It does not read the old world or use the historical terrain generator, registry, spawns, quest data or models. Its output is a data pack, not a save or a complete MMO server. No release is certified without a real Java 1.21.1 client run.
+## Revisión actual: mapa conectado de los tres reinos
+
+1. Abre una ejecución aprobada de [ORIGINS vanilla terrain review](https://github.com/Romanticism-AI/cobblemon-origins/actions/workflows/origins-terrain-review.yml)
+   en la rama `work/origins-world-zero` y descarga su artefacto de terreno.
+   Usa el ZIP interior `ORIGINS-Terrain-Review-Java-1.21.1.zip`, no un ZIP de
+   mosaicos, recursos gráficos ni un ensayo privado de servidor.
+2. En ese ZIP vienen `LEEME.txt` y la carpeta `ORIGINS - Terrain Review`.
+   Copia esa carpeta como una partida **nueva** en `saves` de una instancia
+   Java **1.21.1**. Comprueba que `level.dat` y `region/` quedaron dentro
+   de esa carpeta, no en un segundo nivel de carpetas.
+3. Ábrela solo como inspección local. Si al cargar aparece una advertencia
+   inesperada de versión o conversión, detente; no abras ni reemplaces
+   otra partida para hacerla funcionar. El archivo `RECORRIDO.txt` orienta
+   hacia santuarios, zonas de caza y recintos ya trazados.
+
+Esta edición es un mapa creativo de inspección, no la alfa ni un paquete
+de ejecución de Cobblemon. No añadas datapacks de pruebas privadas, no
+inicies un servidor público con ella y no uses su vista para certificar
+progresión, peleas o recompensas. El ensayo real de clientes autenticados
+tiene [un procedimiento privado independiente](qa/PRIVATE_PLAYER_RUNBOOK.md).
+
+## Referencia del importador histórico de Stillwing
+
+Todo lo que sigue explica el exportador de una sola región. No
+corresponde a la importación del mapa conectado anterior. Consume JSON
+de autoría de World Zero, no el mapa anterior, y emite un datapack de
+generación, no una partida ni un servidor MMO completo.
 
 ## Compile
 

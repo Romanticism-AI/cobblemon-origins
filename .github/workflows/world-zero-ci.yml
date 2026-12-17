@@ -225,6 +225,7 @@ jobs:
           python3 world-zero/wildlife/test_canonical_drop_evidence_gate.py
           python3 world-zero/wildlife/test_canonical_drop_spawn_ledger.py
           python3 world-zero/wildlife/test_canonical_drop_pipeline.py
+          python3 world-zero/wildlife/test_canonical_drop_redemption.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_rogue_target_preflight.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
