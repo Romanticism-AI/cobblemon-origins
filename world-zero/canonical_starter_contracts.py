@@ -1,0 +1,202 @@
+"""Off-by-default court / hunt-margin route, ending in a real local repair."""
+import argparse
+from collections import deque
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from canonical_arrival import REALMS, inputs
+from profession_chains import CONSUME_ONE
+from sparse_world import DRY, bounded_read, parse_job, parse_masks, strict
+from starter_work_orders import SCOPE, STOCK
+
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'continental'))
+sys.path.insert(0,str(ROOT/'wildlife'))
+from continental_hunt import SEEDS, MASK, read, read_habitat_proof
+
+NS='origins_canonical_contract'
+INPUT='owxw_contract'
+GATE='owxw_gate'
+DEBIT='owxw_debit'
+APPROACH={'articuno':'stillwing-moraine','zapdos':'stormlee-reedglass','moltres':'emberwell-cinderline'}
+SEAM={'articuno':'Moraine-Seam-Sparse-Job.json','zapdos':'Lockbank-Freight-Sparse-Job.json','moltres':'Redwash-Quarry-Sparse-Job.json'}
+
+
+def dry_steps(blocks,start,end):
+    def stand(x,y,z):
+        return (blocks.get((x,y-1,z)) in DRY and not
+                ((x,y,z) in blocks or (x,y+1,z) in blocks))
+    if not stand(*start) or not stand(*end):
+        return None
+    seen={start}
+    todo=deque([(start,0)])
+    while todo:
+        here,cost=todo.popleft()
+        if here==end:
+            return cost
+        x,y,z=here
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1)):
+            u,v=x+dx,z+dz
+            for h in (y,y+1,y-1):
+                point=u,h,v
+                if point in seen or not stand(*point):
+                    continue
+                if (h>y and (x,y+2,z) in blocks) or (h<y and (u,y+1,v) in blocks):
+                    continue
+                seen.add(point)
+                todo.append((point,cost+1))
+    return None
+
+
+def bind(root):
+    continent,macro,landmarks,hunts,neutral=(root/n for n in ('continent','macro','landmarks','hunts','neutral'))
+    masks_raw=bounded_read(continent/'Continental-Masks.json.gz')
+    if sha256(masks_raw).hexdigest()!=MASK:
+        raise ValueError('Canonical reservation mask differs')
+    masks=parse_masks(strict(masks_raw))
+    courts,_=inputs(landmarks,neutral)
+    out={}
+    for folder,proofname,key,realm,job,*_,ph,jh,zh in SEEDS:
+        proof,proof_hash=read_habitat_proof(hunts/proofname,key,realm,ph)
+        home=tuple(courts[realm]['anchor'])
+        if realm=='articuno':
+            mouth=tuple(proof['previous_contact'])
+            field=tuple(proof['rear'])
+        elif realm=='zapdos':
+            mouth=tuple(proof['entry_outer'])
+            field=tuple(proof['retreat'])
+        else:
+            mouth=tuple(proof['retreat_check']['source_join_feet'][0])
+            field=tuple(proof['quiet_ledge'])
+        packpath=hunts/folder/'ORIGINS-Sparse-Terrain-Job.zip'
+        read(packpath,zh)
+        huntbuf=read(hunts/(folder+'-Sparse-Job.json'),jh)
+        courtfile=landmarks/REALMS[realm][2]
+        sources=[courtfile,continent/SEAM[realm],*sorted((macro/APPROACH[realm]).glob('*.json'))]
+        blocks={}; owner={}; digests={}
+        for p,raw in [(p,bounded_read(p)) for p in sources]+[(hunts/(folder+'-Sparse-Job.json'),huntbuf)]:
+            doc=strict(raw)
+            if doc.get('schema')!='origins.world-zero.sparse-job.v1':
+                continue
+            ident,chunks=parse_job(doc,MASK,masks)
+            digests[str(p.relative_to(root))]=sha256(raw).hexdigest()
+            if p==courtfile and digests[str(p.relative_to(root))]!=courts[realm]['source_sha256']:
+                raise ValueError('Court proof changed')
+            for c in chunks:
+                if c.realm!=realm:
+                    raise ValueError('Mixed realm route job')
+                for (x,y,z),block in c.cells.items():
+                    pos=(c.cx*16+x,y,c.cz*16+z)
+                    if pos in blocks:
+                        raise ValueError('Overwritten route terrain')
+                    blocks[pos]=block.removeprefix('minecraft:')
+                    owner[pos]=ident
+        def floor(p):
+            x,y,z=p
+            return x,y-1,z
+        if owner.get(floor(home))!=REALMS[realm][3] or owner.get(floor(field))!=job or owner.get(floor(mouth)) in (None,job,REALMS[realm][3]):
+            raise ValueError(f'Checkpoint does not belong to the court, approach and hunt jobs: {realm}')
+        distances=[]
+        for a,b in ((home,mouth),(mouth,field),(field,home)):
+            steps=dry_steps(blocks,a,b)
+            if steps is None or steps<5:
+                raise ValueError(f'Missing separated dry waypoint: {realm}, {a} to {b}')
+            distances.append(steps)
+        out[realm]={'points':[home,mouth,field],'floors':[blocks[floor(p)] for p in (home,mouth,field)],
+                    'jobs':[owner[floor(p)] for p in (home,mouth,field)],'habitat':folder.replace('-',' '),
+                    'geometry_sha256':digests,'hunt_proof_sha256':proof_hash,'dry_graph_steps':distances}
+    return out
+
+
+def build(sites=None):
+    f={}
+    def put(key,*lines):f[key]='\n'.join(lines)+'\n'
+    def call(key):return f'function {NS}:{key}'
+    def say(text):return 'tellraw @s '+json.dumps({'text':text})
+    def button(text,i):
+        return 'tellraw @s '+json.dumps({'text':text,'color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {INPUT} set {i}'}})
+    def need(cond,message):return f'execute unless {cond} run return run '+say(message)
+    put('load',f'scoreboard objectives add {INPUT} trigger',f'scoreboard objectives add {GATE} dummy',
+        f'scoreboard objectives add {DEBIT} dummy',
+        *(f'scoreboard objectives add owxw_r{r} dummy' for r in (1,2,3)),
+        *(f'scoreboard players set #{realm} {GATE} 0' for realm in SCOPE))
+    if not sites:
+        put('tick','return 0')
+        return f
+    tick=[]
+    for realm,site in sites.items():
+        r,_,_,_,_,cargo,tool,wear,gain=SCOPE[realm]
+        model={1:423212,2:423241,3:423244}[r]
+        tool_model={1:423210,2:423230,3:423232}[r]
+        cargo=f'minecraft:{cargo[:-1]},custom_model_data={model}]'
+        tool=f'minecraft:{tool[:-1]},custom_model_data={tool_model}]'
+        state=f'owxw_r{r}'
+        issued='owze.issued' if r==1 else f'owrh.issued{r}'
+        home=REALMS[realm][1]
+        name=site['habitat']
+        _,mouth,field=site['points']
+        def route_pos(p):return f'({p[0]}, {p[1]}, {p[2]})'
+        def near(i):
+            x,y,z=site['points'][i]
+            return (f'if entity @s[x={x+.5},y={y},z={z+.5},distance=..0.9] if loaded {x} {y} {z} '
+                    f'if block {x} {y-1} {z} minecraft:{site["floors"][i]} '
+                    f'if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air')
+        tick.append(f'execute if score #armed owca_gate matches 1 if score #{realm} {GATE} matches 1 '
+                    f'as @a[gamemode=adventure,scores={{owz_realm={r}}}] at @s if dimension minecraft:overworld run '+call('player/'+realm))
+        put('player/'+realm,f'scoreboard players add @s {state} 0',f'scoreboard players enable @s {INPUT}',
+            f'execute if score @s {INPUT} matches 1 run '+call('menu/'+realm),
+            f'execute if score @s {INPUT} matches 2 if score @s {state} matches 0 {near(0)} run '+call('start/'+realm),
+            f'execute if score @s {state} matches 1 {near(1)} run '+call('mouth/'+realm),
+            f'execute if score @s {state} matches 2 {near(2)} run '+call('field/'+realm),
+            f'execute if score @s {INPUT} matches 3 if score @s {state} matches 3 {near(0)} run '+call('finish/'+realm),
+            f'execute if score @s {INPUT} matches 9 if score @s {state} matches 1..3 {near(0)} run '+call('cancel/'+realm))
+        put('menu/'+realm,say(f'{home}: first service circuit to the known {name} margin and back.'),
+            say(f'Return with one {STOCK[r]} in your offhand and your issued tool in your main hand. No battle is required.'),
+            *(f'execute if score @s {state} matches {i} run '+say(note) for i,note in enumerate(('Available at your sanctuary.',f'Find the hunt approach at {route_pos(mouth)}.',f'Visit the surveyed hunt margin at {route_pos(field)}.','Return to your sanctuary for service.','Your first service circuit is already complete.'))),
+            f'execute if score @s {state} matches 0 {near(0)} run '+button('[Accept]',2),
+            f'execute if score @s {state} matches 3 {near(0)} run '+button('[Apply materials]',3),
+            f'execute if score @s {state} matches 1..3 {near(0)} run '+button('[Cancel circuit]',9))
+        put('start/'+realm,f'scoreboard players set @s {state} 1',say(f'Follow the road to {name}. Bring a workshop part back.'))
+        put('mouth/'+realm,f'scoreboard players set @s {state} 2',say(f'{name} approach logged. Travel to the surveyed margin.'))
+        put('field/'+realm,f'scoreboard players set @s {state} 3',say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
+        put('cancel/'+realm,f'scoreboard players set @s {state} 0',say('Unfinished circuit canceled; no materials moved.'))
+        guards=[need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
+                need(f'items entity @s weapon.mainhand {tool}','Hold the matching local tool.'),
+                need(f'items entity @s weapon.offhand {cargo}',f'Hold one {STOCK[r]} in your offhand.'),
+                need(f'score @s {wear} matches 0..{12-gain}',f'Wait until at least {gain} uses are worn. Nothing consumed.')]
+        if r==1:
+            guards.extend(['execute if items entity @s weapon.offhand minecraft:paper[custom_data~{stillwing:{kit:1b,fine:1b}}] run return run '+say('Keep your Fine Kit. This circuit uses the basic repair kit only.')])
+        put('finish/'+realm,*guards,
+            f'scoreboard players set @s {DEBIT} 0',
+            f'execute store success score @s {DEBIT} run item modify entity @s weapon.offhand {NS}:consume_one',
+            need(f'score @s {DEBIT} matches 1','No part was debited.'),
+            f'scoreboard players add @s {wear} {gain}',
+            f'execute if score @s {wear} matches 13.. run scoreboard players set @s {wear} 12',
+            f'scoreboard players set @s {state} 4',say('First service complete. The actual worn tool was maintained; nothing else issued.'))
+    put('tick',*tick,*(f'scoreboard players set @a[scores={{{INPUT}={test}}}] {INPUT} 0' for test in ('..-1','1..')))
+    return f
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('output',type=Path)
+    p.add_argument('--evidence-root',type=Path)
+    a=p.parse_args()
+    sites=bind(a.evidence_root) if a.evidence_root else None
+    with ZipFile(a.output,'w') as z:
+        def write(k,v):z.writestr(ZipInfo(k,(2026,1,1,0,0,0)),v,ZIP_DEFLATED,compresslevel=9)
+        write('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS · Canonical first service contracts (off)'}}))
+        for tag in ('load','tick'):
+            write(f'data/minecraft/tags/function/{tag}.json',json.dumps({'values':[f'{NS}:{tag}']}))
+        for name,lines in sorted(build(sites).items()):
+            write(f'data/{NS}/function/{name}.mcfunction',lines)
+        if sites:
+            write(f'data/{NS}/item_modifier/consume_one.json',json.dumps(CONSUME_ONE))
+            write('origins-canonical-first-contract-evidence.json',json.dumps(sites,sort_keys=True))
+
+
+if __name__=='__main__':
+    main()

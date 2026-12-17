@@ -21,7 +21,7 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None):
     output.mkdir(parents=True,exist_ok=False)
     realms,archive=inputs(landmarks,neutral)
     arrival=output/'ORIGINS-Canonical-Arrival-OFF.zip'
@@ -48,7 +48,15 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
     with ZipFile(solo,'x') as z:
         for path in sorted(solo_source.rglob('*')):
             if path.is_file():zip_item(z,path.relative_to(solo_source).as_posix(),path.read_bytes())
-    archives=(arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo)
+    archives=[arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo]
+    if evidence_root:
+        service=output/'ORIGINS-Canonical-Starter-Service-OFF.zip'
+        command(ROOT/'canonical_starter_contracts.py',service,'--evidence-root',evidence_root)
+        archives.append(service)
+        drills=output/'ORIGINS-Canonical-Drills-OFF.zip'
+        command(ROOT/'combat/canonical_drills.py','--proof',evidence_root/'hunts/Frostpine-Hollow-Proof.json',
+                '--job',evidence_root/'hunts/Frostpine-Hollow-Sparse-Job.json','--out',drills)
+        archives.append(drills)
     if java:
         if not core:
             raise ValueError('Parser-check requires already built exact World Zero reference core')
@@ -80,5 +88,6 @@ if __name__=='__main__':
     p.add_argument('--core',type=Path)
     p.add_argument('--java')
     p.add_argument('--server-jar',type=Path)
+    p.add_argument('--evidence-root',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar),indent=2))
+    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root),indent=2))

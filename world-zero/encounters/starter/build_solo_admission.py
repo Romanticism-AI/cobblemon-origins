@@ -110,13 +110,13 @@ execute store result score #mirror osa_state run data get storage {STORE} lease.
 execute unless data storage {STORE} lease{ident} run return 0
 execute unless score #high osa_state = #mirror osa_state run return 0
 execute unless score #high osa_state matches {low-1}..{high} run return 0'''
-    fn('operator/arm',sync()+'''\nexecute unless score #build owz_state matches 2 run return 0
+    fn('operator/arm',sync()+'''\nexecute unless score #armed owca_gate matches 1 run return 0
 execute unless score #geometry ocs_ctl matches 1 run return 0
 execute unless score #armed ocs_ctl matches 1 run return 0
 scoreboard players set #armed osa_state 1''')
     fn('operator/disarm','scoreboard players set #armed osa_state 0')
     # No trigger, advancement reward, tick or public route calls this entry.
-    eligible='if score #armed osa_state matches 1 if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 if score #build owz_state matches 2'
+    eligible='if score #armed osa_state matches 1 if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 if score #armed owca_gate matches 1'
     lines=[
         'execute unless score #armed osa_state matches 1 run return 0',
         'execute unless entity @s[type=minecraft:player,gamemode=adventure,nbt={OnGround:1b},scores={owz_entry_safe=..0,owzp_lv=1..10}] run return 0',

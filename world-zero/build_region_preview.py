@@ -64,8 +64,8 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             if sha256(raw).hexdigest()!=fw['sources'][j]['sha256']:
                 raise ValueError(f'Unexpected wilderness job: {j}')
         field_count=len(fw['visited_waypoints'])
-        if field_count!=3:
-            raise ValueError('Expected one wilderness field per realm')
+        if field_count not in (3,6):
+            raise ValueError('Expected three or six reviewed wilderness fields')
         for points in fw['visited_waypoints'].values():field_positions.extend(tuple(p) for p in points)
         jobs.extend(fjobs)
     neutral_pairs=[

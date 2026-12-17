@@ -102,6 +102,7 @@ def test_pack(actual=None):
             assert f'ocs_bw {realm}' in bind and f'ocs_min {level}' in bind
         checks=(root/'check.mcfunction').read_text()
         assert 'iceglass_lens' not in checks and 'iceglass_lens' not in a
+        assert all('#armed owca_gate matches 1' in f and '#build owz_state' not in f for f in (a,checks))
         assert 'owz_realm=1,ocs_site=4' in checks and 'ocs_level=6..' in checks
         assert 'owz_realm=1,ocs_site=7' in checks and 'ocs_level=10..' in checks
         assert not any('origins_crosswind:' in f.read_text() or 'origins_roost:' in f.read_text()

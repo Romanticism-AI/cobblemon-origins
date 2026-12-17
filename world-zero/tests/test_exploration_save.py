@@ -20,6 +20,7 @@ class ExplorationMeta(unittest.TestCase):
         self.assertEqual(0,data['allowCommands'])
         self.assertEqual('0',data['GameRules']['spawnRadius'])
         self.assertNotIn('Player',data)
+        self.assertEqual({'NeedsStateScanning':1,'DragonKilled':0,'PreviouslyKilled':0},data['DragonFight'])
         self.assertEqual('minecraft:flat',
             data['WorldGenSettings']['dimensions']['minecraft:overworld']['generator']['type'])
 

@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -36,6 +37,25 @@ def compile_fields(continent,macro,landmarks,hunts,dungeons,neutral,out):
             if source.is_dir():
                 link.symlink_to(source.resolve(),target_is_directory=True)
         call('continental/frostpine_woodland.py','--artifacts',layout,'--out',out)
+    # Later fields read the existing verified JSON source inventory only;
+    # never point rglob at a workspace that may contain a real server save.
+    safe_source_roots=(('continent',continent),('macro',macro),('landmarks',landmarks),
+                       ('hunts',hunts),('dungeons',dungeons),('neutral',neutral),('fields',out))
+    with TemporaryDirectory(dir=out.parent) as private:
+        curated=Path(private)
+        for name,source in safe_source_roots:
+            for path in sorted(source.rglob('*.json')):
+                if path.is_symlink():raise ValueError('Terrain source must not be a symlink')
+                dst=curated/name/path.relative_to(source)
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(path,dst)
+        call('continental/hangingwater_cirque.py','--artifacts',curated,'--out',out)
+        call('continental/galespine_pasture.py','--prior-root',curated,'--out',out)
+        call('moltres/clinker_lee.py','--kilnward',macro/'blackglass-ashen-crown','--baseline',curated,
+             '--output',out/'clinker')
+        for p in sorted((out/'clinker').glob('*')):
+            p.rename(out/p.name)
+        (out/'clinker').rmdir()
     return validate(mask_sha,masks,out)
 
 
@@ -62,6 +82,15 @@ def validate(mask_sha,masks,out):
     waypoints={'Frostpine Woodland':list(forest['waypoints'].values()),
                'Rushwater Washlands':wetlands['measured_width_endpoints'],
                'Scoria Foothills':list(foothills['area_evidence']['sector_waypoints'].values())}
+    if (out/'Hangingwater-Cirque-Proof.json').is_file():
+        glacial=read('Hangingwater-Cirque-Proof.json')
+        pasture=read('Galespine-Pasture-Proof.json')
+        clinker=read('Clinker-Lee-Proof.json')
+        waypoints.update({
+            'Hangingwater Cirque':[contact['new'] for contact in glacial['contacts'].values()]+list(glacial['sheltered_bay_feet'].values()),
+            'Galespine Pasture':pasture['span_endpoints'],
+            'Clinker Lee':list(clinker['field_checks']['sector_waypoints'].values()),
+        })
     if not all(len(points)>=2 for points in waypoints.values()):
         raise ValueError('Missing reviewed access to a new wilderness field')
     result={'schema':'origins/wilderness-fields/1','mask_sha256':mask_sha,'sources':fields,

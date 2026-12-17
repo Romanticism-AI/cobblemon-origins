@@ -55,6 +55,10 @@ def make_level(spawn, *, survival_trial=False, pack_names=None):
         initialized=True, hardcore=False, WasModded=False,
         SpawnX=x, SpawnY=y, SpawnZ=z, Time=6000, DayTime=6000,
         LastPlayed=0,
+        # A fresh world hasn't scanned the End or beaten its dragon. The
+        # pinned 1.21.1 server otherwise logs a missing-compound error on
+        # first boot before applying these same native defaults.
+        DragonFight={'NeedsStateScanning':True,'DragonKilled':False,'PreviouslyKilled':False},
         GameRules={'spawnRadius':'0','doMobSpawning':'false','doDaylightCycle':'false',
                    'doWeatherCycle':'false','doFireTick':'false'},
         DataPacks={'Enabled':packs,'Disabled':[]},

@@ -75,15 +75,29 @@ def make_files():
     js('pack.mcmeta',dict(pack=dict(pack_format=48,description='ORIGINS | Private Iceglass Lens Operations')))
     js(f'data/{NS}/tags/block/passable.json',dict(values=['minecraft:air','minecraft:cave_air','minecraft:void_air']))
     fn('load',*(f'scoreboard objectives add {v} '+('trigger' if n=='use' else 'dummy') for n,v in OBJ.items()),
-       f'scoreboard players add #private {obj("gate")} 0')
-    world_guard=(f'if {matches("gate",1,"#private")} if score #build owz_state matches 2 '
-                 'if score #iceglass_relay owzs_stage matches 2')
+       f'scoreboard players set #private {obj("gate")} 0',
+       f'scoreboard players reset * {obj("use")}')
+    # Baked canonical Anvil has no Lab or sparse-installer counters.
+    world_guard=f'if {matches("gate",1,"#private")} if score #armed owca_gate matches 1'
+    geometry=[]
+    for feet,support,target,type_ in POINTS.values():
+        x,y,z=feet
+        geometry.extend([
+            f'execute unless loaded {xyz(feet)} run return 0',
+            f'execute unless loaded {xyz(target)} run return 0',
+            f'execute unless block {x} {y-1} {z} minecraft:{support} run return 0',
+            f'execute unless block {xyz(feet)} #{NS}:passable run return 0',
+            f'execute unless block {x} {y+1} {z} #{NS}:passable run return 0',
+            f'execute unless block {xyz(target)} minecraft:{type_} run return 0'])
+    fn('geometry/ready',*geometry,'return 1')
     fn('tick',
        f'scoreboard players remove @a[scores={{{obj("cooldown")}=1..}}] {obj("cooldown")} 1',
        f'scoreboard players remove @a[scores={{{obj("time")}=1..}}] {obj("time")} 1',
        f'execute as @a[scores={{{obj("stage")}=1,{obj("time")}=..0}}] run '+call('expire'),
        f'execute in minecraft:overworld positioned -1436 123 -1895 {world_guard} '
-       'as @a[gamemode=adventure,distance=..65,scores={owz_realm=1,owzc_level=6..}] at @s '
+       f'if entity @a[gamemode=adventure,distance=..65,scores={{owz_realm=1,owz_entry_safe=..0,owzp_lv=6..10}}] '
+       f'if function {NS}:geometry/ready '
+       'as @a[gamemode=adventure,distance=..65,scores={owz_realm=1,owz_entry_safe=..0,owzp_lv=6..10}] at @s '
        'if dimension minecraft:overworld run '+call('eligible'),
        # Never queue a remote or off-gate action until its player later returns.
        f'scoreboard players reset @a[scores={{{obj("use")}=1..}}] {obj("use")}',
@@ -178,8 +192,12 @@ def test(files):
     f=lambda name:files[f'data/{NS}/function/{name}.mcfunction']
     assert len(OBJ.values())==len(set(OBJ.values())) and all(len(v)<=16 for v in OBJ.values())
     assert all(token not in ''.join(files.values()) for token in (' give ',' experience add ',' summon ',' setblock ',' tp '))
-    assert '#iceglass_relay owzs_stage matches 2' in f('tick') and '#private owio_gate matches 1' in f('tick')
-    assert 'add #private owio_gate 0' in f('load') and 'set #private owio_gate 1' not in f('load')
+    assert '#armed owca_gate matches 1' in f('tick') and '#private owio_gate matches 1' in f('tick')
+    assert 'owzs_stage' not in f('tick') and '#build owz_state' not in f('tick')
+    assert 'geometry/ready' in f('tick') and f('geometry/ready').count('unless block')==16
+    assert 'set #private owio_gate 0' in f('load') and 'reset * owio_use' in f('load')
+    assert 'add #private owio_gate 0' not in f('load') and 'set #private owio_gate 1' not in f('load')
+    assert 'owzp_lv=6..10' in f('tick') and 'owzc_level' not in f('tick') and 'owz_entry_safe=..0' in f('tick')
     assert f('ray').count('if predicate')==4 and f('ray').count('remove @s owio_cast 1')==1
     assert all(f'inspect/{k}' in f('ray') for k in POINTS)
     assert 'store result score @s owio_ok' in f('try') and 'anchored eyes' in f('try')

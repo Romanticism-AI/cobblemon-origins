@@ -200,7 +200,7 @@ execute unless score @s owz_realm = @s ocs_bw run return run function {NS}:close
 execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close
 execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:close''')
     guards='if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
-    common='if score #build owz_state matches 2 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
+    common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
     fns=[]; admissions=[]
     for site in rooms:
@@ -260,7 +260,7 @@ scoreboard players set @s ocs_stage 0''')
     # A reviewed package sets no flags on its own. Authority must provision
     # both group identity and explicit realm geometry verification each boot.
     if verified:
-        fn('geometry/verified','scoreboard players set #geometry ocs_ctl 1')
+        fn('geometry/verified','execute unless score #armed owca_gate matches 1 run return 0\nscoreboard players set #geometry ocs_ctl 1')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
