@@ -23,6 +23,13 @@ class Guard(unittest.TestCase):
   self.assertNotIn('owz_realm set',str(z))
   self.assertNotIn('data/origins_zero/function/tick.mcfunction',z)
   self.assertNotIn('keen_eye',str(z))
+ def test_explicit_native_adapter(self):
+  extra=dict(c,registry=c['registry']+[{'id':'F028','species':'Swinub','realms':['Articuno']}])
+  z=build(t,dict(s,backend='cobblemon_experimental',species='swinub'),extra,allow_native=True)
+  self.assertIn('$spawnpokemon $(species) level=3 uncatchable',z[F+'native_spawn.mcfunction'])
+  self.assertIn('PokemonOriginalTrainerType:"NONE"', z[F+'spawn.mcfunction'])
+  self.assertNotIn('summon minecraft:stray',str(z))
+  self.assertIn('cobblemon:pokemon',z['data/origins_zero/advancement/combat/watcher.json'])
  def test_no_native_by_default(self):
   with self.assertRaises(ValueError):build(t,dict(s,backend='cobblemon_experimental',species='swinub'),c)
  def test_stops_if_hazard(self):
