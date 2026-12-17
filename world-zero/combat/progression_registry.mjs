@@ -57,7 +57,7 @@ export function settle(ledger,event,p) {
  if(!integer(event.epoch,1,Number.MAX_SAFE_INTEGER)||event.epoch!==ledger.active||
    ledger.claimed>=event.epoch||event.actor!==p.uuid||event.engineKiller!==p.uuid||
    event.inside!==true||event.targetOwned!==false||event.protected!==false||event.dimension!=='minecraft:overworld'||
-   p.realm!==event.realm||!event.encounterTag)return null;
+   p.realm!==event.realm||event.encounterTag!=='owzc.foe')return null;
  return {ledger:{...ledger,claimed:event.epoch},player:award(p,1)};
 }
 
@@ -68,11 +68,11 @@ export function read(serialized) {
  const bag=JSON.parse(serialized), p=bag.profile;
  if(!p||bag.version!==1||IDS[p.className]!==p.classId||!REALMS.has(p.realm)||!TYPES.has(p.element)||
     !integer(p.xp,0,45)||p.level!==XP.findLastIndex(t=>t<=p.xp)+1||
-    !integer(p.points,0,9)||!p.choices||typeof p.choices!=='object')fail('malformed save');
+    !integer(p.points,0,9)||!p.choices||typeof p.choices!=='object'||Array.isArray(p.choices))fail('malformed save');
  const used=Object.entries(p.choices);
- if(used.some(([n,v])=>!TALENT.includes(+n)||p.level<+n||!['A','B'].includes(v))||p.points+used.length!==p.level-1)
+ if(used.some(([n,v])=>String(+n)!==n||!TALENT.includes(+n)||p.level<+n||!['A','B'].includes(v))||p.points+used.length!==p.level-1)
   fail('invalid saved talent ledger');
- if(p.bond&&(p.classId!==3||p.level<2||p.bond.id!=='F004'||p.bond.mode!=='experimental_only'||
+ if(p.bond&&(p.classId!==3||p.level<2||!['Normal','Flying'].includes(p.element)||p.bond.id!=='F004'||p.bond.mode!=='experimental_only'||
    !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(p.bond.uuid??'')))fail('invalid native proof ledger');
  return p;
 }
