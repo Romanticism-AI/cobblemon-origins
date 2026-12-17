@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'platform'))
 import offline_anvil as a
@@ -81,5 +82,52 @@ class AnvilTest(unittest.TestCase):
             before=targets[0].read_bytes()
             with self.assertRaises(ValueError):a.export(mask,[p],targets[0])
             self.assertEqual(before,targets[0].read_bytes())
+
+
+    def test_neutral_exact_schema_bounds_and_cross_scope_ownership(self):
+        with tempfile.TemporaryDirectory() as t:
+            mask,job=make_inputs(t);r=Path(t)
+            realm_sha=hashlib.sha256(mask.read_bytes()).hexdigest()
+            neutral_mask=r/'neutral-mask.json';neutral_job=r/'neutral-job.json'
+            region_poly=((-1200,-600),(-800,-600),(-800,-400),(-1200,-400))
+            def pair(bit,column,y=63):
+                neutral_mask.write_text(json.dumps({'schema':a.NEUTRAL_MASK,'jurisdiction':'central',
+                              'pinned_realm_mask_sha256':realm_sha,'chunk_size':16,
+                              'chunks':[{'cx':-65,'cz':-33,'rows':[f'{bit:04x}']+['0000']*15}]}))
+                neutral_sha=hashlib.sha256(neutral_mask.read_bytes()).hexdigest()
+                neutral_job.write_text(json.dumps({'schema':a.NEUTRAL_JOB,'jurisdiction':'central','private_test':True,
+                             'pinned_realm_mask_sha256':realm_sha,'neutral_mask_sha256':neutral_sha,
+                             'chunks':[{'cx':-65,'cz':-33,'columns':[[column,0,y,y,'stone']]}]}))
+                return neutral_mask,neutral_job
+            paths=[job('articuno_limb',[[0,0,63,64,'tuff']])]
+            with patch.object(a,'CENTRAL_BOUNDARIES',{realm_sha:region_poly}):
+                valid=pair(4,2)
+                result=a.export(mask,paths,r/'merged.zip',[valid])
+                self.assertEqual((result['neutral_jobs'],result['dry_columns'],result['dry_blocks']),(1,2,3))
+                with self.assertRaisesRegex(ValueError,'Duplicated|Repeated|overlap'):
+                    a.export(mask,paths,r/'repeat.zip',[valid,valid])
+                with self.assertRaisesRegex(ValueError,'realm-owned'):
+                    a.export(mask,paths,r/'overlap.zip',[pair(1,0)])
+                with self.assertRaisesRegex(ValueError,'exactly equal'):
+                    a.export(mask,paths,r/'partial.zip',[pair(0xc,2)])
+                with self.assertRaisesRegex(ValueError,'outside owned'):
+                    a.export(mask,paths,r/'other.zip',[pair(4,3)])
+                valid=pair(4,2)
+                neutral_job.write_text(neutral_job.read_text().replace(realm_sha,'0'*64))
+                with self.assertRaisesRegex(ValueError,'exact realm snapshot'):
+                    a.export(mask,paths,r/'wrong-sha.zip',[valid])
+            with patch.object(a,'CENTRAL_BOUNDARIES',{realm_sha:((0,0),(30,0),(30,30),(0,30))}):
+                with self.assertRaisesRegex(ValueError,'outside the exact central'):
+                    a.export(mask,paths,r/'outside.zip',[pair(4,2)])
+
+    def test_directory_includes_only_exact_sparse_schema(self):
+        with tempfile.TemporaryDirectory() as t:
+            mask,job=make_inputs(t);root=Path(t)
+            real=job('band',[[0,0,63,64,'tuff']])
+            (root/'sample-proof.json').write_text(json.dumps({'schema':'some.other.schema'}))
+            (root/'unchecked.zip').write_text('no archive is read')
+            folder=root/'nested';folder.mkdir()
+            (folder/'other.json').write_bytes(real.read_bytes())
+            self.assertEqual(a.job_dirs([root,root]),[real])
 
 if __name__=='__main__':unittest.main()

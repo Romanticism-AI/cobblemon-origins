@@ -29,6 +29,14 @@ MAX_JOBS=256
 MAX_REGION_BYTES=(1024*64+2)*SECTOR
 AIR='minecraft:air'
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
+NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
+NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
+# Deliberately pinned to the reviewed central polygon for this realm snapshot.
+CENTRAL_BOUNDARIES={
+    '7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c':
+        tuple((224*x,224*z) for x,z in ((-4,0),(-1,-1),(0,-2),(1,-2),(1,2),(2,4),(-1,1),(-4,1)))
+}
+
 
 
 def u16(b):return struct.pack('>H',b)
@@ -199,15 +207,112 @@ def verify_region(raw,rx,rz,scope):
     if observed!=set(scope) or len(used)!=len(raw)//SECTOR-2:raise ValueError('Region allocation inventory mismatch')
 
 
-def stage_inputs(db,paths,mask_sha,masks):
-    if not 1<=len(paths)<=MAX_JOBS:raise ValueError('Provide 1..256 explicit sparse jobs')
+def within_central(poly,x,z):
+    # Same half-open scanline convention as the pinned geographic reserve.
+    sample_x=x+.5;sample_z=z+.5
+    edges=[]
+    for (a,b),(u,v) in zip(poly,poly[1:]+poly[:1]):
+        if (b<=sample_z<v) or (v<=sample_z<b):
+            edges.append(round(a+(u-a)*(sample_z-b)/(v-b),9))
+    ordered=sorted(edges)
+    return any(lo<=sample_x<hi for lo,hi in zip(ordered[::2],ordered[1::2]))
+
+
+def regular(path):
+    if not path.is_file() or path.is_symlink():raise ValueError('Expected a regular explicit input file')
+    return sparse.bounded_read(path)
+
+
+def parse_neutral(mask_path,job_path,realm_sha,masks):
+    raw=regular(mask_path);job_raw=regular(job_path)
+    digest=sha256(raw).hexdigest();job_digest=sha256(job_raw).hexdigest()
+    mask=sparse.strict(raw);job=sparse.strict(job_raw)
+    sparse.exact(mask,('schema','chunk_size','jurisdiction','pinned_realm_mask_sha256','chunks'),'neutral mask')
+    sparse.exact(job,('schema','jurisdiction','private_test','pinned_realm_mask_sha256','neutral_mask_sha256','chunks'),'neutral job')
+    if (mask['schema'],job['schema'])!=(NEUTRAL_MASK,NEUTRAL_JOB) or type(mask['chunk_size'])is not int or mask['chunk_size']!=16:
+        raise ValueError('Expected neutral mask/job paired v1 formats')
+    if mask['jurisdiction']!='central' or job['jurisdiction']!='central' or job['private_test'] is not True:
+        raise ValueError('Neutral geometry must be explicit private central scope')
+    if (mask['pinned_realm_mask_sha256']!=realm_sha or job['pinned_realm_mask_sha256']!=realm_sha
+            or job['neutral_mask_sha256']!=digest or realm_sha not in CENTRAL_BOUNDARIES):
+        raise ValueError('Neutral mask/job must bind to the reviewed exact realm snapshot and paired digest')
+    poly=CENTRAL_BOUNDARIES[realm_sha]
+    sections=mask['chunks'];ops=job['chunks']
+    if (not isinstance(sections,list) or not isinstance(ops,list) or
+            not 1<=len(sections)==len(ops)<=sparse.MAX_SELECTED_CHUNKS):
+        raise ValueError('Invalid neutral mask and write chunk counts')
+    authored={};count=0
+    for item in sections:
+        sparse.exact(item,('cx','cz','rows'),'neutral terrain mask')
+        k=sparse.pos(item);cx,cz=k
+        r=item['rows']
+        if (k in authored or not isinstance(r,list) or len(r)!=16 or
+                not all(isinstance(t,str) and sparse.ROW.fullmatch(t) for t in r)):
+            raise ValueError('Invalid or duplicated neutral row mask')
+        rows=tuple(int(t,16) for t in r)
+        if not any(rows):raise ValueError('Empty neutral chunk mask')
+        if any(cx*16<=x1 and cx*16+15>=x0 and cz*16<=z1 and cz*16+15>=z0
+               for x0,z0,x1,z1 in sparse.BUILT_CORE_EXCLUSIONS):
+            raise ValueError('Neutral mask touches a protected existing authored core')
+        for group in masks.values():
+            if any(a&b for a,b in zip(rows,group.get(k,(0,)*16))):
+                raise ValueError('Neutral mask claims realm-owned columns')
+        allowed={(x,z) for z,row in enumerate(rows) for x in range(16) if row&(1<<x)}
+        if any(not within_central(poly,cx*16+x,cz*16+z) for x,z in allowed):
+            raise ValueError('Neutral mask claims columns outside the exact central polygon')
+        authored[k]=allowed
+    chunks=[];claimed=set()
+    for entry in ops:
+        sparse.exact(entry,('cx','cz','columns'),'neutral authored chunk')
+        k=sparse.pos(entry)
+        if k in claimed or k not in authored:raise ValueError('Duplicated or undeclared neutral chunk')
+        claimed.add(k)
+        if not isinstance(entry['columns'],list) or not entry['columns']:
+            raise ValueError('Empty neutral authored chunk')
+        cells={}
+        for item in entry['columns']:
+            if not isinstance(item,list) or len(item)!=5:raise ValueError('Invalid neutral column record')
+            x=sparse.integer(item[0],0,15,'neutral local X');z=sparse.integer(item[1],0,15,'neutral local Z')
+            a=sparse.integer(item[2],-64,318,'neutral y_min');b=sparse.integer(item[3],a,318,'neutral y_max')
+            m=sparse.block(item[4])
+            if (x,z) not in authored[k] or m.removeprefix('minecraft:') not in sparse.DRY:
+                raise ValueError('Neutral write outside owned mask or invalid non-dry material')
+            for y in range(a,b+1):
+                if (x,y,z) in cells:raise ValueError('Overlapping neutral authored voxels')
+                cells[x,y,z]=m;count+=1
+                if len(cells)>sparse.MAX_PER_CHUNK or count>sparse.MAX_WRITTEN_BLOCKS:
+                    raise ValueError('Neutral geometry budget exceeded')
+        if {(x,z) for x,_,z in cells}!=authored[k]:
+            raise ValueError('The declared neutral mask must exactly equal authored write columns')
+        chunks.append(sparse.Chunk('central',*k,cells))
+    return 'neutral_'+digest[:16],chunks,{'neutral_mask_sha256':digest,'sha256':job_digest,'jurisdiction':'central'}
+
+
+def job_dirs(dirs):
+    seen=set();out=[]
+    for directory in dirs:
+        if not directory.is_dir() or directory.is_symlink():raise ValueError('Job directory must be a real generated folder')
+        for path in sorted(directory.glob('*.json')):
+            if path.resolve() in seen:continue
+            seen.add(path.resolve())
+            data=sparse.strict(regular(path))
+            if isinstance(data,dict) and data.get('schema')==sparse.JOB_SCHEMA:out.append(path)
+    return out
+
+
+def stage_inputs(db,paths,mask_sha,masks,neutral_pairs=()):
+    if not 1<=len(paths)+len(neutral_pairs)<=MAX_JOBS:raise ValueError('Provide 1..256 sparse or paired neutral jobs')
     db.execute('CREATE TABLE chunks(rx INTEGER, rz INTEGER, cx INTEGER, cz INTEGER, job TEXT, blocks BLOB, PRIMARY KEY(rx,rz,cx,cz,job))')
     db.execute('CREATE TABLE owners(cx INTEGER, cz INTEGER, local INTEGER, PRIMARY KEY(cx,cz,local)) WITHOUT ROWID')
     jobs={};total=0
-    for p in paths:
-        if not p.is_file() or p.is_symlink():raise ValueError('Sparse job must be a regular explicit file')
-        raw=sparse.bounded_read(p)
-        name,chunks=sparse.parse_job(sparse.strict(raw),mask_sha,masks)
+    def sources():
+        for p in paths:
+            raw=regular(p)
+            name,chunks=sparse.parse_job(sparse.strict(raw),mask_sha,masks)
+            yield name,chunks,{'sha256':sha256(raw).hexdigest(),'jurisdiction':'realm'}
+        for nm,nj in neutral_pairs:
+            yield parse_neutral(nm,nj,mask_sha,masks)
+    for name,chunks,source in sources():
         if name in jobs:raise ValueError('Repeated sparse job ID')
         entries=[(c.cx//32,c.cz//32,c.cx,c.cz,name,
                   zlib.compress(json.dumps([[x,y,z,m] for (x,y,z),m in sorted(c.cells.items())],separators=(',',':')).encode(),1))
@@ -215,7 +320,7 @@ def stage_inputs(db,paths,mask_sha,masks):
         count=sum(len(c.cells) for c in chunks)
         total+=count
         if total>MAX_CELLS:raise ValueError('Whole-preview cell budget exceeded')
-        jobs[name]={'sha256':sha256(raw).hexdigest(),'chunks':len(chunks),'dry_blocks':count}
+        jobs[name]={**source,'chunks':len(chunks),'dry_blocks':count}
         for c in chunks:
             occupied={(x,z) for x,_,z in c.cells}
             try:
@@ -251,7 +356,7 @@ def zip_item(z,name,data):
     z.writestr(handle,data,compress_type=ZIP_DEFLATED,compresslevel=4)
 
 
-def export(mask,paths,output):
+def export(mask,paths,output,neutral_pairs=()):
     # Atomic no-replace publication. No argument is a save root, no save is opened.
     if output.suffix!='.zip' or os.path.lexists(output):raise ValueError('Expected an absent output ZIP path')
     if not mask.is_file() or mask.is_symlink():raise ValueError('Must supply an explicit regular territorial mask file')
@@ -260,7 +365,7 @@ def export(mask,paths,output):
     with tempfile.TemporaryDirectory(prefix='.anvil-stage-',dir=output.parent) as stage:
         folder=Path(stage);payload=folder/'geometry.zip'
         with sqlite3.connect(folder/'stage.sqlite3') as db, ZipFile(payload,'x') as z:
-            jobs,total,unique=stage_inputs(db,paths,mask_sha,masks)
+            jobs,total,unique=stage_inputs(db,paths,mask_sha,masks,neutral_pairs)
             columns=db.execute('SELECT count(*) FROM owners').fetchone()[0]
             regions={}
             counts=0
@@ -277,6 +382,7 @@ def export(mask,paths,output):
             receipt={'schema':'origins.world-zero.offline-anvil-receipt.v1','game_version':'1.21.1',
                      'chunk_data_version':VERSION,'mask_sha256':mask_sha,'jobs':jobs,
                      'regions':regions,'terrain_chunks':unique,'dry_columns':columns,'dry_blocks':total,
+                     'neutral_jobs':sum(j['jurisdiction']=='central' for j in jobs.values()),
                      'region_readback_verified':True,'has_world_metadata':False,
                      'runtime_client_verified':False,'runtime_server_verified':False,'realms_activated':[],
                      'import_policy':'region_geometry_preview_only_no_existing_saves'}
@@ -293,11 +399,13 @@ def export(mask,paths,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mask',type=Path,required=True)
-    p.add_argument('--job',type=Path,required=True,action='append')
+    p.add_argument('--job',type=Path,action='append',default=[])
+    p.add_argument('--job-dir',type=Path,action='append',default=[],help='Select sparse-job v1 JSONs from a generated folder (not recursive)')
+    p.add_argument('--neutral',type=Path,nargs=2,action='append',default=[],metavar=('MASK','JOB'),help='Explicit reviewed central mask/job pair')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     try:
-        r=export(a.mask,a.job,a.output)
+        r=export(a.mask,a.job+job_dirs(a.job_dir),a.output,a.neutral)
         print(json.dumps({k:v for k,v in r.items() if k not in ('regions','jobs')} | {'regions':len(r['regions']),'jobs':len(r['jobs'])},indent=2))
     except (ValueError,OSError,sqlite3.Error) as exc:
         p.exit(2,f'Offline Anvil export: {exc}\n')
