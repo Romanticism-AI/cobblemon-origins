@@ -7,6 +7,13 @@ const SURVEY=[
   {feet:[-1783,82,-1076],level:5,xp:10},
   {feet:[-1770,81,-1057],level:6,xp:15},
 ];
+// Exact Iceglass anchors from the generated Starter-Placement-Manifest.
+const DEEP_SURVEY=[
+  {feet:[-1450,123,-1902],level:7,xp:21},
+  {feet:[-1450,123,-1885],level:8,xp:28},
+  {feet:[-1431,125,-1872],level:9,xp:36},
+  {feet:[-1445,122,-1919],level:10,xp:45},
+];
 const ICE={
   ground:{feet:[-1448,123,-1902],target:[-1447,124,-1902]},
   west:{feet:[-1456,123,-1890],target:[-1457,124,-1890]},
@@ -102,8 +109,36 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil})
     await command('scoreboard players set #private owio_gate 0');
     await at(HOME);
   }
+  // Re-arm only the reviewed survey module. Destination placement is
+  // disclosed; the real grounded floor check, ledger and XP are native.
+  const advanced=[];
+  await enable('origins_canonical_survey:operator/arm');
+  try {
+    await at(DEEP_SURVEY[3].feet);
+    await sleep(700); // at least one native survey cycle at normal server speed
+    check(await read('owsuv_step')===3 && await read('owzp_lv')===6 && await read('owzp_xp')===15,
+          'visiting the return station early cannot skip the ordered survey');
+    for (const [index,stop] of DEEP_SURVEY.entries()) {
+      await at(stop.feet);
+      await want('owzp_lv',stop.level);
+      await want('owzp_xp',stop.xp);
+      check(await read('owsuv_step')===index+4 && await read('owzp_pt')===before+4+index,
+            'each physical survey station awards exactly one distinct stage');
+      advanced.push({step:index+4,level:stop.level,xp:stop.xp});
+    }
+    await at(DEEP_SURVEY[0].feet);
+    await sleep(700);
+    check(await read('owzp_lv')===10 && await read('owzp_xp')===45 && await read('owzp_pt')===before+7
+          && await read('owsuv_step')===7,'completed survey does not pay again on revisit');
+  } finally {
+    await enable('origins_canonical_survey:operator/disarm');
+    await at(HOME);
+  }
   return {earnedLevel:6,xp:15,realMoraineSurveyMilestones:3,targetRayNegative:true,
           west,east,alignment:correct===2?'parallel':'crossed',wrongAlignmentRetainedReads:true,
           realIceglassOpticsStage:2,operatorWaypointPlacement:true,returnWalkVerified:false,
-          guardianVictory:false,dungeonClear:false,progressionPayout:false};
+          guardianVictory:false,dungeonClear:false,progressionPayout:false,
+          expedition:{advanced,reorderedStationDenied:true,completedRevisitDenied:true,
+                      level:10,xp:45,unspentTalentPoints:before+7,classXpGrantedByOptics:false,
+                      operatorWaypointPlacement:true,guardianVictory:false,walkBetweenStationsVerified:false}};
 }

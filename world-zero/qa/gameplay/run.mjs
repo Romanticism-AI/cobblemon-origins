@@ -8,6 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
 import mineflayer from 'mineflayer'
 import { hunterAim } from './hunter_aim.mjs'
+import { priestSanctuary } from './priest_sanctuary.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
@@ -22,8 +23,10 @@ import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
-assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && aimOnly)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only]')
+const priestOnly = mode === '--priest-sanctuary-only'
+const focused = aimOnly || priestOnly
+assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -130,7 +133,7 @@ try {
   assert.ok(passes, 'Could not arm entry without players in the official world')
   assert.equal(await score('#armed', 'owpa_gate'), 1)
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
-  if (!aimOnly) {
+  if (!focused) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await prepareBlackglass({ command, enable, score, waitUntil })
   }
@@ -231,7 +234,24 @@ try {
     receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth })
     await quitBot(client.bot, client.bot.username)
   }
-  for (const [username, code, name, position, roleId, role] of aimOnly ? [] : realms) {
+  if (priestOnly) {
+    const art = realms[0]
+    const caster = await adopt('QAPriest', art[1], art[2], art[3], 5, 'Priest')
+    const witness = await adopt('QAPriestWitness', art[1], art[2], art[3], 5, 'Priest')
+    const health = async name => {
+      assert.match(name, /^[A-Za-z0-9_]{1,16}$/)
+      const pattern = new RegExp(name + ' has the following entity data: ([0-9.]+)f$')
+      const from = lines.length
+      command(`data get entity ${name} Health`)
+      const line = await consoleLine(from, l => pattern.test(l), name + ' native health')
+      return Number(line.match(pattern)[1])
+    }
+    receipt.checks.priestSanctuary = await priestSanctuary({ caster, witness, command, enable, score,
+      health, consoleLine, logIndex: () => lines.length })
+    await quitBot(witness.bot, witness.bot.username)
+    await quitBot(caster.bot, caster.bot.username)
+  }
+  for (const [username, code, name, position, roleId, role] of focused ? [] : realms) {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
     receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
@@ -261,10 +281,12 @@ try {
     await again.awaiting(() => again.spawned() && near(again.bot, position), 'rejoin at persisted home checkpoint')
     assert.equal(await score(username, 'owz_realm'), code)
     assert.equal(await score(username, 'owzp_class'), roleId)
-    assert.equal(await score(username, 'owzp_lv'), code === 1 ? 6 : 1)
+    assert.equal(await score(username, 'owzp_lv'), code === 1 ? 10 : 1)
     if (code === 1) {
       assert.equal(await score(username, 'owzp_t2'), 1)
-      assert.equal(await score(username, 'owzp_pt'), 4)
+      assert.equal(await score(username, 'owzp_pt'), 8)
+      assert.equal(await score(username, 'owzp_xp'), 45)
+      assert.equal(await score(username, 'owsuv_step'), 7)
     }
     receipt.checks[name].persistedOnReconnect = true
     if (code === 1) receipt.checks.moraineDescent = await moraineDescent({ bot: again.bot, command, check: assert.ok, waitUntil })

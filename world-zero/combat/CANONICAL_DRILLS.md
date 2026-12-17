@@ -48,3 +48,20 @@ the drill and the server is stopped and removed. The configured four-point
 hit is subject to Vanilla armor calculations. This is an offline-auth test
 client on Vanilla, not production combat, a Microsoft-authenticated
 Cobblemon test, or validation of native Bond/Quick Attack.
+
+## Priest Sanctuary Drill: targeted self-heal scenario
+
+On the same validated private rehearsal, run
+`bash world-zero/qa/gameplay/test_priest_sanctuary.sh REHEARSAL.zip RECEIPT.json PINNED_SERVER.jar --accept-eula-for-this-fixture`.
+Two unprivileged clients select Priest from the Articuno class desk. Both
+wait for arrival protection to expire and take nonlethal Vanilla fall
+damage on the unchanged Frostpine pad; only one invokes Sanctuary Drill.
+The disposable fixture turns off hunger-based natural regeneration to
+isolate the effect. It does not write health, status effects, or
+progression. The active cast must heal the caster by one health point
+and leave the wounded Priest one block away unchanged through the
+complete regeneration window.
+
+The test is deliberately limited to the existing self-only drill.
+It is not a party-healing implementation, a balance approval, a
+Cobblemon battle or authenticated-native Bond proof.

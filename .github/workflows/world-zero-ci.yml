@@ -286,6 +286,18 @@ jobs:
           path: ${{ runner.temp }}/origins-hunter-aim-proof.json
           retention-days: 14
           if-no-files-found: warn
+      - name: Exercise Priest Sanctuary Drill with a wounded observer
+        run: |
+          bash world-zero/qa/gameplay/test_priest_sanctuary.sh \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            "$RUNNER_TEMP/origins-priest-sanctuary-proof.json" - --accept-eula-for-this-fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Vanilla-Priest-Sanctuary-Evidence
+          path: ${{ runner.temp }}/origins-priest-sanctuary-proof.json
+          retention-days: 14
+          if-no-files-found: warn
       - name: Verify the locked native Reedglass Fabric listener without players
         run: |
           B="$RUNNER_TEMP/origins-fabric-native"

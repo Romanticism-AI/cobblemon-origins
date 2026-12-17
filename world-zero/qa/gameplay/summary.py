@@ -132,6 +132,16 @@ def summary(vanilla, fabric):
                         and upper.get('grantXp') is False and upper.get('teleportsOrCorrections') == 0)
     rows.append(('Stormlee: Upper Freight Bend y regreso por cuatro tramos del camino',
                  result(bool(vanilla), upper_passed)))
+    iceglass = keys.get('iceglassOptics')
+    expedition = iceglass.get('expedition') if isinstance(iceglass, dict) else None
+    expedition_passed = None
+    if isinstance(expedition, dict):
+        expedition_passed = (expedition.get('level') == 10 and expedition.get('xp') == 45
+                             and expedition.get('unspentTalentPoints') == 8
+                             and expedition.get('reorderedStationDenied') is True
+                             and expedition.get('completedRevisitDenied') is True)
+    rows.append(('Articuno: nivel 10 por reconocimientos en orden, sin victoria de combate',
+                 result(bool(vanilla), expedition_passed)))
     obstruction = keys.get('obstructedRespawn')
     obstruction_passed = None
     if isinstance(obstruction, dict):

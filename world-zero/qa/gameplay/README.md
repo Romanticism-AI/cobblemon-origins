@@ -55,8 +55,12 @@ Un segundo escenario de Articuno obtiene niveles 4, 5 y 6 a través de
 tres puntos de reconocimiento de Moraine. En Iceglass Relay apunta a
 bloques reales, lee ambas lentes, comprueba que mirar al lugar equivocado
 y seleccionar la respuesta incorrecta no resuelven el puzle, y luego
-completa la alineación correcta. No es una victoria de mazmorra ni entrega
-premio; usa teletransporte de preparación entre puntos y no prueba la ruta.
+completa la alineación correcta. Los cuatro puntos de reconocimiento
+restantes otorgan niveles 7–10 (45 XP acumulada): visitar antes el último
+no permite saltar el orden, y repetir el primero no paga dos veces. El
+perfil conserva XP, puntos y el registro al reconectar. La óptica no paga
+XP y el reconocimiento no es una victoria de mazmorra. Se usa
+teletransporte de preparación entre puntos: no certifica el recorrido.
 
 La prueba física de Moraine Intake es independiente del reconocimiento.
 Después de volver a conectar en Stillwing, el cliente Adventure se coloca
