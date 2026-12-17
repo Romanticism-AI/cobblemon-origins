@@ -45,6 +45,23 @@ class ProfessionTests(unittest.TestCase):
         self.assertIn('owrh_uses3 matches 1..',h['hit/moltres'])
         self.assertIn('remove @s owrh_uses3 1',h['hit/moltres'])
 
+    def test_landmark_workshop_and_per_profession_practice(self):
+        f=build(self.data,self.stations)
+        self.assertIn('x=188.5,y=76,z=490.5,distance=..3',f['player/articuno'])
+        self.assertIn('owrp_input matches 1 run function origins_professions:menu/articuno',f['player/articuno'])
+        self.assertIn('/trigger owrp_input set 12',f['menu/articuno'])
+        self.assertIn('owrp_1_art matches 1..',f['craft/frostiron_brace/2'])
+        self.assertIn('owrp_1_art matches 3..',f['craft/frostiron_brace/3'])
+        self.assertIn('owrp_2_alch matches 3..',f['craft/reedlock_poultice/3'])
+        self.assertNotIn('owrp_2_art matches',f['craft/reedlock_poultice/3'])
+        craft=f['craft/stormfern_wrap/3']
+        self.assertLess(craft.index('matches 3..'),craft.index('run give @s'))
+        self.assertLess(craft.rindex('clear @s'),craft.rindex('add @s owrp_2_art 1'))
+        for raw in ('frostpine_timber','frostiron_ingot','stormfern_fiber','copper'):
+            self.assertIn('quality:1',f['sort/'+raw+'/3'])
+            self.assertNotIn('add @s owrp_',f['sort/'+raw+'/3'])
+        self.assertNotIn('craft/meltwater_cake/2', build(self.data,self.stations,cook_source=True))
+
     def test_fishing_pith_path_and_cook_are_separately_disabled(self):
         fish=fishing(((198,63,334),(198,65,335),'Psyduck',(198,65,340)))
         self.assertIn('if score #pith owrfish_gate matches 1',fish['signal'])

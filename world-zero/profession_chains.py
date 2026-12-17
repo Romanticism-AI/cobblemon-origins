@@ -10,6 +10,16 @@ N='origins_professions'
 REALM={'articuno':1,'zapdos':2,'moltres':3}
 FORGE='@s[tag=owzf.qualified,scores={owzf_mining=1..}]'
 BASE=Path(__file__).with_name('profession_chains.json')
+PROFESSION={'Artisan':'art','Blacksmith':'black','Alchemist':'alch','Cook':'cook'}
+MASTER={1:0,2:1,3:3}
+SORT_SOURCE={
+ 'articuno':(
+   ('frostpine_timber',120,423211,'Frostpine Timber · Q1','stillwing:{timber:1b,quality:1}'),
+   ('frostiron_ingot',130,423214,'Frostiron Ingot Q1','origins_forge:{realm:1,quality:1,ingot:1b}')),
+ 'zapdos':(('stormfern_fiber',140,423231,'Stormfern Fiber Q1','origins_realm_harvest:{realm:2,quality:1,gather:1b}'),),
+ 'moltres':(('blackglass_copper',100,423233,'Blackglass Copper Q1','origins_realm_harvest:{realm:3,quality:1,gather:1b}'),),
+}
+
 
 def compile_graph(data):
     if data['schema']!='origins.professions.recipes/1':raise ValueError('Unknown graph')
@@ -57,11 +67,17 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
     def fn(k,*v):f[k]='\n'.join(v)+'\n'
     def say(msg):return 'tellraw @s '+json.dumps({'text':msg},ensure_ascii=False)
     def call(name):return f'function {N}:{name}'
+    def clickable(label,code):
+        return {'text':label,'color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger owrp_input set {code}'}}
+    def row(*parts):return 'tellraw @s '+json.dumps(list(parts),ensure_ascii=False)
+    def practice(realm,profession):return f'owrp_{REALM[realm]}_{PROFESSION[profession]}'
+
     fn('load','scoreboard objectives add owrp_input trigger','scoreboard objectives add owrp_ok dummy',
        'scoreboard objectives add owrp_hide_ok dummy','scoreboard objectives add owrp_hide_paid dummy','scoreboard players add #skinning owrp_gate 0',
        'scoreboard objectives add owrp_count dummy','scoreboard objectives add owrp_gate dummy','scoreboard objectives add owrp_rank1 dummy',
        'scoreboard objectives add owrp_rank2 dummy','scoreboard objectives add owrp_rank3 dummy',
-       *[f'scoreboard players add #{r} owrp_gate 0' for r in REALM])
+       *[f'scoreboard players add #{r} owrp_gate 0' for r in REALM],
+       *[f'scoreboard objectives add {practice(r,p)} dummy' for r in REALM for p in PROFESSION])
     # Trusted native encounter adapter can set owrp_hide_ok=1 once after a
     # unique authoritative receipt. No player trigger routes here.
     fn('bridge/skinning',
@@ -83,12 +99,26 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
     for realm,xyz in stations.items():
         r=REALM[realm];x,y,z=xyz
         station=f'x={x+.5},y={y},z={z+.5},distance=..3'
-        commands=['scoreboard players enable @s owrp_input']
+        commands=['scoreboard players enable @s owrp_input',
+                  f'execute if entity @s[{station}] if score @s owrp_input matches 1 run '+call('menu/'+realm)]
+        menu=[say(f'{realm.title()} Workshop · Select a result. Must have exact quality inputs.'),
+              say('Q1 is open; Q2 requires one completed craft in that profession here; Q3 requires three.')]
+        for profession in PROFESSION:
+            obj=practice(realm,profession)
+            commands.append(f'scoreboard players add @s {obj} 0')
+            menu.append(row({'text':profession+' practice: '},{'score':{'name':'@s','objective':obj}}))
+
         for rec in data['recipes']:
             if rec['realm']!=realm or (rec.get('dormant_source') and not (skin_source if rec.get('requires')=='skinning' else cook_source)):continue
-            k=rec['id']
-            for q in (1,2,3):
+            k=rec['id'];obj=practice(realm,rec['profession'])
+            grades=(1,) if rec.get('requires')=='observed_fishing' else (1,2,3)
+            needs=', '.join(f'{n}× {i.replace("_"," ").title()}' for i,n in rec['inputs'].items())
+            menu.append(row({'text':f'{rec["profession"]} · {data["items"][rec["output"]]["name"]}: {needs} '},
+                          *(clickable(f'[Q{q}] ',rec['code']+q) for q in grades)))
+            for q in grades:
                 cmds=[]
+                if MASTER[q]:
+                    cmds.append(f'execute unless score @s {obj} matches {MASTER[q]}.. run return run '+say(f'Practice {rec["profession"]} here before crafting Q{q}.'))
                 if rec.get('requires')=='observed_fishing':cmds.append('execute unless score @s owrfish_seen matches 1 run return 0')
                 if rec['tier']==2:cmds.append(f'execute unless entity {FORGE} run return run '+say('Tier II workshop qualification required.'))
                 for ingredient,count in rec['inputs'].items():
@@ -98,24 +128,26 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
                     f'execute store success score @s owrp_ok run give @s {result(data,rec["output"],q)} 1',
                     'execute unless score @s owrp_ok matches 1 run return 0',
                     *[f'clear @s {pred(data,ingredient,q)} {count}' for ingredient,count in rec['inputs'].items()],
-                    f'scoreboard players add @s owrp_rank{r} 1',say(f'{data["items"][rec["output"]]["name"]} Q{q} crafted.')])
+                    f'scoreboard players add @s owrp_rank{r} 1',f'scoreboard players add @s {obj} 1',say(f'{data["items"][rec["output"]]["name"]} Q{q} crafted.')])
                 fn(f'craft/{k}/{q}',*cmds)
                 commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {rec["code"]+q} run '+call(f'craft/{k}/{q}'))
-        if realm=='moltres':
-            # One-way sorting lets a starter sustain the Q1 loop after any mix of
-            # naturally harvested grades; preserves item count and cannot upgrade.
+        for raw,sort_code,cmd,name,tags in SORT_SOURCE[realm]:
+            item=data['items'][raw]
+            txt=snbt_string(json.dumps({'text':name},ensure_ascii=False))
+            low=f'minecraft:{item["base"]}[custom_model_data={cmd},custom_data={{{tags}}},custom_name={txt}]'
+            menu.append(row({'text':f'Sort {raw.replace("_"," ")} down to Q1: '},
+                            *(clickable(f'[from Q{q}] ',sort_code+q) for q in (2,3))))
             for q in (2,3):
-                before=pred(data,'blackglass_copper',q)
-                txt=snbt_string(json.dumps({'text':'Blackglass Copper Q1'}))
-                low=f'minecraft:raw_copper[custom_model_data=423233,custom_data={{origins_realm_harvest:{{realm:3,quality:1,gather:1b}}}},custom_name={txt}]'
-                fn(f'sort/copper/{q}',
+                before=pred(data,raw,q)
+                key=f'sort/{("copper" if raw=="blackglass_copper" else raw)}/{q}'
+                fn(key,
                    f'execute store result score @s owrp_count run clear @s {before} 0',
                    'execute unless score @s owrp_count matches 1.. run return 0',
                    f'execute unless function {N}:space run return 0',
                    'execute store success score @s owrp_ok run give @s '+low+' 1',
                    'execute unless score @s owrp_ok matches 1 run return 0',
-                   f'clear @s {before} 1',say('Sorted one higher-grade copper into Q1; its old grade was consumed.'))
-                commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {100+q} run '+call(f'sort/copper/{q}'))
+                   f'clear @s {before} 1',say(f'Sorted one {raw.replace("_"," ")} to Q1. The original grade was consumed.'))
+                commands.append(f'execute if entity @s[{station}] if score @s owrp_input matches {sort_code+q} run '+call(key))
         for k,use in data['uses'].items():
             if data['items'][k]['realm']!=realm:continue
             for q in (1,2,3):
@@ -137,6 +169,7 @@ def build(data,stations=None,*,cook_source=False,skin_source=False):
                 else:raise ValueError('Unapproved use handler')
                 fn(f'use/{k}/{q}',*cmds,say('Used one prepared item.'))
                 commands.append(f'execute if score @s owrp_input matches {use["code"]+q} run '+call(f'use/{k}/{q}'))
+        fn('menu/'+realm,*menu)
         fn('player/'+realm,*commands,'scoreboard players set @s owrp_input 0')
     slots=[f'{kind}.{i}' for kind,n in [('hotbar',9),('inventory',27)] for i in range(n)]
     fn('space','scoreboard players set @s owrp_ok 0',
