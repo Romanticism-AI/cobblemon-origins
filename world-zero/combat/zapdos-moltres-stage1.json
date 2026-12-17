@@ -1,0 +1,70 @@
+{
+  "schema": "origins.native-encounters/1",
+  "catalog_commit": "db6e4a11bef54f02b3838dcfdd11be0cc6a56882",
+  "native_release_gate": "not_verified",
+  "overworld_only": true,
+  "profiles": [
+    {
+      "id": "zapdos-riverstone-margin",
+      "realm": "Zapdos",
+      "stage": 1,
+      "site": "Riverstone Margin",
+      "status": "planned",
+      "world_scope": null,
+      "anchors": [],
+      "species": [
+        {
+          "family": "F001",
+          "id": "geodude",
+          "level": 2,
+          "weight": 3,
+          "habitat": "dry_stone_margin"
+        },
+        {
+          "family": "F006",
+          "id": "rattata",
+          "level": 1,
+          "weight": 1,
+          "habitat": "sheltered_bank"
+        }
+      ],
+      "party_limit": 3,
+      "budget": 2,
+      "respawn_seconds": 45,
+      "credit": "direct_engine_killer",
+      "completion": "personal",
+      "rewards": "none_pending_native"
+    },
+    {
+      "id": "moltres-cinderedge-shelves",
+      "realm": "Moltres",
+      "stage": 1,
+      "site": "Cinderedge Shelves",
+      "status": "planned",
+      "world_scope": null,
+      "anchors": [],
+      "species": [
+        {
+          "family": "F001",
+          "id": "geodude",
+          "level": 2,
+          "weight": 3,
+          "habitat": "cool_basalts"
+        },
+        {
+          "family": "F006",
+          "id": "rattata",
+          "level": 1,
+          "weight": 1,
+          "habitat": "dry_leeward_refuge"
+        }
+      ],
+      "party_limit": 3,
+      "budget": 2,
+      "respawn_seconds": 50,
+      "credit": "direct_engine_killer",
+      "completion": "personal",
+      "rewards": "none_pending_native"
+    }
+  ]
+}
