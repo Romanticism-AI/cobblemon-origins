@@ -3,12 +3,15 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 from urllib.request import urlopen
 from zipfile import ZipFile
+
+from check_pack_set import inspect
 
 VERSION = '1.21.1'
 MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json'
@@ -29,7 +32,10 @@ def server():
     return fetch(json.loads(data)['downloads']['server']['url'])
 
 
-def audit(pack, java, jar):
+def audit(pack, java, jar, addons=()):
+    packs = (pack, *addons)
+    counts = inspect(packs)
+    print('Pack-set audit: %d functions, %d function tags, %d checked references.' % counts, flush=True)
     payload = jar.read_bytes() if jar else server()
     if hashlib.sha256(payload).hexdigest() != SERVER_SHA256:
         raise SystemExit(f'Expected unmodified official Minecraft Java {VERSION} server JAR')
@@ -45,9 +51,8 @@ def audit(pack, java, jar):
                     classpath.append(members.extract(entry, root))
         if not classpath:
             raise SystemExit('Minecraft Java bundle was empty')
-        import os
         subprocess.run(
-            [java, '-Xmx1400m', '-cp', os.pathsep.join(classpath), str(source), str(pack.resolve())],
+            [java, '-Xmx1400m', '-cp', os.pathsep.join(classpath), str(source), *(str(p.resolve()) for p in packs)],
             cwd=root, check=True, timeout=120,
         )
 
@@ -55,7 +60,8 @@ def audit(pack, java, jar):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pack', type=Path, help='inner ORIGINS-World-Zero-1.21.1.zip')
+    parser.add_argument('--addon-pack', action='append', default=[], type=Path, help='enable a Vanilla-compatible addon to audit its native commands and references')
     parser.add_argument('--java', default='java', help='JDK 21 Java executable')
     parser.add_argument('--server-jar', type=Path, help='optional local copy of the pinned official JAR')
     args = parser.parse_args()
-    audit(args.pack, args.java, args.server_jar)
+    audit(args.pack, args.java, args.server_jar, args.addon_pack)

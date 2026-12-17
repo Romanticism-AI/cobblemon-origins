@@ -53,27 +53,34 @@ public class VanillaPackAudit {
             .getMethod("a", DynamicOps.class, lookupClass).invoke(null, JsonOps.INSTANCE, lookup); // RegistryOps.create
         var presetCodec = (Codec<?>) Class.forName("ejg").getField("a").get(null); // WorldPreset.DIRECT_CODEC
         int files = 0, bad = 0, lines = 0;
-        try(var z=new ZipFile(args[0])) {
-            try (var input = new InputStreamReader(z.getInputStream(
-                     z.getEntry("data/origins_zero/worldgen/world_preset/void.json")),StandardCharsets.UTF_8)) {
-                presetCodec.parse(ops, JsonParser.parseReader(input)).getOrThrow();
-                System.out.println("World preset decoded with the Minecraft 1.21.1 registry.");
-            }
-            for(var entry:z.stream().filter(e->e.getName().endsWith(".mcfunction")).toList()) {
-                var path = entry.getName().split("/", 4);
-                if (path.length != 4 || !path[0].equals("data") || !path[2].equals("function")) {
-                    throw new IllegalArgumentException("Misplaced function: " + entry.getName());
-                }
-                var id=idMethod.invoke(null,path[1], path[3].substring(0,path[3].length() - ".mcfunction".length()));
-                try(var in=z.getInputStream(entry)) {
-                    var commandsInFile=new String(in.readAllBytes(),StandardCharsets.UTF_8).lines().toList();
-                    lines+=commandsInFile.size();
-                    try { parser.invoke(null,id,dispatcher,source,commandsInFile); }
-                    catch(InvocationTargetException e) {
-                        ++bad; System.out.println(entry.getName()+": "+e.getCause());
+        for (int packIndex = 0; packIndex < args.length; packIndex++) {
+            try (var z = new ZipFile(args[packIndex])) {
+                if (packIndex == 0) {
+                    try (var input = new InputStreamReader(z.getInputStream(
+                        z.getEntry("data/origins_zero/worldgen/world_preset/void.json")), StandardCharsets.UTF_8)) {
+                        presetCodec.parse(ops, JsonParser.parseReader(input)).getOrThrow();
+                        System.out.println("World preset decoded with the Minecraft 1.21.1 registry.");
                     }
                 }
-                ++files;
+                for (var entry : z.stream().filter(e -> e.getName().endsWith(".mcfunction")).toList()) {
+                    var path = entry.getName().split("/", 4);
+                    if (path.length != 4 || !path[0].equals("data") || !path[2].equals("function")) {
+                        throw new IllegalArgumentException("Misplaced function: " + entry.getName());
+                    }
+                    var id = idMethod.invoke(null, path[1],
+                        path[3].substring(0, path[3].length() - ".mcfunction".length()));
+                    try (var in = z.getInputStream(entry)) {
+                        var commandsInFile = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
+                        lines += commandsInFile.size();
+                        try {
+                            parser.invoke(null, id, dispatcher, source, commandsInFile);
+                        } catch (InvocationTargetException e) {
+                            ++bad;
+                            System.out.println(args[packIndex] + ":" + entry.getName() + ": " + e.getCause());
+                        }
+                    }
+                    ++files;
+                }
             }
         }
         System.out.printf("Parsed %d function files, %d lines; rejected %d%n", files,lines,bad);
