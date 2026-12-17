@@ -93,6 +93,10 @@ def authored(existing):
     for x,y,h,z in [(8,5,3,-3),(9,5,4,-3),(10,5,3,-3),(12,4,4,-3),(14,5,4,-3)]:
         box(x,x,y,y+h,z,z,'packed_ice')
     for x,z in [(8,2),(12,2),(21,3),(29,-3)]:
+        # Standing vanilla lanterns need actual block support, not a floating
+        # mark in the sparse preview. Stone corbels are outside the clear core.
+        box(x,x,0,1,z,z,'tuff')
+        put(x,2,z,'polished_tuff')
         put(x,3,z,'lantern')
     # Leeward vestibule bench/rack at the margin, behind the solid bench base.
     # A player can approach all props from either side of the central line.
@@ -132,6 +136,7 @@ def check(old,delta,proof):
         assert dry(cells,center,3),(center,[cells.get((center[0],center[1]+i,center[2])) for i in range(-1,4)])
         for dz in (-1,1):
             if dx>=6:assert dry(cells,world((dx,0,dz)),3),(dx,dz)
+    assert all(cells.get(world((x,2,z))) in GROUND for x,z in ((8,2),(12,2),(21,3),(29,-3)))
     # Court 5×5 dry ready area and culled normal/reverse player eye rays.
     for x in range(24,29):
         for z in range(-2,3): assert dry(cells,world((x,0,z)),4)
