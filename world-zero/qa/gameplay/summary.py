@@ -38,6 +38,7 @@ def summary(vanilla, fabric):
         ('frostpineContention', 'Frostpine: dos clientes y regeneración del recurso', 'secondHarvestExclusive'),
         ('iceglassOptics', 'Iceglass: observación y alineación de las lentes', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
+        ('cinderlineWalk', 'Cinderline Quarry: acceso y vuelta desde Survey Cut', None),
     ]:
         case = keys.get(key)
         passed = None
@@ -46,6 +47,10 @@ def summary(vanilla, fabric):
                 passed = case.get(flag)
             elif key == 'iceglassOptics':
                 passed = case.get('realIceglassOpticsStage') == 2
+            elif key == 'cinderlineWalk':
+                passed = (case.get('teleportsOrCorrectionsDuringWalk') == 0
+                          and case.get('horizontalSpan', 0) >= 30 and len(case.get('legs', [])) == 2
+                          and all(leg.get('confirmedByServer') is True for leg in case['legs']))
             else:
                 passed = case.get('teleportsDuringWalk') == 0 and len(case.get('legs', [])) == 2
         rows.append((label, result(bool(vanilla), passed)))

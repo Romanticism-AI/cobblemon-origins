@@ -14,3 +14,23 @@ A successful data parser, local server build, or geometry walk is not a player p
 | Release hygiene | Reproducible pack set, no backups in the active checkout, no test auth assumptions or default admin unlocks, no user worlds modified, no mod or Mojang JAR redistribution, no unrequested public deployment. |
 
 [Observed private Fabric test](LAB_EVIDENCE.md) verifies generation, persistent placement and a single controlled native Swinub creation. It does not fill the player gates. [Private realm admission](PRIVATE_REALM_TEST.md) and private class laboratories remain opt-in. The primary battle kit, faction bonus, and final authentication walkthrough are not automatically enabled by any of these builds.
+
+## Verified automation baseline
+
+[World Zero CI run 49984695516](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/49984695516)
+and the native terrain review both passed at `c40e556cd204b45dca0b97b0c37066ef500036f3`.
+The run retains separate evidence for the
+[Java protocol bots](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/49984695516/artifacts/17085188544)
+and the [online Fabric listener with zero players](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/49984695516/artifacts/17085507514).
+Both use a disposable copy. Neither changes production authentication or
+claims an authenticated player.
+
+| Layer | Verified here | Still open |
+|---|---|---|
+| Arrival | Realm/class selection and reconnect for all sanctuaries; controlled fall and native respawn in Articuno. | Authenticated sessions, all-realm death cases and obstructed pads. |
+| Map and puzzles | Real Gantry traversal, three Moraine survey checkpoints, native Iceglass lenses with wrong and correct input. | Full routes and returns, visual approval, guardian fights and clears. |
+| Economy | One actual profession chain per realm and two simultaneous clients sharing a Frostpine node: reservation, no blocked wear or payout, natural regeneration and exclusive award. | All tiers, inventory-full cases, live economy and loot. |
+| Character | Earned progression through level 6 and persistent talent selection with invalid alternatives rejected. | Talent effects, class abilities and equipment, a complete level-10 journey. |
+| Fabric | Exact locked Reedglass listener with online mode, zero clients, gates off and no fabricated receipt. | Authenticated battle, Bond, affinity, cast, victory, egg or payout. |
+
+Synthetic examples for the visual evidence checker do not replace [real client footage](qa/visual/README.md).

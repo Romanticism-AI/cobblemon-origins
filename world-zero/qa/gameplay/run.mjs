@@ -8,6 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import mineflayer from 'mineflayer'
 import { professionTalent } from './profession_talent.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { cinderlineWalk } from './cinderline_walk.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
@@ -207,7 +208,10 @@ try {
       assert.equal(await score(username, 'owzp_pt'), 4)
     }
     receipt.checks[name].persistedOnReconnect = true
-    if (code === 3) receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
+    if (code === 3) {
+      receipt.checks.gantryWalk = await gantryWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
+      receipt.checks.cinderlineWalk = await cinderlineWalk({ bot: again.bot, command, check: assert.ok, waitUntil })
+    }
     await quitBot(again.bot, username)
   }
   command('function ' + entry + 'stop')

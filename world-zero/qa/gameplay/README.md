@@ -29,6 +29,13 @@ la caminata. Las posiciones del circuito de
 profesión se colocan con consola sobre puntos revisados: no es una prueba de
 recorrido completo ni de la calidad visual del mapa.
 
+En Cinderline Quarry comprueba otro tramo: camina desde el contacto con la
+ruta exterior hasta Survey Cut y vuelve por esa misma entrada. Son treinta
+bloques de ida y treinta de regreso, cruzando la garganta estrecha, con
+confirmaciones del suelo, el espacio libre y las posiciones por Minecraft.
+Se prepara el punto de partida una sola vez. No comprueba acceso por nivel,
+ascenso, batalla, salida alternativa ni la ruta completa desde el santuario.
+
 Un segundo escenario de Articuno obtiene niveles 4, 5 y 6 a través de
 tres puntos de reconocimiento de Moraine. En Iceglass Relay apunta a
 bloques reales, lee ambas lentes, comprueba que mirar al lugar equivocado
