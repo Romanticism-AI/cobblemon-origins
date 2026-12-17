@@ -145,11 +145,14 @@ jobs:
           python3 world-zero/build_dungeon_terrain.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_starter.py world-zero/build/dungeons/Starter-Placement-Manifest.json
+          python3 world-zero/build_wilderness_fields.py --continent world-zero/build/continent --macro world-zero/build/macro \
+            --landmarks world-zero/build/landmarks --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons --fields world-zero/build/fields \
+            --neutral world-zero/build/neutral --out world-zero/build/fields
           mkdir -p world-zero/build/regions
           mkdir -p world-zero/build/crosswind
           python3 world-zero/build_region_preview.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --neutral world-zero/build/neutral --landmarks world-zero/build/landmarks \
-            --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons \
+            --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons --fields world-zero/build/fields \
             --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
@@ -213,6 +216,9 @@ jobs:
             world-zero/build/landmarks/*Manifest.json
             world-zero/build/dungeons/Canonical-Dungeon-Geometry.json
             world-zero/build/dungeons/*/*Proof.json
+            world-zero/build/fields/*Proof.json
+            world-zero/build/fields/Wilderness-Fields-Manifest.json
+            world-zero/build/fields/ORIGINS-Frostpine-Canopy-Optional.zip
             world-zero/build/regions/*.zip
             world-zero/build/regions/*Verification.json
             world-zero/build/canonical-playtest/Canonical-Arrival-Proof.json

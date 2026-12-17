@@ -35,7 +35,18 @@ def serialize(name, val):
     raise ValueError('Unsupported metadata type')
 
 
-def make_level(spawn, *, survival_trial=False):
+TRIAL_PACKS=frozenset(('ORIGINS-Canonical-Arrival-OFF.zip','ORIGINS-Canonical-Class-OFF.zip',
+                       'ORIGINS-Canonical-Room-Authority-OFF.zip','ORIGINS-Iceglass-Observation-Private.zip'))
+
+
+def make_level(spawn, *, survival_trial=False, pack_names=None):
+    if pack_names is not None and (not survival_trial or not set(pack_names)<=TRIAL_PACKS
+                                   or len(pack_names)!=len(set(pack_names))):
+        raise ValueError('Only the four reviewed private trial packages can be named')
+    packs=['vanilla']
+    if survival_trial:
+        names=pack_names if pack_names is not None else ('ORIGINS-Canonical-Arrival-OFF.zip',)
+        packs += ['file/'+name for name in names]
     x,y,z=spawn
     return gzip.compress(root([serialize('Data',dict(
         DataVersion=3955, version=19133, LevelName='ORIGINS | Private Canonical Arrival' if survival_trial else 'ORIGINS | Terrain Review',
@@ -46,7 +57,7 @@ def make_level(spawn, *, survival_trial=False):
         LastPlayed=0,
         GameRules={'spawnRadius':'0','doMobSpawning':'false','doDaylightCycle':'false',
                    'doWeatherCycle':'false','doFireTick':'false'},
-        DataPacks={'Enabled':['vanilla','file/ORIGINS-Canonical-Arrival-OFF.zip'] if survival_trial else ['vanilla'],'Disabled':[]},
+        DataPacks={'Enabled':packs,'Disabled':[]},
         WorldGenSettings={'seed':0,'generate_features':False,'bonus_chest':False,
                           'dimensions':make_preset()['dimensions']},
     ))]),mtime=0)

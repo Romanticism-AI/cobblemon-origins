@@ -19,3 +19,9 @@ for all three tiers use source-pinned positions and keep physical readiness
 separate from victory. Iceglass also has an optional real two-lens inspection.
 The opt-in trial packs can be compiled together with
 `build_private_runtime_trial.py`. Never put them in the creative inspection save.
+
+Broader first wilderness surfaces are built separately with
+`build_wilderness_fields.py` and passed as `--fields`. These add distinct
+dry foothill, wetland-shaped and glacial-woodland terrain; they do not
+activate mobs, trees as gathering nodes, PvP or rewards. Cosmetic persistent
+pine foliage is a separate manual pack, not silently inserted into a world.

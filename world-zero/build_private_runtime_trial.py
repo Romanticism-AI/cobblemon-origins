@@ -42,7 +42,13 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
     lens=output/'iceglass'
     command(ROOT/'continental/iceglass_observation.py','--geometry',dungeons/'iceglass/Iceglass-Relay-Sparse-Job.json',
             '--proof',dungeons/'iceglass/Iceglass-Relay-Geometry-Proof.json','--out',lens)
-    archives=(arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip')
+    solo_source=output/'solo-authority'
+    command(ROOT/'encounters/starter/build_solo_admission.py',placement,solo_source)
+    solo=output/'ORIGINS-Canonical-Solo-Admission-OFF.zip'
+    with ZipFile(solo,'x') as z:
+        for path in sorted(solo_source.rglob('*')):
+            if path.is_file():zip_item(z,path.relative_to(solo_source).as_posix(),path.read_bytes())
+    archives=(arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo)
     if java:
         if not core:
             raise ValueError('Parser-check requires already built exact World Zero reference core')
@@ -63,6 +69,7 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         zip_item(z,'Trial-Verification.json',(output/'Trial-Verification.json').read_bytes())
         zip_item(z,'READ-ARRIVAL.md',(ROOT/'CANONICAL_ARRIVAL.md').read_bytes())
         zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())
+        zip_item(z,'READ-SOLO-ADMISSION.md',(ROOT/'encounters/starter/SOLO_ADMISSION.md').read_bytes())
     return report
 
 

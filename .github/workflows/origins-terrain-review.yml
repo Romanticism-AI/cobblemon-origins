@@ -32,7 +32,9 @@ jobs:
           python3 world-zero/build_canonical_landmarks.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --out "$B/landmarks"
           python3 world-zero/build_hunt_terrain.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --out "$B/hunts"
           python3 world-zero/build_dungeon_terrain.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --out "$B/dungeons"
-          python3 world-zero/build_region_preview.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --landmarks "$B/landmarks" --hunts "$B/hunts" --dungeons "$B/dungeons" \
+          python3 world-zero/build_wilderness_fields.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" \
+            --hunts "$B/hunts" --dungeons "$B/dungeons" --neutral "$B/neutral" --out "$B/fields"
+          python3 world-zero/build_region_preview.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --landmarks "$B/landmarks" --hunts "$B/hunts" --dungeons "$B/dungeons" --fields "$B/fields" \
             --output "$B/ORIGINS-Continental-Geometry.zip" --java java --server-jar "$B/pinned.jar"
           python3 world-zero/build_exploration_save.py --regions "$B/ORIGINS-Continental-Geometry.zip" --proof "$B/Region-Preview-Verification.json" \
             --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --output "$B/release/ORIGINS-Terrain-Review-Java-1.21.1.zip" --java java --server-jar "$B/pinned.jar"

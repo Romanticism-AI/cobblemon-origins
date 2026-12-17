@@ -109,7 +109,7 @@ def pack(realm_info, archive):
     js('data/minecraft/tags/function/tick.json',{'values':[obj('tick')]})
     fn('load','scoreboard objectives add owca_gate dummy','scoreboard objectives add owca_input trigger',
        'scoreboard objectives add owz_realm dummy','scoreboard objectives add owca_death deathCount',
-       'scoreboard objectives add owca_move dummy','scoreboard players set #armed owca_gate 0',
+       'scoreboard objectives add owca_move dummy','scoreboard objectives add owz_entry_safe dummy','scoreboard players set #armed owca_gate 0',
        'scoreboard players reset * owca_input')
     x,y,z=archive['anchor']
     near=f'x={x+0.5},y={y},z={z+0.5},distance=..6'
@@ -124,6 +124,8 @@ def pack(realm_info, archive):
     fn('tick','execute unless score #armed owca_gate matches 1 run return 0',
        f'execute as @a at @s run function {obj("player/tick")}')
     fn('player/tick','scoreboard players add @s owz_realm 0',
+       'scoreboard players add @s owz_entry_safe 0',
+       f'execute if score @s owz_entry_safe matches 1.. run function {obj("player/protection")}',
        f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[{near}] run scoreboard players enable @s owca_input',
        f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[tag=!owca_intro,{near}] if function {obj("archive/valid")} run function {obj("archive/introduce")}',
        f'execute if score @s owca_input matches 1.. run function {obj("player/input")}',
@@ -148,11 +150,20 @@ def pack(realm_info, archive):
     fn('player/respawn',
        *(f'execute if score @s owz_realm matches {v["code"]} run return run function {obj("respawn/"+r)}' for r,v in realm_info.items()),
        'scoreboard players set @s owca_death 0','return 0')
+    fn('player/protection',
+       'execute unless dimension minecraft:overworld run return run scoreboard players set @s owz_entry_safe 0',
+       *(f'execute if score @s owz_realm matches {v["code"]} run return run function {obj("protection/"+r)}' for r,v in realm_info.items()),
+       'scoreboard players set @s owz_entry_safe 0')
     for r,v in realm_info.items():
         code=v['code']
         ax,ay,az=v['anchor']
         home=xyz(v['anchor'])
         fn('pad/'+r,*guard(v),'return 1')
+        vicinity=f'x={ax+0.5},y={ay},z={az+0.5},distance=..7'
+        fn('protection/'+r,
+           f'execute unless entity @s[{vicinity}] run return run scoreboard players set @s owz_entry_safe 0',
+           'scoreboard players remove @s owz_entry_safe 1',
+           'effect give @s minecraft:resistance 1 3 true')
         fn('choose/'+r,'scoreboard players set @s owca_input 0',
            'execute unless score #armed owca_gate matches 1 run return 0',
            'execute unless score @s owz_realm matches 0 run return 0',
@@ -169,6 +180,7 @@ def pack(realm_info, archive):
            f'execute in minecraft:overworld store success score @s owca_move run teleport @s {ax+0.5} {ay} {az+0.5} {v["yaw"]} 0',
            'execute unless score @s owca_move matches 1 run return 0',
            f'execute in minecraft:overworld run spawnpoint @s {home} {v["yaw"]}',
+           'scoreboard players set @s owz_entry_safe 80',
            'return 1')
         fn('respawn/'+r,'execute unless score #armed owca_gate matches 1 run return 0',
            f'execute unless score @s owz_realm matches {code} run return 0',

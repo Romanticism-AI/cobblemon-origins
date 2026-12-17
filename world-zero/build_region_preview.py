@@ -15,7 +15,7 @@ from moraine_approach import unpack
 from moltres.ashford_channel import independent_walk
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -51,6 +51,23 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             interior_rooms.extend(tuple(p) for p in site['rooms'])
         interior_count=len(dproof['rooms'])
         jobs.extend(djobs)
+    field_positions=[]
+    field_count=0
+    if fields:
+        fw=json.loads((fields/'Wilderness-Fields-Manifest.json').read_text())
+        fjobs=job_dirs([fields])
+        if fw.get('installed') or fw.get('verified_live') or len(fjobs)!=len(fw['sources']):
+            raise ValueError('Expected the exact offline wilderness field sources')
+        for p in fjobs:
+            raw=p.read_bytes()
+            j=json.loads(raw)['job_id']
+            if sha256(raw).hexdigest()!=fw['sources'][j]['sha256']:
+                raise ValueError(f'Unexpected wilderness job: {j}')
+        field_count=len(fw['visited_waypoints'])
+        if field_count!=3:
+            raise ValueError('Expected one wilderness field per realm')
+        for points in fw['visited_waypoints'].values():field_positions.extend(tuple(p) for p in points)
+        jobs.extend(fjobs)
     neutral_pairs=[
         (neutral/'Threshold-Archive-Neutral-Mask.json',neutral/'Threshold-Archive-Neutral-Job.json'),
         (landmarks/'Redwater-Join-Neutral-Mask.json',landmarks/'Redwater-Join-Neutral-Job.json'),
@@ -67,7 +84,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     milestones=[tuple(anchor) for route in old_proof['verified_emitted_dry_chain'].values()
                 for anchor in route['candidate_anchors'][1:]]
     main=independent_walk(dry,ARCHIVE,sites['stillwing'],
-                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms])
+                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms,*field_positions])
     distances={'stillwing':main['shortest_four_neighbour_steps']}
     distances.update({k:v['approach_steps'] for k, v in
                       zip(('stormlee','emberwell'),main['checked_decision_sites'])})
@@ -88,6 +105,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                    neutral_to_sanctuary_dry_steps=distances,milestone_approaches_reachable=len(milestones),
                    hunt_terrain_pockets=3 if hunts else 0,spawn_rules_activated=False,
                    dungeon_interiors=interior_count,dungeon_chambers_reachable=len(interior_rooms),
+                   wilderness_fields=field_count,wilderness_walk_points=len(field_positions),
                    complete_campaign_runtime=False)
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
@@ -100,6 +118,7 @@ if __name__=='__main__':
     p.add_argument('--java')
     p.add_argument('--hunts',type=Path)
     p.add_argument('--dungeons',type=Path)
+    p.add_argument('--fields',type=Path)
     p.add_argument('--server-jar',type=Path)
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields),indent=2))
