@@ -20,7 +20,7 @@ export function tests(catalog,A) {
   const q=rules.award(p(),1);
   rejects(()=>rules.choose(p(),2,'A'));rejects(()=>rules.choose(q,4,'B'));
   const k=rules.choose(q,2,'B'); eq(k.points,0); rejects(()=>rules.choose(k,2,'A'));eq(rules.read(rules.save(k)),k);
-  rejects(()=>rules.read(rules.save({...k,points:7})));
+  rejects(()=>rules.read(rules.save({...k,points:7})));rejects(()=>rules.read(rules.save({...k,choices:{'02':'B'}})));
  });
  pass('class/type/realm + individual root proof fail closed',()=>{
   const q=rules.award(p(),1), proof={species:'Pidgey',root:true,owner:null,mode:'experimental_only',uuid:'a0000000-0000-4000-a000-000000000001'};
@@ -34,10 +34,10 @@ export function tests(catalog,A) {
  });
  pass('shared epoch pays only attributable engine killer; duplicate and protected blocked',()=>{
   const alice={...p(),uuid:'alice'},bob={...p(),uuid:'bob'},f={active:1,claimed:0};
-  const e={epoch:1,actor:'alice',engineKiller:'alice',inside:true,targetOwned:false,protected:false,dimension:'minecraft:overworld',realm:'Articuno',encounterTag:'frostpine'};
+  const e={epoch:1,actor:'alice',engineKiller:'alice',inside:true,targetOwned:false,protected:false,dimension:'minecraft:overworld',realm:'Articuno',encounterTag:'owzc.foe'};
   eq(rules.settle(f,e,bob),null);
   eq(rules.settle(f,{...e,engineKiller:'bob'},alice),null);
-  for(const bad of [{inside:false},{protected:true},{targetOwned:true},{dimension:'minecraft:the_nether'},{realm:'Moltres'},{epoch:2}])
+  for(const bad of [{inside:false},{protected:true},{targetOwned:true},{dimension:'minecraft:the_nether'},{realm:'Moltres'},{epoch:2},{encounterTag:'wild'}])
    eq(rules.settle(f,{...e,...bad},alice),null);
   const first=rules.settle(f,e,alice);eq([first.ledger.claimed,first.player.level],[1,2]);
   eq(rules.settle(first.ledger,e,alice),null);
