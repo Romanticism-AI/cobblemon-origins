@@ -38,3 +38,14 @@ Tests cover pinned catalogue, provider auth descriptors in actual jars, and
 deterministic wrong owner/slot/identity/root and no-credit cases. There was
 no actual player, ownership session, server launch, approval migration, or
 move behavior tested.
+
+## Private affinity reference, not enabled
+
+The separate affinity deck models the agreed one perfect base family per
+player across F001–F090. A server-held deployment seed and verified character
+UUID yield stable results across reload, realm or catalog formatting. A balance
+floor is an explicit policy input, not a new approved default. No file here
+contains a live seed or reveals the full deck to the client. This pure helper
+does not trust, discover or mutate Minecraft ownership; a future native caller
+must verify it before using the family-specific cap. The current Pidgey provider
+and private Quick Attack lane do not read this model as live affinity.
