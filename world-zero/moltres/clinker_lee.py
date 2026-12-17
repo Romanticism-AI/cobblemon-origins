@@ -188,7 +188,7 @@ def jobs_for(cells,sha,masks):
     parts=defaultdict(dict)
     for p,m in cells.items():
         cx=p[0]//16
-        band='clinker_west' if cx<=-75 else ('clinker_bowl' if cx<=-69 else 'clinker_fan')
+        band='clklee_west' if cx<=-75 else ('clklee_bowl' if cx<=-69 else 'clklee_fan')
         parts[band][p]=m
     out=[]
     for label,ops in sorted(parts.items()):

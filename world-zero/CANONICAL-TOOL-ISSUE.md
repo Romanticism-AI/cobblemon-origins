@@ -1,0 +1,7 @@
+# Private canonical starter gathering tools
+
+Uses the exact canonical court receipts and arrival/class authority; not an alternate suite of combat practice props. After choosing a class at your own sanctuary, use `/trigger owxt_tool` at its verified arrival pad: Stillwing Hand Axe (423210), Stormkeeper Shears (423230), or Ashford Pick (423232). The tools use the original item components, names, issued tags, shared claimant identity counters and existing wear objectives at 12 uses. No goods, XP, food, sales or repair parts are granted. No claim of canonical harvest availability.
+
+The account cannot claim more than one starter tool, even with an older authentic issue tag. Only one empty slot in hotbar/main inventory is eligible; armor/offhand, occupied slots and the ground are never written. Full inventory is harmless and can retry. Adventure, alive, overworld, exact canonical class eligibility and realm, existing pad clearance and support are all required on the actual issue. Disarming or reloading clears pending triggers but retains issued tags and wear. A server crash between inventory update and tag commit is not simulated or claimed to be atomic.
+
+Build inert with `python3 world-zero/canonical_tool_issue.py file.zip` or add `--evidence-root` pointing at the canonical `landmarks` and `neutral` outputs. The full pack starts off and depends on the canonical arrival and class packs. Only a later authorized operator can run `origins_canonical_tool_issue:operator/arm` after both authoritative packs are armed. No live activation, launch or EULA.

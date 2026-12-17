@@ -76,7 +76,15 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     # Verify the emitted world network, independent of the individual source
     # proofs and with the exact same materialized blocks given to Anvil.
     dry={}
-    for source in [*jobs,*(j for _,j in neutral_pairs)]:
+    named_sources={}
+    for source in jobs:
+        info=json.loads(source.read_text())
+        job_id=info['job_id']
+        if job_id in named_sources:
+            raise ValueError(f"Duplicate sparse job {job_id} in {named_sources[job_id].name} and {source.name}")
+        named_sources[job_id]=source
+        dry.update(unpack(info))
+    for _,source in neutral_pairs:
         dry.update(unpack(json.loads(source.read_text())))
     sites={'stillwing':tuple(new_proof['stillwing']['arrival']),
            'stormlee':tuple(new_proof['folded_slate']['court_spawn']),

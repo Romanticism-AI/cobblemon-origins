@@ -33,3 +33,9 @@ test. The separate player runbook lists the remaining observed client cases.
 
 Later canonical gate fixes, route repairs, and drills were parsed offline;
 this recording does not upgrade those changes to live evidence.
+
+A third boot used the same saved disposable instance with the four revised
+OFF packages. The canonical gate and level fixes loaded, the archive physical
+probe passed again, all four gate counters remained zero, authentication
+remained on, and the server saved and stopped with exit status zero. No new
+optional source modules were installed into that smoke instance.

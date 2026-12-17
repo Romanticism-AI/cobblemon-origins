@@ -49,10 +49,27 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         for path in sorted(solo_source.rglob('*')):
             if path.is_file():zip_item(z,path.relative_to(solo_source).as_posix(),path.read_bytes())
     archives=[arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo]
+    client_assets=[]
     if evidence_root:
+        issuer=output/'ORIGINS-Canonical-Tools-OFF.zip'
+        command(ROOT/'canonical_tool_issue.py',issuer,'--evidence-root',evidence_root)
+        archives.append(issuer)
+        art=output/'starter-art'
+        command(ROOT/'regional/build_canonical_starter_art.py','--issuer',issuer,'--out',art)
+        client_assets=[art/n for n in ('ORIGINS-Canonical-Starter-Art.zip','ORIGINS-Canonical-Starter-Blockbench.zip',
+                                      'Canonical-Starter-Art-Proof.json')]
+        workshop=output/'ORIGINS-Canonical-Workshops-OFF.zip'
+        command(ROOT/'canonical_workshops.py',workshop,'--landmarks',landmarks,'--neutral',neutral)
+        archives.append(workshop)
+        timber=output/'ORIGINS-Canonical-Frostpine-OFF.zip'
+        command(ROOT/'canonical_frostpine.py',timber,'--evidence-root',evidence_root)
+        archives.append(timber)
         service=output/'ORIGINS-Canonical-Starter-Service-OFF.zip'
         command(ROOT/'canonical_starter_contracts.py',service,'--evidence-root',evidence_root)
         archives.append(service)
+        repair=output/'ORIGINS-Canonical-Repair-Kit-OFF.zip'
+        command(ROOT/'canonical_repair_kit.py',repair,'--evidence-root',evidence_root)
+        archives.append(repair)
         drills=output/'ORIGINS-Canonical-Drills-OFF.zip'
         command(ROOT/'combat/canonical_drills.py','--proof',evidence_root/'hunts/Frostpine-Hollow-Proof.json',
                 '--job',evidence_root/'hunts/Frostpine-Hollow-Sparse-Job.json','--out',drills)
@@ -68,12 +85,14 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             'live_server':False,'live_client':False,'all_default_gates_unarmed':True,
             'unverified':['authenticated roster issuance','Pokémon battles','boss victory','rewards','respawn playtest'],
             'tested_sites':list(json.loads(placement.read_text())['rooms']),
-            'packs':[path.name for path in archives]}
+            'packs':[path.name for path in archives],
+            'optional_client_assets':[path.name for path in client_assets]}
     (output/'Trial-Verification.json').write_text(json.dumps(report,indent=2)+'\n')
     # Preserve a single downloadable payload without exporting the old Lab
     # reference world, binaries, or duplicate packs.
     with ZipFile(output/'ORIGINS-Private-Canonical-Runtime.zip','x') as z:
         for path in archives:zip_item(z,'datapacks/'+path.name,path.read_bytes())
+        for path in client_assets:zip_item(z,'client-assets/'+path.name,path.read_bytes())
         zip_item(z,'Trial-Verification.json',(output/'Trial-Verification.json').read_bytes())
         zip_item(z,'READ-ARRIVAL.md',(ROOT/'CANONICAL_ARRIVAL.md').read_bytes())
         zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())

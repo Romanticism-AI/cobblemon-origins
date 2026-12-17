@@ -25,3 +25,10 @@ Broader first wilderness surfaces are built separately with
 dry foothill, wetland-shaped and glacial-woodland terrain; they do not
 activate mobs, trees as gathering nodes, PvP or rewards. Cosmetic persistent
 pine foliage is a separate manual pack, not silently inserted into a world.
+
+Later dry wilderness source sets include Hangingwater Cirque (Articuno),
+Galespine Pasture (Zapdos) and Clinker Lee (Moltres), beyond the three
+starter zones. The continental archive combines all six against the same
+territorial mask, validates distinct source IDs without overwriting terrain,
+and checks their approach waypoints on the merged blocks. This is still not
+a fully populated, playable campaign.
