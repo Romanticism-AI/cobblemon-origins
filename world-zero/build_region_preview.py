@@ -18,6 +18,7 @@ from moltres.ashford_channel import independent_walk
 from moltres.emberwell_firecrest import compose as emberwell_firecrest
 from moltres.ember_scrape_wayfinding import compose as ember_wayfinding
 from moltres.scoria_survey_gantry import compose as scoria_survey
+from zapdos.stormlee_rainshoe import compose as stormlee_rainshoe
 from zapdos.rushwater_chalk_scar import compose as rushwater_chalk_scar
 from zapdos.rushwater_floodscar import compose as rushwater_floodscar
 from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
@@ -105,6 +106,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     firecrest=emberwell_firecrest(continent/'Continental-Masks.json.gz',
                                  landmarks/'emberwell_court.json',landmarks/'Emberwell-Court-Proof.json',dry)
     dry.update(unpack(firecrest[0]))
+    rainshoe=stormlee_rainshoe(continent/'Continental-Masks.json.gz',
+                              landmarks/'Stormlee-Court-Sparse-Job.json',landmarks/'Stormlee-Court-Proof.json',dry)
+    dry.update(unpack(rainshoe[0]))
     overlay=None
     if hunts:
         overlay=ember_wayfinding(continent/'Continental-Masks.json.gz',
@@ -154,6 +158,9 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     del dry
     with TemporaryDirectory(prefix='origins-native-wayfinding-') as tmp:
         export_jobs=list(jobs)
+        drain=Path(tmp)/'Stormlee-Rainshoe-Sparse-Job.json'
+        drain.write_text(json.dumps(rainshoe[0],separators=(',',':'))+'\n')
+        export_jobs.append(drain)
         wind=Path(tmp)/'Stillwing-Windlip-Sparse-Job.json'
         wind.write_text(json.dumps(windlip[0],separators=(',',':'))+'\n')
         export_jobs.append(wind)
@@ -194,6 +201,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     if stormlee_route:summary[STORMLEE_TRAIL]=stormlee_route
     summary['stillwing_windlip']=windlip[1]
     summary['emberwell_firecrest']=firecrest[1]
+    summary['stormlee_rainshoe']=rainshoe[1]
     if overlay:summary['hunt_wayfinding']=overlay[1]
     if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if chalk:summary['rushwater_chalk_scar']=chalk[1]

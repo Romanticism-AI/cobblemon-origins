@@ -63,5 +63,17 @@ reviewed field positions was fixture setup, not a walk. Each reached level 3
 without operator-issued XP. This is not the full profession economy or a
 Cobblemon playtest.
 
+Vanilla protocol clients have reached level 10 and retained 45 earned XP
+after reconnect in all three realms. Each used its own seven source-bound
+recognition stops after the paid first service; early and repeated stops did
+not award XP. This validates the level curve and the recognition ledger,
+not a walk between checkpoints, multiplayer mechanics, guardian victory or
+Cobblemon combat. The independent Rift Ring diagnostic was also exercised
+on a real level-3 Mage bot with no signed native bond and no ring. It showed
+both missing conditions; two attempts were denied without movement,
+inventory change or cooldown. No equipped ring under legitimate ownership
+has been demonstrated, and there is still no acquisition or Ring slot
+authority in this private module.
+
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

@@ -22,21 +22,23 @@ import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
 import { reedglassDatum } from './reedglass_datum.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
-import { zapdosExpedition } from './zapdos_expedition.mjs'
+import { zapdosExpedition, moltresExpedition } from './zapdos_expedition.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
+import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
 
 const [rawRoot, output, mode] = process.argv.slice(2)
 const aimOnly = mode === '--hunter-aim-only'
 const priestOnly = mode === '--priest-sanctuary-only'
 const talentsOnly = mode === '--level-ten-talents-only'
-const moltresServiceOnly = mode === '--moltres-service-only'
+const moltresExpeditionOnly = mode === '--moltres-expedition-only'
+const moltresServiceOnly = mode === '--moltres-service-only' || moltresExpeditionOnly
 const zapdosExpeditionOnly = mode === '--zapdos-expedition-only'
 const zapdosServiceOnly = mode === '--zapdos-service-only' || zapdosExpeditionOnly
 const riftOnly = mode === '--rift-profile-only'
 const focused = aimOnly || priestOnly || talentsOnly || moltresServiceOnly || zapdosServiceOnly || riftOnly
 assert.ok(rawRoot && output && (process.argv.length === 4 || (process.argv.length === 5 && focused)),
-  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only]')
+  'run.mjs FRESH_FIXTURE REPORT_JSON [--hunter-aim-only|--priest-sanctuary-only|--level-ten-talents-only|--moltres-service-only|--moltres-expedition-only|--zapdos-service-only|--zapdos-expedition-only|--rift-profile-only]')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -92,6 +94,24 @@ async function waitUntil(predicate, label, ms = 15000) {
   throw Error(`Timeout: ${label}`)
 }
 const consoleLine = (from, match, label, ms) => waitUntil(() => lines.slice(from).find(match), label, ms)
+let stanceWitness=0
+async function confirmStance(name, coords) {
+  assert.match(name, /^[A-Za-z0-9_]{1,16}$/)
+  assert.equal(coords.length, 3)
+  assert.ok(coords.every(Number.isFinite), 'invalid fixture stance')
+  const label = 'QA_READONLY_STANCE_' + ++stanceWitness
+  const [x,y,z] = coords
+  const from = lines.length
+  let last = 0
+  await waitUntil(() => {
+    if (lines.slice(from).some(l => l.endsWith('[Server] ' + label))) return true
+    if (Date.now() - last >= 300) {
+      last = Date.now()
+      command(`execute in minecraft:overworld if entity @a[name=${name},gamemode=adventure,x=${x},y=${y},z=${z},distance=..0.35] run say ${label}`)
+    }
+    return false
+  }, `native fixture stance ${name} ${coords.join(' ')}`, 12000)
+}
 async function score(player, objective) {
   assert.match(player, /^[a-zA-Z0-9#_]+$/)
   assert.match(objective, /^[a-zA-Z0-9_]+$/)
@@ -244,6 +264,21 @@ try {
       bot.off('spawn', onSpawn)
     }
   }
+  const verifySurveyFloor = async (x,y,z,floor) => {
+    assert.ok([x,y,z].every(Number.isInteger) && /^[a-z_]+$/.test(floor))
+    const from = lines.length
+    const stamp = `QA_NATIVE_SURVEY_FLOOR_${x}_${y}_${z}`
+    // Server terrain arrives asynchronously after a cross-region teleport.
+    let nextProbe = 0
+    await waitUntil(() => {
+      if (lines.slice(from).some(line => line.endsWith(stamp))) return true
+      if (Date.now() >= nextProbe) {
+        command(`execute in minecraft:overworld if loaded ${x} ${y} ${z} if block ${x} ${y-1} ${z} minecraft:${floor} run say ${stamp}`)
+        nextProbe = Date.now() + 250
+      }
+      return false
+    }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
+  }
   if (moltresServiceOnly) {
     const [username, , , home] = realms[2]
     const { bot } = await adopt(...realms[2])
@@ -256,7 +291,32 @@ try {
     assert.equal(await score(username, 'owxw_r3'), 4)
     assert.equal(await score(username, 'owrh_uses3'), 10)
     receipt.checks.moltresFirstService.persistedOnReconnect = true
-    await quitBot(again.bot, username)
+    if (moltresExpeditionOnly) {
+      // This rehearsal does not register the solo bridge's objectives.
+      // Observe that fact without creating state or arming admission.
+      const observeSoloDormant = async () => {
+        const from = lines.length
+        command(`scoreboard players get ${username} osa_state`)
+        await consoleLine(from, line => line.includes("Unknown scoreboard objective 'osa_state'"), 'solo admission objective stays unregistered')
+      }
+      await observeSoloDormant()
+      receipt.checks.moltresExpedition = await moltresExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor: verifySurveyFloor })
+      await quitBot(again.bot, username)
+      const returnee = joinBot(username)
+      await returnee.awaiting(() => returnee.spawned() && near(returnee.bot, home), 'survey rejoin at Emberwell')
+      assert.equal(await score(username, 'owzp_lv'), 10)
+      assert.equal(await score(username, 'owzp_xp'), 45)
+      assert.equal(await score(username, 'owzp_pt'), 9)
+      assert.equal(await score(username, 'owsuv_step'), 7)
+      assert.equal(await score(username, 'owxw_r3'), 4)
+      assert.equal(await score(username, 'owrh_uses3'), 10)
+      for (const objective of ['ocs_nonce','ocs_stage','ocs_seen'])
+        assert.equal((await score(username, objective)) ?? 0, 0)
+      await observeSoloDormant()
+      receipt.checks.moltresExpedition.soloAdmissionUnregistered = true
+      receipt.checks.moltresExpedition.persistedOnReconnect = true
+      await quitBot(returnee.bot, username)
+    } else await quitBot(again.bot, username)
   }
   if (zapdosServiceOnly) {
     const [username, , , home] = realms[1]
@@ -272,22 +332,7 @@ try {
     assert.equal(await score(username, 'owrh_uses2'), 11)
     receipt.checks.zapdosFirstService.persistedOnReconnect = true
     if (zapdosExpeditionOnly) {
-      const verifyFloor = async (x,y,z,floor) => {
-        assert.ok([x,y,z].every(Number.isInteger) && /^[a-z_]+$/.test(floor))
-        const from = lines.length
-        const stamp = `QA_ZAPDOS_NATIVE_FLOOR_${x}_${y}_${z}`
-        // Server terrain arrives asynchronously after a cross-region teleport.
-        let nextProbe = 0
-        await waitUntil(() => {
-          if (lines.slice(from).some(line => line.endsWith(stamp))) return true
-          if (Date.now() >= nextProbe) {
-            command(`execute in minecraft:overworld if loaded ${x} ${y} ${z} if block ${x} ${y-1} ${z} minecraft:${floor} run say ${stamp}`)
-            nextProbe = Date.now() + 250
-          }
-          return false
-        }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
-      }
-      receipt.checks.zapdosExpedition = await zapdosExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor })
+      receipt.checks.zapdosExpedition = await zapdosExpedition({ bot: again.bot, home, command, enable, score, check: assert.ok, waitUntil, verifyFloor: verifySurveyFloor })
       await quitBot(again.bot, username)
       const returnee = joinBot(username)
       await returnee.awaiting(() => returnee.spawned() && near(returnee.bot, home), 'survey rejoin at Stormlee')
@@ -347,7 +392,7 @@ try {
     const home = realms[0]
     const { bot } = await adopt(...home)
     receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
-    receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
+    receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil, confirmStance })
     const branch = await levelTenTalent({ bot, score, waitUntil })
     await quitBot(bot, bot.username)
     const returned = joinBot(home[0])
@@ -363,11 +408,12 @@ try {
     const { bot, awaiting } = await adopt(username, code, name, position, roleId, role)
     receipt.checks[name] = { realmBefore: 0, realmAfter: code, home: position, class: role, level: 1, starterSlot: 1, reselectDenied: true }
     if (code === 1) receipt.checks.stillwingWindlip = await stillwingWindlip({ bot, command, check: assert.ok, waitUntil })
+    if (code === 2) receipt.checks.stormleeRainshoe = await stormleeRainshoe({ bot, command, check: assert.ok, waitUntil })
     if (code === 3) receipt.checks.emberwellFirecrest = await emberwellFirecrest({ bot, command, check: assert.ok, waitUntil })
     receipt.checks[name].fallRespawn = await verifyHomeRespawn(bot, awaiting, username, code, name, position, roleId)
     if (code === 1) {
       receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
-      receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil })
+      receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil, confirmStance })
       const rival = await adopt('QAArticuno2', code, name, position, roleId, role)
       receipt.checks.frostpineContention = await frostpineContention({ bot, rival: rival.bot, command, score, check: assert.ok, waitUntil })
       await quitBot(rival.bot, 'QAArticuno2')

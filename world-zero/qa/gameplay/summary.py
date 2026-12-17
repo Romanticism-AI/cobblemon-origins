@@ -41,6 +41,7 @@ def summary(vanilla, fabric):
         ('stormleeFirstHuntWalk', 'Stormlee: tramo a pie al Levee Desk, sin salto ni XP', None),
         ('reedglassDatum', 'Reedglass: baliza en línea de visión desde dos puntos del camino', None),
         ('rushwaterFloodscar', 'Rushwater: marca visible desde tres posiciones nativas', None),
+        ('stormleeRainshoe', 'Stormlee: altar original conservado y borde de la bajada visible', None),
         ('stillwingWindlip', 'Stillwing: altar original y borde visible de la salida oeste', None),
         ('emberwellFirecrest', 'Emberwell: cabeza y dos alas visibles desde llegada y patio', None),
         ('gantryWalk', 'Cinder Survey Gantry: caminata de ida y vuelta', None),
@@ -92,6 +93,12 @@ def summary(vanilla, fabric):
                           and len(witnesses) == 3
                           and all(isinstance(row, dict) and row.get('firstHitTie') is True
                                   and row.get('lookAwayRejected') is True for row in witnesses))
+            elif key == 'stormleeRainshoe':
+                rows_seen = case.get('views')
+                seen = {row.get('from'): row.get('exactTargetsSeen') for row in rows_seen
+                        if isinstance(row, dict)} if isinstance(rows_seen, list) else {}
+                passed = (case.get('originalAltarBlocksObserved') == 4
+                          and seen == {'courtApproach':1, 'gate':1})
             elif key == 'stillwingWindlip':
                 rows_seen = case.get('views')
                 seen = {row.get('from'): row.get('exactTargetsSeen') for row in rows_seen

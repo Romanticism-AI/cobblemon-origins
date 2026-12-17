@@ -22,7 +22,7 @@ const ICE={
 };
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-export async function iceglassOptics({bot,command,score,check,enable,waitUntil}) {
+export async function iceglassOptics({bot,command,score,check,enable,waitUntil,confirmStance}) {
   check(bot.username===BOT,'only the disposable Articuno QA actor');
   const read=k=>score(BOT,k);
   const before=await read('owzp_pt');
@@ -33,8 +33,9 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil})
     await command(`tp ${BOT} ${x+.5} ${y} ${z+.5}`);
     await waitUntil(()=> {
       const p=bot.entity?.position;
-      return p && Math.hypot(p.x-x-.5,p.y-y,p.z-z-.5)<.4;
+      return p && bot.entity.onGround && Math.hypot(p.x-x-.5,p.y-y,p.z-z-.5)<.35;
     },`physical feet ${x} ${y} ${z}`);
+    await confirmStance(BOT,[x+.5,y,z+.5]);
     await sleep(450);
   }
   async function aim(target) {

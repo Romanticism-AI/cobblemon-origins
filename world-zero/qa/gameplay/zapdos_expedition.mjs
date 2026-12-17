@@ -1,6 +1,6 @@
-// Coordinates match realm 2 of canonical_exploration_xp.binding (Firecrest).
+// Coordinates match realms 2 and 3 of canonical_exploration_xp.binding.
 // Console positions the bot only and operates the test gate, not its ledger.
-const STOPS = [
+const ZAPDOS = [
   {name:'Reedglass Sluice', feet:[1534,69,672], floor:'stone_bricks'},
   {name:'Reedglass Sluice', feet:[1520,68,667], floor:'stone_bricks'},
   {name:'Reedglass Sluice', feet:[1509,69,672], floor:'stone_bricks'},
@@ -9,12 +9,25 @@ const STOPS = [
   {name:'Fulgar Runworks', feet:[2417,113,227], floor:'stone_bricks'},
   {name:'Fulgar Runworks', feet:[2425,113,238], floor:'tuff_bricks'},
 ];
+const MOLTRES = [
+  {name:'Cinderline Quarry', feet:[-1755,96,1249], floor:'tuff_bricks'},
+  {name:'Cinderline Quarry', feet:[-1727,94,1247], floor:'polished_tuff'},
+  {name:'Cinderline Quarry', feet:[-1698,95,1249], floor:'blackstone'},
+  {name:'Blackglass Hoist', feet:[-1208,101,2053], floor:'andesite'},
+  {name:'Blackglass Hoist', feet:[-1223,96,2024], floor:'polished_tuff'},
+  {name:'Blackglass Hoist', feet:[-1198,92,1991], floor:'blackstone'},
+  {name:'Blackglass Hoist', feet:[-1175,101,2071], floor:'tuff'},
+];
 const XP = [3,6,10,15,21,28,36,45];
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 
-export async function zapdosExpedition({bot, home, command, enable, score, check, waitUntil, verifyFloor}) {
-  const username = 'QAZapdos';
-  check(bot.username===username&&bot.game.gameMode==='adventure','only the unprivileged native Zapdos profile');
+export const zapdosExpedition = context => expedition(context, {username:'QAZapdos',realm:2,uses:11,stops:ZAPDOS});
+export const moltresExpedition = context => expedition(context, {username:'QAMoltres',realm:3,uses:10,stops:MOLTRES,
+  dungeonRooms:['cinderline','blackglass']});
+
+async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor},
+                          {username, realm, uses, stops, dungeonRooms=[]}) {
+  check(bot.username===username&&bot.game.gameMode==='adventure','only the unprivileged native realm profile');
   const value=obj=>score(username,obj);
   async function expect(step) {
     check(((await value('owsuv_step'))??0)===step,'survey ledger matches the actual expected step');
@@ -40,34 +53,43 @@ export async function zapdosExpedition({bot, home, command, enable, score, check
         'native survey guide: '+mustInclude.join(' | '));
     } finally { bot.off('messagestr',collect); }
   }
-  check(await value('owxw_r2')===4&&await value('owxw_xp_step')===3,'survey follows distinct legitimately paid first service');
+  check(await value('owxw_r'+realm)===4&&await value('owxw_xp_step')===3,'survey follows distinct legitimately paid first service');
+  async function noDungeonAuthority() {
+    if(!dungeonRooms.length) return;
+    check(await score('#armed','ocs_ctl')===0,'room authority remained disabled');
+    for (const room of dungeonRooms) check(await score('#room_'+room,'ocs_ctl')===0,'room was not armed by surveying '+room);
+    for (const objective of ['ocs_nonce','ocs_stage','ocs_seen'])
+      check(((await value(objective))??0)===0,'no admission ticket or room stage earned while surveying');
+  }
+  await noDungeonAuthority();
   check(await score('#survey','owsuv_gate')===0,'survey gate off by default');
   await expect(0);
   await guide(['The survey is inactive.']);
-  await place(STOPS[0]);
+  await place(stops[0]);
   await sleep(850);
   await expect(0);
 
   // Arm away from valid checkpoint 1; stage 2 must not grant at level 3.
-  await place(STOPS[1]);
+  await place(stops[1]);
   await enable('origins_canonical_survey:operator/arm');
-  await guide(['Checkpoint 1/7','Reedglass Sluice',STOPS[0].feet.join(', '),'Reconnaissance only.']);
+  await guide(['Checkpoint 1/7',stops[0].name,stops[0].feet.join(', '),'Reconnaissance only.']);
   await sleep(850);
   await expect(0);
 
-  for (const [i,stop] of STOPS.entries()) {
+  for (const [i,stop] of stops.entries()) {
     if(i) await guide([`Checkpoint ${i+1}/7`,stop.name,stop.feet.join(', '),'Reconnaissance only.']);
     await place(stop);
-    await waitUntil(async()=>await value('owsuv_step')===i+1,'authenticated-to-fixture survey step '+(i+1));
+    await waitUntil(async()=>await value('owsuv_step')===i+1,'native survey step '+(i+1));
     await expect(i+1);
   }
   await guide(['All seven survey checkpoints are recorded.']);
-  await place(STOPS[0]);
+  await place(stops[0]);
   await sleep(850);
   await expect(7);
-  check(await value('owrh_uses2')===11,'recognition did not change the repaired shears');
+  check(await value('owrh_uses'+realm)===uses,'recognition did not change the repaired tool');
+  await noDungeonAuthority();
   await at(home);
-  return {checkpoints:STOPS.length, firstSite:STOPS[0].name, secondSite:STOPS[6].name,
+  return {checkpoints:stops.length, firstSite:stops[0].name, secondSite:stops[6].name,
     initiallyDisabled:true, skippedStepDenied:true, replayDenied:true, level:10,xp:45,unspentTalentPoints:9,
-    xpInjected:false, dungeonClear:false, guardianVictory:false, operatorWaypointPlacement:true, routeWalked:false};
+    ...(dungeonRooms.length?{dungeonAuthorityUnchanged:true}:{}),xpInjected:false, dungeonClear:false, guardianVictory:false, operatorWaypointPlacement:true, routeWalked:false};
 }

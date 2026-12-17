@@ -263,12 +263,25 @@ jobs:
           path: world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Pin one verified Mojang server for all disposable Vanilla suites
+        run: |
+          PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-official-vanilla.jar" <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from verify_with_minecraft import SERVER_SHA256, server
+          payload = server()
+          if sha256(payload).hexdigest() != SERVER_SHA256:
+              raise SystemExit("Official Minecraft server checksum mismatch")
+          with Path(sys.argv[1]).open("xb") as stream:
+              stream.write(payload)
+          PY
       - name: Exercise the world with unprivileged Minecraft protocol bots
         run: |
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
           bash world-zero/qa/gameplay/test.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-vanilla-bot-proof.json"
+            "$RUNNER_TEMP/origins-vanilla-bot-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -280,7 +293,7 @@ jobs:
         run: |
           bash world-zero/qa/gameplay/test_hunter_aim.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-hunter-aim-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-hunter-aim-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -292,7 +305,7 @@ jobs:
         run: |
           bash world-zero/qa/gameplay/test_priest_sanctuary.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-priest-sanctuary-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-priest-sanctuary-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -304,7 +317,7 @@ jobs:
         run: |
           bash world-zero/qa/gameplay/test_level_ten_talent.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-level-ten-talent-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-level-ten-talent-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -312,23 +325,23 @@ jobs:
           path: ${{ runner.temp }}/origins-level-ten-talent-proof.json
           retention-days: 14
           if-no-files-found: warn
-      - name: Complete the paid Moltres service in a disposable vanilla fixture
+      - name: Complete the paid Moltres service and reconnaissance in disposable Vanilla
         run: |
-          bash world-zero/qa/gameplay/test_moltres_service.sh \
+          bash world-zero/qa/gameplay/test_moltres_expedition.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-moltres-first-service-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-moltres-expedition-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ORIGINS-Vanilla-Moltres-First-Service-Evidence
-          path: ${{ runner.temp }}/origins-moltres-first-service-proof.json
+          name: ORIGINS-Vanilla-Moltres-Expedition-Evidence
+          path: ${{ runner.temp }}/origins-moltres-expedition-proof.json
           retention-days: 14
           if-no-files-found: warn
       - name: Complete the paid Zapdos service and reconnaissance in disposable Vanilla
         run: |
           bash world-zero/qa/gameplay/test_zapdos_expedition.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-zapdos-expedition-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-zapdos-expedition-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -340,7 +353,7 @@ jobs:
         run: |
           bash world-zero/qa/gameplay/test_rift_profile.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
-            "$RUNNER_TEMP/origins-rift-profile-denied-proof.json" - --accept-eula-for-this-fixture
+            "$RUNNER_TEMP/origins-rift-profile-denied-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar" --accept-eula-for-this-fixture
       - uses: actions/upload-artifact@v4
         if: always()
         with:
