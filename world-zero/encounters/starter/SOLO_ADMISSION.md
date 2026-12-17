@@ -76,3 +76,7 @@ guardianes, combate, huevo, facción, loot, XP o misión.
 offline, fraude de firma, niveles/reinos, vigencia y muerte/retorno,
 agotamiento y colisión. Las pruebas de sintaxis Mojang no ejecutan una
 partida, autentican un operador ni validan un cliente conectado.
+
+La admisión en Anvil exige #armed owca_gate=1, además de las propias flags y
+las tres columnas comprobadas. No escribe ni lee el antiguo #build owz_state
+ni falsea una prueba de instalación.

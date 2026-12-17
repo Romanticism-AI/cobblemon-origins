@@ -112,3 +112,9 @@ acreditar cada control. Se permite reconocimiento solo o en dupla del
 mismo perfil, pero **ninguno** acredita un rito de huevo, derrota Alfa,
 propiedad de facción ni recompensa. Crosswind, las lentes y los ritos
 anteriores no reciben ni consultan los objetivos de estos recorridos.
+
+**Canonical gate.** The dispatcher and geometry verification require the armed
+origins_canonical_arrival objective #armed owca_gate=1, in addition to the
+independently armed/verified room controller and site flag. The baked Anvil
+save does not initialize old Lab #build owz_state. Do not mint it or substitute
+the Lab controller.

@@ -92,6 +92,7 @@ def test_policy(placements):
             _,realm,lv=SITES[site]
             assert f'owz_realm={realm},owzp_lv={lv}..10' in fn and 'minecraft:overworld' in fn
             assert fn.count('if block ')>=9 and '#mirror osa_state' in fn
+            assert '#armed owca_gate matches 1' in fn and '#build owz_state' not in fn
             assert 'scoreboard players set @s ocs_size 1' in fn and 'scoreboard players set @s ocs_role 1' in fn
             assert 'function origins_starter:authority/admit' in fn
             assert 'cts_party' not in fn
