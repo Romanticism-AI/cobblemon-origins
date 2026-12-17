@@ -132,6 +132,11 @@ def report(districts):
             'realms_activated':[],'client_verified':False}
 
 
+def placement_token(d):
+    material=json.dumps([d.name,d.realm,d.origin,d.size,d.digest],separators=(',',':'))
+    return int.from_bytes(sha256(material.encode()).digest()[:4],'big',signed=True)
+
+
 def compile_districts(districts):
     files={'pack.mcmeta':json.dumps({'pack':{'pack_format':48,'description':'World Zero | inactive district previews'}})+'\n',
            'data/minecraft/tags/function/load.json':json.dumps({'values':[f'{NS}:load']})+'\n'}
@@ -141,7 +146,7 @@ def compile_districts(districts):
         fnset.add(path)
         files[f'data/{NS}/function/{path}.mcfunction']='\n'.join(lines)+'\n'
     ow='execute in minecraft:overworld '
-    init=['scoreboard objectives add owzm_stage dummy','scoreboard players add #lock owzm_stage 0']
+    init=['scoreboard objectives add owzm_stage dummy','scoreboard objectives add owzm_proof dummy','scoreboard players add #lock owzm_stage 0']
     for d in districts:
         if d.status!='preview':continue
         p=d.geometry;ox,oz=d.origin
@@ -167,6 +172,7 @@ def compile_districts(districts):
             'scoreboard players set #lock owzm_stage 1',
             'scoreboard players set #errors owzm_stage 0',
             f'scoreboard players set {holder} owzm_stage 1',
+            f'scoreboard players reset {holder} owzm_proof',
             schedule(open_stage('preflight',0)),
         ])
         fn(f'{pro}/reject',[
@@ -177,6 +183,7 @@ def compile_districts(districts):
             'scoreboard players set #lock owzm_stage 0',
             f'execute if score #errors owzm_stage matches 1.. run scoreboard players set {holder} owzm_stage 3',
             'execute if score #errors owzm_stage matches 1.. run return 0',
+            f'scoreboard players set {holder} owzm_proof {placement_token(d)}',
             f'scoreboard players set {holder} owzm_stage 2','return 1',
         ])
         for k,strip in enumerate(windows):
