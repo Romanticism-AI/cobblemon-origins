@@ -51,6 +51,7 @@ const MODES = Object.freeze({
   moraineCampaignOnly: '--moraine-campaign-only',
   whiteoutLeeLoopOnly: '--whiteout-lee-loop-only',
   whiteoutOnly: '--whiteout-roost-only',
+  iceglassCampaignOnly: '--iceglass-campaign-only',
   iceglassShoulderOnly: '--iceglass-shoulder-only',
   ashenCrownCollapseOnly: '--ashen-crown-collapse-only',
   reviewedTerrainPairOnly: '--reviewed-terrain-pair-only',

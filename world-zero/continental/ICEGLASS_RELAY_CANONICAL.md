@@ -22,3 +22,27 @@ stripe and twelve recessed lights identify the return even after it turns
 across the ridge. The exporter validates return access from all three halls with
 the front lip removed in the test only. No statement is made about ambient
 brightness in a live client.
+
+## Focused Iceglass campaign circuit
+
+The private circuit scenario uses the exact previously reviewed terrain
+triple, unchanged. It starts at the last signed upper Hangingwater ridge
+before the calving descent, passes both old/front contacts, Prism Landing,
+the west lens wing and High Relay, then returns along the separate cyan
+inspection route and both east contacts. The two exterior legs merge
+only on the old trail where they climb back to the original ridge.
+
+```sh
+world-zero/qa/gameplay/test_iceglass_campaign_loop.sh EXACT_TRIPLE_REHEARSAL \
+  Iceglass-Relay-Geometry-Proof.json REPORT_JSON PINNED_MOJANG_1_21_1 \
+  --accept-eula-for-this-fixture
+```
+
+The plan derives 127 edges to High Relay and 141 edges back from the
+actual signed terrain and exact region bytes. It checks cardinals,
+native materials and rise clearance offline. The focused native test
+requires grounded player movement from one disclosed setup placement,
+four actual first-hit and look-away block rays, the same profile and
+gates, and clean shutdown. It deliberately verifies only one lens-wing
+route, without activating the separate optical exercise, any dungeon
+admission, guardians, rewards, authentication, or a graphical client.

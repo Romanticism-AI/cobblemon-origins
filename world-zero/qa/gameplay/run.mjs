@@ -2,7 +2,9 @@ import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
 import assert from 'node:assert/strict'
 import { frostpineForagingWalk } from './frostpine_foraging_walk.mjs'
 import { parseScenario } from './scenarios.mjs'
+import { inspectStagedMigration,workshopScope } from './moltres_migration_pin.mjs'
 import { ashenCrownCollapseWalk } from './ashen_crown_collapse_walk.mjs'
+import { iceglassCampaignLoop } from './iceglass_campaign_loop.mjs'
 import { iceglassShoulderWalk } from './iceglass_shoulder_walk.mjs'
 import { ownedRestart, earnedBeforeStop, profileAfterRestart } from './profile_restart.mjs'
 import { createHash } from 'node:crypto'
@@ -77,7 +79,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -92,9 +94,9 @@ const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === ha
 if (mixedWorkshopOnly || forgeSampleOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
-const expectedReserve='264116552cdc3b458d3d8ec79adeab479295bf2794eb204c5c951fe9db1b97fd'
-assert.equal(reserveHash===expectedReserve,reserveOnly,'exact optional workshop overlay requires explicit reserve mode')
-if(reserveOnly) assert.ok(mixedWorkshopOnly,'reserve mode requires exact source')
+const migrationOnly=process.env.ORIGINS_MOLTRES_MIGRATION_QUALIFICATION==='1'
+workshopScope({sourceHash:hash,workshopHash:reserveHash,reserveOnly,migrationOnly,focused,mixedWorkshopOnly})
+const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
 const forgeSamplePack='ORIGINS-Private-Forge-Sample-OFF.zip'
 if(forgeSampleOnly) {
@@ -107,6 +109,14 @@ function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
 
+const iceglassCampaignMarker=input('Iceglass-Campaign-Plan.json')
+let iceglassCampaignRoute
+if(iceglassCampaignOnly) {
+  iceglassCampaignRoute=JSON.parse(readFileSync(iceglassCampaignMarker,'utf8'))
+  assert.equal(iceglassCampaignRoute.sourceSha256,hash)
+} else {
+  assert.throws(()=>lstatSync(iceglassCampaignMarker),{code:'ENOENT'},'Iceglass plan requires focused mode')
+}
 const moraineCampaignMarker=input('Moraine-Campaign-Plan.json')
 let moraineCampaignRoute
 if(moraineCampaignOnly) {
@@ -233,10 +243,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly,source:hash,proof:regionProof,
+verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
+assert.equal(Boolean(ashenCollapse),reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -248,7 +258,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
+assert.equal(Boolean(iceglassShoulder),reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -397,6 +407,12 @@ for(const [label,,candidate] of gatheringPacks) {
 }
 const restart = profileRestartOnly ? ownedRestart(root,world,hash) : null
 
+if(process.env.ORIGINS_MOLTRES_MIGRATION_PREFLIGHT==='1') {
+  assert.ok(migrationOnly,'migration preflight requires explicit candidate scope')
+  console.log(JSON.stringify({dryRunnerPreflight:true,...migrationProof,nativeServerStarted:false}))
+  process.exit(0)
+}
+
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -515,7 +531,8 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
-  scope: focused ? mode.slice(2) : 'full-vanilla-core',
+  scope: migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
+  ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -1244,6 +1261,12 @@ try {
       bothWalksInOnePrivateFixture:true, realms:['Articuno','Moltres'],
       galespineIncluded:false, defaultGatesOrProgressChanged:false,
     }
+  }
+  if(iceglassCampaignOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.iceglassCampaign=await iceglassCampaignLoop({bot,command,score,check:assert.ok,waitUntil,
+      consoleLine,logIndex:()=>lines.length,plan:iceglassCampaignRoute})
+    await quitBot(bot,bot.username)
   }
   if(moraineCampaignOnly) {
     const {bot}=await adopt(...realms[0])
