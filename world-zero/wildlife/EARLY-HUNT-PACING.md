@@ -92,3 +92,26 @@ away from the signed treads decreased from 1,467 to 1,218 columns.
 pixel count or geometry alone. Keep the original route; the next useful
 quality work is at a sanctuary or a distinctly legible new landform,
 not a third patch to force a hunt here.
+
+### Ashford foreground: do not use a detached bank as a habitat
+
+Later matched player-eye reviews reproduced one cause in **the exact
+staged save**, not just in a screenshot: the Overworld preset generates
+air in unfinished columns, so adding a strip beside the road can expose
+an apparent floating edge even when its internal slopes are dry and
+playable. The distant grey sky in the offline renderer is not evidence
+about client fog or the final world generator. At the near bend, the
+original route still has a genuine basalt shoulder roughly 698 edges
+from Ember Scrape and 1,159 from Cinderline.
+
+Further designs attached the footing to that basalt rather than using
+an isolated mound. The broadest analysis covered a tapered envelope
+of 8,407 columns, preserved the 1,307 old occupied columns, and tested
+a continuous foundation on the 7,100 empty columns. It still gave
+sharp fins in the forward view, a grey end aperture at the drainage
+turn and a repetitive terrace in the reverse view. The tests preserved
+the 1,857-edge through route and the known Copper hosts but did not
+make a natural or discoverable hunt. These trials remain out of the
+release. Only reconsider this site once a coherent continuous slope
+frames the wash from normal walking height; do not add markers, mobs or
+loot to compensate for a hidden approach.

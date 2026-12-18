@@ -55,7 +55,7 @@ class NarrativeCoverage(unittest.TestCase):
                 rows=index['items']
                 self.assertEqual(rows['loom_bow_pull2']['firstRead']['state'],'recognized-in-sampled-slots')
                 self.assertEqual(rows['stonefist_gauntlets']['firstRead']['state'],'split-recognition')
-                self.assertEqual(rows['lullaby_microphone']['firstRead']['state'],'unkeyed-in-this-bundle')
+                self.assertEqual(rows['lullaby_microphone']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['wickglass_lantern']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['ashford_pick']['firstRead']['state'],'recognized-in-sampled-slots')
                 self.assertEqual(rows['stormkeeper_shears']['firstRead']['state'],'recognized-in-sampled-slots')

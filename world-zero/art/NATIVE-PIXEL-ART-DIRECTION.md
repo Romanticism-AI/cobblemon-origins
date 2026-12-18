@@ -242,7 +242,7 @@ For the exported `Study-Index.json`, carry a sampled first-read only
 when the saved study's full RGBA hash matches the reviewed drawing.
 This prevents a nicer candidate board from silently endorsing another
 asset with the same item name. The tall-draw Loom conclusion is bound
-to its actual pixels and not the other bow poses. The detached microphone review variants were pixel-checked against the
+to its actual pixels and not the other bow poses. The earlier side-view microphone drafts were pixel-checked against the
 export and did not match its bytes; their judgments are not transferred.
 Unkeyed does not mean passed or failed. No first-read status installs a
 texture or replaces watching the item in an actual client.
@@ -285,3 +285,9 @@ and a small open resonance loop. A blind light slot read was a hanging
 strap instead of a lobster; the dark slot remained feather/tag-like.
 This drawing ships only as a separate workshop comparison, not the main
 F010 study, binding or a change to the Blockbench model.
+
+The frontal F002 mesh study is now the source-only inventory entry: one
+reader recognized a vintage microphone on both backgrounds; another
+saw a framed mirror and sometimes a microphone. A newer diagonal grille
+looked like a wand or club on dark and was not selected. No model,
+selector, effect or client pose has changed.

@@ -31,6 +31,8 @@ jobs:
           python3 -m unittest discover -s world-zero -p "test_canonical_*.py"
           python3 world-zero/test_moltres_repair_reserve.py
           python3 world-zero/test_starter_service_protected_payment.py
+          python3 world-zero/test_stormfern_deferred_grade_reserve.py
+          python3 world-zero/test_private_stormfern_clipped_recovery.py
           python3 -m unittest discover -s world-zero/continental -p test_forge_training_pick.py
           python3 world-zero/combat/test_combat_pilot.py
           python3 -m unittest discover -s world-zero/combat -p test_audit_alpha_bonds.py
