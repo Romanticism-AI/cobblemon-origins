@@ -291,3 +291,11 @@ reader recognized a vintage microphone on both backgrounds; another
 saw a framed mirror and sometimes a microphone. A newer diagonal grille
 looked like a wand or club on dark and was not selected. No model,
 selector, effect or client pose has changed.
+
+The oval-band F007 study replaces the curved profile in the source
+archive after the older cutout was mistaken for a blade. A different
+reader recognized a ring or bracelet in the new edition. The low violet
+fracture and its in-game interpretation remain unverified. The exact
+archival Thermal Mantle study now uses broad folds instead of red
+pincers; a reviewer called it a hooded garment or figure. Those are
+improvements in silhouette, not approval of armor, art or item bindings.

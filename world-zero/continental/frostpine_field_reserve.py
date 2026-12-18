@@ -58,8 +58,8 @@ def build(source):
     put("dispatch", f"execute if function {NS}:profile if score @s {O}order matches 1 run {call('menu')}",
         f"execute if function {NS}:profile if score @s {O}order matches 2 run {call('fund')}",
         f"execute if function {NS}:profile if score @s {O}order matches 3 run {call('draw')}",setv("order",0))
-    put("menu",say("Frostpine Field Reserve: after your first service, prepay one basic Timber at Stillwing. Keep two Timber for a home kit; a field reserve is only three working blows."),
-        say("Follow the rooted Upper Tree Bank trail. The turnout is on tuff at X -1254 / Z -440. The reserve opens at three uses or fewer. /trigger owxfr_order set 2 to fund; set 3 at the turnout to draw."),
+    put("menu",say("Frostpine Field Reserve: pay one Q1 Timber at the Stillwing workbench and keep two Timber for a home kit. Your payment buys one field repair: three axe uses, not free Timber."),
+        say("From Road Shoulder, take High Shoulder south and look left for the standing spruce at Upper Tree Bank. Draw at the tuff turnout (X -1254 / Z -440) when your axe has three uses or fewer. /trigger owxfr_order set 2 to fund; set 3 at the turnout to draw."),
         say("Three accepted hits cut Timber. Follow the sparks on later hits for better grades; keep Q2 and Q3 for workshop use."))
     counts = []
     for item in TIMBER.values():

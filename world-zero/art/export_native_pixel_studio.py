@@ -41,6 +41,16 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'thermal_mantle':('1907f57e2b60d87506490f2b664bb4b5b15ebd0d2b779f8607bab64ecfa26e5d',
+                     'split-recognition', 'One independent read saw a hooded garment, possibly a robed figure.'),
+    'nightglass_visor':('7c9a9b33056f4eb211b6a3a9af8635fb791db72c1083a0f6360ab68a5f6aa166',
+                       'recognized-in-sampled-slots', 'Independent first-read saw purple goggles in both slots, not an equipped client check.'),
+    'harmony_ribbon':('25773a54528cf9df6c0eb0be3af77b904ea6c0197076264199aeaf6c60f22a6c',
+                      'category-confusion', 'The exported original read as a crab or insect. Other detached drafts have no install approval.'),
+    'rift_ring':('e46e3fcadeaa734ae280cb658d0185c9959280b4e920daa9aaf656b28a411cef',
+                     'recognized-in-sampled-slots', 'One blind read gave round copper ring or bracelet. Fracture clarity not validated.'),
+    'rift_scepter':('a29083348d84aae96b506a13aa0759eb6cb409720a2e8ddccde396ddebe6874f',
+                    'split-recognition', 'Read as a hooked twig or staff; the focus is not yet unmistakable.'),
     'lullaby_microphone':('af3f6adc441f22b0bb4a171fc38f2c87661e96f079fc372bcfc7d2e730d2e271',
                           'split-recognition', 'Upright microphone in one blind check, hand mirror in another. No client rendering.'),
     'stormfern_wrap':('64d3f0357891d788c040512d6b246f20403c2eb5c6dca9a7a3fb5449ac9e2bfc',
@@ -76,6 +86,8 @@ def build(output):
         'frostpine_timber':'frostpine_timber','wickglass_lantern':'wickglass_lantern_clear_loop',
         'loom_bow_pull2':'loom_bow_pull2','reedlock_poultice':'reedlock_poultice_folded_compress',
         'stormfern_wrap':'stormfern_wrap_short_roll','lullaby_microphone':'lullaby_microphone_frontal_mesh',
+        'rift_ring':'rift_ring_oval',
+        'thermal_mantle':'thermal_mantle_shoulderfall',
     }.items()}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:
