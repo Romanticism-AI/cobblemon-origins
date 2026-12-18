@@ -38,11 +38,11 @@ def verify(catalog, routes, hunts):
             'coordinates_verified':True, 'pins':pins}
 
 
-def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3):
+def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_floor=()):
     if [tuple(p[:3]) for p in proof['pins']] != [stand,*[(i,trial[1],k) for i in range(trial[0]-1,trial[0]+2)
                                                          for k in range(trial[2]-1,trial[2]+2)]]:
         raise ValueError('Wrong fixed footing sequence')
-    if any(p[3] not in FLOOR for p in proof['pins']):
+    if any(p[3] not in FLOOR and p[3] not in extra_floor for p in proof['pins']):
         raise ValueError('Invalid floor')
     out={}
     def js(n,v):out[n]=json.dumps(v,ensure_ascii=False,sort_keys=True)+'\n'

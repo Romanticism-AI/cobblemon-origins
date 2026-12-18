@@ -50,7 +50,7 @@ try {
   await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
   await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
   const data=await evaluate('({columns:ORIGINS.dataColumns, resources:ORIGINS.resources})')
-  assert.ok([653995,683332,732741,768381].includes(data.columns))
+  assert.ok([653995,683332,732741,768381,783437].includes(data.columns))
   assert.equal(data.resources.length,9)
   assert.ok(data.resources.every(p=>p.startsOff))
   assert.deepEqual([...new Set(data.resources.map(p=>p.name))],['Frostpine Timber','Stormfern Fiber','Blackglass Copper'])

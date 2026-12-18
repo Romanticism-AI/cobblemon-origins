@@ -1,6 +1,16 @@
 name: ORIGINS fast exact gameplay checks
 on:
   workflow_dispatch:
+    inputs:
+      extended:
+        description: Run sanctuary recovery, advanced Alchemist and natural-bite cases instead
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      extended:
+        type: boolean
+        default: false
   push:
     branches: [work/origins-world-zero]
     paths:
@@ -11,7 +21,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: origins-fast-exact-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  group: origins-fast-exact-${{ inputs.extended && 'extended' || 'baseline' }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: true
 jobs:
   focused:
@@ -21,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hunter, frostpine, workshops, archive, border-parity, meltwater]
+        case: ${{ fromJSON(inputs.extended && '["sanctuaries","alchemist","natural-bite"]' || '["hunter","frostpine","workshops","archive","border-parity","meltwater"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +44,7 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/origins-fast/base
       - uses: actions/download-artifact@v4
-        if: matrix.case == 'meltwater'
+        if: matrix.case == 'meltwater' || matrix.case == 'natural-bite'
         with:
           github-token: ${{ github.token }}
           run-id: '50190524232'
@@ -80,6 +90,11 @@ jobs:
             workshops) script=test_mixed_workshop.sh ;;
             archive)  script=test_archive_walk_to_border.sh ;;
             border-parity) script=test_archive_border_parity.sh ;;
+            sanctuaries) script=test_all_sanctuary_obstructions.sh ;;
+            alchemist) script=test_advanced_alchemist.sh ;;
+            natural-bite)
+              bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh                 "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/$SCENARIO-evidence.json" "$d/server.jar"                 "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --natural-bite
+              exit 0 ;;
             meltwater)
               bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh \
                 "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/$SCENARIO-evidence.json" "$d/server.jar" \

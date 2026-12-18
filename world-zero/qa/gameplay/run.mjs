@@ -1,4 +1,6 @@
+import {gustbreakNativeWalk,verifyGustbreakTread} from './gustbreak_native_walk.mjs'
 import {driftglassLeeWalk,verifyDriftglassTread} from './driftglass_lee_walk.mjs'
+import {talentTriad} from './talent_triad_trial.mjs'
 import {mageFocus} from './mage_focus_trial.mjs'
 import {slatewakeBasinWalk,verifySlatewakeTread} from './slatewake_basin_walk.mjs'
 import {verifyPrivateThree,requireThreeWalks} from './private_three_walks.mjs'
@@ -76,7 +78,8 @@ import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
-import { verifyReviewedSix, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL } from './reviewed_six_native.mjs'
+import { crownTraverse,verifyCrownTraverseTread } from './ashen_crown_traverse_walk.mjs'
+import { verifyReviewedSix,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
@@ -84,15 +87,15 @@ import { verifySplitreedPlan, splitreedWalk } from './splitreed_native.mjs'
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
 const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly,
-  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, priestOnly,
+  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, talentTriadOnly, priestOnly,
   priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
-  blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+  blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -105,6 +108,8 @@ const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
 const combinedMoltres=process.env.ORIGINS_SIX_MOLTRES_NATIVE==='1'
+const bucklerOnly=process.env.ORIGINS_PRIVATE_CISTERN_BUCKLER==='1'
+if(bucklerOnly) assert.ok(combinedMoltres&&reviewedSixNativeOnly)
 const usesRimefold=rimefoldOnly||twoBanksOnly||threeExpansionsOnly, usesSplitreed=splitreedNativeOnly||twoBanksOnly||threeExpansionsOnly
 const usesKilnward=kilnwardOnly||threeExpansionsOnly
 const nativeMarkerExists=n=>{
@@ -112,7 +117,11 @@ const nativeMarkerExists=n=>{
 }
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
-const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly
+const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly
+const gustbreakMarker='Gustbreak-Moor-Tread.json'
+assert.equal(nativeMarkerExists(gustbreakMarker),gustbreakOnly,'exact Gustbreak tread only in its own mode')
+const gustbreakRows=gustbreakOnly?verifyGustbreakTread(n=>readFileSync(input(n)),assert.ok):null
+const gustbreakProvenance={terrainCandidateZipSha256:GUSTBREAK_TRIAL,changedRegion:GUSTBREAK_REGION,changedRegionSha256:GUSTBREAK_NEW}
 const driftglassMarker='Driftglass-Lee-Tread.json'
 assert.equal(nativeMarkerExists(driftglassMarker),driftglassLeeOnly,'exact Driftglass alternate tread only in its own mode')
 const driftglassRows=driftglassLeeOnly?verifyDriftglassTread(n=>readFileSync(input(n)),assert.ok):null
@@ -125,7 +134,11 @@ const kilnMarker='Kilnward-Fumarole-Tread.json'
 assert.equal(nativeMarkerExists(kilnMarker),usesKilnward,'exact Kilnward tread only in its own mode')
 const kilnRows=usesKilnward?verifyKilnwardTread(n=>readFileSync(input(n)),assert.ok):null
 const kilnProvenance={terrainCandidateZipSha256:KILN_TRIAL,changedRegion:KILN_REGION,changedRegionSha256:KILN_NEW}
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,
+const crownMarker='Ashen-Crown-Traverse-Tread.json'
+assert.equal(nativeMarkerExists(crownMarker),crownTraverseOnly,'exact Crown Traverse tread only in its own mode')
+if(!crownTraverseOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${CROWN_TRAVERSE_PACK}`)),{code:'ENOENT'})
+const crownRows=crownTraverseOnly?verifyCrownTraverseTread(n=>readFileSync(input(n)),assert.ok):null
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,crownTraverse:crownTraverseOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
 const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
@@ -269,6 +282,11 @@ if(reedglassGangboardOnly) {
 } else if (!reviewedOverlayPlayOnly) {
   assert.throws(()=>lstatSync(reedglassGangboardFile),{code:'ENOENT'},'private gangboard cannot run in another scenario')
 }
+const triadHash='4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d'
+const triadPath=input(`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`)
+assert.equal(createHash('sha256').update(readFileSync(triadPath)).digest('hex')===triadHash,talentTriadOnly,
+  'combined trial only under dedicated exclusive native scope')
+if(talentTriadOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const mageFocusHash='7bc219f32887aa1ef200da30416d2cd2a6da852cc193e76c03acbe65a2f38549'
 const mageFocusKey=`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`
 const mageFocusMatches=nativeMarkerExists(mageFocusKey)&&
@@ -486,6 +504,12 @@ for(const [label,,candidate] of gatheringPacks) {
 }
 const restart = profileRestartOnly ? ownedRestart(root,world,hash) : null
 
+if(process.env.ORIGINS_CROWN_TRAVERSE_DRY==='1') {
+  assert.ok(crownTraverseOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,packSha256:CROWN_TRAVERSE_SHA,
+    walkEdges:[37,142],unchangedRegions:42,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_MOLTRES_MIGRATION_PREFLIGHT==='1') {
   assert.ok(migrationOnly,'migration preflight requires explicit candidate scope')
   console.log(JSON.stringify({dryRunnerPreflight:true,...migrationProof,nativeServerStarted:false}))
@@ -501,6 +525,13 @@ if(process.env.ORIGINS_THREE_EXPANSIONS_DRY==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_GUSTBREAK_DRY==='1') {
+  assert.ok(gustbreakOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...gustbreakProvenance,matchedRegions:42,
+    loadedCanonicalVanillaPacks:sixNative.loadedCanonicalVanillaPacks,
+    walkEdges:[gustbreakRows.out.length-1,gustbreakRows.back.length-1],nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_DRIFTGLASS_DRY==='1') {
   assert.ok(driftglassLeeOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...driftglassProvenance,walkEdges:[22,22],nativeServerStarted:false}))
@@ -534,7 +565,7 @@ if(process.env.ORIGINS_RIMEFOLD_DRY==='1') {
 if(process.env.ORIGINS_SIX_MOLTRES_DRY==='1') {
   assert.ok(combinedMoltres)
   console.log(JSON.stringify({archiveSha256:hash,workshopSha256:reserveHash,
-    exactRegions:42,exactVanillaPacks:17,optionalPacks:false,dryOnly:true}))
+    exactRegions:42,exactVanillaPacks:17,optionalPacks:bucklerOnly?["ORIGINS-Private-Cistern-Buckler-OFF.zip"]:false,dryOnly:true}))
   process.exit(0)
 }
 
@@ -656,12 +687,13 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
-  scope: combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
+  scope: bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   ...(rimefoldOnly ? rimefoldProvenance : {}),
   ...(kilnwardOnly ? kilnProvenance : {}),
   ...(slatewakeOnly ? slatewakeProvenance : {}),
   ...(driftglassLeeOnly ? driftglassProvenance : {}),
+  ...(gustbreakOnly ? gustbreakProvenance : {}),
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -754,7 +786,7 @@ try {
   }
   if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
-  if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly || combinedMoltres) {
+  if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly || combinedMoltres || crownTraverseOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
@@ -978,7 +1010,15 @@ try {
       for(const {bot} of [leader,witness]) await quitBot(bot,bot.username)
     }
   }
-  if(reserveOnly || combinedMoltres) {
+  if(bucklerOnly) {
+    assert.equal(await score('#armed','owcb_gate'),0,'Buckler must start OFF')
+    await enable('origins_private_cistern_buckler:operator/arm')
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.cisternBuckler=await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,equipProof:true})
+    await quitBot(bot,bot.username)
+    await enable('origins_private_cistern_buckler:operator/disarm')
+    assert.equal(await score('#armed','owcb_gate'),0,'Buckler must return to OFF')
+  } else if(reserveOnly || combinedMoltres) {
     const {bot}=await adopt(...realms[2])
     if(!combinedMoltres) receipt.scope='moltres-repair-reserve-only'
     receipt.checks.moltresRepairReserve={replacementSha256:reserveHash,
@@ -1063,6 +1103,12 @@ try {
       independentlyPlacedRealmProfiles:true,samePlayerCrossedKingdoms:false,optionalPacksLoaded:false,
       roomAndSurveyGatesOff:true,rimefold,splitreed,kilnward}
     requireThreeWalks(receipt.checks.privateThreeExpansions)
+  }
+  if(gustbreakOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.gustbreak=await gustbreakNativeWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:gustbreakRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
   }
   if(driftglassLeeOnly) {
     const {bot}=await adopt(...realms[0])
@@ -1410,6 +1456,27 @@ try {
     receipt.checks.mageFocus.cooldownPersistedWhileDisabled=true
     await quitBot(priest.bot,priest.bot.username)
   }
+  if (talentTriadOnly) {
+    const art=realms[0]
+    const warrior=await adopt('QATriadWarrior',art[1],art[2],art[3],1,'Warrior')
+    const hunter=await adopt('QATriadHunter',art[1],art[2],art[3],3,'Hunter')
+    const mage=await adopt('QATriadMage',art[1],art[2],art[3],4,'Mage')
+    const readHealth=async selector=>{
+      const from=lines.length
+      command('data get entity '+selector+' Health')
+      const p=/Husk has the following entity data: ([0-9.]+)f$/
+      const line=await consoleLine(from,l=>p.test(l),'native triad target health')
+      return Number(line.match(p)[1])
+    }
+    const noDummy=async()=>{
+      const from=lines.length
+      command('execute unless entity @e[type=minecraft:husk,tag=owad.frostpine_dummy] run say QA_TRIAD_NO_DUMMY')
+      await consoleLine(from,l=>l.endsWith('QA_TRIAD_NO_DUMMY'),'no preexisting drill target')
+    }
+    receipt.checks.talentTriad=await talentTriad({warrior,hunter,mage,home:art[3],command,score,enable,
+      check:assert.ok,waitUntil,confirmStance,readHealth,noDummy})
+    for(const c of [warrior,hunter,mage]) await quitBot(c.bot,c.bot.username)
+  }
   if (hunterTalentsOnly) {
     const art=realms[0]
     const [a,b]=[await adopt('QAHunterTalentA',...art.slice(1)),await adopt('QAHunterTalentB',...art.slice(1))]
@@ -1513,6 +1580,26 @@ try {
       health, consoleLine, logIndex: () => lines.length })
     await quitBot(witness.bot, witness.bot.username)
     await quitBot(caster.bot, caster.bot.username)
+  }
+  if(crownTraverseOnly) {
+    const ctx={command,enable,score,check:assert.ok,waitUntil,confirmStance,verifyFloor:verifySurveyFloor,
+      logIndex:()=>lines.length,consoleLine}
+    assert.equal(await score('#armed','owct_ctl'),0)
+    async function earn(actor) {
+      const {bot}=await adopt(actor,...realms[2].slice(1))
+      const paid=await blackglassMastery({...ctx,bot,actor,firstService:true,noOperatorItems:true})
+      const recognized=await moltresExpedition({...ctx,bot,home:realms[2][3]},actor)
+      await enable('origins_canonical_survey:operator/disarm')
+      assert.equal(await score(actor,'owzp_lv'),10)
+      assert.equal(await score(actor,'owzp_xp'),45)
+      return {bot,paid,recognized}
+    }
+    const held=await earn(realms[2][0])
+    const running=await earn('QACrownRunner')
+    receipt.checks.ashenCrownTraverse={packSha256:CROWN_TRAVERSE_SHA,
+      qualifications:[held,running].map(({bot,paid,recognized})=>({actor:bot.username,paid,recognized})),
+      ...await crownTraverse({...ctx,holder:held.bot,runner:running.bot,rows:crownRows})}
+    for(const b of [held.bot,running.bot]) await quitBot(b,b.username)
   }
   if (whiteoutPairOnly) {
     receipt.scope = 'whiteout-local-articuno-survey-no-dungeon-authority'
@@ -1827,6 +1914,13 @@ try {
   if (splitreedNativeOnly) receipt.checks.splitreedNative.entryGatesDisarmed = true
   if (twoBanksOnly) receipt.checks.privateTwoBanks.entryGatesDisarmed=true
   if (threeExpansionsOnly) receipt.checks.privateThreeExpansions.entryGatesDisarmed=true
+  if (gustbreakOnly) {
+    const k=receipt.checks.gustbreak
+    assert.deepEqual([k?.outward?.walkedEdges,k?.returned?.walkedEdges,k?.forcedCorrections],[505,407,0])
+    assert.equal(Object.keys(k.targets).length,3)
+    assert.ok(Object.values(k.targets).every(q=>q.positiveFirstVisible&&q.negativeLookAway))
+    k.entryGatesDisarmed=true
+  }
   if (driftglassLeeOnly) {
     const k=receipt.checks.driftglassLee
     assert.deepEqual([k?.outward?.walkedEdges,k?.returned?.walkedEdges,k?.forcedCorrections],[22,22,0])
@@ -1846,6 +1940,7 @@ try {
     assert.equal(Object.keys(k.rays).length,3)
     k.entryGatesDisarmed=true
   }
+  if(crownTraverseOnly) assert.equal(receipt.checks.ashenCrownTraverse?.twoEarnedL10,true)
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
@@ -1854,6 +1949,7 @@ try {
   if(mageFocusOnly) assert.ok(receipt.checks.mageFocus?.choicesPersistedOnRejoin&&receipt.checks.mageFocus?.cooldownPersistedWhileDisabled,"exact Mage scope requires both branch and cooldown reconnect proof")
   if(advancedAlchemistOnly) assert.ok(receipt.checks.advancedAlchemist?.outputByGrade[2]===1 &&
     receipt.checks.advancedAlchemist?.persistedOnReconnect,"exact mode requires genuine Q3 and persistence")
+  if(talentTriadOnly) assert.ok(receipt.checks.talentTriad?.samePowerDifferentScope,"combined scope requires live cross-role impact witness")
   success = true
 } catch (error) {
   console.error(error)

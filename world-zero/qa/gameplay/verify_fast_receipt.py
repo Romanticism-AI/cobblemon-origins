@@ -11,6 +11,9 @@ SCOPES = {
     "archive": "archive-walk-to-zapdos-border-only",
     "border-parity": "archive-border-parity-only",
     "meltwater": "frostpine-wet-marker-only",
+    "sanctuaries": "all-sanctuary-obstructions-only",
+    "alchemist": "advanced-alchemist-only",
+    "natural-bite": "frostpine-wet-bite-only",
 }
 
 
@@ -95,6 +98,36 @@ def verify(case, doc):
         require(m["realMainHandRodHint"], 1, "rod-only hint")
         flags(m, "paperHintDenied zapdosRodCueAndHintDenied defaultOffSilence disarmedSilence "
                  "exactWaterVerifiedBeforeDuringAndAfter noBobberItemsOrXp")
+
+    elif case == "sanctuaries":
+        visits = c["allSanctuaryObstructions"]
+        require(len(visits), 3, "all three distinct sanctuary recoveries")
+        for v, (realm, role, home) in zip(visits, [
+            (1, 3, "Stillwing Sanctuary"), (2, 2, "Stormlee Sanctuary"),
+            (3, 4, "Emberwell Sanctuary"),
+        ], strict=True):
+            values(v, {"realm": realm, "role": role, "home": home, "additionalDeaths": 0})
+            flags(v, "controlledObstruction nativeDeath safeArchiveFallback retainedDeathMarker "
+                     "originalBindingPreserved blocksRestored automaticHomeReturn markerClearedAfterReturn "
+                     "protectionExpiredNaturally persistedOnRejoin")
+    elif case == "alchemist":
+        report = c["advancedAlchemist"]
+        values(report, {"realNaturalRegrowthHarvests": 21, "fiberGrade": 3, "outputByGrade": [2, 1, 1],
+                        "completedAlchemistOrders": 4, "completedArtisanOrders": 10,
+                        "remainingShearsUses": 6, "materialsInjected": False})
+        flags(report, "repairReserve classLedgerUnchangedAfterService persistedOnReconnect")
+    elif case == "natural-bite":
+        wet, b = c["frostpineMeltwater"], c["frostpineNaturalBite"]
+        require(len(wet["exactSourceCells"]), 5, "exact wet cells")
+        require(tuple(b["sourceCell"]) in {tuple(r) for r in wet["exactSourceCells"]}, True,
+                "ordinary bobber rests in the exact pocket")
+        require(b["wetOwner"]["playerEntityId"], b["wetOwner"]["spawnPacketOwnerEntityId"], "native owner identity")
+        flags(b["wetOwner"], "originCommandWitness")
+        flags(b, "naturalBiteObserved independentBiteWitness")
+        values(b, {"biteTransitionSequence": [True, False], "itemOrXpPayout": False,
+                   "itemOrXpEntityPackets": 0, "interceptionInstalled": False, "suppressionVerified": False})
+        require(b["elapsedTicksFromCastToBite"] > 0 and b["elapsedGameTicksBiteWindow"] > 0
+                and b["elapsedGameTicksExpiryToReel"] >= 1, True, "natural bite and observed expiration")
 
 
 if __name__ == "__main__":

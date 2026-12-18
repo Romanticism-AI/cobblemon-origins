@@ -40,19 +40,30 @@ export const SLATEWAKE_TRIAL='7825d02f4e05dd8466178c13f4b245d2b66dd435d766af5621
 export const DRIFTGLASS_NEW='0050bd2369b6c8409c921fdd8182fecbf1863e6dd0ebb31dd6202551156a6a54'
 export const DRIFTGLASS_TRIAL='c5edab31374df63ea8857b3898df37ba74ad0554a9f738ea4c93d94e5cd454dd'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false}) {
+export const CROWN_TRAVERSE_PACK='ORIGINS-Ashen-Crown-Traverse-OFF.zip'
+export const CROWN_TRAVERSE_SHA='1d6455a679a4a6a5c09c3b7d7ffabe952500cfd53cd6957521658d31edf5e5f0'
+
+export const GUSTBREAK_REGION='region/r.4.-2.mca'
+export const GUSTBREAK_OLD='4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a'
+export const GUSTBREAK_NEW='7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9'
+export const GUSTBREAK_TRIAL='60f38273fcc9d7d8a76c3ae754f650634a8063b69fc21ca2b768488bc378d7d1'
+
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
     'Kilnward standalone replaces one region only')
   assert.ok(!slatewake||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions),'Slatewake replaces one region only')
   assert.ok(!driftglassLee||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake),'Driftglass-Lee replaces only the exact old region')
+  assert.ok(!gustbreak||(selected&&!combined&&!buckler&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee),'Gustbreak replaces only the single exact region')
+  assert.ok(!crownTraverse||(selected&&!gustbreak&&!buckler&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee),'Crown Traverse exact overlay only')
   if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
     'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold) assert.equal(selected,true)
   assert.ok(!splitreed||(selected&&!combined),'Splitreed only uses the original reviewed-six runtime')
   assert.equal(rimefold&&splitreed,twoBanks||threeExpansions,'two exact regions require the explicit combined geometry scope')
   if(combined) assert.equal(selected,true)
+  if(buckler) assert.ok(combined&&selected,'Buckler is only admitted on the exact consolidated geometry')
   assert.equal(source===SIX,selected&&!combined,'exact six-region save requires its own focused QA mode')
   if(!selected) return
   const parsed={}
@@ -75,13 +86,18 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(kilnward) assert.equal(lineage.regions[KILN_REGION],KILN_OLD)
   if(slatewake||driftglassLee) assert.equal(lineage.regions[SLATEWAKE_REGION],'558dcfab6027e298305cd11d326ae09658df7eccd8667d67b961dd20f0c58e35')
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
+  if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')
   assert.equal(names.length,17)
-  assert.deepEqual(list(world+'/datapacks').sort(),names.sort(),'no optional or native packs may load')
+  const addon='ORIGINS-Private-Cistern-Buckler-OFF.zip'
+  assert.deepEqual(list(world+'/datapacks').sort(),[...names,...(buckler?[addon]:[]),...(crownTraverse?[CROWN_TRAVERSE_PACK]:[])].sort(),'only exact declared private packs may load')
+  if(buckler) assert.equal(sha(read(world+'/datapacks/'+addon)),
+    '001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5','exact Buckler overlay')
+  if(crownTraverse) assert.equal(sha(read(world+'/datapacks/'+CROWN_TRAVERSE_PACK)),CROWN_TRAVERSE_SHA,'exact Ashen Crown OFF overlay')
   for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),original[n],'unchanged canonical pack '+n)
   return {frostpine:parsed['Frostpine-Deadice-Fan-Trail.json'],
     whiteout:parsed['Whiteout-Lee-Baffle-Trail.json'],ashford:parsed['Ashford-Shale-Bench-Proof.json'],

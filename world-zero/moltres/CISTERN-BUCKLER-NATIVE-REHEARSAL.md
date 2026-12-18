@@ -1,0 +1,8 @@
+# Private Cistern Buckler: native Vanilla proof
+
+Both runs used the exact consolidated archive `d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296` and exact OFF Buckler runtime `001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5`. Both saved and stopped cleanly; zero unexpected packet reads (one allowlisted recipe-book decode exclusion each). Loopback Adventure QA, not a Microsoft-authenticated player or Cobblemon runtime.
+
+- Initial offhand receipt `b4368b075ab8b72021b551e54b982758bbef4d26343cbb03ec96aeabf8b94194`: real paid first service and Copper mined, three-Copper reserve refusal, one shield at four Copper, one Copper consumed, three preserved, replay refusal, authentic shield model 423279 in native offhand slot 45.
+- Capacity follow-up receipt `74a71ecf7e73629bce6e814ee271cb2c18458370edc9fef605fb7c11b7c8fbf8`: repeated those checks. Inert plain cobblestone filled only empty normal inventory slots. At four authentic Copper, a full inventory refused the order without changing Copper, wear, gear, practice, rank or class progression. Opening one designated filler slot did not replay the order. An explicit retry delivered the single shield to that slot; filler removal preserved the genuine shield and repair reserve.
+
+The follow-up proves **pre-debit capacity refusal**, not post-debit rollback. It does not test projectile blocking, graphical client rendering, the ten-slot equipment ledger, or live/public deployment. The candidate remains off unless explicitly armed in the exact private fixture. Fixture operators positioned the actor at reviewed waypoints and used inert filler only; no Copper or progression was granted.

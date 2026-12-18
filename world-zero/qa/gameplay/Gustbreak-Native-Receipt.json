@@ -1,0 +1,196 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "scope": "gustbreak-moor-only",
+  "terrainCandidateZipSha256": "60f38273fcc9d7d8a76c3ae754f650634a8063b69fc21ca2b768488bc378d7d1",
+  "changedRegion": "region/r.4.-2.mca",
+  "changedRegionSha256": "7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "gustbreak": {
+      "realm": "zapdos",
+      "setupTeleport": [
+        2166.5,
+        146,
+        -918.5
+      ],
+      "outward": {
+        "walkedCells": 506,
+        "walkedEdges": 505,
+        "jumps": 23,
+        "serverMarkers": [
+          34,
+          94,
+          154,
+          214,
+          246,
+          308,
+          368,
+          428,
+          488,
+          490,
+          505
+        ]
+      },
+      "returned": {
+        "walkedCells": 408,
+        "walkedEdges": 407,
+        "jumps": 12,
+        "serverMarkers": [
+          15,
+          75,
+          138,
+          198,
+          258,
+          319,
+          373,
+          407
+        ]
+      },
+      "forcedCorrections": 0,
+      "profileBefore": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "profileAfter": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "scope": "Private Gustbreak high shelf outward and distinct dry cleft return",
+      "gatesBefore": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "gatesAfter": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "visited": {
+        "outbound:2166,146,-919": [
+          2166.5,
+          146,
+          -918.5
+        ],
+        "outbound:2200,146,-919": [
+          2200.6543732135638,
+          146,
+          -918.5
+        ],
+        "outbound:2332,169,-839": [
+          2332.449996246591,
+          169,
+          -838.2773690092238
+        ],
+        "outbound:2254,144,-711": [
+          2254.293500673547,
+          144,
+          -710.5379986677295
+        ],
+        "outbound:2239,142,-711": [
+          2239.3157896390967,
+          142,
+          -710.5008242268891
+        ],
+        "return:2239,142,-711": [
+          2239.3157896390967,
+          142,
+          -710.5008242268891
+        ],
+        "return:2254,144,-711": [
+          2254.68294161699,
+          144,
+          -710.5005163510396
+        ],
+        "return:2200,146,-919": [
+          2200.2652844687414,
+          146,
+          -918.4497905526212
+        ],
+        "return:2166,146,-919": [
+          2166.3483801570883,
+          146,
+          -918.4930979694956
+        ]
+      },
+      "targets": {
+        "2323,172,-843": {
+          "material": "calcite",
+          "target": [
+            2323,
+            172,
+            -843
+          ],
+          "positiveFirstVisible": true,
+          "negativeLookAway": true
+        },
+        "2324,171,-836": {
+          "material": "calcite",
+          "target": [
+            2324,
+            171,
+            -836
+          ],
+          "positiveFirstVisible": true,
+          "negativeLookAway": true
+        },
+        "2323,169,-840": {
+          "material": "copper_block",
+          "target": [
+            2323,
+            169,
+            -840
+          ],
+          "positiveFirstVisible": true,
+          "negativeLookAway": true
+        }
+      },
+      "entryGatesDisarmed": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 3771,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 1,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 1,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 1,
+    "unexpectedPartialReads": 0
+  }
+}

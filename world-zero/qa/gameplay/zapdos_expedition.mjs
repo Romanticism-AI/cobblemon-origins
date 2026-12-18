@@ -27,8 +27,10 @@ export const zapdosEarnFulgarLevel = (context,username) => {
   if (!['QAZapdos','QAFulgar2'].includes(username)) throw Error('unexpected Fulgar actor');
   return expedition(context, {username,realm:2,uses:11,stops:ZAPDOS,limit:3});
 };
-export const moltresExpedition = context => expedition(context, {username:'QAMoltres',realm:3,uses:10,stops:MOLTRES,
-  dungeonRooms:['cinderline','blackglass']});
+export const moltresExpedition = (context,username='QAMoltres') => {
+  if(!['QAMoltres','QACrownRunner'].includes(username)) throw Error('unexpected Moltres expedition actor')
+  return expedition(context, {username,realm:3,uses:10,stops:MOLTRES,dungeonRooms:['cinderline','blackglass']})
+};
 
 async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor},
                           {username, realm, uses, stops, dungeonRooms=[],limit=stops.length}) {

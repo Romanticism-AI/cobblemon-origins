@@ -98,3 +98,17 @@ The optional native fixture accepts only its exact reviewed local or hosted
 dry rehearsal with that rehearsal's own exact fixture ZIP. Both pass the
 same physical audit and compare byte-for-byte on commands. The two fixture
 ZIP digests differ because the JSON keeps the actual base archive identity.
+
+### Actual natural bite, no payout after expiry
+
+The exact historical private Vanilla world plus its exact five-water-cell
+fixture passed a genuine random bite on the ordinary player's own bobber.
+The native owner was corroborated by both the spawn packet and a server
+execute-on-origin witness. Bite state and ripple/dip evidence remained
+independent, the 26-tick bite expired naturally, and an ordinary reel one
+tick later generated neither item/XP entities nor inventory/XP payouts.
+There was no injected bite, interception, suppression hook or Cobblemon.
+The test does not establish what an active-window reel would grant or
+prove real Pokémon placement. Clean stop and all dimensions saved.
+Receipt SHA-256:
+`230b793d75c6bf52f572daba2dbbaff5cf69f1f7ed9de48bcdc4a11300d94d54`.

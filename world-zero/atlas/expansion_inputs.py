@@ -22,6 +22,9 @@ SLATEWAKE = "7825d02f4e05dd8466178c13f4b245d2b66dd435d766af5621553c3679d8bc0e"
 GUSTBREAK = "60f38273fcc9d7d8a76c3ae754f650634a8063b69fc21ca2b768488bc378d7d1"
 GUSTBREAK_REGION = "7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9"
 GUSTBREAK_BEFORE = "4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a"
+OUTWASH = "72b819f9e4a274559aef514a3a07af9ca3bebb96217d6b075b01703e2bc9684d"
+OUTWASH_BEFORE = "2f2f31ef1864fe90c290a56e0a03af61a9947613b5f1d43d12372566e99f0126"
+OUTWASH_AFTER = "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -30,7 +33,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -91,6 +94,22 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None):
                        "feet":doc["splitGaugeEyeStance"], "paths":trails,
                        "note":"High basalt wind ribs and low dry tuff cleft; Split Gauge",
                        "newColumns":doc["newColumns"], "archive":GUSTBREAK})
+    if outwash:
+        region="region/r.-2.1.mca"
+        with ZipFile(io.BytesIO(read_pin(outwash,OUTWASH))) as z:
+            require(z.namelist()==[region,"Cistern-Outwash-Proof.json"],"Unexpected Outwash artifact")
+            raw=z.read(region)
+            doc=json.loads(z.read("Cistern-Outwash-Proof.json"))
+        require(doc["sourceRegion"]==OUTWASH_BEFORE and doc["candidateRegion"]==OUTWASH_AFTER
+                and sha(raw)==OUTWASH_AFTER and doc["existingColumnsChanged"]==0 and region not in overlays,
+                "Cistern Outwash must preserve the original Emberwell region")
+        overlays[region]=(raw,OUTWASH_BEFORE,doc["newBlocks"])
+        a,b,low,rim=doc["trails"]
+        trails=[a[:-1]+low+b[-2::-1],b[:-1]+rim[::-1]+a[-2::-1]]
+        require([len(t)-1 for t in trails]==[299,503],"Unexpected Cistern Outwash trail lengths")
+        fields.append({"name":"Cistern Outwash","category":"terrain candidate","realm":"moltres",
+                       "feet":[-866,87,757],"paths":trails,"newColumns":doc["columnsAdded"],"archive":OUTWASH,
+                       "note":"Dry overflow basin and high basalt rim around Split Weir"})
     return overlays, fields, owner, reserve
 
 

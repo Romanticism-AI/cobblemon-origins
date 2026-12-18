@@ -54,10 +54,12 @@ export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,c
 }
 
 export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,
-  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook,checkpoints=new Set(),atCheckpoint,settleTolerance=.34}) {
+  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook,checkpoints=new Set(),atCheckpoint,settleTolerance=.34,expectedIdentity}) {
   const meta=realms[realm]
   const name=bot.username, before=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
-  check(name===meta.user&&bot.game.gameMode==='adventure'&&allEq(before,meta.profile),'real canonical realm profile, no XP')
+  const expected=expectedIdentity??{username:meta.user,profile:meta.profile}
+  check(name===expected.username&&bot.game.gameMode==='adventure'&&allEq(before,expected.profile),
+    'real canonical ordinary profile at exact expected rank')
   const at=([x,y,z],d=.34)=>{
     const p=bot.entity.position
     return Math.hypot(p.x-x-.5,p.z-z-.5)<=d&&Math.abs(p.y-y)<.08&&bot.entity.onGround

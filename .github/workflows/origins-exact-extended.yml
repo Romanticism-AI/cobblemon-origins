@@ -1,0 +1,21 @@
+name: ORIGINS extended native scenarios
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - '.github/workflows/origins-exact-extended.yml'
+      - 'world-zero/qa/gameplay/test_advanced_alchemist.sh'
+      - 'world-zero/qa/gameplay/alchemist_grade_plan.mjs'
+      - 'world-zero/qa/gameplay/test_all_sanctuary_obstructions.sh'
+      - 'world-zero/qa/gameplay/obstructed_respawn.mjs'
+      - 'world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh'
+      - 'world-zero/qa/gameplay/frostpine_rod_baseline.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-extended:
+    uses: ./.github/workflows/origins-exact-fast.yml
+    with:
+      extended: true

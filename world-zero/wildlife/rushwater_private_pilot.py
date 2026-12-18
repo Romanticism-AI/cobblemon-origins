@@ -34,8 +34,8 @@ def verify(catalog,routes,hunts,geometry,verification):
                 private_only=True,cleanup='disarm and discard disposable save; no entity removal')
 
 
-def render(proof, *, stand, bed, species, namespace, prefix, name, realm, stock=False):
-    out=build_one_shot(proof,stand=stand,trial=bed,species=species,level=2)
+def render(proof, *, stand, bed, species, namespace, prefix, name, realm, stock=False, level=2, extra_floor=()):
+    out=build_one_shot(proof,stand=stand,trial=bed,species=species,level=level,extra_floor=extra_floor)
     if stock:
         out=parser_fixture(out)
     result={}

@@ -102,14 +102,16 @@ def main():
     p.add_argument('--realm-mask',type=Path)
     p.add_argument('--slatewake',type=Path)
     p.add_argument('--gustbreak',type=Path)
+    p.add_argument('--outwash',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
     if a.gustbreak and not a.slatewake: p.error('--gustbreak expects the same edition including Slatewake')
+    if a.outwash and not a.gustbreak: p.error('--outwash expects the same edition including Gustbreak')
     expansion=None
     if a.expansion:
         from expansion_inputs import load
-        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak)
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)

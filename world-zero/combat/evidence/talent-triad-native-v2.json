@@ -1,0 +1,100 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "talent-triad-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "talentTriad": {
+      "branchChoices": [
+        1,
+        1,
+        2
+      ],
+      "nativeClassIds": [
+        1,
+        3,
+        4
+      ],
+      "baseGuard": {
+        "duration": 40,
+        "cooldown": 179,
+        "amplifier": 0
+      },
+      "bracedGuard": {
+        "duration": 60,
+        "cooldown": 179,
+        "amplifier": 0
+      },
+      "hunterOff": {
+        "healthBefore": 20,
+        "healthAfter": 16.064,
+        "cooldown": 178
+      },
+      "mageOff": {
+        "healthBefore": 16.064,
+        "healthAfter": 13.123999,
+        "cooldown": 178
+      },
+      "hunterImpact": {
+        "healthBefore": 13.123999,
+        "healthAfter": 8.203999,
+        "cooldown": 178
+      },
+      "mageImpact": {
+        "healthBefore": 8.203999,
+        "healthAfter": 3.2839985,
+        "cooldown": 178
+      },
+      "hunterNearDenied": {
+        "healthBefore": 3.2839985,
+        "healthAfter": 3.2839985,
+        "cooldown": 178
+      },
+      "mageFarDenied": {
+        "healthBefore": 3.2839985,
+        "healthAfter": 3.2839985,
+        "cooldown": 178
+      },
+      "separateGates": true,
+      "samePowerDifferentScope": true,
+      "noLedgerOrInventoryChanges": true,
+      "paidFullService": false,
+      "earnedApproachOnly": true,
+      "operatorWaypointPlacement": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 3817,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  }
+}

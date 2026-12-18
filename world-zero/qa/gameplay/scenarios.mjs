@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
+  gustbreakOnly: '--gustbreak-moor-only',
   driftglassLeeOnly: '--driftglass-lee-only',
   slatewakeOnly: '--slatewake-basin-only',
   kilnwardOnly: '--kilnward-fumarole-only',
@@ -14,6 +15,7 @@ const MODES = Object.freeze({
   shoreCookPracticeOnly: '--shore-cook-practice-only',
   shorePithOnly: '--shore-pith-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
+  talentTriadOnly: '--talent-triad-only',
   mageFocusOnly: '--mage-focus-only',
   mageBurstOnly: '--mage-burst-only',
   hunterTalentsOnly: '--hunter-aim-talents-only',
@@ -73,6 +75,7 @@ const MODES = Object.freeze({
   splitreedNativeOnly: '--splitreed-native-dry-loop-only',
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
   reviewedOverlayPlayOnly: '--reviewed-five-overlay-play-only',
+  crownTraverseOnly: '--ashen-crown-traverse-only',
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',
   rogueSidestepOnly: '--rogue-sidestep-only',

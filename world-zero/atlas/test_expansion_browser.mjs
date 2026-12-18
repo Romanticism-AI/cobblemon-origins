@@ -9,7 +9,8 @@ import {once} from 'node:events'
 import {setTimeout as delay} from 'node:timers/promises'
 
 const [folder,preview,scope]=process.argv.slice(2)
-const gust=scope==='--with-gustbreak'
+const outwash=scope==='--with-outwash'
+const gust=scope==='--with-gustbreak'||outwash
 const slate=scope==='--with-slatewake'||gust
 assert.ok(scope===undefined||slate,'unknown tested scope')
 assert.ok(folder,'usage: node test_expansion_browser.mjs EXTRACTED_ATLAS [SCREENSHOT]')
@@ -53,12 +54,13 @@ try {
   await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
   await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
   const data=await evaluate('({columns:ORIGINS.dataColumns, names:ORIGINS.fields.map(p=>p.name), native:ORIGINS.authoredColumnsByRealm})')
-  assert.deepEqual(data,{columns:gust?768381:slate?732741:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin',...(slate?['Slatewake Basin']:[]),...(gust?['Gustbreak Moor']:[])],
-    native:{articuno:slate?254153:204744,zapdos:gust?255776:220136,moltres:240506,neutral:17946}})
+  assert.deepEqual(data,{columns:outwash?783437:gust?768381:slate?732741:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin',...(slate?['Slatewake Basin']:[]),...(gust?['Gustbreak Moor']:[]),...(outwash?['Cistern Outwash']:[])],
+    native:{articuno:slate?254153:204744,zapdos:gust?255776:220136,moltres:outwash?255562:240506,neutral:17946}})
   const pexpr="document.querySelector('#list button')"
   const reps=[['rimefold','Rimefold Basin'],['splitreed','Splitreed Backwater'],['kilnward','Kilnward Fumarole Basin']]
   if(slate)reps.push(['slatewake','Slatewake Basin'])
   if(gust)reps.push(['gustbreak','Gustbreak Moor'])
+  if(outwash)reps.push(['cistern outwash','Cistern Outwash'])
   for(const [needle,name] of reps){
     const detail=await evaluate(`(()=>{const q=document.querySelector('#search');q.value=${JSON.stringify(needle)};q.dispatchEvent(new Event('input')); ${pexpr}.click();return document.querySelector('#detail').textContent})()`)
     assert.ok(detail.startsWith(name)&&detail.includes('alternate trails'))

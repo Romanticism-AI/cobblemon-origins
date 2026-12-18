@@ -95,3 +95,14 @@ neutral/unreserved. The largest saved realm footprint is 1.0635 times the
 smallest by authored columns, not by navigable area. The browser smoke with
 `--with-gustbreak` verifies the five candidate marker selections, and the
 separate real touch/canvas check still validates the nine resource markers.
+
+### Cistern Outwash supplement
+
+In the Gustbreak edition, pass `--outwash EXACT_CISTERN_OUTWASH_ZIP` to add
+the two actual dry trail traces around Split Weir. This edition measures
+783,437 saved top columns: 254,153 Articuno, 255,776 Zapdos, 255,562
+Moltres and 17,946 neutral/unreserved. The realm footprints differ by less
+than 1% between largest and smallest by this saved-column count, not by
+content coverage, walkability, remaining planned terrain or playable scale.
+The browser probe uses `--with-outwash` and the nine resource stands still
+resolve from the original private pack evidence without live access claims.

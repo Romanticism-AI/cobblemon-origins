@@ -2,7 +2,6 @@ import { mixedOrder,pulse } from './mixed_workshop.mjs'
 // Actual Moltres profession loop on the private loopback Java 1.21.1 fixture.
 // Console prepares approved hosts before login and positions an unprivileged
 // player at verified feet. It never grants items, XP, skill ranks, or wear.
-const BOT = 'QAMoltres';
 const HOME = [-896,104,673];
 // Verified landmarks from the canonical first-service evidence in the rehearsal.
 const CONTRACT_POINTS = {approach:[-991,90,598],margin:[-1017,86,627]};
@@ -39,7 +38,9 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,noOperatorItems=false}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,noOperatorItems=false,actor='QAMoltres'}) {
+  check(['QAMoltres','QACrownRunner'].includes(actor),'reviewed Moltres QA actor only');
+  const BOT=actor;
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
   const current=obj=>score(BOT,obj);
   const want=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -88,7 +89,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
     }
-    if (firstService && !reserveProof && !noOperatorItems && expectedOre===1 && remainingUses===9) {
+    if (firstService && !reserveProof && !equipProof && !noOperatorItems && expectedOre===1 && remainingUses===9) {
       // A plain wooden pick is an inert negative control: same vanilla item as
       // the Ashford Pick, but deliberately no ORIGINS identity components.
       // Console does not issue authentic gear, wear, resources, or XP.
@@ -119,6 +120,10 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       check(node()?.id===markerId,'retry uses the same physical interaction');
       unissuedToolDenied={sameVanillaBase:true,materialDelta:0,xpDelta:0,wearDelta:0,nodeUnreserved:true,sameMarker:true};
     }
+    if(noOperatorItems) await waitUntil(async()=>{
+      const due=await score(holder,'owxb_due')
+      return due===0||(due!==null&&(await score('#global','owxb_now'))>=due)
+    },'natural renewal for the distinct paid order',75000)
     await strike();
     await waitUntil(async ()=>(await score(holder,'owxb_hits'))===1,'first real mining strike recorded');
     const accepted=await score(holder,'owxb_last');
@@ -169,7 +174,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   check(ore()===1&&rivet()===1&&await current('owrp_3_black')===1,'insufficient-stock response preserves inventory and practice');
   // Fill only genuinely empty normal inventory slots. The ore and rivet
   // were earned above; no operator command touches either ingredient.
-  if(reserveProof||noOperatorItems) await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+  if(reserveProof||equipProof||noOperatorItems) await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
   else {
   for(const [group,size] of [['hotbar',9],['inventory',27]]) {
     for(let slot=0;slot<size;slot++) {
@@ -219,6 +224,59 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await trigger('owxw_contract',3,'Triggered [owxw_contract]');
     await stage(4,3,3,2);
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
+    if(equipProof) {
+      const shield=()=>inventory('shield',423279);
+      const ledger=async()=>Promise.all(['owrh_uses3','owrp_3_art','owrp_3_black','owrp_rank3','owzp_lv','owzp_xp','owzp_pt'].map(current));
+      check(ore()===1,'one real Copper from the paid first circuit remains');
+      for(let i=0;i<DEPOSITS.length;i++){
+        const site=DEPOSITS[i];
+        await at(site.feet);
+        await waitUntil(async()=>{
+          const due=await score('#'+site.id,'owxb_due');
+          return due===0 || (due!==null&&(await score('#global','owxb_now'))>=due);
+        },'natural Blackglass renewal',75000);
+        await mine(site,i+2,10-3*(i+1));
+        if(i===1){
+          await at(HOME);
+          const before=await ledger();
+          await trigger('owcb_order',1,'Need four genuine Copper');
+          check(ore()===3&&shield().length===0&&JSON.stringify(await ledger())===JSON.stringify(before),'reserve refusal mutation-free');
+        }
+      }
+      await at(HOME);
+      const before=await ledger();
+      const isFiller=i=>i.name==='cobblestone'&&!i.componentMap?.has('custom_data')&&!i.componentMap?.has('custom_model_data');
+      check(!bot.inventory.items().some(i=>i.name==='cobblestone'),'fixture starts without cobblestone');
+      for(const [group,size] of [['hotbar',9],['inventory',27]]) for(let i=0;i<size;i++)
+        command(`execute unless items entity ${BOT} ${group}.${i} * run item replace entity ${BOT} ${group}.${i} with minecraft:cobblestone 64`);
+      await waitUntil(()=>bot.inventory.slots.slice(9,45).every(Boolean),'full inventory with inert capacity filler');
+      check(ore()===4&&shield().length===0,'filler did not insert any stock/gear');
+      await trigger('owcb_order',1,'Open a normal inventory slot. Nothing spent.');
+      check(ore()===4&&shield().length===0&&JSON.stringify(await ledger())===JSON.stringify(before),'capacity refusal preserves stock, wear and progression');
+      check(isFiller(bot.inventory.slots[35]),'designated last inventory slot contains plain filler only');
+      command(`item replace entity ${BOT} inventory.26 with minecraft:air`);
+      await waitUntil(()=>!bot.inventory.slots[35]&&bot.inventory.slots.slice(9,45).filter(Boolean).length===35,'exactly one normal slot free');
+      check(ore()===4&&shield().length===0,'no refused-request replay when slot opens');
+      await trigger('owcb_order',1,'Cistern Buckler forged.');
+      await waitUntil(()=>bot.inventory.slots[35]?.componentMap?.get('custom_model_data')?.data===423279
+        &&ore()===3&&shield().length===1,'one Buckler delivered to the only free slot; repair reserve retained');
+      command(`clear ${BOT} minecraft:cobblestone`);
+      await waitUntil(()=>!bot.inventory.items().some(i=>i.name==='cobblestone'),'all inert capacity filler removed');
+      check(ore()===3&&shield().length===1,'filler cleanup preserved authentic copper and shield');
+      const item=shield()[0];
+      const id=dataOf(item,'origins_equipment');
+      check(id?.key?.value==='cistern_buckler'&&id?.realm?.value===3&&id?.signature?.value===0,'genuine non-signature Moltres shield identity');
+      await trigger('owcb_order',1,'A Cistern Buckler was already made');
+      check(shield().length===1&&ore()===3&&JSON.stringify(await ledger())===JSON.stringify(before),'repeat leaves inventory and progression unchanged');
+      await bot.equip(item,'off-hand');
+      await waitUntil(()=>bot.inventory.slots[45]?.componentMap?.get('custom_model_data')?.data===423279,'native shield occupied normal offhand slot');
+      check(dataOf(bot.inventory.slots[45],'origins_equipment')?.key?.value==='cistern_buckler','offhand carries same authentic identity');
+      return {paidFirstService:true,naturalCopperAfterService:3,deniedWithThree:true,copperBefore:4,copperAfter:3,
+        outputCount:1,repeatDenied:true,progressionUnchanged:true,offhandSlot:45,shieldModel:423279,
+        fullInventoryRefused:true,fullInventoryMutationFree:true,oneFreeSlotDelivery:true,plainCobblestoneFillerOnly:true,fillerRemoved:true,
+        genuineOffhandIdentity:true,signature:false,affinityOverride:false,fixtureWaypointPlacement:true,
+        operatorItemOrProgressionGrants:false,wearAfter:await current('owrh_uses3')};
+    }
     if(reserveProof) {
       const ledger=async()=>Object.fromEntries(await Promise.all(
         ['owrh_uses3','owrp_3_art','owrp_3_black','owrp_rank3','owzp_lv','owzp_xp','owzp_pt']

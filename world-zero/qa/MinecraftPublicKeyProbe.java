@@ -1,0 +1,76 @@
+// Pure client smoke; never loads Minecraft, binds a port, or authenticates.
+import java.io.IOException;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.security.cert.CertPathBuilderException;
+import java.security.cert.CertPathValidatorException;
+import java.security.cert.CertificateException;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLException;
+import javax.net.ssl.SSLHandshakeException;
+
+class MinecraftPublicKeyProbe {
+    static final URI PUBLIC_KEYS=URI.create("https://api.minecraftservices.com/publickeys");
+    static final int MAX=65536;
+    static boolean resolves(String site) {
+        try { return InetAddress.getAllByName(site).length>0; }
+        catch (UnknownHostException failure) { return false; }
+    }
+    public static void main(String[] args) throws IOException {
+        if (args.length!=0) throw new IllegalArgumentException("No identifiers, credentials or dynamic endpoints");
+        if (System.getProperty("javax.net.ssl.trustStore")!=null)
+            throw new IllegalArgumentException("Use the stock Java trust store for this probe");
+        final List<Proxy> configured=ProxySelector.getDefault().select(PUBLIC_KEYS);
+        if (configured.stream().anyMatch(p->p.type()==Proxy.Type.SOCKS))
+            throw new IllegalArgumentException("Use the same approved direct/HTTPS policy as the server");
+        boolean direct= resolves(PUBLIC_KEYS.getHost());
+        boolean sessions= resolves("sessionserver.mojang.com");
+        System.out.println("minecraftServicesDirectDns="+direct);
+        System.out.println("sessionServiceDirectDns="+sessions);
+        System.out.println("httpsProxyConfigured="+configured.stream().anyMatch(p->p.type()==Proxy.Type.HTTP));
+        HttpsURLConnection c=(HttpsURLConnection)PUBLIC_KEYS.toURL().openConnection();
+        c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(6000);
+        try {
+            int code=c.getResponseCode();
+            String mime=c.getContentType();
+            System.out.println("publicKeysHttpStatus="+code);
+            if(code!=200||mime==null||!mime.startsWith("application/json")) {
+                System.out.println("failureCategory=http_or_content");
+                System.exit(4);
+            }
+            byte[] bytes;
+            try(var in=c.getInputStream()) { bytes=in.readNBytes(MAX+1); }
+            String body=new String(bytes,StandardCharsets.UTF_8);
+            if(bytes.length>MAX||!body.contains("\"profilePropertyKeys\"")||!body.contains("\"playerCertificateKeys\"")
+                    ||!body.contains("\"publicKey\"")) {
+                System.out.println("failureCategory=unexpected_response_shape");
+                System.exit(4);
+            }
+            System.out.println("verifiedTlsPublicMetadata=true");
+            System.out.println("authenticatedLoginAttempted=false");
+        } catch(UnknownHostException e) {
+            System.out.println("failureCategory=name_resolution");System.exit(2);
+        } catch(SSLHandshakeException e) {
+            boolean certificate=false;
+            for (Throwable t=e;t!=null;t=t.getCause()) {
+                if(t instanceof CertPathBuilderException||t instanceof CertPathValidatorException||t instanceof CertificateException) {
+                    certificate=true;
+                    break;
+                }
+            }
+            System.out.println("failureCategory="+(certificate?"tls_certificate_validation":"tls_handshake"));
+            System.exit(3);
+        } catch(SSLException e) {
+            System.out.println("failureCategory=tls_transport");System.exit(3);
+        } catch(SocketTimeoutException e) {
+            System.out.println("failureCategory=transport_timeout");System.exit(5);
+        } catch(ConnectException e) {
+            System.out.println("failureCategory=transport_connection");System.exit(5);
+        } finally {
+            c.disconnect();
+        }
+    }
+}

@@ -32,11 +32,50 @@ python -B world-zero/qa/gameplay/stage_gustbreak_native.py \
 node world-zero/qa/gameplay/test_gustbreak_preflight.mjs NEW_DRY_GUSTBREAK_DIRECTORY
 ```
 
-The separate native walk helper is not added to the default runner. It requires
+The separate native walk helper is not enabled in default runs. It requires
 the ordinary level-1 Zapdos Adventure player supported by the common hike
 fixture, two signed contacts, 505 ridge edges outbound and 407 dry cleft
 edges back. At Split Gauge it is designed to confirm actual calcite and copper
 blocks, a first-hit ray and a look-away negative, alongside entity-grounded
-command witnesses and unchanged control gates. Only the staging, pinned Node
-contract/no-launch checks and offline geometry decoder were run; the live
-walk, sightlines in a native client, and combined runtime are unverified.
+command witnesses and unchanged control gates. Staging, the pinned Node
+contract and offline geometry decoding do not themselves prove native play;
+see the separate completed isolated result below.
+
+## Exact native Gustbreak result (isolated)
+
+The dedicated scope is now available as `--gustbreak-moor-only`. It admits
+only the original Reviewed Six rehearsal plus the one exact Gustbreak region
+and its signed tread marker; it cannot be combined with the Buckler or other
+private terrain scopes. Repeat preflight with:
+
+```sh
+ORIGINS_GUSTBREAK_DRY=1 node world-zero/qa/gameplay/run.mjs \
+  NEW_DRY_GUSTBREAK_DIRECTORY NOT_WRITTEN.json --gustbreak-moor-only
+```
+
+The preserved original immutable live receipt is
+`Gustbreak-Native-Receipt.json`, SHA-256
+`8759d11711953799a3c373af33230c096e9e076460354c7c5a8dc98a053e0ed9`.
+An ordinary Zapdos Adventure player completed **912 native steps** (505
+upper outward, 407 separate lower return) after one declared setup placement,
+with zero forced corrections. All three signed Split Gauge targets (two
+calcite, one copper block) returned positive first hits and negative
+look-away controls. The character profile did not change; dungeon, survey
+and resource gates stayed OFF throughout, the entry gates were disarmed
+afterward, and the server stopped cleanly. The known protocol recipe-book
+packet exclusion is preserved. This was not a live combined-world walk,
+Minecraft graphical review, authenticated Cobblemon session or production
+enablement. This rebase repeats the dry admission checks, not the live walk.
+
+The offline dry tests also reject a mutated Gustbreak region, a generic mode
+with its marker, and a Buckler/Gustbreak mixed run before starting Java.
+Only the scoped wrapper accepts an explicit approval argument for launching
+a future disposable repeat.
+
+```sh
+world-zero/qa/gameplay/test_gustbreak_native_walk.sh \
+  EXACT_UNPLAYED_REVIEWED_SIX_DRY_DIRECTORY \
+  review-input/ORIGINS-Private-Reviewed-Six-Rehearsal.zip \
+  review-input/Gustbreak-Moor-Private.zip NEW-NATIVE-RECEIPT.json \
+  --accept-eula-for-this-fixture
+```
