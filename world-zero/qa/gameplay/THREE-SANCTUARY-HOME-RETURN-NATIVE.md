@@ -1,14 +1,14 @@
 # Three native deaths and own-sanctuary returns on exact Twelve
 
-**Dry standalone harness, never executed.** Requires unchanged actual
+**Standalone harness; V1 did not witness any death.** Requires unchanged actual
 Twelve 83bac63c… terrain (42 regions), 18 Vanilla packs and the exact
 previously witnessed text-only Arrival 4bee5b9…, with no plinth or terrain
 swap. V6 three choices and message/rejoin checks remain immutable and their
 runner is unchanged. This session is not authorized by that older receipt.
 
 The center shafts above each pad are clear in exact Anvil (34 / 71 / 46 drop
-heights), but are **offline evidence only and not used here**. All three
-future tests use the known prior Threshold Archive controlled release.
+heights), but are **not used by the Archive runner**. That runner plans all three
+releases from the Threshold Archive shaft.
 Exact unchanged Archive center through Y150 lands on solid dry tuff roof
 at feet Y85, a 65-block fall away from all homes. A centered 0.6-wide body
 with at most 0.15 blocks drift on each horizontal axis remains inside the
@@ -61,3 +61,20 @@ the displacement warning, replace a fall with a kill command, or reuse
 V6's successful rejoin as proof of death. An alternate exact centered
 home-shaft setup is a separate proposal and would still need a real
 native death plus canonical rearm and marker handling.
+
+### Separate centered Home Shaft V1 also stopped before a fall
+
+A second isolated runner tried a same-X/Z controlled release at Stillwing,
+starting from 20 HP after the initial protection and effects expired. It
+did not reach the gravity-release gate. The stock server emitted two
+movement warnings for the 34-block Y jump and the independent passive
+observer recorded an extra clientbound correction. No home death,
+respawn, rearmed protection, or additional realms were witnessed.
+It closed with code 0 and saved all dimensions. Raw receipt
+`199897e8067c…`, console `a34567a1d9bc…`. This does not change V6's
+successful realm-choice and rejoin proof.
+
+Do not retry a teleport-based release as traversal. The next candidate
+must reach a genuine lethal drop under ordinary movement after the
+initial sanctuary bind; the native death marker and fresh protection
+still need to be observed independently of the client coordinates.

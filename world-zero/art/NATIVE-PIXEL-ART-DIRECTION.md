@@ -203,3 +203,37 @@ warm core. Copper retains a low gangue seam. The same alpha diagnostic
 now reports 60.0% for the pair without changing either historical code
 or assigning a modern Numel drop. Naming recognition and source
 geometry remain separate from that numeric check.
+
+## Single-object shapes: F001 and F010
+
+A further unlabeled 1× check gave four distinct failure modes: the paired
+Stonefist expression looked like rings/ornaments; the thumb-spread glove
+looked winged; the ribbon looked like an animal; the microphone still
+looked like a key. The tall-draw bow, used as a control in both trials,
+read as a bow on both backgrounds. The pins below are comparison
+evidence, not measurements of how many players agree.
+
+One new Stonefist thumbnail puts asymmetrical rock knuckles and a short
+leather cuff in a single forward-facing, closed glove. One independent
+reviewer tentatively saw a raised glove on both backgrounds at 16×16.
+A second saw a buckler in light and a small pack or badge in dark.
+The side-angle alternate read as meat on a bone and was
+discarded; the paired archive art and actual held mesh are unchanged.
+The closed version only replaces the **source-only** native study; it
+does not establish that the sprite reads as paired gear, and it was not
+viewed by a Minecraft client or installed. Its review PNG SHA256 was
+`3379c94918ce8b3e3e3d146f74a7486532b915879d48d2550d54128f03f82596`.
+
+The draped ribbon went from a lobster to a flower/forked sprig in
+the first test and the fourth, unbranched pennant draft still looked
+like a wing in the second. Do not promote any of those F010 alternatives.
+Its next silhouette must explicitly show a knot and attached folds,
+not depend on pink and gold or a name. The unlabelled boards had
+SHA256 `56972fca491e…` and `8685f3c3a4a6…`; no expanded-only vote
+or matching color was counted as recognition.
+
+A different 1× reviewer confirmed the revised bow and lantern on both
+backgrounds, but called the new low-profile microphone a key or spoon.
+The current alternative sometimes read as a microphone on light grey
+only. Neither passes; making the head wider is insufficient unless the
+speaker grille and the directional handle read together without color.

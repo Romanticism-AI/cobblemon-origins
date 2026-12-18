@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -36,6 +37,14 @@ class NativePixelExpansion(unittest.TestCase):
         self.assertEqual({n for n,*_ in (*TOOL_STUDIES,*DAILY_STUDIES)},set(PROVENANCE))
         self.assertTrue(set(PROVENANCE).isdisjoint(n for n,*_ in ROUTES+EXTRA_ROUTES))
         self.assertEqual({n for n,*_ in ACTION_STUDIES},set(ACTION_SOURCE))
+
+    def test_stonefist_blind_read_edition_stays_source_only(self):
+        rows, palette = next((r,c) for name,_,r,c,_ in EQUIPMENT if name=='stonefist_gauntlets')
+        icon = glyph(rows,palette)
+        self.assertEqual(icon.getbbox(),(2,2,13,14))
+        self.assertEqual(sha256(icon.tobytes()).hexdigest(),
+                         '0540d46e1f3e17ab855440a4d1a4c9ecdb944f1a988a9de811724d98d97d1018')
+        self.assertNotIn(423200,{cmd for _,_,cmd,_ in ROUTES+EXTRA_ROUTES})
 
     def test_workshop_raw_and_finished_pairs_change_shape_before_color(self):
         masks={n:glyph(rows,palette).getchannel('A').tobytes() for n,_,rows,palette,_ in PREP_STUDIES}
