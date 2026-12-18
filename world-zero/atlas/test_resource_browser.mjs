@@ -111,7 +111,7 @@ try {
     await filter('category','hunt survey')
     assert.equal(await rowCount(),n)
     await filter('realm','moltres')
-    assert.equal(await rowCount(),n===10?3:2)
+    assert.equal(await rowCount(),n===13?4:n===10?3:2)
     await filter('search','Rhyhorn')
     assert.equal(await rowCount(),1)
     const touchHunt=await evaluate(`(()=>{const b=document.querySelector('#list button');b.scrollIntoView({block:'nearest'});
@@ -131,7 +131,7 @@ try {
     assert.equal(await rowCount(),1)
     await evaluate("document.querySelector('#list button').click()")
     assert.ok((await evaluate("document.querySelector('#detail').textContent")).includes('204 dry approach steps'))
-    if(n===10){
+    if(n>=10){
       await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
       await filter('huntTier','Middle')
       assert.equal(await rowCount(),4)
@@ -140,6 +140,14 @@ try {
       await filter('search','Aron')
       assert.equal(await rowCount(),1)
       assert.ok((await evaluate("(()=>{document.querySelector('#list button').click();return document.querySelector('#detail').textContent})()")).includes('After Reedglass Sluice'))
+    }
+    if(n===13){
+      await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
+      await filter('huntTier','Late')
+      assert.equal(await rowCount(),3)
+      await filter('realm','articuno')
+      assert.equal(await rowCount(),1)
+      assert.ok((await evaluate("(()=>{document.querySelector('#list button').click();return document.querySelector('#detail').textContent})()")).includes('Snorunt L8'))
     }
     await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
     await until(()=>evaluate(`document.querySelector('canvas').dataset.huntSurveys==='${n}'`),'toggle displays just signed markers')

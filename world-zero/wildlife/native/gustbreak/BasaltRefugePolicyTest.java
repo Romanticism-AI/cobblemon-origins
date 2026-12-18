@@ -53,6 +53,14 @@ final class BasaltRefugePolicyTest {
         expect(q.read(newSocket,near(202),true,true),NONE); // new credential must retreat
         for(int i=203;i<208;i++)expect(q.read(newSocket,far(i),false,false),NONE);
         expect(q.read(newSocket,near(208),true,true),WARN);
+        if(q.revokeLease(unauthorized))throw new AssertionError("other seat cancelled current lease");
+        if(!q.revokeLease(newSocket))throw new AssertionError("same seat could not cancel immediately");
+        for(int i=209;i<=240;i++)expect(q.read(newSocket,far(i),true,true),NONE);
+        expect(q.read(newSocket,near(241),true,true),NONE);
+        var replacement=new Lease(DIM,new Object(),A,P,300,Site.BASALT_SHOULDER);
+        expect(q.read(replacement,near(242),true,true),NONE);
+        for(int i=243;i<248;i++)expect(q.read(replacement,far(i),false,false),NONE);
+        expect(q.read(replacement,near(248),true,true),WARN);
         System.out.println("Basalt refuge: armed scope, bilateral sight, 40 contiguous ticks, clear retreat, re-entry, ownership, battle, death, exact lease, and bounds assertions passed.");
     }
 }

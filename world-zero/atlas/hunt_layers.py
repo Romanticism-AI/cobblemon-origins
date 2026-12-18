@@ -168,3 +168,41 @@ def mid(raw, region_pins, realm):
             playerTested=False,battleTested=False,sourceProof=pin,progressionBand='Middle',campaignBracket=bracket,
             witness=pin_witness(p['pins'],p['eyeRayVoxels'],track)))
     return results
+
+TWELVE_TERRAIN='83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856'
+LATE={
+ 'articuno':('4dc99952d73ee4baecac2616464f04fb1526aa36c859b8947c63babc39cc53eb',
+             ('Whiteout Calcite Lee','Whiteout approach','Snorunt','F024',8,4389,12,6.619,
+              'After Iceglass Relay, before Whiteout Roost')),
+ 'zapdos':('44a22aa2114f58281726aafda67ffcfdc61d981b7eae8585e1b7cb9650259e3f',
+           ('Thunderhead Scree Perch','Fulgar to Thunderhead approach','Rookidee','F052',9,5904,15,5.060,
+            'After Gustbreak, before Thunderhead Array')),
+ 'moltres':('0f45ec1b2a2787fc43f055698281979b87776d452505c33d3bfd50e854c03c2f',
+            ('Kilnward Rim Lee','Kilnward upper rim','Houndour','F075',7,4387,15,6.204,
+             'After Blackglass Hoist, before Slagveil and Ashen Crown')),
+}
+
+
+def late(raw,region_pins,realm):
+    pin, spec=LATE[realm]
+    need(sha256(raw).hexdigest()==pin,f'Wrong late hunt coverage in {realm}')
+    p=json.loads(raw)
+    label,retreat,species,stage,lvl,approach,steps,eye,bracket=spec
+    need((p['site'],p['species'],p['family'],p['level'],p['dryHomeEdges'],p['eyeDistance'])==
+         (label,species,stage,lvl,approach,eye) and p['region'] in region_pins and
+         p['terrain']==(TWELVE_TERRAIN if realm=='articuno' else TEN_TERRAIN) and
+         p['runtimeTested'] is False and p['bossApproval'] is False and p['aggressionEnabled'] is False,
+         f'Different signed late habitat: {label}')
+    if realm in {'articuno','zapdos'}:
+        need(p['registered'] is False and p['spawnProvider'] is False,'late survey unexpectedly active')
+    else:
+        need(p['defaultOff'] is True and p['naturalGeneration'] is False,'late candidate unexpectedly active')
+    route=p['withdrawal'] if realm=='articuno' else p['withdraw']
+    need(route[0]==p['stand'] and len(route)==steps+1 and
+         len({tuple(x) for x in route})==len(route) and all(adjacent(a,b) for a,b in zip(route,route[1:])),
+         f'No verified dry late retreat: {label}')
+    return dict(category='hunt survey',realm=realm,name=label,feet=p['stand'],species=species,
+            speciesLevel=lvl,recommendedLevels=[7,10],surveyOrder=1,retreatName=retreat,
+            paths=[route],approachDryEdges=approach,retreatDryEdges=steps,rayLength=eye,startsOff=True,
+            playerTested=False,battleTested=False,sourceProof=pin,progressionBand='Late',campaignBracket=bracket,
+            witness=pin_witness(p['pins'],p['eyeRayVoxels'],route))

@@ -1,0 +1,673 @@
+{
+  "schema": "origins/exact-twelve-field-campaign-geometry/1",
+  "geometry": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "rehearsal": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "atlas": "4d3343bb87f5a6e03cecd70bb87e5b8e2ad2435a3870636457cfba41e8ec4d25",
+  "realms": {
+    "articuno": {
+      "sanctuary": "Stillwing Sanctuary",
+      "knownHuntSurveys": [
+        {
+          "site": "East Hollow Calcite Bench",
+          "species": "Cleffa",
+          "family": "F011",
+          "specimenLevel": 1,
+          "band": "Starter",
+          "nativeDryEdges": 165,
+          "signedRetreatEdges": 13,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Frostpine Echo Ledge",
+          "species": "Chingling",
+          "family": "F010",
+          "specimenLevel": 2,
+          "band": "Starter",
+          "nativeDryEdges": 294,
+          "signedRetreatEdges": 2,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Hangingwater Snowlip",
+          "species": "Snom",
+          "family": "F023",
+          "specimenLevel": 5,
+          "band": "Middle",
+          "nativeDryEdges": 2808,
+          "signedRetreatEdges": 8,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Whiteout Calcite Lee",
+          "species": "Snorunt",
+          "family": "F024",
+          "specimenLevel": 8,
+          "band": "Late",
+          "nativeDryEdges": 4389,
+          "signedRetreatEdges": 12,
+          "activation": false,
+          "liveBattleTested": false
+        }
+      ],
+      "milestones": [
+        {
+          "name": "Moraine Intake",
+          "requiredLevel": 3,
+          "homeDryEdges": 1725,
+          "previousMilestoneDryEdges": 1725,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Iceglass Relay",
+          "requiredLevel": 6,
+          "homeDryEdges": 3322,
+          "previousMilestoneDryEdges": 1653,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Whiteout Roost",
+          "requiredLevel": 10,
+          "homeDryEdges": 4985,
+          "previousMilestoneDryEdges": 1745,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        }
+      ],
+      "resourceStances": [
+        {
+          "material": "Frostpine Timber",
+          "scope": "exact source declaration only",
+          "dryEdges": 169
+        },
+        {
+          "material": "Frostpine Timber",
+          "scope": "exact source declaration only",
+          "dryEdges": 199
+        },
+        {
+          "material": "Frostpine Timber",
+          "scope": "exact source declaration only",
+          "dryEdges": 228
+        }
+      ],
+      "alternateRoutes": [
+        {
+          "name": "Rimefold Basin",
+          "realm": "articuno",
+          "landmarkFeet": [
+            -1653,
+            105,
+            -717
+          ],
+          "contactFeet": [
+            [
+              -1690,
+              95,
+              -634
+            ],
+            [
+              -1585,
+              83,
+              -622
+            ]
+          ],
+          "signedRouteEdges": [
+            305,
+            215
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            684,
+            567
+          ]
+        },
+        {
+          "name": "Slatewake Basin",
+          "realm": "articuno",
+          "landmarkFeet": [
+            -1838,
+            116,
+            -836
+          ],
+          "contactFeet": [
+            [
+              -1969,
+              102,
+              -684
+            ],
+            [
+              -1990,
+              87,
+              -978
+            ]
+          ],
+          "signedRouteEdges": [
+            463,
+            635
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            1013,
+            1382
+          ]
+        },
+        {
+          "name": "Kettlecut Reach",
+          "realm": "articuno",
+          "landmarkFeet": [
+            -1924,
+            93,
+            -1378
+          ],
+          "contactFeet": [
+            [
+              -2000,
+              104,
+              -1298
+            ],
+            [
+              -1962,
+              117,
+              -1451
+            ]
+          ],
+          "signedRouteEdges": [
+            307,
+            375
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            2084,
+            2263
+          ]
+        },
+        {
+          "name": "Winnow Hollow",
+          "realm": "articuno",
+          "landmarkFeet": [
+            -1482,
+            83,
+            -643
+          ],
+          "contactFeet": [
+            [
+              -1501,
+              87,
+              -609
+            ],
+            [
+              -1453,
+              87,
+              -603
+            ]
+          ],
+          "signedRouteEdges": [
+            122,
+            200
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            470,
+            416
+          ]
+        }
+      ]
+    },
+    "zapdos": {
+      "sanctuary": "Stormlee Sanctuary",
+      "knownHuntSurveys": [
+        {
+          "site": "Leegrass Moss Seam",
+          "species": "Pidgey",
+          "family": "F004",
+          "specimenLevel": 2,
+          "band": "Starter",
+          "nativeDryEdges": 204,
+          "signedRetreatEdges": 7,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Rushwater Open Bank",
+          "species": "Spearow",
+          "family": "F059",
+          "specimenLevel": 2,
+          "band": "Starter",
+          "nativeDryEdges": 634,
+          "signedRetreatEdges": 49,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Reedglass Fracture Lee",
+          "species": "Aron",
+          "family": "F033",
+          "specimenLevel": 4,
+          "band": "Middle",
+          "nativeDryEdges": 2349,
+          "signedRetreatEdges": 10,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Fulgar High Haul Brow",
+          "species": "Magnemite",
+          "family": "F047",
+          "specimenLevel": 6,
+          "band": "Middle",
+          "nativeDryEdges": 3846,
+          "signedRetreatEdges": 9,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Thunderhead Scree Perch",
+          "species": "Rookidee",
+          "family": "F052",
+          "specimenLevel": 9,
+          "band": "Late",
+          "nativeDryEdges": 5904,
+          "signedRetreatEdges": 15,
+          "activation": false,
+          "liveBattleTested": false
+        }
+      ],
+      "milestones": [
+        {
+          "name": "Reedglass Sluice",
+          "requiredLevel": 3,
+          "homeDryEdges": 2076,
+          "previousMilestoneDryEdges": 2076,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Fulgar Runworks",
+          "requiredLevel": 6,
+          "homeDryEdges": 4100,
+          "previousMilestoneDryEdges": 2096,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Thunderhead Array",
+          "requiredLevel": 10,
+          "homeDryEdges": 6287,
+          "previousMilestoneDryEdges": 2235,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        }
+      ],
+      "resourceStances": [
+        {
+          "material": "Stormfern Fiber",
+          "scope": "exact source declaration only",
+          "dryEdges": 635
+        },
+        {
+          "material": "Stormfern Fiber",
+          "scope": "exact source declaration only",
+          "dryEdges": 628
+        },
+        {
+          "material": "Stormfern Fiber",
+          "scope": "exact source declaration only",
+          "dryEdges": 654
+        }
+      ],
+      "alternateRoutes": [
+        {
+          "name": "Splitreed Backwater",
+          "realm": "zapdos",
+          "landmarkFeet": [
+            924,
+            71,
+            703
+          ],
+          "contactFeet": [
+            [
+              883,
+              74,
+              628
+            ],
+            [
+              976,
+              76,
+              652
+            ]
+          ],
+          "signedRouteEdges": [
+            120,
+            103
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            549,
+            666
+          ]
+        },
+        {
+          "name": "Gustbreak Moor",
+          "realm": "zapdos",
+          "landmarkFeet": [
+            2332,
+            169,
+            -839
+          ],
+          "contactFeet": [
+            [
+              2166,
+              146,
+              -919
+            ],
+            [
+              2239,
+              142,
+              -711
+            ]
+          ],
+          "signedRouteEdges": [
+            505,
+            407
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            5887,
+            5624
+          ]
+        },
+        {
+          "name": "Leegrass Common",
+          "realm": "zapdos",
+          "landmarkFeet": [
+            783,
+            72,
+            410
+          ],
+          "contactFeet": [
+            [
+              736,
+              72,
+              374
+            ],
+            [
+              731,
+              71,
+              434
+            ]
+          ],
+          "signedRouteEdges": [
+            191,
+            271
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            148,
+            203
+          ]
+        },
+        {
+          "name": "Rainwake Scarp",
+          "realm": "zapdos",
+          "landmarkFeet": [
+            2336,
+            142,
+            -271
+          ],
+          "contactFeet": [
+            [
+              2430,
+              120,
+              -310
+            ],
+            [
+              2447,
+              118,
+              -215
+            ]
+          ],
+          "signedRouteEdges": [
+            200,
+            322
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            4828,
+            4716
+          ]
+        }
+      ]
+    },
+    "moltres": {
+      "sanctuary": "Emberwell Sanctuary",
+      "knownHuntSurveys": [
+        {
+          "site": "Split Weir Silt Verge",
+          "species": "Rattata",
+          "family": "F006",
+          "specimenLevel": 1,
+          "band": "Starter",
+          "nativeDryEdges": 111,
+          "signedRetreatEdges": 5,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Outwash Basalt Shoulder",
+          "species": "Rhyhorn",
+          "family": "F081",
+          "specimenLevel": 3,
+          "band": "Starter",
+          "nativeDryEdges": 198,
+          "signedRetreatEdges": 4,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Haul Basin Ash Lee",
+          "species": "Cyndaquil",
+          "family": "F067",
+          "specimenLevel": 5,
+          "band": "Middle",
+          "nativeDryEdges": 3319,
+          "signedRetreatEdges": 7,
+          "activation": false,
+          "liveBattleTested": false
+        },
+        {
+          "site": "Kilnward Rim Lee",
+          "species": "Houndour",
+          "family": "F075",
+          "specimenLevel": 7,
+          "band": "Late",
+          "nativeDryEdges": 4387,
+          "signedRetreatEdges": 15,
+          "activation": false,
+          "liveBattleTested": false
+        }
+      ],
+      "milestones": [
+        {
+          "name": "Cinderline Quarry",
+          "requiredLevel": 3,
+          "homeDryEdges": 2023,
+          "previousMilestoneDryEdges": 2023,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Blackglass Hoist",
+          "requiredLevel": 6,
+          "homeDryEdges": 4040,
+          "previousMilestoneDryEdges": 2111,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        },
+        {
+          "name": "Ashen Crown",
+          "requiredLevel": 10,
+          "homeDryEdges": 6257,
+          "previousMilestoneDryEdges": 2295,
+          "doorSolvingTested": false,
+          "clearOrRewardTested": false
+        }
+      ],
+      "resourceStances": [
+        {
+          "material": "Blackglass Copper",
+          "scope": "exact source declaration only",
+          "dryEdges": 342
+        },
+        {
+          "material": "Blackglass Copper",
+          "scope": "exact source declaration only",
+          "dryEdges": 346
+        },
+        {
+          "material": "Blackglass Copper",
+          "scope": "exact source declaration only",
+          "dryEdges": 308
+        }
+      ],
+      "alternateRoutes": [
+        {
+          "name": "Kilnward Fumarole Basin",
+          "realm": "moltres",
+          "landmarkFeet": [
+            -1082,
+            119,
+            2277
+          ],
+          "contactFeet": [
+            [
+              -1132,
+              131,
+              2230
+            ],
+            [
+              -1129,
+              135,
+              2330
+            ]
+          ],
+          "signedRouteEdges": [
+            197,
+            279
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            4229,
+            4332
+          ]
+        },
+        {
+          "name": "Cistern Outwash",
+          "realm": "moltres",
+          "landmarkFeet": [
+            -866,
+            87,
+            757
+          ],
+          "contactFeet": [
+            [
+              -879,
+              104,
+              673
+            ],
+            [
+              -905,
+              104,
+              682
+            ]
+          ],
+          "signedRouteEdges": [
+            299,
+            503
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            17,
+            18
+          ]
+        },
+        {
+          "name": "Slagveil Ravine",
+          "realm": "moltres",
+          "landmarkFeet": [
+            -686,
+            132,
+            2226
+          ],
+          "contactFeet": [
+            [
+              -732,
+              139,
+              2304
+            ],
+            [
+              -630,
+              143,
+              2298
+            ]
+          ],
+          "signedRouteEdges": [
+            270,
+            468
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            5017,
+            5151
+          ]
+        },
+        {
+          "name": "Firedrain Saddle",
+          "realm": "moltres",
+          "landmarkFeet": [
+            -954,
+            100,
+            548
+          ],
+          "contactFeet": [
+            [
+              -935,
+              107,
+              590
+            ],
+            [
+              -980,
+              108,
+              569
+            ]
+          ],
+          "signedRouteEdges": [
+            108,
+            174
+          ],
+          "exactDryRoutes": true,
+          "homeContactDryEdges": [
+            124,
+            188
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "shortest cardinal dry geometric edges on exact saved terrain; no terrain painting or game session",
+  "doesNotAttest": [
+    "Door access",
+    "Sanctuary selection",
+    "Native login",
+    "Battle",
+    "XP",
+    "Capture",
+    "Loot",
+    "Alpha readiness"
+  ]
+}

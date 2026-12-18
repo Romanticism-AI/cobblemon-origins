@@ -1,5 +1,6 @@
 package origins.gustbreak;
 
+import java.util.Objects;
 import static origins.gustbreak.GustbreakBehavior.*;
 
 /** A next action, not an attack target, reward, scheduler or stored player effect. */
@@ -8,6 +9,7 @@ final class BasaltRefugePolicy {
     enum Phase { READY, WATCHING, NEED_RETREAT }
     private final boolean armed;
     private Lease current;
+    private boolean terminalRevocation;
     private long last=-1;
     private int watch,withdraw;
     private Phase phase=Phase.READY;
@@ -16,8 +18,8 @@ final class BasaltRefugePolicy {
 
     static boolean same(Lease a,Lease b) {
         return a!=null && b!=null && a.instance()==b.instance() &&
-            a.leaseIdentity()==b.leaseIdentity() && a.actor().equals(b.actor()) &&
-            a.specimen().equals(b.specimen()) && a.site()==b.site() && a.deadline()==b.deadline();
+            a.leaseIdentity()==b.leaseIdentity() && Objects.equals(a.actor(),b.actor()) &&
+            Objects.equals(a.specimen(),b.specimen()) && a.site()==b.site() && a.deadline()==b.deadline();
     }
     private static boolean validDistance(double d) {return Double.isFinite(d)&&d>=0;}
     static boolean eligible(Lease a,Read r) {
@@ -33,14 +35,19 @@ final class BasaltRefugePolicy {
         // preserve old pressure. A renewed approach first requires retreat.
         phase=Phase.NEED_RETREAT;watch=withdraw=0;
     }
+    boolean revokeLease(Lease lease) {
+        if(!same(current,lease))return false;
+        revoke();terminalRevocation=true;return true;
+    }
     Action read(Lease lease,Read r,boolean mobCanSee,boolean canReturn) {
         if(!armed || r==null || lease==null || lease.site()!=Site.BASALT_SHOULDER || r.tick()<0)
             return Action.NONE;
+        if(terminalRevocation && same(current,lease))return Action.NONE;
         if(current!=null && !same(current,lease)) {
             if(r.tick()<=current.deadline())return Action.NONE;
             if(r.tick()<=last || !eligible(lease,r))return Action.NONE;
             revoke();
-            current=null;
+            current=null;terminalRevocation=false;
         }
         if(r.tick()<=last)return Action.NONE;
         if(current!=null && last>=0 && r.tick()!=last+1)revoke();

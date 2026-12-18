@@ -1,4 +1,4 @@
-"""Report readiness of the exact Nine Fields private Alpha target; never grant live permission."""
+"""Report readiness of an exact private Alpha review target; never grant live permission."""
 from argparse import ArgumentParser
 from dataclasses import dataclass
 import json
@@ -6,12 +6,18 @@ from pathlib import Path
 
 from run_private_nine_fields_fabric import inspect_stage, PIN as STAGE
 from stage_private_nine_fields_fabric import GEO
+from run_private_twelve_fields_fabric import inspect_stage as inspect_twelve, PIN as TWELVE_STAGE
+from stage_private_twelve_fields_fabric import GEO as TWELVE_GEO
 from stage_private_five_fields_fabric import exact, need, sha
 
 ROOT=Path(__file__).resolve().parents[1]
 CANONICAL_PACKSET='7b02db083e428157e474dd4b68cea4ca9cf74d65bf95cf3b1cb95713d81ba6d1'
 SOURCE='55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453'
 COBBLEMON='77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978'
+NINE='nine-fields'
+TWELVE='twelve-fields'
+WHITEOUT_KEY='region/r.-2.-5.mca'
+KETTLECUT_KEY='region/r.-4.-3.mca'
 WHITEOUT_REGION='2f24620b5fe62a8dae1258286400a71e7cfe2a145ae8c93ef495fff030cc14a8'
 KETTLECUT_REGION='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 KETTLECUT_PACKS={'spruce-lee':'c35d97859a35b706a57facc79dc8e23e915946518b067f7e61a05521365327d2',
@@ -129,17 +135,48 @@ REQUIRED={
 }
 
 
-def report(root=ROOT,staged=None):
-    if staged is not None:
-        verify_stage(staged)
+def verify_twelve_stage(staged):
+    need(staged['schema']=='origins/private-twelve-fields-fabric-stage/1'
+         and staged['geometrySha256']==TWELVE_GEO and staged['sourceZipSha256']==SOURCE,
+         'not the exact Twelve Fields readiness revision')
+    need(len(staged['canonicalPacks'])==18 and packset_digest(staged['canonicalPacks'])==CANONICAL_PACKSET,
+         'wrong Twelve Fields canonical pack revision')
+    need(staged['optionalPacks'] is False and staged['serverStarted'] is False
+         and staged['eulaAccepted'] is False and staged['gameplayVerified'] is False
+         and staged['emptyWhitelist'] is True and staged['cobblemonSpawning'] is False
+         and staged['vanillaSpawning'] is False,
+         'Twelve Fields staging is not pristine and default OFF')
+    need(len(staged['signedWitnesses'])==58 and staged['regionCount']==42
+         and len(staged['changedRegions'])==10 and staged['unchangedRegions']==32,
+         'unexpected Twelve Fields stage/runtime scope')
+    regions=staged['regionHashes']
+    need(regions.get(WHITEOUT_KEY)==WHITEOUT_REGION and regions.get(KETTLECUT_KEY)==KETTLECUT_REGION,
+         'historical command-spawn regions do not match the Twelve Fields bytes')
+
+
+def report(root=ROOT,staged=None,*,candidate=NINE,stage_path=None,cache_path=None):
+    if candidate==TWELVE:
+        need(staged is None and stage_path is not None and cache_path is not None,
+             'Twelve Fields requires explicit pristine stage and cache verification, not pre-parsed evidence')
+        staged=inspect_twelve(stage_path,cache_path)
+        verify_twelve_stage(staged)
+    elif candidate==NINE:
+        if staged is not None:
+            verify_stage(staged)
+    else:
+        raise ValueError('unknown exact readiness target')
     preview={}
     for review in REVIEWED:
+        if candidate==TWELVE and review.key not in ('whiteout','kettlecut'):
+            continue
         d=json.loads(exact(root/review.path,review.digest))
         details=validate(review,d)
         if review.key=='sealed' and staged is not None:
             need(set(details['actualEnabledCanonicalPacks'])==set(staged['canonicalPacks']),
                  'sealed boot does not match the audited canonical pack names')
-        preview[review.key]=dict(source=review.path,sha256=review.digest,revisionRelation=review.revision,
+        relation=('historicalNineFieldsCommandSmokeWithIdenticalLocalRegionOnly'
+                  if candidate==TWELVE else review.revision)
+        preview[review.key]=dict(source=review.path,sha256=review.digest,revisionRelation=relation,
                                  tier=review.tier,proof=review.preview,countsAsAuthenticated=authority(review.tier),**details)
     milestones=json.loads(exact(root/'encounters/milestones.json',MILESTONES))
     need(milestones['activation'] is False and len(milestones['dungeons'])==9,'unexpected milestone activation or scope')
@@ -152,6 +189,24 @@ def report(root=ROOT,staged=None):
     unmet={key:{'status':'UNMET',**spec} for key,spec in REQUIRED.items()}
     unmet['rooted_dungeon_battles']={'status':'UNMET','requires':'real rooted authenticated player or party clears for all reviewed milestones',
                                     'dungeons':bosses}
+    if candidate==TWELVE:
+        unmet['exact_candidate_live_boot']={
+            'status':'UNMET','requires':'actual sealed boot and clean all-dimensions save of exact Twelve Fields with all 58 loaded block witnesses and current OFF-gate observations; static manifest is not a live roster'}
+        return {'schema':'origins/private-alpha-readiness/1','ready':False,
+                'target':{'id':'exact-twelve-fields-canonical-private','sealedStageSha256':TWELVE_STAGE,
+                          'geometrySha256':TWELVE_GEO,'baselineSha256':SOURCE,
+                          'canonicalPackSetSha256':CANONICAL_PACKSET,'cobblemonSha256':COBBLEMON,
+                          'pristineRuntimeRechecked':True},
+                'exactTargetDryOnly':{'signedWitnessesPlanned':58,'signedWitnessesObservedLive':0,
+                                      'nativeBootVerified':False,'closedGatesObservedLive':False,
+                                      'changedRegions':10,'unchangedRegions':32,'canonicalPacks':18,
+                                      'emptyWhitelist':True,'optionalPacks':False},
+                'historicalPartial':preview,
+                'excludedHistoricalProofs':{
+                    'sealed':'different Nine Fields revision; no gate states or loaded observations inherited',
+                    'stock':'separate flat fixture and private NPC-only mod',
+                    'priest':'older Vanilla rehearsal and different optional pack'},
+                'unmet':unmet}
     return {'schema':'origins/private-alpha-readiness/1','ready':False,
             'target':{'id':'exact-nine-fields-canonical-private','sealedStageSha256':STAGE,'geometrySha256':GEO,
                       'baselineSha256':SOURCE,'canonicalPackSetSha256':CANONICAL_PACKSET,'cobblemonSha256':COBBLEMON,
@@ -160,12 +215,18 @@ def report(root=ROOT,staged=None):
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
+    p.add_argument('--candidate',choices=(NINE,TWELVE),default=NINE)
     p.add_argument('--stage',type=Path)
     p.add_argument('--cache',type=Path)
     p.add_argument('--report-only',action='store_true',help='emit diagnostic but do not enforce readiness exit status')
     a=p.parse_args()
     if bool(a.stage)!=bool(a.cache):
         p.error('--stage and --cache must be supplied together')
-    out=report(staged=inspect_stage(a.stage,a.cache) if a.stage else None)
+    if a.candidate==TWELVE and not a.stage:
+        p.error('Twelve Fields requires explicit --stage and --cache; cannot reuse Nine Fields evidence')
+    if a.candidate==TWELVE:
+        out=report(candidate=TWELVE,stage_path=a.stage,cache_path=a.cache)
+    else:
+        out=report(staged=inspect_stage(a.stage,a.cache) if a.stage else None,candidate=NINE)
     print(json.dumps(out,indent=2,sort_keys=True))
     raise SystemExit(0 if out['ready'] or a.report_only else 2)

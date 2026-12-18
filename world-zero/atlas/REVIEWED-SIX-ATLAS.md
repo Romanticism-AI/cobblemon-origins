@@ -213,3 +213,24 @@ and switches them off with a local checkbox without removing markers.
 The separate hollow hunt marker and clustered resource count stay
 readable. Downloads or CDN targets are not needed. Offline browser
 tests exercise route framing and the illustrated marker controls.
+
+### Full survey level bands
+
+The exact twelve-field edition accepts the separate late signed placement
+proofs for each realm. A third band in the filter shows Whiteout Calcite Lee
+(Snorunt L8), Thunderhead Scree Perch (Rookidee L9) and Kilnward Rim Lee
+(Houndour L7). All remain inactive and are separate from the sovereign
+guardian seats. The illustrated atlas now contains 13 scoped hunt stands:
+4 Articuno, 5 Zapdos, 4 Moltres. These are survey sites, not registered
+spawn density. Offline Chromium desktop/mobile verified all twelve
+alternate-terrain selections, three independent hunt filters and the
+original nine work stances.
+
+The exact shortest dry graph confirms all nine dungeon approaches and
+all 13 signed observation sites. Whiteout's shortest home route is
+4,985 edges; Thunderhead's 6,287; Ashen Crown's 6,257. Comparable terrain
+column counts do not imply comparable progression time. A purposeful
+Articuno route objective is preferable to stretching empty trail.
+No path audit grants eligibility, starts a dungeon, tests combat or
+declares a full Alpha. The sanitized campaign-cost JSON records the
+home-to-entrance and previous-milestone distances independently.

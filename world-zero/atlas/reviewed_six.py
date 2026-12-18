@@ -22,13 +22,13 @@ def read_pin(path,expected):
     if sha(data)!=expected: raise ValueError('unreviewed input: '+str(path))
     return data
 
-def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_channels=None, articuno_hollows=None, middle=None):
+def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_channels=None, articuno_hollows=None, middle=None, late=None):
     raw=read_pin(geometry,GEOMETRY)
     cols={}
     probes={}
     overlay,fields,owners,reserve=expansion or ({},[],{}, {})
     hunts=[]
-    if zapdos_ledger or moltres_channels or articuno_hollows or middle:
+    if zapdos_ledger or moltres_channels or articuno_hollows or middle or late:
         with ZipFile(io.BytesIO(raw)) as z:
             base_pins={k:v['sha256'] for k,v in json.loads(z.read('geometry-receipt.json'))['regions'].items()}
         final_pins={**base_pins,**{n:sha(r[0]) for n,r in overlay.items()}}
@@ -38,6 +38,8 @@ def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_c
         if articuno_hollows: hunts.extend(hunt_layers.articuno(articuno_hollows,signed))
         for realm, raw_proof in (middle or {}).items():
             hunts.extend(hunt_layers.mid(raw_proof,signed,realm))
+        for realm, raw_proof in (late or {}).items():
+            hunts.append(hunt_layers.late(raw_proof,signed,realm))
     for node in [*resources,*hunts]:
         for x,y,z in node['witness']:
             probes.setdefault((x//16,z//16),set()).add((x,y,z))
@@ -132,6 +134,7 @@ def main():
     p.add_argument('--moltres-hunt-coverage',type=Path)
     p.add_argument('--articuno-hunt-coverage',type=Path)
     for realm in hunt_layers.MIDDLE: p.add_argument('--'+realm+'-mid-hunt',type=Path)
+    for realm in hunt_layers.LATE: p.add_argument('--'+realm+'-late-hunt',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
@@ -144,6 +147,8 @@ def main():
     if a.firedrain and not a.rainwake: p.error('--firedrain expects exact ten-field geometry')
     if a.rainwake and not a.slagveil: p.error('--rainwake expects all exact earlier fields')
     mid_sources={r:getattr(a,r+'_mid_hunt') for r in hunt_layers.MIDDLE}
+    late_sources={r:getattr(a,r+'_late_hunt') for r in hunt_layers.LATE}
+    if any(late_sources.values()) and not a.winnow: p.error('late hunt overlay needs exact twelve-field edition')
     if (a.zapdos_hunt_ledger or a.moltres_hunt_coverage or a.articuno_hunt_coverage or
         any(mid_sources.values())) and not a.rainwake: p.error('hunt survey needs the ten-field edition')
     expansion=None
@@ -157,7 +162,8 @@ def main():
     mol=read_pin(a.moltres_hunt_coverage,hunt_layers.MOLTRES_COVERAGE) if a.moltres_hunt_coverage else None
     ice=read_pin(a.articuno_hunt_coverage,hunt_layers.ARTICUNO_COVERAGE) if a.articuno_hunt_coverage else None
     mid={realm:read_pin(path,hunt_layers.MIDDLE[realm][0]) for realm,path in mid_sources.items() if path}
-    terrain,probe,meta=raster(a.geometry,expansion,resources,led,mol,ice,mid)
+    last={realm:read_pin(path,hunt_layers.LATE[realm][0]) for realm,path in late_sources.items() if path}
+    terrain,probe,meta=raster(a.geometry,expansion,resources,led,mol,ice,mid,last)
     meta['waypoints']=waypoints+meta.get('fields',[]);meta['rehearsal']=REHEARSAL
     inset=read_pin(a.frostpine_inset,'46ce9d5e73031a5d712dfb02238af001ba17e90cae388133485f421a7fc781d2') if a.frostpine_inset else None
     meta['frostpineInset']=bool(inset)

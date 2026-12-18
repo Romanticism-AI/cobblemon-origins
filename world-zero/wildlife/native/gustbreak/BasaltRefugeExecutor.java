@@ -97,6 +97,24 @@ final class BasaltRefugeExecutor {
         return Outcome.NONE;
     }
 
+    /**
+     * Invoke on same-world host shutdown or an authenticated-seat revocation,
+     * even when the original player object no longer exists. Exact lease
+     * identity is mandatory; other seats cannot stop someone else's path.
+     */
+    Outcome revoke(class_3218 world,Lease lease) {
+        if(authority==null || world==null || lease==null || !nativeThread(world) ||
+                lease.instance()!=world)return Outcome.NONE;
+        var previous=active;
+        if(previous!=null && !BasaltRefugePolicy.same(lease,previous.lease()))return Outcome.NONE;
+        if(!policy.revokeLease(lease) && previous==null)return Outcome.NONE;
+        if(previous!=null) {
+            try {return releaseOwnPath(world,previous.entity());}
+            catch(RuntimeException | LinkageError cannotCancel){active=null;}
+        }
+        return Outcome.NONE;
+    }
+
     /** Invoke at most once per server tick by the independently approved host; never a registration here. */
     Outcome tick(class_3218 world,class_3222 actor,PokemonEntity original) {
         if(authority==null||world==null||actor==null||original==null)return Outcome.NONE;

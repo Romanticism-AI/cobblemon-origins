@@ -55,3 +55,41 @@ class ExactAlphaGate(unittest.TestCase):
         self.assertEqual(diagnostic.returncode,0)
         self.assertEqual(json.loads(gate.stdout),json.loads(diagnostic.stdout))
         self.assertFalse(json.loads(diagnostic.stdout)['ready'])
+
+
+class ExactTwelveGate(unittest.TestCase):
+    def test_no_structural_or_revision_fallback(self):
+        from private_alpha_readiness import TWELVE, verify_twelve_stage, TWELVE_GEO
+        with self.assertRaisesRegex(ValueError,'explicit pristine stage'):
+            report(candidate=TWELVE)
+        with self.assertRaisesRegex(ValueError,'not pre-parsed evidence'):
+            report(candidate=TWELVE,staged={'geometrySha256':TWELVE_GEO,'ready':True})
+        with self.assertRaisesRegex(ValueError,'unknown exact'):
+            report(candidate='thirteen-fields')
+        with self.assertRaisesRegex(ValueError,'not the exact Twelve Fields'):
+            verify_twelve_stage({'schema':'origins/private-nine-fields-fabric-stage/1',
+                                 'geometrySha256':GEO,'sourceZipSha256':SOURCE})
+        run=[sys.executable,'-B',str(ROOT/'qa/private_alpha_readiness.py'),'--candidate',TWELVE,'--report-only']
+        result=subprocess.run(run,capture_output=True,text=True)
+        self.assertEqual(result.returncode,2)
+        self.assertIn('cannot reuse Nine Fields evidence',result.stderr)
+
+    def test_twelve_policy_rejects_unrelated_prior_receipts_and_never_promotes_dry_witnesses(self):
+        from unittest.mock import patch
+        from private_alpha_readiness import TWELVE, TWELVE_GEO
+        # Model only report routing; the separate command dry-checks actual pristine Anvil/runtime bytes.
+        with patch('private_alpha_readiness.inspect_twelve',return_value={}) as inspect, \
+             patch('private_alpha_readiness.verify_twelve_stage') as verify:
+            r=report(candidate=TWELVE,stage_path=Path('stage'),cache_path=Path('cache'))
+        inspect.assert_called_once_with(Path('stage'),Path('cache'))
+        verify.assert_called_once_with({})
+        self.assertEqual(r['target']['geometrySha256'],TWELVE_GEO)
+        self.assertFalse(r['ready'])
+        self.assertNotIn('previewOnly',r)
+        self.assertEqual(set(r['historicalPartial']),{'whiteout','kettlecut'})
+        self.assertEqual(set(r['excludedHistoricalProofs']),{'sealed','stock','priest'})
+        self.assertTrue(all(not source['countsAsAuthenticated'] for source in r['historicalPartial'].values()))
+        self.assertFalse(r['exactTargetDryOnly']['closedGatesObservedLive'])
+        self.assertFalse(r['exactTargetDryOnly']['nativeBootVerified'])
+        self.assertEqual(r['exactTargetDryOnly']['signedWitnessesObservedLive'],0)
+        self.assertEqual(len(r['unmet']),11)

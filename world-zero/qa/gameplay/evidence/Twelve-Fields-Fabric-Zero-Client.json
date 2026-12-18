@@ -1,0 +1,2053 @@
+{
+  "authenticatedLoginVerified": false,
+  "changedRegions": {
+    "region/r.-2.1.mca": {
+      "after": "1dc9ff2bbfe4da269e682a779cf8e3837d71388bda016cf64ec31adbc8b4569c",
+      "before": "2f2f31ef1864fe90c290a56e0a03af61a9947613b5f1d43d12372566e99f0126"
+    },
+    "region/r.-2.4.mca": {
+      "after": "23a68370f082c8b1739b2a4ea0e2b77330ab2b39d013e2c364194aac58fde49b",
+      "before": "273dbf8ab5e35e676043e44a483eb0adbf2602a478c42c4fab113aa4136a9c02"
+    },
+    "region/r.-3.-2.mca": {
+      "after": "6c87c59c07cba03d37febba0b3e7c5104bac99472c3bccb768ba11d068d08154",
+      "before": "a30e67e6f2a0fbdfdd0eacfd3d59fdaab36e2801ce9148e6aa84cdbb9b507b26"
+    },
+    "region/r.-3.4.mca": {
+      "after": "31350ce557a3dceb2d5808920adb28bd4a490076e289431602bb8b7074cda8b2",
+      "before": "f7a7277d1d9e0bafce251e6d6ee863c0c1540bb717f388b04410b005cf74c0a0"
+    },
+    "region/r.-4.-2.mca": {
+      "after": "30725f1241859007f5f146e886b9ed4cfa445a7d4c87bd04dd25440665c1d8ab",
+      "before": "558dcfab6027e298305cd11d326ae09658df7eccd8667d67b961dd20f0c58e35"
+    },
+    "region/r.-4.-3.mca": {
+      "after": "3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe",
+      "before": "beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d"
+    },
+    "region/r.1.0.mca": {
+      "after": "6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9",
+      "before": "bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68"
+    },
+    "region/r.1.1.mca": {
+      "after": "88926378a3c7efa7448bd5259a9c7be16bdf2f35ffe3535388d0c71f3673cab6",
+      "before": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"
+    },
+    "region/r.4.-1.mca": {
+      "after": "03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d",
+      "before": "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc"
+    },
+    "region/r.4.-2.mca": {
+      "after": "7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9",
+      "before": "4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a"
+    }
+  },
+  "eulaRemoved": true,
+  "gameplayVerified": false,
+  "geometrySha256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "joinedPlayers": 0,
+  "loopbackOnly": true,
+  "noRconOrQuery": true,
+  "onlineMode": true,
+  "optionalPacksLoaded": false,
+  "preflightUnchanged": true,
+  "publicDeployment": false,
+  "rounds": [
+    {
+      "actualEnabledCanonicalPacks": [
+        "ORIGINS-Canonical-Arrival-OFF.zip",
+        "ORIGINS-Canonical-Blackglass-Copper-OFF.zip",
+        "ORIGINS-Canonical-Class-OFF.zip",
+        "ORIGINS-Canonical-Discovery-OFF.zip",
+        "ORIGINS-Canonical-Drills-OFF.zip",
+        "ORIGINS-Canonical-Expedition-XP-OFF.zip",
+        "ORIGINS-Canonical-Frostpine-OFF.zip",
+        "ORIGINS-Canonical-Repair-Kit-OFF.zip",
+        "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+        "ORIGINS-Canonical-Room-Authority-OFF.zip",
+        "ORIGINS-Canonical-Solo-Admission-OFF.zip",
+        "ORIGINS-Canonical-Starter-Service-OFF.zip",
+        "ORIGINS-Canonical-Stormfern-OFF.zip",
+        "ORIGINS-Canonical-Talents-OFF.zip",
+        "ORIGINS-Canonical-Tools-OFF.zip",
+        "ORIGINS-Canonical-Workshops-OFF.zip",
+        "ORIGINS-Field-Signs-OFF.zip",
+        "ORIGINS-Iceglass-Observation-Private.zip"
+      ],
+      "allDimensionsSaved": true,
+      "canonicalPacksUnchanged": true,
+      "cleanExit": true,
+      "enrolledClients": 0,
+      "gates": {
+        "#armed/ocs_ctl": 0,
+        "#armed/osa_state": null,
+        "#armed/owad_gate": 0,
+        "#armed/owca_gate": 0,
+        "#armed/owdsc_gate": 0,
+        "#armed/owfs_gate": 0,
+        "#armed/owpa_gate": 0,
+        "#armed/owrg_gate": 0,
+        "#armed/owxb_gate": 0,
+        "#armed/owxft_gate": 0,
+        "#armed/owxk_gate": 0,
+        "#armed/owxsf_gate": 0,
+        "#armed/owxt_gate": 0,
+        "#articuno/owrp_gate": 0,
+        "#articuno/owxw_gate": 0,
+        "#baked/owad_gate": 0,
+        "#geometry/ocs_ctl": 0,
+        "#moltres/owrp_gate": 0,
+        "#moltres/owxw_gate": 0,
+        "#onboard/owxw_xp_gate": 0,
+        "#private/owio_gate": 0,
+        "#room_ashencrown/ocs_ctl": 0,
+        "#room_blackglass/ocs_ctl": 0,
+        "#room_cinderline/ocs_ctl": 0,
+        "#room_fulgar/ocs_ctl": 0,
+        "#room_iceglass/ocs_ctl": 0,
+        "#room_moraine/ocs_ctl": 0,
+        "#room_reedglass/ocs_ctl": 0,
+        "#room_thunderhead/ocs_ctl": 0,
+        "#room_whiteout/ocs_ctl": 0,
+        "#skinning/owrp_gate": null,
+        "#survey/owsuv_gate": 0,
+        "#talents/owtal_gate": 0,
+        "#zapdos/owrp_gate": 0,
+        "#zapdos/owxw_gate": 0
+      },
+      "loadedWitnesses": {
+        "emberwell_sanctuary": {
+          "anchor": [
+            -896,
+            104,
+            673
+          ],
+          "blocks": [
+            [
+              -896,
+              103,
+              673,
+              "minecraft:polished_tuff"
+            ],
+            [
+              -896,
+              104,
+              673,
+              "minecraft:air"
+            ],
+            [
+              -896,
+              105,
+              673,
+              "minecraft:air"
+            ],
+            [
+              -896,
+              106,
+              673,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -56,
+            42
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_fracture_rim": {
+          "anchor": [
+            -945,
+            126,
+            530
+          ],
+          "blocks": [
+            [
+              -945,
+              125,
+              530,
+              "minecraft:andesite"
+            ],
+            [
+              -945,
+              126,
+              530,
+              "minecraft:air"
+            ],
+            [
+              -945,
+              127,
+              530,
+              "minecraft:air"
+            ],
+            [
+              -945,
+              128,
+              530,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -60,
+            33
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_lee_blackstone": {
+          "anchor": [
+            -954,
+            106,
+            558
+          ],
+          "blocks": [
+            [
+              -954,
+              106,
+              558,
+              "minecraft:blackstone"
+            ]
+          ],
+          "chunk": [
+            -60,
+            34
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_old_east_road": {
+          "anchor": [
+            -935,
+            101,
+            598
+          ],
+          "blocks": [
+            [
+              -935,
+              100,
+              598,
+              "minecraft:andesite"
+            ],
+            [
+              -935,
+              101,
+              598,
+              "minecraft:air"
+            ],
+            [
+              -935,
+              102,
+              598,
+              "minecraft:air"
+            ],
+            [
+              -935,
+              103,
+              598,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -59,
+            37
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_old_west_road": {
+          "anchor": [
+            -980,
+            98,
+            585
+          ],
+          "blocks": [
+            [
+              -980,
+              97,
+              585,
+              "minecraft:andesite"
+            ],
+            [
+              -980,
+              98,
+              585,
+              "minecraft:air"
+            ],
+            [
+              -980,
+              99,
+              585,
+              "minecraft:air"
+            ],
+            [
+              -980,
+              100,
+              585,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -62,
+            36
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_rim_calcite": {
+          "anchor": [
+            -945,
+            125,
+            536
+          ],
+          "blocks": [
+            [
+              -945,
+              125,
+              536,
+              "minecraft:calcite"
+            ]
+          ],
+          "chunk": [
+            -60,
+            33
+          ],
+          "loadedAndExact": true
+        },
+        "firedrain_welded_ash_lee": {
+          "anchor": [
+            -954,
+            100,
+            548
+          ],
+          "blocks": [
+            [
+              -954,
+              99,
+              548,
+              "minecraft:tuff"
+            ],
+            [
+              -954,
+              100,
+              548,
+              "minecraft:air"
+            ],
+            [
+              -954,
+              101,
+              548,
+              "minecraft:air"
+            ],
+            [
+              -954,
+              102,
+              548,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -60,
+            34
+          ],
+          "loadedAndExact": true
+        },
+        "gustbreak_copper_gauge": {
+          "anchor": [
+            2323,
+            169,
+            -840
+          ],
+          "blocks": [
+            [
+              2323,
+              169,
+              -840,
+              "minecraft:copper_block"
+            ]
+          ],
+          "chunk": [
+            145,
+            -53
+          ],
+          "loadedAndExact": true
+        },
+        "gustbreak_gauge": {
+          "anchor": [
+            2332,
+            169,
+            -839
+          ],
+          "blocks": [
+            [
+              2332,
+              168,
+              -839,
+              "minecraft:polished_andesite"
+            ],
+            [
+              2332,
+              169,
+              -839,
+              "minecraft:air"
+            ],
+            [
+              2332,
+              170,
+              -839,
+              "minecraft:air"
+            ],
+            [
+              2332,
+              171,
+              -839,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            145,
+            -53
+          ],
+          "loadedAndExact": true
+        },
+        "gustbreak_old_south_road": {
+          "anchor": [
+            2166,
+            146,
+            -919
+          ],
+          "blocks": [
+            [
+              2166,
+              145,
+              -919,
+              "minecraft:smooth_basalt"
+            ],
+            [
+              2166,
+              146,
+              -919,
+              "minecraft:air"
+            ],
+            [
+              2166,
+              147,
+              -919,
+              "minecraft:air"
+            ],
+            [
+              2166,
+              148,
+              -919,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            135,
+            -58
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_gauge_calcite": {
+          "anchor": [
+            -1923,
+            94,
+            -1378
+          ],
+          "blocks": [
+            [
+              -1923,
+              94,
+              -1378,
+              "minecraft:calcite"
+            ]
+          ],
+          "chunk": [
+            -121,
+            -87
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_gauge_stance": {
+          "anchor": [
+            -1924,
+            93,
+            -1378
+          ],
+          "blocks": [
+            [
+              -1924,
+              92,
+              -1378,
+              "minecraft:tuff"
+            ],
+            [
+              -1924,
+              93,
+              -1378,
+              "minecraft:air"
+            ],
+            [
+              -1924,
+              94,
+              -1378,
+              "minecraft:air"
+            ],
+            [
+              -1924,
+              95,
+              -1378,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -121,
+            -87
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_high_calcite_rim": {
+          "anchor": [
+            -1905,
+            120,
+            -1338
+          ],
+          "blocks": [
+            [
+              -1905,
+              119,
+              -1338,
+              "minecraft:andesite"
+            ],
+            [
+              -1905,
+              120,
+              -1338,
+              "minecraft:air"
+            ],
+            [
+              -1905,
+              121,
+              -1338,
+              "minecraft:air"
+            ],
+            [
+              -1905,
+              122,
+              -1338,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -120,
+            -84
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_low_channel": {
+          "anchor": [
+            -1947,
+            93,
+            -1348
+          ],
+          "blocks": [
+            [
+              -1947,
+              92,
+              -1348,
+              "minecraft:tuff"
+            ],
+            [
+              -1947,
+              93,
+              -1348,
+              "minecraft:air"
+            ],
+            [
+              -1947,
+              94,
+              -1348,
+              "minecraft:air"
+            ],
+            [
+              -1947,
+              95,
+              -1348,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -122,
+            -85
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_old_iceglass_contact": {
+          "anchor": [
+            -1962,
+            124,
+            -1440
+          ],
+          "blocks": [
+            [
+              -1962,
+              123,
+              -1440,
+              "minecraft:tuff"
+            ],
+            [
+              -1962,
+              124,
+              -1440,
+              "minecraft:air"
+            ],
+            [
+              -1962,
+              125,
+              -1440,
+              "minecraft:air"
+            ],
+            [
+              -1962,
+              126,
+              -1440,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -123,
+            -90
+          ],
+          "loadedAndExact": true
+        },
+        "kettlecut_old_moraine_contact": {
+          "anchor": [
+            -1990,
+            99,
+            -1310
+          ],
+          "blocks": [
+            [
+              -1990,
+              98,
+              -1310,
+              "minecraft:calcite"
+            ],
+            [
+              -1990,
+              99,
+              -1310,
+              "minecraft:air"
+            ],
+            [
+              -1990,
+              100,
+              -1310,
+              "minecraft:air"
+            ],
+            [
+              -1990,
+              101,
+              -1310,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -125,
+            -82
+          ],
+          "loadedAndExact": true
+        },
+        "kilnward_dry_vent_stand": {
+          "anchor": [
+            -1086,
+            119,
+            2273
+          ],
+          "blocks": [
+            [
+              -1086,
+              118,
+              2273,
+              "minecraft:tuff"
+            ],
+            [
+              -1086,
+              119,
+              2273,
+              "minecraft:air"
+            ],
+            [
+              -1086,
+              120,
+              2273,
+              "minecraft:air"
+            ],
+            [
+              -1086,
+              121,
+              2273,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -68,
+            142
+          ],
+          "loadedAndExact": true
+        },
+        "kilnward_ochre_vent_lip": {
+          "anchor": [
+            -1081,
+            124,
+            2269
+          ],
+          "blocks": [
+            [
+              -1081,
+              124,
+              2269,
+              "minecraft:yellow_terracotta"
+            ]
+          ],
+          "chunk": [
+            -68,
+            141
+          ],
+          "loadedAndExact": true
+        },
+        "kilnward_old_north_road": {
+          "anchor": [
+            -1132,
+            131,
+            2230
+          ],
+          "blocks": [
+            [
+              -1132,
+              130,
+              2230,
+              "minecraft:basalt"
+            ],
+            [
+              -1132,
+              131,
+              2230,
+              "minecraft:air"
+            ],
+            [
+              -1132,
+              132,
+              2230,
+              "minecraft:air"
+            ],
+            [
+              -1132,
+              133,
+              2230,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -71,
+            139
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_loom_stance": {
+          "anchor": [
+            783,
+            72,
+            410
+          ],
+          "blocks": [
+            [
+              783,
+              71,
+              410,
+              "minecraft:andesite"
+            ],
+            [
+              783,
+              72,
+              410,
+              "minecraft:air"
+            ],
+            [
+              783,
+              73,
+              410,
+              "minecraft:air"
+            ],
+            [
+              783,
+              74,
+              410,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            48,
+            25
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_old_north_contact": {
+          "anchor": [
+            736,
+            72,
+            374
+          ],
+          "blocks": [
+            [
+              736,
+              71,
+              374,
+              "minecraft:clay"
+            ],
+            [
+              736,
+              72,
+              374,
+              "minecraft:air"
+            ],
+            [
+              736,
+              73,
+              374,
+              "minecraft:air"
+            ],
+            [
+              736,
+              74,
+              374,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            46,
+            23
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_old_south_contact": {
+          "anchor": [
+            731,
+            71,
+            434
+          ],
+          "blocks": [
+            [
+              731,
+              70,
+              434,
+              "minecraft:clay"
+            ],
+            [
+              731,
+              71,
+              434,
+              "minecraft:air"
+            ],
+            [
+              731,
+              72,
+              434,
+              "minecraft:air"
+            ],
+            [
+              731,
+              73,
+              434,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            45,
+            27
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_original_loom_copper": {
+          "anchor": [
+            790,
+            76,
+            413
+          ],
+          "blocks": [
+            [
+              790,
+              76,
+              413,
+              "minecraft:copper_block"
+            ]
+          ],
+          "chunk": [
+            49,
+            25
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_preserved_bed": {
+          "anchor": [
+            755,
+            72,
+            405
+          ],
+          "blocks": [
+            [
+              755,
+              71,
+              405,
+              "minecraft:moss_block"
+            ],
+            [
+              755,
+              72,
+              405,
+              "minecraft:air"
+            ],
+            [
+              755,
+              73,
+              405,
+              "minecraft:air"
+            ],
+            [
+              755,
+              74,
+              405,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            47,
+            25
+          ],
+          "loadedAndExact": true
+        },
+        "leegrass_preserved_retreat": {
+          "anchor": [
+            761,
+            71,
+            405
+          ],
+          "blocks": [
+            [
+              761,
+              70,
+              405,
+              "minecraft:moss_block"
+            ],
+            [
+              761,
+              71,
+              405,
+              "minecraft:air"
+            ],
+            [
+              761,
+              72,
+              405,
+              "minecraft:air"
+            ],
+            [
+              761,
+              73,
+              405,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            47,
+            25
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_old_east_road": {
+          "anchor": [
+            -879,
+            104,
+            673
+          ],
+          "blocks": [
+            [
+              -879,
+              103,
+              673,
+              "minecraft:blackstone"
+            ],
+            [
+              -879,
+              104,
+              673,
+              "minecraft:air"
+            ],
+            [
+              -879,
+              105,
+              673,
+              "minecraft:air"
+            ],
+            [
+              -879,
+              106,
+              673,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -55,
+            42
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_old_west_road": {
+          "anchor": [
+            -905,
+            104,
+            682
+          ],
+          "blocks": [
+            [
+              -905,
+              103,
+              682,
+              "minecraft:andesite"
+            ],
+            [
+              -905,
+              104,
+              682,
+              "minecraft:air"
+            ],
+            [
+              -905,
+              105,
+              682,
+              "minecraft:air"
+            ],
+            [
+              -905,
+              106,
+              682,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -57,
+            42
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_split_weir_calcite": {
+          "anchor": [
+            -857,
+            88,
+            759
+          ],
+          "blocks": [
+            [
+              -857,
+              88,
+              759,
+              "minecraft:calcite"
+            ]
+          ],
+          "chunk": [
+            -54,
+            47
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_split_weir_copper": {
+          "anchor": [
+            -866,
+            91,
+            759
+          ],
+          "blocks": [
+            [
+              -866,
+              91,
+              759,
+              "minecraft:copper_block"
+            ]
+          ],
+          "chunk": [
+            -55,
+            47
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_split_weir_footing": {
+          "anchor": [
+            -853,
+            87,
+            757
+          ],
+          "blocks": [
+            [
+              -853,
+              86,
+              757,
+              "minecraft:tuff"
+            ],
+            [
+              -853,
+              87,
+              757,
+              "minecraft:air"
+            ],
+            [
+              -853,
+              88,
+              757,
+              "minecraft:air"
+            ],
+            [
+              -853,
+              89,
+              757,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -54,
+            47
+          ],
+          "loadedAndExact": true
+        },
+        "outwash_split_weir_sill": {
+          "anchor": [
+            -866,
+            92,
+            759
+          ],
+          "blocks": [
+            [
+              -866,
+              92,
+              759,
+              "minecraft:polished_andesite"
+            ]
+          ],
+          "chunk": [
+            -55,
+            47
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_low_moss": {
+          "anchor": [
+            2394,
+            115,
+            -265
+          ],
+          "blocks": [
+            [
+              2394,
+              115,
+              -265,
+              "minecraft:moss_block"
+            ]
+          ],
+          "chunk": [
+            149,
+            -17
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_old_north_contact": {
+          "anchor": [
+            2446,
+            124,
+            -310
+          ],
+          "blocks": [
+            [
+              2446,
+              123,
+              -310,
+              "minecraft:polished_tuff"
+            ],
+            [
+              2446,
+              124,
+              -310,
+              "minecraft:air"
+            ],
+            [
+              2446,
+              125,
+              -310,
+              "minecraft:air"
+            ],
+            [
+              2446,
+              126,
+              -310,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            152,
+            -20
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_old_south_contact": {
+          "anchor": [
+            2468,
+            122,
+            -215
+          ],
+          "blocks": [
+            [
+              2468,
+              121,
+              -215,
+              "minecraft:polished_tuff"
+            ],
+            [
+              2468,
+              122,
+              -215,
+              "minecraft:air"
+            ],
+            [
+              2468,
+              123,
+              -215,
+              "minecraft:air"
+            ],
+            [
+              2468,
+              124,
+              -215,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            154,
+            -14
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_rim_copper": {
+          "anchor": [
+            2340,
+            145,
+            -264
+          ],
+          "blocks": [
+            [
+              2340,
+              145,
+              -264,
+              "minecraft:copper_block"
+            ]
+          ],
+          "chunk": [
+            146,
+            -17
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_rim_gauge_stance": {
+          "anchor": [
+            2336,
+            142,
+            -271
+          ],
+          "blocks": [
+            [
+              2336,
+              141,
+              -271,
+              "minecraft:andesite"
+            ],
+            [
+              2336,
+              142,
+              -271,
+              "minecraft:air"
+            ],
+            [
+              2336,
+              143,
+              -271,
+              "minecraft:air"
+            ],
+            [
+              2336,
+              144,
+              -271,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            146,
+            -17
+          ],
+          "loadedAndExact": true
+        },
+        "rainwake_sheltered_swale": {
+          "anchor": [
+            2396,
+            116,
+            -265
+          ],
+          "blocks": [
+            [
+              2396,
+              115,
+              -265,
+              "minecraft:polished_tuff"
+            ],
+            [
+              2396,
+              116,
+              -265,
+              "minecraft:air"
+            ],
+            [
+              2396,
+              117,
+              -265,
+              "minecraft:air"
+            ],
+            [
+              2396,
+              118,
+              -265,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            149,
+            -17
+          ],
+          "loadedAndExact": true
+        },
+        "rimefold_moraine_contact": {
+          "anchor": [
+            -1690,
+            95,
+            -634
+          ],
+          "blocks": [
+            [
+              -1690,
+              94,
+              -634,
+              "minecraft:tuff"
+            ],
+            [
+              -1690,
+              95,
+              -634,
+              "minecraft:air"
+            ],
+            [
+              -1690,
+              96,
+              -634,
+              "minecraft:air"
+            ],
+            [
+              -1690,
+              97,
+              -634,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -106,
+            -40
+          ],
+          "loadedAndExact": true
+        },
+        "rimefold_upper": {
+          "anchor": [
+            -1652,
+            105,
+            -717
+          ],
+          "blocks": [
+            [
+              -1652,
+              104,
+              -717,
+              "minecraft:polished_tuff"
+            ],
+            [
+              -1652,
+              105,
+              -717,
+              "minecraft:air"
+            ],
+            [
+              -1652,
+              106,
+              -717,
+              "minecraft:air"
+            ],
+            [
+              -1652,
+              107,
+              -717,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -104,
+            -45
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_high_rim": {
+          "anchor": [
+            -745,
+            155,
+            2194
+          ],
+          "blocks": [
+            [
+              -745,
+              154,
+              2194,
+              "minecraft:polished_tuff"
+            ],
+            [
+              -745,
+              155,
+              2194,
+              "minecraft:air"
+            ],
+            [
+              -745,
+              156,
+              2194,
+              "minecraft:air"
+            ],
+            [
+              -745,
+              157,
+              2194,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -47,
+            137
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_low_prospect": {
+          "anchor": [
+            -686,
+            132,
+            2226
+          ],
+          "blocks": [
+            [
+              -686,
+              131,
+              2226,
+              "minecraft:tuff"
+            ],
+            [
+              -686,
+              132,
+              2226,
+              "minecraft:air"
+            ],
+            [
+              -686,
+              133,
+              2226,
+              "minecraft:air"
+            ],
+            [
+              -686,
+              134,
+              2226,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -43,
+            139
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_old_east_contact": {
+          "anchor": [
+            -630,
+            143,
+            2298
+          ],
+          "blocks": [
+            [
+              -630,
+              142,
+              2298,
+              "minecraft:terracotta"
+            ],
+            [
+              -630,
+              143,
+              2298,
+              "minecraft:air"
+            ],
+            [
+              -630,
+              144,
+              2298,
+              "minecraft:air"
+            ],
+            [
+              -630,
+              145,
+              2298,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -40,
+            143
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_old_west_contact": {
+          "anchor": [
+            -732,
+            139,
+            2304
+          ],
+          "blocks": [
+            [
+              -732,
+              138,
+              2304,
+              "minecraft:terracotta"
+            ],
+            [
+              -732,
+              139,
+              2304,
+              "minecraft:air"
+            ],
+            [
+              -732,
+              140,
+              2304,
+              "minecraft:air"
+            ],
+            [
+              -732,
+              141,
+              2304,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -46,
+            144
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_prospect_copper": {
+          "anchor": [
+            -686,
+            133,
+            2218
+          ],
+          "blocks": [
+            [
+              -686,
+              133,
+              2218,
+              "minecraft:copper_block"
+            ]
+          ],
+          "chunk": [
+            -43,
+            138
+          ],
+          "loadedAndExact": true
+        },
+        "slagveil_rim_obsidian": {
+          "anchor": [
+            -743,
+            158,
+            2198
+          ],
+          "blocks": [
+            [
+              -743,
+              158,
+              2198,
+              "minecraft:obsidian"
+            ]
+          ],
+          "chunk": [
+            -47,
+            137
+          ],
+          "loadedAndExact": true
+        },
+        "slatewake_driftglass_north": {
+          "anchor": [
+            -1838,
+            116,
+            -849
+          ],
+          "blocks": [
+            [
+              -1838,
+              115,
+              -849,
+              "minecraft:stone_bricks"
+            ],
+            [
+              -1838,
+              116,
+              -849,
+              "minecraft:air"
+            ],
+            [
+              -1838,
+              117,
+              -849,
+              "minecraft:air"
+            ],
+            [
+              -1838,
+              118,
+              -849,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -115,
+            -54
+          ],
+          "loadedAndExact": true
+        },
+        "slatewake_moraine_contact": {
+          "anchor": [
+            -1969,
+            102,
+            -684
+          ],
+          "blocks": [
+            [
+              -1969,
+              101,
+              -684,
+              "minecraft:tuff"
+            ],
+            [
+              -1969,
+              102,
+              -684,
+              "minecraft:air"
+            ],
+            [
+              -1969,
+              103,
+              -684,
+              "minecraft:air"
+            ],
+            [
+              -1969,
+              104,
+              -684,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -124,
+            -43
+          ],
+          "loadedAndExact": true
+        },
+        "slatewake_north_lintel": {
+          "anchor": [
+            -1838,
+            121,
+            -849
+          ],
+          "blocks": [
+            [
+              -1838,
+              121,
+              -849,
+              "minecraft:polished_andesite"
+            ]
+          ],
+          "chunk": [
+            -115,
+            -54
+          ],
+          "loadedAndExact": true
+        },
+        "splitreed_lee_saddle": {
+          "anchor": [
+            924,
+            71,
+            703
+          ],
+          "blocks": [
+            [
+              924,
+              70,
+              703,
+              "minecraft:polished_tuff"
+            ],
+            [
+              924,
+              71,
+              703,
+              "minecraft:air"
+            ],
+            [
+              924,
+              72,
+              703,
+              "minecraft:air"
+            ],
+            [
+              924,
+              73,
+              703,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            57,
+            43
+          ],
+          "loadedAndExact": true
+        },
+        "splitreed_old_west_bank": {
+          "anchor": [
+            883,
+            74,
+            628
+          ],
+          "blocks": [
+            [
+              883,
+              73,
+              628,
+              "minecraft:tuff"
+            ],
+            [
+              883,
+              74,
+              628,
+              "minecraft:air"
+            ],
+            [
+              883,
+              75,
+              628,
+              "minecraft:air"
+            ],
+            [
+              883,
+              76,
+              628,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            55,
+            39
+          ],
+          "loadedAndExact": true
+        },
+        "stillwing_sanctuary": {
+          "anchor": [
+            -1176,
+            116,
+            -502
+          ],
+          "blocks": [
+            [
+              -1176,
+              115,
+              -502,
+              "minecraft:polished_andesite"
+            ],
+            [
+              -1176,
+              116,
+              -502,
+              "minecraft:air"
+            ],
+            [
+              -1176,
+              117,
+              -502,
+              "minecraft:air"
+            ],
+            [
+              -1176,
+              118,
+              -502,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -74,
+            -32
+          ],
+          "loadedAndExact": true
+        },
+        "stormlee_sanctuary": {
+          "anchor": [
+            672,
+            79,
+            290
+          ],
+          "blocks": [
+            [
+              672,
+              78,
+              290,
+              "minecraft:andesite"
+            ],
+            [
+              672,
+              79,
+              290,
+              "minecraft:air"
+            ],
+            [
+              672,
+              80,
+              290,
+              "minecraft:air"
+            ],
+            [
+              672,
+              81,
+              290,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            42,
+            18
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_berm_stone": {
+          "anchor": [
+            -1463,
+            87,
+            -639
+          ],
+          "blocks": [
+            [
+              -1463,
+              87,
+              -639,
+              "minecraft:stone"
+            ]
+          ],
+          "chunk": [
+            -92,
+            -40
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_old_east_road": {
+          "anchor": [
+            -1464,
+            93,
+            -579
+          ],
+          "blocks": [
+            [
+              -1464,
+              92,
+              -579,
+              "minecraft:andesite"
+            ],
+            [
+              -1464,
+              93,
+              -579,
+              "minecraft:air"
+            ],
+            [
+              -1464,
+              94,
+              -579,
+              "minecraft:air"
+            ],
+            [
+              -1464,
+              95,
+              -579,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -92,
+            -37
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_old_west_road": {
+          "anchor": [
+            -1487,
+            93,
+            -587
+          ],
+          "blocks": [
+            [
+              -1487,
+              92,
+              -587,
+              "minecraft:andesite"
+            ],
+            [
+              -1487,
+              93,
+              -587,
+              "minecraft:air"
+            ],
+            [
+              -1487,
+              94,
+              -587,
+              "minecraft:air"
+            ],
+            [
+              -1487,
+              95,
+              -587,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -93,
+            -37
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_shadow_berm": {
+          "anchor": [
+            -1482,
+            83,
+            -643
+          ],
+          "blocks": [
+            [
+              -1482,
+              82,
+              -643,
+              "minecraft:tuff"
+            ],
+            [
+              -1482,
+              83,
+              -643,
+              "minecraft:air"
+            ],
+            [
+              -1482,
+              84,
+              -643,
+              "minecraft:air"
+            ],
+            [
+              -1482,
+              85,
+              -643,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -93,
+            -41
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_windline": {
+          "anchor": [
+            -1465,
+            102,
+            -650
+          ],
+          "blocks": [
+            [
+              -1465,
+              101,
+              -650,
+              "minecraft:andesite"
+            ],
+            [
+              -1465,
+              102,
+              -650,
+              "minecraft:air"
+            ],
+            [
+              -1465,
+              103,
+              -650,
+              "minecraft:air"
+            ],
+            [
+              -1465,
+              104,
+              -650,
+              "minecraft:air"
+            ]
+          ],
+          "chunk": [
+            -92,
+            -41
+          ],
+          "loadedAndExact": true
+        },
+        "winnow_windline_tree": {
+          "anchor": [
+            -1478,
+            101,
+            -649
+          ],
+          "blocks": [
+            [
+              -1478,
+              101,
+              -649,
+              "minecraft:spruce_leaves"
+            ]
+          ],
+          "chunk": [
+            -93,
+            -41
+          ],
+          "loadedAndExact": true
+        }
+      },
+      "noLeakedChunkTickets": true,
+      "worldBorder": [
+        0.0,
+        0.0,
+        59999968.0,
+        59999968.0,
+        0
+      ],
+      "worldIdentityPreserved": true
+    }
+  ],
+  "runtime": "Minecraft 1.21.1 / Fabric Loader 0.20.1 / Fabric API 0.116.19+1.21.1 / Cobblemon 1.8.4",
+  "schema": "origins/private-twelve-fields-fabric-sealed/1",
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "stageSha256": "8ee7c269f63608e5b66db54e9dd5a34fc1eb7e9183dc534bf683e517cccef86d",
+  "whitelistEnforced": true,
+  "wildActions": false
+}

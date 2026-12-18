@@ -102,3 +102,25 @@ jobs:
           path: ${{ runner.temp }}/ORIGINS-Local-Item-Art-QA-1.21.1.zip
           retention-days: 14
           if-no-files-found: error
+
+  bond-editable-source-check:
+    name: Verify exact F014–F018 editable art sources (no client)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Pillow==11.3.0
+      - name: Verify hand-authored shapes, exact catalog, UV alignment and deterministic exports
+        run: |
+          commit=a688c95da1602312f64793ee1de3a8bb864c33df
+          git fetch --no-tags --depth=1 origin "$commit"
+          git show "$commit:design/stage-ii/catalog.json" > "$RUNNER_TEMP/origins-stage-ii-exact.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $RUNNER_TEMP/origins-stage-ii-exact.json" | sha256sum --check
+          export ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/origins-stage-ii-exact.json"
+          export ORIGINS_WICKGLASS_CATALOG="$ORIGINS_STAGE_II_CATALOG"
+          export PYTHONPATH=world-zero/art
+          python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
+          python3 -m unittest test_bind_issued_workshop_materials test_redraw_common_wayfinding
