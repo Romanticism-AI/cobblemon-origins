@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'ashford_pick':('760d37a923d7a39e3b97357c9c0e5ea7b7025d971d50bf56a2d544b1c819f108',
+                    'recognized-in-sampled-slots', 'One independent first-read identified a pick on both backgrounds. No client rendering.'),
     'wickglass_lantern':('9c286ed592f41f6f0ac7cdec7b96d83c52988116190a663991fd3c6fa31690ac',
                          'split-recognition', 'Cage lantern in two reviews; a hooded portrait in another.'),
     'stonefist_gauntlets':('0540d46e1f3e17ab855440a4d1a4c9ecdb944f1a988a9de811724d98d97d1018',

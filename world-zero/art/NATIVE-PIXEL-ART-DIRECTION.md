@@ -252,3 +252,11 @@ study (not its mesh, sprite route or effects). It was a lit lantern in two
 independent reviews and a hooded portrait in a third. The new
 square-front alternative was instead read as a barred gate and stays out.
 The retained version is recorded as mixed; it is not client-approved.
+
+The source-only Ashford Pick now has staggered tips and an angled shaft
+instead of a symmetrical bar above a vertical handle. One independent
+no-name review saw a pickaxe at 1× on both backgrounds; the old study
+could look like a hammer. The check concerns the native flat study, not
+the exact existing 423232 GUI model, which uses a shared UV atlas and was
+not changed. The clasped repair-kit redraft read as a biscuit or brown
+blob, so neither the current paper route nor its shared atlas is changed.

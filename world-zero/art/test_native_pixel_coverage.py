@@ -57,6 +57,7 @@ class NarrativeCoverage(unittest.TestCase):
                 self.assertEqual(rows['stonefist_gauntlets']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['lullaby_microphone']['firstRead']['state'],'unkeyed-in-this-bundle')
                 self.assertEqual(rows['wickglass_lantern']['firstRead']['state'],'split-recognition')
+                self.assertEqual(rows['ashford_pick']['firstRead']['state'],'recognized-in-sampled-slots')
                 image=Image.open(BytesIO(z.read(rows['loom_bow_pull2']['file']))).convert('RGBA')
                 image.putpixel((0,0),(1,2,3,255))
                 self.assertEqual(editorial_readback('loom_bow_pull2',image)['state'],'unkeyed-in-this-bundle')
