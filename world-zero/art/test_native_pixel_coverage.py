@@ -8,7 +8,7 @@ import unittest
 from zipfile import ZipFile
 
 from audit_native_pixel_coverage import audit
-from export_native_pixel_studio import build
+from export_native_pixel_studio import build, editorial_readback
 from queue_native_pixel_legacy import report
 from pixel_studio_seed import glyph
 from pixel_studio_workshop_revision import ALTERNATIVES
@@ -43,6 +43,21 @@ class NarrativeCoverage(unittest.TestCase):
                     expected=glyph(tuple((0,y,r) for y,r in enumerate(grid) if r!='.'*16),palette)
                     self.assertEqual(Image.open(BytesIO(z.read(entry['file']))).tobytes(),expected.tobytes())
                 self.assertFalse(index['clientRendered'])
+
+    def test_readback_not_transferred_to_changed_pixels_or_general_art_approval(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/'studies.zip'
+            build(path)
+            with ZipFile(path) as z:
+                index=json.loads(z.read('Study-Index.json'))
+                self.assertIs(index['automatedVisualApproval'],False)
+                rows=index['items']
+                self.assertEqual(rows['loom_bow_pull2']['firstRead']['state'],'recognized-in-sampled-slots')
+                self.assertEqual(rows['stonefist_gauntlets']['firstRead']['state'],'split-recognition')
+                self.assertEqual(rows['lullaby_microphone']['firstRead']['state'],'unkeyed-in-this-bundle')
+                image=Image.open(BytesIO(z.read(rows['loom_bow_pull2']['file']))).convert('RGBA')
+                image.putpixel((0,0),(1,2,3,255))
+                self.assertEqual(editorial_readback('loom_bow_pull2',image)['state'],'unkeyed-in-this-bundle')
 
     def test_refuse_foreign_instead_of_guessing_missing_issuers(self):
         with TemporaryDirectory() as temp:

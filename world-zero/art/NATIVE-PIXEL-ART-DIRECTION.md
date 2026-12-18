@@ -237,3 +237,13 @@ backgrounds, but called the new low-profile microphone a key or spoon.
 The current alternative sometimes read as a microphone on light grey
 only. Neither passes; making the head wider is insufficient unless the
 speaker grille and the directional handle read together without color.
+
+For the exported `Study-Index.json`, carry a sampled first-read only
+when the saved study's full RGBA hash matches the reviewed drawing.
+This prevents a nicer candidate board from silently endorsing another
+asset with the same item name. The tall-draw Loom conclusion is bound
+to its actual pixels and not the other bow poses. The detached lantern
+and microphone review variants were pixel-checked against the export
+and did not match its bytes; their judgments are not transferred.
+Unkeyed does not mean passed or failed. No first-read status installs a
+texture or replaces watching the item in an actual client.

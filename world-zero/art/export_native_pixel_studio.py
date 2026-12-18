@@ -38,6 +38,23 @@ SOURCES=(
 )
 
 
+# Only review observations for these exact pixels, not transferable to a new
+# drawing that happens to have the same item name. Unknown is not approved.
+READBACKS={
+    'stonefist_gauntlets':('0540d46e1f3e17ab855440a4d1a4c9ecdb944f1a988a9de811724d98d97d1018',
+                           'split-recognition', 'Glove, shield or pack; not accepted as item art.'),
+    'loom_bow_pull2':('e49360f6ef86eb265c52caedc0d975408fe910b7b354a8c61953648e3bec9761',
+                     'recognized-in-sampled-slots', 'Nocked bow on both backgrounds; no client pose or animation approval.'),
+}
+
+
+def editorial_readback(ident, im):
+    record=READBACKS.get(ident)
+    if record is None or record[0]!=sha256(im.tobytes()).hexdigest():
+        return {'state':'unkeyed-in-this-bundle','reason':'No first-read conclusion tied to these exact pixels.'}
+    return {'state':record[1],'reason':record[2],'exactRGBA256':record[0]}
+
+
 def build(output):
     mix={}
     records={}
@@ -54,12 +71,12 @@ def build(output):
             key=f'sprites/{section}/{ident}_16.png'
             data=io.getvalue();mix[key]=data
             records[ident]={'label':title,'file':key,'sha256':sha256(data).hexdigest(),
-                            'nativeSize':[16,16],**live.get(ident,{})}
+                            'nativeSize':[16,16],'firstRead':editorial_readback(ident,im),**live.get(ident,{})}
             if ident in EXPLICIT:records[ident]['identityNote']=EXPLICIT[ident]
     source=Path(__file__).resolve().parent
     for name in SOURCES:mix['fuente/'+name]=(source/name).read_bytes()
     mix['Study-Index.json']=(json.dumps({'nativeStudyCount':len(records),'clientRendered':False,
-        'installablePack':False,'items':records},ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+        'installablePack':False,'automatedVisualApproval':False,'items':records},ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
     mix['LEEME.txt']=('PNG originales de inventario: estudios de arte de 16 x 16.\n'
                       'Este ZIP no se instala como pack. No contiene modelos, texturas vanilla,\n'
                       'recetas, cambios de equipo, recompensas o permisos de servidor.\n').encode()
