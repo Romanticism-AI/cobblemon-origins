@@ -49,7 +49,7 @@
       "item": "stormkeeper_shears",
       "carrier": "shears",
       "cmd": 423230,
-      "nativeStudyRGBA256": "b3017e2b7ff8a16aa534f1e5ad9abaf882e346cd10010e154dcd954895cfef80",
+      "nativeStudyRGBA256": "0f3888d2180d6184d94b02c4e3acc4cd6fc052af1b0565095448b9cc95f836e4",
       "optionalFlatSpriteRoute": false,
       "clientTested": false
     },

@@ -260,3 +260,9 @@ could look like a hammer. The check concerns the native flat study, not
 the exact existing 423232 GUI model, which uses a shared UV atlas and was
 not changed. The clasped repair-kit redraft read as a biscuit or brown
 blob, so neither the current paper route nor its shared atlas is changed.
+
+For Stormkeeper Shears, the new outline keeps two real openings in the
+handles and offsets the cutting edges instead of drawing a symmetric X.
+One independent test saw open shears at 1× in grey and dark slots;
+the prior upright draft could read as tongs or crossed scissors on dark.
+The exact 423230 model, atlas and GUI rules remain unchanged.

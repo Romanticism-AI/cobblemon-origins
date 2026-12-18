@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'stormkeeper_shears':('0f3888d2180d6184d94b02c4e3acc4cd6fc052af1b0565095448b9cc95f836e4',
+                        'recognized-in-sampled-slots', 'One independent first-read identified open shears on both backgrounds. No client rendering.'),
     'ashford_pick':('760d37a923d7a39e3b97357c9c0e5ea7b7025d971d50bf56a2d544b1c819f108',
                     'recognized-in-sampled-slots', 'One independent first-read identified a pick on both backgrounds. No client rendering.'),
     'wickglass_lantern':('9c286ed592f41f6f0ac7cdec7b96d83c52988116190a663991fd3c6fa31690ac',
