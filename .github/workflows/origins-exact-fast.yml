@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hunter, frostpine, workshops, archive]
+        case: [hunter, frostpine, workshops, archive, border-parity]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +70,7 @@ jobs:
             frostpine) script=test_frostpine_foraging_walk.sh ;;
             workshops) script=test_mixed_workshop.sh ;;
             archive)  script=test_archive_walk_to_border.sh ;;
+            border-parity) script=test_archive_border_parity.sh ;;
             *) exit 64 ;;
           esac
           bash "world-zero/qa/gameplay/$script" "$d/base/ORIGINS-Private-Rehearsal.zip" \

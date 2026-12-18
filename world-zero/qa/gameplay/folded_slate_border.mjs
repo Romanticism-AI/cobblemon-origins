@@ -26,14 +26,32 @@ export async function realmBorder({bot,command,score,check,waitUntil,confirmStan
   const at=(x,tolerance=.48)=>bot.entity.onGround&&
     Math.abs(position().x-x-.5)<=tolerance&&Math.abs(position().z-Z-.5)<.34&&Math.abs(position().y-Y)<.08
 
+  async function settle(x,tolerance,label,corrected=()=>false) {
+    let prev,quiet=0
+    const tick=()=>{
+      const p=position()
+      const pos=[p.x,p.y,p.z]
+      const still=prev&&Math.hypot(...pos.map((v,i)=>v-prev[i]))<.003
+      quiet=at(x,tolerance)&&still?quiet+1:0
+      prev=pos
+    }
+    bot.on('physicsTick',tick)
+    try {
+      await waitUntil(()=>corrected()||quiet>=4,label,3500)
+      check(!corrected()&&at(x,tolerance),label)
+    } finally {bot.off('physicsTick',tick)}
+  }
+
   // Starting placement is not evidence of travel from Threshold Archive or a sanctuary.
+  bot.clearControlStates()
   await command('tp '+name+' '+xyz(start).join(' '))
   await waitUntil(()=>at(start,.25)&&strip(),'loaded the exact dry crossing at '+region,18000)
-  await confirmStance(name,xyz(start))
+  await settle(start,.25,'stable grounded setup at '+region)
   let corrections=0
   const forced=()=>corrections++
   bot.on('forcedMove',forced)
   async function leg(from,to,requiredOrder) {
+    await settle(from,.48,'stable grounded leg start X='+from,()=>corrections!==0)
     check(at(from),'started at the last native landing')
     const samples=[]
     let outside=false
@@ -57,6 +75,7 @@ export async function realmBorder({bot,command,score,check,waitUntil,confirmStan
             'normal stride toward marked border X='+target,19000)
         } finally { bot.setControlState('forward',false) }
         check(!outside&&!corrections&&at(target),'ordinary grounded stride reached X='+target)
+        await settle(target,.48,'stable grounded landing X='+target,()=>corrections!==0)
         await confirmStance(name,xyz(target))
         check(at(target),'authoritative read-only check did not move the client')
       }
@@ -67,6 +86,8 @@ export async function realmBorder({bot,command,score,check,waitUntil,confirmStan
       boundaryWitness:witnessed,serverConfirmedBoundaryBothSides:true}
   }
   try {
+    await confirmStance(name,xyz(start))
+    check(!corrections&&at(start,.25),'read-only setup confirmation stayed on the original grounded center')
     const order=ascending?range(min,max):range(min,max).reverse()
     const outward=await leg(start,end,order)
     const returned=await leg(end,start,[...order].reverse())

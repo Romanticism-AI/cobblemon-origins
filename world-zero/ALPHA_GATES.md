@@ -238,3 +238,13 @@ habitat.
   controls. This was one ordinary Adventure profile with unchanged XP and
   room authority left off; the run does not certify the fight, cooperative
   puzzle, or client visuals.
+
+### Exact integrated rehearsal results
+
+| Scope | Verified | Deliberately not certified |
+|---|---|---|
+| [Core and exact fast GitHub runs](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50193480824) | The full Vanilla core contains 21 passing cases on exact hosted 865e, and the quick checks replay earned Hunter ten, Frostpine Timber and mixed workshops. | These are not native Cobblemon clients. Separate mobility and Meltwater case failures in the long cooperative run remain visible, never counted as skipped success. |
+| [Exact six-region geometry rehearsal](qa/PRIVATE_REVIEWED_SIX.md) | One server, two local protocol profiles and three independent native circuits: 239 horizontal route blocks in Frostpine, 466 in Whiteout and 190 in Ashford. It preserved the same profiles, kept room authority off and loaded no optional packs. | The three runs are not a cross-kingdom journey by one player or an active campaign on this layout. The three disclosed fixture placements are not movement evidence. |
+| [Exact reviewed terrain triple with five optional packs](qa/PRIVATE_OVERLAY_PREFLIGHT.md) | Reedglass West supported a real Zapdos protocol client while a Moltres profile recorded both Cinderline readings with both systems active, then both cases completed and disarmed cleanly without console-item/stat grants. | That separate active test did not use the six-region package, authorize guardian encounters or verify simultaneous play of all five packs. |
+| [Private Hangingwater follow-on](continental/FORGE_TRAINING_PICK.md) | Native owned-face sampling, one capacity-gated training pick, unchanged eligibility when full, and no duplicate through replay/reconnect. | No production issuer, commercial Tier II harvesting, native Bond, real class XP gain, or trade/loot claim. |
+| [Frostpine visual review](continental/FROSTPINE_NATIVE_VISUAL_REVIEW.md) | Exact Anvil-derived route raster and five explicitly varied leaf crowns; official offline decoding preserves all original ground, trunks, route positions and room boundaries. | This is an offline visual study, not a promoted change to the tested six-region package or a true in-client visual sign-off. |
