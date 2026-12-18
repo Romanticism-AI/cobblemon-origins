@@ -8,3 +8,19 @@ The dry glacial wash sits inside the bend of the existing Hangingwater Shelves c
 - Review: Python independently decodes emitted blocks, verifies deterministic geometry and all signed feet/headroom; Mojang's offline decoder independently opens the native region. This is not a player traversal, graphic-client review, release, or automatic install. No mobs, ore nodes, progression, world interaction, or rewards are added.
 
 Build from the exact reviewed-six archive and reviewed continental masks using `PYTHONPATH=continental:qa:platform python3 continental/kettlecut_reach.py HOST MASKS NEW_OUTPUT_DIR` from `world-zero`. The native Anvil audit ZIP is printable to the existing offline Mojang validation tool.
+
+### First isolated Vanilla attempt (not a traversal pass)
+
+The exact compatibility archive started and the ordinary bot genuinely selected
+Articuno and Hunter at level 1. The first native walk did not begin: the
+pre-walk assertion wrongly required both canonical admission gates to be zero
+although real onboarding deliberately holds them at one while the tester is
+online. Every optional room, survey, and progression gate was zero. The
+official `entry/stop` refuses while any player remains connected.
+
+The corrected native verifier demands exactly the authorized canonical
+`1/1` values and optional `0/0/0` both before and after movement; at logout,
+the common runner still demands canonical `0/0`. Nothing was moved,
+teleported to the local start, or viewed on the failed V1. Its server saved
+all dimensions and exited cleanly. V1 receipt SHA-256:
+`f72a9dfcb7d883aba6814af67f59085c65e71b962efb026d8633b5acc774c241`.

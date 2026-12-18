@@ -55,3 +55,32 @@ only recognized thread states and Java frame identifiers, not raw logs.
 See [Oracle Java 21 diagnostic tools](https://docs.oracle.com/en/java/javase/21/troubleshoot/diagnostic-tools.html)
 for the HotSpot signal. Preserve V3 separately; no Cobblemon,
 authenticated play, or full dungeon-clear/payout result was observed.
+
+## V4 native result and V5 stop experiment
+
+V4 passed the native level-6 mechanical route and reconnect, including 153
+inbound plus 128 separate east egress edges, 12 server-recorded control
+presses, zero forced corrections, exact held/persisted inventory and the
+signed grounded reconnect. **The full fixture failed**: vanilla stayed at
+`Saving worlds`, never reported all dimensions saved, and the bounded
+watchdog terminated it. The exact V4 receipt SHA-256 is
+`6fe9ca39d3d5fb16a6b8b7d07032e4b1797fe5ae222d2a010442fe6a42d2dfa3`.
+Its HotSpot dump places the running server thread in the vanilla
+`chunk_unload` work queue; the snapshot does not establish the cause.
+No authentication, Cobblemon battles, rewards, deployment or client art
+was exercised.
+
+V5 adds an independent read-only pre-stop checkpoint, after the last
+bot has disconnected and all private authority gates are off. It requires
+at least 120 normally elapsed world ticks, repeated native empty player
+lists, no persistent Vanilla force-load tickets in the three dimensions
+at both checks, unchanged selected offline profile/latch scores, and the
+actual signed east chunk to report unloaded before the normal stop. The
+chunk condition does not load the chunk; an initial already-unloaded state
+is valid but is not recorded as observing a load-to-unload transition.
+This does not enumerate transient internal chunk tickets; it checks
+persistent Vanilla force-loads and the one relevant native loaded state.
+There is no forced position, tick change, time edit, or `save-all flush`.
+The polling is bounded and the existing SIGQUIT capture and 65-second
+strict clean shutdown rule are unchanged. Passing a pre-stop drain alone
+therefore cannot turn a save failure into a pass.

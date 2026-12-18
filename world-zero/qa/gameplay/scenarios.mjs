@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const MODES = Object.freeze({
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
   outwashSurveyOnly: '--outwash-maintenance-survey-only',
+  rainwakeOnly: '--rainwake-walk-only',
   kettlecutOnly: '--kettlecut-walk-only',
   gustbreakOnly: '--gustbreak-moor-only',
   driftglassLeeOnly: '--driftglass-lee-only',

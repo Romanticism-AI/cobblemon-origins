@@ -21,7 +21,11 @@ export async function kettlecutWalk(ctx) {
   const gates=()=>Promise.all([['#armed','owca_gate'],['#armed','owpa_gate'],
     ['#armed','ocs_ctl'],['#survey','owsuv_gate'],['#articuno','owxw_gate']].map(([p,o])=>score(p,o)))
   const gatesBefore=await gates()
-  check(gatesBefore.every(n=>n===0),'Kettlecut geometry cannot arm a room or progression gate')
+  // The common runner arms only canonical admission for genuine realm/class selection.
+  // Its official entry/stop refuses while any player is online. Keep that 1/1
+  // transition isolated here; room, survey, and progression stay OFF throughout.
+  check(gatesBefore.length===5&&gatesBefore[0]===1&&gatesBefore[1]===1
+    &&gatesBefore.slice(2).every(n=>n===0),'Canonical entry only; optional route gameplay must stay OFF')
   const visited={},rayProof={}
   let i=0, lap=1
   const blockMatches=b=>b?.name==='calcite'&&id(b.position.toArray())===id(target)

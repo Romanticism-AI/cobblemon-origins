@@ -15,6 +15,7 @@ on:
     branches: [work/origins-world-zero]
     paths:
       - '.github/workflows/origins-exact-fast.yml'
+      - '.github/actions/origins-exact-inputs/**'
       - 'world-zero/qa/gameplay/**'
       - 'world-zero/qa/verify_with_minecraft.py'
 permissions:
@@ -27,7 +28,7 @@ jobs:
   focused:
     name: Immutable rehearsal (${{ matrix.case }})
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -36,26 +37,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: '50081094311'
-          artifact-ids: '17129308598'
-          merge-multiple: true
-          path: ${{ runner.temp }}/origins-fast/base
-      - uses: actions/download-artifact@v4
-        if: matrix.case == 'meltwater' || matrix.case == 'natural-bite'
-        with:
-          github-token: ${{ github.token }}
-          run-id: '50190524232'
-          artifact-ids: '17179168562'
-          merge-multiple: true
-          path: ${{ runner.temp }}/origins-fast/meltwater
-      - name: Verify the immutable historical rehearsal
-        run: |
-          archive="$RUNNER_TEMP/origins-fast/base/ORIGINS-Private-Rehearsal.zip"
-          printf '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6  %s\n' "$archive" | sha256sum --check
-          echo 'These checks use the historical reviewed rehearsal, not a world rebuilt from this commit.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -68,6 +49,7 @@ jobs:
           node-version: '22'
       - name: Install the locked protocol client and verify the official server JAR
         run: |
+          mkdir -p "$RUNNER_TEMP/origins-fast"
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
           PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-fast/server.jar" <<'PYTHON'
           from hashlib import sha256
@@ -79,10 +61,18 @@ jobs:
               raise SystemExit('Official server pin mismatch')
           Path(sys.argv[1]).write_bytes(bits)
           PYTHON
+      - name: Prepare exact historical fixtures (rebuild if expired)
+        uses: ./.github/actions/origins-exact-inputs
+        with:
+          input-root: ${{ runner.temp }}/origins-fast
+          meltwater: ${{ (matrix.case == 'meltwater' || matrix.case == 'natural-bite') && 'true' || 'false' }}
+      - name: Note fixture scope
+        run: echo 'Tests use the pinned historical 865e rehearsal, not a world built from this commit.' >> "$GITHUB_STEP_SUMMARY"
       - name: Check strict signed-border landing evidence
         if: matrix.case == 'border-parity'
         run: node --test world-zero/qa/gameplay/test_signed_border_stance.mjs
       - name: Exercise the scoped native player case
+        timeout-minutes: 14
         env:
           SCENARIO: ${{ matrix.case }}
         run: |

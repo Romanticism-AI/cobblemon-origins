@@ -13,8 +13,11 @@ export function blackglassShutdownWitness(lines) {
    } else if(current) {
      const state=raw.match(/^\s+java\.lang\.Thread\.State: (\w+)/)
      if(state)current.state=state[1]
-     const frame=raw.match(/^\s+at (?:[a-zA-Z0-9._$@-]+\/)?([a-zA-Z0-9._$<>]+)\(/)
-     if(frame&&current.topJavaFrames.length<6)current.topJavaFrames.push(frame[1])
+     // HotSpot may append a per-process address to a generated lambda name.
+     const symbol=raw.match(/^\s+at ([^()\s]+)\(/)?.[1]?.replace(/\/0x[0-9a-f]+(?=\.)/i,'')
+       .replace(/^[a-zA-Z0-9._$@-]+\//,'')
+     if(symbol&&/^[a-zA-Z_$][a-zA-Z0-9._$<>]*$/.test(symbol)&&current.topJavaFrames.length<6)
+       current.topJavaFrames.push(symbol)
    }
  }
  return {verifiedHotSpotDump:true,threads:[...threads.filter(t=>t.thread==='Server thread'),

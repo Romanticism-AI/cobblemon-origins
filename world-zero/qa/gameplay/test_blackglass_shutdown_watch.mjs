@@ -9,10 +9,10 @@ test('snippets are limited to known shutdown-related thread names and Java frame
  const d=blackglassShutdownWitness(['Full thread dump OpenJDK 64-Bit Server VM',
   '"Server thread" daem0n','   java.lang.Thread.State: WAITING (parking)',
   '        at java.util.concurrent.CompletableFuture.join(CompletableFuture.java:14)',
-  '        unrelated path/user/secret.log','"some-unscoped-thread" another argument',
+  '        at aqb$$Lambda/0x0000abcd.execute(Unknown Source)','        unrelated path/user/secret.log','"some-unscoped-thread" another argument',
   '        at org.ignored.value(value.java:92)','"IO-Worker-1" daemon',
   '   java.lang.Thread.State: RUNNABLE','        at java.base/java.io.FileOutputStream.writeBytes(Native Method)'])
  assert.deepEqual(d,{verifiedHotSpotDump:true,threads:[
-   {thread:'Server thread',state:'WAITING',topJavaFrames:['java.util.concurrent.CompletableFuture.join']},
+   {thread:'Server thread',state:'WAITING',topJavaFrames:['java.util.concurrent.CompletableFuture.join','aqb$$Lambda.execute']},
    {thread:'IO-Worker-1',state:'RUNNABLE',topJavaFrames:['java.io.FileOutputStream.writeBytes']}]})
 })

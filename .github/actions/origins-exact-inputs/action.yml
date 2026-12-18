@@ -1,0 +1,95 @@
+name: Prepare exact ORIGINS fixtures
+description: Recover pinned historical QA inputs without re-uploading a world
+inputs:
+  input-root:
+    description: Absolute private per-job directory below runner.temp
+    required: true
+  meltwater:
+    description: Verify the exact Meltwater companion as well
+    required: false
+    default: 'false'
+  force-source:
+    description: Skip previously published artifacts to prove source-only recovery
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v4
+      if: inputs.force-source != 'true'
+      continue-on-error: true
+      with:
+        github-token: ${{ github.token }}
+        run-id: '50081094311'
+        artifact-ids: '17129308598'
+        merge-multiple: true
+        path: ${{ inputs.input-root }}/base
+    - uses: actions/download-artifact@v4
+      if: inputs.force-source != 'true' && inputs.meltwater == 'true'
+      continue-on-error: true
+      with:
+        github-token: ${{ github.token }}
+        run-id: '50190524232'
+        artifact-ids: '17179168562'
+        merge-multiple: true
+        path: ${{ inputs.input-root }}/meltwater
+    - id: input-state
+      name: Validate existing bytes and determine whether to rebuild
+      shell: bash
+      env:
+        ORIGINS_INPUT_ROOT: ${{ inputs.input-root }}
+        ORIGINS_WANT_WET: ${{ inputs.meltwater }}
+        ORIGINS_FORCE_SOURCE: ${{ inputs.force-source }}
+      run: |
+        bash "$GITHUB_ACTION_PATH/check-inputs.sh" --check-existing
+    - uses: actions/checkout@v4
+      if: steps.input-state.outputs.rebuild == 'true'
+      with:
+        ref: 271c5ad822d89e2ed30ffc4ed144683cc93a6456
+        path: .origins-recovery-865e
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      if: steps.input-state.outputs.rebuild == 'true'
+      with:
+        ref: db6e4a11bef54f02b3838dcfdd11be0cc6a56882
+        path: .origins-recovery-catalog
+        sparse-checkout: design/stage-ii/catalog.json
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - uses: actions/checkout@v4
+      if: steps.input-state.outputs.wet == 'true'
+      with:
+        ref: 013322729f84561e0c8d88d2d443dc4a4c872925
+        path: .origins-recovery-wet
+        persist-credentials: false
+    - name: Recover from pinned historical source when an input is unavailable
+      if: steps.input-state.outputs.rebuild == 'true'
+      shell: bash
+      env:
+        ORIGINS_INPUT_ROOT: ${{ inputs.input-root }}
+        ORIGINS_REBUILD_WET: ${{ steps.input-state.outputs.wet }}
+      run: |
+        set -euo pipefail
+        d="$ORIGINS_INPUT_ROOT"
+        python3 -m pip install --disable-pip-version-check --no-deps Pillow==11.3.0
+        h="$GITHUB_WORKSPACE/world-zero/qa/history"
+        bash "$h/rebuild_865e.sh" "$GITHUB_WORKSPACE/.origins-recovery-865e"           "$GITHUB_WORKSPACE/.origins-recovery-catalog/design/stage-ii/catalog.json"           "$d/server.jar" "$(command -v java)" "$d/source-rebuild"
+        b="$d/source-rebuild/source/world-zero/build"
+        mkdir -p "$d/base"
+        if [[ ! -e "$d/base/ORIGINS-Private-Rehearsal.zip" ]]; then
+          cp -- "$b/private-rehearsal/ORIGINS-Private-Rehearsal.zip" "$d/base/"
+        fi
+        if [[ "$ORIGINS_REBUILD_WET" == 'true' ]]; then
+          bash "$h/rebuild_865e_meltwater.sh" "$GITHUB_WORKSPACE/.origins-recovery-wet"             "$d/base/ORIGINS-Private-Rehearsal.zip" "$b/hunts" "$b/continent/Continental-Masks.json.gz" "$d/wet-source"
+          mkdir -p "$d/meltwater"
+          for member in ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip Lower-Meltwater-Marker-Hosted-OFF.zip reviewed-fixture.json; do
+            if [[ ! -e "$d/meltwater/$member" ]]; then cp -- "$d/wet-source/$member" "$d/meltwater/"; fi
+          done
+        fi
+    - name: Require every exact fixture before any native run
+      shell: bash
+      env:
+        ORIGINS_INPUT_ROOT: ${{ inputs.input-root }}
+        ORIGINS_WANT_WET: ${{ inputs.meltwater }}
+        ORIGINS_FORCE_SOURCE: ${{ inputs.force-source }}
+      run: bash "$GITHUB_ACTION_PATH/check-inputs.sh" --require-ready

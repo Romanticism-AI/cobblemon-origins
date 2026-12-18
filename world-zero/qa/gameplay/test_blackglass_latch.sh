@@ -22,5 +22,11 @@ assert.equal(r.cleanStop,true)
 assert.equal(r.cobblemonLoaded,false)
 assert.equal(r.protocolDiagnostics.unexpectedPartialReads,0)
 assert.equal(r.checks.blackglassLatch.entryGatesDisarmed,true)
+const d=r.checks.blackglassLatch.preStopDrain
+assert.ok(d.elapsedGameTicks>=120 && d.observedEmptySamples>=2)
+assert.equal(d.finalEastChunkLoaded,false)
+assert.equal(d.observedOfflineScoresUnchanged,true)
+assert.equal(d.saveFlushIssued,false)
+assert.equal(d.serverTickModeChanged,false)
 requireBlackglassLatch(r.checks.blackglassLatch)
 JS

@@ -62,10 +62,13 @@ export const KETTLECUT_OLD='beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac
 export const KETTLECUT_NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 export const KETTLECUT_ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,outwashSurvey=false,kettlecut=false}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,outwashSurvey=false,kettlecut=false,rainwake=null}) {
   assert.ok(!kettlecut||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
     !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey),
     'Kettlecut exact single regional replacement only')
+  assert.ok(!rainwake||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
+    !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey&&!kettlecut),
+    'Rainwake private ten-field proof cannot share another exact scope')
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
@@ -109,8 +112,15 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
   if(kettlecut) assert.equal(lineage.regions[KETTLECUT_REGION],KETTLECUT_OLD)
+  if(rainwake) {
+    assert.deepEqual(Object.keys(rainwake.regionHashes).sort(),Object.keys(lineage.regions).sort())
+    const changed=Object.keys(lineage.regions).filter(n=>lineage.regions[n]!==rainwake.regionHashes[n]).sort()
+    assert.equal(changed.length,9)
+    assert.deepEqual(changed,Object.keys(rainwake.oldRegionHashes).sort())
+    for(const n of changed) assert.equal(rainwake.oldRegionHashes[n],lineage.regions[n])
+  }
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),kettlecut&&name===KETTLECUT_REGION?KETTLECUT_NEW:leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),rainwake?rainwake.regionHashes[name]:kettlecut&&name===KETTLECUT_REGION?KETTLECUT_NEW:leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')

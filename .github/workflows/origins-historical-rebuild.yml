@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/origins-historical-rebuild.yml'
       - 'world-zero/qa/history/**'
+      - '.github/actions/origins-exact-inputs/**'
 permissions:
   contents: read
 concurrency:
@@ -19,18 +20,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: 271c5ad822d89e2ed30ffc4ed144683cc93a6456
-          path: .historical-origin-source
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: db6e4a11bef54f02b3838dcfdd11be0cc6a56882
-          path: .historical-origin-catalog
-          sparse-checkout: design/stage-ii/catalog.json
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,12 +27,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Verify official parser and catalog bytes
+      - name: Verify the official Mojang parser
         run: |
-          python3 -m pip install --disable-pip-version-check --no-deps Pillow==11.3.0
           d="$RUNNER_TEMP/origins-historical"
           mkdir -p "$d"
-          printf '4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  %s\n' "$GITHUB_WORKSPACE/.historical-origin-catalog/design/stage-ii/catalog.json" | sha256sum --check
           PYTHONPATH=world-zero/qa python3 - "$d/server.jar" <<'PYTHON'
           from hashlib import sha256
           from pathlib import Path
@@ -54,21 +41,22 @@ jobs:
               raise SystemExit("Official parser pin mismatch")
           Path(sys.argv[1]).write_bytes(bits)
           PYTHON
-      - name: Rebuild only from historical source without launching a server
+      - name: Rebuild both exact historical inputs from pinned source alone
+        uses: ./.github/actions/origins-exact-inputs
+        with:
+          input-root: ${{ runner.temp }}/origins-historical
+          meltwater: 'true'
+          force-source: 'true'
+      - name: Record checksums without uploading a world
         run: |
-          d="$RUNNER_TEMP/origins-historical"
-          bash world-zero/qa/history/rebuild_865e.sh \
-            "$GITHUB_WORKSPACE/.historical-origin-source" \
-            "$GITHUB_WORKSPACE/.historical-origin-catalog/design/stage-ii/catalog.json" \
-            "$d/server.jar" "$(command -v java)" "$d/build"
-          cd "$d/build"
-          sha256sum source/world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip > ../rebuilt.sha256
-          echo 'Verified the exact historic Vanilla rehearsal from pinned source alone. No server, client, or gameplay was launched.' >> "$GITHUB_STEP_SUMMARY"
+          cd "$RUNNER_TEMP/origins-historical"
+          sha256sum base/ORIGINS-Private-Rehearsal.zip meltwater/*.zip meltwater/reviewed-fixture.json > rebuilt.sha256
+          echo 'Verified exact historic Vanilla and Meltwater fixtures from pinned source alone. No server, client, or gameplay was launched.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-Historical-Rebuild-Evidence
           path: |
             ${{ runner.temp }}/origins-historical/rebuilt.sha256
-            ${{ runner.temp }}/origins-historical/build/historical-doctor.json
+            ${{ runner.temp }}/origins-historical/source-rebuild/historical-doctor.json
           retention-days: 14
           if-no-files-found: error

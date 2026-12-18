@@ -45,3 +45,32 @@ Expected native region SHA:
 `03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d`.
 Expected deterministic private ZIP:
 `54ed363b7de42e0a3f402229bce608292a0ba8225a6b45e22f3846a47e6cb2cc`.
+
+### Private Vanilla traversal mode
+
+The separately pinned opt-in runner stages the exact reviewed-six Vanilla
+dry fixture plus only the nine replaced region members from the reviewed
+ten-field geometry. The other 33 remain byte-identical. It independently
+checks the real old road leaves, three headroom blocks on signed feet and
+two first-hit eye poses. Each signed eye aim was tested offline from nine
+offsets across its exact foot column before permitting this mode. Runtime
+validation is a distinct later step.
+
+The planned 237-edge outward leg walks the sheltered swale to the old
+south road. The 359-edge return takes the separate high crest back to the
+original north road. Only a disclosed initial placement on the original
+north route is permitted, and no progression, rewards, admin interaction
+or correction is allowed during the route. The lower moss and upper copper
+must both be actual first hits from their signed native stances and must
+fail a deliberate turn-away. This is not a full campaign journey or an
+authenticated Cobblemon client.
+
+```sh
+ORIGINS_RAINWAKE_DRY=1 TMPDIR="$DEDICATED_TEMP" \
+  world-zero/qa/gameplay/test_rainwake_walk.sh "$SIX_DRY" "$TEN_GEOMETRY" \
+    "$TEN_COMPOSITION_JSON" "$RAINWAKE_OVERLAY" "$NEW_REPORT" --accept-eula-for-this-fixture
+```
+
+Dry preflight exits before EULA acceptance or game startup. Only for a
+separately approved game slot, remove `ORIGINS_RAINWAKE_DRY` and use the
+same pinned invocation.

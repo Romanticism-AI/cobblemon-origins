@@ -1,0 +1,30 @@
+{
+  "schema": "origins/scoped-blackglass-gameplay-incomplete-save/1",
+  "actualReceiptSha256": "6fe9ca39d3d5fb16a6b8b7d07032e4b1797fe5ae222d2a010442fe6a42d2dfa3",
+  "fixture": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "transport": "loopback-disposable-offline",
+  "authenticated": false,
+  "cobblemonLoaded": false,
+  "ordinaryRank": 6,
+  "xp": 15,
+  "outsideApprovedCameraSetupMoves": 0,
+  "operatorOldRoadSetup": [
+    -1187,
+    111,
+    2083
+  ],
+  "operatorEarlierServiceWaypoints": true,
+  "outwardEdges": 153,
+  "eastExitEdges": 128,
+  "controls": 12,
+  "noUnauthorizedLevel1": true,
+  "signedGroundedReconnect": true,
+  "unchangedRealInventory": true,
+  "gatesClosedAfter": true,
+  "unexpectedPacketReads": 0,
+  "overallPassed": false,
+  "cleanStop": false,
+  "dimensionsSaved": false,
+  "saveDeadlineElapsed": true,
+  "diagnostic": "confirmed HotSpot dump: Server thread was RUNNABLE in vanilla chunk-unload task queue; root cause not yet proven"
+}

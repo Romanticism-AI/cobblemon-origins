@@ -66,7 +66,7 @@ def ticket_pattern(x,z):
     return re.escape((marker+' to be force loaded').encode())
 
 
-def inspect(c,proofs,sites=SITES):
+def inspect(c,proofs,sites=SITES, *, cleanup=None):
     zero=rb'There are 0 of a max of 20 players online: ?'
     c.command('list',zero)
     c.command('gamerule doMobSpawning false',rb'Gamerule doMobSpawning is now set to: false')
@@ -115,10 +115,13 @@ def inspect(c,proofs,sites=SITES):
         def selector(species,level):
             return near+f',nbt={{Pokemon:{{Species:"cobblemon:{species}",Level:{level},PokemonData:["uncatchable"]}}}}'
         count('exact',selector(root,cfg['level']),1)
-        count('wrong',selector(*wrong_kind),0)
+        count('wrong',selector(*wrong_kind) if cleanup is None else
+              near+f',nbt={{Pokemon:{{Species:"cobblemon:{wrong_kind[0]}"}}}}',0)
         for t in ('item','experience_orb'):count('after_'+t,'type=minecraft:'+t+',distance=..12',0)
         result[key]=dict(species='cobblemon:'+root,level=cfg['level'],uncatchable=True,exact_entities=1,
                          wrong_species=0,prior_entities=0,items=0,experience_orbs=0,live_floors=9,live_clearance=27)
+    if cleanup is not None:
+        cleanup(c, sites)
     c.command('execute in minecraft:overworld run forceload remove all',
               rb'Unmarked all force loaded chunks in minecraft:overworld')
     c.command('execute in minecraft:overworld run forceload query',rb'No force loaded chunks were found in minecraft:overworld')
@@ -127,7 +130,7 @@ def inspect(c,proofs,sites=SITES):
     return result
 
 
-def run_beds(cache,java,prepare,sites):
+def run_beds(cache,java,prepare,sites, *, cleanup=None):
     with tempfile.TemporaryDirectory(prefix='origins-native-beds-') as t:
         root=Path(t); stage(cache,root)
         proofs,regions=prepare(root)
@@ -138,10 +141,10 @@ def run_beds(cache,java,prepare,sites):
             c=Console(proc)
             try:
                 c.wait(rb'Done \([0-9.]+s\)!.*',110)
-                result=inspect(c,proofs,sites)
+                result=inspect(c,proofs,sites,cleanup=cleanup)
                 c.write('stop')
                 c.wait(rb'ThreadedAnvilChunkStorage: All dimensions are saved',20)
-                if proc.wait(timeout=20):raise ValueError('Gustbreak isolated server exit was not clean')
+                if proc.wait(timeout=20):raise ValueError('Native bed isolated server exit was not clean')
             except (ValueError, OSError, subprocess.SubprocessError) as failure:
                 clean=False
                 released=False

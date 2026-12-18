@@ -50,3 +50,11 @@ normal stock Java trust, direct DNS for both public hosts, a bounded keys
 GET and a root-only HEAD. The independent path-scoped hosted check does
 not affect the fast gameplay checks. It never calls the session endpoint,
 starts Minecraft, signs in or certifies entitlement.
+
+The isolated [hosted direct-route job](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50212144640)
+passed on the normal GitHub runner: both public hostnames resolved
+directly, public keys returned HTTP 200 with validated TLS, and the
+session frontend root returned HTTP 403 with validated TLS. No actual
+session endpoint was called, so this is a suitable next network candidate,
+not entitlement, a real login, or evidence of a native Cobblemon battle.
+The local Fabric server's direct DNS failure still stands.

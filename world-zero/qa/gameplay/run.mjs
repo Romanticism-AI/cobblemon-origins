@@ -1,3 +1,5 @@
+import {observeBlackglassShutdownDrain} from './blackglass_shutdown_drain.mjs'
+import {rainwakeWalk,verifyRainwakeTread} from './rainwake_walk.mjs'
 import {kettlecutWalk,verifyKettlecutTread} from './kettlecut_walk.mjs'
 import {outwashSurveyWalk} from './outwash_survey_walk.mjs'
 import {frostpineFieldReserve} from './frostpine_field_reserve_trial.mjs'
@@ -104,7 +106,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
   blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -130,7 +132,12 @@ const stormleeSignedPlan=verifyStormleeSigned({selected:stormleeSignedRoundTripO
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
-const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly
+const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly||rainwakeOnly
+const rainwakeMarker='Rainwake-Tread.json'
+assert.equal(nativeMarkerExists(rainwakeMarker),rainwakeOnly,'Exact Rainwake tread only in its own mode')
+const rainwakeRows=rainwakeOnly?verifyRainwakeTread(n=>readFileSync(input(n)),assert.ok):null
+const rainwakeProvenance=rainwakeOnly?{terrainArchiveSha256:rainwakeRows.geometryArchive,
+  terrainCandidateZipSha256:rainwakeRows.overlayArchive,changedRegions:9,unchangedRegions:33}:null
 const kettlecutMarker='Kettlecut-Tread.json'
 assert.equal(nativeMarkerExists(kettlecutMarker),kettlecutOnly,'Exact Kettlecut tread only in its own mode')
 const kettlecutRows=kettlecutOnly?verifyKettlecutTread(n=>readFileSync(input(n)),assert.ok):null
@@ -165,7 +172,7 @@ const crownMarker='Ashen-Crown-Traverse-Tread.json'
 assert.equal(nativeMarkerExists(crownMarker),crownTraverseOnly,'exact Crown Traverse tread only in its own mode')
 if(!crownTraverseOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${CROWN_TRAVERSE_PACK}`)),{code:'ENOENT'})
 const crownRows=crownTraverseOnly?verifyCrownTraverseTread(n=>readFileSync(input(n)),assert.ok):null
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,kettlecut:kettlecutOnly,leegrass:leegrassOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
@@ -561,6 +568,12 @@ if(process.env.ORIGINS_THREE_EXPANSIONS_DRY==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_RAINWAKE_DRY==='1') {
+  assert.ok(rainwakeOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...rainwakeProvenance,
+    plannedWalkEdges:[237,359],offlineStanceRays:[9,9],matchedRegions:42,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_KETTLECUT_DRY==='1') {
   assert.ok(kettlecutOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...kettlecutProvenance,
@@ -796,6 +809,7 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
+  ...(rainwakeOnly?rainwakeProvenance:{}),
   ...(kettlecutOnly?kettlecutProvenance:{}),
   ...(splitSpillwayOnly?spillProvenance:{}),
   scope: bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
@@ -1221,6 +1235,12 @@ try {
       independentlyPlacedRealmProfiles:true,samePlayerCrossedKingdoms:false,optionalPacksLoaded:false,
       roomAndSurveyGatesOff:true,rimefold,splitreed,kilnward}
     requireThreeWalks(receipt.checks.privateThreeExpansions)
+  }
+  if(rainwakeOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.rainwake=await rainwakeWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:rainwakeRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
   }
   if(kettlecutOnly) {
     const {bot}=await adopt(...realms[0])
@@ -2097,6 +2117,14 @@ try {
   if (splitreedNativeOnly) receipt.checks.splitreedNative.entryGatesDisarmed = true
   if (twoBanksOnly) receipt.checks.privateTwoBanks.entryGatesDisarmed=true
   if (threeExpansionsOnly) receipt.checks.privateThreeExpansions.entryGatesDisarmed=true
+  if(rainwakeOnly) {
+    const v=receipt.checks.rainwake
+    assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[237,359,0])
+    assert.deepEqual(v.setupTeleport,[2446.5,124,-309.5])
+    assert.deepEqual(Object.keys(v.rays).sort(),['rim gauge','sheltered swale'])
+    assert.ok(Object.values(v.rays).every(a=>a.firstHit&&a.lookAwayRejected))
+    v.entryGatesDisarmed=true
+  }
   if(kettlecutOnly) {
     const v=receipt.checks.kettlecut,a=v?.lowEastHighWest,b=v?.highEastLowWest
     assert.deepEqual([a?.outward?.walkedEdges,a?.returned?.walkedEdges,a?.forcedCorrections,
@@ -2150,7 +2178,12 @@ try {
   }
   if(outwashSurveyOnly) assert.equal(receipt.checks.outwashMaintenance?.persistentFiledAfterReconnect,true)
   if(crownTraverseOnly) assert.equal(receipt.checks.ashenCrownTraverse?.twoEarnedL10,true)
-  if(blackglassLatchOnly) receipt.checks.blackglassLatch.entryGatesDisarmed=true
+  if(blackglassLatchOnly) {
+    const c=receipt.checks.blackglassLatch
+    c.entryGatesDisarmed=true
+    c.preStopDrain=await observeBlackglassShutdownDrain({command,score,consoleLine,logIndex:()=>lines.length,waitUntil,
+      plan:blackglassLatchPlan,username:realms[2][0],campaign:c.campaign})
+  }
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
