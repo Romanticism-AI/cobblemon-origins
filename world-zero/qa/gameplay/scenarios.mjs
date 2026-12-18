@@ -40,6 +40,7 @@ const MODES = Object.freeze({
   archiveHikeOnly: '--archive-walk-to-zapdos-border-only',
   archiveBorderParityOnly: '--archive-border-parity-only',
   foldedSlateBorderOnly: '--folded-slate-border-only',
+  forgeTrainingOnly: '--forge-training-only',
   forgeSampleOnly: '--forge-sample-only',
   mixedWorkshopOnly: '--mixed-workshop-only',
   gatheringPracticeOnly: '--gathering-practice-only',
@@ -72,6 +73,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
+  flags.forgeSampleOnly ||= flags.forgeTrainingOnly
   flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
   flags.frostpineWetOnly ||= flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly

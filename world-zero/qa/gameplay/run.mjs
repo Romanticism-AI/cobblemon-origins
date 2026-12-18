@@ -1,3 +1,4 @@
+import { forgeTraining,forgeTrainingRejoin } from './forge_training_trial.mjs'
 import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
 import assert from 'node:assert/strict'
 import { frostpineForagingWalk } from './frostpine_foraging_walk.mjs'
@@ -76,7 +77,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
@@ -98,6 +99,13 @@ const migrationOnly=process.env.ORIGINS_MOLTRES_MIGRATION_QUALIFICATION==='1'
 workshopScope({sourceHash:hash,workshopHash:reserveHash,reserveOnly,migrationOnly,focused,mixedWorkshopOnly})
 const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
+const forgeTrainingPack='ORIGINS-Private-Forge-Training-OFF.zip'
+if(forgeTrainingOnly) {
+  const path=input(`${world}/datapacks/${forgeTrainingPack}`)
+  assert.ok(lstatSync(path).isFile())
+  assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),
+    'ae8042b17205b95e7001b251f9e45b2bf81c9035e73d946f12ea9ca274f8c832')
+} else assert.throws(()=>lstatSync(input(`${world}/datapacks/${forgeTrainingPack}`)),{code:'ENOENT'})
 const forgeSamplePack='ORIGINS-Private-Forge-Sample-OFF.zip'
 if(forgeSampleOnly) {
   const path=input(`${world}/datapacks/${forgeSamplePack}`)
@@ -817,7 +825,19 @@ try {
     }
     receipt.checks.forgeSample=await forgeSample({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,
       logIndex:()=>lines.length})
-    for(const {bot} of [leader,witness]) await quitBot(bot,bot.username)
+    if(forgeTrainingOnly) {
+      receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length})
+      await quitBot(leader.bot,leader.bot.username)
+      const again=joinBot(leader.bot.username)
+      await again.awaiting(()=>again.spawned(),'qualified owner reconnected')
+      receipt.checks.forgeTraining.rejoin=await forgeTrainingRejoin({...ctx,bot:again.bot})
+      await quitBot(again.bot,again.bot.username)
+      await quitBot(witness.bot,witness.bot.username)
+      command('function origins_private_forge_shelf:operator/disarm')
+      await waitUntil(async()=>await score('#armed','owxmf_gate')===0,'sample gate reset after training')
+    } else {
+      for(const {bot} of [leader,witness]) await quitBot(bot,bot.username)
+    }
   }
   if(reserveOnly) {
     const {bot}=await adopt(...realms[2])
@@ -1492,6 +1512,7 @@ try {
   if (overlapReview) assert.equal(receipt.checks.reviewedOverlayPlay?.concurrentlyArmed,true,'actual concurrent activation is required')
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
+  if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
   success = true
 } catch (error) {
   console.error(error)
