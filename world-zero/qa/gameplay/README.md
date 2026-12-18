@@ -316,3 +316,11 @@ and nine uses left. No XP, inventory or movement was supplied by the operator.
 The fieldcraft CI lane checks both on-foot legs and real material/grade evidence;
 missing cases or incomplete receipts fail it. This verifies a single stock
 starter loop, not all professions or Cobblemon gameplay.
+
+The **ORIGINS fast exact gameplay checks** GitHub workflow runs Hunter level
+10, the Frostpine round trip, and the mixed workshops in parallel without
+rebuilding the continental map. It fetches one immutable historical Actions
+artifact and verifies its exact rehearsal digest before opening any client.
+If that historical artifact expires or stops matching, this workflow fails
+rather than substituting the latest artifact or passing skipped tests.
+The complete World Zero CI still compiles and checks the current revision.

@@ -76,3 +76,19 @@ rises), the exact loaded footing, a positive and look-away client voxel
 ray, the same persistent dry spruce leaf after native ticking and a
 clean shutdown. This does not claim a graphical client review, world-wide
 routing, hunting, or authenticated Cobblemon behavior.
+
+## Relative footprint
+
+The exact optional region adds 11,610 authored horizontal columns, all
+inside Articuno. On the exact hosted baseline this would bring Articuno
+from 181,993 to 193,603 authored columns, versus 210,500 in Zapdos and
+231,700 in Moltres. The largest/smallest ratio moves from 1.27313 to
+1.19678. This measures the authored footprint; it does not confuse an
+occupied cliff column with a route, assess construction quality, count
+reserved but unwritten ground, or merge the candidate into the default save.
+
+```sh
+python3 world-zero/continental/audit_frostpine_footprint.py \
+  --base EXACT_HOSTED_865E_ZIP --candidate EXACT_LOCAL_FAN_ZIP \
+  --mask EXACT_REALM_RESERVE_MASK --output NEW_REPORT_JSON
+```

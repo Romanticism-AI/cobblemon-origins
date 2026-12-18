@@ -25,3 +25,29 @@ claims empty Moltres columns, checking that no marker creates a new walking
 connection. The original hunt geometry, routes, field signs, resource nodes
 and encounters are untouched. Source verification is not a client visual or
 gameplay test.
+
+## Optional eastern shale bench
+
+The original two exact habitat candidates double as Field Signs observation
+stances. This optional terrain-only candidate at `(-1000, 91, 629)` creates
+a separate dry 3×3 bench at the foot of the existing east blackstone shoulder.
+Four supported tuff, basalt and blackstone pieces occupy only air in an
+L-shaped seam. The original runnel, terrain, light markers, and signed paths
+remain unchanged. Every square of the 3×3 is over four horizontal blocks from
+both observation stances. The two original road joins remain reachable in
+both directions with the other lane locally blocked. This is habitat
+geometry inspired by Numel, not an encounter or spawn location assignment.
+
+```sh
+python3 world-zero/moltres/ember_scrape_shale_bench.py \
+  --archive EXACT_HOSTED_865E_REHEARSAL_ZIP \
+  --job Ashford-Ember-Scrape-Sparse-Job.json \
+  --proof Ashford-Ember-Scrape-Proof.json \
+  --output NEW_EMPTY_PATH --server-jar PINNED_MOJANG_1_21_1_JAR --java JAVA_21
+```
+
+The exporter publishes a candidate one-region Anvil ZIP only after Mojang's
+offline decoder succeeds. One chunk changes; every other native chunk packet
+and the original timestamp table are preserved. No installation is performed.
+Discard this optional output to leave the source unchanged. A later release
+still needs separately reviewed real client visuals and encounter behavior.
