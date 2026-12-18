@@ -1,5 +1,6 @@
 """Owned online-authenticated, empty-whitelist Fabric compatibility only."""
 import argparse
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -21,6 +22,17 @@ ERR=re.compile(r'failed to (?:load|parse).*?(?:function|data ?pack)|(?:function|
 BORDER=re.compile(r'world border is currently ([\d,]+) block(?:s|\(s\))? wide',re.I)
 EXPECTED_BORDER=59999968
 
+@dataclass(frozen=True)
+class Scope:
+    marker: str
+    pin: str
+    geometry: str
+    rounds: int
+    result_schema: str
+    other_marker: str
+
+FIVE_SCOPE=Scope(MARKER,PIN,GEO,2,'origins/private-five-fields-fabric-sealed/1','Six-Field-Fabric-Preflight.json')
+
 def tree(folder):
     return {p.name:sha(p.read_bytes()) for p in folder.iterdir() if p.is_file()}
 
@@ -30,11 +42,12 @@ def no_players(root):
     for n in ('ops.json','whitelist.json'):
         need(json.loads((root/n).read_text())==[],'unexpected admission or op change')
 
-def compare_stage(root,cache):
+def compare_stage(root,cache,scope=FIVE_SCOPE):
     need(root.resolve()==root.absolute() and not any(p.is_symlink() for p in root.rglob('*')),
          'unsafe staged fixture path or link')
-    receipt=json.loads(exact(root/MARKER,PIN))
-    need(receipt['geometrySha256']==GEO and receipt['sourceZipSha256']==SOURCE and
+    need((root/scope.marker).is_file() and not (root/scope.other_marker).exists(),'wrong sealed Fabric staging scope')
+    receipt=json.loads(exact(root/scope.marker,scope.pin))
+    need(receipt['geometrySha256']==scope.geometry and receipt['sourceZipSha256']==SOURCE and
          receipt['serverStarted'] is False and receipt['eulaAccepted'] is False, 'not exact sealed dry stage')
     need(sha((root/WORLD/'level.dat').read_bytes())==LEVEL,'unexpected pre-launch level state')
     need(tree(root/WORLD/'region')=={n.split('/')[-1]:v for n,v in receipt['regionHashes'].items()},'pre-launch native region digest mismatch')
@@ -163,16 +176,16 @@ def run_once(root,java,receipt,log):
         console.reader.join(timeout=3)
         with log.open('x') as f:f.writelines(console.lines)
 
-def launch(stage,cache,java,report,log_dir):
+def launch(stage,cache,java,report,log_dir,scope=FIVE_SCOPE):
     exact(java,JAVA)
-    receipt=compare_stage(stage,cache)
+    receipt=compare_stage(stage,cache,scope)
     need(log_dir.is_dir() and not log_dir.is_symlink() and not any((log_dir/n).exists()
-         for n in ('fabric-start-1.log','fabric-start-2.log')) and not report.exists() and not report.is_symlink(),
+         for n in (f'fabric-start-{i}.log' for i in range(1,scope.rounds+1))) and not report.exists() and not report.is_symlink(),
          'choose a new exact receipt and console log pair')
     with TemporaryDirectory(prefix='origins-five-fields-sealed-') as temp:
         root=Path(temp)/'fixture'
         shutil.copytree(stage,root)
-        need(compare_stage(root,cache)==receipt,'new isolated runtime copy differs')
+        need(compare_stage(root,cache,scope)==receipt,'new isolated runtime copy differs')
         with socket.socket() as s:
             s.bind(('127.0.0.1',0));port=s.getsockname()[1]
         p=root/'server.properties'
@@ -181,15 +194,15 @@ def launch(stage,cache,java,report,log_dir):
         with eula.open('x') as f:f.write('eula=true\n')
         try:
             rounds=[]
-            for i in (1,2):
+            for i in range(1,scope.rounds+1):
                 round=run_once(root,str(java.resolve()),receipt,log_dir/f'fabric-start-{i}.log')
                 round.update(compare_after(root,receipt,port))
                 rounds.append(round)
         finally:
             eula.unlink(missing_ok=True)
-    need(compare_stage(stage,cache)==receipt,'pristine staged source changed')
-    final=dict(schema='origins/private-five-fields-fabric-sealed/1',sourceZipSha256=SOURCE,geometrySha256=GEO,
-        stageSha256=PIN,changedRegions=receipt['changedRegions'],runtime='Minecraft 1.21.1 / Fabric Loader 0.20.1 / Fabric API 0.116.19+1.21.1 / Cobblemon 1.8.4',
+    need(compare_stage(stage,cache,scope)==receipt,'pristine staged source changed')
+    final=dict(schema=scope.result_schema,sourceZipSha256=SOURCE,geometrySha256=scope.geometry,
+        stageSha256=scope.pin,changedRegions=receipt['changedRegions'],runtime='Minecraft 1.21.1 / Fabric Loader 0.20.1 / Fabric API 0.116.19+1.21.1 / Cobblemon 1.8.4',
         preflightUnchanged=True,loopbackOnly=True,whitelistEnforced=True,onlineMode=True,optionalPacksLoaded=False,
         noRconOrQuery=True,eulaRemoved=True,joinedPlayers=0,wildActions=False,rounds=rounds,
         authenticatedLoginVerified=False,gameplayVerified=False,publicDeployment=False)

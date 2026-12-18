@@ -7,6 +7,8 @@ const MODES = Object.freeze({
   gustbreakOnly: '--gustbreak-moor-only',
   driftglassLeeOnly: '--driftglass-lee-only',
   slatewakeOnly: '--slatewake-basin-only',
+  cisternOutwashOnly: '--cistern-outwash-only',
+  splitSpillwayOnly: '--cistern-split-spillway-only',
   kilnwardOnly: '--kilnward-fumarole-only',
   rimefoldOnly: '--rimefold-basin-only',
   frostpineMarkerOnly: '--frostpine-wet-marker-only',

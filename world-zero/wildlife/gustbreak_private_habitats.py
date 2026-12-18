@@ -34,10 +34,10 @@ def pin(data,expected):
     if sha256(data).hexdigest()!=expected:raise ValueError('Reviewed Gustbreak input digest mismatch')
 
 
-def read_region(raw):
+def read_region(raw,region_x=4,region_z=-2):
     blocks={}
-    for x in range(128,160):
-        for z in range(-64,-32):
+    for x in range(region_x*32,(region_x+1)*32):
+        for z in range(region_z*32,(region_z+1)*32):
             i=4*((x%32)+32*(z%32))
             if raw[i:i+3]==b'\0\0\0':continue
             for (u,y,v),m in parse_chunk(chunk_payload(raw,x,z),x,z,extra_dry={'moss_block'},

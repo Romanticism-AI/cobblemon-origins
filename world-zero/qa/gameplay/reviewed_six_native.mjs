@@ -48,7 +48,13 @@ export const GUSTBREAK_OLD='4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ac
 export const GUSTBREAK_NEW='7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9'
 export const GUSTBREAK_TRIAL='60f38273fcc9d7d8a76c3ae754f650634a8063b69fc21ca2b768488bc378d7d1'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false}) {
+export const SPILLWAY_REGION='region/r.-2.1.mca'
+export const SPILLWAY_NEW='ddc126b0ed629f57e8c65cffb4c43e0178d7a30293809459212933661499400a'
+export const SPILLWAY_TRIAL='c8b93c5202f5ff5a49c4664ebb572edc689207584079854a6c00b37fb973498d'
+export const OUTWASH_REGION='region/r.-2.1.mca'
+export const OUTWASH_NEW='7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f'
+export const OUTWASH_TRIAL='72b819f9e4a274559aef514a3a07af9ca3bebb96217d6b075b01703e2bc9684d'
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
@@ -57,6 +63,8 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   assert.ok(!driftglassLee||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake),'Driftglass-Lee replaces only the exact old region')
   assert.ok(!gustbreak||(selected&&!combined&&!buckler&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee),'Gustbreak replaces only the single exact region')
   assert.ok(!crownTraverse||(selected&&!gustbreak&&!buckler&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee),'Crown Traverse exact overlay only')
+  assert.ok(!cisternOutwash||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee&&!gustbreak&&!buckler&&!crownTraverse&&!splitSpillway),'Cistern Outwash exact region only')
+  assert.ok(!splitSpillway||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee&&!gustbreak&&!buckler&&!crownTraverse&&!cisternOutwash),'Split Spillway exact alternate only')
   if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
     'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold) assert.equal(selected,true)
@@ -88,7 +96,7 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')

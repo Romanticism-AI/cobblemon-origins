@@ -69,7 +69,7 @@ def identity(raw):
            'WorldGenSettings','GameRules')
     return dict({k:d[k] for k in names},border={k:v for k,v in d.items() if k.startswith('Border')})
 
-def geom_witnesses(before,after):
+def geom_witnesses(before,after,extra_signed=(),extra_structure=()):
     @lru_cache(maxsize=64)
     def chunk(cx,cz,old):
         name=f'region/r.{cx//32}.{cz//32}.mca'
@@ -82,7 +82,7 @@ def geom_witnesses(before,after):
     def block(x,y,z,old=False):
         return chunk(x//16,z//16,old).get((x%16,y,z%16),'minecraft:air')
     result={}
-    for key,(x,y,z),mat in SIGNED:
+    for key,(x,y,z),mat in SIGNED+extra_signed:
         floor=block(x,y-1,z)
         need(floor!='minecraft:air' and (mat is None or floor=='minecraft:'+mat)
              and all(block(x,y+h,z)=='minecraft:air' for h in range(3)),'stale signed footing: '+key)
@@ -91,7 +91,7 @@ def geom_witnesses(before,after):
                  'original sanctuary or road contact changed: '+key)
         result[key]={'anchor':[x,y,z],'blocks':[[x,y-1,z,floor],*[[x,y+h,z,'minecraft:air'] for h in range(3)]],
                      'chunk':[x//16,z//16]}
-    for key,(x,y,z),mat in STRUCTURE:
+    for key,(x,y,z),mat in STRUCTURE+extra_structure:
         need(block(x,y,z)=='minecraft:'+mat, 'stale signed marker block')
         result[key]={'anchor':[x,y,z],'blocks':[[x,y,z,'minecraft:'+mat]],'chunk':[x//16,z//16]}
     return result
@@ -102,6 +102,10 @@ def stage(archive,geometry,proof,cache,config,root):
     need(p['sourceGeometry']==PARENT and p['outputGeometry']==GEO and p['resultRegion']==REGIONS['region/r.4.-2.mca'][1]
          and p['officialOfflineMojangDecode'] is True and p['launchReady'] is False and p['serverStarted'] is False,
          'unexpected five-field composition ancestry')
+    return assemble(archive,geometry,cache,config,root)
+
+def assemble(archive,geometry,cache,config,root,*,geometry_pin=GEO,parent=PARENT,region_pins=REGIONS,
+             marker=MARKER,schema='origins/private-five-field-fabric-stage/1',extra_signed=(),extra_structure=()):
     cfg=exact(config,CONFIG)
     need(json.loads(cfg)['enableSpawning'] is False,'Cobblemon spawning must stay disabled')
     with ZipFile(geometry) as g, ZipFile(archive) as a:
@@ -111,12 +115,12 @@ def stage(archive,geometry,proof,cache,config,root):
         before={n:a.read(WORLD+'/'+n) for n in geo}
         after={n:g.read(n) for n in geo}
         need(all(sha(before[n])==source['regions'][n] and sha(after[n])==geo[n]['sha256'] for n in geo)
-             and {n for n in geo if before[n]!=after[n]}==set(REGIONS),'changed regions beyond the exact four')
-        need(all((sha(before[n]),sha(after[n]))==pair for n,pair in REGIONS.items()),'latest terrain digest disagreement')
+             and {n for n in geo if before[n]!=after[n]}==set(region_pins),'changed regions beyond the exact permitted set')
+        need(all((sha(before[n]),sha(after[n]))==pair for n,pair in region_pins.items()),'latest terrain digest disagreement')
         pack_hashes=json.loads(a.read('Trial-Verification.json'))['pack_sha256']
         rawlevel=a.read(WORLD+'/level.dat')
         need(sha(rawlevel)==LEVEL and len(pack_hashes)==18 and 'ORIGINS-Field-Signs-OFF.zip' in pack_hashes,'not the full approved canonical Fabric save')
-        checks=geom_witnesses(before,after)
+        checks=geom_witnesses(before,after,extra_signed,extra_structure)
         world_identity=identity(rawlevel)
         need(world_identity['GameRules'].get('doMobSpawning')=='false'
              and world_identity['WorldGenSettings']['seed']==0,'unexpected MobSpawning or held world identity')
@@ -131,22 +135,22 @@ def stage(archive,geometry,proof,cache,config,root):
     (root/'ops.json').write_text('[]\n')
     need(all(properties(root/'server.properties').get(k)==v for k,v in POLICY.items()),'exact closed launch policy')
     need(json.loads((root/'whitelist.json').read_text())==[],'whitelist must be empty')
-    for n in REGIONS:(root/WORLD/n).write_bytes(after[n])
+    for n in region_pins:(root/WORLD/n).write_bytes(after[n])
     need({str(p.relative_to(root/WORLD)):sha(p.read_bytes()) for p in (root/WORLD/'region').iterdir()}
          =={n:row['sha256'] for n,row in geo.items()},'staged world region digest mismatch')
     need(sha((root/WORLD/'level.dat').read_bytes())==LEVEL,'staged level metadata changed')
     need({p.name:sha(p.read_bytes()) for p in (root/WORLD/'datapacks').iterdir()}==pack_hashes,'unexpected optional pack or dropped canonical pack')
     for n in ('eula.txt','logs','server.jar',WORLD+'/session.lock',WORLD+'/playerdata'):
         need(not (root/n).exists(),'stage already hosted or is boot-ready '+n)
-    receipt=dict(schema='origins/private-five-field-fabric-stage/1',sourceZipSha256=SOURCE,geometrySha256=GEO,
-        parentGeometrySha256=PARENT,fabricCacheReceiptSha256=CACHE,cobblemonConfigSha256=CONFIG,
+    receipt=dict(schema=schema,sourceZipSha256=SOURCE,geometrySha256=geometry_pin,
+        parentGeometrySha256=parent,fabricCacheReceiptSha256=CACHE,cobblemonConfigSha256=CONFIG,
         sourceLevelSha256=LEVEL,worldIdentity=world_identity,networkPolicy=POLICY,emptyWhitelist=True,
-        regionCount=42,unchangedRegions=38,regionHashes={n:row['sha256'] for n,row in geo.items()},
-        changedRegions={n:{'before':x,'after':y} for n,(x,y) in REGIONS.items()},
+        regionCount=42,unchangedRegions=42-len(region_pins),regionHashes={n:row['sha256'] for n,row in geo.items()},
+        changedRegions={n:{'before':x,'after':y} for n,(x,y) in region_pins.items()},
         canonicalPacks=pack_hashes,fieldSignsIncludedAndGateMustStayOff=True,optionalPacks=False,
         exactFabricCacheFiles=count,signedWitnesses=checks,vanillaSpawning=False,cobblemonSpawning=False,
         eulaAccepted=False,serverStarted=False,gameplayVerified=False)
-    (root/MARKER).write_bytes(dump(receipt))
+    (root/marker).write_bytes(dump(receipt))
     return receipt
 
 if __name__=='__main__':

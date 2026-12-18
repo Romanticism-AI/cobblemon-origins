@@ -38,7 +38,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,noOperatorItems=false,actor='QAMoltres'}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
   check(['QAMoltres','QACrownRunner'].includes(actor),'reviewed Moltres QA actor only');
   const BOT=actor;
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
@@ -271,7 +271,101 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await bot.equip(item,'off-hand');
       await waitUntil(()=>bot.inventory.slots[45]?.componentMap?.get('custom_model_data')?.data===423279,'native shield occupied normal offhand slot');
       check(dataOf(bot.inventory.slots[45],'origins_equipment')?.key?.value==='cistern_buckler','offhand carries same authentic identity');
-      return {paidFirstService:true,naturalCopperAfterService:3,deniedWithThree:true,copperBefore:4,copperAfter:3,
+      let vanillaBlocking;
+      if(process.env.ORIGINS_BUCKLER_PROJECTILE_PROOF==='1') {
+        // Disposable Vanilla-only witness; the server's ordinary damage and
+        // shield statistic are independent of ORIGINS score/custom data.
+        const marker='qa_buckler_arrow';
+        const witness='qacb_blocked';
+        const settle=async()=>{
+          await at(HOME);
+          const p=bot.entity.position;
+          await bot.lookAt(p.offset(4,1.62,0),true);
+          check([1,2].every(dx=>bot.blockAt(p.offset(dx,1,0))?.name==='air'),'clear east-facing disposable projectile lane');
+        };
+        const fire=()=>{
+          const p=bot.entity.position;
+          command(`summon minecraft:arrow ${p.x+2.5} ${p.y+1.15} ${p.z} {Motion:[-1.1d,0.0d,0.0d],damage:3.0d,pickup:0b,Tags:["${marker}"]}`);
+        };
+        const knownItem=()=>bot.inventory.slots[45]?.componentMap?.get('custom_model_data')?.data===423279
+          &&dataOf(bot.inventory.slots[45],'origins_equipment')?.key?.value==='cistern_buckler';
+        check(typeof consoleLine==='function'&&typeof logIndex==='function','native console witness available');
+        const selector='minecraft:shield[custom_model_data=423279,custom_data~{origins_equipment:{key:"cistern_buckler",realm:3,tier:1,signature:0b}}]';
+        async function nativeLine(cmd,match,label){
+          const from=logIndex();
+          command(cmd);
+          return consoleLine(from,match,label);
+        }
+        const nativeHealth=async()=>{
+          const l=await nativeLine(`data get entity ${BOT} Health`,x=>x.includes(BOT+' has the following entity data: '),'native read-only health');
+          const scalar=Number(l.match(/data: ([-0-9.]+)f?$/)?.[1]);
+          check(Number.isFinite(scalar),'native health parsed');return scalar;
+        };
+        const exactOffhand=async name=>{
+          const label='QA_BUCKLER_'+name;
+          // Native predicate ignores the wear component only: item id,
+          // exact model and every private identity token are mandatory.
+          const from=logIndex();
+          command(`execute if items entity ${BOT} weapon.offhand ${selector} run say ${label}`);
+          try {await consoleLine(from,x=>x.endsWith(label),label,2000);return true;}
+          catch{return false;}
+        };
+        const damage=async()=>{
+          const line=await nativeLine(`data get entity ${BOT} Inventory[{Slot:-106b}].components."minecraft:damage"`,
+            x=>x.includes(BOT+' has the following entity data: ')||x.includes('Found no elements matching'), 'native shield durability field');
+          return line.includes('Found no elements')?0:Number(line.match(/data: (\d+)$/)?.[1]);
+        };
+        const observed={fixture:'two identical scripted unowned Vanilla arrows from east; no PvP',
+          naturalRegeneration:false,noHealthEdits:true,consumer:'actual paid Cistern Buckler profile'};
+        const record=(k,v)=>{observed[k]=v;console.log('BUCKLER_V2_WITNESS '+JSON.stringify({[k]:v}));return v;};
+        const previousRule=await nativeLine('gamerule naturalRegeneration',l=>l.includes('naturalRegeneration is currently set to:'),'previous regeneration rule');
+        const restore=previousRule.trim().endsWith('true')?'true':'false';
+        await nativeLine('gamerule naturalRegeneration false',l=>l.includes('naturalRegeneration is now set to: false'),'disposable regeneration OFF');
+        command(`scoreboard objectives add ${witness} minecraft.custom:minecraft.damage_blocked_by_shield`);
+        try {
+          await settle();
+          check(record('baselineExactOffhand',await exactOffhand('BASELINE')),'baseline native shield identity');
+          const baselineBefore=record('baselineHealthBefore',await nativeHealth());
+          check(baselineBefore>=12,'safe ordinary native health');
+          record('nativeBlockedStatBefore',(await current(witness))??0);
+          fire();
+          const baseAfter=await waitUntil(async()=>{const h=await nativeHealth();return h<baselineBefore?{h}:false;},
+            'identical unblocked arrow impacts ordinary native health');
+          record('baselineHealthAfter',baseAfter.h);
+          check(record('passiveBlockedStatAfter',(await current(witness))??0)===observed.nativeBlockedStatBefore,'passive shield does not block');
+          command(`kill @e[type=minecraft:arrow,tag=${marker}]`);
+          await sleep(1800);
+          await settle();
+          const activeBefore=record('blockingHealthBefore',await nativeHealth());
+          check(record('blockingExactBefore',await exactOffhand('ACTIVE_BEFORE')),'same native shield before raise');
+          record('blockingDurabilityBefore',await damage());
+          bot.activateItem(true);
+          await sleep(500);
+          fire();
+          let timeout;
+          try {
+            await waitUntil(async()=>((await current(witness))??0)>observed.nativeBlockedStatBefore,
+              'Vanilla native shield statistic increased on the raised Buckler',4000);
+          } catch(e){timeout=String(e);}
+          await sleep(350);
+          record('blockingHealthAfter',await nativeHealth());
+          record('nativeBlockedStatAfter',(await current(witness))??0);
+          record('blockingExactAfter',await exactOffhand('ACTIVE_AFTER'));
+          record('blockingDurabilityAfter',await damage());
+          record('clientIdentityAfter',knownItem());
+          if(timeout) record('witnessTimeout',timeout);
+          check(observed.nativeBlockedStatAfter>observed.nativeBlockedStatBefore,'Vanilla shield blocking recorded');
+          check(observed.blockingHealthAfter===activeBefore,'raised shield preserved native health');
+          check(observed.blockingExactAfter,'same exact native shield identity after real wear');
+          vanillaBlocking=observed;
+        } finally {
+          bot.deactivateItem();
+          command(`kill @e[type=minecraft:arrow,tag=${marker}]`);
+          command(`scoreboard objectives remove ${witness}`);
+          command('gamerule naturalRegeneration '+restore);
+        }
+      }
+      return {...(vanillaBlocking?{vanillaBlocking}:{}),paidFirstService:true,naturalCopperAfterService:3,deniedWithThree:true,copperBefore:4,copperAfter:3,
         outputCount:1,repeatDenied:true,progressionUnchanged:true,offhandSlot:45,shieldModel:423279,
         fullInventoryRefused:true,fullInventoryMutationFree:true,oneFreeSlotDelivery:true,plainCobblestoneFillerOnly:true,fillerRemoved:true,
         genuineOffhandIdentity:true,signature:false,affinityOverride:false,fixtureWaypointPlacement:true,

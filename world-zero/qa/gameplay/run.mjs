@@ -1,3 +1,5 @@
+import {cisternOutwashWalk,verifyOutwashTread} from './cistern_outwash_walk.mjs'
+import {splitSpillwayWalk,verifySpillwayTread} from './split_spillway_walk.mjs'
 import {gustbreakNativeWalk,verifyGustbreakTread} from './gustbreak_native_walk.mjs'
 import {driftglassLeeWalk,verifyDriftglassTread} from './driftglass_lee_walk.mjs'
 import {talentTriad} from './talent_triad_trial.mjs'
@@ -79,7 +81,7 @@ import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
 import { crownTraverse,verifyCrownTraverseTread } from './ashen_crown_traverse_walk.mjs'
-import { verifyReviewedSix,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL } from './reviewed_six_native.mjs'
+import { verifyReviewedSix,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL, OUTWASH_REGION, OUTWASH_NEW, OUTWASH_TRIAL, SPILLWAY_REGION, SPILLWAY_NEW, SPILLWAY_TRIAL } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
@@ -95,7 +97,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -117,7 +119,15 @@ const nativeMarkerExists=n=>{
 }
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
-const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly
+const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly
+const outwashMarker='Cistern-Outwash-Tread.json'
+assert.equal(nativeMarkerExists(outwashMarker),cisternOutwashOnly,'exact Cistern Outwash tread only in its own mode')
+const outwashRows=cisternOutwashOnly?verifyOutwashTread(n=>readFileSync(input(n)),assert.ok):null
+const outwashProvenance={terrainCandidateZipSha256:OUTWASH_TRIAL,changedRegion:OUTWASH_REGION,changedRegionSha256:OUTWASH_NEW}
+const spillMarker='Cistern-Split-Spillway-Tread.json'
+assert.equal(nativeMarkerExists(spillMarker),splitSpillwayOnly,'exact Split Spillway tread only in its own mode')
+const spillRows=splitSpillwayOnly?verifySpillwayTread(n=>readFileSync(input(n)),assert.ok):null
+const spillProvenance={terrainCandidateZipSha256:SPILLWAY_TRIAL,changedRegion:SPILLWAY_REGION,changedRegionSha256:SPILLWAY_NEW}
 const gustbreakMarker='Gustbreak-Moor-Tread.json'
 assert.equal(nativeMarkerExists(gustbreakMarker),gustbreakOnly,'exact Gustbreak tread only in its own mode')
 const gustbreakRows=gustbreakOnly?verifyGustbreakTread(n=>readFileSync(input(n)),assert.ok):null
@@ -138,7 +148,7 @@ const crownMarker='Ashen-Crown-Traverse-Tread.json'
 assert.equal(nativeMarkerExists(crownMarker),crownTraverseOnly,'exact Crown Traverse tread only in its own mode')
 if(!crownTraverseOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${CROWN_TRAVERSE_PACK}`)),{code:'ENOENT'})
 const crownRows=crownTraverseOnly?verifyCrownTraverseTread(n=>readFileSync(input(n)),assert.ok):null
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,crownTraverse:crownTraverseOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,cisternOutwash:cisternOutwashOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
 const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
@@ -525,6 +535,16 @@ if(process.env.ORIGINS_THREE_EXPANSIONS_DRY==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_OUTWASH_DRY==='1') {
+  assert.ok(cisternOutwashOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...outwashProvenance,walkEdges:[316,520],nativeServerStarted:false}))
+  process.exit(0)
+}
+if(process.env.ORIGINS_SPILLWAY_DRY==='1') {
+  assert.ok(splitSpillwayOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...spillProvenance,walkEdges:[27,27],nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_GUSTBREAK_DRY==='1') {
   assert.ok(gustbreakOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...gustbreakProvenance,matchedRegions:42,
@@ -687,6 +707,7 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
+  ...(splitSpillwayOnly?spillProvenance:{}),
   scope: bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   ...(rimefoldOnly ? rimefoldProvenance : {}),
@@ -694,6 +715,7 @@ const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: has
   ...(slatewakeOnly ? slatewakeProvenance : {}),
   ...(driftglassLeeOnly ? driftglassProvenance : {}),
   ...(gustbreakOnly ? gustbreakProvenance : {}),
+  ...(cisternOutwashOnly ? outwashProvenance : {}),
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -1014,7 +1036,7 @@ try {
     assert.equal(await score('#armed','owcb_gate'),0,'Buckler must start OFF')
     await enable('origins_private_cistern_buckler:operator/arm')
     const {bot}=await adopt(...realms[2])
-    receipt.checks.cisternBuckler=await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,equipProof:true})
+    receipt.checks.cisternBuckler=await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,equipProof:true,consoleLine,logIndex:()=>lines.length})
     await quitBot(bot,bot.username)
     await enable('origins_private_cistern_buckler:operator/disarm')
     assert.equal(await score('#armed','owcb_gate'),0,'Buckler must return to OFF')
@@ -1103,6 +1125,18 @@ try {
       independentlyPlacedRealmProfiles:true,samePlayerCrossedKingdoms:false,optionalPacksLoaded:false,
       roomAndSurveyGatesOff:true,rimefold,splitreed,kilnward}
     requireThreeWalks(receipt.checks.privateThreeExpansions)
+  }
+  if(cisternOutwashOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.cisternOutwash=await cisternOutwashWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:outwashRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
+  }
+  if(splitSpillwayOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.splitSpillway=await splitSpillwayWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:spillRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
   }
   if(gustbreakOnly) {
     const {bot}=await adopt(...realms[1])
@@ -1914,6 +1948,21 @@ try {
   if (splitreedNativeOnly) receipt.checks.splitreedNative.entryGatesDisarmed = true
   if (twoBanksOnly) receipt.checks.privateTwoBanks.entryGatesDisarmed=true
   if (threeExpansionsOnly) receipt.checks.privateThreeExpansions.entryGatesDisarmed=true
+  if (cisternOutwashOnly) {
+    const w=receipt.checks.cisternOutwash
+    assert.deepEqual([w?.outward?.walkedEdges,w?.returned?.walkedEdges,w?.forcedCorrections],[316,520,0])
+    assert.equal(w.setupTeleport,null)
+    assert.equal(w.rays['Split Weir calcite cap'].firstHit,true)
+    assert.equal(w.rays['Split Weir calcite cap'].lookAwayRejected,true)
+    w.entryGatesDisarmed=true
+  }
+  if(splitSpillwayOnly) {
+    const v=receipt.checks.splitSpillway
+    assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[27,27,0])
+    assert.equal(v.rays['dry clay through diagonal notch'].firstHit,true)
+    assert.equal(v.rays['dry clay through diagonal notch'].lookAwayRejected,true)
+    v.entryGatesDisarmed=true
+  }
   if (gustbreakOnly) {
     const k=receipt.checks.gustbreak
     assert.deepEqual([k?.outward?.walkedEdges,k?.returned?.walkedEdges,k?.forcedCorrections],[505,407,0])
