@@ -288,3 +288,13 @@ To validate the three complete receipts together without opening a game:
 ```sh
 python3 world-zero/qa/gameplay/full_hike_summary.py --articuno ARTICUNO.json --zapdos ZAPDOS.json --moltres MOLTRES.json
 ```
+
+### Qualified mixed-grade workshop rehearsal
+
+Run `./test_mixed_workshop.sh EXACT_865E_ZIP REPORT_JSON PINNED_SERVER_JAR --accept-eula-for-this-fixture`.
+It does not replace any gameplay pack. Earn each rank and ingredient through normal
+client actions; the existing fixture only arms reviewed packs and places profiles
+at surveyed work faces. For each kingdom, a qualified Q2 order first rejects
+Q1 + Q2, then spends Q2 + one Q3 rather than two Q3, leaves Q1 and spare Q3,
+and advances only the intended profession and aggregate workshop rank.
+The two profiles are isolated Vanilla clients, not Microsoft-authenticated players.

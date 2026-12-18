@@ -69,10 +69,10 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, gatheringPracticeOnly, gatheringWearOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -82,6 +82,7 @@ assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
+if (mixedWorkshopOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
@@ -119,7 +120,7 @@ if(reedglassGangboardOnly) {
   requireReviewed()
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(reedglassGangboardFile)).digest('hex'),reedglassGangboardSha)
-} else {
+} else if (!reviewedOverlayPlayOnly) {
   assert.throws(()=>lstatSync(reedglassGangboardFile),{code:'ENOENT'},'private gangboard cannot run in another scenario')
 }
 const mageDrillPackSha = '4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
@@ -139,7 +140,7 @@ if (cinderlineSurveyOnly) {
     '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6'].includes(hash),
     'only the two reviewed Cinderline base archives are eligible')
   assert.equal(createHash('sha256').update(readFileSync(cinderlineSurveyPath)).digest('hex'),cinderlineSurveyHash)
-} else {
+} else if (!reviewedOverlayPlayOnly) {
   assert.throws(()=>lstatSync(cinderlineSurveyPath),{ code:'ENOENT' }, 'Cinderline private survey must not appear in another mode')
 }
 
@@ -150,7 +151,7 @@ if (stormcutOnly) {
   requireReviewed()
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(stormcutPath)).digest('hex'),stormcutHash)
-} else {
+} else if (!reviewedOverlayPlayOnly) {
   assert.throws(()=>lstatSync(stormcutPath),{ code:'ENOENT' },'private handline cannot load in any other scenario')
 }
 const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
@@ -163,10 +164,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-verifyTerrainTriple({focused:reviewedTerrainTripleOnly,source:hash,proof:regionProof,
+verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
+assert.equal(Boolean(ashenCollapse),reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -178,7 +179,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
+assert.equal(Boolean(iceglassShoulder),reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -286,6 +287,15 @@ if (fulgarOnly) {
   const selected = input(`${world}/datapacks/${fulgarPack}`)
   assert.equal(createHash('sha256').update(readFileSync(selected)).digest('hex'), fulgarHash,
     'only the reviewed private Fulgar adapter can be used by this mode')
+}
+const combinedOverlayPins = {
+  [reedglassGangboardName]:reedglassGangboardSha, [stormcutName]:stormcutHash,
+  [fulgarPack]:fulgarHash, [whiteoutPairPack]:whiteoutPairHash, [cinderlineSurveyPack]:cinderlineSurveyHash,
+}
+if (reviewedOverlayPlayOnly) {
+  for (const [name,pin] of Object.entries(combinedOverlayPins))
+    assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${name}`))).digest('hex'),pin,
+      'exact reviewed overlay required: '+name)
 }
 if (wildWarningMockOnly) {
   const selected = input(`${world}/datapacks/ORIGINS-QA-Mock-Warning-OFF.zip`)
@@ -483,6 +493,26 @@ try {
     assert.ok(passes,'Could not arm entry in the official world')
     assert.equal(await score('#armed','owpa_gate'),1)
   }
+  const overlayGates=['owrg_ctl','owhl_ctl','ofrw_ctl','owfw_ctl','owcr_ctl','ocs_ctl']
+  async function allOverlayGatesOff() {
+    const gates={}
+    for (const name of overlayGates) {
+      gates[name]=await score('#armed',name)
+      assert.equal(gates[name],0,'optional or room authority active: '+name)
+    }
+    return gates
+  }
+  if (reviewedOverlayPlayOnly) {
+    const from=lines.length
+    command('datapack list enabled')
+    await consoleLine(from, l=>l.includes('enabled')&&Object.keys(combinedOverlayPins)
+      .every(name=>l.includes('[file/'+name+' (world)')), 'all five exact overlays loaded')
+    receipt.checks.reviewedOverlayPlay={exactOverlaySha256:combinedOverlayPins,
+      orderedCases:['Reedglass Gangboard','Cinderline Lost Return'],
+      sameServerProcess:true, concurrentlyArmed:false, initialGates:await allOverlayGatesOff()}
+    assert.equal(await score('#armed','owca_gate'),0)
+    assert.equal(await score('#armed','owpa_gate'),0)
+  }
   await armEntry()
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
   if (!focused) {
@@ -501,13 +531,13 @@ try {
   }
   if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
-  if (moltresServiceOnly || cinderlineSurveyOnly) {
+  if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
-  if (zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly) {
+  if (zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
@@ -669,7 +699,7 @@ try {
     await quitBot(second.bot, 'QAMoltres2')
     await quitBot(first.bot, username)
   }
-  if (cinderlineSurveyOnly) {
+  async function exerciseCinderlineSurvey() {
     const { bot } = await adopt(...realms[2])
     const paid = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
     receipt.checks.cinderlineLostReturn = {
@@ -678,6 +708,16 @@ try {
     }
     await quitBot(bot,bot.username)
   }
+  if (mixedWorkshopOnly) {
+    const common={command,score,check:assert.ok,waitUntil,firstService:true,mixedProof:true}
+    const z=await adopt(...realms[1])
+    receipt.checks.zapdosMixedWorkshop=await stormfernMastery({...common,bot:z.bot})
+    await quitBot(z.bot,z.bot.username)
+    const m=await adopt(...realms[2])
+    receipt.checks.moltresMixedWorkshop=await blackglassMastery({...common,bot:m.bot})
+    await quitBot(m.bot,m.bot.username)
+  }
+  if (cinderlineSurveyOnly) await exerciseCinderlineSurvey()
   if (moltresServiceOnly) {
     const [username, , , home] = realms[2]
     const { bot } = await adopt(...realms[2])
@@ -739,7 +779,7 @@ try {
     receipt.checks.stormcutHandline = { packSha256:stormcutHash, service, rank, ...await stormcutHandline(ctx) }
     await quitBot(bot,bot.username)
   }
-  if (reedglassGangboardOnly) {
+  if (reedglassGangboardOnly || reviewedOverlayPlayOnly) {
     const first=await adopt(...realms[1])
     const second=await adopt('QAFulgar2',...realms[1].slice(1))
     const ctx={ command, enable, score, check:assert.ok, waitUntil, confirmStance }
@@ -751,6 +791,29 @@ try {
     receipt.checks.reedglassGangboard={ packSha256:reedglassGangboardSha,earned,mechanics,normalEscape }
     await quitBot(first.bot,first.bot.username)
     await quitBot(second.bot,second.bot.username)
+  }
+  if (reviewedOverlayPlayOnly) {
+    const combined=receipt.checks.reviewedOverlayPlay
+    combined.afterReedglassGates=await allOverlayGatesOff()
+    // Reedglass includes a real reload with a player on the deck. Restore
+    // only the documented entry/service authorities after both actors leave.
+    await armEntry()
+    await enable('origins_canonical_arrival:operator/set_entry_spawn')
+    await prepareBlackglass({ command, enable, score, waitUntil })
+    await enable('origins_canonical_contract:operator/arm_onboarding')
+    command('scoreboard players set #moltres owxw_gate 1')
+    await waitUntil(async()=>await score('#moltres','owxw_gate')===1,'Moltres first service gate armed')
+    await exerciseCinderlineSurvey()
+    combined.afterCinderlineGates=await allOverlayGatesOff()
+    assert.equal(await score('#laid','owrg_ctl'),0,'Reedglass deck did not stay stowed')
+    command('function origins_canonical_blackglass:operator/disarm')
+    await enable('origins_canonical_contract:operator/disarm_onboarding')
+    command('scoreboard players set #moltres owxw_gate 0')
+    command('scoreboard players set #moltres owrp_gate 0')
+    for (const [owner,objective] of [['#armed','owxb_gate'],['#armed','owxsf_gate'],
+      ['#onboard','owxw_xp_gate'],['#moltres','owxw_gate'],['#zapdos','owxw_gate'],
+      ['#moltres','owrp_gate'],['#zapdos','owrp_gate']])
+      assert.equal(await score(owner,objective),0,'service authority left ON: '+owner+' '+objective)
   }
   if (fulgarOnly) {
     const full = realms[1], second = ['QAFulgar2',...full.slice(1)]
@@ -1238,6 +1301,7 @@ try {
   assert.equal(await score('#armed', 'owca_gate'), 0)
   assert.equal(await score('#armed', 'owpa_gate'), 0)
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
+  if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
   success = true
 } catch (error) {
   console.error(error)

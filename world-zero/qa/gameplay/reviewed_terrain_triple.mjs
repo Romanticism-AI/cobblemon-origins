@@ -16,7 +16,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 
 export function verifyTerrainTriple({focused, source, proof, read, world}) {
   assert.equal(source===pins.rehearsalSha256, focused,
-    'the exact private triple is eligible only in reviewed-terrain-triple-only mode')
+    'the exact private triple is eligible only in an explicit reviewed triple mode')
   assert.equal(Boolean(proof.galespine_lee_spall), focused,
     'assembled Galespine evidence is exclusive to the explicit private triple')
   if (!focused) return

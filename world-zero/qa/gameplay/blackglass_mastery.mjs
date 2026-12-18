@@ -1,3 +1,4 @@
+import { mixedOrder,pulse } from './mixed_workshop.mjs'
 // Actual Moltres profession loop on the private loopback Java 1.21.1 fixture.
 // Console prepares approved hosts before login and positions an unprivileged
 // player at verified feet. It never grants items, XP, skill ranks, or wear.
@@ -38,7 +39,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false}) {
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
   const current=obj=>score(BOT,obj);
   const want=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -121,15 +122,16 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await strike();
     await waitUntil(async ()=>(await score(holder,'owxb_hits'))===1,'first real mining strike recorded');
     const accepted=await score(holder,'owxb_last');
-    if(site.grade===2) {
+    if(site.grade>=2) {
       // Read the authoritative server clock and deliberately hit inside the
       // eight-to-fourteen-tick quality window on the middle strike only.
       await waitUntil(async ()=>(await score('#global','owxb_now'))-accepted>=9,'Blackglass Q2 timing window');
     } else await sleep(1500);
     await strike();
     await waitUntil(async ()=>(await score(holder,'owxb_hits'))===2,'second real mining strike recorded');
-    check(await score(holder,'owxb_quality')===site.grade,`earned expected grade Q${site.grade} on exact node`);
-    await sleep(1500);
+    check(await score(holder,'owxb_quality')===Math.min(2,site.grade),`earned expected grade Q${site.grade} on exact node`);
+    if(site.grade===3) await pulse(score,waitUntil,holder,'owxb_last','#global','owxb_now');
+    else await sleep(1500);
     await strike();
     await want('owrh_uses3',remainingUses);
     await waitUntil(()=>ore()===expectedOre,`genuine Blackglass Copper received at ${site.id}`);
@@ -203,7 +205,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     const due=await score('#'+DEPOSITS[0].id,'owxb_due');
     return due===0 || (due!==null && (await score('#global','owxb_now'))>=due);
   },'first Blackglass deposit cooldown elapsed',75000);
-  await mine(DEPOSITS[0],1,0);
+  await mine(mixedProof?{...DEPOSITS[0],grade:2}:DEPOSITS[0],1,0);
   if(firstService) {
     await at(HOME);
     await trigger('owxw_contract',3,'First service complete.');
@@ -214,6 +216,22 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await trigger('owxw_contract',3,'Triggered [owxw_contract]');
     await stage(4,3,3,2);
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
+    if(mixedProof) {
+      const crafted=q=>inventory('copper_ingot',423243).filter(i=>i.componentMap.get('custom_data').data?.value?.origins_craft?.value?.quality?.value===q).reduce((n,i)=>n+i.count,0);
+      const mastery=await mixedOrder({current,grade,crafted,check,trigger:(code,msg)=>trigger('owrp_input',code,msg),
+        artisan:'owrp_3_black',other:'owrp_3_art',rank:'owrp_rank3',code:42,
+        name:'Blackglass Rivet',material:'Blackglass Copper',wear:'owrh_uses3',home:()=>at(HOME),
+        gather:async(g,i)=>{
+          const site=DEPOSITS[i], holder='#'+site.id;
+          await at(site.feet);
+          await waitUntil(async()=>{
+            const due=await score(holder,'owxb_due');
+            return due===0 || (due!==null && (await score('#global','owxb_now'))>=due);
+          },'natural Blackglass regrowth',75000);
+          await mine({...site,grade:g},2+i,10-3*(i+1));
+        }});
+      return {paidService:true, mastery};
+    }
     return {contractAccepted:true,approachAwarded:true,marginAwarded:true,paidService:true,
       fabricatedProgression:false,replayedServiceDenied:true,level:3,xp:3,talentPoints:2,
       remainingPickUses:10,partConsumed:1,operatorWaypointPlacement:true,routeWalked:false,

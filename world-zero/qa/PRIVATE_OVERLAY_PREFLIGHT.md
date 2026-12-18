@@ -84,3 +84,31 @@ their activation scores and both admission scores are all zero, saves cleanly,
 then verifies the same conditions after a second process opens the save.
 This proves a simultaneous **dormant** load and restart, not simultaneous
 activation, puzzle play, native Cobblemon, or readiness for release.
+
+## Active play rehearsal (separate from parser or zero-player startup)
+
+```sh
+bash world-zero/qa/gameplay/test_reviewed_five_overlay_play.sh \
+  EXACT_HOSTED_865E_ZIP EXACT_REVIEWED_TRIPLE_ZIP DIRECTORY_WITH_THE_FIVE_OFF_ZIPS \
+  NEW_PLAY_REPORT.json PINNED_MOJANG_1_21_1_JAR --accept-eula-for-this-fixture
+```
+
+Use Java 21 and the existing gameplay suite's Node dependencies. This separate
+entry point admits only the reviewed triple and exact five overlays; it
+installs their byte-identical copies only in a disposable loopback Vanilla
+fixture. As with the existing gameplay rehearsal, the actual Cobblemon Field
+Signs pack is excluded and lab bots do not authenticate with Microsoft.
+
+The scenario first exercises the Reedglass gangboard with two Zapdos actors
+who earn their own level-three first services. This includes both crossings,
+the occupied reload, safe vacancy stow, and the independent dry exit. After
+both leave, it restores the documented entry and service gates for the Moltres
+actor. They earn the level-three first service, then read both Cinderline
+markers using actual look/trigger interactions, attempt the dry exits, and
+log the survey after reaching the original high road. Operator actions set up
+the disposable fixture and place actors at reviewed test starts; no role,
+player progression, qualifying material, reward, or dungeon clear is injected.
+The mining case temporarily occupies free slots with inert cobblestone to verify
+full-inventory denial, then removes it before the survey. The test checks other optional and
+dungeon gates at startup and between/after both cases. It does not run these
+two features concurrently or exercise Stormcut, Fulgar or Whiteout gameplay.

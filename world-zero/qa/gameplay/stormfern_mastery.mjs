@@ -1,3 +1,4 @@
+import { mixedOrder,pulse } from './mixed_workshop.mjs'
 // Opt-in native Zapdos scenario on the disposable Java 1.21.1 loopback fixture.
 // Console only arms approved packs, plants approved terrain hosts without a
 // connected client, and positions the unprivileged test character at reviewed
@@ -38,12 +39,14 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false}) {
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false,mixedProof=false}) {
   check(['QAZapdos','QAFulgar2'].includes(username) && bot.username===username && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
   const current=obj=>score(username,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
   const inventory=(name,model)=>bot.inventory.items().filter(e=>matches(e,name,model));
   const count=(name,model)=>inventory(name,model).reduce((n,e)=>n+e.count,0);
+  const grade=q=>inventory('string',423231).filter(i=>i.componentMap.get('custom_data').data?.value?.origins_realm_harvest?.value?.quality?.value===q).reduce((n,i)=>n+i.count,0);
+  const crafted=q=>inventory('paper',423241).filter(i=>i.componentMap.get('custom_data').data?.value?.origins_craft?.value?.quality?.value===q).reduce((n,i)=>n+i.count,0);
   const fiber=()=>count('string',423231);
   const wrap=()=>count('paper',423241);
   const poultice=()=>count('paper',423242);
@@ -92,7 +95,7 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     await stage(3,2,2,1);
     check(await current('owrh_uses2')===12,'unpaid contract leaves untouched shears and cannot finish');
   }
-  async function harvest(site, startUses, finalFiber, renewal=false) {
+  async function harvest(site, startUses, finalFiber, renewal=false, wantedGrade=1) {
     const pos=marker(site);
     await at(site.feet);
     const node=()=>Object.values(bot.entities).find(e=>e.name==='interaction'&&dist(e.position,pos)<.21);
@@ -105,11 +108,14 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
       await wantScore('owrh_uses2',startUses-hit);
-      if(hit<3) await sleep(1500); // deliberately miss the Q2/Q3 timing window.
+      if(hit<3) {
+        if(wantedGrade>hit) await pulse(score,waitUntil,'#sf_'+site.id,'owxsf_last','#now','owxsf_time');
+        else await sleep(1500);
+      }
     }
     await waitUntil(()=>fiber()===finalFiber,`genuine harvested Stormfern Fiber ${finalFiber}`);
   }
-  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1,waitForRegrowth);
+  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1,waitForRegrowth,mixedProof&&i===2?2:1);
   await at(HOME);
   const progression=await current('owzp_xp');
   const level=await current('owzp_lv');
@@ -169,6 +175,13 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     await stage(4,3,3,2);
     check(await current('owrh_uses2')===11&&fiber()===1&&!heldWrap()&&wrap()===0,
       'replay changes neither wear nor stock; unrelated fiber remains');
+    if(mixedProof) {
+      const mastery=await mixedOrder({current,grade,crafted,check,trigger:(code,msg)=>trigger('owrp_input',code,msg),
+        artisan:'owrp_2_art',other:'owrp_2_alch',rank:'owrp_rank2',code:22,
+        name:'Stormfern Wrap',material:'Stormfern Fiber',wear:'owrh_uses2',
+        gather:(g,i)=>harvest(PATCHES[i],11-3*i,2+i,true,g),home:()=>at(HOME)});
+      return {paidService:true, mastery};
+    }
     let safePoulticeEvidence;
     if(safePoultice) {
       const exhausted=[];

@@ -25,3 +25,10 @@ test('offline-on-purpose variants are explicit and preserve their shared prepara
   assert.equal(zapdos.moltresServiceOnly,false)
   assert.equal(parseScenario(['fixture','receipt','--moltres-expedition-only']).moltresServiceOnly,true)
 })
+
+test('combined overlay play does not enable standalone or generic terrain cases', () => {
+  const play = parseScenario(['fixture','receipt','--reviewed-five-overlay-play-only'])
+  assert.equal(play.reviewedOverlayPlayOnly,true)
+  for (const mode of ['reviewedTerrainTripleOnly','reedglassGangboardOnly','cinderlineSurveyOnly','fulgarOnly'])
+    assert.equal(play[mode],false)
+})
