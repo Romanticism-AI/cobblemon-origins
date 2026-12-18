@@ -33,13 +33,16 @@ export const KILN_NEW='31350ce557a3dceb2d5808920adb28bd4a490076e289431602bb8b707
 export const KILN_TRIAL='bfbccb13f94b0ab462b0e1385d962322d8c306263d9c450fb7b67bcf5f0cf731'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
-  assert.ok(!kilnward||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks),'Kilnward replaces one region only')
+  assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
+    'Kilnward standalone replaces one region only')
+  if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
+    'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold) assert.equal(selected,true)
   assert.ok(!splitreed||(selected&&!combined),'Splitreed only uses the original reviewed-six runtime')
-  assert.equal(rimefold&&splitreed,twoBanks,'two exact regions require the explicit combined geometry scope')
+  assert.equal(rimefold&&splitreed,twoBanks||threeExpansions,'two exact regions require the explicit combined geometry scope')
   if(combined) assert.equal(selected,true)
   assert.equal(source===SIX,selected&&!combined,'exact six-region save requires its own focused QA mode')
   if(!selected) return

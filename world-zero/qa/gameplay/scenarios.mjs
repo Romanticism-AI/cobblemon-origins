@@ -3,11 +3,13 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
   kilnwardOnly: '--kilnward-fumarole-only',
   rimefoldOnly: '--rimefold-basin-only',
   frostpineMarkerOnly: '--frostpine-wet-marker-only',
   frostpineRodOnly: '--frostpine-wet-rod-only',
   frostpineBiteOnly: '--frostpine-wet-bite-only',
+  shoreCookPracticeOnly: '--shore-cook-practice-only',
   shorePithOnly: '--shore-pith-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
   mageBurstOnly: '--mage-burst-only',
@@ -62,6 +64,7 @@ const MODES = Object.freeze({
   ashenCrownCollapseOnly: '--ashen-crown-collapse-only',
   reviewedTerrainPairOnly: '--reviewed-terrain-pair-only',
   reviewedTerrainTripleOnly: '--reviewed-terrain-triple-only',
+  threeExpansionsOnly: '--rimefold-splitreed-kilnward-geometry-only',
   twoBanksOnly: '--rimefold-splitreed-two-bank-geometry-only',
   splitreedNativeOnly: '--splitreed-native-dry-loop-only',
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
@@ -84,6 +87,7 @@ export function parseScenario(args) {
   flags.forgeTrainingOnly ||= flags.frostironTrainingOnly
   flags.forgeSampleOnly ||= flags.forgeTrainingOnly
   flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
+  flags.shorePithOnly ||= flags.shoreCookPracticeOnly
   flags.frostpineWetOnly ||= flags.shorePithOnly || flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
   flags.safePoulticeOnly ||= flags.poulticeUseOnly

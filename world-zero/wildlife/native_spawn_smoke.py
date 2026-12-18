@@ -20,6 +20,8 @@ NEAR = 'type=cobblemon:pokemon,distance=..2'
 SWINUB = NEAR + ',nbt={Pokemon:{Species:"cobblemon:swinub",PokemonData:["uncatchable"]}}'
 RUSHWATER_SHA = 'ca3bd8fb93eb28883c9c9c245fa60e46472c773cb45c913d565ea173f00e108c'
 RUSHWATER_NS = 'origins_rushwater_pilot'
+EMBER_NS = 'origins_ember_pilot'
+EMBER_SHA = 'd451188cae19c877566029a69cb31d3189a0edd3dfa393288f80ed04acd2b652'
 CONSOLE = rb'\[[0-9:]+\] \[Server thread/INFO\]: '
 PROPERTIES = dict((
     ('server-ip', '127.0.0.1'), ('server-port', '0'), ('online-mode', 'true'),
@@ -31,22 +33,28 @@ PROPERTIES = dict((
 ))
 
 
-def rushwater_macro(path):
+def proposal_macro(path, digest, namespace):
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 32768:
-        raise ValueError('Expected an ordinary exact Rushwater pilot ZIP')
+        raise ValueError('Expected an ordinary exact private pilot ZIP')
     payload = path.read_bytes()
-    if sha256(payload).hexdigest() != RUSHWATER_SHA:
-        raise ValueError('Rushwater pilot ZIP digest mismatch')
+    if sha256(payload).hexdigest() != digest:
+        raise ValueError('Private pilot ZIP digest mismatch')
     from io import BytesIO
     with ZipFile(BytesIO(payload)) as pack:
-        name = f'data/{RUSHWATER_NS}/function/native_spawn.mcfunction'
+        name = f'data/{namespace}/function/native_spawn.mcfunction'
         macro = pack.read(name)
     if macro != b'$spawnpokemon $(species) level=2 uncatchable\n':
-        raise ValueError('Unexpected Rushwater native macro')
+        raise ValueError('Unexpected private native macro')
     return name, macro
 
 
-def stage(base, root, rushwater=None):
+def rushwater_macro(path):
+    return proposal_macro(path, RUSHWATER_SHA, RUSHWATER_NS)
+
+
+def stage(base, root, rushwater=None, ember=None):
+    if rushwater and ember:
+        raise ValueError('Select only one optional native macro')
     # Reuse the canonical release lock. Do not copy configurations, worlds, packs or sidecars.
     import hashlib
     locked = json.loads(LOCK.read_text())['artifacts']
@@ -77,7 +85,8 @@ def stage(base, root, rushwater=None):
     x, y, z = TRIAL
     pins = [[*STAND, 'stone']] + [[a, y, c, 'stone'] for a in range(x-1,x+2) for c in range(z-1,z+2)]
     name = f'data/{NS}/function/native_spawn.mcfunction'
-    name, content = (rushwater_macro(rushwater) if rushwater else
+    name, content = (proposal_macro(ember, EMBER_SHA, EMBER_NS) if ember else
+                     rushwater_macro(rushwater) if rushwater else
                      (name, build({'pins': pins})[name].encode()))
     pack = root / 'fixture/datapacks/command_fixture'
     (pack / name).parent.mkdir(parents=True)
@@ -118,7 +127,7 @@ class Console:
         self.wait(pattern)
 
 
-def fixture(console, rushwater=False):
+def fixture(console, rushwater=False, ember=False):
     zero = rb'There are 0 of a max of 20 players online: ?'
     console.command('list', zero)
     console.command('gamerule doMobSpawning false', rb'Gamerule doMobSpawning is now set to: false')
@@ -132,22 +141,22 @@ def fixture(console, rushwater=False):
                         fr'#{label} has {amount} \[oz_spawn_count\]'.encode())
 
     count('before', NEAR, 0)
-    namespace, species, wrong = (RUSHWATER_NS, 'spearow', 'swinub') if rushwater else (NS, 'swinub', 'numel')
+    namespace, species, wrong = (EMBER_NS, 'numel', 'spearow') if ember else (RUSHWATER_NS, 'spearow', 'swinub') if rushwater else (NS, 'swinub', 'numel')
     selector = SWINUB.replace('cobblemon:swinub', 'cobblemon:'+species)
     console.write(f'{AT} run function {namespace}:native_spawn {{species:"{species}"}}')
     count('total', NEAR, 1)
     count('canonical', selector, 1)
-    if rushwater:
+    if rushwater or ember:
         count('level_two', selector.replace('Pokemon:{', 'Pokemon:{Level:2,'), 1)
     count('wrong_species', selector.replace('cobblemon:'+species, 'cobblemon:'+wrong), 0)
     console.command('list', zero)
     console.command('save-all flush', rb'Saved the game')
 
 
-def run(base, java, rushwater=None):
+def run(base, java, rushwater=None, ember=None):
     with tempfile.TemporaryDirectory(prefix='origins-native-spawn-') as directory:
         root = Path(directory)
-        stage(base, root, rushwater)
+        stage(base, root, rushwater, ember)
         (root / 'eula.txt').write_text('eula=true\n')
         with subprocess.Popen([str(java), '-Xmx2048m', '-jar', 'fabric-server.jar', 'nogui'],
                               cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -155,10 +164,10 @@ def run(base, java, rushwater=None):
             console = Console(proc)
             try:
                 console.wait(rb'Done \([0-9.]+s\)!.*', 100)
-                fixture(console, rushwater is not None)
+                fixture(console, rushwater is not None, ember is not None)
                 console.write('stop')
                 console.wait(rb'Stopping server')
-                if rushwater:
+                if rushwater or ember:
                     console.wait(rb'ThreadedAnvilChunkStorage: All dimensions are saved', 20)
                 if proc.wait(timeout=20):
                     raise ValueError('Native server exited unsuccessfully')
@@ -170,8 +179,8 @@ def run(base, java, rushwater=None):
                     except subprocess.TimeoutExpired:
                         proc.kill()
                         proc.wait()
-        extra = {'pilot_zip_sha256': RUSHWATER_SHA, 'expected_level': 2, 'clean_stop': True} if rushwater else {}
-        return {'schema': 'origins/native-spawn-command-no-player/1', 'species': 'cobblemon:spearow' if rushwater else 'cobblemon:swinub',
+        extra = {'pilot_zip_sha256': EMBER_SHA if ember else RUSHWATER_SHA, 'expected_level': 2, 'clean_stop': True} if rushwater or ember else {}
+        return {'schema': 'origins/native-spawn-command-no-player/1', 'species': 'cobblemon:numel' if ember else 'cobblemon:spearow' if rushwater else 'cobblemon:swinub',
                 'zero_players': True, 'matching_uncatchable_entities': 1, 'other_species_matches': 0,
                 'authenticated_client_verified': False, 'natural_spawning_verified': False,
                 'hunt_battle_or_reward_verified': False, 'temporary_world_deleted': True, **extra}
@@ -182,10 +191,12 @@ def main():
     cli.add_argument('--cache', type=Path, required=True)
     cli.add_argument('--java', type=Path, required=True, help='Java 21 executable')
     cli.add_argument('--accept-eula-for-this-fixture', action='store_true', required=True)
-    cli.add_argument('--rushwater-pack', type=Path, help='Exact reviewed OFF pilot ZIP; extract only its spawn macro')
+    optional = cli.add_mutually_exclusive_group()
+    optional.add_argument('--ember-pack', type=Path, help='Exact reviewed Ember OFF pilot ZIP')
+    optional.add_argument('--rushwater-pack', type=Path, help='Exact reviewed OFF pilot ZIP; extract only its spawn macro')
     args = cli.parse_args()
     try:
-        print(json.dumps(run(args.cache.resolve(strict=True), args.java.resolve(strict=True), args.rushwater_pack), indent=2))
+        print(json.dumps(run(args.cache.resolve(strict=True), args.java.resolve(strict=True), args.rushwater_pack, args.ember_pack), indent=2))
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         cli.exit(1, f'{exc}\n')
 

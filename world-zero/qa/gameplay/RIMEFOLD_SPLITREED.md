@@ -18,3 +18,16 @@ world-zero/qa/gameplay/test_private_two_banks.sh "$SIX_REHEARSAL" "$ORIGINAL_RIM
 ```
 
 The command is intentionally private, disposable and loopback-only. Do not use this as approval to boot a live save or publish a world.
+
+### Exact native run
+
+Both loops passed in the same private world with separate normally earned
+Adventure profiles. Articuno walked 305 + 215 edges; Zapdos walked 169 + 197,
+both using different return routes. There were no forced corrections after
+the disclosed setup positions. The test retained old road contacts and the
+ordinary scoped gate state, then disarmed the entry gates and saved all
+dimensions with a clean stop. There were zero unexpected decoder reads;
+two known oversized recipe book reads stayed explicitly excluded.
+Verified native receipt SHA-256:
+`b5713108a0f0e739054b59c78cfa4cb482cf7398621b5446033c71a15a6f7c9b`.
+Neither Cobblemon gameplay nor actual in-client screenshots were involved.

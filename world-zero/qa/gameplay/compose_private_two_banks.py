@@ -31,7 +31,7 @@ NATIVE_PROOFS={
 def need(ok,msg):
     if not ok: raise ValueError(msg)
 
-def differential(name,prev,new):
+def differential(name,prev,new,expected=None):
     a,b=records(prev),records(new); rx,rz=coords(name)
     need(a.keys()<=b.keys() and prev[SECTOR:2*SECTOR]==new[SECTOR:2*SECTOR],'old chunk or timestamp lost')
     changed=[];cols=adds=0
@@ -47,7 +47,7 @@ def differential(name,prev,new):
         need(not old_columns&new_columns,'occupied column footprint overwritten')
         cols+=len(new_columns);adds+=len(new_vox)
         changed.append((cx,cz))
-    need((cols,adds,len(changed))==PINS[name][5:],'native addition count drift')
+    need((cols,adds,len(changed))==(PINS[name][5:] if expected is None else expected),'native addition count drift')
     return dict(new_columns=cols,added_blocks=adds,dirty_chunks=changed,added_chunks=len(b)-len(a),
                 preserved_literal_packets=len(b)-len(changed),occupied_columns_changed=0)
 

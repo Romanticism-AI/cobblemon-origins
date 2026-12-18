@@ -1,21 +1,64 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORIGINS · Field Atlas</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1418;color:#e2e7dd;font:14px system-ui;overflow:hidden}main{height:100dvh;display:grid;grid-template-columns:300px 1fr}aside{padding:26px 21px;border-right:1px solid #355155;background:#111f22;overflow:auto;z-index:2}small,.hint{color:#a4beb5}.kicker{letter-spacing:.23em;color:#e3b778;font-weight:700}h1{font:37px Georgia;margin:8px 0 6px;color:#fff1ce}hr{border:0;border-top:1px solid #365151;margin:23px 0}input,select,button{background:#192a2b;color:#e6eadb;border:1px solid #416160;border-radius:5px;padding:9px;font:inherit}input,select{width:100%;margin:4px 0}button{cursor:pointer}button:hover,button:focus-visible{background:#34524e}#list button{display:block;text-align:left;width:100%;margin:5px 0;border-color:#293e3b}#list small{display:block;margin-top:2px}section{position:relative;min-width:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:#0b1418}canvas:active{cursor:grabbing}.tools{position:absolute;right:18px;top:15px;display:flex;gap:5px}.instrument{position:absolute;bottom:16px;left:16px;padding:9px 12px;background:#111f22ec;border:1px solid #365151;min-width:150px;border-radius:5px}#measure{height:7px;border:1px solid #e4c590;border-top:0;margin-top:5px}#inset{border-top:1px solid #355155;margin-top:16px;padding-top:12px}#inset img{width:100%;image-rendering:pixelated;border-radius:5px}#detail{color:#ead6a9;min-height:35px}.north{position:absolute;left:16px;top:16px;color:#ead6a9}p{line-height:1.55}@media(max-width:640px){main{grid-template-columns:1fr;grid-template-rows:35dvh 65dvh}aside{padding:10px 15px;border-right:none}h1{font-size:26px}hr{margin:10px 0}}
-</style><script src="world.js"></script><main><aside><small class="kicker">ORIGINS · SURVEY 06</small><h1>Field Atlas</h1><div class="hint">Private terrain review · North up</div><hr><input id="search" placeholder="Search places" aria-label="Search places"><select id="realm" aria-label="Filter realm"><option value="">All regions</option></select><button id="clear">Clear filters</button><div id="detail" aria-live="polite"></div><div id="list"></div><details id="inset" hidden><summary>Frostpine · Dead-ice Fan detail</summary><p class="hint">Independent render of the same Anvil region and its two measured approaches. Not a screenshot.</p><img alt="Top-down Frostpine detail and measured native route traces"></details><hr><p class="hint">A top-down survey of exported blocks, including cave roofs where present. The dark gaps are not covered by this terrain export. Height and material come from the save, not a Minecraft screenshot. Markers identify places, not available gameplay.</p></aside><section><canvas tabindex="0" aria-label="Map. Arrow keys pan; plus and minus zoom; Home resets."></canvas><div class="north">▲ N</div><div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Fit</button></div><div class="instrument"><div id="probe" aria-live="off">Loading verified terrain…</div><div id="measure"></div><small id="scale"></small></div></section></main>
+*{box-sizing:border-box}body{margin:0;background:#0b1418;color:#e2e7dd;font:14px system-ui;overflow:hidden}main{height:100dvh;display:grid;grid-template-columns:300px 1fr}aside{padding:26px 21px;border-right:1px solid #355155;background:#111f22;overflow:auto;z-index:2}small,.hint{color:#a4beb5}.kicker{letter-spacing:.23em;color:#e3b778;font-weight:700}h1{font:37px Georgia;margin:8px 0 6px;color:#fff1ce}hr{border:0;border-top:1px solid #365151;margin:23px 0}input,select,button{background:#192a2b;color:#e6eadb;border:1px solid #416160;border-radius:5px;padding:9px;font:inherit}input,select{width:100%;margin:4px 0}button{cursor:pointer}button:hover,button:focus-visible{background:#34524e}#list button{display:block;text-align:left;width:100%;margin:5px 0;border-color:#293e3b}#list small{display:block;margin-top:2px}section{position:relative;min-width:0;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;background:#0b1418}canvas:active{cursor:grabbing}.tools{position:absolute;right:18px;top:15px;display:flex;gap:5px}.instrument{position:absolute;bottom:16px;left:16px;padding:9px 12px;background:#111f22ec;border:1px solid #365151;min-width:150px;border-radius:5px}#measure{height:7px;border:1px solid #e4c590;border-top:0;margin-top:5px}#inset{border-top:1px solid #355155;margin-top:16px;padding-top:12px}#inset img{width:100%;image-rendering:pixelated;border-radius:5px}#detail{color:#ead6a9;min-height:35px}.north{position:absolute;left:16px;top:16px;color:#ead6a9}p{line-height:1.55}.layer{display:flex;gap:8px;align-items:center;margin:6px 0 9px}.layer[hidden]{display:none}.layer input{width:auto}.legend{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:#b5c9c0;padding:6px 0 10px}.legend b{color:#f0cb9a;padding-right:3px}.facet{display:grid;grid-template-columns:1fr 1fr;gap:6px}#list button:focus-visible{outline:2px solid #ffcc8c}.empty{color:#b9cbc3}@media(max-width:640px){main{grid-template-columns:1fr;grid-template-rows:35dvh 65dvh}aside{padding:10px 15px;border-right:none}h1{font-size:26px}hr{margin:10px 0}}
+</style><script src="world.js"></script><main><aside><small class="kicker">ORIGINS · SURVEY 06</small><h1>Field Atlas</h1><div class="hint">Private terrain review · North up</div><hr><input id="search" placeholder="Search places" aria-label="Search places"><div class="facet"><select id="realm" aria-label="Filter realm"><option value="">All realms</option></select><select id="category" aria-label="Filter category"><option value="">All categories</option></select></div><label class="layer" id="resourceToggle" hidden><input type="checkbox" id="resources"> Review resource sites (OFF by default)</label><button id="clear">Clear filters</button><div id="legend" class="legend" aria-label="Map marker shapes"></div><div id="detail" aria-live="polite"></div><div id="list"></div><details id="inset" hidden><summary>Frostpine · Dead-ice Fan detail</summary><p class="hint">Independent render of the same Anvil region and its two measured approaches. Not a screenshot.</p><img alt="Top-down Frostpine detail and measured native route traces"></details><hr><p class="hint">A top-down survey of exported blocks, including cave roofs where present. The dark gaps are not covered by this terrain export. Height and material come from the save, not a Minecraft screenshot. Markers identify places, not available gameplay.</p></aside><section><canvas tabindex="0" aria-label="Map. Arrow keys pan; plus and minus zoom; Home resets."></canvas><div class="north">▲ N</div><div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Fit</button></div><div class="instrument"><div id="probe" aria-live="off">Loading verified terrain…</div><div id="measure"></div><small id="scale"></small></div></section></main>
 <script>
 const data=window.ORIGINS, [X,Z]=data.origin,[W,H]=data.size, c=document.querySelector('canvas'),g=c.getContext('2d');
 const img=new Image(), sensor=new Image(), hit=document.createElement('canvas'), hg=hit.getContext('2d',{willReadFrequently:true});
-let s=1,x=0,y=0,w=1,h=1,selected=null,ready=false,frame=0;
+let s=1,x=0,y=0,w=1,h=1,selected=null,ready=false,frame=0, hits=[];
 const $=id=>document.getElementById(id);
 const colors={articuno:'#b9e9ff',zapdos:'#ffdb8e',moltres:'#f4a58c',neutral:'#cbd0b9'};
 if(data.fields) {
   document.querySelector('.kicker').textContent='ORIGINS · TERRAIN EXPANSION';
-  document.querySelector('aside .hint').textContent='Three private terrain candidates · North up';
+  document.querySelector('aside .hint').textContent=data.fields.length+' private terrain candidates · North up';
 }
 if(data.frostpineInset){$('inset').hidden=false;$('inset').querySelector('img').src='frostpine.png'}
 const cap=v=>v? v[0].toUpperCase()+v.slice(1):'Neutral';
-for(const value of [...new Set(data.waypoints.map(p=>p.realm))]) $('realm').add(new Option(cap(value),value));
-const matches=()=>data.waypoints.filter(p=>(!$('realm').value||p.realm===$('realm').value)&&p.name.toLowerCase().includes($('search').value.trim().toLowerCase()));
+const category={
+ sanctuary:['Sanctuaries','◆'],dungeon:['Dungeons','■'],hunt:['Hunts','▲'],
+ field:['Fields','●'],'terrain candidate':['Terrain candidates','⬟'],resource:['Resource sites','⬢']
+};
+const resources=data.resources||[];
+const places=[...data.waypoints,...resources];
+for(const value of [...new Set(places.map(p=>p.realm))]) $('realm').add(new Option(cap(value),value));
+for(const [key,[label,shape]] of Object.entries(category)){
+ if(!places.some(p=>p.category===key))continue;
+ $('category').add(new Option(label,key));
+ const item=document.createElement('span'), glyph=document.createElement('b');
+ glyph.textContent=shape;glyph.setAttribute('aria-hidden','true');item.append(glyph,label);$('legend').append(item);
+}
+$('resourceToggle').hidden=!resources.length;
+const matches=()=>places.filter(p=>(!$('realm').value||p.realm===$('realm').value)&&
+ (!$('category').value||p.category===$('category').value)&&
+ (p.category!=='resource'||$('resources').checked||$('category').value==='resource')&&
+ [p.name,p.profession,p.field,p.site].filter(Boolean).join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()));
+function icons(){
+ const rows=matches(), accepted=rows.filter(p=>p.category!=='resource').map(p=>({point:p,feet:p.feet}));
+ const pending=new Set(rows.filter(p=>p.category==='resource'));
+ while(pending.size){
+  const origin=pending.values().next().value;pending.delete(origin);const nodes=[origin];
+  for(const p of nodes)for(const q of pending){
+   if(p===selected||q===selected)continue;
+   if(p.name===q.name&&Math.hypot(p.feet[0]-q.feet[0],p.feet[2]-q.feet[2])*s<26){
+    nodes.push(q);pending.delete(q);
+   }
+  }
+  accepted.push(nodes.length===1?{point:origin,feet:origin.feet}:
+      {point:origin,cluster:nodes,feet:[0,1,2].map(i=>nodes.reduce((v,n)=>v+n.feet[i],0)/nodes.length)});
+ }
+ return accepted;
+}
+function marker(p,u,v,r){
+ g.beginPath();
+ const count={sanctuary:4,dungeon:4,hunt:3,'terrain candidate':5,resource:6}[p.category];
+ if(!count){g.arc(u,v,r,0,Math.PI*2);return}
+ const offset=p.category==='dungeon'?Math.PI/4:-Math.PI/2;
+ for(let i=0;i<count;i++){
+  const t=offset+i*Math.PI*2/count;
+  g[i?'lineTo':'moveTo'](u+Math.cos(t)*r,v+Math.sin(t)*r);
+ }
+ g.closePath();
+}
 function draw(){
  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
  c.dataset.zoom=s;c.dataset.x=x;c.dataset.y=y;g.clearRect(0,0,w,h); g.imageSmoothingEnabled=s<1;
@@ -24,13 +67,22 @@ function draw(){
    g.strokeStyle=i?'#7ae5e0':'#fff2ad';g.lineWidth=2.5;g.setLineDash(i?[5,4]:[]);
    g.beginPath();trail.forEach(([a,,b],j)=>{const u=x+(a-X+.5)*s,v=y+(b-Z+.5)*s;if(j)g.lineTo(u,v);else g.moveTo(u,v)});g.stroke();g.setLineDash([]);
  });
- for(const p of matches()){
- const [a,,b]=p.feet, u=x+(a-X+.5)*s,v=y+(b-Z+.5)*s;
+ hits=[];const entries=icons();
+ c.dataset.resourceNodes=matches().filter(p=>p.category==='resource').length;
+ c.dataset.resourceMarkers=entries.filter(p=>p.point.category==='resource').length;
+ c.dataset.resourceClusters=entries.filter(p=>p.cluster).length;
+ for(const entry of entries){
+ const {point:p,cluster}=entry,[a,,b]=entry.feet,u=x+(a-X+.5)*s,v=y+(b-Z+.5)*s;
  if(u<0||u>w||v<0||v>h)continue;
- const small=p!==selected&&p.category!=='sanctuary'&&s<.32;
- g.fillStyle=colors[p.realm]||colors.neutral;g.strokeStyle='#121a18';g.lineWidth=2;g.beginPath();g.arc(u,v,small?3:p===selected?7:5,0,Math.PI*2);g.stroke();g.fill();
- if(!small&&(s>.43||p===selected||p.category==='sanctuary')){
- g.font='600 12px system-ui';g.strokeStyle='#111c1b';g.lineWidth=4;g.strokeText(p.name,u+9,v+3);g.fillStyle='#f8f0d5';g.fillText(p.name,u+9,v+3);
+ const small=p!==selected&&p.category!=='sanctuary'&&p.category!=='resource'&&s<.32;
+ const r=cluster?9:small?4:p===selected?8:6;
+ hits.push({...entry,u,v,r});
+ g.fillStyle=cluster?'#29343a':colors[p.realm]||colors.neutral;
+ g.strokeStyle=cluster?colors[p.realm]:'#121a18';g.lineWidth=2;
+ marker(p,u,v,r);g.fill();g.stroke();
+ if(cluster){g.font='700 10px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff5dd';g.fillText(cluster.length,u,v);g.textAlign='start';g.textBaseline='alphabetic'}
+ if(!cluster&&!small&&(p===selected||p.category==='sanctuary'||(s>.43&&p.category!=='resource'))){
+  g.font='600 12px system-ui';g.strokeStyle='#111c1b';g.lineWidth=4;g.strokeText(p.name,u+10,v+3);g.fillStyle='#f8f0d5';g.fillText(p.name,u+10,v+3);
  }
  }
  const n=10**Math.floor(Math.log10(100/s)), step=[1,2,5].map(v=>v*n).filter(v=>v*s<=125).at(-1)||n;
@@ -40,14 +92,43 @@ function draw(){
 function fit(){s=Math.min((w-70)/W,(h-65)/H);s=Math.max(s,.015);x=(w-W*s)/2;y=(h-H*s)/2;draw()}
 function size(){w=c.clientWidth;h=c.clientHeight;let d=devicePixelRatio;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);fit()}
 function zoom(f,u=w/2,v=h/2){const n=Math.max(.025,Math.min(14,s*f));x=u-(u-x)*n/s;y=v-(v-y)*n/s;s=n;draw()}
-function select(p){selected=p;const [a,b,z]=p.feet;s=Math.max(1.1,s);x=w/2-(a-X)*s;y=h/2-(z-Z)*s;$('detail').textContent=p.name+' · '+a+' / '+b+' / '+z+(p.note?' · '+p.note+' · '+p.newColumns.toLocaleString()+' additional saved columns · solid / dashed: alternate trails':''); draw()}
-function list(){$('list').replaceChildren(...matches().map(p=>{const b=document.createElement('button'),a=document.createElement('small');b.textContent=p.name;a.textContent=cap(p.realm)+' · '+p.category;b.append(a);b.onclick=()=>select(p);return b}));draw()}
-$('clear').onclick=()=>{$('search').value='';$('realm').value='';list()};$('search').oninput=$('realm').onchange=list;$('plus').onclick=()=>zoom(1.45);$('minus').onclick=()=>zoom(1/1.45);$('reset').onclick=fit;
+function centre(feet,minScale){const [a,,z]=feet;s=Math.max(minScale,s);x=w/2-(a-X+.5)*s;y=h/2-(z-Z+.5)*s}
+function select(p){
+ selected=p;centre(p.feet,p.category==='resource'?2.8:1.1);
+ const [a,b,z]=p.feet;
+ $('detail').textContent=p.name+' · '+a+' / '+b+' / '+z+(p.category==='resource'?
+  ' · '+p.site+' · '+p.field+' · '+p.profession+' · '+p.detail+' Surveyed work stance, not live availability.':
+  p.note?' · '+p.note+' · '+p.newColumns.toLocaleString()+' additional saved columns · solid / dashed: alternate trails':'');
+ draw();
+}
+function selectCluster(entry){
+ selected=null;
+ const d=Math.min(...entry.cluster.flatMap((p,i)=>entry.cluster.slice(i+1).map(q=>Math.hypot(p.feet[0]-q.feet[0],p.feet[2]-q.feet[2]))));
+ centre(entry.feet,Math.max(1.6,Math.min(8,31/d)));
+ $('detail').textContent=entry.point.name+' · '+entry.cluster.length+' surveyed stances · '+entry.point.field+' · OFF by default.';
+ draw();
+}
+function list(){
+ const rows=matches();
+ if(selected&&!rows.includes(selected)){selected=null;$('detail').textContent=''}
+ const actions=rows.map(p=>{
+  const b=document.createElement('button'),a=document.createElement('small');
+  b.textContent=p.name+(p.site?' · '+p.site:'');
+  b.dataset.category=p.category;b.dataset.realm=p.realm;
+  a.textContent=cap(p.realm)+' · '+(p.profession?p.profession+' · OFF by default':category[p.category]?.[0]||p.category);
+  b.append(a);b.onclick=()=>select(p);return b
+ });
+ if(!actions.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='No matching surveyed places.';actions.push(empty)}
+ $('list').replaceChildren(...actions);draw();
+}
+$('clear').onclick=()=>{$('search').value='';$('realm').value='';$('category').value='';$('resources').checked=false;selected=null;$('detail').textContent='';list();fit()};
+$('search').oninput=$('realm').onchange=$('category').onchange=$('resources').onchange=list;
+$('plus').onclick=()=>zoom(1.45);$('minus').onclick=()=>zoom(1/1.45);$('reset').onclick=fit;
 c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0017),e.offsetX,e.offsetY)};
 c.onkeydown=e=>{const paired={ArrowUp:[0,50],ArrowDown:[0,-50],ArrowLeft:[50,0],ArrowRight:[-50,0]};let d=paired[e.key];if(d){x+=d[0];y+=d[1];draw()}else if(e.key==='+'||e.key==='=')zoom(1.45);else if(e.key==='-')zoom(1/1.45);else if(e.key==='Home')fit();else return;e.preventDefault()};
 let drag;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag={u:e.offsetX,v:e.offsetY,x,y};c.focus()};
-c.onpointerup=e=>{if(drag&&Math.hypot(drag.u-e.offsetX,drag.v-e.offsetY)<5){const q=matches().find(p=>Math.hypot(x+(p.feet[0]-X)*s-e.offsetX,y+(p.feet[2]-Z)*s-e.offsetY)<10);if(q)select(q)}drag=null};
+c.onpointerup=e=>{if(drag&&Math.hypot(drag.u-e.offsetX,drag.v-e.offsetY)<5){const q=hits.map(p=>({...p,d:Math.hypot(p.u-e.offsetX,p.v-e.offsetY)})).filter(p=>p.d<p.r+5).sort((a,b)=>a.d-b.d)[0];if(q)q.cluster?selectCluster(q):select(q.point)}drag=null};
 c.onpointercancel=()=>drag=null;
 c.onpointermove=e=>{if(drag){x=drag.x+e.offsetX-drag.u;y=drag.y+e.offsetY-drag.v;draw()}
  const a=Math.floor((e.offsetX-x)/s),b=Math.floor((e.offsetY-y)/s);let detail='No saved surface';

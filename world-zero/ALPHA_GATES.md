@@ -248,3 +248,28 @@ habitat.
 | [Exact reviewed terrain triple with five optional packs](qa/PRIVATE_OVERLAY_PREFLIGHT.md) | Reedglass West supported a real Zapdos protocol client while a Moltres profile recorded both Cinderline readings with both systems active, then both cases completed and disarmed cleanly without console-item/stat grants. | That separate active test did not use the six-region package, authorize guardian encounters or verify simultaneous play of all five packs. |
 | [Private Hangingwater follow-on](continental/FORGE_TRAINING_PICK.md) | Native owned-face sampling, one capacity-gated training pick, unchanged eligibility when full, and no duplicate through replay/reconnect. | No production issuer, commercial Tier II harvesting, native Bond, real class XP gain, or trade/loot claim. |
 | [Frostpine visual review](continental/FROSTPINE_NATIVE_VISUAL_REVIEW.md) | Exact Anvil-derived route raster and five explicitly varied leaf crowns; official offline decoding preserves all original ground, trunks, route positions and room boundaries. | This is an offline visual study, not a promoted change to the tested six-region package or a true in-client visual sign-off. |
+
+### Three sanctuary obstruction recovery, exact Vanilla fixture
+
+Three ordinary profiles selected their own realm and class. For each, the
+fixture waited for arrival safety to expire, then temporarily filled only
+the two verified air cells of that profile's home pad. One actual fall
+and death led to the safe Threshold Archive position; the pending return
+flag stayed active until we restored the air. The character then returned to
+its original sanctuary without another death or a realm/class change.
+Each home and starter slot survived reconnect. The original pad was restored
+before teardown for every case. Exact private receipt SHA-256:
+`f3f6ecf456b681232e5439ff160fd484e7be239b4ad79b8b3988d8da7c26b20c`.
+This closes the three obstruction branches for the pinned Vanilla transport,
+not the authenticated Cobblemon gate. Use
+`qa/gameplay/test_all_sanctuary_obstructions.sh` with the exact pinned
+historical archive and single-test approval to reproduce.
+
+[Fast exact gameplay checks 50200299205](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50200299205)
+completed all six named jobs for revision
+`086ad7cae8567f9f5fdbc4f5a9700245f978ee6b`: Hunter progression, the real
+Frostpine foraging trip, both grade-aware workshops, the long Archive hike,
+three border crossings, and Meltwater marker/rod behavior. Each job verified
+its own actual receipt on the pinned historical archive. This run did not
+rebuild the latest map, launch as authenticated Cobblemon, or validate the
+separate upcoming terrain and equipment candidates.

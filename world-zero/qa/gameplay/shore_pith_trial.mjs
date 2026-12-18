@@ -33,7 +33,7 @@ export async function prepareShorePith({command,score,enable,waitUntil,check}) {
   } finally {command('forceload remove '+chunk)}
 }
 
-export async function shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,logIndex,check}) {
+export async function shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,logIndex,check,practice=false}) {
   const user=bot.username
   const value=o=>score(user,o)
   const holder=(k,o)=>score('#'+k,'owxsh_'+o)
@@ -123,21 +123,49 @@ export async function shorePithTrial({bot,command,score,enable,waitUntil,console
     }
     check(amount(bot,pith)===2&&await value('owxsh_observed')===owner,'two independently collected authentic Q1 Pith')
     await at(HOME)
+    const counted=async()=>await value('owxsh_pract')??0
+    if(practice)check(await counted()===0,'gathering stock is not Cook practice')
     await fullSlots(async free=>{
       await cook('No Pith spent.')
-      check(amount(bot,pith)===2&&amount(bot,cake)===0,'real full Cook inventory preserves both Pith')
+      check(amount(bot,pith)===2&&amount(bot,cake)===0&&(!practice||await counted()===0),'real full Cook inventory preserves both Pith and practice')
       const index=await free()
       await cook('Meltwater Trail Cake Q1 crafted.')
       await waitUntil(()=>cake(bot.inventory.slots[index])&&amount(bot,pith)===0&&amount(bot,cake)===1,
         'one approved Cake in sole free slot for two genuine Pith')
     })
+    await sleep(250)
     await cook('Need two authentic River Pith Q1.')
     check(amount(bot,pith)===0&&amount(bot,cake)===1,'empty/replay cannot mint cake or stock')
     check(JSON.stringify(await ledger())===JSON.stringify(baseline),'no XP, rank, wear, onboarding or realm changes')
     await fishingUnchanged()
+    const earned=[]
+    if(practice) {
+      check(await counted()===1,'first settled Cake advances once; empty order does not')
+      earned.push(1)
+      for(let batch=2;batch<=4;batch++){
+        for(const venue of BANKS){
+          await at(venue[1])
+          await waitUntil(async()=>await holder(venue[0],'due')===0,'real shared bed regrowth '+venue[0],65000)
+          await hit(venue,'Stem reserved.')
+          await sleep(450)
+          await hit(venue,'Collected one River Pith Q1.')
+        }
+        await waitUntil(()=>amount(bot,pith)===2,'two natural fresh Pith for next genuine batch')
+        await at(HOME)
+        check(await counted()===Math.min(batch-1,3),'regrowth and harvest do not award Cook practice')
+        await cook('Meltwater Trail Cake Q1 crafted.')
+        await waitUntil(()=>amount(bot,pith)===0&&amount(bot,cake)===batch,'continued exact two-for-one Cook settlement')
+        const tally=await counted()
+        check(tally===Math.min(batch,3),'one private practice per checked craft up to three')
+        earned.push(tally)
+      }
+      check(JSON.stringify(await ledger())===JSON.stringify(baseline),'repeat batches do not change unrelated ledgers')
+      await fishingUnchanged()
+    }
     return {ordinaryOfflineHunter:true,provedNativeWetBeds:2,pithFromDistinctBeds:2,
       attemptedDepletionReplayDenied:true,fullHarvestPreservedClaimAndBed:true,fullCookPreservedTwoPith:true,
-      plainFillerRemoved:true,authenticPithSpent:2,cakesIssued:1,duplicateCakeDenied:true,
+      plainFillerRemoved:true,authenticPithSpent:practice?8:2,cakesIssued:practice?4:1,duplicateCakeDenied:true,
+      ...(practice?{privateCookTally:earned,naturallyRenewedPairs:3,fullAndEmptyPracticePreserved:true}:{}),
       fishingReceiptUnset:true,unchangedProgression:true,operatorWaypointPlacement:true}
   } finally {
     await enable(NS+':operator/disarm_cook')

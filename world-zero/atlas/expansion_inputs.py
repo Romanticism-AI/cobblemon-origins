@@ -18,6 +18,7 @@ FIELDS = (
      "bfbccb13f94b0ab462b0e1385d962322d8c306263d9c450fb7b67bcf5f0cf731",
      "region/r.-3.4.mca", "Kilnward-Fumarole-Proof.json", "sourceRegion", "candidateRegion", 8653, 43885),
 )
+SLATEWAKE = "7825d02f4e05dd8466178c13f4b245d2b66dd435d766af5621553c3679d8bc0e"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -26,7 +27,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha):
+def load(paths, mask, read_pin, sha, slatewake=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -51,6 +52,24 @@ def load(paths, mask, read_pin, sha):
         fields.append({"name": name, "category": "terrain candidate", "realm": realm,
                        "feet": feet, "paths": [[r[:3] for r in t] for t in paths],
                        "note": note, "newColumns": columns, "archive": pin})
+    if slatewake:
+        region = FIELDS[0][4]
+        with ZipFile(io.BytesIO(read_pin(slatewake, SLATEWAKE))) as z:
+            require(z.namelist() == [region, "Slatewake-Basin-Proof.json"], "Unexpected Slatewake artifact")
+            raw = z.read(region)
+            doc = json.loads(z.read("Slatewake-Basin-Proof.json"))
+        rimefold, base, blocks = overlays[region]
+        require(doc["sourceZip"] == FIELDS[0][3] and doc["sourceRegion"] == sha(rimefold)
+                and doc["candidateRegion"] == sha(raw) and doc["oldColumnsChanged"] == 0,
+                "Slatewake must extend the exact original Rimefold region")
+        overlays[region] = (raw, base, blocks+doc["newBlocks"])
+        a, b, low, high = doc["paths"]
+        trails = [a[:-1]+low+b[-2::-1], b[:-1]+high[::-1]+a[-2::-1]]
+        require([len(t)-1 for t in trails] == [463, 635], "Unexpected Slatewake trail lengths")
+        fields.append({"name":"Slatewake Basin", "category":"terrain candidate", "realm":"articuno",
+                       "feet":doc["surveyWatch"]["doorways"][1], "paths":trails,
+                       "note":"Low meltwater shore and the ridge through Driftglass Watch",
+                       "newColumns":doc["newColumns"], "archive":SLATEWAKE})
     return overlays, fields, owner, reserve
 
 

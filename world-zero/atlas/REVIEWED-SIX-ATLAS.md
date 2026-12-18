@@ -43,3 +43,42 @@ available, run
 Set `ORIGINS_CHROMIUM` to the exact local executable if it is not on PATH.
 The probe loads the index via `file://` with HTTP(S) blocked, checks all three
 new markers and the mobile realm filter, and verifies exact footprint totals.
+
+### Optional resource survey layer
+
+Choose **Resource sites** in the category selector, or enable **Review resource
+sites** to see their hexagons with other map landmarks. Category shapes and
+realm colors are independent; search accepts place, resource, site, and
+profession names. At wide scales, nearby nodes of the same resource are grouped
+into one counted hexagon; click it to zoom or choose an exact site from the list.
+
+The map exposes only the three declarations shipped in the exact review archive:
+Frostpine Timber (Lumberjack, Frostpine Woodland), Stormfern Fiber (Herbalist,
+Rushwater Flats), and Blackglass Copper (Miner, Scoria Foothills). For each of
+the nine sites, the export reads the corresponding compiled OFF pack evidence,
+checks the executable node names and OFF initialization, and confirms the named
+work floor, feet/head clearance and exact physical host/support in the actual
+six-region Anvil data. The expansion atlas rechecks them against its final
+geometry too. Copper/fern placement remains dormant; markers are not depletion
+signals, a statement of server availability, or provider activation.
+
+Open a fresh export locally and test desktop and touch at 390 × 844, with
+network blocked:
+
+```sh
+node world-zero/atlas/test_resource_browser.mjs EXTRACTED_ATLAS_DIRECTORY
+```
+
+Set `ORIGINS_CHROMIUM` to the Chromium executable if it is not on PATH.
+
+### Slatewake supplement
+
+Pass `--slatewake EXACT_SLATEWAKE_REGION_ZIP` along with the three inputs.
+The optional fourth marker adds the two Slatewake Basin trails and the
+location of Driftglass Watch. The input must be the exact successor to the
+original Rimefold region, retaining its authored terrain. The output totals
+732,741 native top columns; Articuno 254,153, Zapdos 220,136, Moltres 240,506,
+neutral/unreserved 17,946. These are authored columns, not a percentage of
+alpha completion. Run the browser test with screenshot destination followed
+by `--with-slatewake` to verify all four terrain markers on this edition. The
+nine exact and default-OFF resource markers still pass the same local checks.

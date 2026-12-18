@@ -8,7 +8,9 @@ import {pathToFileURL} from 'node:url'
 import {once} from 'node:events'
 import {setTimeout as delay} from 'node:timers/promises'
 
-const [folder,preview]=process.argv.slice(2)
+const [folder,preview,scope]=process.argv.slice(2)
+const slate=scope==='--with-slatewake'
+assert.ok(scope===undefined||slate,'unknown tested scope')
 assert.ok(folder,'usage: node test_expansion_browser.mjs EXTRACTED_ATLAS [SCREENSHOT]')
 const temp=await mkdtemp(join(tmpdir(),'origins-atlas-browser.'))
 const chrome=spawn(process.env.ORIGINS_CHROMIUM||'chromium',['--headless','--no-sandbox',
@@ -50,10 +52,11 @@ try {
   await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
   await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
   const data=await evaluate('({columns:ORIGINS.dataColumns, names:ORIGINS.fields.map(p=>p.name), native:ORIGINS.authoredColumnsByRealm})')
-  assert.deepEqual(data,{columns:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin'],
-    native:{articuno:204744,zapdos:220136,moltres:240506,neutral:17946}})
+  assert.deepEqual(data,{columns:slate?732741:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin',...(slate?['Slatewake Basin']:[])],
+    native:{articuno:slate?254153:204744,zapdos:220136,moltres:240506,neutral:17946}})
   const pexpr="document.querySelector('#list button')"
   const reps=[['rimefold','Rimefold Basin'],['splitreed','Splitreed Backwater'],['kilnward','Kilnward Fumarole Basin']]
+  if(slate)reps.push(['slatewake','Slatewake Basin'])
   for(const [needle,name] of reps){
     const detail=await evaluate(`(()=>{const q=document.querySelector('#search');q.value=${JSON.stringify(needle)};q.dispatchEvent(new Event('input')); ${pexpr}.click();return document.querySelector('#detail').textContent})()`)
     assert.ok(detail.startsWith(name)&&detail.includes('alternate trails'))
@@ -72,7 +75,7 @@ try {
   assert.ok(found.some(s=>s.includes('Splitreed'))&&found.every(s=>s.includes('Zapdos')))
   assert.equal(await evaluate("document.documentElement.scrollWidth<=window.innerWidth"),true)
   assert.deepEqual(errors,[])
-  console.log('Actual offline Chromium: 3 selectable candidates, exact real-footprint counts, local probe raster, mobile realm filter, no Javascript exceptions.')
+  console.log('Actual offline Chromium: '+reps.length+' selectable candidates, exact real-footprint counts, local probe raster, mobile realm filter, no JavaScript exceptions.')
 } finally {
   socket?.close()
   if(chrome.exitCode===null){chrome.kill('SIGTERM');await once(chrome,'exit')}

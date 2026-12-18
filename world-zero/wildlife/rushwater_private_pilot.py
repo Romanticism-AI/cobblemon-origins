@@ -34,17 +34,21 @@ def verify(catalog,routes,hunts,geometry,verification):
                 private_only=True,cleanup='disarm and discard disposable save; no entity removal')
 
 
-def build(proof,stock=False):
-    out=build_one_shot(proof,stand=STAND,trial=BED,species=SPECIES,level=2)
+def render(proof, *, stand, bed, species, namespace, prefix, name, realm, stock=False):
+    out=build_one_shot(proof,stand=stand,trial=bed,species=species,level=2)
     if stock:
         out=parser_fixture(out)
     result={}
     for path,content in out.items():
         if path.endswith('.mcfunction') or '/tags/' in path or path=='pack.mcmeta':
-            content=(content.replace(FROSTPINE,NS).replace('owhe','owhr')
-                     .replace('Frostpine','Rushwater').replace('owz_realm=1','owz_realm=2'))
-        result[path.replace(FROSTPINE,NS).replace('origins-frostpine-pilot-proof','origins-rushwater-pilot-proof')]=content
+            content=(content.replace(FROSTPINE,namespace).replace('owhe',prefix)
+                     .replace('Frostpine',name).replace('owz_realm=1',f'owz_realm={realm}'))
+        result[path.replace(FROSTPINE,namespace).replace('origins-frostpine-pilot-proof',namespace.replace('_','-')+'-proof')]=content
     return result
+
+def build(proof,stock=False):
+    return render(proof,stand=STAND,bed=BED,species=SPECIES,namespace=NS,
+                  prefix='owhr',name='Rushwater',realm=2,stock=stock)
 
 
 def main():

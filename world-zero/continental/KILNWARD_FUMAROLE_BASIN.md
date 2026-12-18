@@ -31,3 +31,14 @@ rays on a basalt plug, ochre vent lip and cooled levee, without enabling
 mobs, nodes, rewards or guardian gates. With `ORIGINS_KILNWARD_DRY=1`, only
 input/route validation runs, without a game launch. Eye-level targets are
 native geometry checks and no substitute for graphics review.
+
+### Exact native movement proof
+
+The scoped 1.21.1 Java rehearsal passed with a normal Moltres profile:
+197 edges through the dry lower vents, then 279 along the basalt levee.
+An initial old-road positioning was the only setup movement. The server
+confirmed 11 grounded checkpoints and all three visible-first/look-away
+terrain rays. Profile, XP and gate reads were unchanged and the server saved
+and stopped cleanly. Receipt SHA-256:
+`dac9fa5add2f3562439bd1c8ce53151b8332df3d4a4e8aeb61bae92c41f8b290`.
+No Cobblemon, rewards or graphics pass.
