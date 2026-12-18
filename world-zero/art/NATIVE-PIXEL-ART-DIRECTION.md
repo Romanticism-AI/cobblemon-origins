@@ -62,3 +62,33 @@ Stormfern Wrap and Reedlock Poultice. Stillwing Repair Kit is drawn for
 review but stays outside the pack: its current model uses a held atlas,
 not an isolated inventory PNG. This version also replaces, never stacks
 with, the earlier optional workshop previews.
+
+## Blind inventory checks
+
+An independent reviewer saw 19 randomized, unlabeled drawings on stock
+and dark slots. The first pass recognized a crystal, a feather, an ingot
+and a collar, but read the kit as a belt, the rivet as a mushroom, the
+fitting as a claw, the charcoal-like copper as a glowing pebble, and the
+timber as an unidentifiable dark lump. Down read as ore. The wrap worked
+as a roll; neither the shell shield nor the cloth poultice read securely
+as their intended object.
+
+Seven icons were revised and independently shuffled for another read.
+Copper read as rock with a gold vein and timber as cut wood across both
+backgrounds. The fitting read as clamp/buckle rather than animal claw.
+Down no longer read as ore but still looked like a coral/twig sprig.
+The rivet now reads as a small mallet rather than a mushroom, so its
+specific metal-fastener silhouette still needs work. Poultice and repair
+kit remained the least identifiable. These are two small internal reviews,
+not a user study or a Minecraft-client approval; don't use positive code
+checks as acceptance for the uncertain artwork.
+
+## Scope achieved in the current study set
+
+The [literal issuer audit](NATIVE-PIXEL-ISSUER-COVERAGE.json) verifies
+redraws for all 13 actual carrier/CMD pairs that the pinned historical
+rehearsal exposes as literal command output. Seven of those have optional
+flat routes; the separate private Cake recipe makes an eighth. The
+historical writer scan is a real bounded comparison, not a dynamic
+item-registry census, not a claim that all 299 archival inventory states
+have been or should be promoted, and not a mounted resource pack.

@@ -1,0 +1,57 @@
+{
+  "schema": "origins/fulgar-backwater-native-public-witness/1",
+  "privateReceiptSHA256": "2ddce265a503818749b6d394a7fca6935f97aeb5f7eec919174bfdd6ffd4e442",
+  "geometrySHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "dryRegionSHA256": "7fcc1f561253305a9a625e765e822c21a2a774af53c73c769341521b241a32db",
+  "trainingPackSHA256": "df0bb1f336593357cbe1d42b491461704d53c8234923d7cf58af1f62ba948c44",
+  "runtime": "Minecraft Java 1.21.1, disposable loopback Vanilla protocol",
+  "earnedQualification": {
+    "firstServicePaid": true,
+    "level": 4,
+    "classXP": 6,
+    "canonicalReedglassCheckpointCount": 1,
+    "operatorXPInjection": false,
+    "qualificationWaypointPlacements": true
+  },
+  "trainingFixturePlacementCount": 3,
+  "positiveLocalWalkEdges": [
+    140,
+    46
+  ],
+  "forcedMovementAfterStart": 0,
+  "wholeRealmOrDungeonWalkProven": false,
+  "defaultOffAndWrongOrderDenied": true,
+  "observations": [
+    {
+      "site": "Lower clay cutoff",
+      "exactNativeCue": true,
+      "wrongValueRejected": true,
+      "duplicateRejected": true,
+      "lookAwayRejected": true
+    },
+    {
+      "site": "Upper broken deflector",
+      "exactNativeCue": true,
+      "wrongValueRejected": true,
+      "duplicateRejected": true,
+      "lookAwayRejected": true
+    },
+    {
+      "site": "East-road retreat",
+      "exactNativeCue": true,
+      "wrongValueRejected": true,
+      "duplicateRejected": true
+    }
+  ],
+  "inventoryAndXPAndWearAndRoomAuthorityUnchanged": true,
+  "backwaterHostStayedUnplanted": true,
+  "authenticatedPlayerVerified": false,
+  "cobblemonLoaded": false,
+  "wetSnapshotLoaded": false,
+  "nativeLeaseLoaded": false,
+  "recipeBookVerified": false,
+  "unexpectedPartialReads": 0,
+  "cleanStop": true,
+  "allDimensionsSaved": true,
+  "exitCode": 0
+}

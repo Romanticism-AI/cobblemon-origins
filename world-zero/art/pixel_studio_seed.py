@@ -27,17 +27,17 @@ CAKE_COLORS=dict(d='#572817',n='#863c1d',m='#bd6d29',h='#e69645',
                  s='#c58b51',c='#efd08b',p='#fff0b2')
 
 FITTING=(
- (4,3,"ddddddd"),
- (3,4,"dpppphhddb"),
- (2,5,"dphhmmmmdeeb"),
- (2,6,"dhmmmmmvdbbb"),
- (2,7,"dmmddvwd"),
- (2,8,"dmmvvd"),
- (2,9,"dmhwwd"),
- (2,10,"dmhmmmd"),
- (2,11,"dmhhmmmmmdebb"),
- (3,12,"ddmmmmmdmbbb"),
- (5,13,"ddddddddd"),
+ (3,3,"ddddddddddd"),
+ (3,4,"deeeebbeeeeb"),
+ (2,5,"dpphhhhmmbebd"),
+ (2,6,"dhmmmmdvdbbd"),
+ (2,7,"dhmvvwd"),
+ (2,8,"dhmvwmd"),
+ (2,9,"dmhvmmd"),
+ (2,10,"dmhmmmdbbb"),
+ (2,11,"dmhmmmmbbeeed"),
+ (3,12,"dmmmmmbbbbbb"),
+ (4,13,"ddddddddddd"),
 )
 FITTING_COLORS=dict(d='#512a20',m='#ad5433',h='#e5844e',p='#ffc285',
                     b='#485054',e='#93938a',v='#46766b',w='#8caaa0')
@@ -64,22 +64,21 @@ CHOKER_COLORS={'a': '#df8591',
  'p': '#66526b',
  'r': '#9e455e',
  's': '#4e4056'}
-TIMBER=((0, 3, '...DD.....D.....'),
- (0, 4, '..DBBD...DBD....'),
- (0, 5, '.DBBBMDDDMBBD...'),
- (0, 6, '.DMBBBBBMMBDWWD.'),
- (0, 7, '.DBMMBBBMMMDCWD.'),
- (0, 8, '.DMMMMMMMMDHCWD.'),
- (0, 9, '..DSSMMMMMDSWWD.'),
- (0, 10, '...DSSSSMDSCSD..'),
- (0, 11, '....DDDDDDDSD...'),
- (0, 12, '..........DD....'))
-TIMBER_COLORS={'B': '#817063',
- 'C': '#b18c62',
- 'D': '#322a28',
- 'H': '#efcf9b',
- 'M': '#62544c',
- 'S': '#473c37',
+TIMBER=((2,4,'DDDDDDDDD'),
+ (1,5,'DBBHHBBBBBDD'),
+ (1,6,'DBWWBBBMMMMCWD'),
+ (1,7,'DBBBMMMMMWDCWD'),
+ (1,8,'DMMMMMSSMMDWHWD'),
+ (1,9,'DMBBBBBSMMDWCWD'),
+ (2,10,'DMMMMSSSMDWHWD'),
+ (3,11,'DSSSSSSSMDWWD'),
+ (4,12,'DDDDDDDDDD'))
+TIMBER_COLORS={'B': '#826650',
+ 'C': '#ba8352',
+ 'D': '#46322c',
+ 'H': '#f6d3a0',
+ 'M': '#74503a',
+ 'S': '#563932',
  'W': '#d8b886'}
 
 STUDIES=(('trail_cake','Trail Cake',CAKE,CAKE_COLORS,('pumpkin_pie','cookie')),
@@ -102,13 +101,15 @@ def glyph(rows, colors):
     return img
 
 
-def connected(im):
+def connected(im, *, allow_diagonal=False):
     opaque={(x,y) for x in range(16) for y in range(16) if im.getpixel((x,y))[3]==255}
     found={next(iter(opaque))}; q=list(found)
     while q:
         x,y=q.pop()
-        for a,b in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
-            p=(a,b)
+        steps=((1,0),(-1,0),(0,1),(0,-1))
+        if allow_diagonal:steps+=((1,1),(-1,1),(1,-1),(-1,-1))
+        for a,b in steps:
+            p=(x+a,y+b)
             if p in opaque and p not in found:found.add(p);q.append(p)
     return opaque==found
 

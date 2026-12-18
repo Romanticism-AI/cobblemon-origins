@@ -71,3 +71,17 @@ first. One declared operator placement at the old north road precedes
 171 real walking edges each way, with no later placements or corrections
 and unchanged dungeon/survey/workshop gates. This is not cross-realm travel,
 Cobblemon gameplay, or authentication. No game execution accompanies this source.
+
+Coldroot has a separate exact Vanilla mode `--coldroot-broad-walk-only`
+with `ORIGINS_COLDROOT_DRY=1` for dry preflight and its own independently
+authorized EULA flag for any later game. The stage uses the final independently
+pinned Coldroot ZIP (not Driftbreak). It proves 273 lower-corridor edges from
+the Iceglass-side native road contact to the Whiteout-side native road contact:
+17 + 226 + 30. It excludes the two external legacy approaches (22 + 86)
+that account for the 381-edge published figure, and excludes the 418-edge
+high branch. The plan returns by the same lower corridor (273 more edges)
+after one declared setup placement, following ordinary Stillwing Articuno
+Hunter admission. Every route feet/support and jump transition is checked
+against exact saved blocks, rejecting tree foliage as support and blocks in
+headspace. No environmental fear, resource/hunt or copper activation package
+is included; exact existing room, experience and workshop gates remain off.

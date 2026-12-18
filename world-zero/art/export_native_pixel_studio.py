@@ -1,0 +1,67 @@
+"""Deterministic sprite source pack; it contains no Minecraft routing."""
+from argparse import ArgumentParser
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from audit_native_pixel_coverage import ISSUED
+from bind_canonical_workshop_art import archive
+from pixel_studio_actions import ACTION_STUDIES, ACTION_SOURCE
+from pixel_studio_components import COMPONENT_STUDIES
+from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
+from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
+from pixel_studio_equipment import STUDIES as EQUIPMENT_STUDIES
+from pixel_studio_materials import MATERIAL_STUDIES
+from pixel_studio_seed import STUDIES,glyph
+from pixel_studio_tools_specimens import TOOL_STUDIES,DAILY_STUDIES,PROVENANCE
+
+GROUPS={
+    'starter-and-workshop':STUDIES,'materials':MATERIAL_STUDIES,'equipment':EQUIPMENT_STUDIES,
+    'components':COMPONENT_STUDIES,'species-drops':DROP_STUDIES,'tools':TOOL_STUDIES,
+    'gathering':DAILY_STUDIES,'action-states':ACTION_STUDIES,'archived-consumables':CONSUMABLE_STUDIES,
+}
+EXPLICIT={**DROP_PROVENANCE,**ACTION_SOURCE,**PROVENANCE,**
+          {i:f'Historical identity {n}; no live item assignment.' for i,n in ARCHIVED_IDENTITIES.items()}}
+SOURCES=(
+    'pixel_studio_seed.py','pixel_studio_materials.py','pixel_studio_components.py','pixel_studio_equipment.py',
+    'pixel_studio_drops.py','pixel_studio_tools_specimens.py','pixel_studio_actions.py','pixel_studio_consumables.py',
+    'NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
+)
+
+
+def build(output):
+    mix={}
+    records={}
+    live={ident:{'historicLiteralCarrier':base,'historicLiteralCMD':code} for (base,code),ident in ISSUED.items()}
+    for section,group in GROUPS.items():
+        for ident,title,rows,colors,_ in group:
+            if ident in records:raise ValueError('study identifier duplicated '+ident)
+            im=glyph(rows,colors)
+            io=BytesIO();im.save(io,format='PNG')
+            key=f'sprites/{section}/{ident}_16.png'
+            data=io.getvalue();mix[key]=data
+            records[ident]={'label':title,'file':key,'sha256':sha256(data).hexdigest(),
+                            'nativeSize':[16,16],**live.get(ident,{})}
+            if ident in EXPLICIT:records[ident]['identityNote']=EXPLICIT[ident]
+    source=Path(__file__).resolve().parent
+    for name in SOURCES:mix['fuente/'+name]=(source/name).read_bytes()
+    mix['Study-Index.json']=(json.dumps({'nativeStudyCount':len(records),'clientRendered':False,
+        'installablePack':False,'items':records},ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+    mix['LEEME.txt']=('PNG originales de inventario: estudios de arte de 16 x 16.\n'
+                      'Este ZIP no se instala como pack. No contiene modelos, texturas vanilla,\n'
+                      'recetas, cambios de equipo, recompensas o permisos de servidor.\n').encode()
+    raw=archive(mix)
+    with output.open('xb') as f:f.write(raw)
+    with ZipFile(output) as z:
+        if z.testzip() is not None or any(n.startswith(('assets/','data/')) or n=='pack.mcmeta'
+                                           for n in z.namelist()):
+            raise ValueError('unexpected router or corrupt study payload')
+    return {'studyCount':len(records),'archiveSHA256':sha256(raw).hexdigest(),'pack':False}
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    p.add_argument('output',type=Path)
+    print(json.dumps(build(p.parse_args().output),indent=2))

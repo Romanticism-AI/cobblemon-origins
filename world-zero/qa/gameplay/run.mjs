@@ -80,7 +80,7 @@ import { verifyStormleeSigned,stormleeSignedRoundTrip } from './stormlee_exact_r
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { fulgarGrounding, fulgarLevelDenial } from './fulgar_grounding.mjs'
-import { zapdosExpedition, moltresExpedition, zapdosEarnFulgarLevel, moltresEarnHoistLevel } from './zapdos_expedition.mjs'
+import { zapdosExpedition, moltresExpedition, zapdosEarnFulgarLevel, zapdosEarnBackwaterLevel, moltresEarnHoistLevel } from './zapdos_expedition.mjs'
 import { emberwellFirecrest } from './emberwell_firecrest.mjs'
 import { stillwingWindlip } from './stillwing_windlip.mjs'
 import { stormleeRainshoe } from './stormlee_rainshoe.mjs'
@@ -92,6 +92,8 @@ import { frostpineSurfaceMarker } from './frostpine_surface_marker.mjs'
 import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
 import {verifyRedmantle,redmantleWalk} from './redmantle_walk.mjs'
+import { verifyStormleeTier2,stormleeTier2,tier2Reconnect,PACK as STORMLEE_TIER2_PACK } from './stormlee_tier2_native.mjs'
+import { verifyBackwaterTraining,backwaterTraining,PACK as BACKWATER_TRAINING_PACK } from './backwater_training_native.mjs'
 import { verifyWaterworks,waterworksNative,PACK as WATERWORKS_PACK } from './waterworks_native.mjs'
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
@@ -111,7 +113,7 @@ import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
 import { verifySplitreedPlan, splitreedWalk } from './splitreed_native.mjs'
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
-const { rawRoot, output, mode, focused, redmantleOnly, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
+const { rawRoot, output, mode, focused, redmantleOnly, coldrootOnly, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, talentTriadOnly, priestOnly,
   priestAidOnly, priestAidTalentOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
@@ -119,7 +121,7 @@ const { rawRoot, output, mode, focused, redmantleOnly, frostpineDeadiceOnly, fro
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, frostironRecoveryOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
-  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly,
+  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, stormleeTier2Only, backwaterTrainingOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
@@ -143,6 +145,12 @@ const nativeMarkerExists=n=>{
   try { lstatSync(input(n));return true } catch(e) {if(e.code!=='ENOENT')throw e;return false}
 }
 const redmantlePlan=verifyRedmantle({selected:redmantleOnly,rootHash:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
+const coldrootPlan=verifyRedmantle({selected:coldrootOnly,rootHash:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n)),coldroot:true})
+const tier2Plan=verifyStormleeTier2({selected:stormleeTier2Only,source:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
+const backwaterPlan=verifyBackwaterTraining({selected:backwaterTrainingOnly,source:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const waterworksPlan=verifyWaterworks({selected:waterworksOnly,rootHash:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
@@ -214,9 +222,9 @@ const leegrassBankOnly=process.env.ORIGINS_PRIVATE_LEEGRASS_BANK==='1'
 assert.ok(!leegrassBankOnly||leegrassOnly,'exact shared Bank scenario requires the private Leegrass geometry mode')
 assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${LEEGRASS_BANK_PACK}`))).digest('hex')===LEEGRASS_BANK_SHA,
   leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
-if(waterworksPlan) assert.ok(!usesSixGeometry&&!combinedMoltres&&!bucklerOnly&&!bucklerMaintenanceOnly,
+if(waterworksPlan||backwaterPlan||tier2Plan) assert.ok(!usesSixGeometry&&!combinedMoltres&&!bucklerOnly&&!bucklerMaintenanceOnly,
   'Waterworks has its own separately pinned twelve-field geometry; no six-field modes may overlap')
-const sixNative=(waterworksPlan||redmantlePlan)?null:verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
+const sixNative=(waterworksPlan||redmantlePlan||coldrootPlan||backwaterPlan||tier2Plan)?null:verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 if(!bucklerMaintenanceOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${BUCKLER_MAINTENANCE_PACK}`)),{code:'ENOENT'},'maintenance pack must stay out of the default fixture')
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
@@ -455,10 +463,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-if (!usesSixGeometry&&!waterworksPlan&&!redmantlePlan) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!usesSixGeometry&&!waterworksPlan&&!redmantlePlan&&!coldrootPlan&&!backwaterPlan&&!tier2Plan) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),usesSixGeometry || waterworksOnly || redmantleOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),usesSixGeometry || stormleeTier2Only || backwaterTrainingOnly || waterworksOnly || redmantleOnly || coldrootOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -470,7 +478,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),usesSixGeometry || waterworksOnly || redmantleOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),usesSixGeometry || stormleeTier2Only || backwaterTrainingOnly || waterworksOnly || redmantleOnly || coldrootOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -804,6 +812,32 @@ if(redmantleOnly) {
   }
   assert.equal(process.env.ORIGINS_REDMANTLE_EULA,'fixture-approved','explicit fixture authorization required')
 }
+if(backwaterTrainingOnly) {
+  if(process.env.ORIGINS_BACKWATER_TRAINING_DRY==='1') {
+    console.log(JSON.stringify({geometry:backwaterPlan.terrain,dryBackwaterRegion:backwaterPlan.region,
+      exactVanillaPacks:Object.keys(backwaterPlan.packs).length,exactRegions:42,
+      twoSignedLegEdges:backwaterPlan.lanes.map(r=>r.length-1),requiresEarnedLevel:4,
+      leaseIncluded:false,wetIncluded:false,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_BACKWATER_TRAINING_EULA,'fixture-approved','explicit Backwater fixture consent required')
+}
+if(coldrootOnly) {
+  if(process.env.ORIGINS_COLDROOT_DRY==='1') {
+    console.log(JSON.stringify({geometry:coldrootPlan.geometry,exactVanillaPacks:17,exactRegions:42,
+      edgesEachDirection:coldrootPlan.rows.length-1,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_COLDROOT_EULA,'fixture-approved','explicit fixture authorization required')
+}
+if(stormleeTier2Only) {
+  if(process.env.ORIGINS_STORMLEE_TIER2_DRY==='1') {
+    console.log(JSON.stringify({source:hash,issuer:tier2Plan.issuer,exactVanillaPacks:18,exactRegions:42,
+      ordinaryPaidQualificationRequired:true,extraProviderIncluded:false,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_STORMLEE_TIER2_EULA,'fixture-approved','explicit Stormlee Tier II fixture consent required')
+}
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -1012,6 +1046,18 @@ const transportDiagnostics = protocolDiagnostics()
 let success = false
 try {
   await consoleLine(0, l => /Done \([\d.]+s\)!/.test(l), 'official server startup', 120000)
+  if(stormleeTier2Only) {
+    const from=lines.length
+    command('datapack list enabled')
+    await consoleLine(from,l=>l.includes('file/'+STORMLEE_TIER2_PACK)&&!l.includes('Fulgar-Backwater'),
+      'exact Stormlee independent issued-tool pack, no Backwater provider',5000)
+  }
+  if(backwaterTrainingOnly) {
+    const from=lines.length
+    command('datapack list enabled')
+    await consoleLine(from,l=>l.includes('file/'+BACKWATER_TRAINING_PACK)&&!l.includes('Fulgar-Backwater-Lease')
+      &&!l.includes('Herbalist-TierII'),'exact dry Backwater training only, no optional lease',5000)
+  }
   if (waterworksOnly) {
     const from=lines.length
     command('datapack list enabled')
@@ -1104,8 +1150,8 @@ try {
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
-  if (gaugeAlchemistOnly || advancedAlchemistOnly || zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
-    await prepareStormfern({command,enable,score,waitUntil,observedPlant:mixedWorkshopOnly?()=>plantStormfernObserved({
+  if (stormleeTier2Only || backwaterTrainingOnly || gaugeAlchemistOnly || advancedAlchemistOnly || zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
+    await prepareStormfern({command,enable,score,waitUntil,observedPlant:(mixedWorkshopOnly||backwaterTrainingOnly||stormleeTier2Only)?()=>plantStormfernObserved({
       command,enable,consoleLine,logIndex:()=>lines.length,save:r=>{receipt.checks.stormfernPlantReadiness=r}
     }):null})
     await enable('origins_canonical_contract:operator/arm_onboarding')
@@ -2089,10 +2135,41 @@ try {
       ...await crownTraverse({...ctx,holder:held.bot,runner:running.bot,rows:crownRows})}
     for(const b of [held.bot,running.bot]) await quitBot(b,b.username)
   }
+  if(coldrootOnly) {
+    const actor=await adopt(...realms[0])
+    receipt.checks.coldroot=await redmantleWalk({bot:actor.bot,rows:coldrootPlan.rows,command,score,check:assert.ok,waitUntil,confirmStance,coldroot:true})
+    await quitBot(actor.bot,actor.bot.username)
+  }
   if(redmantleOnly) {
     const actor=await adopt(...realms[2])
     receipt.checks.redmantle=await redmantleWalk({bot:actor.bot,rows:redmantlePlan.rows,command,score,check:assert.ok,waitUntil,confirmStance})
     await quitBot(actor.bot,actor.bot.username)
+  }
+  if(stormleeTier2Only) {
+    const {bot}=await adopt(...realms[1])
+    const ctx={command,score,enable,check:assert.ok,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length}
+    const witness=receipt.checks.stormleeTier2={issuerSha256:tier2Plan.issuer}
+    witness.paidFirstService=await stormfernMastery({...ctx,bot,firstService:true,waitForRegrowth:true})
+    const expected=await stormleeTier2({...ctx,bot,plan:tier2Plan,witness})
+    await quitBot(bot,bot.username)
+    const back=joinBot(bot.username)
+    await back.awaiting(()=>back.spawned()&&near(back.bot,realms[1][3]),'same paid Stormlee profile reconnected at home')
+    await tier2Reconnect({...ctx,bot:back.bot,expected,witness})
+    await quitBot(back.bot,back.bot.username)
+    await enable('origins_stormlee_herbalist_tier2:operator/disarm')
+  }
+  if(backwaterTrainingOnly) {
+    const {bot}=await adopt(...realms[1])
+    const ctx={command,score,enable,check:assert.ok,waitUntil,confirmStance,verifyFloor:verifySurveyFloor}
+    const witness=receipt.checks.fulgarBackwaterTraining={geometrySha256:backwaterPlan.terrain,
+      regionSha256:backwaterPlan.region,packSha256:backwaterPlan.training}
+    witness.paidFirstService=await stormfernMastery({...ctx,bot,firstService:true,waitForRegrowth:true})
+    witness.earnedLevel=await zapdosEarnBackwaterLevel({...ctx,bot,home:realms[1][3],
+      checkpoint:s=>{witness.surveyCheckpointNative=s}},bot.username)
+    await enable('origins_canonical_survey:operator/disarm')
+    Object.assign(witness,await backwaterTraining({...ctx,bot,plan:backwaterPlan,
+      logIndex:()=>lines.length,consoleLine,witness}))
+    await quitBot(bot,bot.username)
   }
   if(waterworksOnly) {
     const actor=await adopt(...realms[0])

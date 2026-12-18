@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  coldrootOnly: '--coldroot-broad-walk-only',
   redmantleOnly: '--redmantle-broad-walk-only',
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
   outwashSurveyOnly: '--outwash-maintenance-survey-only',
@@ -90,6 +91,8 @@ const MODES = Object.freeze({
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
   reviewedOverlayPlayOnly: '--reviewed-five-overlay-play-only',
   crownTraverseOnly: '--ashen-crown-traverse-only',
+  stormleeTier2Only: '--stormlee-tier2-issuance-only',
+  backwaterTrainingOnly: '--fulgar-backwater-training-only',
   waterworksOnly: '--articuno-waterworks-only',
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',

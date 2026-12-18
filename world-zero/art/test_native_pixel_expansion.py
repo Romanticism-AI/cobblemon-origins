@@ -5,8 +5,11 @@ import os
 import unittest
 
 from pixel_studio_equipment import STUDIES as EQUIPMENT
+from pixel_studio_actions import ACTION_STUDIES, ACTION_SOURCE
+from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
+from pixel_studio_tools_specimens import DAILY_STUDIES, TOOL_STUDIES, PROVENANCE
 from pixel_studio_materials import MATERIAL_STUDIES
 from pixel_studio_seed import connected, glyph
 from swap_native_inventory_studies import ROUTES, EXTRA_ROUTES, bake
@@ -14,14 +17,28 @@ from swap_native_inventory_studies import ROUTES, EXTRA_ROUTES, bake
 
 class NativePixelExpansion(unittest.TestCase):
     def test_new_weapon_and_material_icons_are_opaque_intentional_clusters(self):
-        for name,_,rows,palette,_ in (*EQUIPMENT,*MATERIAL_STUDIES,*COMPONENT_STUDIES,*DROP_STUDIES):
+        for name,_,rows,palette,_ in (*EQUIPMENT,*MATERIAL_STUDIES,*COMPONENT_STUDIES,*DROP_STUDIES,
+                                      *DAILY_STUDIES,*TOOL_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES):
             with self.subTest(item=name):
                 im=glyph(rows,palette)
-                self.assertTrue(connected(im))
+                self.assertTrue(connected(im,allow_diagonal=name=='windfeather_bow_pull2'))
                 self.assertEqual(set(im.getchannel('A').tobytes()),{0,255})
                 self.assertEqual(len({c for _,c in im.getcolors() if c[3]}),len(palette))
         self.assertEqual({n for n,*_ in DROP_STUDIES},set(DROP_PROVENANCE))
         self.assertTrue({n for n,*_ in DROP_STUDIES}.isdisjoint(n for n,*_ in ROUTES+EXTRA_ROUTES))
+        self.assertEqual({n for n,*_ in (*TOOL_STUDIES,*DAILY_STUDIES)},set(PROVENANCE))
+        self.assertTrue(set(PROVENANCE).isdisjoint(n for n,*_ in ROUTES+EXTRA_ROUTES))
+        self.assertEqual({n for n,*_ in ACTION_STUDIES},set(ACTION_SOURCE))
+        self.assertEqual({n for n,*_ in CONSUMABLE_STUDIES},set(ARCHIVED_IDENTITIES))
+        self.assertTrue(set(ARCHIVED_IDENTITIES.values()).isdisjoint(code for _,_,code,_ in ROUTES+EXTRA_ROUTES))
+
+    def test_archery_draw_visibly_changes_silhouette_not_just_color(self):
+        posed={n:glyph(r,c) for n,_,r,c,_ in ACTION_STUDIES}
+        mid=lambda n:[x for x in range(16) if posed[n].getpixel((x,7))[3]]
+        idle,full=mid('windfeather_bow'),mid('windfeather_bow_pull2')
+        self.assertEqual((idle[0],full[0]),(5,3))
+        self.assertGreater(full[1]-full[0],idle[1]-idle[0])
+        self.assertEqual(posed['windfeather_bow'].getbbox()[1::2],posed['windfeather_bow_pull2'].getbbox()[1::2])
 
     def test_reject_foreign_pack_without_creating_mountable_output(self):
         with TemporaryDirectory() as p:

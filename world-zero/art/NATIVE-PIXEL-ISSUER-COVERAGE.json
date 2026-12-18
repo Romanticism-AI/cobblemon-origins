@@ -1,0 +1,121 @@
+{
+  "schema": "origins/native-pixel-literal-issuer-coverage/1",
+  "snapshotSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "literalHistoricalIssuerSubset": 13,
+  "draftsForAllLiteralIssuers": true,
+  "allNativeStudies": 41,
+  "issuedFlatOptionalSubset": 7,
+  "separatePrivateRecipeOption": {
+    "name": "Trail Cake",
+    "carrier": "bread",
+    "cmd": 423245
+  },
+  "notACompleteRuntimeRegistry": true,
+  "productionOrClientVerified": false,
+  "items": [
+    {
+      "item": "stillwing_hand_axe",
+      "carrier": "wooden_axe",
+      "cmd": 423210,
+      "nativeStudyRGBA256": "a2493cbeb478f4f995bae7c312df60ac95d0d95a08d56cef57cf2f9e56b902ea",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    },
+    {
+      "item": "frostpine_timber",
+      "carrier": "stick",
+      "cmd": 423211,
+      "nativeStudyRGBA256": "defd60c644ac6b2a79f087465091ee39433df374135a0f432a49bf0ee283c69f",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "stillwing_repair_kit",
+      "carrier": "paper",
+      "cmd": 423212,
+      "nativeStudyRGBA256": "ef00e2bf27b2bc85a75ac807a2f2e042ef12bdaff344450fe247dac3ea1d4126",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    },
+    {
+      "item": "frostiron_ingot",
+      "carrier": "iron_ingot",
+      "cmd": 423214,
+      "nativeStudyRGBA256": "94f77f89c084f66b0b98f4c19f48af7e0a6cae42fc5b7b22aa92d81858d0a28c",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "stormkeeper_shears",
+      "carrier": "shears",
+      "cmd": 423230,
+      "nativeStudyRGBA256": "b3017e2b7ff8a16aa534f1e5ad9abaf882e346cd10010e154dcd954895cfef80",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    },
+    {
+      "item": "stormfern_fiber",
+      "carrier": "string",
+      "cmd": 423231,
+      "nativeStudyRGBA256": "0e45de37a11bf30a4ada64caef779e393dc9a3e4b1cb63437422065936af38c1",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "ashford_pick",
+      "carrier": "wooden_pickaxe",
+      "cmd": 423232,
+      "nativeStudyRGBA256": "943a34ce7ba18b9b1c34f0cf6612612c008fa29e61bfb30a04e6dcb787313878",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    },
+    {
+      "item": "blackglass_copper",
+      "carrier": "raw_copper",
+      "cmd": 423233,
+      "nativeStudyRGBA256": "3a5fadf971df145c4f149694b81ce6ed009a0a757df10df47562b9bd7d592607",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "frostiron_brace",
+      "carrier": "iron_ingot",
+      "cmd": 423240,
+      "nativeStudyRGBA256": "0bcea48310959e74d55e6351d32b547de5f21f3d3bf4bbf342055c21d9de94d4",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    },
+    {
+      "item": "stormfern_wrap",
+      "carrier": "paper",
+      "cmd": 423241,
+      "nativeStudyRGBA256": "9eb2a18883be13cca9eea964467ffd24ecf87c82413991d3c2884722950519d1",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "reedlock_poultice",
+      "carrier": "paper",
+      "cmd": 423242,
+      "nativeStudyRGBA256": "9c0d299ca285b1574acf5fcbf288902b1ff4f7c9677df175a1d2fec634cbd935",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "blackglass_rivet",
+      "carrier": "copper_ingot",
+      "cmd": 423243,
+      "nativeStudyRGBA256": "cc31a28a0803df89dd1fc30303678ecf6c9e3652d773276ef1b16a9d15e65df0",
+      "optionalFlatSpriteRoute": true,
+      "clientTested": false
+    },
+    {
+      "item": "cistern_fitting",
+      "carrier": "copper_ingot",
+      "cmd": 423244,
+      "nativeStudyRGBA256": "090f1428ae49d9ebf3ae73033796e6b75e30f4390366ac846623fc4c673b565d",
+      "optionalFlatSpriteRoute": false,
+      "clientTested": false
+    }
+  ]
+}

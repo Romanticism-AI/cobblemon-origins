@@ -30,6 +30,11 @@ All named optional gameplay probes remain explicitly OFF by default.
   composition started on Fabric/Cobblemon with all 70 native block
   witnesses and no players. New habitat layouts are not live populations,
   and the separate still-water study is not part of this composition.
+- [Redmantle](qa/evidence/Redmantle-Exact-Vanilla-Walk.json) was physically
+  traversed in the exact Vanilla fixture, 171 edges in each direction
+  after one explicit test placement. [Fulgar Backwater's earned exercise](qa/gameplay/FULGAR-BACKWATER-NATIVE.md)
+  separately walked both 140- and 46-edge legs. Neither test authorizes a
+  wild spawn, faction credit, or a resource node.
 - [Driftbreak Cornice](continental/DRIFTBREAK_CORNICE.md) adds two
   optional routes in the late Articuno candidate. The lower trail uses
   an open-sided lee refuge; the exposed trail follows the snowline.
@@ -49,6 +54,10 @@ All named optional gameplay probes remain explicitly OFF by default.
   binds six explicitly known item routes without changing distribution or
   vanilla fallbacks. Literal inventory art and routing are offline
   verified. Equipped poses and client rendering are still open.
+  The later [native pixel studio](art/NATIVE-PIXEL-ART-DIRECTION.md)
+  records visual mistakes found after file routing passed, including
+  blind-test misunderstandings. The early sprite pack and archived
+  drawings are not treated as aesthetic approval.
 
 The existing short GitHub Actions workflow also contains the exact earned
 Priest Level 4 case, with real stock Vanilla gameplay and separate A/B

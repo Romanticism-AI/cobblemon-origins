@@ -27,6 +27,11 @@ export const zapdosEarnFulgarLevel = (context,username) => {
   if (!['QAZapdos','QAFulgar2'].includes(username)) throw Error('unexpected Fulgar actor');
   return expedition(context, {username,realm:2,uses:11,stops:ZAPDOS,limit:3});
 };
+// Private Backwater: exactly one ordinary Reedglass survey checkpoint after actual paid Lv3.
+export const zapdosEarnBackwaterLevel = (context,username='QAZapdos') => {
+  if(username!=='QAZapdos')throw Error('unexpected Backwater actor');
+  return expedition(context,{username,realm:2,uses:11,stops:ZAPDOS,limit:1});
+};
 export const moltresExpedition = (context,username='QAMoltres') => {
   if(!['QAMoltres','QACrownRunner'].includes(username)) throw Error('unexpected Moltres expedition actor')
   return expedition(context, {username,realm:3,uses:10,stops:MOLTRES,dungeonRooms:['cinderline','blackglass']})
@@ -37,7 +42,11 @@ export const moltresEarnHoistLevel = (context,username='QAMoltres') => {
   return expedition(context, {username,realm:3,uses:10,stops:MOLTRES,
     dungeonRooms:['cinderline','blackglass'],limit:3})
 };
-async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor},
+export function nextSurveyGuide(stops,limit) {
+  if(!Number.isInteger(limit)||limit<1||limit>stops.length)throw Error('invalid native survey prefix length');
+  return limit===stops.length?['All seven survey checkpoints are recorded.']:[`Checkpoint ${limit+1}/${stops.length}`,stops[limit].name];
+}
+async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor, checkpoint},
                           {username, realm, uses, stops, dungeonRooms=[],limit=stops.length}) {
   check(bot.username===username&&bot.game.gameMode==='adventure','only the unprivileged native realm profile');
   const value=obj=>score(username,obj);
@@ -93,9 +102,10 @@ async function expedition({bot, home, command, enable, score, check, waitUntil, 
     await place(stop);
     await waitUntil(async()=>await value('owsuv_step')===i+1,'native survey step '+(i+1));
     await expect(i+1);
+    checkpoint?.({checkpoint:i+1,site:stop.name,feet:stop.feet,level:4+i,xp:XP[i+1],
+      unspentTalentPoints:3+i,earnedNatively:true});
   }
-  await guide([limit===stops.length?'All seven survey checkpoints are recorded.':'Checkpoint 4/7',
-    ...(limit===stops.length?[]:[stops[limit].name])]);
+  await guide(nextSurveyGuide(stops,limit));
   await place(stops[0]);
   await sleep(850);
   await expect(limit);
