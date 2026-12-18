@@ -46,5 +46,17 @@ class FirstArrivalWayfinding(unittest.TestCase):
                     self.assertEqual(json.loads(new[-2].removeprefix('tellraw @s '))['text'],hint)
 
 
+    @unittest.skipUnless(os.environ.get('ORIGINS_GUARDED_CANONICAL_ARRIVAL'),'exact generated living guard pack required')
+    def test_canonical_guard_plus_wayfinding_replays_native_candidate(self):
+        from hashlib import sha256
+        base=Path(os.environ['ORIGINS_GUARDED_CANONICAL_ARRIVAL'])
+        with TemporaryDirectory() as root:
+            out=Path(root)/'active-content-but-off.zip'
+            proof=build(base,out)
+            self.assertFalse(proof['defaultArmed'])
+            self.assertEqual(sha256(out.read_bytes()).hexdigest(),
+                             '80e03f553a8aa69e397b3f6e175590de228c1f5ac221234cd157ef26a1b525a4')
+
+
 if __name__=='__main__':
     unittest.main()

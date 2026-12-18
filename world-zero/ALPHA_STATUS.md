@@ -68,6 +68,15 @@ play. Receipt checks fail closed if missing historical inputs cannot be
 rebuilt from exact source or if the pinned bytes differ. The workflows
 do not replace expired inputs with lookalikes.
 
+The [controlled sanctuary-return A/B](qa/evidence/Three-Sanctuaries-Guarded-Respawn-AB-Vanilla-Public.json)
+reproduced premature home movement at Stillwing while the player was
+still dead. With the one-line living-player guard, each of Stillwing,
+Stormlee and Emberwell completed an ordinary fatal fall and Respawn
+sequence in the same disposable Vanilla fixture, with its own original
+home and renewed protection. The current dormant compiler emits the
+guard; the exact historical control remains immutable. Temporary QA
+scaffolds, no account login and no Cobblemon were used.
+
 ### Additional independent environment and art checks
 
 - [Fulgar Backwater still-water](qa/evidence/Fulgar-Backwater-Stillwater-Vanilla-Public.json)

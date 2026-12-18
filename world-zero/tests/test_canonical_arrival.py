@@ -48,6 +48,18 @@ class TerrainAndBinding(unittest.TestCase):
         self.assertIn('DeathTime:0s',self.cmd('player/tick'))
         self.assertIn('setworldspawn',self.cmd('operator/set_entry_spawn'))
 
+    def test_respawn_waits_for_return_to_life_on_the_modern_source(self):
+        tick=self.cmd('player/tick')
+        terminal=tick.splitlines()[-1]
+        self.assertEqual(terminal,a.RESPAWN_DISPATCH)
+        self.assertIn('owca_death matches 1.. if entity @s[nbt={DeathTime:0s}]',terminal)
+        self.assertIn('unless entity @s[nbt={Health:0.0f}]',terminal)
+        for realm in a.REALMS:
+            entry=self.cmd('respawn/'+realm)
+            self.assertLess(entry.index('move/'+realm),entry.index('owca_death 0'))
+            self.assertIn('owz_entry_safe 80',self.cmd('move/'+realm))
+            self.assertNotIn('Health:',self.cmd('choose/'+realm))
+
     def test_bounded_pads_and_existing_operator_tickets(self):
         a0={'anchor':(0,62,0),'pad':[(-1,61,-1,'stone'),(0,61,0,'stone'),(1,61,1,'stone')]}
         self.assertEqual(a.ticket_origins({},a0),[(-16,-16),(0,0)])

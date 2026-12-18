@@ -104,3 +104,33 @@ destination or immediate authoritative marker to prove that this is what
 happened. A candidate guard on actual NBT health and a separately
 instrumented trial remain unproven. Do not change the pass threshold to
 allow an unexplained correction.
+
+### A/B: corrected dispatch in all three sanctuaries
+
+The passive packet/native state A/B check reproduced the defect on
+historical 4bee in Stillwing. After the real fall, while native health
+was 0, a home-position packet arrived before the client's Respawn
+request or a stock Respawn packet. The original pack had already
+cleared the death marker and set protection (77 remained by the later
+read). The captured coordinates and yaw matched home exactly; this
+was premature sanctuary movement, not an acceptable stock correction.
+The control stopped at Stillwing by design.
+
+The same disposable scaffold run changed one dispatch line only:
+do not call canonical return while the player has zero health, even
+when DeathTime is still zero. Each realm had a real walk, climb and fall
+away from its home. All three had native zero health, death marker 1
+and protection 0 before the one ordinary user-protocol Respawn request,
+with no pre-click position correction. After the stock Respawn signal,
+each reached the original home and yaw, preserved its profile, cleared
+the death marker, and got brief protection that expired without a
+second arrival hint. Both servers saved and removed their isolated
+worlds. See [the exact A/B evidence](../evidence/Three-Sanctuaries-Guarded-Respawn-AB-Vanilla-Public.json).
+
+The canonical compiler now emits the corrected predicate, but is still
+dormant on load. Its exact guarded output plus the existing first-arrival
+text rebuilds byte-for-byte to the tested candidate (`80e03f55…`). The
+historical text-only and optional geometry artifacts remain separate
+and unchanged. No ladder/deck is deployed. This is Vanilla disposable
+proof with unissued, empty-inventory profiles, not a test of an
+authenticated client or Cobblemon.

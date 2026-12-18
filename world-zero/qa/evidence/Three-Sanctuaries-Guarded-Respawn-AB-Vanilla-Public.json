@@ -1,0 +1,125 @@
+{
+  "schema": "origins/disposable-vanilla-respawn-guard-comparison/1",
+  "runtime": "vanilla-java-1.21.1",
+  "control": {
+    "rawReceiptSHA256": "eae7248b1c2adb3a62c6d8c5203096eddf6422c943770617d259f8c0e434d53b",
+    "consoleSHA256": "f5572866620c3d03c29185754cf093a2cdb836af5b0375563b2ca4d6588628c1",
+    "processExit": 0,
+    "allDimensionsSaved": true,
+    "temporaryWorldRemoved": true,
+    "unexpectedProtocolReads": 0,
+    "packSHA256": "4bee5b9ead9a858d50e32e26c6c3ec05fa4dd193ffe601281217576f94ccf37c",
+    "passed": false,
+    "realm": "Stillwing Sanctuary",
+    "failure": "premature-canonical-return-signature",
+    "beforeStockRespawnAndClientClick": true,
+    "postFaultNative": {
+      "health": 0,
+      "marker": 0,
+      "protection": 77,
+      "deathTime": 5,
+      "timing": "serialized post-fault samples, not instantaneous"
+    }
+  },
+  "guarded": {
+    "rawReceiptSHA256": "aa47c6c3eb5acfc09a50f476ed4f1d8f4a0eb39e2c51315b650962803338e103",
+    "consoleSHA256": "d3d689685c71710ed59c5fd44c0b449cac7f712176be6d8b4b4c8cbe0de811b3",
+    "processExit": 0,
+    "allDimensionsSaved": true,
+    "temporaryWorldRemoved": true,
+    "unexpectedProtocolReads": 0,
+    "packSHA256": "80e03f553a8aa69e397b3f6e175590de228c1f5ac221234cd157ef26a1b525a4",
+    "passed": true,
+    "realms": {
+      "Stillwing Sanctuary": {
+        "deck": {
+          "present": true,
+          "approachEdges": 10,
+          "observedLadderTicks": 204,
+          "forcedCorrectionCount": 0
+        },
+        "priorToClientRespawn": {
+          "nativeFallMessage": true,
+          "nativeHP": 0,
+          "markerBeforeRespawn": 1,
+          "protectionBeforeRespawn": 0,
+          "landingDistinctFromHome": true,
+          "corrections": 0,
+          "noPlacementAfterBind": true
+        },
+        "ordinaryClientRespawnPackets": 1,
+        "stockRespawnPackets": 1,
+        "return": {
+          "nativeExactHomeAndYaw": true,
+          "preservedProfileAndEmptyInventory": true,
+          "naturalProtectionRearmAndExpiry": true,
+          "markerAfterRespawn": 0,
+          "oneOrdinaryRespawn": true,
+          "noRepeatedHint": true
+        }
+      },
+      "Stormlee Sanctuary": {
+        "deck": {
+          "present": true,
+          "approachEdges": 10,
+          "observedLadderTicks": 204,
+          "forcedCorrectionCount": 0
+        },
+        "priorToClientRespawn": {
+          "nativeFallMessage": true,
+          "nativeHP": 0,
+          "markerBeforeRespawn": 1,
+          "protectionBeforeRespawn": 0,
+          "landingDistinctFromHome": true,
+          "corrections": 0,
+          "noPlacementAfterBind": true
+        },
+        "ordinaryClientRespawnPackets": 1,
+        "stockRespawnPackets": 1,
+        "return": {
+          "nativeExactHomeAndYaw": true,
+          "preservedProfileAndEmptyInventory": true,
+          "naturalProtectionRearmAndExpiry": true,
+          "markerAfterRespawn": 0,
+          "oneOrdinaryRespawn": true,
+          "noRepeatedHint": true
+        }
+      },
+      "Emberwell Sanctuary": {
+        "deck": {
+          "present": true,
+          "approachEdges": 10,
+          "observedLadderTicks": 204,
+          "forcedCorrectionCount": 0
+        },
+        "priorToClientRespawn": {
+          "nativeFallMessage": true,
+          "nativeHP": 0,
+          "markerBeforeRespawn": 1,
+          "protectionBeforeRespawn": 0,
+          "landingDistinctFromHome": true,
+          "corrections": 0,
+          "noPlacementAfterBind": true
+        },
+        "ordinaryClientRespawnPackets": 1,
+        "stockRespawnPackets": 1,
+        "return": {
+          "nativeExactHomeAndYaw": true,
+          "preservedProfileAndEmptyInventory": true,
+          "naturalProtectionRearmAndExpiry": true,
+          "markerAfterRespawn": 0,
+          "oneOrdinaryRespawn": true,
+          "noRepeatedHint": true
+        }
+      }
+    }
+  },
+  "stockTerrainSHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "sameQAOnlyScaffoldsSHA256": "a3a6e15e999dba2ce3f8e6965e92231b6c221a261a99447db81a670c2f03da70",
+  "oneArrivalDispatchLineChanges": true,
+  "deployed": false,
+  "authPlayerTest": false,
+  "cobblemonLoaded": false,
+  "unchangedOtherPacks": true,
+  "actualClientVisualEvidence": false
+}

@@ -9,6 +9,10 @@ import re
 from sparse_world import DRY
 
 NS='origins_canonical_arrival'
+# The lethal-fall handler can increment deathCount before DeathTime advances.
+# Defer sanctuary movement until the ordinary client has returned to life.
+RESPAWN_DISPATCH=(f'execute if score @s owca_death matches 1.. if entity @s[nbt={{DeathTime:0s}}] '
+                  f'unless entity @s[nbt={{Health:0.0f}}] run function {NS}:player/respawn')
 ARCHIVE=(-90,76,-101)
 REALMS = {
     'articuno': (1,'Stillwing Sanctuary','stillwing_court.json','stillwing_court',(-1176,116,-502),-90),
@@ -161,7 +165,7 @@ def pack(realm_info, archive):
        f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[{near}] run scoreboard players enable @s owca_input',
        f'execute if score @s owz_realm matches 0 if dimension minecraft:overworld if entity @s[tag=!owca_intro,{near}] if function {obj("archive/valid")} run function {obj("archive/introduce")}',
        f'execute if score @s owca_input matches 1.. run function {obj("player/input")}',
-       f'execute if score @s owca_death matches 1.. if entity @s[nbt={{DeathTime:0s}}] run function {obj("player/respawn")}')
+       RESPAWN_DISPATCH)
     fn('player/input',
        'execute unless score #armed owca_gate matches 1 run return 0',
        'execute unless score @s owz_realm matches 0 run return run scoreboard players set @s owca_input 0',
