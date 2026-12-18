@@ -78,3 +78,29 @@ Do not retry a teleport-based release as traversal. The next candidate
 must reach a genuine lethal drop under ordinary movement after the
 initial sanctuary bind; the native death marker and fresh protection
 still need to be observed independently of the client coordinates.
+
+### Disposable physical approach: native fatal fall, not a return
+
+The bounded nearby terrain survey did not certify a lethal stock drop
+connected by the reviewed walking model. The next fixture therefore
+used three explicit QA-only ladders and decks (+171 old-air blocks).
+It did not publish those stands or alter the reusable world, default
+packs, death rule, or player position. V1 stopped at a signed-zero bug
+comparing the approach vector; V2 normalized that calculation and walked
+the exact 10-block Stillwing approach and real ladder to a confirmed
+upper deck without position corrections. The ordinary step-off produced a
+native fatal-fall announcement. At that boundary, a clientbound
+position packet triggered the unchanged fail-closed guard. No death
+counter was read, nobody pressed ordinary Respawn, and no rearm was
+observed. No other realm reached that trial. See the
+[scoped V2 receipt](../evidence/Stillwing-Physical-Fall-No-Respawn-Vanilla-Public.json).
+
+A plausible code-level explanation is that the pack's condition,
+`owca_death >= 1` and `DeathTime:0s`, can briefly match a freshly
+dead player. The pinned server's death handler increments the death
+stat before the later dead-entity tick increases `DeathTime`;
+command functions run before that world tick. V2 preserved no packet
+destination or immediate authoritative marker to prove that this is what
+happened. A candidate guard on actual NBT health and a separately
+instrumented trial remain unproven. Do not change the pass threshold to
+allow an unexplained correction.

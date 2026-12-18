@@ -1,0 +1,31 @@
+{
+  "schema": "origins/private-native-physical-fall/1",
+  "runtime": "vanilla-java-1.21.1",
+  "scope": "twelve-only-disposable-physical-scaffold-respawn",
+  "priorTerrainSHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "qaOnlyScaffoldsSHA256": "a3a6e15e999dba2ce3f8e6965e92231b6c221a261a99447db81a670c2f03da70",
+  "arrivalTextFixtureSHA256": "4bee5b9ead9a858d50e32e26c6c3ec05fa4dd193ffe601281217576f94ccf37c",
+  "qaOnlyScaffoldsNotReleased": true,
+  "geometryOriginalRegionFiles": 42,
+  "minecraftPinnedPackCount": 18,
+  "rawReceiptSHA256": "1e6f02d21a57f93fc778674f45c8d30cdc7fe6ba7325ecf046b86760b99e730d",
+  "consoleSHA256": "17f4e49d0b940dddee16a5c923cede41ae64f37e6fd5e8d96c3664fdbfb2fc42",
+  "stillwingDeck": {
+    "present": true,
+    "approachEdges": 10,
+    "observedLadderTicks": 204,
+    "forcedCorrectionCount": 0
+  },
+  "nativeFallDeathMessageObserved": true,
+  "haltedAt": "A clientbound position correction during the death window",
+  "correctionSourceResolved": false,
+  "nativeDeathMarkerWitnessed": false,
+  "ordinaryRespawnClicked": false,
+  "sanctuaryReturnWitnessed": false,
+  "otherRealmsStarted": false,
+  "entitledAuthenticatedClient": false,
+  "cobblemonLoaded": false,
+  "passes": false,
+  "cleanStop": true,
+  "stagingWorldRemoved": true
+}
