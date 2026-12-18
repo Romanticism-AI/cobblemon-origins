@@ -197,7 +197,10 @@ def build(sites=None):
                 'return 1')
         tick.append(f'execute if score #armed owca_gate matches 1 if score #{realm} {GATE} matches 1 '
                     f'as @a[gamemode=adventure,scores={{owz_realm={r}}}] at @s if dimension minecraft:overworld run '+call('player/'+realm))
-        put('player/'+realm,f'scoreboard players add @s {state} 0',f'scoreboard players enable @s {INPUT}',
+        # Native lethal movement can zero Health before DeathTime advances.
+        # Stop at player dispatch, before irreversible route, XP or payment changes.
+        put('player/'+realm,'execute if entity @s[nbt={Health:0.0f}] run return 0',
+            f'scoreboard players add @s {state} 0',f'scoreboard players enable @s {INPUT}',
             f'execute if score @s {INPUT} matches 1 run '+call('menu/'+realm),
             f'execute if score @s {INPUT} matches 2 if score @s {state} matches 0 {near(0)} run '+call('start/'+realm),
             f'execute if score @s {state} matches 1 {near(1)} run '+call('mouth/'+realm),

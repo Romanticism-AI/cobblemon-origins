@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'blackglass_rivet':('b792a2c2dbf126294cb7521250166949d156f662e9429cf9613a609b1f134870',
+                        'split-recognition', 'Recognized as a copper tack or nail in two slots. Exact fastener not identified.'),
     'thermal_mantle':('1907f57e2b60d87506490f2b664bb4b5b15ebd0d2b779f8607bab64ecfa26e5d',
                      'split-recognition', 'One independent read saw a hooded garment, possibly a robed figure.'),
     'nightglass_visor':('7c9a9b33056f4eb211b6a3a9af8635fb791db72c1083a0f6360ab68a5f6aa166',
@@ -86,6 +88,7 @@ def build(output):
         'frostpine_timber':'frostpine_timber','wickglass_lantern':'wickglass_lantern_clear_loop',
         'loom_bow_pull2':'loom_bow_pull2','reedlock_poultice':'reedlock_poultice_folded_compress',
         'stormfern_wrap':'stormfern_wrap_short_roll','lullaby_microphone':'lullaby_microphone_frontal_mesh',
+        'blackglass_rivet':'blackglass_rivet',
         'rift_ring':'rift_ring_oval',
         'thermal_mantle':'thermal_mantle_shoulderfall',
     }.items()}

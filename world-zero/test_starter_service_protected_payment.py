@@ -17,10 +17,16 @@ OLD_FINISH={
     'moltres':'6d9ee567d382ba405fd02e56c852e4a5119443f9858d4ec21a9ebb59f4f9a9c6',
 }
 PRECHECK='execute unless score @s owz_entry_safe matches ..0 run return run tellraw '
+LIVING='execute if entity @s[nbt={Health:0.0f}] run return 0'
 class Court:
-    def __init__(self, realm, protection, unguarded_control=False):
+    def __init__(self, realm, protection, unguarded_control=False, *, health=20, legacy_dispatch=False):
         self.realm=realm
+        self.health=health
+        self.spot=0
         self.functions=build(fixture())
+        key="player/"+realm
+        assert self.functions[key].splitlines()[0]==LIVING
+        if legacy_dispatch:self.functions[key]=self.functions[key].split("\n",1)[1]
         k='finish/'+realm
         guard,old=self.functions[k].split('\n',1)
         assert guard.startswith(PRECHECK) and 'Wait for sanctuary protection to expire' in guard
@@ -39,13 +45,26 @@ class Court:
         if k.startswith('@s '):return self.scores.get(k[3:])
         return self.flags.get(k)
     def condition(self,text):
+        if text=='dimension minecraft:overworld':return True
+        if text=='entity @s[nbt={Health:0.0f}]':return self.health==0
+        if ' if entity @s[x=' in text or text.startswith('entity @s[x='):
+            # Interpret the emitted player's physical predicates in this fixture only.
+            site=fixture()[self.realm]
+            for i,(x,y,z) in enumerate(site['points']):
+                pos=(f'entity @s[x={x+.5},y={y},z={z+.5},distance=..0.9] if loaded {x} {y} {z} '
+                     f'if block {x} {y-1} {z} minecraft:{site["floors"][i]} '
+                     f'if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air')
+                if text.endswith(pos):
+                    prefix=text[:-len(pos)].removesuffix(' if ')
+                    return self.spot==i and all(self.condition(part) for part in prefix.split(' if ') if part)
+            raise AssertionError('unmodeled dispatch location: '+text)
+        if ' if ' in text:
+            return all(self.condition(part) for part in text.split(' if '))
         if m:=re.fullmatch(r'score (.+) matches ([-0-9.]+)',text):
             n=self.value(m[1]);return n is not None and applies(n,m[2])
-        if text=='dimension minecraft:overworld':return True
         if text.startswith('function '+NS+':onboarding/footing/'):
             # The independent exact-court fixture passed loaded support and body air.
-            assert text.endswith('/'+self.realm+'/3')
-            return True
+            return text==f'function {NS}:onboarding/footing/{self.realm}/{(3 if self.spot==0 else self.spot)}'
         if text.startswith('items entity @s weapon.mainhand '):return text.endswith(' '+self.tool)
         if text.startswith('items entity @s weapon.offhand '):return self.stock>0 and text.endswith(' '+self.part)
         if text.startswith('entity @s[tag=ow'):
@@ -66,11 +85,13 @@ class Court:
             elif m:=re.fullmatch(r'execute (if|unless) (.+?) run (.+)',ln):
                 if self.condition(m[2])==(m[1]=='if'):
                     if m[3].startswith('return '):return
-                    self.assignment(m[3])
+                    if m[3].startswith('function '+NS+':'):self.execute(m[3].split(':',1)[1])
+                    else:self.assignment(m[3])
             elif ln.startswith('function '+NS+':'):
                 self.execute(ln.split(':',1)[1])
             else:self.assignment(ln)
     def assignment(self,ln):
+        if ln==f'scoreboard players enable @s {INPUT}':return
         if m:=re.fullmatch(r'scoreboard players (set|add) @s (\w+) (-?\d+)',ln):
             self.scores[m[2]]=int(m[3])+(self.scores.get(m[2],0) if m[1]=='add' else 0)
         elif m:=re.fullmatch(r'scoreboard players operation @s (\w+) (=|\+=) @s (\w+)',ln):
@@ -86,7 +107,10 @@ class Court:
             f'if entity @s[x={x+.5},y={y},z={z+.5},distance=..0.9] if loaded {x} {y} {z} '
             f'if block {x} {y-1} {z} minecraft:andesite if block {x} {y} {z} minecraft:air '
             f'if block {x} {y+1} {z} minecraft:air run function {NS}:{k}'),line
-        if self.scores[self.stage]==3 and self.scores[INPUT]==3:self.execute(k)
+        self.tick_at(0)
+    def tick_at(self, spot):
+        self.spot=spot
+        self.execute('player/'+self.realm)
         consume_request=f'scoreboard players set @a[scores={{{INPUT}=1..}}] {INPUT} 0'
         assert self.functions['tick'].splitlines()[-1]==consume_request
         if self.scores[INPUT]>0:self.scores[INPUT]=0
@@ -125,5 +149,34 @@ class ProtectedPaymentReproduction(unittest.TestCase):
                     fix.apply_at_court()
                     self.assertEqual(fix.witness(),(0,fix.gain,4,3,3,3))
                     self.assertEqual(fix.scores[INPUT],0)
+
+    def test_same_tick_lethal_landing_does_not_mutate_route_or_pay(self):
+        for realm in SCOPE:
+            for spot, old in ((1,1),(2,2),(0,3)):
+                with self.subTest(realm=realm, spot=spot):
+                    history = Court(realm,0,health=0,legacy_dispatch=True)
+                    fixed = Court(realm,0,health=0)
+                    for actor in (history,fixed):
+                        actor.scores.update({actor.stage:old, BOOTSTRAP_LEDGER:old-1, 'owzp_xp':old-1,
+                                             'owzp_lv':1 if old==1 else 2, 'owzp_pt':0 if old==1 else 1,
+                                             INPUT:3 if old==3 else 0})
+                    before=dict(fixed.scores)
+                    history.tick_at(spot)
+                    fixed.tick_at(spot)
+                    self.assertEqual(fixed.scores,before|{INPUT:0})
+                    self.assertEqual(fixed.stock,1)
+                    self.assertEqual(history.scores[history.stage],old+1)
+                    self.assertEqual(history.scores['owzp_xp'],old)
+                    self.assertEqual(history.scores['owzp_pt'],1 if old<=2 else 2)
+                    self.assertEqual(history.stock,0 if old==3 else 1)
+                    # After ordinary return and expiry, the same visit works.
+                    # A queued finish request was reset; opt in again to pay.
+                    fixed.health=20
+                    if old==3:
+                        fixed.tick_at(spot)
+                        self.assertEqual(fixed.stock,1)
+                        fixed.scores[INPUT]=3
+                    fixed.tick_at(spot)
+                    self.assertEqual((fixed.scores,fixed.stock),(history.scores,history.stock))
 
 if __name__=='__main__':unittest.main()

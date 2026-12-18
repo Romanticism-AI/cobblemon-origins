@@ -61,6 +61,7 @@ class NarrativeCoverage(unittest.TestCase):
                 self.assertEqual(rows['stormkeeper_shears']['firstRead']['state'],'recognized-in-sampled-slots')
                 self.assertEqual(rows['reedlock_poultice']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['stormfern_wrap']['firstRead']['state'],'split-recognition')
+                self.assertEqual(rows['blackglass_rivet']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['harmony_ribbon']['firstRead']['state'],'category-confusion')
                 self.assertEqual(rows['rift_ring']['firstRead']['state'],'recognized-in-sampled-slots')
                 self.assertEqual(rows['thermal_mantle']['firstRead']['state'],'split-recognition')

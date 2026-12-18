@@ -299,3 +299,9 @@ fracture and its in-game interpretation remain unverified. The exact
 archival Thermal Mantle study now uses broad folds instead of red
 pincers; a reviewer called it a hooded garment or figure. Those are
 improvements in silhouette, not approval of armor, art or item bindings.
+
+In a new exact comparison, the Blackglass Rivet's shallower diagonal
+tack version read as a metal fastener in light and dark. A new wider dome
+was mistaken for a hammer and stays outside the export. The selected
+study does not establish recognition as a rivet rather than a nail.
+It adds no optional route and overwrites no rendering or gameplay file.
