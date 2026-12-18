@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hunter, frostpine, workshops]
+        case: [hunter, frostpine, workshops, archive]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -69,6 +69,7 @@ jobs:
             hunter)   script=test_level_ten_talent.sh ;;
             frostpine) script=test_frostpine_foraging_walk.sh ;;
             workshops) script=test_mixed_workshop.sh ;;
+            archive)  script=test_archive_walk_to_border.sh ;;
             *) exit 64 ;;
           esac
           bash "world-zero/qa/gameplay/$script" "$d/base/ORIGINS-Private-Rehearsal.zip" \

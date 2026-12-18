@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto'
 import { createServer } from 'node:net'
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
-import { lstatSync, readFileSync, writeFileSync } from 'node:fs'
+import { lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { obstructedRespawn } from './obstructed_respawn.mjs'
@@ -67,6 +67,7 @@ import { stormcutHandline } from './stormcut_handline.mjs'
 import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
+import { verifyReviewedSix, requireSixRouteReceipts } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
@@ -80,7 +81,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -92,6 +93,8 @@ assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
+const sixNative=verifyReviewedSix({selected:reviewedSixNativeOnly,source:hash,
+  read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 if (mixedWorkshopOnly || forgeSampleOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
@@ -142,7 +145,7 @@ if(whiteoutLeeLoopOnly) {
   assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.-5.mca`))).digest('hex'),whiteoutLeeSha)
   whiteoutLeeRoute=JSON.parse(readFileSync(whiteoutLeeMarker,'utf8'))
-} else {
+} else if (!reviewedSixNativeOnly) {
   assert.throws(()=>lstatSync(whiteoutLeeMarker),{code:'ENOENT'},'private Whiteout baffle requires focused mode')
 }
 const deadiceMarker=input('Frostpine-Deadice-Fan-Trail.json')
@@ -153,7 +156,7 @@ if(frostpineDeadiceOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-3.-1.mca`))).digest('hex'),deadiceSha)
   deadiceRoute=JSON.parse(readFileSync(deadiceMarker,'utf8'))
-} else {
+} else if (!reviewedSixNativeOnly) {
   assert.throws(()=>lstatSync(deadiceMarker),{code:'ENOENT'},'private terrain requires focused mode')
 }
 const foragingPlanFile=input('Frostpine-Foraging-Plan.json')
@@ -181,7 +184,7 @@ if (ashfordShaleOnly) {
   assert.equal(ashfordShalePlan.candidate_region_sha256,ashfordShaleRegion)
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.1.mca`))).digest('hex'),
     ashfordShaleRegion)
-} else {
+} else if (!reviewedSixNativeOnly) {
   assert.throws(()=>lstatSync(ashfordShaleMarker),{code:'ENOENT'},'private Ashford geometry requires its explicit QA mode')
 }
 
@@ -251,10 +254,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!reviewedSixNativeOnly) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),reviewedSixNativeOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -266,7 +269,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),reviewedSixNativeOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -900,6 +903,27 @@ try {
       waitUntil,confirmStance,plan:foragingPlan})
     await quitBot(bot,bot.username)
   }
+  if (reviewedSixNativeOnly) {
+    const gates=async()=>({room:await score('#armed','ocs_ctl'),survey:await score('#survey','owsuv_gate')})
+    const core={command,score,check:assert.ok,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length}
+    const gatesBefore=await gates()
+    assert.deepEqual(gatesBefore,{room:0,survey:0})
+    const a=await adopt(...realms[0])
+    const frostpine=await frostpineDeadice({...core,bot:a.bot,plan:sixNative.frostpine})
+    const whiteout=await whiteoutLeeLoop({...core,bot:a.bot,rows:sixNative.whiteout})
+    await quitBot(a.bot,a.bot.username)
+    const m=await adopt(...realms[2])
+    const ashford=await emberShaleBench({...core,bot:m.bot,plan:sixNative.ashford})
+    await quitBot(m.bot,m.bot.username)
+    requireSixRouteReceipts(frostpine,whiteout,ashford)
+    assert.deepEqual(await gates(),gatesBefore)
+    receipt.checks.reviewedSixNative={
+      sameDisposableInstance:true,realmProfiles:['Articuno Hunter','Moltres Mage'],
+      samePlayerCrossedKingdoms:false,independentlyPlacedSections:['Frostpine','Whiteout','Ashford'],
+      exactChangedRegions:sixNative.exactChangedRegions,loadedCanonicalVanillaPacks:sixNative.loadedCanonicalVanillaPacks,
+      optionalPacksLoaded:false,roomAndSurveyGatesOff:true,frostpine,whiteout,ashford,
+    }
+  }
   if(frostpineDeadiceOnly) {
     const {bot}=await adopt(...realms[0])
     receipt.checks.frostpineDeadice={candidateRegionSha256:deadiceSha,
@@ -1510,6 +1534,7 @@ try {
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
   if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
   if (overlapReview) assert.equal(receipt.checks.reviewedOverlayPlay?.concurrentlyArmed,true,'actual concurrent activation is required')
+  if (reviewedSixNativeOnly) receipt.checks.reviewedSixNative.entryGatesDisarmed = true
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")

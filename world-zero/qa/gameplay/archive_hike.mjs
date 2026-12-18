@@ -48,7 +48,9 @@ export function groupHike(rows,maxSpan=18,breakpoints=new Set()) {
 
 export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,check,waitUntil,confirmStance}) {
   check(Object.hasOwn(realms,realm),'named reviewed Archive travel realm')
-  return walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance})
+  // Settle toward the native tile center before long-run checkpoints. A bot
+  // that stops near the edge can drift during the confirming server round trip.
+  return walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,settleTolerance:.22})
 }
 
 export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,

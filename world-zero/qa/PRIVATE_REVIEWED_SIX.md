@@ -40,3 +40,31 @@ standalone fixtures only, not a combined play run. Compatibility here is
 voxel/anchor/codec evidence, not simultaneous activation, authenticated
 Cobblemon interactions, live economic or dungeon acceptance, or visual
 quality. Do not use the archive as a deployment or production world.
+
+## Explicit geometry-only native regression
+
+The six-region candidate is still not eligible for any general runner mode.
+This separate disposable Vanilla 1.21.1 test pins the exact rehearsal
+`55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453` and
+its independent composition proof. It checks the literal six changed region
+digests, every region's manifest digest, the unchanged level metadata, and
+all 18 unchanged canonical packs. Staging omits only Cobblemon Field Signs
+as in other Vanilla fixtures; all 17 expected canonical packs must remain.
+No optional gameplay pack can be loaded by this test.
+
+```sh
+bash world-zero/qa/gameplay/test_reviewed_six_native.sh \
+  EXACT_SIX_REHEARSAL EXACT_SIX_PROOF EXACT_TRIPLE_REHEARSAL HOSTED_865E \
+  WHITEOUT_ORIGINAL_SIGNED_APPROACH_JSON ASHFORD_ORIGINAL_BENCH_PLAN_JSON \
+  NEW_NATIVE_REPORT_JSON PINNED_MOJANG_1_21_1_JAR --accept-eula-for-this-fixture
+```
+
+Only ordinary Adventure entry is enabled. One Articuno Hunter follows the
+two Frostpine trails and the independent Whiteout exterior/interior loop;
+a separate Moltres Mage walks both Ashford paths out and back. Each case
+has exactly one declared operator placement at its own verified start.
+Subsequent moves are real controls, and server-confirmed route ends and a
+complete nonempty receipt are required. This is one disposable server, not
+one player crossing kingdoms. No claims of graphical quality, live
+Cobblemon, authenticated play, spawn registration, dungeon or reward play,
+or deployment. Only use the EULA flag after approval for that exact fixture.

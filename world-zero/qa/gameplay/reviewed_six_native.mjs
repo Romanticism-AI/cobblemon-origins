@@ -1,0 +1,73 @@
+// An explicit private geometry regression, not an admission in reviewed_rehearsals.json.
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+
+export const SIX='55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453'
+const geometry='c3397bf0191f4839b7a52561191ab48457960c504cfee77deac7ee6ec09c3664'
+const pinnedRegions=Object.freeze({
+  'region/r.-2.-5.mca':'2f24620b5fe62a8dae1258286400a71e7cfe2a145ae8c93ef495fff030cc14a8',
+  'region/r.-2.1.mca':'2f2f31ef1864fe90c290a56e0a03af61a9947613b5f1d43d12372566e99f0126',
+  'region/r.-3.-1.mca':'54b071e78ddecaf8b3c55dbc7f5275268b29f7318914e6a34c1be31f113c5f71',
+  'region/r.-3.-4.mca':'332da3949280c72c376ff2d40099fed4b7e62112dbbd87a18eec02d8d8ac36e4',
+  'region/r.0.4.mca':'cbcfc07904afb9f2a105dd5f2a1da98b9a9afccbe905c14bdf6bf4a0e8cb134a',
+  'region/r.4.-2.mca':'4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a',
+})
+const dataPins=Object.freeze({
+  'World-Region-SHA256.json':'168a28991b1fe7dd16d4b58410466be994242b43ecd63fae241cf9aa6db5bb81',
+  'Region-Preview-Verification.json':'02f82c6e075a558084a5359cf0fcf9161c14429fbb65763ac251ceff847a7c9e',
+  'Trial-Verification.json':'08e5d73557c144f8302e39a41cbf0ec9eb8f441dde5ae8b31e8e1657a4ad7b5d',
+  'Frostpine-Deadice-Fan-Trail.json':'9e4cce3377247e5245a6cca94ae444a9566c56c9ec0d80dd8a8837913fd68713',
+  'Whiteout-Lee-Baffle-Trail.json':'d1871fa6d1ace27a78f40630510aad8b1c1e4ce71577ee5f8954d106d9eb20ea',
+  'Ashford-Shale-Bench-Proof.json':'8169c3a0bef0568cf6c60ba391dc2f13fcb8fb93ff8fa6b43585b5bf8f64874e',
+})
+const sha=b=>createHash('sha256').update(b).digest('hex')
+
+export function verifyReviewedSix({selected,source,read,list,world}) {
+  assert.equal(source===SIX,selected,'exact six-region save requires its own focused QA mode')
+  if(!selected) return
+  const parsed={}
+  for(const [name,pin] of Object.entries(dataPins)) {
+    const bytes=read(name)
+    assert.equal(sha(bytes),pin,'exact six-region fixture member '+name)
+    parsed[name]=JSON.parse(bytes)
+  }
+  const lineage=parsed['World-Region-SHA256.json']
+  assert.equal(lineage.source_archive_sha256,geometry)
+  assert.equal(parsed['Region-Preview-Verification.json'].private_six_region_optional_review,true)
+  assert.equal(parsed['Region-Preview-Verification.json'].native_minecraft_decode,true)
+  assert.equal(parsed['Trial-Verification.json'].private_six_region_not_launch_approved,true)
+  assert.equal(sha(read(world+'/level.dat')),'e2e2bbd034917db90ce20875a3c7a8a52c97b151089e2121c87f5fd2d21b80c0')
+  for(const [name,pin] of Object.entries(pinnedRegions)) assert.equal(lineage.regions[name],pin)
+  assert.equal(Object.keys(lineage.regions).length,42)
+  assert.deepEqual(list(world+'/region').sort(),Object.keys(lineage.regions).map(n=>n.slice(7)).sort())
+  for(const [name,pin] of Object.entries(lineage.regions))
+    assert.equal(sha(read(world+'/'+name)),pin,'exact native region '+name)
+  const original=parsed['Trial-Verification.json'].pack_sha256
+  assert.equal(Object.keys(original).length,18)
+  const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')
+  assert.equal(names.length,17)
+  assert.deepEqual(list(world+'/datapacks').sort(),names.sort(),'no optional or native packs may load')
+  for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),original[n],'unchanged canonical pack '+n)
+  return {frostpine:parsed['Frostpine-Deadice-Fan-Trail.json'],
+    whiteout:parsed['Whiteout-Lee-Baffle-Trail.json'],ashford:parsed['Ashford-Shale-Bench-Proof.json'],
+    exactChangedRegions:pinnedRegions,loadedCanonicalVanillaPacks:names.length}
+}
+
+export function requireSixRouteReceipts(frostpine,whiteout,ashford) {
+  assert.equal(frostpine.outward.walkedEdges,94)
+  assert.equal(frostpine.returned.walkedEdges,145)
+  assert.equal(frostpine.forcedCorrections,0)
+  assert.equal(frostpine.outlook.firstHit,true)
+  assert.equal(whiteout.outward.walkedEdges,72)
+  assert.equal(whiteout.returned.walkedEdges,72)
+  assert.equal(whiteout.forcedCorrections,0)
+  assert.equal(whiteout.interior.walkedAllThreeRooms,true)
+  assert.equal(whiteout.interior.usedSeparateReturnMouth,true)
+  assert.equal(whiteout.interior.midWalkCorrections,0)
+  assert.equal(Object.keys(whiteout.exteriorSightlines).length,6)
+  assert.equal(ashford.forcedMovesAfterSetup,0)
+  assert.equal(ashford.verifiedFootprintCells,9)
+  assert.equal(ashford.verifiedClearBlocks,3)
+  assert.deepEqual([ashford.routes.east_outbound.outbound.blocks,ashford.routes.east_outbound.return.blocks,
+    ashford.routes.west_outbound.outbound.blocks,ashford.routes.west_outbound.return.blocks],[42,42,53,53])
+}
