@@ -181,3 +181,25 @@ seed, and stores item names in a separate key. The renderer does not
 load a client or make an art decision. Show only the PNG on first read;
 use the key afterwards instead of putting tooltips or intended classes
 beside the drawing.
+
+Workshop candidates remain separated from the existing registered visuals.
+After hardware was read as a hammer or a key, the alternate Rivet uses
+a broader low-profile cap and a short angled shank. The alternate
+Poultice is a square folded pad with herb filling and a loose thread,
+rather than a standalone green leaf. These changes are hypotheses for a
+later unlabelled read, not a pack assignment.
+
+In the fourth unlabelled sample, both the promoted Wading Boots and the
+archived blue broth were recognized on both backgrounds. A fuller
+outline improved the buckler from apparent fangs to a shield-shaped
+badge, but not clearly held equipment. Several alternates still failed
+their exact category: the microphone looked like a key, the Rivet
+looked like a hammer, and the padded Poultice looked coiled. They are
+kept as design comparisons, not automatic replacements.
+
+Coal Ember and Copper were another close native cutout (88.9%).
+The ember now stands on a tall dark fractured profile with an exposed
+warm core. Copper retains a low gangue seam. The same alpha diagnostic
+now reports 60.0% for the pair without changing either historical code
+or assigning a modern Numel drop. Naming recognition and source
+geometry remain separate from that numeric check.

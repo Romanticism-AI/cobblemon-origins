@@ -49,3 +49,35 @@ has a proposed Articuno habitat; some also have another proposed realm.
 Realm totals overlap and their medians are not weighted by actual ecology.
 This evaluates the rates alone, not encounters per hour, live spawn rates,
 market value, approved new drops or a pity rule. Nothing is granted.
+
+### Early Articuno: availability before rarity
+
+The 13 missing literal rows are F001–F013. The compact approved notes
+name Pidgey's Colored Feather and Amber Plumage and Bergmite's Glacial
+Shard, but names alone do not grant a runtime ID, category or number.
+An archival appendix and prior design notes need reconciliation before
+assigning the Pidgey rarities; some appendix rows are old spellings,
+not confirmation of current names. Don't silently fill a missing rate.
+
+Cleffa's Fallen Star and Chingling's Resonant Orb are useful
+**historical-label candidates** for a later availability test because
+their geometry is early (165 and 294 dry steps from Stillwing). Neither
+is an approved quantitative row, a new item, or a claim that an eligible
+battle exists. For illustration only, if every five minutes offers an
+independent chance of an eligible win, six such wins per hour in
+expectation at 5% rare chance means 200 minutes to the first rare on
+average, with the 90th percentile at 455 minutes. At three expected
+wins per hour, those become 400 and 920 minutes. Count real encounter
+contention and eligible victory before choosing rates; a required rare
+must not be an early progression gate.
+
+One optional sink to test later is a cosmetic field-journal mark at the
+Trail Desk after consenting to spend exactly one already-owned
+authenticated common. No first rare, repeatable reward, XP, tool tier,
+skill or level-10 access should be required or granted. Neither the
+pilot loot nor the sink is active or implemented by this recommendation.
+
+Reproduce the hypothetical availability table with
+`python world-zero/wildlife/audit_rare_availability.py`. It has no
+game-data input, provider interface or RNG. Missing eligible access
+reports no finite time instead of a false zero-minute outcome.

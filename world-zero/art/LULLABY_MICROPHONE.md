@@ -43,3 +43,13 @@ model. A tilted version and an offset-grille side study explore more
 visible mesh and one dominant yoke ear to remove the trophy symmetry.
 They stay candidates, not a substitute for the existing real model,
 and the preview-only selector remains unassigned to gameplay.
+
+A separate stance of the exact same geometry, atlas and camera tests only
+the GUI rotation: `[12,28,-31]` versus `[8,8,-55]`. The latter exposes
+13.5% more projected grille area **before occlusion** in the orthographic
+studio setup, with no hand or ground transform changes. The yoke can
+still look mace-like in a tiny slot. The optional review script
+`lullaby_gui_review.py` writes a standalone JSON from the one pinned
+editable ZIP. It verifies reverse byte equality after changing those
+three numbers and produces no pack, issue command, carrier or live
+selector. The comparison is not a Minecraft-client render or approval.

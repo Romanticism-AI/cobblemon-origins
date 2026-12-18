@@ -45,3 +45,26 @@ PYTHONPATH=world-zero:world-zero/qa/gameplay:world-zero/wildlife:world-zero/qa/e
 
 The program will refuse a different ZIP even if it has the same name.
 A named route pair is not proof of any nearby map art or live ecology.
+
+### Hold Moltres shelf: visual review rejected two changes
+
+Fixed player-eye stock Blender renders, not Minecraft screenshots,
+showed the road-edge turn but not a readable habitat. An eight-block
+same-height material experiment protected the existing bed, retreat
+and eye rays, but the basalt blended into the road and the ash read
+as isolated tiles. A separate supported Lee Rib added 34 dry blocks
+in 21 occupied columns while preserving all earlier voxels and the
+same route, resources and sight-line witnesses. It still looked like
+a stray projection from the road and crowded the observer's view.
+Neither experiment belongs in the baseline build. Find a continuous
+natural backdrop or stronger route-side landform; do not mistake an
+identical block ray, a material swap, or a small overlay for quality.
+
+A follow-up scan of the 20–45% bracket examined 76 dry alternatives at
+17 signed road ties. The best dark backdrop visible from the stance
+comprised two connected columns, and no dark backdrop had actual visible
+voxels from both road approaches. The best separate fallback had a
+bounded 11-step refuge and ample resource separation, but the same
+visual problem. Keep this stretch a passage for now. A future proposal
+should use a larger, physically rooted drainage/cut shape with a visible
+approach, not rotate the hunt to another bland bed or add a waypoint.

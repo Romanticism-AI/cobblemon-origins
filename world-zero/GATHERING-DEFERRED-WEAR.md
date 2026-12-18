@@ -18,3 +18,13 @@ after its first accepted hit. It checks zero wear, zero Timber, zero residual
 hits, and no resource cooldown before proceeding to the full-inventory and
 paid-service controls. The cooperative summary rejects a receipt missing
 this observed expiration.
+
+The exact paired review also verifies both static denial boundaries at each
+of the six existing Frostpine/Stormfern nodes and each Q1–Q3 inventory
+delivery: insufficient durability cannot open or mutate a lease; a full
+output inventory with enough durability cannot overwrite stock, debit
+wear, deplete the node, release ownership or extend the existing lease.
+It checks all 36 ordinary inventory positions and intentionally rejects
+mutations that refresh the lease before capacity denial or skip the Q3
+occupied-slot guard. This is compiled-command analysis, not a new native
+combined test or permission to co-mount independently pinned variants.

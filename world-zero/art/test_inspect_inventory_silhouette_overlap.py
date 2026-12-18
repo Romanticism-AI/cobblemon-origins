@@ -30,13 +30,13 @@ class NativeOverlapChecks(unittest.TestCase):
             self.assertFalse(proof['kindOrArtApprovalInferred'])
             self.assertLessEqual(len(proof['shortlist']),4)
 
-    def test_two_explicit_revised_pairs_do_not_restore_the_confusable_cutouts(self):
+    def test_explicit_revised_pairs_do_not_restore_the_confusable_cutouts(self):
         data={row[0]:row[2:4] for row in (*STUDIES,*DROP_STUDIES,*PREP_STUDIES)}
         def mask(key):
             stream=BytesIO()
             glyph(*data[key]).save(stream,format='PNG')
             return alpha_mask(stream.getvalue())
-        for a,b in (('squirtle_hull','trail_cake'),('cuero_tratado_i','tejido_i')):
+        for a,b in (('squirtle_hull','trail_cake'),('cuero_tratado_i','tejido_i'),('coal_ember','copper')):
             with self.subTest(a=a,b=b):
                 self.assertLess(near_overlap(mask(a),mask(b))[0],.78)
 

@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from hashlib import sha1, sha256
 from io import BytesIO
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 import json
 import random
@@ -62,7 +62,7 @@ def export(studies,reference,output,keys,seed):
         drawings={}
         for key in keys:
             row=exact['items'][key]
-            member=Path(row['file'])
+            member=PurePosixPath(row['file'])
             if '..' in member.parts or member.parts[:1]!=('sprites',) or member.name!=key+'_16.png':
                 raise ValueError('invalid exact study member')
             if z.getinfo(str(member)).file_size>4096:

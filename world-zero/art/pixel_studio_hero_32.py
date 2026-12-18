@@ -1,4 +1,4 @@
-"""Two independent 32px art studies: never resized from the 16px assets."""
+"""Independent 32px art studies: never resized from the 16px assets."""
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -111,9 +111,49 @@ WICKGLASS_PAL={'b': '#805437',
  'v': '#91689b',
  'w': '#efc8dd'}
 
+# F002 three-quarter view, not a rescaled frontal plate.
+MICROPHONE={2: ((17, 'ddddd'),),
+ 3: ((15, 'ddhhhidd'),),
+ 4: ((14, 'dhhhiiidd'),),
+ 5: ((13, 'dhhiiiiidd'),),
+ 6: ((13, 'dihhgssiidd'),),
+ 7: ((13, 'dihssssgidd'),),
+ 8: ((8, 'dd'), (13, 'dihgggssidd')),
+ 9: ((7, 'dpd'), (13, 'dihssssgidd')),
+ 10: ((7, 'dprd'), (13, 'dihssssgidd')),
+ 11: ((7, 'dprd'), (13, 'dihgggssidd')),
+ 12: ((7, 'drrd'), (13, 'dihssssgidd')),
+ 13: ((7, 'drrd'), (13, 'dihssssgidd')),
+ 14: ((8, 'dprd'), (13, 'dihggiiiwd')),
+ 15: ((8, 'drrd'), (13, 'diiiwwwwdd'), (24, 'dd')),
+ 16: ((8, 'drrd'), (13, 'diwwwwdddmd')),
+ 17: ((9, 'dprddwwrrmd'),),
+ 18: ((9, 'drprrrrmmdd'),),
+ 19: ((10, 'drrpmmmd'),),
+ 20: ((11, 'dwwgmwd'),),
+ 21: ((11, 'dgmmmsdd'),),
+ 22: ((11, 'dgmmmsdd'),),
+ 23: ((10, 'dgmmmsdd'),),
+ 24: ((10, 'dgmmmsdd'),),
+ 25: ((10, 'dsmmmsd'),),
+ 26: ((10, 'dsmmmsd'),),
+ 27: ((9, 'dsmmmsd'),),
+ 28: ((9, 'drmmrdd'),),
+ 29: ((9, 'dddddd'),)}
+MICROPHONE_PAL={'d': '#372a3a',
+ 'g': '#89667c',
+ 'h': '#eedabb',
+ 'i': '#cfb79c',
+ 'm': '#784f66',
+ 'p': '#ca879e',
+ 'r': '#9d5a73',
+ 's': '#594055',
+ 'w': '#9f7760'}
+
 HERO=(('ribshell_buckler','Ribshell Buckler',GUARD,GUARD_PAL,EQUIPMENT),
       ('rootweave_shears','Rootweave Shears',SHEARS,SHEARS_PAL,DAILY_STUDIES),
-      ('wickglass_lantern','Wickglass Lantern',WICKGLASS,WICKGLASS_PAL,EQUIPMENT))
+      ('wickglass_lantern','Wickglass Lantern',WICKGLASS,WICKGLASS_PAL,EQUIPMENT),
+      ('lullaby_microphone','Lullaby Microphone',MICROPHONE,MICROPHONE_PAL,EQUIPMENT))
 
 
 def paint32(rows,palette):
@@ -131,7 +171,7 @@ def paint32(rows,palette):
     return art
 
 
-def presentation(out,*,same_view=False):
+def presentation(out,*,same_view=False,microphone=False):
     out.mkdir()
     board=Image.new('RGB',(840,511),'#242d2f'); d=ImageDraw.Draw(board)
     font=ImageFont.truetype('DejaVuSans.ttf',13)
@@ -144,8 +184,9 @@ def presentation(out,*,same_view=False):
         high[k]=hero=paint32(rows,pal)
         hero.save(out/(k+'_32.png'))
         report[k]={'size':[32,32],'independentManualRows':True,'slotComparisonNearestAt16':True,
-                   'sameViewAcrossSizes':k!='ribshell_buckler','changesAnyHeldMesh':False}
-    for i,(k,name,rows,pal,old_group) in enumerate(HERO[1:] if same_view else HERO[:2]):
+                   'sameViewAcrossSizes':k not in ('ribshell_buckler','lullaby_microphone'),'changesAnyHeldMesh':False}
+    chosen=HERO[-1:] if microphone else (HERO[1:3] if same_view else HERO[:2])
+    for i,(k,name,rows,pal,old_group) in enumerate(chosen):
         _,_,a,b,_=next(x for x in old_group if x[0]==k)
         native=glyph(a,b)
         hero=high[k]
@@ -166,7 +207,8 @@ def presentation(out,*,same_view=False):
         annotation={
             'ribshell_buckler':'Escudo: reverso a 16 px, frente a 32 px.',
             'rootweave_shears':'Tijeras: misma vista diagonal, sin cambio de modelo.',
-            'wickglass_lantern':'Farol: misma vista; a 16 px la llama se lee mejor.'
+            'wickglass_lantern':'Farol: misma vista; a 16 px la llama se lee mejor.',
+            'lullaby_microphone':'Frente a 16 px; vista de tres cuartos a 32 px.'
         }[k]
         d.text((x+15,427),annotation,font=font,fill='#c7d2d1')
     d.text((25,483),'Borradores de arte de inventario: sin pack, modelo, cambios de equipo ni captura de cliente.',font=font,fill='#cbd3d1')
@@ -176,5 +218,7 @@ def presentation(out,*,same_view=False):
 
 if __name__=='__main__':
     a=ArgumentParser(description=__doc__);a.add_argument('output',type=Path)
-    a.add_argument('--same-view',action='store_true')
-    p=a.parse_args();presentation(p.output,same_view=p.same_view)
+    views=a.add_mutually_exclusive_group()
+    views.add_argument('--same-view',action='store_true')
+    views.add_argument('--microphone',action='store_true')
+    p=a.parse_args();presentation(p.output,same_view=p.same_view,microphone=p.microphone)
