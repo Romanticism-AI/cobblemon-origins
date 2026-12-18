@@ -46,9 +46,9 @@ public final class GuardianEvidence {
     record Active(Binding run, Map<UUID,PlayerSession> players, BattleIdentity identity) {
         Active { players=Map.copyOf(players); }
     }
-    static Active takeTerminal(Map<UUID,Active> active,UUID key,Object exactBattle) {
+    static Active takeTerminal(Map<UUID,Active> active,UUID key,Object exactBattle,Object registered) {
         var current=active.get(key);
-        if(current==null||exactBattle==null||current.identity.battle()!=exactBattle)return null;
+        if(current==null||exactBattle==null||registered!=exactBattle||current.identity.battle()!=exactBattle)return null;
         active.remove(key); // an authentic terminal event consumes the handoff even on denial
         return current;
     }
@@ -56,6 +56,7 @@ public final class GuardianEvidence {
     private final Authority host;
     private final Class<?> wildType, playerType, startEvent, endEvent;
     private final Field playerListener, listenerConnection;
+    private final Method registeredBattle;
     private final List<Runnable> close = new ArrayList<>();
 
     private GuardianEvidence(Authority host, ClassLoader l) throws ReflectiveOperationException {
@@ -64,6 +65,8 @@ public final class GuardianEvidence {
         playerType = Class.forName("com.cobblemon.mod.common.battles.actor.PlayerBattleActor", false, l);
         startEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleStartedEvent$Post",false,l);
         endEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleEndedEvent",false,l);
+        registeredBattle=Class.forName("com.cobblemon.mod.common.battles.BattleRegistry",false,l)
+            .getMethod("getBattle",UUID.class);
         playerListener=Class.forName("net.minecraft.class_3222",false,l).getField("field_13987");
         listenerConnection=Class.forName("net.minecraft.class_8609",false,l).getDeclaredField("field_45013");
         if(!listenerConnection.trySetAccessible()) throw new IllegalAccessException("native session evidence unavailable");
@@ -152,7 +155,8 @@ public final class GuardianEvidence {
             Object b=call(event,"getBattle");
             UUID id=id(b,"getBattleId");
             if(!valid(id) || !yes(b,"getEnded"))return;
-            Active match=takeTerminal(battle,id,b); // a foreign same-ID event cannot consume the live battle
+            // The pinned terminal signal fires before registry close; absent/replaced entries confer no authority.
+            Active match=takeTerminal(battle,id,b,registeredBattle.invoke(null,id));
             if(match==null)return;
             if(!(call(event,"getResult") instanceof Enum<?> result) || !"VICTORY".equals(result.name())
                 || !yes(event,"isPvW") || !yes(b,"isPvW") || !yes(event,"getWasVictory")

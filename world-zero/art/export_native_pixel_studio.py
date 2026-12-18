@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'stormfern_wrap':('64d3f0357891d788c040512d6b246f20403c2eb5c6dca9a7a3fb5449ac9e2bfc',
+                      'split-recognition', 'A blunt green bundle, but rolled leaves were a stronger read than cloth.'),
     'reedlock_poultice':('c23aa2643058ddceca35639d3ec837565994aff380c25d26b7bec92b81c4d300',
                         'split-recognition', 'One blind reader saw folded cloth; the dark slot still suggested food wrap.'),
     'stormkeeper_shears':('0f3888d2180d6184d94b02c4e3acc4cd6fc052af1b0565095448b9cc95f836e4',
@@ -71,6 +73,7 @@ def build(output):
     chosen={n:alternates[alt] for n,alt in {
         'frostpine_timber':'frostpine_timber','wickglass_lantern':'wickglass_lantern_clear_loop',
         'loom_bow_pull2':'loom_bow_pull2','reedlock_poultice':'reedlock_poultice_folded_compress',
+        'stormfern_wrap':'stormfern_wrap_short_roll',
     }.items()}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:

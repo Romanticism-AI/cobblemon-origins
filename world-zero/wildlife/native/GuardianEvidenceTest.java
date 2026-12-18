@@ -50,8 +50,10 @@ public final class GuardianEvidenceTest {
     expect(!identity.same(new BattleIdentity(battle,new Object(),mon,original)),"wild actor replaced");
     var matches=new HashMap<UUID,Active>();
     matches.put(event,new Active(r,Map.of(u(1),unchanged),identity));
-    expect(takeTerminal(matches,event,new Object())==null && matches.containsKey(event),"foreign same UUID cannot consume");
-    expect(takeTerminal(matches,event,battle)!=null && takeTerminal(matches,event,battle)==null,"exact terminal consumed once");
+    expect(takeTerminal(matches,event,new Object(),battle)==null && matches.containsKey(event),"foreign same UUID cannot consume");
+    expect(takeTerminal(matches,event,battle,null)==null && matches.containsKey(event),"closed registry entry cannot consume");
+    expect(takeTerminal(matches,event,battle,new Object())==null && matches.containsKey(event),"replaced registry entry cannot consume");
+    expect(takeTerminal(matches,event,battle,battle)!=null && takeTerminal(matches,event,battle,battle)==null,"registered exact terminal consumed once");
     var mutable=new HashSet<>(solo);
     var copied=new Proof(p.eventId(),p.encounterId(),p.actor(),p.phase(),p.source(),p.observedAt(),p.guardianEntity(),mutable);
     mutable.add(u(2));

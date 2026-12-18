@@ -272,3 +272,10 @@ overlapping pale folds, a dark hem and a small herb seam. A blind reader
 saw a folded pad or roll of cloth rather than a green leaf, but called
 it food-wrap-like on dark; this is mixed, not a passed medical icon.
 No optional route or older archived fixture is modified by this study.
+
+Stormfern Wrap is now shown as a darker, blunt plant-fiber roll in the
+studio export, distinct from the folded pale Reedlock pad. The thinner
+diagonal study read as a pencil; the new one read as rolled leaves or a
+green tied bundle. Recognizing the material as cloth is still uncertain,
+so the rated study remains non-installable and the exact 423241 item
+art and optional routes remain unchanged.

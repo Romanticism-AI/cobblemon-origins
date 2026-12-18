@@ -1,0 +1,34 @@
+{
+  "schema": "origins/cinderline-apron-native-lifecycle-evidence/1",
+  "runtime": "Vanilla Java 1.21.1",
+  "joinedPlayers": 0,
+  "terrainSHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "candidateSHA256": "62c44cc12bc7c1e2ef5add0cd20523eaa034c2b98846b494e17c1fab403f91ac",
+  "manualPlaceInvocations": 2,
+  "exactMountedDisplayCountAfterPlace": [
+    1,
+    1
+  ],
+  "expectedVisibleLines": [
+    "CINDERLINE",
+    "QUARRY",
+    "< UPHILL"
+  ],
+  "nativeTextAndAttributesConfirmed": true,
+  "nativeDisplayIdentityConfirmed": true,
+  "manualRemoveInvocations": 1,
+  "afterRemovalLiveOwnedDisplayCount": 0,
+  "afterRemovalLiveUnrelatedMarkerCount": 1,
+  "scopeTicketReleased": true,
+  "allDimensionsSaved": true,
+  "afterSaveOwnedDisplayCount": 0,
+  "afterSaveUnrelatedMarkerCount": 1,
+  "readbackSeparateFromOriginalLiveReceipt": true,
+  "firstReaderError": "Unexpected zero-byte non-target native entity region; the original receipt was preserved.",
+  "originalLiveReceiptSHA256": "630a84545a4ed6373d58a9fb967c71b05a1de18db4ddcaab5eaa10c0d8af29f9",
+  "originalConsoleSHA256": "99e89ab77a9aea4f18c904707482c0fb3a3050f040c99e35393b52150e4a6ef5",
+  "detachedSavedReadbackSHA256": "2c8e3f4e599aaa2e0267dc6b12bed5854fcbd8a7ddb428991d52b293a64b7ac0",
+  "clientRendered": false,
+  "playerWayfindingProven": false,
+  "deployed": false
+}

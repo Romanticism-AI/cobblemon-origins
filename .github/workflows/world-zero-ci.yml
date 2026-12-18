@@ -227,7 +227,9 @@ jobs:
             --output "$B/loader.jar"
           echo "ea300b841949a290641db8c137e3da205462a089a7472d8f1657179fd23bcf4a  $B/loader.jar" | sha256sum -c -
           python3 "$S/build_private.py" --loader "$B/loader.jar" --javac "$(command -v javac)" --out "$B/private-guardian-OFF.jar"
-          javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" "$S"/*.java
+          # The direct native NPC probe has a separate Cobblemon/Minecraft ABI classpath.
+          javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" \
+            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,WildDropEndObserver}.java
           for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest; do
             java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
           done

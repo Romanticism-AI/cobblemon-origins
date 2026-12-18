@@ -26,6 +26,7 @@ def verify(cobblemon,minecraft,javap):
     end=battle.split('public final void end();',1)[1].split('public final void sendUpdate',1)[0]
     event=dump(cobblemon,pkg+'api.events.battles.BattleEndedEvent')
     start=dump(cobblemon,pkg+'api.events.battles.BattleStartedEvent$Post')
+    registry=dump(cobblemon,pkg+'battles.BattleRegistry')
     entity=dump(cobblemon,pkg+'entity.pokemon.PokemonEntity')
     battle_mon=dump(cobblemon,pkg+'battles.pokemon.BattlePokemon')
     checks=(
@@ -35,6 +36,7 @@ def verify(cobblemon,minecraft,javap):
         (event,('getBattle();','getWasVictory();','getWasCapture();','getWasForfeit();','getWasFled();',
                 'getWasStopped();','getForfeitedBy();')),
         (start,('getBattle();',)),
+        (registry,('public static final com.cobblemon.mod.common.api.battles.model.PokemonBattle getBattle(java.util.UUID);',)),
         (entity,('Pokemon getPokemon();', 'boolean isUncatchable();', 'boolean isBattleClone();')),
         (battle_mon,('getOriginalPokemon();','getFaintedAt();','getHealth();','getFacedOpponents();')),
         (dump(minecraft,'net.minecraft.class_3222'),('class_3244 field_13987;',)),
