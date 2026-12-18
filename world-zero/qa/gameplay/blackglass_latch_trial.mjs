@@ -3,9 +3,10 @@ import {createHash} from 'node:crypto'
 import {walkDryTrail} from './archive_hike.mjs'
 export const marker='Blackglass-Hoist-Mechanical-Route.json'
 export const PACK='ORIGINS-Blackglass-Hoist-Latch-OFF.zip'
+export const MOVEMENT_SCOPE='Blackglass Hoist west approach, chamber circuit and independent east egress'
 export const SOURCE='865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6'
-const PLAN='00f41f63b92cb337b3a164b202ec6da1fc1a7432b515765973c38981c3c5323b'
-const ADDON='133d61e439257360627ebdfefef5edf5f7931cc7b44c98b46f3859f0c0ab2ae1'
+const PLAN='af26873de1a9524dd8a4311301ffd38563519bf88d1556e8ecbac102560932bb'
+const ADDON='b0d0513facd531c7aaeb33fe505085257a6e1692e3a004e4cb20e15667303723'
 const NS='origins_blackglass_latch'
 const keys=['owzp_class','owzp_lv','owzp_xp','owzp_pt','owsuv_step','owxw_r3','owxw_xp_step','owrh_uses3',
   'owz_realm','owpa_home','ocs_nonce','ocs_stage','ocs_seen']
@@ -46,7 +47,13 @@ export function verifyBlackglassLatch({selected,source,world,exists,read,list}) 
 const state=(bot,score)=>Promise.all(keys.map(k=>score(bot.username,k)))
 const progression=async(bot,score)=>Promise.all(
   ['owhl_stage','owhl_slots','owhl_mass'].map(async k=>(await score(bot.username,k))??0))
-const inv=b=>JSON.stringify(b.inventory.items().map(i=>[i.slot,i.name,i.count,i.nbt??null,i.componentMap?Array.from(i.componentMap):null]))
+// Insertion order in the network component Map can change on an ordinary reconnect.
+export function blackglassInventorySignature(items) {
+  const entries=items.map(i=>[i.slot,i.name,i.count,i.nbt??null,
+    i.componentMap?Array.from(i.componentMap).sort(([a],[b])=>a<b?-1:a>b?1:0):null])
+  return JSON.stringify(entries.sort(([a],[b])=>a-b))
+}
+const inv=b=>blackglassInventorySignature(b.inventory.items())
 const gates=async(score)=>Promise.all([score('#armed','ocs_ctl'),score('#room_blackglass','ocs_ctl'),score('#survey','owsuv_gate')])
 function stance(b,p){return b.entity.onGround&&dist(b.entity.position,center(p))<.36}
 
@@ -173,7 +180,7 @@ export async function blackglassLatchTrial(ctx) {
     assert.deepEqual(await gates(score),[0,0,0])
     assert.equal(inv(bot),bag)
     assert.equal(presses.length,12)
-    return {movement,presses,visited,initial,final:await state(bot,score),operatorRoadSetup:start,
+    return {movement:{...movement,scope:MOVEMENT_SCOPE},presses,visited,initial,final:await state(bot,score),operatorRoadSetup:start,
       originalEastEgress:true,roomAuthorityStayedOff:true,payoutOrMobTested:false,estimatedInGameTime:false,bag}
   } finally {
     await enable(NS+':operator/disarm')
@@ -181,9 +188,22 @@ export async function blackglassLatchTrial(ctx) {
   }
 }
 
+export async function confirmSettledBlackglassEast({bot,plan,waitUntil,confirmBorderTile}) {
+  const east=plan.checkpointFeet.old_east_contact
+  let corrections=0
+  const corrected=()=>{corrections++}
+  bot.on('forcedMove',corrected)
+  try {
+    await waitUntil(()=>stance(bot,east),'client settled on original east road after ordinary reconnect',12000)
+    await confirmBorderTile(bot.username,center(east))
+    assert.ok(stance(bot,east),'rejoin retained signed grounded east tile')
+    assert.equal(corrections,0,'no server correction after the ordinary join position')
+  } finally {bot.off('forcedMove',corrected)}
+}
+
 export async function blackglassLatchRejoin(ctx,walk) {
-  const {bot,plan,score}=ctx
-  assert.ok(stance(bot,plan.checkpointFeet.old_east_contact),'rejoin at saved east road, not teleported home')
+  const {bot,score}=ctx
+  await confirmSettledBlackglassEast(ctx)
   assert.deepEqual(await state(bot,score),walk.final)
   assert.deepEqual(await progression(bot,score),[3,0,0])
   assert.deepEqual(await gates(score),[0,0,0])
@@ -201,6 +221,7 @@ export function requireBlackglassLatch(r) {
   assert.equal(r.lowLevel.realPressDenied,true)
   assert.equal(r.campaign.presses.length,12)
   assert.deepEqual([r.campaign.movement.outward.walkedEdges,r.campaign.movement.returned.walkedEdges,r.campaign.movement.forcedCorrections],[153,128,0])
+  assert.equal(r.campaign.movement.scope,MOVEMENT_SCOPE)
   assert.equal(r.campaign.rejoinPersistedAtOriginalEastRoad,true)
   assert.equal(r.campaign.payoutOrMobTested,false)
   assert.equal(r.campaign.roomAuthorityStayedOff,true)

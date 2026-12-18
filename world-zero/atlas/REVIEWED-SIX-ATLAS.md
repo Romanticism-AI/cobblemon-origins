@@ -143,3 +143,15 @@ The exact nine-field export measures 817,221 saved top columns:
 neutral. The coverage counts are not a percentage of playable completion.
 Chromium exercises all nine selections, local canvas and resource sites,
 and complete trail framing on desktop and the Slagveil mobile view.
+
+### Rainwake Scarp supplement
+
+Pass `--rainwake EXACT_RAINWAKE_SCARP_ZIP` after Slagveil. The late
+Zapdos detour fits both sheltered moss and exposed basalt tracks in the
+same viewport, and keeps the original Leegrass, Splitreed and Gustbreak
+geometry hashes. The ten-field export measures 828,925 saved columns:
+266,048 Articuno, 274,130 Zapdos, 270,801 Moltres, and 17,946 neutral.
+The full geometry was decoded using Mojang 1.21.1 (5,069 native chunks).
+Offline Chromium tested all ten selectors, the Rainwake phone framing
+and the separate nine resource sites. These are terrain and browser
+checks, not a native player walking Rainwake or a completed alpha.

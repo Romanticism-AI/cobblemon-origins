@@ -61,6 +61,7 @@ import { reedglassDatum } from './reedglass_datum.mjs'
 import { reedglassGangboard } from './reedglass_gangboard.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
 import { archiveBorderHike, readBorderHike } from './archive_hike.mjs'
+import { blackglassShutdownWitness } from './blackglass_shutdown_watch.mjs'
 import { foldedSlateBorder, realmBorder, isGroundedBorderTile } from './folded_slate_border.mjs'
 import { verifyStormleeSigned,stormleeSignedRoundTrip } from './stormlee_exact_roundtrip.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
@@ -691,16 +692,26 @@ async function cleanStopServer() {
   const before=shutdownLines.length
   if (stopRequested) command('stop')
   let deadlineElapsed=false
+  let dumpRequested=false
+  // Request a passive HotSpot stack dump only if this isolated route stalls.
+  // It does not replace the original stop command or clean-save requirement.
+  const dumpTimer=blackglassLatchOnly && stopRequested && process.platform==='linux' ? setTimeout(()=>{
+    if(!exit && java===stopping && !shutdownLines.slice(before).some(l=>l.includes('All dimensions are saved')))
+      dumpRequested=stopping.kill('SIGQUIT')
+  },30000) : null
   const timer=setTimeout(()=>{
     deadlineElapsed=true
     stopping.kill('SIGKILL')
-  },25000)
+  },blackglassLatchOnly ? 65000 : 25000)  // this private route loads multiple distant regions
   const ended=await done
   clearTimeout(timer)
+  if(dumpTimer)clearTimeout(dumpTimer)
   const allDimensionsSaved=shutdownLines.slice(before).some(l=>l.includes('All dimensions are saved'))
   const clean=stopRequested&&ended.code===0&&!deadlineElapsed&&allDimensionsSaved
   shutdownDiagnostics.push({stopRequested,code:ended.code,signal:ended.signal,deadlineElapsed,
     elapsedMs:Date.now()-requestedAt,allDimensionsSaved,
+    ...(blackglassLatchOnly?{diagnosticThreadDumpRequested:dumpRequested,
+      ...(dumpRequested?blackglassShutdownWitness(shutdownLines.slice(before)):{} )}:{}),
     ...(clean?{}:{logTail:shutdownLines.slice(-12)})})
   return clean
 }
@@ -1726,7 +1737,7 @@ try {
     await quitBot(caster.bot, caster.bot.username)
   }
   if(blackglassLatchOnly) {
-    const ctx={plan:blackglassLatchPlan,command,enable,score,check:assert.ok,waitUntil,confirmStance,
+    const ctx={plan:blackglassLatchPlan,command,enable,score,check:assert.ok,waitUntil,confirmStance,confirmBorderTile,
       verifyFloor:verifySurveyFloor,logIndex:()=>lines.length,consoleLine}
     const denied=await adopt('QAHoistDenied',...realms[2].slice(1))
     const lowLevel=await blackglassLatchLevelDenial({...ctx,bot:denied.bot})
@@ -1736,13 +1747,15 @@ try {
     const qualification=await moltresEarnHoistLevel({...ctx,bot:owner.bot,home:realms[2][3]})
     await enable('origins_canonical_survey:operator/disarm')
     const walk=await blackglassLatchTrial({...ctx,bot:owner.bot})
+    const {bag,...completedWalk}=walk
+    receipt.checks.blackglassLatch={firstService,qualification,lowLevel,campaign:completedWalk,reconnectVerified:false}
     await quitBot(owner.bot,owner.bot.username)
     const again=joinBot(owner.bot.username)
     const [x,y,z]=blackglassLatchPlan.checkpointFeet.old_east_contact
     await again.awaiting(()=>again.spawned()&&near(again.bot,[x+.5,y,z+.5]),'same returning profile at old east road')
     const campaign=await blackglassLatchRejoin({...ctx,bot:again.bot},walk)
     await quitBot(again.bot,again.bot.username)
-    receipt.checks.blackglassLatch={firstService,qualification,lowLevel,campaign}
+    receipt.checks.blackglassLatch={firstService,qualification,lowLevel,campaign,reconnectVerified:true}
     requireBlackglassLatch(receipt.checks.blackglassLatch)
   }
   if(crownTraverseOnly) {

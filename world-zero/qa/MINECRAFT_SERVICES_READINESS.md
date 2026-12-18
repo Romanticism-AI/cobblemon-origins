@@ -42,3 +42,11 @@ success through default JVM proxy selection consequently **does not fix
 or verify dedicated Minecraft authentication**. Do not apply proxy flags
 as a substitute for a working approved direct route, patch Authlib,
 change secure profiles or ask for account credentials to diagnose this.
+
+Two follow-up proxy probes timed out; the previous successful public
+response is evidence of reachability once, not a stable route. The
+dedicated-mode public check therefore uses explicit `Proxy.NO_PROXY`,
+normal stock Java trust, direct DNS for both public hosts, a bounded keys
+GET and a root-only HEAD. The independent path-scoped hosted check does
+not affect the fast gameplay checks. It never calls the session endpoint,
+starts Minecraft, signs in or certifies entitlement.

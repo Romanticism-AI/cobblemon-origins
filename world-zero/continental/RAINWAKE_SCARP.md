@@ -1,0 +1,47 @@
+# Rainwake Scarp (private late Zapdos geometry)
+
+An optional level 7–9 side valley branching west from the existing
+Fulgar–Thunderhead route. A lower rain-shadow swale holds native moss in
+trapped soil; the exposed upper crest is bare layered basalt. The
+incomplete Rainwake Gauge is a small grounded split windbreak and former
+copper-and-pale-stone index, not a gateway, building-sized ruin, loot
+node, or live barometer. No water-dependent reeds are claimed.
+
+The original 9-field terrain is pinned to dcc93f93… and left untouched.
+Rainwake touches only r.4.-1.mca and expressly checks the unchanged
+Leegrass, Splitreed and Gustbreak region hashes. Neither old occupied
+columns nor prior signed contacts change. The north/south road anchors
+are (2430,120,-310) and (2447,118,-215); they join the signed original
+corridor by 16 and 21 normal dry steps respectively. The old shortest
+road span stays 117 steps. New signed approach spurs are 28 and 32
+steps, the sheltered route 140 and the exposed rim 262: full-clearance
+geometry verified in both directions. The tapered east toes intentionally
+narrow the open lee cut without inventing a third bridge to old terrain.
+
+The final optional native Anvil adds 11,704 top columns (11,695 on a
+connected dry surface), 81,955 blocks, with 28 grounded weatherwork
+voxels and 143 literal unchanged chunks. Both exact signed first-hit
+rays are proved from offline Anvil player height. The pack is only a
+terrain delta, with no gameplay, atlas default, items or permissions.
+
+From the repository root, supply the three exact local input artifacts:
+
+```sh
+python world-zero/continental/rainwake_scarp.py \
+  Nine-Fields-Terrain.zip Continental-Masks.json.gz \
+  Fulgar-Thunderhead-Approach-Proof.json unused-rainwake-output
+```
+
+With an authorized pinned Java 21 runner and official 1.21.1 bundle,
+validate the sole region without booting a game:
+
+```sh
+TMPDIR=/path/to/dedicated/rainwake-tmp python world-zero/qa/verify_anvil_with_minecraft.py \
+  unused-rainwake-output/Rainwake-Scarp-Anvil-Audit.zip \
+  --java /path/to/java21 --server-jar /path/to/pinned-1.21.1.jar
+```
+
+Expected native region SHA:
+`03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d`.
+Expected deterministic private ZIP:
+`54ed363b7de42e0a3f402229bce608292a0ba8225a6b45e22f3846a47e6cb2cc`.

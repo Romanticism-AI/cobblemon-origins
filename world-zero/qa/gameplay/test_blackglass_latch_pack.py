@@ -42,7 +42,7 @@ class LatchPack(unittest.TestCase):
                 for bad in (' setblock ',' give ', ' loot ', ' experience ', ' damage ', ' tp ', 'spawnpoint ',
                             'cobblemon:', 'scoreboard players set @s owzp_', 'scoreboard players set #armed ocs_ctl'):
                     self.assertNotIn(bad,' '+text,n)
-            self.assertIn('matches 4',z.read(f'data/{NS}/function/event/weigh.mcfunction').decode())
+            self.assertIn('matches 4 run return run function '+NS+':accepted',z.read(f'data/{NS}/function/event/weigh.mcfunction').decode())
             self.assertIn('matches 2',z.read(f'data/{NS}/function/event/release.mcfunction').decode())
 
 if __name__=='__main__':

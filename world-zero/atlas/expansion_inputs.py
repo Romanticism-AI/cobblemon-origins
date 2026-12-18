@@ -35,6 +35,10 @@ SLAGVEIL = "6156819c23d83212155da9653a96649bf76ac8ed785b82f8297fbe9129daf34f"
 SLAGVEIL_BASE = "2c0826cc3acdbebb8b9313bec5d7fa79443935b4ee85d18fe5bbdc567747a4c2"
 SLAGVEIL_BEFORE = "273dbf8ab5e35e676043e44a483eb0adbf2602a478c42c4fab113aa4136a9c02"
 SLAGVEIL_AFTER = "23a68370f082c8b1739b2a4ea0e2b77330ab2b39d013e2c364194aac58fde49b"
+RAINWAKE = "54ed363b7de42e0a3f402229bce608292a0ba8225a6b45e22f3846a47e6cb2cc"
+RAINWAKE_BASE = "dcc93f931673ec3a8b7ffc962b7d5f084faa3ffcd5d0b6fdd1073594037496f7"
+RAINWAKE_BEFORE = "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc"
+RAINWAKE_AFTER = "03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -43,7 +47,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None, rainwake=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -184,6 +188,28 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=Non
                        "feet":doc["sightlines"]["low prospect"]["feet"],"paths":trails,
                        "newColumns":doc["authoredColumns"],"archive":SLAGVEIL,
                        "note":"Late Moltres side trail near Blackglass–Ashen Crown. Sheltered prospect in the ash bed or the longer exposed obsidian rim."})
+    if rainwake:
+        region="region/r.4.-1.mca"
+        with ZipFile(io.BytesIO(read_pin(rainwake,RAINWAKE))) as z:
+            require(z.namelist()==[region,"Rainwake-Scarp-Proof.json"],"Unexpected Rainwake artifact")
+            raw=z.read(region)
+            doc=json.loads(z.read("Rainwake-Scarp-Proof.json"))
+        neighbors=doc["untouchedNeighborRegions"]
+        require(doc["sourceArchive"]==RAINWAKE_BASE and doc["sourceRegion"]==RAINWAKE_BEFORE
+                and doc["candidateRegion"]==RAINWAKE_AFTER and sha(raw)==RAINWAKE_AFTER
+                and not doc["runtimeEdited"] and doc["oldColumnsChanged"]==0 and region not in overlays
+                and len(neighbors)==3 and all(r in overlays and sha(overlays[r][0])==k for r,k in neighbors.items()),
+                "Rainwake must retain all three earlier Zapdos originals")
+        overlays[region]=(raw,RAINWAKE_BEFORE,doc["newBlocks"])
+        a,b,low,high=doc["trails"]
+        require([len(t)-1 for t in (a,b,low,high)]==[28,32,140,262] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1],
+                "Unexpected Rainwake trail lengths or old toes")
+        trails=[a[:-1]+low+b[-2::-1],b[:-1]+high[::-1]+a[-2::-1]]
+        fields.append({"name":"Rainwake Scarp","category":"terrain candidate","realm":"zapdos",
+                       "feet":doc["eyeWitnesses"]["rim gauge"]["feet"],"paths":trails,
+                       "newColumns":doc["columnsAdded"],"archive":RAINWAKE,
+                       "note":"Late Zapdos branch between Fulgar Runworks and Thunderhead Array: sheltered moss swale or exposed ring of basalt above Rainwake Gauge."})
     return overlays, fields, owner, reserve
 
 

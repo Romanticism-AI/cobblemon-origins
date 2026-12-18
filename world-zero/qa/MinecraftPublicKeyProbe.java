@@ -21,20 +21,26 @@ class MinecraftPublicKeyProbe {
     }
     public static void main(String[] args) throws IOException {
         boolean systemTrust=args.length==1 && args[0].equals("--installed-system-trust");
+        boolean dedicated=args.length==1 && args[0].equals("--dedicated-direct");
         final String configuredTrust=System.getProperty("javax.net.ssl.trustStore");
-        if ((!systemTrust && (args.length!=0 || configuredTrust!=null))
+        if ((!systemTrust && ((!dedicated && args.length!=0) || configuredTrust!=null))
                 || (systemTrust && !SYSTEM_TRUST.equals(configuredTrust)))
             throw new IllegalArgumentException("No credentials, arbitrary endpoints or custom trust stores");
         System.out.println("usesInstalledSystemTrust="+systemTrust);
+        System.out.println("dedicatedDirectPolicy="+dedicated);
         final List<Proxy> configured=ProxySelector.getDefault().select(PUBLIC_KEYS);
-        if (configured.stream().anyMatch(p->p.type()==Proxy.Type.SOCKS))
+        if (!dedicated && configured.stream().anyMatch(p->p.type()==Proxy.Type.SOCKS))
             throw new IllegalArgumentException("Use the same approved direct/HTTPS policy as the server");
         boolean direct= resolves(PUBLIC_KEYS.getHost());
         boolean sessions= resolves("sessionserver.mojang.com");
         System.out.println("minecraftServicesDirectDns="+direct);
         System.out.println("sessionServiceDirectDns="+sessions);
         System.out.println("httpsProxyConfigured="+configured.stream().anyMatch(p->p.type()==Proxy.Type.HTTP));
-        HttpsURLConnection c=(HttpsURLConnection)PUBLIC_KEYS.toURL().openConnection();
+        if (dedicated && (!direct || !sessions)) {
+            System.out.println("failureCategory=name_resolution");
+            System.exit(2);
+        }
+        HttpsURLConnection c=connection(PUBLIC_KEYS,dedicated);
         c.setInstanceFollowRedirects(false);
         c.setConnectTimeout(6000);
         c.setReadTimeout(6000);
@@ -56,7 +62,7 @@ class MinecraftPublicKeyProbe {
             }
             System.out.println("verifiedTlsPublicMetadata=true");
             System.out.println("authenticatedLoginAttempted=false");
-            if (systemTrust) sessionFrontDoor();
+            if (systemTrust || dedicated) sessionFrontDoor(dedicated);
         } catch(UnknownHostException e) {
             System.out.println("failureCategory=name_resolution");System.exit(2);
         } catch(SSLHandshakeException e) {
@@ -79,8 +85,12 @@ class MinecraftPublicKeyProbe {
             c.disconnect();
         }
     }
-    private static void sessionFrontDoor() throws IOException {
-        HttpsURLConnection c=(HttpsURLConnection)SESSION_FRONT_DOOR.toURL().openConnection();
+    private static HttpsURLConnection connection(URI uri,boolean dedicated) throws IOException {
+        return (HttpsURLConnection)(dedicated ? uri.toURL().openConnection(Proxy.NO_PROXY) :
+                uri.toURL().openConnection());
+    }
+    private static void sessionFrontDoor(boolean dedicated) throws IOException {
+        HttpsURLConnection c=connection(SESSION_FRONT_DOOR,dedicated);
         c.setRequestMethod("HEAD");
         c.setInstanceFollowRedirects(false);
         c.setConnectTimeout(6000);
@@ -88,9 +98,12 @@ class MinecraftPublicKeyProbe {
         try {
             int code=c.getResponseCode();
             System.out.println("sessionFrontDoorHttpStatus="+code);
-            System.out.println("sessionFrontDoorCertificateVerified="+(c.getServerCertificates().length>0));
-            System.out.println("sessionFrontDoorExplicitProxyDenial="+(c.getHeaderField("X-Mitmproxy-Blocked-Reason")!=null));
+            final boolean certificate=c.getServerCertificates().length>0;
+            final boolean blocked=c.getHeaderField("X-Mitmproxy-Blocked-Reason")!=null;
+            System.out.println("sessionFrontDoorCertificateVerified="+certificate);
+            System.out.println("sessionFrontDoorExplicitProxyDenial="+blocked);
             System.out.println("sessionEndpointOrLoginAttempted=false");
+            if (dedicated && (code<200 || code>=500 || !certificate || blocked)) System.exit(4);
         } finally {
             c.disconnect();
         }

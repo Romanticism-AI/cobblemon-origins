@@ -89,7 +89,7 @@ def pack(src):
     fn('event/weigh',
        'execute unless score @s owhl_stage matches 1 run '+status('Inspect the bearing before weighing.'),
        'execute unless score @s owhl_slots matches 2 run '+status('Two samples required.'),
-       'execute if score @s owhl_mass matches 4 run return run '+call('accepted'),
+       'execute if score @s owhl_mass matches 4 run return run function '+call('accepted'),
        'scoreboard players set @s owhl_slots 0','scoreboard players set @s owhl_mass 0',
        caption('Balance rejected. The basket was cleared.'))
     fn('accepted','scoreboard players set @s owhl_slots 0','scoreboard players set @s owhl_mass 0',

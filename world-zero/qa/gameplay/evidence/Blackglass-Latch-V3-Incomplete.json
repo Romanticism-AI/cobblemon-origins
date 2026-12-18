@@ -1,0 +1,497 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "blackglass-hoist-l6-latch-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "blackglassLatch": {
+      "firstService": {
+        "contractAccepted": true,
+        "approachAwarded": true,
+        "marginAwarded": true,
+        "paidService": true,
+        "fabricatedProgression": false,
+        "replayedServiceDenied": true,
+        "level": 3,
+        "xp": 3,
+        "talentPoints": 2,
+        "remainingPickUses": 10,
+        "partConsumed": 1,
+        "operatorWaypointPlacement": true,
+        "routeWalked": false,
+        "unissuedToolDenied": null
+      },
+      "qualification": {
+        "checkpoints": 3,
+        "firstSite": "Cinderline Quarry",
+        "secondSite": null,
+        "initiallyDisabled": true,
+        "skippedStepDenied": true,
+        "replayDenied": true,
+        "level": 6,
+        "xp": 15,
+        "unspentTalentPoints": 5,
+        "dungeonAuthorityUnchanged": true,
+        "xpInjected": false,
+        "dungeonClear": false,
+        "guardianVictory": false,
+        "operatorWaypointPlacement": true,
+        "routeWalked": false
+      },
+      "lowLevel": {
+        "normallyEarnedLevel": 1,
+        "offNoPanel": true,
+        "realPressDenied": true,
+        "control": "inspect",
+        "receivedFeedback": false,
+        "feedback": null,
+        "expectedState": [
+          0,
+          0,
+          0
+        ],
+        "eyeDistance": 1.1766052864066205,
+        "serverRecordedInteraction": true,
+        "unchangedSignedFeet": [
+          -1207.5,
+          101,
+          2053.5
+        ]
+      },
+      "campaign": {
+        "movement": {
+          "scope": "Threshold Archive to Folded Slate border and back only",
+          "realm": "moltres",
+          "setupTeleport": null,
+          "outward": {
+            "walkedCells": 154,
+            "walkedEdges": 153,
+            "jumps": 0,
+            "serverMarkers": [
+              24,
+              25,
+              51,
+              95,
+              152,
+              153
+            ]
+          },
+          "returned": {
+            "walkedCells": 129,
+            "walkedEdges": 128,
+            "jumps": 9,
+            "serverMarkers": [
+              62,
+              123,
+              127,
+              128
+            ]
+          },
+          "forcedCorrections": 0,
+          "profileBefore": [
+            3,
+            3,
+            4,
+            6,
+            15
+          ],
+          "profileAfter": [
+            3,
+            3,
+            4,
+            6,
+            15
+          ],
+          "fullArchiveToSanctuaryVerified": false
+        },
+        "presses": [
+          {
+            "control": "inspect",
+            "receivedFeedback": true,
+            "feedback": "Bearing inspected.",
+            "expectedState": [
+              1,
+              0,
+              0
+            ],
+            "eyeDistance": 1.235251851737781,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1207.5548487116307,
+              101,
+              2053.3304673105486
+            ]
+          },
+          {
+            "control": "inspect",
+            "receivedFeedback": true,
+            "feedback": "Bearing already inspected.",
+            "expectedState": [
+              1,
+              0,
+              0
+            ],
+            "eyeDistance": 1.235251851737781,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1207.5548487116307,
+              101,
+              2053.3304673105486
+            ]
+          },
+          {
+            "control": "weigh",
+            "receivedFeedback": true,
+            "feedback": "Two samples required.",
+            "expectedState": [
+              1,
+              0,
+              0
+            ],
+            "eyeDistance": 1.7252924414232316,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "slag",
+            "receivedFeedback": true,
+            "feedback": "Sample loaded: mass 1.",
+            "expectedState": [
+              1,
+              1,
+              1
+            ],
+            "eyeDistance": 1.1015453832507427,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "slag",
+            "receivedFeedback": true,
+            "feedback": "Sample loaded: mass 1.",
+            "expectedState": [
+              1,
+              2,
+              2
+            ],
+            "eyeDistance": 1.1015453832507427,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "tuff",
+            "receivedFeedback": true,
+            "feedback": "Basket full:",
+            "expectedState": [
+              1,
+              2,
+              2
+            ],
+            "eyeDistance": 1.2797723942350343,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "weigh",
+            "receivedFeedback": true,
+            "feedback": "Balance rejected.",
+            "expectedState": [
+              1,
+              0,
+              0
+            ],
+            "eyeDistance": 1.7274110988754157,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "tuff",
+            "receivedFeedback": true,
+            "feedback": "Sample loaded: mass 2.",
+            "expectedState": [
+              1,
+              1,
+              2
+            ],
+            "eyeDistance": 1.2797723942350343,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "tuff",
+            "receivedFeedback": true,
+            "feedback": "Sample loaded: mass 2.",
+            "expectedState": [
+              1,
+              2,
+              4
+            ],
+            "eyeDistance": 1.2797723942350343,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "weigh",
+            "receivedFeedback": true,
+            "feedback": "Balance confirmed.",
+            "expectedState": [
+              2,
+              0,
+              0
+            ],
+            "eyeDistance": 1.7274110988754157,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1222.6061037874213,
+              96,
+              2024.326934138264
+            ]
+          },
+          {
+            "control": "release",
+            "receivedFeedback": true,
+            "feedback": "Personal latch released.",
+            "expectedState": [
+              3,
+              0,
+              0
+            ],
+            "eyeDistance": 1.2316545756822626,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1197.2600064241362,
+              92,
+              1991.5368105310727
+            ]
+          },
+          {
+            "control": "release",
+            "receivedFeedback": true,
+            "feedback": "Latch already released.",
+            "expectedState": [
+              3,
+              0,
+              0
+            ],
+            "eyeDistance": 1.2316545756822626,
+            "serverRecordedInteraction": true,
+            "unchangedSignedFeet": [
+              -1197.2600064241362,
+              92,
+              1991.5368105310727
+            ]
+          }
+        ],
+        "visited": [
+          {
+            "label": "old_west_approach",
+            "direction": "outbound",
+            "feet": [
+              -1187,
+              111,
+              2083
+            ],
+            "floor": "polished_tuff"
+          },
+          {
+            "label": "old_west_contact",
+            "direction": "outbound",
+            "feet": [
+              -1204,
+              102,
+              2076
+            ],
+            "floor": "blackstone"
+          },
+          {
+            "label": "west_mouth",
+            "direction": "outbound",
+            "feet": [
+              -1204,
+              102,
+              2075
+            ],
+            "floor": "smooth_basalt"
+          },
+          {
+            "label": "anchor_gallery",
+            "direction": "outbound",
+            "feet": [
+              -1208,
+              101,
+              2053
+            ],
+            "floor": "andesite"
+          },
+          {
+            "label": "counterweight",
+            "direction": "outbound",
+            "feet": [
+              -1223,
+              96,
+              2024
+            ],
+            "floor": "polished_tuff"
+          },
+          {
+            "label": "hoist_cradle",
+            "direction": "outbound",
+            "feet": [
+              -1198,
+              92,
+              1991
+            ],
+            "floor": "blackstone"
+          },
+          {
+            "label": "hoist_cradle",
+            "direction": "return",
+            "feet": [
+              -1198,
+              92,
+              1991
+            ],
+            "floor": "blackstone"
+          },
+          {
+            "label": "east_mouth",
+            "direction": "return",
+            "feet": [
+              -1175,
+              101,
+              2071
+            ],
+            "floor": "tuff"
+          },
+          {
+            "label": "old_east_contact",
+            "direction": "return",
+            "feet": [
+              -1175,
+              101,
+              2072
+            ],
+            "floor": "blackstone"
+          }
+        ],
+        "initial": [
+          4,
+          6,
+          15,
+          5,
+          3,
+          4,
+          3,
+          10,
+          3,
+          3,
+          null,
+          null,
+          null
+        ],
+        "final": [
+          4,
+          6,
+          15,
+          5,
+          3,
+          4,
+          3,
+          10,
+          3,
+          3,
+          null,
+          null,
+          null
+        ],
+        "operatorRoadSetup": [
+          -1187,
+          111,
+          2083
+        ],
+        "originalEastEgress": true,
+        "roomAuthorityStayedOff": true,
+        "payoutOrMobTested": false,
+        "estimatedInGameTime": false
+      },
+      "reconnectVerified": false
+    }
+  },
+  "passes": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '[[36,\"wooden_pickaxe\",1,{\"type\":\"compound\",\"name\":\"\",\"value\":{\"Damage\":{\"type\":\"int\",\"value\":0}}},[[\"custom_model_data\",{\"type\":\"custom_model_data\",\"data\":423232}],[\"custom_name\",{\"type\":\"custom_name\",\"data\":{\"type\":\"string\",\"value\":\"Ashford Pick\"}}],[\"custom_data\",{\"type\":\"custom_data\",\"data\":{\"type\":\"compound\",\"value\":{\"origins_realm_harvest\":{\"type\":\"compound\",\"value\":{\"tier\":{\"type\":\"int\",\"value\":1},\"realm\":{\"type\":\"int\",\"value\":3},\"tool\":{\"type\":\"byte\",\"value\":1}}}}}}]]],[37,\"raw_copper\",1,null,[[\"custom_model_data\",{\"type\":\"custom_model_data\",\"data\":423233}],[\"custom_name\",{\"type\":\"custom_name\",\"data\":{\"type\":\"string\",\"value\":\"Blackglass Copper Q1\"}}],[\"custom_data\",{\"type\":\"custom_data\",\"data\":{\"type\":\"compound\",\"value\":{\"origins_realm_harvest\":{\"type\":\"compound\",\"value\":{\"realm\":{\"type\":\"int\",\"value\":3},\"gather\":{\"type\":\"byte\",\"value\":1},\"quality\":{\"type\":\"int\",\"value\":1}}}}}}]]]]'\n- '[[36,\"wooden_pickaxe\",1,{\"type\":\"compound\",\"name\":\"\",\"value\":{\"Damage\":{\"type\":\"int\",\"value\":0}}},[[\"custom_model_data\",{\"type\":\"custom_model_data\",\"data\":423232}],[\"custom_data\",{\"type\":\"custom_data\",\"data\":{\"type\":\"compound\",\"value\":{\"origins_realm_harvest\":{\"type\":\"compound\",\"value\":{\"tier\":{\"type\":\"int\",\"value\":1},\"realm\":{\"type\":\"int\",\"value\":3},\"tool\":{\"type\":\"byte\",\"value\":1}}}}}}],[\"custom_name\",{\"type\":\"custom_name\",\"data\":{\"type\":\"string\",\"value\":\"Ashford Pick\"}}]]],[37,\"raw_copper\",1,null,[[\"custom_model_data\",{\"type\":\"custom_model_data\",\"data\":423233}],[\"custom_data\",{\"type\":\"custom_data\",\"data\":{\"type\":\"compound\",\"value\":{\"origins_realm_harvest\":{\"type\":\"compound\",\"value\":{\"realm\":{\"type\":\"int\",\"value\":3},\"gather\":{\"type\":\"byte\",\"value\":1},\"quality\":{\"type\":\"int\",\"value\":1}}}}}}],[\"custom_name\",{\"type\":\"custom_name\",\"data\":{\"type\":\"string\",\"value\":\"Blackglass Copper Q1\"}}]]]]'\n",
+  "cleanStop": false,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": null,
+      "signal": "SIGKILL",
+      "deadlineElapsed": true,
+      "elapsedMs": 65132,
+      "allDimensionsSaved": false,
+      "logTail": [
+        "[23:41:23] [Server thread/INFO]: QAMoltres has 0 [owhl_slots]",
+        "[23:41:23] [Server thread/INFO]: QAMoltres has 0 [owhl_mass]",
+        "[23:41:23] [Server thread/INFO]: #armed has 0 [ocs_ctl]",
+        "[23:41:23] [Server thread/INFO]: #room_blackglass has 0 [ocs_ctl]",
+        "[23:41:23] [Server thread/INFO]: #survey has 0 [owsuv_gate]",
+        "[23:41:24] [Server thread/INFO]: #armed has 0 [owhl_gate]",
+        "[23:41:24] [Server thread/INFO]: QAMoltres lost connection: Disconnected",
+        "[23:41:24] [Server thread/INFO]: QAMoltres left the game",
+        "[23:41:24] [Server thread/INFO]: Stopping the server",
+        "[23:41:24] [Server thread/INFO]: Stopping server",
+        "[23:41:24] [Server thread/INFO]: Saving players",
+        "[23:41:24] [Server thread/INFO]: Saving worlds"
+      ]
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  }
+}
