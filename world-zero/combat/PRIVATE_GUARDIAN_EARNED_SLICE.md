@@ -71,3 +71,18 @@ It distinguishes a disabled objective from a native accepted command and
 requires the actual domain refusal text when expected. The same gameplay
 packs, region/level bytes and scope pins remain intact. Fresh V2 dry stage
 verified; V2 has not been launched.
+
+## Reviewed exact native run
+
+V1's disabled-trigger race was not a successful bench refusal. V2 waited
+for server readiness and recorded separate command acknowledgment and
+the actual response. Two unprivileged local Vanilla players verified
+fresh private selection, XP1/level 2, talent A, three genuine Timber
+harvests, stock/capacity/replay refusal, a standard shield in the real
+offhand, and two retained Timber. Real Resistance reached only the
+consenting ally with the correct stance; the native cooldown denied
+reuse and later allowed a fresh consenting recast. Test waypoints were
+disclosed setup placements, not a route proof. All fixture gates closed,
+all dimensions saved and exit 0. No Minecraft account, Cobblemon battle,
+public class or production gear was certified. Native V2 receipt SHA
+`81a50911729b9c731c9a9f273d8cd38cd82d3504ab3fb73c2ac40b9b418cdfd4`.

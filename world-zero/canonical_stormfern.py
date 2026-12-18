@@ -66,13 +66,16 @@ def bind(root):
     return nodes,courts['zapdos']
 
 
-def build(nodes=(),court=None):
+def build(nodes=(),court=None, *, early=None):
     p=PROFILES['zapdos']
     if (p['realm'],p['host'],p['tool_cmd'],p['material'],p['cmd'],p['respawn'])!=(2,'fern',423230,'string',423231,500):
         raise ValueError('Unexpected change in approved Zapdos profile')
     wear,gain=SCOPE['zapdos'][-2:]
     if (wear,gain)!=('owrh_uses2',8):
         raise ValueError('Unexpected change in established Stormkeeper maintenance')
+    if early is not None and (tuple(n['id'] for n in nodes)!=('shelf','clay','bank')
+                             or early['id']!='leegrass' or early['pool']!='bank'):
+        raise ValueError('Early face requires its exact three-site canonical parent and the Bank stock pool')
     if bool(nodes)!=bool(court):
         raise ValueError('Both the exact Rushwater nodes and Stormlee court are required')
     f={}
@@ -86,7 +89,13 @@ def build(nodes=(),court=None):
     put('load',*(f'scoreboard objectives add {O+k} dummy' for k in
                  ('gate','time','phase','owner','last','until','ready','hits','quality','next','delta','result','wait')),
         f'scoreboard objectives add {TRIGGER} trigger',setv('gate',0,'#armed'),
-        f'scoreboard players reset * {TRIGGER}',*((setv('wait',20,'#twenty'),) if nodes else ()))
+        f'scoreboard players reset * {TRIGGER}',*((setv('wait',20,'#twenty'),) if nodes else ()),
+        *(('scoreboard objectives add owxsf_early dummy', 'scoreboard objectives add owxsf_origin dummy',
+           'scoreboard players set #early owxsf_early 0',
+           # A canonical-Bank claim may survive loading this mutually exclusive variant.
+           'execute if score #sf_bank owxsf_owner matches 1.. unless score #sf_bank owxsf_origin matches 1..2 run scoreboard players set #sf_bank owxsf_origin 1',
+           'execute if score #sf_bank owxsf_origin matches 2 run function origins_canonical_stormfern:release/leegrass')
+          if early else ()))
     if not nodes:
         put('tick','return 0')
         return f
@@ -104,8 +113,12 @@ def build(nodes=(),court=None):
     tick=[*remove_off,*gate,f'execute store result score #now {O}time run time query gametime',
           op('#now','phase','=','#now','time'),setv('time',10,'#ten'),op('#now','phase','%=','#ten','time')]
     permits=[];writes=[];check=[]
-    for site in nodes:
+    no_players='execute if entity @a run return 0'
+    for site in (*nodes,*((early,) if early else ())):
         key=site['id']; host=site['host']; feet=site['feet']
+        is_early=key=='leegrass'
+        shared=early is not None and key in {'bank','leegrass'}
+        origin=2 if is_early else 1
         x,y,z=host; a,b,c=feet
         h=pos(host); ft=pos(feet); soil=pos(at(host,-2)); bucket=pos(at(host,-1))
         hhead=pos(at(host,1)); fhead=pos(at(feet,1)); floor=pos(at(feet,-1))
@@ -113,22 +126,41 @@ def build(nodes=(),court=None):
         center=f'{a+.5+.33*(x-a):g} {b:g} {c+.5+.33*(z-c):g}'
         selector=f'@e[type=minecraft:interaction,tag={tag},distance=..0.16,sort=nearest,limit=1]'
         near=f'@s[x={a+.5},y={b},z={c+.5},distance=..0.79]'
-        n='#sf_'+key
+        n='#sf_bank' if is_early else '#sf_'+key
         shape=(need(f'loaded {h}'),need(f'loaded {ft}'),need(f'block {soil} minecraft:{site["soil"]}'),
                need(f'block {floor} minecraft:{site["floor"]}'),need(f'block {ft} minecraft:air'),
-               need(f'block {fhead} minecraft:air'),need(f'block {hhead} minecraft:air'))
+               need(f'block {fhead} minecraft:air'),need(f'block {hhead} minecraft:air'),
+               *((need(f'block {a} {b+2} {c} minecraft:air'),need(f'block {x} {y+2} {z} minecraft:air'))
+                 if is_early else ()))
         put('shape/'+key,overworld,*shape,need(f'block {bucket} minecraft:dirt'),need(f'block {h} minecraft:fern'),'return 1')
-        permits.extend((*shape,
+        checks=(*shape,
             f'execute unless block {bucket} minecraft:dirt unless block {bucket} minecraft:air run return 0',
             f'execute unless block {h} minecraft:fern unless block {h} minecraft:air run return 0',
-            f'execute if block {h} minecraft:fern unless block {bucket} minecraft:dirt run return 0'))
-        writes.extend((f'execute if block {bucket} minecraft:air run setblock {bucket} minecraft:dirt keep',
-                       f'execute if block {bucket} minecraft:dirt if block {h} minecraft:air run setblock {h} minecraft:fern keep'))
-        check.append(need(call('shape/'+key)))
+            f'execute if block {h} minecraft:fern unless block {bucket} minecraft:dirt run return 0')
+        place=(f'execute if block {bucket} minecraft:air run setblock {bucket} minecraft:dirt keep',
+               f'execute if block {bucket} minecraft:dirt if block {h} minecraft:air run setblock {h} minecraft:fern keep')
+        verify=need(call('shape/'+key))
+        mode='if score #early owxsf_early matches 1 ' if is_early else ''
+        at_site=f'execute in minecraft:overworld positioned {center} '
+        if is_early:
+            put('operator/plant_leegrass',no_players,*defs,need(f'score #armed {O}gate matches 0'),
+                'execute in minecraft:overworld run return run '+call('plant/leegrass'))
+            put('plant/leegrass',no_players,overworld,*defs,need(f'score #armed {O}gate matches 0'),
+                need('score #early owxsf_early matches 0'),
+                *checks,*place,verify,'return 1')
+            put('operator/arm_leegrass',*gate,
+                f'execute in minecraft:overworld unless function {NS}:shape/{key} run return 0',
+                'scoreboard players set #early owxsf_early 1','return 1')
+            put('operator/disarm_leegrass','scoreboard players set #early owxsf_early 0',
+                f'execute if score #sf_bank owxsf_origin matches 2 run '+call('release/leegrass'),
+                at_site+f'if entity {selector} run kill {selector}','return 1')
+            tick.append(at_site+f'unless score #early owxsf_early matches 1 if entity {selector} run kill {selector}')
+        else:
+            permits.extend(checks); writes.extend(place); check.append(verify)
         tick.extend((
-            f'execute in minecraft:overworld positioned {center} unless function {NS}:shape/{key} run kill {selector}',
-            f'execute in minecraft:overworld positioned {center} if function {NS}:shape/{key} if entity @a[gamemode=adventure,tag=owrh.issued2,distance=..14,scores={{owz_realm=2}}] unless entity {selector} run summon minecraft:interaction ~ ~ ~ {{width:.55f,height:1.25f,response:1b,Tags:["owxsf.node","{tag}"]}}',
-            f'execute in minecraft:overworld positioned {center} if function {NS}:shape/{key} as {selector} run '+call('node/'+key)))
+            at_site+f'unless function {NS}:shape/{key} run kill {selector}',
+            at_site+f'{mode}if function {NS}:shape/{key} if entity @a[gamemode=adventure,tag=owrh.issued2,distance=..14,scores={{owz_realm=2}}] unless entity {selector} run summon minecraft:interaction ~ ~ ~ {{width:.55f,height:1.25f,response:1b,Tags:["owxsf.node","{tag}"]}}',
+            at_site+f'{mode}if function {NS}:shape/{key} as {selector} run '+call('node/'+key)))
         put('node/'+key,add('owner',0,n),add('ready',0,n),
             f'execute if score {n} {O}ready matches 1.. if score {n} {O}ready <= #now {O}time run '+setv('ready',0,n),
             f'execute if score {n} {O}owner matches 1.. if score {n} {O}until <= #now {O}time run '+call('release/'+key),
@@ -136,26 +168,33 @@ def build(nodes=(),court=None):
             f'execute if score #now {O}phase matches 0 if score {n} {O}ready matches 1.. run particle minecraft:smoke ~ ~0.3 ~ 0.08 0.08 0.08 0 1 normal @a[distance=..10]',
             op(n,'delta','=','#now','time'),op(n,'delta','-=',n,'last'),
             f'execute if score {n} {O}owner matches 1.. if score {n} {O}delta matches 8..14 run particle minecraft:crit ~ ~0.6 ~ 0.07 0.08 0.07 0 1 normal @a[distance=..7]',
-            f'execute if data entity @s attack on attacker if entity {near} if function {NS}:eligible if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),
+            f'execute {mode}if data entity @s attack on attacker if entity {near} if function {NS}:eligible if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),
             'execute if data entity @s attack run data remove entity @s attack')
-        put('release/'+key,*(setv(k,v,n) for k,v in (('owner',0),('until',0),('hits',0),('quality',1),('last',0))))
+        put('release/'+key,*(setv(k,v,n) for k,v in (('owner',0),('until',0),('hits',0),('quality',1),('last',0))),
+            *((f'scoreboard players set {n} owxsf_origin 0',) if shared else ()))
         put('recovering/'+key,*countdown(O,n,O+'ready','#now',O+'time','Stormfern patch · ready in '))
         put('claimed/'+key,*countdown(O,n,O+'until','#now',O+'time','Claimed by another worker · releases in '))
-        put('hit/'+key,f'execute if score {n} {O}ready matches 1.. run return run '+call('recovering/'+key),
+        origin_guard=(f'execute if score {n} {O}owner matches 1.. unless score {n} owxsf_origin matches {origin} run return 0',) if shared else ()
+        optional_gate=(need('score #early owxsf_early matches 1'),) if is_early else ()
+        put('hit/'+key,*optional_gate,f'execute if score {n} {O}ready matches 1.. run return run '+call('recovering/'+key),
             f'execute if score {n} {O}owner matches 1.. unless score {n} {O}owner = @s owrh_id run return run '+call('claimed/'+key),
+            *origin_guard,
             f'execute unless score @s {wear} matches 1..12 run return run '+say('Your shears need a Stormfern Wrap at Stormlee.'),
             f'execute if score @s {O}next > #now {O}time run return 0',
             f'execute if score {n} {O}hits matches 2 run return run '+call('finish/'+key),
             f'execute if score {n} {O}owner matches 0 run '+call('release/'+key),
             f'scoreboard players operation {n} {O}owner = @s owrh_id',
+            *((f'scoreboard players set {n} owxsf_origin {origin}',) if shared else ()),
             op(n,'until','=','#now','time'),add('until',LEASE,n),
             f'execute if score {n} {O}hits matches 1 if score {n} {O}delta matches 8..14 run '+add('quality',1,n),
             op(n,'last','=','#now','time'),add('hits',1,n),call('wear'),
-            actionbar('Work the node again when the sparks appear. Three hits harvest; the sparks mark the quality window.'))
-        put('finish/'+key,need(f'score {n} {O}owner = @s owrh_id'),
-            op('@s','quality','=',n,'quality'),
-            f'execute if score {n} {O}delta matches 8..14 run '+add('quality',1),setv('result',0),
-            *(f'execute if score @s {O}quality matches {q} run '+call('deliver/'+str(q)) for q in (1,2,3)),
+            actionbar('Three cuts yield Q1 here. Leegrass and Rushwater Bank share one stock.'
+                      if is_early else 'Work the node again when the sparks appear. Three hits harvest; the sparks mark the quality window.'))
+        quality=(setv('quality',1),) if is_early else (op('@s','quality','=',n,'quality'),
+            f'execute if score {n} {O}delta matches 8..14 run '+add('quality',1))
+        put('finish/'+key,*optional_gate,need(f'score {n} {O}owner = @s owrh_id'),*origin_guard,
+            *quality,setv('result',0),
+            *(f'execute if score @s {O}quality matches {q} run '+call('deliver/'+str(q)) for q in ((1,) if is_early else (1,2,3))),
             f'execute unless score @s {O}result matches 1 run return run '+say('Free one slot; no final cut or wear was spent.'),
             op(n,'ready','=','#now','time'),add('ready',p['respawn'],n),call('release/'+key),
             call('wear'),say('Stormfern Fiber clipped. The host stays rooted; bring fiber to Stormlee.'))
@@ -165,7 +204,6 @@ def build(nodes=(),court=None):
              f'store success score @s {O}result run item replace entity @s {slot} with {item(p,"material",q)} 1'
              for slot in SLOTS))
     # Operator-only, all coordinates must pass before any write. Pack never plants on load or tick.
-    no_players='execute if entity @a run return 0'
     put('operator/plant',no_players,*defs,need(f'score #armed {O}gate matches 0'),
         'execute in minecraft:overworld run return run '+call('plant/overworld'))
     put('plant/overworld',no_players,overworld,*defs,need(f'score #armed {O}gate matches 0'),*permits,*writes,*check,'return 1')
@@ -200,23 +238,33 @@ def build(nodes=(),court=None):
             setv('result',0),f'execute store success score @s {O}result run item modify entity @s weapon.offhand {NS}:consume_one',
             need(f'score @s {O}result matches 1'),f'scoreboard players add @s {wear} {restore}',
             say(f'Stormkeeper Shears serviced: +{restore} uses. One Q{q} wrap spent.'))
+    if early:
+        put('operator/disarm',setv('gate',0,'#armed'),f'scoreboard players reset * {TRIGGER}',
+            call('operator/disarm_leegrass'),clean,'return 1')
+        tick=[*tick[:len(remove_off)],
+              *(f'execute unless score #armed {g} matches 1 if score #early owxsf_early matches 1 run '+call('operator/disarm_leegrass') for g in (*DEPS,O+'gate')),
+              *tick[len(remove_off):]]
     tick.append('execute as @a at @s run '+call('service/player'))
     put('tick',*tick)
     return f
 
 
-def write(output,sites=(),court=None):
+def write(output,sites=(),court=None, *, early=None, early_proof=None):
+    if bool(early)!=bool(early_proof):
+        raise ValueError('Optional output requires its separate exact evidence')
     with ZipFile(output,'x') as z:
         def emit(k,v):z.writestr(ZipInfo(k,(2026,1,1,0,0,0)),v,ZIP_DEFLATED,compresslevel=9)
         emit('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS canonical Stormfern and Stormkeeper service (OFF)'}}))
         for event in ('load','tick'):
             emit(f'data/minecraft/tags/function/{event}.json',json.dumps({'values':[NS+':'+event]}))
-        for k,v in sorted(build(sites,court).items()):
+        for k,v in sorted(build(sites,court,early=early).items()):
             emit(f'data/{NS}/function/{k}.mcfunction',v)
         if sites:
             emit(f'data/{NS}/item_modifier/consume_one.json',json.dumps(CONSUME_ONE))
             emit('origins-canonical-stormfern-proof.json',json.dumps({'nodes':sites,'court':court,'mask':MASK,'rushwater':JOB,
                  'starts_off':True,'automatic_placement':False,'client_verified':False,'server_launched':False},sort_keys=True))
+        if early:
+            emit('origins-leegrass-stormfern-proof.json',json.dumps(early_proof,sort_keys=True))
 
 
 def main():

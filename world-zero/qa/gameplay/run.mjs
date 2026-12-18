@@ -88,6 +88,7 @@ import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { leegrassWalk, reviewedLeegrass } from './leegrass_walk.mjs'
+import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK,prepareLeegrassBank,leegrassSharedBank,requireLeegrassSharedPlan} from './leegrass_shared_bank.mjs'
 import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
 import { crownTraverse,verifyCrownTraverseTread } from './ashen_crown_traverse_walk.mjs'
 import { verifyReviewedSix,OUTWASH_PACK,OUTWASH_SHA,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL, OUTWASH_REGION, OUTWASH_NEW, OUTWASH_TRIAL, SPILLWAY_REGION, SPILLWAY_NEW, SPILLWAY_TRIAL, KETTLECUT_REGION,KETTLECUT_NEW,KETTLECUT_ZIP } from './reviewed_six_native.mjs'
@@ -172,7 +173,11 @@ const crownMarker='Ashen-Crown-Traverse-Tread.json'
 assert.equal(nativeMarkerExists(crownMarker),crownTraverseOnly,'exact Crown Traverse tread only in its own mode')
 if(!crownTraverseOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${CROWN_TRAVERSE_PACK}`)),{code:'ENOENT'})
 const crownRows=crownTraverseOnly?verifyCrownTraverseTread(n=>readFileSync(input(n)),assert.ok):null
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
+const leegrassBankOnly=process.env.ORIGINS_PRIVATE_LEEGRASS_BANK==='1'
+assert.ok(!leegrassBankOnly||leegrassOnly,'exact shared Bank scenario requires the private Leegrass geometry mode')
+assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${LEEGRASS_BANK_PACK}`))).digest('hex')===LEEGRASS_BANK_SHA,
+  leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
@@ -632,7 +637,7 @@ if(process.env.ORIGINS_LEEGRASS_DRY==='1') {
   assert.ok(leegrassOnly)
   const edges=leegrassRows.rows.length-1
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,region:leegrassRows.plan.region,
-    walkEdges:[edges,edges],nativeServerStarted:false}))
+    walkEdges:[edges,edges],leegrassSharedBank:leegrassBankOnly,...(leegrassBankOnly?{evaluatesBank:true,packSha256:LEEGRASS_BANK_SHA}:{}),nativeServerStarted:false}))
   process.exit(0)
 }
 
@@ -1317,9 +1322,20 @@ try {
     requireTwoWalks(receipt.checks.privateTwoBanks)
   }
   if(leegrassOnly) {
-    const {bot}=await adopt(...realms[1])
-    receipt.checks.leegrass=await leegrassWalk({bot,command,score,check:assert.ok,waitUntil,confirmStance,walk:leegrassRows})
-    await quitBot(bot,bot.username)
+    if(leegrassBankOnly) {
+      requireLeegrassSharedPlan(leegrassRows.plan)
+      await prepareLeegrassBank({command,enable,score,waitUntil})
+      const first=await adopt(...realms[1])
+      const second=await adopt('QALeeBank2',...realms[1].slice(1))
+      receipt.checks.leegrassSharedBank={packSha256:LEEGRASS_BANK_SHA,
+        ...await leegrassSharedBank({first,second,plan:leegrassRows.plan,command,score,waitUntil,enable,confirmStance})}
+      await quitBot(first.bot,first.bot.username)
+      await quitBot(second.bot,second.bot.username)
+    } else {
+      const {bot}=await adopt(...realms[1])
+      receipt.checks.leegrass=await leegrassWalk({bot,command,score,check:assert.ok,waitUntil,confirmStance,walk:leegrassRows})
+      await quitBot(bot,bot.username)
+    }
   }
   if(rimefoldOnly) {
     const {bot}=await adopt(...realms[0])

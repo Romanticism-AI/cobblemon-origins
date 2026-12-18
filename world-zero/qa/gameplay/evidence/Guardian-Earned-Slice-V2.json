@@ -1,0 +1,210 @@
+{
+  "status": "pass",
+  "checks": {
+    "source": "d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296",
+    "selection": "eb311fd7cb1db6dd3c40238f13bb6ba30d24ef1ea5bbfe56ab81519ace2a0cc2",
+    "bench": "d328757e0e30ac5af6b3279d0acfed93701245a909a6d7d39ec59c45bc6508d6",
+    "guardLink": "4fc2280df88eea19da4e0fb7d918b4c48b32229b7f3012254bfee7e0bc2fc3a4",
+    "legacyNativeSelection": true,
+    "earnedL2Xp1AndChosenA": true,
+    "stockEarned": 3,
+    "repairStockRetained": 2,
+    "onePlainShield": true,
+    "capacityAndReplayRefused": true,
+    "stanceConsentCooldownAndRecast": true,
+    "ordinaryCheckpointsTeleported": true,
+    "nativeEffectsOnly": true,
+    "authenticatedCobblemon": false,
+    "triggerReceipts": [
+      {
+        "who": "QAGuardian",
+        "obj": "owca_input",
+        "n": 1,
+        "expected": "Choose your home sanctuary",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owca_input",
+        "n": 10,
+        "expected": "Home bound: Stillwing Sanctuary",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owca_input",
+        "n": 1,
+        "expected": "Choose your home sanctuary",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owca_input",
+        "n": 10,
+        "expected": "Home bound: Stillwing Sanctuary",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owpa_pick",
+        "n": 6,
+        "expected": "Guardian is reserved for private testing",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owpa_pick",
+        "n": 2,
+        "expected": "Class chosen: Rogue",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgs_select",
+        "n": 6,
+        "expected": "You cannot trigger this objective yet",
+        "transport": "disabled"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owgs_select",
+        "n": 6,
+        "expected": "You cannot trigger this objective yet",
+        "transport": "disabled"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgs_select",
+        "n": 6,
+        "expected": "Private Legacy Guardian trial accepted.",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgs_select",
+        "n": 6,
+        "expected": "You cannot trigger this objective yet",
+        "transport": "disabled"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owxt_tool",
+        "n": 1,
+        "expected": "Triggered",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owxw_contract",
+        "n": 2,
+        "expected": "Triggered",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owtal_tree",
+        "n": 21,
+        "expected": "Level 2 branch A saved.",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgb_order",
+        "n": 1,
+        "expected": "Bring three genuine Frostpine Timber",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgb_order",
+        "n": 1,
+        "expected": "Free a normal inventory slot.",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgb_order",
+        "n": 1,
+        "expected": "Training shield made.",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgb_order",
+        "n": 1,
+        "expected": "One training shield was already made",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owgl_use",
+        "n": 1,
+        "expected": "You volunteered to receive Guard Link",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgl_use",
+        "n": 3,
+        "expected": "Triggered",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owgl_use",
+        "n": 2,
+        "expected": "Triggered",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgl_use",
+        "n": 3,
+        "expected": "Guard Link needs exactly one nearby eligible volunteer",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owgl_use",
+        "n": 1,
+        "expected": "You volunteered to receive Guard Link",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgl_use",
+        "n": 3,
+        "expected": "Guard Link sent to the volunteer.",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardAlly",
+        "obj": "owgl_use",
+        "n": 1,
+        "expected": "You volunteered to receive Guard Link",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgl_use",
+        "n": 3,
+        "expected": "Triggered",
+        "transport": "accepted"
+      },
+      {
+        "who": "QAGuardian",
+        "obj": "owgl_use",
+        "n": 3,
+        "expected": "Guard Link sent to the volunteer.",
+        "transport": "accepted"
+      }
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "clean": true,
+  "authenticationTested": false,
+  "source": "d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296"
+}

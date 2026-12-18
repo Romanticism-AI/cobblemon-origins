@@ -34,3 +34,14 @@ release, zero players and all-dimension save with normal process exit.
 Any failure is a failed proof, even if process cleanup succeeds; the
 scratch world is always disposable. This does not prove natural spawning,
 player eligibility, client authentication, wild behavior, battle or rewards.
+
+The exact nine-field native no-player rehearsal passed. A single
+uncatchable level-4 Hoothoot and level-6 Bergmite spawned only through the
+scoped test macros. Each signed bed confirmed nine supports and 27 clear
+cells. Zero prior/wrong species, players, items or XP. Both test entities
+and every temporary chunk ticket were removed; Minecraft saved all
+dimensions, exited cleanly, and the disposable save was deleted afterward.
+The whitelist remained enabled and empty in the online-mode server.
+No natural population, behavior, capture, combat or gameplay payout
+is verified by this command-scoped test. Exact receipt SHA-256
+`69ce292250a294d418820ad48dbd14f1fcda1b27c29fca986d87c4301fbf9114`.

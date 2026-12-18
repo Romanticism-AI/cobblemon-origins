@@ -1,3 +1,4 @@
+import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK} from './leegrass_shared_bank.mjs'
 import {LEEGRASS_REGION, LEEGRASS_REGION_SHA} from './leegrass_walk.mjs'
 // An explicit private geometry regression, not an admission in reviewed_rehearsals.json.
 import assert from 'node:assert/strict'
@@ -62,7 +63,7 @@ export const KETTLECUT_OLD='beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac
 export const KETTLECUT_NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 export const KETTLECUT_ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,outwashSurvey=false,kettlecut=false,rainwake=null}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,leegrassSharedBank=false,outwashSurvey=false,kettlecut=false,rainwake=null}) {
   assert.ok(!kettlecut||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
     !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey),
     'Kettlecut exact single regional replacement only')
@@ -83,6 +84,7 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
     'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold||leegrass) assert.equal(selected,true)
+  assert.ok(!leegrassSharedBank||leegrass,'shared Bank candidate requires exact Leegrass terrain scope')
   assert.ok(!leegrass || (!rimefold&&!combined&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee&&!gustbreak&&!buckler&&!crownTraverse&&!cisternOutwash&&!splitSpillway))
   assert.ok(!splitreed||(selected&&!combined),'Splitreed only uses the original reviewed-six runtime')
   assert.equal(rimefold&&splitreed,twoBanks||threeExpansions,'two exact regions require the explicit combined geometry scope')
@@ -131,7 +133,8 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
     '001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5','exact Buckler overlay')
   if(crownTraverse) assert.equal(sha(read(world+'/datapacks/'+CROWN_TRAVERSE_PACK)),CROWN_TRAVERSE_SHA,'exact Ashen Crown OFF overlay')
   if(outwashSurvey) assert.equal(sha(read(world+'/datapacks/'+OUTWASH_PACK)),OUTWASH_SHA,'exact Outwash Survey OFF overlay')
-  for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),original[n],'unchanged canonical pack '+n)
+  for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),
+    leegrassSharedBank&&n===LEEGRASS_BANK_PACK?LEEGRASS_BANK_SHA:original[n],'scoped exact pack '+n)
   return {frostpine:parsed['Frostpine-Deadice-Fan-Trail.json'],
     whiteout:parsed['Whiteout-Lee-Baffle-Trail.json'],ashford:parsed['Ashford-Shale-Bench-Proof.json'],
     exactChangedRegions:pinnedRegions,loadedCanonicalVanillaPacks:names.length}

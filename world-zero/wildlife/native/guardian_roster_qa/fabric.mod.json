@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"origins_guardian_roster_qa","version":"1.0.0","name":"Private ORIGINS Guardian Proposal Readiness","environment":"server","entrypoints":{"server":["origins.guardianroster.GuardianRosterBoot"]},"depends":{"fabricloader":"=0.20.1","minecraft":"=1.21.1","cobblemon":"=1.8.4+1.21.1","fabric-lifecycle-events-v1":"*"}}

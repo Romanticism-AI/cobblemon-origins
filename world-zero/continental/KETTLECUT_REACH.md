@@ -24,3 +24,45 @@ the common runner still demands canonical `0/0`. Nothing was moved,
 teleported to the local start, or viewed on the failed V1. Its server saved
 all dimensions and exited cleanly. V1 receipt SHA-256:
 `f72a9dfcb7d883aba6814af67f59085c65e71b962efb026d8633b5acc774c241`.
+
+V2 fixed the admission guard and recorded real grounded outbound milestones
+at edges 22, 82 and 142. It reached the signed gauge at V2 pose
+`(-1923.3,93,-1377.479749925935)` in local segment 155 but failed the old
+near-field cursor test; no lap pass was emitted. It saved all dimensions and
+stopped cleanly. Receipt SHA-256:
+`2044322f980cd42a371e65a58a49c39fc331b236aa4833a84824f8cac9d6d613`.
+
+V3 uses a normal client look, checks the native server's read-only
+`Rotation`, then traces the first solid block of the actual loaded terrain
+from the standing eye rather than the old cursor helper's body-height
+origin and exact-zero-angle guard. A separate ordinary turn-away has to
+miss that same signed calcite. The immutable regional geometry and feet
+routes are unchanged. Offline verification covered the V2 pose and nine
+signed stance offsets with 27 aim perturbations per pose; no native V3
+result is implied.
+
+### Native V3 result
+
+The exact reviewed-six vanilla rehearsal with the isolated Kettlecut region
+completed both circuits using ordinary Adventure inputs: 311 lower edges
+and 375 upper edges on lap one, then 375 upper edges and 311 lower edges
+on lap two (1,372 total). The four legs used 36, 19, 32 and 23 jumps and
+logged zero forced corrections. One setup at the original Moraine-side
+Hangingwater trail was disclosed; lap two started where lap one ended
+without setup. Both original road shoulders and both old-route foot
+connections were traversed in both directions.
+
+Both on-foot visits to the Runoff Gauge established the exact calcite at
+`(-1923,94,-1378)` as the first solid hit of the actual standing-eye ray,
+with the camera rotation read back from the server. Deliberately turning
+away first hit ordinary stone at `(-1928,94,-1378)` both times. The ordinary
+Articuno Hunter profile and XP were unchanged, all optional gates stayed
+off, and the onboarding gates closed after logout. The server saved all
+dimensions and exited zero; its temporary fixture was removed.
+
+- V3 native receipt SHA-256: `41149916d04996c9e974a013b038cee82fcd4c4c65e40e2161918ec42843b2dd`
+- V3 native console SHA-256: `09b8252ce4da6a8562d9b56dfa2d7c3f9be9648a37eaca2c84cd303280b8ab56`
+
+This proves two local Vanilla walking circuits and camera evidence, not a
+continuous sanctuary journey, authenticated Cobblemon play, a graphics
+capture, or activation of an ecology/reward system.

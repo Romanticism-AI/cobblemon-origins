@@ -42,3 +42,10 @@ outputs only SHA-256 checksums and the no-game doctor receipt. No reconstructed
 world, content packs or Mojang binaries are uploaded by this fallback.
 Cold jobs may take longer; the latter game's individual timeout and scope
 remain independent.
+
+The [hosted source-only run](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50212893845)
+confirmed both reconstructed inputs and uploaded only the check record.
+The related [fast native suite](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50212893765)
+and [long route](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50212893664)
+both passed. Each of those scopes remains separate from a native
+authenticated player, graphical client, or guardian battle.

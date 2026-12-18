@@ -8,13 +8,34 @@ from zipfile import ZipFile
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE.parents[1]/'continental'),str(HERE.parent)]
 from kettlecut_reach import HOST, REGION, SOURCE, WORLD, N, S, OLD_N, OLD_S, INSPECTION, read
-from galespine_lee_spall import walk
+from galespine_lee_spall import first_hit, walk
 from rimefold_basin import pinned
 from verify_with_minecraft import SERVER_SHA256
 
 ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
 NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 WITNESS=(-1923,94,-1378)
+AIM=(-1922.95,94.4,-1377.5)
+AWAY=(-1927.5,94.4,-1377.5)
+V2_FEET=(-1923.3,93,-1377.479749925935)
+
+
+def check_optics(blocks):
+    center=tuple(a+b for a,b in zip(INSPECTION[-1],(.5,0,.5)))
+    poses=[V2_FEET,*[(center[0]+x,center[1],center[2]+z) for x in (-.25,0,.25) for z in (-.25,0,.25)]]
+    deviations=(-.008,0,.008)
+    for x,y,z in poses:
+        eye=(x,y+1.62,z)
+        if first_hit(blocks,eye,AWAY)==WITNESS:
+            raise ValueError('Signed standing eye falsely hits calcite while turned away')
+        for a in deviations:
+            for b in deviations:
+                for c in deviations:
+                    aim=(AIM[0]+a,AIM[1]+b,AIM[2]+c)
+                    if first_hit(blocks,eye,aim)!=WITNESS:
+                        raise ValueError(f'Perturbed standing eye misses exact gauge: {eye} → {aim}')
+    return {'feetSamples':len(poses),'targetPerturbationsPerPose':27,'positiveFirstHits':270,'negativeLookAway':10}
+
 
 def stage(dry,candidate,dest):
     if (dry/'source.sha256').read_text().strip()!=HOST or any(p.is_symlink() for p in dry.rglob('*')):
@@ -31,6 +52,7 @@ def stage(dry,candidate,dest):
         proof=json.loads(z.read('Kettlecut-Reach-Proof.json'))
     _,old=read(original)
     _,new=read(raw)
+    print(json.dumps({'offlineKettlecutOptics':check_optics(new),'nativeCameraVerified':False}))
     old_n,old_s=([tuple(p) for p in leg] for leg in proof['oldConnectorRoutes'])
     if any(new.get(p)!=m for p,m in old.items()) or new.get(WITNESS)!='calcite':
         raise ValueError('Old blocks or exact gauge missing')

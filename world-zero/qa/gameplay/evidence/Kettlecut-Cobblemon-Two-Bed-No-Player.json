@@ -1,0 +1,46 @@
+{
+  "schema": "origins/kettlecut-native-command-no-player/1",
+  "beds": {
+    "spruce-lee": {
+      "species": "cobblemon:hoothoot",
+      "level": 4,
+      "uncatchable": true,
+      "exact_entities": 1,
+      "wrong_species": 0,
+      "prior_entities": 0,
+      "items": 0,
+      "experience_orbs": 0,
+      "live_floors": 9,
+      "live_clearance": 27
+    },
+    "cold-rim": {
+      "species": "cobblemon:bergmite",
+      "level": 6,
+      "uncatchable": true,
+      "exact_entities": 1,
+      "wrong_species": 0,
+      "prior_entities": 0,
+      "items": 0,
+      "experience_orbs": 0,
+      "live_floors": 9,
+      "live_clearance": 27
+    }
+  },
+  "regions": 42,
+  "terrain": "dcc93f931673ec3a8b7ffc962b7d5f084faa3ffcd5d0b6fdd1073594037496f7",
+  "region": "3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe",
+  "packs": {
+    "spruce-lee": "c35d97859a35b706a57facc79dc8e23e915946518b067f7e61a05521365327d2",
+    "cold-rim": "832e6d6b9cc5342a2c2d376c4c9a1eb147b59bdd2b7167c1d3d1f4a0d260836c"
+  },
+  "zero_players": true,
+  "online_mode": true,
+  "empty_whitelist": true,
+  "specimen_cleanup_verified": true,
+  "temporary_chunk_tickets_released": true,
+  "clean_all_dimensions": true,
+  "temporary_world_deleted": true,
+  "natural_spawning_verified": false,
+  "authentic_players_verified": false,
+  "battle_behavior_or_rewards_verified": false
+}
