@@ -266,3 +266,9 @@ handles and offsets the cutting edges instead of drawing a symmetric X.
 One independent test saw open shears at 1× in grey and dark slots;
 the prior upright draft could read as tongs or crossed scissors on dark.
 The exact 423230 model, atlas and GUI rules remain unchanged.
+
+Reedlock Poultice now has a separate source-only compress study: broad
+overlapping pale folds, a dark hem and a small herb seam. A blind reader
+saw a folded pad or roll of cloth rather than a green leaf, but called
+it food-wrap-like on dark; this is mixed, not a passed medical icon.
+No optional route or older archived fixture is modified by this study.

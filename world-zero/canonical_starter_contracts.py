@@ -214,7 +214,10 @@ def build(sites=None):
         put('mouth/'+realm,f'scoreboard players set @s {state} 2',call('onboarding/'+realm+'/1'),say(f'{name} approach logged. Travel to the surveyed margin.'))
         put('field/'+realm,f'scoreboard players set @s {state} 3',call('onboarding/'+realm+'/2'),say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
         put('cancel/'+realm,f'scoreboard players set @s {state} 0',say('Unfinished circuit canceled; no materials moved.'))
-        guards=[need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
+        # The paid milestone cannot award XP while sanctuary protection is live.
+        # Deny before clearing a part or advancing the irreversible route state.
+        guards=[need('score @s owz_entry_safe matches ..0','Wait for sanctuary protection to expire, then apply your repair part again. Nothing consumed.'),
+                need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
                 need(f'items entity @s weapon.mainhand {tool}','Hold the matching local tool.'),
                 f'scoreboard players set @s {RESTORE} 0']
         if r==1:

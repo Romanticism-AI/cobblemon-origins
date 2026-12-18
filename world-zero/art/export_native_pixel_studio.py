@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'reedlock_poultice':('c23aa2643058ddceca35639d3ec837565994aff380c25d26b7bec92b81c4d300',
+                        'split-recognition', 'One blind reader saw folded cloth; the dark slot still suggested food wrap.'),
     'stormkeeper_shears':('0f3888d2180d6184d94b02c4e3acc4cd6fc052af1b0565095448b9cc95f836e4',
                         'recognized-in-sampled-slots', 'One independent first-read identified open shears on both backgrounds. No client rendering.'),
     'ashford_pick':('760d37a923d7a39e3b97357c9c0e5ea7b7025d971d50bf56a2d544b1c819f108',
@@ -68,7 +70,7 @@ def build(output):
     alternates={n:(g,p) for n,_,g,p in ALTERNATIVES}
     chosen={n:alternates[alt] for n,alt in {
         'frostpine_timber':'frostpine_timber','wickglass_lantern':'wickglass_lantern_clear_loop',
-        'loom_bow_pull2':'loom_bow_pull2',
+        'loom_bow_pull2':'loom_bow_pull2','reedlock_poultice':'reedlock_poultice_folded_compress',
     }.items()}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:
