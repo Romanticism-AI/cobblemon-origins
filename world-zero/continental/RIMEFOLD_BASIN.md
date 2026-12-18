@@ -20,3 +20,21 @@ python -B world-zero/continental/rimefold_basin.py EXACT_SIX_REHEARSAL ARTICUNO_
 python -B world-zero/qa/verify_anvil_with_minecraft.py OUT/Rimefold-Basin-Anvil-Audit-Input.zip \
   --server-jar PINNED_MOJANG_1_21_1
 ```
+
+### Optional native traversal receipt
+
+Vanilla Java 1.21.1 loopback on the pinned six-region host with the one exact
+Rimefold region substituted: an ordinary Articuno Adventure profile walked 305
+edges outward on the upper trail and returned by 215 different edges on the
+lower trail. This test starts from a single disclosed setup placement on the old
+west road; it proves both existing road contacts, actual grounded movement and
+trail material, zero forced corrections after setup, unchanged profile/gates,
+and a clean stop. It is not a full sanctuary hike, a graphical review, or a
+Cobblemon encounter. Original native receipt SHA-256:
+`885eb73db08b801e8c49bd288368848996e13039ff4b8bfe7fc4b3b25c8acc06`.
+
+Run `world-zero/qa/gameplay/test_rimefold_basin_walk.sh` with the unplayed
+prepared six-region fixture, exact Rimefold ZIP, a report destination and
+`--accept-eula-for-this-fixture`. Set `ORIGINS_RIMEFOLD_DRY=1` to validate the
+exact region and route inputs without starting Java gameplay. The talus is a
+distinct optional candidate and is excluded from this receipt.

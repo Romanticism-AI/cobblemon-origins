@@ -68,3 +68,26 @@ complete nonempty receipt are required. This is one disposable server, not
 one player crossing kingdoms. No claims of graphical quality, live
 Cobblemon, authenticated play, spawn registration, dungeon or reward play,
 or deployment. Only use the EULA flag after approval for that exact fixture.
+
+## Workshop repair on the exact combined geography
+
+The separate combined candidate `d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296`
+keeps all 42 regions, `level.dat`, and the other 17 canonical packs
+byte-identical to the reviewed six-region source. Only the exact verified
+Workshop pack and its one recorded digest change. This is not a default
+promotion or an instruction to boot the world publicly.
+
+Use `qa/gameplay/build_reviewed_six_moltres.py` with the exact six-region
+archive, verified reserve pack, isolated repair receipt, and six-region
+native route receipt, followed by two new output paths. It uses the
+unmodified rehearsal doctor. The dedicated
+`qa/gameplay/test_reviewed_six_moltres.sh` takes the exact combined ZIP,
+new receipt path, pinned Mojang server JAR and either `--dry-stage`
+or `--accept-eula-for-this-fixture`. The dry stage does not start a game.
+
+On the same combined source, a real Vanilla profile earned its first
+service, reached one pick use, and was refused at the genuine two-Copper
+boundary. It recovered the third Copper, made and spent the Fitting,
+and retained eleven working uses. No attached optional pack, live
+Cobblemon, campaign reward, public server or authenticated account was
+involved. The tested geography's earlier route receipts remain separate.

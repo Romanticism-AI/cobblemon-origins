@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { SIX, verifyReviewedSix, requireSixRouteReceipts } from './reviewed_six_native.mjs'
+import { SIX, COMBINED_SIX, verifyReviewedSix, requireSixRouteReceipts } from './reviewed_six_native.mjs'
 import { parseScenario } from './scenarios.mjs'
 
 const fail=()=>{throw Error('unexpected file read')}
@@ -35,4 +35,12 @@ test('dry fixture verifies every region and exactly the expected canonical packs
     read:n=>n.endsWith('r.-3.-4.mca')?Buffer.from('changed'):read(n)}),/exact native region/)
   assert.throws(()=>verifyReviewedSix({selected:true,source:SIX,read,world,
     list:n=>n.endsWith('/datapacks')?[...list(n),'new-overlay.zip']:list(n)}),/no optional or native packs/)
+})
+
+test('the consolidated workshop is never admitted by a generic geometry scope',()=>{
+  const unopened=()=>assert.fail('incorrect scope touched the world')
+  const args={selected:true,source:COMBINED_SIX,read:unopened,list:unopened,world:'unused'}
+  assert.throws(()=>verifyReviewedSix(args),/combined archive requires its exact scoped mode/)
+  assert.throws(()=>verifyReviewedSix({...args,source:SIX,combined:true}),/combined archive requires its exact scoped mode/)
+  assert.throws(()=>verifyReviewedSix({...args,selected:false,combined:true}))
 })

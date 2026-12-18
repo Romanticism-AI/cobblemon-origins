@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  rimefoldOnly: '--rimefold-basin-only',
   frostpineMarkerOnly: '--frostpine-wet-marker-only',
   frostpineRodOnly: '--frostpine-wet-rod-only',
   frostpineBiteOnly: '--frostpine-wet-bite-only',

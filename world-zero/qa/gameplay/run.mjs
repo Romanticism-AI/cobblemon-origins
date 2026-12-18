@@ -69,7 +69,8 @@ import { stormcutHandline } from './stormcut_handline.mjs'
 import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
-import { verifyReviewedSix, requireSixRouteReceipts } from './reviewed_six_native.mjs'
+import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
+import { verifyReviewedSix, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
@@ -83,7 +84,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -95,13 +96,20 @@ assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
-const sixNative=verifyReviewedSix({selected:reviewedSixNativeOnly,source:hash,
+const combinedMoltres=process.env.ORIGINS_SIX_MOLTRES_NATIVE==='1'
+const sixNative=verifyReviewedSix({selected:reviewedSixNativeOnly||rimefoldOnly,rimefold:rimefoldOnly,source:hash,combined:combinedMoltres,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
+const rimefoldRows=rimefoldOnly?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
+const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
 if (mixedWorkshopOnly || forgeSampleOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
 const migrationOnly=process.env.ORIGINS_MOLTRES_MIGRATION_QUALIFICATION==='1'
-workshopScope({sourceHash:hash,workshopHash:reserveHash,reserveOnly,migrationOnly,focused,mixedWorkshopOnly})
+if(combinedMoltres) {
+  assert.ok(reviewedSixNativeOnly&&!reserveOnly&&!migrationOnly)
+  assert.equal(hash,COMBINED_SIX)
+  assert.equal(reserveHash,'264116552cdc3b458d3d8ec79adeab479295bf2794eb204c5c951fe9db1b97fd')
+} else workshopScope({sourceHash:hash,workshopHash:reserveHash,reserveOnly,migrationOnly,focused,mixedWorkshopOnly})
 const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
 const forgeTrainingPack='ORIGINS-Private-Forge-Training-OFF.zip'
@@ -157,7 +165,7 @@ if(whiteoutLeeLoopOnly) {
   assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.-5.mca`))).digest('hex'),whiteoutLeeSha)
   whiteoutLeeRoute=JSON.parse(readFileSync(whiteoutLeeMarker,'utf8'))
-} else if (!reviewedSixNativeOnly) {
+} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
   assert.throws(()=>lstatSync(whiteoutLeeMarker),{code:'ENOENT'},'private Whiteout baffle requires focused mode')
 }
 const deadiceMarker=input('Frostpine-Deadice-Fan-Trail.json')
@@ -168,7 +176,7 @@ if(frostpineDeadiceOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-3.-1.mca`))).digest('hex'),deadiceSha)
   deadiceRoute=JSON.parse(readFileSync(deadiceMarker,'utf8'))
-} else if (!reviewedSixNativeOnly) {
+} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
   assert.throws(()=>lstatSync(deadiceMarker),{code:'ENOENT'},'private terrain requires focused mode')
 }
 const foragingPlanFile=input('Frostpine-Foraging-Plan.json')
@@ -196,7 +204,7 @@ if (ashfordShaleOnly) {
   assert.equal(ashfordShalePlan.candidate_region_sha256,ashfordShaleRegion)
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.1.mca`))).digest('hex'),
     ashfordShaleRegion)
-} else if (!reviewedSixNativeOnly) {
+} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
   assert.throws(()=>lstatSync(ashfordShaleMarker),{code:'ENOENT'},'private Ashford geometry requires its explicit QA mode')
 }
 
@@ -266,10 +274,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-if (!reviewedSixNativeOnly) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!reviewedSixNativeOnly&&!rimefoldOnly) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),reviewedSixNativeOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),rimefoldOnly || reviewedSixNativeOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -281,7 +289,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),reviewedSixNativeOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),rimefoldOnly || reviewedSixNativeOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -442,6 +450,18 @@ if(process.env.ORIGINS_MOLTRES_MIGRATION_PREFLIGHT==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_RIMEFOLD_DRY==='1') {
+  assert.ok(rimefoldOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...rimefoldProvenance,walkEdges:[rimefoldRows.out.length-1,rimefoldRows.back.length-1],nativeServerStarted:false}))
+  process.exit(0)
+}
+if(process.env.ORIGINS_SIX_MOLTRES_DRY==='1') {
+  assert.ok(combinedMoltres)
+  console.log(JSON.stringify({archiveSha256:hash,workshopSha256:reserveHash,
+    exactRegions:42,exactVanillaPacks:17,optionalPacks:false,dryOnly:true}))
+  process.exit(0)
+}
+
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -560,8 +580,9 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
-  scope: migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
+  scope: combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
+  ...(rimefoldOnly ? rimefoldProvenance : {}),
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -654,7 +675,7 @@ try {
   }
   if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
-  if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly) {
+  if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly || combinedMoltres) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
@@ -868,9 +889,9 @@ try {
       for(const {bot} of [leader,witness]) await quitBot(bot,bot.username)
     }
   }
-  if(reserveOnly) {
+  if(reserveOnly || combinedMoltres) {
     const {bot}=await adopt(...realms[2])
-    receipt.scope='moltres-repair-reserve-only'
+    if(!combinedMoltres) receipt.scope='moltres-repair-reserve-only'
     receipt.checks.moltresRepairReserve={replacementSha256:reserveHash,
       ...await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,reserveProof:true})}
     await quitBot(bot,bot.username)
@@ -929,7 +950,13 @@ try {
       waitUntil,confirmStance,plan:foragingPlan})
     await quitBot(bot,bot.username)
   }
-  if (reviewedSixNativeOnly) {
+  if(rimefoldOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.rimefold=await rimefoldWalk({bot,command,score,check:assert.ok,waitUntil,confirmStance,
+      rows:rimefoldRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
+  }
+  if (reviewedSixNativeOnly && !combinedMoltres) {
     const gates=async()=>({room:await score('#armed','ocs_ctl'),survey:await score('#survey','owsuv_gate')})
     const core={command,score,check:assert.ok,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length}
     const gatesBefore=await gates()
@@ -1566,7 +1593,7 @@ try {
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
   if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
   if (overlapReview) assert.equal(receipt.checks.reviewedOverlayPlay?.concurrentlyArmed,true,'actual concurrent activation is required')
-  if (reviewedSixNativeOnly) receipt.checks.reviewedSixNative.entryGatesDisarmed = true
+  if (reviewedSixNativeOnly && !combinedMoltres) receipt.checks.reviewedSixNative.entryGatesDisarmed = true
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
