@@ -205,6 +205,27 @@ ALTERNATIVES = (
          'b':'#9f7160','u':'#c38b5a'},
     ),
     (
+        'stillwing_repair_kit_split_stow', 'Stillwing Repair Kit / Tool and Wedges',
+        ('................',
+         '................',
+         '..........ddd...',
+         '.........dhhhd..',
+         '........dhhbbd..',
+         '........ddbmd...',
+         '.........ddrd...',
+         '........dordd...',
+         '..dddd..dord....',
+         '.dhbcdd.drd.....',
+         '.dhbbbd..d......',
+         '.dlbbdd.........',
+         '.dlcmmd.........',
+         '..dddd..........',
+         '................',
+         '................'),
+        {'d':'#4c3c41','h':'#d9b594','b':'#a27962','c':'#ebc987',
+         'l':'#c79b69','m':'#8e6860','r':'#9ba6aa','o':'#b9c5c5'},
+    ),
+    (
         'blackglass_rivet', 'Blackglass Rivet',
         ('................',
          '................',
@@ -268,11 +289,15 @@ def render(stock_archive, output):
             raise ValueError('a drawing must be authored on all 16 rows')
         new = glyph(tuple((0,y,r) for y,r in enumerate(grid) if r != '.'*16), palette)
         pieces=opaque_components(new)
-        if len(pieces)!=1:
+        if ((key.endswith('_split_stow') and (len(pieces)!=2 or min(pieces)<20)) or
+            (not key.endswith('_split_stow') and len(pieces)!=1)):
             raise ValueError('unexpected silhouette components: '+key)
         y = 49+row*60
-        draw.text((12,y+9),label,fill='#fff0d6')
-        for col, im in enumerate((before[key.removesuffix('_clear_loop')],new)):
+        title,sep,variant=label.partition(' / ')
+        draw.text((12,y+9),title,fill='#fff0d6')
+        if sep:
+            draw.text((12,y+23),variant,fill='#b8b3af')
+        for col, im in enumerate((before[key.removesuffix('_clear_loop').removesuffix('_split_stow')],new)):
             x = 137+38*col
             board.alpha_composite(slot,(x,y))
             board.alpha_composite(im,(x+1,y+1))

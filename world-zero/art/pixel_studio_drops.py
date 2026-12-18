@@ -409,6 +409,53 @@ DROP_STUDIES += (('flotador_cervical',
   's': '#8e5c38'},
  ('saddle',)),)
 
+DROP_STUDIES += (('ice_splinter',
+ 'Ice Splinter',
+ ((0, 1, '...........d....'),
+  (0, 2, '..........dpd...'),
+  (0, 3, '..........dphd..'),
+  (0, 4, '.........dphmd..'),
+  (0, 5, '.........dhpld..'),
+  (0, 6, '........dphlmd..'),
+  (0, 7, '........dphlmd..'),
+  (0, 8, '.......dhhpld...'),
+  (0, 9, '.......dhlplmd..'),
+  (0, 10, '......dhlplmd...'),
+  (0, 11, '......dhlqpsd...'),
+  (0, 12, '.....dhpqqsd....'),
+  (0, 13, '.....dlmqsdd....'),
+  (0, 14, '.....ddd..d.....')),
+ {'d': '#4c6682',
+  'h': '#c7e3e5',
+  'l': '#a4cfd4',
+  'm': '#82acbf',
+  'p': '#e9efdf',
+  'q': '#719db0',
+  's': '#6387a0'},
+ ('ice',)),)
+
+DROP_STUDIES += (('iron_scute',
+ 'Iron Scute',
+ ((0, 3, '....ddddd.......'),
+  (0, 4, '...dphhhlmdd....'),
+  (0, 5, '..dphhhlmmqsdd..'),
+  (0, 6, '..dhhhlllmmqqdd.'),
+  (0, 7, '.dhhlmmlmmhqqdd.'),
+  (0, 8, '.dhlmssmmhmlsdd.'),
+  (0, 9, '..dlmssmmlssdsd.'),
+  (0, 10, '..dlqsssssddssd.'),
+  (0, 11, '...dlqmsddd.dd..'),
+  (0, 12, '....dsqqsd......'),
+  (0, 13, '.....ddd........')),
+ {'d': '#434857',
+  'h': '#c3d0d5',
+  'l': '#a3b0bd',
+  'm': '#7d8999',
+  'p': '#dce4e1',
+  'q': '#7d9aa8',
+  's': '#5c6576'},
+ ('armadillo_scute',)),)
+
 DROP_PROVENANCE={
  'basalt_knuckle': 'Archived Geodude Basalt Knuckle; historical echo_shard 430011 only.',
  'rat_tail': 'Archived Rattata Rat Tail; historical echo_shard 430021 only.',
@@ -429,6 +476,8 @@ DROP_PROVENANCE={
  'wind_crest':'Archived Starly Wind Crest 430401, not F027 Coarse Flight Feather or Flockline Quill.',
  'snake_tail':'Archived Ekans Snake Tail 430171, not F070 Shed Strip or Venom Amber.',
  'flotador_cervical':'Archived Buizel neck float 430411, not Stage II Float Sac and not equipable boots.',
+ 'ice_splinter':'Archived Bergmite Ice Splinter 430331, not Glacial Shard or Permafrost Core.',
+ 'iron_scute':'Archived Aron Iron Scute 430521, not Ironstone Chip or Magnetite Scale.',
 }
 
 
@@ -451,7 +500,7 @@ def render(output, vanilla=None):
     if vanilla:
         if sha1(vanilla.read_bytes()).hexdigest()!=STOCK_SHA:raise ValueError('not exact Java 1.21.1')
         with ZipFile(vanilla) as z:
-            stock={n:Image.open(BytesIO(z.read(f'assets/minecraft/textures/item/{n}.png'))).convert('RGBA')
+            stock={n:Image.open(BytesIO(z.read(f'assets/minecraft/textures/{"block" if n=="ice" else "item"}/{n}.png'))).convert('RGBA')
                    for *_,refs in DROP_STUDIES for n in refs}
             slot=Image.open(BytesIO(z.read('assets/minecraft/textures/gui/sprites/container/slot.png'))).convert('RGBA')
     proof_board(art,{},stock,slot,studies=DROP_STUDIES).save(output/'Drops-Native-Scale.png')

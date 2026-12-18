@@ -68,3 +68,27 @@ bounded 11-step refuge and ample resource separation, but the same
 visual problem. Keep this stretch a passage for now. A future proposal
 should use a larger, physically rooted drainage/cut shape with a visible
 approach, not rotate the hunt to another bland bed or add a waypoint.
+
+### Larger Moltres landform trial: distinct, not ready to place
+
+A separate **Shearwash Draw** study farther along the original corridor
+tested a dry drainage bend and dark basalt crest at landscape scale.
+It fits 1,499 irregular columns, with a single connection reached from
+a signed Ashford road vertex by 16 existing dry steps; the proposal adds
+no through shortcut. All 313,532 observed old voxel states, the signed
+old roads and resource terrain stayed exact. Both optional inner treads
+were kept. These are offline Anvil and route measurements, not bot walks
+or acceptance of an encounter.
+
+In V1, eight sampled pale rays in the interior remained air for 140
+blocks even using the complete existing terrain. A separate V2 redirected
+the far fan and caught all eight rays without adding columns or moving
+the old road. Pale sky pixels in the same offline render dropped about
+77%, and an entrance tread became visible nine steps down the old bank,
+but not directly from the road. The triangle-like crest still looks
+too simple and the interior became more confined. Dry cardinal reach
+away from the signed treads decreased from 1,467 to 1,218 columns.
+**Neither version is installed.** Do not promote by comparing the
+pixel count or geometry alone. Keep the original route; the next useful
+quality work is at a sanctuary or a distinctly legible new landform,
+not a third patch to force a hunt here.

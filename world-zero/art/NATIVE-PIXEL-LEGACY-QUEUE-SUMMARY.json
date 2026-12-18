@@ -6,12 +6,12 @@
   "statesExcluded": "gear actions, wayfinding, current/offline optional producers",
   "approvedForAnyUseCount": null,
   "automaticArtPromotion": false,
-  "studiesWithExactArchivedIdentity": 44,
+  "studiesWithExactArchivedIdentity": 46,
   "groupCounts": {
     "base-family-drop": {
       "candidateCount": 90,
-      "newStudyCount": 20,
-      "remainingForNewStudy": 70
+      "newStudyCount": 22,
+      "remainingForNewStudy": 68
     },
     "entry-craft-consumable-node": {
       "candidateCount": 16,
