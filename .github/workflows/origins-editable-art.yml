@@ -78,6 +78,15 @@ jobs:
           python3 -m unittest discover -s world-zero/qa/visual -p test_item_art_pack.py
           python3 world-zero/qa/visual/item_art_pack.py --out "$RUNNER_TEMP/ORIGINS-Local-Item-Art-QA-1.21.1.zip"
           python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Local-Item-Art-QA-1.21.1.zip"
+          python3 -m unittest discover -s world-zero/art -p test_cistern_fitting.py
+          python3 world-zero/art/cistern_fitting.py --source world-zero --out "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Editable.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Editable.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Cistern-Fitting-Editable
+          path: ${{ runner.temp }}/ORIGINS-Cistern-Fitting-Editable.zip
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-Local-Item-Art-QA-1.21.1

@@ -47,6 +47,7 @@ const MODES = Object.freeze({
   stormleeTrailOnly: '--stormlee-trail-only',
   blackglassHoistOnly: '--blackglass-hoist-only',
   blackglassAliasOnly: '--blackglass-alias-only',
+  moraineCampaignOnly: '--moraine-campaign-only',
   whiteoutLeeLoopOnly: '--whiteout-lee-loop-only',
   whiteoutOnly: '--whiteout-roost-only',
   iceglassShoulderOnly: '--iceglass-shoulder-only',

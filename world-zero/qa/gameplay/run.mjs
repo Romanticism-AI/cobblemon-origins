@@ -26,6 +26,7 @@ import { rogueSidestep } from './rogue_sidestep.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { moraineCampaignLoop } from './moraine_campaign_loop.mjs'
 import { whiteoutRoostWalk } from './whiteout_roost_walk.mjs'
 import { blackglassHoistWalk } from './blackglass_hoist_walk.mjs'
 import { cinderlineWalk } from './cinderline_walk.mjs'
@@ -75,7 +76,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -96,6 +97,16 @@ function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
 
+const moraineCampaignMarker=input('Moraine-Campaign-Plan.json')
+let moraineCampaignRoute
+if(moraineCampaignOnly) {
+  assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-4.-3.mca`))).digest('hex'),
+    'beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d')
+  moraineCampaignRoute=JSON.parse(readFileSync(moraineCampaignMarker,'utf8'))
+} else {
+  assert.throws(()=>lstatSync(moraineCampaignMarker),{code:'ENOENT'},'Moraine plan requires focused mode')
+}
 const whiteoutLeeMarker=input('Whiteout-Lee-Baffle-Trail.json')
 const whiteoutLeeSha='2f24620b5fe62a8dae1258286400a71e7cfe2a145ae8c93ef495fff030cc14a8'
 let whiteoutLeeRoute
@@ -1160,6 +1171,12 @@ try {
       galespineIncluded:false, defaultGatesOrProgressChanged:false,
     }
   }
+  if(moraineCampaignOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.moraineCampaign=await moraineCampaignLoop({bot,command,score,check:assert.ok,waitUntil,
+      consoleLine,logIndex:()=>lines.length,plan:moraineCampaignRoute})
+    await quitBot(bot,bot.username)
+  }
   if(whiteoutLeeLoopOnly) {
     const {bot}=await adopt(...realms[0])
     receipt.checks.whiteoutLeeLoop={candidateRegionSha256:whiteoutLeeSha,
@@ -1375,6 +1392,7 @@ try {
   assert.equal(await score('#armed', 'owpa_gate'), 0)
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
   if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
+  assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   success = true
 } catch (error) {
   console.error(error)
