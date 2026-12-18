@@ -6,13 +6,14 @@ import unittest
 
 from pixel_studio_equipment import STUDIES as EQUIPMENT
 from pixel_studio_actions import ACTION_STUDIES, ACTION_SOURCE
+from pixel_studio_archival_gear import ARCHIVAL_GEAR,ARCHIVAL_GEAR_CODES
 from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
 from pixel_studio_tools_specimens import DAILY_STUDIES, TOOL_STUDIES, PROVENANCE
 from pixel_studio_materials import MATERIAL_STUDIES
 from pixel_studio_prep import PREP_STUDIES,PREP_ARCHIVE,PAIRS
-from pixel_studio_seed import connected, glyph
+from pixel_studio_seed import connected, glyph, opaque_components
 from swap_native_inventory_studies import ROUTES, EXTRA_ROUTES, bake
 
 
@@ -49,6 +50,13 @@ class NativePixelExpansion(unittest.TestCase):
         self.assertGreater(full[1]-full[0],idle[1]-idle[0])
         self.assertEqual(posed['windfeather_bow'].getbbox()[1::2],posed['windfeather_bow_pull2'].getbbox()[1::2])
 
+    def test_archived_paired_boots_deliberately_have_two_not_one_connected_mass(self):
+        for name,_,rows,palette,_ in ARCHIVAL_GEAR:
+            with self.subTest(item=name):
+                im=glyph(rows,palette)
+                self.assertEqual(len(opaque_components(im)),2 if name=='wading_boots' else 1)
+        self.assertEqual({n for n,*_ in ARCHIVAL_GEAR},set(ARCHIVAL_GEAR_CODES))
+        self.assertTrue(set(ARCHIVAL_GEAR_CODES.values()).isdisjoint(n for _,_,n,_ in ROUTES+EXTRA_ROUTES))
     def test_reject_foreign_pack_without_creating_mountable_output(self):
         with TemporaryDirectory() as p:
             root=Path(p)

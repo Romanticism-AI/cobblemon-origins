@@ -9,6 +9,7 @@ from zipfile import ZipFile
 from audit_native_pixel_coverage import ISSUED
 from bind_canonical_workshop_art import archive
 from pixel_studio_actions import ACTION_STUDIES, ACTION_SOURCE
+from pixel_studio_archival_gear import ARCHIVAL_GEAR,ARCHIVAL_GEAR_CODES
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
@@ -23,14 +24,16 @@ GROUPS={
     'components':COMPONENT_STUDIES,'species-drops':DROP_STUDIES,'tools':TOOL_STUDIES,
     'gathering':DAILY_STUDIES,'action-states':ACTION_STUDIES,'archived-consumables':CONSUMABLE_STUDIES,
     'archived-prep':PREP_STUDIES,
+    'archived-idle-gear':ARCHIVAL_GEAR,
 }
 EXPLICIT={**DROP_PROVENANCE,**ACTION_SOURCE,**PROVENANCE,**
           {i:f'Historical identity {n}; no live item assignment.' for i,n in
-           (ARCHIVED_IDENTITIES|PREP_ARCHIVE).items()}}
+           (ARCHIVED_IDENTITIES|PREP_ARCHIVE).items()},
+          **{i:f'Historical default/idle equipment {n}; not a current skin.' for i,n in ARCHIVAL_GEAR_CODES.items()}}
 SOURCES=(
     'pixel_studio_seed.py','pixel_studio_materials.py','pixel_studio_components.py','pixel_studio_equipment.py',
     'pixel_studio_drops.py','pixel_studio_tools_specimens.py','pixel_studio_actions.py','pixel_studio_consumables.py',
-    'pixel_studio_prep.py','NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
+    'pixel_studio_prep.py','pixel_studio_archival_gear.py','NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
 )
 
 

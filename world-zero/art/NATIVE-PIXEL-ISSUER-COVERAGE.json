@@ -3,7 +3,7 @@
   "snapshotSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
   "literalHistoricalIssuerSubset": 13,
   "draftsForAllLiteralIssuers": true,
-  "allNativeStudies": 55,
+  "allNativeStudies": 67,
   "issuedFlatOptionalSubset": 7,
   "separatePrivateRecipeOption": {
     "name": "Trail Cake",
@@ -57,7 +57,7 @@
       "item": "stormfern_fiber",
       "carrier": "string",
       "cmd": 423231,
-      "nativeStudyRGBA256": "0e45de37a11bf30a4ada64caef779e393dc9a3e4b1cb63437422065936af38c1",
+      "nativeStudyRGBA256": "f94292431a1f7cc801282a15b04b8a216d9fab22941bc7bb803db955c33a5f15",
       "optionalFlatSpriteRoute": true,
       "clientTested": false
     },
@@ -105,7 +105,7 @@
       "item": "blackglass_rivet",
       "carrier": "copper_ingot",
       "cmd": 423243,
-      "nativeStudyRGBA256": "cc31a28a0803df89dd1fc30303678ecf6c9e3652d773276ef1b16a9d15e65df0",
+      "nativeStudyRGBA256": "9eab1c35a7f0cfc38e86dc8b0a4c09f6bdbb44c050b1df36c0c9bd81c0e3c4c4",
       "optionalFlatSpriteRoute": true,
       "clientTested": false
     },
@@ -113,7 +113,7 @@
       "item": "cistern_fitting",
       "carrier": "copper_ingot",
       "cmd": 423244,
-      "nativeStudyRGBA256": "090f1428ae49d9ebf3ae73033796e6b75e30f4390366ac846623fc4c673b565d",
+      "nativeStudyRGBA256": "00165d501b5ee9eea46bcc626fa5dbc079d6d359d017e481830535530c708970",
       "optionalFlatSpriteRoute": false,
       "clientTested": false
     }

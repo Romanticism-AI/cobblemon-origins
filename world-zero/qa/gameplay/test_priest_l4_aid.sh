@@ -2,13 +2,16 @@
 # Exact disposable Vanilla fixture; never use on native Cobblemon or an existing save.
 set -euo pipefail
 if [[ ( $# != 5 && $# != 6 ) || ( "$5" != --accept-eula-for-this-fixture && "$5" != --preflight-only ) ]]; then
-  echo "Usage: $0 EXACT_REHEARSAL EXACT_PRIEST_L4_PACK REPORT_JSON PINNED_SERVER_JAR {--preflight-only|--accept-eula-for-this-fixture} [--recipient-rejoin]" >&2
+  echo "Usage: $0 EXACT_REHEARSAL EXACT_PRIEST_L4_PACK REPORT_JSON PINNED_SERVER_JAR {--preflight-only|--accept-eula-for-this-fixture} [--recipient-rejoin|--recipient-cleared-v2]" >&2
   exit 64
 fi
 mode=--priest-l4-aid-talent-only
 if [[ $# = 6 ]]; then
-  [[ "$6" = --recipient-rejoin ]] || exit 64
-  mode=--priest-l4-recipient-rejoin-only
+  case "$6" in
+    --recipient-rejoin) mode=--priest-l4-recipient-rejoin-only ;;
+    --recipient-cleared-v2) mode=--priest-l4-recipient-cleared-v2-only ;;
+    *) exit 64 ;;
+  esac
 fi
 suite="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 test "$(sha256sum -- "$1" | cut -d' ' -f1)" = 865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6

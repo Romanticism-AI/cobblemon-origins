@@ -41,20 +41,30 @@ export function assertAidPack({focused,fixture,basePresent,candidateSha,pinnedSh
 
 // The native criterion, not the expired timer or a different player, must
 // explain the refusal. Neither online identity nor raw witness is published.
-export function requireStaleRecipientConsent(before, after) {
+function requireRecipientLeave(before, after) {
   assert.match(before.identity,/^-?\d+(?:,-?\d+){3}$/)
   assert.equal(after.identity,before.identity,'same Vanilla profile must rejoin')
-  for(const s of [before,after]) {
-    assert.ok(Number.isInteger(s.consent)&&s.consent>0&&s.consent<=600,'native consent remains positive')
+  assert.ok(Number.isInteger(before.consent)&&before.consent>0&&before.consent<=600,
+    'native consent was positive before disconnect')
+  for(const s of [before,after])
     assert.ok(Number.isInteger(s.leave)&&s.leave>=0&&Number.isInteger(s.snapshot),'native leave witnesses')
-  }
   assert.equal(before.snapshot,before.leave,'original voluntary snapshot equals current leave count')
   assert.equal(after.snapshot,before.snapshot,'old opt-in snapshot must remain unchanged')
   assert.equal(after.leave,before.leave+1,'native leave_game increments exactly once')
-  assert.ok(after.consent<=before.consent,'no fresh consent before native refusal')
 }
 
-export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health,waitUntil,confirmStance,consoleLine,logIndex,reconnectRecipient=null,identity=null}) {
+export function requireStaleRecipientConsent(before, after) {
+  requireRecipientLeave(before,after)
+  assert.ok(Number.isInteger(after.consent)&&after.consent>0&&after.consent<=before.consent,
+    'native consent remains positive without a fresh opt-in')
+}
+
+export function requireClearedRecipientConsent(before, after) {
+  requireRecipientLeave(before,after)
+  assert.equal(after.consent,null,'native consent objective absent, not zero or still positive')
+}
+
+export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health,waitUntil,confirmStance,consoleLine,logIndex,reconnectRecipient=null,identity=null,clearedConsentOnly=false,progress=null}) {
   const all=[a,ally,observer], who=c=>c.bot.username, read=(c,k)=>score(who(c),k)
   const ledger=c=>Promise.all(LEDGER.map(key=>read(c,key)))
   const cooldown=c=>read(c,'owpy_cool')
@@ -140,18 +150,31 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
         leave:await read(c,'owpy_leave'),snapshot:await read(c,'owpy_optleft')})
       await volunteer(ally)
       const before=await witness(ally)
+      if(clearedConsentOnly) {
+        assert.ok(Number.isInteger(before.consent)&&before.consent>0&&before.consent<=600)
+        progress('priorVoluntaryConsent',{ticks:before.consent, snapshotMatchesLeave:before.snapshot===before.leave,
+          paidServiceVerified:true,firstMoraineSurvey:true,earnedLevel:4,branch:'A'})
+      }
       const rejoined=await reconnectRecipient(ally,()=>roster([a,observer]))
       await roster([a,rejoined,observer])
       await confirmStance(who(rejoined),LEFT)
       assert.equal(rejoined.bot.game.gameMode,'adventure')
       assert.deepEqual(await hp(),[16,16])
       const after=await witness(rejoined)
-      requireStaleRecipientConsent(before,after)
+      if(clearedConsentOnly) {
+        progress('nativeRejoinObserved',{sameProfile:after.identity===before.identity,sameCourtStance:true,
+          afterConsent:after.consent,leaveGameIncrement:after.leave-before.leave,
+          priorEnrollmentSnapshotUnchanged:before.snapshot===after.snapshot})
+        requireClearedRecipientConsent(before,after)
+      } else requireStaleRecipientConsent(before,after)
       await aid(a,3,GAP)
-      assert.ok(await read(rejoined,'owpy_consent')>0,'refusal occurred before natural consent expiry')
+      const deniedConsent=await read(rejoined,'owpy_consent')
+      if(clearedConsentOnly) assert.equal(deniedConsent,null)
+      else assert.ok(deniedConsent>0,'refusal occurred before natural consent expiry')
       assert.deepEqual(await hp(),[16,16]); assert.equal(await resistance(rejoined),false)
       assert.equal(await cooldown(a),0)
       assert.equal(await score('#aid','owpr4_choice'),0)
+      if(clearedConsentOnly) progress('denial',{noHealOrResistance:true,absentConsent:true,zeroCooldownAndScratch:true})
       await volunteer(rejoined)
       const freshConsent=await witness(rejoined)
       assert.deepEqual([freshConsent.identity,freshConsent.snapshot,freshConsent.leave],
@@ -163,11 +186,13 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
       assert.deepEqual(await hp(),[20,16])
       assert.equal(await resistance(rejoined),true)
       assert.equal(await resistance(observer),false)
+      if(clearedConsentOnly) progress('freshOptIn',{healed:true,resistance:true,observerUnchanged:true})
       assert.deepEqual(await ledger(a),aBefore)
       assert.deepEqual(await Promise.all([rejoined,observer].map(ledger)),neutralBefore)
       return {earnedLevel:4,fullService:services[0],firstMoraineSurvey:true,branch:'A',
         sameProfileRejoined:true,rosterCap:3,leaveGameIncrement:after.leave-before.leave,
-        stillPositiveOldConsentDenied:true,zeroDeniedCooldownAndScratch:true,freshOptInHealed:true,
+        ...(clearedConsentOnly?{nativeClearedConsentDenied:true,soleEpochGuardAttested:false}:
+          {stillPositiveOldConsentDenied:true}),zeroDeniedCooldownAndScratch:true,freshOptInHealed:true,
         nativeRecoveryTicks:ticks,observerUnchanged:true,ledgersUnchanged:true,
         operatorWaypointsAndOrdinaryFallSetup:true,authenticatedClient:false}
     }

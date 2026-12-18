@@ -108,6 +108,7 @@ import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
 import { crownTraverse,verifyCrownTraverseTread } from './ashen_crown_traverse_walk.mjs'
 import { verifyReviewedSix,OUTWASH_PACK,OUTWASH_SHA,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL, OUTWASH_REGION, OUTWASH_NEW, OUTWASH_TRIAL, SPILLWAY_REGION, SPILLWAY_NEW, SPILLWAY_TRIAL, KETTLECUT_REGION,KETTLECUT_NEW,KETTLECUT_ZIP } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
+import { warriorImpact, REGION as IMPACT_REGION, REGION_SHA as IMPACT_REGION_SHA } from './warrior_impact.mjs'
 
 import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
 import { verifySplitreedPlan, splitreedWalk } from './splitreed_native.mjs'
@@ -115,15 +116,16 @@ import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
 const { rawRoot, output, mode, focused, redmantleOnly, coldrootOnly, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, talentTriadOnly, priestOnly,
-  priestAidOnly, priestAidTalentOnly, priestRecipientRejoinOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
+  priestAidOnly, priestAidTalentOnly, priestRecipientRejoinOnly, priestRecipientClearedOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, frostironRecoveryOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
-  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, stormleeTier2Only, backwaterTrainingOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly,
+  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, stormleeTier2Only, backwaterTrainingOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly, warriorImpactOnly,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
-const priestL4Focused = priestAidTalentOnly || priestRecipientRejoinOnly
+const priestRecipientFocused = priestRecipientRejoinOnly || priestRecipientClearedOnly
+const priestL4Focused = priestAidTalentOnly || priestRecipientFocused
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -405,9 +407,10 @@ if(reedglassGangboardOnly) {
 }
 const triadHash='4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d'
 const triadPath=input(`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`)
-assert.equal(createHash('sha256').update(readFileSync(triadPath)).digest('hex')===triadHash,talentTriadOnly,
+assert.equal(createHash('sha256').update(readFileSync(triadPath)).digest('hex')===triadHash,talentTriadOnly||warriorImpactOnly,
   'combined trial only under dedicated exclusive native scope')
-if(talentTriadOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+if(talentTriadOnly||warriorImpactOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+if(warriorImpactOnly) assert.equal(createHash('sha256').update(readFileSync(input(world+'/'+IMPACT_REGION))).digest('hex'),IMPACT_REGION_SHA)
 const mageFocusHash='7bc219f32887aa1ef200da30416d2cd2a6da852cc193e76c03acbe65a2f38549'
 const mageFocusKey=`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`
 const mageFocusMatches=nativeMarkerExists(mageFocusKey)&&
@@ -662,6 +665,12 @@ if(process.env.ORIGINS_RECOVERY_PREFLIGHT==='1') {
 if(process.env.ORIGINS_ROGUE_L4_PREFLIGHT==='1') {
   assert.ok(rogueL4Only,'Rogue preflight requires its exact focused mode')
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,rogueL4Sha:ROGUE_L4_SHA,nativeServerStarted:false}))
+  process.exit(0)
+}
+if(process.env.ORIGINS_WARRIOR_IMPACT_PREFLIGHT==='1') {
+  assert.ok(warriorImpactOnly,'Warrior impact preflight requires exact focused mode')
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,triadHash,
+    reviewedRegionSha256:IMPACT_REGION_SHA,scope:mode.slice(2),nativeServerStarted:false}))
   process.exit(0)
 }
 if(process.env.ORIGINS_PRIEST_L4_PREFLIGHT==='1') {
@@ -936,6 +945,12 @@ function command(line) {
       'Rogue L4 prohibits console writes to individual player ledgers')
     if (/(?:^| run )setblock\b/.test(line)) assert.ok(['stone','air'].some(x=>
       line==='setblock '+ROGUE_L4_WALL.join(' ')+' minecraft:'+x),'only the disposable exact wall cell may be altered')
+  }
+  if(warriorImpactOnly) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|attribute|tag|summon|kill|setblock|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
+      'Warrior native impact forbids operator damage, healing, tools, targets, terrain and individual authority edits')
+    assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
+      'Warrior native impact prohibits all console player ledger writes')
   }
   if(priestL4Focused) {
     assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|tag)\b/i.test(line),
@@ -2014,6 +2029,16 @@ try {
     await quitBot(warrior.bot,warrior.bot.username)
     await quitBot(rogue.bot,rogue.bot.username)
   }
+  if (warriorImpactOnly) {
+    const art=realms[0]
+    const actor=await adopt('QAArticuno',art[1],art[2],art[3],1,'Warrior')
+    receipt.checks.warriorImpact={candidatePackSha256:triadHash,...await warriorImpact({bot:actor.bot,
+      service:()=>professionTalent({bot:actor.bot,username:actor.bot.username,command,score,enable,waitUntil,
+        check:assert.ok,classId:1,capacityControl:false,talentControl:false,waitForRegrowth:true,privateWarriorLineage:true}),
+      command,enable,score,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length,
+      progress:(key,proof)=>{(receipt.checks.warriorImpactProgress??={})[key]=proof}})}
+    await quitBot(actor.bot,actor.bot.username)
+  }
   if (guardTalentsOnly) {
     const art = realms[0]
     const [a,b] = [await adopt('QAGuardA',art[1],art[2],art[3],1,'Warrior'),
@@ -2062,7 +2087,7 @@ try {
       return Number((await consoleLine(from,l=>pattern.test(l),name+' native health')).match(pattern)[1])
     }
     let currentAlly=ally
-    const reconnectRecipient=priestRecipientRejoinOnly?async (recipient, whileOffline)=>{
+    const reconnectRecipient=priestRecipientFocused?async (recipient, whileOffline)=>{
       assert.equal(recipient,currentAlly)
       const name=recipient.bot.username
       await quitBot(recipient.bot,name)
@@ -2082,11 +2107,14 @@ try {
       assert.ok(id,'native four-part UUID')
       return id[1].replace(/\s+/g,'')
     }
-    const receiptKey=priestRecipientRejoinOnly?'priestRecipientRejoin':'priestAidTalent'
+    const receiptKey=priestRecipientClearedOnly?'priestRecipientClearedV2':priestRecipientRejoinOnly?'priestRecipientRejoin':'priestAidTalent'
     receipt.checks[receiptKey]={packSha256:priestL4Sha,
       ...await priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health:readNativeHealth,
-        reconnectRecipient,identity,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length})}
-    for(const {bot} of [observer,currentAlly,...(priestRecipientRejoinOnly?[a]:[])]) await quitBot(bot,bot.username)
+        reconnectRecipient,identity,clearedConsentOnly:priestRecipientClearedOnly,
+        progress:priestRecipientClearedOnly?(key,proof)=>{
+          (receipt.checks.priestRecipientClearedProgress??={})[key]=proof
+        }:null,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length})}
+    for(const {bot} of [observer,currentAlly,...(priestRecipientFocused?[a]:[])]) await quitBot(bot,bot.username)
   }
   if (priestAidOnly) {
     const art = realms[0]

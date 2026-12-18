@@ -18,7 +18,7 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null,deferredWear=false,abandonControl=false,privatePriestLineage=false,privateRogueLineage=false}) {
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null,deferredWear=false,abandonControl=false,privatePriestLineage=false,privateRogueLineage=false,privateWarriorLineage=false}) {
   check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
   const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -57,8 +57,10 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   }
 
   check(await current('owz_realm') === 1,'correct canonical home');
-  check(!(privatePriestLineage&&privateRogueLineage) && ((privatePriestLineage||privateRogueLineage) ? classId===(privateRogueLineage?2:5) && !capacityControl && !talentControl && waitForRegrowth && !workbenchControl && !deferredWear && !abandonControl : [3,4].includes(classId))
-    && await current('owzp_class') === classId,'expected canonical class already selected; Priest or Rogue only in their restricted paid lineage');
+  const privateRoles=[[privatePriestLineage,5],[privateRogueLineage,2],[privateWarriorLineage,1]].filter(([enabled])=>enabled)
+  check(privateRoles.length<=1 && (privateRoles.length ? classId===privateRoles[0][1] &&
+    !capacityControl && !talentControl && waitForRegrowth && !workbenchControl && !deferredWear && !abandonControl :
+    [3,4].includes(classId)) && await current('owzp_class')===classId,'expected exact adopted class and paid lineage options')
   check(await current('owzp_lv') === 1,'fresh progression, no injected XP');
   check(await current('owzp_xp') === 0 && await current('owzp_pt') === 0,'fresh XP and points');
   check(!count('wooden_axe')&&!count('stick')&&!count('paper'),'fresh inventory; resources must be earned');

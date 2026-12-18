@@ -23,7 +23,7 @@ CAKE=(
  (3,12,"ddsssssddd"),
  (5,13,"dddddd"),
 )
-CAKE_COLORS=dict(d='#572817',n='#863c1d',m='#bd6d29',h='#e69645',
+CAKE_COLORS=dict(d='#442417',n='#863c1d',m='#bd6d29',h='#e69645',
                  s='#c58b51',c='#efd08b',p='#fff0b2')
 
 FITTING=(
@@ -39,15 +39,15 @@ FITTING=(
  (3,12,"dmmmmmbbbbbb"),
  (4,13,"ddddddddddd"),
 )
-FITTING_COLORS=dict(d='#512a20',m='#ad5433',h='#e5844e',p='#ffc285',
+FITTING_COLORS=dict(d='#3e241e',m='#ad5433',h='#e5844e',p='#ffc285',
                     b='#485054',e='#93938a',v='#46766b',w='#8caaa0')
 
 
 # Independently drawn material and jewelry studies, also literal source pixels.
-CHOKER=((0, 2, '..oo............'),
- (0, 3, '..hs......oo....'),
- (0, 4, '..pso....oho....'),
- (0, 5, '..ohp....hps....'),
+CHOKER=((0, 2, '..oh............'),
+ (0, 3, '..hs......oh....'),
+ (0, 4, '..hso....ohp....'),
+ (0, 5, '..ohp....hhs....'),
  (0, 6, '..oph....spo....'),
  (0, 7, '..opho..ohso....'),
  (0, 8, '...osp..pso.....'),
@@ -59,7 +59,7 @@ CHOKER=((0, 2, '..oo............'),
  (0, 14, '.......oo.......'))
 CHOKER_COLORS={'a': '#df8591',
  'd': '#542937',
- 'h': '#917289',
+ 'h': '#a888a1',
  'o': '#241d29',
  'p': '#66526b',
  'r': '#9e455e',
@@ -101,17 +101,25 @@ def glyph(rows, colors):
     return img
 
 
-def connected(im, *, allow_diagonal=False):
+def opaque_components(im, *, allow_diagonal=False):
     opaque={(x,y) for x in range(16) for y in range(16) if im.getpixel((x,y))[3]==255}
-    found={next(iter(opaque))}; q=list(found)
-    while q:
-        x,y=q.pop()
-        steps=((1,0),(-1,0),(0,1),(0,-1))
-        if allow_diagonal:steps+=((1,1),(-1,1),(1,-1),(-1,-1))
-        for a,b in steps:
-            p=(x+a,y+b)
-            if p in opaque and p not in found:found.add(p);q.append(p)
-    return opaque==found
+    steps=((1,0),(-1,0),(0,1),(0,-1))
+    if allow_diagonal:steps+=((1,1),(-1,1),(1,-1),(-1,-1))
+    groups=[]
+    while opaque:
+        found={opaque.pop()};q=list(found)
+        while q:
+            x,y=q.pop()
+            for a,b in steps:
+                p=(x+a,y+b)
+                if p in opaque:
+                    opaque.remove(p);found.add(p);q.append(p)
+        groups.append(len(found))
+    return tuple(sorted(groups,reverse=True))
+
+
+def connected(im, *, allow_diagonal=False):
+    return len(opaque_components(im,allow_diagonal=allow_diagonal))==1
 
 
 def proof_board(assets,before,stock=None,slot=None,*,studies=STUDIES):

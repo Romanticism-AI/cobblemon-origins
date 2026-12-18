@@ -30,3 +30,33 @@ no heal/resistance, no cooldown and zero private choice scratch, followed
 by explicit fresh opt-in, real heal/resistance, and unchanged witness HP.
 The harness records no player UUID values. No inventory/gameplay policy
 changes, and no more than documented fixture waypoints and ordinary fall.
+
+### Separate V2: natively cleared consent
+
+V1 failed the strict positive-consent witness, as intended: the actual
+recipient's initial consent was 598 ticks, and a normal same-profile court
+reconnect advanced `leave_game` 0→1 with opt-in snapshot unchanged at 0,
+but the consent scoreboard entry was absent. It did not cast after rejoin;
+it stopped and saved all dimensions. Private receipt SHA-256
+`25ac5410e5244a1aeb1adc3f9f0a41d1086344ea8eae0b56215af2965714c3b2`.
+Do not promote that attempt to a gameplay pass.
+
+Use `--preflight-only --recipient-cleared-v2` for the independent V2 dry scope.
+V2 requires a genuinely absent entry and an unchanged enrollment snapshot,
+normal same-profile rejoin and stance, a real denial (both wounded players
+stay unchanged, no Resistance, no caster cooldown or leftover private scratch),
+then fresh voluntary enrolment and real healing/Resistance. It preserves
+completed milestones on later failure. This observes the externally relevant
+consent lifecycle but cannot isolate the leave-count comparison as the sole
+guard; V1's strict scope remains reproducible. No edits to any player scores.
+
+**V2 exact native result:** [public citation](evidence/Priest-Recipient-Cleared-V2-Public.json), SHA-256
+`3934060cc2f5fd06063c7bc0d6b3cd342d9c10abc51199a9c89b1e3a00e25ffd`. The same ordinary recipient returned with leave count +1 and
+no consent entry, despite an unchanged old enrollment snapshot. The cast was
+denied with no HP, Resistance, cooldown or scratch changes. Fresh lawful
+opt-in healed the recipient from 16 to 20, gave Resistance and started
+199 observed recovery ticks; the second witness and player ledgers stayed
+unchanged. All dimensions saved, error count zero outside the known scoped
+recipe-book exclusions. This separately verifies the recipient-facing consent
+lifecycle, not the sole reason for the absent entry, authentication, or
+Cobblemon behavior.

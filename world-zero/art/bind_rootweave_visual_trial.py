@@ -11,6 +11,7 @@ from pixel_studio_seed import glyph
 from pixel_studio_tools_specimens import DAILY_STUDIES
 
 BASE='c74b50c5bda2030141dd027f7d895622cfce231a8a7b61e2785d16f46225810b'
+BASE_DARK_EDGE_REVIEW='1497c40d97fab639adcca1e9e6f328d26ffb0c74f2fcac06eac730c2bdd0af45'
 # The canonical allowlisted receipt is compared by full file bytes below.
 RECEIPT="be831fd6fc31d2514aec782ee11e64364d9105d1650f9e1c0b932da00726be81"
 CMD=423274
@@ -25,7 +26,10 @@ def checked(path,expected,reason):
 
 
 def build(base,evidence,output):
-    raw=checked(base,BASE,'previous tested native-pixel components pack required')
+    raw=base.read_bytes()
+    previous=sha256(raw).hexdigest()
+    if previous not in (BASE,BASE_DARK_EDGE_REVIEW):
+        raise ValueError('previous tested native-pixel components pack required')
     report=json.loads(checked(evidence,RECEIPT,'exact prior private issued-tool receipt required'))
     required=('privateTierTwoIssued','boundToSameIssuedProfile','exactlyOneQ2Spent',
               'exactlyOneToolIssuedAndRecoveredOnRejoin','sameSessionAndRejoinDuplicateDenied')
@@ -61,7 +65,7 @@ def build(base,evidence,output):
     final=archive(files)
     output.mkdir()
     (output/'ORIGINS-Rootweave-Optional-Workshop-1.21.1.zip').write_bytes(final)
-    witness={'schema':'origins/rootweave-offline-visual-1.21.1/1','inputPackSHA256':BASE,
+    witness={'schema':'origins/rootweave-offline-visual-1.21.1/1','inputPackSHA256':previous,
              'issuedIdentityEvidenceSHA256':RECEIPT,'packSHA256':sha256(final).hexdigest(),
              'carrier':'minecraft:shears','cmd':CMD,'state':'one static inventory/held sprite, not a custom held mesh',
              'neighborPreserved':True,'previousVanillaSelectorsPreserved':True,'mounted':False,

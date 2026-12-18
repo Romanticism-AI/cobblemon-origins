@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from pixel_studio_actions import ACTION_STUDIES
+from pixel_studio_archival_gear import ARCHIVAL_GEAR
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_consumables import CONSUMABLE_STUDIES
 from pixel_studio_drops import DROP_STUDIES
@@ -43,7 +44,8 @@ def audit(snapshot):
     exact=runtime_issuers(snapshot)
     if set(exact)!=set(ISSUED):raise ValueError('literal issuer set drifted; do not guess coverage')
     all_studies=(*STUDIES,*MATERIAL_STUDIES,*EQUIPMENT_STUDIES,*COMPONENT_STUDIES,
-                 *DROP_STUDIES,*TOOL_STUDIES,*DAILY_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES,*PREP_STUDIES)
+                 *DROP_STUDIES,*TOOL_STUDIES,*DAILY_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES,*PREP_STUDIES,
+                 *ARCHIVAL_GEAR)
     by_name={id:(rows,palette) for id,_,rows,palette,_ in all_studies}
     if len(by_name)!=len(all_studies) or not set(ISSUED.values())<=set(by_name):
         raise ValueError('missing or reused study identity')
