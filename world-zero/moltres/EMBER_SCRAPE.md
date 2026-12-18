@@ -51,3 +51,22 @@ offline decoder succeeds. One chunk changes; every other native chunk packet
 and the original timestamp table are preserved. No installation is performed.
 Discard this optional output to leave the source unchanged. A later release
 still needs separately reviewed real client visuals and encounter behavior.
+
+### Native dry-route check
+
+With the exact terrain ZIP and its published proof, a separate disposable
+Vanilla 1.21.1 fixture tests both outward and return trips as a level-one
+Moltres Adventure profile:
+
+```sh
+bash world-zero/qa/gameplay/test_ashford_shale_bench.sh \
+  EXACT_HOSTED_865E_REHEARSAL_ZIP Ashford-Shale-Bench-Geometry.zip \
+  Ashford-Shale-Bench-Proof.json NEW_NATIVE_REPORT.json \
+  PINNED_MOJANG_1_21_1_JAR --accept-eula-for-this-fixture
+```
+
+Only the initial bench position is placed by the operator; the rest uses
+ordinary movement across actual loaded footing and clearances. This verifies
+route traversal, not player discoverability, visual quality, wild Pokémon,
+or authentication. No other lane is physically blocked during this check;
+the blocked-lane claims refer to the independent offline voxel graph.

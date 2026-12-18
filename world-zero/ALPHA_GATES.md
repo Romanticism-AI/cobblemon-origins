@@ -229,3 +229,12 @@ habitat.
   rehearsals. Minecraft Java saved and stopped cleanly twice in each case.
   All five optional gates and both admission gates stayed off. No players
   joined; do not count this as cooperative puzzle or native Cobblemon play.
+
+- **Whiteout Roost:** the private lee-baffle region now has a continuous
+  466-block native protocol walk from the upper ridge to the lower lintel,
+  through all three rooms and out the independent sheltered return, then
+  back up to the ridge. There was one declared setup placement before
+  walking, no forced correction afterward, and nine actual client ray
+  controls. This was one ordinary Adventure profile with unchanged XP and
+  room authority left off; the run does not certify the fight, cooperative
+  puzzle, or client visuals.

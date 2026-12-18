@@ -55,7 +55,7 @@ const center=([x,y,z])=>[x+.5,y,z+.5];
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const hazard=new Set(['powder_snow','magma_block','lava','water','fire','soul_fire','campfire','soul_campfire']);
 
-export async function whiteoutRoostWalk({bot,command,score,check,waitUntil}) {
+export async function whiteoutRoostWalk({bot,command,score,check,waitUntil,arriveOnFoot=false}) {
   const p=()=>bot.entity.position;
   const cell=(x,y,z)=>bot.blockAt(p().offset(x-p().x,y-p().y,z-p().z));
   const near=(q,t=.38)=>Math.hypot(p().x-q[0],p().y-q[1],p().z-q[2])<=t;
@@ -154,12 +154,16 @@ export async function whiteoutRoostWalk({bot,command,score,check,waitUntil}) {
     legs.push(data);
   }
   const start=center(FEET[0]);
-  bot.on('forcedMove',setup);
-  try {
-    command(`tp ${USER} ${start.join(' ')}`);
-    await waitUntil(()=>near(start,.20)&&bot.entity.onGround&&Date.now()-lastSetup>=950,
-      'one fixture placement on the existing lower lee lintel',20000);
-  } finally {bot.off('forcedMove',setup);}
+  if(arriveOnFoot) {
+    check(near(start,.34)&&bot.entity.onGround,'arrived at lower lintel by same on-foot approach');
+  } else {
+    bot.on('forcedMove',setup);
+    try {
+      command(`tp ${USER} ${start.join(' ')}`);
+      await waitUntil(()=>near(start,.20)&&bot.entity.onGround&&Date.now()-lastSetup>=950,
+        'one fixture placement on the existing lower lee lintel',20000);
+    } finally {bot.off('forcedMove',setup);}
+  }
   bot.on('forcedMove',packets);
   try {
     for(let i=0;i<FEET.length;i++) {

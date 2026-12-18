@@ -59,21 +59,23 @@ import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteo
 
 import { cinderlineLostSurvey } from './cinderline_lost_survey.mjs'
 import { stormcutHandline } from './stormcut_handline.mjs'
+import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
+import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
 const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, priestOnly,
   priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
-  fulgarOnly, reedglassGangboardOnly, stormcutOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
+  fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -94,6 +96,16 @@ function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
 
+const whiteoutLeeMarker=input('Whiteout-Lee-Baffle-Trail.json')
+const whiteoutLeeSha='2f24620b5fe62a8dae1258286400a71e7cfe2a145ae8c93ef495fff030cc14a8'
+let whiteoutLeeRoute
+if(whiteoutLeeLoopOnly) {
+  assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.-5.mca`))).digest('hex'),whiteoutLeeSha)
+  whiteoutLeeRoute=JSON.parse(readFileSync(whiteoutLeeMarker,'utf8'))
+} else {
+  assert.throws(()=>lstatSync(whiteoutLeeMarker),{code:'ENOENT'},'private Whiteout baffle requires focused mode')
+}
 const deadiceMarker=input('Frostpine-Deadice-Fan-Trail.json')
 const deadiceSha='54b071e78ddecaf8b3c55dbc7f5275268b29f7318914e6a34c1be31f113c5f71'
 let deadiceRoute
@@ -115,6 +127,23 @@ if(frostpineForagingWalkOnly) {
   assert.equal(foragingPlan.hostedSha256,hash)
 } else {
   assert.throws(()=>lstatSync(foragingPlanFile),{code:'ENOENT'},'native foraging plan cannot run in another mode')
+}
+
+const ashfordShaleMarker=input('Ashford-Shale-Bench-Proof.json')
+const ashfordShaleRegion='2f2f31ef1864fe90c290a56e0a03af61a9947613b5f1d43d12372566e99f0126'
+let ashfordShalePlan
+if (ashfordShaleOnly) {
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  const bytes=readFileSync(ashfordShaleMarker)
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),
+    '8169c3a0bef0568cf6c60ba391dc2f13fcb8fb93ff8fa6b43585b5bf8f64874e')
+  ashfordShalePlan=JSON.parse(bytes)
+  assert.equal(ashfordShalePlan.candidate_region_sha256,ashfordShaleRegion)
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.1.mca`))).digest('hex'),
+    ashfordShaleRegion)
+} else {
+  assert.throws(()=>lstatSync(ashfordShaleMarker),{code:'ENOENT'},'private Ashford geometry requires its explicit QA mode')
 }
 
 const leeSpallMarker=input('Galespine-Lee-Spall-Evidence.json')
@@ -795,6 +824,12 @@ try {
         consoleLine,logIndex:()=>lines.length,plan:deadiceRoute})}
     await quitBot(bot,bot.username)
   }
+  if (ashfordShaleOnly) {
+    const { bot }=await adopt(...realms[2])
+    receipt.checks.ashfordShaleBench={candidateRegionSha256:ashfordShaleRegion,
+      ...await emberShaleBench({plan:ashfordShalePlan,bot,command,score,check:assert.ok,waitUntil,confirmStance})}
+    await quitBot(bot,bot.username)
+  }
   if(galespineSpallOnly) {
     const {bot}=await adopt(...realms[1])
     receipt.checks.galespineLeeSpall={ candidateRegionSha256:leeSpallRegionSha,
@@ -1124,6 +1159,13 @@ try {
       bothWalksInOnePrivateFixture:true, realms:['Articuno','Moltres'],
       galespineIncluded:false, defaultGatesOrProgressChanged:false,
     }
+  }
+  if(whiteoutLeeLoopOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.whiteoutLeeLoop={candidateRegionSha256:whiteoutLeeSha,
+      ...await whiteoutLeeLoop({bot,command,score,check:assert.ok,waitUntil,confirmStance,
+        consoleLine,logIndex:()=>lines.length,rows:whiteoutLeeRoute})}
+    await quitBot(bot,bot.username)
   }
   if (whiteoutOnly) {
     receipt.scope = 'whiteout-roost-physical-only'

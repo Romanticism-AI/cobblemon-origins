@@ -34,3 +34,20 @@ Use the existing `Iceglass-Whiteout-Approach-Proof.json` and
 `Whiteout-Roost-L10-Proof.json` sources. There are no default compiler
 changes. The candidate archive contains one region only and is not a
 playable save on its own. The reader does not boot a server.
+
+## Optional native route proof
+
+```sh
+world-zero/qa/gameplay/test_whiteout_lee_loop.sh EXACT_STAGE33_REHEARSAL \
+  OUT/Whiteout-Lee-Baffle-Private.zip APPROACH_PROOF REPORT_JSON \
+  PINNED_MOJANG_1_21_1 --accept-eula-for-this-fixture
+```
+
+The wrapper changes only one region in a disposable loopback test save.
+The bot adopts Articuno through real onboarding, stages once at the
+original high Ridge trail, walks both directions through the original
+72-edge approach and connects the already-authored interior circuit
+without another setup teleport. The scenario checks grounded server
+positions, positive and look-away standing-eye rays, the sheltered
+return mouth, unchanged gates/profile and a clean server stop. This is
+not a graphical-client or authenticated Cobblemon validation.

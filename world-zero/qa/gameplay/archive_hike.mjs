@@ -52,7 +52,7 @@ export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,c
 }
 
 export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,
-  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook}) {
+  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook,checkpoints=new Set(),atCheckpoint,settleTolerance=.34}) {
   const meta=realms[realm]
   const name=bot.username, before=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
   check(name===meta.user&&bot.game.gameMode==='adventure'&&allEq(before,meta.profile),'real canonical realm profile, no XP')
@@ -78,15 +78,16 @@ export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil
   bot.on('forcedMove',forced)
   async function leg(path,label) {
     const borderIndices=new Set(path.flatMap((p,i)=>
-       meta.border.some(b=>sameC(p,b))?[i]:[]))
+       (meta.border.some(b=>sameC(p,b))||checkpoints.has(p.slice(0,3).join(',')))?[i]:[]))
     const segments=groupHike(path,18,borderIndices)
     const walked=new Set()
     const serverMarkers=[]
     let jumps=0, lastMarker=0
+    if(checkpoints.has(path[0].slice(0,3).join(','))) await atCheckpoint?.(path[0],label)
     for(const segment of segments) {
       const {start,end,dir}=segment, a=path[start],b=path[end]
       currentStep=start
-      await waitUntil(()=>corrections||at(a),label+' grounded route handoff at '+a,4200)
+      await waitUntil(()=>corrections||at(a),label+' grounded route handoff at '+a,4200).catch(e=>{throw Error(e.message+' actual='+JSON.stringify(bot.entity.position),{cause:e})})
       check(!corrections&&at(a),label+' lost route handoff at '+a)
       await waitUntil(()=>path.slice(start,end+1).every(correct),'preloaded exact native '+label+' segment '+start,12000)
       const [gx,gy,gz]=center(b), p=bot.entity.position
@@ -144,7 +145,7 @@ export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil
         }
         await waitUntil(()=>failed||corrections||supported(),
           'land on '+label+' '+b+' from current '+JSON.stringify(bot.entity.position),3500)
-        if(!failed&&!corrections&&supported()&&!at(b)) {
+        if(!failed&&!corrections&&supported()&&!at(b,settleTolerance)) {
           // Normal motion can land off-center but on the exact tile.
           // Crouch and walk toward its center without leaving the tile.
           const pos=bot.entity.position
@@ -166,6 +167,7 @@ export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil
       walked.add(start);walked.add(end)
       if(end-lastMarker>=60||borderIndices.has(end)||end===path.length-1||end===path.length-2) {
         await confirmStance(name,[bot.entity.position.x,gy,bot.entity.position.z])
+        if(checkpoints.has(b.slice(0,3).join(','))) await atCheckpoint?.(b,label)
         serverMarkers.push(end);lastMarker=end
         console.info('ORIGINS_NATIVE_HIKE_WITNESS',realm,label,end,path.length-1)
       }

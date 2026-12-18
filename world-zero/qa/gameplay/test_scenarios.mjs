@@ -32,3 +32,12 @@ test('combined overlay play does not enable standalone or generic terrain cases'
   for (const mode of ['reviewedTerrainTripleOnly','reedglassGangboardOnly','cinderlineSurveyOnly','fulgarOnly'])
     assert.equal(play[mode],false)
 })
+
+test('Ashford bench rehearsal is exclusive to its focused mode', () => {
+  const ordinary = parseScenario(['fixture','receipt'])
+  const ashford = parseScenario(['fixture','receipt','--ashford-shale-bench-only'])
+  assert.equal(ordinary.ashfordShaleOnly,false)
+  assert.equal(ashford.ashfordShaleOnly,true)
+  assert.equal(ashford.galespineSpallOnly,false)
+  assert.equal(ashford.reviewedOverlayPlayOnly,false)
+})
