@@ -279,3 +279,9 @@ diagonal study read as a pencil; the new one read as rolled leaves or a
 green tied bundle. Recognizing the material as cloth is still uncertain,
 so the rated study remains non-installable and the exact 423241 item
 art and optional routes remain unchanged.
+
+One further F010 comparison reduces the silhouette to closed satin folds
+and a small open resonance loop. A blind light slot read was a hanging
+strap instead of a lobster; the dark slot remained feather/tag-like.
+This drawing ships only as a separate workshop comparison, not the main
+F010 study, binding or a change to the Blockbench model.

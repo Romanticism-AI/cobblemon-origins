@@ -16,7 +16,7 @@ from pixel_studio_workshop_revision import ALTERNATIVES, SEPARATE_MASSES, SOURCE
 class WorkshopRevisions(unittest.TestCase):
     def test_changed_literal_shapes_with_no_new_identity(self):
         before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES,*ACTION_STUDIES)}
-        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler','lullaby_microphone','wickglass_lantern','stormfern_wrap','wickglass_lantern_clear_loop','stillwing_repair_kit_split_stow','loom_bow_pull2','stonefist_gauntlets_split_pair','harmony_ribbon_straight_tail','stonefist_gauntlets_thumb','reedlock_poultice_folded_compress','stormfern_wrap_short_roll'})
+        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler','lullaby_microphone','wickglass_lantern','stormfern_wrap','wickglass_lantern_clear_loop','stillwing_repair_kit_split_stow','loom_bow_pull2','stonefist_gauntlets_split_pair','harmony_ribbon_straight_tail','stonefist_gauntlets_thumb','reedlock_poultice_folded_compress','stormfern_wrap_short_roll','harmony_ribbon_compact_drape'})
         for key, label, grid, palette in ALTERNATIVES:
             with self.subTest(key=key):
                 source_key=SOURCE_IDENTITIES.get(key,key)
