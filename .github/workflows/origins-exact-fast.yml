@@ -30,6 +30,7 @@ jobs:
           github-token: ${{ github.token }}
           run-id: '50081094311'
           artifact-ids: '17129308598'
+          merge-multiple: true
           path: ${{ runner.temp }}/origins-fast/base
       - name: Verify the immutable historical rehearsal
         run: |
