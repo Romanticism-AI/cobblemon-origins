@@ -190,11 +190,44 @@ class _EquipmentSlots:
         return tuple(current[slot] for slot in SLOTS if slot in current)
 
 
+    def _view_revision(self, owner):
+        # Read the intended binding and its durable accepted-write revision
+        # from one SQLite statement/snapshot. Replays and refusals add no rows.
+        # rowid orders the append-only history for the consistency check;
+        # the actual ABA discriminator is the per-slot accepted-row count.
+        keys=', '.join(f'({slot!r})' for slot in SLOTS)
+        rows=self._db.execute(f"""
+            WITH expected(slot) AS (VALUES {keys}),
+            history AS (
+                SELECT slot, action, instance,
+                       COUNT(*) OVER (PARTITION BY slot) AS revision,
+                       ROW_NUMBER() OVER (PARTITION BY slot ORDER BY rowid DESC) AS latest
+                FROM equipment_requests_v1 WHERE owner=:owner
+            )
+            SELECT e.slot,s.instance,s.item_key,s.family,s.species,
+                   COALESCE(h.revision,0),h.action,h.instance
+            FROM expected e
+            LEFT JOIN equipment_slots_v1 s ON s.owner=:owner AND s.slot=e.slot
+            LEFT JOIN history h ON h.slot=e.slot AND h.latest=1
+        """,{'owner':_uuid(owner)}).fetchall()
+        return {
+            slot: (
+                None if iid is None else SlotBinding(slot,UUID(hex=iid),key,family,species),
+                revision,
+                # Older/foreign rows without an accepted matching equip are
+                # readable as raw intent only; they cannot verify the profile.
+                action in (None,'unequip') if iid is None else action=='equip' and last_iid==iid,
+            )
+            for slot,iid,key,family,species,revision,action,last_iid in rows
+        }
+
     def validated_profile(self, owner: UUID) -> tuple[ProfileSlot, ...]:
         """Describe all slots using live read-only authority. Not an equip or use permission."""
-        old = {row.slot: row for row in self.snapshot(owner)}
-        valid = {}
-        for slot, binding in old.items():
+        old=self._view_revision(owner)
+        valid={}
+        for slot,(binding,_,consistent) in old.items():
+            if binding is None or not consistent:
+                continue
             try:
                 item, _ = self._validate_item(owner, slot, binding.instance)
             except Exception:
@@ -203,13 +236,14 @@ class _EquipmentSlots:
                 continue
             if (item.item_key, item.family, item.species) == (binding.item_key,binding.family,binding.species):
                 valid[slot] = binding
-        now = {row.slot: row for row in self.snapshot(owner)}
-        rows = []
+        now=self._view_revision(owner)
+        rows=[]
         for slot in SLOTS:
-            if old.get(slot) != now.get(slot):
-                # Concurrent local changes make the observation stale; refresh to validate them.
+            binding,_,consistent=now[slot]
+            if old[slot]!=now[slot] or not consistent:
+                # Even remove→re-equip of an equal binding needs a new authority read.
                 rows.append(ProfileSlot(slot, 'unavailable'))
-            elif slot not in now:
+            elif binding is None:
                 rows.append(ProfileSlot(slot, 'empty'))
             elif slot in valid:
                 rows.append(ProfileSlot(slot, 'verified', valid[slot]))

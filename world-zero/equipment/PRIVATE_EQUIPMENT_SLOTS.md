@@ -58,8 +58,14 @@ the requesting owner. The view consults the external identity/possession
 authority at read time for each occupied slot, and verifies signature
 eligibility again for that same instance. It reports a binding only when
 the current item definition, family and species match the recorded intent.
-Loss of ownership, revocation, changed definition, stale local changes or a
+The two reads compare each slot with its accepted-request revision from the
+same SQLite snapshot as that binding. Removing and re-equipping the exact
+same instance under new accepted requests invalidates that observation even
+when the public binding tuple looks unchanged. A stored occupant without an
+accepted matching equip stays readable as raw intent only. Loss of ownership,
+revocation, changed definition, stale local changes or a
 failed external lookup hides the binding in that slot only; other verified
-slots remain visible. The view is an observation at the time of the read,
+slots remain visible. This is deliberate per-slot isolation, not a promise
+of an atomic authority snapshot for a whole outfit. The view is an observation at the time of the read,
 not an authorization, cache or GUI. It performs no slot, request-log,
 inventory, progression or effect writes.
