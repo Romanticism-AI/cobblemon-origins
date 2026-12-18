@@ -1,3 +1,5 @@
+import {kilnwardFumaroleWalk,verifyKilnwardTread} from './kilnward_fumarole_walk.mjs'
+import {frostironTraining} from './frostiron_training_trial.mjs'
 import {prepareShorePith,shorePithTrial} from './shore_pith_trial.mjs'
 import { forgeTraining,forgeTrainingRejoin } from './forge_training_trial.mjs'
 import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
@@ -70,9 +72,10 @@ import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
-import { verifyReviewedSix, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA } from './reviewed_six_native.mjs'
+import { verifyReviewedSix, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL } from './reviewed_six_native.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
+import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
 import { verifySplitreedPlan, splitreedWalk } from './splitreed_native.mjs'
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
@@ -82,10 +85,10 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -98,13 +101,21 @@ const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
 const combinedMoltres=process.env.ORIGINS_SIX_MOLTRES_NATIVE==='1'
-const sixNative=verifyReviewedSix({selected:reviewedSixNativeOnly||rimefoldOnly||splitreedNativeOnly,splitreed:splitreedNativeOnly,rimefold:rimefoldOnly,source:hash,combined:combinedMoltres,
-  read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
-const rimefoldRows=rimefoldOnly?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
-const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
-const splitreedPlan=verifySplitreedPlan({selected:splitreedNativeOnly,read:n=>readFileSync(input(n)),exists:n=>{
+const usesRimefold=rimefoldOnly||twoBanksOnly, usesSplitreed=splitreedNativeOnly||twoBanksOnly
+const nativeMarkerExists=n=>{
   try { lstatSync(input(n));return true } catch(e) {if(e.code!=='ENOENT')throw e;return false}
-}})
+}
+const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
+const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||kilnwardOnly
+const kilnMarker='Kilnward-Fumarole-Tread.json'
+assert.equal(nativeMarkerExists(kilnMarker),kilnwardOnly,'exact Kilnward tread only in its own mode')
+const kilnRows=kilnwardOnly?verifyKilnwardTread(n=>readFileSync(input(n)),assert.ok):null
+const kilnProvenance={terrainCandidateZipSha256:KILN_TRIAL,changedRegion:KILN_REGION,changedRegionSha256:KILN_NEW}
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,kilnward:kilnwardOnly,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,
+  read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
+const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
+const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
+const splitreedPlan=verifySplitreedPlan({selected:usesSplitreed,read:n=>readFileSync(input(n)),exists:nativeMarkerExists})
 if (mixedWorkshopOnly || forgeSampleOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
@@ -116,6 +127,12 @@ if(combinedMoltres) {
 } else workshopScope({sourceHash:hash,workshopHash:reserveHash,reserveOnly,migrationOnly,focused,mixedWorkshopOnly})
 const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
+const frostironPackPath=input(`${world}/datapacks/ORIGINS-Private-Frostiron-Training-OFF.zip`)
+if(frostironTrainingOnly) {
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(frostironPackPath)).digest('hex'),
+    'bba08d0befcfff7ab53fd2bb4dca42c7da9a6030a8404c77f2c61653a898cfc4')
+} else assert.throws(()=>lstatSync(frostironPackPath),{code:'ENOENT'})
 const forgeTrainingPack='ORIGINS-Private-Forge-Training-OFF.zip'
 if(forgeTrainingOnly) {
   const path=input(`${world}/datapacks/${forgeTrainingPack}`)
@@ -169,7 +186,7 @@ if(whiteoutLeeLoopOnly) {
   assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.-5.mca`))).digest('hex'),whiteoutLeeSha)
   whiteoutLeeRoute=JSON.parse(readFileSync(whiteoutLeeMarker,'utf8'))
-} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
+} else if (!usesSixGeometry) {
   assert.throws(()=>lstatSync(whiteoutLeeMarker),{code:'ENOENT'},'private Whiteout baffle requires focused mode')
 }
 const deadiceMarker=input('Frostpine-Deadice-Fan-Trail.json')
@@ -180,7 +197,7 @@ if(frostpineDeadiceOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-3.-1.mca`))).digest('hex'),deadiceSha)
   deadiceRoute=JSON.parse(readFileSync(deadiceMarker,'utf8'))
-} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
+} else if (!usesSixGeometry) {
   assert.throws(()=>lstatSync(deadiceMarker),{code:'ENOENT'},'private terrain requires focused mode')
 }
 const foragingPlanFile=input('Frostpine-Foraging-Plan.json')
@@ -208,7 +225,7 @@ if (ashfordShaleOnly) {
   assert.equal(ashfordShalePlan.candidate_region_sha256,ashfordShaleRegion)
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-2.1.mca`))).digest('hex'),
     ashfordShaleRegion)
-} else if (!reviewedSixNativeOnly&&!rimefoldOnly) {
+} else if (!usesSixGeometry) {
   assert.throws(()=>lstatSync(ashfordShaleMarker),{code:'ENOENT'},'private Ashford geometry requires its explicit QA mode')
 }
 
@@ -278,10 +295,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-if (!reviewedSixNativeOnly&&!rimefoldOnly&&!splitreedNativeOnly) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!usesSixGeometry) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),rimefoldOnly || splitreedNativeOnly || reviewedSixNativeOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),usesSixGeometry || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -293,7 +310,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),rimefoldOnly || splitreedNativeOnly || reviewedSixNativeOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),usesSixGeometry || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -454,6 +471,11 @@ if(process.env.ORIGINS_MOLTRES_MIGRATION_PREFLIGHT==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_KILNWARD_DRY==='1') {
+  assert.ok(kilnwardOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...kilnProvenance,walkEdges:[kilnRows.out.length-1,kilnRows.back.length-1],nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_RIMEFOLD_DRY==='1') {
   assert.ok(rimefoldOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...rimefoldProvenance,walkEdges:[rimefoldRows.out.length-1,rimefoldRows.back.length-1],nativeServerStarted:false}))
@@ -587,6 +609,7 @@ const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: has
   scope: combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   ...(rimefoldOnly ? rimefoldProvenance : {}),
+  ...(kilnwardOnly ? kilnProvenance : {}),
   runtime: 'vanilla-java-1.21.1', transport: 'loopback-disposable-offline', microsoftAuthenticated: false,
   cobblemonLoaded: false, excludedPacks: ['ORIGINS-Field-Signs-OFF.zip'], checks: {}, passes: false }
 const active = new Set()
@@ -881,6 +904,7 @@ try {
       logIndex:()=>lines.length})
     if(forgeTrainingOnly) {
       receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length})
+      if(frostironTrainingOnly) receipt.checks.frostiron=await frostironTraining({...ctx,bot:leader.bot,rival:witness.bot})
       await quitBot(leader.bot,leader.bot.username)
       const again=joinBot(leader.bot.username)
       await again.awaiting(()=>again.spawned(),'qualified owner reconnected')
@@ -953,6 +977,30 @@ try {
     receipt.checks.frostpineForagingWalk=await frostpineForagingWalk({bot,command,score,check:assert.ok,enable,
       waitUntil,confirmStance,plan:foragingPlan})
     await quitBot(bot,bot.username)
+  }
+  if(kilnwardOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.kilnward=await kilnwardFumaroleWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:kilnRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
+  }
+  if(twoBanksOnly) {
+    const gates=async()=>Promise.all([score('#armed','ocs_ctl'),score('#survey','owsuv_gate')])
+    assert.deepEqual(await gates(),[0,0])
+    assert.equal(twoBanksProvenance.changedRegions[RIMEFOLD_REGION],RIMEFOLD_REGION_SHA)
+    const a=await adopt(...realms[0])
+    const rimefold=await rimefoldWalk({bot:a.bot,command,score,check:assert.ok,waitUntil,confirmStance,
+      rows:rimefoldRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(a.bot,a.bot.username)
+    assert.equal(twoBanksProvenance.changedRegions['region/r.1.1.mca'],splitreedPlan.candidateRegion)
+    const z=await adopt(...realms[1])
+    const splitreed=await splitreedWalk({plan:splitreedPlan,bot:z.bot,command,score,check:assert.ok,waitUntil,confirmStance})
+    await quitBot(z.bot,z.bot.username)
+    assert.deepEqual(await gates(),[0,0])
+    receipt.checks.privateTwoBanks={provenance:twoBanksProvenance,realmProfiles:['Articuno Hunter','Zapdos Rogue'],
+      independentlyPlacedRealmProfiles:true,samePlayerCrossedKingdoms:false,optionalPacksLoaded:false,
+      roomAndSurveyGatesOff:true,rimefold,splitreed}
+    requireTwoWalks(receipt.checks.privateTwoBanks)
   }
   if(rimefoldOnly) {
     const {bot}=await adopt(...realms[0])
@@ -1604,10 +1652,18 @@ try {
   if (overlapReview) assert.equal(receipt.checks.reviewedOverlayPlay?.concurrentlyArmed,true,'actual concurrent activation is required')
   if (reviewedSixNativeOnly && !combinedMoltres) receipt.checks.reviewedSixNative.entryGatesDisarmed = true
   if (splitreedNativeOnly) receipt.checks.splitreedNative.entryGatesDisarmed = true
+  if (twoBanksOnly) receipt.checks.privateTwoBanks.entryGatesDisarmed=true
+  if (kilnwardOnly) {
+    const k=receipt.checks.kilnward
+    assert.deepEqual([k?.outward?.walkedEdges,k?.returned?.walkedEdges,k?.forcedCorrections],[197,279,0])
+    assert.equal(Object.keys(k.rays).length,3)
+    k.entryGatesDisarmed=true
+  }
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
   if(shorePithOnly) assert.equal(receipt.checks.shorePith?.cakesIssued,1,"shore-Pith scope requires native stock and Cake checks")
+  if(frostironTrainingOnly) assert.equal(receipt.checks.frostiron?.privateIngotSpent,1,"exact Frostiron mode requires native maintenance")
   success = true
 } catch (error) {
   console.error(error)

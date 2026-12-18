@@ -5,7 +5,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'qa'))
-from build_private_reviewed_six import decode, records, coords
+from build_private_reviewed_six import decode, records, coords, payload
+from offline_anvil import parse_chunk
 from PIL import Image
 from topography import material_rgb
 
@@ -18,24 +19,40 @@ def read_pin(path,expected):
     if sha(data)!=expected: raise ValueError('unreviewed input: '+str(path))
     return data
 
-def raster(geometry):
+def raster(geometry, expansion=None):
     raw=read_pin(geometry,GEOMETRY)
     cols={}
+    overlay,fields,owners,reserve=expansion or ({},[],{}, {})
     with ZipFile(io.BytesIO(raw)) as z:
         regions=json.loads(z.read('geometry-receipt.json'))['regions']
         blocks=0
         for name,row in sorted(regions.items()):
             region=z.read(name)
-            assert sha(region)==row['sha256']
+            if sha(region)!=row['sha256']: raise ValueError("Unexpected base region: "+name)
+            if name in overlay:
+                replacement, original_pin, _=overlay[name]
+                if sha(region)!=original_pin: raise ValueError("Wrong review base for "+name)
+                region=replacement
             rx,rz=coords(name)
             for i,packet in records(region).items():
                 cx,cz=rx*32+i%32,rz*32+i//32
-                b=decode(packet,cx,cz,name)
+                b=(parse_chunk(payload(packet),cx,cz,persistent_spruce=True)
+                   if name in overlay and name in {'region/r.-4.-2.mca','region/r.1.1.mca'}
+                   else decode(packet,cx,cz,name))
                 blocks+=len(b)
                 for (x,y,z0),m in b.items():
                     p=16*cx+x,16*cz+z0
                     if p not in cols or y>cols[p][0]:cols[p]=y,m.removeprefix('minecraft:')
-    assert len(regions)==42 and blocks==4645259
+    expected_cols=653995+sum(f['newColumns'] for f in fields)
+    expected_blocks=4645259+sum(x[2] for x in overlay.values())
+    if (len(regions),len(cols),blocks)!=(42,expected_cols,expected_blocks):
+        raise ValueError("Unexpected native raster byte content")
+    if any(tuple(row[::2]) not in cols for f in fields for trail in f['paths'] for row in trail):
+        raise ValueError("Pinned terrain route lies off the saved surface")
+    report={}
+    if fields:
+        from expansion_inputs import counts
+        report={"fields":fields,"reserveCells":reserve,"authoredColumnsByRealm":counts(cols,owners,reserve)}
     x0,x1=min(x for x,z in cols),max(x for x,z in cols)
     z0,z1=min(z for x,z in cols),max(z for x,z in cols)
     marks=sorted({m for y,m in cols.values()})
@@ -54,18 +71,25 @@ def raster(geometry):
     def png(im):
         f=io.BytesIO();im.save(f,format='PNG',optimize=True);return f.getvalue()
     return png(img),png(info),dict(origin=[x0,z0],size=list(img.size),materials=['',*marks],
-                                    dataColumns=len(cols),regions=42,blocks=blocks,geometry=GEOMETRY)
+                                    dataColumns=len(cols),regions=42,blocks=blocks,geometry=GEOMETRY,**report)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('geometry','rehearsal','output'):
         p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--frostpine-inset',type=Path)
+    p.add_argument('--expansion',type=Path,nargs=3,metavar=('RIMEFOLD','SPLITREED','KILNWARD'))
+    p.add_argument('--realm-mask',type=Path)
     a=p.parse_args()
+    if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
+    expansion=None
+    if a.expansion:
+        from expansion_inputs import load
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
-    terrain,probe,meta=raster(a.geometry)
-    meta['waypoints']=waypoints;meta['rehearsal']=REHEARSAL
+    terrain,probe,meta=raster(a.geometry,expansion)
+    meta['waypoints']=waypoints+meta.get('fields',[]);meta['rehearsal']=REHEARSAL
     inset=read_pin(a.frostpine_inset,'46ce9d5e73031a5d712dfb02238af001ba17e90cae388133485f421a7fc781d2') if a.frostpine_inset else None
     meta['frostpineInset']=bool(inset)
     # Data URL keeps the readback canvas origin-clean when opened with file://.
@@ -79,5 +103,7 @@ def main():
             zip_item(z,n,b)
         if inset: zip_item(z,'frostpine.png',inset)
     meta.pop('probeData')
-    print(json.dumps({**meta,'waypoints':len(waypoints)},indent=2))
+    proof={**meta,'waypoints':len(meta['waypoints'])}
+    if 'fields' in proof: proof['fields']=[{k:v for k,v in f.items() if k!='paths'} for f in proof['fields']]
+    print(json.dumps(proof,indent=2))
 if __name__=='__main__': main()

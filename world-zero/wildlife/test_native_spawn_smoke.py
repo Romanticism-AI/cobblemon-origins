@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import tempfile
 import unittest
@@ -35,6 +36,27 @@ class NativeSmokeContract(unittest.TestCase):
         self.assertTrue(any('cobblemon:numel' in name for name, _ in steps))
         self.assertFalse(any(part in name for name, _ in steps for part in
                              ('/arm', '/tick', 'give ', 'loot ', 'damage ', 'battle', 'owhe_gate')))
+
+    def test_rushwater_probes_exact_level_and_wrong_species(self):
+        console = RecordingConsole()
+        smoke.fixture(console, rushwater=True)
+        text = '\n'.join(command for command,_ in console.steps)
+        self.assertIn('origins_rushwater_pilot:native_spawn {species:"spearow"}', text)
+        self.assertIn('Pokemon:{Level:2,Species:"cobblemon:spearow"', text)
+        self.assertIn('Pokemon:{Species:"cobblemon:swinub"', text)
+        self.assertEqual(text.count('run function '), 1)
+        self.assertEqual(text.count('list'), 2)
+        with tempfile.TemporaryDirectory() as d:
+            bad = Path(d)/'not-exact.zip'
+            bad.write_bytes(b'tampered')
+            with self.assertRaisesRegex(ValueError, 'digest mismatch'):
+                smoke.rushwater_macro(bad)
+
+    @unittest.skipUnless(os.getenv('ORIGINS_RUSHWATER_OFF_PACK'),'exact Rushwater OFF ZIP not staged')
+    def test_exact_rushwater_macro_extraction(self):
+        path, macro = smoke.rushwater_macro(Path(os.environ['ORIGINS_RUSHWATER_OFF_PACK']))
+        self.assertTrue(path.endswith('origins_rushwater_pilot/function/native_spawn.mcfunction'))
+        self.assertEqual(macro,b'$spawnpokemon $(species) level=2 uncatchable\n')
 
     def test_stages_only_locked_mods_and_exact_nonregistered_macro(self):
         with tempfile.TemporaryDirectory() as d:

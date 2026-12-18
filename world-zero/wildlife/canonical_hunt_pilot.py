@@ -38,9 +38,9 @@ def verify(catalog, routes, hunts):
             'coordinates_verified':True, 'pins':pins}
 
 
-def build(proof):
-    if [tuple(p[:3]) for p in proof['pins']] != [STAND,*[(i,TRIAL[1],k) for i in range(TRIAL[0]-1,TRIAL[0]+2)
-                                                         for k in range(TRIAL[2]-1,TRIAL[2]+2)]]:
+def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3):
+    if [tuple(p[:3]) for p in proof['pins']] != [stand,*[(i,trial[1],k) for i in range(trial[0]-1,trial[0]+2)
+                                                         for k in range(trial[2]-1,trial[2]+2)]]:
         raise ValueError('Wrong fixed footing sequence')
     if any(p[3] not in FLOOR for p in proof['pins']):
         raise ValueError('Invalid floor')
@@ -66,7 +66,7 @@ def build(proof):
        f'execute as @a[{ACTOR}] at @s run function {NS}:player',
        'scoreboard players reset @a[scores={owhe_request=1..}] owhe_request',
        'scoreboard players reset @a[scores={owhe_request=..-1}] owhe_request')
-    x,y,z=STAND
+    x,y,z=stand
     def footprint(pins):
         for a,b,c,floor in pins:
             yield guard(f'loaded {a} {b} {c}')
@@ -80,23 +80,23 @@ def build(proof):
        f'execute if score @s owhe_request matches 1 run function {NS}:request',
        guard('score #pilot owhe_spent matches 0'),
        'scoreboard players set @s owhe_request 0','scoreboard players enable @s owhe_request')
-    x,y,z=TRIAL
+    x,y,z=trial
     fn('request',guard(f'function {NS}:eligible'),
        guard('score @s owhe_request matches 1'),
        f'execute positioned {x+.5} {y} {z+.5} run return run function {NS}:bed')
-    exactly='type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:swinub",PokemonData:["uncatchable"]}}'
+    exactly='type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"]}}'
     fn('bed',guard(f'function {NS}:eligible'),guard('score @s owhe_request matches 1'),
        *footprint(proof['pins'][1:]),
        f'execute positioned {x+.5} {y} {z+.5} if entity @a[distance=..4] run return 0',
        f'execute positioned {x+.5} {y} {z+.5} if entity @e[type=cobblemon:pokemon,distance=..8] run return 0',
        'scoreboard players set #pilot owhe_spent 1',
        'scoreboard players set #pilot owhe_result -1',
-       f'execute positioned {x+.5} {y} {z+.5} run function {NS}:native_spawn {{species:"swinub"}}',
+       f'execute positioned {x+.5} {y} {z+.5} run function {NS}:native_spawn {{species:"{species}"}}',
        f'execute positioned {x+.5} {y} {z+.5} store result score #pilot owhe_result if entity @e[{exactly}]',
-       'execute if score #pilot owhe_result matches 1 run '+say('One uncatchable Swinub was detected at the bed. No custom aggression is active.'),
+       'execute if score #pilot owhe_result matches 1 run '+say('One uncatchable '+species.title()+' was detected at the bed. No custom aggression is active.'),
        'execute unless score #pilot owhe_result matches 1 run '+say('No unique matching specimen could be confirmed. Ask staff; this attempt will not repeat.'),
        f'function {NS}:operator/disarm','return 1')
-    fn('native_spawn','$spawnpokemon $(species) level=3 uncatchable')
+    fn('native_spawn',f'$spawnpokemon $(species) level={level} uncatchable')
     return out
 
 

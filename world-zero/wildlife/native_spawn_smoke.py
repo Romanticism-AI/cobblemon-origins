@@ -1,5 +1,6 @@
 """Run a one-specimen Cobblemon command/selector smoke, never a connected hunt."""
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 from time import monotonic
+from zipfile import ZipFile
 
 from canonical_hunt_pilot import NS, STAND, TRIAL, build
 
@@ -16,6 +18,8 @@ LOCK = Path(__file__).resolve().parents[1] / 'platform/platform-lock.json'
 AT = 'execute in minecraft:overworld positioned 8.5 80 8.5'
 NEAR = 'type=cobblemon:pokemon,distance=..2'
 SWINUB = NEAR + ',nbt={Pokemon:{Species:"cobblemon:swinub",PokemonData:["uncatchable"]}}'
+RUSHWATER_SHA = 'ca3bd8fb93eb28883c9c9c245fa60e46472c773cb45c913d565ea173f00e108c'
+RUSHWATER_NS = 'origins_rushwater_pilot'
 CONSOLE = rb'\[[0-9:]+\] \[Server thread/INFO\]: '
 PROPERTIES = dict((
     ('server-ip', '127.0.0.1'), ('server-port', '0'), ('online-mode', 'true'),
@@ -27,7 +31,22 @@ PROPERTIES = dict((
 ))
 
 
-def stage(base, root):
+def rushwater_macro(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 32768:
+        raise ValueError('Expected an ordinary exact Rushwater pilot ZIP')
+    payload = path.read_bytes()
+    if sha256(payload).hexdigest() != RUSHWATER_SHA:
+        raise ValueError('Rushwater pilot ZIP digest mismatch')
+    from io import BytesIO
+    with ZipFile(BytesIO(payload)) as pack:
+        name = f'data/{RUSHWATER_NS}/function/native_spawn.mcfunction'
+        macro = pack.read(name)
+    if macro != b'$spawnpokemon $(species) level=2 uncatchable\n':
+        raise ValueError('Unexpected Rushwater native macro')
+    return name, macro
+
+
+def stage(base, root, rushwater=None):
     # Reuse the canonical release lock. Do not copy configurations, worlds, packs or sidecars.
     import hashlib
     locked = json.loads(LOCK.read_text())['artifacts']
@@ -58,10 +77,12 @@ def stage(base, root):
     x, y, z = TRIAL
     pins = [[*STAND, 'stone']] + [[a, y, c, 'stone'] for a in range(x-1,x+2) for c in range(z-1,z+2)]
     name = f'data/{NS}/function/native_spawn.mcfunction'
+    name, content = (rushwater_macro(rushwater) if rushwater else
+                     (name, build({'pins': pins})[name].encode()))
     pack = root / 'fixture/datapacks/command_fixture'
     (pack / name).parent.mkdir(parents=True)
     (pack / 'pack.mcmeta').write_text('{"pack":{"pack_format":48,"description":"Disposable native command smoke"}}')
-    (pack / name).write_text(build({'pins': pins})[name])
+    (pack / name).write_bytes(content)
 
 
 class Console:
@@ -97,7 +118,7 @@ class Console:
         self.wait(pattern)
 
 
-def fixture(console):
+def fixture(console, rushwater=False):
     zero = rb'There are 0 of a max of 20 players online: ?'
     console.command('list', zero)
     console.command('gamerule doMobSpawning false', rb'Gamerule doMobSpawning is now set to: false')
@@ -111,18 +132,22 @@ def fixture(console):
                         fr'#{label} has {amount} \[oz_spawn_count\]'.encode())
 
     count('before', NEAR, 0)
-    console.write(f'{AT} run function {NS}:native_spawn {{species:"swinub"}}')
+    namespace, species, wrong = (RUSHWATER_NS, 'spearow', 'swinub') if rushwater else (NS, 'swinub', 'numel')
+    selector = SWINUB.replace('cobblemon:swinub', 'cobblemon:'+species)
+    console.write(f'{AT} run function {namespace}:native_spawn {{species:"{species}"}}')
     count('total', NEAR, 1)
-    count('canonical', SWINUB, 1)
-    count('wrong_species', SWINUB.replace('cobblemon:swinub', 'cobblemon:numel'), 0)
+    count('canonical', selector, 1)
+    if rushwater:
+        count('level_two', selector.replace('Pokemon:{', 'Pokemon:{Level:2,'), 1)
+    count('wrong_species', selector.replace('cobblemon:'+species, 'cobblemon:'+wrong), 0)
     console.command('list', zero)
     console.command('save-all flush', rb'Saved the game')
 
 
-def run(base, java):
+def run(base, java, rushwater=None):
     with tempfile.TemporaryDirectory(prefix='origins-native-spawn-') as directory:
         root = Path(directory)
-        stage(base, root)
+        stage(base, root, rushwater)
         (root / 'eula.txt').write_text('eula=true\n')
         with subprocess.Popen([str(java), '-Xmx2048m', '-jar', 'fabric-server.jar', 'nogui'],
                               cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -130,9 +155,11 @@ def run(base, java):
             console = Console(proc)
             try:
                 console.wait(rb'Done \([0-9.]+s\)!.*', 100)
-                fixture(console)
+                fixture(console, rushwater is not None)
                 console.write('stop')
                 console.wait(rb'Stopping server')
+                if rushwater:
+                    console.wait(rb'ThreadedAnvilChunkStorage: All dimensions are saved', 20)
                 if proc.wait(timeout=20):
                     raise ValueError('Native server exited unsuccessfully')
             finally:
@@ -143,10 +170,11 @@ def run(base, java):
                     except subprocess.TimeoutExpired:
                         proc.kill()
                         proc.wait()
-        return {'schema': 'origins/native-spawn-command-no-player/1', 'species': 'cobblemon:swinub',
+        extra = {'pilot_zip_sha256': RUSHWATER_SHA, 'expected_level': 2, 'clean_stop': True} if rushwater else {}
+        return {'schema': 'origins/native-spawn-command-no-player/1', 'species': 'cobblemon:spearow' if rushwater else 'cobblemon:swinub',
                 'zero_players': True, 'matching_uncatchable_entities': 1, 'other_species_matches': 0,
                 'authenticated_client_verified': False, 'natural_spawning_verified': False,
-                'hunt_battle_or_reward_verified': False, 'temporary_world_deleted': True}
+                'hunt_battle_or_reward_verified': False, 'temporary_world_deleted': True, **extra}
 
 
 def main():
@@ -154,9 +182,10 @@ def main():
     cli.add_argument('--cache', type=Path, required=True)
     cli.add_argument('--java', type=Path, required=True, help='Java 21 executable')
     cli.add_argument('--accept-eula-for-this-fixture', action='store_true', required=True)
+    cli.add_argument('--rushwater-pack', type=Path, help='Exact reviewed OFF pilot ZIP; extract only its spawn macro')
     args = cli.parse_args()
     try:
-        print(json.dumps(run(args.cache.resolve(strict=True), args.java.resolve(strict=True)), indent=2))
+        print(json.dumps(run(args.cache.resolve(strict=True), args.java.resolve(strict=True), args.rushwater_pack), indent=2))
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         cli.exit(1, f'{exc}\n')
 

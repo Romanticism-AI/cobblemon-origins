@@ -8,6 +8,10 @@ const img=new Image(), sensor=new Image(), hit=document.createElement('canvas'),
 let s=1,x=0,y=0,w=1,h=1,selected=null,ready=false,frame=0;
 const $=id=>document.getElementById(id);
 const colors={articuno:'#b9e9ff',zapdos:'#ffdb8e',moltres:'#f4a58c',neutral:'#cbd0b9'};
+if(data.fields) {
+  document.querySelector('.kicker').textContent='ORIGINS · TERRAIN EXPANSION';
+  document.querySelector('aside .hint').textContent='Three private terrain candidates · North up';
+}
 if(data.frostpineInset){$('inset').hidden=false;$('inset').querySelector('img').src='frostpine.png'}
 const cap=v=>v? v[0].toUpperCase()+v.slice(1):'Neutral';
 for(const value of [...new Set(data.waypoints.map(p=>p.realm))]) $('realm').add(new Option(cap(value),value));
@@ -16,6 +20,10 @@ function draw(){
  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
  c.dataset.zoom=s;c.dataset.x=x;c.dataset.y=y;g.clearRect(0,0,w,h); g.imageSmoothingEnabled=s<1;
  if(ready)g.drawImage(img,x,y,W*s,H*s);
+ if(selected?.paths) selected.paths.forEach((trail,i)=>{
+   g.strokeStyle=i?'#7ae5e0':'#fff2ad';g.lineWidth=2.5;g.setLineDash(i?[5,4]:[]);
+   g.beginPath();trail.forEach(([a,,b],j)=>{const u=x+(a-X+.5)*s,v=y+(b-Z+.5)*s;if(j)g.lineTo(u,v);else g.moveTo(u,v)});g.stroke();g.setLineDash([]);
+ });
  for(const p of matches()){
  const [a,,b]=p.feet, u=x+(a-X+.5)*s,v=y+(b-Z+.5)*s;
  if(u<0||u>w||v<0||v>h)continue;
@@ -32,7 +40,7 @@ function draw(){
 function fit(){s=Math.min((w-70)/W,(h-65)/H);s=Math.max(s,.015);x=(w-W*s)/2;y=(h-H*s)/2;draw()}
 function size(){w=c.clientWidth;h=c.clientHeight;let d=devicePixelRatio;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);fit()}
 function zoom(f,u=w/2,v=h/2){const n=Math.max(.025,Math.min(14,s*f));x=u-(u-x)*n/s;y=v-(v-y)*n/s;s=n;draw()}
-function select(p){selected=p;const [a,b,z]=p.feet;s=Math.max(1.1,s);x=w/2-(a-X)*s;y=h/2-(z-Z)*s;$('detail').textContent=p.name+' · '+a+' / '+b+' / '+z; draw()}
+function select(p){selected=p;const [a,b,z]=p.feet;s=Math.max(1.1,s);x=w/2-(a-X)*s;y=h/2-(z-Z)*s;$('detail').textContent=p.name+' · '+a+' / '+b+' / '+z+(p.note?' · '+p.note+' · '+p.newColumns.toLocaleString()+' additional saved columns · solid / dashed: alternate trails':''); draw()}
 function list(){$('list').replaceChildren(...matches().map(p=>{const b=document.createElement('button'),a=document.createElement('small');b.textContent=p.name;a.textContent=cap(p.realm)+' · '+p.category;b.append(a);b.onclick=()=>select(p);return b}));draw()}
 $('clear').onclick=()=>{$('search').value='';$('realm').value='';list()};$('search').oninput=$('realm').onchange=list;$('plus').onclick=()=>zoom(1.45);$('minus').onclick=()=>zoom(1/1.45);$('reset').onclick=fit;
 c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0017),e.offsetX,e.offsetY)};

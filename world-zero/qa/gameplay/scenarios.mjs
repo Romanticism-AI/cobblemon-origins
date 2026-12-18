@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  kilnwardOnly: '--kilnward-fumarole-only',
   rimefoldOnly: '--rimefold-basin-only',
   frostpineMarkerOnly: '--frostpine-wet-marker-only',
   frostpineRodOnly: '--frostpine-wet-rod-only',
@@ -42,6 +43,7 @@ const MODES = Object.freeze({
   archiveHikeOnly: '--archive-walk-to-zapdos-border-only',
   archiveBorderParityOnly: '--archive-border-parity-only',
   foldedSlateBorderOnly: '--folded-slate-border-only',
+  frostironTrainingOnly: '--frostiron-training-only',
   forgeTrainingOnly: '--forge-training-only',
   forgeSampleOnly: '--forge-sample-only',
   mixedWorkshopOnly: '--mixed-workshop-only',
@@ -60,6 +62,7 @@ const MODES = Object.freeze({
   ashenCrownCollapseOnly: '--ashen-crown-collapse-only',
   reviewedTerrainPairOnly: '--reviewed-terrain-pair-only',
   reviewedTerrainTripleOnly: '--reviewed-terrain-triple-only',
+  twoBanksOnly: '--rimefold-splitreed-two-bank-geometry-only',
   splitreedNativeOnly: '--splitreed-native-dry-loop-only',
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
   reviewedOverlayPlayOnly: '--reviewed-five-overlay-play-only',
@@ -78,6 +81,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
+  flags.forgeTrainingOnly ||= flags.frostironTrainingOnly
   flags.forgeSampleOnly ||= flags.forgeTrainingOnly
   flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
   flags.frostpineWetOnly ||= flags.shorePithOnly || flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly

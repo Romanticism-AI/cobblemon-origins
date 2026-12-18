@@ -27,13 +27,19 @@ const dataPins=Object.freeze({
 export const RIMEFOLD_REGION='region/r.-4.-2.mca'
 export const RIMEFOLD_REGION_SHA='52f56e73a590b748e47e6d2ffea0ecf75d06aa603566d828cce7184efda616be'
 export const RIMEFOLD_TRIAL_SHA='9c0edd0cc75534ac9d37682d8f50d740fb839939706a4e647f2f8fcf57800c8f'
+export const KILN_REGION='region/r.-3.4.mca'
+export const KILN_OLD='f7a7277d1d9e0bafce251e6d6ee863c0c1540bb717f388b04410b005cf74c0a0'
+export const KILN_NEW='31350ce557a3dceb2d5808920adb28bd4a490076e289431602bb8b7074cda8b2'
+export const KILN_TRIAL='bfbccb13f94b0ab462b0e1385d962322d8c306263d9c450fb7b67bcf5f0cf731'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
+  assert.ok(!kilnward||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks),'Kilnward replaces one region only')
   if(rimefold) assert.equal(selected,true)
-  assert.ok(!splitreed||(selected&&!combined&&!rimefold),'Splitreed only uses the original reviewed-six runtime')
+  assert.ok(!splitreed||(selected&&!combined),'Splitreed only uses the original reviewed-six runtime')
+  assert.equal(rimefold&&splitreed,twoBanks,'two exact regions require the explicit combined geometry scope')
   if(combined) assert.equal(selected,true)
   assert.equal(source===SIX,selected&&!combined,'exact six-region save requires its own focused QA mode')
   if(!selected) return
@@ -54,9 +60,10 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   for(const [name,pin] of Object.entries(pinnedRegions)) assert.equal(lineage.regions[name],pin)
   assert.equal(Object.keys(lineage.regions).length,42)
   assert.deepEqual(list(world+'/region').sort(),Object.keys(lineage.regions).map(n=>n.slice(7)).sort())
+  if(kilnward) assert.equal(lineage.regions[KILN_REGION],KILN_OLD)
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')

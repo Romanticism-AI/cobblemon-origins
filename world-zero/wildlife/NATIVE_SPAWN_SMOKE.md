@@ -40,3 +40,14 @@ Offline regression checks:
 ```sh
 (cd world-zero/wildlife && python -m unittest test_native_spawn_smoke test_canonical_hunt_pilot)
 ```
+
+## Rushwater optional command scope
+
+Pass `--rushwater-pack /path/to/Rushwater-Private-OFF.zip` to the same
+licensed disposable runner to select the independently reviewed SHA-256
+artifact. The runner installs only its strict level-two spawn macro, not the
+hunt gameplay, map, tick hooks or eligibility. It checks exactly one native
+uncatchable Spearow, level 2 explicitly, no matching Swinub, zero clients before
+and after, and that all dimensions save before the clean stop. This is not a
+test of the Rushwater hunt itself. The Frostpine invocation and report schema
+stay unchanged.

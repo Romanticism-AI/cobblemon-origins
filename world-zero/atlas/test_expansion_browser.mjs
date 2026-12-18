@@ -1,0 +1,80 @@
+/* Open the extracted Atlas via file:// in disposable desktop/mobile Chromium. */
+import assert from 'node:assert/strict'
+import {spawn} from 'node:child_process'
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join,resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {once} from 'node:events'
+import {setTimeout as delay} from 'node:timers/promises'
+
+const [folder,preview]=process.argv.slice(2)
+assert.ok(folder,'usage: node test_expansion_browser.mjs EXTRACTED_ATLAS [SCREENSHOT]')
+const temp=await mkdtemp(join(tmpdir(),'origins-atlas-browser.'))
+const chrome=spawn(process.env.ORIGINS_CHROMIUM||'chromium',['--headless','--no-sandbox',
+  '--disable-background-networking','--disable-component-update','--no-first-run',
+  '--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:'ignore'})
+let socket
+async function until(fn,desc) {
+  const deadline=Date.now()+15000
+  do { const valid=await fn().catch(()=>null); if(valid) return valid; await delay(80) } while(Date.now()<deadline)
+  throw Error('Timeout: '+desc)
+}
+try {
+  const port=(await until(()=>readFile(join(temp,'DevToolsActivePort'),'utf8'),'Chromium devtools')).trim().split('\n')[0]
+  const [page]=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json()
+  socket=new WebSocket(page.webSocketDebuggerUrl)
+  await once(socket,'open')
+  let count=0
+  const waiting=new Map(), errors=[]
+  socket.addEventListener('message',e=>{
+    const d=JSON.parse(e.data)
+    if(d.method==='Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.text)
+    if(d.id&&waiting.has(d.id)) {
+      const [yes,no]=waiting.get(d.id); waiting.delete(d.id)
+      if(d.error) no(Error(d.error.message)); else yes(d.result)
+    }
+  })
+  const cdp=(method,params={})=>new Promise((yes,no)=>{
+    const id=++count;waiting.set(id,[yes,no]);socket.send(JSON.stringify({method,params,id}))
+  })
+  const evaluate=async expression=>{
+    const r=await cdp('Runtime.evaluate',{expression,returnByValue:true})
+    if(r.exceptionDetails) throw Error(r.exceptionDetails.text)
+    return r.result.value
+  }
+  await cdp('Runtime.enable')
+  await cdp('Network.enable')
+  await cdp('Network.setBlockedURLs',{urls:['http://*','https://*']})
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:930,deviceScaleFactor:1,mobile:false})
+  await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
+  await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
+  const data=await evaluate('({columns:ORIGINS.dataColumns, names:ORIGINS.fields.map(p=>p.name), native:ORIGINS.authoredColumnsByRealm})')
+  assert.deepEqual(data,{columns:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin'],
+    native:{articuno:204744,zapdos:220136,moltres:240506,neutral:17946}})
+  const pexpr="document.querySelector('#list button')"
+  const reps=[['rimefold','Rimefold Basin'],['splitreed','Splitreed Backwater'],['kilnward','Kilnward Fumarole Basin']]
+  for(const [needle,name] of reps){
+    const detail=await evaluate(`(()=>{const q=document.querySelector('#search');q.value=${JSON.stringify(needle)};q.dispatchEvent(new Event('input')); ${pexpr}.click();return document.querySelector('#detail').textContent})()`)
+    assert.ok(detail.startsWith(name)&&detail.includes('alternate trails'))
+    assert.equal(await evaluate("document.querySelector('#list').childElementCount"),1)
+  }
+  if(preview){
+    await delay(150)
+    const png=Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64')
+    assert.equal(png.subarray(1,4).toString(),'PNG');assert.ok(png.length>12000)
+    await writeFile(preview,png)
+  }
+  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
+  await delay(220)
+  await evaluate("(()=>{document.querySelector('#clear').click();const old=document.querySelector('#realm');old.value='zapdos';old.dispatchEvent(new Event('change'));return true})()")
+  const found=await evaluate("Array.from(document.querySelectorAll('#list button'),b=>b.textContent)")
+  assert.ok(found.some(s=>s.includes('Splitreed'))&&found.every(s=>s.includes('Zapdos')))
+  assert.equal(await evaluate("document.documentElement.scrollWidth<=window.innerWidth"),true)
+  assert.deepEqual(errors,[])
+  console.log('Actual offline Chromium: 3 selectable candidates, exact real-footprint counts, local probe raster, mobile realm filter, no Javascript exceptions.')
+} finally {
+  socket?.close()
+  if(chrome.exitCode===null){chrome.kill('SIGTERM');await once(chrome,'exit')}
+  await rm(temp,{recursive:true,force:true,maxRetries:5,retryDelay:100})
+}
