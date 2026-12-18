@@ -20,7 +20,7 @@ public final class NativeVictimAfterDamage implements ServerLivingEntityEvents.A
         Optional<VictimObservation.Ticket> currentTicket(class_3222 actor, PokemonEntity exactVictim, long tick);
         /** Atomically recheck lifecycle and ownership/room policy before recording.
          * Must bound storage and treat repeated events as refreshes, never as rewards. */
-        void recordIfStillCurrent(VictimObservation.Accepted event);
+        void recordIfStillCurrent(class_3222 actor, PokemonEntity victim, VictimObservation.Accepted event);
     }
     private final Authority authority;
     public NativeVictimAfterDamage(Authority authority) { this.authority=Objects.requireNonNull(authority); }
@@ -38,6 +38,6 @@ public final class NativeVictimAfterDamage implements ServerLivingEntityEvents.A
         if(tick<0) return;
         var hit=new VictimObservation.Snapshot(actor.method_5667(),p.method_5667(),pokemon.getUuid(),tick);
         authority.currentTicket(actor,p,tick).flatMap(t -> VictimObservation.verify(t,hit))
-            .ifPresent(authority::recordIfStillCurrent);
+            .ifPresent(event -> authority.recordIfStillCurrent(actor,p,event));
     }
 }

@@ -84,6 +84,12 @@ const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
 if (mixedWorkshopOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
+const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
+const expectedReserve='264116552cdc3b458d3d8ec79adeab479295bf2794eb204c5c951fe9db1b97fd'
+assert.equal(reserveHash===expectedReserve,reserveOnly,'exact optional workshop overlay requires explicit reserve mode')
+if(reserveOnly) assert.ok(mixedWorkshopOnly,'reserve mode requires exact source')
+
 function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
@@ -721,7 +727,13 @@ try {
     }
     await quitBot(bot,bot.username)
   }
-  if (mixedWorkshopOnly) {
+  if(reserveOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.scope='moltres-repair-reserve-only'
+    receipt.checks.moltresRepairReserve={replacementSha256:reserveHash,
+      ...await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,reserveProof:true})}
+    await quitBot(bot,bot.username)
+  } else if (mixedWorkshopOnly) {
     const common={command,score,check:assert.ok,waitUntil,firstService:true,mixedProof:true}
     const z=await adopt(...realms[1])
     receipt.checks.zapdosMixedWorkshop=await stormfernMastery({...common,bot:z.bot})

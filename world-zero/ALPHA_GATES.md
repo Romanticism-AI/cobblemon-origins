@@ -111,14 +111,13 @@ world save and recorded only puzzle state; no guardian, egg, reward, or
 authenticated production party was involved. Native route evidence also
 covers the Blackglass Hoist eastern exit and Whiteout Roost's sheltered loop.
 
-The five playable class selections do not yet make every catalog family
-available for Bond. The pinned Stage II catalog contains 15 Guardian-role
-families not selectable through the current five-class menu, including the
-user-approved Geodude, Psyduck, Bergmite, Cleffa and Frillish concepts.
-The roster report tracks these separately from field presence, approval of
-other designs and working native effects. No design was reassigned, and
-nothing in this report enables a Bond. Class/role eligibility must be
-resolved explicitly before broad Alpha activation.
+The [experimental rooted Bond policy](wildlife/bond/root_policy/README.md)
+makes all 90 registered, unevolved catalog roots candidates for each of the
+five playable classes, conditional on exact current native ownership and
+standard form. The 15 Guardian catalog motifs are not a sixth playable class
+or a class lock. This audit is not a binding action, a signature equipment
+grant, verified field availability, or a loaded skill mapping. Authenticated
+live ownership and active effects still need separate evidence.
 
 A successful protocol-bot, command-only Fabric, data-compiler, or local render
 check is not an authenticated Cobblemon multiplayer playtest.

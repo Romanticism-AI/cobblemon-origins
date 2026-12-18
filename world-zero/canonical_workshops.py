@@ -1,6 +1,7 @@
 """Bind approved workshop recipes to the three canonical courts, private test only."""
 from argparse import ArgumentParser
 import json
+from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 
@@ -56,11 +57,67 @@ def protect_zapdos_repair(data,files):
                     'scoreboard players set #cut_uses owrp_reserve 3\n')
 
 
-def build(data,realms):
+MOLTRES_RESERVE_SOURCE='e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6'
+
+
+def protect_moltres_repair(data,files):
+    if sha256(recipes.BASE.read_bytes()).hexdigest()!=MOLTRES_RESERVE_SOURCE or data!=json.loads(recipes.BASE.read_bytes()):
+        raise ValueError('Review the exact Moltres repair reserve recipe source')
+    blackglass=Path(__file__).with_name('moltres')/'canonical_blackglass.py'
+    if (sha256(blackglass.read_bytes()).hexdigest()!='c4dd839417a4aaa6bf0e066fb3de6b09acd77b132fb0098f5d2b433c7d0dfc7d'
+            or recipes.MASTER[1]!=0):
+        raise ValueError('Review the cost and Q1 access before enabling the repair reserve')
+    TOOL='minecraft:wooden_pickaxe[custom_model_data=423232,custom_data~{origins_realm_harvest:{realm:3,tier:1,tool:1b}}]'
+    NEEDS=('owca_gate','owpa_gate','owxt_gate','owxb_gate')
+    ELIGIBLE='gamemode=adventure,tag=owxt.issued,tag=owrh.issued3,scores={owz_realm=3,owrh_id=1..,owrh_rank=1..}'
+    count='owrp_mreserve'
+    pick='owrh_uses3'
+    f=[
+        'execute unless entity @s[tag=owrh.issued3] run return 1',
+        f'execute unless score @s {pick} matches 0..12 run return 0',
+        'execute unless score #armed owca_gate matches 1 run return 0',
+        'execute unless score #moltres owrp_gate matches 1 run return 0',
+        f'execute unless function {recipes.N}:court/moltres run return 0',
+        f'scoreboard players set @s {count} 0',
+        f'execute store result score @s {count} run clear @s {TOOL} 0',
+        f'execute unless score @s {count} matches 1.. run return 0',
+        f'scoreboard players set @s {count} 0',
+    ]
+    for q in (1,2,3):
+        copper=recipes.canonical_pred(data,'blackglass_copper',q)
+        f.extend(('scoreboard players set @s owrp_grade 0',
+                  f'execute store result score @s owrp_grade run clear @s {copper} 0',
+                  f'scoreboard players operation @s {count} += @s owrp_grade'))
+    # A completed Rivet order spends exactly two legitimate units, so a third
+    # of any grade plus the resulting Rivet always supports a mastery-free Q1.
+    f.append(f'execute if score @s {count} matches 3.. run return 1')
+    # Future eligible Copper is an alternative, not a free repair or new grant.
+    gates=' '.join(f'if score #armed {g} matches 1' for g in NEEDS)
+    f.append(f'execute if score @s {pick} matches 3..12 {gates} if entity @s[{ELIGIBLE}] if function origins_canonical_class:eligible/starter_slot_1 run return 1')
+    for q in (1,2,3):
+        gain=min(12,8+2*q)
+        fitting=recipes.canonical_pred(data,'cistern_fitting',q)
+        f.extend((f'scoreboard players set @s {count} 0',
+                  f'execute store result score @s {count} run clear @s {fitting} 0',
+                  f'execute if score @s {count} matches 1.. if score @s {pick} matches 0..{12-gain} run return 1'))
+    files['safety/moltres_reserve']='\n'.join((*f,'return 0'))+'\n'
+    message=json.dumps({'text':'Carry your Ashford Pick and keep a Blackglass Copper or a Fitting it can use. Nothing spent.'})
+    for q in (1,2,3):
+        k=f'craft/blackglass_rivet/{q}'
+        needle=f'execute unless function {recipes.N}:space'
+        if files[k].count(needle)!=1:
+            raise ValueError('Review the exact Rivet delivery boundary')
+        files[k]=files[k].replace(needle,f'execute unless function {recipes.N}:safety/moltres_reserve run return run tellraw @s {message}\n'+needle)
+    files['load']+=f'scoreboard objectives add {count} dummy\n'
+
+
+def build(data,realms,*,moltres_reserve=False):
     stations={realm:tuple(p['anchor']) for realm,p in realms.items()}
     files=recipes.build(data,stations,canonical_mastery=True)
     if "zapdos" in realms:
         protect_zapdos_repair(data,files)
+    if moltres_reserve and "moltres" in realms:
+        protect_moltres_repair(data,files)
     gate='if score #build owz_state matches 2'
     text=files['tick']
     if text.count(gate)!=len(realms):
@@ -136,6 +193,7 @@ if __name__=='__main__':
     p.add_argument('output',type=Path)
     p.add_argument('--landmarks',type=Path,required=True)
     p.add_argument('--neutral',type=Path,required=True)
+    p.add_argument('--moltres-repair-reserve',action='store_true',help='Exact private repair-reserve candidate; normal bundle unchanged')
     args=p.parse_args()
     realms,_=inputs(args.landmarks,args.neutral)
-    write(args.output,realms,build(json.loads(recipes.BASE.read_text()),realms))
+    write(args.output,realms,build(json.loads(recipes.BASE.read_text()),realms,moltres_reserve=args.moltres_repair_reserve))

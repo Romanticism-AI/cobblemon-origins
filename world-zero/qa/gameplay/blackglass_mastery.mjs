@@ -39,7 +39,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false}) {
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
   const current=obj=>score(BOT,obj);
   const want=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -88,7 +88,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
     }
-    if (firstService && expectedOre===1 && remainingUses===9) {
+    if (firstService && !reserveProof && expectedOre===1 && remainingUses===9) {
       // A plain wooden pick is an inert negative control: same vanilla item as
       // the Ashford Pick, but deliberately no ORIGINS identity components.
       // Console does not issue authentic gear, wear, resources, or XP.
@@ -169,6 +169,8 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   check(ore()===1&&rivet()===1&&await current('owrp_3_black')===1,'insufficient-stock response preserves inventory and practice');
   // Fill only genuinely empty normal inventory slots. The ore and rivet
   // were earned above; no operator command touches either ingredient.
+  if(reserveProof) await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+  else {
   for(const [group,size] of [['hotbar',9],['inventory',27]]) {
     for(let slot=0;slot<size;slot++) {
       command(`execute unless items entity ${BOT} ${group}.${slot} * run item replace entity ${BOT} ${group}.${slot} with minecraft:cobblestone 64`);
@@ -189,6 +191,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     'one fitting delivered to the only initially free slot');
   command(`clear ${BOT} minecraft:cobblestone`);
   await waitUntil(()=>bot.inventory.items().every(i=>i.name!=='cobblestone'),'fixture filler removed');
+  }
   await waitUntil(()=>ore()===0&&rivet()===0&&fitting()===1,'real mixed Q2 copper and Q1 rivet produce one Cistern Fitting');
   await want('owrp_3_art',1);
   await want('owrp_rank3',2);
@@ -216,6 +219,69 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await trigger('owxw_contract',3,'Triggered [owxw_contract]');
     await stage(4,3,3,2);
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
+    if(reserveProof) {
+      const ledger=async()=>Object.fromEntries(await Promise.all(
+        ['owrh_uses3','owrp_3_art','owrp_3_black','owrp_rank3','owzp_lv','owzp_xp','owzp_pt']
+          .map(async k=>[k,await current(k)])));
+      async function park(site,q) {
+        await at(site);
+        const known=new Set(Object.keys(bot.entities));
+        const stack=inventory('raw_copper',423233).find(i=>dataOf(i,'origins_realm_harvest')?.quality?.value===q);
+        check(stack?.count===1,'park exactly one entirely genuine copper stack');
+        const before=ore();
+        await bot.lookAt(bot.entity.position.offset(1,0,0),true);
+        await bot.tossStack(stack);
+        await waitUntil(()=>ore()===before-1,'native player toss removed one Copper');
+        const drop=await waitUntil(()=>Object.values(bot.entities).find(e=>e.name==='item'&&!known.has(String(e.id))),
+          'observe the new real dropped item entity');
+        return drop.position.clone();
+      }
+      // The initial wear-to-zero circuit necessarily earns a fourth unit.
+      // Park it away from all tested nodes and keep it out of the ledger.
+      await park(CONTRACT_POINTS.margin,1);
+      check(ore()===0,'first-service surplus isolated without operator item mutation');
+      for(let i=0;i<DEPOSITS.length;i++){
+        const site=DEPOSITS[i];
+        await at(site.feet);
+        await waitUntil(async()=>{
+          const due=await score('#'+site.id,'owxb_due');
+          return due===0||(due!==null&&(await score('#global','owxb_now'))>=due);
+        },'natural Blackglass renewal',75000);
+        await mine(site,i+1,10-3*(i+1));
+      }
+      check(ore()===3&&grade(2)===1,'three genuine units from naturally worn pick');
+      const located=await park(CONTRACT_POINTS.approach,2);
+      await at(HOME);
+      check(ore()===2&&grade(1)===2&&rivet()===0&&fitting()===0,'two Copper and no rescue Fitting at the court');
+      const before=await ledger();
+      check(before.owrh_uses3===1,'wear ledger truly 1');
+      await trigger('owrp_input',41,'Carry your Ashford Pick and keep a Blackglass Copper');
+      const stopped=await ledger();
+      check(JSON.stringify(before)===JSON.stringify(stopped)&&ore()===2&&rivet()===0&&fitting()===0,
+        'refusal preserves stock, wear, practice, rank and combat progression');
+      await at(CONTRACT_POINTS.approach);
+      const drop=await waitUntil(()=>Object.values(bot.entities).find(e=>e.name==='item'&&e.position.distanceTo(located)<6),'the parked native stack');
+      const point=drop.position;
+      command(`tp ${BOT} ${point.x} ${point.y} ${point.z}`);
+      await waitUntil(()=>ore()===3&&grade(2)===1,'native pickup returned the same distinctive Q2 Copper');
+      await at(HOME);
+      await trigger('owrp_input',41,'Blackglass Rivet Q1 crafted.');
+      await waitUntil(()=>ore()===1&&grade(2)===1&&rivet()===1,'same order leaves authentic Q2 Copper for service');
+      await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+      await waitUntil(()=>ore()===0&&rivet()===0&&fitting()===1,'crafting debits real inputs');
+      await bot.equip(inventory('copper_ingot',423244)[0],'off-hand');
+      await trigger('owrp_input',91,'Used one prepared item.');
+      await want('owrh_uses3',11);
+      await waitUntil(()=>fitting()===0,'maintaining pick spent the one genuine Q1 Fitting');
+      const after=await ledger();
+      check(after.owrp_3_black===before.owrp_3_black+1&&after.owrp_3_art===before.owrp_3_art+1
+        &&after.owrp_rank3===before.owrp_rank3+2&&after.owzp_xp===before.owzp_xp
+        &&after.owzp_lv===before.owzp_lv&&after.owzp_pt===before.owzp_pt,'only paid orders moved profession progression');
+      return {paidFirstService:true,harvestsAfterService:3,realPickAtDeniedWear:1,
+        refused:{before,after:stopped,stockBefore:2,stockAfter:2},
+        recoveredParkedNativeCopper:true,retainedQ2AfterRivet:true,postRepair:after,
+        exactPartConsumed:1,operatorWaypointPlacement:true,operatorItemOrProgressionGrants:false};
+    }
     if(mixedProof) {
       const crafted=q=>inventory('copper_ingot',423243).filter(i=>i.componentMap.get('custom_data').data?.value?.origins_craft?.value?.quality?.value===q).reduce((n,i)=>n+i.count,0);
       const mastery=await mixedOrder({current,grade,crafted,check,trigger:(code,msg)=>trigger('owrp_input',code,msg),

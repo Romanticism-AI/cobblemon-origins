@@ -31,3 +31,31 @@ After crafting a usable Brace, Poultice or Fitting the workshop links **Field Ki
 The verified canonical courts support four repeatable mixed-grade orders: Stormfern Wrap, Reedlock Poultice, Blackglass Rivet and Cistern Fitting. Choose the **output** grade. Each ingredient must be that grade or higher and match its authentic model ID and profession data. The workshop uses the lowest eligible grade first. For example, two Blackglass Copper of Q2 and Q3 can make a Q2 Rivet once Blacksmith is Journeyman; a Q1 ore cannot substitute on that order. This works without first downgrading the Q3 ore or converting unrelated stock.
 
 Apprentice/Q1, Journeyman/Q2 and Specialist/Q3 still require 0/1/3 paid crafts in that profession and realm. Cheap sorting, failed orders and item use give no practice; unrelated professions do not advance. The workshop checks every input and available output space up front and increments mastery only after the synchronous output and debits. One output still takes the same materials; no recipe/ID or tier gains were added. A process crash between delivery and debit is outside the single-tick guarantee. This mixed-grade rule is specific to the canonical Zapdos/Moltres workshop path; the exact-grade lab, Articuno Tier II and unbound Cook/Skinning routes are unchanged.
+
+### Private Moltres repair reserve
+
+The stock world is unchanged. The exact optional replacement refuses a Rivet
+when it would leave an issued pick with neither enough Copper, sufficient
+working uses to extract the missing unit, nor a genuine Fitting compatible
+with current wear. Eligible inputs still use the lowest qualifying grade.
+A lost pick or inactive court cannot supply a hypothetical repair.
+At one use only the Q1 Fitting can restore its full value (to eleven);
+Q2 and Q3 require zero remaining uses.
+
+```sh
+python3 world-zero/canonical_workshops.py NEW_MOLTRES_RESERVE_OFF_ZIP \
+  --landmarks EXACT_LANDMARK_BUILD --neutral EXACT_NEUTRAL_BUILD \
+  --moltres-repair-reserve
+bash world-zero/qa/gameplay/test_moltres_repair_reserve.sh \
+  EXACT_HOSTED_865E_ZIP EXACT_RESERVE_OFF_ZIP NEW_REPORT_JSON OFFICIAL_MOJANG_JAR \
+  --accept-eula-for-this-fixture
+```
+
+A native Vanilla player earned the first service, then mined three Copper to
+reduce the actual Ashford Pick from ten uses to one. The player temporarily
+dropped one authentic Q2 Copper. Trying to spend the other two on a Rivet
+was refused without any inventory, wear, mastery or class XP change. The
+player recovered the same Q2 Copper from the ground, made a Q1 Rivet and
+Q1 Cistern Fitting using the retained Copper, and repaired to eleven uses.
+This case used declared fixture placement at work venues, not walking,
+item/progression grants, an authenticated Cobblemon client, or deployment.

@@ -29,6 +29,7 @@ jobs:
           python3 world-zero/test_stillwing_economy.py
           python3 world-zero/test_stormlee_first_hunt.py
           python3 -m unittest discover -s world-zero -p "test_canonical_*.py"
+          python3 world-zero/test_moltres_repair_reserve.py
           python3 world-zero/combat/test_combat_pilot.py
           python3 -m unittest discover -s world-zero/combat -p test_audit_alpha_bonds.py
           python3 world-zero/test_forge_economy.py
@@ -45,6 +46,12 @@ jobs:
           PYTHONPATH=world-zero python3 -m unittest discover -s world-zero/qa/gameplay -p test_five_overlay_boot.py
           python3 -m unittest discover -s world-zero/equipment -p 'test_*.py'
           node world-zero/combat/test_faction_milestone.mjs
+          victim="$RUNNER_TEMP/origins-victim-policy"
+          mkdir "$victim"
+          javac -Xlint:all -Werror -d "$victim" world-zero/qa/native/wildlife_victim/VictimObservation*.java \
+            world-zero/qa/native/wildlife_victim/VictimLeasePolicy*.java
+          java -cp "$victim" origins.wildlife.VictimObservationTest
+          java -cp "$victim" origins.wildlife.VictimLeasePolicyTest
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
             world-zero/articuno/test_iceglass_dungeon.py world-zero/articuno/test_whiteout_roost.py
           STILLWING_ARCHITECTURE="$PWD/world-zero/sanctuary_art.py" python3 world-zero/articuno/test_stillwing_terrain.py
