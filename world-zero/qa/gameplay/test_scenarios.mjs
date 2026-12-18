@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import { parseScenario, SCENARIOS } from './scenarios.mjs'
 
 test('normal rehearsal runs only when no focused mode is supplied', () => {
@@ -40,4 +41,13 @@ test('Ashford bench rehearsal is exclusive to its focused mode', () => {
   assert.equal(ashford.ashfordShaleOnly,true)
   assert.equal(ashford.galespineSpallOnly,false)
   assert.equal(ashford.reviewedOverlayPlayOnly,false)
+})
+
+test('the native runtime declares every scenario flag before evaluating its guards', () => {
+  const source=readFileSync(new URL('./run.mjs',import.meta.url),'utf8')
+  const declaration=source.match(/const\s*\{\s*rawRoot\b[\s\S]*?\}\s*=\s*parseScenario\(/)
+  assert.ok(declaration,'could not locate the runner scenario dispatch')
+  const expected=new Set(Object.keys(parseScenario(['fixture','receipt'])).filter(name=>name.endsWith('Only')))
+  const actual=new Set(declaration[0].match(/\b[A-Za-z0-9_]+Only\b/g))
+  assert.deepEqual(actual,expected)
 })
