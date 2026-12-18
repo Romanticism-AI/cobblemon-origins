@@ -1,3 +1,4 @@
+import {prepareShorePith,shorePithTrial} from './shore_pith_trial.mjs'
 import { forgeTraining,forgeTrainingRejoin } from './forge_training_trial.mjs'
 import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
 import assert from 'node:assert/strict'
@@ -30,6 +31,7 @@ import { rogueSidestep } from './rogue_sidestep.mjs'
 import { professionTalent } from './profession_talent.mjs'
 import { riftProfile } from './rift_profile.mjs'
 import { gantryWalk } from './gantry_walk.mjs'
+import { thunderheadCampaignLoop } from './thunderhead_campaign_loop.mjs'
 import { moraineCampaignLoop } from './moraine_campaign_loop.mjs'
 import { whiteoutRoostWalk } from './whiteout_roost_walk.mjs'
 import { blackglassHoistWalk } from './blackglass_hoist_walk.mjs'
@@ -73,7 +75,7 @@ import { frontGuardTalents } from './front_guard_talents.mjs'
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
 const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly,
-  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, priestOnly,
+  frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, priestOnly,
   priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
@@ -127,6 +129,16 @@ if(iceglassCampaignOnly) {
   assert.equal(iceglassCampaignRoute.sourceSha256,hash)
 } else {
   assert.throws(()=>lstatSync(iceglassCampaignMarker),{code:'ENOENT'},'Iceglass plan requires focused mode')
+}
+const thunderheadCampaignMarker=input('Thunderhead-Campaign-Plan.json')
+let thunderheadCampaignRoute
+if(thunderheadCampaignOnly) {
+  assert.equal(hash,'1a817bbf0ca946ff3914dda89e1f6fae1ac0cd2b80fbe380d4f8d67716065d6b')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.3.-2.mca`))).digest('hex'),
+    '50310239213132bb100774c72d2263262e3a62bf3e2db87bea4f5b51e38cb3a0')
+  thunderheadCampaignRoute=JSON.parse(readFileSync(thunderheadCampaignMarker,'utf8'))
+} else {
+  assert.throws(()=>lstatSync(thunderheadCampaignMarker),{code:'ENOENT'},'Thunderhead plan requires focused mode')
 }
 const moraineCampaignMarker=input('Moraine-Campaign-Plan.json')
 let moraineCampaignRoute
@@ -304,6 +316,12 @@ if (hoistBearingOnly) {
   assert.equal(bearing.overlay_sha256,'8a2f98b03c789f647305251204ebe2d16398d640d9164830df76362a7957b21f')
 }
 
+const pithPackPath=input(`${world}/datapacks/ORIGINS-Private-Shore-Pith-Cook-OFF.zip`)
+if(shorePithOnly) {
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(pithPackPath)).digest('hex'),
+    'ef3478f8c03e401f7ff89896ac2a4a5a1e424fc3f7caf921528723afe73a06ba')
+} else assert.throws(()=>lstatSync(pithPackPath),{code:'ENOENT'})
 const wetFixtureHash = reviewedFixture?.wet_fixture_sha256
 if (frostpineWetOnly) {
   requireReviewed()
@@ -618,6 +636,7 @@ try {
   }
   await armEntry()
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
+  if(shorePithOnly) await prepareShorePith({command,score,enable,waitUntil,check:assert.ok})
   if(forgeSampleOnly) await prepareForgeSample({command,score,enable,check:assert.ok})
   if (!focused) {
     await prepareStormfern({ command, enable, score, waitUntil })
@@ -771,7 +790,14 @@ try {
       return false
     }, `native server verified ${floor} at ${x} ${y-1} ${z}`)
   }
-  if (frostpineWetOnly) {
+  if (shorePithOnly) {
+    const {bot}=await adopt(...realms[0])
+    await professionTalent({bot,command,score,enable,waitUntil,check:assert.ok,capacityControl:false,talentControl:false})
+    receipt.checks.shorePith=await shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,
+      logIndex:()=>lines.length,check:assert.ok})
+    await quitBot(bot,bot.username)
+  }
+  if (frostpineWetOnly && !shorePithOnly) {
     const {bot}=await adopt(...realms[0])
     receipt.checks.frostpineMeltwater.dryApproach=await frostpineWetDryApproach({bot,command,check:assert.ok,waitUntil,
       logIndex:()=>lines.length,consoleLine})
@@ -1312,6 +1338,12 @@ try {
       consoleLine,logIndex:()=>lines.length,plan:iceglassCampaignRoute})
     await quitBot(bot,bot.username)
   }
+  if(thunderheadCampaignOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.thunderheadCampaign=await thunderheadCampaignLoop({bot,command,score,check:assert.ok,waitUntil,
+      consoleLine,logIndex:()=>lines.length,plan:thunderheadCampaignRoute})
+    await quitBot(bot,bot.username)
+  }
   if(moraineCampaignOnly) {
     const {bot}=await adopt(...realms[0])
     receipt.checks.moraineCampaign=await moraineCampaignLoop({bot,command,score,check:assert.ok,waitUntil,
@@ -1538,6 +1570,7 @@ try {
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
+  if(shorePithOnly) assert.equal(receipt.checks.shorePith?.cakesIssued,1,"shore-Pith scope requires native stock and Cake checks")
   success = true
 } catch (error) {
   console.error(error)

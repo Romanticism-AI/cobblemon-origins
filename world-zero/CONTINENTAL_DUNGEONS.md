@@ -49,3 +49,18 @@ The compiler checks visible light fixtures from five reachable viewpoints in
 addition to its two unobstructed doorway rays. Build evidence checks geometry,
 not in-client presentation, actual block light or combat. There are no fluids,
 moving gates, rewards, or installed encounters in the inspection save.
+
+### Thunderhead Array: grounded ridge circuit
+
+The exact Stage 33 native Vanilla rehearsal walked 124 blocks from the
+signed high ridge through Weather Chart Hall, Vane Terrace and Array Basin,
+then 150 blocks through the separate sheltered Record Gallery and lee route.
+The gallery rejoins the old approach rather than pretending to offer a
+second external portal. The server confirmed 16 exact grounded checkpoints;
+a disclosed initial setup placement was followed by ordinary walking and
+jumps with no forced movement. It verified no combat, survey activation,
+admission, reward or XP change.
+
+Run the private `qa/gameplay/test_thunderhead_campaign_loop.sh` wrapper
+with the exact Stage 33 rehearsal and signed Thunderhead proof, and keep
+its movement receipt distinct from any future encounter qualification.

@@ -6,6 +6,7 @@ const MODES = Object.freeze({
   frostpineMarkerOnly: '--frostpine-wet-marker-only',
   frostpineRodOnly: '--frostpine-wet-rod-only',
   frostpineBiteOnly: '--frostpine-wet-bite-only',
+  shorePithOnly: '--shore-pith-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
   mageBurstOnly: '--mage-burst-only',
   hunterTalentsOnly: '--hunter-aim-talents-only',
@@ -49,6 +50,7 @@ const MODES = Object.freeze({
   stormleeTrailOnly: '--stormlee-trail-only',
   blackglassHoistOnly: '--blackglass-hoist-only',
   blackglassAliasOnly: '--blackglass-alias-only',
+  thunderheadCampaignOnly: '--thunderhead-campaign-only',
   moraineCampaignOnly: '--moraine-campaign-only',
   whiteoutLeeLoopOnly: '--whiteout-lee-loop-only',
   whiteoutOnly: '--whiteout-roost-only',
@@ -76,7 +78,7 @@ export function parseScenario(args) {
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
   flags.forgeSampleOnly ||= flags.forgeTrainingOnly
   flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
-  flags.frostpineWetOnly ||= flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
+  flags.frostpineWetOnly ||= flags.shorePithOnly || flags.frostpineRodOnly || flags.frostpineMarkerOnly || flags.frostpineBiteOnly
   flags.moltresServiceOnly ||= flags.moltresExpeditionOnly
   flags.safePoulticeOnly ||= flags.poulticeUseOnly
   flags.zapdosServiceOnly ||= flags.zapdosExpeditionOnly || flags.safePoulticeOnly
