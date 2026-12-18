@@ -6,14 +6,14 @@ from tempfile import TemporaryDirectory
 import unittest
 from PIL import Image
 
-from nightglass_visor import build, export, ID, NS, SIDES
+from nightglass_visor import build, export, ID, NS, SIDES, PARTS
 
 class TestVisor(unittest.TestCase):
     def test_uv_atlas_and_editable_item_match(self):
         bb,m,atlas,icon=build()
         self.assertEqual(bb['name'],'Nightglass Visor')
-        self.assertEqual(len(bb['elements']),32)
-        self.assertEqual(len(m['elements']),32)
+        self.assertEqual(len(bb['elements']),len(PARTS))
+        self.assertEqual(len(m['elements']),len(PARTS))
         self.assertEqual({x['uuid'] for x in bb['elements']},
                          {x for g in bb['outliner'] for x in g['children']})
         for a,b in zip(bb['elements'],m['elements'],strict=True):
@@ -32,8 +32,17 @@ class TestVisor(unittest.TestCase):
         self.assertEqual(lens.getpixel((0,0))[3],0)
         self.assertGreaterEqual(len({lens.getpixel((x,y)) for x in range(32) for y in range(32)}),13)
         # Both independent ruby lens shapes remain visible at native icon size.
-        self.assertEqual(lens.getpixel((10,13)),lens.getpixel((23,13)))
-        self.assertNotEqual(lens.getpixel((10,13)),lens.getpixel((16,16)))
+        self.assertEqual(lens.getpixel((10,15)),lens.getpixel((23,15)))
+        self.assertNotEqual(lens.getpixel((10,15)),lens.getpixel((16,16)))
+
+    def test_stepped_optics_leave_an_open_nose_and_contoured_low_edge(self):
+        def volume(p):
+            return any(all(a<=v<b for v,a,b in zip(p,part[3],part[4])) for part in PARTS)
+        self.assertTrue(volume((5,7.35,4.1)))
+        self.assertTrue(volume((11,7.35,4.1)))
+        self.assertFalse(volume((3.4,7.35,4.1)))
+        self.assertFalse(volume((12.6,7.35,4.1)))
+        self.assertFalse(volume((8,8.3,4.1)))
 
     def test_hollow_strap_and_unbound_export(self):
         bb,model,_,_=build()

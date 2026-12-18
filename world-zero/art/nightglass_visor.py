@@ -30,26 +30,31 @@ MATS = {
  'hinge': (('#201d27','#34313e','#4d4a59','#666474','#91899b'),
             ('23344322','23443321','22333211','22332211','22333211','12332211','11222210','01111100')),
 }
-PARTS=(
- ('Left raised brow','Optic carrier','bronze',(2.80,9.93,3.65),(7.84,10.80,5.86)),
- ('Right raised brow','Optic carrier','bronze',(8.16,9.93,3.65),(13.20,10.80,5.86)),
- ('Left descending brow sweep','Optic carrier','iron',(2.05,9.48,4.55),(3.45,10.48,6.55)),
- ('Right descending brow sweep','Optic carrier','iron',(12.55,9.48,4.55),(13.95,10.48,6.55)),
- ('Centre high mounting bar','Optic carrier','iron',(6.36,10.45,4.35),(9.64,11.03,6.25)),
- ('Bridge adjuster','Optic carrier','bronze',(7.37,9.03,4.65),(8.63,10.59,6.17)),
- ('Bridge padding','Optic carrier','lining',(7.49,8.65,5.61),(8.51,9.53,6.29)),
- ('Left lower lens rail','Lens assemblies','iron',(3.08,6.95,3.27),(7.53,7.88,5.75)),
- ('Right lower lens rail','Lens assemblies','iron',(8.47,6.95,3.27),(12.92,7.88,5.75)),
- ('Left hinge-side rail','Lens assemblies','bronze',(2.78,7.52,3.52),(3.62,10.18,5.70)),
- ('Right hinge-side rail','Lens assemblies','bronze',(12.38,7.52,3.52),(13.22,10.18,5.70)),
- ('Left inside rail','Lens assemblies','iron',(7.02,7.42,3.52),(7.74,10.22,5.69)),
- ('Right inside rail','Lens assemblies','iron',(8.26,7.42,3.52),(8.98,10.22,5.69)),
- ('Left optical recess','Lens assemblies','beveled_glass',(3.37,7.64,3.39),(7.29,10.05,4.9)),
- ('Right optical recess','Lens assemblies','beveled_glass',(8.71,7.64,3.39),(12.63,10.05,4.9)),
- ('Left ruby viewing face','Lens assemblies','glass',(3.69,7.91,3.16),(6.99,9.79,3.89)),
- ('Right ruby viewing face','Lens assemblies','glass',(9.01,7.91,3.16),(12.31,9.79,3.89)),
- ('Left exposed edge','Lens assemblies','lens_marks',(4.18,9.38,3.08),(5.38,9.57,3.35)),
- ('Right exposed edge','Lens assemblies','lens_marks',(9.54,9.42,3.08),(10.74,9.61,3.36)),
+def optics():
+    # Mirrored profile with a tapered lower casting. The central span is
+    # visibly narrower than either lens and does not create a continuous slab.
+    features=(
+      ('Upper hood','Optic carrier','dark_iron',(2.86,9.93,3.38),(7.53,10.58,5.86)),
+      ('Raised inner feather','Optic carrier','dark_iron',(4.0,10.53,3.77),(7.62,10.99,5.89)),
+      ('Outer hood drop','Optic carrier','dark_iron',(2.36,9.2,3.92),(3.28,10.21,6.05)),
+      ('Lens brow witness','Optic carrier','bronze',(4.05,10.39,3.28),(5.16,10.62,3.7)),
+      ('Outer cast cheek','Lens assemblies','dark_iron',(2.63,7.58,3.7),(3.34,9.59,5.57)),
+      ('Inner cast cheek','Lens assemblies','dark_iron',(7.02,7.65,3.7),(7.64,9.64,5.57)),
+      ('Recess side cheeks','Lens assemblies','beveled_glass',(3.26,7.9,3.62),(7.1,9.89,4.95)),
+      ('Broad ruby glass facet','Lens assemblies','glass',(3.37,8.13,3.47),(6.99,9.76,4.05)),
+      ('Narrow lower ruby facet','Lens assemblies','glass',(4.02,7.67,3.55),(6.49,8.25,4.0)),
+      ('Lower stepped skirt','Lens assemblies','dark_iron',(3.21,7.49,3.63),(7.15,7.88,5.05)),
+      ('Lower inset lip','Lens assemblies','dark_iron',(3.85,7.20,3.70),(6.61,7.52,5.1)),
+      ('Thin glass edge glint','Lens assemblies','lens_marks',(4.12,9.44,3.40),(5.35,9.58,3.49)),
+    )
+    for name,group,mat,a,b in features:
+        yield 'Left '+name,group,mat,a,b
+        yield 'Right '+name,group,mat,(16-b[0],a[1],a[2]),(16-a[0],b[1],b[2])
+
+
+PARTS=(*optics(),
+ ('Suspended nose bridge','Optic carrier','bronze',(7.54,9.14,4.72),(8.46,9.7,6.1)),
+ ('Soft bridge backing','Optic carrier','lining',(7.64,8.82,5.21),(8.36,9.19,6.3)),
  ('Left enclosed side hinge','Pivot and strap','hinge',(2.08,8.73,5.96),(3.33,10.26,7.87)),
  ('Right enclosed side hinge','Pivot and strap','hinge',(12.67,8.73,5.96),(13.92,10.26,7.87)),
  ('Left bronze hinge rivet','Pivot and strap','bronze',(1.92,9.07,6.44),(2.24,9.87,7.16)),
@@ -81,23 +86,26 @@ def atlas():
 
 def sprite():
     im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im)
-    d.polygon([(2,13),(3,10),(7,7),(12,5),(19,5),(23,6),(27,8),(29,11),(30,14),
-               (28,21),(24,24),(19,24),(16,21),(14,21),(12,24),(7,24),(3,21)],fill='#231b2b')
-    d.polygon([(3,12),(5,10),(8,8),(12,6),(20,6),(24,8),(28,11),(26,13),(23,11),(20,9),(12,9),(7,11),(5,14)],fill='#65493f')
-    d.line([(5,11),(9,8),(14,7),(19,7),(25,10),(27,12)],fill='#b08256',width=1)
-    d.polygon([(4,14),(7,11),(12,11),(15,14),(15,20),(12,23),(7,23),(4,20)],fill='#a88256')
-    d.polygon([(17,14),(20,11),(25,11),(28,14),(28,20),(25,23),(20,23),(17,20)],fill='#a88256')
-    d.polygon([(5,15),(8,12),(12,12),(14,15),(14,19),(11,22),(8,22),(5,19)],fill='#55354d')
-    d.polygon([(18,15),(21,12),(25,12),(27,15),(27,19),(24,22),(21,22),(18,19)],fill='#55354d')
+    d.polygon([(2,12),(4,9),(8,7),(13,6),(16,8),(19,6),(24,7),(28,9),
+               (30,12),(29,18),(27,21),(23,24),(19,22),(16,18),(13,22),
+               (9,24),(5,21),(3,18)],fill='#231b2b')
     for x in (0,13):
-        d.polygon([(5+x,16),(8+x,13),(11+x,13),(12+x,14),(9+x,15),(7+x,17)],fill='#ac6578')
-        d.polygon([(6+x,19),(8+x,20),(11+x,19),(13+x,17),(13+x,19),(11+x,22),(8+x,22)],fill='#37263f')
-        d.line([(7+x,14),(8+x,13),(10+x,13)],fill='#edacaa',width=1)
-        d.point((11+x,17),fill='#d28090')
-    d.line([(14,16),(17,16)],fill='#b58b5d',width=2)
-    d.point((15,18),fill='#a97b4d')
-    d.rectangle((2,16,3,19),fill='#636071')
-    d.rectangle((28,16,29,19),fill='#636071')
+        d.polygon([(3+x,13),(5+x,10),(9+x,8),(14+x,8),(16+x,10),(16+x,12),
+                   (9+x,10),(5+x,13)],fill='#77717f')
+        d.line([(6+x,11),(9+x,10),(11+x,10)],fill='#c6a46f')
+        d.polygon([(4+x,15),(6+x,12),(13+x,12),(15+x,14),(15+x,18),
+                   (12+x,22),(8+x,22),(5+x,19)],fill='#754354')
+        d.polygon([(5+x,16),(7+x,13),(12+x,13),(14+x,15),(13+x,19),
+                   (11+x,21),(8+x,21),(6+x,18)],fill='#925363')
+        d.line([(7+x,15),(8+x,14),(11+x,14)],fill='#dd8f91')
+        d.line([(8+x,21),(11+x,21)],fill='#453948')
+        d.line([(7+x,18),(9+x,19),(11+x,19)],fill='#643a52')
+        d.point((8+x,16),fill='#bf7482')
+        d.point((12+x,16),fill='#a95c70')
+        d.point((12+x,19),fill='#6f455d')
+    d.line([(14,15),(17,15)],fill='#b08b5e',width=1)
+    d.rectangle((2,14,3,16),fill='#636071')
+    d.rectangle((28,14,29,16),fill='#636071')
     return image_bytes(im)
 
 def uid(k):return str(uuid5(NAMESPACE_URL,'origins/F013/'+ID+'/'+k))

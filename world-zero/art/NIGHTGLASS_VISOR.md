@@ -21,3 +21,11 @@ Build: `python world-zero/art/nightglass_visor.py --out /new/art-directory`.
 Regression: `python world-zero/art/test_nightglass_visor.py`.
 Render externally: `blender -b --python world-zero/art/render_nightglass_visor.py -- /art-directory /new/review-directory`.
 The render reads the actual Java JSON and atlas. It is not a Minecraft capture.
+
+## Silhouette revision
+In the first studio view the broad continuous bronze brows and square bottom
+rails made the ruby optics read as two boxed goggles. The revised original
+model uses stepped graphite hoods, inward brow feathers, a recessed narrow
+nose bridge and tapered lower lens facets. Bronze is now reserved for witness
+tabs, bridge and hardware. The native pixel icon mirrors the lower taper.
+No approval, gear behavior or renderer/lighting settings changed.
