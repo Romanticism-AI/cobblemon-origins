@@ -39,7 +39,7 @@ archive, exact continental mask and a fresh output directory. The
 render script art/render_firedrain_saddle.py uses the same archive,
 candidate ZIP, exact official client bytes and a separate output directory.
 
-## Disposable native validation mode (not yet run)
+## Disposable native validation
 
 The dedicated preflight starts from the exact reviewed-six vanilla save,
 installs the exact reviewed ten-field terrain composition, and replaces
@@ -67,3 +67,24 @@ ORIGINS_FIREDRAIN_DRY=1 TMPDIR="$DEDICATED_TEMP" \
 
 Only for a separately approved disposable game process may the dry
 environment variable be removed.
+
+The first native attempt stopped before the first stride: the loaded
+old-road placement was locally grounded, but the single native server
+ground probe missed the post-placement acknowledgement. V2 boundedly
+rechecks exactly the same read-only server predicate; it does not retry
+placement, change collision or grant movement.
+
+V2 passed in disposable Vanilla Java 1.21.1 Adventure. After one disclosed
+setup on the old Ashford road, the actor walked the 138-edge low leg
+(15 jumps) and independent 204-edge rim return (28 jumps) with zero
+forced corrections. Both old contacts were witnessed in both directions.
+The real server's camera readback drove both first-hit/turn-away checks:
+blackstone at (-954,106,558) and calcite at (-945,125,536).
+Moltres Mage L1 profile, XP, inventory and the five in-session gates
+were unchanged; temporary canonical entry was disarmed after logout.
+The process saved all dimensions and exited with code 0; its copied
+world was removed. This does not validate client presentation, account
+authentication, Cobblemon, or any production installation.
+
+[Sanitized V2 receipt](../qa/gameplay/Firedrain-Native-V2-Receipt.json)
+binds the immutable raw V1 failure and V2 artifacts by SHA-256.

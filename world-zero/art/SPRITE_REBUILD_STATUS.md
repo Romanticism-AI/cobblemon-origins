@@ -45,3 +45,30 @@ pixels and before/after plates without copying any models, runtime
 registries, resource overrides or pack metadata. This is a review ZIP,
 not an installable pack. The 299 archived states remain an independent
 review scope.
+
+## Full archival coverage (not a runtime release)
+
+The exact archive tally is complete at 299 states:
+283 material, resource, drop and component identities plus 16 states of
+equipment (15 drawings because the original Breakwater idle/block owner
+shares a sprite). Each of the 283 identities has recorded separate
+native-scale 16px and 32px candidates. The first archive's equipment has
+32px review art and matched scale plates; do not mistake its 16px
+nearest review samples for separately authored inventory art.
+
+All seven exact lineage manifests were cross-checked without overlapping
+historical identities. The final 46 close the 283-item registry exactly;
+all 16 equipment states also match their exact previous ownership. The
+consolidation compares missing/foreign IDs against the signed catalog,
+retains original labels plus English review labels, references the normal
+sprite paths, and verifies PNG format, bounds, binary alpha, routing
+hygiene and supplied per-file digests. It rebuilt byte-identically. The
+project's 23 wayfinding glyphs and 31 current/private art states are
+separate and excluded from 299. The 31-state package and the four-item
+optional binding are not an automatic live-client activation. No
+authenticated client visuals are asserted.
+
+Consolidated archive SHA-256:
+53ce68b0b48935e3c3542f49d291e9beafa90966a6d196aca16eabf6b955900a.
+Last 46-only ZIP SHA-256:
+8c2173fcd4f886d56f618dc4d93c358687ddf59d4f6718277ac8487c329e1ad1.

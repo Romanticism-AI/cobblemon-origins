@@ -23,6 +23,8 @@ final class GustbreakNativeBehavior {
         boolean exactLoadedUnoccupiedBed(class_3218 world,GustbreakBehavior.Site site,PokemonEntity original);
     }
 
+    record Snapshot(GustbreakBehavior.Lease lease,GustbreakBehavior.Read read,boolean reverseVisible) { }
+
     private final GustbreakBehavior policy;
     private final PrivateHost host;
     private final Field connection;
@@ -39,6 +41,10 @@ final class GustbreakNativeBehavior {
     }
     private static double length(double x,double y,double z) { return Math.sqrt(x*x+y*y+z*z); }
     GustbreakBehavior.Intent observe(class_3218 world,class_3222 player,PokemonEntity original) {
+        var state=snapshot(world,player,original,false);
+        return state==null?null:policy.read(state.lease(),state.read());
+    }
+    Snapshot snapshot(class_3218 world,class_3222 player,PokemonEntity original,boolean auditReverseSight) {
         if(host==null || world==null || player==null || original==null) return null;
         try {
             var server=world.method_8503();
@@ -55,12 +61,12 @@ final class GustbreakNativeBehavior {
             if(!site.species.equals(p.getSpecies().getResourceIdentifier().toString()) || p.getLevel()!=site.level) return null;
             double px=player.method_23317(),py=player.method_23318(),pz=player.method_23321();
             double ex=original.method_23317(),ey=original.method_23318(),ez=original.method_23321();
-            return policy.read(lease,new GustbreakBehavior.Read(server.method_3780(),true,player.method_5805(),
+            return new Snapshot(lease,new GustbreakBehavior.Read(server.method_3780(),true,player.method_5805(),
                 original.method_5805() && p.getCurrentHealth()>0,p.getOwnerUUID()!=null
                 || p.getOriginalTrainer()!=null || p.getOriginalTrainerType()!=OriginalTrainerType.NONE,
                 original.getBattleId()!=null || original.isBattling(),player.method_6057(original),
                 host.exactLoadedUnoccupiedBed(world,site,original),length(px-ex,py-ey,pz-ez),
-                length(px-site.x,py-site.y,pz-site.z),length(ex-site.x,ey-site.y,ez-site.z)));
+                length(px-site.x,py-site.y,pz-site.z),length(ex-site.x,ey-site.y,ez-site.z)),auditReverseSight && original.method_6057(player));
         } catch(ReflectiveOperationException | RuntimeException | LinkageError unavailable) {return null;}
     }
 }

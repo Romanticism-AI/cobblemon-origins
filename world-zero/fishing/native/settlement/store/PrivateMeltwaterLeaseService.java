@@ -1,0 +1,230 @@
+package origins.fishing;
+
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.channels.FileLock;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFileAttributes;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+
+/** Unregistered single-site journal. Construct, provision and close only off the game thread. */
+final class PrivateMeltwaterLeaseService implements AutoCloseable {
+    private static final long MAGIC=0x4f57464c54303031L;
+    private static final int HEADER=24, BODY=72, HASH=32, RECORD=BODY+HASH, LIMIT=4096;
+    private static final String SITE=F005ManagedHandoff.SITE;
+    private static final long RENEW=F005ManagedHandoff.COOLDOWN;
+    private static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
+    private static final String DIRECTORY_MODE="rwx------", FILE_MODE="rw-------";
+
+    /** Trusted immutable native-thread facts only; no packet, client data or claimant-chosen UUID. */
+    record Frame(UUID deployment,Object world,Object owner,Object hook,UUID admission,UUID actor,UUID bobber,
+                 long tick,int ticksLeft) {
+        boolean shape() {
+            return valid(deployment)&&world!=null&&owner!=null&&hook!=null&&valid(admission)&&valid(actor)&&valid(bobber)
+                && tick>=0&&tick<=Long.MAX_VALUE-RENEW-40&&ticksLeft>=1&&ticksLeft<=40;
+        }
+        boolean sameNative(Frame now) {
+            return now!=null&&world==now.world&&owner==now.owner&&hook==now.hook
+                &&deployment.equals(now.deployment)&&admission.equals(now.admission)
+                &&actor.equals(now.actor)&&bobber.equals(now.bobber);
+        }
+        long lastTick() { return tick+ticksLeft-1; }
+        boolean still(Frame now) { return sameNative(now)&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick(); }
+    }
+    private enum Phase { READY, BURNED, TAKEN }
+    private record Grant(Frame requested,Phase phase,Frame claimed) {}
+    private final UUID deployment;
+    private final Object world;
+    private final Journal journal;
+    private final Thread worker;
+    private final AtomicReference<Frame> live=new AtomicReference<>(), pending=new AtomicReference<>();
+    private final AtomicReference<Grant> grant=new AtomicReference<>();
+    private volatile boolean closed, unavailable;
+    private long publishedTick=-1; // publisher is the one trusted server thread
+    private PrivateMeltwaterLeaseService(UUID deployment,Object world,Journal journal) {
+        this.deployment=deployment; this.world=Objects.requireNonNull(world); this.journal=journal;
+        worker=new Thread(this::drain,"origins-private-meltwater-fsync");
+        worker.setDaemon(true); worker.start();
+    }
+
+    /** Exact external immutable deployment ID and a previously nonexistent, operator-owned path. */
+    static void provision(Path absent,UUID deployment,boolean localPosixAndRollbackAttested) throws IOException {
+        check(localPosixAndRollbackAttested&&valid(deployment),"private durable local deployment required");
+        Path p=trustedLocation(absent);
+        try(var journal=FileChannel.open(p,Set.of(StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,NOFOLLOW),
+            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString(FILE_MODE)));
+            var dir=FileChannel.open(p.getParent(),StandardOpenOption.READ,NOFOLLOW)) {
+            write(journal,ByteBuffer.wrap(header(deployment)));
+            journal.force(true); dir.force(true);
+        }
+    }
+    static PrivateMeltwaterLeaseService open(Path exact,UUID deployment,Object realmWorld,boolean localPosixAndRollbackAttested)
+            throws IOException {
+        check(localPosixAndRollbackAttested&&valid(deployment)&&realmWorld!=null,"private durable local deployment required");
+        return new PrivateMeltwaterLeaseService(deployment,realmWorld,new Journal(trustedLocation(exact),deployment));
+    }
+
+    /** Single trusted server thread can revoke admission with null. This touches memory only. */
+    void publish(Frame current) {
+        if(!eligible(current) || current.tick()<publishedTick
+            || (current.tick()==publishedTick && live.get()!=current)) {
+            live.set(null); // reject an earlier tick or replacement after same-tick revocation
+            return;
+        }
+        publishedTick=current.tick();
+        live.set(current);
+    }
+    private boolean eligible(Frame f) {
+        return !closed&&!unavailable&&f!=null&&f.shape()&&world==f.world()&&deployment.equals(f.deployment());
+    }
+    /** Bounded one-element CAS buffer; no waiting on the writer, files, futures or locks. */
+    boolean request(Frame realNativeBite) {
+        if(!eligible(realNativeBite)||live.get()!=realNativeBite||!pending.compareAndSet(null,realNativeBite)) return false;
+        LockSupport.unpark(worker);
+        return true; // enqueued, NOT durable or authorized
+    }
+    /** Same-frame pre-discard receipt; never calls a file, waits or starts work. */
+    boolean burnOnce(Frame frame) {
+        var r=grant.get();
+        return eligible(frame)&&live.get()==frame&&r!=null&&r.phase()==Phase.READY&&r.requested().still(frame)
+            &&grant.compareAndSet(r,new Grant(r.requested(),Phase.BURNED,frame));
+    }
+    /** Same original callback after its independent real discard+clear verification. */
+    F005ManagedHandoff.Reservation take(Frame original) {
+        var r=grant.get();
+        if(!eligible(original)||live.get()!=original||r==null||r.phase()!=Phase.BURNED||r.claimed()!=original
+            ||!grant.compareAndSet(r,new Grant(r.requested(),Phase.TAKEN,original))) return null;
+        return new F005ManagedHandoff.Reservation(deployment,original.bobber(),original.actor(),SITE,original.tick());
+    }
+
+    private void drain() {
+        try(journal) {
+            while(!closed) {
+                Frame next=pending.getAndSet(null);
+                if(next==null) { LockSupport.park(this); continue; }
+                if(!eligible(next)||!next.still(live.get())) continue;
+                if(journal.append(next)&&eligible(next)&&next.still(live.get())) {
+                    // Prior restart records never appear here. Fsync happens before publication.
+                    grant.set(new Grant(next,Phase.READY,null));
+                }
+            }
+        } catch(IOException | RuntimeException failure) {
+            unavailable=true;
+        } finally { grant.set(null); pending.set(null); live.set(null); }
+    }
+
+    @Override public void close() throws IOException {
+        closed=true; live.set(null); grant.set(null); pending.set(null); LockSupport.unpark(worker);
+        try { worker.join(5000); }
+        catch(InterruptedException stop) { Thread.currentThread().interrupt(); throw new IOException("interrupted private writer stop",stop); }
+        if(worker.isAlive()) throw new IOException("writer did not stop; retain exclusive journal lock and retire fixture");
+    }
+    private static final class Journal implements AutoCloseable {
+        private final Path path;
+        private final FileChannel channel;
+        private final FileLock lock;
+        private final Object fileKey,parentKey;
+        private final Set<UUID> spent=new HashSet<>();
+        private long siteUntil,lastTick=-1,count;
+        private byte[] previous;
+        Journal(Path path,UUID deployment) throws IOException {
+            this.path=path;
+            var parent=attrs(path.getParent());var file=attrs(path);
+            check(safeFile(file,parent)&&parent.fileKey()!=null,"unsafe journal");
+            this.fileKey=file.fileKey();this.parentKey=parent.fileKey();
+            this.channel=FileChannel.open(path,StandardOpenOption.READ,StandardOpenOption.WRITE,NOFOLLOW);
+            try {
+                FileLock held=channel.tryLock();
+                check(held!=null,"journal already owned by another writer");
+                this.lock=held;
+                stable();
+                long size=channel.size();
+                check(size>=HEADER&&(size-HEADER)%RECORD==0&&(size-HEADER)/RECORD<=LIMIT,
+                    "torn/oversize journal: never repair or truncate");
+                byte[] header=read(channel,HEADER);
+                check(MessageDigest.isEqual(header,header(deployment)),"wrong immutable world deployment");
+                previous=hash(header,null);
+                while(channel.position()<size) {
+                    byte[] body=read(channel,BODY), expected=hash(body,previous), actual=read(channel,HASH);
+                    check(MessageDigest.isEqual(expected,actual),"corrupted synchronized journal record");
+                    ByteBuffer b=ByteBuffer.wrap(body);
+                    long seq=b.getLong(),tick=b.getLong(),until=b.getLong();
+                    UUID actor=id(b),bobber=id(b),admission=id(b);
+                    check(seq==count+1&&tick>=siteUntil&&tick>=lastTick&&tick<=Long.MAX_VALUE-RENEW-40
+                        &&until>=tick+RENEW&&until<tick+RENEW+40&&valid(actor)&&valid(admission)&&valid(bobber)
+                        &&spent.add(bobber),"inconsistent or duplicate durable reservation");
+                    count=seq;lastTick=tick;siteUntil=until;previous=actual;
+                }
+                stable();
+            } catch(IOException | RuntimeException failure) {
+                channel.close();
+                if(failure instanceof IOException io) throw io;
+                throw new IOException("unsafe or locked private journal",failure);
+            }
+        }
+        boolean append(Frame f) throws IOException {
+            if(count>=LIMIT || f.tick()<lastTick || f.tick()<siteUntil || spent.contains(f.bobber())) return false;
+            stable();
+            check(channel.size()==HEADER+count*RECORD&&channel.position()==channel.size(),"journal changed while locked");
+            long expires=f.lastTick()+RENEW;
+            var entry=ByteBuffer.allocate(BODY);
+            entry.putLong(count+1).putLong(f.tick()).putLong(expires);
+            put(entry,f.actor());put(entry,f.bobber());put(entry,f.admission());
+            var body=entry.array();var checksum=hash(body,previous);
+            write(channel,ByteBuffer.wrap(body));write(channel,ByteBuffer.wrap(checksum));
+            channel.force(true); // one combined durable publication, on the dedicated worker ONLY
+            stable();
+            check(channel.size()==HEADER+(count+1)*RECORD,"incomplete journal append");
+            spent.add(f.bobber());count++;lastTick=f.tick();siteUntil=expires;previous=checksum;
+            return true;
+        }
+        private void stable() throws IOException {
+            var parent=attrs(path.getParent());var file=attrs(path);
+            check(DIRECTORY_MODE.equals(mode(parent))&&parent.isDirectory()&&parentKey.equals(parent.fileKey())
+                &&safeFile(file,parent)&&fileKey.equals(file.fileKey()),"journal namespace changed");
+        }
+        @Override public void close() throws IOException { try { lock.close(); } finally {channel.close();} }
+    }
+    private static void put(ByteBuffer b,UUID u) { b.putLong(u.getMostSignificantBits()).putLong(u.getLeastSignificantBits()); }
+    private static UUID id(ByteBuffer b) { return new UUID(b.getLong(),b.getLong()); }
+    private static byte[] header(UUID deployment) {
+        var b=ByteBuffer.allocate(HEADER);b.putLong(MAGIC);put(b,deployment);return b.array();
+    }
+    private static byte[] hash(byte[] body,byte[] prior) {
+        try { var d=MessageDigest.getInstance("SHA-256"); if(prior!=null)d.update(prior); return d.digest(body); }
+        catch(NoSuchAlgorithmException failure) { throw new AssertionError(failure); }
+    }
+    private static byte[] read(FileChannel c,int n) throws IOException {
+        var b=ByteBuffer.allocate(n);while(b.hasRemaining())check(c.read(b)>0,"truncated ledger");return b.array();
+    }
+    private static void write(FileChannel c,ByteBuffer b) throws IOException {
+        while(b.hasRemaining())check(c.write(b)>0,"incomplete ledger write");
+    }
+    private static boolean valid(UUID u) { return u!=null&&(u.getLeastSignificantBits()!=0||u.getMostSignificantBits()!=0); }
+    private static String mode(PosixFileAttributes a){return PosixFilePermissions.toString(a.permissions());}
+    private static PosixFileAttributes attrs(Path p) throws IOException {return Files.readAttributes(p,PosixFileAttributes.class,NOFOLLOW);}
+    private static boolean safeFile(PosixFileAttributes file,PosixFileAttributes parent) {
+        return file.isRegularFile()&&file.fileKey()!=null&&FILE_MODE.equals(mode(file))&&file.owner().equals(parent.owner());
+    }
+    private static Path trustedLocation(Path p) throws IOException {
+        var file=Objects.requireNonNull(p).toAbsolutePath().normalize();
+        var parent=file.getParent();
+        check(parent!=null&&parent.equals(parent.toRealPath()),"journal parent is absent or symbolic");
+        var state=attrs(parent);
+        check(state.isDirectory()&&DIRECTORY_MODE.equals(mode(state)),"journal parent must be private 0700 POSIX");
+        return file;
+    }
+    private static void check(boolean b,String why) throws IOException {if(!b)throw new IOException(why);}
+}

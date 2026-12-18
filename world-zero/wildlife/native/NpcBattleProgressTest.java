@@ -28,6 +28,18 @@ public final class NpcBattleProgressTest {
             DeferredNativeNpcChoice.mayRelease(List.of(ready,missing))||
             !DeferredNativeNpcChoice.mayRelease(List.of(ready,ready))||
             !DeferredNativeNpcChoice.mayRelease(List.of(ready,waiting)))throw new AssertionError("native choice barrier");
+        var clean=messages.stream().filter(frame->!frame.contains("|error|")).toList();
+        var valid=NpcBattleProgress.summarize(clean);
+        var two=NpcBattleProgress.actions(List.of(">p1 move 1",">p2 move 2"),clean);
+        var one=NpcBattleProgress.actions(List.of(">p1 move 1"),clean);
+        var noFaint=NpcBattleProgress.summarize(clean.stream().map(frame->frame.replace("|faint|","|other|")).toList());
+        if(!NpcBattleProgress.qualifiedStockEnd(valid,two,54,0)
+            ||NpcBattleProgress.qualifiedStockEnd(valid,two,0,0)
+            ||NpcBattleProgress.qualifiedStockEnd(valid,two,54,1)
+            ||NpcBattleProgress.qualifiedStockEnd(valid,one,54,0)
+            ||NpcBattleProgress.qualifiedStockEnd(noFaint,two,54,0)
+            ||NpcBattleProgress.qualifiedStockEnd(r,NpcBattleProgress.actions(List.of(">p1 move 1",">p2 move 2"),messages),54,0))
+            throw new AssertionError("callback-only, single choice, invalid frame or unfainted must fail");
         // Only a parser unit with literal fixture records; no native callbacks or outcomes.
         System.out.println("Private NPC progress observation parser/count bounds PASS");
     }

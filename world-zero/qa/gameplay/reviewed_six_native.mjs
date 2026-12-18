@@ -1,3 +1,4 @@
+import {GAUGE_ALCHEMIST_PACK,GAUGE_ALCHEMIST_SHA} from './split_gauge_alchemist_native.mjs'
 export const BUCKLER_MAINTENANCE_PACK='ORIGINS-Private-Buckler-Maintenance-OFF.zip';
 export const BUCKLER_MAINTENANCE_SHA='f43d6592f868ec73662c2e67dba47d52f224df1a9ab354dac26421f27672671f';
 import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK} from './leegrass_shared_bank.mjs'
@@ -65,7 +66,7 @@ export const KETTLECUT_OLD='beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac
 export const KETTLECUT_NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 export const KETTLECUT_ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,bucklerMaintenance=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,leegrassSharedBank=false,outwashSurvey=false,kettlecut=false,rainwake=null,firedrain=null}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,bucklerMaintenance=false,gustbreak=false,gaugeAlchemist=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,leegrassSharedBank=false,outwashSurvey=false,kettlecut=false,rainwake=null,firedrain=null,winnow=null}) {
   assert.ok(!kettlecut||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
     !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey),
     'Kettlecut exact single regional replacement only')
@@ -76,6 +77,10 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
     !slatewake&&!driftglassLee&&!buckler&&!bucklerMaintenance&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&
     !leegrass&&!leegrassSharedBank&&!outwashSurvey&&!kettlecut&&!rainwake),
     'Firedrain private ten-field extension cannot share another exact scope')
+  assert.ok(!winnow||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
+    !slatewake&&!driftglassLee&&!buckler&&!bucklerMaintenance&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&
+    !leegrass&&!leegrassSharedBank&&!outwashSurvey&&!kettlecut&&!rainwake&&!firedrain&&!gaugeAlchemist),
+    'Winnow private ten-field extension cannot share another exact scope')
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
@@ -90,6 +95,7 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
     'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold||leegrass) assert.equal(selected,true)
+  assert.ok(!gaugeAlchemist||gustbreak&&selected&&!combined,'Alchemist only in exact private Gustbreak geometry mode')
   assert.ok(!leegrassSharedBank||leegrass,'shared Bank candidate requires exact Leegrass terrain scope')
   assert.ok(!leegrass || (!rimefold&&!combined&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake&&!driftglassLee&&!gustbreak&&!buckler&&!crownTraverse&&!cisternOutwash&&!splitSpillway))
   assert.ok(!splitreed||(selected&&!combined),'Splitreed only uses the original reviewed-six runtime')
@@ -121,11 +127,11 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
   if(kettlecut) assert.equal(lineage.regions[KETTLECUT_REGION],KETTLECUT_OLD)
-  const composedTravel=firedrain||rainwake
+  const composedTravel=winnow||firedrain||rainwake
   if(composedTravel) {
     assert.deepEqual(Object.keys(composedTravel.regionHashes).sort(),Object.keys(lineage.regions).sort())
     const changed=Object.keys(lineage.regions).filter(n=>lineage.regions[n]!==composedTravel.regionHashes[n]).sort()
-    assert.equal(changed.length,9)
+    assert.equal(changed.length,winnow?10:9)
     assert.deepEqual(changed,Object.keys(composedTravel.oldRegionHashes).sort())
     for(const n of changed) assert.equal(composedTravel.oldRegionHashes[n],lineage.regions[n])
   }
@@ -136,10 +142,11 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')
   assert.equal(names.length,17)
   const addon='ORIGINS-Private-Cistern-Buckler-OFF.zip'
-  assert.deepEqual(list(world+'/datapacks').sort(),[...names,...(buckler?[addon]:[]),...(bucklerMaintenance?[BUCKLER_MAINTENANCE_PACK]:[]),...(crownTraverse?[CROWN_TRAVERSE_PACK]:[]),...(outwashSurvey?[OUTWASH_PACK]:[])].sort(),'only exact declared private packs may load')
+  assert.deepEqual(list(world+'/datapacks').sort(),[...names,...(buckler?[addon]:[]),...(bucklerMaintenance?[BUCKLER_MAINTENANCE_PACK]:[]),...(gaugeAlchemist?[GAUGE_ALCHEMIST_PACK]:[]),...(crownTraverse?[CROWN_TRAVERSE_PACK]:[]),...(outwashSurvey?[OUTWASH_PACK]:[])].sort(),'only exact declared private packs may load')
   if(buckler) assert.equal(sha(read(world+'/datapacks/'+addon)),
     '001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5','exact Buckler overlay')
   if(bucklerMaintenance) assert.equal(sha(read(world+'/datapacks/'+BUCKLER_MAINTENANCE_PACK)),BUCKLER_MAINTENANCE_SHA,'exact private maintenance pack')
+  if(gaugeAlchemist) assert.equal(sha(read(world+'/datapacks/'+GAUGE_ALCHEMIST_PACK)),GAUGE_ALCHEMIST_SHA,'exact Split Gauge Alchemist only')
   if(crownTraverse) assert.equal(sha(read(world+'/datapacks/'+CROWN_TRAVERSE_PACK)),CROWN_TRAVERSE_SHA,'exact Ashen Crown OFF overlay')
   if(outwashSurvey) assert.equal(sha(read(world+'/datapacks/'+OUTWASH_PACK)),OUTWASH_SHA,'exact Outwash Survey OFF overlay')
   for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),

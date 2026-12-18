@@ -39,10 +39,23 @@ def check(server,cobblemon,libraries,jdk):
             if token not in text:raise ValueError(f'Missing typed native proof: {token}')
         for token in ('createEntity','method_8649','teleport','startBattle','giveItem','setVelocity','METHOD_ENTER'):
             if token in text+dis('GustbreakBehavior'):raise ValueError('Intent adapter mutates native state')
-        result=subprocess.check_output([str(jdk/'java'),'-cp',d,'origins.gustbreak.GustbreakBehaviorTest'],
-                                        text=True,timeout=10).strip()
+        native=dis('BasaltRefugeExecutor')
+        for token in ('OmniPathNavigation.method_6334','OmniPathNavigation.method_6340',
+                      'OmniPathNavigation.method_6345','OmniPathNavigation.method_6355','class_7.field_12','class_11',
+                      'method_12123','method_8320','method_18456','method_8333','getOriginalTrainer',
+                      'getOwnerUUID','getBattleId','isBattling','method_5968'):
+            if token not in native:raise ValueError(f'Missing native execution guard: {token}')
+        for token in ('method_6335','method_6348','method_5980','method_6305','method_5802',
+                      'setTarget','teleport','createEntity','startBattle','setVelocity','giveItem',
+                      'sendMessage','net/minecraft/server/MinecraftServer.execute'):
+            if token in native:raise ValueError(f'Attempted unauthorized execution: {token}')
+        tests=[subprocess.check_output([str(jdk/'java'),'-cp',d,f'origins.gustbreak.{test}'],
+                                       text=True,timeout=10).strip() for test in
+               ('GustbreakBehaviorTest','BasaltRefugePolicyTest')]
     return dict(typed_compile=True,native_registered=False,game_jvm_started=False,
-                mutation_or_rewards=False,pinned_minecraft_server=SERVER,pinned_cobblemon=COBBLEMON,tests=result)
+                player_write_or_rewards=False,native_movement_exercised=False,
+                bounded_navigation_abi_verified=True,pinned_minecraft_server=SERVER,
+                pinned_cobblemon=COBBLEMON,tests=tests)
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)

@@ -185,6 +185,12 @@ public final class PrivateNpcBattleNegative {
             check(qualified && victoryCount==1 && endCount==1 && lookups==0 && accepted==0 &&
                   battle.getTurn()>=1 && !battle.getShowdownMessages().isEmpty(),
                   "missing native turns/events or reward boundary was approached");
+            var messages=List.copyOf(battle.getShowdownMessages());
+            check(NpcBattleProgress.qualifiedStockEnd(NpcBattleProgress.summarize(messages),
+                NpcBattleProgress.actions(List.copyOf(battle.getBattleLog()),messages),
+                battle.getWinners().getFirst().getPokemonList().getFirst().getHealth(),
+                battle.getLosers().getFirst().getPokemonList().getFirst().getHealth()),
+                "native callback did not contain qualified stock choices, damage and final faint");
             int actors=0;
             for(var actor:battle.getActors()) if(actor.getType()==ActorType.PLAYER) actors++;
             check(actors==0,"unexpected native player actor");

@@ -67,6 +67,16 @@ final class NpcBattleProgress {
         }
         return new Actions(a,b,List.copyOf(types),List.copyOf(errors));
     }
+    /** Refuse callback-only "victories": private engine proof requires stock choices and a true faint. */
+    static boolean qualifiedStockEnd(Wire wire,Actions choices,int winnerHp,int defeatedHp) {
+        return wire.start()==1 && wire.sideRequest1()>0 && wire.sideRequest2()>0 && wire.switches()>=2
+            && wire.turns()>0 && wire.moves()>0 && wire.damage()>0 && wire.faint()==1 && wire.win()==1
+            && wire.errors()<=2 && choices.errorCategories().size()==wire.errors()
+            && choices.errorCategories().stream().allMatch("PREVIEW_NOT_ACTIVE"::equals)
+            && choices.lastActionKinds().contains("p1:move") && choices.lastActionKinds().contains("p2:move")
+            && winnerHp>0 && defeatedHp==0;
+    }
+
     record Actor(String positionId,int npcAge,boolean npcAlive,boolean npcChunkAlreadyLoaded,
                  boolean npcRecognizesBattle,boolean originalOwnedByExactNpc,boolean effectOwnerIsExactNpc,
                  int livingActive,int nativePokemonEntities,int tickingPokemonAge,int frontBeamMode,

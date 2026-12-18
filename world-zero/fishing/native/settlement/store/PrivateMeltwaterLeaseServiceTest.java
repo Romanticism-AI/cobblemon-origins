@@ -1,0 +1,114 @@
+package origins.fishing;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.util.Comparator;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+
+final class PrivateMeltwaterLeaseServiceTest {
+    private static final UUID DEPLOY=new UUID(111,222), ACTOR=new UUID(333,444), LEASE=new UUID(555,666), HOOK1=new UUID(777,888);
+    private static final Object WORLD=new Object(), OWNER=new Object(), HOOK=new Object();
+    private static PrivateMeltwaterLeaseService.Frame f(long tick,UUID bobber) {
+        return new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,ACTOR,bobber,tick,20);
+    }
+    private static void ok(boolean v,String m){if(!v)throw new AssertionError(m);}
+    @FunctionalInterface private interface Operation {void run() throws IOException;}
+    private static void refused(Operation op) {
+        try{ op.run(); throw new AssertionError("expected refusal"); }
+        catch(IOException expected){}
+    }
+    private static boolean awaitBurn(PrivateMeltwaterLeaseService service,PrivateMeltwaterLeaseService.Frame frame)
+            throws InterruptedException {
+        long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(2);
+        do {
+            if(service.burnOnce(frame))return true;
+            Thread.sleep(5);
+        } while(System.nanoTime()<until);
+        return false;
+    }
+    private static void openUnexpected(Path file,UUID deployment,Object world,boolean trusted)throws IOException{
+        var service=PrivateMeltwaterLeaseService.open(file,deployment,world,trusted);
+        service.close();
+    }
+    public static void main(String[] args) throws Exception {
+        if(args.length==1) {
+            // Actual independent JVM dies after observing its one durable claim, before take/offer/close.
+            var service=PrivateMeltwaterLeaseService.open(Path.of(args[0]),DEPLOY,WORLD,true);
+            var f=f(100,HOOK1);service.publish(f);
+            ok(service.request(f)&&awaitBurn(service,f),"child durable claim before abrupt stop");
+            System.out.println("DURABLE_NOT_TAKEN");
+            System.out.flush();
+            Runtime.getRuntime().halt(71);
+        }
+        Path parent=Files.createTempDirectory("meltwater-combined-",PosixFilePermissions.asFileAttribute(
+            PosixFilePermissions.fromString("rwx------")));
+        try {
+            Path log=parent.resolve("meltwater.lease");
+            refused(()->openUnexpected(log,DEPLOY,WORLD,true));
+            PrivateMeltwaterLeaseService.provision(log,DEPLOY,true);
+            refused(()->PrivateMeltwaterLeaseService.provision(log,DEPLOY,true));
+            refused(()->openUnexpected(log,new UUID(9,9),WORLD,true));
+            refused(()->openUnexpected(log,DEPLOY,WORLD,false));
+            try(var held=PrivateMeltwaterLeaseService.open(log,DEPLOY,WORLD,true)) {
+                refused(()->openUnexpected(log,DEPLOY,WORLD,true));
+                long size=Files.size(log);
+                var stale=f(20,new UUID(24,24));
+                var current=f(21,new UUID(25,25));
+                held.publish(stale);held.publish(current);
+                ok(!held.request(stale)&&!held.burnOnce(stale)&&held.take(stale)==null,"stale actual frame");
+                var alien=new PrivateMeltwaterLeaseService.Frame(DEPLOY,new Object(),OWNER,HOOK,LEASE,ACTOR,
+                    HOOK1,21,20);
+                held.publish(alien);ok(!held.request(alien),"wrong world identity");
+                held.publish(stale);
+                ok(!held.request(stale),"monotonic stale frame cannot re-publish");
+                held.publish(current);
+                ok(!held.request(current),"revoked same-tick frame cannot re-publish");
+                ok(Files.size(log)==size,"tick scheduling denials did not write");
+            }
+            Process child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
+                "-cp",System.getProperty("java.class.path"),PrivateMeltwaterLeaseServiceTest.class.getName(),log.toString())
+                .redirectErrorStream(true).start();
+            ok(child.waitFor(15,TimeUnit.SECONDS),"child did not halt in time");
+            ok(child.exitValue()==71&&new String(child.getInputStream().readAllBytes(),StandardCharsets.US_ASCII)
+                .contains("DURABLE_NOT_TAKEN"),"real process crash marker");
+            long firstSize=Files.size(log);
+            try(var service=PrivateMeltwaterLeaseService.open(log,DEPLOY,WORLD,true)) {
+                var old=f(100,HOOK1); service.publish(old);
+                ok(!service.burnOnce(old)&&service.take(old)==null,"crashed committed lease is a fence, never a reconstructed grant");
+                ok(service.request(old)&&!awaitBurn(service,old),"old bobber burned across restart");
+                // 100+19 native ticks of offered window +600 cooldown cannot be bypassed with a new hook.
+                var early=f(718,new UUID(8,8));service.publish(early);
+                ok(service.request(early)&&!awaitBurn(service,early),"both site and float must commit together");
+                var later=f(719,HOOK1);service.publish(later);
+                ok(service.request(later)&&!awaitBurn(service,later),"same previously burned bobber even after the site reopens");
+                ok(Files.size(log)==firstSize,"refusals did not append unrelated site/float writes");
+                var available=f(720,new UUID(9,10));service.publish(available);
+                ok(service.request(available)&&awaitBurn(service,available),"fresh later float acquired exact durable combined lease");
+                var foreignOwner=new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,new Object(),HOOK,LEASE,
+                    ACTOR,available.bobber(),720,20);
+                ok(service.take(foreignOwner)==null,"untrusted owner instance cannot take served claim");
+                var sameValues=f(720,available.bobber());
+                ok(service.take(sameValues)==null,"different frame object cannot take exact native same-turn handoff");
+                var grant=service.take(available);
+                ok(grant!=null&&grant.bobber().equals(available.bobber())&&grant.actor().equals(ACTOR)
+                    &&grant.tick()==720&&grant.site().equals("lower_meltwater_pocket"),"one precise immutable site claim");
+                ok(service.take(available)==null&&!service.burnOnce(available),"same frame replay");
+            }
+            // A trailing interrupted record is never silently ignored, compacted, or repaired.
+            Files.write(log,new byte[]{7},StandardOpenOption.APPEND);
+            long corrupt=Files.size(log);
+            refused(()->openUnexpected(log,DEPLOY,WORLD,true));
+            ok(Files.size(log)==corrupt,"torn journal preserved for independent operator review");
+            System.out.println("PASS exclusive writer, immutable scope, stale/wrong-owner refusal, abrupt child after fsync, no lease replay, shared site cooldown, permanent float duplicate block, exact same-frame transfer, torn journal fail-closed");
+        } finally {
+            try(var all=Files.walk(parent)) {
+                for(var item:all.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(item);
+            }
+        }
+    }
+}

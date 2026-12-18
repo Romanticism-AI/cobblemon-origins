@@ -11,6 +11,7 @@ from PIL import Image
 from topography import material_rgb
 from resource_layers import points, validate
 import hunt_layers
+import wayfinding_layer
 
 GEOMETRY='c3397bf0191f4839b7a52561191ab48457960c504cfee77deac7ee6ec09c3664'
 REHEARSAL='55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453'
@@ -56,9 +57,9 @@ def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_c
             original_packets=records(original) if name in overlay else {}
             for i,packet in records(region).items():
                 cx,cz=rx*32+i%32,rz*32+i//32
-                spruce_regions={'region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca','region/r.1.0.mca','region/r.-4.-3.mca','region/r.4.-1.mca'}
+                spruce_regions={'region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca','region/r.1.0.mca','region/r.-4.-3.mca','region/r.4.-1.mca','region/r.-3.-2.mca'}
                 b=(parse_chunk(payload(packet),cx,cz,persistent_spruce=True,
-                   extra_dry={'moss_block'} if name in {'region/r.4.-2.mca','region/r.1.0.mca','region/r.-4.-3.mca','region/r.4.-1.mca'} else ())
+                   extra_dry={'moss_block'} if name in {'region/r.4.-2.mca','region/r.1.0.mca','region/r.-4.-3.mca','region/r.4.-1.mca','region/r.-3.-2.mca'} else ())
                    if name in overlay and name in spruce_regions else decode(packet,cx,cz,name))
                 blocks+=len(b)
                 required=probes.get((cx,cz),())
@@ -115,6 +116,7 @@ def main():
     for n in ('geometry','rehearsal','output'):
         p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--frostpine-inset',type=Path)
+    p.add_argument('--wayfinding-reviewed',type=Path)
     p.add_argument('--expansion',type=Path,nargs=3,metavar=('RIMEFOLD','SPLITREED','KILNWARD'))
     p.add_argument('--realm-mask',type=Path)
     p.add_argument('--slatewake',type=Path)
@@ -125,6 +127,7 @@ def main():
     p.add_argument('--slagveil',type=Path)
     p.add_argument('--rainwake',type=Path)
     p.add_argument('--firedrain',type=Path)
+    p.add_argument('--winnow',type=Path)
     p.add_argument('--zapdos-hunt-ledger',type=Path)
     p.add_argument('--moltres-hunt-coverage',type=Path)
     p.add_argument('--articuno-hunt-coverage',type=Path)
@@ -137,6 +140,7 @@ def main():
     if a.leegrass and not a.outwash: p.error('--leegrass expects the same edition including Cistern Outwash')
     if a.kettlecut and not a.leegrass: p.error('--kettlecut expects the exact edition including Leegrass')
     if a.slagveil and not a.kettlecut: p.error('--slagveil expects all exact earlier fields')
+    if a.winnow and not a.firedrain: p.error('--winnow expects the grounded Firedrain edition')
     if a.firedrain and not a.rainwake: p.error('--firedrain expects exact ten-field geometry')
     if a.rainwake and not a.slagveil: p.error('--rainwake expects all exact earlier fields')
     mid_sources={r:getattr(a,r+'_mid_hunt') for r in hunt_layers.MIDDLE}
@@ -145,7 +149,7 @@ def main():
     expansion=None
     if a.expansion:
         from expansion_inputs import load
-        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash,a.leegrass,a.kettlecut,a.slagveil,a.rainwake,a.firedrain)
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash,a.leegrass,a.kettlecut,a.slagveil,a.rainwake,a.firedrain,a.winnow)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)
@@ -157,6 +161,8 @@ def main():
     meta['waypoints']=waypoints+meta.get('fields',[]);meta['rehearsal']=REHEARSAL
     inset=read_pin(a.frostpine_inset,'46ce9d5e73031a5d712dfb02238af001ba17e90cae388133485f421a7fc781d2') if a.frostpine_inset else None
     meta['frostpineInset']=bool(inset)
+    if a.wayfinding_reviewed:
+        meta['atlasGlyphs']=wayfinding_layer.read(read_pin(a.wayfinding_reviewed,wayfinding_layer.PIN))
     # Data URL keeps the readback canvas origin-clean when opened with file://.
     meta['probeData']='data:image/png;base64,'+b64encode(probe).decode('ascii')
     document=(HERE/'reviewed_six.html').read_bytes()
@@ -168,6 +174,7 @@ def main():
             zip_item(z,n,b)
         if inset: zip_item(z,'frostpine.png',inset)
     meta.pop('probeData')
+    if 'atlasGlyphs' in meta: meta['atlasGlyphs']=sorted(meta['atlasGlyphs'])
     proof={**meta,'waypoints':len(meta['waypoints'])}
     if 'fields' in proof: proof['fields']=[{k:v for k,v in f.items() if k!='paths'} for f in proof['fields']]
     print(json.dumps(proof,indent=2))

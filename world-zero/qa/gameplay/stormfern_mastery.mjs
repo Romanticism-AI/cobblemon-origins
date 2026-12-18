@@ -40,7 +40,7 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false,mixedProof=false,advancedAlchemist=false}) {
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false,mixedProof=false,advancedAlchemist=false,privateGradePlan=null}) {
   check(['QAZapdos','QAFulgar2'].includes(username) && bot.username===username && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
   const current=obj=>score(username,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -188,7 +188,7 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
         'exact native grade, practice, stock and wear after '+action);
       let expected=INITIAL,naturalHarvests=0;
       await equals(expected,'native first service');
-      for(const action of PLAN){
+      for(const action of (privateGradePlan??PLAN)){
         const after=outcome(expected,action);
         const [op,quality]=action,q=Number(quality);
         if(op==='H'){

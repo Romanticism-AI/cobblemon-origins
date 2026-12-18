@@ -1,0 +1,264 @@
+{
+  "schema": "origins/firedrain-scoped-native-proof/1",
+  "artifacts": {
+    "firstFailureReceiptSha256": "85dc68fe50fc3da453e34ff36b2f36afd82accca62dd8bcdcb4f15ad34adc018",
+    "verifiedReceiptSha256": "26845ef2d6ca355b88766f550d00a9d935d054cced3c6e9b1b360cfe5b491a43",
+    "verifiedLogSha256": "1114bb76dcdfc820f70750d71fff2223ceb4d88fce2d2d49cba4b4cf7a7dfad9"
+  },
+  "firstAttemptFailure": "Initial placement acknowledged client-side; one-shot server grounded marker timed out before walking; clean shutdown.",
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "terrainArchiveSha256": "2ec22758b8b70df80a54c7b7806f9c91698282fa7b2c17ae6da9ac13c97ec25d",
+  "terrainCandidateZipSha256": "3d9863328fb0aa4b98232b4b413224c65b169c84c623c6a92e241e083b5506dc",
+  "changedRegion": "region/r.-2.1.mca",
+  "changedRegionSha256": "1dc9ff2bbfe4da269e682a779cf8e3837d71388bda016cf64ec31adbc8b4569c",
+  "regionsChangedVsTen": 1,
+  "regionsUnchangedVsTen": 41,
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "scope": "firedrain-walk-only",
+  "checks": {
+    "firedrain": {
+      "realm": "moltres",
+      "setupTeleport": [
+        -934.5,
+        101,
+        598.5
+      ],
+      "outward": {
+        "walkedCells": 139,
+        "walkedEdges": 138,
+        "jumps": 15,
+        "serverMarkers": [
+          12,
+          72,
+          73,
+          120,
+          137,
+          138
+        ]
+      },
+      "returned": {
+        "walkedCells": 205,
+        "walkedEdges": 204,
+        "jumps": 28,
+        "serverMarkers": [
+          18,
+          78,
+          98,
+          158,
+          192,
+          203,
+          204
+        ]
+      },
+      "forcedCorrections": 0,
+      "profileBefore": [
+        3,
+        3,
+        4,
+        1,
+        0
+      ],
+      "profileAfter": [
+        3,
+        3,
+        4,
+        1,
+        0
+      ],
+      "scope": "Local Ashford low welded-ash passage outward, separate exposed Firedrain rim back; no sanctuary journey, progression or reward",
+      "gatesBefore": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "gatesAfter": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "visited": {
+        "outbound:-935,101,598": [
+          -934.5,
+          101,
+          598.5
+        ],
+        "outbound:-935,107,590": [
+          -934.4418814586305,
+          107,
+          590.2605681842583
+        ],
+        "outbound:-954,100,548": [
+          -953.7566568947007,
+          100,
+          548.4777830154037
+        ],
+        "outbound:-980,108,569": [
+          -979.5536102958606,
+          108,
+          569.647446975666
+        ],
+        "outbound:-980,98,585": [
+          -979.7460055207903,
+          98,
+          585.4639723478787
+        ],
+        "return:-980,98,585": [
+          -979.7460055207903,
+          98,
+          585.4639723478787
+        ],
+        "return:-980,108,569": [
+          -979.5005625380056,
+          108,
+          569.3113405349317
+        ],
+        "return:-945,126,530": [
+          -944.2560401331999,
+          126,
+          530.5244109866262
+        ],
+        "return:-935,107,590": [
+          -934.4826690615506,
+          107,
+          590.7359163753848
+        ],
+        "return:-935,101,598": [
+          -934.6694419660272,
+          101,
+          598.479164048973
+        ]
+      },
+      "rays": {
+        "welded-ash lee": {
+          "feet": [
+            -953.7566568947007,
+            100,
+            548.4777830154037
+          ],
+          "eye": [
+            -953.7566568947007,
+            101.62,
+            548.4777830154037
+          ],
+          "target": [
+            -954,
+            106,
+            558
+          ],
+          "aim": [
+            -953.5,
+            106.5,
+            558.5
+          ],
+          "awayAim": [
+            -954.0133137894013,
+            101.54,
+            538.4555660308074
+          ],
+          "material": "blackstone",
+          "positiveRotation": [
+            -1.5,
+            -25.95
+          ],
+          "negativeRotation": [
+            178.65,
+            0.45
+          ],
+          "actualFirstHit": {
+            "position": [
+              -954,
+              106,
+              558
+            ],
+            "material": "blackstone"
+          },
+          "awayFirstHit": {
+            "position": [
+              -954,
+              101,
+              546
+            ],
+            "material": "tuff"
+          },
+          "firstHit": true,
+          "lookAwayRejected": true
+        },
+        "fracture rim": {
+          "feet": [
+            -944.2560401331999,
+            126,
+            530.5244109866262
+          ],
+          "eye": [
+            -944.2560401331999,
+            127.62,
+            530.5244109866262
+          ],
+          "target": [
+            -945,
+            125,
+            536
+          ],
+          "aim": [
+            -944.5,
+            125.5,
+            536.5
+          ],
+          "awayAim": [
+            -944.0120802663998,
+            127.54,
+            524.5488219732524
+          ],
+          "material": "calcite",
+          "positiveRotation": [
+            2.399994,
+            19.5
+          ],
+          "negativeRotation": [
+            -177.75,
+            0.75
+          ],
+          "actualFirstHit": {
+            "position": [
+              -945,
+              125,
+              536
+            ],
+            "material": "calcite"
+          },
+          "awayFirstHit": null,
+          "firstHit": true,
+          "lookAwayRejected": true
+        }
+      },
+      "economyBefore": {
+        "items": [],
+        "vanillaXP": 0
+      },
+      "economyAfter": {
+        "items": [],
+        "vanillaXP": 0
+      },
+      "entryGatesDisarmed": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 3385,
+      "allDimensionsSaved": true
+    }
+  ]
+}

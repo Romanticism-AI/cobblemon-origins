@@ -39,8 +39,19 @@ export async function firedrainWalk(ctx) {
   let i=0
   async function confirmStance(name,[x,y,z]) {
     const from=logIndex(),label='QA_FIREDRAIN_GROUNDED_'+(++i)
-    command(`execute if entity @a[name=${name},gamemode=adventure,x=${x},y=${y},z=${z},distance=..0.45,nbt={OnGround:1b}] run say ${label}`)
-    await consoleLine(from,l=>l.endsWith('[Server] '+label),'actual grounded Firedrain checkpoint',8000)
+    const description='actual grounded Firedrain checkpoint '+[x,y,z].join(',')
+    // Client support can become true before the server has accepted its ground
+    // flag, particularly after the one initial placement. Repeat only the
+    // read-only native predicate; never resend placement or alter the actor.
+    await waitUntil(async()=>{
+      command(`execute in minecraft:overworld if entity @a[name=${name},gamemode=adventure,x=${x},y=${y},z=${z},distance=..0.45,nbt={OnGround:1b}] run say ${label}`)
+      try {
+        return await consoleLine(from,l=>l.endsWith('[Server] '+label),description,300)
+      } catch(e) {
+        if(e.message==='Timeout: '+description)return false
+        throw e
+      }
+    },description,8000)
   }
   async function atCheckpoint(row,dir) {
     const feet=bot.entity.position.clone()

@@ -1,3 +1,5 @@
+import {GAUGE_ALCHEMIST_PACK,GAUGE_ALCHEMIST_SHA,FIELD_PLAN,verifyGaugeSupplyPlan,useSplitGaugeAlchemist} from './split_gauge_alchemist_native.mjs'
+import {winnowWalk,verifyWinnowTread} from './winnow_walk.mjs'
 import {firedrainWalk,verifyFiredrainTread} from './firedrain_walk.mjs'
 import {BUCKLER_MAINTENANCE_PACK,BUCKLER_MAINTENANCE_SHA} from './reviewed_six_native.mjs';
 import {shoreCookFieldProvision} from './shore_cook_field_provision.mjs'
@@ -111,7 +113,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
   blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -139,13 +141,20 @@ const stormleeSignedPlan=verifyStormleeSigned({selected:stormleeSignedRoundTripO
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
-const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly||rainwakeOnly||firedrainOnly
+const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly||rainwakeOnly||firedrainOnly||winnowOnly
 const firedrainMarker='Firedrain-Tread.json'
 assert.equal(nativeMarkerExists(firedrainMarker),firedrainOnly,'Exact Firedrain tread only in its own mode')
 const firedrainRows=firedrainOnly?verifyFiredrainTread(n=>readFileSync(input(n)),assert.ok):null
 const firedrainProvenance=firedrainOnly?{terrainArchiveSha256:firedrainRows.geometryArchive,
   terrainCandidateZipSha256:firedrainRows.overlayArchive,tenFieldRegionBefore:firedrainRows.tenRegionSha,
   changedRegion:firedrainRows.overlayRegion,changedRegionSha256:firedrainRows.overlayRegionSha,
+  regionsChangedVsTen:1,regionsUnchangedVsTen:41}:null
+const winnowMarker='Winnow-Tread.json'
+assert.equal(nativeMarkerExists(winnowMarker),winnowOnly,'Exact Winnow tread only in its own mode')
+const winnowRows=winnowOnly?verifyWinnowTread(n=>readFileSync(input(n)),assert.ok):null
+const winnowProvenance=winnowOnly?{terrainArchiveSha256:winnowRows.geometryArchive,
+  terrainCandidateZipSha256:winnowRows.overlayArchive,tenFieldRegionBefore:winnowRows.tenRegionSha,
+  changedRegion:winnowRows.overlayRegion,changedRegionSha256:winnowRows.overlayRegionSha,
   regionsChangedVsTen:1,regionsUnchangedVsTen:41}:null
 const rainwakeMarker='Rainwake-Tread.json'
 assert.equal(nativeMarkerExists(rainwakeMarker),rainwakeOnly,'Exact Rainwake tread only in its own mode')
@@ -168,6 +177,10 @@ const spillRows=splitSpillwayOnly?verifySpillwayTread(n=>readFileSync(input(n)),
 const spillProvenance={terrainCandidateZipSha256:SPILLWAY_TRIAL,changedRegion:SPILLWAY_REGION,changedRegionSha256:SPILLWAY_NEW}
 const gustbreakMarker='Gustbreak-Moor-Tread.json'
 assert.equal(nativeMarkerExists(gustbreakMarker),gustbreakOnly,'exact Gustbreak tread only in its own mode')
+const gaugeAlchemistOnly=process.env.ORIGINS_PRIVATE_GAUGE_ALCHEMIST==='1'
+assert.ok(!gaugeAlchemistOnly||gustbreakOnly,'ridge Alchemist requires exact Gustbreak scope')
+if(gaugeAlchemistOnly) verifyGaugeSupplyPlan()
+assert.equal(nativeMarkerExists(`${world}/datapacks/${GAUGE_ALCHEMIST_PACK}`),gaugeAlchemistOnly,'ridge Alchemist pack only in explicit private mode')
 const gustbreakRows=gustbreakOnly?verifyGustbreakTread(n=>readFileSync(input(n)),assert.ok):null
 const gustbreakProvenance={terrainCandidateZipSha256:GUSTBREAK_TRIAL,changedRegion:GUSTBREAK_REGION,changedRegionSha256:GUSTBREAK_NEW}
 const driftglassMarker='Driftglass-Lee-Tread.json'
@@ -190,7 +203,7 @@ const leegrassBankOnly=process.env.ORIGINS_PRIVATE_LEEGRASS_BANK==='1'
 assert.ok(!leegrassBankOnly||leegrassOnly,'exact shared Bank scenario requires the private Leegrass geometry mode')
 assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${LEEGRASS_BANK_PACK}`))).digest('hex')===LEEGRASS_BANK_SHA,
   leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 if(!bucklerMaintenanceOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${BUCKLER_MAINTENANCE_PACK}`)),{code:'ENOENT'},'maintenance pack must stay out of the default fixture')
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
@@ -607,6 +620,12 @@ if(process.env.ORIGINS_FIREDRAIN_DRY==='1') {
     plannedWalkEdges:[138,204],offlineRayStances:[9,9],matchedRegions:42,nativeServerStarted:false}))
   process.exit(0)
 }
+if(process.env.ORIGINS_WINNOW_DRY==='1') {
+  assert.ok(winnowOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...winnowProvenance,
+    plannedWalkEdges:[193,271],offlineRayStances:[9,9],matchedRegions:42,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_RAINWAKE_DRY==='1') {
   assert.ok(rainwakeOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...rainwakeProvenance,
@@ -639,7 +658,8 @@ if(process.env.ORIGINS_GUSTBREAK_DRY==='1') {
   assert.ok(gustbreakOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...gustbreakProvenance,matchedRegions:42,
     loadedCanonicalVanillaPacks:sixNative.loadedCanonicalVanillaPacks,
-    walkEdges:[gustbreakRows.out.length-1,gustbreakRows.back.length-1],nativeServerStarted:false}))
+    walkEdges:[gustbreakRows.out.length-1,gustbreakRows.back.length-1],
+    ...(gaugeAlchemistOnly?{packSha256:GAUGE_ALCHEMIST_SHA,earnedRecipePlan:FIELD_PLAN}:{}),nativeServerStarted:false}))
   process.exit(0)
 }
 if(process.env.ORIGINS_DRIFTGLASS_DRY==='1') {
@@ -861,6 +881,7 @@ const realms = [
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
   ...(firedrainOnly?firedrainProvenance:{}),
+  ...(winnowOnly?winnowProvenance:{}),
   ...(rainwakeOnly?rainwakeProvenance:{}),
   ...(kettlecutOnly?kettlecutProvenance:{}),
   ...(splitSpillwayOnly?spillProvenance:{}),
@@ -970,7 +991,7 @@ try {
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
-  if (advancedAlchemistOnly || zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
+  if (gaugeAlchemistOnly || advancedAlchemistOnly || zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
@@ -1295,6 +1316,12 @@ try {
       rows:firedrainRows,logIndex:()=>lines.length,consoleLine})
     await quitBot(bot,bot.username)
   }
+  if(winnowOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.winnow=await winnowWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:winnowRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
+  }
   if(rainwakeOnly) {
     const {bot}=await adopt(...realms[1])
     receipt.checks.rainwake=await rainwakeWalk({bot,command,score,check:assert.ok,waitUntil,
@@ -1335,8 +1362,26 @@ try {
   }
   if(gustbreakOnly) {
     const {bot}=await adopt(...realms[1])
+    let earned, use
+    if(gaugeAlchemistOnly) earned=(await stormfernMastery({bot,command,score,check:assert.ok,waitUntil,
+      firstService:true,advancedAlchemist:true,privateGradePlan:FIELD_PLAN})).advancedAlchemist
     receipt.checks.gustbreak=await gustbreakNativeWalk({bot,command,score,check:assert.ok,waitUntil,
-      rows:gustbreakRows,logIndex:()=>lines.length,consoleLine})
+      rows:gustbreakRows,logIndex:()=>lines.length,consoleLine,onGauge:gaugeAlchemistOnly?async()=>{
+        use=await useSplitGaugeAlchemist({bot,command,score,enable,waitUntil,consoleLine,logIndex:()=>lines.length,snapshot:earned})
+      }:null})
+    if(gaugeAlchemistOnly) {
+      assert.equal(use?.paidQ2Consumed,1)
+      receipt.scope='private-split-gauge-alchemist-only'
+      await enable('origins_canonical_stormfern:operator/disarm')
+      await enable('origins_canonical_contract:operator/disarm_onboarding')
+      await enable('origins_canonical_tool_issue:operator/disarm')
+      command('scoreboard players set #zapdos owrp_gate 0')
+      command('scoreboard players set #zapdos owxw_gate 0')
+      assert.equal(await score('#armed','owra_gate'),0)
+      assert.equal(await score('#armed','owxsf_gate'),0)
+      assert.equal(await score('#zapdos','owrp_gate'),0)
+      receipt.checks.splitGaugeAlchemist={packSha256:GAUGE_ALCHEMIST_SHA,earned,use,temporaryAuthoritiesDisarmed:true}
+    }
     await quitBot(bot,bot.username)
   }
   if(driftglassLeeOnly) {
@@ -2211,6 +2256,14 @@ try {
     assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[138,204,0])
     assert.deepEqual(v.setupTeleport,[-934.5,101,598.5])
     assert.deepEqual(Object.keys(v.rays).sort(),['fracture rim','welded-ash lee'])
+    assert.ok(Object.values(v.rays).every(a=>a.firstHit&&a.lookAwayRejected))
+    v.entryGatesDisarmed=true
+  }
+  if(winnowOnly) {
+    const v=receipt.checks.winnow
+    assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[193,271,0])
+    assert.deepEqual(v.setupTeleport,[-1486.5,93,-586.5])
+    assert.deepEqual(Object.keys(v.rays).sort(),['shadow-of-the-berm','windline'])
     assert.ok(Object.values(v.rays).every(a=>a.firstHit&&a.lookAwayRejected))
     v.entryGatesDisarmed=true
   }

@@ -32,11 +32,11 @@ export function verifyGustbreakTread(read,check){
 }
 
 export async function gustbreakNativeWalk(ctx){
-  const {bot,command,score,check,rows,waitUntil,logIndex,consoleLine}=ctx
+  const {bot,command,score,check,rows,waitUntil,logIndex,consoleLine,onGauge=null}=ctx
   const gates=()=>Promise.all([['#armed','owca_gate'],['#armed','owpa_gate'],['#armed','ocs_ctl'],
       ['#survey','owsuv_gate'],['#armed','owxsf_gate']].map(([p,o])=>score(p,o)))
   const before=await gates()
-  check(before.slice(2).every(n=>n===0),'story/room/resource controls remain OFF')
+  check(before[2]===0&&before[3]===0&&before[4]===(onGauge?1:0),'existing room, survey and explicit resource scope')
   const visited={}, targets={}
   let marker=0
   const p=()=>bot.entity.position
@@ -61,9 +61,11 @@ export async function gustbreakNativeWalk(ctx){
       check(!is(bot.blockAtCursor(14)),'look-away must not pick target')
       targets[id(t)]={material,target:t,positiveFirstVisible:true,negativeLookAway:true}
     }
+    if(onGauge) await onGauge()
   }
   const result=await walkDryTrail({...ctx,realm:'zapdos',rows:rows.out,returnRows:rows.back,
-    setupLabel:'existing north Galespine road tie',checkpoints:checks,atCheckpoint,settleTolerance:.22,confirmStance})
+    setupLabel:'existing north Galespine road tie',checkpoints:checks,atCheckpoint,settleTolerance:.22,confirmStance,
+    ...(onGauge?{expectedIdentity:{username:'QAZapdos',profile:[2,2,2,3,3]}}:{})})
   const after=await gates()
   check(JSON.stringify(before)===JSON.stringify(after)&&Object.keys(targets).length===3
         &&visited['outbound:'+north]&&visited['outbound:'+south]&&visited['return:'+north]

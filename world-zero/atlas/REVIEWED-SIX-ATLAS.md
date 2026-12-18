@@ -195,3 +195,21 @@ dry retreats. Snom is a read-only potential survey with no specimen
 provider. No added habitat has an enabled encounter or verified live
 fight. The network-blocked browser tests cover the precise 11 map
 markers, all 10 hunts, actual touch tests and the original resource layer.
+
+### Winnow Hollow and illustrated opt-in atlas
+
+Pass the exact Winnow Hollow overlay after Firedrain. The wind-carved
+recess extends the original Moraine road locally while preserving the
+three contact distances and original shortcut. The atlas now shows
+12 distinct terrain candidates and 835,406 saved columns; 269,668
+Articuno, 274,130 Zapdos, 273,662 Moltres and 17,946 neutral.
+The two local route traces are 122/200 edges; with both old connectors
+the full low/high alternatives are 193/271. That is authored saved
+geometry, not a native client walk or completed realm.
+
+The exact 23-wayfinding ZIP may also be supplied with the reviewed icon
+input. The atlas embeds its signed 16px drawings where appropriate,
+and switches them off with a local checkbox without removing markers.
+The separate hollow hunt marker and clustered resource count stay
+readable. Downloads or CDN targets are not needed. Offline browser
+tests exercise route framing and the illustrated marker controls.

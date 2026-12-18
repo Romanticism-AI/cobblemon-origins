@@ -39,6 +39,9 @@ RAINWAKE = "54ed363b7de42e0a3f402229bce608292a0ba8225a6b45e22f3846a47e6cb2cc"
 RAINWAKE_BASE = "dcc93f931673ec3a8b7ffc962b7d5f084faa3ffcd5d0b6fdd1073594037496f7"
 RAINWAKE_BEFORE = "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc"
 RAINWAKE_AFTER = "03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d"
+WINNOW = "e6e02ae3d3131e2945f4090d758869129864cb9e9a1935d4347fd7b923bf553b"
+WINNOW_BEFORE = "a30e67e6f2a0fbdfdd0eacfd3d59fdaab36e2801ce9148e6aa84cdbb9b507b26"
+WINNOW_AFTER = "6c87c59c07cba03d37febba0b3e7c5104bac99472c3bccb768ba11d068d08154"
 FIREDRAIN = "3d9863328fb0aa4b98232b4b413224c65b169c84c623c6a92e241e083b5506dc"
 FIREDRAIN_BEFORE = "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f"
 FIREDRAIN_AFTER = "1dc9ff2bbfe4da269e682a779cf8e3837d71388bda016cf64ec31adbc8b4569c"
@@ -51,7 +54,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None, rainwake=None, firedrain=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None, rainwake=None, firedrain=None, winnow=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -240,6 +243,28 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=Non
                        "feet":doc["cameras"]["welded-ash-lee"]["feet"],"paths":trails,
                        "newColumns":2861,"archive":FIREDRAIN,"retainsRegion":FIREDRAIN_BEFORE,
                        "note":"Ashford detour: rooted basalt on a high fractured rim over a dry ash wash. Both lines reach old road ties. Including 30 unplotted old road steps, the full routes are 138 and 204 steps."})
+    if winnow:
+        region="region/r.-3.-2.mca"
+        with ZipFile(io.BytesIO(read_pin(winnow,WINNOW))) as z:
+            require(z.namelist()==[region,"Winnow-Hollow-Proof.json"],"Unexpected Winnow archive")
+            raw=z.read(region)
+            doc=json.loads(z.read("Winnow-Hollow-Proof.json"))
+        require(doc["source"]==FIREDRAIN_BASE and doc["sourceRegion"]==WINNOW_BEFORE and
+                doc["candidateRegion"]==WINNOW_AFTER and sha(raw)==WINNOW_AFTER and region not in overlays and
+                doc["oldOccupiedColumnsChanged"]==0 and not doc["worldRuntimeOrNodesAdded"] and
+                not doc["deploy"],"Unexpected Winnow replacement/progression change")
+        a,b,low,high=doc["treads"]
+        require(doc["newColumns"]==3620 and doc["newBlocks"]==69254 and
+                [len(t)-1 for t in (a,b,low,high)]==[15,17,90,168] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1] and
+                doc["oldContacts"]==[a[0],b[0]] and doc["existingRoadSteps"]==[36,35,31] and
+                doc["circuitEdges"]==[193,271],"Winnow old contacts or lengths differ")
+        overlays[region]=(raw,WINNOW_BEFORE,doc["newBlocks"])
+        trails=[a[:-1]+low+b[-2::-1],b[:-1]+high[::-1]+a[-2::-1]]
+        fields.append({"name":"Winnow Hollow","category":"terrain candidate","realm":"articuno",
+                       "feet":doc["cameras"]["shadow-of-the-berm"]["feet"],"paths":trails,
+                       "newColumns":3620,"archive":WINNOW,
+                       "note":"Moraine side recess with a rooted melt-scour shelter and snowy high shoulder. Local paths exclude 71 old road connector steps; the full low/high alternatives are 193 and 271 steps."})
     return overlays, fields, owner, reserve
 
 
