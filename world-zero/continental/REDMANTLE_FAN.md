@@ -28,7 +28,9 @@ behavior, resource eligibility and Minecraft-client art remain unverified.
 
 The separate `--refined` study keys an asymmetric quench deflector and
 open work ledge into the basin wall, and adds four small offset rock ribs
-on the high view's existing lower cut. Its 30 extra voxels keep every
+on the high view's existing lower cut. The open quench deck has a single
+level, supported 2 × 3 dark oak surface, not loose wood on two risers.
+Its 36 extra voxels keep every
 existing voxel, both sightlines, both habitat patches, and exactly the
 same terrain footprint. Four of the 10,064 column tops lose reciprocal
 dry access because of the wall/ribs. The signed tread, both old-road

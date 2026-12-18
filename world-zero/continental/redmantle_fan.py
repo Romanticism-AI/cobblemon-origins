@@ -111,8 +111,15 @@ def field(old,reserve,route,*,refined=False):
         # deflector, not a freestanding ring or fence across the draw.
         wall={(-1578,1952):('andesite','tuff_bricks'),
               (-1577,1952):('andesite','andesite','tuff_bricks'),
-              (-1576,1951):('andesite','tuff_bricks'),(-1575,1950):('andesite',),
-              (-1578,1953):('dark_oak_planks',),(-1577,1954):('dark_oak_planks',)}
+              (-1576,1951):('andesite','tuff_bricks'),(-1575,1950):('andesite',)}
+        # A coherent deck at one elevation, with an open front to the dry
+        # walk. The stone footing is level with the old natural slope,
+        # not a pair of isolated wood blocks stuck to separate risers.
+        for x,z in ((-1581,1953),(-1580,1953),(-1581,1954),(-1580,1954),
+                    (-1581,1955),(-1580,1955)):
+            start=tops[x,z]
+            req(92<=start<94,'quench platform is no longer supported by the new bank')
+            wall[x,z]=('andesite',)*(93-start)+('dark_oak_planks',)
         # Offset short quench ribs in the existing basin's west cut.
         # These splinter the silhouette without crossing old ground.
         strata={}

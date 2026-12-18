@@ -1,0 +1,20 @@
+{
+  "schema": "origins/broad-three-fields-native-compatibility-evidence/1",
+  "parentTerrainSha256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "terrainSha256": "2133b3bc46ba7038c3a30267c30eb8d48e1ee3af8ca611bd6a0b5a490c21a03e",
+  "stageSha256": "b80f45a5a2bbe9c057b7e6626541bf5681a147196c92c34430aea1397808cb81",
+  "receiptSha256": "1bc6e9ea79987baece79b5797cee48b39db226df1c864b6112459495a6f119b1",
+  "consoleSha256": "cd4c2891460d1c84e2607ffddd187b232512dce0b835c1c07a29be58d9e53ff5",
+  "runtime": "Minecraft 1.21.1 / Fabric Loader 0.20.1 / Fabric API 0.116.19+1.21.1 / Cobblemon 1.8.4",
+  "loadedBlockWitnesses": 70,
+  "activeCanonicalPacks": 18,
+  "closedOrAbsentGates": 35,
+  "cleanAllDimensionShutdown": true,
+  "temporaryWorldAndScopedEulaRemoved": true,
+  "joinedPlayers": 0,
+  "authenticatedPlayersVerified": false,
+  "wildEncountersVerified": false,
+  "walkVerified": false,
+  "localMinecraftServicesPublicKeyLookup": "name_resolution_failure",
+  "publicRelease": false
+}

@@ -33,3 +33,36 @@ protected-slot writer or synthetic depletion is needed. The dry plan
 verifies exact whole stocks and steps, but is not a native receipt.
 Wrong mode, missing scope, altered replacement and missing live approval
 must fail before EULA. No public, authenticated or Cobblemon claim.
+
+## V2 interruption evidence
+
+V1 was cut off by an executor interruption while the canonical first
+service was still in progress. Its raw process trace ends after two
+authentic Blackglass cuts (pick at 6 uses) and the first strike of the
+third node. No repair, final result, clean save or exit code was
+observed. V2 uses the identical play plan, a fresh exact disposable
+fixture, and will not resume either a V1 runtime save or a started V2.
+
+At live start only, V2 exclusively creates its protected progress
+directory. Independent durable create-new records are written after
+observed starting conditions, every naturally paid service milestone,
+completed harvests, grade actions, positive/negative repair checks and
+reconnect. Native times come from the owning game's clock and monotonic
+host timestamps are explicitly separate. The record hash chain survives
+process loss; no mutable progress record claims clean shutdown.
+Missing state means **not observed**, not an inferred failure/success.
+The started child PID is recorded only if proc identifies the Java
+executable, its exact fixture cwd, actual startup command, boot ID and
+process-start tick. On reconnect, compare those facts before taking any
+action; never retry or signal a possibly reused PID. A terminal pass
+requires the common runner's real stop request, exit, all-dimensions
+save, and protocol checks in the separate immutable final receipt.
+
+    node test_residual_fitting_progress.mjs
+
+The progress test exits an independent Node child without a terminal
+record, confirms preserved committed milestones and their hash chain,
+denies dirty resume and refuses a non-Java PID. No gameplay process is
+started. The fresh V2 dry wrapper writes no progress, EULA or gameplay
+receipt and rejects a wrong mode, pending journal and missing live
+approval before any launch.

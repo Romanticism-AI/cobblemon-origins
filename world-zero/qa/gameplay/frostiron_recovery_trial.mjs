@@ -1,3 +1,4 @@
+import {positionQuery,parseNativePosition,stableFrames,distance,WALL_MS,MAX_TICKS} from './frostiron_escrow_motion.mjs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
@@ -88,7 +89,7 @@ function ticks(bot,count) {
   })
 }
 
-export async function frostironRecovery({bot,rival,command,score,enable,check,waitUntil,confirmStance,escrow}) {
+export async function frostironRecovery({bot,rival,command,score,enable,check,waitUntil,confirmStance,escrow,consoleLine,logIndex,record}) {
   const who=bot.username
   const now=k=>score(who,k)
   const id=await now('owze_id')
@@ -185,6 +186,7 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
       await waitUntil(()=>ingot()===n&&ore()===6-2*n,'legitimate repeated native smithing')
     }
     await noChange(()=>order(3,'Use your own training Ingot'),'available Ingot supersedes recovery')
+    record('earnedAndSmelted',{genuineOre:6,ownIngots:3,wear:0,normalRepairPrecedence:true})
     // Consolidate normal slots through regular client clicks. Never write or spawn
     // a stack from the console. One dropped entity ×3 is the independent witness.
     await at(rival,escrow.passive_witness); await at(bot,escrow.toss)
@@ -223,20 +225,42 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
         rival.entity.position.distanceTo(savedWitness)<.035&&rival.entity.onGround&&
         p.distanceTo(bot.entity.position)>5&&counts(rival,'ingot')===0?e:false
     }
-    const ground=await waitUntil(parked,'same native UUID settled on exact originally audited support and body cells')
-    const anchored=ground.position.clone()
-    for(let i=0;i<3;i++){
-      await ticks(rival,4)
-      const frame=parked()
-      check(frame&&frame.position.distanceTo(anchored)<.035,'same UUID and exact stack across stable passive frames')
+    record('ordinaryTossObserved',{units:3,entityId,entityUuid:uuid,owner:id})
+    const clock=()=>score('#clock','owxfi_now')
+    const startTick=await clock(), deadline=Date.now()+WALL_MS
+    const accept=stableFrames(uuid,startTick,p=>inPocket(p,escrow))
+    async function nativeSample(timeout=1200){
+      const i=logIndex()
+      command(positionQuery(uuid))
+      const line=await consoleLine(i,l=>parseNativePosition(l)||l.includes('No entity was found'),
+        'native exact escrow UUID position',timeout)
+      const pos=parseNativePosition(line)
+      check(pos,'same exact escrow world entity still exists')
+      return {uuid,tick:await clock(),pos}
     }
-    function stillParked(){
-      const same=parked()
-      check(same&&same.position.distanceTo(anchored)<.035,'same untouched native UUID remained stably on exact audited original cells')
-      return {entityId,entityUuid:uuid,units:3,position:same.position.toArray(),owner:id,
+    // Wait for a qualifying window, not stability relative to the first
+    // inbound packet. The stationary frame chain is based on native Pos.
+    let frames=null
+    while(Date.now()<deadline&&!frames){
+      const sample=await nativeSample(Math.min(1200,Math.max(100,deadline-Date.now())))
+      if(sample.tick-startTick>MAX_TICKS)throw Error('native escrow tick window expired')
+      const observer=parked()
+      const agrees=observer&&distance(observer.position,sample.pos)<.075
+      const result=accept({...sample,pos:agrees?sample.pos:null})
+      if(result&&Date.now()<=deadline)frames=result
+      if(!frames)await ticks(rival,4)
+    }
+    check(frames,'bounded escrow stability never achieved')
+    const anchored=frames.at(-1).pos
+    async function stillParked(){
+      const sample=await nativeSample(), same=parked()
+      check(same&&inPocket(sample.pos,escrow)&&distance(sample.pos,anchored)<.035&&
+        distance(same.position,sample.pos)<.075,'same untouched UUID in stable native position and passive view')
+      return {entityId,entityUuid:uuid,units:3,position:[sample.pos.x,sample.pos.y,sample.pos.z],owner:id,
         passiveWitnessNoPickup:true,claimantOutsidePickup:true,notDestroyedOrSold:true}
     }
-    const witnessBefore=stillParked()
+    const witnessBefore=await stillParked()
+    record('stableEscrow',{...witnessBefore,frames})
     check(!ore()&&!ingot()&&await wear()===0,'no carried Ore or Ingot on stalled trainee; stock visibly remains in world')
     await noChange(()=>order(3,'two genuine Q2 Frostpine Timber'),'insufficient authentic Q2 stock')
     // Choose exactly enough Q2 for the test; the retained starter Timber may be any
@@ -254,15 +278,18 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
     await noChange(()=>order(3,'Triggered'),'accepted trigger out of venue does not debit')
     await at(bot,FORGE)
     check(qty()===4&&qty(2)===2,'exact price plus two real reserve Timber only')
-    stillParked()
+    await stillParked()
+    record('fundedGradeReserve',{authenticQ2:qty(2),verifiedTimber:qty(),stalledWear:await wear()})
     await order(3,'six supervised uses restored')
     check(await wear()===6&&await done()===id&&qty()===2&&qty(2)===0,'two exact Q2 debited, two kit inputs retained, 0→6')
+    record('paidRecovery',{authenticQ2Spent:2,verifiedTimberRetained:qty(),wear:await wear(),owner:id})
     await noChange(()=>order(3,'has been used.'),'one-time recovery replay refused')
     await metal(FACES[0],3)
     await metal(FACES[1],0)
     check(ore()===2&&!ingot()&&qty()===2,'recovered budget earns exactly two new Ore; same axe reserve')
     check(JSON.stringify(await stable())===sameStable,'no progression receipt, XP or authority changes')
-    const witnessAfter=stillParked()
+    const witnessAfter=await stillParked()
+    record('recoveredMining',{newOwnOres:ore(),wear:await wear(),escrow:witnessAfter})
     return {earnedOresBeforeRecovery:6,ordinarySmeltsBeforeRecovery:3,ordinaryOneWorldToss:3,
       exactEscrowBefore:witnessBefore,exactEscrowAfter:witnessAfter,
       authenticQ2Spent:2,remainingVerifiedTimber:2,newOwnedOres:2,recoveryWear:[0,6,3,0],

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 export const BASE='865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6'
 export const PACK='ORIGINS-Private-Rogue-L4-OFF.zip'
-export const PACK_SHA='a7d9e634882b9a5e655f52fa568d1374c95bcff81d0a0b54c97f4e4178df5d2a'
+export const PACK_SHA='d271b74dd2d5df6fefe6a2cf4c539020711f8cf04fe549915ee1a999bd36ae8e'
 const exact=Object.freeze({
   'ORIGINS-Canonical-Arrival-OFF.zip':'872386680739b16559e9d842c11d1b74400a7dce45331df92d269098bb06c97b',
   'ORIGINS-Canonical-Blackglass-Copper-OFF.zip':'7ffdf71aa3db2bd0f6f849b23a0ee3ac8a9921b43a79f62a360b5330752ffe83',
@@ -21,7 +21,7 @@ const exact=Object.freeze({
   'ORIGINS-Canonical-Tools-OFF.zip':'795be15eb27267a04643477bc9e2ec7cc8a58947a6b1ab7de711dad9311d25d3',
   'ORIGINS-Canonical-Workshops-OFF.zip':'aa667cb87629d17807f09ea460958f5e2d5eea213a35f1bd91bbd7dea41fb562',
   'ORIGINS-Iceglass-Observation-Private.zip':'b07f62da3cf09fbaa5982db24a681472a9e6f89df0e8dad6250d2a80dfcb7072',
-  'ORIGINS-Private-Rogue-L4-OFF.zip':'a7d9e634882b9a5e655f52fa568d1374c95bcff81d0a0b54c97f4e4178df5d2a',
+  'ORIGINS-Private-Rogue-L4-OFF.zip':'d271b74dd2d5df6fefe6a2cf4c539020711f8cf04fe549915ee1a999bd36ae8e',
 })
 export function verifyRogueL4Packs(hash,names,read){
   assert.equal(hash,BASE)
@@ -117,6 +117,8 @@ export async function rogueL4Native({a,b,command,enable,score,waitUntil,confirmS
     await sleep(200)
     assert.ok(c.bot.entity.position.distanceTo(before)<.01,'no denied movement')
     assert.equal((await read(c,'owst_cd'))??0,pre??0,'no denied cooldown')
+    for(const k of ['owrs4_pick','owrs4_out'])
+      assert.equal((await read(c,k))??0,0,'no retained private scratch after denial')
   }
   async function move(c,length,feedback,budget){
     await triggerReady(c)
@@ -132,6 +134,8 @@ export async function rogueL4Native({a,b,command,enable,score,waitUntil,confirmS
     assert.ok(Math.abs(c.bot.entity.position.distanceTo(before)-length)<.04)
     assert.deepEqual(Object.keys(c.bot.entity.effects).sort(),effects)
     assert.equal(await read(c,'owst_move'),1)
+    for(const k of ['owrs4_pick','owrs4_out'])
+      assert.equal(await read(c,k),0,'successful cast clears only private branch scratch')
     return {length:c.bot.entity.position.distanceTo(before),endpoint:c.bot.entity.position.toArray(),cooldownObserved:ticks}
   }
   assert.deepEqual(sweptWallHits(.625),[]);assert.ok(sweptWallHits(1).length)
@@ -161,7 +165,7 @@ export async function rogueL4Native({a,b,command,enable,score,waitUntil,confirmS
     const long=await move(b,1,ORDINARY,90)
     assert.deepEqual(await ledger(a),a0);assert.deepEqual(await ledger(b),b0)
     return {paidRogues:2,bothEarnedL4:true,off,short,long,blockedFullOnExactSweptWall:true,
-      shortSucceededSameWall:true,wrongScopeNoCooldown:true,restoredOrdinaryAir:true,
+      shortSucceededSameWall:true,wrongScopeNoCooldown:true,restoredOrdinaryAir:true,clearPrivateScratchOnDeniedAndSuccessfulCast:true,
       noAuthorityInventoryOrTalentWrites:true,sweptWallSampleIndices:sweptWallHits(1)}
   }finally{
     if(wallPlaced){command('setblock '+WALL.join(' ')+' minecraft:air');await terrain('air','restore disposable cell')}

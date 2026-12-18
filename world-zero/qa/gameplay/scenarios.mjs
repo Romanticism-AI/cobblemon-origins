@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 // Keep each focused scenario in one explicit allowlist. The normal full run
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
+  redmantleOnly: '--redmantle-broad-walk-only',
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
   outwashSurveyOnly: '--outwash-maintenance-survey-only',
   winnowOnly: '--winnow-walk-only',

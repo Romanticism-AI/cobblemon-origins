@@ -44,3 +44,25 @@ For actual command syntax, run
 `bash test_rogue_endpoint_offline.sh EXACT_PLATFORM_PACK PINNED_MOJANG_JAR`;
 it parses both complete commands from the same builder used by the runtime
 and requires the old malformed variant to fail on the official 1.21.1 parser.
+
+## V2 partial native result, V3 rechecked OFF variant
+
+V2 receipt SHA `4f0f9aa5be2faa5ee9b79809fc14ed2d09ca6da698c902f1a9648d7e7182abb2`;
+log `e84bb12d2c9a468e025c7f8e440d01ef1a4ea262993b92a29a348d3b8d4321fe`.
+Both the earned A/B profiles and disabled one-block baseline were observed
+by the real client and authoritative server witness. B was denied with the
+actual swept wall present, without movement or cooldown (native zero).
+The next invariant failed: blocked B retained private internal state
+`owrs4_pick=2` in the a7d9 V2 candidate. The test restored the original Air
+and reset both gates before all dimensions saved. A-short and unobstructed B
+did not run. The old V1/V2 receipts remain separate immutable historical results.
+
+V3 exact pack d271b74d… introduces a private wrapper around the unchanged
+original cast/short function code. After any early return from the child
+function, the wrapper clears temporary branch and return-status scores and
+preserves the original boolean. Only private scratch is touched by the new
+wrappers; the original role, talent/XP, movement, collision, cooldown, gate,
+and inventory logic is unchanged. The focused harness now requires both
+temporary scores to clear on denial and success. V3 passed nine source
+tests, the stock 1.21.1 command parser and four exact-fixture tests. It is
+staged fresh and not run. No combined mounting with a7d9 V2.

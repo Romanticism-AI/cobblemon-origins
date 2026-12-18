@@ -25,6 +25,11 @@ All named optional gameplay probes remain explicitly OFF by default.
   footprints differ by 1.66%. The remainder is reserved terrain, not
   constructed country. Long routes and similar footprints do not close
   the missing continuous landscapes, habitats or playable coverage.
+- [The expanded dry terrain](qa/BROAD-THREE-FIELDS-SEALED-DRY.md)
+  adds 41,508 columns in Coldroot, Fulgar and Redmantle. The exact optional
+  composition started on Fabric/Cobblemon with all 70 native block
+  witnesses and no players. New habitat layouts are not live populations,
+  and the separate still-water study is not part of this composition.
 - [Driftbreak Cornice](continental/DRIFTBREAK_CORNICE.md) adds two
   optional routes in the late Articuno candidate. The lower trail uses
   an open-sided lee refuge; the exposed trail follows the snowline.
@@ -40,6 +45,10 @@ All named optional gameplay probes remain explicitly OFF by default.
   membership. It compiles against the pinned game ABI and passes
   isolated cases; it is not registered, has never accepted an authenticated
   client and has not delivered a Pokémon.
+- The [optional workshop sprite resource pack](art/CANONICAL-WORKSHOP-ART.md)
+  binds six explicitly known item routes without changing distribution or
+  vanilla fallbacks. Literal inventory art and routing are offline
+  verified. Equipped poses and client rendering are still open.
 
 The existing short GitHub Actions workflow also contains the exact earned
 Priest Level 4 case, with real stock Vanilla gameplay and separate A/B

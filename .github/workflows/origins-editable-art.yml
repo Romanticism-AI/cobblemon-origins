@@ -124,3 +124,6 @@ jobs:
           export PYTHONPATH=world-zero/art
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
           python3 -m unittest test_bind_issued_workshop_materials test_redraw_common_wayfinding
+          # The private exact visual source bundle is not installed on CI.
+          # Public discovery verifies selector rejection without claiming a render.
+          python3 -m unittest test_bind_canonical_workshop_art

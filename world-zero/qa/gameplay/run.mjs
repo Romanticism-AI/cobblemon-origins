@@ -65,6 +65,7 @@ import { moraineEastReturn } from './moraine_east_return.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
 import { inspectResidual, RESIDUAL, MARKER as RESIDUAL_MARKER } from './residual_fitting_native.mjs'
+import { commitJson, JOURNAL as RESIDUAL_JOURNAL, observedJava, openResidualProgress } from './residual_fitting_progress.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { stormfernLease } from './stormfern_lease.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
@@ -89,6 +90,7 @@ import { prepareFrostpineWetFixture, frostpineWetDryApproach } from './frostpine
 import { frostpineSurfaceMarker } from './frostpine_surface_marker.mjs'
 import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
+import {verifyRedmantle,redmantleWalk} from './redmantle_walk.mjs'
 import { verifyWaterworks,waterworksNative,PACK as WATERWORKS_PACK } from './waterworks_native.mjs'
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
@@ -108,7 +110,7 @@ import { verifyPrivateTwoBanks, requireTwoWalks } from './private_two_banks.mjs'
 import { verifySplitreedPlan, splitreedWalk } from './splitreed_native.mjs'
 import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
-const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
+const { rawRoot, output, mode, focused, redmantleOnly, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, talentTriadOnly, priestOnly,
   priestAidOnly, priestAidTalentOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
@@ -139,6 +141,8 @@ const usesKilnward=kilnwardOnly||threeExpansionsOnly
 const nativeMarkerExists=n=>{
   try { lstatSync(input(n));return true } catch(e) {if(e.code!=='ENOENT')throw e;return false}
 }
+const redmantlePlan=verifyRedmantle({selected:redmantleOnly,rootHash:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const waterworksPlan=verifyWaterworks({selected:waterworksOnly,rootHash:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const blackglassLatchPlan=verifyBlackglassLatch({selected:blackglassLatchOnly,source:hash,world,exists:nativeMarkerExists,
@@ -211,7 +215,7 @@ assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/
   leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
 if(waterworksPlan) assert.ok(!usesSixGeometry&&!combinedMoltres&&!bucklerOnly&&!bucklerMaintenanceOnly,
   'Waterworks has its own separately pinned twelve-field geometry; no six-field modes may overlap')
-const sixNative=waterworksPlan?null:verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
+const sixNative=(waterworksPlan||redmantlePlan)?null:verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 if(!bucklerMaintenanceOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${BUCKLER_MAINTENANCE_PACK}`)),{code:'ENOENT'},'maintenance pack must stay out of the default fixture')
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
@@ -231,6 +235,8 @@ if(residualOnly) {
   assert.ok(moltresServiceOnly&&focused&&!combinedMoltres&&!reserveOnly&&!migrationOnly,'exact single Moltres service case required')
   assert.ok(process.env.ORIGINS_RESIDUAL_DRY==='1'||process.env.ORIGINS_RESIDUAL_DISPOSABLE_EULA==='explicitly-accepted',
     'separate approval required for this native residual fixture')
+  assert.ok(!nativeMarkerExists(RESIDUAL_JOURNAL)&&!nativeMarkerExists('banned-players.json')&&
+    !nativeMarkerExists('versions')&&!nativeMarkerExists('libraries'),'Residual V2 never resumes a dirty world')
   residualPreflight=inspectResidual(root,hash)
 } else if(combinedMoltres) {
   assert.ok(reviewedSixNativeOnly&&!reserveOnly&&!migrationOnly)
@@ -448,10 +454,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-if (!usesSixGeometry&&!waterworksPlan) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!usesSixGeometry&&!waterworksPlan&&!redmantlePlan) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),usesSixGeometry || waterworksOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),usesSixGeometry || waterworksOnly || redmantleOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -463,7 +469,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),usesSixGeometry || waterworksOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),usesSixGeometry || waterworksOnly || redmantleOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -789,6 +795,14 @@ if(waterworksOnly) {
   }
   assert.equal(process.env.ORIGINS_WATERWORKS_EULA,'fixture-approved','explicit approval of this disposable native fixture required')
 }
+if(redmantleOnly) {
+  if(process.env.ORIGINS_REDMANTLE_DRY==='1') {
+    console.log(JSON.stringify({geometry:redmantlePlan.geometry,exactVanillaPacks:17,exactRegions:42,
+      edgesEachDirection:redmantlePlan.rows.length-1,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_REDMANTLE_EULA,'fixture-approved','explicit fixture authorization required')
+}
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -800,15 +814,24 @@ const settings = {
   'enable-rcon': false, 'enable-query': false, 'gamemode': 'adventure', 'force-gamemode': true,
   'level-name': world, 'max-players': 3, 'view-distance': 5, 'simulation-distance': 3,
 }
+const residualProgress=residualOnly?openResidualProgress(root,hash):null
+if(residualProgress) residualProgress('fresh-fixture-validated',{...residualPreflight,nativeServerStarted:false})
 writeFileSync(input('server.properties'), Object.entries(settings).map(([k, v]) => `${k}=${v}\n`).join(''))
 writeFileSync(input('eula.txt'), 'eula=true\n', { flag: 'wx' })
 const shutdownDiagnostics = []
+let residualLaunchObservation=null, residualEvidenceError=null
+if(residualProgress) residualProgress('launch-requested',{transport:'loopback-disposable-offline'})
 let java, done, exit, processError, lines
 function launchServer() {
   const cp = spawn('java', ['-Xms600m', '-Xmx2300m', '-jar', 'server.jar', 'nogui'], {
     cwd: root, stdio: ['pipe', 'pipe', 'pipe'],
   })
   java=cp
+  if(residualProgress) cp.once('spawn',()=>{
+    residualLaunchObservation=observedJava(cp.pid,root)
+    try { residualProgress('java-spawn-observed',{java:residualLaunchObservation,pidNotInferred:true}) }
+    catch(error) { residualEvidenceError=error }
+  })
   exit=undefined
   processError=undefined
   const epochLines=[]
@@ -863,6 +886,12 @@ function command(line) {
       'overlap forbids operator item or XP edits')
     assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
       'overlap forbids operator player stat edits')
+  }
+  if(residualOnly) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|gamemode|tag|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
+      'Residual V2 refuses console material/profile grants')
+    assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
+      'Residual V2 refuses all console changes to individual ledgers')
   }
   if(rogueL4Only) {
     assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|tag|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
@@ -1005,6 +1034,11 @@ try {
       'Fulgar QA overlay must have no unresolved advancement or function')
   }
   assert.ok(!lines.some(line => line.includes('Failed to load function')), 'Vanilla fixture has unresolved functions')
+  if(residualProgress) {
+    if(residualEvidenceError) throw residualEvidenceError
+    residualProgress('server-ready-observed',{confirmedNativeReady:true,
+      java:residualLaunchObservation??observedJava(java?.pid,root),pidNotInferred:true})
+  }
   if (frostpineWetOnly) {
     receipt.checks.frostpineMeltwater = await prepareFrostpineWetFixture({command,score,check:assert.ok,waitUntil,logIndex:()=>lines.length,consoleLine})
     receipt.checks.frostpineMeltwater.fixtureSha256=wetFixtureHash
@@ -1275,8 +1309,15 @@ try {
     if(forgeTrainingOnly) {
       receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length,capacityControl:!frostironRecoveryOnly})
       if(frostironTrainingOnly) receipt.checks.frostiron=await frostironTraining({...ctx,bot:leader.bot,rival:witness.bot})
-      if(frostironRecoveryOnly) receipt.checks.frostironRecovery=await frostironRecovery(
-        {...ctx,bot:leader.bot,rival:witness.bot,escrow:recoveryEscrow})
+      if(frostironRecoveryOnly) {
+        const progress=receipt.checks.frostironRecoveryProgress={}
+        const record=(stage,facts)=>{
+          assert.ok(!Object.hasOwn(progress,stage),'one native receipt per partial stage')
+          progress[stage]=facts
+        }
+        receipt.checks.frostironRecovery=await frostironRecovery(
+          {...ctx,bot:leader.bot,rival:witness.bot,escrow:recoveryEscrow,consoleLine,logIndex:()=>lines.length,record})
+      }
       await quitBot(leader.bot,leader.bot.username)
       const again=joinBot(leader.bot.username)
       await again.awaiting(()=>again.spawned(),'qualified owner reconnected')
@@ -1319,10 +1360,10 @@ try {
     const [username, , , home] = realms[2]
     const { bot } = await adopt(...realms[2])
     if(residualOnly) {
-      receipt.scope='private-residual-fitting-v1'
+      receipt.scope='private-residual-fitting-v2'
       receipt.checks.residualFitting={...residualPreflight,
         ...await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,
-          residualProof:true,noOperatorItems:true,consoleLine,logIndex:()=>lines.length})}
+          residualProof:true,residualProgress,noOperatorItems:true,consoleLine,logIndex:()=>lines.length})}
       command('function origins_canonical_blackglass:operator/disarm')
       await enable('origins_canonical_tool_issue:operator/disarm')
       await enable('origins_canonical_contract:operator/disarm_onboarding')
@@ -1345,6 +1386,8 @@ try {
         .reduce((n,i)=>n+i.count,0),2,'both retained real Copper units persist after rejoin')
       assert.equal(again.bot.inventory.items().some(i=>i.componentMap?.get('custom_model_data')?.data===423244),false)
       receipt.checks.residualFitting.persistedOnReconnect=true
+      residualProgress('reconnect-ledger-observed',{level:3,xp:3,uses:12,authenticCopper:2,issuedPick:true,
+        recipeStockConsumed:true})
     }
     else receipt.checks.moltresFirstService.persistedOnReconnect = true
     if (moltresExpeditionOnly) {
@@ -2043,6 +2086,11 @@ try {
       ...await crownTraverse({...ctx,holder:held.bot,runner:running.bot,rows:crownRows})}
     for(const b of [held.bot,running.bot]) await quitBot(b,b.username)
   }
+  if(redmantleOnly) {
+    const actor=await adopt(...realms[2])
+    receipt.checks.redmantle=await redmantleWalk({bot:actor.bot,rows:redmantlePlan.rows,command,score,check:assert.ok,waitUntil,confirmStance})
+    await quitBot(actor.bot,actor.bot.username)
+  }
   if(waterworksOnly) {
     const actor=await adopt(...realms[0])
     let {bot}=actor
@@ -2513,7 +2561,13 @@ try {
   const transportPassed = receipt.protocolDiagnostics.unexpectedPartialReads === 0
   if (!transportPassed && !receipt.error) receipt.error = 'Bot transport discarded unexpected Minecraft packet types'
   receipt.passes = success && receipt.cleanStop && transportPassed
-  writeFileSync(resolve(output), JSON.stringify(receipt, null, 2) + '\n')
+  if(residualProgress) {
+    const full=commitJson(resolve(output),receipt)
+    residualProgress('terminal-native-result',{receiptSha256:full,passes:receipt.passes,
+      cleanStop:receipt.cleanStop,allDimensionsSaved:shutdownDiagnostics.every(d=>d.allDimensionsSaved),
+      processDiagnostics:shutdownDiagnostics.map(d=>({code:d.code,signal:d.signal,stopRequested:d.stopRequested})),
+      error:receipt.error??null})
+  } else writeFileSync(resolve(output), JSON.stringify(receipt, null, 2) + '\n')
   console.log(JSON.stringify(receipt))
   process.exitCode = receipt.passes ? 0 : 1
 }

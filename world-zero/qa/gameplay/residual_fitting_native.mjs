@@ -33,7 +33,7 @@ export function inspectResidual(root, source) {
   for(const [p,pin] of Object.entries(files)) assert.equal(sha(read(p)),pin,p)
   const trial=JSON.parse(read('Trial-Verification.json'))
   const marker=JSON.parse(read(MARKER))
-  assert.deepEqual(marker,{archiveSha256:STOCK,replacementSha256:RESIDUAL,scope:'residual-fitting-v1',off:true})
+  assert.deepEqual(marker,{archiveSha256:STOCK,replacementSha256:RESIDUAL,scope:'residual-fitting-v2',off:true})
   assert.equal(trial.all_default_gates_unarmed,true)
   const packs=trial.packs.filter(p=>p!=='ORIGINS-Field-Signs-OFF.zip').sort()
   assert.equal(packs.length,17)

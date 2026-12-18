@@ -50,13 +50,15 @@ class Redmantle(unittest.TestCase):
             with ZipFile(root/'rev'/'Redmantle-Fan-Private.zip') as z:
                 _,new=read(z.read(REGION),REGION_SHAPE)
                 s=json.loads(z.read('Redmantle-Fan-Proof.json'))
-            self.assertEqual(s['candidateRegion'],'7d970db2846f5b53cee2160a3779525b3cf1276fe80a827501241f05633e43e8')
+            self.assertEqual(s['candidateRegion'],'ad1250cd6739cbeb28b9e46ae6dfa70748f6f92fada214b9f00c2ceb55877210')
             self.assertEqual(r['nativeFootAffordances'],s['nativeFootAffordances'])
             self.assertEqual({t[::2] for t in old},{t[::2] for t in new})
             self.assertTrue(all(new.get(k)==v for k,v in old.items()))
             self.assertEqual(new.keys()-old.keys(),
                 {tuple(p) for p in s['privateVisualRefinement']['newSculptedBlocks']})
-            self.assertEqual(len(new)-len(old),30)
+            self.assertEqual(len(new)-len(old),36)
+            self.assertEqual({p for p in new.keys()-old.keys() if new[p]=='dark_oak_planks'},
+                             {(x,94,z) for x in (-1581,-1580) for z in range(1953,1956)})
 
 if __name__=='__main__':
     unittest.main()

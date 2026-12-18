@@ -39,7 +39,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,maintenanceProof=false,residualProof=false,enable,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,maintenanceProof=false,residualProof=false,residualProgress,enable,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
   check(['QAMoltres','QACrownRunner'].includes(actor),'reviewed Moltres QA actor only');
   const BOT=actor;
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
@@ -78,6 +78,16 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   await waitUntil(()=>count('wooden_pickaxe',423232)===1,'one genuine issued Ashford Pick');
   await bot.equip(inventory('wooden_pickaxe',423232)[0],'hand');
   await waitUntil(()=>Boolean(bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232)),'genuine Ashford Pick main hand');
+  const seen=async(phase,extra={})=>{
+    if(!residualProof || !residualProgress) return
+    const wear=await current('owrh_uses3'), level=await current('owzp_lv'), xp=await current('owzp_xp')
+    const raw=[grade(1),grade(2),grade(3)]
+    const now=await score('#global','owxb_now')
+    check(Number.isSafeInteger(now)&&now>=0,'authoritative native progress clock')
+    residualProgress(phase,{wear,level,xp,observedCopperByGrade:raw,observedRivets:rivet(),
+      observedFittings:fitting(),...extra},now)
+  }
+  await seen('issued-tool-observed')
   let unissuedToolDenied = null;
   async function mine(site, expectedOre, remainingUses) {
     const point=marker(site),holder='#'+site.id;
@@ -125,6 +135,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       const due=await score(holder,'owxb_due')
       return due===0||(due!==null&&(await score('#global','owxb_now'))>=due)
     },'natural renewal for the distinct paid order',75000)
+    await seen('gather-attempt-ready',{site:site.id})
     await strike();
     await waitUntil(async ()=>(await score(holder,'owxb_hits'))===1,'first real mining strike recorded');
     const accepted=await score(holder,'owxb_last');
@@ -141,6 +152,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await strike();
     await want('owrh_uses3',remainingUses);
     await waitUntil(()=>ore()===expectedOre,`genuine Blackglass Copper received at ${site.id}`);
+    await seen('genuine-cut-observed',{site:site.id,authenticTotalCopper:ore()})
     if(unissuedToolDenied && expectedOre===1 && remainingUses===9) {
       unissuedToolDenied.realIssuedToolRetry=true;
     }
@@ -156,10 +168,13 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await trigger('owxw_contract',1,'first service circuit');
     await trigger('owxw_contract',2,'Follow the road');
     await stage(1,1,0,0);
+    await seen('first-service-accepted')
     await at(CONTRACT_POINTS.approach);
     await stage(2,2,1,1);
+    await seen('paid-route-approach')
     await at(CONTRACT_POINTS.margin);
     await stage(3,2,2,1);
+    await seen('paid-route-margin')
   }
   for(let j=0;j<DEPOSITS.length;j++) await mine(DEPOSITS[j],j+1,12-3*(j+1));
   check(grade(1)===2&&grade(2)===1&&grade(3)===0,'actual harvest yielded two Q1 and one Q2 tagged copper');
@@ -171,6 +186,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   await waitUntil(()=>grade(1)===0&&grade(2)===1&&ore()===1&&rivet()===1,'cheapest two Q1 copper consumed; genuine Q2 retained');
   await want('owrp_3_black',1);
   await want('owrp_rank3',1);
+  await seen('first-q1-rivet-paid')
   await trigger('owrp_input',41,'Need 2 authentic Blackglass Copper Q1 or better.');
   check(ore()===1&&rivet()===1&&await current('owrp_3_black')===1,'insufficient-stock response preserves inventory and practice');
   // Fill only genuinely empty normal inventory slots. The ore and rivet
@@ -203,6 +219,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   await want('owrp_rank3',2);
   check(await current('owrp_3_black')===1&&await current('owrh_uses3')===3,'Artisan did not advance Blacksmith or repair the pick');
   check(await current('owzp_xp')===xp&&await current('owzp_lv')===lv,'crafts did not mint class XP or levels');
+  await seen('first-q1-fitting-paid')
   await bot.equip(inventory('copper_ingot',423244)[0],'off-hand');
   await waitUntil(()=>bot.inventory.slots[45]?.componentMap?.get('custom_model_data')?.data===423244,
     'genuinely crafted Cistern Fitting equipped offhand');
@@ -222,6 +239,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await want('owxw_xp_step',3);
     await want('owrh_uses3',10);
     await waitUntil(()=>fitting()===0,'one genuine fitting spent by the first-service order');
+    await seen('first-service-completed')
     await trigger('owxw_contract',3,'Triggered [owxw_contract]');
     await stage(4,3,3,2);
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
@@ -245,6 +263,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
         await trigger('owrp_input',42,'Blackglass Rivet Q2 crafted.')
         await waitUntil(()=>rivet()===1&&Boolean(composedItem(423243,2))&&grade(2)===1,'two Q2 debited under original Rivet guard');
         check(grade(1)===stockCount,'retained every clean Q1 Copper reserve');
+        await seen('q2-rivet-paid',{authenticQ2Rivet:true})
         await trigger('owrp_input',52,'Cistern Fitting Q2 crafted.')
         await waitUntil(()=>fitting()===1&&Boolean(composedItem(423244,2))&&rivet()===0&&grade(2)===0,
           'the exact paid Q2 Rivet and third authentic Q2 Copper produced one Q2 Fitting');
@@ -254,6 +273,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
         check(grade(1)===stockCount&&ore()===stockCount,'the original Rivet reserve was not spent by mixed-grade shortcuts');
         await bot.equip(composedItem(423244,2),'off-hand')
         await waitUntil(()=>directlyHeld(bot.inventory.slots[45],423244,2),'native exact Q2 Fitting in offhand');
+        await seen('q2-fitting-paid-and-equipped',{authenticQ2Fitting:true})
       }
       for(let i=0;i<3;i++) await mine({...DEPOSITS[i],grade:2},i+2,residualPlan.firstPaidCuts[i]);
       await q2s(1,1)
@@ -276,6 +296,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await waitUntil(()=>!bot.heldItem,'empty unqualified native main hand')
       await trigger('owrp_input',92,'Hold the matching tool in your main hand.')
       same(await snap(),wearOne,'no eligible worn tool leaves stock and wear unchanged')
+      await seen('residual-denials-observed',{cannotMine:true,wrongGrade:true,wrongWearer:true})
       await bot.equip(originalPick(),'hand')
       await waitUntil(()=>bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232),'re-equip actual issued pick')
       await trigger('owrp_input',92,'One Cistern Fitting Q2 spent. Your Ashford Pick is back to 12 uses.')
@@ -283,17 +304,20 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await waitUntil(()=>fitting()===0,'confirmed one genuine Q2 debit')
       same((await ledger()).slice(1),wearOne[0].slice(1),'recovery never grants class or profession rank')
       check(ore()===1&&grade(1)===1&&rivet()===0,'stuck-wear recovery did not grant or touch reserved raw stock');
+      await seen('paid-residual-repair-observed',{priorUses:1,restoredUses:12})
       for(let i=0;i<3;i++) await mine({...DEPOSITS[i],grade:2},i+2,residualPlan.secondPaidCuts[i]);
       await q2s(3,1)
       const wearThree=await snap()
       await trigger('owrp_input',92,'Wait until the tool has at least 12 uses of wear. No item spent.')
       same(await snap(),wearThree,'premature Q2 repair at exactly three uses preserves the fitting, stock and practice')
+      await seen('three-use-early-denial-observed')
       await mine({...DEPOSITS[0],grade:2},2,0)
       await at(HOME)
       await trigger('owrp_input',92,'Used one prepared item.')
       await want('owrh_uses3',12)
       await waitUntil(()=>fitting()===0,'original paid zero-wear Q2 service unchanged')
       check(ore()===2&&grade(1)===1&&grade(2)===1&&rivet()===0,'only one final legitimate mined Copper added')
+      await seen('canonical-zero-repair-observed',{priorUses:0,restoredUses:12})
       return {paidFirstService:true,postServiceWear:10,renewedAuthenticHarvests:7,realQ2FittingsPaid:2,
         provenResidualWear:1,negativeWrongGrade:true,negativeWrongWearer:true,negativeAtThree:true,
         rawQ1ReservePreserved:true,oneCutAllowedAtThree:true,originalZeroPath:true,restoredTo:12,
