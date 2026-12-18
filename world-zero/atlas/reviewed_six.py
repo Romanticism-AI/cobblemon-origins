@@ -10,6 +10,7 @@ from offline_anvil import parse_chunk
 from PIL import Image
 from topography import material_rgb
 from resource_layers import points, validate
+import hunt_layers
 
 GEOMETRY='c3397bf0191f4839b7a52561191ab48457960c504cfee77deac7ee6ec09c3664'
 REHEARSAL='55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453'
@@ -20,15 +21,24 @@ def read_pin(path,expected):
     if sha(data)!=expected: raise ValueError('unreviewed input: '+str(path))
     return data
 
-def raster(geometry, expansion=None, resources=()):
+def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_channels=None, articuno_hollows=None):
     raw=read_pin(geometry,GEOMETRY)
     cols={}
     probes={}
-    for node in resources:
+    overlay,fields,owners,reserve=expansion or ({},[],{}, {})
+    hunts=[]
+    if zapdos_ledger or moltres_channels or articuno_hollows:
+        with ZipFile(io.BytesIO(raw)) as z:
+            base_pins={k:v['sha256'] for k,v in json.loads(z.read('geometry-receipt.json'))['regions'].items()}
+        final_pins={**base_pins,**{n:sha(r[0]) for n,r in overlay.items()}}
+        signed=set(final_pins.values())
+        if zapdos_ledger: hunts.extend(hunt_layers.zapdos(zapdos_ledger,signed))
+        if moltres_channels: hunts.extend(hunt_layers.moltres(moltres_channels,signed))
+        if articuno_hollows: hunts.extend(hunt_layers.articuno(articuno_hollows,signed))
+    for node in [*resources,*hunts]:
         for x,y,z in node['witness']:
             probes.setdefault((x//16,z//16),set()).add((x,y,z))
     observed={};baseline_observed={}
-    overlay,fields,owners,reserve=expansion or ({},[],{}, {})
     with ZipFile(io.BytesIO(raw)) as z:
         regions=json.loads(z.read('geometry-receipt.json'))['regions']
         blocks=0
@@ -56,7 +66,7 @@ def raster(geometry, expansion=None, resources=()):
                 for p in required:
                     x,y,z0=p
                     material=b.get((x%16,y,z0%16))
-                    if material is not None: observed[p]=material.removeprefix('minecraft:')
+                    observed[p]=material.removeprefix('minecraft:') if material is not None else None
                     material=original_blocks.get((x%16,y,z0%16))
                     if material is not None: baseline_observed[p]=material.removeprefix('minecraft:')
                 for (x,y,z0),m in b.items():
@@ -70,6 +80,11 @@ def raster(geometry, expansion=None, resources=()):
         raise ValueError("Pinned terrain route lies off the saved surface")
     report={"resources":validate(resources,baseline_observed)} if resources else {}
     if resources and fields: validate(resources,observed)
+    if hunts:
+        for h in hunts:
+            if any((x,z) not in cols for x,y,z in h['paths'][0]):
+                raise ValueError('Hunt withdrawal is not entirely on authored terrain')
+        report['huntSurvey']=hunt_layers.validate(hunts,observed)
     if fields:
         from expansion_inputs import counts
         report.update(fields=fields,reserveCells=reserve,authoredColumnsByRealm=counts(cols,owners,reserve))
@@ -107,6 +122,9 @@ def main():
     p.add_argument('--kettlecut',type=Path)
     p.add_argument('--slagveil',type=Path)
     p.add_argument('--rainwake',type=Path)
+    p.add_argument('--zapdos-hunt-ledger',type=Path)
+    p.add_argument('--moltres-hunt-coverage',type=Path)
+    p.add_argument('--articuno-hunt-coverage',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
@@ -116,6 +134,7 @@ def main():
     if a.kettlecut and not a.leegrass: p.error('--kettlecut expects the exact edition including Leegrass')
     if a.slagveil and not a.kettlecut: p.error('--slagveil expects all exact earlier fields')
     if a.rainwake and not a.slagveil: p.error('--rainwake expects all exact earlier fields')
+    if (a.zapdos_hunt_ledger or a.moltres_hunt_coverage or a.articuno_hunt_coverage) and not a.rainwake: p.error('hunt survey needs the ten-field edition')
     expansion=None
     if a.expansion:
         from expansion_inputs import load
@@ -123,7 +142,10 @@ def main():
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)
-    terrain,probe,meta=raster(a.geometry,expansion,resources)
+    led=read_pin(a.zapdos_hunt_ledger,hunt_layers.ZAPDOS_LEDGER) if a.zapdos_hunt_ledger else None
+    mol=read_pin(a.moltres_hunt_coverage,hunt_layers.MOLTRES_COVERAGE) if a.moltres_hunt_coverage else None
+    ice=read_pin(a.articuno_hunt_coverage,hunt_layers.ARTICUNO_COVERAGE) if a.articuno_hunt_coverage else None
+    terrain,probe,meta=raster(a.geometry,expansion,resources,led,mol,ice)
     meta['waypoints']=waypoints+meta.get('fields',[]);meta['rehearsal']=REHEARSAL
     inset=read_pin(a.frostpine_inset,'46ce9d5e73031a5d712dfb02238af001ba17e90cae388133485f421a7fc781d2') if a.frostpine_inset else None
     meta['frostpineInset']=bool(inset)

@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url'
 import {once} from 'node:events'
 import {setTimeout as delay} from 'node:timers/promises'
 
-const [folder,preview]=process.argv.slice(2)
+const [folder,preview,huntCount]=process.argv.slice(2)
 assert.ok(folder,'usage: node test_resource_browser.mjs EXTRACTED_ATLAS [SCREENSHOT]')
 const temp=await mkdtemp(join(tmpdir(),'origins-atlas-browser.'))
 const chrome=spawn(process.env.ORIGINS_CHROMIUM||'chromium',['--headless','--no-sandbox',
@@ -100,6 +100,41 @@ try {
   await filter('search','not-a-saved-site')
   assert.equal(await rowCount(),0)
   assert.ok(await evaluate("document.querySelector('#list').textContent.includes('No matching')"))
+  if(huntCount){
+    const n=Number(huntCount), hunts=await evaluate('ORIGINS.huntSurvey')
+    assert.equal(hunts.length,n)
+    assert.ok(hunts.every(h=>h.startsOff&&!h.playerTested&&!h.battleTested&&h.paths[0].length===h.retreatDryEdges+1))
+    await evaluate("document.querySelector('#clear').click()")
+    assert.equal(await evaluate("document.querySelector('#hunts').checked"),false)
+    await until(()=>evaluate("document.querySelector('canvas').dataset.huntSurveys==='0'"),'separate hunt layer hidden initially')
+    assert.equal(await evaluate(`document.querySelector('#category option[value="hunt survey"]').textContent`),'Signed hunt survey')
+    await filter('category','hunt survey')
+    assert.equal(await rowCount(),n)
+    await filter('realm','moltres')
+    assert.equal(await rowCount(),2)
+    await filter('search','Rhyhorn')
+    assert.equal(await rowCount(),1)
+    const touchHunt=await evaluate(`(()=>{const b=document.querySelector('#list button');b.scrollIntoView({block:'nearest'});
+    const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`)
+    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchHunt]})
+    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    await until(()=>evaluate("document.querySelector('#detail').textContent.includes('Rhyhorn L3')&&document.querySelector('#detail').textContent.includes('4 steps to Upper Split Weir Trail')&&document.querySelector('#detail').textContent.includes('no live hunt or battle verified')"),'touch selects scoped true retreat')
+    if(n===6){
+      await filter('realm','articuno')
+      await filter('search','Chingling')
+      assert.equal(await rowCount(),1)
+      await evaluate("document.querySelector('#list button').click()")
+      assert.ok((await evaluate("document.querySelector('#detail').textContent")).includes('2 steps to Ridge Traverse'))
+    }
+    await filter('realm','zapdos')
+    await filter('search','Pidgey')
+    assert.equal(await rowCount(),1)
+    await evaluate("document.querySelector('#list button').click()")
+    assert.ok((await evaluate("document.querySelector('#detail').textContent")).includes('204 dry approach steps'))
+    await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
+    await until(()=>evaluate(`document.querySelector('canvas').dataset.huntSurveys==='${n}'`),'toggle displays just signed markers')
+    console.log(`Signed hunt survey: ${n} private sites, explicit OFF, filter by realm/species, touch, dry retreat lengths and independent toggle.`)
+  }
   assert.deepEqual(errors,[])
   console.log('Actual network-blocked file:// Chromium desktop and mobile: category/realm/search facets, nine exact sites, three initial groups, real canvas cluster click, mobile touch, reset, no overflow or JS exceptions.')
 } finally {

@@ -115,7 +115,11 @@ public final class WildDropEndObserver {
 
     private Optional<Observation> inspect(Object event) throws ReflectiveOperationException {
         if (!yes(event,"isPvW") || !(call(event,"getResult") instanceof Enum<?> result)
-                || !result.name().equals("VICTORY")) return Optional.empty();
+                || !result.name().equals("VICTORY")
+                || !Boolean.FALSE.equals(call(event,"getWasCapture"))
+                || !Boolean.FALSE.equals(call(event,"getWasForfeit"))
+                || !Boolean.FALSE.equals(call(event,"getWasFled"))
+                || !Boolean.FALSE.equals(call(event,"getWasStopped"))) return Optional.empty();
         Object battle = call(event,"getBattle");
         UUID battleId = uuid(battle,"getBattleId");
         if (battleId == null || !yes(battle,"isPvW")

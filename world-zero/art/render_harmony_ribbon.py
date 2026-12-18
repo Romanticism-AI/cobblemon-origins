@@ -28,7 +28,7 @@ def box_face(a,b,side):
     }[side]
 
 
-def geometry(model,material):
+def geometry(model,material,art_name='Harmony Ribbon'):
     vertices=[];quads=[];uv=[]
     for part in model['elements']:
         for side in SIDES:
@@ -40,13 +40,13 @@ def geometry(model,material):
                 v.reverse();uvs.reverse()
             n=len(vertices)
             vertices.extend(v);quads.append(tuple(range(n,n+4)));uv.extend(uvs)
-    mesh=bpy.data.meshes.new('Harmony Ribbon: exact authored faces')
+    mesh=bpy.data.meshes.new(art_name+': exact authored faces')
     mesh.from_pydata(vertices,[],quads)
     mesh.update()
     data=mesh.uv_layers.new(name='Minecraft per-face atlas UV')
     for loop,point in zip(data.data,uv,strict=True):
         loop.uv=point
-    ob=bpy.data.objects.new('Harmony Ribbon',mesh)
+    ob=bpy.data.objects.new(art_name,mesh)
     bpy.context.collection.objects.link(ob)
     mesh.materials.append(material)
 
@@ -63,11 +63,13 @@ def area(point,energy,color,size):
     aim(obj,(0,0,0))
 
 
-def run(package,out):
+def run(package,out,*,prefix=PREFIX,asset_id='harmony_ribbon',art_name='Harmony Ribbon',
+        family='F010',schema='origins/harmony-ribbon-art-candidate/1',
+        review_schema='origins/harmony-ribbon-blender-review/1'):
     if not bpy.app.background:
         raise SystemExit('Use a separate --background process; never reset an open Blender scene.')
-    model_path=PREFIX+'/models/item/harmony_ribbon.json'
-    texture_path=PREFIX+'/textures/item/harmony_ribbon.png'
+    model_path=f'{prefix}/models/item/{asset_id}.json'
+    texture_path=f'{prefix}/textures/item/{asset_id}.png'
     limits={'Art-Candidate-Proof.json':4096,model_path:100_000,texture_path:16_000}
     inputs={}
     with ZipFile(package) as archive:
@@ -77,15 +79,15 @@ def run(package,out):
                 raise ValueError('Missing, duplicated or oversized candidate member: '+name)
             inputs[name]=archive.read(records[0])
     identity=json.loads(inputs['Art-Candidate-Proof.json'])
-    if (identity.get('schema')!='origins/harmony-ribbon-art-candidate/1'
-            or identity.get('family')!='F010' or identity.get('item')!='Harmony Ribbon'
+    if (identity.get('schema')!=schema
+            or identity.get('family')!=family or identity.get('item')!=art_name
             or identity.get('purely_artistic') is not True or identity.get('item_issued') is not False):
-        raise ValueError('Require the exact read-only Harmony Ribbon candidate format')
+        raise ValueError('Require the exact read-only art candidate format')
     model=json.loads(inputs[model_path])
     out.mkdir(parents=True,exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     with TemporaryDirectory() as tmp:
-        texture=Path(tmp)/'harmony_ribbon.png'
+        texture=Path(tmp)/(asset_id+'.png')
         texture.write_bytes(inputs[texture_path])
         material=bpy.data.materials.new('Original pixel atlas · matte preview')
         material.use_nodes=True
@@ -96,7 +98,7 @@ def run(package,out):
         bsdf.inputs['Roughness'].default_value=.88
         bsdf.inputs['Specular IOR Level'].default_value=.26
         material.node_tree.links.new(texture_node.outputs['Color'],bsdf.inputs['Base Color'])
-        geometry(model,material)
+        geometry(model,material,art_name)
         scene=bpy.context.scene
         scene.world=bpy.data.worlds.new('Quiet dark review background')
         scene.world.use_nodes=True
@@ -128,7 +130,7 @@ def run(package,out):
             bpy.ops.render.render(write_still=True)
         (out/'README.txt').write_text(
             'Rendered from the exact Java item cubes and pixel atlas. Studio lights and camera; not a Minecraft screenshot or held-pose review.\n')
-        report={'schema':'origins/harmony-ribbon-blender-review/1',
+        report={'schema':review_schema,
                 'candidate_sha256':sha256(package.read_bytes()).hexdigest(),
                 'model_sha256':sha256(inputs[model_path]).hexdigest(),
                 'texture_sha256':sha256(inputs[texture_path]).hexdigest(),

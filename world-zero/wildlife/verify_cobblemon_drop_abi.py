@@ -6,7 +6,7 @@ import subprocess
 PIN = '77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978'
 PREFIX = 'com.cobblemon.mod.common.'
 SIGNATURES = {
-    'api.events.CobblemonEvents': ('BATTLE_STARTED_POST;', 'BATTLE_ENDED;'),
+    'api.events.CobblemonEvents': ('BATTLE_STARTED_POST;', 'BATTLE_ENDED;', 'POKEMON_CAPTURED;'),
     'api.events.battles.BattleStartedEvent$Post': ('getBattle();',),
     'api.events.battles.BattleEndedEvent': ('getBattle();', 'getResult();', 'isPvW();', 'getWasCapture();',
                                           'getWasForfeit();', 'getWasFled();', 'getWasStopped();'),
@@ -20,6 +20,8 @@ SIGNATURES = {
     'pokemon.Pokemon': ('getUuid();','getOwnerUUID();','getOriginalTrainerType();','getSpecies();','getForm();'),
     'pokemon.Species': ('getResourceIdentifier();','getStandardForm();'),
     'entity.pokemon.PokemonEntity': ('isBattleClone();','getPokemon();'),
+    'api.events.pokemon.PokemonCapturedEvent': ('getPokemon();', 'getPlayer();', 'getPokeBallEntity();'),
+    'entity.pokeball.EmptyPokeBallEntity': ('PlayerPartyStore.add:', 'CobblemonEvents.POKEMON_CAPTURED:'),
     'api.reactive.SimpleObservable': ('subscribe(java.util.function.Consumer<T>);','unsubscribe('),
 }
 
@@ -47,6 +49,11 @@ def verify(jar, javap):
             if 'Field effectedPokemon:' not in uuid or 'Pokemon.getUuid:' not in uuid:
                 raise ValueError('unexpected effective Pokémon identity')
             hits += 2
+        if name == 'entity.pokeball.EmptyPokeBallEntity':
+            write, _ = output.split('PlayerPartyStore.add:', 1)[1].split('CobblemonEvents.POKEMON_CAPTURED:', 1)
+            if not write.splitlines()[1].strip().endswith(': pop'):
+                raise ValueError('capture storage result is no longer discarded by pinned native flow')
+            hits += 1
         if missing := [token for token in tokens if token not in output]:
             raise ValueError(f'{name}: missing {missing}')
         hits += len(tokens)

@@ -1,0 +1,43 @@
+{
+  "actualDirections": [
+    "p1:move",
+    "p2:move"
+  ],
+  "allDimensionsSaved": true,
+  "authenticatedPlayerBattleVerified": false,
+  "dropObserverAccepted": 0,
+  "dropObserverHostLookups": 0,
+  "elapsedFixtureTicks": 258,
+  "emptyWhitelist": true,
+  "eulaRemoved": true,
+  "finalNativeHP": [
+    54,
+    0
+  ],
+  "fixtureJarSha256": "f721ace78ca61c0ff7e0c564646be309e6afbcaf2cb8283b24c0846813f6bc6d",
+  "frames": 9,
+  "guardianOrAlphaBattleVerified": false,
+  "initialErrors": [
+    "PREVIEW_NOT_ACTIVE",
+    "PREVIEW_NOT_ACTIVE"
+  ],
+  "logSha256": "e54d80d7d41549f39bf389bfbb7e6e6a7c081af181e3724612638f017097956b",
+  "loopbackOnly": true,
+  "nativeDamageEvents": 2,
+  "nativeEndEvents": 1,
+  "nativeFaints": 1,
+  "nativeMoves": 1,
+  "nativePvW": false,
+  "nativeTurns": 1,
+  "nativeVictoryEvents": 1,
+  "onlineMode": true,
+  "playerActors": 0,
+  "registeredNativeNPCs": 2,
+  "retainedEmptyEntityRegions": 4,
+  "rewardsVerified": false,
+  "runtime": "Minecraft 1.21.1 / Fabric Loader 0.20.1 / Cobblemon 1.8.4+1.21.1",
+  "schema": "origins/private-native-stock-npc-negative/1",
+  "scopedNativeStockChoiceBarrier": true,
+  "stockChoiceCallbacks": 2,
+  "stockChoiceTick": 94
+}

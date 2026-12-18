@@ -66,6 +66,10 @@ public final class PrivateNpcBattleNegative {
     }
 
     public static Run start(FixtureHost host, NPCEntity first, NPCEntity second) throws Exception {
+        return start(host,first,second,false);
+    }
+
+    public static Run start(FixtureHost host, NPCEntity first, NPCEntity second,boolean nativeChoiceBarrier) throws Exception {
         Objects.requireNonNull(host);
         requireHost(host);
         pinned();
@@ -74,8 +78,8 @@ public final class PrivateNpcBattleNegative {
               "two different idle, disposable real NPCs required");
         check(first.getParty()!=second.getParty() && first.getParty().occupied()==1
               && second.getParty().occupied()==1,"two separate one-member native parties required");
-        var a=new NPCBattleActor(first,first.getParty(),1);
-        var b=new NPCBattleActor(second,second.getParty(),1);
+        var a=nativeChoiceBarrier?new DeferredNativeNpcChoice(first):new NPCBattleActor(first,first.getParty(),1);
+        var b=nativeChoiceBarrier?new DeferredNativeNpcChoice(second):new NPCBattleActor(second,second.getParty(),1);
         check(a.getType()==ActorType.NPC && b.getType()==ActorType.NPC &&
               a.getPokemonList().size()==1 && b.getPokemonList().size()==1 &&
               a.getPokemonList().getFirst().getHealth()>0 && b.getPokemonList().getFirst().getHealth()>0 &&
@@ -105,6 +109,7 @@ public final class PrivateNpcBattleNegative {
     public static final class Run implements AutoCloseable {
         private final FixtureHost host;
         private final Set<BattleActor> expected;
+        private final NPCBattleActor first,second;
         private PokemonBattle battle;
         private AutoCloseable existingObserver;
         private ObservableSubscription<BattleEndedEvent> ends;
@@ -114,6 +119,7 @@ public final class PrivateNpcBattleNegative {
         private Run(FixtureHost host, NPCBattleActor a, NPCBattleActor b) {
             this.host=host;
             expected=Set.of(a,b);
+            first=a;second=b;
         }
 
         private void subscribe() throws Exception {
@@ -152,6 +158,23 @@ public final class PrivateNpcBattleNegative {
             return win.size()==1 && lose.size()==1 && win.getFirst()!=lose.getFirst()
                 && expected.contains(win.getFirst()) && expected.contains(lose.getFirst())
                 && win.getFirst().getType()==ActorType.NPC && lose.getFirst().getType()==ActorType.NPC;
+        }
+
+        public int releaseNativeChoiceBarrier() {
+            requireHost(host);
+            check(!closed&&battle!=null&&host.exactDisposableNpc(first.getNpc())&&host.exactDisposableNpc(second.getNpc()),
+                "private native barrier NPC identities no longer current");
+            if(battle.getEnded()||!battle.getStarted())return 0;
+            if(first instanceof DeferredNativeNpcChoice a && second instanceof DeferredNativeNpcChoice b) {
+                return DeferredNativeNpcChoice.release(a,b);
+            }
+            return 0;
+        }
+
+        public String privateProgress(int tick) {
+            requireHost(host);
+            check(!closed&&battle!=null&&NpcBattleProgress.checkpoint(tick),"unexpected private probe sample");
+            return NpcBattleProgress.read(battle,first,second,tick).toString();
         }
 
         /** Must run after normal game ticks finish both actual callbacks. No synthetic event API. */

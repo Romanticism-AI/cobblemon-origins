@@ -17,6 +17,7 @@ public final class PrivateNpcBattleBoot implements DedicatedServerModInitializer
     private NPCEntity first, second;
     private PrivateNpcBattleNegative.Run battle;
     private int ticks;
+    private final boolean nativeChoiceBarrier=Boolean.getBoolean("origins.npc.deferNativeChoice");
     private boolean done;
 
     @Override public void onInitializeServer() {
@@ -49,10 +50,17 @@ public final class PrivateNpcBattleBoot implements DedicatedServerModInitializer
                         return (e==first || e==second) &&
                             s.method_30002().method_14190(e.method_5667())==e;
                     }
-                },first,second);
+                },first,second,nativeChoiceBarrier);
                 LOG.log(System.Logger.Level.INFO,"ORIGINS_NPC_NEGATIVE_STARTED stock native NPCs only");
             }
             if (battle!=null) {
+                if(nativeChoiceBarrier){
+                    int count=battle.releaseNativeChoiceBarrier();
+                    if(count>0)LOG.log(System.Logger.Level.INFO,"ORIGINS_NPC_STOCK_CHOICE_DELIVERY "+count+" tick="+ticks);
+                }
+                if(Boolean.getBoolean("origins.npc.traceProgress")&&NpcBattleProgress.checkpoint(ticks)) {
+                    LOG.log(System.Logger.Level.INFO,"ORIGINS_NPC_PROGRESS "+battle.privateProgress(ticks));
+                }
                 var result=battle.result();
                 if (result.isPresent()) { finish("PASS "+result.orElseThrow()); return; }
             }

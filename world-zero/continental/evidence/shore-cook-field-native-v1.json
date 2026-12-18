@@ -1,0 +1,118 @@
+{
+  "checks": {
+    "frostpineMeltwater": {
+      "baselineDryVerified": true,
+      "exactRimFloorAndHeadroomPreserved": true,
+      "exactSourceCells": [
+        [
+          -1288,
+          104,
+          -442
+        ],
+        [
+          -1287,
+          104,
+          -442
+        ],
+        [
+          -1288,
+          104,
+          -441
+        ],
+        [
+          -1287,
+          104,
+          -441
+        ],
+        [
+          -1286,
+          104,
+          -441
+        ]
+      ],
+      "fixtureSha256": "a73dbeac51acbd04810eda49860e1a80cc31a76b2fec14563864d053630721aa",
+      "nativeRestTicksAtLeast": 70,
+      "noPlayerOptIn": true,
+      "offPlacementDenied": true,
+      "persistedAcrossReload": true,
+      "reapplyDenied": true,
+      "temporaryChunkTicketReleased": true
+    },
+    "shorePith": {
+      "attemptedDepletionReplayDenied": true,
+      "authenticPithSpent": 8,
+      "cakesIssued": 4,
+      "duplicateCakeDenied": true,
+      "fieldProvision": {
+        "cookTallyAndProgressionUnchanged": true,
+        "cooldownRefusedWithoutDebit": true,
+        "cooldownTicks": 900,
+        "nativeWaterBreathingOnly": true,
+        "oneCakePerServedEffect": true,
+        "recastAfterRealTicks": true,
+        "scopeAndOffDenied": true,
+        "swimOrCombatNotClaimed": true,
+        "twoAuthenticCakesSpent": true
+      },
+      "fishingReceiptUnset": true,
+      "fullAndEmptyPracticePreserved": true,
+      "fullCookPreservedTwoPith": true,
+      "fullHarvestPreservedClaimAndBed": true,
+      "naturallyRenewedPairs": 3,
+      "operatorWaypointPlacement": true,
+      "ordinaryOfflineHunter": true,
+      "pithFromDistinctBeds": 2,
+      "plainFillerRemoved": true,
+      "practicePersistedOnReconnect": true,
+      "privateCookTally": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "provedNativeWetBeds": 2,
+      "unchangedProgression": true
+    }
+  },
+  "cleanStop": true,
+  "cobblemonLoaded": false,
+  "exactFieldProvisionPackSha256": "df6859b9d88e75360cfd8a4d0955bc2911fa4ad9778bfe2cc42c9892be72ba25",
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "microsoftAuthenticated": false,
+  "passes": true,
+  "protocolDiagnostics": {
+    "excludedRecipeBookReads": 2,
+    "packets": [
+      {
+        "count": 2,
+        "largestFrameBytes": 108271,
+        "packet": "declare_recipes",
+        "packetId": 119,
+        "state": "play"
+      }
+    ],
+    "partialReads": 2,
+    "unexpectedPartialReads": 0,
+    "unlistedPartialReads": 0,
+    "vanillaRecipeBookVerified": false
+  },
+  "rawProcessLogSha256": "a810aeaff762f7c4b992ebcaeedd74e29131da93554a3c28ef885074ecefa4a8",
+  "rawReceiptSha256": "958f14b279e6dd5773f26fc7a88f4adf05dea96c00e1be2d8d9b447a07eeb2df",
+  "runtime": "vanilla-java-1.21.1",
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "scope": "shore-cook-practice-only",
+  "shutdownDiagnostics": [
+    {
+      "allDimensionsSaved": true,
+      "code": 0,
+      "deadlineElapsed": false,
+      "elapsedMs": 3110,
+      "signal": null,
+      "stopRequested": true
+    }
+  ],
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "transport": "loopback-disposable-offline"
+}

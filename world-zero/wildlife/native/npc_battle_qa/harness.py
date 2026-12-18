@@ -71,6 +71,7 @@ def stage(cache, jdk, out, port, source=HERE):
                       p.relative_to(cache).parts[0] in ('.fabric', 'libraries', 'mods'))
         subprocess.run([jdk/'bin/javac', '--release','21','-proc:none','-cp',cp,'-d',classes,
                         source.parent/'WildDropEndObserver.java', source.parent/'PrivateNpcBattleNegative.java',
+                        source.parent/'NpcBattleProgress.java', source.parent/'DeferredNativeNpcChoice.java',
                         source/'PrivateNpcBattleBoot.java'], check=True)
         out.mkdir(mode=0o700)
         try:
@@ -92,7 +93,7 @@ def stage(cache, jdk, out, port, source=HERE):
             shutil.rmtree(out)
             raise
 
-def run(jdk, out, approval):
+def run(jdk, out, approval, trace_progress=False, native_choice_barrier=False):
     if approval!=LEASE or not out.name.startswith(FRESH) or (out/'private-npc-world').exists():
         raise ValueError('explicit private run consent and fresh staged instance required')
     port, mod_hash=(out/'.npc-proof-disposable').read_text().splitlines()
@@ -112,7 +113,10 @@ def run(jdk, out, approval):
     log=out/'native-attempt.log'
     with log.open('xb') as sink:
         process=subprocess.Popen([jdk/'bin/java','-Xms512m','-Xmx2304m',
-                                  '-Dorigins.npc.lease='+LEASE,'-jar','fabric-server.jar','nogui'],
+                                  '-Dorigins.npc.lease='+LEASE,
+                                  *(['-Dorigins.npc.traceProgress=true'] if trace_progress else []),
+                                  *(['-Dorigins.npc.deferNativeChoice=true'] if native_choice_barrier else []),
+                                  '-jar','fabric-server.jar','nogui'],
                                  cwd=out,stdin=subprocess.PIPE,stdout=sink,stderr=subprocess.STDOUT)
         deadline=monotonic()+180
         try:
@@ -142,6 +146,8 @@ if __name__=='__main__':
     r=p.add_parser('run')
     for key in ('jdk','out'): r.add_argument('--'+key,type=Path,required=True)
     r.add_argument('--approve-only-this-fixture',required=True)
+    r.add_argument('--trace-progress',action='store_true')
+    r.add_argument('--native-choice-barrier',action='store_true')
     a=parser.parse_args()
     if a.action=='stage': stage(a.cache.absolute(),a.jdk.absolute(),a.out.absolute(),a.port)
-    else: run(a.jdk.absolute(),a.out.absolute(),a.approve_only_this_fixture)
+    else: run(a.jdk.absolute(),a.out.absolute(),a.approve_only_this_fixture,a.trace_progress,a.native_choice_barrier)

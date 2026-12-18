@@ -1,0 +1,133 @@
+"""Read signed dry hunt geometry; never show mobs as available or battles as tested."""
+from hashlib import sha256
+from io import BytesIO
+import json
+from zipfile import ZipFile
+
+ZAPDOS_LEDGER='5545695e072395a1b5c7c170d86fbf10a33504f91ea388bfb7f138135e6a127d'
+TEN_TERRAIN='2ec22758b8b70df80a54c7b7806f9c91698282fa7b2c17ae6da9ac13c97ec25d'
+ZAPDOS=(
+    ('lee','Leegrass Moss Seam','Leegrass Trail Notch','Pidgey','F004',2,204,7,6.004),
+    ('rush','Rushwater Open Bank','Rushwater Entrance Bank','Spearow','F059',2,634,49,8.336),
+)
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def adjacent(a,b):
+    return abs(a[0]-b[0])+abs(a[2]-b[2]) == 1 and abs(a[1]-b[1]) <= 1
+
+
+def zapdos(raw, region_pins):
+    need(sha256(raw).hexdigest()==ZAPDOS_LEDGER, 'Wrong Zapdos hunt ledger input')
+    with ZipFile(BytesIO(raw)) as z:
+        proof=json.loads(z.read('origins-zapdos-field-ledger-proof.json'))
+    need(proof['terrain']==TEN_TERRAIN and proof['defaultOff'] is True and
+         proof['privateOnly'] is True and proof['livePlayerOrBattleVerified'] is False and
+         proof['naturalSpawnEnabled'] is False and proof['maximumProfiles']==1 and
+         proof['maxAttemptsPerSpecimen']==1 and proof['maxSimultaneousSpecimens']==2,
+         'Unexpected hunt capabilities')
+    need(set(proof['habitats'])=={s[0] for s in ZAPDOS},'Unexpected habitat identities')
+    points=[]
+    for order, spec in enumerate(ZAPDOS,1):
+        key,label,retreat,species,stage,lv,approach,steps,length=spec
+        datum=proof['habitats'][key]
+        need((datum['specimen'],datum['stageI'],datum['level'],datum['dryEdgesFromStormlee'],
+              datum['withdrawEdges'],datum['rayLength'])==(species,stage,lv,approach,steps,length) and
+             datum['region'] in region_pins, f'Mismatched hunt territory or ledger identity: {label}')
+        walk=datum['withdraw']
+        need(len(walk)==steps+1 and len({tuple(r) for r in walk})==len(walk)
+             and all(adjacent(a,b) for a,b in zip(walk,walk[1:])), 'Invalid signed withdrawal')
+        witnesses=pin_witness(datum['pins'],datum['ray'],walk)
+        points.append(dict(category='hunt survey',realm='zapdos',name=label,feet=walk[0],
+                     species=species,speciesLevel=lv,recommendedLevels=[1,3],surveyOrder=order,
+                     retreatName=retreat,paths=[walk],approachDryEdges=approach,retreatDryEdges=steps,
+                     rayLength=length,startsOff=True,playerTested=False,battleTested=False,
+                     sourceProof=ZAPDOS_LEDGER,witness=witnesses))
+    return points
+
+
+def validate(hunts, blocks):
+    for h in hunts:
+        for p,m in h['witness'].items():
+            got=blocks.get(p)
+            matches= (got is not None and not any(t in got for t in ('water','lava','leaves','vine','snow_layer'))
+                       if m=='dry-support' else got==m)
+            need(p in blocks and matches, f'Hunt bed differs from exact staged blocks: {h["name"]} at {p}')
+    return [{k:v for k,v in h.items() if k!='witness'} for h in hunts]
+
+MOLTRES_COVERAGE='3a02368c98185967cacff15585be77e8e8508bc069dbfc5850108b3a6d0a25d3'
+MOLTRES=(
+    ('silt-verge','Split Weir Silt Verge','Lower Split Weir Trail','Rattata','F006',1,111,5,7.228,1),
+    ('basalt-shoulder','Outwash Basalt Shoulder','Upper Split Weir Trail','Rhyhorn','F081',3,198,4,7.495,3),
+)
+
+
+ARTICUNO_COVERAGE='2a0b20bf54f9d1f549dc01732cad8d6db9ab8aa930abe1e368b457599749abbf'
+ARTICUNO=(
+    ('calcite-bench','East Hollow Calcite Bench','High Shoulder','Cleffa','F011',1,165,13,6.004,1),
+    ('snow-ledge','Frostpine Echo Ledge','Ridge Traverse','Chingling','F010',2,294,2,5.005,2),
+)
+
+
+def coverage(raw, region_pins, realm, specs, pin):
+    need(sha256(raw).hexdigest()==pin, f'Wrong {realm} coverage input')
+    proof=json.loads(raw)
+    if realm=='moltres':
+        existing=proof['existing']
+        need(existing['emberScrapeObservation']==236 and existing['emberScrapeSpecies']=='Numel'
+             and existing['scoriaApproach']==302,'Unexpected Moltres existing progression')
+    need(set(proof['habitats'])=={s[0] for s in specs}, f'Unexpected {realm} habitats')
+    points=[]
+    for order,spec in enumerate(specs,1):
+        key,label,retreat,species,stage,lv,approach,steps,length,recommended=spec
+        datum=proof['habitats'][key]
+        need((datum['species'],datum['family'],datum['level'],datum['dryHomeEdges'],
+              datum['eyeDistance'],datum['profileMin'])==(species,stage,lv,approach,length,recommended)
+             and datum['region'] in region_pins and datum['terrain']==TEN_TERRAIN
+             and datum.get('site',label)==label
+             and datum['defaultOff'] is True and datum['runtimeTested'] is False
+             and datum['naturalGeneration'] is False, f'Unexpected habitat or scope for {label}')
+        walk=datum['withdraw']
+        need(len(walk)==steps+1 and walk[0]==datum['stand'] and
+             len({tuple(r) for r in walk})==len(walk) and
+             all(adjacent(a,b) for a,b in zip(walk,walk[1:])), f'Invalid retreat for {label}')
+        goal=pin_witness(datum['pins'],datum['eyeRayVoxels'],walk)
+        points.append(dict(category='hunt survey',realm=realm,name=label,feet=walk[0],
+                     species=species,speciesLevel=lv,recommendedLevels=[recommended,3],surveyOrder=order,
+                     retreatName=retreat,paths=[walk],approachDryEdges=approach,retreatDryEdges=steps,
+                     rayLength=length,startsOff=True,playerTested=False,battleTested=False,
+                     sourceProof=pin,witness=goal))
+    return points
+
+
+def moltres(raw, region_pins):
+    return coverage(raw,region_pins,'moltres',MOLTRES,MOLTRES_COVERAGE)
+
+
+def articuno(raw, region_pins):
+    return coverage(raw,region_pins,'articuno',ARTICUNO,ARTICUNO_COVERAGE)
+
+
+def pin_witness(pins, rays, walk):
+    witness={}
+    def mark(p,material):
+        p=tuple(p)
+        need(p not in witness or witness[p]==material,'Contradictory signed hunt blocks')
+        witness[p]=material
+    for x,y,z,m in pins:
+        mark((x,y-1,z),m)
+        for h in range(3):
+            mark((x,y+h,z),None)
+    for p in rays: mark(p,None)
+    # The trail certificate checks geometry, not that the exact original
+    # material every step remains one chosen material. Require occupancy
+    # support and three body-clear voxels again on the same render input.
+    for x,y,z in walk:
+        witness.setdefault((x,y-1,z), 'dry-support')
+        for h in range(3):
+            mark((x,y+h,z),None)
+    return witness

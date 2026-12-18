@@ -50,3 +50,15 @@ existing provider functions, and verify effect, refusal, debit and rollback
 ordering. Dedicated dry stage and ordinary-mode refusal passed. The exact
 provider also passed the official Mojang 1.21.1 parser, with no game server,
 no EULA, no public deployment, and no default change.
+
+## Native V1 result: passed, still private
+
+The [sanitized receipt](evidence/shore-cook-field-native-v1.json) records
+eight naturally earned Pith, four paid Q1 Cakes, practice [1,2,3,3], and
+refusals while OFF, outside the bank scope and on cooldown without debit.
+Each of two paid Cakes gave actual Vanilla Water Breathing; the second
+was after 900 native ticks. The same player reconnected with two Cakes
+and practice 3. XP/ranks/Fishing stayed unchanged. The server exited 0
+and saved all dimensions; two known recipe-packet exclusions, zero
+unexpected reads. No dive, deliberate preexisting-effect control,
+authenticated Cobblemon evidence or production activation is claimed.

@@ -155,3 +155,22 @@ The full geometry was decoded using Mojang 1.21.1 (5,069 native chunks).
 Offline Chromium tested all ten selectors, the Rainwake phone framing
 and the separate nine resource sites. These are terrain and browser
 checks, not a native player walking Rainwake or a completed alpha.
+
+### Signed hunt survey (OFF by default)
+
+With the exact ten-field edition installed **in the atlas builder**, add
+`--zapdos-hunt-ledger ZAPDOS_LEDGER_ZIP` and/or
+`--moltres-hunt-coverage OUTWASH_COVERAGE_JSON` and
+`--articuno-hunt-coverage FROSTPINE_COVERAGE_JSON`. This is an offline
+presentation change only. A separate signed hunt filter and hollow
+triangles distinguish these private surveys from the older hunt waypoints.
+The marker describes the target specimen level, intended character level,
+geometry steps from the sanctuary, and the signed dry withdrawal beside it.
+Names, regions, feet/headroom, bed blocks and clear eye voxels are checked
+against the exported saved terrain. The local retreat line does not depict
+a fully traced journey from a sanctuary or a live Pokémon spawn. A real
+player, natural encounter, battle, reward and unlocked dungeon are not
+claimed. The third argument to the resource browser smoke is the exact
+expected count of private signed hunt sites (after the optional screenshot
+path); it tests touch selection, realm/species filters, deliberate hidden
+layer and disclosure text.
