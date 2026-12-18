@@ -1,5 +1,6 @@
 name: ORIGINS fast exact gameplay checks
 on:
+  workflow_dispatch:
   push:
     branches: [work/origins-world-zero]
     paths:
@@ -10,7 +11,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: origins-fast-exact-${{ github.ref }}
+  group: origins-fast-exact-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: true
 jobs:
   focused:
@@ -89,10 +90,15 @@ jobs:
           esac
           bash "world-zero/qa/gameplay/$script" "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$d/$SCENARIO-evidence.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Reject absent, unscoped or incomplete player evidence
+        env:
+          SCENARIO: ${{ matrix.case }}
+        run: |
+          python3 world-zero/qa/gameplay/verify_fast_receipt.py "$SCENARIO"             "$RUNNER_TEMP/origins-fast/$SCENARIO-evidence.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ORIGINS-Fast-Exact-${{ matrix.case }}
           path: ${{ runner.temp }}/origins-fast/*-evidence.json
           retention-days: 14
-          if-no-files-found: warn
+          if-no-files-found: error

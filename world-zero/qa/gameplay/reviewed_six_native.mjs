@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 
+import { splitreedRegion, splitreedOld, splitreedNew } from './splitreed_native.mjs'
+
 export const SIX='55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453'
 export const COMBINED_SIX='d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296'
 const combinedTrial='d70a30a6380181c668ce11d6b8a99a6a0eb20fbf8cf0535591650b6762e5fab5'
@@ -27,16 +29,18 @@ export const RIMEFOLD_REGION_SHA='52f56e73a590b748e47e6d2ffea0ecf75d06aa603566d8
 export const RIMEFOLD_TRIAL_SHA='9c0edd0cc75534ac9d37682d8f50d740fb839939706a4e647f2f8fcf57800c8f'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   if(rimefold) assert.equal(selected,true)
+  assert.ok(!splitreed||(selected&&!combined&&!rimefold),'Splitreed only uses the original reviewed-six runtime')
   if(combined) assert.equal(selected,true)
   assert.equal(source===SIX,selected&&!combined,'exact six-region save requires its own focused QA mode')
   if(!selected) return
   const parsed={}
   for(const [name,pin] of Object.entries(dataPins)) {
     if(combined && !['World-Region-SHA256.json','Region-Preview-Verification.json','Trial-Verification.json'].includes(name)) continue
+    if(splitreed && (name.endsWith("-Trail.json")||name==="Ashford-Shale-Bench-Proof.json")) continue
     const bytes=read(name)
     assert.equal(sha(bytes),combined&&name==='Trial-Verification.json'?combinedTrial:pin,'exact six-region fixture member '+name)
     parsed[name]=JSON.parse(bytes)
@@ -50,8 +54,9 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   for(const [name,pin] of Object.entries(pinnedRegions)) assert.equal(lineage.regions[name],pin)
   assert.equal(Object.keys(lineage.regions).length,42)
   assert.deepEqual(list(world+'/region').sort(),Object.keys(lineage.regions).map(n=>n.slice(7)).sort())
+  if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')

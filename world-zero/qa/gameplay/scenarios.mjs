@@ -60,6 +60,7 @@ const MODES = Object.freeze({
   ashenCrownCollapseOnly: '--ashen-crown-collapse-only',
   reviewedTerrainPairOnly: '--reviewed-terrain-pair-only',
   reviewedTerrainTripleOnly: '--reviewed-terrain-triple-only',
+  splitreedNativeOnly: '--splitreed-native-dry-loop-only',
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
   reviewedOverlayPlayOnly: '--reviewed-five-overlay-play-only',
   whiteoutPairOnly: '--whiteout-pair-only',
