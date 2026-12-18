@@ -112,3 +112,20 @@ The mining case temporarily occupies free slots with inert cobblestone to verify
 full-inventory denial, then removes it before the survey. The test checks other optional and
 dungeon gates at startup and between/after both cases. It does not run these
 two features concurrently or exercise Stormcut, Fulgar or Whiteout gameplay.
+
+### Simultaneous private play (separate from the default sequential case)
+
+For the same exact reviewed triple and all five optional packs, run the
+documented `test_reviewed_five_overlay_play.sh` invocation with
+`ORIGINS_REVIEWED_OVERLAY_OVERLAP=1`. Both Zapdos profiles and the Moltres
+profile earn their level-three paid prerequisites from normal gameplay, with
+no console stat or item grants. The isolated player positions are disclosed.
+
+At Cinderline's genuine double reading the already lowered Reedglass West
+deck still supported a real Zapdos player with both optional gates enabled.
+East stayed dry and unlaid; neither realm's participant ledger or carrying
+inventory changed during the overlap, and room authority stayed OFF. The
+puzzle run finished with legitimate movement; Reedglass then safely survived
+its occupied reload and restored the five original air cells. Both realms
+were the same isolated Vanilla save and process. This is not Cobblemon
+combat, a native guardian test, or a release deployment.

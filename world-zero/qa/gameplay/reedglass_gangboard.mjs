@@ -16,7 +16,7 @@ const keys=['owz_realm','owpa_home','owpa_slot1','owzp_class','owzp_lv','owzp_xp
 const get=(bot,q)=>bot.blockAt(bot.entity.position.offset(q[0]-bot.entity.position.x,q[1]-bot.entity.position.y,q[2]-bot.entity.position.z));
 const is=(b,q,m)=>b?.name===m&&pos(b.position).every((p,i)=>p===q[i]);
 
-export async function reedglassGangboard({winch,walker,command,enable,score,check,waitUntil,confirmStance}) {
+export async function reedglassGangboard({winch,walker,command,enable,score,check,waitUntil,confirmStance,onOccupiedWest}) {
   const read=async bot=>{
     const out={};
     for(const k of keys)out[k]=(await score(bot.username,k))??0;
@@ -151,6 +151,15 @@ export async function reedglassGangboard({winch,walker,command,enable,score,chec
     await move(walker,W0,WN,'approach West crossing');
     await move(walker,WN,WM,'walk onto West planks',{material:PLANK});
     await confirmStance(B,WM);
+    if(onOccupiedWest) await onOccupiedWest(async()=>{
+      await confirmStance(B,WM);
+      const eastFloor=EAST.map(([x,,z])=>get(winch,[x,66,z])?.name);
+      check(walker.entity.onGround&&near(walker.entity.position,WM,.35),'West walker remains grounded');
+      check(exact(1)&&await laid()===1&&await armed()===1,'West deck planks and East mutation cells still air');
+      check(eastFloor[0]==='clay'&&Boolean(eastFloor[1])&&!['water','lava','air','cave_air'].includes(eastFloor[1]),
+        'idle East remains dry with untouched floor: '+eastFloor.join(','));
+      return {walker:B,feet:pos(walker.entity.position),west:'dark_oak_planks',east:'air',eastFloor,gate:1};
+    });
     await use(winch,2,/gallery is occupied/);
     check(exact(1)&&await laid()===1,'native occupancy denied toggle without either deck changing');
     await move(walker,WM,WS,'real leveled West crossing and far landing',{material:PLANK});

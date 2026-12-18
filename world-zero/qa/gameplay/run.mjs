@@ -78,6 +78,8 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
+const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
+assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
 const input = name => join(root, name)
 const hash = readFileSync(input('source.sha256'), 'utf8').trim()
@@ -454,6 +456,12 @@ async function cleanStopServer() {
 }
 function command(line) {
   assert.ok(!exit && !processError && !/[\r\n]/.test(line), 'Console not available')
+  if(overlapReview) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience)\b/i.test(line),
+      'overlap forbids operator item or XP edits')
+    assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
+      'overlap forbids operator player stat edits')
+  }
   java.stdin.write(line + '\n')
 }
 async function waitUntil(predicate, label, ms = 15000) {
@@ -575,7 +583,7 @@ try {
     await consoleLine(from, l=>l.includes('enabled')&&Object.keys(combinedOverlayPins)
       .every(name=>l.includes('[file/'+name+' (world)')), 'all five exact overlays loaded')
     receipt.checks.reviewedOverlayPlay={exactOverlaySha256:combinedOverlayPins,
-      orderedCases:['Reedglass Gangboard','Cinderline Lost Return'],
+      orderedCases:overlapReview?['Reedglass West held during Cinderline','Reedglass departure and reload']:['Reedglass Gangboard','Cinderline Lost Return'],
       sameServerProcess:true, concurrentlyArmed:false, initialGates:await allOverlayGatesOff()}
     assert.equal(await score('#armed','owca_gate'),0)
     assert.equal(await score('#armed','owpa_gate'),0)
@@ -610,6 +618,12 @@ try {
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
     await waitUntil(async () => (await score('#zapdos', 'owxw_gate')) === 1, 'Zapdos first service gate armed')
+  }
+  // Blackglass host placement intentionally refuses any connected client.
+  if(overlapReview) {
+    await prepareBlackglass({command,enable,score,waitUntil})
+    command('scoreboard players set #moltres owxw_gate 1')
+    await waitUntil(async()=>await score('#moltres','owxw_gate')===1,'Moltres paid service enabled')
   }
   function joinBot(username) {
     const bot = mineflayer.createBot({ host, port, username, auth: 'offline', version: '1.21.1', checkTimeoutInterval: 30000 })
@@ -883,7 +897,45 @@ try {
     const ctx={ command, enable, score, check:assert.ok, waitUntil, confirmStance }
     const qualify=async bot=>stormfernMastery({...ctx,bot,username:bot.username,firstService:true,waitForRegrowth:true})
     const earned=[await qualify(first.bot),await qualify(second.bot)]
-    const mechanics=await reedglassGangboard({...ctx,winch:first.bot,walker:second.bot})
+    let overlapHook
+    if(overlapReview) {
+      const {bot}=await adopt(...realms[2])
+      const paid=await blackglassMastery({...ctx,bot,firstService:true,noOperatorItems:true})
+      const trio=[first.bot,second.bot,bot]
+      const profiles=async()=>Promise.all(trio.map(async b=>({
+        player:b.username, values:await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp','owzp_pt',
+          'owxw_r2','owxw_r3','owxw_xp_step','ocs_stage','ocs_nonce'].map(o=>score(b.username,o))),
+        inventory:b.inventory.items().map(it=>[it.slot,it.name,it.count])
+      })))
+      const prior=await profiles()
+      for(const [i,p] of prior.entries()) {
+        assert.equal(p.values[0],i===2?3:2)
+        assert.deepEqual(p.values.slice(3,5),[3,3])
+        assert.equal(p.values[i===2?7:6],4)
+        assert.equal(p.values[8],3)
+      }
+      overlapHook=async proveWest=>{
+        await proveWest()
+        const survey=await cinderlineLostSurvey({...ctx,bot,onDoubleReading:async()=>{
+          const west=await proveWest()
+          assert.equal(await score('#armed','owcr_ctl'),1)
+          assert.equal(await score('#armed','owrg_ctl'),1)
+          for(const o of ['owhl_ctl','ofrw_ctl','owfw_ctl','ocs_ctl']) assert.equal(await score('#armed',o),0)
+          assert.equal(await score(bot.username,'owcr_gauge'),1)
+          assert.equal(await score(bot.username,'owcr_trace'),1)
+          assert.equal((await score(bot.username,'owcr_done'))??0,0)
+          assert.deepEqual(await profiles(),prior)
+          receipt.checks.reviewedOverlayPlay.overlap={west, bothArmed:true,cinderlineDoubleReading:true,
+            roomAuthorityOff:true, vanillaFixtureNoNativeGuardianModule:true,earnedProfilesUnchanged:true,players:prior}
+          receipt.checks.reviewedOverlayPlay.concurrentlyArmed=true
+        }})
+        await proveWest()
+        assert.equal(await score('#armed','owcr_ctl'),0)
+        receipt.checks.cinderlineLostReturn={packSha256:cinderlineSurveyHash,paid,...survey}
+        await quitBot(bot,bot.username)
+      }
+    }
+    const mechanics=await reedglassGangboard({...ctx,winch:first.bot,walker:second.bot,onOccupiedWest:overlapHook})
     assert.equal(await score('#laid','owrg_ctl'),0)
     const normalEscape=await reedglassDryReturn({...ctx,bot:first.bot})
     receipt.checks.reedglassGangboard={ packSha256:reedglassGangboardSha,earned,mechanics,normalEscape }
@@ -901,7 +953,8 @@ try {
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #moltres owxw_gate 1')
     await waitUntil(async()=>await score('#moltres','owxw_gate')===1,'Moltres first service gate armed')
-    await exerciseCinderlineSurvey()
+    if(!overlapReview) await exerciseCinderlineSurvey()
+    else assert.equal(combined.overlap?.bothArmed,true,'real overlap witness absent')
     combined.afterCinderlineGates=await allOverlayGatesOff()
     assert.equal(await score('#laid','owrg_ctl'),0,'Reedglass deck did not stay stowed')
     command('function origins_canonical_blackglass:operator/disarm')
@@ -1413,6 +1466,7 @@ try {
   assert.equal(await score('#armed', 'owpa_gate'), 0)
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
   if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
+  if (overlapReview) assert.equal(receipt.checks.reviewedOverlayPlay?.concurrentlyArmed,true,'actual concurrent activation is required')
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   success = true

@@ -129,6 +129,7 @@ export async function cinderlineLostSurvey(ctx) {
     await input(ctx,bot,1,/Survey Gauge logged/);
     check(await value('owcr_trace')===1&&await value('owcr_gauge')===1&&await value('owcr_done')===0,
       'both reads alone do not finish');
+    if(ctx.onDoubleReading) await ctx.onDoubleReading();
     lower=await measuredLow(ctx,bot);
     const chat=inbox(bot);
     try {

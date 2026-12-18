@@ -39,7 +39,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,noOperatorItems=false}) {
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
   const current=obj=>score(BOT,obj);
   const want=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -88,7 +88,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
       await bot.lookAt(entity.position.offset(0,.58,0),true);
       bot.attack(entity);
     }
-    if (firstService && !reserveProof && expectedOre===1 && remainingUses===9) {
+    if (firstService && !reserveProof && !noOperatorItems && expectedOre===1 && remainingUses===9) {
       // A plain wooden pick is an inert negative control: same vanilla item as
       // the Ashford Pick, but deliberately no ORIGINS identity components.
       // Console does not issue authentic gear, wear, resources, or XP.
@@ -169,7 +169,7 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
   check(ore()===1&&rivet()===1&&await current('owrp_3_black')===1,'insufficient-stock response preserves inventory and practice');
   // Fill only genuinely empty normal inventory slots. The ore and rivet
   // were earned above; no operator command touches either ingredient.
-  if(reserveProof) await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+  if(reserveProof||noOperatorItems) await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
   else {
   for(const [group,size] of [['hotbar',9],['inventory',27]]) {
     for(let slot=0;slot<size;slot++) {

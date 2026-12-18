@@ -30,3 +30,22 @@ specimen identity with the authenticated recipient and grant. Replays must not
 be resolved by calling the planner again and granting whatever it returns.
 Construction, authentication, inventory delivery, kill/drop playtests, and any
 active battle consequences are outside this module.
+
+## Probability audit of the current proposals
+
+```sh
+python3 world-zero/wildlife/audit_rare_drop_cadence.py --catalog EXACT_STAGE_II_JSON --out NEW_REPORT.json
+```
+
+The 77 explicit rare rows are almost flat: 5% throughout the explicit
+Articuno and Zapdos rows; Moltres includes a 6% row. For a 5% independent
+roll, the mean is twenty eligible victories, but a player reaches at least
+a 50% chance on the fourteenth victory and a 90% chance on the 45th. Even
+after 30 eligible victories, about 21.46% would have none. That spread is
+a more useful balance input than promising a drop every twenty fights.
+
+The 13 missing rows remain listed rather than imputed. Every missing family
+has a proposed Articuno habitat; some also have another proposed realm.
+Realm totals overlap and their medians are not weighted by actual ecology.
+This evaluates the rates alone, not encounters per hour, live spawn rates,
+market value, approved new drops or a pity rule. Nothing is granted.

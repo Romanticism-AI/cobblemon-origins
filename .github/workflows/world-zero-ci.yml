@@ -62,6 +62,18 @@ jobs:
             --output "$RUNNER_TEMP/stage-ii.json"
           python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
             --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake --full-zapdos --full-moltres
+      - name: Audit proposal rarity without inventing missing rows or granting loot
+        run: |
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 -m unittest discover -s world-zero/wildlife -p test_audit_rare_drop_cadence.py
+          python3 world-zero/wildlife/audit_rare_drop_cadence.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/ORIGINS-Rare-Drop-Cadence.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Rare-Drop-Cadence-Dry-Audit
+          path: ${{ runner.temp }}/ORIGINS-Rare-Drop-Cadence.json
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify composed route, river grade, and exact interaction anchors
         env:
           STILLWING_GEOMETRY: world-zero/build/articuno/Stillwing-Source.json
