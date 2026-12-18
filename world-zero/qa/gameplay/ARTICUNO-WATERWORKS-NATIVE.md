@@ -29,3 +29,21 @@ The same issued profile then rejoins before confirming that Waterworks is still
 closed. Compare native Inventory, XP, issued/class ledger and canonical
 room/optics authority before and after. This does not enter Whiteout or
 prove its gameplay. Shutdown is the shared verified clean-stop path.
+
+## Verified V3 result
+
+The compact [Waterworks V3 witness](evidence/Articuno-Waterworks-V3-Public.json)
+quotes the exact private source digest without player identity, raw inventory
+NBT, or raw profile data. All three correct reads worked and their wrong,
+look-away and duplicate controls held. The 24,000 stock ticks and a
+genuine reload rejected stale reads; the same issued profile rejoined
+after the ordinary zero-player rearm. Inventory, Vanilla and class XP,
+and Whiteout-related gate and progress stayed unchanged.
+
+Exactly nine post-qualification inter-landmark fixture placements were
+used, including revisits and the out-of-order negative. Frostpine's reused
+qualification also used ordinary private waypoint placements. That
+qualification earned three actual timbers and paid an actual kit; it did
+not inject progression. No continuous geography walk, Whiteout traversal,
+Microsoft authentication, native Cobblemon, capture or battle is claimed.
+No server or EULA action is needed to regenerate the public citation.

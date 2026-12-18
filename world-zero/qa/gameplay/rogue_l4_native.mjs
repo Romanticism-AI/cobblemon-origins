@@ -59,6 +59,13 @@ export function rogueLineage(state,phase,branch=0){
 }
 const dist=(p,q)=>Math.hypot(p.x-q[0],p.y-q[1],p.z-q[2])
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+export function endpointWitness(name,len,id){
+  assert.match(name,/^[A-Za-z0-9_]{1,16}$/)
+  assert.ok(len===.625||len===1)
+  assert.match(id,/^QA_ROGUE_L4_[0-9]+$/)
+  const [x,y,z]=endpoint(len)
+  return `execute if entity @a[name=${name},x=${x.toFixed(7)},y=${y},z=${z.toFixed(7)},distance=..0.04,nbt={OnGround:1b}] unless entity @a[name=${name},nbt={Invulnerable:1b}] run say ${id}`
+}
 export async function rogueL4Native({a,b,command,enable,score,waitUntil,confirmStance,consoleLine,logIndex,service}){
   const who=c=>c.bot.username, read=(c,k)=>score(who(c),k)
   const ledger=c=>Promise.all(LEDGER.map(k=>read(c,k)))
@@ -117,10 +124,11 @@ export async function rogueL4Native({a,b,command,enable,score,waitUntil,confirmS
     await trigger(c,'owst_use',1,feedback)
     const ticks=await read(c,'owst_cd')
     assert.ok(ticks>=budget-12&&ticks<=budget,'native successful countdown')
-    const target=endpoint(length),[x,y,z]=target
+    const target=endpoint(length)
     await waitUntil(()=>c.bot.entity.onGround&&dist(c.bot.entity.position,target)<.035,'client measured endpoint')
-    await sayIf(`entity @a[name=${who(c)},x=${x.toFixed(7)},y=${y},z=${z.toFixed(7)},distance=..0.04,nbt={OnGround:1b}] unless entity @a[name=${who(c)},nbt={Invulnerable:1b}]`,
-      'server measured grounded endpoint without invulnerability')
+    const id='QA_ROGUE_L4_'+(++serial), from=logIndex()
+    command(endpointWitness(who(c),length,id))
+    await consoleLine(from,l=>l.endsWith(id),'server measured grounded endpoint without invulnerability')
     assert.ok(Math.abs(c.bot.entity.position.distanceTo(before)-length)<.04)
     assert.deepEqual(Object.keys(c.bot.entity.effects).sort(),effects)
     assert.equal(await read(c,'owst_move'),1)

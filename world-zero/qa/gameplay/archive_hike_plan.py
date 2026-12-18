@@ -33,7 +33,7 @@ smooth_basalt snow_block spruce_planks stone stone_bricks terracotta tuff white_
 cut_copper oxidized_cut_copper exposed_cut_copper cobbled_deepslate mud_bricks'''.split())
 
 
-def region_chunks(payload,rx,rz):
+def region_chunks(payload,rx,rz,*,decoder=parse_chunk):
     if len(payload)<8192:raise ValueError('truncated Anvil header')
     for i in range(1024):
         offset=int.from_bytes(payload[4*i:4*i+3],'big')*4096
@@ -44,7 +44,7 @@ def region_chunks(payload,rx,rz):
         length=int.from_bytes(payload[offset:offset+4],'big')
         if not 2<=length<=sectors*4096-4:raise ValueError('invalid Anvil chunk size')
         cx,cz=rx*32+i%32,rz*32+i//32
-        yield cx,cz,parse_chunk(decompress(payload[offset+5:offset+4+length]),cx,cz)
+        yield cx,cz,decoder(decompress(payload[offset+5:offset+4+length]),cx,cz)
 
 
 def installed_blocks(path):

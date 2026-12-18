@@ -25,8 +25,11 @@ def report(archive):
         if column!=['minecraft:andesite','minecraft:air','minecraft:air','minecraft:air']:
             raise ValueError('parking cell changed: '+str((x,y,z)))
         columns[f'{x},{y},{z}']=column
-    return {'schema':'origins/frostiron-escrow-pocket/v2','source_sha256':HOSTED,
-            'bounds':{'x':[-1284.2,-1280.25],'y':[104.97,105.20],'z':[-436.3,-434.7]},
+    return {'schema':'origins/frostiron-escrow-pocket/v3','source_sha256':HOSTED,
+            # Landing occupies only audited columns on the owner side of the witness.
+            # The saved original tossed stack landed in the x=-1285 column.
+            'landing_cells':[f'{x},{y},{z}' for x,y,z in FLOOR if x>=-1285],
+            'feet_y':105,'item_half_width':.125,'landing_y_tolerance':.06,
             'toss':TOSS,'passive_witness':WITNESS,'fixed_facing_delta':[3,-.7,0],
             'floor_columns':columns,'region_members':{k:v for k,v in regions.items() if k=='region/r.-3.-1.mca'},
             'mutates_world':False,'native_escrow_observed':False}

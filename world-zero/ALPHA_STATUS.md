@@ -19,6 +19,12 @@ All named optional gameplay probes remain explicitly OFF by default.
 
 ### What the latest independent additions establish
 
+- The [exact realm footprint](qa/evidence/Twelve-Fields-Realm-Footprint.json)
+  measures Articuno at 3.87%, Zapdos at 4.27% and Moltres at 3.84% of
+  their reserved cell counts. The largest and smallest built realm
+  footprints differ by 1.66%. The remainder is reserved terrain, not
+  constructed country. Long routes and similar footprints do not close
+  the missing continuous landscapes, habitats or playable coverage.
 - [Driftbreak Cornice](continental/DRIFTBREAK_CORNICE.md) adds two
   optional routes in the late Articuno candidate. The lower trail uses
   an open-sided lee refuge; the exposed trail follows the snowline.

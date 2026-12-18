@@ -1,4 +1,5 @@
 import { mixedOrder,pulse } from './mixed_workshop.mjs'
+import { plan as residualPlan } from './residual_fitting_native.mjs'
 // Actual Moltres profession loop on the private loopback Java 1.21.1 fixture.
 // Console prepares approved hosts before login and positions an unprivileged
 // player at verified feet. It never grants items, XP, skill ranks, or wear.
@@ -38,7 +39,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,maintenanceProof=false,enable,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,maintenanceProof=false,residualProof=false,enable,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
   check(['QAMoltres','QACrownRunner'].includes(actor),'reviewed Moltres QA actor only');
   const BOT=actor;
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
@@ -224,6 +225,80 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
     await trigger('owxw_contract',3,'Triggered [owxw_contract]');
     await stage(4,3,3,2);
     check(await current('owrh_uses3')===10&&fitting()===0,'replaying completed order changes neither wear nor part');
+    if(residualProof) {
+      check(noOperatorItems&&BOT==='QAMoltres','exact natural residual case only')
+      const ledger=async()=>Promise.all(['owrh_uses3','owrp_3_black','owrp_3_art','owrp_rank3','owzp_lv','owzp_xp','owzp_pt'].map(current));
+      const composedItem=(model,q)=>inventory('copper_ingot',model)
+        .find(i=>dataOf(i,'origins_craft')?.quality?.value===q)
+      const directlyHeld=(i,model,q)=>i&&matches(i,'copper_ingot',model)&&
+        dataOf(i,'origins_craft')?.key?.value==='cistern_fitting'&&dataOf(i,'origins_craft')?.quality?.value===q
+      const originalPick=()=>inventory('wooden_pickaxe',423232)[0]
+      const snap=async()=>[await ledger(),[grade(1),grade(2),grade(3)],rivet(),fitting(),Boolean(directlyHeld(bot.inventory.slots[45],423244,2))];
+      const same=(a,b,msg)=>check(JSON.stringify(a)===JSON.stringify(b),msg);
+      const start=await ledger()
+      check(start.join(',')==='10,1,1,2,3,3,2'&&ore()===1&&grade(1)===1,'true first service left one Q1 Copper and wear ten');
+      async function q2s(wear,stockCount) {
+        await at(HOME)
+        check(await current('owrh_uses3')===wear&&ore()===stockCount+3&&grade(2)===3&&grade(3)===0,
+          'three genuinely gathered Q2 Copper, no operator stock or Q3 substitution');
+        const before=await ledger()
+        await trigger('owrp_input',42,'Blackglass Rivet Q2 crafted.')
+        await waitUntil(()=>rivet()===1&&Boolean(composedItem(423243,2))&&grade(2)===1,'two Q2 debited under original Rivet guard');
+        check(grade(1)===stockCount,'retained every clean Q1 Copper reserve');
+        await trigger('owrp_input',52,'Cistern Fitting Q2 crafted.')
+        await waitUntil(()=>fitting()===1&&Boolean(composedItem(423244,2))&&rivet()===0&&grade(2)===0,
+          'the exact paid Q2 Rivet and third authentic Q2 Copper produced one Q2 Fitting');
+        const after=await ledger()
+        same(after,[before[0],before[1]+1,before[2]+1,before[3]+2,...before.slice(4)],
+          'only genuine paid orders changed practice; wear and combat remain unchanged');
+        check(grade(1)===stockCount&&ore()===stockCount,'the original Rivet reserve was not spent by mixed-grade shortcuts');
+        await bot.equip(composedItem(423244,2),'off-hand')
+        await waitUntil(()=>directlyHeld(bot.inventory.slots[45],423244,2),'native exact Q2 Fitting in offhand');
+      }
+      for(let i=0;i<3;i++) await mine({...DEPOSITS[i],grade:2},i+2,residualPlan.firstPaidCuts[i]);
+      await q2s(1,1)
+      const wearOne=await snap()
+      // The actual marker must be ready; a cooldown refusal cannot masquerade as unusable wear.
+      const site=DEPOSITS[0],holder='#'+site.id
+      await at(site.feet)
+      await waitUntil(async()=>await score(holder,'owxb_due')===0,'naturally ready node for residual wear refusal',75000)
+      const attempted=await waitUntil(()=>Object.values(bot.entities).find(e=>e.name==='interaction'&&dist(e.position,marker(site))<.21),'exact ready mining marker')
+      await bot.lookAt(attempted.position.offset(0,.58,0),true)
+      bot.attack(attempted)
+      await sleep(500)
+      check(await score(holder,'owxb_due')===0&&await score(holder,'owxb_owner')===0&&await score(holder,'owxb_hits')===0,
+        'one-use residual cannot begin an actual Blackglass cut');
+      same(await snap(),wearOne,'failed mining preserves native ore and wear')
+      await at(HOME)
+      await trigger('owrp_input',93,'Hold that exact grade in your offhand.')
+      same(await snap(),wearOne,'wrong-grade request cannot spend matching-model Q2 stock')
+      await bot.unequip('hand')
+      await waitUntil(()=>!bot.heldItem,'empty unqualified native main hand')
+      await trigger('owrp_input',92,'Hold the matching tool in your main hand.')
+      same(await snap(),wearOne,'no eligible worn tool leaves stock and wear unchanged')
+      await bot.equip(originalPick(),'hand')
+      await waitUntil(()=>bot.heldItem&&matches(bot.heldItem,'wooden_pickaxe',423232),'re-equip actual issued pick')
+      await trigger('owrp_input',92,'One Cistern Fitting Q2 spent. Your Ashford Pick is back to 12 uses.')
+      await want('owrh_uses3',12)
+      await waitUntil(()=>fitting()===0,'confirmed one genuine Q2 debit')
+      same((await ledger()).slice(1),wearOne[0].slice(1),'recovery never grants class or profession rank')
+      check(ore()===1&&grade(1)===1&&rivet()===0,'stuck-wear recovery did not grant or touch reserved raw stock');
+      for(let i=0;i<3;i++) await mine({...DEPOSITS[i],grade:2},i+2,residualPlan.secondPaidCuts[i]);
+      await q2s(3,1)
+      const wearThree=await snap()
+      await trigger('owrp_input',92,'Wait until the tool has at least 12 uses of wear. No item spent.')
+      same(await snap(),wearThree,'premature Q2 repair at exactly three uses preserves the fitting, stock and practice')
+      await mine({...DEPOSITS[0],grade:2},2,0)
+      await at(HOME)
+      await trigger('owrp_input',92,'Used one prepared item.')
+      await want('owrh_uses3',12)
+      await waitUntil(()=>fitting()===0,'original paid zero-wear Q2 service unchanged')
+      check(ore()===2&&grade(1)===1&&grade(2)===1&&rivet()===0,'only one final legitimate mined Copper added')
+      return {paidFirstService:true,postServiceWear:10,renewedAuthenticHarvests:7,realQ2FittingsPaid:2,
+        provenResidualWear:1,negativeWrongGrade:true,negativeWrongWearer:true,negativeAtThree:true,
+        rawQ1ReservePreserved:true,oneCutAllowedAtThree:true,originalZeroPath:true,restoredTo:12,
+        noOperatorInventoryOrWearMutation:true,operatorWaypointPlacement:true}
+    }
     if(equipProof) {
       const shield=()=>inventory('shield',423279);
       const ledger=async()=>Promise.all(['owrh_uses3','owrp_3_art','owrp_3_black','owrp_rank3','owzp_lv','owzp_xp','owzp_pt'].map(current));

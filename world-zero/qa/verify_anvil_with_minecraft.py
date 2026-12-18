@@ -14,6 +14,11 @@ from verify_with_minecraft import server, SERVER_SHA256, JAR_PATH
 REGION=re.compile(r'region/r[.](-?\d+)[.](-?\d+)[.]mca\Z')
 
 def audit(artifact,java,pinned=None):
+    # The stock reader runs from a fresh directory. A caller's chosen
+    # relative launcher path is relative to the caller, not that directory.
+    java=os.fspath(java)
+    if os.sep in java:
+        java=str(Path(java).resolve(strict=True))
     bundle=pinned.read_bytes() if pinned else server()
     if hashlib.sha256(bundle).hexdigest()!=SERVER_SHA256:
         raise ValueError('Expected pinned Mojang 1.21.1 server bundle')

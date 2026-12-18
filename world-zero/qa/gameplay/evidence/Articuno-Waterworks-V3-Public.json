@@ -1,0 +1,58 @@
+{
+  "schema": "origins/articuno-waterworks-public-native-witness/1",
+  "privateReceiptSHA256": "c6e5414d8affdfef82730b7706e0ed13394a283d743c473d188250459449be41",
+  "geometrySHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "privateOptInPackSHA256": "067224aad9c3e52f8dc3dd62d3d0da11b1c491bae7a2659e513e445dd5ac3107",
+  "runtime": "Minecraft Java 1.21.1, disposable loopback Vanilla protocol",
+  "ordinaryArticunoAdmission": true,
+  "levelEarned": 3,
+  "paidFirstService": true,
+  "postServiceClassXP": 3,
+  "materialOrXPInjectedByTest": false,
+  "landmarks": [
+    {
+      "site": "Driftglass Watch",
+      "correctReadingObserved": true,
+      "wrongValueRejected": true,
+      "lookAwayRejected": true,
+      "duplicateRejected": true
+    },
+    {
+      "site": "Runoff Gauge",
+      "correctReadingObserved": true,
+      "wrongValueRejected": true,
+      "lookAwayRejected": true,
+      "duplicateRejected": true
+    },
+    {
+      "site": "Iceglass Relay",
+      "correctReadingObserved": true,
+      "wrongValueRejected": true,
+      "lookAwayRejected": true,
+      "duplicateRejected": true
+    }
+  ],
+  "privateFixturePlacementCount": 9,
+  "betweenLandmarkFixturePlacements": true,
+  "defaultOff": true,
+  "outOfOrderDenied": true,
+  "playedCampaignWalk": false,
+  "ttlGameTicks": 24000,
+  "stockTickSprintUsed": true,
+  "expiredReadRejected": true,
+  "stockReload": true,
+  "sameIssuedProfileRejoinedAfterCanonicalRearm": true,
+  "staleReadRejectedAfterReload": true,
+  "inventoryUnchanged": true,
+  "classAndVanillaXPUnchanged": true,
+  "whiteoutRelatedGateAndProgressUnchanged": true,
+  "whiteoutEntered": false,
+  "authenticatedPlayerVerified": false,
+  "cobblemonLoaded": false,
+  "recipeBookVerified": false,
+  "expectedRecipeBookPacketExclusions": 3,
+  "unexpectedPartialReads": 0,
+  "allDimensionsSaved": true,
+  "cleanStop": true,
+  "exitCode": 0
+}

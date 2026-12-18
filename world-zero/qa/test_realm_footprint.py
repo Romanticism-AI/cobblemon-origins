@@ -1,6 +1,8 @@
 """Assert that national reserve, existing terrain and walkability stay distinct."""
 from hashlib import sha256
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -14,6 +16,20 @@ def packed(mask):
 
 
 class Footprint(unittest.TestCase):
+    def test_standalone_geometry_requires_its_own_byte_pin(self):
+        blob=b'exact geometry test fixture'
+        with TemporaryDirectory() as tmp:
+            fixture=Path(tmp)/'terrain.zip'
+            fixture.write_bytes(blob)
+            with self.assertRaisesRegex(ValueError,'exact canonical'):
+                foot.source_identity(fixture,True)
+            with patch.object(foot,'TWELVE_GEOMETRY',sha256(blob).hexdigest()):
+                self.assertEqual(foot.source_identity(fixture,True),
+                                 (sha256(blob).hexdigest(),sha256(blob).hexdigest()))
+                fixture.write_bytes(blob+b'altered')
+                with self.assertRaisesRegex(ValueError,'exact canonical'):
+                    foot.source_identity(fixture,True)
+
     def test_two_same_column_layers_do_not_count_twice(self):
         air=foot.AIR
         found,ct=foot.chunk_measures({

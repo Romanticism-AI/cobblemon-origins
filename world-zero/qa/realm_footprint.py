@@ -1,18 +1,22 @@
 """Measure actual authored columns in each reserved realm from exact native Anvil."""
 from argparse import ArgumentParser
 from collections import Counter
-from hashlib import sha256
+from functools import partial
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
+import re
 import sys
 from zipfile import ZipFile
 
 sys.path[:0]=[str(Path(__file__).resolve().parent/'gameplay'),str(Path(__file__).resolve().parents[1])]
 from sparse_world import bounded_read
-from archive_hike_plan import AIR,FLOORS,REGION,region_chunks
+from archive_hike_plan import AIR,FLOORS,REGION,parse_chunk,region_chunks
 from reviewed_rehearsal import PIN_FILE,classify
 
 MASK='7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c'
+TWELVE_GEOMETRY='83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856'
+GEOMETRY_REGION=re.compile(r'region/r\.(-?\d+)\.(-?\d+)\.mca\Z')
 REALMS=('articuno','zapdos','moltres')
 OUTSIDE='neutral_or_unreserved'
 
@@ -68,19 +72,32 @@ def chunk_measures(data,mask):
     return used,out
 
 
-def audit(archive,maskfile):
+def source_identity(archive,exact_twelve_geometry):
+    if exact_twelve_geometry:
+        with archive.open('rb') as handle:
+            observed=file_digest(handle,'sha256').hexdigest()
+        if observed!=TWELVE_GEOMETRY:
+            raise ValueError('Not the exact canonical twelve-field geometry')
+        return observed,observed
     view=classify(archive)
     edition=view['reviewed']
     if edition is None:raise ValueError('Not an exact reviewed native rehearsal')
+    return view['archive_sha256'],json.loads(PIN_FILE.read_text())[edition]['geometry_sha256']
+
+
+def audit(archive,maskfile,*,exact_twelve_geometry=False):
+    identity=source_identity(archive,exact_twelve_geometry)
     rows,reserve=owners(bounded_read(maskfile))
     totals={r:Counter() for r in (*REALMS,OUTSIDE)}
     bounds={}
     chunks=set()
+    pattern=GEOMETRY_REGION if exact_twelve_geometry else REGION
+    decoder=partial(parse_chunk,persistent_spruce=True,extra_dry={'moss_block'}) if exact_twelve_geometry else parse_chunk
     with ZipFile(archive) as source:
         for p in source.namelist():
-            matched=REGION.fullmatch(p)
+            matched=pattern.fullmatch(p)
             if not matched:continue
-            for cx,cz,data in region_chunks(source.read(p),*map(int,matched.groups())):
+            for cx,cz,data in region_chunks(source.read(p),*map(int,matched.groups()),decoder=decoder):
                 if (cx,cz) in chunks:raise ValueError('Repeated native chunk')
                 chunks.add((cx,cz))
                 local,counts=chunk_measures(data,rows.get((cx,cz),{}))
@@ -90,7 +107,7 @@ def audit(archive,maskfile):
                     if realm not in bounds:bounds[realm]=[wx,wz,wx,wz]
                     a,b,c,d=bounds[realm]
                     bounds[realm]=[min(a,wx),min(b,wz),max(c,wx),max(d,wz)]
-    if view!=classify(archive) or not chunks or not all(totals[r]['columns'] for r in REALMS):
+    if identity!=source_identity(archive,exact_twelve_geometry) or not chunks or not all(totals[r]['columns'] for r in REALMS):
         raise ValueError('Missing all-realm native source or changed archive')
     realm_fields={}
     for realm in REALMS:
@@ -103,8 +120,8 @@ def audit(archive,maskfile):
             'authored_bbox_xz':[a,b,d,e],'fill_of_authored_bbox':round(c['columns']/((1+d-a)*(1+e-b)),6)}
     size={r:realm_fields[r]['authored_columns'] for r in REALMS}
     plan={r:realm_fields[r]['reserved_cells'] for r in REALMS}
-    return {'schema':'origins/realm-native-footprint/1','archive_sha256':view['archive_sha256'],
-            'geometry_sha256':json.loads(PIN_FILE.read_text())[edition]['geometry_sha256'],
+    return {'schema':'origins/realm-native-footprint/1','archive_sha256':identity[0],
+            'geometry_sha256':identity[1],
             'reserve_mask_sha256':MASK,'native_chunks':len(chunks),'realm_fields':realm_fields,
             'neutral_or_unreserved_columns':totals[OUTSIDE]['columns'],
             'authored_largest_to_smallest':round(max(size.values())/min(size.values()),5),
@@ -117,5 +134,7 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('reviewed_archive',type=Path)
     p.add_argument('exact_mask',type=Path)
+    p.add_argument('--exact-twelve-geometry',action='store_true',
+                   help='accept the pinned standalone twelve-field geometry instead of a reviewed rehearsal')
     a=p.parse_args()
-    print(json.dumps(audit(a.reviewed_archive,a.exact_mask),indent=2))
+    print(json.dumps(audit(a.reviewed_archive,a.exact_mask,exact_twelve_geometry=a.exact_twelve_geometry),indent=2))

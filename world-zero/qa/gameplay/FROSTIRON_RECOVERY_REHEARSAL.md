@@ -51,3 +51,23 @@ No live V2 result yet. The ordinary clicks, existing world item settling
 and visibility, actual Q2 timing and exact payment are hard requirements,
 not assumed or substituted. No authenticated Minecraft/Cobblemon or real
 world migration is implied.
+
+## V3 audited parking correction (offline)
+
+V2's failed receipt is preserved (SHA
+`d4a393d863db257bd419602d8eda0506f4d70f330f237bc3bfd49759519bc6b2`).
+It produced one genuine owner=1 CMD 423214 stack ×3, then timed out on
+a narrower-than-terrain X coordinate. Clean final entity region SHA
+`d3eef36d668d62a154dde355c1d521c93e08b714b56891a9410e8650181f85fe`
+contained that stack grounded at (-1284.49507266517,105,-436.0839678936381)
+in chunk (-81,-28); neither participant held any training Ingot. Payment
+and recovery did not run.
+
+V3 uses original audited landing columns and each item-body corner's
+Andesite/air support, with narrow grounded standing-Y tolerance, rather than
+an expanded continuous X/Z rectangle. The saved realistic V2 coordinate
+passes offline while airborne or footprint-crossing examples fail. Before
+and after payment, the passive witness must see the same server entity ID
+and UUID, exact three-unit owner-tagged stack and unchanged settled location
+across multiple frames; neither player is within pickup/transfer range.
+The original 20 mounted packs remain byte-identical. No V3 runtime.

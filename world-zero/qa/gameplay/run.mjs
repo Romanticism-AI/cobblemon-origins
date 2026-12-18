@@ -64,6 +64,7 @@ import { moraineDescent } from './moraine_descent.mjs'
 import { moraineEastReturn } from './moraine_east_return.mjs'
 import { frostpineContention } from './frostpine_contention.mjs'
 import { prepareBlackglass, blackglassMastery } from './blackglass_mastery.mjs'
+import { inspectResidual, RESIDUAL, MARKER as RESIDUAL_MARKER } from './residual_fitting_native.mjs'
 import { iceglassOptics } from './iceglass_optics.mjs'
 import { stormfernLease } from './stormfern_lease.mjs'
 import { prepareStormfern, stormfernMastery } from './stormfern_mastery.mjs'
@@ -222,7 +223,16 @@ if (mixedWorkshopOnly || forgeSampleOnly || allPadsBlockedOnly) assert.equal(has
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
 const migrationOnly=process.env.ORIGINS_MOLTRES_MIGRATION_QUALIFICATION==='1'
-if(combinedMoltres) {
+const residualOnly=process.env.ORIGINS_PRIVATE_RESIDUAL_FITTING==='1'
+assert.equal(reserveHash===RESIDUAL,residualOnly,'residual fitting replacement may never appear in another mode')
+assert.equal(nativeMarkerExists(RESIDUAL_MARKER),residualOnly,'residual fixture marker requires its own scope')
+let residualPreflight=null
+if(residualOnly) {
+  assert.ok(moltresServiceOnly&&focused&&!combinedMoltres&&!reserveOnly&&!migrationOnly,'exact single Moltres service case required')
+  assert.ok(process.env.ORIGINS_RESIDUAL_DRY==='1'||process.env.ORIGINS_RESIDUAL_DISPOSABLE_EULA==='explicitly-accepted',
+    'separate approval required for this native residual fixture')
+  residualPreflight=inspectResidual(root,hash)
+} else if(combinedMoltres) {
   assert.ok(reviewedSixNativeOnly&&!reserveOnly&&!migrationOnly)
   assert.equal(hash,COMBINED_SIX)
   assert.equal(reserveHash,'264116552cdc3b458d3d8ec79adeab479295bf2794eb204c5c951fe9db1b97fd')
@@ -620,6 +630,11 @@ if(process.env.ORIGINS_CROWN_TRAVERSE_DRY==='1') {
   assert.ok(crownTraverseOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,packSha256:CROWN_TRAVERSE_SHA,
     walkEdges:[37,142],unchangedRegions:42,nativeServerStarted:false}))
+  process.exit(0)
+}
+if(process.env.ORIGINS_RESIDUAL_DRY==='1') {
+  assert.ok(residualOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,...residualPreflight,nativeServerStarted:false}))
   process.exit(0)
 }
 if(process.env.ORIGINS_RECOVERY_PREFLIGHT==='1') {
@@ -1047,6 +1062,7 @@ try {
   }
   if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
+  if(residualOnly) assert.equal(await score('#moltres','owrp_gate'),0,'residual workshop OFF at startup')
   if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly || combinedMoltres || crownTraverseOnly || blackglassLatchOnly) {
     await prepareBlackglass({ command, enable, score, waitUntil })
     await enable('origins_canonical_contract:operator/arm_onboarding')
@@ -1302,15 +1318,35 @@ try {
   if (moltresServiceOnly) {
     const [username, , , home] = realms[2]
     const { bot } = await adopt(...realms[2])
-    receipt.checks.moltresFirstService = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
+    if(residualOnly) {
+      receipt.scope='private-residual-fitting-v1'
+      receipt.checks.residualFitting={...residualPreflight,
+        ...await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,
+          residualProof:true,noOperatorItems:true,consoleLine,logIndex:()=>lines.length})}
+      command('function origins_canonical_blackglass:operator/disarm')
+      await enable('origins_canonical_tool_issue:operator/disarm')
+      await enable('origins_canonical_contract:operator/disarm_onboarding')
+      command('scoreboard players set #moltres owxw_gate 0')
+      command('scoreboard players set #moltres owrp_gate 0')
+      for(const [target,key] of [['#armed','owxb_gate'],['#armed','owxt_gate'],['#onboard','owxw_xp_gate'],['#moltres','owxw_gate'],['#moltres','owrp_gate']])
+        await waitUntil(async()=>await score(target,key)===0,key+' closed')
+    } else receipt.checks.moltresFirstService = await blackglassMastery({ bot, command, score, check: assert.ok, waitUntil, firstService: true })
     await quitBot(bot, username)
     const again = joinBot(username)
     await again.awaiting(() => again.spawned() && near(again.bot, home), 'first service rejoin at Emberwell')
     assert.equal(await score(username, 'owzp_lv'), 3)
     assert.equal(await score(username, 'owzp_xp'), 3)
     assert.equal(await score(username, 'owxw_r3'), 4)
-    assert.equal(await score(username, 'owrh_uses3'), 10)
-    receipt.checks.moltresFirstService.persistedOnReconnect = true
+    assert.equal(await score(username, 'owrh_uses3'), residualOnly?12:10)
+    if(residualOnly) {
+      await waitUntil(()=>again.bot.inventory.items().some(i=>i.name==='wooden_pickaxe'
+        &&i.componentMap?.get('custom_model_data')?.data===423232),'same issued pick persisted after rejoin')
+      assert.equal(again.bot.inventory.items().filter(i=>i.name==='raw_copper'&&i.componentMap?.get('custom_model_data')?.data===423233)
+        .reduce((n,i)=>n+i.count,0),2,'both retained real Copper units persist after rejoin')
+      assert.equal(again.bot.inventory.items().some(i=>i.componentMap?.get('custom_model_data')?.data===423244),false)
+      receipt.checks.residualFitting.persistedOnReconnect=true
+    }
+    else receipt.checks.moltresFirstService.persistedOnReconnect = true
     if (moltresExpeditionOnly) {
       // This rehearsal does not register the solo bridge's objectives.
       // Observe that fact without creating state or arming admission.
@@ -2451,6 +2487,7 @@ try {
     assert.equal(r?.exactEscrowBefore?.units,3)
     assert.equal(r?.exactEscrowAfter?.units,3)
     assert.equal(r?.exactEscrowBefore?.entityId,r?.exactEscrowAfter?.entityId)
+    assert.equal(r?.exactEscrowBefore?.entityUuid,r?.exactEscrowAfter?.entityUuid)
     assert.equal(r?.authenticQ2Spent,2)
     assert.equal(r?.newOwnedOres,2)
     assert.ok(r?.rejoin?.persistentPaidOwner&&r?.rejoin?.persistentAxeReserve&&r?.rejoin?.persistentNewOre)

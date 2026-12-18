@@ -32,13 +32,14 @@ test('exact staging accepts 20 permitted packs but rejects extra, missing, wrong
   assert.throws(()=>verifyRecoveryPacks({source,names,read:n=>n===PACK?Buffer.from('not approved'):read(n)}), /invalid recovery pack/)
 })
 
-test('escrow V2 pins 27 original cells and rejects tampering, airborne and off-patch drops', {skip:!fixture},async()=>{
+test('escrow V3 reconciles actual saved V2 coordinates and refuses unsupported footprint', {skip:!fixture},async()=>{
   const {readEscrow,ESCROW_PROOF,inPocket}=await import('./frostiron_recovery_trial.mjs')
   const raw=readFileSync(join(fixture,ESCROW_PROOF)), escrow=readEscrow(raw)
   assert.equal(Object.keys(escrow.floor_columns).length,27)
-  assert.ok(inPocket({x:-1283.4,y:105,z:-435.5},escrow.bounds))
-  assert.ok(!inPocket({x:-1283.4,y:106,z:-435.5},escrow.bounds))
-  assert.ok(!inPocket({x:-1284.5,y:105,z:-435.5},escrow.bounds))
-  assert.ok(!inPocket({x:-1283.4,y:105,z:-434.2},escrow.bounds))
+  assert.ok(inPocket({x:-1283.4,y:105,z:-435.5},escrow))
+  assert.ok(!inPocket({x:-1283.4,y:106,z:-435.5},escrow))
+  assert.ok(inPocket({x:-1284.49507266517,y:105,z:-436.0839678936381},escrow))
+  assert.ok(!inPocket({x:-1285.01,y:105,z:-435.5},escrow))
+  assert.ok(!inPocket({x:-1283.4,y:105,z:-434.1},escrow))
   assert.throws(()=>readEscrow(Buffer.concat([raw,Buffer.from('\n')])) ,/exact unmodified/)
 })

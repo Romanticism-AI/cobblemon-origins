@@ -3,6 +3,9 @@ package origins.nativeproof;
 import static origins.nativeproof.GuardianEvidence.*;
 import java.time.Instant;
 import java.util.Set;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import java.util.Optional;
 
@@ -29,6 +32,30 @@ public final class GuardianEvidenceTest {
     expect(GuardianEvidence.receipt(r,event,now,pair,pair,pair,true,false).isEmpty(),"non-faint");
     expect(GuardianEvidence.receipt(r,event,now.plusSeconds(60),pair,pair,pair,true,true).isEmpty(),"expired");
     expect(GuardianEvidence.receipt(r,event,now,pair,pair,Set.of(),true,true).isEmpty(),"no engagement");
-    System.out.println("10 native receipt model assertions passed; no game event fired.");
+    var actor=new Object(); var player=new Object(); var listener=new Object();
+    var connection=new Object(); var world=new Object();
+    var unchanged=new PlayerSession(actor,player,listener,connection,world);
+    expect(unchanged.same(new PlayerSession(actor,player,listener,connection,world)),"same native session");
+    expect(!unchanged.same(new PlayerSession(actor,new Object(),listener,connection,world)),"same UUID/new native player");
+    expect(!unchanged.same(new PlayerSession(actor,player,new Object(),connection,world)),"listener replaced");
+    expect(!unchanged.same(new PlayerSession(actor,player,listener,new Object(),world)),"connection replaced");
+    expect(!unchanged.same(new PlayerSession(actor,player,listener,connection,new Object())),"world changed");
+    expect(!unchanged.same(new PlayerSession(new Object(),player,listener,connection,world)),"winning actor substituted");
+    expect(!unchanged.same(null),"disconnected before receipt");
+    var battle=new Object(); var wild=new Object(); var mon=new Object(); var original=new Object();
+    var identity=new BattleIdentity(battle,wild,mon,original);
+    expect(identity.same(new BattleIdentity(battle,wild,mon,original)),"exact native winner/loser identity");
+    expect(!identity.same(new BattleIdentity(battle,wild,mon,new Object())),"original specimen replaced");
+    expect(!identity.same(new BattleIdentity(battle,wild,new Object(),original)),"battle Pokémon replaced");
+    expect(!identity.same(new BattleIdentity(battle,new Object(),mon,original)),"wild actor replaced");
+    var matches=new HashMap<UUID,Active>();
+    matches.put(event,new Active(r,Map.of(u(1),unchanged),identity));
+    expect(takeTerminal(matches,event,new Object())==null && matches.containsKey(event),"foreign same UUID cannot consume");
+    expect(takeTerminal(matches,event,battle)!=null && takeTerminal(matches,event,battle)==null,"exact terminal consumed once");
+    var mutable=new HashSet<>(solo);
+    var copied=new Proof(p.eventId(),p.encounterId(),p.actor(),p.phase(),p.source(),p.observedAt(),p.guardianEntity(),mutable);
+    mutable.add(u(2));
+    expect(copied.participants().equals(solo),"immutable evidence participants");
+    System.out.println("Guardian lifecycle and receipt model assertions passed; no game event fired.");
   }
 }

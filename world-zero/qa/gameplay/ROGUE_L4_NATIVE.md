@@ -29,3 +29,18 @@ the normal one-block version). Use naturally observed countdowns (55, 90,
 
 All four dry tests and full focused runner preflight passed. No game or
 movement/ownership proof is claimed by these outputs.
+
+## V1 receipt and narrow V2 witness correction
+
+V1 cleanly saved all dimensions after both participants naturally earned
+level 4 and saved choices. The disarmed baseline player-save endpoint was
+(-1174.5151848196983,116,-501.3263937830925), on-ground, non-invulnerable;
+the separate console witness was rejected because it omitted `if`.
+The failed V1 receipt SHA is
+`7a46a99ee383f2fa3e2d694c1c19abda0132d7b28a96d85688c6a23a2e4eba4d`.
+V2 changes only generation of the endpoint witness; it preserves selectors,
+position radius, ground and invulnerability checks, and candidate pack bytes.
+For actual command syntax, run
+`bash test_rogue_endpoint_offline.sh EXACT_PLATFORM_PACK PINNED_MOJANG_JAR`;
+it parses both complete commands from the same builder used by the runtime
+and requires the old malformed variant to fail on the official 1.21.1 parser.

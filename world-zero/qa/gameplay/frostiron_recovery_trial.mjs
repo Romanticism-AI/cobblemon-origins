@@ -34,19 +34,25 @@ export function verifyRecoveryPacks({source,names,read}) {
   }
 }
 
-export const ESCROW_PROOF='Frostiron-Escrow-Pocket-V2.json'
-const ESCROW_SHA='8cb4db5d2278745b823797ad93d0b45b92f36630048790182108434d42b99631'
+export const ESCROW_PROOF='Frostiron-Escrow-Pocket-V3.json'
+const ESCROW_SHA='b51da35efe0a2018200c8f57d8528c5e981f864accfc4820772a5261ddbb63f6'
 export function readEscrow(raw) {
   assert.equal(createHash('sha256').update(raw).digest('hex'),ESCROW_SHA,'exact unmodified Frostpine escrow pocket required')
   const d=JSON.parse(raw)
-  assert.equal(d.schema,'origins/frostiron-escrow-pocket/v2')
+  assert.equal(d.schema,'origins/frostiron-escrow-pocket/v3')
   assert.equal(Object.keys(d.floor_columns).length,27)
   assert.equal(d.source_sha256,SOURCE)
   return d
 }
-export function inPocket(position,bounds) {
-  if(!position)return false
-  return ['x','y','z'].every(k=>position[k]>=bounds[k][0]&&position[k]<=bounds[k][1])
+export function inPocket(position,escrow) {
+  if(!position||!['x','y','z'].every(k=>Number.isFinite(position[k])))return false
+  const {feet_y:y,landing_y_tolerance:t,item_half_width:r,landing_cells:cells,floor_columns:columns}=escrow
+  if(Math.abs(position.y-y)>t)return false
+  for(const dx of [-r,r])for(const dz of [-r,r]){
+    const key=`${Math.floor(position.x+dx)},${y},${Math.floor(position.z+dz)}`
+    if(!cells.includes(key)||columns[key]?.join(',')!=='minecraft:andesite,minecraft:air,minecraft:air,minecraft:air')return false
+  }
+  return true
 }
 
 const N='origins_private_frostiron'
@@ -209,20 +215,25 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
     // Move the claimant out of pickup range immediately after a positive entity
     // witness. The standing rival stays in the same loaded chunk, outside reach.
     await at(bot,FORGE)
-    const savedWitness=rival.entity.position.clone()
+    const savedWitness=rival.entity.position.clone(), entityId=dropped.id, uuid=dropped.uuid
+    check(typeof uuid==='string'&&/^[a-f0-9-]{36}$/.test(uuid),'exact native world entity UUID')
     const parked=()=>{
-      const e=rival.entities[dropped.id]
-      const p=e?.position
-      return candidate(e)&&inPocket(p,escrow.bounds)&&p.distanceTo(savedWitness)>2.8&&
+      const e=rival.entities[entityId], p=e?.position
+      return e?.uuid===uuid&&candidate(e)&&inPocket(p,escrow)&&p.distanceTo(savedWitness)>2.8&&
+        rival.entity.position.distanceTo(savedWitness)<.035&&rival.entity.onGround&&
         p.distanceTo(bot.entity.position)>5&&counts(rival,'ingot')===0?e:false
     }
-    const ground=await waitUntil(parked,'same world stack settled within exact untouched escrow pocket')
+    const ground=await waitUntil(parked,'same native UUID settled on exact originally audited support and body cells')
     const anchored=ground.position.clone()
-    await ticks(rival,12)
+    for(let i=0;i<3;i++){
+      await ticks(rival,4)
+      const frame=parked()
+      check(frame&&frame.position.distanceTo(anchored)<.035,'same UUID and exact stack across stable passive frames')
+    }
     function stillParked(){
       const same=parked()
-      check(same&&same.position.distanceTo(anchored)<.07,'same untouched exact world stack remains stably parked')
-      return {entityId:dropped.id,units:3,position:same.position.toArray(),owner:id,
+      check(same&&same.position.distanceTo(anchored)<.035,'same untouched native UUID remained stably on exact audited original cells')
+      return {entityId,entityUuid:uuid,units:3,position:same.position.toArray(),owner:id,
         passiveWitnessNoPickup:true,claimantOutsidePickup:true,notDestroyedOrSold:true}
     }
     const witnessBefore=stillParked()

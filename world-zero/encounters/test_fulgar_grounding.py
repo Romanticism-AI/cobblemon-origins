@@ -5,18 +5,25 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import fulgar_grounding as pack
+ARGS=None
 
 
 class Fulgar(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.audit=pack.verify(*ARGS)
+        if ARGS is not None:
+            cls.audit=pack.verify(*ARGS)
         cls.files=pack.build()
+
+    def require_geometry(self):
+        if ARGS is None:
+            self.skipTest('run this test file directly with the pinned MASK, JOB, and PROOF')
 
     def function(self,name):
         return self.files[f'data/{pack.NS}/function/{name}.mcfunction']
 
     def test_exact_existing_stations_both_return_states_and_reserved_guardian(self):
+        self.require_geometry()
         a=self.audit
         self.assertEqual(a['ports']['intake']['feet'],[2381,113,227])
         self.assertEqual(a['stations']['court']['anchor'],(2402,115,219))
@@ -84,6 +91,7 @@ class Fulgar(unittest.TestCase):
         self.assertEqual(set(active_lines),{f'scoreboard players set @s ofrw_step {n}' for n in (1,2,3)})
 
     def test_tamper_rejected_and_pack_byte_reproducibility(self):
+        self.require_geometry()
         mask,job,proof=ARGS
         with TemporaryDirectory() as root:
             directory=Path(root)

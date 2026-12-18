@@ -1,0 +1,641 @@
+{
+  "schema": "origins/twelve-field-late-hunt-selectivity/1",
+  "terrain": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "atlas": "4d3343bb87f5a6e03cecd70bb87e5b8e2ad2435a3870636457cfba41e8ec4d25",
+  "campaign": "345918ed055f5246524b94c9738ca50f35f970eb5b958f882e7aa8510a7032d9",
+  "noPlayerCommandReceipt": "9c556c56dc6768e46813c887b59fe590d04ebb8fd263210e0b7cb5dfcbd441d0",
+  "surveyStances": [
+    {
+      "site": "East Hollow Calcite Bench",
+      "species": "Cleffa",
+      "family": "F011",
+      "specimenLevel": 1,
+      "band": "Starter",
+      "nativeDryEdges": 165,
+      "signedRetreatEdges": 13,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "articuno",
+      "stance": [
+        -1243,
+        105,
+        -448
+      ],
+      "positionInMilestoneBracketPercent": 9.6,
+      "rayLength": 6.004,
+      "retreatNetRise": 0,
+      "retreatMaximumRise": 0,
+      "exposureAtObservationStance": {
+        "floor": "andesite",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": null,
+          "north": null,
+          "south": 6
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 4,
+        "lowerReliefWithinEight": 1,
+        "topMaterialCounts": {
+          "andesite": 143,
+          "calcite": 107,
+          "snow_block": 15,
+          "tuff": 24
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Frostpine Echo Ledge",
+      "species": "Chingling",
+      "family": "F010",
+      "specimenLevel": 2,
+      "band": "Starter",
+      "nativeDryEdges": 294,
+      "signedRetreatEdges": 2,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "articuno",
+      "stance": [
+        -1352,
+        110,
+        -384
+      ],
+      "positionInMilestoneBracketPercent": 17.0,
+      "rayLength": 5.005,
+      "retreatNetRise": 0,
+      "retreatMaximumRise": 0,
+      "exposureAtObservationStance": {
+        "floor": "tuff",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 2,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 5,
+          "west": null,
+          "north": null,
+          "south": 5
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 9,
+        "lowerReliefWithinEight": 1,
+        "topMaterialCounts": {
+          "andesite": 14,
+          "calcite": 31,
+          "snow_block": 135,
+          "tuff": 109
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Hangingwater Snowlip",
+      "species": "Snom",
+      "family": "F023",
+      "specimenLevel": 5,
+      "band": "Middle",
+      "nativeDryEdges": 2808,
+      "signedRetreatEdges": 8,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "articuno",
+      "stance": [
+        -1645,
+        120,
+        -1687
+      ],
+      "positionInMilestoneBracketPercent": 67.8,
+      "rayLength": 5.947,
+      "retreatNetRise": 2,
+      "retreatMaximumRise": 2,
+      "exposureAtObservationStance": {
+        "floor": "snow_block",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 2,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 6,
+          "west": null,
+          "north": null,
+          "south": 5
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 5,
+        "lowerReliefWithinEight": 3,
+        "topMaterialCounts": {
+          "andesite": 185,
+          "snow_block": 104
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Whiteout Calcite Lee",
+      "species": "Snorunt",
+      "family": "F024",
+      "specimenLevel": 8,
+      "band": "Late",
+      "nativeDryEdges": 4389,
+      "signedRetreatEdges": 12,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "articuno",
+      "stance": [
+        -1052,
+        150,
+        -2461
+      ],
+      "positionInMilestoneBracketPercent": 64.2,
+      "rayLength": 6.619,
+      "retreatNetRise": 8,
+      "retreatMaximumRise": 8,
+      "exposureAtObservationStance": {
+        "floor": "calcite",
+        "localSurfaceColumns": 276,
+        "openEyeCardinals": 2,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": 2,
+          "north": 1,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 9,
+        "lowerReliefWithinEight": 4,
+        "topMaterialCounts": {
+          "andesite": 82,
+          "calcite": 192,
+          "snow_block": 2
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Split Weir Silt Verge",
+      "species": "Rattata",
+      "family": "F006",
+      "specimenLevel": 1,
+      "band": "Starter",
+      "nativeDryEdges": 111,
+      "signedRetreatEdges": 5,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "moltres",
+      "stance": [
+        -846,
+        89,
+        734
+      ],
+      "positionInMilestoneBracketPercent": 5.5,
+      "rayLength": 7.228,
+      "retreatNetRise": 2,
+      "retreatMaximumRise": 2,
+      "exposureAtObservationStance": {
+        "floor": "clay",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 3,
+          "west": null,
+          "north": null,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 4,
+        "lowerReliefWithinEight": 5,
+        "topMaterialCounts": {
+          "clay": 169,
+          "terracotta": 38,
+          "tuff": 22,
+          "yellow_terracotta": 60
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Outwash Basalt Shoulder",
+      "species": "Rhyhorn",
+      "family": "F081",
+      "specimenLevel": 3,
+      "band": "Starter",
+      "nativeDryEdges": 198,
+      "signedRetreatEdges": 4,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "moltres",
+      "stance": [
+        -807,
+        105,
+        782
+      ],
+      "positionInMilestoneBracketPercent": 9.8,
+      "rayLength": 7.495,
+      "retreatNetRise": -1,
+      "retreatMaximumRise": 0,
+      "exposureAtObservationStance": {
+        "floor": "basalt",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": null,
+          "north": 4,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 3,
+        "lowerReliefWithinEight": 3,
+        "topMaterialCounts": {
+          "basalt": 265,
+          "polished_tuff": 24
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Haul Basin Ash Lee",
+      "species": "Cyndaquil",
+      "family": "F067",
+      "specimenLevel": 5,
+      "band": "Middle",
+      "nativeDryEdges": 3319,
+      "signedRetreatEdges": 7,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "moltres",
+      "stance": [
+        -1646,
+        89,
+        1886
+      ],
+      "positionInMilestoneBracketPercent": 64.3,
+      "rayLength": 6.543,
+      "retreatNetRise": 4,
+      "retreatMaximumRise": 4,
+      "exposureAtObservationStance": {
+        "floor": "tuff",
+        "localSurfaceColumns": 263,
+        "openEyeCardinals": 2,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 2,
+          "west": null,
+          "north": 5,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 8,
+        "lowerReliefWithinEight": 4,
+        "topMaterialCounts": {
+          "polished_tuff": 58,
+          "terracotta": 19,
+          "tuff": 186
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Kilnward Rim Lee",
+      "species": "Houndour",
+      "family": "F075",
+      "specimenLevel": 7,
+      "band": "Late",
+      "nativeDryEdges": 4387,
+      "signedRetreatEdges": 15,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "moltres",
+      "stance": [
+        -1066,
+        134,
+        2322
+      ],
+      "positionInMilestoneBracketPercent": 15.7,
+      "rayLength": 6.204,
+      "retreatNetRise": 3,
+      "retreatMaximumRise": 3,
+      "exposureAtObservationStance": {
+        "floor": "basalt",
+        "localSurfaceColumns": 265,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 5,
+          "west": null,
+          "north": null,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 4,
+        "lowerReliefWithinEight": 3,
+        "topMaterialCounts": {
+          "basalt": 147,
+          "smooth_basalt": 118
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Leegrass Moss Seam",
+      "species": "Pidgey",
+      "family": "F004",
+      "specimenLevel": 2,
+      "band": "Starter",
+      "nativeDryEdges": 204,
+      "signedRetreatEdges": 7,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "zapdos",
+      "stance": [
+        761,
+        71,
+        405
+      ],
+      "positionInMilestoneBracketPercent": 9.8,
+      "rayLength": 6.004,
+      "retreatNetRise": 1,
+      "retreatMaximumRise": 1,
+      "exposureAtObservationStance": {
+        "floor": "moss_block",
+        "localSurfaceColumns": 277,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": null,
+          "north": 4,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 2,
+        "lowerReliefWithinEight": 2,
+        "topMaterialCounts": {
+          "andesite": 19,
+          "moss_block": 234,
+          "tuff": 24
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Rushwater Open Bank",
+      "species": "Spearow",
+      "family": "F059",
+      "specimenLevel": 2,
+      "band": "Starter",
+      "nativeDryEdges": 634,
+      "signedRetreatEdges": 49,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "zapdos",
+      "stance": [
+        925,
+        70,
+        571
+      ],
+      "positionInMilestoneBracketPercent": 30.5,
+      "rayLength": 8.336,
+      "retreatNetRise": -1,
+      "retreatMaximumRise": 1,
+      "exposureAtObservationStance": {
+        "floor": "tuff",
+        "localSurfaceColumns": 289,
+        "openEyeCardinals": 4,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": null,
+          "north": null,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 2,
+        "lowerReliefWithinEight": 9,
+        "topMaterialCounts": {
+          "basalt": 3,
+          "clay": 39,
+          "polished_tuff": 27,
+          "tuff": 220
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Reedglass Fracture Lee",
+      "species": "Aron",
+      "family": "F033",
+      "specimenLevel": 4,
+      "band": "Middle",
+      "nativeDryEdges": 2349,
+      "signedRetreatEdges": 10,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "zapdos",
+      "stance": [
+        1743,
+        71,
+        806
+      ],
+      "positionInMilestoneBracketPercent": 13.5,
+      "rayLength": 6.398,
+      "retreatNetRise": 6,
+      "retreatMaximumRise": 6,
+      "exposureAtObservationStance": {
+        "floor": "basalt",
+        "localSurfaceColumns": 201,
+        "openEyeCardinals": 2,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": 2,
+          "north": null,
+          "south": 2
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 11,
+        "lowerReliefWithinEight": 2,
+        "topMaterialCounts": {
+          "andesite": 19,
+          "basalt": 154,
+          "polished_tuff": 28
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Fulgar High Haul Brow",
+      "species": "Magnemite",
+      "family": "F047",
+      "specimenLevel": 6,
+      "band": "Middle",
+      "nativeDryEdges": 3846,
+      "signedRetreatEdges": 9,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "zapdos",
+      "stance": [
+        2300,
+        110,
+        400
+      ],
+      "positionInMilestoneBracketPercent": 87.5,
+      "rayLength": 6.004,
+      "retreatNetRise": -7,
+      "retreatMaximumRise": 0,
+      "exposureAtObservationStance": {
+        "floor": "basalt",
+        "localSurfaceColumns": 262,
+        "openEyeCardinals": 4,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": null,
+          "west": null,
+          "north": null,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 2,
+        "lowerReliefWithinEight": 8,
+        "topMaterialCounts": {
+          "basalt": 229,
+          "polished_tuff": 33
+        },
+        "firstCoverOverSeat": null
+      }
+    },
+    {
+      "site": "Thunderhead Scree Perch",
+      "species": "Rookidee",
+      "family": "F052",
+      "specimenLevel": 9,
+      "band": "Late",
+      "nativeDryEdges": 5904,
+      "signedRetreatEdges": 15,
+      "activation": false,
+      "liveBattleTested": false,
+      "realm": "zapdos",
+      "stance": [
+        2160,
+        148,
+        -936
+      ],
+      "positionInMilestoneBracketPercent": 82.5,
+      "rayLength": 5.06,
+      "retreatNetRise": -10,
+      "retreatMaximumRise": 0,
+      "exposureAtObservationStance": {
+        "floor": "smooth_basalt",
+        "localSurfaceColumns": 250,
+        "openEyeCardinals": 3,
+        "firstEyeHeightBarrierByCardinal": {
+          "east": 4,
+          "west": null,
+          "north": null,
+          "south": null
+        },
+        "wetTopColumns": 0,
+        "upperReliefWithinEight": 2,
+        "lowerReliefWithinEight": 11,
+        "topMaterialCounts": {
+          "polished_tuff": 33,
+          "smooth_basalt": 215,
+          "tuff": 2
+        },
+        "firstCoverOverSeat": null
+      }
+    }
+  ],
+  "futureHostGroup": {
+    "name": "Gustbreak Moor",
+    "wouldStartOff": true,
+    "dryEdgesBetweenStances": 67,
+    "specimens": [
+      {
+        "zone": "Gustbreak Moss Lee",
+        "species": "Rattata",
+        "level": 7,
+        "specimenBed": [
+          2287,
+          136,
+          -831
+        ],
+        "watch": [
+          2281,
+          136,
+          -831
+        ],
+        "retreat": [
+          2272,
+          136,
+          -831
+        ],
+        "dryHomeEdges": 5786,
+        "eyeDistance": 6.123,
+        "bedExposure": {
+          "floor": "moss_block",
+          "localSurfaceColumns": 289,
+          "openEyeCardinals": 3,
+          "firstEyeHeightBarrierByCardinal": {
+            "east": 3,
+            "west": null,
+            "north": null,
+            "south": null
+          },
+          "wetTopColumns": 0,
+          "upperReliefWithinEight": 12,
+          "lowerReliefWithinEight": 1,
+          "topMaterialCounts": {
+            "moss_block": 108,
+            "spruce_leaves": 10,
+            "tuff": 171
+          },
+          "firstCoverOverSeat": null
+        },
+        "directNativeCommandProven": true,
+        "liveActorOrAiProven": false
+      },
+      {
+        "zone": "Gustbreak Basalt Shoulder",
+        "species": "Geodude",
+        "level": 8,
+        "specimenBed": [
+          2349,
+          167,
+          -836
+        ],
+        "watch": [
+          2343,
+          169,
+          -836
+        ],
+        "retreat": [
+          2336,
+          169,
+          -836
+        ],
+        "dryHomeEdges": 5853,
+        "eyeDistance": 6.809,
+        "bedExposure": {
+          "floor": "basalt",
+          "localSurfaceColumns": 289,
+          "openEyeCardinals": 3,
+          "firstEyeHeightBarrierByCardinal": {
+            "east": null,
+            "west": 4,
+            "north": null,
+            "south": null
+          },
+          "wetTopColumns": 0,
+          "upperReliefWithinEight": 2,
+          "lowerReliefWithinEight": 4,
+          "topMaterialCounts": {
+            "basalt": 282,
+            "polished_andesite": 7
+          },
+          "firstCoverOverSeat": null
+        },
+        "directNativeCommandProven": true,
+        "liveActorOrAiProven": false
+      }
+    ],
+    "territorialWarningIsNotAggression": true,
+    "noNewActivationOrRewards": true,
+    "caveat": "Only bed occupancy is native-tested; eligible player, scheduling, population, permissions and native movement are unproved."
+  },
+  "verifiedNaturalSpawning": false,
+  "verifiedHuntWithAuthenticatedPlayer": false
+}
