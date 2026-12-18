@@ -39,6 +39,7 @@ jobs:
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
+          python3 -m unittest discover -s world-zero/qa/gameplay -p test_arrival_natural_fall_survey.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_cooperative_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
@@ -572,6 +573,7 @@ jobs:
         run: |
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
           node --test world-zero/qa/gameplay/test_protocol_diagnostics.mjs world-zero/qa/gameplay/test_scenarios.mjs
+          node --test world-zero/qa/gameplay/test_arrival_qa_scaffold_approach.mjs world-zero/qa/gameplay/test_arrival_scaffold_chronology.mjs
           bash world-zero/qa/gameplay/test.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
             "$RUNNER_TEMP/origins-vanilla-bot-proof.json" "$RUNNER_TEMP/origins-official-vanilla.jar"
