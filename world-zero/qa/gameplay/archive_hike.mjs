@@ -48,6 +48,11 @@ export function groupHike(rows,maxSpan=18,breakpoints=new Set()) {
 
 export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,check,waitUntil,confirmStance}) {
   check(Object.hasOwn(realms,realm),'named reviewed Archive travel realm')
+  return walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance})
+}
+
+export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,
+  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',atOutlook}) {
   const meta=realms[realm]
   const name=bot.username, before=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
   check(name===meta.user&&bot.game.gameMode==='adventure'&&allEq(before,meta.profile),'real canonical realm profile, no XP')
@@ -62,7 +67,7 @@ export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,c
   const correct=([x,y,z,f])=>block(x,y-1,z)===f&&block(x,y,z)==='air'&&block(x,y+1,z)==='air'
   const setup=center(rows[0])
   command('tp '+name+' '+setup.join(' '))
-  await waitUntil(()=>at(rows[0],.25)&&correct(rows[0]),'setup at the original Archive anchor',20000)
+  await waitUntil(()=>at(rows[0],.25)&&correct(rows[0]),'setup at the '+setupLabel,20000)
   await confirmStance(name,setup)
   // Let the one declared initial teleport's movement acknowledgement drain.
   // Navigation begins only after the bot again stands still on that block.
@@ -170,12 +175,13 @@ export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,c
   }
   try {
     const outward=await leg(rows,'outbound')
-    const returned=await leg([...rows].reverse(),'return')
+    const outlook=await atOutlook?.()
+    const returned=await leg(returnRows,'return')
     const after=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
     check(allEq(before,after)&&!corrections,'same profile and no corrections throughout')
     const full=rows.length===meta.cells && sameC(rows.at(-1),meta.home)
     return {scope:full?'Threshold Archive to '+meta.sanctuary+' and back':'Threshold Archive to Folded Slate border and back only',realm,
-      setupTeleport:setup,outward,returned,forcedCorrections:corrections,profileBefore:before,profileAfter:after,
+      setupTeleport:setup,outward,returned,...(outlook?{outlook}:{}),forcedCorrections:corrections,profileBefore:before,profileAfter:after,
       fullArchiveToSanctuaryVerified:full}
   } catch(error) {
     throw Error('Archive hike failed at local segment '+currentStep+': '+error.message,{cause:error})

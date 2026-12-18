@@ -62,7 +62,8 @@ import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
-const { rawRoot, output, mode, focused,
+import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
+const { rawRoot, output, mode, focused, frostpineDeadiceOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, priestOnly,
   priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
@@ -85,6 +86,17 @@ function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
 
+const deadiceMarker=input('Frostpine-Deadice-Fan-Trail.json')
+const deadiceSha='54b071e78ddecaf8b3c55dbc7f5275268b29f7318914e6a34c1be31f113c5f71'
+let deadiceRoute
+if(frostpineDeadiceOnly) {
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(input(`${world}/region/r.-3.-1.mca`))).digest('hex'),deadiceSha)
+  deadiceRoute=JSON.parse(readFileSync(deadiceMarker,'utf8'))
+} else {
+  assert.throws(()=>lstatSync(deadiceMarker),{code:'ENOENT'},'private terrain requires focused mode')
+}
 const leeSpallMarker=input('Galespine-Lee-Spall-Evidence.json')
 const leeSpallRegionSha='4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a'
 if(galespineSpallOnly) {
@@ -705,6 +717,13 @@ try {
       await quitBot(returnee.bot, username)
     } else await quitBot(again.bot, username)
   }
+  if(frostpineDeadiceOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.frostpineDeadice={candidateRegionSha256:deadiceSha,
+      ...await frostpineDeadice({bot,command,score,check:assert.ok,waitUntil,confirmStance,
+        consoleLine,logIndex:()=>lines.length,plan:deadiceRoute})}
+    await quitBot(bot,bot.username)
+  }
   if(galespineSpallOnly) {
     const {bot}=await adopt(...realms[1])
     receipt.checks.galespineLeeSpall={ candidateRegionSha256:leeSpallRegionSha,
@@ -1086,7 +1105,7 @@ try {
   if (gatheringWearOnly) {
     const frost=await adopt(...realms[0])
     const frostpine=await professionTalent({bot:frost.bot,command,score,enable,waitUntil,check:assert.ok,
-      capacityControl:true,talentControl:false,deferredWear:true})
+      capacityControl:true,talentControl:false,deferredWear:true,abandonControl:true})
     await quitBot(frost.bot,frost.bot.username)
     const home=realms[1]
     const first=await adopt(...home)

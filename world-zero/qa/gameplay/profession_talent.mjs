@@ -18,7 +18,7 @@ function markerPosition({feet:[x,y,z],host:[hx,,hz]}) {
 const distance = (p,[x,y,z]) => p ? Math.hypot(p.x-x,p.y-y,p.z-z) : Infinity;
 
 export async function professionTalent({bot,command,score,check,enable,waitUntil,
-                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null,deferredWear=false}) {
+                                        classId=3,capacityControl=true,talentControl=true,username='QAArticuno',waitForRegrowth=false,workbenchControl=false,afterGather=null,deferredWear=false,abandonControl=false}) {
   check(['QAArticuno','QAWhiteout2'].includes(username) && bot.username === username, 'only run on the designated disposable QA player');
   const current = objective => score(username,objective);
   const wantScore = async (objective,n) => waitUntil(async () => (await current(objective)) === n, `${objective}=${n}`);
@@ -79,6 +79,17 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
     if (waitForRegrowth) {
       const source=['shoulder','kettle','outwash'][n];
       await waitUntil(async()=>await score('#ft_'+source,'owxft_due')===0,'natural Frostpine renewal: '+source,65000);
+    }
+    if (n===0 && abandonControl) {
+      check(deferredWear,'abandonment test requires payout-only wear')
+      const node=lookup(), holder='#ft_shoulder'
+      await bot.lookAt(node.position.offset(0,.58,0),true)
+      bot.attack(node)
+      await waitUntil(async()=>await score(holder,'owxft_hits')===1,'native claim began')
+      check(await current('owze_dur')===12 && count('stick')===0,'partial claim charged nothing')
+      await waitUntil(async()=>await score(holder,'owxft_owner')===0,'lease elapsed on real ticks',18000)
+      check(await score(holder,'owxft_hits')===0 && await score(holder,'owxft_due')===0 &&
+            await current('owze_dur')===12 && count('stick')===0,'abandonment costs no wear and starts no cooldown')
     }
     if (n===0 && capacityControl) {
       check(count('cobblestone')===0,'test filler absent before capacity setup');
@@ -226,6 +237,7 @@ export async function professionTalent({bot,command,score,check,enable,waitUntil
   return {treesHarvested:3,timberEarned:3,timberUnspent:1,paidService:true,
           level:3,xp:3,remainingTalentPoints:talentControl ? 1 : 2,talentL2:talentControl ? 'A' : null,
           ...(workbench ? {workbench} : {}),
+          ...(abandonControl ? {nativeLeaseExpiryWear:0,expiredClaimYield:0} : {}),
           ...(deferredWear ? {partialAndFullSlotDenialWear:0,paidWearPerSuccessfulTimber:3} : {}),
           fullInventory:capacityControl ? {inertFiller:true,rejectedByServer:true,blockedWear:0,blockedTimber:0,
                          nodeUnspent:true,retryTimber:1,retryWear:deferredWear?3:1} : null,

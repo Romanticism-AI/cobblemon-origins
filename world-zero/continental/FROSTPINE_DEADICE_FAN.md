@@ -54,3 +54,25 @@ These archives are not a standalone game world and are not installed by the
 default compiler or any existing rehearsal. The separately measured legacy
 Frostpine grove remains untouched; the new native crowns belong only to this
 candidate.
+
+## Optional native walk QA
+
+On the exact previously reviewed hosted rehearsal (`865e134a…`), the
+focused wrapper stages one candidate region in a fresh loopback fixture.
+It refuses other base/candidate pairs; it does not enable a datapack,
+touch the canonical map, or deploy a server.
+
+```sh
+world-zero/qa/gameplay/test_frostpine_deadice_fan.sh \
+  HOSTED_ZIP NEW_OUTPUT/Frostpine-Deadice-Fan-Private.zip REPORT_JSON \
+  PINNED_MOJANG_1_21_1_JAR --accept-eula-for-this-fixture
+```
+
+The expected path starts with one declared setup placement on the old
+west contact. The normal Adventure-mode player then walks to the calcite
+outlook and returns along the independent low route to the old east
+contact. The focused check requires real movement (including one-block
+rises), the exact loaded footing, a positive and look-away client voxel
+ray, the same persistent dry spruce leaf after native ticking and a
+clean shutdown. This does not claim a graphical client review, world-wide
+routing, hunting, or authenticated Cobblemon behavior.

@@ -206,3 +206,27 @@ an existing route or hunt better. A wider rectangular pad would improve a
 number while making the world worse. Keep the original border shapes and
 check each addition against real entrances, reciprocal routes and usable
 habitat.
+
+### Additional private checks on 2026-12-18 UTC
+
+- **Frostpine Dead-ice Fan:** an ordinary Articuno protocol client started at
+  the old west Outwash Shelf seam, walked 94 edges to the outlook, then
+  returned by a separate 145-edge trail to the existing east seam. The
+  16 jumps were normal movement; no forced correction occurred after the
+  initial, declared setup placement. A calcite landmark was the first
+  client ray hit and failed the look-away control. A dry persistent spruce
+  leaf was unchanged after 82 game ticks. The authored terrain remains a
+  [separate private candidate](continental/FROSTPINE_DEADICE_FAN.md).
+- **Tool wear:** the reviewed paired Frostpine and Stormfern replacements
+  passed a native Vanilla rehearsal. The first accepted Frostpine strike
+  was allowed to expire on real game ticks and charged zero wear, produced
+  no Timber and did not start the node cooldown. A full inventory also
+  charged zero; one free slot let a completed harvest pay one Timber for
+  exactly three working uses. Separately, five abandoned Stormfern leases
+  cost zero and the successful gatherer paid three uses for one Fiber.
+  The default world still has the stock packs.
+- **Five optional packs:** [the sealed native boot](qa/PRIVATE_OVERLAY_PREFLIGHT.md)
+  loaded all five together on both exact hosted and reviewed terrain-triple
+  rehearsals. Minecraft Java saved and stopped cleanly twice in each case.
+  All five optional gates and both admission gates stayed off. No players
+  joined; do not count this as cooperative puzzle or native Cobblemon play.

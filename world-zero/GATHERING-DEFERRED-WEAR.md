@@ -12,3 +12,9 @@ Strictly private: only paired Frostpine and Stormfern replacements derived from 
 ORIGINS_REVIEWED_GATHERING_REHEARSAL=EXACT_HOSTED_ZIP python3 -m unittest -v test_gathering_wear_candidate
 bash qa/gameplay/test_gathering_wear.sh EXACT_HOSTED_ZIP REPORT_JSON PINNED_VANILLA_JAR --accept-eula-for-this-fixture
 ```
+
+The paired native test also waits for an actual Frostpine lease to expire
+after its first accepted hit. It checks zero wear, zero Timber, zero residual
+hits, and no resource cooldown before proceeding to the full-inventory and
+paid-service controls. The cooperative summary rejects a receipt missing
+this observed expiration.

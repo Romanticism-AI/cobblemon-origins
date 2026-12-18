@@ -20,6 +20,7 @@ const MODES = Object.freeze({
   fulgarOnly: '--fulgar-grounding-only',
   reedglassGangboardOnly: '--reedglass-gangboard-only',
   stormcutOnly: '--stormcut-handline-only',
+  frostpineDeadiceOnly: '--frostpine-deadice-only',
   galespineSpallOnly: '--galespine-lee-spall-only',
   zapdosExpeditionOnly: '--zapdos-expedition-only',
   safePoulticeOnly: '--safe-poultice-only',

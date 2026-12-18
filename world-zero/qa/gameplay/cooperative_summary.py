@@ -78,6 +78,7 @@ def credible(check,row):
                 and frost['fullInventory']['rejectedByServer'] is True
                 and frost['fullInventory']['blockedTimber']==0 and frost['fullInventory']['nodeUnspent'] is True
                 and frost['partialAndFullSlotDenialWear']==0 and frost['paidWearPerSuccessfulTimber']==3
+                and frost['nativeLeaseExpiryWear']==0 and frost['expiredClaimYield']==0
                 and fern['abandonedReservations']==5 and fern['abandonedAcceptedCuts']==10
                 and fern['abandoningWorkerWearSpent']==0 and fern['successfulWorkerWearSpent']==3
                 and fern['freshWorkerRealHits']==3 and fern['exclusiveActualFiber']==1

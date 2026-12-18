@@ -37,3 +37,19 @@ class Cases(unittest.TestCase):
 
     def test_actual_failure_does_not_hide_behind_closed_server(self):
         self.assertEqual(self.read(dict(self.good,cleanStop=True,passes=False)),'FAIL')
+
+    def test_wear_case_requires_an_actual_expired_frostpine_claim(self):
+        frost = dict(fullInventory=dict(rejectedByServer=True, blockedTimber=0, nodeUnspent=True),
+                     partialAndFullSlotDenialWear=0, paidWearPerSuccessfulTimber=3,
+                     nativeLeaseExpiryWear=0, expiredClaimYield=0)
+        fern = dict(abandonedReservations=5, abandonedAcceptedCuts=10, abandoningWorkerWearSpent=0,
+                    successfulWorkerWearSpent=3, freshWorkerRealHits=3, exclusiveActualFiber=1,
+                    actualExpiryTicks=[5,10,15,20,25], blockedSecondNoWear=True,
+                    noExtensionFromBlockedHit=True, naturalExpiryNoExtraWear=True,
+                    abandonedCutsAndQualityReset=True, actualDepletionAfterCompletion=True,
+                    noClockInjection=True)
+        row = dict(privateCandidate=True, offOnLoad=True, frostpine=frost, stormfern=fern)
+        receipt = dict(self.good, checks={'deferredGatheringWear': row})
+        self.assertEqual(decision(receipt,self.pin,'native-case','deferredGatheringWear'),'PASS')
+        del frost['nativeLeaseExpiryWear']
+        self.assertEqual(decision(receipt,self.pin,'native-case','deferredGatheringWear'),'RESULTADO INSUFICIENTE')
