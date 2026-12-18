@@ -25,6 +25,9 @@ GUSTBREAK_BEFORE = "4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72
 OUTWASH = "72b819f9e4a274559aef514a3a07af9ca3bebb96217d6b075b01703e2bc9684d"
 OUTWASH_BEFORE = "2f2f31ef1864fe90c290a56e0a03af61a9947613b5f1d43d12372566e99f0126"
 OUTWASH_AFTER = "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f"
+LEEGRASS = "1223536f3ff033cbe6f3b4cd509b615680cd8ab7242bc5a68aa87c132e668a38"
+LEEGRASS_BEFORE = "bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68"
+LEEGRASS_AFTER = "6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -33,7 +36,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -110,6 +113,26 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=Non
         fields.append({"name":"Cistern Outwash","category":"terrain candidate","realm":"moltres",
                        "feet":[-866,87,757],"paths":trails,"newColumns":doc["columnsAdded"],"archive":OUTWASH,
                        "note":"Dry overflow basin and high basalt rim around Split Weir"})
+    if leegrass:
+        region="region/r.1.0.mca"
+        with ZipFile(io.BytesIO(read_pin(leegrass,LEEGRASS))) as z:
+            require(z.namelist()==[region,"Leegrass-Common-Proof.json"],"Unexpected Leegrass artifact")
+            raw=z.read(region)
+            doc=json.loads(z.read("Leegrass-Common-Proof.json"))
+        require(doc["sourceRegion"]==LEEGRASS_BEFORE and doc["candidateRegion"]==LEEGRASS_AFTER
+                and sha(raw)==LEEGRASS_AFTER and doc["originalColumnsChanged"]==0
+                and doc["replacesRushwater"] is False and region not in overlays,
+                "Leegrass must preserve the original Stormlee region and not replace Rushwater")
+        overlays[region]=(raw,LEEGRASS_BEFORE,doc["newBlocks"])
+        a,b,low,high=doc["trialRoutes"]
+        require([len(t)-1 for t in (a,b,low,high)]==[21,23,147,227] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1],
+                "Unexpected Leegrass ties and trail lengths")
+        trails=[a[:-1]+low+b[-2::-1], b[:-1]+high[::-1]+a[-2::-1]]
+        fields.append({"name":"Leegrass Common","category":"terrain candidate","realm":"zapdos",
+                       "feet":doc["landmarkFeet"],"paths":trails,
+                       "newColumns":doc["savedNewColumns"],"archive":LEEGRASS,
+                       "note":"Earlier Stormlee branch: sheltered moss trail or windswept ridge beside Lee Loom. No active hunt shown."})
     return overlays, fields, owner, reserve
 
 

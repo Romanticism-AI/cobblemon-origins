@@ -58,6 +58,7 @@ import { reedglassGangboard } from './reedglass_gangboard.mjs'
 import { reedglassDryReturn } from './reedglass_dry_return.mjs'
 import { archiveBorderHike, readBorderHike } from './archive_hike.mjs'
 import { foldedSlateBorder, realmBorder } from './folded_slate_border.mjs'
+import { verifyStormleeSigned,stormleeSignedRoundTrip } from './stormlee_exact_roundtrip.mjs'
 import { firstHuntWalk } from './stormlee_first_hunt.mjs'
 import { rushwaterFloodscar } from './rushwater_floodscar.mjs'
 import { fulgarGrounding, fulgarLevelDenial } from './fulgar_grounding.mjs'
@@ -95,7 +96,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
-  stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
+  stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
@@ -117,6 +118,8 @@ const usesKilnward=kilnwardOnly||threeExpansionsOnly
 const nativeMarkerExists=n=>{
   try { lstatSync(input(n));return true } catch(e) {if(e.code!=='ENOENT')throw e;return false}
 }
+const stormleeSignedPlan=verifyStormleeSigned({selected:stormleeSignedRoundTripOnly,source:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const usesSixGeometry=reviewedSixNativeOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly
@@ -589,6 +592,12 @@ if(process.env.ORIGINS_SIX_MOLTRES_DRY==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_STORMLEE_SIGNED_DRY==='1') {
+  assert.ok(stormleeSignedRoundTripOnly,'dry signed Stormlee only')
+  console.log(JSON.stringify({dryRunnerPreflight:true,nativeServerStarted:false,sourceZipSha256:hash,
+    signedEdges:stormleeSignedPlan.cells.length-1,signedStops:stormleeSignedPlan.routeProof.length,operatorPlacement:false}))
+  process.exit(0)
+}
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -1802,6 +1811,12 @@ try {
     await quitBot(b.bot,b.bot.username)
     await quitBot(a.bot,a.bot.username)
   }
+  if (stormleeSignedRoundTripOnly) {
+    const {bot}=await adopt(...realms[1])
+    receipt.checks.stormleeSignedRoundTrip=await stormleeSignedRoundTrip({plan:stormleeSignedPlan,bot,command,
+      score,check:assert.ok,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length})
+    await quitBot(bot,bot.username)
+  }
   if (stormleeTrailOnly) {
     receipt.scope = 'stormlee-first-hunt-trail-only'
     const { bot } = await adopt(...realms[1])
@@ -1963,6 +1978,7 @@ try {
     assert.equal(v.rays['dry clay through diagonal notch'].lookAwayRejected,true)
     v.entryGatesDisarmed=true
   }
+  if (stormleeSignedRoundTripOnly) receipt.checks.stormleeSignedRoundTrip.entryGatesDisarmed=true
   if (gustbreakOnly) {
     const k=receipt.checks.gustbreak
     assert.deepEqual([k?.outward?.walkedEdges,k?.returned?.walkedEdges,k?.forcedCorrections],[505,407,0])

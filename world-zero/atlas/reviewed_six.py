@@ -44,9 +44,9 @@ def raster(geometry, expansion=None, resources=()):
             original_packets=records(original) if name in overlay else {}
             for i,packet in records(region).items():
                 cx,cz=rx*32+i%32,rz*32+i//32
-                spruce_regions={'region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca'}
+                spruce_regions={'region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca','region/r.1.0.mca'}
                 b=(parse_chunk(payload(packet),cx,cz,persistent_spruce=True,
-                   extra_dry={'moss_block'} if name=='region/r.4.-2.mca' else ())
+                   extra_dry={'moss_block'} if name in {'region/r.4.-2.mca','region/r.1.0.mca'} else ())
                    if name in overlay and name in spruce_regions else decode(packet,cx,cz,name))
                 blocks+=len(b)
                 required=probes.get((cx,cz),())
@@ -103,15 +103,17 @@ def main():
     p.add_argument('--slatewake',type=Path)
     p.add_argument('--gustbreak',type=Path)
     p.add_argument('--outwash',type=Path)
+    p.add_argument('--leegrass',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
     if a.gustbreak and not a.slatewake: p.error('--gustbreak expects the same edition including Slatewake')
     if a.outwash and not a.gustbreak: p.error('--outwash expects the same edition including Gustbreak')
+    if a.leegrass and not a.outwash: p.error('--leegrass expects the same edition including Cistern Outwash')
     expansion=None
     if a.expansion:
         from expansion_inputs import load
-        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash)
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash,a.leegrass)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)

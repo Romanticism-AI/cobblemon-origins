@@ -106,3 +106,13 @@ than 1% between largest and smallest by this saved-column count, not by
 content coverage, walkability, remaining planned terrain or playable scale.
 The browser probe uses `--with-outwash` and the nine resource stands still
 resolve from the original private pack evidence without live access claims.
+
+### Leegrass Common supplement
+
+Pass `--leegrass EXACT_LEEGRASS_COMMON_ZIP` to add the short Stormlee branch
+with lower and upper trails near Lee Loom. The loader requires the original
+Stormlee region and refuses a replacement for Rushwater. The build yields
+790,087 saved columns, including 6,650 in Leegrass. Neither a registered
+Wild hunt nor actual client imagery is shown; the two trails derive from
+the exact terrain. Test the two controls with `--with-leegrass` in the
+offline Chromium probe; the resource-site test remains separate.

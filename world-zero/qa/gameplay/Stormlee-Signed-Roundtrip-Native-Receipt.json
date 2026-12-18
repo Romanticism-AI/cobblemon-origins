@@ -1,0 +1,239 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "stormlee-rushwater-signed-roundtrip-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "stormleeSignedRoundTrip": {
+      "scope": "Stormlee Sanctuary through all eight signed Rushwater stops and original dry return",
+      "realm": "zapdos",
+      "setupTeleport": null,
+      "outward": {
+        "walkedCells": 598,
+        "walkedEdges": 597,
+        "jumps": 47,
+        "serverMarkers": [
+          17,
+          42,
+          58,
+          118,
+          180,
+          232,
+          292,
+          352,
+          382,
+          442,
+          502,
+          566,
+          568,
+          596,
+          597
+        ]
+      },
+      "returned": {
+        "walkedCells": 598,
+        "walkedEdges": 597,
+        "jumps": 57,
+        "serverMarkers": [
+          1,
+          29,
+          89,
+          149,
+          215,
+          275,
+          335,
+          365,
+          432,
+          493,
+          539,
+          555,
+          580,
+          597
+        ]
+      },
+      "forcedCorrections": 0,
+      "profileBefore": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "profileAfter": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "fullArchiveToSanctuaryVerified": false,
+      "signedMapSource": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+      "beyondAdmissionForcedMoves": 0,
+      "stageAtHome": 9,
+      "canonicalJournalComplete": true,
+      "rejoinOrRecallUsed": false,
+      "observedJourney": [
+        {
+          "label": "Levee Desk",
+          "feet": [
+            678,
+            79,
+            301
+          ],
+          "floor": "polished_tuff",
+          "stageAfter": 2,
+          "prompt": "First Hunt Trail 2/8 · South Court Gate"
+        },
+        {
+          "label": "South Court Gate",
+          "feet": [
+            672,
+            76,
+            320
+          ],
+          "floor": "andesite",
+          "stageAfter": 3,
+          "prompt": "First Hunt Trail 3/8 · Freight Road"
+        },
+        {
+          "label": "Freight Road",
+          "feet": [
+            672,
+            78,
+            336
+          ],
+          "floor": "andesite",
+          "stageAfter": 4,
+          "prompt": "First Hunt Trail 4/8 · Upper Freight Bend"
+        },
+        {
+          "label": "Upper Freight Bend",
+          "feet": [
+            730,
+            74,
+            452
+          ],
+          "floor": "andesite",
+          "stageAfter": 5,
+          "prompt": "First Hunt Trail 5/8 · Lower Freight Bend"
+        },
+        {
+          "label": "Lower Freight Bend",
+          "feet": [
+            785,
+            72,
+            547
+          ],
+          "floor": "andesite",
+          "stageAfter": 6,
+          "prompt": "First Hunt Trail 6/8 · Rushwater Junction"
+        },
+        {
+          "label": "Rushwater Junction",
+          "feet": [
+            893,
+            71,
+            617
+          ],
+          "floor": "polished_tuff",
+          "stageAfter": 7,
+          "prompt": "First Hunt Trail 7/8 · Rushwater Roadside"
+        },
+        {
+          "label": "Rushwater Roadside",
+          "feet": [
+            919,
+            69,
+            615
+          ],
+          "floor": "clay",
+          "stageAfter": 8,
+          "prompt": "First Hunt Trail 8/8 · Rushwater Entrance"
+        },
+        {
+          "label": "Rushwater Entrance",
+          "feet": [
+            919,
+            69,
+            614
+          ],
+          "floor": "polished_tuff",
+          "stageAfter": 9,
+          "prompt": "First Hunt Trail complete: Rushwater Flats."
+        }
+      ],
+      "checkedReverseStops": [
+        "Rushwater Entrance",
+        "Rushwater Roadside",
+        "Rushwater Junction",
+        "Lower Freight Bend",
+        "Upper Freight Bend",
+        "Freight Road",
+        "South Court Gate",
+        "Levee Desk"
+      ],
+      "initialProfile": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        null,
+        null
+      ],
+      "finalProfile": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        null,
+        null
+      ],
+      "inventoryUnchanged": true,
+      "rewardsOrNativeMobsExercised": false,
+      "originalRouteReversed": true,
+      "cobblemonAuthenticatedPlay": false,
+      "realmProfile": "Zapdos Rogue",
+      "entryGatesDisarmed": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 806,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 1,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 1,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 1,
+    "unexpectedPartialReads": 0
+  }
+}

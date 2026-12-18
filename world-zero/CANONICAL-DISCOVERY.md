@@ -57,6 +57,8 @@ the trail when its floor and two air blocks still match the authored map.
 This is one verified 597-step dry walking itinerary, not the shortest
 uninterrupted path or a hunt unlock. It does not give XP, combat credit,
 tools, items, spawns, or workshop access. Existing saves are not modified.
+
+The pinned disposable vanilla rehearsal also walked all 597 edges from normal Stormlee arrival and the same 597 edges back, confirming all eight physical stops and journal stage 9 on the original home tile. There was no operator setup, recall, forced movement after admission, or change to ordinary XP/profile/inventory. Native movement receipt SHA-256: `4399b2e6eddeb0cdf8efc60a04f9c4125a64776337fd0fba9412b8acf3a31e83`. Not authenticated Cobblemon or live spawns.
 To verify the route against the compiled native terrain:
 
 ```sh

@@ -60,6 +60,7 @@ const MODES = Object.freeze({
   gatheringPracticeOnly: '--gathering-practice-only',
   gatheringWearOnly: '--gathering-wear-only',
   stormfernLeaseOnly: '--stormfern-lease-only',
+  stormleeSignedRoundTripOnly: '--stormlee-rushwater-signed-roundtrip-only',
   stormleeTrailOnly: '--stormlee-trail-only',
   blackglassHoistOnly: '--blackglass-hoist-only',
   blackglassAliasOnly: '--blackglass-alias-only',

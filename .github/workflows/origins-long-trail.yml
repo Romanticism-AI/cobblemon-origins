@@ -1,0 +1,73 @@
+name: ORIGINS long signed trail
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - '.github/workflows/origins-long-trail.yml'
+      - 'world-zero/qa/gameplay/stage_stormlee_exact_roundtrip.py'
+      - 'world-zero/qa/gameplay/stormlee_exact_roundtrip.mjs'
+      - 'world-zero/qa/gameplay/test_stormlee_exact_roundtrip.*'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: origins-stormlee-signed-865e-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  long-vanilla-traversal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '50081094311'
+          artifact-ids: '17129308598'
+          merge-multiple: true
+          path: ${{ runner.temp }}/origins-long/base
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Pin the exact historical rehearsal and native tools
+        run: |
+          d="$RUNNER_TEMP/origins-long"
+          printf '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6  %s\n' "$d/base/ORIGINS-Private-Rehearsal.zip" | sha256sum --check
+          npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
+          PYTHONPATH=world-zero/qa python3 - "$d/server.jar" <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from verify_with_minecraft import SERVER_SHA256, server
+          bits = server()
+          if sha256(bits).hexdigest() != SERVER_SHA256:
+              raise SystemExit("Official server pin mismatch")
+          Path(sys.argv[1]).write_bytes(bits)
+          PYTHON
+      - name: Prove the signed plan and reject altered inputs without booting
+        run: |
+          d="$RUNNER_TEMP/origins-long"
+          p=world-zero/qa/gameplay
+          python3 "$p/stage_stormlee_exact_roundtrip.py" --archive "$d/base/ORIGINS-Private-Rehearsal.zip" --server-jar "$d/server.jar" --output "$d/dry"
+          ORIGINS_STORMLEE_SIGNED_STAGE="$d/dry" node --test "$p/test_stormlee_exact_roundtrip.mjs"
+      - name: Walk 597 signed edges twice and validate the native receipt
+        run: |
+          d="$RUNNER_TEMP/origins-long"
+          bash world-zero/qa/gameplay/test_stormlee_exact_roundtrip.sh "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/stormlee-evidence.json" "$d/server.jar" --accept-eula-for-this-fixture
+          echo 'Validated scoped 597+597 Stormlee–Rushwater Vanilla check on immutable 865e. Not an authenticated Cobblemon battle or a rebuilt branch world.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Long-Signed-Trail-Evidence
+          path: ${{ runner.temp }}/origins-long/stormlee-evidence.json
+          retention-days: 14
+          if-no-files-found: error

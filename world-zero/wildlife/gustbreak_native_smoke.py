@@ -66,14 +66,14 @@ def ticket_pattern(x,z):
     return re.escape((marker+' to be force loaded').encode())
 
 
-def inspect(c,proofs):
+def inspect(c,proofs,sites=SITES):
     zero=rb'There are 0 of a max of 20 players online: ?'
     c.command('list',zero)
     c.command('gamerule doMobSpawning false',rb'Gamerule doMobSpawning is now set to: false')
     c.command('scoreboard objectives add oz_spawn_count dummy',rb'Created new objective .*')
     result={}
     for index,(key,proof) in enumerate(proofs.items()):
-        cfg=SITES[key]; x,y,z=cfg['bed']
+        cfg=sites[key]; x,y,z=cfg['bed']
         spawn=f"execute in minecraft:overworld positioned {x+.5} {y} {z+.5}"
         c.command(f'execute in minecraft:overworld run forceload add {x-2} {z-2} {x+2} {z+2}',ticket_pattern(x,z))
         def state(label, conditions):
@@ -106,13 +106,16 @@ def inspect(c,proofs):
         count('before',near,0)
         for t in ('item','experience_orb'):count('before_'+t,'type=minecraft:'+t+',distance=..12',0)
         root=cfg['root'].lower()
-        wrong=next(s['root'].lower() for k,s in SITES.items() if key!=k)
+        wrong_kind=cfg.get('wrong')
+        if wrong_kind is None:
+            alt=next(s for k,s in sites.items() if key!=k)
+            wrong_kind=alt['root'].lower(),alt['level']
         c.write(f'{spawn} run function {cfg["ns"]}:native_spawn {{species:"{root}"}}')
         count('total',near,1)
         def selector(species,level):
             return near+f',nbt={{Pokemon:{{Species:"cobblemon:{species}",Level:{level},PokemonData:["uncatchable"]}}}}'
         count('exact',selector(root,cfg['level']),1)
-        count('wrong',selector(wrong,SITES[next(k for k in SITES if k!=key)]['level']),0)
+        count('wrong',selector(*wrong_kind),0)
         for t in ('item','experience_orb'):count('after_'+t,'type=minecraft:'+t+',distance=..12',0)
         result[key]=dict(species='cobblemon:'+root,level=cfg['level'],uncatchable=True,exact_entities=1,
                          wrong_species=0,prior_entities=0,items=0,experience_orbs=0,live_floors=9,live_clearance=27)
@@ -124,10 +127,10 @@ def inspect(c,proofs):
     return result
 
 
-def run(cache,java,sealed,gust,packs):
-    with tempfile.TemporaryDirectory(prefix='origins-gustbreak-native-') as t:
+def run_beds(cache,java,prepare,sites):
+    with tempfile.TemporaryDirectory(prefix='origins-native-beds-') as t:
         root=Path(t); stage(cache,root)
-        proofs,regions=install(root,sealed,gust,packs)
+        proofs,regions=prepare(root)
         (root/'eula.txt').write_text('eula=true\n')
         with subprocess.Popen([str(java),'-Xmx2048m','-jar','fabric-server.jar','nogui'],cwd=root,
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
@@ -135,7 +138,7 @@ def run(cache,java,sealed,gust,packs):
             c=Console(proc)
             try:
                 c.wait(rb'Done \([0-9.]+s\)!.*',110)
-                result=inspect(c,proofs)
+                result=inspect(c,proofs,sites)
                 c.write('stop')
                 c.wait(rb'ThreadedAnvilChunkStorage: All dimensions are saved',20)
                 if proc.wait(timeout=20):raise ValueError('Gustbreak isolated server exit was not clean')
@@ -162,6 +165,11 @@ def run(cache,java,sealed,gust,packs):
                     proc.terminate()
                     try:proc.wait(timeout=10)
                     except subprocess.TimeoutExpired:proc.kill();proc.wait()
+    return result,regions
+
+
+def run(cache,java,sealed,gust,packs):
+    result,regions=run_beds(cache,java,lambda root:install(root,sealed,gust,packs),SITES)
     return dict(schema='origins/gustbreak-native-bed-command-no-player/1',beds=result, regions=regions,
                 preserved_sealed_regions_except_gustbreak=True, sealed_sha256=SEALED, region_sha256=NATIVE,
                 packs=PINS,zero_players=True,authenticated_client_verified=False,

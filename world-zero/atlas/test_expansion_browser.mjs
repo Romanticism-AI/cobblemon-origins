@@ -9,7 +9,8 @@ import {once} from 'node:events'
 import {setTimeout as delay} from 'node:timers/promises'
 
 const [folder,preview,scope]=process.argv.slice(2)
-const outwash=scope==='--with-outwash'
+const leegrass=scope==='--with-leegrass'
+const outwash=scope==='--with-outwash'||leegrass
 const gust=scope==='--with-gustbreak'||outwash
 const slate=scope==='--with-slatewake'||gust
 assert.ok(scope===undefined||slate,'unknown tested scope')
@@ -54,13 +55,14 @@ try {
   await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
   await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
   const data=await evaluate('({columns:ORIGINS.dataColumns, names:ORIGINS.fields.map(p=>p.name), native:ORIGINS.authoredColumnsByRealm})')
-  assert.deepEqual(data,{columns:outwash?783437:gust?768381:slate?732741:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin',...(slate?['Slatewake Basin']:[]),...(gust?['Gustbreak Moor']:[]),...(outwash?['Cistern Outwash']:[])],
-    native:{articuno:slate?254153:204744,zapdos:gust?255776:220136,moltres:outwash?255562:240506,neutral:17946}})
+  assert.deepEqual(data,{columns:leegrass?790087:outwash?783437:gust?768381:slate?732741:683332,names:['Rimefold Basin','Splitreed Backwater','Kilnward Fumarole Basin',...(slate?['Slatewake Basin']:[]),...(gust?['Gustbreak Moor']:[]),...(outwash?['Cistern Outwash']:[]),...(leegrass?['Leegrass Common']:[])],
+    native:{articuno:slate?254153:204744,zapdos:leegrass?262426:gust?255776:220136,moltres:outwash?255562:240506,neutral:17946}})
   const pexpr="document.querySelector('#list button')"
   const reps=[['rimefold','Rimefold Basin'],['splitreed','Splitreed Backwater'],['kilnward','Kilnward Fumarole Basin']]
   if(slate)reps.push(['slatewake','Slatewake Basin'])
   if(gust)reps.push(['gustbreak','Gustbreak Moor'])
   if(outwash)reps.push(['cistern outwash','Cistern Outwash'])
+  if(leegrass)reps.push(['leegrass','Leegrass Common'])
   for(const [needle,name] of reps){
     const detail=await evaluate(`(()=>{const q=document.querySelector('#search');q.value=${JSON.stringify(needle)};q.dispatchEvent(new Event('input')); ${pexpr}.click();return document.querySelector('#detail').textContent})()`)
     assert.ok(detail.startsWith(name)&&detail.includes('alternate trails'))
@@ -76,7 +78,7 @@ try {
   await delay(220)
   await evaluate("(()=>{document.querySelector('#clear').click();const old=document.querySelector('#realm');old.value='zapdos';old.dispatchEvent(new Event('change'));return true})()")
   const found=await evaluate("Array.from(document.querySelectorAll('#list button'),b=>b.textContent)")
-  assert.ok(found.some(s=>s.includes('Splitreed'))&&found.every(s=>s.includes('Zapdos')))
+  assert.ok(found.some(s=>s.includes('Splitreed'))&&found.every(s=>s.includes('Zapdos'))&&(!leegrass||found.some(s=>s.includes('Leegrass Common'))))
   assert.equal(await evaluate("document.documentElement.scrollWidth<=window.innerWidth"),true)
   assert.deepEqual(errors,[])
   console.log('Actual offline Chromium: '+reps.length+' selectable candidates, exact real-footprint counts, local probe raster, mobile realm filter, no JavaScript exceptions.')
