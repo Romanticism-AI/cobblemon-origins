@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { frostpineForagingWalk } from './frostpine_foraging_walk.mjs'
 import { parseScenario } from './scenarios.mjs'
 import { ashenCrownCollapseWalk } from './ashen_crown_collapse_walk.mjs'
 import { iceglassShoulderWalk } from './iceglass_shoulder_walk.mjs'
@@ -63,7 +64,7 @@ import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { frontGuardTalents } from './front_guard_talents.mjs'
 
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
-const { rawRoot, output, mode, focused, frostpineDeadiceOnly,
+const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, priestOnly,
   priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
@@ -98,6 +99,18 @@ if(frostpineDeadiceOnly) {
 } else {
   assert.throws(()=>lstatSync(deadiceMarker),{code:'ENOENT'},'private terrain requires focused mode')
 }
+const foragingPlanFile=input('Frostpine-Foraging-Plan.json')
+let foragingPlan
+if(frostpineForagingWalkOnly) {
+  requireReviewed()
+  const raw=readFileSync(foragingPlanFile)
+  assert.equal(createHash('sha256').update(raw).digest('hex'),'48140fb3ce4bea491de1037fa1dee886e5da0cb0f82ebbbf3ab9e55e9937c247')
+  foragingPlan=JSON.parse(raw)
+  assert.equal(foragingPlan.hostedSha256,hash)
+} else {
+  assert.throws(()=>lstatSync(foragingPlanFile),{code:'ENOENT'},'native foraging plan cannot run in another mode')
+}
+
 const leeSpallMarker=input('Galespine-Lee-Spall-Evidence.json')
 const leeSpallRegionSha='4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a'
 if(galespineSpallOnly) {
@@ -756,6 +769,12 @@ try {
       receipt.checks.moltresExpedition.persistedOnReconnect = true
       await quitBot(returnee.bot, username)
     } else await quitBot(again.bot, username)
+  }
+  if(frostpineForagingWalkOnly) {
+    const {bot}=await adopt(...realms[0])
+    receipt.checks.frostpineForagingWalk=await frostpineForagingWalk({bot,command,score,check:assert.ok,enable,
+      waitUntil,confirmStance,plan:foragingPlan})
+    await quitBot(bot,bot.username)
   }
   if(frostpineDeadiceOnly) {
     const {bot}=await adopt(...realms[0])

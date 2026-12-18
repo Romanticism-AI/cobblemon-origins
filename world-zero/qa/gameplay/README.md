@@ -298,3 +298,21 @@ at surveyed work faces. For each kingdom, a qualified Q2 order first rejects
 Q1 + Q2, then spends Q2 + one Q3 rather than two Q3, leaves Q1 and spare Q3,
 and advances only the intended profession and aggregate workshop rank.
 The two profiles are isolated Vanilla clients, not Microsoft-authenticated players.
+
+### First Frostpine harvest with a real round trip
+
+Run the exact 865e hosted archive in the focused Vanilla rehearsal:
+
+```sh
+bash world-zero/qa/gameplay/test_frostpine_foraging_walk.sh \
+  EXACT_HOSTED_REHEARSAL NEW_REPORT_JSON PINNED_MOJANG_1_21_1_JAR --accept-eula-for-this-fixture
+```
+
+The ordinary realm choice delivers the player to Stillwing Sanctuary. There is
+no operator placement after that realm choice. The player claims and equips the
+genuine issued axe, walks 169 edges to Upper Tree Bank, hits the real rooted node
+three times, and walks the same 169 edges back with exactly one Frostpine Timber
+and nine uses left. No XP, inventory or movement was supplied by the operator.
+The fieldcraft CI lane checks both on-foot legs and real material/grade evidence;
+missing cases or incomplete receipts fail it. This verifies a single stock
+starter loop, not all professions or Cobblemon gameplay.

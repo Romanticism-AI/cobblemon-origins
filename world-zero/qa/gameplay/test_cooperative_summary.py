@@ -53,3 +53,22 @@ class Cases(unittest.TestCase):
         self.assertEqual(decision(receipt,self.pin,'native-case','deferredGatheringWear'),'PASS')
         del frost['nativeLeaseExpiryWear']
         self.assertEqual(decision(receipt,self.pin,'native-case','deferredGatheringWear'),'RESULTADO INSUFICIENTE')
+
+    def test_frostpine_requires_both_legs_no_setup_teleport_and_paid_resource(self):
+        leg = dict(walkedCells=170, walkedEdges=169, serverMarkers=[62, 169])
+        row = dict(noOperatorPlacement=True, setupTeleport=None, forcedCorrections=0,
+                   profileBefore=[1, 1, 3, 1, 0], profileAfter=[1, 1, 3, 1, 0],
+                   outlook=dict(positiveNativeHits=3, authenticTimber=1),
+                   returnedWithAuthenticTimber=1, woodenAxeUsesRemaining=9,
+                   outward=leg, returned=dict(leg))
+        receipt = dict(self.good, checks={'frostpineForagingWalk':row})
+        self.assertEqual(decision(receipt,self.pin,'native-case','frostpineForagingWalk'),'PASS')
+        row['setupTeleport']=[1,2,3]
+        self.assertEqual(decision(receipt,self.pin,'native-case','frostpineForagingWalk'),'RESULTADO INSUFICIENTE')
+        row['setupTeleport']=None
+        row['returned']['walkedEdges']=0
+        self.assertEqual(decision(receipt,self.pin,'native-case','frostpineForagingWalk'),'RESULTADO INSUFICIENTE')
+
+    def test_mixed_requires_both_realm_receipts(self):
+        receipt = dict(self.good, checks={'zapdosMixedWorkshop': {'paidService': True}})
+        self.assertEqual(decision(receipt,self.pin,'native-case','mixedWorkshop'),'RECIBO INCOMPLETO')

@@ -9,6 +9,8 @@ from reviewed_rehearsal import PIN_FILE
 CASES={
   'reedglass-gangboard':('Reedglass: pasarela, bloqueo y retirada','reedglass-gangboard-only','reedglassGangboard'),
   'stormcut':('Stormcut: escalada y retirada sin bloqueo','stormcut-handline-only','stormcutHandline'),
+  'frostpine-foraging':('Frostpine: primera tala y regreso a pie','frostpine-foraging-walk-only','frostpineForagingWalk'),
+  'mixed-workshop':('Zapdos y Moltres: pedido con grados mezclados','mixed-workshop-only','mixedWorkshop'),
   'gathering-wear':('Extracción: el fallo no desgasta herramientas','gathering-wear-only','deferredGatheringWear'),
   'gathering-practice':('Tier I: práctica persistente sin desbloquear rangos','gathering-practice-only','gatheringPractice'),
   'stormfern-lease':('Stormfern: caducidad y extracción exclusiva','stormfern-lease-only','stormfernLease'),
@@ -72,6 +74,23 @@ def credible(check,row):
             and all(row[r][d]['distance']==n and len(row[r][d]['groundedColumns'])==n+1
                     and row[r][d]['serverConfirmedBoundaryBothSides'] is True for d in ('outward','returned'))
             for r,n in (('articuno',4),('zapdos',30),('moltres',9))))
+    if check=='frostpineForagingWalk':
+        return (row.get('noOperatorPlacement') is True and row.get('setupTeleport') is None
+                and row.get('forcedCorrections')==0 and same_profile(row)
+                and row['outlook']['positiveNativeHits']==3 and row['outlook']['authenticTimber']==1
+                and row['returnedWithAuthenticTimber']==1 and row['woodenAxeUsesRemaining']==9
+                and all(row[way]['walkedCells']==170 and row[way]['walkedEdges']==169
+                        and row[way]['serverMarkers'][-1]==169 for way in ('outward','returned')))
+    if check=='mixedWorkshop':
+        fields=('localPracticeDelta','unrelatedPracticeDelta','classXpDelta','craftWearDelta')
+        return all(row[realm]['paidService'] is True
+                   and all_true(row[realm]['mastery'],('qualifiedQ2','lowGradeRejected'))
+                   and row[realm]['mastery']['gradedInputsBefore']==[1,1,2]
+                   and row[realm]['mastery']['gradedInputsAfter']==[1,0,1]
+                   and row[realm]['mastery']['q2Outputs']==1
+                   and [row[realm]['mastery'][k] for k in fields]==[1,0,0,0]
+                   and row[realm]['mastery']['materialInjected'] is False
+                   for realm in ('zapdos','moltres'))
     if check=='deferredGatheringWear':
         frost,fern=row['frostpine'],row['stormfern']
         return (all_true(row,('privateCandidate','offOnLoad'))
@@ -156,12 +175,19 @@ def decision(receipt,archive_hash,scope,check):
         return 'RECIBO EXCLUIDO'
     if receipt.get('passes') is False:
         return 'FAIL'
-    if (receipt.get('passes') is not True or receipt.get('cleanStop') is not True
-            or not isinstance(receipt.get('checks'),dict)
-            or not isinstance(receipt['checks'].get(check),dict) or not receipt['checks'][check]):
+    checks=receipt.get('checks')
+    if receipt.get('passes') is not True or receipt.get('cleanStop') is not True or not isinstance(checks,dict):
         return 'RECIBO INCOMPLETO'
+    if check=='mixedWorkshop':
+        row={realm:checks.get(realm+'MixedWorkshop') for realm in ('zapdos','moltres')}
+        if not all(isinstance(v,dict) and v for v in row.values()):
+            return 'RECIBO INCOMPLETO'
+    else:
+        row=checks.get(check)
+        if not isinstance(row,dict) or not row:
+            return 'RECIBO INCOMPLETO'
     try:
-        valid=credible(check,receipt['checks'][check])
+        valid=credible(check,row)
     except (KeyError,TypeError,IndexError,AttributeError):
         valid=False
     return 'PASS' if valid else 'RESULTADO INSUFICIENTE'

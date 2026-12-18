@@ -886,7 +886,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [world, systems, mobility, combat]
+        lane: [world, systems, mobility, combat, fieldcraft]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -1167,6 +1167,20 @@ jobs:
             "$RUNNER_TEMP/origins-coop-meltwater-marker-proof.json" "$d/server.jar" \
             "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture \
             --surface-marker "$marker"
+      - name: Walk from Stillwing to the first true Frostpine tree and bring Timber home
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'fieldcraft' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_frostpine_foraging_walk.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-frostpine-foraging-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify mixed-grade workshop orders with materials actually earned in both realms
+        timeout-minutes: 10
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'fieldcraft' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_mixed_workshop.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-mixed-workshop-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Report only results actually witnessed on this exact save
         if: always()
         env:
@@ -1178,6 +1192,8 @@ jobs:
             cases=(gantry archive-borders archive-zapdos-hike stormcut)
           elif [[ "$LANE" == combat ]]; then
             cases=(priest-aid priest-cleanse rogue-sidestep mage-burst guard-talents hunter-talents)
+          elif [[ "$LANE" == fieldcraft ]]; then
+            cases=(frostpine-foraging mixed-workshop)
           else
             cases=(blackglass meltwater bite meltwater-marker gathering-practice gathering-wear profile-restart)
           fi
