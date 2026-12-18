@@ -44,3 +44,11 @@ ORIGINS_EXPEDITION_MANIFEST=/tmp/build/dungeons/Starter-Placement-Manifest.json 
 In the assembled private rehearsal, **Next survey checkpoint** in the Trail
 Journal (`/trigger owdsc_journal set 3`) displays only the next eligible station.
 The read-only hint cannot award a level or alter any route or room status.
+
+The survey does not award a waypoint, XP, a level, or a talent point
+while the player's native Health is zero, including the interval before
+DeathTime first increments. This is an additional guard, not a change
+to the authored positions, curve, or normal death/recovery behavior.
+The exact-room dry regression models a lethal arrival at the next
+signed checkpoint and the later eligible return. It does not claim a
+native lethal landing was tested at each checkpoint.

@@ -2,6 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import os
+import re
 import unittest
 from zipfile import ZipFile
 from canonical_exploration_xp import build,binding,write,CURVE,LEDGER,GATE
@@ -71,5 +72,73 @@ class Expedition(unittest.TestCase):
                 self.assertFalse(receipt['armed_on_load'])
                 self.assertFalse(receipt['guardian_victory'])
                 self.assertFalse(receipt['player_tested'])
+
+    @unittest.skipUnless(MANIFEST, 'set ORIGINS_EXPEDITION_MANIFEST to exact assembled room manifest')
+    def test_terminal_fall_does_not_spend_waypoint_or_award_talent_point(self):
+        def dry_waypoint(commands, scores, *, health, death_time):
+            """Interpret only the signed waypoint subset, not a Minecraft runtime."""
+            after = scores.copy()
+            for line in commands.splitlines():
+                if line == 'execute if entity @s[nbt={Health:0.0f}] run return 0':
+                    if health == 0:
+                        return after
+                elif line.startswith('execute unless entity @s[type='):
+                    # Fixture actor is on this waypoint, Adventure and grounded.
+                    self.assertIn('OnGround:1b,DeathTime:0s', line)
+                    if death_time != 0:
+                        return after
+                elif match := re.fullmatch(
+                    r'execute unless score (@s|#[a-z]+) ([a-z0-9_]+) matches ([0-9.]+) run return 0', line
+                ):
+                    key, objective, requirement = match.groups()
+                    value = after[key, objective]
+                    low, *high = requirement.split('..')
+                    if value < int(low) or value > int(high[0] if high else low):
+                        return after
+                elif match := re.fullmatch(r'scoreboard players (set|add) @s ([a-z0-9_]+) (\d+)', line):
+                    op, objective, amount = match.groups()
+                    key = ('@s', objective)
+                    after[key] = int(amount) + (after.get(key, 0) if op == 'add' else 0)
+                elif line.startswith(('execute unless dimension minecraft:overworld ',
+                                      'execute unless entity @s[x=', 'execute unless loaded ',
+                                      'execute unless block ', 'tellraw @s ')):
+                    # Valid exact authored dimension, position, chunk and floor fixture.
+                    continue
+                elif line in ('return 1', 'return 0'):
+                    return after
+                else:
+                    self.fail('Unexpected waypoint instruction: ' + line)
+            self.fail('Missing waypoint result')
+
+        guard = 'execute if entity @s[nbt={Health:0.0f}] run return 0\n'
+        manifest = Path(MANIFEST)
+        functions = build(manifest)
+        for realm, stops in binding(manifest):
+            for i, _ in enumerate(stops, 1):
+                with self.subTest(realm=realm, step=i):
+                    old = i + 2
+                    fixed = functions[f'waypoint/{realm}/{i}']
+                    stock = fixed.replace(guard, '', 1)
+                    self.assertEqual(fixed.count(guard), 1)
+                    self.assertLess(fixed.index(guard), fixed.index('scoreboard players add @s'))
+                    scores = {
+                        ('#survey', GATE): 1,
+                        ('#armed', 'owca_gate'): 1, ('#armed', 'owpa_gate'): 1,
+                        ('@s', 'owpa_home'): realm, ('@s', 'owz_realm'): realm,
+                        ('@s', f'owxw_r{realm}'): 4, ('@s', LEDGER): i - 1,
+                        ('@s', 'owzp_xp'): CURVE[old - 1], ('@s', 'owzp_lv'): old,
+                        ('@s', 'owzp_pt'): old - 1,
+                    }
+                    # A valid grounded actor immediately after lethal movement, before DeathTime advances.
+                    wrongly_credited = dry_waypoint(stock, scores, health=0, death_time=0)
+                    self.assertEqual(wrongly_credited['@s', LEDGER], i)
+                    self.assertEqual(wrongly_credited['@s', 'owzp_xp'], CURVE[old])
+                    self.assertEqual(wrongly_credited['@s', 'owzp_lv'], old + 1)
+                    self.assertEqual(wrongly_credited['@s', 'owzp_pt'], old)
+                    self.assertEqual(dry_waypoint(fixed, scores, health=0, death_time=0), scores)
+                    self.assertEqual(dry_waypoint(fixed, scores, health=0, death_time=1), scores)
+                    # Same authored route, with normal protection expired and positive health.
+                    self.assertEqual(dry_waypoint(fixed, scores, health=20, death_time=0), wrongly_credited)
+                    self.assertEqual(dry_waypoint(fixed, wrongly_credited, health=20, death_time=0), wrongly_credited)
 
 if __name__=='__main__':unittest.main()

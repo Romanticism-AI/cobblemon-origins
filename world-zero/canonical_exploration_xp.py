@@ -93,7 +93,10 @@ def build(manifest=None):
             prev=(f'unless score @s {LEDGER} matches 1..' if i==1 else f'if score @s {LEDGER} matches {i-1}')
             tips.append(f'execute {prev} if score @s owzp_lv matches {old} if score @s owzp_xp matches {CURVE[old-1]} run return run '+hint)
             candidates.append(f'execute if entity {at} if score @s owzp_lv matches {old} if score @s owzp_xp matches {CURVE[old-1]} run return run '+call(name))
+            # Native death can leave DeathTime at zero until the next world tick.
+            # Do not consume a signed survey waypoint while the grounded actor is dead.
             fn(name,*enabled,need('dimension minecraft:overworld'),need(f'entity {player}'),
+               'execute if entity @s[nbt={Health:0.0f}] run return 0',
                need(f'entity {at}'),need(f'score @s owpa_home matches {realm}'),
                need(f'score @s owz_realm matches {realm}'),need(f'score @s owxw_r{realm} matches 4'),
                need(f'score @s owzp_xp matches {CURVE[old-1]}'),
