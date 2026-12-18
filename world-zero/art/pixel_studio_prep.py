@@ -293,7 +293,48 @@ PREP_STUDIES += (('copper',
    's': '#805449'},
   ('waxed_copper_block',)))
 
-PREP_ARCHIVE={"cuero_crudo":434020,"cuero_tratado_i":434130,"fibra_suave":434021,"tejido_i":434120,"engaste_i":434140,"catalizador_i":434150,"oak":434003,"flax":434006,"sal_de_veta":434023,"resina":434024,'copper':434000,'alga_de_ribera':434009,'nacar':434026,'sello_del_vigia':434027}
+PREP_STUDIES += (('liston_i',
+  'Listón I',
+  ((4, 4, 'ddddddddd'),
+   (3, 5, 'dhqqhhhhhhdd'),
+   (2, 6, 'dhhhlhlhllhd'),
+   (1, 7, 'dhhlmmlllhldmd'),
+   (1, 8, 'dhlhllmmmlldld'),
+   (1, 9, 'dmmmmmmsmmsdsd'),
+   (1, 10, 'dssssssssssmd'),
+   (2, 11, 'dddddddddddd')),
+  {'d': '#594538',
+   'h': '#c7ad83',
+   'l': '#af956b',
+   'm': '#9a784f',
+   'q': '#d9c198',
+   's': '#81613f'},
+  ('oak_planks',)),
+ ('caldo_de_ruta_i',
+  'Caldo de ruta I',
+  ((5, 3, 'dddddd'),
+   (3, 4, 'ddhhhhhhlmd'),
+   (2, 5, 'dhhqqqqpppyd'),
+   (1, 6, 'dhqppypyyyylmd'),
+   (1, 7, 'dhpyyyyyyyymld'),
+   (1, 8, 'dlhhllhlllllmd'),
+   (1, 9, 'dmlmllmmllmmsd'),
+   (2, 10, 'dmlmllmmlmsd'),
+   (3, 11, 'dsmmlmmssmd'),
+   (4, 12, 'dsmmmmsssdd'),
+   (5, 13, 'dsssssddd'),
+   (6, 14, 'dddddd')),
+  {'d': '#3b484b',
+   'h': '#bfd0b2',
+   'l': '#89a9a1',
+   'm': '#698687',
+   'p': '#d5b778',
+   'q': '#f1d59a',
+   's': '#4c676a',
+   'y': '#ba9559'},
+  ('mushroom_stew',)))
+
+PREP_ARCHIVE={"cuero_crudo":434020,"cuero_tratado_i":434130,"fibra_suave":434021,"tejido_i":434120,"engaste_i":434140,"catalizador_i":434150,"oak":434003,"flax":434006,"sal_de_veta":434023,"resina":434024,'copper':434000,'alga_de_ribera':434009,'nacar':434026,'sello_del_vigia':434027,'liston_i':434110,'caldo_de_ruta_i':434160}
 
 PAIRS=(("cuero_crudo","cuero_tratado_i"),("fibra_suave","tejido_i"))
 
@@ -320,7 +361,7 @@ def render(output, vanilla=None):
             stock={}
             for *_,refs in PREP_STUDIES:
                 for n in refs:
-                    folder='block' if n in ('green_carpet','oak_log','blue_orchid','waxed_copper_block') else 'item'
+                    folder='block' if n in ('green_carpet','oak_log','blue_orchid','waxed_copper_block','oak_planks') else 'item'
                     stock_name='copper_block' if n=='waxed_copper_block' else n
                     ref=f'assets/minecraft/textures/{folder}/{stock_name}.png'
                     if n=='green_carpet' and ref not in z.namelist():ref='assets/minecraft/textures/block/green_wool.png'

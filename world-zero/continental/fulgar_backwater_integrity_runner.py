@@ -1,5 +1,5 @@
 """Separate no-client still-water runner. Dry by default; never mounts a gameplay pack."""
-import argparse,json,queue,re,subprocess,tempfile,threading,time
+import argparse,json,os,queue,re,subprocess,tempfile,threading,time
 from pathlib import Path
 from zipfile import ZipFile
 from fulgar_backwater_integrity import plan,PINS,signed,sha,REGION
@@ -67,29 +67,87 @@ def native_records(raw):
         result[k]=raw[start:start+n*4096]
     return result
 
-def chunk_state(raw):
-    n=NBT(raw).root(); result={}
+def state_key(row):
+    return (row['Name'],tuple(sorted(row.get('Properties',{}).items())))
+
+def native_identity(identities, java, jar, scratch):
+    """Exact registry codec expansion of both palettes; unknown/invalid explicit values fail."""
+    require(sha(jar.read_bytes())==JAR,'unexpected stock server jar for offline codec')
+    identities=sorted(set(identities))
+    with tempfile.TemporaryDirectory(prefix='backwater-codec.',dir=scratch) as tmp:
+        d=Path(tmp)
+        with ZipFile(jar) as z:
+            cp=[z.extract(n,d) for n in z.namelist()
+                if re.fullmatch(r'META-INF/(?:versions|libraries)/[A-Za-z0-9._+/\-]+[.]jar',n)
+                and '..' not in Path(n).parts]
+        src=d/'palettes.ndjson';out=d/'canonical.ndjson'
+        src.write_text(''.join(json.dumps(dict(Name=name,**({'Properties':dict(attrs)} if attrs else {})))+'\n'
+                               for name,attrs in identities))
+        subprocess.run([str(java.resolve()),'-Xmx768M','-cp',os.pathsep.join(cp),
+                        str(Path(__file__).with_name('StillwaterStateCodec.java')),str(src),str(out)],
+                        cwd=d,check=True,timeout=90)
+        canonical=[state_key(json.loads(r)) for r in out.read_text().splitlines()]
+        require(len(identities)==len(canonical),'incomplete official codec result')
+    return dict(zip(identities,canonical))
+
+def chunk_data(stream):
+    return NBT(payload(stream)).root()
+
+def chunk_state(n, mapping):
+    result={}
     for sec in n['sections']:
         if 'block_states' not in sec:continue
         q=sec['block_states'];p=q['palette']
-        values=[(r['Name'],tuple(sorted(r.get('Properties',{}).items()))) for r in p]
+        values=[mapping[state_key(r)] for r in p]
         codes=decode_words(q['data'],max(4,(len(p)-1).bit_length()),4096) if len(p)>1 else (0,)*4096
         result[sec['Y']]=tuple(values[c] for c in codes)
-    air=(('minecraft:air',()),)*4096
-    return {k:v for k,v in result.items() if v!=air},n.get('fluid_ticks',[]),n.get('block_ticks',[])
+    return result
 
-def compare_saved(before,after):
+def footprint(n,key):
+    # Keep coordinate + type when known; do not copy inventory or private payloads into receipts.
+    return [[r.get('x'),r.get('y'),r.get('z'),r.get('id',r.get('i'))] for r in n.get(key,[])]
+
+def compare_saved(before,after,codec,receipt):
     old,new=records(before),native_records(after)
     require(old.keys()<=new.keys(),'a reviewed Anvil chunk was lost')
+    palette=set()
+    for chunks in (old,new):
+        for pkt in chunks.values():
+            for sec in chunk_data(pkt)['sections']:
+                for item in sec.get('block_states',{}).get('palette',[]):
+                    palette.add(state_key(item))
+    mapping=codec(palette)
+    air=(('minecraft:air',()),)*4096
     for k,packet in old.items():
-        orig=chunk_state(payload(packet));saved=chunk_state(payload(new[k]))
-        # Terrain and full block properties, not packet/lighting/heightmap allocation bytes.
-        require(orig[0]==saved[0],f'STILL_WATER_STATE_CHANGED: reviewed region chunk {k}')
-        require(orig[1:]==saved[1:],f'STILL_WATER_TICK_QUEUE_CHANGED: reviewed region chunk {k}')
+        orig=chunk_data(packet);saved=chunk_data(new[k])
+        a,b=(chunk_state(n,mapping) for n in (orig,saved))
+        def discrepancy(**extra):
+            receipt['firstDiscrepancy']=dict(phase='post-save-official-codec',chunk=[orig['xPos'],orig['zPos']],
+                expectedFluidTicks=footprint(orig,'fluid_ticks'),actualFluidTicks=footprint(saved,'fluid_ticks'),
+                expectedBlockEntities=footprint(orig,'block_entities'),actualBlockEntities=footprint(saved,'block_entities'),
+                expectedBlockTicks=footprint(orig,'block_ticks'),actualBlockTicks=footprint(saved,'block_ticks'),**extra)
+        for sec in sorted(a.keys()|b.keys()):
+            xs,ys=a.get(sec,air),b.get(sec,air)
+            if xs==ys:continue
+            i=next(i for i,(x,y) in enumerate(zip(xs,ys)) if x!=y)
+            xyz=[orig['xPos']*16+i%16,sec*16+(i>>8),orig['zPos']*16+((i>>4)%16)]
+            discrepancy(kind='canonical-block-state-changed',xyz=xyz,expected=xs[i],actual=ys[i])
+            raise ValueError(f'STILL_WATER_STATE_CHANGED: {xyz}')
+        for label in ('fluid_ticks','block_ticks','block_entities'):
+            if orig.get(label,[])!=saved.get(label,[]):
+                discrepancy(kind=label,expectedCount=len(orig.get(label,[])),actualCount=len(saved.get(label,[])))
+                raise ValueError(f'STILL_WATER_AUXILIARY_CHANGED: {label} chunk {k}')
     for k in new.keys()-old.keys():
-        blocks,ticks,_=chunk_state(payload(new[k]))
-        require(not ticks and not any(name=='minecraft:water' for v in blocks.values() for name,_ in v),
-                f'STILL_WATER_ESCAPED_REVIEWED_CELLS: new chunk {k}')
+        n=chunk_data(new[k]);blocks=chunk_state(n,mapping)
+        first=next(((y,i) for y,v in sorted(blocks.items()) for i,(name,_) in enumerate(v) if name=='minecraft:water'),None)
+        if first or n.get('fluid_ticks') or n.get('block_entities'):
+            i=first[1] if first else None
+            xyz=[n['xPos']*16+i%16,first[0]*16+(i>>8),n['zPos']*16+((i>>4)%16)] if first else None
+            receipt['firstDiscrepancy']=dict(phase='post-save-official-codec',kind='unreviewed-new-chunk-water-or-container',
+                chunk=[n['xPos'],n['zPos']],xyz=xyz,actualFluidTicks=footprint(n,'fluid_ticks'),
+                actualBlockEntities=footprint(n,'block_entities'))
+            raise ValueError(f'STILL_WATER_ESCAPED_REVIEWED_CELLS: new chunk {k}')
+    receipt['canonicalPaletteStates']=len(mapping)
     return len(old)
 
 class Console:
@@ -130,6 +188,18 @@ def no_tickets(c):
         c.cmd(f'execute in minecraft:{d} run forceload query')
         c.wait(lambda s:s.endswith(f'No force loaded chunks were found in minecraft:{d}'),8)
 
+def loaded(c,x,z,phase,receipt,attempts=20):
+    predicate=f'execute in minecraft:overworld if loaded {x*16} 64 {z*16}'
+    for attempt in range(1,attempts+1):
+        try:
+            c.witness(predicate,1)
+            receipt.setdefault('loadedChunkWitnesses',[]).append(dict(phase=phase,chunk=[x,z],polls=attempt))
+            return
+        except TimeoutError:
+            if c.p.poll() is not None:break
+    receipt.setdefault('firstDiscrepancy',dict(phase=phase,chunk=[x,z],kind='exact-loaded-witness-missing'))
+    raise TimeoutError(f'STILL_WATER_CHUNK_NOT_WITNESSED: {phase} chunk {x},{z}')
+
 def launch(args,root,world,rows,chunks,receipt):
     (root/'eula.txt').write_text('eula=true\n')
     with args.log.open('x') as log:
@@ -147,14 +217,24 @@ def launch(args,root,world,rows,chunks,receipt):
             for x,z in chunks:
                 tickets.append((x,z))
                 c.cmd(f'execute in minecraft:overworld run forceload add {x*16} {z*16}')
-                c.witness(f'execute in minecraft:overworld if loaded {x*16} 64 {z*16}',20)
+                try:c.wait(lambda line:line.endswith(f'Marked chunk [{x}, {z}] in minecraft:overworld to be force loaded'),5)
+                except TimeoutError:
+                    receipt.setdefault('firstDiscrepancy',dict(phase='ticket-acquisition',chunk=[x,z],kind='exact-ticket-ack-missing'))
+                    raise
+                loaded(c,x,z,'loaded-before',receipt)
             receipt['ticketCount']=len(tickets)
             def phase(label):
                 for d in DIMS:c.witness(f'execute in minecraft:{d} unless entity @a unless entity @e')
                 for i in range(0,len(rows),16):
                     predicates=' '.join(f'if block {x} {y} {z} {state}' for x,y,z,state in rows[i:i+16])
                     try:c.witness(f'execute in minecraft:overworld {predicates}',6)
-                    except TimeoutError as e:raise ValueError(f'STILL_WATER_NATIVE_PREDICATE_FAILED: {label} batch {i//16}') from e
+                    except TimeoutError as e:
+                        x,y,z,_=rows[i]
+                        receipt.setdefault('firstDiscrepancy',dict(phase=label,batch=i//16,
+                            firstBatchCell=[x,y,z],kind='missing-exact-block-batch-witness'))
+                        raise ValueError(f'STILL_WATER_NATIVE_PREDICATE_FAILED: {label} batch {i//16}') from e
+                    receipt['nativeBlockBatchesRead']=receipt.get('nativeBlockBatchesRead',0)+1
+                    if i<1236:receipt['nativeWaterBatchRead']=True
                 receipt.setdefault('witnessedPhases',[]).append(label)
             phase('loaded-before')
             start=c.clock();end=time.monotonic()+20
@@ -165,7 +245,7 @@ def launch(args,root,world,rows,chunks,receipt):
             c.cmd('reload')
             c.wait(lambda s:s.endswith('Reloading!'),20)
             c.wait(lambda s:re.search(r'Loaded \d+ advancements$',s),40)
-            for x,z in tickets:c.witness(f'execute in minecraft:overworld if loaded {x*16} 64 {z*16}')
+            for x,z in tickets:loaded(c,x,z,'reload-and-loaded-after',receipt)
             phase('reload-and-loaded-after')
         finally:
             cleanup_error=None
@@ -187,7 +267,8 @@ def launch(args,root,world,rows,chunks,receipt):
             receipt['allDimensionsSaved']=all(any('Saving chunks for level' in s and s.rstrip().endswith('/minecraft:'+d) for s in c.lines) for d in DIMS)
             if cleanup_error is not None:raise cleanup_error
             require(p.returncode==0 and receipt['allDimensionsSaved'],'game did not save all dimensions cleanly')
-    receipt['savedReviewedChunksVerified']=compare_saved(signed(args.wet,PINS[2]),(world/REGION).read_bytes())
+    receipt['savedReviewedChunksVerified']=compare_saved(signed(args.wet,PINS[2]),(world/REGION).read_bytes(),
+        lambda states:native_identity(states,args.java,args.jar,args.scratch),receipt)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -209,9 +290,14 @@ def main():
                 receipt['nativeStarted']=True
                 launch(a,root,w,r,c,receipt)
                 receipt['passes']=True
-            else:compare_saved(signed(a.wet,PINS[2]),(w/REGION).read_bytes())
+            else:
+                compare_saved(signed(a.wet,PINS[2]),(w/REGION).read_bytes(),
+                              lambda states:native_identity(states,a.java,a.jar,a.scratch),receipt)
         except BaseException as e:
-            receipt['error']=str(e);raise
+            receipt['error']=str(e)
+            receipt.setdefault('firstDiscrepancy',dict(phase='runner-or-save',kind=type(e).__name__))
+            receipt['failedBeforeAnyNativeWaterBatch']=not receipt.get('nativeWaterBatchRead',False)
+            raise
         finally:
             with a.receipt.open('x') as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write('\n')
 

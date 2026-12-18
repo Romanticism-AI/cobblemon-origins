@@ -1,0 +1,28 @@
+{
+  "allDimensionsSaved": true,
+  "allTicketsRemoved": true,
+  "blockStatesComparedWithSameOfficialCodec": true,
+  "cobblemonLoaded": false,
+  "containmentPredicatesPerPhase": 1005,
+  "dryExtractionAndRetreatPredicatesPerPhase": 9,
+  "gameplayDatapacks": 0,
+  "loadedTickets": 15,
+  "nativeConsoleSha256": "47bf330217f01fd9a8375f0955eb02f4d71667d3e93a518ebc11df738ae3c2c1",
+  "nativeExitCode": 0,
+  "nativeReceiptSha256": "40b56aee70f9cc2d77a3dafa38115b9ddbb99e902c473d9f764079168937b7f9",
+  "noClientConnected": true,
+  "normalWorldMount": false,
+  "ordinaryTicks": 100,
+  "passes": true,
+  "resourceLeaseVerified": false,
+  "runtime": "Minecraft Java 1.21.1, stock disposable server",
+  "savedReviewedChunksVerified": 213,
+  "schema": "origins/backwater-stillwater-public/1",
+  "signedBlockPredicatesPerPhase": 2250,
+  "sourceStatePredicatesPerPhase": 1236,
+  "witnessedPhases": [
+    "loaded-before",
+    "ordinary-ticks-100",
+    "reload-and-loaded-after"
+  ]
+}

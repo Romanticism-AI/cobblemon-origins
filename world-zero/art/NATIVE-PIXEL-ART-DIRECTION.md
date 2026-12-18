@@ -99,3 +99,39 @@ owner rejected. It prioritizes base-family drops and intro recipes
 ahead of historical evolved-family art. Archived gear, optional current
 producers and wayfinding have separate scopes. An archive code in this
 queue is never an instruction to issue that item.
+
+## Small-batch first-read test: workshop and boots
+
+A nine-icon unlabeled pass at 16×16 with both native-slot and dark-slot
+backgrounds changed the next work order. The separate Wading Boots
+silhouettes still looked like two bars; Stillwing Repair Kit did not read
+as a kit; the round-ended Frostpine Timber looked like a mushroom or bun
+to one reviewer. The alternate Blackglass Rivet read as a fastener-like
+key or pin, not reliably as a rivet; Reedlock Poultice looked like a
+bulb or sprig. The reviewed Thermal Mantle read as pincers. The ambiguity
+outweighs the existence of already exported PNGs.
+
+`pixel_studio_workshop_revision.py` generates a separate candidate
+board for five redrawn silhouettes. It turns the boots' toes outward;
+changes timber to a long split billet with parallel cut faces; arranges
+the repair kit in a hinged case; foreshortens the rivet with a single
+head and narrow stem; and distinguishes the gauze pad from its herb.
+None of these new alternate files is installed or selected by a route.
+The retained art and the new candidates can be compared at 1× before
+changing any exact route; still reject category errors at that scale.
+
+A second independent first-read pass identified the new split timber as
+wood and the revised Wading Boots as boots on the stock slot. The boots
+were still less distinct on a dark slot. The new case read as a toolbox
+or cartons; the herb pad as a stuffed leaf; the slim rivet as a tool;
+one asymmetric mantle candidate looked like meat. That mantle was
+discarded. A wider draped alternate remains a new untested drawing,
+not a proven solution. Do not promote ambiguous candidates automatically.
+
+Only the split Timber candidate is wired into a **separate, unmounted
+review ZIP** by `bind_timbershape_review.py`. It uses the exact preceding
+Rootweave workshop pack and an existing stick/CMD 423211 route. The
+binary file comparison must show exactly one PNG change. Selectors,
+other item art, the display model, gameplay behavior and archival work
+remain untouched. This ZIP replaces, never stacks with, that previous
+optional pack. The route verification is not Minecraft visual approval.
