@@ -26,6 +26,10 @@ class CanonicalWorkshop(unittest.TestCase):
             self.assertNotIn(f'set #{realm} owrp_gate 1',self.files['load'])
         self.assertIn('reset * owrp_input',self.files['load'])
         self.assertEqual(self.files['bridge/skinning'].strip(),'return 0')
+        load=self.files['load'].splitlines()
+        self.assertLess(load.index('scoreboard objectives add owrp_gate dummy'),
+                        load.index('scoreboard players set #skinning owrp_gate 0'))
+        self.assertNotIn('scoreboard players set #skinning owrp_gate 1',load)
 
     def test_per_realm_exact_court_support_and_craft_proximity(self):
         for realm,info in self.courts.items():

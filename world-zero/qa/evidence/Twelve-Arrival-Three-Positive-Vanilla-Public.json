@@ -1,0 +1,48 @@
+{
+  "allDimensionsSaved": true,
+  "authenticatedPlayersVerified": false,
+  "bootstrapVerified": true,
+  "cobblemonLoaded": false,
+  "deployed": false,
+  "exactRegionMembers": 42,
+  "exactTerrainSha256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "fullTrialPassed": false,
+  "nativeDeathVerified": false,
+  "nativeLogSha256": "57ce0401e88f5b6878791ebe4e92b0302d1c10e62de2ba5eccbac33c3485fed3",
+  "nativeReceiptSha256": "201737908f8f964a9c32273ac4cdc26f47662dc27d558419e197bd9a3518fa4e",
+  "notes": "Successful first choices verified; harness stopped at subsequent cross-realm guard control. Command acceptance is not a rebind.",
+  "offSelection": {
+    "anyHint": false,
+    "explicitClientRefusal": true,
+    "profileUnchanged": true
+  },
+  "privateTextOnlyPackSha256": "4bee5b9ead9a858d50e32e26c6c3ec05fa4dd193ffe601281217576f94ccf37c",
+  "quietRejoinVerified": false,
+  "rebindDenialVerified": false,
+  "runtime": "Minecraft Java 1.21.1, disposable loopback",
+  "sameHomeFactsComparedToOriginalStockMovementFunctions": true,
+  "schema": "origins/arrival-native-three-positive-public/1",
+  "successfulFirstChoices": {
+    "Emberwell Sanctuary": {
+      "homeSpawnVerified": true,
+      "nativeProfileInvariant": true,
+      "noForeignHint": true,
+      "oneOwnHint": true,
+      "stockYawAndDestination": true
+    },
+    "Stillwing Sanctuary": {
+      "homeSpawnVerified": true,
+      "nativeProfileInvariant": true,
+      "noForeignHint": true,
+      "oneOwnHint": true,
+      "stockYawAndDestination": true
+    },
+    "Stormlee Sanctuary": {
+      "homeSpawnVerified": true,
+      "nativeProfileInvariant": true,
+      "noForeignHint": true,
+      "oneOwnHint": true,
+      "stockYawAndDestination": true
+    }
+  }
+}

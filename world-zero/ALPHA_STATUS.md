@@ -92,3 +92,11 @@ do not replace expired inputs with lookalikes.
   5 HP, starting at 16 HP; it verifies an unclamped delta, not matching
   initial health. This was a disposable Vanilla fixture, not a fight
   or a result with a Pokémon or authenticated account.
+- The [exact Twelve Fields Vanilla arrival rehearsal](qa/evidence/Twelve-Arrival-Three-Sanctuaries-Vanilla-Public.json)
+  passed all three first home choices, separate correct once-only
+  hints, native and bot home orientation, rejection of cross-realm
+  application effects, and quiet rejoin, with unchanged initial terrain.
+  The [private Emberwell closure](continental/SANCTUARY-ARRIVAL-READABILITY.md)
+  is a distinct arrangement with native parser/geometry evidence only.
+  Neither establishes authenticated Pokémon gameplay, death checks on
+  this specific test, or genuine graphical first-player approval.

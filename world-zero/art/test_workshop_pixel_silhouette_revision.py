@@ -5,26 +5,27 @@ import unittest
 
 from PIL import Image
 
+from pixel_studio_actions import ACTION_STUDIES
 from pixel_studio_archival_gear import ARCHIVAL_GEAR
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_equipment import STUDIES as BOND_STUDIES
 from pixel_studio_seed import STUDIES, glyph, opaque_components
-from pixel_studio_workshop_revision import ALTERNATIVES, render
+from pixel_studio_workshop_revision import ALTERNATIVES, SEPARATE_MASSES, SOURCE_IDENTITIES, render
 
 
 class WorkshopRevisions(unittest.TestCase):
     def test_changed_literal_shapes_with_no_new_identity(self):
-        before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES)}
-        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler','lullaby_microphone','wickglass_lantern','stormfern_wrap','wickglass_lantern_clear_loop','stillwing_repair_kit_split_stow'})
+        before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES,*ACTION_STUDIES)}
+        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler','lullaby_microphone','wickglass_lantern','stormfern_wrap','wickglass_lantern_clear_loop','stillwing_repair_kit_split_stow','loom_bow_pull2','stonefist_gauntlets_split_pair','harmony_ribbon_straight_tail','stonefist_gauntlets_thumb'})
         for key, label, grid, palette in ALTERNATIVES:
             with self.subTest(key=key):
-                source_key=key.removesuffix('_clear_loop').removesuffix('_split_stow')
+                source_key=SOURCE_IDENTITIES.get(key,key)
                 self.assertTrue(label.startswith(before[source_key][0]))
                 self.assertEqual(len(grid),16)
                 self.assertEqual({len(row) for row in grid},{16})
                 new = glyph(tuple((0,y,r) for y,r in enumerate(grid) if r != '.'*16),palette)
                 pieces=opaque_components(new)
-                self.assertEqual(len(pieces),2 if key.endswith('_split_stow') else 1)
+                self.assertEqual(len(pieces),2 if key in SEPARATE_MASSES else 1)
                 self.assertNotEqual(new.getchannel('A').tobytes(),before[source_key][1].getchannel('A').tobytes())
                 self.assertEqual(set(new.getchannel('A').tobytes()),{0,255})
                 x,y,r,b = new.getbbox()

@@ -1,0 +1,14 @@
+{
+  "initializedZero": [
+    ["#armed","owca_gate"],
+    ["#private","owio_gate"],["#survey","owsuv_gate"],["#talents","owtal_gate"],
+    ["#armed","owpa_gate"],["#armed","owxt_gate"],["#armed","owxft_gate"],["#armed","owxsf_gate"],
+    ["#armed","owxb_gate"],["#armed","owad_gate"],["#baked","owad_gate"],["#armed","owrg_gate"],
+    ["#armed","owxk_gate"],["#armed","owdsc_gate"],["#armed","ocs_ctl"],["#geometry","ocs_ctl"],
+    ["#armed","owaw_ctl"],["#profile","owaw_ctl"],["#onboard","owxw_xp_gate"],
+    ["#articuno","owxw_gate"],["#articuno","owrp_gate"],
+    ["#zapdos","owxw_gate"],["#zapdos","owrp_gate"],
+    ["#moltres","owxw_gate"],["#moltres","owrp_gate"]
+  ],
+  "intentionallyUninitializedHolder": ["#skinning","owrp_gate"]
+}

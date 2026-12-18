@@ -37,7 +37,7 @@ class NarrativeCoverage(unittest.TestCase):
                 self.assertEqual(len([p for p in z.namelist() if p.startswith('sprites/')]),count)
                 self.assertFalse(any(p.startswith(('assets/','data/')) or p=='pack.mcmeta' for p in z.namelist()))
                 index=json.loads(z.read('Study-Index.json'))
-                for chosen in ('frostpine_timber','wickglass_lantern'):
+                for chosen in ('frostpine_timber','wickglass_lantern','loom_bow_pull2'):
                     entry=index['items'][chosen]
                     _,_,grid,palette=next(s for s in ALTERNATIVES if s[0]==chosen)
                     expected=glyph(tuple((0,y,r) for y,r in enumerate(grid) if r!='.'*16),palette)

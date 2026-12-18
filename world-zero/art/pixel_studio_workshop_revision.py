@@ -8,12 +8,77 @@ from zipfile import ZipFile
 
 from PIL import Image, ImageDraw
 
+from pixel_studio_actions import ACTION_STUDIES
 from pixel_studio_archival_gear import ARCHIVAL_GEAR
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_equipment import STUDIES as BOND_STUDIES
 from pixel_studio_seed import STOCK_SHA, STUDIES, glyph, opaque_components
 
 ALTERNATIVES = (
+    (
+        'stonefist_gauntlets_split_pair', 'Stonefist Gauntlets / Separate Cuffs',
+        ('................',
+         '...dd.dd........',
+         '..dhdhhd........',
+         '.dhhssgdd.......',
+         '.dlmmslrd.......',
+         '..dsmmsd........',
+         '..dbbbbd........',
+         '..dkrkod...dd...',
+         '...dddd...dhhdd.',
+         '..........dhlhd.',
+         '.........dhhssd.',
+         '........dlhsmmd.',
+         '........ddmmbd..',
+         '.........dkord..',
+         '..........ddd...',
+         '................'),
+        {'d':'#443838','h':'#e5cda9','s':'#b7a082','l':'#ccb18c',
+         'g':'#907862','m':'#776358','r':'#a57756','b':'#8a614b',
+         'k':'#65483a','o':'#ad815c'},
+    ),
+    (
+        'stonefist_gauntlets_thumb', 'Stonefist Gauntlets / Knuckle and Thumb',
+        ('................',
+         '................',
+         '......dddddd....',
+         '....ddhglhsdd...',
+         '...dhhhlhghhd...',
+         '...dhhlmmgmhd...',
+         '..ddhgghmssmd...',
+         '.dhhdggmssmd....',
+         '.dhhmgmmssmd....',
+         '..dlsmmsmdd.....',
+         '...dsssmdd......',
+         '....dbbbbd......',
+         '....drrkbd......',
+         '....dkrrbd......',
+         '.....dddd.......',
+         '................'),
+        {'d':'#403539','h':'#e7c6a0','s':'#b79b7a','l':'#c9ac88',
+         'g':'#8a7665','m':'#6d5c54','b':'#8f6149','r':'#bc855b','k':'#604437'},
+    ),
+    (
+        'harmony_ribbon_straight_tail', 'Harmony Ribbon / Long Hem',
+        ('................',
+         '........ddd.....',
+         '.......dghd.....',
+         '.......dg.d.....',
+         '...dd..ddhd.....',
+         '..dhlddmdmddd...',
+         '.dhlllmdsdlhld..',
+         '.dlsdmmhlllld...',
+         '..ddddmllldd....',
+         '.....dsmlpd.....',
+         '....dlmslpd.....',
+         '....dlmslpd.....',
+         '...dlhmsdd......',
+         '...dlmsd........',
+         '..ddmdd.........',
+         '................'),
+        {'d':'#4b3040','s':'#73384b','m':'#924b65','l':'#b66c83',
+         'h':'#e8a6ae','p':'#855771','g':'#b78960'},
+    ),
     (
         'stormfern_wrap', 'Stormfern Wrap',
         ('................',
@@ -164,23 +229,44 @@ ALTERNATIVES = (
     (
         'thermal_mantle', 'Thermal Mantle',
         ('................',
-         '................',
          '......dddd......',
-         '....ddhmmhdd....',
-         '...dhhhlhhrrd...',
-         '...drhhbhrcrd...',
-         '..dcrracrrsrd...',
-         '..dcrrcrrrrsmd..',
-         '.dcrrcrrrrrsmd..',
-         '.drrrcrrrssrmmd.',
-         '.drrcrrrssrmmad.',
-         '.drcrrrsrmmaadd.',
-         '..drrrrmadddd...',
-         '...ddddddd......',
-         '................',
+         '.....dh..ld.....',
+         '....dlhddrdd....',
+         '....dhlbirrd....',
+         '....dcrcirsd....',
+         '...dcrrcirsmd...',
+         '...dcrrcirsmd...',
+         '...dcrrcirsamd..',
+         '..ddcrccirsmmd..',
+         '..dcrrsrisammd..',
+         '..drrrsrisamamd.',
+         '.ddrrsrrimmamdd.',
+         '.dmmmdmddaad....',
+         '..ddd.d..dd.....',
          '................'),
-        {'d':'#463046','r':'#92426b','c':'#d77883','h':'#dfae63','l':'#b78343',
-         'm':'#55436a','s':'#633759','a':'#756180','b':'#ffe18b'},
+        {'d':'#503143','r':'#a35455','c':'#cf7863','h':'#e3b873','l':'#b28564',
+         'm':'#5d3e59','s':'#743b52','a':'#6f6170','b':'#f2ce7e','i':'#55364b'},
+    ),
+    (
+        'loom_bow_pull2', 'Loom Bow / Full Draw Alternative',
+        ('................',
+         '......sddd......',
+         '.....ssohdd.....',
+         '....ss..doodd...',
+         '...ss....dgod...',
+         '...s.....dgod...',
+         '..ss.....dgod...',
+         '..s......dgvd.l.',
+         '.ssaaaaaaaaalll.',
+         '..s......dgvd.l.',
+         '..ss.....dgod...',
+         '...s.....dgod...',
+         '...ss....dgod...',
+         '....ss..doodd...',
+         '.....ssoddd.....',
+         '................'),
+        {'a':'#ad97a7','d':'#392a33','g':'#624656','h':'#db9f56','l':'#ddddc4',
+         'o':'#a87345','s':'#cbcab1','v':'#a58aaa'},
     ),
     (
         'stillwing_repair_kit', 'Stillwing Repair Kit',
@@ -271,6 +357,16 @@ ALTERNATIVES = (
 )
 
 
+SOURCE_IDENTITIES={
+    'wickglass_lantern_clear_loop':'wickglass_lantern',
+    'stillwing_repair_kit_split_stow':'stillwing_repair_kit',
+    'stonefist_gauntlets_split_pair':'stonefist_gauntlets',
+    'stonefist_gauntlets_thumb':'stonefist_gauntlets',
+    'harmony_ribbon_straight_tail':'harmony_ribbon',
+}
+SEPARATE_MASSES={'stillwing_repair_kit_split_stow','stonefist_gauntlets_split_pair'}
+
+
 def render(stock_archive, output):
     if sha1(stock_archive.read_bytes()).hexdigest() != STOCK_SHA:
         raise ValueError('expected the pinned Java 1.21.1 reference assets')
@@ -279,7 +375,7 @@ def render(stock_archive, output):
     if slot.size != (18, 18):
         raise ValueError('wrong native inventory slot')
     output.mkdir()
-    before = {r[0]: glyph(r[2],r[3]) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES)}
+    before = {r[0]: glyph(r[2],r[3]) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES,*ACTION_STUDIES)}
     board = Image.new('RGBA', (326, 50+60*len(ALTERNATIVES)), '#202024')
     draw = ImageDraw.Draw(board)
     draw.text((13,10),'ORIGINS / WORKSHOP READABILITY',fill='#fff0d6')
@@ -289,15 +385,15 @@ def render(stock_archive, output):
             raise ValueError('a drawing must be authored on all 16 rows')
         new = glyph(tuple((0,y,r) for y,r in enumerate(grid) if r != '.'*16), palette)
         pieces=opaque_components(new)
-        if ((key.endswith('_split_stow') and (len(pieces)!=2 or min(pieces)<20)) or
-            (not key.endswith('_split_stow') and len(pieces)!=1)):
+        if ((key in SEPARATE_MASSES and (len(pieces)!=2 or min(pieces)<20)) or
+            (key not in SEPARATE_MASSES and len(pieces)!=1)):
             raise ValueError('unexpected silhouette components: '+key)
         y = 49+row*60
         title,sep,variant=label.partition(' / ')
         draw.text((12,y+9),title,fill='#fff0d6')
         if sep:
             draw.text((12,y+23),variant,fill='#b8b3af')
-        for col, im in enumerate((before[key.removesuffix('_clear_loop').removesuffix('_split_stow')],new)):
+        for col, im in enumerate((before[SOURCE_IDENTITIES.get(key,key)],new)):
             x = 137+38*col
             board.alpha_composite(slot,(x,y))
             board.alpha_composite(im,(x+1,y+1))

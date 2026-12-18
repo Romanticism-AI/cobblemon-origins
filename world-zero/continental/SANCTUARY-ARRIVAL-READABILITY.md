@@ -53,3 +53,20 @@ near face dominated the Cistern view and disguised the relief's side
 profile. The narrow plinth alone remains the candidate; the wider rock
 face should not be merged. Whether the sanctuary is a good first
 experience needs a genuine client walk, not just closing a ray.
+
+Stillwing's two genuine routes share polished tuff underfoot. A
+read-only route-band mock on the seven existing north wall faces
+distinguishes west Moraine progression from east Threshold travel in
+English, without blocking either corridor or intersecting the sampled
+relief rays. It lies 28–47° north of the initial camera center, however;
+the west half may be clipped before a player turns. It is not installed
+and should not be treated as a verified first-frame solution.
+
+The dedicated `compose_twelve_emberwell_terminus.py` independently
+produces the same inactive candidate, preserving 41 source region
+members byte for byte and replacing only Emberwell's region with the
+exact 45 additions across two packets. Mojang's offline reader decoded
+all 42 regions. The unchanged text-rehearsal and original-geometry
+stagers refuse it, as required; neither version may stand in for the
+other. This is not an installed world, a player walk, or native
+approval of the scenery.

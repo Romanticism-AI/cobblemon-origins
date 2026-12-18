@@ -1,0 +1,90 @@
+{
+  "allDimensionsSaved": true,
+  "authenticatedPlayersVerified": false,
+  "cobblemonLoaded": false,
+  "defaultActivation": false,
+  "deployed": false,
+  "emberwellPlinthMounted": false,
+  "knownVanillaRecipeBookReadsNotVerified": 7,
+  "nativeConsoleSha256": "1d753f87a97f31b0d0bee6a82d6c544effe8786cbb71823d66f697d1e7d81528",
+  "nativeDeathVerified": false,
+  "nativeExitCode": 0,
+  "nativeReceiptSha256": "79c20a55a9831a2fe218900a3310f679430e1ef133c0cf24075b76449915396d",
+  "ordinaryOffAttemptDenied": true,
+  "originalArrivalSha256": "872386680739b16559e9d842c11d1b74400a7dce45331df92d269098bb06c97b",
+  "originalNativeRegionCount": 42,
+  "passesScopedFirstArrivalAndRejoin": true,
+  "realmCases": {
+    "Emberwell Sanctuary": {
+      "firstChoice": {
+        "homeSpawnVerified": true,
+        "nativeProfileInvariant": true,
+        "noForeignHint": true,
+        "oneOwnHint": true,
+        "stockYawAndDestination": true
+      },
+      "quietRejoin": {
+        "crossRealmApplicationDenied": true,
+        "rejoinHomeAndYawPreserved": true,
+        "rejoinNoHint": true
+      },
+      "rebind": {
+        "firstNativeResponse": "acknowledged",
+        "inputZeroAndNoEffect": true,
+        "noHintOnAnyClient": true,
+        "realmHomeProfilePoseAndProtectionUnchanged": true,
+        "secondExplicitlyUnavailable": true
+      }
+    },
+    "Stillwing Sanctuary": {
+      "firstChoice": {
+        "homeSpawnVerified": true,
+        "nativeProfileInvariant": true,
+        "noForeignHint": true,
+        "oneOwnHint": true,
+        "stockYawAndDestination": true
+      },
+      "quietRejoin": {
+        "crossRealmApplicationDenied": true,
+        "rejoinHomeAndYawPreserved": true,
+        "rejoinNoHint": true
+      },
+      "rebind": {
+        "firstNativeResponse": "acknowledged",
+        "inputZeroAndNoEffect": true,
+        "noHintOnAnyClient": true,
+        "realmHomeProfilePoseAndProtectionUnchanged": true,
+        "secondExplicitlyUnavailable": true
+      }
+    },
+    "Stormlee Sanctuary": {
+      "firstChoice": {
+        "homeSpawnVerified": true,
+        "nativeProfileInvariant": true,
+        "noForeignHint": true,
+        "oneOwnHint": true,
+        "stockYawAndDestination": true
+      },
+      "quietRejoin": {
+        "crossRealmApplicationDenied": true,
+        "rejoinHomeAndYawPreserved": true,
+        "rejoinNoHint": true
+      },
+      "rebind": {
+        "firstNativeResponse": "acknowledged",
+        "inputZeroAndNoEffect": true,
+        "noHintOnAnyClient": true,
+        "realmHomeProfilePoseAndProtectionUnchanged": true,
+        "secondExplicitlyUnavailable": true
+      }
+    }
+  },
+  "routeTraversalVerified": false,
+  "runtime": "Minecraft Java 1.21.1, disposable loopback Vanilla",
+  "schema": "origins/native-stock-three-arrivals/1",
+  "terrainSha256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "textOnlyCandidateSha256": "4bee5b9ead9a858d50e32e26c6c3ec05fa4dd193ffe601281217576f94ccf37c",
+  "unexpectedPartialReads": 0,
+  "verifiedEnabledVanillaAndReviewedPackCount": 19,
+  "visualClientVerified": false
+}

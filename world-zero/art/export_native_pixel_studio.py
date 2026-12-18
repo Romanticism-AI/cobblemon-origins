@@ -42,7 +42,7 @@ def build(output):
     mix={}
     records={}
     live={ident:{'historicLiteralCarrier':base,'historicLiteralCMD':code} for (base,code),ident in ISSUED.items()}
-    chosen={n:(g,p) for n,_,g,p in ALTERNATIVES if n in ('frostpine_timber','wickglass_lantern')}
+    chosen={n:(g,p) for n,_,g,p in ALTERNATIVES if n in ('frostpine_timber','wickglass_lantern','loom_bow_pull2')}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:
             if ident in records:raise ValueError('study identifier duplicated '+ident)

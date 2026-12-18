@@ -119,9 +119,10 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
     def practice(realm,profession):return f'owrp_{REALM[realm]}_{PROFESSION[profession]}'
 
     fn('load','scoreboard objectives add owrp_input trigger','scoreboard objectives add owrp_ok dummy',
-       'scoreboard objectives add owrp_hide_ok dummy','scoreboard objectives add owrp_hide_paid dummy','scoreboard players add #skinning owrp_gate 0',
+       'scoreboard objectives add owrp_hide_ok dummy','scoreboard objectives add owrp_hide_paid dummy',
        'scoreboard objectives add owrp_count dummy','scoreboard objectives add owrp_gate dummy','scoreboard objectives add owrp_rank1 dummy',
        'scoreboard objectives add owrp_rank2 dummy','scoreboard objectives add owrp_rank3 dummy',
+       'scoreboard players add #skinning owrp_gate 0',
        *[f'scoreboard players add #{r} owrp_gate 0' for r in REALM],
        *([f'scoreboard objectives add {n} dummy' for n in ('owrp_grade','owrp_due')]
          if canonical_mastery else []),
