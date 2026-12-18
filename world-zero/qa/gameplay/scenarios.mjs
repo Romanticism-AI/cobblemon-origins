@@ -40,6 +40,7 @@ const MODES = Object.freeze({
   archiveHikeOnly: '--archive-walk-to-zapdos-border-only',
   archiveBorderParityOnly: '--archive-border-parity-only',
   foldedSlateBorderOnly: '--folded-slate-border-only',
+  forgeSampleOnly: '--forge-sample-only',
   mixedWorkshopOnly: '--mixed-workshop-only',
   gatheringPracticeOnly: '--gathering-practice-only',
   gatheringWearOnly: '--gathering-wear-only',

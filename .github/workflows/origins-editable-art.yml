@@ -81,6 +81,15 @@ jobs:
           python3 -m unittest discover -s world-zero/art -p test_cistern_fitting.py
           python3 world-zero/art/cistern_fitting.py --source world-zero --out "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Editable.zip"
           python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Editable.zip"
+          python3 -m unittest discover -s world-zero/art -p test_cistern_fitting_client.py
+          python3 world-zero/art/cistern_fitting_client.py --source world-zero --out "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Optional.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Cistern-Fitting-Optional.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Cistern-Fitting-Optional
+          path: ${{ runner.temp }}/ORIGINS-Cistern-Fitting-Optional.zip
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-Cistern-Fitting-Editable

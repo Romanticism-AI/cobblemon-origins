@@ -1,3 +1,4 @@
+import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
 import assert from 'node:assert/strict'
 import { frostpineForagingWalk } from './frostpine_foraging_walk.mjs'
 import { parseScenario } from './scenarios.mjs'
@@ -73,7 +74,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, blackglassHoistOnly,
   blackglassAliasOnly, whiteoutOnly, whiteoutPairOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly } = parseScenario(process.argv.slice(2))
@@ -86,13 +87,20 @@ assert.equal(readFileSync(input('whitelist.json'), 'utf8').trim(), '[]')
 const world = 'ORIGINS-Private-Rehearsal'
 const reviewedFixtures = Object.values(JSON.parse(readFileSync(new URL('./reviewed_rehearsals.json', import.meta.url),'utf8')))
 const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === hash)
-if (mixedWorkshopOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+if (mixedWorkshopOnly || forgeSampleOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const reserveOnly=process.env.ORIGINS_MOLTRES_RESERVE_ONLY==='1'
 const reserveHash=createHash('sha256').update(readFileSync(input(world+'/datapacks/ORIGINS-Canonical-Workshops-OFF.zip'))).digest('hex')
 const expectedReserve='264116552cdc3b458d3d8ec79adeab479295bf2794eb204c5c951fe9db1b97fd'
 assert.equal(reserveHash===expectedReserve,reserveOnly,'exact optional workshop overlay requires explicit reserve mode')
 if(reserveOnly) assert.ok(mixedWorkshopOnly,'reserve mode requires exact source')
 
+const forgeSamplePack='ORIGINS-Private-Forge-Sample-OFF.zip'
+if(forgeSampleOnly) {
+  const path=input(`${world}/datapacks/${forgeSamplePack}`)
+  assert.ok(lstatSync(path).isFile())
+  assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),
+    '31b318263c0ddb1193eed41ec6e5e1d982de2ffb39cb948829e1a2a5225f9cb3')
+} else assert.throws(()=>lstatSync(input(`${world}/datapacks/${forgeSamplePack}`)),{code:'ENOENT'})
 function requireReviewed() {
   assert.ok(reviewedFixture, 'only an explicitly reviewed private archive can run this focused mode')
 }
@@ -574,6 +582,7 @@ try {
   }
   await armEntry()
   await enable('origins_canonical_arrival:operator/set_entry_spawn')
+  if(forgeSampleOnly) await prepareForgeSample({command,score,enable,check:assert.ok})
   if (!focused) {
     await prepareStormfern({ command, enable, score, waitUntil })
     await prepareBlackglass({ command, enable, score, waitUntil })
@@ -766,6 +775,18 @@ try {
       ...await cinderlineLostSurvey({ bot, command, score, check: assert.ok, enable, waitUntil, confirmStance })
     }
     await quitBot(bot,bot.username)
+  }
+  if (forgeSampleOnly) {
+    const leader=await adopt(...realms[0])
+    const witness=await adopt('QAWhiteout2',...realms[0].slice(1))
+    const ctx={command,score,enable,check:assert.ok,waitUntil,confirmStance,verifyFloor:verifySurveyFloor}
+    for(const {bot} of [leader,witness]) {
+      await professionTalent({...ctx,bot,username:bot.username,capacityControl:false,talentControl:false,waitForRegrowth:true})
+      await whiteoutEarnLevel({...ctx,bot,home:realms[0][3]},3)
+    }
+    receipt.checks.forgeSample=await forgeSample({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,
+      logIndex:()=>lines.length})
+    for(const {bot} of [leader,witness]) await quitBot(bot,bot.username)
   }
   if(reserveOnly) {
     const {bot}=await adopt(...realms[2])
@@ -1393,6 +1414,7 @@ try {
   if (reviewedTerrainTripleOnly) receipt.checks.reviewedTerrainTriple.entryGatesDisarmed = true
   if (reviewedOverlayPlayOnly) receipt.checks.reviewedOverlayPlay.entryGatesDisarmed = true
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
+  if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   success = true
 } catch (error) {
   console.error(error)

@@ -66,7 +66,7 @@ async function aim({check,waitUntil},bot,view,correct) {
 function readScore(score,bot,key){return score(bot.username,key).then(v=>v??0);}
 async function stillZero(score,check,bot,key){check(await readScore(score,bot,key)===0,bot.username+' has no '+key);}
 
-export async function whiteoutEarnLevel(ctx) {
+export async function whiteoutEarnLevel(ctx, limit=SURVEY.length) {
   const {bot,home,score,enable,check,waitUntil,verifyFloor}=ctx;
   const value=k=>readScore(score,bot,k);
   check([PLAYER_A,PLAYER_B].includes(bot.username)&&await value('owxw_r1')===4&&
@@ -75,7 +75,7 @@ export async function whiteoutEarnLevel(ctx) {
   const advanced=[];
   await enable('origins_canonical_survey:operator/arm');
   try {
-    for (const [i,[pt,floor,xp]] of SURVEY.entries()) {
+    for (const [i,[pt,floor,xp]] of SURVEY.slice(0,limit).entries()) {
       await stopAt(ctx,bot,center(pt));
       await verifyFloor(...pt,floor);
       await waitUntil(async()=>await value('owsuv_step')===i+1,bot.username+' native milestone '+(i+1));
@@ -88,7 +88,7 @@ export async function whiteoutEarnLevel(ctx) {
     await enable('origins_canonical_survey:operator/disarm');
   }
   return { checkPoints:advanced,placementOnly:true,pointsInjected:false,inventoryInjected:false,
-    level:10,cumulativeXP:45,unspentTalentPoints:9 };
+    level:3+limit,cumulativeXP:SURVEY[limit-1][2],unspentTalentPoints:2+limit };
 }
 
 export async function whiteoutClosedControl(ctx) {
