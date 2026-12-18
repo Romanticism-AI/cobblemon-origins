@@ -7,14 +7,15 @@ from PIL import Image
 
 from pixel_studio_archival_gear import ARCHIVAL_GEAR
 from pixel_studio_components import COMPONENT_STUDIES
+from pixel_studio_equipment import STUDIES as BOND_STUDIES
 from pixel_studio_seed import STUDIES, glyph, opaque_components
 from pixel_studio_workshop_revision import ALTERNATIVES, render
 
 
 class WorkshopRevisions(unittest.TestCase):
     def test_changed_literal_shapes_with_no_new_identity(self):
-        before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR)}
-        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','wading_boots','frostpine_timber','stillwing_repair_kit','thermal_mantle'})
+        before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES)}
+        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','wading_boots','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler'})
         for key, label, grid, palette in ALTERNATIVES:
             with self.subTest(key=key):
                 self.assertEqual(before[key][0],label)

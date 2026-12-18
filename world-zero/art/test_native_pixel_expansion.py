@@ -50,6 +50,15 @@ class NativePixelExpansion(unittest.TestCase):
         self.assertGreater(full[1]-full[0],idle[1]-idle[0])
         self.assertEqual(posed['windfeather_bow'].getbbox()[1::2],posed['windfeather_bow_pull2'].getbbox()[1::2])
 
+    def test_archived_loom_endpoints_change_silk_and_limb_span_without_routing(self):
+        posed={n:glyph(r,c) for n,_,r,c,_ in ACTION_STUDIES}
+        idle,drawn=(posed[k] for k in ('loom_bow','loom_bow_pull2'))
+        self.assertEqual(sum(a!=b for a,b in zip(idle.getchannel('A').tobytes(),
+                                                drawn.getchannel('A').tobytes())),56)
+        self.assertGreater(idle.getbbox()[3]-idle.getbbox()[1],drawn.getbbox()[3]-drawn.getbbox()[1])
+        self.assertIn('421807',ACTION_SOURCE['loom_bow'])
+        self.assertNotIn(421807,{v for _,_,v,_ in ROUTES+EXTRA_ROUTES})
+
     def test_archived_paired_boots_deliberately_have_two_not_one_connected_mass(self):
         for name,_,rows,palette,_ in ARCHIVAL_GEAR:
             with self.subTest(item=name):

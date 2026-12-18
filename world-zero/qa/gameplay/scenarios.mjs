@@ -57,6 +57,7 @@ const MODES = Object.freeze({
   wildWarningMockOnly: '--wildlife-warning-mock-only',
   warriorOnly: '--warrior-guard-only',
   warriorImpactOnly: '--warrior-native-impact-only',
+  warriorImpactV2Only: '--warrior-native-impact-v2-only',
   guardTalentsOnly: '--front-guard-talents-only',
   alphaRosterOnly: '--alpha-roster-only',
   gantryOnly: '--gantry-native-only',

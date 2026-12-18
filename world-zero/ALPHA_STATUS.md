@@ -67,3 +67,20 @@ exercises the later map, graphics, live Cobblemon battles or authenticated
 play. Receipt checks fail closed if missing historical inputs cannot be
 rebuilt from exact source or if the pinned bytes differ. The workflows
 do not replace expired inputs with lookalikes.
+
+### Additional independent environment and art checks
+
+- [Fulgar Backwater still-water](qa/evidence/Fulgar-Backwater-Stillwater-Vanilla-Public.json)
+  verified 1,236 source states, 1,005 containment edges, and nine dry
+  extraction/retreat witnesses in each of three stock-server phases.
+  The third phase reloaded the blocks after 100 ordinary ticks and ticket
+  release. After save, the same official state codec compared 213 reviewed
+  chunks. This isolated run did not enable gameplay packs, connect a
+  client, lease a node, or activate still-water in the normal build.
+- The [inventory first-read trials](art/NATIVE-PIXEL-ART-DIRECTION.md)
+  revise confusing shapes before assigning textures. An independent
+  reviewer recognized the revised split timber by its grain and outline,
+  and the boots better on the stock slot than on the dark slot. The
+  separate optional timber pack changes exactly one texture; neither the
+  held-model file nor selectors changed. Actual Java client visual
+  approval and the remaining archival edits are still open.

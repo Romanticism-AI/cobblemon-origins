@@ -135,3 +135,40 @@ binary file comparison must show exactly one PNG change. Selectors,
 other item art, the display model, gameplay behavior and archival work
 remain untouched. This ZIP replaces, never stacks with, that previous
 optional pack. The route verification is not Minecraft visual approval.
+
+## Detecting repeated cutouts without grading art
+
+Before assigning or refreshing a texture, run
+`inspect_inventory_silhouette_overlap.py` on the source-only bundle. It
+compares 16-pixel alpha footprints while allowing at most two pixels of
+translation, without scaling or flipping. Use the list to find candidates
+that need a side-by-side review; similar silhouettes can still correctly
+describe similar items. The tool does not read color, scoring rationale,
+in-game appearance or meaning, and it does not replace an unlabeled read.
+
+Two concrete fixes: Squirtle Hull now has a notched shell opening and
+steep back instead of a cake-shaped oval. Its maximum native alpha
+overlap with the unchanged Trail Cake fell from 92.7% to 72.7%.
+Treated leather now narrows into a curved cut with a rolled edge, while
+cloth keeps a rectangular weave and fringe; their overlap fell from
+90.4% to 74.1%. These are bounded checks for those pairs, not scores of
+artistic quality. In particular the shell still can look helmet-like,
+and the actual Java slot has not been rendered by a client here.
+
+In a further nine-icon first-read sample, the new Squirtle Hull was
+seen as a hook-shaped shell or shrimp, not as cake. The unchanged
+Trail Cake read as embers; the current Listón I read as a gold ingot;
+and turned leather still read as an unidentified bent scrap. The
+separate trial board therefore also includes a paler cut-slice cake
+with a crumb and caramel-colored band. Leave it out of the active and
+optional routes until reviewed; changing older pinned sprite bytes
+would also silently invalidate a separate set of exact review inputs.
+
+The cut-slice prototype in the next unlabeled review read as a slice
+of pizza or toast rather than embers; that is a food-category gain, not
+a claim that it clearly reads as cake. The blue bowl read as broth on
+both backgrounds. The scalloped buckler read as fangs; the garnet mantle
+read as a floral bundle; the repair case read as stacked cups. These
+three are not candidates for an install decision. The curved leather
+still appeared hook-like despite a better alpha separation from cloth.
+Do not report the lower metric as successful object recognition.

@@ -6,7 +6,7 @@
   "statesExcluded": "gear actions, wayfinding, current/offline optional producers",
   "approvedForAnyUseCount": null,
   "automaticArtPromotion": false,
-  "studiesWithExactArchivedIdentity": 37,
+  "studiesWithExactArchivedIdentity": 41,
   "groupCounts": {
     "base-family-drop": {
       "candidateCount": 90,
@@ -15,13 +15,13 @@
     },
     "entry-craft-consumable-node": {
       "candidateCount": 16,
-      "newStudyCount": 14,
-      "remainingForNewStudy": 2
+      "newStudyCount": 16,
+      "remainingForNewStudy": 0
     },
     "secondary-drop": {
       "candidateCount": 8,
-      "newStudyCount": 6,
-      "remainingForNewStudy": 2
+      "newStudyCount": 8,
+      "remainingForNewStudy": 0
     },
     "evolved-family-drop": {
       "candidateCount": 137,

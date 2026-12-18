@@ -122,8 +122,9 @@ const { rawRoot, output, mode, focused, redmantleOnly, coldrootOnly, frostpineDe
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, frostironRecoveryOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
-  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, stormleeTier2Only, backwaterTrainingOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly, warriorImpactOnly,
+  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, stormleeTier2Only, backwaterTrainingOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly, warriorImpactOnly, warriorImpactV2Only,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+const warriorImpactFocused = warriorImpactOnly || warriorImpactV2Only
 const priestRecipientFocused = priestRecipientRejoinOnly || priestRecipientClearedOnly
 const priestL4Focused = priestAidTalentOnly || priestRecipientFocused
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
@@ -407,10 +408,10 @@ if(reedglassGangboardOnly) {
 }
 const triadHash='4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d'
 const triadPath=input(`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`)
-assert.equal(createHash('sha256').update(readFileSync(triadPath)).digest('hex')===triadHash,talentTriadOnly||warriorImpactOnly,
+assert.equal(createHash('sha256').update(readFileSync(triadPath)).digest('hex')===triadHash,talentTriadOnly||warriorImpactFocused,
   'combined trial only under dedicated exclusive native scope')
-if(talentTriadOnly||warriorImpactOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-if(warriorImpactOnly) assert.equal(createHash('sha256').update(readFileSync(input(world+'/'+IMPACT_REGION))).digest('hex'),IMPACT_REGION_SHA)
+if(talentTriadOnly||warriorImpactFocused) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+if(warriorImpactFocused) assert.equal(createHash('sha256').update(readFileSync(input(world+'/'+IMPACT_REGION))).digest('hex'),IMPACT_REGION_SHA)
 const mageFocusHash='7bc219f32887aa1ef200da30416d2cd2a6da852cc193e76c03acbe65a2f38549'
 const mageFocusKey=`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`
 const mageFocusMatches=nativeMarkerExists(mageFocusKey)&&
@@ -668,7 +669,7 @@ if(process.env.ORIGINS_ROGUE_L4_PREFLIGHT==='1') {
   process.exit(0)
 }
 if(process.env.ORIGINS_WARRIOR_IMPACT_PREFLIGHT==='1') {
-  assert.ok(warriorImpactOnly,'Warrior impact preflight requires exact focused mode')
+  assert.ok(warriorImpactFocused,'Warrior impact preflight requires exact focused mode')
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,triadHash,
     reviewedRegionSha256:IMPACT_REGION_SHA,scope:mode.slice(2),nativeServerStarted:false}))
   process.exit(0)
@@ -946,8 +947,8 @@ function command(line) {
     if (/(?:^| run )setblock\b/.test(line)) assert.ok(['stone','air'].some(x=>
       line==='setblock '+ROGUE_L4_WALL.join(' ')+' minecraft:'+x),'only the disposable exact wall cell may be altered')
   }
-  if(warriorImpactOnly) {
-    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|attribute|tag|summon|kill|setblock|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
+  if(warriorImpactFocused) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|op|deop|attribute|tag|summon|kill|setblock|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
       'Warrior native impact forbids operator damage, healing, tools, targets, terrain and individual authority edits')
     assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
       'Warrior native impact prohibits all console player ledger writes')
@@ -2029,14 +2030,24 @@ try {
     await quitBot(warrior.bot,warrior.bot.username)
     await quitBot(rogue.bot,rogue.bot.username)
   }
-  if (warriorImpactOnly) {
+  if (warriorImpactFocused) {
     const art=realms[0]
     const actor=await adopt('QAArticuno',art[1],art[2],art[3],1,'Warrior')
-    receipt.checks.warriorImpact={candidatePackSha256:triadHash,...await warriorImpact({bot:actor.bot,
+    const impactKey=warriorImpactV2Only?'warriorImpactV2':'warriorImpact'
+    const noOps=()=>{
+      try {assert.deepEqual(JSON.parse(readFileSync(input('ops.json'),'utf8')),[],'no granted ops in the isolated fixture')}
+      catch(error) {if(error.code!=='ENOENT')throw error}
+    }
+    if(warriorImpactV2Only) noOps()
+    receipt.checks[impactKey]={candidatePackSha256:triadHash,...await warriorImpact({bot:actor.bot,version2:warriorImpactV2Only,
       service:()=>professionTalent({bot:actor.bot,username:actor.bot.username,command,score,enable,waitUntil,
         check:assert.ok,classId:1,capacityControl:false,talentControl:false,waitForRegrowth:true,privateWarriorLineage:true}),
       command,enable,score,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length,
       progress:(key,proof)=>{(receipt.checks.warriorImpactProgress??={})[key]=proof}})}
+    if(warriorImpactV2Only) {
+      noOps()
+      receipt.checks[impactKey].emptyOperatorRoster=true
+    }
     await quitBot(actor.bot,actor.bot.username)
   }
   if (guardTalentsOnly) {

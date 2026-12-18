@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { paidWarriorTalentHandshake } from './warrior_talent_readiness.mjs'
 
 export const PAD=[-1293.5,105,-454.5], DROP=[PAD[0],113,PAD[2]]
 export const REGION='region/r.-3.-1.mca'
@@ -7,23 +8,26 @@ const NS='origins_canonical_drills'
 const LEDGER=['owzp_class','owzp_lv','owzp_xp','owzp_pt','owzp_t2','owxw_r1','owxw_xp_step','owze_dur',
   'owpa_slot1','owz_realm','owz_entry_safe']
 
-export function compareImpact(samples) {
+export function compareImpact(samples,{version2=false}={}) {
   const [baseline,protectedHit,expired]=samples
   assert.deepEqual(samples.map(s=>s.phase),['baseline','guard','expired'])
   for(const sample of samples) {
-    assert.equal(sample.before,20)
+    if(version2&&sample.phase==='expired') {
+      assert.ok(Number.isFinite(sample.before)&&sample.before>=12&&sample.before<=20,'expired sample safely above unclamped damage')
+    } else assert.equal(sample.before,20)
     assert.ok(Number.isFinite(sample.after)&&sample.after>0&&sample.after<sample.before)
+    if(version2) assert.equal(sample.unexpectedForcedMoves,0,'no secondary correction during fall')
     assert.ok(sample.reviewedGroundedLanding && sample.airborneObserved && sample.armorSlotsEmpty)
   }
   assert.deepEqual(samples.map(s=>s.resistanceAtImpact),[false,true,false])
   const raw=20-baseline.after, reduced=20-protectedHit.after
   assert.ok(raw>=4&&raw<=7,'meaningful but nonlethal repeatable native baseline')
-  assert.ok(Math.abs((20-expired.after)-raw)<.01,'expired Guard returns to original hazard loss')
+  assert.ok(Math.abs((expired.before-expired.after)-raw)<.01,'expired Guard returns to original hazard loss')
   assert.ok(reduced<raw&&Math.abs(reduced/raw-.8)<.03,'stock Resistance I reduces this native loss by 20%')
-  return samples.map(({phase,after})=>({phase,hpBefore:20,hpAfter:after,damage:20-after}))
+  return samples.map(({phase,before,after})=>({phase,hpBefore:before,hpAfter:after,damage:before-after}))
 }
 
-export async function warriorImpact({bot,service,command,enable,score,waitUntil,confirmStance,consoleLine,logIndex,progress}) {
+export async function warriorImpact({bot,service,command,enable,score,waitUntil,confirmStance,consoleLine,logIndex,progress,version2=false}) {
   const name=bot.username
   assert.equal(name,'QAArticuno'); assert.equal(bot.game.gameMode,'adventure')
   const read=k=>score(name,k)
@@ -56,12 +60,18 @@ export async function warriorImpact({bot,service,command,enable,score,waitUntil,
     return (await consoleLine(start,l=>l.endsWith(tag+'_YES')||l.endsWith(tag+'_NO'),'server Resistance')).endsWith('_YES')
   }
   async function fall(phase,guarded) {
-    assert.equal(await health(),20); assert.equal(await read('owz_entry_safe'),0)
+    const initialHealth=await health()
+    if(version2&&phase==='expired') assert.ok(initialHealth>=12&&initialHealth<=20,'no lethal/clamped expired sample')
+    else assert.equal(initialHealth,20)
+    assert.equal(await read('owz_entry_safe'),0)
     assert.ok(equipmentClear(),'exact same character unarmored, no equipment grants')
     assert.equal(await resistance(),guarded)
     let firstDamage=null
-    const capture=()=>{if(bot.health<20&&firstDamage===null) firstDamage=bot.health}
+    const capture=()=>{if(bot.health<initialHealth&&firstDamage===null) firstDamage=bot.health}
+    const forced=[]
+    const forcedMove=()=>forced.push({...bot.entity.position})
     bot.on('health',capture)
+    if(version2) bot.on('forcedMove',forcedMove)
     let atImpact,after
     try {
       const start=logIndex()
@@ -75,13 +85,21 @@ export async function warriorImpact({bot,service,command,enable,score,waitUntil,
       after=await health()
       assert.ok(Math.abs(after-firstDamage)<.001,'authoritative HP and first damage packet agree')
       atImpact=await resistance()
-    } finally {bot.off('health',capture)}
+    } finally {
+      if(version2) bot.off('forcedMove',forcedMove)
+      bot.off('health',capture)
+    }
+    if(version2) {
+      assert.equal(forced.length,1,'exactly one authorized release teleport, no secondary forced movement')
+      const p=forced[0]
+      assert.ok(Math.hypot(p.x-DROP[0],p.y-DROP[1],p.z-DROP[2])<.25,'forced event is the authorized exact release')
+    }
     assert.equal(atImpact,guarded,'actual Resistance state still matches at landing')
     assert.equal(await read('owz_entry_safe'),0)
     await confirmStance(name,PAD)
     assert.ok(equipmentClear())
-    const entry={phase,before:20,after,resistanceAtImpact:atImpact,reviewedGroundedLanding:true,
-      airborneObserved:true,armorSlotsEmpty:true}
+    const entry={phase,before:initialHealth,after,resistanceAtImpact:atImpact,reviewedGroundedLanding:true,
+      airborneObserved:true,armorSlotsEmpty:true,...(version2?{unexpectedForcedMoves:0}:{} )}
     progress(phase,entry)
     return entry
   }
@@ -91,8 +109,11 @@ export async function warriorImpact({bot,service,command,enable,score,waitUntil,
     const paid=await service()
     assert.equal(paid.paidService,true); assert.equal(paid.level,3)
     await enable('origins_canonical_talents:operator/arm')
-    await trigger('owtal_tree',21,'Level 2 branch A saved.')
-    await waitUntil(async()=>await read('owzp_t2')===1,'earned canonical Guard branch A')
+    if(version2) await paidWarriorTalentHandshake({bot,read,score,waitUntil,consoleLine,logIndex,progress})
+    else {
+      await trigger('owtal_tree',21,'Level 2 branch A saved.')
+      await waitUntil(async()=>await read('owzp_t2')===1,'earned canonical Guard branch A')
+    }
     command('tp '+name+' '+PAD.join(' '))
     await waitUntil(()=>grounded(bot.entity),'native feet at audited dry Guard pad')
     await confirmStance(name,PAD)
@@ -114,13 +135,21 @@ export async function warriorImpact({bot,service,command,enable,score,waitUntil,
       assert.deepEqual([observed[0].duration,observed[0].amplifier],[60,0])
     } finally {bot.off('entityEffect',listen)}
     const guarded=await fall('guard',true)
-    await waitUntil(async()=>effects().length===0&&!(await resistance())&&await health()===20,
+    if(version2) {
+      await waitUntil(async()=>effects().length===0&&!(await resistance()),'native Resistance expiration',9500)
+      const observedHealth=await health()
+      assert.ok(observedHealth>=12&&observedHealth<=20,'post-expiry impact remains safely unclamped')
+      progress('nativeExpiry',{resistanceAbsent:true,observedHp:observedHealth,noHealingOrFoodGranted:true})
+    } else await waitUntil(async()=>effects().length===0&&!(await resistance())&&await health()===20,
       'native effect expiry and identical recovered HP, no effect or heal commands',65000)
     const expired=await fall('expired',false)
     assert.deepEqual(await inspect(),before,'no wear, role, progress or point differences')
     assert.deepEqual(await Promise.all([score('#armed','owhat_gate'),score('#armed','owmft_gate')]),[0,0],
       'other Triad branches not armed in this check')
-    return {sameActorAndHazard:true,samples:compareImpact([baseline,guarded,expired]),nativeResistanceDuration:60,
+    return {sameActorAndHazard:true,samples:compareImpact([baseline,guarded,expired],{version2}),nativeResistanceDuration:60,
+      ...(version2?{pairedOffAndGuardAt20Hp:true,expiredInitialHpMatched:expired.before===20,
+        expiredComparedAsUnclampedDelta:true,unexpectedForcedMovesDuringFalls:0,
+        fixtureAuthorizedReleaseWaypoints:true,unprivilegedAdventureProfile:true}:{}),
       paidService:true,earnedLevel:3,noOperatorDamageHealingOrCombatTarget:true,ledgersUnchanged:true}
   } finally {
     await enable(NS+':operator/disarm')

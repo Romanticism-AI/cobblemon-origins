@@ -127,3 +127,17 @@ jobs:
           # The private exact visual source bundle is not installed on CI.
           # Public discovery verifies selector rejection without claiming a render.
           python3 -m unittest test_bind_canonical_workshop_art test_bind_rootweave_visual_trial test_pixel_studio_seed test_native_pixel_expansion test_native_pixel_coverage test_inspect_native_dark_edges
+          python3 -m unittest test_workshop_pixel_silhouette_revision test_bind_timbershape_review test_inspect_inventory_silhouette_overlap
+      - name: Export the non-installable authored inventory studies
+        run: |
+          python3 world-zero/art/export_native_pixel_studio.py "$RUNNER_TEMP/ORIGINS-Native-Inventory-Studies.zip"
+          python3 -m zipfile -t "$RUNNER_TEMP/ORIGINS-Native-Inventory-Studies.zip"
+          python3 world-zero/art/inspect_inventory_silhouette_overlap.py "$RUNNER_TEMP/ORIGINS-Native-Inventory-Studies.zip" > "$RUNNER_TEMP/ORIGINS-Inventory-Silhouette-Review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Native-Inventory-Studies
+          path: |
+            ${{ runner.temp }}/ORIGINS-Native-Inventory-Studies.zip
+            ${{ runner.temp }}/ORIGINS-Inventory-Silhouette-Review.json
+          retention-days: 14
+          if-no-files-found: error

@@ -10,9 +10,52 @@ from PIL import Image, ImageDraw
 
 from pixel_studio_archival_gear import ARCHIVAL_GEAR
 from pixel_studio_components import COMPONENT_STUDIES
+from pixel_studio_equipment import STUDIES as BOND_STUDIES
 from pixel_studio_seed import STOCK_SHA, STUDIES, glyph, opaque_components
 
 ALTERNATIVES = (
+    (
+        'ribshell_buckler', 'Ribshell Buckler',
+        ('................',
+         '................',
+         '....dd.dd.dd....',
+         '...dhhddhddihd..',
+         '..dhhilhlihlhd..',
+         '..dhlslhslslfd..',
+         '..dhmslhsmsmfd..',
+         '..dlmsmhsmsmfd..',
+         '...dmsmlsmsfd...',
+         '...dmsmlsmfd....',
+         '....dmssmfd.....',
+         '.....dmsfd......',
+         '.....ddfdd......',
+         '......dtd.......',
+         '.......d........',
+         '................'),
+        {'d':'#483f48','h':'#e4c5a8','i':'#efd8b3','l':'#c5a58c',
+         's':'#855e60','m':'#a58881','f':'#6a575f','t':'#b47958'},
+    ),
+    (
+        'trail_cake', 'Trail Cake',
+        ('................',
+         '................',
+         '................',
+         '...dddd.........',
+         '..dqqhddd.......',
+         '..dqqqqhhdd.....',
+         '..dhhqqpqqhdd...',
+         '..dhhhhhhhhlldd.',
+         '..dcpcpccmldmmd.',
+         '..dooooomommmmd.',
+         '..dpccpcmmmdmdd.',
+         '..dmmmmmdddddd..',
+         '...dddddd.......',
+         '................',
+         '................',
+         '................'),
+        {'d':'#573c33','h':'#dac096','l':'#b08b69','q':'#edd5aa','c':'#ba9467',
+         'p':'#ddbb83','o':'#87543b','m':'#8d6150'},
+    ),
     (
         'wading_boots', 'Wading Boots',
         ('................',
@@ -150,7 +193,7 @@ def render(stock_archive, output):
     if slot.size != (18, 18):
         raise ValueError('wrong native inventory slot')
     output.mkdir()
-    before = {r[0]: glyph(r[2],r[3]) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR)}
+    before = {r[0]: glyph(r[2],r[3]) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES)}
     board = Image.new('RGBA', (326, 50+60*len(ALTERNATIVES)), '#202024')
     draw = ImageDraw.Draw(board)
     draw.text((13,10),'ORIGINS / WORKSHOP READABILITY',fill='#fff0d6')
