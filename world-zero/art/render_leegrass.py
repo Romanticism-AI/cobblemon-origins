@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import render_driftglass as mesh
 
 H='1223536f3ff033cbe6f3b4cd509b615680cd8ab7242bc5a68aa87c132e668a38'
+WIND_GAUGE='d432ade99b64450c35c5e5af82d1691726368ecb01a11d0f6e0ddcb824935600'
 REGION='region/r.1.0.mca'
 BOX=(717,348,859,478)
 CENTER=(784,71,408)
@@ -32,11 +33,12 @@ mesh.PALETTE={**mesh.PALETTE,
 need,xyz,aim,ray=mesh.need,mesh.xyz,mesh.aim,mesh.ray
 
 
-def main(world,source,out):
+def main(world,source,out,wind_gauge=False):
     sys.path.insert(0,str(world.resolve()/'continental'))
     [sys.path.insert(0, str(world.resolve()/p)) for p in ("qa", "platform", ".")]
     from leegrass_common import read
-    need(sha256(source.read_bytes()).hexdigest()==H,'Exact Leegrass candidate required')
+    expected=WIND_GAUGE if wind_gauge else H
+    need(sha256(source.read_bytes()).hexdigest()==expected,'Exact Leegrass candidate required')
     with ZipFile(source) as z:
         raw=z.read(REGION);doc=json.loads(z.read('Leegrass-Common-Proof.json'))
     region_hash=sha256(raw).hexdigest()
@@ -83,7 +85,7 @@ def main(world,source,out):
         scene.render.filepath=str((out/(name+'.png')).resolve())
         bpy.ops.render.render(write_still=True)
         view['imageSha256']=sha256((out/(name+'.png')).read_bytes()).hexdigest()
-    result={'archiveSha256':H,'regionSha256':region_hash,'region':REGION,'cropExclusiveMaxXZ':BOX,
+    result={'archiveSha256':expected,'regionSha256':region_hash,'region':REGION,'cropExclusiveMaxXZ':BOX,
             'nativeRegionChunks':len(packets),'nativeBlocks':len(blocks),'exposedUnitFaces':sum(counts.values()),
             'nativeFaceMaterials':dict(counts),'views':views,'blender':bpy.app.version_string,
             'minecraftClientScreenshot':False,'materialsAreRepresentativeColors':True,
@@ -95,5 +97,6 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for n in ('world','archive','out'):
         p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--wind-gauge',action='store_true')
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    main(a.world,a.archive,a.out)
+    main(a.world,a.archive,a.out,a.wind_gauge)

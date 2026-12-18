@@ -1,0 +1,56 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "scope": "outwash-maintenance-survey-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {},
+  "passes": false,
+  "error": "AssertionError [ERR_ASSERTION]: Console not available",
+  "cleanStop": false,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": false,
+      "code": null,
+      "signal": "SIGKILL",
+      "deadlineElapsed": false,
+      "elapsedMs": 0,
+      "allDimensionsSaved": false,
+      "logTail": [
+        "[23:27:36] [Server thread/INFO]: [Not Secure] [Server] QA_OUTWASH_SURVEY_GROUNDED_5",
+        "[23:27:37] [Server thread/INFO]: QAMoltres has the following entity data: [-124.5f, 0.0f]",
+        "[23:27:37] [Server thread/INFO]: [QAMoltres: Triggered [oows_survey] (set value to 3)]",
+        "[23:27:37] [Server thread/INFO]: QAMoltres has 0 [oows_high]",
+        "[23:27:38] [Server thread/INFO]: QAMoltres has the following entity data: [55.5f, -12.6f]",
+        "[23:27:38] [Server thread/INFO]: [QAMoltres: Triggered [oows_survey] (set value to 3)]",
+        "[23:27:38] [Server thread/INFO]: QAMoltres has 1 [oows_high]",
+        "[23:27:38] [Server thread/INFO]: [QAMoltres: Triggered [oows_survey] (set value to 3)]",
+        "[23:27:38] [Server thread/INFO]: [QAMoltres: Triggered [oows_survey] (set value to 4)]",
+        "[23:28:13] [Server thread/INFO]: [Not Secure] [Server] QA_OUTWASH_SURVEY_GROUNDED_6",
+        "[23:28:50] [Server thread/INFO]: [Not Secure] [Server] QA_OUTWASH_SURVEY_GROUNDED_7",
+        "[23:29:27] [Server thread/INFO]: [Not Secure] [Server] QA_OUTWASH_SURVEY_GROUNDED_8"
+      ]
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  }
+}

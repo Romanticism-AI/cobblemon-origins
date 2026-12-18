@@ -6,7 +6,21 @@ const ROUTES=Object.freeze({
 })
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 
-export async function realmBorder({bot,command,score,check,waitUntil,confirmStance,realm}) {
+const entityData=' has the following entity data: '
+const coordinate='[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[Ee][+-]?\\d+)?'
+const xyzList=new RegExp('^\\[('+coordinate+')d,\\s*('+coordinate+')d,\\s*('+coordinate+')d\\]$','i')
+export function isGroundedBorderTile(posLine,groundLine,name,center) {
+  if(!/^[A-Za-z0-9_]{1,16}$/.test(name)||center.length!==3||!center.every(Number.isFinite))return false
+  const marker=name+entityData
+  const end=line=>line.split(marker).length===2?line.split(marker)[1]:''
+  const p=end(posLine).match(xyzList)?.slice(1).map(Number)
+  return !!p&&p.every(Number.isFinite)&&end(groundLine)==='1b'&&
+    Math.floor(p[0])===Math.floor(center[0])&&Math.floor(p[2])===Math.floor(center[2])&&
+    Math.abs(p[1]-center[1])<.08&&Math.abs(p[2]-center[2])<.34
+}
+
+export async function realmBorder({bot,command,score,check,waitUntil,confirmStance,confirmBorderTile,realm}) {
+  check(typeof confirmBorderTile==='function','read-only native border landing proof available')
   check(Object.hasOwn(ROUTES,realm),'explicit reviewed authored border')
   const {region,profile,user,y:Y,z:Z,start,end,boundary,neutralTuff=[]}=ROUTES[realm]
   const min=Math.min(start,end), max=Math.max(start,end)
@@ -76,14 +90,15 @@ export async function realmBorder({bot,command,score,check,waitUntil,confirmStan
         } finally { bot.setControlState('forward',false) }
         check(!outside&&!corrections&&at(target),'ordinary grounded stride reached X='+target)
         await settle(target,.48,'stable grounded landing X='+target,()=>corrections!==0)
-        await confirmStance(name,xyz(target))
+        await confirmBorderTile(name,xyz(target))
         check(at(target),'authoritative read-only check did not move the client')
       }
     } finally { bot.off('physicsTick',watch) }
     check(samples.length===requiredOrder.length&&samples.every((x,i)=>x===requiredOrder[i]),
       'all expected columns were crossed on foot, exactly in order')
     return {from:xyz(from),to:xyz(to),distance:Math.abs(to-from),groundedColumns:samples,
-      boundaryWitness:witnessed,serverConfirmedBoundaryBothSides:true}
+      boundaryWitness:witnessed,serverConfirmedBoundaryBothSides:true,
+      serverGrounding:'native-foot-tile-and-OnGround'}
   }
   try {
     await confirmStance(name,xyz(start))

@@ -12,15 +12,20 @@ import javax.net.ssl.SSLHandshakeException;
 
 class MinecraftPublicKeyProbe {
     static final URI PUBLIC_KEYS=URI.create("https://api.minecraftservices.com/publickeys");
+    static final URI SESSION_FRONT_DOOR=URI.create("https://sessionserver.mojang.com/");
+    static final String SYSTEM_TRUST="/etc/ssl/certs/java/cacerts";
     static final int MAX=65536;
     static boolean resolves(String site) {
         try { return InetAddress.getAllByName(site).length>0; }
         catch (UnknownHostException failure) { return false; }
     }
     public static void main(String[] args) throws IOException {
-        if (args.length!=0) throw new IllegalArgumentException("No identifiers, credentials or dynamic endpoints");
-        if (System.getProperty("javax.net.ssl.trustStore")!=null)
-            throw new IllegalArgumentException("Use the stock Java trust store for this probe");
+        boolean systemTrust=args.length==1 && args[0].equals("--installed-system-trust");
+        final String configuredTrust=System.getProperty("javax.net.ssl.trustStore");
+        if ((!systemTrust && (args.length!=0 || configuredTrust!=null))
+                || (systemTrust && !SYSTEM_TRUST.equals(configuredTrust)))
+            throw new IllegalArgumentException("No credentials, arbitrary endpoints or custom trust stores");
+        System.out.println("usesInstalledSystemTrust="+systemTrust);
         final List<Proxy> configured=ProxySelector.getDefault().select(PUBLIC_KEYS);
         if (configured.stream().anyMatch(p->p.type()==Proxy.Type.SOCKS))
             throw new IllegalArgumentException("Use the same approved direct/HTTPS policy as the server");
@@ -51,6 +56,7 @@ class MinecraftPublicKeyProbe {
             }
             System.out.println("verifiedTlsPublicMetadata=true");
             System.out.println("authenticatedLoginAttempted=false");
+            if (systemTrust) sessionFrontDoor();
         } catch(UnknownHostException e) {
             System.out.println("failureCategory=name_resolution");System.exit(2);
         } catch(SSLHandshakeException e) {
@@ -69,6 +75,22 @@ class MinecraftPublicKeyProbe {
             System.out.println("failureCategory=transport_timeout");System.exit(5);
         } catch(ConnectException e) {
             System.out.println("failureCategory=transport_connection");System.exit(5);
+        } finally {
+            c.disconnect();
+        }
+    }
+    private static void sessionFrontDoor() throws IOException {
+        HttpsURLConnection c=(HttpsURLConnection)SESSION_FRONT_DOOR.toURL().openConnection();
+        c.setRequestMethod("HEAD");
+        c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(6000);
+        c.setReadTimeout(6000);
+        try {
+            int code=c.getResponseCode();
+            System.out.println("sessionFrontDoorHttpStatus="+code);
+            System.out.println("sessionFrontDoorCertificateVerified="+(c.getServerCertificates().length>0));
+            System.out.println("sessionFrontDoorExplicitProxyDenial="+(c.getHeaderField("X-Mitmproxy-Blocked-Reason")!=null));
+            System.out.println("sessionEndpointOrLoginAttempted=false");
         } finally {
             c.disconnect();
         }

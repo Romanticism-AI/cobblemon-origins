@@ -1,0 +1,118 @@
+{
+  "variant": "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f",
+  "landingRadiusMeters": 0.23,
+  "oneCmSampleDiskCounts": {
+    "weir": 1653,
+    "rim": 1653
+  },
+  "v1Eye": [
+    -863.3630283810164,
+    88.62,
+    757.5436541898483
+  ],
+  "v1FixedLandingRays": [
+    {
+      "aim": [
+        -865.5,
+        90.5,
+        759.5
+      ],
+      "denseFirstHit": [
+        -865,
+        90,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -865,
+        90,
+        759
+      ]
+    },
+    {
+      "aim": [
+        -865.5,
+        90.78,
+        759.5
+      ],
+      "denseFirstHit": [
+        -865,
+        90,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -866,
+        90,
+        759
+      ]
+    },
+    {
+      "aim": [
+        -865.5,
+        90.24,
+        759.5
+      ],
+      "denseFirstHit": [
+        -865,
+        89,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -866,
+        89,
+        759
+      ]
+    },
+    {
+      "aim": [
+        -865.5,
+        90.5,
+        759.1
+      ],
+      "denseFirstHit": [
+        -866,
+        90,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -866,
+        90,
+        759
+      ]
+    },
+    {
+      "aim": [
+        -865.8,
+        90.78,
+        759.1
+      ],
+      "denseFirstHit": [
+        -866,
+        90,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -866,
+        90,
+        759
+      ]
+    },
+    {
+      "aim": [
+        -865.8,
+        90.78,
+        759.5
+      ],
+      "denseFirstHit": [
+        -866,
+        90,
+        759
+      ],
+      "runtimeStepFirstHit": [
+        -866,
+        90,
+        759
+      ]
+    }
+  ],
+  "proofScope": "sampled geometry, no commands or gameplay"
+}

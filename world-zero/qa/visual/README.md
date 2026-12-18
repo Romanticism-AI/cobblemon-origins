@@ -278,3 +278,17 @@ display to the stand; and forced HEAD equipment would apply the native head
 layer's own offset/scale without a calibrated `display.head` on the model.
 Neither path establishes wearable armor, an authored fitted head pose,
 rendered compatibility with player skins, or any gameplay.
+
+### Local runtime availability recheck
+
+The isolated development runner has working Mesa 25.0.7 software OpenGL
+4.5 via the supported **surfaceless EGL** platform (LLVMpipe, LLVM 19.1.7).
+Debian Trixie's official Xvfb and diagnostic packages were verified from the
+signed release with the installed archive keyring and extracted locally,
+without installing system packages. Xvfb could not open its local Unix
+listeners with TCP disabled, so an X11 display could not be used in this
+environment. Surfaceless EGL measures the graphics stack, not Minecraft's
+native 1.21.1 window or framebuffer. No Minecraft client or licensed session
+was started here. Use the already separate Xvfb-and-Loom path on an entitled
+host that permits local X11 sockets; do not substitute a geometry render as
+a game screenshot or open a networked X server to work around the limitation.

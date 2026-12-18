@@ -32,6 +32,11 @@ export const moltresExpedition = (context,username='QAMoltres') => {
   return expedition(context, {username,realm:3,uses:10,stops:MOLTRES,dungeonRooms:['cinderline','blackglass']})
 };
 
+export const moltresEarnHoistLevel = (context,username='QAMoltres') => {
+  if(username!=='QAMoltres') throw Error('unexpected Blackglass L6 actor')
+  return expedition(context, {username,realm:3,uses:10,stops:MOLTRES,
+    dungeonRooms:['cinderline','blackglass'],limit:3})
+};
 async function expedition({bot, home, command, enable, score, check, waitUntil, verifyFloor},
                           {username, realm, uses, stops, dungeonRooms=[],limit=stops.length}) {
   check(bot.username===username&&bot.game.gameMode==='adventure','only the unprivileged native realm profile');
@@ -90,7 +95,7 @@ async function expedition({bot, home, command, enable, score, check, waitUntil, 
     await expect(i+1);
   }
   await guide([limit===stops.length?'All seven survey checkpoints are recorded.':'Checkpoint 4/7',
-    ...(limit===stops.length?[]:['Fulgar Runworks'])]);
+    ...(limit===stops.length?[]:[stops[limit].name])]);
   await place(stops[0]);
   await sleep(850);
   await expect(limit);

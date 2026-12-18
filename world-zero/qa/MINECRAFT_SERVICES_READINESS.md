@@ -21,3 +21,24 @@ python world-zero/qa/minecraft_services_readiness.py \
 ```
 
 **Remaining prerequisite:** a supported hosting network route that lets the exact deployed JDK resolve and reach Mojang’s Minecraft Services and session frontends with normally trusted HTTPS. Confirm the public metadata probe using the same startup networking policy that Fabric will use. If the current environment cannot provide this, use an approved network-capable game-test environment; do not weaken TLS, spoof DNS, pin response keys, change to offline mode, or weaken secure profiles/whitelisting. Only after the route is verified should an authorized, already-entitled player perform a separately approved real authenticated test. No account need be created to diagnose this pre-login issue.
+
+
+### Supported system trust versus the dedicated server's direct route
+
+The same pinned Java 21 build, using its existing credentialless HTTPS
+proxy and Debian's **already installed** Java trust bundle, verified TLS
+and returned HTTP 200 from the public key endpoint. A credential-free
+HEAD of the session frontend root returned HTTP 403 after a verified
+TLS handshake. It did not touch any session/profile endpoint or prove that
+the host will process authentication. Direct DNS remained unavailable.
+No certificates were added and hostname/certificate checks stayed enabled.
+
+Read-only disassembly of the exact server 1.21.1 and Authlib 6.0.54 shipped
+in the pinned Mojang bundle confirms the distinction: the dedicated
+`net.minecraft.server.Main` creates its Yggdrasil service with
+`java.net.Proxy.NO_PROXY`; Authlib calls the explicit
+`URL.openConnection(Proxy)` using that argument. The small public probe's
+success through default JVM proxy selection consequently **does not fix
+or verify dedicated Minecraft authentication**. Do not apply proxy flags
+as a substitute for a working approved direct route, patch Authlib,
+change secure profiles or ask for account credentials to diagnose this.

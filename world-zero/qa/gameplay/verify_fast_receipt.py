@@ -88,6 +88,7 @@ def verify(case, doc):
             for leg in ("outward", "returned"):
                 flags(move[leg], "serverConfirmedBoundaryBothSides")
                 require(len(move[leg]["boundaryWitness"]), 2, "distinct boundary sides")
+                require(move[leg]["serverGrounding"], "native-foot-tile-and-OnGround", "exact native grounded border")
     elif case == "meltwater":
         wet, m = c["frostpineMeltwater"], c["frostpineSurfaceMarker"]
         require(len(wet["exactSourceCells"]), 5, "five source-water cells")

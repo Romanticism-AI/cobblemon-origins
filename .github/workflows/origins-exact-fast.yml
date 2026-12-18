@@ -79,6 +79,9 @@ jobs:
               raise SystemExit('Official server pin mismatch')
           Path(sys.argv[1]).write_bytes(bits)
           PYTHON
+      - name: Check strict signed-border landing evidence
+        if: matrix.case == 'border-parity'
+        run: node --test world-zero/qa/gameplay/test_signed_border_stance.mjs
       - name: Exercise the scoped native player case
         env:
           SCENARIO: ${{ matrix.case }}
