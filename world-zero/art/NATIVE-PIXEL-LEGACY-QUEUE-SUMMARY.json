@@ -1,0 +1,37 @@
+{
+  "schema": "origins/native-legacy-sprite-editorial-queue/1",
+  "exactCatalogSha256": "9f4efb71eee187c6d3c4e51e256f48434ee4fd1cdc73fac57f07f704cea19d4e",
+  "semanticItemCount": 283,
+  "gearRecordsExcluded": 12,
+  "statesExcluded": "gear actions, wayfinding, current/offline optional producers",
+  "approvedForAnyUseCount": null,
+  "automaticArtPromotion": false,
+  "studiesWithExactArchivedIdentity": 27,
+  "groupCounts": {
+    "base-family-drop": {
+      "candidateCount": 90,
+      "newStudyCount": 17,
+      "remainingForNewStudy": 73
+    },
+    "entry-craft-consumable-node": {
+      "candidateCount": 16,
+      "newStudyCount": 8,
+      "remainingForNewStudy": 8
+    },
+    "secondary-drop": {
+      "candidateCount": 8,
+      "newStudyCount": 2,
+      "remainingForNewStudy": 6
+    },
+    "evolved-family-drop": {
+      "candidateCount": 137,
+      "newStudyCount": 0,
+      "remainingForNewStudy": 137
+    },
+    "later-craft-consumable-node": {
+      "candidateCount": 32,
+      "newStudyCount": 0,
+      "remainingForNewStudy": 32
+    }
+  }
+}

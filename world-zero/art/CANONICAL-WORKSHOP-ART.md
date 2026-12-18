@@ -22,3 +22,16 @@ ORIGINS_EXACT_VISUAL_BASE=input/ORIGINS-Workshop-Visual-Trial.zip \
 ```
 
 The reviewed workshop base is preserved except for the Frostpine Timber texture. The three canonical starter held models and selectors are unchanged: Stillwing Hand Axe (wooden axe / 423210), Stormkeeper Shears (shears / 423230), Ashford Pick (wooden pickaxe / 423232). Frostpine Timber (stick / 423211, Q1–Q3) receives separately authored literal-16 art. The additional exact existing routes are Moraine Training Pick (stone pickaxe / 423215) and Meltwater Trail Cake (bread / 423245). They retain stock vanilla models through adjacent thresholds. The output includes a producer/selector/texture receipt and a pixel plate on the pinned Java stock inventory slot. Both are offline checks, not a Minecraft-client screenshot or gameplay validation.
+
+## Separate Rootweave variant, after paid identity was proven
+
+`bind_rootweave_visual_trial.py EXACT-SWAPPED-COMPONENTS.zip
+world-zero/qa/gameplay/evidence/Stormlee-TierII-V2-Public.json NEW-DIRECTORY`
+requires both the exact prior optional pack and the allowlisted native
+paid-issuance receipt. It adds a static sprite/model for shears/423274
+and a fallback directly above that number, retaining Stormkeeper 423230
+and all previous stock/adjacent shears behavior. This is a substitute
+for the previous optional workshop pack, never a stack. It does not
+contain the issuer, enable a profession, test harvesting, or claim
+Minecraft client render approval. The canonical item and provenance
+come from the existing private trial, not from anything in this ZIP.

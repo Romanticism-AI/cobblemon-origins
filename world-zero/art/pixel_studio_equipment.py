@@ -32,22 +32,27 @@ LANTERN_COLOR=dict(o='#312330',h='#d59852',m='#834c31',v='#635a78',
 
 # Shell buckler: wide fan that tapers toward the wrist, broad radial planes
 # and a dark upper bevel separating the hard shell from a leather lining.
-SHELL=(
- (4,2,"ooooooooo"),
- (3,3,"ohhhmhmmho"),
- (2,4,"ohhmmmhhmhho"),
- (2,5,"ohmmhhmhhmmo"),
- (1,6,"orodmhhmmhmmso"),
- (1,7,"orodmhmmhmmsso"),
- (2,8,"rodhhmmmmsdo"),
- (3,9,"odhmmmsdddo"),
- (3,10,"odhmmssdoo"),
- (4,11,"odmmssdoo"),
- (5,12,"odsddoo"),
- (5,13,"oooooo"),
-)
-SHELL_COLOR=dict(o='#513327',h='#fff0ce',m='#ddbb86',
-                 s='#bf8f62',d='#926447',r='#805457')
+SHELL=((0, 2, '.....ddddddd....'),
+ (0, 3, '...ddhihhiihdd..'),
+ (0, 4, '..dhihhhiihhhdd.'),
+ (0, 5, '.dhilshshhlhhmd.'),
+ (0, 6, '.dhlsmmmsmmlhmd.'),
+ (0, 7, '.dhlsbpplbbhhmd.'),
+ (0, 8, '.dlhpbpbbpbmmmd.'),
+ (0, 9, '..dhbsbpbbplmd..'),
+ (0, 10, '..dlhmmmbpmmd...'),
+ (0, 11, '...dlmssmmmd....'),
+ (0, 12, '....dlmssmmdd...'),
+ (0, 13, '.....dmlmmmdd...'),
+ (0, 14, '.......dddd.....'))
+SHELL_COLOR={'b': '#503f42',
+ 'd': '#483c3c',
+ 'h': '#dfc29a',
+ 'i': '#ebd6af',
+ 'l': '#c49a70',
+ 'm': '#a78360',
+ 'p': '#9d654f',
+ 's': '#7a5a49'}
 
 # Prism: high central tine and uneven secondary points anchored in one
 # metal V-foot. Rose inlay marks the join, not the edges of every crystal.

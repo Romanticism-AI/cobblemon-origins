@@ -50,6 +50,27 @@ const fiber=(bot,q)=>sum(bot,i=>grade(i,423231,'origins_realm_harvest',q))
 const wrap=(bot,q)=>sum(bot,i=>grade(i,423241,'origins_craft',q))
 const countTier2=bot=>sum(bot,i=>has(i,423274))
 const word=(p)=>p.join(' ')
+const wrapSpec=q=>'minecraft:paper[custom_model_data=423241,custom_data~{origins_craft:{key:"stormfern_wrap",quality:'+q+'}}]'
+export function countOnlyReply(message,actor) {
+  if(message.endsWith('No items were found on player '+actor))return 0
+  const m=message.match(/Found (\d+) matching item\(s\) on player ([A-Za-z0-9_]+)$/)
+  return m?.[2]===actor?Number(m[1]):null
+}
+const toolSpec=id=>{
+  assert.ok(Number.isInteger(id)&&id>0)
+  return 'minecraft:shears[custom_model_data=423274,custom_data~{origins_herbalist_tier2:{realm:2,tier:2,issued:1b,owner:'+id+'}}]'
+}
+function stockReader({bot,command,logIndex,consoleLine}) {
+  return async function read(spec) {
+    const name=bot.username
+    assert.match(name,/^[A-Za-z0-9_]{1,16}$/)
+    const from=logIndex()
+    // Vanilla clear with maxCount=0 returns matched count only, never modifies any slot.
+    command('clear '+name+' '+spec+' 0')
+    return countOnlyReply(await consoleLine(from,l=>countOnlyReply(l,name)!==null,'read-only exact stock'),name)
+  }
+}
+
 
 async function trigger({bot,waitUntil},obj,v,expected,allowed=true) {
   const seen=[];const listener=m=>seen.push(String(m));bot.on('messagestr',listener)
@@ -67,6 +88,7 @@ export async function stormleeTier2({bot,score,command,check,waitUntil,confirmSt
   const current=()=>Promise.all(['owrh_id','owrh_rank','owrh_uses2','owzp_lv','owzp_xp','owzp_pt',
     'owxw_r2','owrp_2_art','owhb_rank','owhb_owner','ocs_stage'].map(value))
   const marks=[]
+  const nativeStock=stockReader({bot,command,logIndex,consoleLine})
   async function stage(feet) {
     const p=center(feet)
     marks.push(feet)
@@ -95,12 +117,38 @@ export async function stormleeTier2({bot,score,command,check,waitUntil,confirmSt
     await waitUntil(()=>fiber(bot,s.quality)===initial+1,'exact genuine Fiber quality '+s.quality,9000)
     ;(witness.earnedAdditionalHarvests??=[]).push({site:s.name,quality:s.quality,cuts:3,actualWear:3})
   }
+  let probe=0
+  async function assertSlot(slot,q) {
+    return waitUntil(async()=>{
+      const marker='QA_ROOTWEAVE_SLOT_'+(++probe)
+      const from=logIndex()
+      const event=q===null?'unless':'if'
+      command(`execute ${event} items entity ${name} ${slot} ${q===null?'*':wrapSpec(q)} run say ${marker}`)
+      try { return await consoleLine(from,l=>l.endsWith('[Server] '+marker),marker,1100) }
+      catch(e) { if(!String(e).includes('Timeout:'))throw e;return false }
+    },'server exact '+slot+' option '+q,8000)
+  }
   async function equip(q) {
+    if(bot.inventory.slots[45]) {
+      const free=bot.inventory.firstEmptySlotRange(9,45)
+      check(free!==null,'ordinary empty inventory slot for safe grade change')
+      // Never swap the two component-distinct paper stacks directly.
+      const old=[1,2].find(g=>grade(bot.inventory.slots[45],423241,'origins_craft',g))
+      check(old!==undefined,'previous offhand holds only a known trial grade')
+      await assertSlot('weapon.offhand',old)
+      await bot.moveSlotItem(45,free)
+      await waitUntil(()=>!bot.inventory.slots[45]&&!bot.inventory.selectedItem,
+        'ordinary offhand emptied before component-distinct equip',8000)
+      await assertSlot('weapon.offhand',null)
+      await assertSlot(free<36?'inventory.'+(free-9):'hotbar.'+(free-36),old)
+      ;(witness.safeGradeSwaps??=[]).push({previous:old,next:q,serverEmpty:true,serverRetainedPrevious:true})
+    }
     const hand=bot.inventory.items().find(i=>grade(i,423241,'origins_craft',q))
     check(hand,'exact earned wrap for offhand')
     await bot.equip(hand,'off-hand')
     await waitUntil(()=>grade(bot.inventory.slots[45],423241,'origins_craft',q)&&bot.inventory.slots[45].count===1,
       'ordinary singular held wrap '+q,8000)
+    await assertSlot('weapon.offhand',q)
   }
   async function home(){await stage(plan.bench)}
   async function wants(k,expected){await waitUntil(async()=>await value(k)===expected,k+'='+expected,9000)}
@@ -124,11 +172,17 @@ export async function stormleeTier2({bot,score,command,check,waitUntil,confirmSt
   await waitUntil(()=>wrap(bot,1)===1&&fiber(bot,1)===0,'real separate Q1 repair reserve was earned')
   const before=await current()
   check(before[2]===2&&before[8]===null&&countTier2(bot)===0,'no previously issued rank/tool and exact residual wear')
+  witness.realQ1RepairReserveCrafted=true
   await equip(1)
   await waitUntil(async()=>await value(INPUT)===0,'wrong-grade control authorized to submit')
   await trigger(ctx,INPUT,1,'Offer a genuine Stormfern Wrap Q2.')
-  check(wrap(bot,1)===1&&wrap(bot,2)===1&&countTier2(bot)===0&&await value('owhb_rank')===null,
+  const denial={q1:await nativeStock(wrapSpec(1)),q2:await nativeStock(wrapSpec(2)),
+    tools:await nativeStock('minecraft:shears[custom_model_data=423274]'),rank:await value('owhb_rank'),
+    owner:await value('owhb_owner'),wear:await value('owrh_uses2')}
+  witness.wrongGradeNativeReadback=denial
+  assert.deepEqual(denial,{q1:1,q2:1,tools:0,rank:null,owner:null,wear:2},
     'genuine Q1 wrong-grade confirmed denied, no spend or issuance')
+  await waitUntil(()=>wrap(bot,1)===1&&wrap(bot,2)===1&&countTier2(bot)===0,'both grades retained in ordinary client inventory',8000)
   witness.wrongGradeDenied=true
   await equip(2)
   await waitUntil(async()=>await value(INPUT)===0,'correct singleton payment enabled')
@@ -140,6 +194,10 @@ export async function stormleeTier2({bot,score,command,check,waitUntil,confirmSt
       &&val(bot.inventory.slots[45],OWN,'tier')===2&&countTier2(bot)===1,
     'exact genuine owner-bound issued Rootweave Shears replaced the offhand payment')
   check(wrap(bot,2)===0&&wrap(bot,1)===1&&has(bot.heldItem,423230),'only one Q2 payment spent, Q1 repair and original shears kept')
+  const issuedStock={q1:await nativeStock(wrapSpec(1)),q2:await nativeStock(wrapSpec(2)),
+    typedOwnerTools:await nativeStock(toolSpec(issuedId)),allRootweaveTools:await nativeStock('minecraft:shears[custom_model_data=423274]')}
+  witness.issuedNativeReadback=issuedStock
+  assert.deepEqual(issuedStock,{q1:1,q2:0,typedOwnerTools:1,allRootweaveTools:1})
   const after=await current()
   assert.deepEqual(after.filter((_,i)=>i!==8&&i!==9),before.filter((_,i)=>i!==8&&i!==9),
     'issuance changed no published XP, wear, normal rank, Artisan progress or dungeon authority')
@@ -149,7 +207,7 @@ export async function stormleeTier2({bot,score,command,check,waitUntil,confirmSt
   return {sameIssuedId:issuedId,bench:plan.bench,vanillaInventoryDidNotOverflow:true}
 }
 
-export async function tier2Reconnect({bot,score,waitUntil,expected,witness}) {
+export async function tier2Reconnect({bot,score,waitUntil,expected,witness,command,logIndex,consoleLine}) {
   const ctx={bot,waitUntil}
   const id=await score(bot.username,'owrh_id')
   assert.equal(id,expected.sameIssuedId)
@@ -161,6 +219,11 @@ export async function tier2Reconnect({bot,score,waitUntil,expected,witness}) {
     bot.inventory.slots.slice(9,46).filter(i=>has(i,423274)).every(i=>val(i,OWN,'owner')===id),
     'same owner-bound Rootweave and original reserve persist')
   await trigger(ctx,INPUT,1,null,false)
+  const stock=stockReader({bot,command,logIndex,consoleLine})
+  const rejoined={q1:await stock(wrapSpec(1)),q2:await stock(wrapSpec(2)),typedOwnerTools:await stock(toolSpec(id)),
+    allRootweaveTools:await stock('minecraft:shears[custom_model_data=423274]')}
+  witness.reconnectedNativeReadback=rejoined
+  assert.deepEqual(rejoined,{q1:1,q2:0,typedOwnerTools:1,allRootweaveTools:1})
   witness.sameIssuedProfileReconnected=true;witness.noDuplicateOnReconnect=true
   witness.realAuthenticatedAccount=false;witness.backwaterLeaseLoaded=false;witness.harvestWithTier2Tested=false
 }

@@ -11,6 +11,7 @@ from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
 from pixel_studio_tools_specimens import DAILY_STUDIES, TOOL_STUDIES, PROVENANCE
 from pixel_studio_materials import MATERIAL_STUDIES
+from pixel_studio_prep import PREP_STUDIES,PREP_ARCHIVE,PAIRS
 from pixel_studio_seed import connected, glyph
 from swap_native_inventory_studies import ROUTES, EXTRA_ROUTES, bake
 
@@ -18,7 +19,8 @@ from swap_native_inventory_studies import ROUTES, EXTRA_ROUTES, bake
 class NativePixelExpansion(unittest.TestCase):
     def test_new_weapon_and_material_icons_are_opaque_intentional_clusters(self):
         for name,_,rows,palette,_ in (*EQUIPMENT,*MATERIAL_STUDIES,*COMPONENT_STUDIES,*DROP_STUDIES,
-                                      *DAILY_STUDIES,*TOOL_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES):
+                                      *DAILY_STUDIES,*TOOL_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES,
+                                      *PREP_STUDIES):
             with self.subTest(item=name):
                 im=glyph(rows,palette)
                 self.assertTrue(connected(im,allow_diagonal=name=='windfeather_bow_pull2'))
@@ -29,6 +31,13 @@ class NativePixelExpansion(unittest.TestCase):
         self.assertEqual({n for n,*_ in (*TOOL_STUDIES,*DAILY_STUDIES)},set(PROVENANCE))
         self.assertTrue(set(PROVENANCE).isdisjoint(n for n,*_ in ROUTES+EXTRA_ROUTES))
         self.assertEqual({n for n,*_ in ACTION_STUDIES},set(ACTION_SOURCE))
+
+    def test_workshop_raw_and_finished_pairs_change_shape_before_color(self):
+        masks={n:glyph(rows,palette).getchannel('A').tobytes() for n,_,rows,palette,_ in PREP_STUDIES}
+        self.assertEqual(set(PREP_ARCHIVE),set(masks))
+        self.assertTrue(set(PREP_ARCHIVE.values()).isdisjoint(n for _,_,n,_ in ROUTES+EXTRA_ROUTES))
+        for a,b in PAIRS:
+            self.assertGreater(sum(bool(m)!=bool(n) for m,n in zip(masks[a],masks[b])),25)
         self.assertEqual({n for n,*_ in CONSUMABLE_STUDIES},set(ARCHIVED_IDENTITIES))
         self.assertTrue(set(ARCHIVED_IDENTITIES.values()).isdisjoint(code for _,_,code,_ in ROUTES+EXTRA_ROUTES))
 

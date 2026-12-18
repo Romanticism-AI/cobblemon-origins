@@ -6,9 +6,20 @@ from zipfile import ZipFile
 
 from audit_native_pixel_coverage import audit
 from export_native_pixel_studio import build
+from queue_native_pixel_legacy import report
 
 
 class NarrativeCoverage(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('ORIGINS_ART_LEGACY_CATALOG'),'exact historical archive catalog not supplied')
+    def test_old_root_drop_queue_does_not_promote_evolutions_or_gear(self):
+        m=report(Path(os.environ['ORIGINS_ART_LEGACY_CATALOG']))
+        self.assertEqual(m['semanticItemCount'],283)
+        self.assertEqual(m['gearRecordsExcluded'],12)
+        self.assertEqual(m['groupCounts']['base-family-drop']['candidateCount'],90)
+        self.assertEqual(m['groupCounts']['evolved-family-drop']['candidateCount'],137)
+        self.assertTrue(all(not row['installed'] and not row['newStudyApproved'] for row in m['items']))
+        self.assertFalse(m['automaticArtPromotion'])
+
     def test_study_bundle_is_deterministic_and_has_no_allocation_or_router(self):
         with TemporaryDirectory() as temp:
             root=Path(temp)

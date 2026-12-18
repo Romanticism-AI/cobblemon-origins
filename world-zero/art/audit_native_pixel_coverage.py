@@ -11,6 +11,7 @@ from pixel_studio_consumables import CONSUMABLE_STUDIES
 from pixel_studio_drops import DROP_STUDIES
 from pixel_studio_equipment import STUDIES as EQUIPMENT_STUDIES
 from pixel_studio_materials import MATERIAL_STUDIES
+from pixel_studio_prep import PREP_STUDIES
 from pixel_studio_seed import STUDIES, glyph
 from pixel_studio_tools_specimens import DAILY_STUDIES,TOOL_STUDIES
 from swap_native_inventory_studies import ROUTES,EXTRA_ROUTES
@@ -42,7 +43,7 @@ def audit(snapshot):
     exact=runtime_issuers(snapshot)
     if set(exact)!=set(ISSUED):raise ValueError('literal issuer set drifted; do not guess coverage')
     all_studies=(*STUDIES,*MATERIAL_STUDIES,*EQUIPMENT_STUDIES,*COMPONENT_STUDIES,
-                 *DROP_STUDIES,*TOOL_STUDIES,*DAILY_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES)
+                 *DROP_STUDIES,*TOOL_STUDIES,*DAILY_STUDIES,*ACTION_STUDIES,*CONSUMABLE_STUDIES,*PREP_STUDIES)
     by_name={id:(rows,palette) for id,_,rows,palette,_ in all_studies}
     if len(by_name)!=len(all_studies) or not set(ISSUED.values())<=set(by_name):
         raise ValueError('missing or reused study identity')

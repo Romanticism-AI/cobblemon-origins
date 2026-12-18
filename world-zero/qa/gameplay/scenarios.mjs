@@ -34,6 +34,7 @@ const MODES = Object.freeze({
   priestCleanseOnly: '--priest-cleanse-only',
   priestAidOnly: '--priest-ally-aid-only',
   priestAidTalentOnly: '--priest-l4-aid-talent-only',
+  priestRecipientRejoinOnly: '--priest-l4-recipient-rejoin-only',
   talentsOnly: '--level-ten-talents-only',
   moltresExpeditionOnly: '--moltres-expedition-only',
   moltresServiceOnly: '--moltres-service-only',

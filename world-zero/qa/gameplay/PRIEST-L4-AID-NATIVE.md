@@ -15,3 +15,18 @@ A separate non-Priest volunteers and a separate equally wounded observer stays u
 V1 stopped cleanly when the fourth client was refused by the fixed three-player limit; it provided no aid gameplay evidence. Its retained private receipt SHA-256 is `004f791c6ffceffcfb72c280b4ea09d8720d62f7c6179ef3248dcf09386d0cd8`. It was not used to qualify V2.
 
 V2 used the exact same fixture/pack and kept the three-player cap. [Sanitized native receipt](evidence/Priest-L4-Aid-Native-V2.json), SHA-256 `4085e475320e87440aafd54191ebfcc587fe551cd691a7630fd2c4317603b08e`: both independent Priests earned L4 and chose their opposite branch once. The same consenting Rogue healed from 16 to 20; A alone granted Resistance, which expired normally, while B shortened recovery from the base/A observed 199 ticks to 149 and rejected early recast. The same observer stayed at 16 and never gained Resistance. The fixture stopped with code 0 and saved all three dimensions. Four known Vanilla recipe-book parse exclusions were scoped; no unexpected partial reads. This is private native Vanilla support behavior, not a Cobblemon or authenticated-player pass.
+
+## Recipient reconnect check (staged, not executed)
+
+Append `--recipient-rejoin` after the usual `--preflight-only` argument to
+stage a separate exact-host check. It does not modify the historical V1/V2
+checks or receipts. A later authorized run can instead use the disposable
+EULA flag in the same position. Retain three slots and only one earned
+Priest. The volunteer must reconnect with their same observed native UUID
+and unchanged court stance, with stale, still-positive consent and a
+native leave counter increased by exactly one. Missing/expired consent
+or a corrected arrival position does not count as epoch proof. Require
+no heal/resistance, no cooldown and zero private choice scratch, followed
+by explicit fresh opt-in, real heal/resistance, and unchanged witness HP.
+The harness records no player UUID values. No inventory/gameplay policy
+changes, and no more than documented fixture waypoints and ordinary fall.

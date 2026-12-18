@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # Exact disposable Vanilla fixture; never use on native Cobblemon or an existing save.
 set -euo pipefail
-if [[ $# != 5 || ( "$5" != --accept-eula-for-this-fixture && "$5" != --preflight-only ) ]]; then
-  echo "Usage: $0 EXACT_REHEARSAL EXACT_PRIEST_L4_PACK REPORT_JSON PINNED_SERVER_JAR {--preflight-only|--accept-eula-for-this-fixture}" >&2
+if [[ ( $# != 5 && $# != 6 ) || ( "$5" != --accept-eula-for-this-fixture && "$5" != --preflight-only ) ]]; then
+  echo "Usage: $0 EXACT_REHEARSAL EXACT_PRIEST_L4_PACK REPORT_JSON PINNED_SERVER_JAR {--preflight-only|--accept-eula-for-this-fixture} [--recipient-rejoin]" >&2
   exit 64
+fi
+mode=--priest-l4-aid-talent-only
+if [[ $# = 6 ]]; then
+  [[ "$6" = --recipient-rejoin ]] || exit 64
+  mode=--priest-l4-recipient-rejoin-only
 fi
 suite="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 test "$(sha256sum -- "$1" | cut -d' ' -f1)" = 865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6
@@ -14,7 +19,7 @@ python3 "$suite/prepare.py" "$1" "$root/fresh" --server-jar "$4"
 [[ ! -e "$root/fresh/ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Private-Priest-Aid-OFF.zip" ]]
 cp -- "$2" "$root/fresh/ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Private-Priest-Aid-Talent-OFF.zip"
 if [[ "$5" = --preflight-only ]]; then
-  ORIGINS_PRIEST_L4_PREFLIGHT=1 node "$suite/run.mjs" "$root/fresh" "$3" --priest-l4-aid-talent-only
+  ORIGINS_PRIEST_L4_PREFLIGHT=1 node "$suite/run.mjs" "$root/fresh" "$3" "$mode"
 else
-  node "$suite/run.mjs" "$root/fresh" "$3" --priest-l4-aid-talent-only
+  node "$suite/run.mjs" "$root/fresh" "$3" "$mode"
 fi

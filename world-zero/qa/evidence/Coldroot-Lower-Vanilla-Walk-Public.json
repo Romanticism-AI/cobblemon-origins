@@ -1,0 +1,45 @@
+{
+  "allDimensionsSaved": true,
+  "authenticationVerified": false,
+  "cobblemonLoaded": false,
+  "declaredSetupPlacements": 1,
+  "externalApproachSpursVerified": false,
+  "forcedCorrectionsDuringWalk": 0,
+  "highBranchVerified": false,
+  "independentLowerCorridorTrial": true,
+  "nativeConsoleSha256": "d32afd97046e19ea639d3ddac214890cd0e5a98a2d43bbcf30987b8adc317944",
+  "nativeReceiptSha256": "c18eb3d7b0cdcb199af485c64536bb708f32f4c4daf78b2f2b330c542d41fbf8",
+  "normalStillwingAdmission": true,
+  "outbound": {
+    "jumps": 8,
+    "serverMarkers": [
+      60,
+      120,
+      180,
+      240,
+      272,
+      273
+    ],
+    "walkedCells": 274,
+    "walkedEdges": 273
+  },
+  "progressUnchanged": true,
+  "returned": {
+    "jumps": 17,
+    "serverMarkers": [
+      60,
+      120,
+      181,
+      241,
+      272,
+      273
+    ],
+    "walkedCells": 274,
+    "walkedEdges": 273
+  },
+  "runtime": "Minecraft Java 1.21.1, disposable loopback Vanilla protocol",
+  "schema": "origins/coldroot-vanilla-lower-public/1",
+  "stockOrEconomyVerified": false,
+  "terrainSha256": "2133b3bc46ba7038c3a30267c30eb8d48e1ee3af8ca611bd6a0b5a490c21a03e",
+  "treadSha256": "cdaddeb299a9239821c7dbff7a2373312a4f4d984b71707ca17f3af4c90fd47b"
+}

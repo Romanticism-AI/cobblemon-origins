@@ -85,3 +85,20 @@ Hunter admission. Every route feet/support and jump transition is checked
 against exact saved blocks, rejecting tree foliage as support and blocks in
 headspace. No environmental fear, resource/hunt or copper activation package
 is included; exact existing room, experience and workshop gates remain off.
+
+### Three separately observed native walking scopes
+
+- [Coldroot Lower](evidence/Coldroot-Lower-Vanilla-Walk-Public.json): 273 edges
+  out and 273 back, one disclosed placement after normal Stillwing entry;
+  neither high branch nor external road spurs was walked in this trial.
+- [Lower Redmantle](evidence/Redmantle-Exact-Vanilla-Walk.json): 171 edges
+  each way via Quench Draw after normal Emberwell admission and one placement.
+- [Fulgar Backwater](gameplay/evidence/Fulgar-Backwater-Training-V2-Public.json):
+  two independent signed local legs of 140 and 46 edges, on the separately
+  staged dry region with the exact private training pack and earned rank 4.
+
+These are distinct disposable Vanilla fixtures, not a connected journey or
+a single player session. Fulgar's local region is the dry region used in the
+broad composition, but the training proof used its own base and pack. The
+walks establish neither live stock, authenticated identity, cross-realm
+routing, nor combat.

@@ -92,3 +92,10 @@ flat routes; the separate private Cake recipe makes an eighth. The
 historical writer scan is a real bounded comparison, not a dynamic
 item-registry census, not a claim that all 299 archival inventory states
 have been or should be promoted, and not a mounted resource pack.
+
+The [archived editorial queue](NATIVE-PIXEL-LEGACY-QUEUE-SUMMARY.json)
+distinguishes completed native studies from the older batch that the
+owner rejected. It prioritizes base-family drops and intro recipes
+ahead of historical evolved-family art. Archived gear, optional current
+producers and wayfinding have separate scopes. An archive code in this
+queue is never an instruction to issue that item.

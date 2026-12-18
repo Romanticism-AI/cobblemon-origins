@@ -14,6 +14,7 @@ from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
 from pixel_studio_equipment import STUDIES as EQUIPMENT_STUDIES
 from pixel_studio_materials import MATERIAL_STUDIES
+from pixel_studio_prep import PREP_STUDIES,PREP_ARCHIVE
 from pixel_studio_seed import STUDIES,glyph
 from pixel_studio_tools_specimens import TOOL_STUDIES,DAILY_STUDIES,PROVENANCE
 
@@ -21,13 +22,15 @@ GROUPS={
     'starter-and-workshop':STUDIES,'materials':MATERIAL_STUDIES,'equipment':EQUIPMENT_STUDIES,
     'components':COMPONENT_STUDIES,'species-drops':DROP_STUDIES,'tools':TOOL_STUDIES,
     'gathering':DAILY_STUDIES,'action-states':ACTION_STUDIES,'archived-consumables':CONSUMABLE_STUDIES,
+    'archived-prep':PREP_STUDIES,
 }
 EXPLICIT={**DROP_PROVENANCE,**ACTION_SOURCE,**PROVENANCE,**
-          {i:f'Historical identity {n}; no live item assignment.' for i,n in ARCHIVED_IDENTITIES.items()}}
+          {i:f'Historical identity {n}; no live item assignment.' for i,n in
+           (ARCHIVED_IDENTITIES|PREP_ARCHIVE).items()}}
 SOURCES=(
     'pixel_studio_seed.py','pixel_studio_materials.py','pixel_studio_components.py','pixel_studio_equipment.py',
     'pixel_studio_drops.py','pixel_studio_tools_specimens.py','pixel_studio_actions.py','pixel_studio_consumables.py',
-    'NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
+    'pixel_studio_prep.py','NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
 )
 
 
