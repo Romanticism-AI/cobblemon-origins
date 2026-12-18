@@ -1,3 +1,5 @@
+import {firedrainWalk,verifyFiredrainTread} from './firedrain_walk.mjs'
+import {BUCKLER_MAINTENANCE_PACK,BUCKLER_MAINTENANCE_SHA} from './reviewed_six_native.mjs';
 import {shoreCookFieldProvision} from './shore_cook_field_provision.mjs'
 import {observeBlackglassShutdownDrain} from './blackglass_shutdown_drain.mjs'
 import {rainwakeWalk,verifyRainwakeTread} from './rainwake_walk.mjs'
@@ -43,6 +45,7 @@ import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
 import { priestCleanse } from './priest_cleanse.mjs'
 import { priestAllyAid } from './priest_ally_aid.mjs'
+import { priestAidTalent, assertAidPack, PRIEST_L4_PACK, PRIEST_L4_SHA, PRIEST_AID_BASE_PACK } from './priest_aid_talent.mjs'
 import { warriorGuard } from './warrior_guard.mjs'
 import { rogueSidestep } from './rogue_sidestep.mjs'
 import { professionTalent } from './profession_talent.mjs'
@@ -101,14 +104,14 @@ import { whiteoutLeeLoop } from './whiteout_lee_loop.mjs'
 import { frostpineDeadice } from './frostpine_deadice_fan.mjs'
 const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingWalkOnly, frostpineFieldReserveOnly,
   frostpineMarkerOnly, frostpineRodOnly, frostpineBiteOnly, frostpineWetOnly, shorePithOnly, shoreCookPracticeOnly, aimOnly, hunterTalentsOnly, mageBurstOnly, mageFocusOnly, talentTriadOnly, priestOnly,
-  priestAidOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
+  priestAidOnly, priestAidTalentOnly, priestCleanseOnly, talentsOnly, moltresExpeditionOnly, moltresServiceOnly, cinderlineSurveyOnly,
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
   blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
-  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
+  stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
 const root = resolve(rawRoot)
@@ -123,6 +126,8 @@ const reviewedFixture = reviewedFixtures.find(item => item.archive_sha256 === ha
 const combinedMoltres=process.env.ORIGINS_SIX_MOLTRES_NATIVE==='1'
 const bucklerOnly=process.env.ORIGINS_PRIVATE_CISTERN_BUCKLER==='1'
 if(bucklerOnly) assert.ok(combinedMoltres&&reviewedSixNativeOnly)
+const bucklerMaintenanceOnly=process.env.ORIGINS_PRIVATE_BUCKLER_MAINTENANCE==='1'
+assert.ok(!bucklerMaintenanceOnly||bucklerOnly&&process.env.ORIGINS_BUCKLER_PROJECTILE_PROOF==='1','maintenance requires real native Buckler damage in exact scope')
 const usesRimefold=rimefoldOnly||twoBanksOnly||threeExpansionsOnly, usesSplitreed=splitreedNativeOnly||twoBanksOnly||threeExpansionsOnly
 const usesKilnward=kilnwardOnly||threeExpansionsOnly
 const nativeMarkerExists=n=>{
@@ -134,7 +139,14 @@ const stormleeSignedPlan=verifyStormleeSigned({selected:stormleeSignedRoundTripO
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const twoBanksProvenance=verifyPrivateTwoBanks({selected:twoBanksOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
 const tripleProvenance=verifyPrivateThree({selected:threeExpansionsOnly,exists:nativeMarkerExists,read:n=>readFileSync(input(n))})
-const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly||rainwakeOnly
+const usesSixGeometry=reviewedSixNativeOnly||leegrassOnly||usesRimefold||usesSplitreed||usesKilnward||slatewakeOnly||driftglassLeeOnly||gustbreakOnly||crownTraverseOnly||cisternOutwashOnly||splitSpillwayOnly||outwashSurveyOnly||kettlecutOnly||rainwakeOnly||firedrainOnly
+const firedrainMarker='Firedrain-Tread.json'
+assert.equal(nativeMarkerExists(firedrainMarker),firedrainOnly,'Exact Firedrain tread only in its own mode')
+const firedrainRows=firedrainOnly?verifyFiredrainTread(n=>readFileSync(input(n)),assert.ok):null
+const firedrainProvenance=firedrainOnly?{terrainArchiveSha256:firedrainRows.geometryArchive,
+  terrainCandidateZipSha256:firedrainRows.overlayArchive,tenFieldRegionBefore:firedrainRows.tenRegionSha,
+  changedRegion:firedrainRows.overlayRegion,changedRegionSha256:firedrainRows.overlayRegionSha,
+  regionsChangedVsTen:1,regionsUnchangedVsTen:41}:null
 const rainwakeMarker='Rainwake-Tread.json'
 assert.equal(nativeMarkerExists(rainwakeMarker),rainwakeOnly,'Exact Rainwake tread only in its own mode')
 const rainwakeRows=rainwakeOnly?verifyRainwakeTread(n=>readFileSync(input(n)),assert.ok):null
@@ -178,8 +190,9 @@ const leegrassBankOnly=process.env.ORIGINS_PRIVATE_LEEGRASS_BANK==='1'
 assert.ok(!leegrassBankOnly||leegrassOnly,'exact shared Bank scenario requires the private Leegrass geometry mode')
 assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${LEEGRASS_BANK_PACK}`))).digest('hex')===LEEGRASS_BANK_SHA,
   leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
+const sixNative=verifyReviewedSix({selected:usesSixGeometry,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
+if(!bucklerMaintenanceOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${BUCKLER_MAINTENANCE_PACK}`)),{code:'ENOENT'},'maintenance pack must stay out of the default fixture')
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
 const leegrassBankProof=leegrassBankOnly?readLeegrassSharedPlan(readFileSync(input('Leegrass-Moss-Fold-Proof.json'))):null
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
@@ -478,7 +491,12 @@ if (priestCleanseOnly) {
 } else {
   assert.throws(()=>lstatSync(cleansePath),{code:'ENOENT'},'private cleanse must not load in another scenario')
 }
-if (priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || gantryOnly || stillwingWorkbenchOnly)
+const priestL4Path=input(world+'/datapacks/'+PRIEST_L4_PACK)
+const priestL4Sha=nativeMarkerExists(world+'/datapacks/'+PRIEST_L4_PACK)
+  ? createHash('sha256').update(readFileSync(priestL4Path)).digest('hex') : null
+assertAidPack({focused:priestAidTalentOnly,fixture:hash,candidateSha:priestL4Sha,pinnedSha:PRIEST_L4_SHA,
+  basePresent:nativeMarkerExists(world+'/datapacks/'+PRIEST_AID_BASE_PACK)})
+if (priestAidTalentOnly || priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || gantryOnly || stillwingWorkbenchOnly)
   requireReviewed()
 const hikeRealm=archiveFullArticunoHikeOnly?'articuno':archiveFullMoltresHikeOnly?'moltres':'zapdos'
 let hike=null
@@ -563,6 +581,11 @@ if(process.env.ORIGINS_CROWN_TRAVERSE_DRY==='1') {
     walkEdges:[37,142],unchangedRegions:42,nativeServerStarted:false}))
   process.exit(0)
 }
+if(process.env.ORIGINS_PRIEST_L4_PREFLIGHT==='1') {
+  assert.ok(priestAidTalentOnly,'Priest preflight requires its exact focused mode')
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,priestL4Sha,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_MOLTRES_MIGRATION_PREFLIGHT==='1') {
   assert.ok(migrationOnly,'migration preflight requires explicit candidate scope')
   console.log(JSON.stringify({dryRunnerPreflight:true,...migrationProof,nativeServerStarted:false}))
@@ -578,6 +601,12 @@ if(process.env.ORIGINS_THREE_EXPANSIONS_DRY==='1') {
   process.exit(0)
 }
 
+if(process.env.ORIGINS_FIREDRAIN_DRY==='1') {
+  assert.ok(firedrainOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...firedrainProvenance,
+    plannedWalkEdges:[138,204],offlineRayStances:[9,9],matchedRegions:42,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_RAINWAKE_DRY==='1') {
   assert.ok(rainwakeOnly)
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...rainwakeProvenance,
@@ -659,7 +688,8 @@ if(process.env.ORIGINS_RIMEFOLD_DRY==='1') {
 if(process.env.ORIGINS_SIX_MOLTRES_DRY==='1') {
   assert.ok(combinedMoltres)
   console.log(JSON.stringify({archiveSha256:hash,workshopSha256:reserveHash,
-    exactRegions:42,exactVanillaPacks:17,optionalPacks:bucklerOnly?["ORIGINS-Private-Cistern-Buckler-OFF.zip"]:false,dryOnly:true}))
+    exactRegions:42,exactVanillaPacks:17,optionalPacks:bucklerOnly?["ORIGINS-Private-Cistern-Buckler-OFF.zip",...(bucklerMaintenanceOnly?[BUCKLER_MAINTENANCE_PACK]:[])]:false,
+    ...(bucklerMaintenanceOnly?{maintenanceSha256:BUCKLER_MAINTENANCE_SHA}:{}),dryOnly:true}))
   process.exit(0)
 }
 
@@ -751,6 +781,12 @@ function command(line) {
     assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
       'overlap forbids operator player stat edits')
   }
+  if(priestAidTalentOnly) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|tag)\b/i.test(line),
+      'Priest L4 forbids setup alteration of player inventory, damage, status, class and XP')
+    assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
+      'Priest L4 forbids console writes to individual progression or effect ledgers')
+  }
   java.stdin.write(line + '\n')
 }
 async function waitUntil(predicate, label, ms = 15000) {
@@ -824,10 +860,11 @@ const realms = [
   ['QAMoltres', 3, 'Emberwell Sanctuary', [-895.5, 104, 673.5], 4, 'Mage'],
 ]
 const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: hash,
+  ...(firedrainOnly?firedrainProvenance:{}),
   ...(rainwakeOnly?rainwakeProvenance:{}),
   ...(kettlecutOnly?kettlecutProvenance:{}),
   ...(splitSpillwayOnly?spillProvenance:{}),
-  scope: bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
+  scope: bucklerMaintenanceOnly?'private-cistern-buckler-maintenance-only':bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   ...(rimefoldOnly ? rimefoldProvenance : {}),
   ...(kilnwardOnly ? kilnProvenance : {}),
@@ -1155,7 +1192,8 @@ try {
     assert.equal(await score('#armed','owcb_gate'),0,'Buckler must start OFF')
     await enable('origins_private_cistern_buckler:operator/arm')
     const {bot}=await adopt(...realms[2])
-    receipt.checks.cisternBuckler=await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,equipProof:true,consoleLine,logIndex:()=>lines.length})
+    receipt.checks.cisternBuckler=await blackglassMastery({bot,command,score,check:assert.ok,waitUntil,firstService:true,equipProof:true,maintenanceProof:bucklerMaintenanceOnly,enable,consoleLine,logIndex:()=>lines.length})
+    if(bucklerMaintenanceOnly) assert.ok(receipt.checks.cisternBuckler.maintenance?.retainedPickRepairUsed)
     await quitBot(bot,bot.username)
     await enable('origins_private_cistern_buckler:operator/disarm')
     assert.equal(await score('#armed','owcb_gate'),0,'Buckler must return to OFF')
@@ -1250,6 +1288,12 @@ try {
       independentlyPlacedRealmProfiles:true,samePlayerCrossedKingdoms:false,optionalPacksLoaded:false,
       roomAndSurveyGatesOff:true,rimefold,splitreed,kilnward}
     requireThreeWalks(receipt.checks.privateThreeExpansions)
+  }
+  if(firedrainOnly) {
+    const {bot}=await adopt(...realms[2])
+    receipt.checks.firedrain=await firedrainWalk({bot,command,score,check:assert.ok,waitUntil,
+      rows:firedrainRows,logIndex:()=>lines.length,consoleLine})
+    await quitBot(bot,bot.username)
   }
   if(rainwakeOnly) {
     const {bot}=await adopt(...realms[1])
@@ -1753,6 +1797,26 @@ try {
         confirmStance, consoleLine, logIndex:()=>lines.length})}
     for (const {bot} of [rogue,secondPriest,caster]) await quitBot(bot,bot.username)
   }
+  if (priestAidTalentOnly) {
+    const art=realms[0]
+    const a=await adopt('QAArticuno',art[1],art[2],art[3],5,'Priest')
+    const adoptSecondPriest=()=>adopt('QAWhiteout2',art[1],art[2],art[3],5,'Priest')
+    const quitPriest=c=>quitBot(c.bot,c.bot.username)
+    const ally=await adopt('QAL4AidAlly',art[1],art[2],art[3],2,'Rogue')
+    const observer=await adopt('QAL4AidObserver',art[1],art[2],art[3],2,'Rogue')
+    const service=c=>professionTalent({bot:c.bot,username:c.bot.username,command,score,enable,waitUntil,
+      check:assert.ok,classId:5,capacityControl:false,talentControl:false,waitForRegrowth:true,privatePriestLineage:true})
+    const readNativeHealth=async name=>{
+      assert.match(name,/^[A-Za-z0-9_]{1,16}$/)
+      const from=lines.length, pattern=new RegExp(name+' has the following entity data: ([0-9.]+)f$')
+      command('data get entity '+name+' Health')
+      return Number((await consoleLine(from,l=>pattern.test(l),name+' native health')).match(pattern)[1])
+    }
+    receipt.checks.priestAidTalent={packSha256:priestL4Sha,
+      ...await priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health:readNativeHealth,
+        waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length})}
+    for(const {bot} of [observer,ally]) await quitBot(bot,bot.username)
+  }
   if (priestAidOnly) {
     const art = realms[0]
     const priest = await adopt('QAPriestAid',art[1],art[2],art[3],5,'Priest')
@@ -2142,6 +2206,14 @@ try {
   if (splitreedNativeOnly) receipt.checks.splitreedNative.entryGatesDisarmed = true
   if (twoBanksOnly) receipt.checks.privateTwoBanks.entryGatesDisarmed=true
   if (threeExpansionsOnly) receipt.checks.privateThreeExpansions.entryGatesDisarmed=true
+  if(firedrainOnly) {
+    const v=receipt.checks.firedrain
+    assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[138,204,0])
+    assert.deepEqual(v.setupTeleport,[-934.5,101,598.5])
+    assert.deepEqual(Object.keys(v.rays).sort(),['fracture rim','welded-ash lee'])
+    assert.ok(Object.values(v.rays).every(a=>a.firstHit&&a.lookAwayRejected))
+    v.entryGatesDisarmed=true
+  }
   if(rainwakeOnly) {
     const v=receipt.checks.rainwake
     assert.deepEqual([v?.outward?.walkedEdges,v?.returned?.walkedEdges,v?.forcedCorrections],[237,359,0])

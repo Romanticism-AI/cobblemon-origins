@@ -72,6 +72,23 @@ public final class FrostpinePsyduckReadiness {
         }
     }
 
+    /** Read-only recheck for a trusted already-settled frame. Not an authorization. */
+    static boolean placementStillClear(class_3218 world) {
+        if(world==null || !world.method_8503().method_18854()
+            || !world.method_27983().equals(class_1937.field_25179) || !geometry(world)) return false;
+        var species=PokemonSpecies.getByIdentifier(F005);
+        var form=species==null ? null : species.getStandardForm();
+        var box=form==null ? null : form.getHitbox();
+        if(species==null || !F005.equals(species.getResourceIdentifier()) || form==null
+            || form.getSpecies()!=species || box==null || !Float.isFinite(box.comp_2185())
+            || !Float.isFinite(box.comp_2186()) || box.comp_2185()<=0 || box.comp_2185()>.90
+            || box.comp_2186()<=0 || box.comp_2186()>1.40) return false;
+        var footprint=new class_238(X-W,Y,Z-W,X+W,Y+H,Z+W);
+        var local=new class_238(X-LOCAL,Y-2,Z-LOCAL,X+LOCAL,Y+3,Z+LOCAL);
+        return world.method_8333(null,footprint,e->!e.method_31481()).isEmpty()
+            && world.method_8333(null,local,e->e instanceof PokemonEntity&&!e.method_31481()).isEmpty();
+    }
+
     private static class_2680 block(class_3218 world,int x,int y,int z) {
         var chunk=world.method_14178().method_21730(x>>4,z>>4);
         return chunk==null ? null : chunk.method_8320(new class_2338(x,y,z));

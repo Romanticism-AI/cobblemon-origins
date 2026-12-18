@@ -21,20 +21,22 @@ def read_pin(path,expected):
     if sha(data)!=expected: raise ValueError('unreviewed input: '+str(path))
     return data
 
-def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_channels=None, articuno_hollows=None):
+def raster(geometry, expansion=None, resources=(), zapdos_ledger=None, moltres_channels=None, articuno_hollows=None, middle=None):
     raw=read_pin(geometry,GEOMETRY)
     cols={}
     probes={}
     overlay,fields,owners,reserve=expansion or ({},[],{}, {})
     hunts=[]
-    if zapdos_ledger or moltres_channels or articuno_hollows:
+    if zapdos_ledger or moltres_channels or articuno_hollows or middle:
         with ZipFile(io.BytesIO(raw)) as z:
             base_pins={k:v['sha256'] for k,v in json.loads(z.read('geometry-receipt.json'))['regions'].items()}
         final_pins={**base_pins,**{n:sha(r[0]) for n,r in overlay.items()}}
-        signed=set(final_pins.values())
+        signed=set(final_pins.values()) | {f['retainsRegion'] for f in fields if 'retainsRegion' in f}
         if zapdos_ledger: hunts.extend(hunt_layers.zapdos(zapdos_ledger,signed))
         if moltres_channels: hunts.extend(hunt_layers.moltres(moltres_channels,signed))
         if articuno_hollows: hunts.extend(hunt_layers.articuno(articuno_hollows,signed))
+        for realm, raw_proof in (middle or {}).items():
+            hunts.extend(hunt_layers.mid(raw_proof,signed,realm))
     for node in [*resources,*hunts]:
         for x,y,z in node['witness']:
             probes.setdefault((x//16,z//16),set()).add((x,y,z))
@@ -122,9 +124,11 @@ def main():
     p.add_argument('--kettlecut',type=Path)
     p.add_argument('--slagveil',type=Path)
     p.add_argument('--rainwake',type=Path)
+    p.add_argument('--firedrain',type=Path)
     p.add_argument('--zapdos-hunt-ledger',type=Path)
     p.add_argument('--moltres-hunt-coverage',type=Path)
     p.add_argument('--articuno-hunt-coverage',type=Path)
+    for realm in hunt_layers.MIDDLE: p.add_argument('--'+realm+'-mid-hunt',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
@@ -133,19 +137,23 @@ def main():
     if a.leegrass and not a.outwash: p.error('--leegrass expects the same edition including Cistern Outwash')
     if a.kettlecut and not a.leegrass: p.error('--kettlecut expects the exact edition including Leegrass')
     if a.slagveil and not a.kettlecut: p.error('--slagveil expects all exact earlier fields')
+    if a.firedrain and not a.rainwake: p.error('--firedrain expects exact ten-field geometry')
     if a.rainwake and not a.slagveil: p.error('--rainwake expects all exact earlier fields')
-    if (a.zapdos_hunt_ledger or a.moltres_hunt_coverage or a.articuno_hunt_coverage) and not a.rainwake: p.error('hunt survey needs the ten-field edition')
+    mid_sources={r:getattr(a,r+'_mid_hunt') for r in hunt_layers.MIDDLE}
+    if (a.zapdos_hunt_ledger or a.moltres_hunt_coverage or a.articuno_hunt_coverage or
+        any(mid_sources.values())) and not a.rainwake: p.error('hunt survey needs the ten-field edition')
     expansion=None
     if a.expansion:
         from expansion_inputs import load
-        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash,a.leegrass,a.kettlecut,a.slagveil,a.rainwake)
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak,a.outwash,a.leegrass,a.kettlecut,a.slagveil,a.rainwake,a.firedrain)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)
     led=read_pin(a.zapdos_hunt_ledger,hunt_layers.ZAPDOS_LEDGER) if a.zapdos_hunt_ledger else None
     mol=read_pin(a.moltres_hunt_coverage,hunt_layers.MOLTRES_COVERAGE) if a.moltres_hunt_coverage else None
     ice=read_pin(a.articuno_hunt_coverage,hunt_layers.ARTICUNO_COVERAGE) if a.articuno_hunt_coverage else None
-    terrain,probe,meta=raster(a.geometry,expansion,resources,led,mol,ice)
+    mid={realm:read_pin(path,hunt_layers.MIDDLE[realm][0]) for realm,path in mid_sources.items() if path}
+    terrain,probe,meta=raster(a.geometry,expansion,resources,led,mol,ice,mid)
     meta['waypoints']=waypoints+meta.get('fields',[]);meta['rehearsal']=REHEARSAL
     inset=read_pin(a.frostpine_inset,'46ce9d5e73031a5d712dfb02238af001ba17e90cae388133485f421a7fc781d2') if a.frostpine_inset else None
     meta['frostpineInset']=bool(inset)

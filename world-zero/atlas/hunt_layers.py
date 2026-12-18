@@ -131,3 +131,40 @@ def pin_witness(pins, rays, walk):
         for h in range(3):
             mark((x,y+h,z),None)
     return witness
+
+MIDDLE={
+ 'articuno':('d9f4fef61817645dc8fa9d198df5bdb5cc672bd8378ceaf470d9997ba35b4c8d',(
+    ('','Hangingwater Snowlip','High Dry Benches','Snom','F023',5,2808,8,5.947,4,'From Moraine Intake, before Iceglass Relay'),
+ )),
+ 'zapdos':('8b9f5988b8341fed69e97a6968eeb5d5c00fadd1cc3b53149091c1ec7f177c16',(
+    ('fracture-lee','Reedglass Fracture Lee','Reedglass Road','Aron','F033',4,2349,10,6.398,4,'After Reedglass Sluice'),
+    ('haul-brow','Fulgar High Haul Brow','Fulgar Haul Road','Magnemite','F047',6,3846,9,6.004,5,'Before Fulgar Runworks'),
+ )),
+ 'moltres':('fdd20dee3bdcde1df2f7d7334cbe1f3e7c4589c77b634d61a972eeabbd57d0c4',(
+    ('','Haul Basin Ash Lee','Quarry Drifts Road','Cyndaquil','F067',5,3319,7,6.543,4,'After Cinderline Quarry, before Blackglass Hoist'),
+ )),
+}
+
+def mid(raw, region_pins, realm):
+    pin, specs=MIDDLE[realm]
+    need(sha256(raw).hexdigest()==pin,f'Wrong middle hunt coverage in {realm}')
+    doc=json.loads(raw)
+    results=[]
+    for order,spec in enumerate(specs,1):
+        key,label,retreat,species,stage,lv,steps,back,eye,low,bracket=spec
+        p=doc['habitats'][key] if key else doc
+        need((p['site'],p['species'],p['family'],p['level'],p['dryHomeEdges'],p['eyeDistance'])==
+             (label,species,stage,lv,steps,eye) and p.get('profileMin',low)==low and p['region'] in region_pins and
+             p['terrain']==TEN_TERRAIN and p['defaultOff'] is True and p['runtimeTested'] is False and
+             p['naturalGeneration'] is False and (realm!='articuno' or p['includesSpecimenProvider'] is False),
+             f'Differing middle hunt area or source: {label}')
+        track=p['withdraw']
+        need(len(track)==back+1 and track[0]==p['stand'] and
+             len({tuple(r) for r in track})==len(track) and all(adjacent(a,b) for a,b in zip(track,track[1:])),
+             f'Invalid middle hunt retreat at {label}')
+        results.append(dict(category='hunt survey',realm=realm,name=label,feet=p['stand'],species=species,
+            speciesLevel=lv,recommendedLevels=[low,6],surveyOrder=order,retreatName=retreat,
+            paths=[track],approachDryEdges=steps,retreatDryEdges=back,rayLength=eye,startsOff=True,
+            playerTested=False,battleTested=False,sourceProof=pin,progressionBand='Middle',campaignBracket=bracket,
+            witness=pin_witness(p['pins'],p['eyeRayVoxels'],track)))
+    return results

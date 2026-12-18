@@ -25,14 +25,30 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
 
     private record Frame(class_3222 owner, class_3218 world, class_1536 hook, class_1268 hand,
                          class_1799 rod, long tick) { }
+    interface ManagedHost extends PrivateHost {
+        /** For this lane burnOnce must use an already worker-committed reservation;
+         * never run the unwired synchronous filesystem primitive on the game thread. */
+        @Override boolean burnOnce(class_3222 player,class_3218 world,class_1536 original);
+        /** Nonblocking take-once of a durable exclusive reservation of the site and exact float.
+         * A single transaction must fence both the world site cooldown and the durable float burn. */
+        F005ManagedHandoff.Reservation takeCommittedMeltwaterLease(class_3222 owner,class_3218 world,
+            class_1536 original,long tick);
+        /** This is a same-frame delivery to a private authority service, not a spawn outcome. */
+        void onMeltwaterAuthorization(class_3222 owner,class_3218 world,class_1536 original,
+            F005ManagedHandoff.Reservation reservation);
+    }
     private final Field connection;
     private final PrivateHost host;
     private final FrostpineReelSettlement settlement;
+    private final ManagedHost encounterHost;
+    private final F005ManagedHandoff handoff;
     private Frame active;
 
-    private FrostpineScopedSettlementCallback(PrivateHost host, Field connection) {
+    private FrostpineScopedSettlementCallback(PrivateHost host, Field connection,ManagedHost encounterHost) {
         this.host=host;
         this.connection=connection;
+        this.encounterHost=encounterHost;
+        this.handoff=new F005ManagedHandoff(encounterHost!=null);
         settlement=FrostpineReelSettlement.candidateOnly(true,new FrostpineReelSettlement.Host() {
             @Override public boolean verifiedFrame(Object frame,class_3222 owner,class_3218 world,class_1536 hook) {
                 return frame==active && active!=null && active.owner()==owner && active.world()==world
@@ -46,7 +62,26 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
     static UseItemCallback candidateOnly(boolean armed, PrivateHost host) throws ReflectiveOperationException {
         if(!armed) return (actor,world,hand)->class_1271.method_22430(actor.method_5998(hand));
         return new FrostpineScopedSettlementCallback(Objects.requireNonNull(host),
-                                                    FabricFrostpineReel.exactConnectionField());
+                                                    FabricFrostpineReel.exactConnectionField(),null);
+    }
+    static UseItemCallback managedCandidateOnly(boolean armed,ManagedHost host) throws ReflectiveOperationException {
+        if(!armed) return candidateOnly(false,null);
+        return new FrostpineScopedSettlementCallback(Objects.requireNonNull(host),
+                                                     FabricFrostpineReel.exactConnectionField(),host);
+    }
+    private F005ManagedHandoff.Gateway gateway(Frame frame) {
+        return new F005ManagedHandoff.Gateway() {
+            @Override public boolean canOffer(ReelSettlement.Key key) {
+                return key.frame()==frame && frame==active && scope(frame)
+                    && FrostpinePsyduckReadiness.placementStillClear(frame.world());
+            }
+            @Override public F005ManagedHandoff.Reservation takePreviouslyCommitted(ReelSettlement.Key key) {
+                return encounterHost.takeCommittedMeltwaterLease(frame.owner(),frame.world(),frame.hook(),frame.tick());
+            }
+            @Override public void offer(ReelSettlement.Key key,F005ManagedHandoff.Reservation lease) {
+                encounterHost.onMeltwaterAuthorization(frame.owner(),frame.world(),frame.hook(),lease);
+            }
+        };
     }
     private static FrostpineReelGate.Cell cell(class_1536 hook) {
         return new FrostpineReelGate.Cell((int)Math.floor(hook.method_23317()),
@@ -80,9 +115,12 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
         try {
             var prepared=settlement.prepare(frame,owner,level,hook);
             var result=prepared.settle();
-            // Consume the witness, never export it or use it to spawn/reward. The cancellation bit
-            // also covers ambiguous/post-claim failure and must never fall through to Vanilla.
-            if(result.token()!=null) prepared.consume(result.token());
+            // Remain cancelled after any consumed/uncertain post-claim result, even when the
+            // optional private authority refused. Original suppression-only behavior stays intact.
+            if(result.token()!=null) {
+                if(encounterHost==null) prepared.consume(result.token());
+                else prepared.offer(result.token(),handoff,gateway(frame));
+            }
             return result.cancelVanilla()?class_1271.method_22431(stack):pass;
         } finally { active=null; }
     }

@@ -28,6 +28,10 @@ final class FrostpineReelSettlement {
         }
         ReelSettlement.Result settle() { return seam.settle(this); }
         boolean consume(ReelSettlement.Token token) { return seam.consume(token,this); }
+        F005ManagedHandoff.Status offer(ReelSettlement.Token token,F005ManagedHandoff handoff,F005ManagedHandoff.Gateway gateway) {
+            return handoff.complete(seam,token,this,gateway);
+        }
+
         @Override public ReelSettlement.Read read() {
             if(!serverContext() || original==null) return null;
             var server=world.method_8503();

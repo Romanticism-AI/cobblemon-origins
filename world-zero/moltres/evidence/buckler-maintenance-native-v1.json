@@ -1,0 +1,102 @@
+{
+  "bucklerPackSha256": "001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5",
+  "checks": {
+    "cisternBuckler": {
+      "affinityOverride": false,
+      "copperAfter": 3,
+      "copperBefore": 4,
+      "deniedWithThree": true,
+      "fillerRemoved": true,
+      "fixtureWaypointPlacement": true,
+      "fullInventoryMutationFree": true,
+      "fullInventoryRefused": true,
+      "genuineOffhandIdentity": true,
+      "maintenance": {
+        "authenticInventoryOnly": true,
+        "benchProgressionUnchanged": true,
+        "healthyReplayFree": true,
+        "nativeRollbackExercised": false,
+        "offAndShortStockRefused": true,
+        "realRegrownQ1Count": 7,
+        "repairedNativeDamage": 0,
+        "retainedPickRepairUsed": true,
+        "retainedQ1Copper": 3,
+        "retainedRepairRestoredUses": 10,
+        "spentQ1Copper": 1,
+        "wornNativeDamage": 5
+      },
+      "naturalCopperAfterService": 3,
+      "offhandSlot": 45,
+      "oneFreeSlotDelivery": true,
+      "operatorItemOrProgressionGrants": false,
+      "outputCount": 1,
+      "paidFirstService": true,
+      "plainCobblestoneFillerOnly": true,
+      "progressionUnchanged": true,
+      "repeatDenied": true,
+      "shieldModel": 423279,
+      "signature": false,
+      "vanillaBlocking": {
+        "baselineExactOffhand": true,
+        "baselineHealthAfter": 16,
+        "baselineHealthBefore": 20,
+        "blockingDurabilityAfter": 5,
+        "blockingDurabilityBefore": 0,
+        "blockingExactAfter": true,
+        "blockingExactBefore": true,
+        "blockingHealthAfter": 16,
+        "blockingHealthBefore": 16,
+        "clientIdentityAfter": true,
+        "consumer": "actual paid Cistern Buckler profile",
+        "fixture": "two identical scripted unowned Vanilla arrows from east; no PvP",
+        "nativeBlockedStatAfter": 40,
+        "nativeBlockedStatBefore": 0,
+        "naturalRegeneration": false,
+        "noHealthEdits": true,
+        "passiveBlockedStatAfter": 0
+      },
+      "wearAfter": 10
+    }
+  },
+  "cleanStop": true,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "maintenancePackSha256": "f43d6592f868ec73662c2e67dba47d52f224df1a9ab354dac26421f27672671f",
+  "microsoftAuthenticated": false,
+  "passes": true,
+  "protocolDiagnostics": {
+    "excludedRecipeBookReads": 1,
+    "packets": [
+      {
+        "count": 1,
+        "largestFrameBytes": 108271,
+        "packet": "declare_recipes",
+        "packetId": 119,
+        "state": "play"
+      }
+    ],
+    "partialReads": 1,
+    "unexpectedPartialReads": 0,
+    "unlistedPartialReads": 0,
+    "vanillaRecipeBookVerified": false
+  },
+  "rawProcessLogSha256": "6ff1991add3600429e2bc52fcf5d89070ae47362477bcf3bbdcc209531c77e8c",
+  "rawReceiptSha256": "d448411efc16030e82a34e7cb9cab1a4bc3fe6b161ff9a30eda45f1c2900ba48",
+  "runtime": "vanilla-java-1.21.1",
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "scope": "private-cistern-buckler-maintenance-only",
+  "shutdownDiagnostics": [
+    {
+      "allDimensionsSaved": true,
+      "code": 0,
+      "deadlineElapsed": false,
+      "elapsedMs": 2500,
+      "signal": null,
+      "stopRequested": true
+    }
+  ],
+  "sourceZipSha256": "d209f6897a45d73297724e890e5ddf1a05b7ccc4b1ff07c0f857def9ff774296",
+  "transport": "loopback-disposable-offline"
+}

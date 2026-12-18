@@ -174,3 +174,24 @@ claimed. The third argument to the resource browser smoke is the exact
 expected count of private signed hunt sites (after the optional screenshot
 path); it tests touch selection, realm/species filters, deliberate hidden
 layer and disclosure text.
+
+### Firedrain and middle campaign
+
+Add the exact rooted **Firedrain Saddle** successor with the optional
+firedrain input. It retains every original Outwash and Ashford block.
+The 11-field geometry contains 831,786 top columns; 266,048 Articuno,
+274,130 Zapdos, 273,662 Moltres, and 17,946 neutral. Those are authored
+columns, not the whole planned extents. The two local markers draw 108
+and 174 connected steps, starting at the old contact points. The full
+138/204 counts additionally include 30 signed old upstream road steps
+not plotted in the local detour trace. The named candidate was tested
+in offline desktop and mobile Chromium, not accepted as a native walk.
+
+The optional three realm middle-hunt coverage inputs add four signed
+geometry-only positions (one in Articuno, two in Zapdos, one in Moltres).
+The separate Hunt progression control distinguishes their middle band
+from the six starter locations. Its texts show exact stage brackets and
+dry retreats. Snom is a read-only potential survey with no specimen
+provider. No added habitat has an enabled encounter or verified live
+fight. The network-blocked browser tests cover the precise 11 map
+markers, all 10 hunts, actual touch tests and the original resource layer.

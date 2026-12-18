@@ -50,3 +50,16 @@ pick wear/mastery/XP, and successful use of the retained pick repair if
 claimed. Exact preexisting Copper grades, fail/rollback edges and
 post-maintenance impact remain unplayed here; no authenticated or default
 behavior is claimed.
+
+## Exact native V1 result: passed, private only
+
+The [sanitized receipt](evidence/buckler-maintenance-native-v1.json) records
+a genuine Buckler block (health 16 unchanged, native block stat 0→40 and
+shield damage 0→5), OFF and shortage refusals, seven actual Q1 regrowth
+payouts, and paid maintenance damage 5→0. It spent one Q1 and retained
+three; those three were then used in normal crafting and actually
+restored ten uses to the Ashford Pick. A healthy replay took nothing.
+No Copper, shield, XP, rank, clock or wear was granted by the operator.
+Clean exit 0 and all dimensions saved. The routine did not force a
+rollback or prove a post-maintenance second block, reconnect persistence,
+authenticated Cobblemon, client art, or default activation.

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 const MODES = Object.freeze({
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
   outwashSurveyOnly: '--outwash-maintenance-survey-only',
+  firedrainOnly: '--firedrain-walk-only',
   rainwakeOnly: '--rainwake-walk-only',
   kettlecutOnly: '--kettlecut-walk-only',
   gustbreakOnly: '--gustbreak-moor-only',
@@ -29,6 +30,7 @@ const MODES = Object.freeze({
   priestOnly: '--priest-sanctuary-only',
   priestCleanseOnly: '--priest-cleanse-only',
   priestAidOnly: '--priest-ally-aid-only',
+  priestAidTalentOnly: '--priest-l4-aid-talent-only',
   talentsOnly: '--level-ten-talents-only',
   moltresExpeditionOnly: '--moltres-expedition-only',
   moltresServiceOnly: '--moltres-service-only',

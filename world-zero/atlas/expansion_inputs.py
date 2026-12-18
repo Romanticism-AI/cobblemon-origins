@@ -39,6 +39,10 @@ RAINWAKE = "54ed363b7de42e0a3f402229bce608292a0ba8225a6b45e22f3846a47e6cb2cc"
 RAINWAKE_BASE = "dcc93f931673ec3a8b7ffc962b7d5f084faa3ffcd5d0b6fdd1073594037496f7"
 RAINWAKE_BEFORE = "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc"
 RAINWAKE_AFTER = "03670914fa08d6925c96308a75b5b24e889712522c2a664e5aec5a91cf0c332d"
+FIREDRAIN = "3d9863328fb0aa4b98232b4b413224c65b169c84c623c6a92e241e083b5506dc"
+FIREDRAIN_BEFORE = "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44f"
+FIREDRAIN_AFTER = "1dc9ff2bbfe4da269e682a779cf8e3837d71388bda016cf64ec31adbc8b4569c"
+FIREDRAIN_BASE = "2ec22758b8b70df80a54c7b7806f9c91698282fa7b2c17ae6da9ac13c97ec25d"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -47,7 +51,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None, rainwake=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None, rainwake=None, firedrain=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -210,6 +214,32 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=Non
                        "feet":doc["eyeWitnesses"]["rim gauge"]["feet"],"paths":trails,
                        "newColumns":doc["columnsAdded"],"archive":RAINWAKE,
                        "note":"Late Zapdos branch between Fulgar Runworks and Thunderhead Array: sheltered moss swale or exposed ring of basalt above Rainwake Gauge."})
+    if firedrain:
+        region="region/r.-2.1.mca"
+        with ZipFile(io.BytesIO(read_pin(firedrain,FIREDRAIN))) as z:
+            require(z.namelist()==[region,"Firedrain-Saddle-Proof.json"],
+                    "Unexpected rooted Firedrain members")
+            raw=z.read(region)
+            doc=json.loads(z.read("Firedrain-Saddle-Proof.json"))
+        original,base,counts=overlays[region]
+        require(doc["source"]==FIREDRAIN_BASE and sha(original)==FIREDRAIN_BEFORE
+                and doc["sourceRegion"]==FIREDRAIN_BEFORE and sha(raw)==FIREDRAIN_AFTER
+                and doc["candidateRegion"]==FIREDRAIN_AFTER and
+                doc["oldOccupiedColumnsChanged"]==0 and not doc["worldRuntimeOrNodesAdded"] and
+                not doc["deploy"], "Firedrain must be an addition to the original Outwash")
+        a,b,low,high=doc["treads"]
+        require(doc["newColumns"]==2861 and doc["newBlocks"]==52275 and
+                [len(t)-1 for t in (a,b,low,high)]==[22,7,79,145] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1] and
+                doc["oldContacts"]==[a[0],b[0]] and
+                doc["existingRoadSteps"]==[12,18,58] and doc["circuitEdges"]==[138,204],
+                "Firedrain links and old Ashford road witness changed")
+        overlays[region]=(raw,base,counts+doc["newBlocks"])
+        trails=[a[:-1]+low+b[-2::-1],b[:-1]+high[::-1]+a[-2::-1]]
+        fields.append({"name":"Firedrain Saddle","category":"terrain candidate","realm":"moltres",
+                       "feet":doc["cameras"]["welded-ash-lee"]["feet"],"paths":trails,
+                       "newColumns":2861,"archive":FIREDRAIN,"retainsRegion":FIREDRAIN_BEFORE,
+                       "note":"Ashford detour: rooted basalt on a high fractured rim over a dry ash wash. Both lines reach old road ties. Including 30 unplotted old road steps, the full routes are 138 and 204 steps."})
     return overlays, fields, owner, reserve
 
 

@@ -59,8 +59,16 @@ def check(server,cobblemon,libraries,jdk,fabric=None):
                 raise ValueError('callback must not register, retrieve loot, or spawn')
         test=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.ReelSettlementTest'],
                                       text=True,timeout=10)
+        handoff=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.F005ManagedHandoffTest'],
+                                        text=True,timeout=10)
+        if fabric:
+            need(scope,'managedCandidateOnly','PreparedCall.offer')
+            native_guard=abi(out,'origins.fishing.FrostpinePsyduckReadiness')
+            need(native_guard,'placementStillClear','getStandardForm','method_8333')
+            if any(term in native_guard for term in ('createEntity','method_8649','method_6957','giveItem')):
+                raise ValueError('readiness must remain read only')
     return {'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,
-            'serverBooted':False,'spawnOrReward':False,'tests':test.strip(),'scopedCallbackCompile':fabric is not None}
+            'serverBooted':False,'spawnOrReward':False,'tests':test.strip(),'handoffTests':handoff.strip(),'scopedCallbackCompile':fabric is not None}
 
 
 if __name__=='__main__':

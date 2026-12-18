@@ -50,7 +50,7 @@ try {
   await cdp('Page.navigate',{url:pathToFileURL(resolve(folder,'index.html')).href})
   await until(()=>evaluate('document.querySelector("#probe")?.textContent.includes("Move over")'),'offline Anvil probe decoded')
   const data=await evaluate('({columns:ORIGINS.dataColumns, resources:ORIGINS.resources})')
-  assert.ok([653995,683332,732741,768381,783437,790087,801982,817221,828925].includes(data.columns))
+  assert.ok([653995,683332,732741,768381,783437,790087,801982,817221,828925,831786].includes(data.columns))
   assert.equal(data.resources.length,9)
   assert.ok(data.resources.every(p=>p.startsOff))
   assert.deepEqual([...new Set(data.resources.map(p=>p.name))],['Frostpine Timber','Stormfern Fiber','Blackglass Copper'])
@@ -111,7 +111,7 @@ try {
     await filter('category','hunt survey')
     assert.equal(await rowCount(),n)
     await filter('realm','moltres')
-    assert.equal(await rowCount(),2)
+    assert.equal(await rowCount(),n===10?3:2)
     await filter('search','Rhyhorn')
     assert.equal(await rowCount(),1)
     const touchHunt=await evaluate(`(()=>{const b=document.querySelector('#list button');b.scrollIntoView({block:'nearest'});
@@ -119,7 +119,7 @@ try {
     await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchHunt]})
     await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
     await until(()=>evaluate("document.querySelector('#detail').textContent.includes('Rhyhorn L3')&&document.querySelector('#detail').textContent.includes('4 steps to Upper Split Weir Trail')&&document.querySelector('#detail').textContent.includes('no live hunt or battle verified')"),'touch selects scoped true retreat')
-    if(n===6){
+    if(n>=6){
       await filter('realm','articuno')
       await filter('search','Chingling')
       assert.equal(await rowCount(),1)
@@ -131,6 +131,16 @@ try {
     assert.equal(await rowCount(),1)
     await evaluate("document.querySelector('#list button').click()")
     assert.ok((await evaluate("document.querySelector('#detail').textContent")).includes('204 dry approach steps'))
+    if(n===10){
+      await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
+      await filter('huntTier','Middle')
+      assert.equal(await rowCount(),4)
+      await filter('realm','zapdos')
+      assert.equal(await rowCount(),2)
+      await filter('search','Aron')
+      assert.equal(await rowCount(),1)
+      assert.ok((await evaluate("(()=>{document.querySelector('#list button').click();return document.querySelector('#detail').textContent})()")).includes('After Reedglass Sluice'))
+    }
     await evaluate("document.querySelector('#clear').click();document.querySelector('#hunts').click()")
     await until(()=>evaluate(`document.querySelector('canvas').dataset.huntSurveys==='${n}'`),'toggle displays just signed markers')
     console.log(`Signed hunt survey: ${n} private sites, explicit OFF, filter by realm/species, touch, dry retreat lengths and independent toggle.`)

@@ -1,3 +1,5 @@
+export const BUCKLER_MAINTENANCE_PACK='ORIGINS-Private-Buckler-Maintenance-OFF.zip';
+export const BUCKLER_MAINTENANCE_SHA='f43d6592f868ec73662c2e67dba47d52f224df1a9ab354dac26421f27672671f';
 import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK} from './leegrass_shared_bank.mjs'
 import {LEEGRASS_REGION, LEEGRASS_REGION_SHA} from './leegrass_walk.mjs'
 // An explicit private geometry regression, not an admission in reviewed_rehearsals.json.
@@ -63,13 +65,17 @@ export const KETTLECUT_OLD='beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac
 export const KETTLECUT_NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
 export const KETTLECUT_ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,leegrassSharedBank=false,outwashSurvey=false,kettlecut=false,rainwake=null}) {
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,bucklerMaintenance=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,leegrassSharedBank=false,outwashSurvey=false,kettlecut=false,rainwake=null,firedrain=null}) {
   assert.ok(!kettlecut||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
     !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey),
     'Kettlecut exact single regional replacement only')
   assert.ok(!rainwake||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
     !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey&&!kettlecut),
     'Rainwake private ten-field proof cannot share another exact scope')
+  assert.ok(!firedrain||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
+    !slatewake&&!driftglassLee&&!buckler&&!bucklerMaintenance&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&
+    !leegrass&&!leegrassSharedBank&&!outwashSurvey&&!kettlecut&&!rainwake),
+    'Firedrain private ten-field extension cannot share another exact scope')
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
@@ -90,6 +96,7 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   assert.equal(rimefold&&splitreed,twoBanks||threeExpansions,'two exact regions require the explicit combined geometry scope')
   if(combined) assert.equal(selected,true)
   if(buckler) assert.ok(combined&&selected,'Buckler is only admitted on the exact consolidated geometry')
+  assert.ok(!bucklerMaintenance||buckler&&combined&&selected,'maintenance requires exact Buckler and consolidated geometry')
   assert.equal(source===SIX,selected&&!combined,'exact six-region save requires its own focused QA mode')
   if(!selected) return
   const parsed={}
@@ -114,23 +121,25 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
   if(kettlecut) assert.equal(lineage.regions[KETTLECUT_REGION],KETTLECUT_OLD)
-  if(rainwake) {
-    assert.deepEqual(Object.keys(rainwake.regionHashes).sort(),Object.keys(lineage.regions).sort())
-    const changed=Object.keys(lineage.regions).filter(n=>lineage.regions[n]!==rainwake.regionHashes[n]).sort()
+  const composedTravel=firedrain||rainwake
+  if(composedTravel) {
+    assert.deepEqual(Object.keys(composedTravel.regionHashes).sort(),Object.keys(lineage.regions).sort())
+    const changed=Object.keys(lineage.regions).filter(n=>lineage.regions[n]!==composedTravel.regionHashes[n]).sort()
     assert.equal(changed.length,9)
-    assert.deepEqual(changed,Object.keys(rainwake.oldRegionHashes).sort())
-    for(const n of changed) assert.equal(rainwake.oldRegionHashes[n],lineage.regions[n])
+    assert.deepEqual(changed,Object.keys(composedTravel.oldRegionHashes).sort())
+    for(const n of changed) assert.equal(composedTravel.oldRegionHashes[n],lineage.regions[n])
   }
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),rainwake?rainwake.regionHashes[name]:kettlecut&&name===KETTLECUT_REGION?KETTLECUT_NEW:leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),composedTravel?composedTravel.regionHashes[name]:kettlecut&&name===KETTLECUT_REGION?KETTLECUT_NEW:leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')
   assert.equal(names.length,17)
   const addon='ORIGINS-Private-Cistern-Buckler-OFF.zip'
-  assert.deepEqual(list(world+'/datapacks').sort(),[...names,...(buckler?[addon]:[]),...(crownTraverse?[CROWN_TRAVERSE_PACK]:[]),...(outwashSurvey?[OUTWASH_PACK]:[])].sort(),'only exact declared private packs may load')
+  assert.deepEqual(list(world+'/datapacks').sort(),[...names,...(buckler?[addon]:[]),...(bucklerMaintenance?[BUCKLER_MAINTENANCE_PACK]:[]),...(crownTraverse?[CROWN_TRAVERSE_PACK]:[]),...(outwashSurvey?[OUTWASH_PACK]:[])].sort(),'only exact declared private packs may load')
   if(buckler) assert.equal(sha(read(world+'/datapacks/'+addon)),
     '001b7e2ebf9e96935fed8e8d86e29d9e606c391a8d68e0f64540dd948ca3d9b5','exact Buckler overlay')
+  if(bucklerMaintenance) assert.equal(sha(read(world+'/datapacks/'+BUCKLER_MAINTENANCE_PACK)),BUCKLER_MAINTENANCE_SHA,'exact private maintenance pack')
   if(crownTraverse) assert.equal(sha(read(world+'/datapacks/'+CROWN_TRAVERSE_PACK)),CROWN_TRAVERSE_SHA,'exact Ashen Crown OFF overlay')
   if(outwashSurvey) assert.equal(sha(read(world+'/datapacks/'+OUTWASH_PACK)),OUTWASH_SHA,'exact Outwash Survey OFF overlay')
   for(const n of names) assert.equal(sha(read(world+'/datapacks/'+n)),

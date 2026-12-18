@@ -96,14 +96,17 @@ final class ReelSettlement {
         }
     }
     /** Once, same exact server callback frame and identity; no runtime side effects. */
-    synchronized boolean consume(Token token,Port port) {
-        if(!enabled || token==null || token.issuer!=this || token.consumed) return false;
+    synchronized boolean consume(Token token,Port port) { return consumeExact(token,port)!=null; }
+
+    /** Same one-shot rules as consume; relay only the exact key verified from the token. */
+    synchronized Key consumeExact(Token token,Port port) {
+        if(!enabled || token==null || token.issuer!=this || token.consumed) return null;
         token.consumed=true;
         try {
             var value=port.read();
             return value!=null && value.discarded(token.key) && port.authorized(token.key)
-                && tick==token.key.tick() && server==token.key.server();
-        } catch(RuntimeException | LinkageError unavailable) { return false; }
+                && tick==token.key.tick() && server==token.key.server()?token.key:null;
+        } catch(RuntimeException | LinkageError unavailable) { return null; }
     }
     private static Result result(Status status,boolean cancel) { return new Result(status,cancel,null); }
 }

@@ -38,7 +38,7 @@ export async function prepareBlackglass({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#moltres','owrp_gate'))===1,'Emberwell workshop gate armed');
 }
 
-export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
+export async function blackglassMastery({bot,command,score,check,waitUntil,firstService=false,mixedProof=false,reserveProof=false,equipProof=false,maintenanceProof=false,enable,noOperatorItems=false,actor='QAMoltres',consoleLine,logIndex}) {
   check(['QAMoltres','QACrownRunner'].includes(actor),'reviewed Moltres QA actor only');
   const BOT=actor;
   check(bot.username===BOT&&bot.game.gameMode==='adventure','only the designated unprivileged QA Moltres profile');
@@ -365,7 +365,80 @@ export async function blackglassMastery({bot,command,score,check,waitUntil,first
           command('gamerule naturalRegeneration '+restore);
         }
       }
-      return {...(vanillaBlocking?{vanillaBlocking}:{}),paidFirstService:true,naturalCopperAfterService:3,deniedWithThree:true,copperBefore:4,copperAfter:3,
+      let maintenance;
+      if(maintenanceProof) {
+        check(vanillaBlocking?.blockingDurabilityAfter===5,'real selected Buckler wear from existing projectile witness');
+        const N='origins_private_buckler_maintenance:operator/';
+        const bitem=()=>bot.inventory.slots[45];
+        const actualWear=async()=>{
+          const from=logIndex();
+          command(`data get entity ${BOT} Inventory[{Slot:-106b}].components."minecraft:damage"`);
+          const l=await consoleLine(from,line=>line.includes(BOT+' has the following entity data: ')||line.includes('Found no elements matching'),'native shield active wear');
+          return l.includes('Found no elements')?0:Number(l.match(/data: (\d+)$/)?.[1]);
+        };
+        async function meal(copy,accepted=true) {
+          if(accepted) await want('owbm_order',0);
+          const from=logIndex(), messages=[];
+          const push=x=>messages.push(String(x));bot.on('messagestr',push);
+          try{
+            bot.chat('/trigger owbm_order set 1');
+            await waitUntil(()=>messages.some(l=>l.includes(copy)),copy);
+            if(accepted) await consoleLine(from,l=>l.includes(BOT+': Triggered [owbm_order]'),'real native accepted bench input');
+          }finally{bot.off('messagestr',push);}
+        }
+        async function repairPick(from, to) {
+          check(ore()===3&&await current('owrh_uses3')===from,'exact retained three Copper and worn pick');
+          await trigger('owrp_input',41,'Blackglass Rivet Q1 crafted.');
+          await waitUntil(()=>ore()===1&&rivet()===1,'two real Copper paid');
+          await trigger('owrp_input',51,'Cistern Fitting Q1 crafted.');
+          await waitUntil(()=>ore()===0&&fitting()===1,'third real Copper paid');
+          await bot.equip(inventory('copper_ingot',423244)[0],'off-hand');
+          await trigger('owrp_input',91,'Used one prepared item.');
+          await want('owrh_uses3',to);
+          await waitUntil(()=>fitting()===0,'prepared part really consumed');
+          await bot.equip(shield()[0],'off-hand');
+          await waitUntil(()=>matches(bitem(),'shield',423279),'same genuine shield restored to offhand');
+        }
+        let countQ1=0;
+        async function mineFirstGrade(n) {
+          const site=DEPOSITS[n%DEPOSITS.length];
+          await at(site.feet);
+          await waitUntil(async()=>await score('#'+site.id,'owxb_due')===0 ||
+            (await score('#global','owxb_now'))>=await score('#'+site.id,'owxb_due'),'natural single source regrowth',75000);
+          const priorGrade=grade(1),priorOre=ore(),priorWear=await current('owrh_uses3');
+          await mine({...site,grade:1},priorOre+1,priorWear-3);
+          check(grade(1)===priorGrade+1,'new ore is genuinely Q1');
+          countQ1++;
+        }
+        await at(HOME); check(await score('#armed','owbm_gate')===0,'bench OFF on load');
+        await meal('You cannot trigger this objective yet',false);
+        const original=[await actualWear(),ore(),await ledger()];
+        await enable(N+'arm');
+        await meal('Need four genuine Q1 Copper');
+        check(JSON.stringify([await actualWear(),ore(),await ledger()])===JSON.stringify(original),'reserve refusal preserves worn shield, stock and ranks');
+        await repairPick(1,11);
+        // All seven additional partial hits and payouts are normal actual client actions.
+        // Existing vetted source cycles naturally; no changed grade, material or clock by console.
+        for(let n=0;n<3;n++) await mineFirstGrade(n);
+        await at(HOME);await repairPick(2,12);
+        for(let n=0;n<4;n++) await mineFirstGrade(n);
+        await at(HOME);check(grade(1)===4&&await actualWear()===5,'only authentic funded still-worn shield reaches bench');
+        const before=await ledger();
+        await meal('five native wear repaired');
+        await waitUntil(()=>grade(1)===3&&matches(bitem(),'shield',423279),'1 paid and 3 repair Copper retained');
+        check(await actualWear()===0&&JSON.stringify(await ledger())===JSON.stringify(before),'exact damage result and no progression from bench');
+        await meal('needs at least five native wear');
+        check(await actualWear()===0&&grade(1)===3,'healthy-shield replay costs nothing');
+        await repairPick(0,10);
+        check(await actualWear()===0&&ore()===0,'same buckler remains naturally repaired after ordinary pick reserve use');
+        await enable(N+'disarm');
+        check(await score('#armed','owbm_gate')===0,'maintenance OFF after exercise');
+        maintenance={wornNativeDamage:5,repairedNativeDamage:0,spentQ1Copper:1,retainedQ1Copper:3,
+          realRegrownQ1Count:countQ1,retainedPickRepairUsed:true,retainedRepairRestoredUses:10,
+          offAndShortStockRefused:true,healthyReplayFree:true,benchProgressionUnchanged:true,
+          nativeRollbackExercised:false,authenticInventoryOnly:true};
+      }
+      return {...(maintenance?{maintenance}:{}),...(vanillaBlocking?{vanillaBlocking}:{}),paidFirstService:true,naturalCopperAfterService:3,deniedWithThree:true,copperBefore:4,copperAfter:3,
         outputCount:1,repeatDenied:true,progressionUnchanged:true,offhandSlot:45,shieldModel:423279,
         fullInventoryRefused:true,fullInventoryMutationFree:true,oneFreeSlotDelivery:true,plainCobblestoneFillerOnly:true,fillerRemoved:true,
         genuineOffhandIdentity:true,signature:false,affinityOverride:false,fixtureWaypointPlacement:true,
