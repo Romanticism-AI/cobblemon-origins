@@ -33,7 +33,7 @@ mesh.PALETTE={**mesh.PALETTE,
 need,xyz,aim,ray=mesh.need,mesh.xyz,mesh.aim,mesh.ray
 
 
-def main(world,source,out,wind_gauge=False):
+def main(world,source,out,wind_gauge=False,stock_client=None):
     sys.path.insert(0,str(world.resolve()/'continental'))
     [sys.path.insert(0, str(world.resolve()/p)) for p in ("qa", "platform", ".")]
     from leegrass_common import read
@@ -58,7 +58,11 @@ def main(world,source,out,wind_gauge=False):
                      'loomCopperWitness':door,'loomCopperFirstHit':hit}
     out.mkdir(parents=True,exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    counts=mesh.create_mesh(blocks)
+    review=None
+    if stock_client is not None:
+        from stock_block_review import StockBlockReview
+        review=StockBlockReview(stock_client)
+    counts=mesh.create_mesh(blocks,review)
     for obj in bpy.context.collection.objects:
         if obj.type=="MESH": obj.name="Leegrass Common | cropped exact native faces"
     scene=bpy.context.scene
@@ -88,8 +92,9 @@ def main(world,source,out,wind_gauge=False):
     result={'archiveSha256':expected,'regionSha256':region_hash,'region':REGION,'cropExclusiveMaxXZ':BOX,
             'nativeRegionChunks':len(packets),'nativeBlocks':len(blocks),'exposedUnitFaces':sum(counts.values()),
             'nativeFaceMaterials':dict(counts),'views':views,'blender':bpy.app.version_string,
-            'minecraftClientScreenshot':False,'materialsAreRepresentativeColors':True,
+            'minecraftClientScreenshot':False,'materialsAreRepresentativeColors':review is None,
             'sceneContainsOnlyActualNativeGeometry':True,'serverStarted':False}
+    if review is not None: result['stockTextureDigests']=review.texture_hashes
     (out/'Mesh-Render-Proof.json').write_text(json.dumps(result,indent=2)+'\n')
 
 
@@ -98,5 +103,6 @@ if __name__=='__main__':
     for n in ('world','archive','out'):
         p.add_argument('--'+n,type=Path,required=True)
     p.add_argument('--wind-gauge',action='store_true')
+    p.add_argument('--stock-client',type=Path)
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    main(a.world,a.archive,a.out,a.wind_gauge)
+    main(a.world,a.archive,a.out,a.wind_gauge,a.stock_client)

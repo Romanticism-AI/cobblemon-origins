@@ -28,6 +28,13 @@ OUTWASH_AFTER = "7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a79e438bb44
 LEEGRASS = "1223536f3ff033cbe6f3b4cd509b615680cd8ab7242bc5a68aa87c132e668a38"
 LEEGRASS_BEFORE = "bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68"
 LEEGRASS_AFTER = "6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9"
+KETTLECUT = "b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f"
+KETTLECUT_BEFORE = "beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d"
+KETTLECUT_AFTER = "3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe"
+SLAGVEIL = "6156819c23d83212155da9653a96649bf76ac8ed785b82f8297fbe9129daf34f"
+SLAGVEIL_BASE = "2c0826cc3acdbebb8b9313bec5d7fa79443935b4ee85d18fe5bbdc567747a4c2"
+SLAGVEIL_BEFORE = "273dbf8ab5e35e676043e44a483eb0adbf2602a478c42c4fab113aa4136a9c02"
+SLAGVEIL_AFTER = "23a68370f082c8b1739b2a4ea0e2b77330ab2b39d013e2c364194aac58fde49b"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -36,7 +43,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=None, leegrass=None, kettlecut=None, slagveil=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -133,6 +140,50 @@ def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None, outwash=Non
                        "feet":doc["landmarkFeet"],"paths":trails,
                        "newColumns":doc["savedNewColumns"],"archive":LEEGRASS,
                        "note":"Earlier Stormlee branch: sheltered moss trail or windswept ridge beside Lee Loom. No active hunt shown."})
+    if kettlecut:
+        region="region/r.-4.-3.mca"
+        with ZipFile(io.BytesIO(read_pin(kettlecut,KETTLECUT))) as z:
+            require(z.namelist()==[region,"Kettlecut-Reach-Proof.json"],"Unexpected Kettlecut artifact")
+            raw=z.read(region)
+            doc=json.loads(z.read("Kettlecut-Reach-Proof.json"))
+        require(doc["sourceRegion"]==KETTLECUT_BEFORE and doc["candidateRegion"]==KETTLECUT_AFTER
+                and sha(raw)==KETTLECUT_AFTER and doc["previousOccupiedColumnsChanged"]==0
+                and doc["oldProgressionPreserved"] and region not in overlays
+                and sha(overlays[doc["neverReplacesRegion"]][0]) == doc["compatibleSeparateSlatewakeRegion"],
+                "Kettlecut must preserve the older Hangingwater path and exact Slatewake")
+        overlays[region]=(raw,KETTLECUT_BEFORE,sum(doc["dryMaterials"].values()))
+        a,b,low,high=doc["trails"]
+        h1,h2=doc["oldConnectorRoutes"]
+        require([len(t)-1 for t in (a,b,low,high,h1,h2)]==[26,21,219,287,22,19] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1] and
+                h1[-1]==a[0] and h2[-1]==b[0], "Unexpected Kettlecut trail and old connections")
+        tails=h2[:-1]+b
+        lead=h1[:-1]+a
+        trails=[lead[:-1]+low+tails[-2::-1],tails[:-1]+high[::-1]+lead[-2::-1]]
+        fields.append({"name":"Kettlecut Reach","category":"terrain candidate","realm":"articuno",
+                       "feet":doc["restorationRelic"]["drySpurFromLowerTrail"][-1],"paths":trails,
+                       "newColumns":doc["newColumns"],"archive":KETTLECUT,
+                       "note":"Optional glacial channel and snowy calcite rim between Moraine Intake and Iceglass Relay. Runoff Gauge on the low route."})
+    if slagveil:
+        region="region/r.-2.4.mca"
+        with ZipFile(io.BytesIO(read_pin(slagveil,SLAGVEIL))) as z:
+            require(z.namelist()==[region,"Slagveil-Ravine-Proof.json"],"Unexpected Slagveil artifact")
+            raw=z.read(region)
+            doc=json.loads(z.read("Slagveil-Ravine-Proof.json"))
+        require(doc["source"]==SLAGVEIL_BASE and doc["sourceRegion"]==SLAGVEIL_BEFORE
+                and doc["candidateRegion"]==SLAGVEIL_AFTER and sha(raw)==SLAGVEIL_AFTER
+                and not doc["runtimeEdited"] and doc["priorColumnsChanged"]==0 and region not in overlays,
+                "Slagveil must preserve exact Cistern, Kilnward and older routes")
+        overlays[region]=(raw,SLAGVEIL_BEFORE,doc["nativeAddedBlocks"])
+        a,b,low,high=doc["trails"]
+        require([len(t)-1 for t in (a,b,low,high)]==[62,57,151,349] and
+                a[-1]==low[0]==high[0] and b[-1]==low[-1]==high[-1],
+                "Unexpected Slagveil trail ties")
+        trails=[a[:-1]+low+b[-2::-1],b[:-1]+high[::-1]+a[-2::-1]]
+        fields.append({"name":"Slagveil Ravine","category":"terrain candidate","realm":"moltres",
+                       "feet":doc["sightlines"]["low prospect"]["feet"],"paths":trails,
+                       "newColumns":doc["authoredColumns"],"archive":SLAGVEIL,
+                       "note":"Late Moltres side trail near Blackglass–Ashen Crown. Sheltered prospect in the ash bed or the longer exposed obsidian rim."})
     return overlays, fields, owner, reserve
 
 

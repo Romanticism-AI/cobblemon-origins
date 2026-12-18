@@ -57,7 +57,15 @@ export const OUTWASH_NEW='7e961589b186d4d9999cd3df71fbccd8b188f32734f0524e8145a7
 export const OUTWASH_TRIAL='72b819f9e4a274559aef514a3a07af9ca3bebb96217d6b075b01703e2bc9684d'
 export const OUTWASH_PACK='ORIGINS-Outwash-Maintenance-Survey-OFF.zip'
 export const OUTWASH_SHA='f94315a7a9e52ba582120a6ae47fed1486dc7a30f6f4acf289bef45a0e9ddacf'
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,outwashSurvey=false}) {
+export const KETTLECUT_REGION='region/r.-4.-3.mca'
+export const KETTLECUT_OLD='beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d'
+export const KETTLECUT_NEW='3b63b434bbc971efdc632f921177fb8ed46dc02b8b0cc443f3cad1e7ca90efbe'
+export const KETTLECUT_ZIP='b7bf709e22f0323e7d03a7f8aed18362f05cc45f17beea6330d7e1831b60992f'
+
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false,buckler=false,gustbreak=false,crownTraverse=false,cisternOutwash=false,splitSpillway=false,leegrass=false,outwashSurvey=false,kettlecut=false}) {
+  assert.ok(!kettlecut||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&
+    !slatewake&&!driftglassLee&&!buckler&&!gustbreak&&!crownTraverse&&!cisternOutwash&&!splitSpillway&&!leegrass&&!outwashSurvey),
+    'Kettlecut exact single regional replacement only')
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
@@ -100,8 +108,9 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   if(slatewake||driftglassLee) assert.equal(lineage.regions[SLATEWAKE_REGION],'558dcfab6027e298305cd11d326ae09658df7eccd8667d67b961dd20f0c58e35')
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   if(gustbreak) assert.equal(lineage.regions[GUSTBREAK_REGION],GUSTBREAK_OLD)
+  if(kettlecut) assert.equal(lineage.regions[KETTLECUT_REGION],KETTLECUT_OLD)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),kettlecut&&name===KETTLECUT_REGION?KETTLECUT_NEW:leegrass&&name===LEEGRASS_REGION?LEEGRASS_REGION_SHA:splitSpillway&&name===SPILLWAY_REGION?SPILLWAY_NEW:cisternOutwash&&name===OUTWASH_REGION?OUTWASH_NEW:gustbreak&&name===GUSTBREAK_REGION?GUSTBREAK_NEW:driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')

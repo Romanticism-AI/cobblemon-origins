@@ -116,3 +116,30 @@ Stormlee region and refuses a replacement for Rushwater. The build yields
 Wild hunt nor actual client imagery is shown; the two trails derive from
 the exact terrain. Test the two controls with `--with-leegrass` in the
 offline Chromium probe; the resource-site test remains separate.
+
+### Kettlecut Reach supplement
+
+Pass `--kettlecut EXACT_KETTLECUT_REACH_ZIP` after the Leegrass inputs.
+The new Articuno marker shows two alternate dry lines between older
+Hangingwater Shelves shoulders, including their existing road connectors.
+The Runoff Gauge location is a terrain observation, not an active quest.
+The export measures 801,982 saved top columns: 266,048 Articuno, 262,426
+Zapdos, 255,562 Moltres, and 17,946 neutral/unreserved. This is not visited
+or complete playable area. The real offline Chromium edition passed
+`--with-kettlecut` and the independent nine resource-site checks.
+
+### Slagveil Ravine supplement and route framing
+
+Pass `--slagveil EXACT_ORIGINAL_SLAGVEIL_ZIP` after Kettlecut.
+The optional late-Moltres marker distinguishes the sheltered abandoned
+prospect and exposed obsidian rim; existing Blackglass–Ashen Crown access
+stays intact. Selecting a candidate fits both signed tracks into the
+viewport and shows their actual step counts by solid and dashed style,
+rather than cropping around the marker on a phone. Neither line asserts
+an open quest, unlocked profession or real client movement.
+
+The exact nine-field export measures 817,221 saved top columns:
+266,048 Articuno, 262,426 Zapdos, 270,801 Moltres, and 17,946
+neutral. The coverage counts are not a percentage of playable completion.
+Chromium exercises all nine selections, local canvas and resource sites,
+and complete trail framing on desktop and the Slagveil mobile view.

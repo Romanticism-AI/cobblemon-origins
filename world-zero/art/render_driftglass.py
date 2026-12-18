@@ -55,8 +55,8 @@ def ray(blocks,start,p):
     return None
 
 
-def create_mesh(blocks):
-    coords={};vertices=[];quads=[];colors=[];counts=Counter()
+def create_mesh(blocks, stock_review=None):
+    coords={};vertices=[];quads=[];colors=[];faces=[];counts=Counter()
     for (x,y,z),kind in sorted(blocks.items()):
         if not (BOX[0]<=x<BOX[2] and BOX[1]<=z<BOX[3]):
             continue
@@ -76,6 +76,7 @@ def create_mesh(blocks):
                     vertices.append(xyz(key))
                 indices.append(coords[key])
             quads.append(indices)
+            faces.append((kind,dy))
             # The transform is a proper rotation, so the input face normals
             # retain their handedness. All merged faces remain flat shaded.
             value=1+.016*noise
@@ -94,7 +95,11 @@ def create_mesh(blocks):
     shader=nodes.get('Principled BSDF');shader.inputs['Roughness'].default_value=.95
     mat.node_tree.links.new(attr.outputs['Color'],shader.inputs['Base Color'])
     ob=bpy.data.objects.new('Driftglass Watch | cropped native mca faces',mesh)
-    ob.data.materials.append(mat);bpy.context.collection.objects.link(ob)
+    if stock_review is None:
+        ob.data.materials.append(mat)
+    else:
+        stock_review.assign(mesh,faces)
+    bpy.context.collection.objects.link(ob)
     return counts
 
 

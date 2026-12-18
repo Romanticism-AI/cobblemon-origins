@@ -28,3 +28,20 @@ in-client presentation is claimed.
 
 Exact private overlay SHA-256:
 `1223536f3ff033cbe6f3b4cd509b615680cd8ab7242bc5a68aa87c132e668a38`.
+
+### Matched eye-height terrain reviews
+
+`art/render_leegrass.py` frames the same two signed stances for the
+original shelter and the separate Wind Gauge alternate. The optional
+`--stock-client` input must be the exact official 1.21.1 public asset archive
+(SHA-1 `30c73b1c5da787909b2f73340419fdf13b9def88`). It reads only a
+fixed list of block textures into the disposable Blender process; no game,
+account or resource pack loads and no texture archive is produced.
+
+Each visible voxel receives the protected top/side mapping, nearest
+pixel sampling and a consistent spruce leaf tint. These are review renders
+of native blocks under matching Blender cameras and lights, **not Minecraft
+screenshots**. They do not prove in-game chunk shading, ambient occlusion,
+resource-pack animation, or graphical signoff. Preserve the separate proof
+files, including every used texture digest, and compare the same approach
+on each version; do not treat the Wind Gauge as the variant already walked.

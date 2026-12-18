@@ -69,12 +69,15 @@ def identity(raw):
            'WorldGenSettings','GameRules')
     return dict({k:d[k] for k in names},border={k:v for k,v in d.items() if k.startswith('Border')})
 
-def geom_witnesses(before,after,extra_signed=(),extra_structure=()):
+def geom_witnesses(before,after,extra_signed=(),extra_structure=(),*,extra_palettes=None):
+    extra_palettes=extra_palettes or {}
     @lru_cache(maxsize=64)
     def chunk(cx,cz,old):
         name=f'region/r.{cx//32}.{cz//32}.mca'
         p=records((before if old else after)[name]).get(chunk_key(cx,cz))
         if not p:return {}
+        if name in extra_palettes:
+            return parse_chunk(payload(p),cx,cz,**extra_palettes[name])
         if name in ('region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca'):
             return parse_chunk(payload(p),cx,cz,persistent_spruce=True,
                               extra_dry={'moss_block'} if name=='region/r.4.-2.mca' else ())
@@ -105,7 +108,7 @@ def stage(archive,geometry,proof,cache,config,root):
     return assemble(archive,geometry,cache,config,root)
 
 def assemble(archive,geometry,cache,config,root,*,geometry_pin=GEO,parent=PARENT,region_pins=REGIONS,
-             marker=MARKER,schema='origins/private-five-field-fabric-stage/1',extra_signed=(),extra_structure=()):
+             marker=MARKER,schema='origins/private-five-field-fabric-stage/1',extra_signed=(),extra_structure=(),extra_palettes=None):
     cfg=exact(config,CONFIG)
     need(json.loads(cfg)['enableSpawning'] is False,'Cobblemon spawning must stay disabled')
     with ZipFile(geometry) as g, ZipFile(archive) as a:
@@ -120,7 +123,7 @@ def assemble(archive,geometry,cache,config,root,*,geometry_pin=GEO,parent=PARENT
         pack_hashes=json.loads(a.read('Trial-Verification.json'))['pack_sha256']
         rawlevel=a.read(WORLD+'/level.dat')
         need(sha(rawlevel)==LEVEL and len(pack_hashes)==18 and 'ORIGINS-Field-Signs-OFF.zip' in pack_hashes,'not the full approved canonical Fabric save')
-        checks=geom_witnesses(before,after,extra_signed,extra_structure)
+        checks=geom_witnesses(before,after,extra_signed,extra_structure,extra_palettes=extra_palettes)
         world_identity=identity(rawlevel)
         need(world_identity['GameRules'].get('doMobSpawning')=='false'
              and world_identity['WorldGenSettings']['seed']==0,'unexpected MobSpawning or held world identity')

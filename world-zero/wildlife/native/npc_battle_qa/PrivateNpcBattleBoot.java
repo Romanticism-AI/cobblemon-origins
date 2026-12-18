@@ -1,6 +1,7 @@
 package origins.nativeproof;
 
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.cobblemon.mod.common.api.storage.party.NPCPartyStore;
 import com.cobblemon.mod.common.entity.npc.NPCEntity;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -72,7 +73,13 @@ public final class PrivateNpcBattleBoot implements DedicatedServerModInitializer
             if (mon.getMoveSet().getMoves().isEmpty() || mon.getCurrentHealth()<=0) {
                 throw new IllegalStateException("stock species does not have a valid healthy battle set");
             }
-            npc.getParty().set(0,mon);
+            var party=new NPCPartyStore(npc);
+            party.set(0,mon);
+            party.initialize();
+            npc.setParty(party);
+            if (party.getNpc()!=npc || npc.getParty()!=party || party.occupied()!=1) {
+                throw new IllegalStateException("stock party is not bound to the exact native NPC");
+            }
             if (!world.method_8649(npc)) throw new IllegalStateException("real server entity refused");
             return npc;
         } catch(RuntimeException e) { npc.method_31472(); throw e; }

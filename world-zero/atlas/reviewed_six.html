@@ -90,15 +90,23 @@ function draw(){
  });
 }
 function fit(){s=Math.min((w-70)/W,(h-65)/H);s=Math.max(s,.015);x=(w-W*s)/2;y=(h-H*s)/2;draw()}
-function size(){w=c.clientWidth;h=c.clientHeight;let d=devicePixelRatio;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);fit()}
+function size(){w=c.clientWidth;h=c.clientHeight;let d=devicePixelRatio;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);if(selected?.paths){fitTrails(selected);draw()}else fit()}
 function zoom(f,u=w/2,v=h/2){const n=Math.max(.025,Math.min(14,s*f));x=u-(u-x)*n/s;y=v-(v-y)*n/s;s=n;draw()}
 function centre(feet,minScale){const [a,,z]=feet;s=Math.max(minScale,s);x=w/2-(a-X+.5)*s;y=h/2-(z-Z+.5)*s}
+function fitTrails(p){
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ for(const [a,,z] of [p.feet,...p.paths.flat()]){left=Math.min(left,a);right=Math.max(right,a);top=Math.min(top,z);bottom=Math.max(bottom,z)}
+ const pad=Math.min(48,w/5,h/5);
+ s=Math.min(3.7,(w-2*pad)/(right-left+1),(h-2*pad)/(bottom-top+1));
+ x=w/2-((left+right)/2-X+.5)*s;
+ y=h/2-((top+bottom)/2-Z+.5)*s;
+}
 function select(p){
- selected=p;centre(p.feet,p.category==='resource'?2.8:1.1);
+ selected=p;if(p.paths)fitTrails(p);else centre(p.feet,p.category==='resource'?2.8:1.1);
  const [a,b,z]=p.feet;
  $('detail').textContent=p.name+' · '+a+' / '+b+' / '+z+(p.category==='resource'?
   ' · '+p.site+' · '+p.field+' · '+p.profession+' · '+p.detail+' Surveyed work stance, not live availability.':
-  p.note?' · '+p.note+' · '+p.newColumns.toLocaleString()+' additional saved columns · solid / dashed: alternate trails':'');
+  p.note?' · '+p.note+' · '+p.newColumns.toLocaleString()+' additional saved columns'+(p.paths?' · solid '+(p.paths[0].length-1)+' / dashed '+(p.paths[1].length-1)+' steps in grounded-trail geometry':''):'');
  draw();
 }
 function selectCluster(entry){
