@@ -62,6 +62,7 @@ const MODES = Object.freeze({
   archiveBorderParityOnly: '--archive-border-parity-only',
   foldedSlateBorderOnly: '--folded-slate-border-only',
   frostironTrainingOnly: '--frostiron-training-only',
+  frostironRecoveryOnly: '--frostiron-recovery-only',
   forgeTrainingOnly: '--forge-training-only',
   forgeSampleOnly: '--forge-sample-only',
   mixedWorkshopOnly: '--mixed-workshop-only',
@@ -88,6 +89,7 @@ const MODES = Object.freeze({
   reviewedSixNativeOnly: '--reviewed-six-native-geometry-only',
   reviewedOverlayPlayOnly: '--reviewed-five-overlay-play-only',
   crownTraverseOnly: '--ashen-crown-traverse-only',
+  waterworksOnly: '--articuno-waterworks-only',
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',
   rogueSidestepOnly: '--rogue-sidestep-only',
@@ -103,7 +105,7 @@ export function parseScenario(args) {
     && (args.length === 2 || (focused && SCENARIOS.includes(mode))),
     'run.mjs FRESH_FIXTURE REPORT_JSON [' + SCENARIOS.join('|') + ']')
   const flags = Object.fromEntries(Object.entries(MODES).map(([key, option]) => [key, mode === option]))
-  flags.forgeTrainingOnly ||= flags.frostironTrainingOnly
+  flags.forgeTrainingOnly ||= flags.frostironTrainingOnly || flags.frostironRecoveryOnly
   flags.forgeSampleOnly ||= flags.forgeTrainingOnly
   flags.archiveHikeOnly ||= flags.archiveFullZapdosHikeOnly || flags.archiveFullMoltresHikeOnly || flags.archiveFullArticunoHikeOnly
   flags.shorePithOnly ||= flags.shoreCookPracticeOnly

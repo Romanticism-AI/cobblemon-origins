@@ -8,6 +8,7 @@ from run_private_nine_fields_fabric import inspect_stage, PIN as STAGE
 from stage_private_nine_fields_fabric import GEO
 from run_private_twelve_fields_fabric import inspect_stage as inspect_twelve, PIN as TWELVE_STAGE
 from stage_private_twelve_fields_fabric import GEO as TWELVE_GEO
+from run_alpha_onboarding_headless import ALL, ABSENT_OBJECTIVE
 from stage_private_five_fields_fabric import exact, need, sha
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -40,6 +41,8 @@ class Review:
 
 
 E='qa/gameplay/evidence/'
+TWELVE_NATIVE_PATH=E+'Twelve-Fields-Fabric-Zero-Client.json'
+TWELVE_NATIVE_SHA='abc4c2106c924157a79ea35f6ceb368a83630a3b80d6a9bd4772eee474ba1595'
 REVIEWED=(
     Review('sealed',E+'Nine-Fields-Fabric-Zero-Client.json','10339022661ea6674480c395e33912008cbadd232d2fb696c67461c44bfd53e3',
            'fabric_no_client','exactTargetCanonicalPacks','fabric_boot_and_signed_loaded_blocks'),
@@ -154,6 +157,39 @@ def verify_twelve_stage(staged):
          'historical command-spawn regions do not match the Twelve Fields bytes')
 
 
+def validate_twelve_native(d,staged):
+    need(d['schema']=='origins/private-twelve-fields-fabric-sealed/1'
+         and d['stageSha256']==TWELVE_STAGE and d['geometrySha256']==TWELVE_GEO
+         and d['sourceZipSha256']==SOURCE and d['changedRegions']==staged['changedRegions'],
+         'Twelve Fields native receipt is not for the exact target terrain and preflight')
+    need(type(d['joinedPlayers']) is int and d['joinedPlayers']==0
+         and all(d[key] is True for key in ('onlineMode','whitelistEnforced','loopbackOnly','noRconOrQuery',
+                                            'eulaRemoved','preflightUnchanged'))
+         and all(d[key] is False for key in ('authenticatedLoginVerified','gameplayVerified','publicDeployment',
+                                             'optionalPacksLoaded','wildActions')),
+         'native receipt is outside the zero-client closed scope')
+    need(len(d['rounds'])==1,'expected one exact closed run')
+    r=d['rounds'][0]
+    need(type(r['enrolledClients']) is int and r['enrolledClients']==0
+         and all(r[key] is True for key in ('allDimensionsSaved','cleanExit','canonicalPacksUnchanged',
+                                            'noLeakedChunkTickets','worldIdentityPreserved')),
+         'native receipt lacks clean save or closed zero-player state')
+    packs=r['actualEnabledCanonicalPacks']
+    need(len(packs)==18 and set(packs)==set(staged['canonicalPacks']),'wrong native canonical pack census')
+    gates=r['gates']
+    absent={f'{who}/{objective}' for who,objective in ABSENT_OBJECTIVE}|{'#skinning/owrp_gate'}
+    need(len(gates)==35 and set(gates)=={f'{who}/{objective}' for who,objective in ALL}
+         and all(value is None if name in absent else type(value) is int and value==0
+                 for name,value in gates.items()),'missing or unexpectedly armed native gate')
+    loaded=r['loadedWitnesses']
+    expected={name:dict(plan,loadedAndExact=True) for name,plan in staged['signedWitnesses'].items()}
+    need(len(loaded)==58 and loaded==expected,'58 signed block witnesses must be observed live without substitution')
+    return dict(source=TWELVE_NATIVE_PATH,sha256=TWELVE_NATIVE_SHA,tier='fabric_no_client',
+                countsAsAuthenticated=authority('fabric_no_client'),nativeBootVerified=True,
+                joinedPlayers=0,enrolledClients=0,allDimensionsSaved=True,cleanExit=True,noLeakedChunkTickets=True,
+                canonicalPacksObserved=len(packs),signedWitnessesObservedLive=len(loaded),closedGatesObservedLive=len(gates))
+
+
 def report(root=ROOT,staged=None,*,candidate=NINE,stage_path=None,cache_path=None):
     if candidate==TWELVE:
         need(staged is None and stage_path is not None and cache_path is not None,
@@ -190,17 +226,17 @@ def report(root=ROOT,staged=None,*,candidate=NINE,stage_path=None,cache_path=Non
     unmet['rooted_dungeon_battles']={'status':'UNMET','requires':'real rooted authenticated player or party clears for all reviewed milestones',
                                     'dungeons':bosses}
     if candidate==TWELVE:
-        unmet['exact_candidate_live_boot']={
-            'status':'UNMET','requires':'actual sealed boot and clean all-dimensions save of exact Twelve Fields with all 58 loaded block witnesses and current OFF-gate observations; static manifest is not a live roster'}
+        exact_boot=json.loads(exact(root/TWELVE_NATIVE_PATH,TWELVE_NATIVE_SHA))
+        compatibility=validate_twelve_native(exact_boot,staged)
         return {'schema':'origins/private-alpha-readiness/1','ready':False,
                 'target':{'id':'exact-twelve-fields-canonical-private','sealedStageSha256':TWELVE_STAGE,
                           'geometrySha256':TWELVE_GEO,'baselineSha256':SOURCE,
                           'canonicalPackSetSha256':CANONICAL_PACKSET,'cobblemonSha256':COBBLEMON,
                           'pristineRuntimeRechecked':True},
-                'exactTargetDryOnly':{'signedWitnessesPlanned':58,'signedWitnessesObservedLive':0,
-                                      'nativeBootVerified':False,'closedGatesObservedLive':False,
-                                      'changedRegions':10,'unchangedRegions':32,'canonicalPacks':18,
-                                      'emptyWhitelist':True,'optionalPacks':False},
+                'exactTargetPristineReview':{'signedWitnessesPlanned':58,'changedRegions':10,
+                                             'unchangedRegions':32,'canonicalPacks':18,
+                                             'emptyWhitelist':True,'optionalPacks':False},
+                'exactTargetNativeCompatibility':compatibility,
                 'historicalPartial':preview,
                 'excludedHistoricalProofs':{
                     'sealed':'different Nine Fields revision; no gate states or loaded observations inherited',

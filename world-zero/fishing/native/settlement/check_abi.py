@@ -14,9 +14,10 @@ from check_reel_abi import FABRIC, MODULE, SERVER, need
 import check_reel_abi as reel_abi
 
 
-def check(server,cobblemon,libraries,jdk,fabric=None):
+def check(server,cobblemon,libraries,jdk,kotlin,fabric=None):
     exact(server,SERVER)
     exact(cobblemon,COBBLEMON)
+    exact(kotlin,"1a3dd1a77a39b7484331fcfbb52e41d2fb25eb8468fdd8096f74c244df084496")
     def abi(path,klass):
         return subprocess.check_output([str(jdk/'javap'),'-c','-p','-classpath',str(path),klass],
                                        text=True,timeout=20)
@@ -29,8 +30,8 @@ def check(server,cobblemon,libraries,jdk,fabric=None):
     need(remove,'aconst_null','method_36210:')
     need(owner_bind,'method_6947:','field_7513:')
     with TemporaryDirectory(prefix='origins-reel-settlement-') as out:
-        files=[*HERE.glob('*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
-        jars=[server,cobblemon,*libraries.rglob('*.jar')]
+        files=[*HERE.glob('*.java'),*HERE.glob('store/*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
+        jars=[server,cobblemon,kotlin,*libraries.rglob('*.jar')]
         if fabric:
             reel_abi.check(fabric,server,libraries,jdk)
             exact(fabric,FABRIC)
@@ -41,6 +42,7 @@ def check(server,cobblemon,libraries,jdk,fabric=None):
             files.append(HERE.parent/'FabricFrostpineReel.java')
         else:
             files.remove(HERE/'FrostpineScopedSettlementCallback.java')
+            files.remove(HERE/'MeltwaterReadyPublisher.java')
         subprocess.run([str(jdk/'javac'),'-proc:none','-Werror','-Xlint:all,-classfile','--release','21',
             '-cp',':'.join(map(str,jars)),'-d',out,*map(str,sorted(files))],check=True,timeout=35)
         entry=abi(out,'origins.fishing.FrostpineReelSettlement$PreparedCall')
@@ -67,12 +69,27 @@ def check(server,cobblemon,libraries,jdk,fabric=None):
             need(native_guard,'placementStillClear','getStandardForm','method_8333')
             if any(term in native_guard for term in ('createEntity','method_8649','method_6957','giveItem')):
                 raise ValueError('readiness must remain read only')
-    return {'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,
+        spawned=abi(out,'origins.fishing.MeltwaterF005Spawn')
+        need(spawned,'claimNativeSpawn','placementStillClear','getStandardForm','isUncatchable',
+             'method_18854','method_14190','method_8649','method_8587','method_31472')
+        if any(word in spawned for word in ('method_6957','executeCommand','giveItem','EVENT','FileChannel','method_5977','method_5875')):
+            raise ValueError('provider may only attempt its single scoped wild insertion')
+        durability=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.PrivateMeltwaterLeaseServiceTest'],
+                                     text=True,timeout=25)
+        window=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.MeltwaterReadyWindowTest'],
+                                     text=True,timeout=10)
+        if fabric:
+            publisher=abi(out,'origins.fishing.MeltwaterReadyPublisher')
+            need(publisher,'onAuthenticatedAdventure','method_14602','owz_realm','owpa_home','owz_entry_safe',
+                 'readyFromNative','publish','request','burnOnce','disconnected')
+            if any(term in publisher for term in ('createEntity','method_8649','method_6957','executeCommand','giveItem','EVENT','FileChannel')):
+                raise ValueError('publisher may only observe and enqueue immutable native facts')
+    return {'publisherWindowTests':window.strip(),'typedPublisherNotRegistered':fabric is not None,'durableJoinTests' :durability.strip(),'nativeProviderCompiledNotRun':True,'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,
             'serverBooted':False,'spawnOrReward':False,'tests':test.strip(),'handoffTests':handoff.strip(),'scopedCallbackCompile':fabric is not None}
 
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
-    for arg in ('server','cobblemon','libraries','jdk'): p.add_argument('--'+arg,required=True,type=Path)
+    for arg in ('server','cobblemon','libraries','jdk','kotlin'): p.add_argument('--'+arg,required=True,type=Path)
     p.add_argument("--fabric",type=Path)
     print(json.dumps(check(**vars(p.parse_args())),indent=2))

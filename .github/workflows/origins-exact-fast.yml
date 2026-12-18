@@ -18,6 +18,8 @@ on:
       - '.github/actions/origins-exact-inputs/**'
       - 'world-zero/qa/gameplay/**'
       - 'world-zero/qa/verify_with_minecraft.py'
+      - 'world-zero/combat/private_priest_aid.py'
+      - 'world-zero/combat/private_priest_aid_talent.py'
 permissions:
   contents: read
   actions: read
@@ -32,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: ${{ fromJSON(inputs.extended && '["sanctuaries","alchemist","natural-bite"]' || '["hunter","frostpine","workshops","archive","border-parity","meltwater"]') }}
+        case: ${{ fromJSON(inputs.extended && '["sanctuaries","alchemist","natural-bite"]' || '["hunter","frostpine","workshops","archive","border-parity","meltwater","priest-l4"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,6 +87,14 @@ jobs:
             border-parity) script=test_archive_border_parity.sh ;;
             sanctuaries) script=test_all_sanctuary_obstructions.sh ;;
             alchemist) script=test_advanced_alchemist.sh ;;
+            priest-l4)
+              proof=world-zero/qa/gameplay/fixtures/Stillwing-Canonical-Arrival-Proof.json
+              echo "3d3a3cb2f405d6c983b935a2a328b9cbfe88d4619c9c22c98e3a4b964ab52317  $proof" | sha256sum --check
+              python3 world-zero/combat/private_priest_aid_talent.py --proof "$proof" --output "$d/ORIGINS-Private-Priest-L4-OFF.zip"
+              bash world-zero/qa/gameplay/test_priest_l4_aid.sh \
+                "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/ORIGINS-Private-Priest-L4-OFF.zip" \
+                "$d/$SCENARIO-evidence.json" "$d/server.jar" --accept-eula-for-this-fixture
+              exit 0 ;;
             natural-bite)
               bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh                 "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/$SCENARIO-evidence.json" "$d/server.jar"                 "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture --natural-bite
               exit 0 ;;

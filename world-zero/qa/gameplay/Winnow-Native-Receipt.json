@@ -1,0 +1,260 @@
+{
+  "schema": "origins/winnow-scoped-native-proof/1",
+  "artifacts": {
+    "verifiedReceiptSha256": "c40c2aff6ada72d9e494a747cb1c3fb40ef0b202c21303df160d6f34e80d9d55",
+    "verifiedLogSha256": "e1f5763efa8a555448b844917177449b35da97a6a25e651dbb073e169a48e31a",
+    "exactDryPreflightSha256": "6fb95fe0b7f0994e9f32aba41ddd106e1fd299b8d4f8b460f9f950af78619297"
+  },
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "terrainArchiveSha256": "2ec22758b8b70df80a54c7b7806f9c91698282fa7b2c17ae6da9ac13c97ec25d",
+  "terrainCandidateZipSha256": "e6e02ae3d3131e2945f4090d758869129864cb9e9a1935d4347fd7b923bf553b",
+  "changedRegion": "region/r.-3.-2.mca",
+  "changedRegionSha256": "6c87c59c07cba03d37febba0b3e7c5104bac99472c3bccb768ba11d068d08154",
+  "regionsChangedVsTen": 1,
+  "regionsUnchangedVsTen": 41,
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "scope": "winnow-walk-only",
+  "checks": {
+    "winnow": {
+      "realm": "articuno",
+      "setupTeleport": [
+        -1486.5,
+        93,
+        -586.5
+      ],
+      "outward": {
+        "walkedCells": 194,
+        "walkedEdges": 193,
+        "jumps": 17,
+        "serverMarkers": [
+          36,
+          89,
+          158,
+          193
+        ]
+      },
+      "returned": {
+        "walkedCells": 272,
+        "walkedEdges": 271,
+        "jumps": 30,
+        "serverMarkers": [
+          35,
+          95,
+          108,
+          168,
+          235,
+          271
+        ]
+      },
+      "forcedCorrections": 0,
+      "profileBefore": [
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "profileAfter": [
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "scope": "Moraine Shelf Seam to Winnow ice recess outward, higher woodline return; no sanctuary journey, progression or reward",
+      "gatesBefore": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "gatesAfter": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "visited": {
+        "outbound:-1487,93,-587": [
+          -1486.5,
+          93,
+          -586.5
+        ],
+        "outbound:-1501,87,-609": [
+          -1500.4987195628066,
+          87,
+          -608.6301833058706
+        ],
+        "outbound:-1482,83,-643": [
+          -1481.273252475113,
+          83,
+          -642.458248789384
+        ],
+        "outbound:-1453,87,-603": [
+          -1452.5002671554428,
+          87,
+          -602.3562011123806
+        ],
+        "outbound:-1464,93,-579": [
+          -1463.6894895594899,
+          93,
+          -578.4186798937349
+        ],
+        "return:-1464,93,-579": [
+          -1463.6894895594899,
+          93,
+          -578.4186798937349
+        ],
+        "return:-1453,87,-603": [
+          -1452.4995641584944,
+          87,
+          -602.6777893228485
+        ],
+        "return:-1465,102,-650": [
+          -1464.7242645426604,
+          102,
+          -649.4544336676106
+        ],
+        "return:-1501,87,-609": [
+          -1500.5825612784895,
+          87,
+          -608.2937395236521
+        ],
+        "return:-1487,93,-587": [
+          -1486.2951831874022,
+          93,
+          -586.5052531632355
+        ]
+      },
+      "rays": {
+        "shadow-of-the-berm": {
+          "feet": [
+            -1481.273252475113,
+            83,
+            -642.458248789384
+          ],
+          "eye": [
+            -1481.273252475113,
+            84.62,
+            -642.458248789384
+          ],
+          "target": [
+            -1463,
+            87,
+            -639
+          ],
+          "aim": [
+            -1462.5,
+            87.5,
+            -638.5
+          ],
+          "awayAim": [
+            -1500.0465049502259,
+            84.54,
+            -646.416497578768
+          ],
+          "material": "stone",
+          "positiveRotation": [
+            -78.149994,
+            -8.55
+          ],
+          "negativeRotation": [
+            101.85,
+            0.3
+          ],
+          "actualFirstHit": {
+            "position": [
+              -1463,
+              87,
+              -639
+            ],
+            "material": "stone"
+          },
+          "awayFirstHit": {
+            "position": [
+              -1484,
+              84,
+              -644
+            ],
+            "material": "tuff"
+          },
+          "firstHit": true,
+          "lookAwayRejected": true
+        },
+        "windline": {
+          "feet": [
+            -1464.7242645426604,
+            102,
+            -649.4544336676106
+          ],
+          "eye": [
+            -1464.7242645426604,
+            103.62,
+            -649.4544336676106
+          ],
+          "target": [
+            -1478,
+            101,
+            -649
+          ],
+          "aim": [
+            -1477.5,
+            101.5,
+            -648.5
+          ],
+          "awayAim": [
+            -1451.9485290853208,
+            103.54,
+            -650.4088673352212
+          ],
+          "material": "spruce_leaves",
+          "positiveRotation": [
+            85.8,
+            9.45
+          ],
+          "negativeRotation": [
+            -94.20001,
+            0.3
+          ],
+          "actualFirstHit": {
+            "position": [
+              -1478,
+              101,
+              -649
+            ],
+            "material": "spruce_leaves"
+          },
+          "awayFirstHit": null,
+          "firstHit": true,
+          "lookAwayRejected": true
+        }
+      },
+      "economyBefore": {
+        "items": [],
+        "vanillaXP": 0
+      },
+      "economyAfter": {
+        "items": [],
+        "vanillaXP": 0
+      },
+      "entryGatesDisarmed": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 3074,
+      "allDimensionsSaved": true
+    }
+  ]
+}

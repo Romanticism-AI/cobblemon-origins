@@ -42,10 +42,12 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
     private final FrostpineReelSettlement settlement;
     private final ManagedHost encounterHost;
     private final F005ManagedHandoff handoff;
+    private final MeltwaterF005Spawn spawn;
     private Frame active;
 
-    private FrostpineScopedSettlementCallback(PrivateHost host, Field connection,ManagedHost encounterHost) {
+    private FrostpineScopedSettlementCallback(PrivateHost host, Field connection,ManagedHost encounterHost,MeltwaterF005Spawn spawn) {
         this.host=host;
+        this.spawn=spawn;
         this.connection=connection;
         this.encounterHost=encounterHost;
         this.handoff=new F005ManagedHandoff(encounterHost!=null);
@@ -62,12 +64,18 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
     static UseItemCallback candidateOnly(boolean armed, PrivateHost host) throws ReflectiveOperationException {
         if(!armed) return (actor,world,hand)->class_1271.method_22430(actor.method_5998(hand));
         return new FrostpineScopedSettlementCallback(Objects.requireNonNull(host),
-                                                    FabricFrostpineReel.exactConnectionField(),null);
+                                                    FabricFrostpineReel.exactConnectionField(),null,null);
     }
     static UseItemCallback managedCandidateOnly(boolean armed,ManagedHost host) throws ReflectiveOperationException {
         if(!armed) return candidateOnly(false,null);
         return new FrostpineScopedSettlementCallback(Objects.requireNonNull(host),
-                                                     FabricFrostpineReel.exactConnectionField(),host);
+                                                     FabricFrostpineReel.exactConnectionField(),host,null);
+    }
+    static UseItemCallback managedSpawnCandidateOnly(boolean armed,ManagedHost host,MeltwaterF005Spawn spawn)
+            throws ReflectiveOperationException {
+        if(!armed) return candidateOnly(false,null);
+        return new FrostpineScopedSettlementCallback(Objects.requireNonNull(host),
+            FabricFrostpineReel.exactConnectionField(),host,Objects.requireNonNull(spawn));
     }
     private F005ManagedHandoff.Gateway gateway(Frame frame) {
         return new F005ManagedHandoff.Gateway() {
@@ -77,6 +85,10 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
             }
             @Override public F005ManagedHandoff.Reservation takePreviouslyCommitted(ReelSettlement.Key key) {
                 return encounterHost.takeCommittedMeltwaterLease(frame.owner(),frame.world(),frame.hook(),frame.tick());
+            }
+            @Override public void offerExact(F005ManagedHandoff.Offer offer) {
+                if(spawn!=null) spawn.accept(offer);
+                else F005ManagedHandoff.Gateway.super.offerExact(offer);
             }
             @Override public void offer(ReelSettlement.Key key,F005ManagedHandoff.Reservation lease) {
                 encounterHost.onMeltwaterAuthorization(frame.owner(),frame.world(),frame.hook(),lease);
@@ -111,6 +123,8 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
                 || FrostpineNativeBite.readCurrent(owner,hook)!=FrostpineBiteState.READY_TO_REEL) return pass;
         var frame=new Frame(owner,level,hook,hand,stack,level.method_8503().method_3780());
         if(!scope(frame)) return pass;
+        // A consumed one-shot is not a retry and cannot fall through to Vanilla fish payout.
+        if(spawn!=null&&!spawn.available(level)) return class_1271.method_22431(stack);
         active=frame;
         try {
             var prepared=settlement.prepare(frame,owner,level,hook);

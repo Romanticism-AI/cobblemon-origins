@@ -97,6 +97,17 @@ final class PrivateMeltwaterLeaseServiceTest {
                 var grant=service.take(available);
                 ok(grant!=null&&grant.bobber().equals(available.bobber())&&grant.actor().equals(ACTOR)
                     &&grant.tick()==720&&grant.site().equals("lower_meltwater_pocket"),"one precise immutable site claim");
+                var key=new ReelSettlement.Key(new Object(),WORLD,available.owner(),HOOK,new Object(),720,ACTOR,available.bobber());
+                var equalButForeign=new F005ManagedHandoff.Reservation(DEPLOY,available.bobber(),ACTOR,grant.site(),720);
+                ok(!service.claimNativeSpawn(equalButForeign,key),"forged equivalent receipt never joins");
+                var staleKey=new ReelSettlement.Key(key.server(),WORLD,available.owner(),HOOK,key.frame(),721,ACTOR,key.bobber());
+                ok(!service.claimNativeSpawn(grant,staleKey),"stale tick cannot consume exact lease");
+                var wrongHook=new ReelSettlement.Key(key.server(),WORLD,available.owner(),new Object(),key.frame(),720,ACTOR,key.bobber());
+                ok(!service.claimNativeSpawn(grant,wrongHook),"detached native hook with original UUID refused");
+                ok(service.claimNativeSpawn(grant,key)&&!service.claimNativeSpawn(grant,key),"durable join once, no replay");
+                ok(service.stillClaimedForSpawn(grant,key)&&!service.stillClaimedForSpawn(grant,staleKey),"fresh recheck only");
+                service.publish(null);
+                ok(!service.stillClaimedForSpawn(grant,key),"revocation before insertion blocks");
                 ok(service.take(available)==null&&!service.burnOnce(available),"same frame replay");
             }
             // A trailing interrupted record is never silently ignored, compacted, or repaired.

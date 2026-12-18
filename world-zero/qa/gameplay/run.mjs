@@ -19,6 +19,7 @@ import {slatewakeBasinWalk,verifySlatewakeTread} from './slatewake_basin_walk.mj
 import {verifyPrivateThree,requireThreeWalks} from './private_three_walks.mjs'
 import {kilnwardFumaroleWalk,verifyKilnwardTread} from './kilnward_fumarole_walk.mjs'
 import {frostironTraining} from './frostiron_training_trial.mjs'
+import {frostironRecovery,recoveryRejoin,verifyRecoveryPacks,PACK as FROSTIRON_RECOVERY_PACK} from './frostiron_recovery_trial.mjs'
 import {prepareShorePith,shorePithTrial} from './shore_pith_trial.mjs'
 import { forgeTraining,forgeTrainingRejoin } from './forge_training_trial.mjs'
 import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
@@ -86,6 +87,7 @@ import { prepareFrostpineWetFixture, frostpineWetDryApproach } from './frostpine
 import { frostpineSurfaceMarker } from './frostpine_surface_marker.mjs'
 import { frostpineRodBaseline } from './frostpine_rod_baseline.mjs'
 
+import { verifyWaterworks,waterworksNative,PACK as WATERWORKS_PACK } from './waterworks_native.mjs'
 import { whiteoutPair, whiteoutEarnLevel, whiteoutClosedControl } from './whiteout_pair.mjs'
 
 import { cinderlineLostSurvey } from './cinderline_lost_survey.mjs'
@@ -110,9 +112,9 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   fulgarOnly, reedglassGangboardOnly, stormcutOnly, ashfordShaleOnly, galespineSpallOnly, zapdosExpeditionOnly, safePoulticeOnly, poulticeUseOnly, zapdosServiceOnly, advancedAlchemistOnly,
   riftOnly, wildWarningMockOnly, warriorOnly, alphaRosterOnly,
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
-  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
+  archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, frostironRecoveryOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
-  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
+  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
@@ -134,6 +136,17 @@ const usesRimefold=rimefoldOnly||twoBanksOnly||threeExpansionsOnly, usesSplitree
 const usesKilnward=kilnwardOnly||threeExpansionsOnly
 const nativeMarkerExists=n=>{
   try { lstatSync(input(n));return true } catch(e) {if(e.code!=='ENOENT')throw e;return false}
+}
+const waterworksPlan=verifyWaterworks({selected:waterworksOnly,rootHash:hash,world,exists:nativeMarkerExists,
+  read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
+if(waterworksOnly) {
+  if(process.env.ORIGINS_WATERWORKS_DRY==='1') {
+    console.log(JSON.stringify({privateWaterworksDry:true,geometry:waterworksPlan.geometry,base:hash,
+      exactRegions:Object.keys(waterworksPlan.regions).length,exactVanillaPacks:Object.keys(waterworksPlan.packs).length,
+      waterworksPack:waterworksPlan.pack,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_WATERWORKS_EULA,'fixture-approved','explicit approval of this disposable native fixture required')
 }
 const blackglassLatchPlan=verifyBlackglassLatch({selected:blackglassLatchOnly,source:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
@@ -223,7 +236,16 @@ if(combinedMoltres) {
 const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
 const frostironPackPath=input(`${world}/datapacks/ORIGINS-Private-Frostiron-Training-OFF.zip`)
-if(frostironTrainingOnly) {
+if(frostironRecoveryOnly) {
+  assert.equal(process.env.ORIGINS_RECOVERY_DISPOSABLE_EULA,'explicitly-accepted', 'separate disposable-instance EULA authorization required')
+  const packs=`${world}/datapacks`
+  assert.equal(FROSTIRON_RECOVERY_PACK,'ORIGINS-Private-Frostiron-Training-OFF.zip')
+  verifyRecoveryPacks({source:hash,names:readdirSync(input(packs)),read:n=>{
+    const p=input(`${packs}/${n}`)
+    assert.ok(lstatSync(p).isFile(),'exact regular recovery pack required')
+    return readFileSync(p)
+  }})
+} else if(frostironTrainingOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(frostironPackPath)).digest('hex'),
     'bba08d0befcfff7ab53fd2bb4dca42c7da9a6030a8404c77f2c61653a898cfc4')
@@ -911,6 +933,12 @@ const transportDiagnostics = protocolDiagnostics()
 let success = false
 try {
   await consoleLine(0, l => /Done \([\d.]+s\)!/.test(l), 'official server startup', 120000)
+  if (waterworksOnly) {
+    const from=lines.length
+    command('datapack list enabled')
+    await consoleLine(from,l=>l.includes('data pack')&&l.includes('file/'+WATERWORKS_PACK),
+      'exact optional Waterworks pack enabled in this disposable save',5000)
+  }
   if (whiteoutPairOnly) {
     const from = lines.length
     command('datapack list enabled')
@@ -1195,12 +1223,14 @@ try {
     receipt.checks.forgeSample=await forgeSample({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,
       logIndex:()=>lines.length})
     if(forgeTrainingOnly) {
-      receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length})
+      receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length,capacityControl:!frostironRecoveryOnly})
       if(frostironTrainingOnly) receipt.checks.frostiron=await frostironTraining({...ctx,bot:leader.bot,rival:witness.bot})
+      if(frostironRecoveryOnly) receipt.checks.frostironRecovery=await frostironRecovery({...ctx,bot:leader.bot,rival:witness.bot})
       await quitBot(leader.bot,leader.bot.username)
       const again=joinBot(leader.bot.username)
       await again.awaiting(()=>again.spawned(),'qualified owner reconnected')
       receipt.checks.forgeTraining.rejoin=await forgeTrainingRejoin({...ctx,bot:again.bot})
+      if(frostironRecoveryOnly) receipt.checks.frostironRecovery.rejoin=await recoveryRejoin({...ctx,bot:again.bot})
       await quitBot(again.bot,again.bot.username)
       await quitBot(witness.bot,witness.bot.username)
       command('function origins_private_forge_shelf:operator/disarm')
@@ -1932,6 +1962,17 @@ try {
       ...await crownTraverse({...ctx,holder:held.bot,runner:running.bot,rows:crownRows})}
     for(const b of [held.bot,running.bot]) await quitBot(b,b.username)
   }
+  if(waterworksOnly) {
+    const actor=await adopt(...realms[0])
+    const {bot}=actor
+    const ctx={command,score,enable,check:assert.ok,waitUntil,confirmStance,verifyFloor:verifySurveyFloor}
+    const paid=await professionTalent({...ctx,bot,capacityControl:false,talentControl:false,waitForRegrowth:true})
+    receipt.checks.articunoWaterworks={geometrySha256:waterworksPlan.geometry,
+      packSha256:waterworksPlan.pack,paidQualification:paid}
+    Object.assign(receipt.checks.articunoWaterworks,await waterworksNative({...ctx,bot,plan:waterworksPlan,
+      logIndex:()=>lines.length,consoleLine,entryRearm:armEntry}))
+    await quitBot(bot,bot.username)
+  }
   if (whiteoutPairOnly) {
     receipt.scope = 'whiteout-local-articuno-survey-no-dungeon-authority'
     const first = await adopt(...realms[0])
@@ -2340,6 +2381,14 @@ try {
   if(cookFieldOnly) assert.ok(receipt.checks.shorePith?.fieldProvision?.twoAuthenticCakesSpent,'field provision scope requires paid native casts')
   if(shorePithOnly) assert.equal(receipt.checks.shorePith?.cakesIssued,shoreCookPracticeOnly?4:1,"shore-Pith scope requires native stock and Cake checks")
   if(frostironTrainingOnly) assert.equal(receipt.checks.frostiron?.privateIngotSpent,1,"exact Frostiron mode requires native maintenance")
+  if(frostironRecoveryOnly) {
+    const r=receipt.checks.frostironRecovery
+    assert.equal(r?.earnedOresBeforeRecovery,6)
+    assert.equal(r?.ordinaryHandoffToRival,3)
+    assert.equal(r?.authenticQ2Spent,2)
+    assert.equal(r?.newOwnedOres,2)
+    assert.ok(r?.rejoin?.persistentPaidOwner&&r?.rejoin?.persistentAxeReserve&&r?.rejoin?.persistentNewOre)
+  }
   if(mageFocusOnly) assert.ok(receipt.checks.mageFocus?.choicesPersistedOnRejoin&&receipt.checks.mageFocus?.cooldownPersistedWhileDisabled,"exact Mage scope requires both branch and cooldown reconnect proof")
   if(advancedAlchemistOnly) assert.ok(receipt.checks.advancedAlchemist?.outputByGrade[2]===1 &&
     receipt.checks.advancedAlchemist?.persistedOnReconnect,"exact mode requires genuine Q3 and persistence")

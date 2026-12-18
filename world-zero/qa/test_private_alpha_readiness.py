@@ -74,22 +74,60 @@ class ExactTwelveGate(unittest.TestCase):
         self.assertEqual(result.returncode,2)
         self.assertIn('cannot reuse Nine Fields evidence',result.stderr)
 
-    def test_twelve_policy_rejects_unrelated_prior_receipts_and_never_promotes_dry_witnesses(self):
+    def test_twelve_policy_only_counts_exact_native_compatibility(self):
         from unittest.mock import patch
         from private_alpha_readiness import TWELVE, TWELVE_GEO
         # Model only report routing; the separate command dry-checks actual pristine Anvil/runtime bytes.
-        with patch('private_alpha_readiness.inspect_twelve',return_value={}) as inspect, \
+        _,staged=self.native_inputs()
+        with patch('private_alpha_readiness.inspect_twelve',return_value=staged) as inspect, \
              patch('private_alpha_readiness.verify_twelve_stage') as verify:
             r=report(candidate=TWELVE,stage_path=Path('stage'),cache_path=Path('cache'))
         inspect.assert_called_once_with(Path('stage'),Path('cache'))
-        verify.assert_called_once_with({})
+        verify.assert_called_once_with(staged)
         self.assertEqual(r['target']['geometrySha256'],TWELVE_GEO)
         self.assertFalse(r['ready'])
         self.assertNotIn('previewOnly',r)
         self.assertEqual(set(r['historicalPartial']),{'whiteout','kettlecut'})
         self.assertEqual(set(r['excludedHistoricalProofs']),{'sealed','stock','priest'})
         self.assertTrue(all(not source['countsAsAuthenticated'] for source in r['historicalPartial'].values()))
-        self.assertFalse(r['exactTargetDryOnly']['closedGatesObservedLive'])
-        self.assertFalse(r['exactTargetDryOnly']['nativeBootVerified'])
-        self.assertEqual(r['exactTargetDryOnly']['signedWitnessesObservedLive'],0)
-        self.assertEqual(len(r['unmet']),11)
+        self.assertTrue(r['exactTargetNativeCompatibility']['nativeBootVerified'])
+        self.assertFalse(r['exactTargetNativeCompatibility']['countsAsAuthenticated'])
+        self.assertEqual(r['exactTargetNativeCompatibility']['closedGatesObservedLive'],35)
+        self.assertEqual(r['exactTargetNativeCompatibility']['canonicalPacksObserved'],18)
+        self.assertEqual(r['exactTargetNativeCompatibility']['signedWitnessesObservedLive'],58)
+        self.assertEqual(len(r['unmet']),10)
+        self.assertNotIn('exact_candidate_live_boot',r['unmet'])
+        self.assertTrue(all(row['status']=='UNMET' for row in r['unmet'].values()))
+        self.assertEqual(len(r['unmet']['rooted_dungeon_battles']['dungeons']),9)
+
+    @staticmethod
+    def native_inputs():
+        from private_alpha_readiness import TWELVE_NATIVE_PATH
+        d=json.loads((ROOT/TWELVE_NATIVE_PATH).read_bytes())
+        row=d['rounds'][0]
+        staged={'changedRegions':d['changedRegions'],
+                'canonicalPacks':dict.fromkeys(row['actualEnabledCanonicalPacks']),
+                'signedWitnesses':{name:{k:v for k,v in site.items() if k!='loadedAndExact'}
+                                   for name,site in row['loadedWitnesses'].items()}}
+        return d,staged
+
+    def test_native_boundary_rejects_player_or_revision_upgrade(self):
+        from private_alpha_readiness import validate_twelve_native
+        d,staged=self.native_inputs()
+        self.assertTrue(validate_twelve_native(d,staged)['nativeBootVerified'])
+        for field,value in (('joinedPlayers',1),('authenticatedLoginVerified',True),('gameplayVerified',True),
+                            ('wildActions',True),('stageSha256','wrong'),('optionalPacksLoaded',True)):
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                validate_twelve_native({**d,field:value},staged)
+
+    def test_native_boundary_rejects_missing_or_altered_closure_proofs(self):
+        from private_alpha_readiness import validate_twelve_native
+        d,staged=self.native_inputs()
+        row=d['rounds'][0]
+        witness=next(iter(row['loadedWitnesses']))
+        for field,value in (('enrolledClients',1),('cleanExit',False),('allDimensionsSaved',False),
+                            ('noLeakedChunkTickets',False),('actualEnabledCanonicalPacks',[]),
+                            ('gates',{**row['gates'],'#armed/owca_gate':1}),
+                            ('loadedWitnesses',{**row['loadedWitnesses'],witness:{'loadedAndExact':False}})):
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                validate_twelve_native({**d,'rounds':[{**row,field:value}]},staged)

@@ -15,8 +15,8 @@ import net.minecraft.class_7923; // Registries
 
 /** Read-only unregistered preflight after real authorized reel ingress; no allocation/insertion. */
 public final class FrostpinePsyduckReadiness {
-    private static final double X=-1286.5, Y=104, Z=-440.5;
-    private static final double W=.45, H=1.40, LOCAL=3;
+    static final double X=-1286.5, Y=104, Z=-440.5;
+    static final double W=.45, H=1.40, LOCAL=3;
     private static final int[][] NEIGHBORS={{1,0},{-1,0},{0,1},{0,-1}};
     private static final class_2960 F005=class_2960.method_60655("cobblemon","psyduck");
     private final ExactReelAuthority authority;
@@ -89,16 +89,16 @@ public final class FrostpinePsyduckReadiness {
             && world.method_8333(null,local,e->e instanceof PokemonEntity&&!e.method_31481()).isEmpty();
     }
 
-    private static class_2680 block(class_3218 world,int x,int y,int z) {
+    static class_2680 block(class_3218 world,int x,int y,int z) {
         var chunk=world.method_14178().method_21730(x>>4,z>>4);
         return chunk==null ? null : chunk.method_8320(new class_2338(x,y,z));
     }
 
-    private static boolean is(class_2680 state,String identity) {
+    static boolean is(class_2680 state,String identity) {
         return state!=null && identity.equals(class_7923.field_41175.method_10221(state.method_26204()).toString());
     }
 
-    private static boolean geometry(class_3218 world) {
+    static boolean geometry(class_3218 world) {
         // Complete occupancy area every query; no chunk loads or hydrology writes.
         for (int x=((int)Math.floor(X-LOCAL))>>4;x<=((int)Math.floor(X+LOCAL))>>4;x++)
             for (int z=((int)Math.floor(Z-LOCAL))>>4;z<=((int)Math.floor(Z+LOCAL))>>4;z++)

@@ -9,7 +9,7 @@ final class F005ManagedHandoff {
     static final String SPECIES="cobblemon:psyduck";
     static final int COOLDOWN=600;
     enum Status { OFF, NOT_SETTLED, WRONG_NATIVE_FRAME, COOLDOWN_OR_PENDING, RESERVATION_REFUSED,
-                  HANDOFF_UNCERTAIN_BURNED, AUTHORIZATION_OFFERED_NOT_SPAWNED }
+                  HANDOFF_UNCERTAIN_BURNED, AUTHORIZATION_OFFERED_NOT_SPAWNED, PROVIDER_OUTCOME_SEPARATE }
     record Reservation(UUID deployment, UUID bobber, UUID actor, String site,long tick) {
         Reservation { Objects.requireNonNull(deployment); Objects.requireNonNull(bobber); Objects.requireNonNull(actor); }
         boolean same(ReelSettlement.Key key) {
@@ -25,6 +25,29 @@ final class F005ManagedHandoff {
         /** Synchronous offer only; receiver must not retain this frame or treat it as a spawn/reward receipt.
          * A future separately authorized native provider independently proves actual entity result. */
         void offer(ReelSettlement.Key key, Reservation reservation);
+        default void offerExact(Offer offer) { offer(offer.key(),offer.lease()); }
+    }
+    /** Only the exact post-discard relay can mint this synchronous, one-use witness. */
+    static final class Offer {
+        private final ReelSettlement.Key key;
+        private final Reservation lease;
+        private ReelSettlement.Port port;
+        private boolean used;
+        private Offer(ReelSettlement.Key key,Reservation lease,ReelSettlement.Port port) {
+            this.key=key; this.lease=lease; this.port=port;
+        }
+        ReelSettlement.Key key() { return key; }
+        Reservation lease() { return lease; }
+        synchronized boolean consume() {
+            if(used||port==null) return false;
+            used=true;
+            return current();
+        }
+        synchronized boolean current() {
+            var read=used&&port!=null?port.read():null;
+            return read!=null && read.discarded(key) && port.authorized(key);
+        }
+        synchronized void expire() { port=null; }
     }
     private final boolean enabled;
     private Object server,world;
@@ -59,8 +82,10 @@ final class F005ManagedHandoff {
                 var after=port.read();
                 if(after==null || !after.discarded(key) || !port.authorized(key) || !host.canOffer(key))
                     return Status.HANDOFF_UNCERTAIN_BURNED;
-                host.offer(key,reservation);
-                return Status.AUTHORIZATION_OFFERED_NOT_SPAWNED;
+                var offer=new Offer(key,reservation,port);
+                try { host.offerExact(offer); }
+                finally { offer.expire(); }
+                return offer.used?Status.PROVIDER_OUTCOME_SEPARATE:Status.AUTHORIZATION_OFFERED_NOT_SPAWNED;
             } finally { pending=false; }
         } catch(RuntimeException | LinkageError refused) {
             return taking?Status.HANDOFF_UNCERTAIN_BURNED:Status.RESERVATION_REFUSED;

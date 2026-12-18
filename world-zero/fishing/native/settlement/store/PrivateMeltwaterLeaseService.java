@@ -43,8 +43,8 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         long lastTick() { return tick+ticksLeft-1; }
         boolean still(Frame now) { return sameNative(now)&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick(); }
     }
-    private enum Phase { READY, BURNED, TAKEN }
-    private record Grant(Frame requested,Phase phase,Frame claimed) {}
+    private enum Phase { READY, BURNED, TAKEN, SPAWN_CLAIMED }
+    private record Grant(Frame requested,Phase phase,Frame claimed,F005ManagedHandoff.Reservation lease) {}
     private final UUID deployment;
     private final Object world;
     private final Journal journal;
@@ -99,14 +99,30 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     boolean burnOnce(Frame frame) {
         var r=grant.get();
         return eligible(frame)&&live.get()==frame&&r!=null&&r.phase()==Phase.READY&&r.requested().still(frame)
-            &&grant.compareAndSet(r,new Grant(r.requested(),Phase.BURNED,frame));
+            &&grant.compareAndSet(r,new Grant(r.requested(),Phase.BURNED,frame,null));
     }
     /** Same original callback after its independent real discard+clear verification. */
     F005ManagedHandoff.Reservation take(Frame original) {
         var r=grant.get();
-        if(!eligible(original)||live.get()!=original||r==null||r.phase()!=Phase.BURNED||r.claimed()!=original
-            ||!grant.compareAndSet(r,new Grant(r.requested(),Phase.TAKEN,original))) return null;
-        return new F005ManagedHandoff.Reservation(deployment,original.bobber(),original.actor(),SITE,original.tick());
+        if(!eligible(original)||live.get()!=original||r==null||r.phase()!=Phase.BURNED||r.claimed()!=original) return null;
+        var lease=new F005ManagedHandoff.Reservation(deployment,original.bobber(),original.actor(),SITE,original.tick());
+        return grant.compareAndSet(r,new Grant(r.requested(),Phase.TAKEN,original,lease))?lease:null;
+    }
+
+    /** Only the exact Java object produced by take (not equivalent fields) can join this spawn. */
+    boolean claimNativeSpawn(F005ManagedHandoff.Reservation lease,ReelSettlement.Key key) {
+        var r=grant.get();
+        if(lease==null||key==null||r==null||r.phase()!=Phase.TAKEN||r.lease()!=lease) return false;
+        return exactClaim(r,lease,key)&&grant.compareAndSet(r,new Grant(r.requested(),Phase.SPAWN_CLAIMED,r.claimed(),lease));
+    }
+    boolean stillClaimedForSpawn(F005ManagedHandoff.Reservation lease,ReelSettlement.Key key) {
+        var r=grant.get();
+        return r!=null&&r.phase()==Phase.SPAWN_CLAIMED&&r.lease()==lease&&exactClaim(r,lease,key);
+    }
+    private boolean exactClaim(Grant r,F005ManagedHandoff.Reservation lease,ReelSettlement.Key key) {
+        var f=r.claimed();
+        return lease!=null&&key!=null&&eligible(f)&&live.get()==f&&f.world()==key.world()
+            &&f.owner()==key.player()&&f.hook()==key.hook()&&lease.same(key);
     }
 
     private void drain() {
@@ -117,7 +133,7 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
                 if(!eligible(next)||!next.still(live.get())) continue;
                 if(journal.append(next)&&eligible(next)&&next.still(live.get())) {
                     // Prior restart records never appear here. Fsync happens before publication.
-                    grant.set(new Grant(next,Phase.READY,null));
+                    grant.set(new Grant(next,Phase.READY,null,null));
                 }
             }
         } catch(IOException | RuntimeException failure) {

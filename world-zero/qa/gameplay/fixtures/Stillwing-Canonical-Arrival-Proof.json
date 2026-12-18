@@ -1,0 +1,274 @@
+{
+  "runtime_armed": false,
+  "canon": true,
+  "realms": {
+    "articuno": {
+      "code": 1,
+      "label": "Stillwing Sanctuary",
+      "anchor": [
+        -1176,
+        116,
+        -502
+      ],
+      "yaw": -90,
+      "pad": [
+        [
+          -1177,
+          115,
+          -503,
+          "polished_andesite"
+        ],
+        [
+          -1177,
+          115,
+          -502,
+          "polished_andesite"
+        ],
+        [
+          -1177,
+          115,
+          -501,
+          "polished_andesite"
+        ],
+        [
+          -1176,
+          115,
+          -503,
+          "polished_andesite"
+        ],
+        [
+          -1176,
+          115,
+          -502,
+          "polished_andesite"
+        ],
+        [
+          -1176,
+          115,
+          -501,
+          "polished_andesite"
+        ],
+        [
+          -1175,
+          115,
+          -503,
+          "polished_andesite"
+        ],
+        [
+          -1175,
+          115,
+          -502,
+          "polished_andesite"
+        ],
+        [
+          -1175,
+          115,
+          -501,
+          "polished_andesite"
+        ]
+      ],
+      "source_sha256": "d931835e4ca2bc01ce484fb05da32c40f60c8a37c87d8d91c82b7616d4766f3a"
+    },
+    "zapdos": {
+      "code": 2,
+      "label": "Stormlee Sanctuary",
+      "anchor": [
+        672,
+        79,
+        290
+      ],
+      "yaw": 180,
+      "pad": [
+        [
+          671,
+          78,
+          289,
+          "andesite"
+        ],
+        [
+          671,
+          78,
+          290,
+          "andesite"
+        ],
+        [
+          671,
+          78,
+          291,
+          "andesite"
+        ],
+        [
+          672,
+          78,
+          289,
+          "andesite"
+        ],
+        [
+          672,
+          78,
+          290,
+          "andesite"
+        ],
+        [
+          672,
+          78,
+          291,
+          "andesite"
+        ],
+        [
+          673,
+          78,
+          289,
+          "andesite"
+        ],
+        [
+          673,
+          78,
+          290,
+          "andesite"
+        ],
+        [
+          673,
+          78,
+          291,
+          "andesite"
+        ]
+      ],
+      "source_sha256": "caffff0435f9d98b56086b55adc88b2be0310413d7ed1bd14c8de2e652174c2d"
+    },
+    "moltres": {
+      "code": 3,
+      "label": "Emberwell Sanctuary",
+      "anchor": [
+        -896,
+        104,
+        673
+      ],
+      "yaw": 0,
+      "pad": [
+        [
+          -897,
+          103,
+          672,
+          "polished_tuff"
+        ],
+        [
+          -897,
+          103,
+          673,
+          "polished_tuff"
+        ],
+        [
+          -897,
+          103,
+          674,
+          "polished_tuff"
+        ],
+        [
+          -896,
+          103,
+          672,
+          "polished_tuff"
+        ],
+        [
+          -896,
+          103,
+          673,
+          "polished_tuff"
+        ],
+        [
+          -896,
+          103,
+          674,
+          "polished_tuff"
+        ],
+        [
+          -895,
+          103,
+          672,
+          "polished_tuff"
+        ],
+        [
+          -895,
+          103,
+          673,
+          "polished_tuff"
+        ],
+        [
+          -895,
+          103,
+          674,
+          "polished_tuff"
+        ]
+      ],
+      "source_sha256": "96cf8428a132950d3e8b8f07fb23d5be70af81899ed8d6f52aff1d09d690fdaf"
+    }
+  },
+  "archive": {
+    "label": "Threshold Archive",
+    "anchor": [
+      -90,
+      76,
+      -101
+    ],
+    "pad": [
+      [
+        -91,
+        75,
+        -102,
+        "stone_bricks"
+      ],
+      [
+        -91,
+        75,
+        -101,
+        "stone_bricks"
+      ],
+      [
+        -91,
+        75,
+        -100,
+        "stone_bricks"
+      ],
+      [
+        -90,
+        75,
+        -102,
+        "stone_bricks"
+      ],
+      [
+        -90,
+        75,
+        -101,
+        "stone_bricks"
+      ],
+      [
+        -90,
+        75,
+        -100,
+        "stone_bricks"
+      ],
+      [
+        -89,
+        75,
+        -102,
+        "stone_bricks"
+      ],
+      [
+        -89,
+        75,
+        -101,
+        "stone_bricks"
+      ],
+      [
+        -89,
+        75,
+        -100,
+        "stone_bricks"
+      ]
+    ],
+    "source_sha256": "721042ba7160cc7a2dc83943782249543c2f86c85b33d24a1298944351c284d4"
+  },
+  "client_verified": false,
+  "server_started": false
+}

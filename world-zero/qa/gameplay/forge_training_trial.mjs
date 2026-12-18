@@ -11,7 +11,7 @@ const filler=i=>i?.name==='cobblestone'&&i.count===64&&!model(i)&&!custom(i)
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const tick=()=>sleep(350)
 
-export async function forgeTraining({bot,rival,command,score,enable,check,waitUntil,consoleLine,logIndex}) {
+export async function forgeTraining({bot,rival,command,score,enable,check,waitUntil,consoleLine,logIndex,capacityControl=true}) {
   const value=(b,obj)=>score(b.username,obj)
   async function commercial(b) {
     const start=logIndex()
@@ -60,6 +60,19 @@ export async function forgeTraining({bot,rival,command,score,enable,check,waitUn
     await attempt(bot)
     check(same(await state(bot),before),'wrong stance cannot change inventory or qualification')
     await at(bot,FORGE)
+    if (!capacityControl) {
+      check(bot.inventory.slots.slice(9,45).some(i=>!i),'ordinary open delivery slot required')
+      await attempt(bot,'Moraine Training Pick issued once')
+      await waitUntil(()=>amount(bot)===1,'one actual native supervised pick with no fixture fillers')
+      const issued=await state(bot)
+      check(issued[3]===before[0][0]&&same(issued.slice(0,2),before.slice(0,2)),
+        'private issue receipt only; no rank, commercial identity, experience or wear')
+      await attempt(bot)
+      check(same(await state(bot),issued),'repeat request cannot mint a new pick')
+      return {unqualifiedHunterDenied:true,wrongStanceDenied:true,fixtureUsedPlainCobblestoneOnly:false,
+        fixtureUsedNoStockEdits:true,privatePicksIssued:amount(bot),noCommercialIdentity:true,
+        unrelatedLedgersUnchanged:true,replayDenied:true}
+    }
     const occupied=[]
     const fillers=[]
     for(const [kind,n,first] of [['hotbar',9,36],['inventory',27,9]]) {

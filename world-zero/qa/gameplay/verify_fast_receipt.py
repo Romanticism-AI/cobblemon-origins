@@ -12,6 +12,7 @@ SCOPES = {
     "border-parity": "archive-border-parity-only",
     "meltwater": "frostpine-wet-marker-only",
     "sanctuaries": "all-sanctuary-obstructions-only",
+    "priest-l4": "priest-l4-aid-talent-only",
     "alchemist": "advanced-alchemist-only",
     "natural-bite": "frostpine-wet-bite-only",
 }
@@ -117,6 +118,25 @@ def verify(case, doc):
                         "completedAlchemistOrders": 4, "completedArtisanOrders": 10,
                         "remainingShearsUses": 6, "materialsInjected": False})
         flags(report, "repairReserve classLedgerUnchangedAfterService persistedOnReconnect")
+    elif case == "priest-l4":
+        pr = c["priestAidTalent"]
+        values(pr, {"packSha256": "4f04c2833c6abde5fe1e2f54a11950e8e09a079c6487b5ba3615b8358da14d38",
+                    "earnedLevel": 4, "initialPoints": 3, "spentPerActor": 1,
+                    "branches": ["A", "B"], "fixtureCapacityUnchanged": 3, "authenticatedClient": False})
+        flags(pr, "firstMoraineSurveyForBoth noConsentRejected ambiguityRejected positiveBranchAResistance "
+                  "branchAResistanceExpired branchBNoResistance branchBCooldownRepeatRejected observerUnchanged "
+                  "ledgersUnchangedByAid sameRecipientAndObserverAcrossSequentialPriests "
+                  "operatorWaypointsAndOrdinaryFallSetup")
+        earned = pr["fullServiceForBoth"]
+        require(len(earned), 2, "two actors earned their own first service")
+        for actor in earned:
+            values(actor, {"treesHarvested": 3, "timberEarned": 3, "timberUnspent": 1,
+                           "paidService": True, "level": 3, "xp": 3, "remainingTalentPoints": 2,
+                           "operatorWaypointPlacement": True, "realWalkingVerified": False})
+        for key, low, high in (("baseTicks", 180, 200), ("aTicks", 180, 200), ("bTicks", 130, 150)):
+            value = pr[key]
+            require(type(value) is int and low <= value <= high, True, key + " native recovery sample")
+        require(pr["aTicks"] - pr["bTicks"] >= 30, True, "distinct positive A/B recovery evidence")
     elif case == "natural-bite":
         wet, b = c["frostpineMeltwater"], c["frostpineNaturalBite"]
         require(len(wet["exactSourceCells"]), 5, "exact wet cells")
