@@ -27,5 +27,7 @@ verifyRecoveryPacks({source:readFileSync(source,'utf8').trim(),names:readdirSync
  const p=join(packs,n);if(!lstatSync(p).isFile())throw Error('not a regular pack');return readFileSync(p)
 }})
 JS
-[[ ! -e "$6/eula.txt" ]]
+python3 "$s/frostiron_escrow_pocket.py" "$1" "$6/Frostiron-Escrow-Pocket-V2.json"
+ORIGINS_RECOVERY_PREFLIGHT=1 node "$s/run.mjs" "$6" "$6-preflight-unused.json" --frostiron-recovery-only
+[[ ! -e "$6/eula.txt" && ! -e "$6/logs" && ! -e "$6/ORIGINS-Private-Rehearsal/playerdata" ]]
 echo 'Exact Frostiron recovery OFF fixture staged; no EULA file; game not started.'

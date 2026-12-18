@@ -1,49 +1,53 @@
-# Frostiron Recovery rehearsal (staged, not run)
+# Frostiron Recovery rehearsal V2 (staged, not run)
 
-This narrow mode is separate from the already certified Frostiron mining/forge
-test, which continues using the original pack. First stage (no game/EULA):
+V1 is immutable and failed on its second recipient pickup after legally mining
+six Ore (18→0), smelting three Ingots, and transferring one physical Ingot.
+V1 receipt SHA-256 `bbeb28020d1bd76b586d0570d3bc31e3d09f8df74650f628ef44592a39c050d6`.
+It did not reach the Q2 or paid recovery assertions. V2 changes the harness
+only. Gameplay candidate `ea7d4a59…`, original prerequisites, and normal
+vanilla bot server pins are unchanged.
 
-    bash prepare_frostiron_recovery.sh EXACT_865E SAMPLE PICK RECOVERY MOJANG_JAR NEW_ROOT
+    bash prepare_frostiron_recovery.sh EXACT_865E SAMPLE PICK RECOVERY OFFICIAL_JAR NEW_ROOT
 
-The command checks the exact source archive and all three private ZIP pins, the
-eleven allied native floor/headroom witnesses and official Mojang server digest,
-extracts only to a fresh disposable root, and verifies all 20 pack names and
-SHA-256 hashes. This does not create an EULA acceptance file. The runtime
-independently validates the same exact pack set before its server launch and
-refuses this new mode without explicit separate disposable EULA authorization.
+No EULA file is created by preparation. The full new no-boot preflight verifies
+the exact 20 pack names and hashes, as well as 11 original forge stance
+witnesses and 27 original Andesite-floor / three-block-air parking columns
+from exact prepared 865e terrain. The proof contains a pinned landing rectangle.
+It authorizes no terrain mutation. The original Frostiron mode, receipts, and
+default excluded-pack checks remain unchanged.
 
-The Native acceptance path (future, only if that fixture is authorized):
+Future acceptance (only for an independently authorized disposable instance):
 
     ORIGINS_RECOVERY_DISPOSABLE_EULA=explicitly-accepted node run.mjs NEW_ROOT REPORT --frostiron-recovery-only
 
-1. Two ordinary Articuno Hunters qualify through the genuine paid service
-   and earned levels. Only the claimant earns three current sample receipts
-   and the existing supervised pick. No inert capacity fillers in this
-   new lineage; the previous rehearsal keeps its own full-capacity scenario.
-2. Deny a normal order while the new gate is OFF, and at 18 uses while ON.
-   Harvest six native Ore across two cycles of ordinary shared vein cooldown;
-   verify the three-use debit each time to reach zero. Deny recovery when
-   existing Ore can fund ordinary repair; smelt the six into three genuine
-   owner-tagged Ingots, and deny recovery while they remain held.
-3. Voluntarily hand them off by native toss and ordinary second-player pickup,
-   not a gift command, editor removal, or synthetic stock. This demonstrates
-   the documented carried-stock stall; it is not a claim the given-away
-   items cannot be retrieved in the world. The receiver retains the items
-   and never gains qualification or another owner's processing rights.
-4. Refuse short Q2 supply. Strike reviewed Frostpine markers with exactly
-   one 10-tick interval, deliberately missing the other grade window; assert
-   the actual Q2 stack, never assume it. With two Q2 but only one other
-   Timber, refuse for too little repair reserve; earn the last needed
-   Timber normally. Refuse a vanilla-accepted trigger out of the forge.
-5. Debit two exact Q2, leave two genuine repair inputs, restore 0→6,
-   deny paid-order replay, then earn two more real Ore, 6→3→0. Verify
-   persisted paid-owner lock, reserve, and two new Ore after ordinary
-   reconnect. No new XP/class/profession/guardian authorization accepted.
+1. Two ordinary Articuno Hunters qualify through genuine paid service and
+   earned levels. Only the claimant earns three current sample receipts and
+   the existing supervised pick. No inert fillers or other edits in this scope.
+2. Deny OFF/healthy recovery; mine all six genuine Ore across two ordinary
+   natural-regrowth cycles; verify each debit from 18→0. Ordinary Ore path
+   takes precedence. Smelt those six into three genuine owner-tagged Ingots;
+   the normal Ingot repair also takes precedence.
+3. Merge the three authentic outputs by ordinary inventory clicks. One
+   normal client toss produces one native entity holding exactly three
+   original-owner-tagged model 423214 Ingots. Move the owner to the forge
+   outside pickup range. A stationary second real player observes that
+   same ID and metadata settled on the pinned untouched Frostpine margin
+   pocket, well beyond both players' pickup ranges. Recheck before and
+   after repair/mining without retrieving or removing it. This is voluntary
+   carried-stock parking, not a recipient trade or destruction of wealth.
+4. Refuse short grade and an insufficient axe reserve. Two Q2 paid inputs
+   must be actual native three-hit harvested Timber (not Q3 substituted).
+   Out-of-venue trigger cannot pay. Pay two Q2 leaving two genuine Timber
+   for the axe, restore 0→6, refuse replay, and earn two new owner-tagged
+   Ore 6→3→0. Reconnect with the paid-owner lock, remaining Timber and
+   new Ore intact, and compare progression unchanged.
+5. The receipt must read the same stable escrow entity and count before and
+   after the crossed transaction. No inventory, item entities or individual
+   authority/XP edits, item spawns, movement during actual resource strikes,
+   third-party pickup, forced cooldown or boosted time. Only disclosed
+   operator test waypoint placements and approved private gate activation.
 
-Scope: loopback Vanilla 1.21.1 bot fixture, no Minecraft authenticated client,
-Cobblemon, production migration, or terrain traversal claim. Disclosed
-operator teleports only place players at exact reviewed test positions; no
-stock/wear/receipt writes or forced time. Q2 timing and the recipient's bounded
-pickup walk remain live acceptance conditions, not simulated proof. There is
-no claim of success until both are observed. Prep and three no-boot scope /
-fixture assertions passed.
+No live V2 result yet. The ordinary clicks, existing world item settling
+and visibility, actual Q2 timing and exact payment are hard requirements,
+not assumed or substituted. No authenticated Minecraft/Cobblemon or real
+world migration is implied.

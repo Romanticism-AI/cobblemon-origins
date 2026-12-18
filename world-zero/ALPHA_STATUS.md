@@ -17,9 +17,29 @@ for reproduction.
 
 All named optional gameplay probes remain explicitly OFF by default.
 
-The extended GitHub Actions execution is path-triggered for exact sanctuary
-obstruction, advanced Alchemist and natural-bite harness changes. It calls
-the existing short native workflow on the immutable hosted historical
-fixture and validates a distinct real receipt for each. This does not
-exercise the later map, graphics, live Cobblemon battles or authenticated
-play. Receipt checks fail closed if missing historical inputs cannot be rebuilt from exact source or if the pinned bytes differ. The workflow does not replace expired inputs with lookalikes.
+### What the latest independent additions establish
+
+- [Driftbreak Cornice](continental/DRIFTBREAK_CORNICE.md) adds two
+  optional routes in the late Articuno candidate. The lower trail uses
+  an open-sided lee refuge; the exposed trail follows the snowline.
+  The existing route remains faster and unchanged. The candidate passed
+  exact Anvil and dry route checks; it is not installed in the sealed
+  twelve-field save and has not been walked by a real client.
+- [F017 Tide Slide](wildlife/bond/root_policy/PRIVATE-PIPLUP-TIDE-SLIDE.md)
+  separates dry lateral movement from the Bond ownership decision.
+  Collision and eligibility tests do not establish an active or
+  authenticated Bond. An unverified Shore Brake equipment state is denied.
+- The [closed Meltwater host](fishing/native/settlement/F005-CLOSED-HOST.md)
+  distinguishes the native encrypted join event from actual player-manager
+  membership. It compiles against the pinned game ABI and passes
+  isolated cases; it is not registered, has never accepted an authenticated
+  client and has not delivered a Pokémon.
+
+The existing short GitHub Actions workflow also contains the exact earned
+Priest Level 4 case, with real stock Vanilla gameplay and separate A/B
+effect checks. Extended jobs cover sanctuary obstruction, advanced
+Alchemist and natural-bite cases on immutable historical fixtures. None
+exercises the later map, graphics, live Cobblemon battles or authenticated
+play. Receipt checks fail closed if missing historical inputs cannot be
+rebuilt from exact source or if the pinned bytes differ. The workflows
+do not replace expired inputs with lookalikes.

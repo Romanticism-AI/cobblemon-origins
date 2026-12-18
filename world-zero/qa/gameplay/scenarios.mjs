@@ -93,6 +93,7 @@ const MODES = Object.freeze({
   whiteoutPairOnly: '--whiteout-pair-only',
   hoistBearingOnly: '--blackglass-bearing-only',
   rogueSidestepOnly: '--rogue-sidestep-only',
+  rogueL4Only: '--rogue-l4-only',
   stillwingWorkbenchOnly: '--stillwing-workbench-only',
   profileRestartOnly: '--profile-restart-only',
 })

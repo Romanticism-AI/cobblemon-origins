@@ -10,6 +10,13 @@ export function verifyWaterworks({selected,rootHash,world,exists,read,list}) {
   assert.equal(exists(world+'/datapacks/'+PACK),selected,'Waterworks pack only in its own scope')
   if(!selected)return null
   assert.equal(rootHash,'55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453')
+  for(const [name,expected] of Object.entries({
+    'Trial-Verification.json':'08e5d73557c144f8302e39a41cbf0ec9eb8f441dde5ae8b31e8e1657a4ad7b5d',
+    'Region-Preview-Verification.json':'02f82c6e075a558084a5359cf0fcf9161c14429fbb65763ac251ceff847a7c9e',
+    'World-Region-SHA256.json':'168a28991b1fe7dd16d4b58410466be994242b43ecd63fae241cf9aa6db5bb81',
+    [world+'/level.dat']:'e2e2bbd034917db90ce20875a3c7a8a52c97b151089e2121c87f5fd2d21b80c0',
+    'server.jar':'e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb',
+  })) assert.equal(pin(read(name)),expected,'changed Waterworks base member: '+name)
   const raw=read(MARKER)
   assert.equal(pin(raw),'4c7b48055b6a93fb5f2bdab5e7d7f22d4f01ee7e1baf2e991af1c2e1f586222a')
   const m=JSON.parse(raw)
@@ -32,8 +39,9 @@ const inv=(bot)=>bot.inventory.slots.map(x=>x&&[x.name,x.count,x.metadata])
 const declined=/cannot trigger this objective yet/i
 
 export async function waterworksNative(ctx) {
-  const {bot,score,waitUntil,check,command,consoleLine,logIndex,confirmStance,verifyFloor,
-    plan,entryRearm}=ctx
+  let {bot}=ctx
+  const {score,waitUntil,check,command,consoleLine,logIndex,confirmStance,verifyFloor,
+    plan,rearmAndReconnect,checkpoint}=ctx
   const name=bot.username
   const placements=[]
   async function move(r) {
@@ -95,6 +103,7 @@ export async function waterworksNative(ctx) {
     await score(name,'owzp_lv')===3&&await score(name,'owzp_xp')===3&&await score(name,'owzp_pt')===2,
     'genuine paid Frostpine qualification, no operator XP')
   const before=await readLedger(),clientBefore=JSON.stringify(inv(bot))
+  checkpoint('before',before)
   await off('load defaults OFF')
   await move(rows[0]);await look(rows[0]);await trigger(1,false)
   await arm()
@@ -112,30 +121,37 @@ export async function waterworksNative(ctx) {
     await trigger(1,false)
     records.push({site:r.site,wrongValueRejected:true,lookAwayRejected:true,
       exactPositiveCue:r.note,duplicateRejected:true})
+    checkpoint('sites',structuredClone(records))
   }
   assert.deepEqual(await readLedger(),before,'completion changed progression/items/XP or Whiteout-related gates')
   assert.equal(JSON.stringify(inv(bot)),clientBefore,'client inventory changed in the investigation')
+  checkpoint('afterCompletion',before)
   // Fully genuine staged progress; only the test clock is accelerated, no scoreboard injection.
   await move(rows[0]);await look(rows[0]);await arm();await trigger(1,true,rows[0].note)
   check(await score(name,stageKey)===1,'a real note exists before TTL')
   const sprint=logIndex()
   command('tick sprint 24000')
-  await consoleLine(sprint,l=>/sprint/i.test(l)&&/completed|ended|finished/i.test(l),'actual server tick sprint completion',180000)
+  const sprintReceipt=await consoleLine(sprint,l=>/sprint/i.test(l)&&/completed|ended|finished/i.test(l),'actual server tick sprint completion',180000)
   await off('full native TTL elapsed and session cleared')
   await move(rows[1]);await look(rows[1]);await trigger(1,false)
   assert.deepEqual(await readLedger(),before,'expiry changed progression/items/XP or Whiteout-related gates')
+  checkpoint('expired',{sprintReceipt,elapsedGameTicks:24000,staleReadRejected:true,ledgerUnchanged:true})
   await move(rows[0]);await look(rows[0]);await arm();await trigger(1,true,rows[0].note)
   check(await score(name,stageKey)===1,'a real note exists before reload')
   const reloaded=logIndex();command('reload')
   await consoleLine(reloaded,l=>l.includes('Reloading!'),'official reload started',10000)
   await off('official load code clears stale notes')
   // Restore ONLY the usual arrival gate to avoid mistaking its closure for Waterworks refusal.
-  await entryRearm()
+  checkpoint('reloadClearedBeforeReconnect',true)
+  bot=await rearmAndReconnect(bot)
+  assert.equal(await score(bot.username,'owze_id'),before.profile[0],'same issued identity after reconnect')
+  check(await score('#armed','owca_gate')===1,'ordinary entry gate restored before testing for stale progress')
+  await off('stale session still cleared with canonical gate active and same player reconnected')
   await move(rows[1]);await look(rows[1]);await trigger(1,false)
   assert.deepEqual(await readLedger(),before,'reload/re-arm changed progression/items/XP or Whiteout-related gates')
   return {records,placements,campaignWalkClaimed:false,paidFirstServiceRequired:true,
     defaultOff:true,outOfOrderDenied:true,realTtlTicks:24000,gameClockAccelerated:true,
-    ttlDidNotReplay:true,reloadWithCanonicalRearmDidNotReplay:true,
+    ttlDidNotReplay:true,reloadWithCanonicalRearmDidNotReplay:true,sameIssuedPlayerReconnected:true,
     inventoryAndVanillaAndClassXPUnchanged:true,whiteoutProgressAndPrivateGateUnchanged:true,
     whiteoutEntranceNotTraversed:true}
 }

@@ -34,6 +34,21 @@ export function verifyRecoveryPacks({source,names,read}) {
   }
 }
 
+export const ESCROW_PROOF='Frostiron-Escrow-Pocket-V2.json'
+const ESCROW_SHA='8cb4db5d2278745b823797ad93d0b45b92f36630048790182108434d42b99631'
+export function readEscrow(raw) {
+  assert.equal(createHash('sha256').update(raw).digest('hex'),ESCROW_SHA,'exact unmodified Frostpine escrow pocket required')
+  const d=JSON.parse(raw)
+  assert.equal(d.schema,'origins/frostiron-escrow-pocket/v2')
+  assert.equal(Object.keys(d.floor_columns).length,27)
+  assert.equal(d.source_sha256,SOURCE)
+  return d
+}
+export function inPocket(position,bounds) {
+  if(!position)return false
+  return ['x','y','z'].every(k=>position[k]>=bounds[k][0]&&position[k]<=bounds[k][1])
+}
+
 const N='origins_private_frostiron'
 const FORGE=[-1676.5,117,-1653.5]
 const FACES=[
@@ -67,7 +82,7 @@ function ticks(bot,count) {
   })
 }
 
-export async function frostironRecovery({bot,rival,command,score,enable,check,waitUntil,confirmStance}) {
+export async function frostironRecovery({bot,rival,command,score,enable,check,waitUntil,confirmStance,escrow}) {
   const who=bot.username
   const now=k=>score(who,k)
   const id=await now('owze_id')
@@ -164,34 +179,54 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
       await waitUntil(()=>ingot()===n&&ore()===6-2*n,'legitimate repeated native smithing')
     }
     await noChange(()=>order(3,'Use your own training Ingot'),'available Ingot supersedes recovery')
-    // Voluntary physical handoff: never edit or grant stock. Trade keeps the original
-    // owner's immutable tag; it does not give the witness supervision or smithing rights.
-    for(let n=1;n<=3;n++) {
-      await at(rival,FACES[0][1])
-      await at(bot,FORGE)
-      const [x,y,z]=FACES[0][1], p=bot.entity.position
-      await bot.lookAt(p.offset(x-p.x,y+.5-p.y,z-p.z),true)
-      const stack=bot.inventory.items().find(i=>cargo(i,'ingot',id))
-      check(stack&&stack.count===1,'one exact native smelt stack, no issued stock')
-      await bot.tossStack(stack)
-      await waitUntil(()=>ingot()===3-n,'native player toss removed exactly one carried Ingot')
-      const dropped=await waitUntil(()=>Object.values(rival.entities).find(e=>e.name==='item'&&
-        e.position.distanceTo(bot.entity.position)<8&&cargo(e.getDroppedItem?.(),'ingot',id)),'real owner-tagged dropped stack')
-      await at(bot,FACES[2][1])
-      // Receiver walks to already visible physical stack; no item teleport or ownership rewrite.
-      const started=Date.now()
-      try {
-        while(counts(rival,'ingot')!==n&&Date.now()-started<9000&&rival.entities[dropped.id]) {
-          check(dropped.position.distanceTo(rival.entity.position)<9,'bounded pickup walk')
-          await rival.lookAt(dropped.position.offset(0,rival.entity.height,0),true)
-          rival.setControlState('forward',true)
-          await ticks(rival,1)
-        }
-      } finally {rival.setControlState('forward',false)}
-      await waitUntil(()=>counts(rival,'ingot')===n,'receiver physically took one more earned Ingot')
+    // Consolidate normal slots through regular client clicks. Never write or spawn
+    // a stack from the console. One dropped entity ×3 is the independent witness.
+    await at(rival,escrow.passive_witness); await at(bot,escrow.toss)
+    const owned=(b)=>b.inventory.items().filter(i=>cargo(i,'ingot',id))
+    check(owned(bot).length===3&&owned(bot).every(i=>i.count===1)&&!bot.inventory.selectedItem,
+      'three distinct genuine smelt outputs and empty player cursor')
+    const sorted=owned(bot).sort((a,b)=>a.slot-b.slot), destination=sorted[0].slot
+    for(const [i,src] of sorted.slice(1).entries()){
+      await bot.clickWindow(src.slot,0,0)
+      check(cargo(bot.inventory.selectedItem,'ingot',id)&&bot.inventory.selectedItem.count===1,
+        'ordinary inventory cursor contains exactly one genuine smelt unit')
+      await bot.clickWindow(destination,0,0)
+      await waitUntil(()=>!bot.inventory.selectedItem&&cargo(bot.inventory.slots[destination],'ingot',id)&&
+        bot.inventory.slots[destination].count===i+2,'identical real Ingot stacked by exact ordinary client clicks')
     }
+    check(owned(bot).length===1&&owned(bot)[0].count===3&&counts(rival,'ingot')===0,
+      'one exact carried stack of three and passive observer never picked stock up')
+    const existing=new Set(Object.values(rival.entities).map(e=>e.id))
+    const candidate=e=>{
+      if(!e||e.name!=='item'||existing.has(e.id))return false
+      const stack=e.getDroppedItem?.()
+      return cargo(stack,'ingot',id)&&stack.count===3
+    }
+    await bot.lookAt(bot.entity.position.offset(...escrow.fixed_facing_delta),true)
+    await bot.tossStack(owned(bot)[0])
+    await waitUntil(()=>ingot()===0,'one ordinary player toss removes three exact carried Ingots')
+    const dropped=await waitUntil(()=>Object.values(rival.entities).find(candidate),'passive witness sees one new real tagged world stack ×3')
+    // Move the claimant out of pickup range immediately after a positive entity
+    // witness. The standing rival stays in the same loaded chunk, outside reach.
     await at(bot,FORGE)
-    check(!ore()&&!ingot()&&await wear()===0,'no held ore/ingot stock on stalled trainee')
+    const savedWitness=rival.entity.position.clone()
+    const parked=()=>{
+      const e=rival.entities[dropped.id]
+      const p=e?.position
+      return candidate(e)&&inPocket(p,escrow.bounds)&&p.distanceTo(savedWitness)>2.8&&
+        p.distanceTo(bot.entity.position)>5&&counts(rival,'ingot')===0?e:false
+    }
+    const ground=await waitUntil(parked,'same world stack settled within exact untouched escrow pocket')
+    const anchored=ground.position.clone()
+    await ticks(rival,12)
+    function stillParked(){
+      const same=parked()
+      check(same&&same.position.distanceTo(anchored)<.07,'same untouched exact world stack remains stably parked')
+      return {entityId:dropped.id,units:3,position:same.position.toArray(),owner:id,
+        passiveWitnessNoPickup:true,claimantOutsidePickup:true,notDestroyedOrSold:true}
+    }
+    const witnessBefore=stillParked()
+    check(!ore()&&!ingot()&&await wear()===0,'no carried Ore or Ingot on stalled trainee; stock visibly remains in world')
     await noChange(()=>order(3,'two genuine Q2 Frostpine Timber'),'insufficient authentic Q2 stock')
     // Choose exactly enough Q2 for the test; the retained starter Timber may be any
     // genuine grade because its grade was timing-dependent in the prior ritual.
@@ -208,6 +243,7 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
     await noChange(()=>order(3,'Triggered'),'accepted trigger out of venue does not debit')
     await at(bot,FORGE)
     check(qty()===4&&qty(2)===2,'exact price plus two real reserve Timber only')
+    stillParked()
     await order(3,'six supervised uses restored')
     check(await wear()===6&&await done()===id&&qty()===2&&qty(2)===0,'two exact Q2 debited, two kit inputs retained, 0→6')
     await noChange(()=>order(3,'has been used.'),'one-time recovery replay refused')
@@ -215,7 +251,9 @@ export async function frostironRecovery({bot,rival,command,score,enable,check,wa
     await metal(FACES[1],0)
     check(ore()===2&&!ingot()&&qty()===2,'recovered budget earns exactly two new Ore; same axe reserve')
     check(JSON.stringify(await stable())===sameStable,'no progression receipt, XP or authority changes')
-    return {earnedOresBeforeRecovery:6,ordinarySmeltsBeforeRecovery:3,ordinaryHandoffToRival:3,
+    const witnessAfter=stillParked()
+    return {earnedOresBeforeRecovery:6,ordinarySmeltsBeforeRecovery:3,ordinaryOneWorldToss:3,
+      exactEscrowBefore:witnessBefore,exactEscrowAfter:witnessAfter,
       authenticQ2Spent:2,remainingVerifiedTimber:2,newOwnedOres:2,recoveryWear:[0,6,3,0],
       replayDenied:true,wrongVenueDenied:true,reserveDenied:true,shortGradeDenied:true,
       ordinaryMaintenancePrioritized:true,healthyDenied:true,unchangedProgression:true,

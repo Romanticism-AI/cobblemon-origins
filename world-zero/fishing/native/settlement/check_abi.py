@@ -30,7 +30,7 @@ def check(server,cobblemon,libraries,jdk,kotlin,fabric=None):
     need(remove,'aconst_null','method_36210:')
     need(owner_bind,'method_6947:','field_7513:')
     with TemporaryDirectory(prefix='origins-reel-settlement-') as out:
-        files=[*HERE.glob('*.java'),*HERE.glob('store/*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
+        files=[*[p for p in HERE.glob('*.java') if p.name!='MeltwaterClosedHost.java'],*HERE.glob('store/*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
         jars=[server,cobblemon,kotlin,*libraries.rglob('*.jar')]
         if fabric:
             reel_abi.check(fabric,server,libraries,jdk)

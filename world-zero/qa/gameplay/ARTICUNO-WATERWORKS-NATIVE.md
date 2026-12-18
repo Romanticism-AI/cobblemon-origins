@@ -23,7 +23,9 @@ rejects must demonstrably use/lose the trigger, not silently score grant.
 After genuine notes, accelerate the server's real 24,000-tick clock once
 with tick sprint (no scores or timer changes by operator), and separately
 reload using the stock server command. Re-arm the ordinary canonical
-arrival gate without arming Waterworks to confirm the latter is still
+arrival gate without arming Waterworks. The original profile disconnects
+first, because stock entry prepare/arm requires zero connected players.
+The same issued profile then rejoins before confirming that Waterworks is still
 closed. Compare native Inventory, XP, issued/class ledger and canonical
 room/optics authority before and after. This does not enter Whiteout or
 prove its gameplay. Shutdown is the shared verified clean-stop path.

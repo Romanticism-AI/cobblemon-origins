@@ -1,3 +1,4 @@
+import {rogueL4Native,verifyRogueL4Packs,PACK as ROGUE_L4_PACK,PACK_SHA as ROGUE_L4_SHA,WALL as ROGUE_L4_WALL} from './rogue_l4_native.mjs'
 import {GAUGE_ALCHEMIST_PACK,GAUGE_ALCHEMIST_SHA,FIELD_PLAN,verifyGaugeSupplyPlan,useSplitGaugeAlchemist} from './split_gauge_alchemist_native.mjs'
 import {winnowWalk,verifyWinnowTread} from './winnow_walk.mjs'
 import {firedrainWalk,verifyFiredrainTread} from './firedrain_walk.mjs'
@@ -19,7 +20,7 @@ import {slatewakeBasinWalk,verifySlatewakeTread} from './slatewake_basin_walk.mj
 import {verifyPrivateThree,requireThreeWalks} from './private_three_walks.mjs'
 import {kilnwardFumaroleWalk,verifyKilnwardTread} from './kilnward_fumarole_walk.mjs'
 import {frostironTraining} from './frostiron_training_trial.mjs'
-import {frostironRecovery,recoveryRejoin,verifyRecoveryPacks,PACK as FROSTIRON_RECOVERY_PACK} from './frostiron_recovery_trial.mjs'
+import {frostironRecovery,recoveryRejoin,verifyRecoveryPacks,readEscrow,ESCROW_PROOF,PACK as FROSTIRON_RECOVERY_PACK} from './frostiron_recovery_trial.mjs'
 import {prepareShorePith,shorePithTrial} from './shore_pith_trial.mjs'
 import { forgeTraining,forgeTrainingRejoin } from './forge_training_trial.mjs'
 import { forgeSample,prepareForgeSample } from './forge_sample_trial.mjs'
@@ -114,7 +115,7 @@ const { rawRoot, output, mode, focused, frostpineDeadiceOnly, frostpineForagingW
   gantryOnly, archiveFullZapdosHikeOnly, archiveFullArticunoHikeOnly, archiveFullMoltresHikeOnly,
   archiveHikeOnly, archiveBorderParityOnly, foldedSlateBorderOnly, forgeSampleOnly, forgeTrainingOnly, frostironTrainingOnly, frostironRecoveryOnly, mixedWorkshopOnly, gatheringPracticeOnly, gatheringWearOnly,
   stormfernLeaseOnly, stormleeTrailOnly, stormleeSignedRoundTripOnly, blackglassHoistOnly,
-  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, guardTalentsOnly,
+  blackglassAliasOnly, blackglassLatchOnly, whiteoutOnly, waterworksOnly, whiteoutPairOnly, crownTraverseOnly, hoistBearingOnly, rogueSidestepOnly, rogueL4Only, guardTalentsOnly,
   stillwingWorkbenchOnly, profileRestartOnly, thunderheadCampaignOnly, moraineCampaignOnly, whiteoutLeeLoopOnly, iceglassCampaignOnly, iceglassShoulderOnly, ashenCrownCollapseOnly, reviewedTerrainPairOnly, reviewedTerrainTripleOnly, reviewedOverlayPlayOnly, reviewedSixNativeOnly, leegrassOnly, rimefoldOnly, splitreedNativeOnly, twoBanksOnly, kilnwardOnly, slatewakeOnly, driftglassLeeOnly, gustbreakOnly, winnowOnly, firedrainOnly, rainwakeOnly, kettlecutOnly, outwashSurveyOnly, cisternOutwashOnly, splitSpillwayOnly, allPadsBlockedOnly, threeExpansionsOnly } = parseScenario(process.argv.slice(2))
 const overlapReview = process.env.ORIGINS_REVIEWED_OVERLAY_OVERLAP === '1'
 assert.ok(!overlapReview || reviewedOverlayPlayOnly, 'overlap allowed only in the exact reviewed five-overlay runner')
@@ -139,15 +140,6 @@ const nativeMarkerExists=n=>{
 }
 const waterworksPlan=verifyWaterworks({selected:waterworksOnly,rootHash:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
-if(waterworksOnly) {
-  if(process.env.ORIGINS_WATERWORKS_DRY==='1') {
-    console.log(JSON.stringify({privateWaterworksDry:true,geometry:waterworksPlan.geometry,base:hash,
-      exactRegions:Object.keys(waterworksPlan.regions).length,exactVanillaPacks:Object.keys(waterworksPlan.packs).length,
-      waterworksPack:waterworksPlan.pack,nativeServerStarted:false}))
-    process.exit(0)
-  }
-  assert.equal(process.env.ORIGINS_WATERWORKS_EULA,'fixture-approved','explicit approval of this disposable native fixture required')
-}
 const blackglassLatchPlan=verifyBlackglassLatch({selected:blackglassLatchOnly,source:hash,world,exists:nativeMarkerExists,
   read:n=>readFileSync(input(n)),list:n=>readdirSync(input(n))})
 const stormleeSignedPlan=verifyStormleeSigned({selected:stormleeSignedRoundTripOnly,source:hash,world,exists:nativeMarkerExists,
@@ -216,7 +208,9 @@ const leegrassBankOnly=process.env.ORIGINS_PRIVATE_LEEGRASS_BANK==='1'
 assert.ok(!leegrassBankOnly||leegrassOnly,'exact shared Bank scenario requires the private Leegrass geometry mode')
 assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${LEEGRASS_BANK_PACK}`))).digest('hex')===LEEGRASS_BANK_SHA,
   leegrassBankOnly,'shared Stormfern must never load outside its private Leegrass bank scenario')
-const sixNative=verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
+if(waterworksPlan) assert.ok(!usesSixGeometry&&!combinedMoltres&&!bucklerOnly&&!bucklerMaintenanceOnly,
+  'Waterworks has its own separately pinned twelve-field geometry; no six-field modes may overlap')
+const sixNative=waterworksPlan?null:verifyReviewedSix({selected:usesSixGeometry,winnow:winnowRows,firedrain:firedrainRows,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,gaugeAlchemist:gaugeAlchemistOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,bucklerMaintenance:bucklerMaintenanceOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 if(!bucklerMaintenanceOnly) assert.throws(()=>lstatSync(input(`${world}/datapacks/${BUCKLER_MAINTENANCE_PACK}`)),{code:'ENOENT'},'maintenance pack must stay out of the default fixture')
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
@@ -236,8 +230,11 @@ if(combinedMoltres) {
 const migrationProof=migrationOnly?inspectStagedMigration(root):null
 
 const frostironPackPath=input(`${world}/datapacks/ORIGINS-Private-Frostiron-Training-OFF.zip`)
+const recoveryEscrow=frostironRecoveryOnly?readEscrow(readFileSync(input(ESCROW_PROOF))):null
+if(!frostironRecoveryOnly) assert.throws(()=>lstatSync(input(ESCROW_PROOF)),{code:'ENOENT'},'escrow proof is only for its exact mode')
 if(frostironRecoveryOnly) {
-  assert.equal(process.env.ORIGINS_RECOVERY_DISPOSABLE_EULA,'explicitly-accepted', 'separate disposable-instance EULA authorization required')
+  assert.ok(process.env.ORIGINS_RECOVERY_PREFLIGHT==='1'||process.env.ORIGINS_RECOVERY_DISPOSABLE_EULA==='explicitly-accepted',
+    'separate disposable-instance EULA authorization required')
   const packs=`${world}/datapacks`
   assert.equal(FROSTIRON_RECOVERY_PACK,'ORIGINS-Private-Frostiron-Training-OFF.zip')
   verifyRecoveryPacks({source:hash,names:readdirSync(input(packs)),read:n=>{
@@ -422,6 +419,15 @@ if (stormcutOnly) {
 } else if (!reviewedOverlayPlayOnly) {
   assert.throws(()=>lstatSync(stormcutPath),{ code:'ENOENT' },'private handline cannot load in any other scenario')
 }
+const rogueL4Root=input(`${world}/datapacks`)
+if (rogueL4Only) {
+  requireReviewed()
+  verifyRogueL4Packs(hash,readdirSync(rogueL4Root),n=>{
+    const p=join(rogueL4Root,n);assert.ok(lstatSync(p).isFile(),'exact regular Rogue L4 pack required');return readFileSync(p)
+  })
+  assert.ok(process.env.ORIGINS_ROGUE_L4_PREFLIGHT==='1'||process.env.ORIGINS_ROGUE_L4_DISPOSABLE_EULA==='explicitly-accepted',
+    'separate scoped Rogue disposable acceptance required')
+} else assert.throws(()=>lstatSync(join(rogueL4Root, ROGUE_L4_PACK)),{code:'ENOENT'},'Rogue L4 pack must stay out of other modes')
 const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
 const sidestepPackHash = '1a22717bfb4107bbd29e4aae2fd7db000f40665e3c201288c96f316586049247'
 if (rogueSidestepOnly) {
@@ -432,10 +438,10 @@ if (rogueSidestepOnly) {
 const regionProof = JSON.parse(readFileSync(input('Region-Preview-Verification.json'),'utf8'))
 if (reviewedFixture) assert.equal(regionProof.sha256,reviewedFixture.geometry_sha256,
   'reviewed private archive and native geometry receipt disagree')
-if (!usesSixGeometry) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
+if (!usesSixGeometry&&!waterworksPlan) verifyTerrainTriple({focused:reviewedTerrainTripleOnly || reviewedOverlayPlayOnly || iceglassCampaignOnly,source:hash,proof:regionProof,
   read:member=>readFileSync(input(member)),world})
 const ashenCollapse = regionProof.ashen_crown_collapse
-assert.equal(Boolean(ashenCollapse),usesSixGeometry || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(ashenCollapse),usesSixGeometry || waterworksOnly || reviewedOverlayPlayOnly || ashenCrownCollapseOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'Ashen Crown candidate may run only in its explicit private focused scenario')
 if(ashenCrownCollapseOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -447,7 +453,7 @@ if(ashenCrownCollapseOnly) {
   assert.equal(ashenCollapse.canonical_body_envelope_unchanged,true)
 }
 const iceglassShoulder = regionProof.iceglass_calving_shoulder
-assert.equal(Boolean(iceglassShoulder),usesSixGeometry || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
+assert.equal(Boolean(iceglassShoulder),usesSixGeometry || waterworksOnly || reviewedOverlayPlayOnly || iceglassShoulderOnly || reviewedTerrainPairOnly || reviewedTerrainTripleOnly || iceglassCampaignOnly,
   'calving candidate may run only in its explicit private focused scenario')
 if(iceglassShoulderOnly) {
   const regionDigests=JSON.parse(readFileSync(input('World-Region-SHA256.json'),'utf8'))
@@ -616,6 +622,17 @@ if(process.env.ORIGINS_CROWN_TRAVERSE_DRY==='1') {
     walkEdges:[37,142],unchangedRegions:42,nativeServerStarted:false}))
   process.exit(0)
 }
+if(process.env.ORIGINS_RECOVERY_PREFLIGHT==='1') {
+  assert.ok(frostironRecoveryOnly,'only exact recovery scope can preflight this fixture')
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,
+    escrowColumns:Object.keys(recoveryEscrow.floor_columns).length,receiptSchema:recoveryEscrow.schema,nativeServerStarted:false}))
+  process.exit(0)
+}
+if(process.env.ORIGINS_ROGUE_L4_PREFLIGHT==='1') {
+  assert.ok(rogueL4Only,'Rogue preflight requires its exact focused mode')
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,rogueL4Sha:ROGUE_L4_SHA,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_PRIEST_L4_PREFLIGHT==='1') {
   assert.ok(priestAidTalentOnly,'Priest preflight requires its exact focused mode')
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,priestL4Sha,nativeServerStarted:false}))
@@ -748,6 +765,15 @@ if(process.env.ORIGINS_BLACKGLASS_LATCH_DRY==='1') {
     walkthroughNeedsEarnedMoltresLevel:6,noNativeMobOrReward:true}))
   process.exit(0)
 }
+if(waterworksOnly) {
+  if(process.env.ORIGINS_WATERWORKS_DRY==='1') {
+    console.log(JSON.stringify({privateWaterworksDry:true,geometry:waterworksPlan.geometry,base:hash,
+      exactRegions:Object.keys(waterworksPlan.regions).length,exactVanillaPacks:Object.keys(waterworksPlan.packs).length,
+      waterworksPack:waterworksPlan.pack,nativeServerStarted:false}))
+    process.exit(0)
+  }
+  assert.equal(process.env.ORIGINS_WATERWORKS_EULA,'fixture-approved','explicit approval of this disposable native fixture required')
+}
 const host = '127.0.0.1'
 const socket = createServer()
 await new Promise((ok, fail) => socket.once('error', fail).listen(0, host, ok))
@@ -822,6 +848,14 @@ function command(line) {
       'overlap forbids operator item or XP edits')
     assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
       'overlap forbids operator player stat edits')
+  }
+  if(rogueL4Only) {
+    assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|tag|fill|clone|data (?:merge|modify|remove))\b/i.test(line),
+      'Rogue L4 prohibits operator inventory, progression, or player edits')
+    assert.ok(!/(?:^| run )scoreboard players (?:set|add|remove|reset|operation) (?!#)\S/i.test(line),
+      'Rogue L4 prohibits console writes to individual player ledgers')
+    if (/(?:^| run )setblock\b/.test(line)) assert.ok(['stone','air'].some(x=>
+      line==='setblock '+ROGUE_L4_WALL.join(' ')+' minecraft:'+x),'only the disposable exact wall cell may be altered')
   }
   if(priestAidTalentOnly) {
     assert.ok(!/(?:^| run )(?:minecraft:)?(?:give|clear|item|xp|experience|damage|effect|gamemode|tag)\b/i.test(line),
@@ -1225,7 +1259,8 @@ try {
     if(forgeTrainingOnly) {
       receipt.checks.forgeTraining=await forgeTraining({...ctx,bot:leader.bot,rival:witness.bot,consoleLine,logIndex:()=>lines.length,capacityControl:!frostironRecoveryOnly})
       if(frostironTrainingOnly) receipt.checks.frostiron=await frostironTraining({...ctx,bot:leader.bot,rival:witness.bot})
-      if(frostironRecoveryOnly) receipt.checks.frostironRecovery=await frostironRecovery({...ctx,bot:leader.bot,rival:witness.bot})
+      if(frostironRecoveryOnly) receipt.checks.frostironRecovery=await frostironRecovery(
+        {...ctx,bot:leader.bot,rival:witness.bot,escrow:recoveryEscrow})
       await quitBot(leader.bot,leader.bot.username)
       const again=joinBot(leader.bot.username)
       await again.awaiting(()=>again.spawned(),'qualified owner reconnected')
@@ -1831,6 +1866,16 @@ try {
       const line = await consoleLine(from, l => pattern.test(l), name + ' native health')
       return Number(line.match(pattern)[1])
     }
+  if (rogueL4Only) {
+    const art=realms[0]
+    const take=n=>adopt(n,art[1],art[2],art[3],2,'Rogue')
+    const a=await take('QAArticuno'), b=await take('QAWhiteout2')
+    const service=c=>professionTalent({bot:c.bot,username:c.bot.username,command,score,enable,waitUntil,
+      check:assert.ok,classId:2,capacityControl:false,talentControl:false,waitForRegrowth:true,privateRogueLineage:true})
+    receipt.checks.rogueL4={packSha256:ROGUE_L4_SHA,...await rogueL4Native({a,b,command,enable,score,waitUntil,
+      confirmStance,consoleLine,logIndex:()=>lines.length,service})}
+    for(const {bot} of [b,a])await quitBot(bot,bot.username)
+  }
   if (rogueSidestepOnly) {
     const art=realms[0]
     const rogue=await adopt('QARogueStep',art[1],art[2],art[3],2,'Rogue')
@@ -1964,13 +2009,26 @@ try {
   }
   if(waterworksOnly) {
     const actor=await adopt(...realms[0])
-    const {bot}=actor
+    let {bot}=actor
     const ctx={command,score,enable,check:assert.ok,waitUntil,confirmStance,verifyFloor:verifySurveyFloor}
     const paid=await professionTalent({...ctx,bot,capacityControl:false,talentControl:false,waitForRegrowth:true})
     receipt.checks.articunoWaterworks={geometrySha256:waterworksPlan.geometry,
       packSha256:waterworksPlan.pack,paidQualification:paid}
-    Object.assign(receipt.checks.articunoWaterworks,await waterworksNative({...ctx,bot,plan:waterworksPlan,
-      logIndex:()=>lines.length,consoleLine,entryRearm:armEntry}))
+    async function rearmAndReconnect(previous) {
+      const player=previous.username
+      await quitBot(previous,player)
+      // The stock entry prepare and arm functions require zero connected players.
+      await armEntry()
+      await enable('origins_canonical_arrival:operator/set_entry_spawn')
+      const back=joinBot(player)
+      bot=back.bot
+      await back.awaiting(()=>back.spawned(),'same issued Waterworks player reconnects',30000)
+      return bot
+    }
+    const witness=receipt.checks.articunoWaterworks
+    Object.assign(witness,await waterworksNative({...ctx,bot,plan:waterworksPlan,
+      logIndex:()=>lines.length,consoleLine,rearmAndReconnect,
+      checkpoint:(label,evidence)=>{(witness.verifiedCheckpoints??={})[label]=evidence}}))
     await quitBot(bot,bot.username)
   }
   if (whiteoutPairOnly) {
@@ -2375,6 +2433,11 @@ try {
     c.preStopDrain=await observeBlackglassShutdownDrain({command,score,consoleLine,logIndex:()=>lines.length,waitUntil,
       plan:blackglassLatchPlan,username:realms[2][0],campaign:c.campaign})
   }
+  if(rogueL4Only) {
+    const r=receipt.checks.rogueL4
+    assert.ok(r?.paidRogues===2&&r.bothEarnedL4&&r.blockedFullOnExactSweptWall&&r.shortSucceededSameWall&&r.wrongScopeNoCooldown&&r.restoredOrdinaryAir)
+    assert.ok(Math.abs(r.short.length-.625)<.04&&Math.abs(r.long.length-1)<.04&&Math.abs(r.off.length-1)<.04)
+  }
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
@@ -2384,7 +2447,10 @@ try {
   if(frostironRecoveryOnly) {
     const r=receipt.checks.frostironRecovery
     assert.equal(r?.earnedOresBeforeRecovery,6)
-    assert.equal(r?.ordinaryHandoffToRival,3)
+    assert.equal(r?.ordinaryOneWorldToss,3)
+    assert.equal(r?.exactEscrowBefore?.units,3)
+    assert.equal(r?.exactEscrowAfter?.units,3)
+    assert.equal(r?.exactEscrowBefore?.entityId,r?.exactEscrowAfter?.entityId)
     assert.equal(r?.authenticQ2Spent,2)
     assert.equal(r?.newOwnedOres,2)
     assert.ok(r?.rejoin?.persistentPaidOwner&&r?.rejoin?.persistentAxeReserve&&r?.rejoin?.persistentNewOre)

@@ -141,8 +141,12 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         } finally { grant.set(null); pending.set(null); live.set(null); }
     }
 
-    @Override public void close() throws IOException {
+    /** Signal is memory-only; physical close/join stays on the lifecycle supervisor. */
+    void retire() {
         closed=true; live.set(null); grant.set(null); pending.set(null); LockSupport.unpark(worker);
+    }
+    @Override public void close() throws IOException {
+        retire();
         try { worker.join(5000); }
         catch(InterruptedException stop) { Thread.currentThread().interrupt(); throw new IOException("interrupted private writer stop",stop); }
         if(worker.isAlive()) throw new IOException("writer did not stop; retain exclusive journal lock and retire fixture");

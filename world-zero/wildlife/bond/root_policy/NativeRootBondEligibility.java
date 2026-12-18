@@ -41,22 +41,29 @@ final class NativeRootBondEligibility {
             return new NativeRootBondEligibility(server,admission,RootBondPolicy.readExact(manifest));
         } catch(RuntimeException | LinkageError unavailable) { throw new IOException("unverified private native source"); }
     }
+    record Observation(Decision decision, PlayerClass role, Read ownership) {}
+    private static Observation unavailable(Reason reason) { return new Observation(denied(reason),null,null); }
     Decision inspect(class_3218 world,class_3222 owner,int tick,UUID pokemonId) {
-        if(authority==null) return denied(Reason.OFF);
-        if(pokemonId==null) return denied(Reason.NATIVE_OWNERSHIP_UNVERIFIED);
+        return observe(world,owner,tick,pokemonId).decision();
+    }
+    // Internal native refs, never copied from an external receipt or client packet.
+    Observation observe(class_3218 world,class_3222 owner,int tick,UUID pokemonId) {
+        if(authority==null) return unavailable(Reason.OFF);
+        if(pokemonId==null) return unavailable(Reason.NATIVE_OWNERSHIP_UNVERIFIED);
         try {
             var s1=session(world,owner,tick);
-            if(s1==null) return denied(Reason.PRIVATE_SESSION_MISSING);
+            if(s1==null) return unavailable(Reason.PRIVATE_SESSION_MISSING);
             var before=read(world,owner,tick,pokemonId,s1);
-            if(before==null) return denied(Reason.NATIVE_OWNERSHIP_UNVERIFIED);
+            if(before==null) return unavailable(Reason.NATIVE_OWNERSHIP_UNVERIFIED);
             var sb=world.method_8428();
             var key=sb.method_1170("owzp_class");
             var row=key==null?null:sb.method_55430(owner,key);
             var role=PlayerClass.forCanonicalScore(row==null?0:row.method_55397());
             var s2=session(world,owner,tick);
             var after=s2==s1?read(world,owner,tick,pokemonId,s2):null;
-            return policy.assess(role,tick,pokemonId,before,session(world,owner,tick)==s1?after:null);
-        } catch(RuntimeException | LinkageError unavailable) { return denied(Reason.NATIVE_OWNERSHIP_UNVERIFIED); }
+            var decision=policy.assess(role,tick,pokemonId,before,session(world,owner,tick)==s1?after:null);
+            return new Observation(decision,role,decision.reason()==Reason.BASE_ELIGIBLE?before:null);
+        } catch(RuntimeException | LinkageError unavailable) { return unavailable(Reason.NATIVE_OWNERSHIP_UNVERIFIED); }
     }
     private Object session(class_3218 world,class_3222 owner,int tick) {
         if(world==null || owner==null || world.method_8503()!=instance || !instance.method_18854()
