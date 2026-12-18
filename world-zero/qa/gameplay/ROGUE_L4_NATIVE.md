@@ -66,3 +66,27 @@ and inventory logic is unchanged. The focused harness now requires both
 temporary scores to clear on denial and success. V3 passed nine source
 tests, the stock 1.21.1 command parser and four exact-fixture tests. It is
 staged fresh and not run. No combined mounting with a7d9 V2.
+
+## V3 native result
+
+The exact d271b74d… OFF replacement was run in the disposable Vanilla
+loopback fixture with separate instance authorization. Two ordinary Rogues
+earned their paid Frostpine service and first Moraine survey, then each
+saved one Lv4 choice. With the optional branch disarmed, the drilled step
+was 1 block and displayed 99 native cooldown ticks on observation.
+A moved 0.625 blocks with 54 observed ticks; B moved 1 block with 89.
+Both client and independent authoritative server endpoint witnesses agreed.
+
+On the exact swept-wall fixture, B was refused without movement or cooldown
+while A succeeded with the same wall present. Wrong-venue action did not
+move or start cooldown. The original Air was restored, private scratch
+cleared on denied and successful casts, both original progression ledgers
+remained unchanged, and all dimensions saved cleanly. No external account,
+Cobblemon battle, full walking route, general PvP balance, or default release
+is asserted. Disclosed operator waypoint placement and one temporary obstacle
+are fixture setup, not part of how a normal player invokes the step.
+
+See `evidence/Rogue-L4-Sidestep-V3-Public.json` for the allowlisted summary
+and immutable private-receipt hash. `cite_rogue_l4_v3.py` regenerates it from
+that single exact successful raw receipt. Raw logs and individual coordinates
+are not published in this citation.

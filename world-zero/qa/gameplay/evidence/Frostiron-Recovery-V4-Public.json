@@ -1,0 +1,51 @@
+{
+  "allDimensionsSaved": true,
+  "candidateSha256": "ea7d4a59dacced590b1986d425e0877d08bfbfe56d500026d87378c6be6cbeb4",
+  "cleanStop": true,
+  "cobblemonLoaded": false,
+  "commercialReleaseAttested": false,
+  "counts": {
+    "authenticQ2Spent": 2,
+    "earnedOresBeforeRecovery": 6,
+    "newOwnedOres": 2,
+    "ordinaryOneWorldToss": 3,
+    "ordinarySmeltsBeforeRecovery": 3,
+    "remainingVerifiedTimber": 2
+  },
+  "defaultActivation": false,
+  "hardCrashAtomicityAttested": false,
+  "microsoftAuthenticated": false,
+  "operatorFixtureWaypointsUsed": true,
+  "passes": true,
+  "privateReceiptSha256": "d45f85932fc5d6e1981e21eefe5c5564c9e71b6cc1610dc91d6dcc7fe28a1124",
+  "recoveryWear": [
+    0,
+    6,
+    3,
+    0
+  ],
+  "rejoin": {
+    "gatesOff": true,
+    "persistentAxeReserve": true,
+    "persistentNewOre": true,
+    "persistentPaidOwner": true
+  },
+  "routeTraversalAttested": false,
+  "runtime": "Vanilla Java 1.21.1",
+  "schema": "origins/public-native-evidence/1",
+  "scope": "Hangingwater Frostiron V4 emergency recovery",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "stockInjected": false,
+  "transport": "disposable loopback bot fixture",
+  "unchangedProgression": true,
+  "unexpectedPacketReads": 0,
+  "witnessedDenials": {
+    "healthyDenied": true,
+    "ordinaryMaintenancePrioritized": true,
+    "replayDenied": true,
+    "reserveDenied": true,
+    "shortGradeDenied": true,
+    "wrongVenueDenied": true
+  },
+  "worldStackRetainedWithoutPickup": true
+}

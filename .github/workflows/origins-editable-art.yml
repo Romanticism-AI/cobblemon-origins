@@ -126,4 +126,4 @@ jobs:
           python3 -m unittest test_bind_issued_workshop_materials test_redraw_common_wayfinding
           # The private exact visual source bundle is not installed on CI.
           # Public discovery verifies selector rejection without claiming a render.
-          python3 -m unittest test_bind_canonical_workshop_art
+          python3 -m unittest test_bind_canonical_workshop_art test_pixel_studio_seed test_native_pixel_expansion

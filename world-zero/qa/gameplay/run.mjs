@@ -1,3 +1,4 @@
+import {plantStormfernObserved} from './stormfern_plant_guard.mjs'
 import {rogueL4Native,verifyRogueL4Packs,PACK as ROGUE_L4_PACK,PACK_SHA as ROGUE_L4_SHA,WALL as ROGUE_L4_WALL} from './rogue_l4_native.mjs'
 import {GAUGE_ALCHEMIST_PACK,GAUGE_ALCHEMIST_SHA,FIELD_PLAN,verifyGaugeSupplyPlan,useSplitGaugeAlchemist} from './split_gauge_alchemist_native.mjs'
 import {winnowWalk,verifyWinnowTread} from './winnow_walk.mjs'
@@ -1104,7 +1105,9 @@ try {
     await waitUntil(async () => (await score('#moltres', 'owxw_gate')) === 1, 'Moltres first service gate armed')
   }
   if (gaugeAlchemistOnly || advancedAlchemistOnly || zapdosServiceOnly || fulgarOnly || stormcutOnly || reedglassGangboardOnly || mixedWorkshopOnly || reviewedOverlayPlayOnly) {
-    await prepareStormfern({ command, enable, score, waitUntil })
+    await prepareStormfern({command,enable,score,waitUntil,observedPlant:mixedWorkshopOnly?()=>plantStormfernObserved({
+      command,enable,consoleLine,logIndex:()=>lines.length,save:r=>{receipt.checks.stormfernPlantReadiness=r}
+    }):null})
     await enable('origins_canonical_contract:operator/arm_onboarding')
     command('scoreboard players set #zapdos owxw_gate 1')
     await waitUntil(async () => (await score('#zapdos', 'owxw_gate')) === 1, 'Zapdos first service gate armed')

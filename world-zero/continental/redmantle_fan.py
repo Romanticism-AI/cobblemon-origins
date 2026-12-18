@@ -106,6 +106,7 @@ def field(old,reserve,route,*,refined=False):
         y=tops[x,z]
         add[x,y,z]='copper_block' if (x+z)%2==0 else 'andesite'
     built=[]
+    dressed=[]
     if refined:
         # The installation is a shoulder-supported broken quench
         # deflector, not a freestanding ring or fence across the draw.
@@ -118,8 +119,16 @@ def field(old,reserve,route,*,refined=False):
         for x,z in ((-1581,1953),(-1580,1953),(-1581,1954),(-1580,1954),
                     (-1581,1955),(-1580,1955)):
             start=tops[x,z]
-            req(92<=start<94,'quench platform is no longer supported by the new bank')
-            wall[x,z]=('andesite',)*(93-start)+('dark_oak_planks',)
+            req(92<=start<=93 and (x,z) not in add_treads and (x,z) not in CUES,
+                'quench platform is no longer supported by the new bank')
+            if start==93:
+                # Reface draft tuff top blocks beneath the approach eye,
+                # never an existing realm voxel. A raised edge looked like a
+                # fence at actual 1.62-block eye height.
+                add[x,93,z]='dark_oak_planks'
+                dressed.append((x,93,z))
+            else:
+                wall[x,z]=('dark_oak_planks',)
         # Offset short quench ribs in the existing basin's west cut.
         # These splinter the silhouette without crossing old ground.
         strata={}
@@ -181,7 +190,7 @@ def field(old,reserve,route,*,refined=False):
         req(hit==(target[0],tops[target],target[1]),f'blocked hunt survey sightline {label}:{hit}')
         habitat[label]={'feet':p,'eyes':eye,'aim':aim,'firstHit':hit,'dryCells':patch,
                         'northSouthRetreatEdges':[left,right],'habitatOrNodeActive':False}
-    return add,core,connected,habitat,exact_ties,[len(seg)-1 for seg in routes],built
+    return add,core,connected,habitat,exact_ties,[len(seg)-1 for seg in routes],built,dressed
 
 
 def build(base,mask,quarry,output,*,refined=False):
@@ -190,7 +199,7 @@ def build(base,mask,quarry,output,*,refined=False):
     route={tuple(p) for p in json.loads(pinned(quarry.read_bytes(),QUARRY))['main_route']}
     with ZipFile(base) as z:original=pinned(z.read(REGION),ORIGINAL)
     old_packets,old=read(original,REGION_SHAPE)
-    add,core,connected,habitat,ties,lengths,built=field(old,reserve,route,refined=refined)
+    add,core,connected,habitat,ties,lengths,built,dressed=field(old,reserve,route,refined=refined)
     raw,count=write_packets(original,old_packets,add)
     packets,cells=read(raw,REGION_SHAPE)
     touched={(x//16)%32+32*((z//16)%32) for x,_,z in add}
@@ -213,6 +222,7 @@ def build(base,mask,quarry,output,*,refined=False):
             'defaultActive':False,'nativePlayTested':False}
     if refined:
         report['privateVisualRefinement']={'preservedSignedRoutes':True,'newSculptedBlocks':built,
+                                           'draftSurfaceReplaced':dressed,
                                            'extendsOriginalFootprint':False}
     output.mkdir()
     with ZipFile(output/'Redmantle-Fan-Private.zip','x') as dest:

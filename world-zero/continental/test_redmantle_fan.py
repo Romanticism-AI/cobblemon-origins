@@ -50,15 +50,18 @@ class Redmantle(unittest.TestCase):
             with ZipFile(root/'rev'/'Redmantle-Fan-Private.zip') as z:
                 _,new=read(z.read(REGION),REGION_SHAPE)
                 s=json.loads(z.read('Redmantle-Fan-Proof.json'))
-            self.assertEqual(s['candidateRegion'],'ad1250cd6739cbeb28b9e46ae6dfa70748f6f92fada214b9f00c2ceb55877210')
+            self.assertEqual(s['candidateRegion'],'f13c36d8354571895d72de8192b8c366e07ed354554e7670805c23e9d4dc063b')
             self.assertEqual(r['nativeFootAffordances'],s['nativeFootAffordances'])
             self.assertEqual({t[::2] for t in old},{t[::2] for t in new})
-            self.assertTrue(all(new.get(k)==v for k,v in old.items()))
+            changed={k for k,v in old.items() if new.get(k)!=v}
+            self.assertEqual(changed,{tuple(p) for p in s['privateVisualRefinement']['draftSurfaceReplaced']})
+            self.assertEqual(len(changed),4)
+            self.assertFalse(old.keys()-new.keys())
             self.assertEqual(new.keys()-old.keys(),
                 {tuple(p) for p in s['privateVisualRefinement']['newSculptedBlocks']})
-            self.assertEqual(len(new)-len(old),36)
-            self.assertEqual({p for p in new.keys()-old.keys() if new[p]=='dark_oak_planks'},
-                             {(x,94,z) for x in (-1581,-1580) for z in range(1953,1956)})
+            self.assertEqual(len(new)-len(old),30)
+            self.assertEqual({p for p in (new.keys()-old.keys())|changed if new[p]=='dark_oak_planks'},
+                             {(x,93,z) for x in (-1581,-1580) for z in range(1953,1956)})
 
 if __name__=='__main__':
     unittest.main()

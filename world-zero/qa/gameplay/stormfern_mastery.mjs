@@ -22,12 +22,13 @@ const matches = (item,name,model) => item.name===name &&
   item.componentMap?.get('custom_model_data')?.data===model &&
   item.componentMap?.has('custom_data');
 
-export async function prepareStormfern({command,enable,score,waitUntil}) {
+export async function prepareStormfern({command,enable,score,waitUntil,observedPlant}) {
   await enable('origins_canonical_tool_issue:operator/arm');
   const src='origins_canonical_stormfern:operator/';
   command('forceload add 923 567 944 580');
   try {
-    for (let i=0;i<12;i++) {
+    if(observedPlant) await observedPlant();
+    else for (let i=0;i<12;i++) {
       try { await enable(src+'plant'); break; }
       catch (e) {
         if (i===11 || !String(e).includes('returned 0')) throw e;

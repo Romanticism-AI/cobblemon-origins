@@ -1,0 +1,47 @@
+{
+  "allDimensionsSaved": true,
+  "bothEarnedL4": true,
+  "candidateSha256": "d271b74dd2d5df6fefe6a2cf4c539020711f8cf04fe549915ee1a999bd36ae8e",
+  "cleanStop": true,
+  "cobblemonLoaded": false,
+  "commercialReleaseAttested": false,
+  "defaultActivation": false,
+  "microsoftAuthenticated": false,
+  "nativeBattleAttested": false,
+  "observedMovement": {
+    "long": {
+      "clientAndServerEndpointAgreed": true,
+      "measuredBlocks": 1.0,
+      "observedCooldownTicks": 89
+    },
+    "off": {
+      "clientAndServerEndpointAgreed": true,
+      "measuredBlocks": 1.0,
+      "observedCooldownTicks": 99
+    },
+    "short": {
+      "clientAndServerEndpointAgreed": true,
+      "measuredBlocks": 0.625,
+      "observedCooldownTicks": 54
+    }
+  },
+  "ordinaryOperatorWaypointsUsed": true,
+  "paidRogues": 2,
+  "passes": true,
+  "privateReceiptSha256": "e801d4dd15e3877600cfced138ea7bf9bea2f29d0b91409632547e9e8bb7bbae",
+  "realWalkBetweenActivitiesAttested": false,
+  "runtime": "Vanilla Java 1.21.1",
+  "schema": "origins/public-native-evidence/1",
+  "scope": "two earned Rogue Lv4 Stillwing Sidestep choices",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "transport": "disposable loopback bot fixture",
+  "unexpectedPacketReads": 0,
+  "witnessedChecks": {
+    "blockedFullOnExactSweptWall": true,
+    "clearPrivateScratchOnDeniedAndSuccessfulCast": true,
+    "noAuthorityInventoryOrTalentWrites": true,
+    "restoredOrdinaryAir": true,
+    "shortSucceededSameWall": true,
+    "wrongScopeNoCooldown": true
+  }
+}

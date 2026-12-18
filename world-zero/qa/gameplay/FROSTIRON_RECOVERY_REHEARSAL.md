@@ -72,7 +72,7 @@ and UUID, exact three-unit owner-tagged stack and unchanged settled location
 across multiple frames; neither player is within pickup/transfer range.
 The original 20 mounted packs remain byte-identical. No V3 runtime.
 
-## V4 bounded motion observation (offline only)
+## V4 bounded motion observation
 
 V3 failed with its initial fixed stability anchor after the real toss and
 original voxel membership succeeded. Preserve failed raw receipt SHA
@@ -97,4 +97,30 @@ requirement or a stock movement command.
 The native report now retains separate progress evidence only for milestones
 reached. A partial receipt is not victory; the exact paid grade/reserve, two
 new native Ore, reconnect and clean shutdown remain mandatory. Seven dry
-tests and official read-only command parse passed. V4 not run.
+tests and the official read-only command parse passed.
+
+### V4: observed exact gameplay pass
+
+[Public citation](evidence/Frostiron-Recovery-V4-Public.json), SHA-256
+`8aae73d968ae5f21a2f03a577d218812eac2b0a63d17224de9a418eeb4480ee5`.
+The same mounted OFF candidate `ea7d4a59…` passed once in the authorized
+disposable Vanilla Java 1.21.1 bot fixture. Two ordinary participants were
+used; the claimant mined six ore to exhaust wear, smelted three ingots and
+parked them with one normal player toss. The same native stack stayed
+untouched outside pickup range through payment and subsequent mining.
+The observed charge was two naturally harvested Q2 Timber with two
+authentic Timber remaining. Wear recovered 0→6, then went 6→3→0 as the
+claimant mined two new owned ore. The paid lock, Timber reserve and new
+ore persisted after an ordinary reconnect; private gates were OFF on
+rejoin. Healthy, ordinary maintenance available, short Q2, insufficient
+reserve, wrong stance and replay requests were refused. No supplied
+stock or progression change. The server stopped with code 0 and saved
+all dimensions.
+
+The public projection verifies the exact private receipt hash, scope,
+counts, unchanged escrow, refusal checks and shutdown. It omits player
+identities, the world entity identifier and exact positions. Fixture
+operator waypoints were used. This does not attest to authentic Microsoft
+players, Cobblemon, walking between activities, hard-crash atomicity,
+commercial Tier II access or default activation. V1–V3 remain failed
+historical attempts, not claimed passes.

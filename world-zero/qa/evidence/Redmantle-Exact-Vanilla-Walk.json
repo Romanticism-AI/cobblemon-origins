@@ -1,0 +1,37 @@
+{
+  "schema": "origins/redmantle-native-vanilla-walk-evidence/1",
+  "terrainSha256": "2133b3bc46ba7038c3a30267c30eb8d48e1ee3af8ca611bd6a0b5a490c21a03e",
+  "nativeReceiptSha256": "4c8f56e11a11392f7a998cff2f24696f8dabfedfb090dc57702f1675bf022a97",
+  "nativeConsoleSha256": "482e02ec0230c0e36f1849f6457098edcc38a47bd90904363eea1560716f2e29",
+  "scenario": "Moltres Mage level 1 / exact Lower Redmantle",
+  "normalEmberwellProfileConfirmed": true,
+  "archiveToSanctuaryWalkVerified": false,
+  "declaredSetupPlacements": 1,
+  "outbound": {
+    "walkedCells": 172,
+    "walkedEdges": 171,
+    "jumps": 12,
+    "serverMarkers": [
+      61,
+      121,
+      170,
+      171
+    ]
+  },
+  "return": {
+    "walkedCells": 172,
+    "walkedEdges": 171,
+    "jumps": 9,
+    "serverMarkers": [
+      60,
+      120,
+      171
+    ]
+  },
+  "forcedCorrectionsDuringWalk": 0,
+  "progressUnchanged": true,
+  "allDimensionsSaved": true,
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "dungeonOrHuntsTested": false
+}
