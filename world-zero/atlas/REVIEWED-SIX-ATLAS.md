@@ -82,3 +82,16 @@ neutral/unreserved 17,946. These are authored columns, not a percentage of
 alpha completion. Run the browser test with screenshot destination followed
 by `--with-slatewake` to verify all four terrain markers on this edition. The
 nine exact and default-OFF resource markers still pass the same local checks.
+
+### Gustbreak supplement
+
+Pass `--gustbreak EXACT_GUSTBREAK_MOOR_ZIP` along with Slatewake and the
+three exact original inputs to add Gustbreak Moor and its two trails. Its
+native moss and short spruce are decoded only for its one pinned region. The
+map shows a dry cleft, not a wet biome, and the marker does not imply a hunt,
+resource or opened server. The exported 768,381 authored top columns
+break down as 254,153 Articuno, 255,776 Zapdos, 240,506 Moltres and 17,946
+neutral/unreserved. The largest saved realm footprint is 1.0635 times the
+smallest by authored columns, not by navigable area. The browser smoke with
+`--with-gustbreak` verifies the five candidate marker selections, and the
+separate real touch/canvas check still validates the nine resource markers.

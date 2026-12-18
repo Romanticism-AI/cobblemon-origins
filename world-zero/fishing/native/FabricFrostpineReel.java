@@ -38,13 +38,17 @@ public final class FabricFrostpineReel implements UseItemCallback {
             throws ReflectiveOperationException {
         if (!explicitlyArmed) return (player, world, hand) -> class_1271.method_22430(player.method_5998(hand));
         Objects.requireNonNull(authority);
+        return new FabricFrostpineReel(authority, exactConnectionField());
+    }
+
+    static Field exactConnectionField() throws ReflectiveOperationException {
         Field channel = class_8609.class.getDeclaredField("field_45013");
         if (channel.getType()!=class_2535.class || !channel.trySetAccessible())
             throw new IllegalStateException("exact native play channel unavailable");
-        return new FabricFrostpineReel(authority,channel);
+        return channel;
     }
 
-    private boolean onAuthenticatedAdventure(class_3222 player, class_3218 level) throws IllegalAccessException {
+    static boolean onAuthenticatedAdventure(Field connection, class_3222 player, class_3218 level) throws IllegalAccessException {
         var server = level.method_8503();
         if (!server.method_18854() || !server.method_3860() || !server.method_3828()
                 || !player.method_5805() || player.field_13974.method_14257().method_8379()!=2) return false;
@@ -52,7 +56,7 @@ public final class FabricFrostpineReel implements UseItemCallback {
         return channel!=null && !channel.method_10756() && channel.method_10758();
     }
 
-    private static boolean stillWater(class_3218 level, FrostpineReelGate.Cell at) {
+    static boolean stillWater(class_3218 level, FrostpineReelGate.Cell at) {
         var chunk = level.method_14178().method_21730(at.x()>>4,at.z()>>4);
         if (chunk==null) return false; // Do not request a ticket or load/generate a chunk.
         var state = chunk.method_8320(new class_2338(at.x(),at.y(),at.z()));
@@ -75,7 +79,7 @@ public final class FabricFrostpineReel implements UseItemCallback {
                 return pass;
             var cell = new FrostpineReelGate.Cell((int)Math.floor(hook.method_23317()),
                 (int)Math.floor(hook.method_23318()),(int)Math.floor(hook.method_23321()));
-            if (!FrostpineReelGate.POOL.contains(cell) || !onAuthenticatedAdventure(player,level)
+            if (!FrostpineReelGate.POOL.contains(cell) || !onAuthenticatedAdventure(connection,player,level)
                     || !FrostpineReelGate.POOL.stream().allMatch(p -> stillWater(level,p))
                     || !authority.allows(player,level,hook) || player.field_7513!=hook
                     || player.method_5998(hand)!=stack || hook.method_6947()!=player

@@ -37,3 +37,18 @@ The geometry ZIP SHA-256 is
 This replaces the original Rimefold *region artifact* with a strictly additive
 edition. It is not a copy of the world and must not be layered over the
 separate Rimefold talus variant.
+
+### Native original Watch route
+
+The exact **original** Watch region `30725f12…` passed a real ordinary Articuno
+Adventure circuit: 463 low outbound edges and 635 high return edges. The
+server confirmed 11 named grounded positions including both original road
+ties, exact lintels and both openings of Driftglass Watch, and the original
+stripped-spruce beam over the clear interior. One disclosed placement on the
+old north road preceded ordinary movement; there were no forced corrections
+thereafter, no XP/profile or gate change, and the server saved and exited
+cleanly. The original exact receipt SHA-256 is
+`abfae7e099ef7a1273312a317f2538e50362cedd795f8c80d3fc5113fc0293bb`.
+Its two compass labels were reversed; the verified absolute positions are
+z = -849 (north) and z = -836 (south). The separately rendered lee shelter
+variant keeps those thresholds, but this receipt does not certify it.

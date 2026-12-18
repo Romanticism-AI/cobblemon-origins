@@ -44,9 +44,10 @@ def raster(geometry, expansion=None, resources=()):
             original_packets=records(original) if name in overlay else {}
             for i,packet in records(region).items():
                 cx,cz=rx*32+i%32,rz*32+i//32
-                b=(parse_chunk(payload(packet),cx,cz,persistent_spruce=True)
-                   if name in overlay and name in {'region/r.-4.-2.mca','region/r.1.1.mca'}
-                   else decode(packet,cx,cz,name))
+                spruce_regions={'region/r.-4.-2.mca','region/r.1.1.mca','region/r.4.-2.mca'}
+                b=(parse_chunk(payload(packet),cx,cz,persistent_spruce=True,
+                   extra_dry={'moss_block'} if name=='region/r.4.-2.mca' else ())
+                   if name in overlay and name in spruce_regions else decode(packet,cx,cz,name))
                 blocks+=len(b)
                 required=probes.get((cx,cz),())
                 original_blocks=(decode(original_packets[i],cx,cz,name)
@@ -100,13 +101,15 @@ def main():
     p.add_argument('--expansion',type=Path,nargs=3,metavar=('RIMEFOLD','SPLITREED','KILNWARD'))
     p.add_argument('--realm-mask',type=Path)
     p.add_argument('--slatewake',type=Path)
+    p.add_argument('--gustbreak',type=Path)
     a=p.parse_args()
     if bool(a.expansion)!=bool(a.realm_mask): p.error('--expansion and --realm-mask must be paired')
     if a.slatewake and not a.expansion: p.error('--slatewake extends the exact expansion edition only')
+    if a.gustbreak and not a.slatewake: p.error('--gustbreak expects the same edition including Slatewake')
     expansion=None
     if a.expansion:
         from expansion_inputs import load
-        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake)
+        expansion=load(a.expansion,a.realm_mask,read_pin,sha,a.slatewake,a.gustbreak)
     with ZipFile(io.BytesIO(read_pin(a.rehearsal,REHEARSAL))) as r:
         waypoints=json.loads(r.read('Region-Preview-Verification.json'))['waypoints']
         resources=points(r)

@@ -5,14 +5,16 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE.parent/'psyduck'),str(HERE.parent)]
 from check_psyduck_abi import COBBLEMON, exact
-from check_reel_abi import SERVER, need
+from check_reel_abi import FABRIC, MODULE, SERVER, need
+import check_reel_abi as reel_abi
 
 
-def check(server,cobblemon,libraries,jdk):
+def check(server,cobblemon,libraries,jdk,fabric=None):
     exact(server,SERVER)
     exact(cobblemon,COBBLEMON)
     def abi(path,klass):
@@ -29,6 +31,16 @@ def check(server,cobblemon,libraries,jdk):
     with TemporaryDirectory(prefix='origins-reel-settlement-') as out:
         files=[*HERE.glob('*.java'),*HERE.parent.glob('Frostpine*.java'),*HERE.parent.glob('psyduck/*.java')]
         jars=[server,cobblemon,*libraries.rglob('*.jar')]
+        if fabric:
+            reel_abi.check(fabric,server,libraries,jdk)
+            exact(fabric,FABRIC)
+            interaction=Path(out)/'interaction.jar'
+            with ZipFile(fabric) as jar:
+                interaction.write_bytes(jar.read(MODULE))
+            jars.append(interaction)
+            files.append(HERE.parent/'FabricFrostpineReel.java')
+        else:
+            files.remove(HERE/'FrostpineScopedSettlementCallback.java')
         subprocess.run([str(jdk/'javac'),'-proc:none','-Werror','-Xlint:all,-classfile','--release','21',
             '-cp',':'.join(map(str,jars)),'-d',out,*map(str,sorted(files))],check=True,timeout=35)
         entry=abi(out,'origins.fishing.FrostpineReelSettlement$PreparedCall')
@@ -38,13 +50,21 @@ def check(server,cobblemon,libraries,jdk):
             d=abi(out,classname)
             if any(word in d for word in ('createEntity','method_8649','method_6957','executeCommand','giveItem','EVENT')):
                 raise ValueError('settlement must not register, retrieve loot, or spawn')
+        if fabric:
+            scope=abi(out,'origins.fishing.FrostpineScopedSettlementCallback')
+            need(scope,'field_7513','method_6947','method_26957','method_5799','FrostpineNativeBite.readCurrent',
+                 'FrostpineReelSettlement.prepare','PreparedCall.settle','cancelVanilla','method_22431',
+                 'onAuthenticatedAdventure','stillWater')
+            if any(term in scope for term in ('createEntity','method_8649','method_6957','executeCommand','giveItem','EVENT')):
+                raise ValueError('callback must not register, retrieve loot, or spawn')
         test=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.ReelSettlementTest'],
                                       text=True,timeout=10)
     return {'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,
-            'serverBooted':False,'spawnOrReward':False,'tests':test.strip()}
+            'serverBooted':False,'spawnOrReward':False,'tests':test.strip(),'scopedCallbackCompile':fabric is not None}
 
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for arg in ('server','cobblemon','libraries','jdk'): p.add_argument('--'+arg,required=True,type=Path)
+    p.add_argument("--fabric",type=Path)
     print(json.dumps(check(**vars(p.parse_args())),indent=2))

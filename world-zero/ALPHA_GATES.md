@@ -273,3 +273,17 @@ three border crossings, and Meltwater marker/rod behavior. Each job verified
 its own actual receipt on the pinned historical archive. This run did not
 rebuild the latest map, launch as authenticated Cobblemon, or validate the
 separate upcoming terrain and equipment candidates.
+
+### Advanced Alchemist on the pinned Vanilla rehearsal
+
+An ordinary Zapdos player earned the paid first service, then made 21 actual
+Q3 harvests after naturally timed renewals. Together with the existing
+graded wraps, the player produced two Q1, one Q2 and one Q3 Reedlock Poultice.
+The Alchemist practice counter reached four, Artisan reached ten, and
+six shears uses and an obtainable repair reserve remained. The four actual
+products and practice survived rejoin. No materials or XP were injected,
+regrowth was not sped up and the class ledger was unchanged after the
+original paid service. Clean stop, no unlisted packet reads. Native
+receipt SHA-256: `4b9079d68669c2c20c5d3022e12ba0c4388e49b302cad82258471bc12e051537`.
+This is authentic native use of original workshop formulas at the tested
+private sites, not a live trade economy or a public pack migration.

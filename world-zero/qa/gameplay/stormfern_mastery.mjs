@@ -1,3 +1,4 @@
+import {INITIAL, PLAN, outcome} from './alchemist_grade_plan.mjs'
 import { mixedOrder,pulse } from './mixed_workshop.mjs'
 // Opt-in native Zapdos scenario on the disposable Java 1.21.1 loopback fixture.
 // Console only arms approved packs, plants approved terrain hosts without a
@@ -39,7 +40,7 @@ export async function prepareStormfern({command,enable,score,waitUntil}) {
   await waitUntil(async ()=>(await score('#zapdos','owrp_gate'))===1,'Stormlee workshop gate armed');
 }
 
-export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false,mixedProof=false}) {
+export async function stormfernMastery({bot,command,score,check,waitUntil,firstService=false,safePoultice=false,username='QAZapdos',waitForRegrowth=false,mixedProof=false,advancedAlchemist=false}) {
   check(['QAZapdos','QAFulgar2'].includes(username) && bot.username===username && bot.game.gameMode==='adventure','only the designated unprivileged QA Zapdos profile');
   const current=obj=>score(username,obj);
   const wantScore=(obj,n)=>waitUntil(async ()=>(await current(obj))===n,`${obj}=${n}`);
@@ -115,7 +116,7 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     }
     await waitUntil(()=>fiber()===finalFiber,`genuine harvested Stormfern Fiber ${finalFiber}`);
   }
-  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1,waitForRegrowth,mixedProof&&i===2?2:1);
+  for(let i=0;i<PATCHES.length;i++) await harvest(PATCHES[i],12-3*i,i+1,waitForRegrowth,advancedAlchemist?3:(mixedProof&&i===2?2:1));
   await at(HOME);
   const progression=await current('owzp_xp');
   const level=await current('owzp_lv');
@@ -175,6 +176,48 @@ export async function stormfernMastery({bot,command,score,check,waitUntil,firstS
     await stage(4,3,3,2);
     check(await current('owrh_uses2')===11&&fiber()===1&&!heldWrap()&&wrap()===0,
       'replay changes neither wear nor stock; unrelated fiber remains');
+    if(advancedAlchemist) {
+      const spec=(item,key,q)=>item.componentMap.get('custom_data').data?.value?.origins_craft?.value?.key?.value===key&&
+        item.componentMap.get('custom_data').data?.value?.origins_craft?.value?.quality?.value===q;
+      const countGrade=(key,model,q)=>inventory('paper',model).filter(i=>spec(i,key,q)).reduce((n,i)=>n+i.count,0);
+      const state=async()=>({uses:await current('owrh_uses2'),fiber:grade(3),
+        wraps:[1,2,3].map(q=>countGrade('stormfern_wrap',423241,q)),
+        poultices:[1,2,3].map(q=>countGrade('reedlock_poultice',423242,q)),
+        artisan:await current('owrp_2_art'),alchemist:await current('owrp_2_alch')});
+      const equals=async(expected,action)=>check(JSON.stringify(await state())===JSON.stringify(expected),
+        'exact native grade, practice, stock and wear after '+action);
+      let expected=INITIAL,naturalHarvests=0;
+      await equals(expected,'native first service');
+      for(const action of PLAN){
+        const after=outcome(expected,action);
+        const [op,quality]=action,q=Number(quality);
+        if(op==='H'){
+          await harvest(PATCHES[naturalHarvests++%3],expected.uses,after.fiber,true,3);
+        } else {
+          await at(HOME);
+          await sleep(250);
+          if(op==='W') await trigger('owrp_input',20+q,`Stormfern Wrap Q${q} crafted.`);
+          if(op==='P') await trigger('owrp_input',30+q,`Reedlock Poultice Q${q} crafted.`);
+          if(op==='R'){
+            const kit=inventory('paper',423241).find(it=>spec(it,'stormfern_wrap',q));
+            check(Boolean(kit),'genuinely crafted exact repair Wrap');
+            await bot.equip(kit,'off-hand');
+            await waitUntil(()=>bot.inventory.slots[45]&&spec(bot.inventory.slots[45],'stormfern_wrap',q),'matching offhand Wrap on protocol');
+            await trigger('owxsf_service',1,`One Q${q} wrap spent.`);
+            await waitUntil(()=>!bot.inventory.slots[45],'wrap actually consumed');
+          }
+        }
+        await waitUntil(async()=>JSON.stringify(await state())===JSON.stringify(after),'exact result for '+action);
+        await equals(after,action);
+        expected=after;
+      }
+      await at(HOME);
+      await stage(4,3,3,2);
+      return {paidService:true,advancedAlchemist:{realNaturalRegrowthHarvests:naturalHarvests,
+        fiberGrade:3,outputByGrade:expected.poultices,completedAlchemistOrders:expected.alchemist,
+        completedArtisanOrders:expected.artisan,remainingShearsUses:expected.uses,repairReserve:expected.wraps.some(n=>n>0)||expected.fiber+Math.floor(expected.uses/3)>=2,
+        materialsInjected:false,classLedgerUnchangedAfterService:true,operatorWaypointPlacement:true}};
+    }
     if(mixedProof) {
       const mastery=await mixedOrder({current,grade,crafted,check,trigger:(code,msg)=>trigger('owrp_input',code,msg),
         artisan:'owrp_2_art',other:'owrp_2_alch',rank:'owrp_rank2',code:22,

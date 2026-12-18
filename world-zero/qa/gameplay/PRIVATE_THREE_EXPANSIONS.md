@@ -26,3 +26,20 @@ ORIGINS_THREE_EXPANSIONS_DRY=1 node world-zero/qa/gameplay/run.mjs "$EXACT_STAGE
 ```
 
 The independently authorized native command is `test_private_three_walks.sh BASE ORIGINAL_RIMEFOLD SPLITREED DUAL KILNWARD TRIPLE NEW_REPORT PINNED_JAR --accept-eula-for-this-fixture`. It cannot pass without live movement of three independently placed ordinary profiles in the same save: Articuno Hunter (305+215), Zapdos Rogue (169+197), Moltres Mage (197+279), all with zero forced corrections, distinct original road contacts, unchanged authority and a clean save. The Moltres probe additionally requires three real first-hit/looking-away cues. Preparation and dry tests do not count as a native pass.
+
+### Exact joint native walk
+
+On this exact original-three edition, three normal profiles earned entry
+and completed all their routes in a single disposable Minecraft Vanilla
+1.21.1 save: Articuno Hunter 305 + 215, Zapdos Rogue 169 + 197, and Moltres
+Mage 197 + 279, for 1,362 total edges. Each had one declared setup placement
+and no subsequent forced movements. Both old road contacts and distinct
+returns passed on every realm; the three real Kilnward first-hit/away
+geometry cues also passed. The 17 original Vanilla packs were exact, room
+and survey authority stayed OFF, entry gates disarmed after tests, and all
+dimensions saved under a clean stop. Zero unexpected packet reads (the
+three scoped recipe book omissions remain excluded).
+Exact native receipt SHA-256:
+`a2a5e0a4f3f39fe6fced06b32ae7a132d88383e96133aeaa150072dd1b47c3cd`.
+No Slatewake, Gustbreak, talus, authenticated Cobblemon or graphical playtest
+is included in this run.

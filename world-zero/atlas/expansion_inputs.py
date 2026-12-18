@@ -19,6 +19,9 @@ FIELDS = (
      "region/r.-3.4.mca", "Kilnward-Fumarole-Proof.json", "sourceRegion", "candidateRegion", 8653, 43885),
 )
 SLATEWAKE = "7825d02f4e05dd8466178c13f4b245d2b66dd435d766af5621553c3679d8bc0e"
+GUSTBREAK = "60f38273fcc9d7d8a76c3ae754f650634a8063b69fc21ca2b768488bc378d7d1"
+GUSTBREAK_REGION = "7b8c0e5a19a17929f087ffee0e38fb4bf10ac44a06a2ddd0fcb4367d0b3963f9"
+GUSTBREAK_BEFORE = "4bd9323913eafc0b062cb7ab232bde3386571e61cdd21c1759ace7048d72362a"
 MASK = "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658"
 
 
@@ -27,7 +30,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(paths, mask, read_pin, sha, slatewake=None):
+def load(paths, mask, read_pin, sha, slatewake=None, gustbreak=None):
     require(len(paths) == len(FIELDS), "Need exactly three expansion inputs")
     owner, reserve = owners(decompress(read_pin(mask, MASK)))
     overlays, fields = {}, []
@@ -70,6 +73,24 @@ def load(paths, mask, read_pin, sha, slatewake=None):
                        "feet":doc["surveyWatch"]["doorways"][1], "paths":trails,
                        "note":"Low meltwater shore and the ridge through Driftglass Watch",
                        "newColumns":doc["newColumns"], "archive":SLATEWAKE})
+    if gustbreak:
+        region = "region/r.4.-2.mca"
+        with ZipFile(io.BytesIO(read_pin(gustbreak, GUSTBREAK))) as z:
+            require(z.namelist() == ["Gustbreak-Moor-Proof.json",region], "Unexpected Gustbreak artifact")
+            raw = z.read(region)
+            doc = json.loads(z.read("Gustbreak-Moor-Proof.json"))
+        require(doc["sourceRegion"] == GUSTBREAK_BEFORE and doc["candidateRegion"] == GUSTBREAK_REGION
+                and sha(raw) == GUSTBREAK_REGION and doc["oldColumnsChanged"] == 0
+                and doc["separateSplitreed"] == FIELDS[1][3] and region not in overlays,
+                "Gustbreak must keep its own original region, separate from Splitreed")
+        overlays[region] = (raw, GUSTBREAK_BEFORE, doc["newBlocks"])
+        a,b,upper,lower = doc["routePoints"]
+        trails = [a[:-1]+upper+b[-2::-1], b[:-1]+lower[::-1]+a[-2::-1]]
+        require([len(t)-1 for t in trails] == [505, 407], "Unexpected Gustbreak trail lengths")
+        fields.append({"name":"Gustbreak Moor", "category":"terrain candidate", "realm":"zapdos",
+                       "feet":doc["splitGaugeEyeStance"], "paths":trails,
+                       "note":"High basalt wind ribs and low dry tuff cleft; Split Gauge",
+                       "newColumns":doc["newColumns"], "archive":GUSTBREAK})
     return overlays, fields, owner, reserve
 
 

@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 // takes no option; unrecognized/extra options fail before staging a server.
 const MODES = Object.freeze({
   allPadsBlockedOnly: '--all-sanctuary-obstructions-only',
+  driftglassLeeOnly: '--driftglass-lee-only',
+  slatewakeOnly: '--slatewake-basin-only',
   kilnwardOnly: '--kilnward-fumarole-only',
   rimefoldOnly: '--rimefold-basin-only',
   frostpineMarkerOnly: '--frostpine-wet-marker-only',
@@ -12,6 +14,7 @@ const MODES = Object.freeze({
   shoreCookPracticeOnly: '--shore-cook-practice-only',
   shorePithOnly: '--shore-pith-only',
   frostpineWetOnly: '--frostpine-wet-fixture-only',
+  mageFocusOnly: '--mage-focus-only',
   mageBurstOnly: '--mage-burst-only',
   hunterTalentsOnly: '--hunter-aim-talents-only',
   aimOnly: '--hunter-aim-only',
@@ -30,6 +33,7 @@ const MODES = Object.freeze({
   ashfordShaleOnly: '--ashford-shale-bench-only',
   galespineSpallOnly: '--galespine-lee-spall-only',
   zapdosExpeditionOnly: '--zapdos-expedition-only',
+  advancedAlchemistOnly: '--advanced-alchemist-only',
   safePoulticeOnly: '--safe-poultice-only',
   poulticeUseOnly: '--poultice-use-only',
   zapdosServiceOnly: '--zapdos-service-only',

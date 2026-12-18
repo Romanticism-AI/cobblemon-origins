@@ -36,3 +36,20 @@ FishingBobberEntity.setPlayerHook(null)` for the native owner), absence of
 native retrieval/spawn/registration in the seam, and pure transacted fake-port
 positive and fail-closed controls. It does not boot Minecraft or fake player
 authentication.
+
+## Optional typed callback prototype
+
+Add `--fabric PINNED_FABRIC_API.jar` to compile the unregistered
+`FrostpineScopedSettlementCallback` using the same pinned Fabric hook audit.
+Unlike the older suppression-only callback, this alternate does not cancel a
+plain manual reel: it needs a genuine READY window, exact native owner, exact
+current hook, rod and hand, all five loaded source blocks, canonical F005
+placement preflight, and a trusted private host. It retains one same-thread
+native frame through the entire call; no nonce or player-provided data can
+identify the bobber. The host is an interface, not a default allow or installed
+implementation. If no verified scope or bite exists, the callback returns
+PASS. Once a local claim begins, accepted or ambiguous failures still return
+FAIL for that same use, preventing vanilla from paying out. The result token
+is consumed locally, never exported or used to request a Pokémon. No Fabric
+entrypoint/listener, mixin registration, global fishing change or reward path
+is included. The preexisting marker and legacy suppression callback retain their behavior.

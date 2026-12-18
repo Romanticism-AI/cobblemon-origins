@@ -37,3 +37,18 @@ The exact alternate region then passed independent Mojang 1.21.1 decoding:
 `0050bd2369b6c8409c921fdd8182fecbf1863e6dd0ebb31dd6202551156a6a54`.
 This is not the Slatewake native gameplay fixture and must not inherit its
 walking receipt.
+
+### Exact V2 native structural and visibility check
+
+The unchanged alternate terrain then passed actual Vanilla walking through
+both weather-beam doorways and back: 22 + 22 edges, no jumps or forced
+corrections after the single disclosed setup. The grounded view from the
+corrected signed stance hit the real calcite chart cap at
+`(-1833,117,-845)` first, and deliberately looking away did not hit it.
+Gates/profile were left unchanged and the server saved and stopped cleanly.
+The initial native sightline failed, receipt
+`d013b4510b44be51fbe86fdaf8fc59a4321a1a8d3ab80e6f9260065e91392717`;
+V2 selected a validated view of the same bench without editing the terrain,
+receipt `40fc12e4e218a8ee781e5dbfd9fb2ea419ff8728b147067f3840a80a8a6a0cb3`.
+It does not certify the full 1,098-edge original route in the different
+shelter variant or actual game-client graphics.

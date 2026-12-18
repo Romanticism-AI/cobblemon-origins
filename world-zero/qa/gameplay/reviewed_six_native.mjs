@@ -33,11 +33,20 @@ export const KILN_NEW='31350ce557a3dceb2d5808920adb28bd4a490076e289431602bb8b707
 export const KILN_TRIAL='bfbccb13f94b0ab462b0e1385d962322d8c306263d9c450fb7b67bcf5f0cf731'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 
-export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false}) {
+export const SLATEWAKE_REGION=RIMEFOLD_REGION
+export const SLATEWAKE_NEW='30725f1241859007f5f146e886b9ed4cfa445a7d4c87bd04dd25440665c1d8ab'
+export const SLATEWAKE_TRIAL='7825d02f4e05dd8466178c13f4b245d2b66dd435d766af5621553c3679d8bc0e'
+
+export const DRIFTGLASS_NEW='0050bd2369b6c8409c921fdd8182fecbf1863e6dd0ebb31dd6202551156a6a54'
+export const DRIFTGLASS_TRIAL='c5edab31374df63ea8857b3898df37ba74ad0554a9f738ea4c93d94e5cd454dd'
+
+export function verifyReviewedSix({selected,source,read,list,world,combined=false,rimefold=false,splitreed=false,twoBanks=false,kilnward=false,threeExpansions=false,slatewake=false,driftglassLee=false}) {
   assert.equal(source===COMBINED_SIX,combined,'combined archive requires its exact scoped mode')
   assert.ok(!combined || !rimefold, 'Rimefold isolated from the workshop variant')
   assert.ok(!kilnward||(selected&&!combined&&!twoBanks&&(threeExpansions||(!rimefold&&!splitreed))),
     'Kilnward standalone replaces one region only')
+  assert.ok(!slatewake||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions),'Slatewake replaces one region only')
+  assert.ok(!driftglassLee||(selected&&!combined&&!rimefold&&!splitreed&&!twoBanks&&!kilnward&&!threeExpansions&&!slatewake),'Driftglass-Lee replaces only the exact old region')
   if(threeExpansions) assert.ok(selected&&!combined&&!twoBanks&&rimefold&&splitreed&&kilnward,
     'three-region geometry requires every original expansion and its explicit mode')
   if(rimefold) assert.equal(selected,true)
@@ -64,9 +73,10 @@ export function verifyReviewedSix({selected,source,read,list,world,combined=fals
   assert.equal(Object.keys(lineage.regions).length,42)
   assert.deepEqual(list(world+'/region').sort(),Object.keys(lineage.regions).map(n=>n.slice(7)).sort())
   if(kilnward) assert.equal(lineage.regions[KILN_REGION],KILN_OLD)
+  if(slatewake||driftglassLee) assert.equal(lineage.regions[SLATEWAKE_REGION],'558dcfab6027e298305cd11d326ae09658df7eccd8667d67b961dd20f0c58e35')
   if(splitreed) assert.equal(lineage.regions[splitreedRegion],splitreedOld)
   for(const [name,pin] of Object.entries(lineage.regions))
-    assert.equal(sha(read(world+'/'+name)),rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
+    assert.equal(sha(read(world+'/'+name)),driftglassLee&&name===SLATEWAKE_REGION?DRIFTGLASS_NEW:slatewake&&name===SLATEWAKE_REGION?SLATEWAKE_NEW:rimefold&&name===RIMEFOLD_REGION?RIMEFOLD_REGION_SHA:splitreed&&name===splitreedRegion?splitreedNew:kilnward&&name===KILN_REGION?KILN_NEW:pin,'exact native region '+name)
   const original=parsed['Trial-Verification.json'].pack_sha256
   assert.equal(Object.keys(original).length,18)
   const names=Object.keys(original).filter(n=>n!=='ORIGINS-Field-Signs-OFF.zip')
