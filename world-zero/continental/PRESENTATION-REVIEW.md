@@ -29,3 +29,21 @@ Stock-texture study renders are useful for rejecting poor layouts; they
 are not Minecraft screenshots or user acceptance. The approved alpha
 still requires native camera and held-item checks before relying on a
 place or an item to guide a player.
+
+## Reference applied to this project
+
+[The Level Design Book: Composition](https://book.leveldesignbook.com/process/blockout/massing/composition)
+treats spatial organization as distinct from an attractive shot, and
+treats a sightline as an opportunity rather than a guarantee players
+will notice or understand the destination. In ORIGINS that supports
+trying a small set of meaningful approaches: the player starts, first
+reaches a junction, and returns looking from the opposite direction.
+A geometric first hit is necessary to test the proposed object there;
+it is not enough to make a player choose it.
+
+Our application is not a claim that the source evaluated ORIGINS:
+Emberwell's existing open silhouette was misleading at the first foot;
+Stillwing's neutral road is real even when it competes for the eye; the
+Shearwash crest is distinct but not an identifiable entrance. A rendered
+vista can be a successful landmark while the intended path is still not
+a successful affordance. Review each role independently.

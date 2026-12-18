@@ -100,3 +100,10 @@ do not replace expired inputs with lookalikes.
   is a distinct arrangement with native parser/geometry evidence only.
   Neither establishes authenticated Pokémon gameplay, death checks on
   this specific test, or genuine graphical first-player approval.
+- The [separate Emberwell plinth native rehearsal](qa/evidence/Emberwell-Plinth-Old-North-Gate-Vanilla-Public.json)
+  passed with stock Arrival (no hint variant): the untouched standing
+  eye hit the terminal cap, and an ordinary one-way walk reached the old
+  north gate over all 33 signed edges without teleports or unexpected
+  corrections after realm choice. This verifies collision and the
+  physical route, not client-rendered wayfinding or a final sanctuary
+  design. This optional geometry is not the current default.

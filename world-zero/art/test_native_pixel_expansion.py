@@ -24,7 +24,11 @@ class NativePixelExpansion(unittest.TestCase):
                                       *PREP_STUDIES):
             with self.subTest(item=name):
                 im=glyph(rows,palette)
-                self.assertTrue(connected(im,allow_diagonal=name=='windfeather_bow_pull2'))
+                if name=='rift_scepter':
+                    self.assertEqual(len(opaque_components(im)),2)
+                    self.assertEqual(min(opaque_components(im)),8)
+                else:
+                    self.assertTrue(connected(im,allow_diagonal=name=='windfeather_bow_pull2'))
                 self.assertEqual(set(im.getchannel('A').tobytes()),{0,255})
                 self.assertEqual(len({c for _,c in im.getcolors() if c[3]}),len(palette))
         self.assertEqual({n for n,*_ in DROP_STUDIES},set(DROP_PROVENANCE))

@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-from pixel_studio_seed import STOCK_SHA, connected, glyph, proof_board
+from pixel_studio_seed import STOCK_SHA, glyph, opaque_components, proof_board
 
 # Lantern: a tall squared handle and violet ember visible behind two rails,
 # not a compact hanging Vanilla lantern or a glowing full body.
@@ -254,6 +254,57 @@ STUDIES += (('cistern_buckler',
   's': '#46505a'},
  ('copper_ingot',)),)
 
+STUDIES += (('rift_scepter',
+  'Rift Scepter',
+  ((0, 1, '........l.......'),
+   (0, 2, '.....dh.pl......'),
+   (0, 3, '.....hb.pl.hd...'),
+   (0, 4, '.....db.vl.bh...'),
+   (0, 5, '.....ds.v..bh...'),
+   (0, 6, '.....ds....sd...'),
+   (0, 7, '.....dsbsbsdd...'),
+   (0, 8, '......dbsddd....'),
+   (0, 9, '......dbsd......'),
+   (0, 10, '......dabd......'),
+   (0, 11, '.....dgabd......'),
+   (0, 12, '.....dgad.......'),
+   (0, 13, '....dgad........'),
+   (0, 14, '....dbd.........')),
+  {'a': '#795c50',
+   'b': '#a57955',
+   'd': '#3c303d',
+   'g': '#987587',
+   'h': '#d1a779',
+   'l': '#b18dc9',
+   'p': '#e3cfea',
+   's': '#5c4354',
+   'v': '#8264a1'},
+  ('amethyst_shard', 'stick')),
+ ('rift_ring',
+  'Rift Ring',
+  ((0, 2, '...........ddd..'),
+   (0, 3, '.........ddmpd..'),
+   (0, 4, '........dppwdpd.'),
+   (0, 5, '.......dmpwpvvd.'),
+   (0, 6, '......dmpwwvvd..'),
+   (0, 7, '....ddbbpwpvdd..'),
+   (0, 8, '...dbhddpwvdgd..'),
+   (0, 9, '..dgh...dddgbd..'),
+   (0, 10, '..dg.......gbd..'),
+   (0, 11, '..dgb.....gbd...'),
+   (0, 12, '...dgb...gbd....'),
+   (0, 13, '....ddggddd.....'),
+   (0, 14, '......ddd.......')),
+  {'b': '#644733',
+   'd': '#302335',
+   'g': '#98704c',
+   'h': '#c19565',
+   'm': '#523860',
+   'p': '#a877c5',
+   'v': '#705195',
+   'w': '#fcddff'},
+  ('amethyst_shard',)))
+
 EQUIPMENT_PROVENANCE={
     'lullaby_microphone': 'Approved F002 Igglybuff Priest art identity; no gameplay CMD or held-model replacement.',
     'nightglass_visor': 'F013 approved Hoothoot Hunter direction, native 16px art; no armor layer, item issuance, effect or coefficients.',
@@ -262,6 +313,8 @@ EQUIPMENT_PROVENANCE={
     'breakwater_treads': 'Exact F017 Piplup Hunter Feet visual candidate, agent reviewed; no wearable effect, command or historical shield alias.',
     'pebble_guard': 'Exact F001 historic geodude_shield art row. The old PNG is its UV atlas, not a flat sprite; no CMD inferred.',
     'cistern_buckler': 'Exact private shield CMD 423279 visual, not Cistern Fitting or Ribshell. No active alteration or new craft/offhand claim.',
+    'rift_scepter': 'Exact F007 Abra Mage art with detached focus; no active Spatial Anchor, live route or weapon effects.',
+    'rift_ring': 'F007 Rift Ring, historical private amethyst_shard CMD 427007 only; no new issuance, affinity, stats or routing.',
 }
 EARLIER={
  'wickglass_lantern':'F014-wickglass-lantern/assets/origins_wickglass/textures/item/wickglass_lantern_icon.png',
@@ -275,7 +328,9 @@ def render(output, vanilla=None, previous=None):
     art={}
     for ident,_,rows,palette,_ in STUDIES:
         img=glyph(rows,palette)
-        if not connected(img):raise ValueError('disconnected authored art: '+ident)
+        parts=opaque_components(img)
+        if (ident=='rift_scepter' and (len(parts)!=2 or min(parts)!=8)) or (ident!='rift_scepter' and len(parts)!=1):
+            raise ValueError('unexpected connected groups in authored art: '+ident)
         art[ident]=img
         img.save(output/(ident+'_16.png'))
     old={}

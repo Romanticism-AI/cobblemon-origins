@@ -456,6 +456,28 @@ DROP_STUDIES += (('iron_scute',
   's': '#5c6576'},
  ('armadillo_scute',)),)
 
+DROP_STUDIES += (('glacial_shard_concept',
+ 'Glacial Shard / Shared Art Concept',
+ ((0, 3, '.....dddddd.....'),
+  (0, 4, '....dppphhld....'),
+  (0, 5, '..ddphhphhmd....'),
+  (0, 6, '.dpphllhmllmqsd.'),
+  (0, 7, '.dhlhllhmllmqd..'),
+  (0, 8, '.dmlhphllmqsd...'),
+  (0, 9, '.dllhlhhmqs.....'),
+  (0, 10, '..dllhlmmmqsdd..'),
+  (0, 11, '..dmmlhmmqsdd...'),
+  (0, 12, '..dmmllmqsdd....'),
+  (0, 13, '...dsssd.dd.....')),
+ {'d': '#4e627f',
+  'h': '#bfd9d7',
+  'l': '#a0c2cb',
+  'm': '#789cb5',
+  'p': '#e1e9db',
+  'q': '#80a5b1',
+  's': '#637e99'},
+ ('ice', 'blue_ice', 'amethyst_shard')),)
+
 DROP_PROVENANCE={
  'basalt_knuckle': 'Archived Geodude Basalt Knuckle; historical echo_shard 430011 only.',
  'rat_tail': 'Archived Rattata Rat Tail; historical echo_shard 430021 only.',
@@ -478,6 +500,7 @@ DROP_PROVENANCE={
  'flotador_cervical':'Archived Buizel neck float 430411, not Stage II Float Sac and not equipable boots.',
  'ice_splinter':'Archived Bergmite Ice Splinter 430331, not Glacial Shard or Permafrost Core.',
  'iron_scute':'Archived Aron Iron Scute 430521, not Ironstone Chip or Magnetite Scale.',
+ 'glacial_shard_concept':'Shared-label art concept only; no F008-exclusive identity, Ice Splinter alias, combined IDs, rarity, supply or issuance.',
 }
 
 
@@ -500,7 +523,7 @@ def render(output, vanilla=None):
     if vanilla:
         if sha1(vanilla.read_bytes()).hexdigest()!=STOCK_SHA:raise ValueError('not exact Java 1.21.1')
         with ZipFile(vanilla) as z:
-            stock={n:Image.open(BytesIO(z.read(f'assets/minecraft/textures/{"block" if n=="ice" else "item"}/{n}.png'))).convert('RGBA')
+            stock={n:Image.open(BytesIO(z.read(f'assets/minecraft/textures/{"block" if n in ("ice","blue_ice") else "item"}/{n}.png'))).convert('RGBA')
                    for *_,refs in DROP_STUDIES for n in refs}
             slot=Image.open(BytesIO(z.read('assets/minecraft/textures/gui/sprites/container/slot.png'))).convert('RGBA')
     proof_board(art,{},stock,slot,studies=DROP_STUDIES).save(output/'Drops-Native-Scale.png')

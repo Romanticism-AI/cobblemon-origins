@@ -54,7 +54,7 @@ export async function archiveBorderHike({bot,rows,realm='zapdos',command,score,c
 }
 
 export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil,confirmStance,
-  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook,checkpoints=new Set(),atCheckpoint,settleTolerance=.34,expectedIdentity}) {
+  returnRows=[...rows].reverse(),setupLabel='original Archive anchor',setupPlacement=true,atOutlook,checkpoints=new Set(),atCheckpoint,settleTolerance=.34,expectedIdentity,outboundOnly=false}) {
   const meta=realms[realm]
   const name=bot.username, before=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
   const expected=expectedIdentity??{username:meta.user,profile:meta.profile}
@@ -182,13 +182,13 @@ export async function walkDryTrail({bot,rows,realm,command,score,check,waitUntil
   try {
     const outward=await leg(rows,'outbound')
     const outlook=await atOutlook?.()
-    const returned=await leg(returnRows,'return')
+    const returned=outboundOnly?null:await leg(returnRows,'return')
     const after=await Promise.all(['owz_realm','owpa_home','owzp_class','owzp_lv','owzp_xp'].map(o=>score(name,o)))
     check(allEq(before,after)&&!corrections,'same profile and no corrections throughout')
     const full=rows.length===meta.cells && sameC(rows.at(-1),meta.home)
-    return {scope:full?'Threshold Archive to '+meta.sanctuary+' and back':'Threshold Archive to Folded Slate border and back only',realm,
+    return {scope:outboundOnly?'one-way exact dry stride only':full?'Threshold Archive to '+meta.sanctuary+' and back':'Threshold Archive to Folded Slate border and back only',realm,
       setupTeleport:setupPlacement?setup:null,outward,returned,...(outlook?{outlook}:{}),forcedCorrections:corrections,profileBefore:before,profileAfter:after,
-      fullArchiveToSanctuaryVerified:full}
+      fullArchiveToSanctuaryVerified:!outboundOnly&&full}
   } catch(error) {
     throw Error('Archive hike failed at local segment '+currentStep+': '+error.message,{cause:error})
   } finally { bot.off('forcedMove',forced);bot.clearControlStates() }
