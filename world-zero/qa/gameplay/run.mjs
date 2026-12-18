@@ -319,6 +319,7 @@ const settings = {
 }
 writeFileSync(input('server.properties'), Object.entries(settings).map(([k, v]) => `${k}=${v}\n`).join(''))
 writeFileSync(input('eula.txt'), 'eula=true\n', { flag: 'wx' })
+const shutdownDiagnostics = []
 let java, done, exit, processError, lines
 function launchServer() {
   const cp = spawn('java', ['-Xms600m', '-Xmx2300m', '-jar', 'server.jar', 'nogui'], {
@@ -342,12 +343,25 @@ function launchServer() {
 }
 launchServer()
 async function cleanStopServer() {
-  if (!exit && !processError) command('stop')
+  const requestedAt=Date.now()
   const stopping=java
-  const timer=setTimeout(()=>stopping.kill('SIGKILL'),25000)
+  const shutdownLines=lines
+  const stopRequested=!exit&&!processError
+  const before=shutdownLines.length
+  if (stopRequested) command('stop')
+  let deadlineElapsed=false
+  const timer=setTimeout(()=>{
+    deadlineElapsed=true
+    stopping.kill('SIGKILL')
+  },25000)
   const ended=await done
   clearTimeout(timer)
-  return ended.code===0&&lines.some(l=>l.includes('All dimensions are saved'))
+  const allDimensionsSaved=shutdownLines.slice(before).some(l=>l.includes('All dimensions are saved'))
+  const clean=stopRequested&&ended.code===0&&!deadlineElapsed&&allDimensionsSaved
+  shutdownDiagnostics.push({stopRequested,code:ended.code,signal:ended.signal,deadlineElapsed,
+    elapsedMs:Date.now()-requestedAt,allDimensionsSaved,
+    ...(clean?{}:{logTail:shutdownLines.slice(-12)})})
+  return clean
 }
 function command(line) {
   assert.ok(!exit && !processError && !/[\r\n]/.test(line), 'Console not available')
@@ -1213,6 +1227,8 @@ try {
 } finally {
   for (const bot of active) bot.quit()
   receipt.cleanStop=await cleanStopServer()
+  receipt.shutdownDiagnostics=shutdownDiagnostics
+  if (!receipt.cleanStop && !receipt.error) receipt.error='Minecraft did not confirm a clean save and shutdown'
   if(receipt.checks.cleanProfileRestart) receipt.checks.cleanProfileRestart.secondCleanStop=
     Boolean(receipt.checks.cleanProfileRestart.distinctProcesses&&receipt.cleanStop)
   receipt.protocolDiagnostics = transportCoverage(transportDiagnostics.snapshot())

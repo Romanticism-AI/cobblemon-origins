@@ -41,6 +41,8 @@ jobs:
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
           python3 -m unittest discover -s world-zero/art -p test_rift_scepter.py
+          python3 -m unittest discover -s world-zero/art -p test_harmony_ribbon.py
+          PYTHONPATH=world-zero python3 -m unittest discover -s world-zero/qa/gameplay -p test_five_overlay_boot.py
           python3 -m unittest discover -s world-zero/equipment -p 'test_*.py'
           node world-zero/combat/test_faction_milestone.mjs
           python3 -m pytest -q world-zero/articuno/test_moraine_dungeon.py \
@@ -297,9 +299,20 @@ jobs:
           path: ${{ runner.temp }}/ORIGINS-Rift-Scepter-Art-Candidate.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Export the editable Harmony Ribbon candidate for the approved F010 identity
+        run: |
+          python3 world-zero/art/harmony_ribbon.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/ORIGINS-Harmony-Ribbon-Art-Candidate.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Harmony-Ribbon-Editable-Art-Candidate
+          path: ${{ runner.temp }}/ORIGINS-Harmony-Ribbon-Art-Candidate.zip
+          retention-days: 14
+          if-no-files-found: error
       - name: Build the fresh local-only rehearsal save
         run: |
           PYTHONPATH=world-zero python3 -m unittest discover -s world-zero/qa -p test_private_rehearsal_protocol.py
+          PYTHONPATH=world-zero python3 -m unittest discover -s world-zero/qa -p test_preflight_private_overlay_set.py
           mkdir -p world-zero/build/private-rehearsal
           python3 world-zero/build_private_rehearsal_save.py --java java \
             --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
