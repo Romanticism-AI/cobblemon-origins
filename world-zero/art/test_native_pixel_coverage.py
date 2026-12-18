@@ -39,7 +39,8 @@ class NarrativeCoverage(unittest.TestCase):
                 index=json.loads(z.read('Study-Index.json'))
                 for chosen in ('frostpine_timber','wickglass_lantern','loom_bow_pull2'):
                     entry=index['items'][chosen]
-                    _,_,grid,palette=next(s for s in ALTERNATIVES if s[0]==chosen)
+                    alias='wickglass_lantern_clear_loop' if chosen=='wickglass_lantern' else chosen
+                    _,_,grid,palette=next(s for s in ALTERNATIVES if s[0]==alias)
                     expected=glyph(tuple((0,y,r) for y,r in enumerate(grid) if r!='.'*16),palette)
                     self.assertEqual(Image.open(BytesIO(z.read(entry['file']))).tobytes(),expected.tobytes())
                 self.assertFalse(index['clientRendered'])
@@ -55,6 +56,7 @@ class NarrativeCoverage(unittest.TestCase):
                 self.assertEqual(rows['loom_bow_pull2']['firstRead']['state'],'recognized-in-sampled-slots')
                 self.assertEqual(rows['stonefist_gauntlets']['firstRead']['state'],'split-recognition')
                 self.assertEqual(rows['lullaby_microphone']['firstRead']['state'],'unkeyed-in-this-bundle')
+                self.assertEqual(rows['wickglass_lantern']['firstRead']['state'],'split-recognition')
                 image=Image.open(BytesIO(z.read(rows['loom_bow_pull2']['file']))).convert('RGBA')
                 image.putpixel((0,0),(1,2,3,255))
                 self.assertEqual(editorial_readback('loom_bow_pull2',image)['state'],'unkeyed-in-this-bundle')

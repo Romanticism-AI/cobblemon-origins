@@ -41,6 +41,8 @@ SOURCES=(
 # Only review observations for these exact pixels, not transferable to a new
 # drawing that happens to have the same item name. Unknown is not approved.
 READBACKS={
+    'wickglass_lantern':('9c286ed592f41f6f0ac7cdec7b96d83c52988116190a663991fd3c6fa31690ac',
+                         'split-recognition', 'Cage lantern in two reviews; a hooded portrait in another.'),
     'stonefist_gauntlets':('0540d46e1f3e17ab855440a4d1a4c9ecdb944f1a988a9de811724d98d97d1018',
                            'split-recognition', 'Glove, shield or pack; not accepted as item art.'),
     'loom_bow_pull2':('e49360f6ef86eb265c52caedc0d975408fe910b7b354a8c61953648e3bec9761',
@@ -59,7 +61,11 @@ def build(output):
     mix={}
     records={}
     live={ident:{'historicLiteralCarrier':base,'historicLiteralCMD':code} for (base,code),ident in ISSUED.items()}
-    chosen={n:(g,p) for n,_,g,p in ALTERNATIVES if n in ('frostpine_timber','wickglass_lantern','loom_bow_pull2')}
+    alternates={n:(g,p) for n,_,g,p in ALTERNATIVES}
+    chosen={n:alternates[alt] for n,alt in {
+        'frostpine_timber':'frostpine_timber','wickglass_lantern':'wickglass_lantern_clear_loop',
+        'loom_bow_pull2':'loom_bow_pull2',
+    }.items()}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:
             if ident in records:raise ValueError('study identifier duplicated '+ident)

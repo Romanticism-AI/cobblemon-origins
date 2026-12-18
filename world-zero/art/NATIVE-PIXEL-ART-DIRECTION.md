@@ -242,8 +242,13 @@ For the exported `Study-Index.json`, carry a sampled first-read only
 when the saved study's full RGBA hash matches the reviewed drawing.
 This prevents a nicer candidate board from silently endorsing another
 asset with the same item name. The tall-draw Loom conclusion is bound
-to its actual pixels and not the other bow poses. The detached lantern
-and microphone review variants were pixel-checked against the export
-and did not match its bytes; their judgments are not transferred.
+to its actual pixels and not the other bow poses. The detached microphone review variants were pixel-checked against the
+export and did not match its bytes; their judgments are not transferred.
 Unkeyed does not mean passed or failed. No first-read status installs a
 texture or replaces watching the item in an actual client.
+
+The broad open-loop F014 now replaces just the non-installable Wickglass
+study (not its mesh, sprite route or effects). It was a lit lantern in two
+independent reviews and a hooded portrait in a third. The new
+square-front alternative was instead read as a barred gate and stays out.
+The retained version is recorded as mixed; it is not client-approved.
