@@ -33,3 +33,13 @@ separate namespaced resource, not a claim of context-dependent selection.
 Studio photos and small-size samples show the exact geometry/atlas under
 offline lighting, but do not verify real Minecraft appearance, display
 transforms, or Blockbench UI.
+
+## Native inventory symbol trials
+
+The native 16px front view was independently read as a trophy/goblet in
+both slot backgrounds. That is a rejection of the silhouette as the final
+inventory icon, not a change to the approved F002 design or its held
+model. A tilted version and an offset-grille side study explore more
+visible mesh and one dominant yoke ear to remove the trophy symmetry.
+They stay candidates, not a substitute for the existing real model,
+and the preview-only selector remains unassigned to gameplay.

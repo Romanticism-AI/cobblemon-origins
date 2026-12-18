@@ -16,6 +16,7 @@ ARCHIVED_WITH_NATIVE_STUDY={
     'spectral_wick':430461,'ice_filament':430491,'raven_down':430701,'pond_leaf':430871,
     'pico_de_psyduck':430041,'chime_tongue':430481,'escama_de_magikarp':430251,'rust_quill':430131,
     'piel_en_espiral_de_poliwag':430241,'coal_ember':430841,'seedling_bark':430741,'rose_dew':430671,
+    'wind_crest':430401,'snake_tail':430171,
 }
 PRIORITIES=('base-family-drop','entry-craft-consumable-node','secondary-drop',
             'evolved-family-drop','later-craft-consumable-node')

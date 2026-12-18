@@ -1,0 +1,46 @@
+{
+  "sourceSHA256": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "mode": "signed reciprocal dry geometry, never gameplay activation",
+  "realms": {
+    "Articuno": {
+      "fromSanctuary": {
+        "Frostpine Swinub L3": 165,
+        "Chingling L2": 294,
+        "Proposed Starly L3": 605,
+        "Moraine Intake approach": 1720,
+        "Kettlecut Hoothoot L4": 2224
+      },
+      "directPairs": {
+        "Chingling L2 \u2192 Moraine Intake approach": 1756,
+        "Chingling L2 \u2192 Proposed Starly L3": 641,
+        "Proposed Starly L3 \u2192 Moraine Intake approach": 1117
+      }
+    },
+    "Zapdos": {
+      "fromSanctuary": {
+        "Leegrass Pidgey L2": 204,
+        "Rushwater Spearow L2": 634,
+        "Reedglass Sluice approach": 2076,
+        "Reedglass Aron L4": 2349
+      },
+      "directPairs": {
+        "Leegrass Pidgey L2 \u2192 Rushwater Spearow L2": 488,
+        "Rushwater Spearow L2 \u2192 Reedglass Sluice approach": 1542,
+        "Reedglass Sluice approach \u2192 Reedglass Aron L4": 345
+      }
+    },
+    "Moltres": {
+      "fromSanctuary": {
+        "Ember Scrape Numel L2": 236,
+        "Outwash Rhyhorn L3": 198,
+        "Cinderline Quarry approach": 2023,
+        "Haul Basin Cyndaquil L5": 3319
+      },
+      "directPairs": {
+        "Outwash Rhyhorn L3 \u2192 Ember Scrape Numel L2": 434,
+        "Ember Scrape Numel L2 \u2192 Cinderline Quarry approach": 1857,
+        "Cinderline Quarry approach \u2192 Haul Basin Cyndaquil L5": 1390
+      }
+    }
+  }
+}

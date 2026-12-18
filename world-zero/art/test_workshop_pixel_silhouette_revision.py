@@ -15,7 +15,7 @@ from pixel_studio_workshop_revision import ALTERNATIVES, render
 class WorkshopRevisions(unittest.TestCase):
     def test_changed_literal_shapes_with_no_new_identity(self):
         before = {r[0]: (r[1], glyph(r[2],r[3])) for r in (*COMPONENT_STUDIES,*STUDIES,*ARCHIVAL_GEAR,*BOND_STUDIES)}
-        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','wading_boots','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler'})
+        self.assertEqual({r[0] for r in ALTERNATIVES},{'blackglass_rivet','reedlock_poultice','frostpine_timber','stillwing_repair_kit','thermal_mantle','trail_cake','ribshell_buckler','lullaby_microphone'})
         for key, label, grid, palette in ALTERNATIVES:
             with self.subTest(key=key):
                 self.assertEqual(before[key][0],label)
@@ -23,7 +23,7 @@ class WorkshopRevisions(unittest.TestCase):
                 self.assertEqual({len(row) for row in grid},{16})
                 new = glyph(tuple((0,y,r) for y,r in enumerate(grid) if r != '.'*16),palette)
                 pieces=opaque_components(new)
-                self.assertEqual(len(pieces),2 if key=='wading_boots' else 1)
+                self.assertEqual(len(pieces),1)
                 self.assertNotEqual(new.getchannel('A').tobytes(),before[key][1].getchannel('A').tobytes())
                 self.assertEqual(set(new.getchannel('A').tobytes()),{0,255})
                 x,y,r,b = new.getbbox()

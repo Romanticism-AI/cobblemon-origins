@@ -84,3 +84,11 @@ do not replace expired inputs with lookalikes.
   separate optional timber pack changes exactly one texture; neither the
   held-model file nor selectors changed. Actual Java client visual
   approval and the remaining archival edits are still open.
+- [Warrior Front Guard](qa/evidence/Warrior-Front-Guard-Fall-Vanilla-Public.json)
+  accepted the ordinary paid-L3 menu and talent choice once each after
+  a native readiness handshake. In an exact matched fall, the same
+  unarmored actor lost 5 HP when inactive and 4 HP when guarded, both
+  starting at 20 HP. When native Resistance expired, a third fall lost
+  5 HP, starting at 16 HP; it verifies an unclamped delta, not matching
+  initial health. This was a disposable Vanilla fixture, not a fight
+  or a result with a Pokémon or authenticated account.

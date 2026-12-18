@@ -1,4 +1,7 @@
+import json
 import os
+from io import BytesIO
+from PIL import Image
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -7,6 +10,8 @@ from zipfile import ZipFile
 from audit_native_pixel_coverage import audit
 from export_native_pixel_studio import build
 from queue_native_pixel_legacy import report
+from pixel_studio_seed import glyph
+from pixel_studio_workshop_revision import ALTERNATIVES
 
 
 class NarrativeCoverage(unittest.TestCase):
@@ -31,6 +36,12 @@ class NarrativeCoverage(unittest.TestCase):
             with ZipFile(a) as z:
                 self.assertEqual(len([p for p in z.namelist() if p.startswith('sprites/')]),count)
                 self.assertFalse(any(p.startswith(('assets/','data/')) or p=='pack.mcmeta' for p in z.namelist()))
+                index=json.loads(z.read('Study-Index.json'))
+                timber=index['items']['frostpine_timber']
+                _,_,grid,palette=next(s for s in ALTERNATIVES if s[0]=='frostpine_timber')
+                expected=glyph(tuple((0,y,r) for y,r in enumerate(grid) if r!='.'*16),palette)
+                self.assertEqual(Image.open(BytesIO(z.read(timber['file']))).tobytes(),expected.tobytes())
+                self.assertFalse(index['clientRendered'])
 
     def test_refuse_foreign_instead_of_guessing_missing_issuers(self):
         with TemporaryDirectory() as temp:

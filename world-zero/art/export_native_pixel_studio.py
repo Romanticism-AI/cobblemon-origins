@@ -13,11 +13,12 @@ from pixel_studio_archival_gear import ARCHIVAL_GEAR,ARCHIVAL_GEAR_CODES
 from pixel_studio_components import COMPONENT_STUDIES
 from pixel_studio_consumables import CONSUMABLE_STUDIES, ARCHIVED_IDENTITIES
 from pixel_studio_drops import DROP_STUDIES, DROP_PROVENANCE
-from pixel_studio_equipment import STUDIES as EQUIPMENT_STUDIES
+from pixel_studio_equipment import EQUIPMENT_PROVENANCE, STUDIES as EQUIPMENT_STUDIES
 from pixel_studio_materials import MATERIAL_STUDIES
 from pixel_studio_prep import PREP_STUDIES,PREP_ARCHIVE
 from pixel_studio_seed import STUDIES,glyph
 from pixel_studio_tools_specimens import TOOL_STUDIES,DAILY_STUDIES,PROVENANCE
+from pixel_studio_workshop_revision import ALTERNATIVES
 
 GROUPS={
     'starter-and-workshop':STUDIES,'materials':MATERIAL_STUDIES,'equipment':EQUIPMENT_STUDIES,
@@ -26,14 +27,14 @@ GROUPS={
     'archived-prep':PREP_STUDIES,
     'archived-idle-gear':ARCHIVAL_GEAR,
 }
-EXPLICIT={**DROP_PROVENANCE,**ACTION_SOURCE,**PROVENANCE,**
+EXPLICIT={**EQUIPMENT_PROVENANCE,**DROP_PROVENANCE,**ACTION_SOURCE,**PROVENANCE,**
           {i:f'Historical identity {n}; no live item assignment.' for i,n in
            (ARCHIVED_IDENTITIES|PREP_ARCHIVE).items()},
           **{i:f'Historical default/idle equipment {n}; not a current skin.' for i,n in ARCHIVAL_GEAR_CODES.items()}}
 SOURCES=(
     'pixel_studio_seed.py','pixel_studio_materials.py','pixel_studio_components.py','pixel_studio_equipment.py',
     'pixel_studio_drops.py','pixel_studio_tools_specimens.py','pixel_studio_actions.py','pixel_studio_consumables.py',
-    'pixel_studio_prep.py','pixel_studio_archival_gear.py','NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
+    'pixel_studio_prep.py','pixel_studio_archival_gear.py','pixel_studio_workshop_revision.py','NATIVE-PIXEL-ART-DIRECTION.md','NATIVE-PIXEL-ISSUER-COVERAGE.json',
 )
 
 
@@ -41,9 +42,13 @@ def build(output):
     mix={}
     records={}
     live={ident:{'historicLiteralCarrier':base,'historicLiteralCMD':code} for (base,code),ident in ISSUED.items()}
+    chosen={n:(g,p) for n,_,g,p in ALTERNATIVES if n=='frostpine_timber'}
     for section,group in GROUPS.items():
         for ident,title,rows,colors,_ in group:
             if ident in records:raise ValueError('study identifier duplicated '+ident)
+            if ident in chosen:
+                grid,colors=chosen[ident]
+                rows=tuple((0,y,r) for y,r in enumerate(grid) if r!='.'*16)
             im=glyph(rows,colors)
             io=BytesIO();im.save(io,format='PNG')
             key=f'sprites/{section}/{ident}_16.png'

@@ -46,7 +46,7 @@ registries, resource overrides or pack metadata. This is a review ZIP,
 not an installable pack. The 299 archived states remain an independent
 review scope.
 
-## Full archival coverage (not a runtime release)
+## Historical coordinate/identity census (not visual approval or a release)
 
 The exact archive tally is complete at 299 states:
 283 material, resource, drop and component identities plus 16 states of
@@ -72,3 +72,19 @@ Consolidated archive SHA-256:
 53ce68b0b48935e3c3542f49d291e9beafa90966a6d196aca16eabf6b955900a.
 Last 46-only ZIP SHA-256:
 8c2173fcd4f886d56f618dc4d93c358687ddf59d4f6718277ac8487c329e1ad1.
+
+## Current corrective pass
+
+The technical historical census is not the revised art review. The
+[corrective workflow](NATIVE-PIXEL-ART-DIRECTION.md) starts with
+literal 16px drawing and independent first-read checks. The
+[exact archive queue](NATIVE-PIXEL-LEGACY-QUEUE-SUMMARY.json) counts
+revised archival identities separately from current equipment states,
+workshop variants, movement frames and experimental passes. It excludes
+the old reviewed exports from the new-study count, identifies the
+remaining items, and never promotes a row automatically.
+
+The non-installable source ZIP includes literal editable artwork and
+the PNGs only; no default resource pack, no models or gameplay files,
+and no borrowed vanilla sheets. The optional Timber selector trial is
+separate and does not constitute a release or an in-client visual run.

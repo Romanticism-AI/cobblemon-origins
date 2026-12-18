@@ -3,7 +3,7 @@
   "snapshotSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
   "literalHistoricalIssuerSubset": 13,
   "draftsForAllLiteralIssuers": true,
-  "allNativeStudies": 75,
+  "allNativeStudies": 78,
   "issuedFlatOptionalSubset": 7,
   "separatePrivateRecipeOption": {
     "name": "Trail Cake",

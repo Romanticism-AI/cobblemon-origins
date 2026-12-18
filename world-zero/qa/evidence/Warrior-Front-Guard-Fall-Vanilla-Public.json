@@ -1,0 +1,48 @@
+{
+  "activatesGameplayInNormalBuild": false,
+  "allDimensionsSaved": true,
+  "candidatePackSha256": "4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d",
+  "cobblemonLoaded": false,
+  "confirmsCreatureCombat": false,
+  "earnedLevel": 3,
+  "emptyOperatorRoster": true,
+  "expiredComparedAsUnclampedDelta": true,
+  "expiredInitialHpMatched": false,
+  "fixtureAuthorizedReleaseWaypoints": true,
+  "ledgersUnchanged": true,
+  "microsoftAuthenticated": false,
+  "nativeConsoleSha256": "88c89ea94ef8e2ab498b72b4c15ccc8529cd3e40df6a018c5c4a11db4556d36c",
+  "nativeExitCode": 0,
+  "nativeReceiptSha256": "fa38ae2689ec2a55b7d3cf41663977dd4ef2a23910bee177cf0844f10259ba54",
+  "nativeResistanceDuration": 60,
+  "nativeSourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "noOperatorDamageHealingOrCombatTarget": true,
+  "paidService": true,
+  "pairedOffAndGuardAt20Hp": true,
+  "passed": true,
+  "sameActorAndHazard": true,
+  "samples": [
+    {
+      "damage": 5,
+      "hpAfter": 15,
+      "hpBefore": 20,
+      "phase": "baseline"
+    },
+    {
+      "damage": 4,
+      "hpAfter": 16,
+      "hpBefore": 20,
+      "phase": "guard"
+    },
+    {
+      "damage": 5,
+      "hpAfter": 11,
+      "hpBefore": 16,
+      "phase": "expired"
+    }
+  ],
+  "schema": "origins/warrior-exact-vanilla-fall-public/1",
+  "talentMenuAndBranchEachAcknowledgedOnce": true,
+  "unexpectedForcedMovesDuringFalls": 0,
+  "unprivilegedAdventureProfile": true
+}

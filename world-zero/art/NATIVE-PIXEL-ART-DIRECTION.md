@@ -172,3 +172,12 @@ read as a floral bundle; the repair case read as stacked cups. These
 three are not candidates for an install decision. The curved leather
 still appeared hook-like despite a better alpha separation from cloth.
 Do not report the lower metric as successful object recognition.
+
+`author_inventory_blind_board.py` reproduces those unlabeled comparison
+plates for a named selection of exported studies with the pinned Java
+stock slot. It paints the exact original 16×16 pixels at the same
+coordinates in both backgrounds, randomizes order using an explicit
+seed, and stores item names in a separate key. The renderer does not
+load a client or make an art decision. Show only the PNG on first read;
+use the key afterwards instead of putting tooltips or intended classes
+beside the drawing.
