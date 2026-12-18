@@ -62,7 +62,25 @@ def load_packs(runtime, region_sha):
         raise ValueError('Runtime member digest mismatch')
     return payload,raw
 
-def build(regions,proof,runtime,output,java,pinned=None):
+LIFECYCLE_NOTE = (
+    b'   Existe un [adaptador nativo de ciclo de conexi\xc3\xb3n](native/private_lifecycle/README.md)\n'
+    b'   que no se registra ni firma recibos: JOIN/LEAVE por s\xc3\xad solos no prueban\n'
+    b'   etapas, persistencia ni una sesi\xc3\xb3n de ensayo completa.\n'
+)
+
+
+def protocol_bytes(*, include_lifecycle_note=False):
+    guide = (Path(__file__).parent/'qa/PRIVATE_PLAYER_RUNBOOK.md').read_bytes()
+    # The optional source-only collector link is not part of the stable baseline
+    # protocol. Reviewed terrain candidates already include that exact note.
+    if not include_lifecycle_note:
+        if guide.count(LIFECYCLE_NOTE) != 1:
+            raise ValueError('Review the exact embedded protocol excerpt before packaging')
+        guide = guide.replace(LIFECYCLE_NOTE,b'',1)
+    return guide
+
+
+def build(regions,proof,runtime,output,java,pinned=None,*,include_lifecycle_note=False):
     receipt=json.loads(proof.read_text())
     rsha=sha256(regions.read_bytes()).hexdigest()
     if (receipt.get('native_minecraft_decode') is not True or receipt.get('region_readback_verified') is not True
@@ -95,7 +113,7 @@ def build(regions,proof,runtime,output,java,pinned=None):
             zip_item(z,'whitelist.json.example',b'[]\n')
             zip_item(z,'LEEME.txt',READ_ME.encode())
             zip_item(z,'RECORRIDO.txt',guide(receipt['waypoints']).encode())
-            zip_item(z,'PROTOCOLO-PRIVADO.md',(Path(__file__).parent/'qa/PRIVATE_PLAYER_RUNBOOK.md').read_bytes())
+            zip_item(z,'PROTOCOLO-PRIVADO.md',protocol_bytes(include_lifecycle_note=include_lifecycle_note))
             zip_item(z,'Trial-Verification.json',raw)
             zip_item(z,'Region-Preview-Verification.json',proof.read_bytes())
         from os import link

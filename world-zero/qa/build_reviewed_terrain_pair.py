@@ -161,7 +161,7 @@ def build(args):
     compile_runtime(source/'landmarks',source/'neutral',args.dungeons,args.catalog,runtime,
                     core=args.core,java=args.java,server_jar=args.server_jar,evidence_root=source,region_proof=meta)
     save=out/'ORIGINS-Private-Reviewed-Terrain-Pair-Rehearsal.zip'
-    pack_rehearsal(geometry,meta,runtime/'ORIGINS-Private-Canonical-Runtime.zip',save,args.java,args.server_jar)
+    pack_rehearsal(geometry,meta,runtime/'ORIGINS-Private-Canonical-Runtime.zip',save,args.java,args.server_jar,include_lifecycle_note=True)
     return proof_pair(args.hosted,geometry,meta,save)
 
 

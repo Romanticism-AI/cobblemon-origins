@@ -166,7 +166,7 @@ def decision(receipt,archive_hash,scope,check):
     return 'PASS' if valid else 'RESULTADO INSUFICIENTE'
 
 
-def report(approved,work,cases):
+def report(approved,work,cases,*,results=None):
     rows=['## ORIGINS · pruebas cooperativas exactas','', '| Escenario | Resultado |','|---|---|']
     review=safe_json(approved)
     plans=json.loads(PIN_FILE.read_text())
@@ -176,7 +176,10 @@ def report(approved,work,cases):
     for case in cases:
         label,scope,key=CASES[case]
         event=safe_json(work/f'origins-coop-{case}-proof.json') if matched else None
-        rows.append(f'| {label} | {decision(event,sha,scope,key)} |')
+        status=decision(event,sha,scope,key)
+        if results is not None:
+            results[case]=status
+        rows.append(f'| {label} | {status} |')
     rows+=['',
            f'Fuente de esta ejecución: `{sha}`.' if matched else
            'Ninguna de las copias revisadas coincidió o llegó a prepararse.',
@@ -188,6 +191,10 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('fixture_receipt',type=Path)
     p.add_argument('outcomes',type=Path)
+    p.add_argument('--require-pass',action='store_true',help='red if any requested case did not actually pass')
     p.add_argument('cases',choices=CASES,nargs='+')
     a=p.parse_args()
-    print(report(a.fixture_receipt,a.outcomes,a.cases),end='')
+    observed={}
+    print(report(a.fixture_receipt,a.outcomes,a.cases,results=observed),end='')
+    if a.require_pass and any(status!='PASS' for status in observed.values()):
+        raise SystemExit('At least one required private scenario lacks exact passing evidence.')

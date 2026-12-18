@@ -38,7 +38,10 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil,c
     await confirmStance(BOT,[x+.5,y,z+.5]);
     await sleep(450);
   }
+  let lastAim;
+  const readinessRestages=[];
   async function aim(target) {
+    lastAim=target;
     const p=bot.entity.position;
     if(!target) await bot.lookAt(p.offset(0,8,0),true);
     else {
@@ -51,8 +54,34 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil,c
     // The server only exposes the native trigger once the entire geometry
     // is loaded and this exact physical stance is eligible. A client-side
     // teleport acknowledgment or a fixed delay is not that witness.
-    await waitUntil(async()=>await read('owio_site')===site && await read('owio_use')===0,
-                    'native Iceglass stance and trigger ready: '+label,25000);
+    try {
+      const feet=Object.values(ICE)[site-1].feet;
+      const ready=async()=>{
+        const p=bot.entity.position;
+        return bot.entity.onGround&&Math.hypot(p.x-feet[0]-.5,p.y-feet[1],p.z-feet[2]-.5)<.35&&
+          await read('owio_site')===site&&await read('owio_use')===0;
+      };
+      try {
+        await waitUntil(ready,'native Iceglass stance and trigger ready: '+label,6500);
+      } catch (first) {
+        if (!String(first.message).startsWith('Timeout: native Iceglass stance')) throw first;
+        // Fresh setup only before input. A stale site score is not proof the
+        // player still occupies the native stance; never replay a sent input.
+        readinessRestages.push({ label, site });
+        await at(feet);
+        await aim(lastAim);
+        await waitUntil(ready,'native Iceglass stance and trigger ready after recenter: '+label,12500);
+      }
+    } catch (e) {
+      const p=bot.entity.position;
+      const diagnostics={feet:[p.x,p.y,p.z],onGround:bot.entity.onGround,gameMode:bot.game.gameMode};
+      for(const k of ['owio_site','owio_use','owio_cd','owz_realm','owz_entry_safe','owzp_lv']) diagnostics[k]=await read(k);
+      diagnostics.gate=await score('#private','owio_gate');
+      diagnostics.arrival=await score('#armed','owca_gate');
+      command('execute in minecraft:overworld if function origins_iceglass_optics:geometry/ready run say QA_ICEGLASS_GEOMETRY_READY');
+      await sleep(400);
+      throw Error(e.message+' '+JSON.stringify(diagnostics));
+    }
     const lines=[];
     const observe=msg=>lines.push(String(msg));
     bot.on('messagestr',observe);
@@ -135,7 +164,7 @@ export async function iceglassOptics({bot,command,score,check,enable,waitUntil,c
     await enable('origins_canonical_survey:operator/disarm');
     await at(HOME);
   }
-  return {earnedLevel:6,xp:15,realMoraineSurveyMilestones:3,targetRayNegative:true,
+  return {readinessRestages,earnedLevel:6,xp:15,realMoraineSurveyMilestones:3,targetRayNegative:true,
           west,east,alignment:correct===2?'parallel':'crossed',wrongAlignmentRetainedReads:true,
           realIceglassOpticsStage:2,operatorWaypointPlacement:true,returnWalkVerified:false,
           guardianVictory:false,dungeonClear:false,progressionPayout:false,

@@ -125,7 +125,7 @@ def build(args):
     compile_runtime(src/'landmarks',src/'neutral',args.dungeons,args.catalog,runtime,
                     core=args.core,java=args.java,server_jar=args.server_jar,evidence_root=src,region_proof=meta)
     save=out/'ORIGINS-Private-Reviewed-Terrain-Triple-Rehearsal.zip'
-    pack_rehearsal(geometry,meta,runtime/'ORIGINS-Private-Canonical-Runtime.zip',save,args.java,args.server_jar)
+    pack_rehearsal(geometry,meta,runtime/'ORIGINS-Private-Canonical-Runtime.zip',save,args.java,args.server_jar,include_lifecycle_note=True)
     pack_count=compare(args.pair_rehearsal,geometry,meta,save)
     reviewed={'geometrySha256':digest(geometry),'rehearsalSha256':digest(save)}
     need(reviewed==json.loads(PIN.read_bytes()),'triple outputs differ from the independently pinned build')

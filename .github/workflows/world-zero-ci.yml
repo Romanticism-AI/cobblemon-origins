@@ -299,6 +299,7 @@ jobs:
           if-no-files-found: error
       - name: Build the fresh local-only rehearsal save
         run: |
+          PYTHONPATH=world-zero python3 -m unittest discover -s world-zero/qa -p test_private_rehearsal_protocol.py
           mkdir -p world-zero/build/private-rehearsal
           python3 world-zero/build_private_rehearsal_save.py --java java \
             --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
@@ -886,14 +887,17 @@ jobs:
         id: approved
         run: |
           path="$RUNNER_TEMP/origins-coop/base/ORIGINS-Private-Rehearsal.zip"
-          if python3 world-zero/qa/gameplay/reviewed_rehearsal.py "$path" > "$RUNNER_TEMP/origins-coop-fixture.json"; then
-            echo "match=yes" >> "$GITHUB_OUTPUT"
-            edition="$(jq -er .reviewed "$RUNNER_TEMP/origins-coop-fixture.json")"
-            echo "edition=$edition" >> "$GITHUB_OUTPUT"
-          else
-            echo "match=no" >> "$GITHUB_OUTPUT"
-            printf '%s\n' "Private cooperative scenarios were not exercised: this archive is not a reviewed input." >> "$GITHUB_STEP_SUMMARY"
+          if ! python3 world-zero/qa/gameplay/reviewed_rehearsal.py "$path" > "$RUNNER_TEMP/origins-coop-fixture.json"; then
+            echo "Private cooperative scenarios were not exercised: this archive is not a reviewed input." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+          edition="$(jq -er .reviewed "$RUNNER_TEMP/origins-coop-fixture.json")"
+          if [[ "$edition" != github-five-roles-clinker ]]; then
+            echo "Private cooperative scenarios require the exact reviewed hosted edition." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "match=yes" >> "$GITHUB_OUTPUT"
+          echo "edition=$edition" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
         if: steps.approved.outputs.match == 'yes'
         with:
@@ -1165,7 +1169,7 @@ jobs:
             cases=(blackglass meltwater bite meltwater-marker gathering-practice gathering-wear profile-restart)
           fi
           python3 world-zero/qa/gameplay/cooperative_summary.py "$RUNNER_TEMP/origins-coop-fixture.json" \
-            "$RUNNER_TEMP" "${cases[@]}" >> "$GITHUB_STEP_SUMMARY"
+            "$RUNNER_TEMP" --require-pass "${cases[@]}" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
