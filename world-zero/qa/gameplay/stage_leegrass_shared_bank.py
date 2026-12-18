@@ -12,6 +12,7 @@ PLAN='f39e5781a366e4799b62580ab1669efc8e0f9c1f5d595405856d954a646f472f'
 OLD_REGION='bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68'
 NEW_REGION='6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9'
 SHARED='1f58c7febba46247bf322123c71191e1413f09801a3da18062ce0d3fface109d'
+MOSS_PROOF='9a99e0dd7e301305fc60aca8939d4959063544933a5d0e5c72a5d39ea40e1b0a'
 FOLDER='ORIGINS-Private-Rehearsal'
 FILENAME='ORIGINS-Canonical-Stormfern-OFF.zip'
 REGION='region/r.1.0.mca'
@@ -28,6 +29,8 @@ def stage(base,overlay,plan,shared,jar,out):
     need(overlay,OVERLAY)
     plan_raw=need(plan,PLAN)
     shared_raw=need(shared,SHARED)
+    with ZipFile(shared) as pack: moss=pack.read('origins-leegrass-stormfern-proof.json')
+    if h(moss)!=MOSS_PROOF: raise ValueError('wrong independent Moss Fold witness')
     with ZipFile(base) as a: old_pack=h(a.read(FOLDER+'/datapacks/'+FILENAME))
     with ZipFile(overlay) as a: fresh=a.read(REGION)
     if h(fresh)!=NEW_REGION: raise ValueError('wrong exact Leegrass region')
@@ -40,6 +43,7 @@ def stage(base,overlay,plan,shared,jar,out):
         old.write_bytes(shared_raw)
         region.write_bytes(fresh)
         (out/'Leegrass-Ordinary-Walk-Plan.json').write_bytes(plan_raw)
+        (out/'Leegrass-Moss-Fold-Proof.json').write_bytes(moss)
         if (out/'eula.txt').exists(): raise ValueError('dry cannot contain EULA')
     except BaseException:
         if out.is_dir(): rmtree(out)

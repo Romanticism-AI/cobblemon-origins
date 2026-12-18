@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
 export const LEEGRASS_BANK_SHA='1f58c7febba46247bf322123c71191e1413f09801a3da18062ce0d3fface109d';
 export const LEEGRASS_BANK_PACK='ORIGINS-Canonical-Stormfern-OFF.zip';
 const N='origins_canonical_stormfern:operator/';
+export const LEEGRASS_BANK_PROOF='9a99e0dd7e301305fc60aca8939d4959063544933a5d0e5c72a5d39ea40e1b0a';
 const HOME=[672.5,79,290.5], ROAD=[779.5,72,410.5], EARLY=[779.5,73,419.5], BANK=[944.5,71,570.5];
 const BANK_RIVAL=[944.5,71,570.5-.32];
 const M={leegrass:[779.17,73,419.5],bank:[944.17,71,570.5]};
@@ -39,13 +41,26 @@ const model=i=>i?.componentMap?.get('custom_model_data')?.data;
 const shears=i=>i?.name==='shears'&&model(i)===423230&&data(i)?.realm?.value===2&&data(i)?.tool?.value===1;
 const fiber=i=>i?.name==='string'&&model(i)===423231&&data(i)?.realm?.value===2&&data(i)?.gather?.value===1;
 function stock(bot){return bot.inventory.items().filter(fiber).flatMap(i=>Array(i.count).fill(data(i)?.quality?.value));}
-export function requireLeegrassSharedPlan(plan) {
-  assert.deepEqual(centered(plan.stand),EARLY);
-  assert.ok(plan.course.some(r=>dist({x:r.feet[0]+.5,y:r.feet[1],z:r.feet[2]+.5},ROAD)===0),
-    'approach setup must use exact signed road feet');
+export function readLeegrassSharedPlan(bytes) {
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),LEEGRASS_BANK_PROOF,'exact standalone Moss Fold witness');
+  const proof=JSON.parse(bytes);
+  assert.equal(proof.regionSha256,'6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9');
+  assert.equal(proof.clientOrServerTested,false);
+  assert.equal(proof.sharedCanonicalPool,'Rushwater Bank');
+  assert.equal(proof.qualityCap,1);
+  assert.equal(proof.independentRespawn,false);
+  assert.deepEqual(centered(proof.feet),EARLY);
+  assert.deepEqual(centered(proof.branchToOriginalTrail[0]),EARLY);
+  assert.deepEqual(centered(proof.branchToOriginalTrail.at(-1)),ROAD);
+  assert.equal(proof.branchToOriginalTrail.length,10);
+  for(let i=1;i<proof.branchToOriginalTrail.length;i++) {
+    const [x,y,z]=proof.branchToOriginalTrail[i], [a,b,c]=proof.branchToOriginalTrail[i-1];
+    assert.ok(Math.abs(x-a)+Math.abs(z-c)===1&&Math.abs(y-b)<=1);
+  }
+  return proof;
 }
-export async function leegrassSharedBank({first,second,plan,command,score,waitUntil,enable,confirmStance}) {
-  requireLeegrassSharedPlan(plan);
+export async function leegrassSharedBank({first,second,proof,command,score,waitUntil,enable,confirmStance}) {
+  assert.deepEqual(centered(proof.feet),EARLY);
   const [a,b]=[first.bot,second.bot], id=bot=>score(bot.username,'owrh_id');
   assert.notEqual(a.username,b.username);
   const current=bot=>Promise.all(yard.map(o=>score(bot.username,o)));

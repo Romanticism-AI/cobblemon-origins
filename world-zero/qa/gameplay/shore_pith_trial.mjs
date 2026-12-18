@@ -33,7 +33,7 @@ export async function prepareShorePith({command,score,enable,waitUntil,check}) {
   } finally {command('forceload remove '+chunk)}
 }
 
-export async function shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,logIndex,check,practice=false}) {
+export async function shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,logIndex,check,practice=false,afterPractice=null}) {
   const user=bot.username
   const value=o=>score(user,o)
   const holder=(k,o)=>score('#'+k,'owxsh_'+o)
@@ -162,11 +162,12 @@ export async function shorePithTrial({bot,command,score,enable,waitUntil,console
       check(JSON.stringify(await ledger())===JSON.stringify(baseline),'repeat batches do not change unrelated ledgers')
       await fishingUnchanged()
     }
+    const field=afterPractice?await afterPractice({bot,command,score,enable,waitUntil,consoleLine,logIndex,at,ledger,amount:()=>amount(bot,cake)}):null
     return {ordinaryOfflineHunter:true,provedNativeWetBeds:2,pithFromDistinctBeds:2,
       attemptedDepletionReplayDenied:true,fullHarvestPreservedClaimAndBed:true,fullCookPreservedTwoPith:true,
       plainFillerRemoved:true,authenticPithSpent:practice?8:2,cakesIssued:practice?4:1,duplicateCakeDenied:true,
       ...(practice?{privateCookTally:earned,naturallyRenewedPairs:3,fullAndEmptyPracticePreserved:true}:{}),
-      fishingReceiptUnset:true,unchangedProgression:true,operatorWaypointPlacement:true}
+      ...(field?{fieldProvision:field}:{}),fishingReceiptUnset:true,unchangedProgression:true,operatorWaypointPlacement:true}
   } finally {
     await enable(NS+':operator/disarm_cook')
     await enable(NS+':operator/disarm_shore')

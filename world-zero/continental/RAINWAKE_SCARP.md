@@ -74,3 +74,25 @@ ORIGINS_RAINWAKE_DRY=1 TMPDIR="$DEDICATED_TEMP" \
 Dry preflight exits before EULA acceptance or game startup. Only for a
 separately approved game slot, remove `ORIGINS_RAINWAKE_DRY` and use the
 same pinned invocation.
+
+### Exact Vanilla native result
+
+One closed local rehearsal passed with exact ten-field terrain. The
+ordinary Zapdos Rogue walked 237 grounded swale edges to the original
+south road and returned 359 edges over the independent basalt rim.
+Both original road ties were confirmed in both directions. There were
+12/32 jumps and zero forced movement after a single disclosed old-road
+setup. Profile and XP stayed unchanged; optional gates remained off and
+the shared entry gates closed after logout.
+
+Server-acknowledged natural camera rotations and actual standing-eye
+first-collision rays hit the exact low moss at `(2394,115,-265)` and
+upper copper at `(2340,145,-264)`. Turning away missed both intended
+targets. The runtime saved all dimensions, stopped with exit zero, and
+the disposable fixture was removed.
+
+- Native receipt SHA-256: `80729bd9c5a8a3ddeef1e7957b1b5de6ded695625c3d1f3512ef6500f6aec0c7`
+- Native console SHA-256: `e756c2a33e974652f7dfd6bf50e06ffd1dfa118cfdc505e83cbc0905c802ca31`
+
+This is a local Vanilla route and orientation proof, not client graphics,
+authenticated Cobblemon gameplay, production progression, or launch.

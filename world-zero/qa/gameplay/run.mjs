@@ -1,3 +1,4 @@
+import {shoreCookFieldProvision} from './shore_cook_field_provision.mjs'
 import {observeBlackglassShutdownDrain} from './blackglass_shutdown_drain.mjs'
 import {rainwakeWalk,verifyRainwakeTread} from './rainwake_walk.mjs'
 import {kettlecutWalk,verifyKettlecutTread} from './kettlecut_walk.mjs'
@@ -88,7 +89,7 @@ import { emberShaleBench } from './ember_shale_bench.mjs'
 import { galespineLeeSpall } from './galespine_lee_spall.mjs'
 import { verifyTerrainTriple } from './reviewed_terrain_triple.mjs'
 import { leegrassWalk, reviewedLeegrass } from './leegrass_walk.mjs'
-import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK,prepareLeegrassBank,leegrassSharedBank,requireLeegrassSharedPlan} from './leegrass_shared_bank.mjs'
+import {LEEGRASS_BANK_SHA,LEEGRASS_BANK_PACK,prepareLeegrassBank,leegrassSharedBank,readLeegrassSharedPlan} from './leegrass_shared_bank.mjs'
 import { rimefoldWalk, verifyRimefoldRows } from './rimefold_walk.mjs'
 import { crownTraverse,verifyCrownTraverseTread } from './ashen_crown_traverse_walk.mjs'
 import { verifyReviewedSix,OUTWASH_PACK,OUTWASH_SHA,CROWN_TRAVERSE_PACK,CROWN_TRAVERSE_SHA, requireSixRouteReceipts, COMBINED_SIX, RIMEFOLD_REGION, RIMEFOLD_REGION_SHA, RIMEFOLD_TRIAL_SHA, KILN_REGION, KILN_NEW, KILN_TRIAL, SLATEWAKE_REGION, SLATEWAKE_NEW, SLATEWAKE_TRIAL, DRIFTGLASS_NEW, DRIFTGLASS_TRIAL, GUSTBREAK_REGION, GUSTBREAK_NEW, GUSTBREAK_TRIAL, OUTWASH_REGION, OUTWASH_NEW, OUTWASH_TRIAL, SPILLWAY_REGION, SPILLWAY_NEW, SPILLWAY_TRIAL, KETTLECUT_REGION,KETTLECUT_NEW,KETTLECUT_ZIP } from './reviewed_six_native.mjs'
@@ -180,6 +181,7 @@ assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/
 const sixNative=verifyReviewedSix({selected:usesSixGeometry,rainwake:rainwakeRows,kettlecut:kettlecutOnly,leegrass:leegrassOnly,leegrassSharedBank:leegrassBankOnly,splitSpillway:splitSpillwayOnly,crownTraverse:crownTraverseOnly,outwashSurvey:outwashSurveyOnly,cisternOutwash:cisternOutwashOnly||outwashSurveyOnly,gustbreak:gustbreakOnly,driftglassLee:driftglassLeeOnly,slatewake:slatewakeOnly,threeExpansions:threeExpansionsOnly,kilnward:usesKilnward,splitreed:usesSplitreed,rimefold:usesRimefold,twoBanks:twoBanksOnly,source:hash,combined:combinedMoltres,buckler:bucklerOnly,
   read:name=>readFileSync(input(name)),list:name=>readdirSync(input(name)),world})
 const leegrassRows=leegrassOnly?reviewedLeegrass(readFileSync(input('Leegrass-Ordinary-Walk-Plan.json')),assert.ok):null
+const leegrassBankProof=leegrassBankOnly?readLeegrassSharedPlan(readFileSync(input('Leegrass-Moss-Fold-Proof.json'))):null
 const rimefoldRows=usesRimefold?verifyRimefoldRows(n=>readFileSync(input(n)),assert.ok):null
 const rimefoldProvenance={terrainCandidateZipSha256:RIMEFOLD_TRIAL_SHA, changedRegion:RIMEFOLD_REGION, changedRegionSha256:RIMEFOLD_REGION_SHA}
 const splitreedPlan=verifySplitreedPlan({selected:usesSplitreed,read:n=>readFileSync(input(n)),exists:nativeMarkerExists})
@@ -432,11 +434,14 @@ if (hoistBearingOnly) {
   assert.equal(bearing.overlay_sha256,'8a2f98b03c789f647305251204ebe2d16398d640d9164830df76362a7957b21f')
 }
 
+const cookFieldOnly=process.env.ORIGINS_PRIVATE_COOK_FIELD_PROVISION==='1'
+assert.ok(!cookFieldOnly||shorePithOnly&&shoreCookPracticeOnly,'Cook field provision requires the exact prior private Cook scope')
+const cookFieldHash='df6859b9d88e75360cfd8a4d0955bc2911fa4ad9778bfe2cc42c9892be72ba25'
 const pithPackPath=input(`${world}/datapacks/ORIGINS-Private-Shore-Pith-Cook-OFF.zip`)
 if(shorePithOnly) {
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
   assert.equal(createHash('sha256').update(readFileSync(pithPackPath)).digest('hex'),
-    shoreCookPracticeOnly?'46d063a3f889951b1a2a01eef34773ba441fc2ab37a7525b1baaa12d81c24b18':'ef3478f8c03e401f7ff89896ac2a4a5a1e424fc3f7caf921528723afe73a06ba')
+    cookFieldOnly?cookFieldHash:shoreCookPracticeOnly?'46d063a3f889951b1a2a01eef34773ba441fc2ab37a7525b1baaa12d81c24b18':'ef3478f8c03e401f7ff89896ac2a4a5a1e424fc3f7caf921528723afe73a06ba')
 } else assert.throws(()=>lstatSync(pithPackPath),{code:'ENOENT'})
 const wetFixtureHash = reviewedFixture?.wet_fixture_sha256
 if (frostpineWetOnly) {
@@ -633,11 +638,16 @@ if(process.env.ORIGINS_KILNWARD_DRY==='1') {
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,...kilnProvenance,walkEdges:[kilnRows.out.length-1,kilnRows.back.length-1],nativeServerStarted:false}))
   process.exit(0)
 }
+if(process.env.ORIGINS_PRIVATE_COOK_FIELD_DRY==='1') {
+  assert.ok(cookFieldOnly)
+  console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,cookFieldHash,wetFixtureHash,nativeServerStarted:false}))
+  process.exit(0)
+}
 if(process.env.ORIGINS_LEEGRASS_DRY==='1') {
   assert.ok(leegrassOnly)
   const edges=leegrassRows.rows.length-1
   console.log(JSON.stringify({dryRunnerPreflight:true,sourceZipSha256:hash,region:leegrassRows.plan.region,
-    walkEdges:[edges,edges],leegrassSharedBank:leegrassBankOnly,...(leegrassBankOnly?{evaluatesBank:true,packSha256:LEEGRASS_BANK_SHA}:{}),nativeServerStarted:false}))
+    walkEdges:[edges,edges],leegrassSharedBank:leegrassBankOnly,...(leegrassBankOnly?{evaluatesBank:true,packSha256:LEEGRASS_BANK_SHA,nativeMossFoldFeet:leegrassBankProof.feet}:{}),nativeServerStarted:false}))
   process.exit(0)
 }
 
@@ -1057,13 +1067,13 @@ try {
     const {bot}=await adopt(...realms[0])
     await professionTalent({bot,command,score,enable,waitUntil,check:assert.ok,capacityControl:false,talentControl:false})
     receipt.checks.shorePith=await shorePithTrial({bot,command,score,enable,waitUntil,consoleLine,
-      logIndex:()=>lines.length,check:assert.ok,practice:shoreCookPracticeOnly})
+      logIndex:()=>lines.length,check:assert.ok,practice:shoreCookPracticeOnly,afterPractice:cookFieldOnly?shoreCookFieldProvision:null})
     await quitBot(bot,bot.username)
     if(shoreCookPracticeOnly) {
       const back=joinBot(bot.username)
       await back.awaiting(()=>back.spawned(),'same private Cook reconnect')
       assert.equal(await score(bot.username,'owxsh_pract'),3)
-      await back.awaiting(()=>back.bot.inventory.items().filter(i=>i.name==='bread'&&i.componentMap?.get('custom_model_data')?.data===423245).reduce((n,i)=>n+i.count,0)===4,'four genuine Cakes retained on reconnect')
+      await back.awaiting(()=>back.bot.inventory.items().filter(i=>i.name==='bread'&&i.componentMap?.get('custom_model_data')?.data===423245).reduce((n,i)=>n+i.count,0)===(cookFieldOnly?2:4),'exact remaining genuine Cakes retained on reconnect')
       assert.equal(await score('#armed','owxsh_cook'),0)
       receipt.checks.shorePith.practicePersistedOnReconnect=true
       await quitBot(back.bot,bot.username)
@@ -1323,12 +1333,11 @@ try {
   }
   if(leegrassOnly) {
     if(leegrassBankOnly) {
-      requireLeegrassSharedPlan(leegrassRows.plan)
       await prepareLeegrassBank({command,enable,score,waitUntil})
       const first=await adopt(...realms[1])
       const second=await adopt('QALeeBank2',...realms[1].slice(1))
       receipt.checks.leegrassSharedBank={packSha256:LEEGRASS_BANK_SHA,
-        ...await leegrassSharedBank({first,second,plan:leegrassRows.plan,command,score,waitUntil,enable,confirmStance})}
+        ...await leegrassSharedBank({first,second,proof:leegrassBankProof,command,score,waitUntil,enable,confirmStance})}
       await quitBot(first.bot,first.bot.username)
       await quitBot(second.bot,second.bot.username)
     } else {
@@ -2203,6 +2212,7 @@ try {
   assert.ok(Object.keys(receipt.checks).length>0,'No recorded gameplay checks for '+receipt.scope)
   if(forgeSampleOnly) assert.equal(receipt.checks.forgeSample?.distinctFaceReceipts,3,"forge scope requires all three native witnesses")
   if(forgeTrainingOnly) assert.ok(receipt.checks.forgeTraining?.rejoin?.rejoinDuplicateDenied, "training scope requires observed replay and reconnect")
+  if(cookFieldOnly) assert.ok(receipt.checks.shorePith?.fieldProvision?.twoAuthenticCakesSpent,'field provision scope requires paid native casts')
   if(shorePithOnly) assert.equal(receipt.checks.shorePith?.cakesIssued,shoreCookPracticeOnly?4:1,"shore-Pith scope requires native stock and Cake checks")
   if(frostironTrainingOnly) assert.equal(receipt.checks.frostiron?.privateIngotSpent,1,"exact Frostiron mode requires native maintenance")
   if(mageFocusOnly) assert.ok(receipt.checks.mageFocus?.choicesPersistedOnRejoin&&receipt.checks.mageFocus?.cooldownPersistedWhileDisabled,"exact Mage scope requires both branch and cooldown reconnect proof")

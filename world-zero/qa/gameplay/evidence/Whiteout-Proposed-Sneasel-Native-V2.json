@@ -1,0 +1,58 @@
+{
+  "alphaMechanicProven": false,
+  "authenticatedLogin": false,
+  "battle": false,
+  "canonicalPacks": 18,
+  "canonicalPacksUnchanged": true,
+  "checkedHistoricalBlocks": 1018,
+  "cleanStop": true,
+  "eulaAccepted": true,
+  "finalGeometry": "dcc93f931673ec3a8b7ffc962b7d5f084faa3ffcd5d0b6fdd1073594037496f7",
+  "finalRegion": "2f24620b5fe62a8dae1258286400a71e7cfe2a145ae8c93ef495fff030cc14a8",
+  "guardian": [
+    -611,
+    162,
+    -2253
+  ],
+  "localBlocks": 64,
+  "occupancyVerified": true,
+  "packSha256": "42236848c23bf306ae12596b32a3b2f51cac9fa186f2c99244bf579e37405465",
+  "result": {
+    "battling": false,
+    "cleanupVerified": true,
+    "closedGates": 35,
+    "exactSpecimens": 1,
+    "localBlockChecks": 64,
+    "nativeOwnerFieldsAbsent": true,
+    "outputItems": 0,
+    "outputXPOrbs": 0,
+    "position": [
+      -610.5,
+      162.0,
+      -2252.5
+    ],
+    "priorSpecimens": 0,
+    "temporaryTicketsReleased": true,
+    "uncatchable": true,
+    "wrongSpawnTokenDenied": true,
+    "wrongSpecies": 0
+  },
+  "reward": false,
+  "schema": "origins/whiteout-proposal-off-stage/1",
+  "seat": "2051b551996baf0ee87fa8fa7c26d954d881358adf935fe12f7a48a4e00db82d",
+  "sourceStage": "43a1846044ce094034a1fb840b72016153f57a5a1c9ba08cb86c7647f73ae0f4",
+  "species": "cobblemon:sneasel",
+  "specimenIsApproved": false,
+  "specimenLevel": 10,
+  "started": true,
+  "temporaryWorldDeleted": true,
+  "worldBorder": [
+    0.0,
+    0.0,
+    59999968.0,
+    59999968.0,
+    0
+  ],
+  "worldIdentityPreserved": true,
+  "zeroPlayers": true
+}

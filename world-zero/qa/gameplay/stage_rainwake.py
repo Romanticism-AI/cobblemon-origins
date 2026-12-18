@@ -77,10 +77,12 @@ def stage(dry,geometry,meta,overlay,dest):
             x,y,w=feet; a,b,c=target
             aim=(a+.5,b+.7,c+.5)
             start=(x+.5,y+1.62,w+.5)
-            away=(start[0]+start[0]-aim[0],start[1],start[2]+start[2]-aim[2])
+            def proof_at(eye):
+                away=(2*eye[0]-aim[0],eye[1]-.08,2*eye[2]-aim[2])
+                return first_hit(terrain,eye,aim)==target and first_hit(terrain,eye,away)!=target
             req(terrain.get(target)==mat and feet in rows and
-                all(first_hit(terrain,(start[0]+i,start[1],start[2]+j),aim)==target
-                    for i in (-.25,0,.25) for j in (-.25,0,.25)) and first_hit(terrain,start,away)!=target,
+                all(proof_at((start[0]+i,start[1],start[2]+j))
+                    for i in (-.25,0,.25) for j in (-.25,0,.25)),
                 'Signed native blocks do not support robust eye geometry: '+name)
         def plan(rows):return [(x,y,z,terrain[x,y-1,z]) for x,y,z in rows]
         manifest={'geometryArchive':TEN,'overlayArchive':OVERLAY,'regionHashes':region_hashes,

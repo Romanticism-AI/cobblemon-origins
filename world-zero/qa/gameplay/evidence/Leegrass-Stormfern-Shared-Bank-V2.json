@@ -1,0 +1,70 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "55cde72ff9a4a9d480fd7d4d1a4bdd2f8e5e4c9927d302414ca00d41d8329453",
+  "scope": "leegrass-walk-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "leegrassSharedBank": {
+      "packSha256": "1f58c7febba46247bf322123c71191e1413f09801a3da18062ce0d3fface109d",
+      "privateExactSharedBank": true,
+      "legitimateIssuedShears": true,
+      "firstWorkerReservation": true,
+      "competitorBlockedAtOriginal": true,
+      "sameOwnerCannotTransferPartial": true,
+      "nativeQ1": [
+        1
+      ],
+      "bankNativeGrades": [
+        3
+      ],
+      "nativeSharedDeadline": 6903,
+      "naturalDefinitionTicks": 500,
+      "completionClockBracket": [
+        6402,
+        6405
+      ],
+      "oldBankClipsAfterNaturalRegrowth": true,
+      "earlyInheritsOriginalBankDepletion": true,
+      "otherFacesAndRanksUnchanged": true,
+      "canonicalRoomAndOtherRealmsUnchanged": true,
+      "explicitDisarmPreservedDeadline": true,
+      "setupTeleportsToSignedRoadAndStances": true,
+      "wholeRouteWalked": false,
+      "authenticationTested": false
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 3504,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  }
+}
