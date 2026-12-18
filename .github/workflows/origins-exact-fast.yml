@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hunter, frostpine, workshops, archive, border-parity]
+        case: [hunter, frostpine, workshops, archive, border-parity, meltwater]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +32,14 @@ jobs:
           artifact-ids: '17129308598'
           merge-multiple: true
           path: ${{ runner.temp }}/origins-fast/base
+      - uses: actions/download-artifact@v4
+        if: matrix.case == 'meltwater'
+        with:
+          github-token: ${{ github.token }}
+          run-id: '50190524232'
+          artifact-ids: '17179168562'
+          merge-multiple: true
+          path: ${{ runner.temp }}/origins-fast/meltwater
       - name: Verify the immutable historical rehearsal
         run: |
           archive="$RUNNER_TEMP/origins-fast/base/ORIGINS-Private-Rehearsal.zip"
@@ -71,6 +79,12 @@ jobs:
             workshops) script=test_mixed_workshop.sh ;;
             archive)  script=test_archive_walk_to_border.sh ;;
             border-parity) script=test_archive_border_parity.sh ;;
+            meltwater)
+              bash world-zero/qa/gameplay/test_frostpine_meltwater_fixture.sh \
+                "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/$SCENARIO-evidence.json" "$d/server.jar" \
+                "$d/meltwater/ORIGINS-Lower-Meltwater-Pocket-Private-OFF.zip" --accept-eula-for-this-fixture \
+                --surface-marker "$d/meltwater/Lower-Meltwater-Marker-Hosted-OFF.zip"
+              exit 0 ;;
             *) exit 64 ;;
           esac
           bash "world-zero/qa/gameplay/$script" "$d/base/ORIGINS-Private-Rehearsal.zip" \

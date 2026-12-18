@@ -23,12 +23,37 @@ export async function frostpineSurfaceMarker({banker,visitor,command,score,check
     const start=await clock();
     await waitUntil(async()=>await clock()>=start+ticks,'observed '+ticks+' real game ticks',9000);
   }
+  let handProbe=0;
   async function equip(b,item) {
     const stack=await waitUntil(()=>b.inventory.items().find(i=>i.name===item),'ordinary fixture '+item);
     await b.equip(stack,'hand');
-    await waitUntil(()=>b.heldItem?.name===item,'real main-hand '+item);
-    await witness('execute if items entity '+b.username+' weapon.mainhand minecraft:'+item+' run say MARKER_HAND_'+b.username,
-      l=>l.endsWith('MARKER_HAND_'+b.username),'server main-hand '+item);
+    const hotbarStart=b.inventory.hotbarStart;
+    check(Number.isInteger(hotbarStart),'native player hotbar is available');
+    for(let attempt=0;attempt<4;attempt++) {
+      // Mineflayer can optimistically update heldItem before Vanilla sees the
+      // selection, and setQuickBarSlot short-circuits if it already agrees locally.
+      // Reassert the actual slot with the same ordinary client packet, never by
+      // replacing inventory or changing server/player state with an operator command.
+      const slot=await waitUntil(()=>{
+        for(let i=0;i<9;i++) if(b.inventory.slots[hotbarStart+i]?.name===item) return {index:i};
+        return null;
+      },'real hotbar stack '+item);
+      b.setQuickBarSlot(slot.index);
+      b._client.write('held_item_slot',{slotId:slot.index});
+      await waitUntil(()=>b.heldItem?.name===item,'real main-hand '+item);
+      const stamp='MARKER_HAND_'+b.username+'_'+(++handProbe);
+      const condition='items entity '+b.username+' weapon.mainhand minecraft:'+item;
+      // Sample the actual server hand after a native tick. Each attempt has
+      // distinct markers so a response for paper cannot confirm the rod.
+      await span(1);
+      const from=logIndex();
+      command('execute if '+condition+' run say '+stamp+'_YES');
+      command('execute unless '+condition+' run say '+stamp+'_NO');
+      const line=await consoleLine(from,l=>l.endsWith(stamp+'_YES')||l.endsWith(stamp+'_NO'),
+        'server main-hand probe '+item,5000);
+      if(line.endsWith(stamp+'_YES')) return;
+    }
+    throw new Error('Vanilla did not confirm main-hand '+item+' after four client selections');
   }
   for(const [i,b] of [banker,visitor].entries()) {
     command('give '+b.username+' minecraft:fishing_rod 1'); // disclosed ordinary fixture gear; no casts
