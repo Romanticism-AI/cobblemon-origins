@@ -337,3 +337,11 @@ profession coverage, and actual visual checks remain open.
   blocked, and all 81 checked old road distances are unchanged. Minecraft
   1.21.1 decoded the combined geometry offline. This is candidate terrain,
   not visually approved, installed, or populated.
+
+The current source also rebuilt the exact nine room geometries and their
+solo/paired controller checks. The combined room and field-service
+commands were independently parsed alongside the exact Articuno lab
+core by Minecraft 1.21.1: 4,310 functions and zero rejects. This was an
+offline parser session, not a proof of completed surveys or combat.
+The stillwing toolkit study's newer shapes were read as a chest or
+utensil holder, so neither replaces the existing production sprite.

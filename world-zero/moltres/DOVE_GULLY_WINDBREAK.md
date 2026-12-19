@@ -15,6 +15,10 @@ at 4.5–9.815 blocks without crossing unauthored terrain; that is a **local**
 shelter observation. It does not prove a sightline from Ashford Road, client
 visual quality, or a suitable difficulty/population. The Windbreak remains a
 terrain candidate, not a live hunt or approved species assignment.
+A separate approximate stock-texture view from ground height exposed
+repetitive terracotta faces and an abrupt high-side profile. Those are
+visual work items, not reasons to change the verified path or to add a
+population before reviewing the space in a real client.
 
 | Dry lane | Ashford Road stance | Original bank entry | Verified geometric distance |
 |---|---|---|---:|

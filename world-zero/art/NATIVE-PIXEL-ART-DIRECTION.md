@@ -305,3 +305,23 @@ tack version read as a metal fastener in light and dark. A new wider dome
 was mistaken for a hammer and stays outside the export. The selected
 study does not establish recognition as a rivet rather than a nail.
 It adds no optional route and overwrites no rendering or gameplay file.
+
+The separate Stillwing Repair Kit open-caddy study uses a rectangular
+pine case, a two-column gap under the carry handle, and a steel open-jaw
+tool that stands high on the opposite side. Against the native grey slot
+and a dark slot at 1×, the case is clearer than the old diagonal cluster;
+the jaw is still small enough to read as a fork or hook. This is a
+source-only candidate, not a native visual acceptance. It changes no
+selector, shared model atlas, or item ID (423212).
+
+The next Stillwing kit retest keeps the case/handle as a coherent main
+shape and uses a closed steel ring with a short shaft instead of the
+split jaw. This drew no changes to the installed route. The old source,
+open caddy and ring-spanner caddy were prepared as an unlabeled,
+randomized true-size comparison on both slot colors. An independent
+reader saw a chest or utensil caddy in the open variant, and a caddy
+with a tall item or bottles in the ring variant. The older crossed shape
+still had the strongest tool signal but was also read as weapons on
+dark. Neither new design is selected. The next art pass should preserve
+the case outline and emphasize one recognizable repair tool, without
+adding loose vertical clutter.
