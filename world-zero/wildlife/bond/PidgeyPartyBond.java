@@ -126,15 +126,42 @@ public final class PidgeyPartyBond implements ModInitializer {
         } finally { remove.invoke(player,CAST); }
     }
 
+    /** Separate private client status gate; does not change the Pidgey practice pilot. */
+    private static boolean authenticatedAbraStatus(Object server,Object player,UUID playerId) throws ReflectiveOperationException {
+        if (!Boolean.TRUE.equals(invoke(server,"method_3860"))
+                || !Boolean.TRUE.equals(invoke(server,"method_43500"))
+                || !Boolean.FALSE.equals(invoke(server,"method_3724"))
+                || !"127.0.0.1".equals(invoke(server,"method_3819"))) return false;
+        var channel=openPlayChannel(player);
+        if (channel==null || !Boolean.TRUE.equals(invoke(channel,"method_10771"))
+                || !(invoke(channel,"method_10755") instanceof java.net.InetSocketAddress peer)
+                || peer.getAddress()==null || !peer.getAddress().isLoopbackAddress()) return false;
+        var players=invoke(server,"method_3760");
+        var profile=invoke(player,"method_7334");
+        if (profile==null || !playerId.equals(invoke(profile,"getId"))
+                || !Boolean.TRUE.equals(invoke(players,"method_14614"))) return false;
+        var type=Class.forName("com.mojang.authlib.GameProfile");
+        return Boolean.FALSE.equals(players.getClass().getMethod("method_14569",type).invoke(players,profile))
+            && Boolean.TRUE.equals(players.getClass().getMethod("method_14587",type).invoke(players,profile));
+    }
+
     private static void reportAbra(Object server,Object player,UUID id) throws ReflectiveOperationException {
         boolean owned=observeAbra(id,lead(player))!=null;
         String text=owned
-            ? "Owned lead Abra confirmed for this session. Psychic affinity and Rift Ring Blink remain unverified."
+            ? "Owned lead Abra confirmed for this session. Ownership alone does not unlock Rift Ring Blink; Psychic affinity and an eligible Rift Ring are not verified."
             : "Lead Abra ownership was not verified. Check your own lead party slot.";
         // Constant feedback only; no tag, attribute, ring, or permission is created.
         Object manager=invoke(server,"method_3734");
         manager.getClass().getMethod("method_44252",Class.forName("net.minecraft.class_2168"),String.class)
             .invoke(manager,invoke(server,"method_3739"),"tellraw "+id+" {\"text\":\""+text+"\"}");
+    }
+
+    private static void reportAbraIfTrusted(Object server,Object player,UUID playerId) {
+        try {
+            if (authenticatedAbraStatus(server,player,playerId)) reportAbra(server,player,playerId);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            // A missing optional Abra ABI must not disable the separate Pidgey practice.
+        }
     }
 
     private void tick(Object server) {
@@ -155,7 +182,7 @@ public final class PidgeyPartyBond implements ModInitializer {
                 remover.invoke(p,REQUEST); remover.invoke(p,OFF); remover.invoke(p,READY); remover.invoke(p,PULSE);
                 remover.invoke(p,ATTACK); remover.invoke(p,CAST);
                 remover.invoke(p,ABRA_REQUEST);
-                if (enabled && observeAbra && authenticated(p)) reportAbra(server,p,uid);
+                if (enabled && observeAbra) reportAbraIfTrusted(server,p,uid);
                 if (reset) { bound.remove(uid); continue; }
                 if (!request && !bound.containsKey(uid)) continue;
                 Object play=openPlayChannel(p);

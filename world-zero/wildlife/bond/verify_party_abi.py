@@ -32,13 +32,17 @@ def main():
     }.items():
         check(a.javap,a.cobblemon,"com.cobblemon.mod.common."+cls,methods)
     for cls,methods in {
-        "server.MinecraftServer":[" method_3760();"," method_3828();"," method_3734();"," method_3739();"],
-        "class_3324":[" method_14571();"],
+        "server.MinecraftServer":[" method_3760();"," method_3828();"," method_3734();"," method_3739();",
+                                  " method_3860();"," method_3724();"," method_3819();"],
+        "class_3176":[" method_43500();"],
+        "class_3324":[" method_14571();"," method_14614();",
+                      " method_14569(com.mojang.authlib.GameProfile);"," method_14587(com.mojang.authlib.GameProfile);"],
         "class_2170":[" method_44252(net.minecraft.class_2168, java.lang.String);"],
         "class_3222":[" field_13974;"," field_13987;"],
+        "class_1657":[" method_7334();"],
         "class_3244":["class_8609"],
         "class_8609":[" field_45013;"],
-        "class_2535":[" method_10756();"," method_10758();"],
+        "class_2535":[" method_10756();"," method_10758();"," method_10755();"," method_10771();"],
         "class_1297":[" method_5667();"," method_5752();"," method_5780(java.lang.String);"," method_5738(java.lang.String);"," method_5805();"],
         "class_3225":[" method_14257();"],
         "class_1934":[" method_8379();"],

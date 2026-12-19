@@ -13,6 +13,18 @@ class AbraObservationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"unreviewed"):
                 build(f)
 
+    def test_native_status_requires_online_secure_non_op_transport(self):
+        source=Path(__file__).with_name("PidgeyPartyBond.java").read_text()
+        gate=source.split("private static boolean authenticatedAbraStatus",1)[1].split("private static void reportAbra",1)[0]
+        for required in ("method_3860","method_43500","method_3724","method_3819","openPlayChannel",
+                         "method_10771","isLoopbackAddress","getId","method_14614","method_14569","method_14587"):
+            self.assertIn(required,gate)
+        self.assertIn("if (enabled && observeAbra) reportAbraIfTrusted(server,p,uid)",source)
+        self.assertIn("Ownership alone does not unlock Rift Ring Blink",source)
+        report=source.split("private static void reportAbraIfTrusted",1)[1].split("private void tick",1)[0]
+        self.assertIn("if (authenticatedAbraStatus(server,player,playerId))",report)
+        self.assertIn("catch (ReflectiveOperationException | RuntimeException | LinkageError ignored)",report)
+
     @unittest.skipUnless(os.environ.get("ORIGINS_CANONICAL_CATALOG"), "requires pinned Stage-II catalogue")
     def test_approved_court_scope_never_grants_ring_bond(self):
         files=build(Path(os.environ["ORIGINS_CANONICAL_CATALOG"]))
@@ -23,7 +35,7 @@ class AbraObservationTests(unittest.TestCase):
         for phrase in ("origins.native.abra_psychic_bond","give @","teleport ","damage ","summon "):
             self.assertNotIn(phrase,cmds)
         source=Path(__file__).with_name("PidgeyPartyBond.java").read_text()
-        self.assertIn("enabled && observeAbra && authenticated(p)",source)
+        self.assertIn("if (enabled && observeAbra) reportAbraIfTrusted(server,p,uid)",source)
         self.assertNotIn("origins.native.abra_psychic_bond",source)
 
 

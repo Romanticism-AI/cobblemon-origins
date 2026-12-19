@@ -173,7 +173,10 @@ remain separate evidence, not a native Cobblemon playthrough.
 
 - Each armed private dungeon now has a separate physical exit acknowledgment
   after its room controls. It records the participant's own run nonce without
-  aborting their partner's run. It emits no victory, egg or payout.
+  aborting their partner's run. The [two-client Moraine regression](qa/evidence/Moraine-Physical-Exit-Pair-Synthetic-Vanilla.json)
+  exercised staged tickets through the real trigger. It denies early, remote
+  and Creative requests and records the eligible player's own exit once.
+  It emits no victory, egg or payout.
 - Paid Frostiron Brace and Cistern Fitting handlers apply the exact issued
   model check before spending the repair material. Matching provenance
   metadata alone is not a sufficient tool identity. The [synthetic Emberwell
@@ -190,6 +193,10 @@ remain separate evidence, not a native Cobblemon playthrough.
   the revised skill still raised 16 to 20 HP.
   This is not an authenticated Cobblemon or level-four gameplay result; the
   byte-identical historical level-four replay remains separate.
+- The private Abra status now insists on secure, online, whitelisted loopback
+  and the exact non-operator profile before reading the lead. It distinguishes
+  owning an Abra from Psychic affinity and an eligible Rift Ring. Java
+  compilation and the offline decision tests pass; no actual login was run.
 - The [Dove Gully South Return](moltres/DOVE_GULLY_SOUTH_RETURN.md) marks a
   94-step route to Ashford Road using 40 flush stones. It is an optional
   terrain candidate checked offline, not the installed map.

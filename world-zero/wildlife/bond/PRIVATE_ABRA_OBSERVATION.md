@@ -16,7 +16,11 @@ Build this separate optional output against the pinned catalogue:
 Build the updated native JAR using the existing build_party_bond.py
 procedure. The same pinned native connection/provider guards apply:
 explicit private JVM opt-in, expected Cobblemon hash, dedicated online
-server, actual connection, and living Adventure mode on the server thread.
+server, and living Adventure mode on the server thread. The optional Abra
+status additionally requires effective secure profiles, configured and peer
+loopback, an open encrypted non-memory connection, active whitelist,
+matching profile UUID and non-operator status. An unavailable optional ABI
+suppresses the diagnostic without changing the Pidgey practice bridge.
 Only in a separately authorized disposable world, arm canonical arrival
 and class and then arm origins_abra_lead_observation:operator/arm.
 Authorize the tester with **owba.tester**. The level 2–10 Articuno Mage
