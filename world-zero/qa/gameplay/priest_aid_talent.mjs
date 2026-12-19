@@ -64,7 +64,11 @@ export function requireClearedRecipientConsent(before, after) {
   assert.equal(after.consent,null,'native consent objective absent, not zero or still positive')
 }
 
-export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health,waitUntil,confirmStance,consoleLine,logIndex,reconnectRecipient=null,identity=null,clearedConsentOnly=false,progress=null}) {
+export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health,waitUntil,confirmStance,consoleLine,logIndex,reconnectRecipient=null,identity=null,clearedConsentOnly=false,progress=null,frostpineField=false}) {
+  const court=frostpineField?[-1294.5,105,-446.5]:COURT
+  const left=frostpineField?[-1293.5,105,-446.5]:LEFT
+  const right=frostpineField?[-1294.5,105,-445.5]:RIGHT
+  assert.ok(!frostpineField||!reconnectRecipient,'canonical field has its own direct A/B fixture')
   const all=[a,ally,observer], who=c=>c.bot.username, read=(c,k)=>score(who(c),k)
   const ledger=c=>Promise.all(LEDGER.map(key=>read(c,key)))
   const cooldown=c=>read(c,'owpy_cool')
@@ -140,7 +144,8 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
     const aBefore=await earn(a,0)
     const neutralBefore=await Promise.all([ally,observer].map(ledger))
     for(const c of [ally,observer]) await waitUntil(async()=>!(await resistance(c)),'no sanctuary resistance before diagnostic fall',26000)
-    await move(ally,LEFT,true); await move(observer,RIGHT,true); await move(a,COURT)
+    await move(ally,left,true); await move(observer,right,true); await move(a,court)
+    if(frostpineField) await enable('origins_canonical_drills:operator/arm_baked')
     await enable(NS+':operator/arm')
     if(reconnectRecipient) {
       assert.equal(typeof identity,'function')
@@ -189,7 +194,7 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
       if(clearedConsentOnly) progress('freshOptIn',{healed:true,resistance:true,observerUnchanged:true})
       assert.deepEqual(await ledger(a),aBefore)
       assert.deepEqual(await Promise.all([rejoined,observer].map(ledger)),neutralBefore)
-      return {earnedLevel:4,fullService:services[0],firstMoraineSurvey:true,branch:'A',
+      return {earnedLevel:4,...(frostpineField?{location:"Frostpine practice pad"}:{}),fullService:services[0],firstMoraineSurvey:true,branch:'A',
         sameProfileRejoined:true,rosterCap:3,leaveGameIncrement:after.leave-before.leave,
         ...(clearedConsentOnly?{nativeClearedConsentDenied:true,soleEpochGuardAttested:false}:
           {stillPositiveOldConsentDenied:true}),zeroDeniedCooldownAndScratch:true,freshOptInHealed:true,
@@ -208,7 +213,7 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
     assert.deepEqual(await hp(),[20,16]);assert.equal(await resistance(ally),false)
     checkCooldown(baseTicks,200)
     await ready(a)
-    await move(ally,LEFT,true);await volunteer(ally)
+    await move(ally,left,true);await volunteer(ally)
     await enable(NS+':talent4/arm')
     await aid(a,3,P)
     const aTicks=await cooldown(a)
@@ -225,13 +230,13 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
     await fresh(b,5)
     const bBefore=await earn(b,1)
     assert.deepEqual(await hp(),[20,16],'observer and recipient wait through ordinary second Priest progression')
-    await move(b,COURT)
-    await move(ally,LEFT,true);await volunteer(ally)
+    await move(b,court)
+    await move(ally,left,true);await volunteer(ally)
     await aid(b,3,P)
     const bTicks=await cooldown(b)
     assert.deepEqual(await hp(),[20,16]);assert.equal(await resistance(ally),false);assert.equal(await resistance(observer),false)
     checkCooldown(bTicks,150)
-    await move(ally,LEFT,true);await volunteer(ally)
+    await move(ally,left,true);await volunteer(ally)
     await aid(b,3,'Private Priest aid is still recovering.')
     assert.deepEqual(await hp(),[16,16])
     assert.equal(await score('#aid','owpr4_choice'),0)
@@ -239,7 +244,7 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
     assert.deepEqual(await ledger(a),aBefore,'first Priest still intact after leaving')
     assert.deepEqual(await ledger(b),bBefore)
     assert.equal(await health(who(b)),20)
-    return {earnedLevel:4,fullServiceForBoth:services,firstMoraineSurveyForBoth:true,
+    return {earnedLevel:4,...(frostpineField?{location:"Frostpine practice pad"}:{}),fullServiceForBoth:services,firstMoraineSurveyForBoth:true,
       initialPoints:3,spentPerActor:1,branches:['A','B'],baseTicks,aTicks,bTicks,
       noConsentRejected:true,ambiguityRejected:true,positiveBranchAResistance:true,branchAResistanceExpired:true,
       branchBNoResistance:true,branchBCooldownRepeatRejected:true,observerUnchanged:true,
@@ -247,6 +252,7 @@ export async function priestAidTalent({a,adoptSecondPriest,quitPriest,ally,obser
       operatorWaypointsAndOrdinaryFallSetup:true,authenticatedClient:false}
   } finally {
     if(await score('#armed','owpy_gate')===1) await enable(NS+':operator/disarm')
+    if(frostpineField) await enable('origins_canonical_drills:operator/disarm')
     await enable('origins_canonical_survey:operator/disarm')
     await enable('origins_canonical_talents:operator/disarm')
     assert.equal(await score('#armed','owpr4_gate'),0)

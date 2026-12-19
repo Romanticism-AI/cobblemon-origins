@@ -566,7 +566,9 @@ if (priestCleanseOnly) {
 const priestL4Path=input(world+'/datapacks/'+PRIEST_L4_PACK)
 const priestL4Sha=nativeMarkerExists(world+'/datapacks/'+PRIEST_L4_PACK)
   ? createHash('sha256').update(readFileSync(priestL4Path)).digest('hex') : null
-assertAidPack({focused:priestL4Focused,fixture:hash,candidateSha:priestL4Sha,pinnedSha:PRIEST_L4_SHA,
+const priestFieldL4=process.env.ORIGINS_PRIEST_FIELD_L4==='1'
+assert.ok(!priestFieldL4||priestL4Focused&&!priestRecipientFocused,'exact Frostpine A/B mode only')
+assertAidPack({focused:priestL4Focused,fixture:hash,candidateSha:priestL4Sha,pinnedSha:priestFieldL4?"3507225648c78a2a4404c87c030310ba657993c2861bdef785847f2b73357008":PRIEST_L4_SHA,
   basePresent:nativeMarkerExists(world+'/datapacks/'+PRIEST_AID_BASE_PACK)})
 if (priestL4Focused || priestAidOnly || foldedSlateBorderOnly || archiveBorderParityOnly || archiveHikeOnly || gantryOnly || stillwingWorkbenchOnly)
   requireReviewed()
@@ -2122,7 +2124,7 @@ try {
     const receiptKey=priestRecipientClearedOnly?'priestRecipientClearedV2':priestRecipientRejoinOnly?'priestRecipientRejoin':'priestAidTalent'
     receipt.checks[receiptKey]={packSha256:priestL4Sha,
       ...await priestAidTalent({a,adoptSecondPriest,quitPriest,ally,observer,service,command,enable,score,health:readNativeHealth,
-        reconnectRecipient,identity,clearedConsentOnly:priestRecipientClearedOnly,
+        reconnectRecipient,identity,frostpineField:priestFieldL4,clearedConsentOnly:priestRecipientClearedOnly,
         progress:priestRecipientClearedOnly?(key,proof)=>{
           (receipt.checks.priestRecipientClearedProgress??={})[key]=proof
         }:null,waitUntil,confirmStance,consoleLine,logIndex:()=>lines.length})}

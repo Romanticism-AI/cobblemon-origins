@@ -1,0 +1,97 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "priest-l4-aid-talent-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "priestAidTalent": {
+      "packSha256": "3507225648c78a2a4404c87c030310ba657993c2861bdef785847f2b73357008",
+      "earnedLevel": 4,
+      "location": "Frostpine practice pad",
+      "fullServiceForBoth": [
+        {
+          "treesHarvested": 3,
+          "timberEarned": 3,
+          "timberUnspent": 1,
+          "paidService": true,
+          "level": 3,
+          "xp": 3,
+          "remainingTalentPoints": 2,
+          "talentL2": null,
+          "fullInventory": null,
+          "operatorWaypointPlacement": true,
+          "realWalkingVerified": false
+        },
+        {
+          "treesHarvested": 3,
+          "timberEarned": 3,
+          "timberUnspent": 1,
+          "paidService": true,
+          "level": 3,
+          "xp": 3,
+          "remainingTalentPoints": 2,
+          "talentL2": null,
+          "fullInventory": null,
+          "operatorWaypointPlacement": true,
+          "realWalkingVerified": false
+        }
+      ],
+      "firstMoraineSurveyForBoth": true,
+      "initialPoints": 3,
+      "spentPerActor": 1,
+      "branches": [
+        "A",
+        "B"
+      ],
+      "baseTicks": 199,
+      "aTicks": 199,
+      "bTicks": 149,
+      "noConsentRejected": true,
+      "ambiguityRejected": true,
+      "positiveBranchAResistance": true,
+      "branchAResistanceExpired": true,
+      "branchBNoResistance": true,
+      "branchBCooldownRepeatRejected": true,
+      "observerUnchanged": true,
+      "ledgersUnchangedByAid": true,
+      "sameRecipientAndObserverAcrossSequentialPriests": true,
+      "fixtureCapacityUnchanged": 3,
+      "operatorWaypointsAndOrdinaryFallSetup": true,
+      "authenticatedClient": false
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 762,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 4,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 4,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 4,
+    "unexpectedPartialReads": 0
+  }
+}
