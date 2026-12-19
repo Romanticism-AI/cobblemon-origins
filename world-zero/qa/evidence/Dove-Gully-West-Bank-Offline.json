@@ -1,0 +1,74 @@
+{
+  "activation": false,
+  "addedBlocks": 134676,
+  "addedColumns": 14964,
+  "baselineRouteSHA256": "accb8a11330ad05c3afcb207263fa34109f144886d063d9bc0e1048c103fd606",
+  "candidateJobSHA256": "b7d04dcdb9a8c08dbaeabe679c89d93ce83545fa63cfecef5a98918840b72b2a",
+  "centerWestDistanceByStop": {
+    "-10": 57.118,
+    "-22": 64.643,
+    "0": 51.5,
+    "10": 86.229,
+    "22": 82.937
+  },
+  "checkedRoadDistancesUnchanged": 49,
+  "clientVerified": false,
+  "corridorOnlyArtifact": {
+    "chunks": 375,
+    "dryBlocks": 486151,
+    "independentMojangAnvilDecoded": true,
+    "mojangVersion": "1.21.1",
+    "regions": 4,
+    "sections": 818,
+    "sha256": "f82a54f4fbe0633acb7ed0177e14aa4cb75b64ce2922ce8c20490ab1a42a8b65"
+  },
+  "inwardRaysUnchanged": 45,
+  "nativeAnvilHostChecked": false,
+  "oldColumnsPreserved": 46132,
+  "reverseRaySummary": {
+    "reverseHitNewBank": 31,
+    "reverseHitWithoutUnauthored": 38,
+    "reverseMissWithUnauthored": 38
+  },
+  "schema": "origins/dove-gully-west-bank/1",
+  "scope": "Offline exact Ashford corridor recipe and exact mask; merged save and client not tested",
+  "selectedChunks": 82,
+  "serverVerified": false,
+  "westRaysStillCrossingUnauthoredAndMissing": [
+    {
+      "pitchDeg": -6,
+      "stopOffset": -22,
+      "yawDeg": -15
+    },
+    {
+      "pitchDeg": 0,
+      "stopOffset": -22,
+      "yawDeg": -15
+    },
+    {
+      "pitchDeg": 6,
+      "stopOffset": -22,
+      "yawDeg": -15
+    },
+    {
+      "pitchDeg": 6,
+      "stopOffset": -10,
+      "yawDeg": 0
+    },
+    {
+      "pitchDeg": -6,
+      "stopOffset": -10,
+      "yawDeg": 15
+    },
+    {
+      "pitchDeg": 0,
+      "stopOffset": -10,
+      "yawDeg": 15
+    },
+    {
+      "pitchDeg": 6,
+      "stopOffset": -10,
+      "yawDeg": 15
+    }
+  ]
+}

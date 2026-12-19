@@ -63,10 +63,19 @@ export async function wildlifeWarningMock({bot,command,score,check,waitUntil,con
     const restarted=await progress();
     check(restarted>0&&restarted<15,'fresh lead-in starts from zero, not retained warning time');
     check((await prov())>0,'warning reacquired without a second attack');
+    // Ordinary Vanilla death, not removal or a replacement summon. The earlier
+    // warning remains attached only to the already-paired living specimen.
+    const dies=await scenarioTick();
+    command('damage @e[type=minecraft:husk,tag=owzw.local,tag=owzw.valid,x=40.5,y=81,z=76.5,distance=..1,limit=1] 100 minecraft:generic_kill');
+    await waitUntil(async()=>await progress()===0 && await prov()===0,
+      'warning and provocation clear when the paired animal dies');
+    await waitUntil(async()=> (await scenarioTick())-dies>=45,'no old warning or pressure after native death');
+    check(await progress()===0 && messages.length===2 && bot.health===HP,
+      'no replacement or corpse reacquired the old provocation');
     check(await score('#private','owzw_harm')===0&&bot.health===HP,'damage opt-in stayed off and client never lost health');
     return {unprovokedSilent:true,clearWarning:true,wallReset:true,noNewWarningBehindWall:true,
       blockedForTicks:45,uninterruptedDefensiveProvocation:true,reexposureFreshWarning:true,
-      harmGateOff:true,simulatedSpecies:false,vanillaMockHusk:true};
+      deathClearsPairedWarning:true,harmGateOff:true,simulatedSpecies:false,vanillaMockHusk:true};
   } finally {
     bot.off('messagestr',listen);
     command('scoreboard players set #private owzw_on 0');

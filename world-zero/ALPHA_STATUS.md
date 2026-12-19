@@ -27,7 +27,19 @@ All named optional gameplay probes remain explicitly OFF by default.
 - All three workshop dispatchers reject queued requests from players at
   zero health or with nonzero death time while still flushing the requests.
   All 51 newly emitted functions passed Mojang 1.21.1 Brigadier with the
-  compiler's court bindings. This is not an authenticated gameplay test.
+  compiler's court bindings. The [synthetic native Stormlee test](qa/gameplay/WORKSHOP-LETHAL-SYNTHETIC-RECEIPT.md)
+  then verified that an ordinary living client spent two Fiber to craft one
+  Wrap, while the same request on the lethal tick kept both Fiber and
+  added no second Wrap or practice. No authentic account or map test.
+- The [optional Dove Gully west bank](moltres/DOVE_GULLY_WEST_BANK.md)
+  adds 14,964 terrain columns without editing the approach to Cinderline.
+  All 49 checked road distances and 45 inward rays stay unchanged.
+  All five central west rays now reach terrain, but seven sample views
+  still cross unbuilt sections. The scoped Anvil file decodes offline;
+  the bank is not installed or approved from an in-client walk.
+- The dormant wildlife bridge now rejects moribund specimens before
+  tagging, warning, pressure or leash movement. The existing stock harness
+  includes a new corpse regression, not a verified Cobblemon battle.
 - [Measured reference sizes](art/benchmarks/README.md) distinguish 2D
   inventory sprites from held assets and animation sheets. The rejected
   32px studies have not been installed; no visual sign-off is claimed.

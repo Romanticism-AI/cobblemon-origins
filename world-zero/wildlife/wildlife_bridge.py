@@ -103,13 +103,18 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
     # Native ordinary battles are not MMO encounters. BattleId is optional root NBT
     # in the pinned 1.8.4 entity serializer. Do not repurpose or move a fighting specimen.
     no_battle = ['execute if data entity @s BattleId run return 0'] if native else []
-    fn('validate_entity',*detach,*owner_guard,*confirm_root,*no_battle,
+    # A living entity stays selectable during the native death animation.
+    # A corpse must never be valid, leashed or allowed to satisfy a pressure ray.
+    alive = ['execute unless entity @s[nbt={DeathTime:0s}] run return 0',
+             'execute if entity @s[nbt={Health:0.0f}] run return 0']
+    fn('alive',*alive,'return 1')
+    fn('validate_entity',*detach,*owner_guard,*confirm_root,*no_battle,*alive,
        f'execute unless entity @s[{arena}] run return run '+call('leash'),
        'tag @s add owzw.valid')
-    fn('leash',*([installation_gate] if installation_gate else []),*owner_guard,*confirm_root,*no_battle,
+    fn('leash',*([installation_gate] if installation_gate else []),*owner_guard,*confirm_root,*no_battle,*alive,
        f'execute unless loaded {x} {y} {z} run return 0',
        f'execute positioned {X} {y} {Z} run '+call('return_to_anchor'))
-    fn('return_to_anchor',*owner_guard,*confirm_root,*no_battle,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
+    fn('return_to_anchor',*owner_guard,*confirm_root,*no_battle,*alive,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
     if native:
        exact=f'@e[type={et},distance=..1.4,nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'
        fn('native_spawn',['$spawnpokemon $(species) level='+str(profile['level'])+' uncatchable'][0])
@@ -118,7 +123,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
               f'execute store result score #new owzw_spawn if entity {exact}',
               'execute unless score #new owzw_spawn matches 1 run return 0',
               f'execute as {exact} run '+call('tag_new')]
-       fn('tag_new',*owner_guard,'tag @s add owzw.local')
+       fn('tag_new',*owner_guard,*alive,'tag @s add owzw.local')
     else:
        spawn=['summon minecraft:husk ~ ~ ~ {Tags:["owzw.local"],NoAI:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty"}']
     fn('spawn',*([installation_gate] if installation_gate else []),*passage,'scoreboard players set #private owzw_spawn 900',*spawn,
@@ -164,6 +169,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
           'scoreboard players set @s owzw_steps 10',
           f'execute anchored eyes facing entity {tag_window} eyes positioned ^ ^ ^0.5 anchored feet run '+call('ray'))
        close=f'@e[type={et},tag=owzw.valid,distance=..0.65,sort=nearest,limit=1]'
+       fn('target_alive', f'execute as {close} run return run {call("alive")}', 'return 0')
        # Do not accrue warning time through obstruction, including on the
        # warning-only pack (whose separate damage ray is never invoked).
        # Sample conservatively from the player eyes to the paired entity's
@@ -177,7 +183,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
           'scoreboard players remove @s owzw_steps 1',
           'execute if score @s owzw_steps matches 1.. positioned ^ ^ ^0.5 run return run '+call('ray_visible'),
           'return 0')
-       fn('paired_visible',*capture(close,candidate),
+       fn('paired_visible',f'execute unless {call("target_alive")} run return 0',*capture(close,candidate),
           *(f'execute unless score @s {held} = @s {seen} run return 0' for held,seen in zip(pair,candidate)),
           *([f'execute if data entity {close} BattleId run return 0'] if native else []),'return 1')
        fn('ray','execute unless loaded ~ ~ ~ run return 0',
@@ -186,7 +192,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
           'scoreboard players remove @s owzw_steps 1',
           'execute if score @s owzw_steps matches 1.. positioned ^ ^ ^0.5 run '+call('ray'))
        fn('paired_pulse',
-          f'execute unless entity {close} run return 0',
+          f'execute unless {call("target_alive")} run return 0',
           'execute unless score @s owzw_pair matches 1 run return 0',
           *capture(close,candidate),*compare(candidate,'reset_player'),
           *([f'execute if data entity {close} BattleId run return run '+call('reset_player')] if native else []),

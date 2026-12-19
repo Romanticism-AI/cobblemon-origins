@@ -58,6 +58,26 @@ class Native(unittest.TestCase):
    self.assertNotIn('damage @s',str(z))
   passive=build(c,dict(p,behavior='passive'),s,g,sha)
   self.assertNotIn(F+'visible.mcfunction',passive)
+ def test_dead_specimen_cannot_warn_apply_pressure_or_return_to_anchor(self):
+  for backend in ('mock','native'):
+   z=_emit(dict(p,species='swinub'),{'backend':backend},(30,66,50,86,40,81,76,'stone'))
+   self.assertIn('nbt={DeathTime:0s}',cmd(z,'alive'))
+   self.assertIn('nbt={Health:0.0f}',cmd(z,'alive'))
+   for name in ('validate_entity','leash','return_to_anchor',*(('tag_new',) if backend=='native' else ())):
+    guard=cmd(z,name)
+    self.assertIn('nbt={DeathTime:0s}',guard,name)
+    self.assertIn('nbt={Health:0.0f}',guard,name)
+    for action in ('run return run function origins_wild:leash','tp @s','tag @s add owzw.'):
+     if action in guard:
+      self.assertLess(guard.index('Health:0.0f'),guard.index(action),name)
+   target=cmd(z,'target_alive')
+   self.assertIn('tag=owzw.valid,distance=..0.65,sort=nearest,limit=1',target)
+   self.assertIn('run return run function origins_wild:alive',target)
+   self.assertTrue(target.endswith('return 0\n'))
+   for name in ('paired_visible','paired_pulse'):
+    guarded=cmd(z,name)
+    self.assertTrue(guarded.startswith('execute unless function origins_wild:target_alive run return 0\n'))
+    self.assertIn('UUID[3]',guarded)
  def test_occlusion_clear_and_reacquire_contract(self):
   # Exercise the emitted warning/ray subset with deterministic cell and
   # UUID inputs; this is not Minecraft physics or Cobblemon client testing.
