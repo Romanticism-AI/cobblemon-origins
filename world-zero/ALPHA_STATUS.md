@@ -329,3 +329,11 @@ profession coverage, and actual visual checks remain open.
   choice and subsequent arrival. The synthetic positive case and 23
   negative controls passed. No collector was activated and no
   authenticated action is asserted.
+
+- The optional [Dove Gully Windbreak](moltres/DOVE_GULLY_WINDBREAK.md)
+  connects a lower ash draw on Moltres's western bank to Ashford Road
+  by two separate dry shoulders. All 4,040 added columns are reachable;
+  the 165- and 157-step routes remain reciprocal even with the other
+  blocked, and all 81 checked old road distances are unchanged. Minecraft
+  1.21.1 decoded the combined geometry offline. This is candidate terrain,
+  not visually approved, installed, or populated.

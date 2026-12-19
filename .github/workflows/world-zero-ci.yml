@@ -166,6 +166,19 @@ jobs:
           python3 world-zero/continental/test_threshold_archive.py world-zero/build/continent/Continental-Masks.json.gz
           python3 world-zero/continental/threshold_archive.py --mask world-zero/build/continent/Continental-Masks.json.gz \
             --out world-zero/build/neutral
+      - name: Rebuild the inactive Dove Gully Windbreak and check both retreats
+        run: |
+          T="$RUNNER_TEMP/dove-gully-windbreak"
+          C="$PWD/world-zero/build/continent"
+          B="$PWD/world-zero/build/macro/emberwell-cinderline"
+          mkdir "$T"
+          ln -s "$B" "$T/ashford"
+          ln -s "$C/Continental-Masks.json.gz" "$C/Redwash-Quarry-Sparse-Job.json" "$T/"
+          python3 -B world-zero/moltres/dove_gully_west_bank.py \
+            --mask "$C/Continental-Masks.json.gz" --redwash "$C/Redwash-Quarry-Sparse-Job.json" \
+            --redwash-proof "$C/Redwash-Quarry-Seam-Proof.json" \
+            --route-receipt "$B/ashford-corridor-proof.json" --out "$T/bank"
+          ORIGINS_WINDBREAK_INPUTS="$T" python3 -B world-zero/moltres/test_dove_gully_windbreak.py -v
       - name: Build optional signage and regional profession art
         run: |
           python3 world-zero/regional/build_waycraft_art.py --output world-zero/build/waycraft \
