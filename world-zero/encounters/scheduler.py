@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NUL
   qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
 CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
 CREATE TABLE IF NOT EXISTS proofs(id TEXT PRIMARY KEY, run TEXT, digest TEXT);
+CREATE TABLE IF NOT EXISTS milestone_clears(
+  world TEXT NOT NULL, dungeon TEXT NOT NULL, player TEXT NOT NULL, run TEXT NOT NULL,
+  native_victory TEXT NOT NULL, return_event TEXT NOT NULL, completed_at INTEGER NOT NULL,
+  PRIMARY KEY(world,dungeon,player));
 CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT,
   delivery TEXT, lease_until INTEGER);
 """
@@ -89,6 +93,24 @@ class Scheduler:
             raise ValueError('bad attempt')
         if len(party)<m['partyMinimum'] or any(p.realm!=d['realm'] or p.level<m['minimumLevel'] for p in party):
             raise PermissionError('not eligible')
+        previous=m['previousMilestone']
+        if previous is not None:
+            prerequisite=self.entries.get(previous)
+            if (not prerequisite or prerequisite['realm']!=d['realm']
+                    or prerequisite['level']>=d['level']
+                    or m['previousMilestonePolicy']!='proposed_quest_unlock_only_after_native_level_and_clear_proof'):
+                raise PermissionError('invalid prerequisite contract')
+            for participant in party:
+                if not self.db.execute(
+                    'SELECT 1 FROM milestone_clears c JOIN runs r ON r.id=c.run '
+                    'JOIN roster k ON k.run=c.run AND k.player=c.player '
+                    'JOIN proofs p ON p.id=c.return_event AND p.run=c.run '
+                    'WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? '
+                    "AND r.world=c.world AND r.dungeon=c.dungeon AND r.status='complete' "
+                    'AND r.victory_event=c.native_victory AND k.qualified=1',
+                    (world,previous,participant.player,now),
+                ).fetchone():
+                    raise PermissionError('all enrolled players require the previous milestone clear')
         # A policy token is only representable in fixture tests. Do not
         # dispatch live without an approved policy registry + native evidence.
         encounter_id=uuid.uuid4().hex
@@ -156,6 +178,17 @@ class Scheduler:
                         return 'rejected'
                     self.db.execute('UPDATE egg_seals SET sealed=1 WHERE run=?',(p.encounter_id,))
                     qualified=[(player,) for (player,) in qualified if player in witnesses]
+                # A separate progression credit is not an item payout. Only write
+                # credits on qualified return, in the same transaction as completion.
+                victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
+                if not victory:
+                    return 'rejected'
+                self.db.executemany(
+                    'INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?) '
+                    'ON CONFLICT(world,dungeon,player) DO NOTHING',
+                    ((world,dungeon,player,p.encounter_id,victory,p.event_id,p.observed_at)
+                     for (player,) in qualified),
+                )
                 if policy:
                     for (player,) in qualified:
                         key=hashlib.sha256((p.encounter_id+'\0'+player).encode()).hexdigest()

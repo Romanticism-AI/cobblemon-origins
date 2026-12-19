@@ -17,6 +17,21 @@ for reproduction.
 
 All named optional gameplay probes remain explicitly OFF by default.
 
+### Current integration checks
+
+- The dormant encounter scheduler now rejects level 6 and level 10 entry
+  unless every enrolled player earned a qualified previous-milestone
+  return in the same world. Test receipts persist after restart. This is
+  fixture-only and does not substitute for a real Cobblemon guardian,
+  ownership, faction credit or an authenticated clear.
+- All three workshop dispatchers reject queued requests from players at
+  zero health or with nonzero death time while still flushing the requests.
+  All 51 newly emitted functions passed Mojang 1.21.1 Brigadier with the
+  compiler's court bindings. This is not an authenticated gameplay test.
+- [Measured reference sizes](art/benchmarks/README.md) distinguish 2D
+  inventory sprites from held assets and animation sheets. The rejected
+  32px studies have not been installed; no visual sign-off is claimed.
+
 ### What the latest independent additions establish
 
 - The [exact realm footprint](qa/evidence/Twelve-Fields-Realm-Footprint.json)

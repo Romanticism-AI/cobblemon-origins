@@ -54,6 +54,15 @@ mundo, ámbito/posición, entidad, callback nativo y ventana del intento.
 La prueba de retiro no llama teletransporte: salir a pie permanece disponible.
 El reloj monotónico se valida en el adaptador con base estable tras reinicio.
 
+El scheduler de referencia comprueba el prerrequisito de nivel 6/10 para
+cada jugador inscrito, en el mismo mundo y antes de abrir el intento. La
+victoria de fixture no basta: el crédito se escribe al completar el
+retorno y sólo para participantes elegibles que siguen presentes. Este
+crédito de progresión no crea por sí solo una recompensa, y no se
+reconstruye a partir de resultados históricos sin registro. Las tres
+cadenas se comprueban al reabrir SQLite; no hay adaptador autenticado ni
+combate Cobblemon verificado por estas pruebas.
+
 El commit de crédito y la recepción en outbox comparten transacción.
 Reentrega tras expirar el lease usa **la misma clave**. El sistema de entrega
 debe persistir una deduplicación por esa clave junto con la entrega y

@@ -9,6 +9,32 @@ from scheduler import Scheduler,Proof,Participant,catalog,PHASES,SOURCES
 def player(i,level=10,realm='articuno'):
     return Participant(i,level,realm)
 
+def prepare_fixture(s,dungeon,world,group,start):
+    run=s.open(dungeon,world,group,start,start+100)
+    actor=group[0].player
+    for i in range(3):
+        at=start+i
+        assert s.record(Proof(run+str(i),run,actor,PHASES[i],SOURCES[i],at),world,at)=='advanced'
+    assert s.bind_native_entity(run,run+'-entity',world,start+3)
+    return run
+
+
+def finish_fixture(s,run,world,players,start,*,egg=False):
+    actor=players[0]
+    win=Proof(run+'-win',run,actor,'guardian','native-victory',start,run+'-entity',tuple(players))
+    assert s.record(win,world,start)=='advanced'
+    if egg:
+        ceremony=Proof(run+'-egg',run,actor,'egg','server-ritual',start+1,participants=tuple(players))
+        assert s.record(ceremony,world,start+1)=='advanced'
+    end=Proof(run+'-return',run,actor,'return','server-spatial',start+2)
+    assert s.record(end,world,start+2)=='complete'
+    assert s.record(end,world,start+2)=='repeat'
+
+
+def visit_fixture(s,dungeon,world,group,start):
+    finish_fixture(s,prepare_fixture(s,dungeon,world,group,start),world,[p.player for p in group],start+4)
+
+
 def test_match(world):
     cfg=compile_contracts(world,{'zapdos':(1024,16),'moltres':(-1024,0)})
     c={k['id']:k for k in cfg['contracts']}
@@ -35,7 +61,7 @@ def test_durable():
             except PermissionError:pass
             else:raise AssertionError('level/realm gate bypass')
         run=s.open('moraine','world',[player('A'),player('B')],10,300,'fixture-token')
-        try:s.open('iceglass','world',[player('A')],10,300)
+        try:s.open('moraine','world',[player('A')],10,300)
         except sqlite3.IntegrityError:pass
         else:raise AssertionError('duplicate seat')
         bad=Proof('x',run,'A','prepare','server-spatial',9)
@@ -63,6 +89,8 @@ def test_durable():
         assert t.claim(35,40) is None
         expired=t.open('moraine','world',[player('B')],20,30)
         assert t.leave(expired,'B',31)=='unblocked'
+        visit_fixture(t,'moraine','world',[player('B')],32)
+        visit_fixture(t,'iceglass','world',[player('A'),player('B')],41)
         alpha=t.open('whiteout','world',[player('A'),player('B')],80,120)
         for i in range(3):
             assert t.record(Proof('a'+str(i),alpha,'A',PHASES[i],SOURCES[i],80+i),'world',89)=='advanced'
@@ -75,7 +103,53 @@ def test_durable():
         assert t.claim(100,120) is None  # no policy, no implicit payout
         t.close()
 
+def test_prerequisites():
+    def denied(s,dungeon,world,group,now):
+        try:s.open(dungeon,world,group,now,now+70)
+        except PermissionError:return
+        raise AssertionError('milestone prerequisite bypassed')
+
+    with TemporaryDirectory() as d:
+        db=Path(d)/'progress.db'; cfg=catalog()
+        for realm,starter,mid,capstone in (
+            ('articuno','moraine','iceglass','whiteout'),
+            ('zapdos','reedglass','fulgar','thunderhead'),
+            ('moltres','cinderline','blackglass','ashencrown'),
+        ):
+            a,b,c=[player(realm+str(i),10,realm) for i in range(3)]
+            s=Scheduler(db,cfg,fixture=True)
+            denied(s,mid,'world',[a],1)
+            denied(s,capstone,'world',[a,b],1)
+            first=prepare_fixture(s,starter,'world',[a,b],10)
+            incomplete=Proof(first+'-win',first,a.player,'guardian','native-victory',14,first+'-entity',(a.player,))
+            assert s.record(incomplete,'world',14)=='advanced'
+            denied(s,mid,'world',[a],15)  # victory without return
+            returned=Proof(first+'-return',first,a.player,'return','server-spatial',16)
+            assert s.record(returned,'world',16)=='complete'
+            assert not s.db.execute('SELECT 1 FROM outbox').fetchone()
+            denied(s,mid,'world',[b],17)  # spectator cannot inherit the clear
+            denied(s,mid,'other-world',[a],17)
+            denied(s,mid,'world',[a],15)  # cannot use a later completion
+            denied(s,mid,'world',[player(a.player,5,realm)],17)
+            visit_fixture(s,starter,'world',[b],20)
+            visit_fixture(s,mid,'world',[a],30)
+            denied(s,capstone,'world',[a,b],40)
+            denied(s,capstone,'world',[a,c],40)
+            visit_fixture(s,mid,'world',[b],45)
+            s.close()
+            s=Scheduler(db,cfg,fixture=True)
+            end=prepare_fixture(s,capstone,'world',[a,b],60)
+            finish_fixture(s,end,'world',[a.player,b.player],64,egg=True)
+            assert s.db.execute(
+                'SELECT count(*) FROM milestone_clears WHERE dungeon=? AND world=?',
+                (capstone,'world'),
+            ).fetchone()==(2,)
+            assert s.claim(70,80) is None
+            s.close()
+
+
 if __name__=='__main__':
     test_match(Path(sys.argv[1]))
     test_durable()
-    print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart PASS')
+    test_prerequisites()
+    print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart, and all 3 prerequisite paths PASS')

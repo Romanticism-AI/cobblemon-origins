@@ -5,12 +5,15 @@ from tempfile import TemporaryDirectory
 
 from ownership_gate import OwnershipGate,OwnershipProof
 from scheduler import Scheduler,Participant,Proof,catalog
+from test_encounters import visit_fixture
 
 def attempt(s,suffix,players=('A','B'),world='world'):
     group=[Participant(p,10,'articuno') for p in players]
-    run=s.open('whiteout',world,group,10,100)
+    visit_fixture(s,'moraine',world,group,0)
+    visit_fixture(s,'iceglass',world,group,6)
+    run=s.open('whiteout',world,group,12,100)
     for i,(phase,source) in enumerate([('prepare','server-spatial'),('test','server-mechanic'),('combine','server-mechanic')]):
-        assert s.record(Proof(suffix+str(i),run,players[0],phase,source,10+i),world,13)=='advanced'
+        assert s.record(Proof(suffix+str(i),run,players[0],phase,source,12+i),world,14)=='advanced'
     assert s.bind_native_entity(run,suffix+'-real-uuid',world,14)
     return run
 

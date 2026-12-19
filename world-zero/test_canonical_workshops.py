@@ -56,6 +56,20 @@ class CanonicalWorkshop(unittest.TestCase):
             self.assertIn('scoreboard players operation @s owrp_seen = #now owrp_seen',player[-1])
         self.assertIn('reset * owrp_seen',self.files['load'])
 
+    def test_craft_dispatch_requires_live_body_before_any_workshop_action(self):
+        rows=self.files['tick'].splitlines()
+        for realm,info in self.courts.items():
+            code=info['code']
+            expected=(f'execute if score #armed owca_gate matches 1 if score #{realm} owrp_gate matches 1 '
+                      f'as @a[gamemode=adventure,nbt={{DeathTime:0s}},scores={{owz_realm={code},owz_entry_safe=..0}}] at @s '
+                      f'unless entity @s[nbt={{Health:0.0f}}] if function origins_professions:court/{realm} '
+                      f'run function origins_professions:player/{realm}')
+            self.assertEqual([line for line in rows if line.endswith(f'player/{realm}')],[expected])
+        # Even a previously unlocked trigger accepted on the lethal tick must
+        # be discarded, not reach the keeper after the ordinary Respawn.
+        self.assertEqual(rows[-2],'scoreboard players reset @a[scores={owrp_input=1..}] owrp_input')
+        self.assertEqual(rows[-1],'scoreboard players reset @a[scores={owrp_input=..-1}] owrp_input')
+
     def test_uses_genuine_stock_and_no_xp(self):
         f=''.join(self.files.values())
         self.assertIn('origins_forge:',f)

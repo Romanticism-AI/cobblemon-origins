@@ -135,9 +135,11 @@ def build(data,realms,*,moltres_reserve=False):
                           f'execute unless block {x} {y+2} {z} minecraft:air run return 0'])
         guard.append('return 1')
         files['court/'+realm]='\n'.join(guard)+'\n'
+        # Damage can set Health to zero before DeathTime increments. Do not
+        # run a queued workshop transaction inside that dead-player window.
         lines.append(f'execute if score #armed owca_gate matches 1 if score #{realm} owrp_gate matches 1 '
-                     f'as @a[gamemode=adventure,scores={{owz_realm={code},owz_entry_safe=..0}}] at @s '
-                     f'if function {recipes.N}:court/{realm} run function {recipes.N}:player/{realm}')
+                     f'as @a[gamemode=adventure,nbt={{DeathTime:0s}},scores={{owz_realm={code},owz_entry_safe=..0}}] at @s '
+                     f'unless entity @s[nbt={{Health:0.0f}}] if function {recipes.N}:court/{realm} run function {recipes.N}:player/{realm}')
         # Real trigger authorization belongs to the preceding active tick,
         # not to a cached click after a disconnect or a remote return.
         player='player/'+realm
