@@ -233,3 +233,29 @@ and separate terrain workflow passed. These are not an alpha sign-off.
   off by default and not a Cobblemon or role balance sign-off.
 
 No production deployment, authenticated guardian, loot, or completed alpha.
+
+### December 19: integrated equipment, support and dungeon wayfinding
+
+- The [Field Kit offer](qa/gameplay/FIELD-KIT-SYNTHETIC-RECEIPT.md) and
+  [Cistern Buckler purchase](moltres/CISTERN-BUCKLER-NATIVE-REHEARSAL.md)
+  were tested through ordinary Vanilla triggers. Viewing the offer cost
+  nothing, an eligibility change invalidated the displayed action, and a
+  valid order debited once. In these two focused cases the test staged
+  inventory/profile state; it did not prove the complete earned economy.
+- At Frostpine, [two normally earned L4 Priest branches](qa/evidence/Frostpine-Priest-L4-Earned-Talents-Vanilla.json)
+  independently healed the same consenting partner. Shelter Aftercare
+  applied temporary Resistance; Steady Hands did not, but reduced the
+  observed cooldown by 50 ticks. Progression and the observer were unchanged.
+- Optional solo admission now advertises a request at a matching, armed,
+  local entrance only. The official parser passed the private candidate;
+  all nine archived gate predicates matched across both reviewed maps.
+  The [combined Whiteout and Thunderhead terrain review](qa/evidence/Whiteout-Thunderhead-Wayfinding-Offline.json)
+  made nineteen block edits without changing those 81 gate witnesses.
+  Connected-player admission and actual client presentation are not proven.
+- The [native hunt pilot issuer audit](wildlife/audit_pilot_issuance.py)
+  verifies that the local realm's issued tool, not Articuno's marker,
+  is required in all three candidates. No pilot was activated.
+
+The above closes neither the connected Cobblemon acceptance nor the release
+gate. The nine guardian clears, live reward delivery, full skill and
+profession coverage, and actual visual checks remain open.

@@ -22,3 +22,14 @@ python -B -m unittest discover -s world-zero/zapdos -p test_thunderhead_return_c
 
 Line-of-sight samples are measured on decoded blocks, not in a graphical
 client. This private variant does not launch, install or activate anything.
+
+The shared offline review now combines this cairn with Whiteout Roost's
+threshold masonry. Both still target separate regions of the exact
+7995eb6 archive. The official region reader accepted 136 chunks and all 81
+archived entry-gate block checks were identical after composition.
+There are 19 authored changes altogether. The review ZIP contains only the
+two changed region files and a receipt, not a backup or live installer.
+Nothing was activated; this is not drawn client footage or a walk.
+
+    python world-zero/qa/compose_dungeon_wayfinding_review.py --host EXACT_ARCHIVE.zip \
+      --out NEW_REVIEW.zip --report NEW_REPORT.json --server-jar MOJANG_1_21_1_SERVER.jar

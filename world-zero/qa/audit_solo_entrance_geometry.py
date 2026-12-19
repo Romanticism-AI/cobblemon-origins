@@ -42,10 +42,13 @@ def literals(command,anchor):
     return cells
 
 
-def audit(path):
+def audit(path, *, terrain_overlays=None):
     seal=sha256(path.read_bytes()).hexdigest()
     if seal not in REVIEWED:
         raise ValueError('archived rehearsal not reviewed for offline geometry')
+    terrain_overlays=terrain_overlays or {}
+    if any(not re.fullmatch(r'region/r\.-?\d+\.-?\d+\.mca',k) for k in terrain_overlays):
+        raise ValueError('invalid territory overlay member')
     outcomes=[]
     touched={}
     chunks={}
@@ -70,7 +73,9 @@ def audit(path):
                     cx,cz=x//16,zp//16
                     name=f'{ROOT}region/r.{cx//32}.{cz//32}.mca'
                     if name not in touched:
-                        touched[name]=records(z.read(name))
+                        local=name.removeprefix(ROOT)
+                        native=terrain_overlays.get(local)
+                        touched[name]=records(z.read(name) if native is None else native)
                     if (cx,cz) not in chunks:
                         try:
                             packet=touched[name][chunk_key(cx,cz)]
@@ -84,6 +89,7 @@ def audit(path):
     return {'schema':'origins/solo-entrance-geometry-audit/1','archive_sha256':seal,
             'inert_solo_pack_sha256':sha256(solo_bytes).hexdigest(),
             'matching_sites':sum(r['matches'] for r in outcomes),'sites':outcomes,
+            'offline_terrain_overlay_sha256':{p:sha256(data).hexdigest() for p,data in sorted(terrain_overlays.items())},
             'client_connected':False,'admission_observed':False,'boss_checked':False}
 
 

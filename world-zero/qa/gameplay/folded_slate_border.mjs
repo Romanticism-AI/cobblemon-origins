@@ -19,6 +19,28 @@ export function isGroundedBorderTile(posLine,groundLine,name,center) {
     Math.abs(p[1]-center[1])<.08&&Math.abs(p[2]-center[2])<.34
 }
 
+// Mineflayer can run multiple physics frames in the same timer callback.
+// Release forward on the first crossing frame, not a later host poll.
+export async function groundedStride({bot,targetCenter,sign,interrupted,waitUntil,label}) {
+  let stopped=false
+  const brake=()=>{
+    if(stopped) return
+    if(interrupted()||(bot.entity.position.x-targetCenter)*sign>=-.20) {
+      stopped=true
+      bot.setControlState('forward',false)
+    }
+  }
+  bot.on('physicsTick',brake)
+  try {
+    brake()
+    if(!stopped)bot.setControlState('forward',true)
+    await waitUntil(()=>stopped,label,19000)
+  } finally {
+    bot.setControlState('forward',false)
+    bot.off('physicsTick',brake)
+  }
+}
+
 export async function realmBorder({bot,command,score,check,waitUntil,confirmStance,confirmBorderTile,realm}) {
   check(typeof confirmBorderTile==='function','read-only native border landing proof available')
   check(Object.hasOwn(ROUTES,realm),'explicit reviewed authored border')
@@ -83,11 +105,8 @@ export async function realmBorder({bot,command,score,check,waitUntil,confirmStan
       for(const target of pieces) {
         const p=position()
         await bot.lookAt(p.offset(target+.5-p.x,1.62,Z+.5-p.z),true)
-        try {
-          bot.setControlState('forward',true)
-          await waitUntil(()=>outside||corrections||(position().x-target-.5)*sign>=-.17,
-            'normal stride toward marked border X='+target,19000)
-        } finally { bot.setControlState('forward',false) }
+        await groundedStride({bot,targetCenter:target+.5,sign,
+          interrupted:()=>outside||corrections!==0,waitUntil,label:'normal stride toward marked border X='+target})
         check(!outside&&!corrections&&at(target),'ordinary grounded stride reached X='+target)
         await settle(target,.48,'stable grounded landing X='+target,()=>corrections!==0)
         await confirmBorderTile(name,xyz(target))

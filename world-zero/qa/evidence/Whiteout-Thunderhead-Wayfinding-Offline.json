@@ -1,0 +1,33 @@
+{
+  "candidate_sha256": "c7bd4c5f6ca590e4b05a455bfc8b81dd6aca09fe0769c7ddb373a4805279bb08",
+  "client_launched": false,
+  "exact_host_sha256": "7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f",
+  "local_block_changes": 19,
+  "mojang_region_read_passed": true,
+  "mounted": false,
+  "patched_regions": {
+    "Thunderhead Array": {
+      "geometry": "origins/thunderhead-return-cairn/1",
+      "region": "region/r.3.-2.mca"
+    },
+    "Whiteout Roost": {
+      "geometry": "origins/whiteout-threshold-masonry/1",
+      "region": "region/r.-2.-5.mca"
+    }
+  },
+  "regions": {
+    "region/r.-2.-5.mca": {
+      "chunks": 99,
+      "dry_blocks": 95190,
+      "sha256": "4d8fcb22a02d24a56d2975d6e9c4519702fba4fdc7cecb810335c0f80c48d138"
+    },
+    "region/r.3.-2.mca": {
+      "chunks": 37,
+      "dry_blocks": 40093,
+      "sha256": "69119c3189738bb25bba555934c0fc4e51bd94e9f2be952716c3d59ae763a171"
+    }
+  },
+  "schema": "origins/dungeon-wayfinding-pair/1",
+  "server_launched": false,
+  "unchanged_dungeon_gate_blocks": 81
+}
