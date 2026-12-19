@@ -3,14 +3,14 @@ import argparse
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from realm_harvest import PROFILES as ISSUED_TOOLS
 from sparse_harvest_runtime import PROFILE, audited, pos
 
 NS = 'origins_sparse_service'
 S = 'owxf_service'
 G = 'owxf_gate'
 P = 'owxf_paid'
-SERVICE = {'zapdos': ('Clay Grip Bedding', 'shears'),
-           'moltres': ('Calcite Collar Dressing', 'wooden_pickaxe')}
+SERVICE = {'zapdos': 'Clay Grip Bedding', 'moltres': 'Calcite Collar Dressing'}
 
 
 def build(rows=()):
@@ -38,7 +38,8 @@ def build(rows=()):
         realm = row['realm']
         p = PROFILE[realm]
         r, t = p['realm'], p['tier']
-        name, base = SERVICE[realm]
+        name = SERVICE[realm]
+        issued = ISSUED_TOOLS[realm]
         wear = f'owrh_uses{r}'
         x, y, z = row['stand_feet']
         bx, by, bz = row['host']
@@ -51,14 +52,24 @@ def build(rows=()):
                 f'if block {x} {y-1} {z} {row["standing_support"]} '
                 f'if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air')
         player = (f'@a[distance=..0.79,gamemode=adventure,tag=owrh.issued{r},tag=owxg.qual{r},'
+                  'nbt={DeathTime:0s},'
                   f'scores={{owz_realm={r},owzc_level={p["level"]}..,owxg_rank={t}..}}]')
         tick.append(f'execute in minecraft:overworld positioned {x+.5} {y} {z+.5} {gate} {face} '
                     f'as {player} if dimension minecraft:overworld run function {NS}:face/{realm}')
-        put(f'face/{realm}', f'scoreboard players enable @s {S}',
+        # Lethal damage can set Health to 0.0 before native DeathTime advances.
+        # Queued requests are still cleared by tick even if this function refuses them.
+        put(f'face/{realm}', 'execute if entity @s[nbt={Health:0.0f}] run return 0',
+            f'scoreboard players enable @s {S}',
             *(f'execute if score @s {S} matches {q} run function {NS}:repair/{realm}/{q}' for q in (1,2,3)),
-            f'execute if score @s {S} matches 9 run ' + say(
-                f'{name}: hold your issued tool; /trigger {S} set 1, 2 or 3 selects material quality for +2, +3 or +4 uses.'))
-        tool = f'minecraft:{base}[custom_data~{{origins_realm_harvest:{{realm:{r},tier:1,tool:1b}}}}]'
+            f'execute if score @s {S} matches 9 run function {NS}:menu/{realm}')
+        menu = [{'text': f'{name} · '}, {'score': {'name': '@s', 'objective': wear}},
+                {'text': f'/12 uses. Hold {issued["tool_name"]}. Each option spends one {row["label"]} of its exact grade:'}]
+        for q, gain in enumerate((2, 3, 4), 1):
+            menu.extend([{'text': ' '}, {'text': f'[Q{q}: +{gain}]', 'color': 'aqua',
+                'clickEvent': {'action': 'run_command', 'value': f'/trigger {S} set {q}'}}])
+        put(f'menu/{realm}', 'tellraw @s ' + json.dumps(menu, ensure_ascii=False))
+        tool = (f'minecraft:{issued["tool"]}[custom_model_data={issued["tool_cmd"]},'
+                f'custom_data~{{origins_realm_harvest:{{realm:{r},tier:1,tool:1b}}}}]')
         for q, gain in enumerate((2, 3, 4), 1):
             mat = (f'minecraft:{p["item"]}[custom_model_data={p["model"]},custom_data~{{origins_sparse:'
                    f'{{source:"{row["id"]}",realm:{r},tier:{t},quality:{q}}}}}]')

@@ -44,6 +44,8 @@ jobs:
           GUARD_LINK_EXACT_PROOF="$PWD/world-zero/qa/gameplay/fixtures/Stillwing-Canonical-Arrival-Proof.json" \
             python3 -B -m unittest discover -s world-zero/combat -p test_private_guard_link.py -v
           python3 world-zero/qa/test_private_player_journal.py
+          python3 world-zero/qa/test_private_arrival_pilot.py
+          python3 -B world-zero/encounters/starter/test_starter.py
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -m unittest discover -s world-zero/qa -p test_solo_entrance_geometry.py
@@ -200,6 +202,7 @@ jobs:
           python3 world-zero/build_dungeon_terrain.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_starter.py world-zero/build/dungeons/Starter-Placement-Manifest.json
+          python3 world-zero/encounters/starter/test_solo_admission.py world-zero/build/dungeons/Starter-Placement-Manifest.json
           python3 world-zero/build_wilderness_fields.py --continent world-zero/build/continent --macro world-zero/build/macro \
             --landmarks world-zero/build/landmarks --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons \
             --neutral world-zero/build/neutral --out world-zero/build/fields

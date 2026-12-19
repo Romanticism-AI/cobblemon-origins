@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 import unittest
@@ -12,6 +13,37 @@ class FieldServiceTests(unittest.TestCase):
     def test_normal_pack_is_inert(self):
         self.assertEqual(build()['tick'], 'return 0\n')
         self.assertEqual(set(build()), {'load','tick'})
+
+    def test_exact_tool_living_request_and_grade_menu(self):
+        rows = [
+            {'realm': realm, 'stage': 'off_private_sparse_proof', 'switches': {'economy': False},
+             'stand_feet': (i * 32, 70, 1), 'host': (i * 32 + 1, 70, 1),
+             'job_id': f'test_{realm}', 'host_block': 'minecraft:stone',
+             'standing_support': 'minecraft:tuff', 'id': f'{realm}_test', 'label': 'Test material'}
+            for i, realm in enumerate(('zapdos', 'moltres'))
+        ]
+        f = build(rows)
+        for realm, tool_model, wear in [('zapdos', 423230, 'owrh_uses2'), ('moltres', 423232, 'owrh_uses3')]:
+            tick = next(line for line in f['tick'].splitlines() if line.endswith(':face/' + realm))
+            self.assertIn('nbt={DeathTime:0s}', tick)
+            face = f['face/' + realm].splitlines()
+            self.assertEqual(face[0], 'execute if entity @s[nbt={Health:0.0f}] run return 0')
+            self.assertTrue(face[1].startswith('scoreboard players enable'))
+            menu = json.loads(f['menu/' + realm].removeprefix('tellraw @s '))
+            self.assertIn({'score': {'name': '@s', 'objective': wear}}, menu)
+            self.assertEqual([part['clickEvent']['value'] for part in menu if 'clickEvent' in part],
+                             [f'/trigger owxf_service set {q}' for q in (1, 2, 3)])
+            for q in (1, 2, 3):
+                repair = f[f'repair/{realm}/{q}'].splitlines()
+                self.assertIn(f'custom_model_data={tool_model}', repair[0])
+                self.assertIn('weapon.mainhand', repair[0])
+                self.assertIn(f'quality:{q}', repair[3])
+                self.assertIn('owxf_paid matches 1', repair[4])
+                self.assertEqual(repair[5], f'scoreboard players add @s {wear} {q + 1}')
+        # Refused, dead and away players' remaining nonzero inputs are not replayed.
+        self.assertEqual(f['tick'].splitlines()[-2:],
+                         ['scoreboard players set @a[scores={owxf_service=..-1}] owxf_service 0',
+                          'scoreboard players set @a[scores={owxf_service=1..}] owxf_service 0'])
 
     @unittest.skipUnless(SOURCE, 'Need exact private proof folder')
     def test_debit_matches_producer_and_only_then_repairs_independently(self):

@@ -6,7 +6,11 @@ envían sólo intenciones: `/trigger ocs_request set 1` inicia,
 `set 2` confirma el siguiente punto, `set 3` abandona y
 `set 4` consulta. El servidor decide usando posición actual y el
 estado emitido por una autoridad, no argumentos del cliente. El paso 4
-registra **sólo preparación física**. Una integración nativa independiente
+registra **sólo preparación física**. Las acciones de chat indican qué rol
+confirma el próximo control; tras registrar el regreso ofrecen consultar
+el diario o liberar el asiento propio. Los botones envían exactamente los
+mismos triggers que escribirlos a mano: no adelantan etapas, no aceptan
+coordenadas externas y no mueven a nadie. Una integración nativa independiente
 puede usarla como requisito, nunca como resultado. No concede victoria,
 ítems, XP, logro, facción, botín ni teletransporte.
 

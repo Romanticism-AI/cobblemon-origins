@@ -125,6 +125,8 @@ def test_policy_rooms(rooms):
         assert 'as @a[scores={osa_enter=1}]' in tick
         assert request.index('reset @s osa_enter') < request.index('if function origins_solo:operator/admit')
         assert 'if function origins_solo:player/eligible' in request
+        assert 'if function origins_solo:operator/admit run return run function origins_solo:player/admitted' in request
+        assert (path/'player/admitted.mcfunction').read_text().splitlines()[-1]=='function origins_starter:prompt/current'
         eligible=(path/'player/eligible.mcfunction').read_text()
         assert 'unless score #armed owpa_gate matches 1' in eligible
         assert 'unless score @s owpa_home = @s owz_realm' in eligible

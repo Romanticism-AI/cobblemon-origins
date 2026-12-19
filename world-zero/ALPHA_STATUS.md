@@ -310,3 +310,22 @@ profession coverage, and actual visual checks remain open.
   shot a distant inert mock without provoking a different nearby mock.
   Direct-hit, wall and corpse checks remained intact. No native Cobblemon
   behavior or production spawn was enabled.
+
+### Dungeon and field-service interaction
+
+- The optional physical dungeon surveys now provide clickable next-step
+  instructions for the correct role, an independent return action per
+  player, and a journal link after a physical return. They reuse existing
+  triggers and never move, award, or clear a player from chat alone.
+- At the exact Lockbank Freight and Redwash Quarry field stances, the
+  optional service menu shows tool wear and choices to spend one Q1–Q3
+  material for +2–4 uses. The service refuses wrong-model tools even
+  when they carry a similar tag, and discards a payment queued on the
+  lethal tick without consuming the material. The four tests used the
+  exact two authored stance bindings; the official command parser passed
+  with the survey pilot but neither was exercised by a graphical client.
+- A separate [single-action arrival verifier](qa/PRIVATE_PLAYER_RUNBOOK.md#single-action-preflight-pilot-candidate-no-runtime-hook)
+  now accepts only independently scoped, sealed evidence for an ordinary
+  choice and subsequent arrival. The synthetic positive case and 23
+  negative controls passed. No collector was activated and no
+  authenticated action is asserted.

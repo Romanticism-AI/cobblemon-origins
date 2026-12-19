@@ -143,8 +143,10 @@ execute if score @s ocs_stage matches 0..4 run return 0
 return 1''')
         fn('player/request',f'''execute unless score @s osa_enter matches 1 run return 0
 scoreboard players reset @s osa_enter
-execute at @s if function {NS}:player/eligible if function {NS}:operator/admit run return run tellraw @s {{"text":"Dungeon survey admitted. Use /trigger ocs_request to work through the marked stations.","color":"green"}}
+execute at @s if function {NS}:player/eligible if function {NS}:operator/admit run return run function {NS}:player/admitted
 tellraw @s {{"text":"Dungeon survey unavailable. Stand on the reviewed local entrance, finish arrival, and meet its level requirement. An active ticket or closed private session also blocks entry.","color":"yellow"}}''')
+        fn('player/admitted', 'tellraw @s {"text":"Dungeon survey admitted. Follow the marked stations; this is not a boss clear.","color":"green"}\n'
+           'function origins_starter:prompt/current')
     # The optional sealed player trigger delegates to this same private issuer.
     eligible='if score #armed osa_state matches 1 if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 if score #armed owca_gate matches 1'
     lines=[

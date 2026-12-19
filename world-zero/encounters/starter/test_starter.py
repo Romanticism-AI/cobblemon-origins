@@ -174,6 +174,25 @@ def test_pack(actual=None):
         assert tuple(checks.splitlines()[:2])==reject
         # Every generated control for the active player and subsequent peer
         # is bound independently, including opposite role at the third step.
+        def click_routes(commands):
+            return [item['clickEvent']['value'] for line in commands.splitlines()
+                    if 'tellraw @s [' in line
+                    for item in json.loads(line.split('tellraw @s ',1)[1]) if 'clickEvent' in item]
+        status=(root/'status.mcfunction').read_text()
+        assert tuple(status.splitlines()[:2])==reject and 'ocs_nonce = @s ocs_seen' in status
+        for i in range(4):
+            prompt=(root/f'prompt/{i}.mcfunction').read_text()
+            assert f'unless score @s ocs_role matches {2 if i==2 else 1}' in prompt
+            assert click_routes(prompt)==[f'/trigger ocs_request set {1 if i==0 else 2}']
+        p4=(root/'prompt/4.mcfunction').read_text()
+        assert p4.splitlines()[0].startswith('execute if score @s ocs_exit = @s ocs_nonce run return run tellraw @s')
+        assert click_routes(p4)==['/trigger ocs_request set 3','/trigger ocs_request set 5']
+        assert click_routes((root/'record_return.mcfunction').read_text())==['/trigger ocs_journal set 1']
+        assert 'Ese control no está listo' in checks
+        for f in (root/'step').rglob('*.mcfunction'):
+            assert f.read_text().splitlines()[-1]=='function origins_starter:prompt/current'
+        for f in (root/'accept').rglob('*.mcfunction'):
+            assert f.read_text().splitlines()[-1]=='execute as @a[tag=ocs_peer,limit=1] run function origins_starter:prompt/current'
         controls=[line for line in checks.splitlines() if 'origins_starter:step/' in line or 'origins_starter:pair/' in line]
         assert len(controls)==len(fixture_rooms())*4*2 and all(life in p for p in controls)
         for f in (root/'pair').rglob('*.mcfunction'):

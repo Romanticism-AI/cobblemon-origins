@@ -75,6 +75,7 @@ def checks(rows):
             |{f'room/{r}' for r in rows}|{'iceglass/align','lifecycle/rejoin','lifecycle/death','pair/isolation'})
 
 class Verification:
+    sources = SOURCES
     def __init__(self,trust,key,rows):
         need(set(trust)=={'schema','mode','run','source_revision','world_sha256','packset_sha256','collector'},
              'bad trusted run scope')
@@ -95,7 +96,7 @@ class Verification:
         need(not self.sealed and e['run']==self.t['run'] and e['prev']==self.prev and int_range(e['seq'],1,100_000)
              and e['seq']==self.seq+1 and int_range(e['tick'],0,2**53-1) and e['tick']>=self.tick,'broken or replayed chain')
         kind=e['type']
-        need(kind in SOURCES and e['source']==SOURCES[kind] and isinstance(e['payload'],dict),'source cannot prove this event')
+        need(kind in self.sources and e['source']==self.sources[kind] and isinstance(e['payload'],dict),'source cannot prove this event')
         self.seq+=1;self.tick=e['tick'];self.prev=hashlib.sha256(raw(record)).hexdigest()
         need((self.seq==1)==(kind=='open'),'journal configuration ordering')
         getattr(self,'on_'+kind)(e['payload'])
