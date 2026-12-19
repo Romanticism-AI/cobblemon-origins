@@ -148,8 +148,59 @@ def test_prerequisites():
             s.close()
 
 
+def test_no_optional_admission_gate(world):
+    from copy import deepcopy
+    from unittest.mock import patch
+
+    cfg=catalog()
+    for i,d in enumerate(cfg['dungeons']):
+        for patch_scope,extra in (
+                ('admission', {'rareDrop':'amber_plumage'}),
+                ('admission', {'requiresAny':['glacial_shard']}),
+                ('admission', {'power':'gear_score'}),
+                ('admission', {'profession':'master_miner'}),
+                ('admission', {'currencyCost':10}),
+                ('admission', {'minimumLevel':d['level']+1}),
+                ('dungeon', {'entryCost':{'rare':'geodude_knuckle'}}),
+                ('dungeon', {'rewardPolicy':'unlock_requires_reward'}),
+        ):
+            altered=deepcopy(cfg); entry=altered['dungeons'][i]
+            (entry['admission'] if patch_scope=='admission' else entry).update(extra)
+            with TemporaryDirectory() as tmp:
+                db=Path(tmp)/'refused.sqlite'
+                try:Scheduler(db,altered,fixture=True)
+                except ValueError:pass
+                else:raise AssertionError(('admission accepted',d['id'],extra))
+                assert not db.exists(), 'must reject before creating any durable state'
+
+    for ext in ({'entryCosts':['signature_item']}, {'admission':{'currencyCost':10}}):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'global-cost.sqlite'
+            try:Scheduler(db,{**cfg,**ext},fixture=True)
+            except ValueError:pass
+            else:raise AssertionError('global admission fee accepted')
+            assert not db.exists()
+
+    # The CLI compiler reads the same gate-checked catalog. A direct file edit
+    # is refused even if it affects a level-10 room not emitted by this compiler.
+    source=Path(__file__).with_name('milestones.json').read_text()
+    before,sep,after=source.rpartition('"profession": "optional_nonblocking"')
+    assert sep
+    drift=before+'"profession": "requires_drop"'+after
+    with patch.object(Path,'read_text',return_value=drift):
+        try:compile_contracts(world)
+        except ValueError:pass
+        else:raise AssertionError('compiler exported catalog with a mandatory profession')
+    duplicate=source.replace('"scope": "frozen_roster"', '"scope": "requires_item", "scope": "frozen_roster"',1)
+    with patch.object(Path,'read_text',return_value=duplicate):
+        try:catalog()
+        except ValueError:pass
+        else:raise AssertionError('duplicate admission key accepted')
+    assert len(compile_contracts(world)['contracts'])==3
+
 if __name__=='__main__':
     test_match(Path(sys.argv[1]))
     test_durable()
     test_prerequisites()
-    print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart, and all 3 prerequisite paths PASS')
+    test_no_optional_admission_gate(Path(sys.argv[1]))
+    print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart, all 3 prerequisite paths, and fail-closed optional-cost guard PASS')

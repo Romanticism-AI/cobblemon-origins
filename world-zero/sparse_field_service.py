@@ -27,15 +27,20 @@ def build(rows=()):
 
     put('load', f'scoreboard objectives add {S} trigger',
         f'scoreboard objectives add {G} dummy', f'scoreboard objectives add {P} dummy',
-        *(f'scoreboard players add #{realm} {G} 0' for realm in SERVICE))
+        *(f'scoreboard players add #{realm} {G} 0' for realm in SERVICE),
+        f'scoreboard players reset * {S}')
     if not rows:
         put('tick', 'return 0')
         return f
-    tick = []
+    tick, next_tick = [], []
+    eligible_rows = set()
     for row in rows:
         if row['stage'] != 'off_private_sparse_proof' or any(row['switches'].values()):
             raise ValueError('Expected an inactive audited binding')
         realm = row['realm']
+        if realm in eligible_rows:
+            raise ValueError('More than one field-service stance for this realm')
+        eligible_rows.add(realm)
         p = PROFILE[realm]
         r, t = p['realm'], p['tier']
         name = SERVICE[realm]
@@ -52,14 +57,13 @@ def build(rows=()):
                 f'if block {x} {y-1} {z} {row["standing_support"]} '
                 f'if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air')
         player = (f'@a[distance=..0.79,gamemode=adventure,tag=owrh.issued{r},tag=owxg.qual{r},'
-                  'nbt={DeathTime:0s},'
+                  'nbt={DeathTime:0s,OnGround:1b},'
                   f'scores={{owz_realm={r},owzc_level={p["level"]}..,owxg_rank={t}..}}]')
-        tick.append(f'execute in minecraft:overworld positioned {x+.5} {y} {z+.5} {gate} {face} '
-                    f'as {player} if dimension minecraft:overworld run function {NS}:face/{realm}')
-        # Lethal damage can set Health to 0.0 before native DeathTime advances.
-        # Queued requests are still cleared by tick even if this function refuses them.
-        put(f'face/{realm}', 'execute if entity @s[nbt={Health:0.0f}] run return 0',
-            f'scoreboard players enable @s {S}',
+        stance = (f'execute in minecraft:overworld positioned {x+.5} {y} {z+.5} {gate} {face} '
+                  f'as {player} if dimension minecraft:overworld unless entity @s[nbt={{Health:0.0f}}]')
+        tick.append(f'{stance} if score @s {S} matches 1.. run function {NS}:face/{realm}')
+        next_tick.append(f'{stance} run scoreboard players enable @s {S}')
+        put(f'face/{realm}',
             *(f'execute if score @s {S} matches {q} run function {NS}:repair/{realm}/{q}' for q in (1,2,3)),
             f'execute if score @s {S} matches 9 run function {NS}:menu/{realm}')
         menu = [{'text': f'{name} · '}, {'score': {'name': '@s', 'objective': wear}},
@@ -81,8 +85,10 @@ def build(rows=()):
                 need(f'score @s {P} matches 1', f'Bring one {row["label"]} Q{q}.'),
                 f'scoreboard players add @s {wear} {gain}',
                 say(f'{name}: restored {gain} uses.'))
-    put('tick', *tick, *(f'scoreboard players set @a[scores={{{S}={test}}}] {S} 0'
-                          for test in ('..-1', '1..')))
+    # A click queued before disconnect must not survive simply because @a
+    # no longer selects that actor. Purge all holders, then enable only actors
+    # physically at an eligible, still-armed stance for the following tick.
+    put('tick', *tick, f'scoreboard players reset * {S}', *next_tick)
     return f
 
 

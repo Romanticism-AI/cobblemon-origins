@@ -345,3 +345,16 @@ core by Minecraft 1.21.1: 4,310 functions and zero rejects. This was an
 offline parser session, not a proof of completed surveys or combat.
 The stillwing toolkit study's newer shapes were read as a chest or
 utensil holder, so neither replaces the existing production sprite.
+
+The optional field-service queue now clears offline holders as well.
+A disconnected player cannot bring a pending repair request back to the
+bench; only a living, grounded player on the exact stance gets a fresh
+prompt. Both authored bindings passed their compiler regressions and the
+Mojang command parser; the reconnect scenario has not been run in a client.
+
+The inactive dungeon scheduler and catalog reject any added required gear,
+rare drop, currency, or profession gate, before writing a run database.
+The intended chain remains character level and qualified prior
+milestone within the same realm. All three 3→6→10 paths and 74 rejected
+fee/requirement variants passed source-level checks. This does not change
+party design, award loot, or activate an authenticated guardian.

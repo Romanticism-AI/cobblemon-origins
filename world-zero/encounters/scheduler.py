@@ -4,6 +4,7 @@ Fixture construction is only for offline tests. Adapter code and activation
 are deliberately not shipped. A native verifier must mint trusted evidence
 out-of-process; none of the classes in this file authenticate game traffic.
 """
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 import hashlib
@@ -18,6 +19,74 @@ else:
 
 PHASES=('prepare','test','combine','guardian','return')
 SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')
+
+REALMS=frozenset(('articuno','zapdos','moltres'))
+LEVELS=(3,6,10)
+DUNGEON_FIELDS=frozenset((
+    'id','name','realm','level','entry','source','stages','room','guardian','egg',
+    'admission','rewardPolicy','activation','neverGate','lockouts',
+))
+ADMISSION_FIELDS=frozenset((
+    'power','minimumLevel','profession','partyMinimum','scope',
+    'previousMilestone','previousMilestonePolicy',
+))
+PREVIOUS_CLEAR='proposed_quest_unlock_only_after_native_level_and_clear_proof'
+
+
+def validated_milestones(document):
+    """Reject any payment/inventory prerequisite, not silently ignore it.
+
+    The mandatory chain may depend on level, realm, roster and a same-world
+    qualified previous clear. Profession and item data belong to optional
+    content, and a reward policy is separate from entrance.
+    """
+    if (not isinstance(document,dict)
+            or set(document)!={'schema','activation','build','dungeons','run','authorshipBaseline','scope'}
+            or document['schema']!='origins/encounters/1' or document['activation'] is not False
+            or not isinstance(document['build'],str) or not document['build'].strip()
+            or not isinstance(document['dungeons'],list)):
+        raise ValueError('expected inactive ORIGINS milestone catalog')
+    rules=document['run']
+    if (not isinstance(rules,dict)
+            or set(rules)!={'phaseOrder','spatialAuthority','nativeAuthority','locking','alpha','safeExit'}
+            or rules['phaseOrder']!=list(PHASES)):
+        raise ValueError('expected exact descriptive run contract')
+    entries={}; checkpoints={}
+    for dungeon in document['dungeons']:
+        if not isinstance(dungeon,dict) or set(dungeon)!=DUNGEON_FIELDS:
+            raise ValueError('unexpected milestone field; external admission costs not permitted')
+        ident=dungeon['id'];realm=dungeon['realm'];level=dungeon['level'];m=dungeon['admission']
+        if (not isinstance(ident,str) or not ident or ident in entries
+                or not isinstance(realm,str) or realm not in REALMS
+                or type(level) is not int or level not in LEVELS or (realm,level) in checkpoints
+                or dungeon['activation'] is not False or dungeon['rewardPolicy'] is not None):
+            raise ValueError('invalid dormant milestone identity or reward contract')
+        if (not isinstance(m,dict) or set(m)!=ADMISSION_FIELDS
+                or m['power']!='verified_character_level' or m['profession']!='optional_nonblocking'
+                or m['scope']!='frozen_roster'
+                or type(m['minimumLevel']) is not int or m['minimumLevel']!=level
+                or type(m['partyMinimum']) is not int or m['partyMinimum']!=(2 if level==10 else 1)):
+            raise ValueError(f'{ident}: admission may not require gear, drops, currency or a profession')
+        checkpoints[realm,level]=ident
+        entries[ident]=dungeon
+    if set(checkpoints)!={(realm,level) for realm in REALMS for level in LEVELS}:
+        raise ValueError('expected all three authored progression chains')
+    for (realm,level),ident in checkpoints.items():
+        m=entries[ident]['admission']
+        index=LEVELS.index(level)
+        previous=checkpoints[realm,LEVELS[index-1]] if index else None
+        if (m['previousMilestone']!=previous
+                or m['previousMilestonePolicy']!=(PREVIOUS_CLEAR if index else 'not_required')):
+            raise ValueError(f'{ident}: admission must preserve the previous milestone in its own realm')
+    return deepcopy(entries)
+
+
+def _unique_fields(pairs):
+    value={}
+    for key,item in pairs:
+        if key in value:raise ValueError('duplicate key in milestone catalog: '+key)
+        value[key]=item
+    return value
 
 @dataclass(frozen=True)
 class Participant:
@@ -54,10 +123,10 @@ CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, po
 
 class Scheduler:
     def __init__(self, path, catalog, *, fixture=False):
+        self.entries=validated_milestones(catalog)
         self.db=sqlite3.connect(path, timeout=10)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.executescript(SCHEMA+OWNERSHIP_SCHEMA)
-        self.entries={d['id']:d for d in catalog['dungeons']}
         self.fixture=fixture
 
     def close(self):
@@ -98,7 +167,7 @@ class Scheduler:
             prerequisite=self.entries.get(previous)
             if (not prerequisite or prerequisite['realm']!=d['realm']
                     or prerequisite['level']>=d['level']
-                    or m['previousMilestonePolicy']!='proposed_quest_unlock_only_after_native_level_and_clear_proof'):
+                    or m['previousMilestonePolicy']!=PREVIOUS_CLEAR):
                 raise PermissionError('invalid prerequisite contract')
             for participant in party:
                 if not self.db.execute(
@@ -232,4 +301,6 @@ class Scheduler:
             return True
 
 def catalog():
-    return json.loads(Path(__file__).with_name('milestones.json').read_text())
+    document=json.loads(Path(__file__).with_name('milestones.json').read_text(),object_pairs_hook=_unique_fields)
+    validated_milestones(document)
+    return document

@@ -25,10 +25,14 @@ class FieldServiceTests(unittest.TestCase):
         f = build(rows)
         for realm, tool_model, wear in [('zapdos', 423230, 'owrh_uses2'), ('moltres', 423232, 'owrh_uses3')]:
             tick = next(line for line in f['tick'].splitlines() if line.endswith(':face/' + realm))
-            self.assertIn('nbt={DeathTime:0s}', tick)
-            face = f['face/' + realm].splitlines()
-            self.assertEqual(face[0], 'execute if entity @s[nbt={Health:0.0f}] run return 0')
-            self.assertTrue(face[1].startswith('scoreboard players enable'))
+            self.assertIn('nbt={DeathTime:0s,OnGround:1b}', tick)
+            self.assertIn('unless entity @s[nbt={Health:0.0f}]', tick)
+            self.assertIn('if score @s owxf_service matches 1..', tick)
+            prompt = next(line for line in f['tick'].splitlines()
+                          if f'#{realm} owxf_gate matches 1' in line
+                          and line.endswith('run scoreboard players enable @s owxf_service'))
+            self.assertEqual(tick.split(' if score @s owxf_service',1)[0],
+                             prompt.rsplit(' run scoreboard',1)[0])
             menu = json.loads(f['menu/' + realm].removeprefix('tellraw @s '))
             self.assertIn({'score': {'name': '@s', 'objective': wear}}, menu)
             self.assertEqual([part['clickEvent']['value'] for part in menu if 'clickEvent' in part],
@@ -40,10 +44,14 @@ class FieldServiceTests(unittest.TestCase):
                 self.assertIn(f'quality:{q}', repair[3])
                 self.assertIn('owxf_paid matches 1', repair[4])
                 self.assertEqual(repair[5], f'scoreboard players add @s {wear} {q + 1}')
-        # Refused, dead and away players' remaining nonzero inputs are not replayed.
-        self.assertEqual(f['tick'].splitlines()[-2:],
-                         ['scoreboard players set @a[scores={owxf_service=..-1}] owxf_service 0',
-                          'scoreboard players set @a[scores={owxf_service=1..}] owxf_service 0'])
+        # Purge offline holders too, before a new physical eligibility pass.
+        loop = f['tick'].splitlines()
+        self.assertEqual(loop[2], 'scoreboard players reset * owxf_service')
+        self.assertTrue(all(':face/' in x for x in loop[:2]))
+        self.assertTrue(all(x.endswith('scoreboard players enable @s owxf_service') for x in loop[3:]))
+        self.assertIn('scoreboard players reset * owxf_service', f['load'])
+        with self.assertRaisesRegex(ValueError, 'More than one field-service stance'):
+            build(rows + [rows[0]])
 
     @unittest.skipUnless(SOURCE, 'Need exact private proof folder')
     def test_debit_matches_producer_and_only_then_repairs_independently(self):
