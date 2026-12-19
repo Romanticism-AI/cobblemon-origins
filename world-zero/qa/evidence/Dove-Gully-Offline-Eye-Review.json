@@ -1,0 +1,100 @@
+{
+  "center": [
+    -1555,
+    98,
+    839
+  ],
+  "geometrySHA256": "e6f8fa5190d14b1cb7ec2577ba34fb3ee741570f5cc65c26a65de511342d6eae",
+  "limits": {
+    "cutoffBlocks": 140,
+    "eyeAboveStanding": 1.62,
+    "lookPitchDegrees": [
+      -6,
+      0,
+      6
+    ],
+    "lookYawDegrees": [
+      -15,
+      0,
+      15
+    ]
+  },
+  "oppositeCenterFirstUnauthored": [
+    -1577,
+    839
+  ],
+  "result": "PASSAGE_ONLY_NO_PUBLIC_POI_OR_HABITAT",
+  "routeReceiptSHA256": "accb8a11330ad05c3afcb207263fa34109f144886d063d9bc0e1048c103fd606",
+  "schema": "origins/dove-gully-offline-eye-review/1",
+  "scope": "offline voxel rays, not visual-client evidence",
+  "stops": {
+    "-10": {
+      "inwardCenterDistance": 7.072,
+      "inwardCrossedUnauthored": 0,
+      "inwardMaterials": {
+        "terracotta": 9
+      },
+      "oppositeNoHitAndUnauthored": 9,
+      "stand": [
+        -1552,
+        98,
+        832
+      ]
+    },
+    "-22": {
+      "inwardCenterDistance": 14.532,
+      "inwardCrossedUnauthored": 0,
+      "inwardMaterials": {
+        "polished_tuff": 1,
+        "terracotta": 8
+      },
+      "oppositeNoHitAndUnauthored": 3,
+      "stand": [
+        -1548,
+        98,
+        824
+      ]
+    },
+    "0": {
+      "inwardCenterDistance": 5.5,
+      "inwardCrossedUnauthored": 0,
+      "inwardMaterials": {
+        "terracotta": 9
+      },
+      "oppositeNoHitAndUnauthored": 9,
+      "stand": [
+        -1555,
+        98,
+        839
+      ]
+    },
+    "10": {
+      "inwardCenterDistance": 11.534,
+      "inwardCrossedUnauthored": 0,
+      "inwardMaterials": {
+        "terracotta": 9
+      },
+      "oppositeNoHitAndUnauthored": 9,
+      "stand": [
+        -1560,
+        98,
+        844
+      ]
+    },
+    "22": {
+      "inwardCenterDistance": 15.443,
+      "inwardCrossedUnauthored": 0,
+      "inwardMaterials": {
+        "polished_tuff": 2,
+        "terracotta": 7
+      },
+      "oppositeNoHitAndUnauthored": 8,
+      "stand": [
+        -1567,
+        97,
+        849
+      ]
+    }
+  },
+  "why": "The inward cut is visible at all checked bearings; the reverse view predominantly crosses unauthored columns without an opaque hit. This is not a vista or a natural encounter site."
+}
