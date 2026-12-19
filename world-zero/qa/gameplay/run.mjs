@@ -419,22 +419,31 @@ const mageFocusMatches=nativeMarkerExists(mageFocusKey)&&
   createHash('sha256').update(readFileSync(input(mageFocusKey))).digest('hex')===mageFocusHash
 assert.equal(mageFocusMatches,mageFocusOnly,'Mage Focus replacement requires its dedicated scenario')
 if(mageFocusOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-const mageTargetTrial=process.env.ORIGINS_MAGE_TARGET_TRIAL==='1'
-assert.ok(!mageTargetTrial||mageBurstOnly,'Mage target replacement requires focused rehearsal')
-const hunterMidpoint=process.env.ORIGINS_HUNTER_MIDPOINT_TRIAL==='1'
-if(hunterMidpoint) {
+const standaloneMageTarget=process.env.ORIGINS_MAGE_TARGET_TRIAL==='1'
+const standaloneHunterMidpoint=process.env.ORIGINS_HUNTER_MIDPOINT_TRIAL==='1'
+const rangedCoexistence=process.env.ORIGINS_RANGED_DRILLS==='1'
+const rangedHash='ca51f2c846ab09b6e17e3a49c0ee04d6f9e749d397f8029978820e989bdc1a7e'
+const exactDrillsHash=createHash('sha256').update(readFileSync(input(mageFocusKey))).digest('hex')
+assert.equal(exactDrillsHash===rangedHash,rangedCoexistence,'combined ranged drills require their own exact fixture')
+if(rangedCoexistence) {
+  assert.ok(aimOnly&&!standaloneMageTarget&&!standaloneHunterMidpoint)
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+}
+const mageTargetTrial=standaloneMageTarget||rangedCoexistence
+assert.ok(!standaloneMageTarget||mageBurstOnly,'Mage target replacement requires focused rehearsal')
+const hunterMidpoint=standaloneHunterMidpoint||rangedCoexistence
+if(standaloneHunterMidpoint) {
   assert.ok(aimOnly,'Hunter midpoint pack is allowed only in its focused rehearsal')
   requireReviewed()
   assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-  assert.equal(createHash('sha256').update(readFileSync(input(mageFocusKey))).digest('hex'),
-    '5eae411fe07083138bf6c00da735f26e3a41ac9d0ce06ab0269a92e38ba0e9d6')
+  assert.equal(exactDrillsHash,'5eae411fe07083138bf6c00da735f26e3a41ac9d0ce06ab0269a92e38ba0e9d6')
 }
-const mageDrillPackSha = mageTargetTrial?'5c54095722c7fd6ed5f3c607924db3e0c207204ed7cadddbfeedd2489271b550':'4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
-if (mageBurstOnly) {
+const mageDrillPackSha = rangedCoexistence?rangedHash : mageTargetTrial?'5c54095722c7fd6ed5f3c607924db3e0c207204ed7cadddbfeedd2489271b550':'4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
+if (mageBurstOnly||rangedCoexistence) {
   requireReviewed()
   assert.equal(hash, '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-  const pack = input(`${world}/datapacks/ORIGINS-Canonical-Drills-OFF.zip`)
-  assert.equal(createHash('sha256').update(readFileSync(pack)).digest('hex'),mageDrillPackSha)
+  assert.equal(exactDrillsHash,mageDrillPackSha)
 }
 
 const cinderlineSurveyPack = 'ORIGINS-Cinderline-Lost-Return-OFF.zip'
@@ -1057,7 +1066,7 @@ const receipt = { schema: 'origins/vanilla-bot-gameplay/1', sourceZipSha256: has
   ...(rainwakeOnly?rainwakeProvenance:{}),
   ...(kettlecutOnly?kettlecutProvenance:{}),
   ...(splitSpillwayOnly?spillProvenance:{}),
-  scope: bucklerMaintenanceOnly?'private-cistern-buckler-maintenance-only':bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
+  scope: rangedCoexistence?'frostpine-ranged-coexistence-only':bucklerMaintenanceOnly?'private-cistern-buckler-maintenance-only':bucklerOnly ? 'private-cistern-buckler-offhand-only' : combinedMoltres ? 'reviewed-six-moltres-repair-reserve-only' : migrationOnly ? 'moltres-reserve-migration-full-vanilla-core' : focused ? mode.slice(2) : 'full-vanilla-core',
   ...(migrationProof ? {migrationQualification:migrationProof} : {}),
   ...(rimefoldOnly ? rimefoldProvenance : {}),
   ...(kilnwardOnly ? kilnProvenance : {}),
@@ -1930,7 +1939,7 @@ try {
     receipt.checks.wildlifeWarningMock.addonSha256 = wildMockHash
     await quitBot(bot, bot.username)
   }
-  if (mageBurstOnly) {
+  if (mageBurstOnly||rangedCoexistence) {
     const art = realms[0]
     const mage = await adopt('QAMageBurst',art[1],art[2],art[3],4,'Mage')
     const priest = await adopt('QABurstPriest',art[1],art[2],art[3],5,'Priest')
@@ -1944,6 +1953,13 @@ try {
     receipt.checks.mageBurst = { exactDrillPackSha256:mageDrillPackSha,
       ...await mageBurst({mage,priest,command,enable,score,readDummyHealth,confirmStance,strictTarget:mageTargetTrial,
         consoleLine,logIndex:()=>lines.length}) }
+    if(rangedCoexistence) {
+      const from=lines.length
+      for(const tag of ['ordinary','scoped','decoy'])
+        command('kill @e[type=minecraft:husk,tag=qa.origins_burst_'+tag+',limit=1]')
+      command('execute positioned -1294.5 105 -446.5 unless entity @e[type=minecraft:husk,tag=owad.frostpine_dummy,distance=..3] run say QA_RANGED_MAGE_TARGETS_CLEARED')
+      await consoleLine(from,l=>l.endsWith('[Server] QA_RANGED_MAGE_TARGETS_CLEARED'),'only staged Mage targets removed before Hunter')
+    }
     await quitBot(priest.bot,priest.bot.username)
     await quitBot(mage.bot,mage.bot.username)
   }
@@ -2028,6 +2044,12 @@ try {
     }
     receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth, confirmStance, hunterMidpoint })
     await quitBot(client.bot, client.bot.username)
+    if(rangedCoexistence) {
+      assert.ok(receipt.checks.mageBurst?.absentDuplicateMisplacedDeniedWithoutCooldown)
+      assert.ok(receipt.checks.hunterAim?.intermediateBlockerDenied)
+      receipt.checks.rangedCoexistence={exactCommonPack:rangedHash,sameServerProcess:true,
+        stagedTargetsBetweenRolesRemoved:true,sharedGateOff:await score('#armed','owad_gate')===0}
+    }
   }
     const health = async name => {
       assert.match(name, /^[A-Za-z0-9_]{1,16}$/)

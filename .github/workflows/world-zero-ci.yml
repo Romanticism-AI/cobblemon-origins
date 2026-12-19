@@ -1002,6 +1002,13 @@ jobs:
           python3 world-zero/qa/audit_solo_entrance_geometry.py "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-solo-entrance-geometry.json"
           echo 'Offline only: the archived physical witness matched all nine dungeon entrances; no player was admitted by this probe.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Rehearse both independent Moraine return orders in exact Vanilla
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_paired_return_865e.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-moraine-paired-return-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Exercise two separate Fulgar progress ledgers and the dry retreat
         timeout-minutes: 7
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
@@ -1080,6 +1087,13 @@ jobs:
           python3 world-zero/combat/mage_field_target.py --base "$old" --out "$new"
           bash world-zero/qa/gameplay/test_mage_burst.sh "$base" "$RUNNER_TEMP/origins-coop-mage-exact-target-proof.json" \
             "$d/server.jar" --accept-eula-for-this-fixture "$new"
+      - name: Verify Hunter and Mage target rules together in the private Frostpine drill
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_ranged_coexistence.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-ranged-coexistence-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
       - name: Verify grounded Rogue sidestep and solid obstruction refusals
         timeout-minutes: 5
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}

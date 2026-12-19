@@ -194,7 +194,9 @@ scoreboard players reset @a[scores={{ocs_journal=..-1}}] ocs_journal''')
     fn('authority/read',snapshot+f'\nscoreboard players set #alive ocs_ctl 0\nfunction {NS}:macro/read with storage origins_starter:tmp')
     fn('macro/read','$execute if score #r$(nonce) ocs_live matches 1 run scoreboard players set #alive ocs_ctl 1')
     fn('macro/admit','$execute unless score #r$(nonce) ocs_live matches 0..1 run scoreboard players set #r$(nonce) ocs_live 1')
-    fn('macro/cancel','$scoreboard players set #r$(nonce) ocs_live 0')
+    fn('macro/cancel','''$scoreboard players set #r$(nonce) ocs_live 0
+$scoreboard players reset #r$(nonce)_1 ocs_ret
+$scoreboard players reset #r$(nonce)_2 ocs_ret''')
     fn('macro/retire_pair_seat','''$execute if score @s ocs_role matches 1 run scoreboard players set #r$(nonce)_1 ocs_ret 1
 $execute if score @s ocs_role matches 2 run scoreboard players set #r$(nonce)_2 ocs_ret 1
 $execute if score #r$(nonce)_1 ocs_ret matches 1 if score #r$(nonce)_2 ocs_ret matches 1 run return 1

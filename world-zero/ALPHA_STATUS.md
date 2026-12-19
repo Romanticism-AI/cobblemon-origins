@@ -269,3 +269,20 @@ No production deployment, authenticated guardian, loot, or completed alpha.
 The above closes neither the connected Cobblemon acceptance nor the release
 gate. The nine guardian clears, live reward delivery, full skill and
 profession coverage, and actual visual checks remain open.
+
+
+### Verified pair and role integration
+
+- [Both return orders at Moraine](qa/evidence/Moraine-Paired-Independent-Return-Vanilla.json)
+  confirm that one completed exit does not cancel the other participant's
+  live lease. Both players recorded their own exits, and the shared
+  close purged temporary seat markers without deleting either journal.
+  The private Vanilla fixture staged admission; no guardian settled.
+- [Hunter and Mage in one Frostpine pack](qa/evidence/Frostpine-Ranged-Coexistence-Vanilla.json)
+  passed their different target/refusal checks through ordinary triggers.
+  The shared canonical routines and other classes were left unchanged.
+- The private hunt beds now ignore spectators/dying actors as physical
+  blockers while retaining live corporeal player and Pokémon exclusion.
+  Tier-II Hangingwater has an optional paid mixed-ore recovery route
+  for the legacy issued pick. Both passed the official parser; neither
+  was enabled or observed in real Cobblemon.

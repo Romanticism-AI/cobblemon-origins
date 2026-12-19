@@ -1,0 +1,97 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "frostpine-ranged-coexistence-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "mageBurst": {
+      "exactDrillPackSha256": "ca51f2c846ab09b6e17e3a49c0ee04d6f9e749d397f8029978820e989bdc1a7e",
+      "skill": "Burst Drill",
+      "role": "Mage",
+      "roleAdoptedThroughPlayerMenu": true,
+      "level": 1,
+      "exactBakedLane": true,
+      "dummyHealth": {
+        "initial": 20,
+        "wrongClass": 20,
+        "outOfRange": 20,
+        "obstructed": 20,
+        "first": 17.06,
+        "immediate": 17.06,
+        "second": 14.119999,
+        "ordinary": 20
+      },
+      "absentDuplicateMisplacedDeniedWithoutCooldown": true,
+      "misplacedDecoyHealth": 20,
+      "blockerOutsideGeometryWitnesses": true,
+      "blockerRemoved": true,
+      "earlyRepeatDenied": true,
+      "expiryByServerTicks": true,
+      "playerHealthUnchanged": true,
+      "disarmed": true,
+      "stageIIBondVerified": false
+    },
+    "hunterAim": {
+      "skill": "Aim Drill",
+      "role": "Hunter",
+      "roleAdoptedThroughPlayerMenu": true,
+      "level": 1,
+      "intermediateBlockerDenied": true,
+      "sameAimAfterRemovalHits": true,
+      "exactBakedLane": true,
+      "dummyHealth": [
+        20,
+        16.064,
+        16.064,
+        12.127999,
+        12.127999
+      ],
+      "earlyRepeatDenied": true,
+      "threeBlockRangeRejected": true,
+      "expiryByServerTicks": true,
+      "playerHealthUnchanged": true,
+      "disarmed": true,
+      "stageIIBondVerified": false
+    },
+    "rangedCoexistence": {
+      "exactCommonPack": "ca51f2c846ab09b6e17e3a49c0ee04d6f9e749d397f8029978820e989bdc1a7e",
+      "sameServerProcess": true,
+      "stagedTargetsBetweenRolesRemoved": true,
+      "sharedGateOff": true
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 953,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  }
+}

@@ -165,3 +165,14 @@ obstruction; removing that exact test block restored the hit. Below-minimum
 range and immediate repeat refusals still applied. Sampling more often
 does not prove continuous, hitbox-exact line of sight; no native Pokémon,
 authenticated client or production activation is claimed.
+
+The separate [combined Hunter and Mage replay](../qa/evidence/Frostpine-Ranged-Coexistence-Vanilla.json)
+compiled both audited changes into one exact private Drills pack while
+keeping shared/default functions and every other class unchanged. One
+Vanilla server successfully ran both roles' controls: Mage refused all
+three invalid original-target cases without charging and left the decoy
+untouched; Hunter refused the intermediate obstruction, then hit when
+it was removed. The operator removed only the explicitly marked Mage
+practice fixtures between roles. The exact pack stayed off outside the
+test, and all dimensions saved; this does not qualify live Cobblemon or
+authenticated combat.

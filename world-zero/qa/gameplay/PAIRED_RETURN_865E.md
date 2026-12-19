@@ -2,9 +2,10 @@
 
 Only run in the previously approved disposable Vanilla loopback; this
 runner does not accept EULA, change settings or create a new instance.
-No EULA-configured copy of this specific fixture was retained during
-preparation, so no connected replay was performed. Syntax and official
-command parser are separate offline evidence.
+The separate shell entry below was used for the already-approved exact
+rehearsal and sets up only a stock offline loopback fixture. Do not stage
+the current world or another edition. Syntax and command parser scope
+remain separate from native trigger behavior.
 
 Prepare the exact archived 865e world already authorized for the
 solo journal. Replace only its dormant room-controller pack in that
@@ -34,3 +35,17 @@ seat remains attached with no journal until their own stamp, the shared
 ticket closes only after both, and class level/inventory/Vanilla XP stay
 unchanged. Logs and a scoped receipt are written only to local output;
 no real authentication, native boss proof or faction reward is claimed.
+
+Run the pinned setup and test (requires the repository's locked bot dependencies):
+
+    bash world-zero/qa/gameplay/test_paired_return_865e.sh EXACT_865e.zip REPORT.json OFFICIAL_SERVER.jar --accept-eula-for-this-fixture
+
+The [native replay](../evidence/Moraine-Paired-Independent-Return-Vanilla.json)
+passed both role orders. One participant's verified close did not erase the
+partner's lease or supply their stamp. Both recorded their own journal and
+the final close removed both temporary seat marks while retaining the closed
+nonce and durable journal. Inventory and XP were unchanged. An earlier replay
+reached both trigger outcomes but did not give a clean shutdown receipt;
+the final version did save all three dimensions and exit cleanly. The known
+recipe-book decoding gap is excluded, not counted as complete native client
+coverage. No guardian, loot, group admission, or signed-in Cobblemon claim.

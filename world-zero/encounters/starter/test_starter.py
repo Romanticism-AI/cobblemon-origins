@@ -150,7 +150,7 @@ def test_pack(actual=None):
         except ValueError:pass
         else:raise AssertionError('fixture hooks armed')
         root=d/'data/origins_starter/function'
-        assert (root/'macro/cancel.mcfunction').read_text().strip()=='$scoreboard players set #r$(nonce) ocs_live 0'
+        assert (root/'macro/cancel.mcfunction').read_text().splitlines()[0]=='$scoreboard players set #r$(nonce) ocs_live 0'
         t=(root/'load.mcfunction').read_text()
         assert '#armed ocs_ctl 0' in t and '#geometry ocs_ctl 0' in t and 'deathCount' in t
         a=(root/'authority/admit.mcfunction').read_text()
@@ -216,6 +216,10 @@ def test_pack(actual=None):
         close=(root/'close.mcfunction').read_text()
         assert 'Health' not in close and 'DeathTime' not in close
         assert 'function origins_starter:macro/cancel ' in close
+        cancelled=(root/'macro/cancel.mcfunction').read_text().splitlines()
+        assert cancelled[0]=='$scoreboard players set #r$(nonce) ocs_live 0'
+        assert cancelled[-2:]==['$scoreboard players reset #r$(nonce)_1 ocs_ret',
+                                  '$scoreboard players reset #r$(nonce)_2 ocs_ret']
         assert 'return run function origins_starter:leave' in dispatch
         leave=(root/'leave.mcfunction').read_text()
         assert all(x in leave for x in ('ocs_stage matches 4','ocs_size matches 2',
