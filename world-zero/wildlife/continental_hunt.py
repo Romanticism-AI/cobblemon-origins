@@ -25,6 +25,7 @@ SEEDS=[
   'ee53d7f726ab8585664bbbf2daf9912f6958889a354bd6f93ebc2bf0f9d42a0d',
   'c9c4157b794aa2502f4046a72b0ed33c8bf3a44faf6e2652fa1bfbc61f268971'),
 ]
+HUNT_LEVELS={'articuno':3,'zapdos':2,'moltres':2}
 FROSTPINE_BEDS=[[-1294,105,-455],[-1295,105,-447],[-1277,105,-449],[-1276,105,-440]]
 TRIAL=(-1295,105,-447)
 STAGE='execute unless score #frostpine_hollow owzs_stage matches 2 run return 0'
@@ -88,7 +89,7 @@ def compile_inputs(catalog_path, routes_path, hunts):
             if material not in FLOOR or any(blocks.get((x,y+j,z),'air') not in AIR for j in range(3)):
                 raise ValueError(f'candidate lacks dry support in sparse overlay: {realm}')
             legal.append((x,y,z))
-        profile=dict(family=family,species=species,level=3 if realm=='articuno' else 2,
+        profile=dict(family=family,species=species,level=HUNT_LEVELS[realm],
                      realm=realm.title(),behavior=behavior,medium='land')
         row=check(catalog,profile)
         reports.append(dict(realm=realm,proof_sha256=proof_sha,sparse_job_sha256=jh,sparse_zip_sha256=zh,

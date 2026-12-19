@@ -57,13 +57,26 @@ class TestFieldSigns(unittest.TestCase):
                 self.assertIn(f'block {x} {y-1} {z} minecraft:stone',valid)
                 self.assertIn(f'block {x} {y+2} {z} minecraft:air',valid)
                 self.assertIn('distance=..1.15',valid)
-                self.assertIn('owfs_read matches 1.. unless score @s owfs_cool matches 1..',self.function(prefix+'/ready'))
+                self.assertIn(f'owfs_hint matches {code*10+i} if score @s owfs_read matches 1 unless score @s owfs_cool matches 1..',self.function(prefix+'/ready'))
                 reading=self.function(prefix+'/read')
                 self.assertTrue(reading.startswith(f'execute unless function {NS}:{r}/admitted run return 0'))
                 self.assertTrue(self.function(prefix+'/ready').startswith(f'execute unless function {NS}:{r}/admitted run return 0'))
                 self.assertIn('set @s owfs_cool 120',reading)
                 self.assertIn(f'positioned {x+.5} {y} {z+.5}',reading)
                 self.assertIn(f'function {NS}:{r}/presence',reading)
+
+    def test_clicks_bind_to_previous_grounded_sign_and_are_flushed_even_offline(self):
+        tick=self.function('tick').splitlines()
+        self.assertTrue(tick[-3].endswith('function '+NS+':dispatch'))
+        self.assertEqual(tick[-2],'scoreboard players reset * owfs_read')
+        self.assertTrue(tick[-1].endswith('function '+NS+':rearm'))
+        for name,level,behavior in (('articuno',3,'Defensive'),('zapdos',2,'Aggressive'),('moltres',2,'Defensive')):
+            ready=self.function(f'{name}/sign_1/ready')
+            self.assertLess(ready.index('/read\n'),ready.index('scoreboard players set @s owfs_hint'))
+            self.assertIn(f'Lv {level} scout · {behavior}',ready)
+            self.assertIn('"value":"/trigger owfs_read set 1"',ready)
+            self.assertIn('DeathTime:0s,OnGround:1b',self.function(f'{name}/admitted'))
+            self.assertIn(f'function {NS}:{name}/sign_1/valid run return run scoreboard players enable @s owfs_read',self.function(f'rearm/{name}'))
 
     def test_strict_native_species_and_wild_not_fighting(self):
         for realm in self.three:
@@ -158,6 +171,14 @@ class TestFieldSigns(unittest.TestCase):
                 self.assertIn('if function '+NS,pack[sign+'route.mcfunction'])
                 self.assertIn(landmark,pack[sign+'route_show.mcfunction'])
                 self.assertNotIn('route_valid',pack[prefix+'tick.mcfunction'])
+        private=build(sites,enhanced=True)
+        for site in sites:
+            for i,pad in enumerate(site['pads'],1):
+                x,y,z=pad['route']['cells'][1]
+                self.assertIn(f' · {x} {y} {z}.',private[prefix+site['realm']+f'/sign_{i}/route_show.mcfunction'])
+                route_hint=private[prefix+site['realm']+f'/sign_{i}/route_show.mcfunction']
+                self.assertIn('First dry step from the sign:',route_hint)
+                self.assertEqual('It does not lead to the road.' in route_hint,site['realm']=='moltres')
 
 
 

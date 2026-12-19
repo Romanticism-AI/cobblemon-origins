@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from continental_hunt import SEEDS, compile_inputs, read, read_habitat_proof
+from continental_hunt import HUNT_LEVELS, SEEDS, compile_inputs, read, read_habitat_proof
 from wildlife_bridge import AIR, CODES, FLOOR, export
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -38,6 +38,7 @@ RETREATS=(
 )
 ROUTE_FLOOR=FLOOR|{'polished_tuff'}
 ROUTE_MAX=96
+COMPASS={(1,0):'east',(-1,0):'west',(0,1):'south',(0,-1):'north'}
 APPROACH={
     'passive':'Field advice: approach slowly and leave the exit clear.',
     'defensive':'Field advice: leave an escape route and do not strike first.',
@@ -143,6 +144,12 @@ def build(profiles, *, enhanced=False):
     def require(q):return 'execute unless '+q+' run return 0'
     def hear(t,color='aqua'):
         return 'tellraw @s '+json.dumps({'text':t,'color':color},ensure_ascii=False,separators=(',',':'))
+    def scan(site, realm, behavior):
+        return 'tellraw @s '+json.dumps([
+            {'text':f'{site} · Lv {HUNT_LEVELS[realm]} scout · {behavior.title()} · ','color':'aqua'},
+            {'text':'[Read tracks and retreat]','color':'gold','underlined':True,
+             'clickEvent':{'action':'run_command','value':f'/trigger {P}read set 1'}}],
+            ensure_ascii=False,separators=(',',':'))
     def setv(k,v,who='@s'):return f'scoreboard players set {who} {P}{k} {v}'
 
     dormancy=[setv('gate',0,'#armed'),f'scoreboard players reset * {P}read',f'scoreboard players reset * {P}hint',f'scoreboard players reset * {P}cool',f'scoreboard players reset * {P}seen']
@@ -156,13 +163,16 @@ def build(profiles, *, enhanced=False):
     fn('world',require('score #armed owca_gate matches 1'),require(f'score #armed {P}gate matches 1'),
        require('dimension minecraft:overworld'),'return 1')
     admitted='gamemode=adventure,scores={owz_entry_safe=..0,owz_realm=1..3}'
+    purge=(f'scoreboard players reset * {P}read',
+           f'execute as @a[{admitted}] at @s run '+call('rearm')) if enhanced else (
+           f'execute as @a[scores={{{P}read=..-1}}] run '+setv('read',0),
+           f'execute as @a[scores={{{P}read=1..}}] run '+setv('read',0))
     fn('tick',require(f'score #armed {P}gate matches 1'),
        f'execute unless score #armed owca_gate matches 1 run return run {call("operator/disarm")}',
        f'scoreboard players remove @a[scores={{{P}cool=1..}}] {P}cool 1',
-       f'execute as @a[{admitted}] at @s run '+call('dispatch'),
-       f'execute as @a[scores={{{P}read=..-1}}] run '+setv('read',0),
-       f'execute as @a[scores={{{P}read=1..}}] run '+setv('read',0))
+       f'execute as @a[{admitted}] at @s run '+call('dispatch'),*purge)
     paths=[]
+    rearm=[]
     for info in profiles:
         realm=info['realm']; code=CODES[realm.title()]
         rank='owze_lvl' if code==1 else 'owrh_rank'
@@ -170,10 +180,12 @@ def build(profiles, *, enhanced=False):
         local=(f'gamemode=adventure,tag=owxt.issued,tag={TOOL_ISSUED_TAGS[realm]},'
                f'scores={{owz_entry_safe=..0,owz_realm={code},{rank}=1..}}')
         local_scope=realm+'/admitted'
-        fn(local_scope,require(call('world')),require(f'entity @s[{local}]'),
+        grounded=(require('entity @s[nbt={DeathTime:0s,OnGround:1b}]'),) if enhanced else ()
+        fn(local_scope,require(call('world')),require(f'entity @s[{local}]'),*grounded,
            'execute if entity @s[nbt={Health:0.0f}] run return 0','return 1')
         paths.append(f'execute if {call(local_scope)} run '+call('realm/'+realm))
         pairs=[]
+        rearm_pairs=[]
         for i,pad in enumerate(info['pads'],1):
             base=f'{realm}/sign_{i}'
             x,y,z=pad['feet']; X=x+.5; Z=z+.5
@@ -182,14 +194,23 @@ def build(profiles, *, enhanced=False):
                require(f'loaded {x} {y} {z}'),require(f'block {x} {y-1} {z} minecraft:{pad["floor"]}'),
                *(require(f'block {x} {y+i} {z} minecraft:air') for i in range(3)),'return 1')
             hint=code*10+i
-            fn(base+'/ready',require(call(local_scope)),require(call(base+'/valid')),
-               f'execute unless score @s {P}hint matches {hint} run '+hear(f'{info["site"]} · Field Signs. /trigger {P}read'),
-               setv('hint',hint),
-               f'scoreboard players enable @s {P}read',
-               f'execute if score @s {P}read matches 1.. if score @s {P}cool matches 1.. run '+
-                    hear('Finish observing before taking another reading.','gray'),
-               f'execute if score @s {P}read matches 1.. unless score @s {P}cool matches 1.. run '+call(base+'/read'),
-               setv('read',0),'return 1')
+            if enhanced:
+                # Match the previous physical sign before setting a new hint. A click queued
+                # at one footprint cannot authorize a reading at a different footprint.
+                ready=(f'execute if score @s {P}hint matches {hint} if score @s {P}read matches 1 if score @s {P}cool matches 1.. run '+
+                          hear('Finish observing before taking another reading.','gray'),
+                       f'execute if score @s {P}hint matches {hint} if score @s {P}read matches 1 unless score @s {P}cool matches 1.. run '+call(base+'/read'),
+                       f'execute unless score @s {P}hint matches {hint} run '+scan(info['site'],realm,info['behavior']),
+                       setv('hint',hint),'return 1')
+                rearm_pairs.append(f'execute if score @s {P}hint matches {hint} if {call(base+"/valid")} run return run scoreboard players enable @s {P}read')
+            else:
+                ready=(f'execute unless score @s {P}hint matches {hint} run '+hear(f'{info["site"]} · Field Signs. /trigger {P}read'),
+                       setv('hint',hint),f'scoreboard players enable @s {P}read',
+                       f'execute if score @s {P}read matches 1.. if score @s {P}cool matches 1.. run '+
+                           hear('Finish observing before taking another reading.','gray'),
+                       f'execute if score @s {P}read matches 1.. unless score @s {P}cool matches 1.. run '+call(base+'/read'),
+                       setv('read',0),'return 1')
+            fn(base+'/ready',require(call(local_scope)),require(call(base+'/valid')),*ready)
             route_read=[]
             if 'route' in pad:
                 route=pad['route']
@@ -203,9 +224,16 @@ def build(profiles, *, enhanced=False):
                    *(require(f'block {px} {py} {pz} minecraft:{material}') for px,py,pz,material in route['witnesses']),
                    'return 1')
                 chain=' → '.join(f'{px} {py} {pz}' for px,py,pz in route['checkpoints'])
+                first=()
+                if enhanced:
+                    a,b=route['cells'][:2]
+                    direction=COMPASS[(b[0]-a[0],b[2]-a[2])]
+                    first=(hear(f'First dry step from the sign: {direction} · {b[0]} {b[1]} {b[2]}.','white'),)
+                    if realm=='moltres':
+                        first+=(hear('This ledge stays inside the habitat. It does not lead to the road.','gray'),)
                 fn(base+'/route_show',
                    hear(f'Terrain guide to {route["name"]} · {route["steps"]} steps. These are checkpoints, not guaranteed safe ground.'),
-                   hear(chain,'white'),'return 1')
+                   *first,hear(chain,'white'),'return 1')
                 fn(base+'/route',
                    f'execute if {call(base+"/route_valid")} run return run {call(base+"/route_show")}',
                    hear('Retreat not verified right now: a section is unloaded or changed.','yellow'))
@@ -226,10 +254,14 @@ def build(profiles, *, enhanced=False):
                f'execute {no_sighting} @s {P}seen matches {no_sighting_value} run '+hear(f'No free-roaming {species} detected nearby right now.','gray'),
                setv('seen',0),'return 1')
         fn('realm/'+realm,require(call(local_scope)),*pairs,setv('hint',0),'return 0')
+        if enhanced:
+            rearm.append(f'execute if {call(local_scope)} run '+call('rearm/'+realm))
+            fn('rearm/'+realm,require(call(local_scope)),*rearm_pairs,'return 0')
         fn(realm+'/presence',f'execute as {native} if {call("eligible_specimen")} run return 1','return 0')
         if enhanced:
             fn(realm+'/engaged',f'execute as {native} if {call("wild_living")} if data entity @s BattleId run return 1','return 0')
     if enhanced:
+        fn('rearm',require(call('world')),*rearm)
         fn('eligible_specimen',require(call('wild_living')),
            'execute if data entity @s BattleId run return 0','return 1')
         fn('wild_living',

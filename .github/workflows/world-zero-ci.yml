@@ -300,6 +300,12 @@ jobs:
           python3 world-zero/wildlife/test_native_spawn_smoke.py
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_field_signs.py
+          python3 -B world-zero/wildlife/canonical_field_signs.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --routes world-zero/build/continent/Continental-Routes.json --hunts world-zero/build/hunts \
+            --enhanced-private-preview --out "$RUNNER_TEMP/ORIGINS-Field-Intel-OFF.zip" \
+            --parser-fixture "$RUNNER_TEMP/Field-Intel-DO-NOT-INSTALL.zip"
+          python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack "$RUNNER_TEMP/Field-Intel-DO-NOT-INSTALL.zip" --java java
           ORIGINS_CANONICAL_ROOT=world-zero/build ORIGINS_COUNTERPART_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_audit_counterpart_habitats.py

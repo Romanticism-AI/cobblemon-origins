@@ -66,3 +66,17 @@ specimen from a nearby already engaged wild specimen or no sighting. When
 both exist the free sighting wins. Owned, trainer-marked, and dying specimens
 are excluded from both reports. This is guidance from the existing habitat
 design, not an AI change, battle invitation, or safe-route promise.
+
+The enhanced preview labels the three habitat design bands as **Lv 3
+Frostpine Hollow** and **Lv 2 Rushwater Flats / Ashford Ember Scrape**. These
+are scouting recommendations from the existing pinned habitat designs, not
+a player's admission check or a claim about the level of any detected
+Pokémon. The read prompts are clickable on the exact grounded stand
+and use the same ordinary `/trigger owfs_read set 1` as a typed reading.
+A command queued at one stand cannot read a different stand: the current
+terrain witness and prior sign must both match. Each tick clears request
+scores for every holder, including disconnected players, and reenables
+only eligible living adventurers at an exact sign for the next tick.
+With all route witnesses loaded and unchanged, the reading gives the first
+dry compass step and its coordinates before the checkpoint list. The first
+step does not place markers or change terrain.

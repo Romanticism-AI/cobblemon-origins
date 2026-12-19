@@ -376,3 +376,10 @@ party design, award loot, or activate an authenticated guardian.
   separates the materials at the two approaches without changing floor,
   collision, reachability or routes. Offline reader accepted the combined
   candidate. Repetitive grades remain and no surface is installed.
+
+- The optional [Field Intel signs](wildlife/CANONICAL_FIELD_SIGNS.md)
+  provide scouting level, threat and a first valid dry direction at
+  six exact footprints. Ember Scrape's ledge is explicitly a regrouping
+  point in the habitat, not an exit. Both terrain witnesses and the
+  native command parser passed; this did not activate mobs or prove
+  any real player interaction.
