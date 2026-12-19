@@ -35,3 +35,10 @@ test-only receipt UUIDs and fabricated read-back responses. Separate operating
 system processes exercise SQLite concurrency; a SQLite trigger forces local
 acknowledgement failure. There is no real inventory write, battle, reward
 schedule, item rate, account authentication or Minecraft server launch.
+
+The private read-only pending view takes an already authenticated recipient
+from its future caller. It exposes exact saved items (ordered by claim with
+bounded pagination), differentiating available, confirmation pending and
+quarantined entitlements; confirmed paid claims no longer appear. Reading
+does not initiate redemption, query the native provider, apply items, or
+mark anything delivered. The view itself is not registered as a UI or command.

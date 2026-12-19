@@ -22,6 +22,23 @@ uses only that volunteer's opt-in, gives the Guardian a 12-second cooldown, and
 does not give self protection. Effect application is court-limited; an already
 received two-second effect expires normally rather than clearing unrelated effects.
 
+## Current consent arbitration
+
+Withdrawal and opt-in requests are processed before the cast phase for
+everyone in the court. Thus an ally who has already requested withdrawal
+in the same tick cannot receive the effect, regardless of which player
+the server iterates first. A new timely opt-in is visible at cast time; if
+that makes two volunteers, neither receives anything and the Guardian's
+cooldown is not charged. Recipient validation also refuses a pending
+withdrawal independently of tick order. No change to range, effect,
+cooldown, legitimate class/talent prerequisites, or default OFF.
+
+The authored compiler emits this ordering by default. Pass
+`--historical-replay` only when reproducing the previously pinned
+`4fc2280d…` test ZIP for evidence. Historical play does not certify
+the new simultaneous-request case; the current proof is offline
+policy, generated commands and native parser syntax only.
+
 ## Future native rehearsal contract (not launched)
 
 1. Use a fresh exact private Vanilla fixture with canonical arrival/class,

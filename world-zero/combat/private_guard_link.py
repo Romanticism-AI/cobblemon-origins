@@ -13,7 +13,7 @@ CONSENT = 600
 COOLDOWN = 240
 PREEXISTING = 'data entity @s active_effects[{id:"minecraft:resistance"}]'
 
-def build(proof):
+def build(proof, *, historical_replay=False):
     # Reuse only the certified exact geometry check. No Priest runtime dependency.
     certified_court(proof)
     files={}
@@ -54,15 +54,23 @@ def build(proof):
             'scores={owz_realm=1,owpa_home=1,owz_entry_safe=0},x=-1175.5,y=116,z=-501.5,distance=..2]'),
        need('function origins_canonical_class:eligible/starter_slot_1'),
        need('function origins_canonical_class:court'),'return 1')
+    consent_phase=() if historical_replay else (
+       'execute as @a[scores={owgl_use=2}] run scoreboard players reset @s owgl_consent',
+       f'execute as @a[scores={{owgl_use=1}}] at @s run {call("volunteer")}')
+    player_consent=(
+       f'execute if score @s owgl_use matches 1 run {call("volunteer")}',
+       'execute if score @s owgl_use matches 2 run scoreboard players reset @s owgl_consent',
+    ) if historical_replay else ()
+    pending_withdrawal=() if historical_replay else (
+       'execute if score @s owgl_use matches 2 run return 0',)
     fn('tick',need(GATE),*(f'execute unless {b} run return run '+call('operator/disarm') for b in base),
        'scoreboard players remove @a[scores={owgl_consent=1..}] owgl_consent 1',
        'scoreboard players remove @a[scores={owgl_cool=1..}] owgl_cool 1',
        f'execute as @a at @s unless {call("scope")} run {call("clear")}',
+       *consent_phase,
        f'execute as @a at @s if {call("scope")} run {call("player")}')
     fn('clear','scoreboard players reset @s owgl_use','scoreboard players reset @s owgl_consent')
-    fn('player',need(call('scope')),
-       f'execute if score @s owgl_use matches 1 run {call("volunteer")}',
-       'execute if score @s owgl_use matches 2 run scoreboard players reset @s owgl_consent',
+    fn('player',need(call('scope')),*player_consent,
        f'execute if score @s owgl_use matches 3 run {call("cast")}',
        'scoreboard players set @s owgl_use 0','scoreboard players enable @s owgl_use')
     fn('volunteer',need(call('scope')),need('score @s owzp_class matches 1..5'),
@@ -71,7 +79,7 @@ def build(proof):
        'scoreboard players operation @s owgl_optdeath = @s owgl_death',
        f'scoreboard players set @s owgl_consent {CONSENT}',
        say('You volunteered to receive Guard Link at Stillwing.'),'return 1')
-    fn('recipient',need(call('scope')),need('score @s owzp_class matches 1..5'),
+    fn('recipient',need(call('scope')),need('score @s owzp_class matches 1..5'),*pending_withdrawal,
        need('score @s owgl_consent matches 1..'),need('score @s owgl_optleft = @s owgl_leave'),
        need('score @s owgl_optdeath = @s owgl_death'),
        f'execute if {PREEXISTING} run return 0','return 1')
@@ -97,8 +105,8 @@ def build(proof):
        say('Guard Link sent to the volunteer.'),'return 1')
     return files
 
-def write(proof, output):
-    files=build(proof)
+def write(proof, output, *, historical_replay=False):
+    files=build(proof,historical_replay=historical_replay)
     with ZipFile(output,'x') as z:
         for name,content in sorted(files.items()):
             z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),content,compress_type=ZIP_DEFLATED,compresslevel=9)
@@ -107,5 +115,7 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('proof',type=Path)
     cli.add_argument('out',type=Path)
+    cli.add_argument('--historical-replay',action='store_true',
+                     help='Reproduce the old pinned test fixture only; omits same-tick consent arbitration')
     a=cli.parse_args()
-    write(a.proof,a.out)
+    write(a.proof,a.out,historical_replay=a.historical_replay)

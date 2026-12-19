@@ -41,6 +41,8 @@ jobs:
           python3 -m unittest discover -s world-zero/combat -p test_audit_alpha_bonds.py
           python3 world-zero/test_forge_economy.py
           python3 world-zero/combat/private_lab/test_class_action_lab.py
+          GUARD_LINK_EXACT_PROOF="$PWD/world-zero/qa/gameplay/fixtures/Stillwing-Canonical-Arrival-Proof.json" \
+            python3 -B -m unittest discover -s world-zero/combat -p test_private_guard_link.py -v
           python3 world-zero/qa/test_private_player_journal.py
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py

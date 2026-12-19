@@ -40,6 +40,13 @@ class NativeCommit:
     save_commit_digest: str
 
 
+@dataclass(frozen=True)
+class PendingDrop:
+    claim: str
+    items: tuple[tuple[str, int], ...]
+    status: str   # available, pending, quarantined; never a transfer authority
+
+
 class NativeWitness(Protocol):
     def lookup_committed(self, intent: Intent) -> NativeCommit | None:
         """Read authoritative atomic native marker, or None if absent.
@@ -68,6 +75,7 @@ class _Redemptions(_Mailbox):
                 self.db.execute('INSERT OR IGNORE INTO redemption_world VALUES(1,?)', (world.hex,))
                 if self.db.execute('SELECT world FROM redemption_world WHERE singleton=1').fetchone() != (world.hex,):
                     raise Conflict('mailbox redemption belongs to a different world')
+                self.db.execute('CREATE INDEX IF NOT EXISTS drop_receipts_by_recipient ON drop_receipts(recipient,claim)')
                 self.db.execute('''
                     CREATE TABLE IF NOT EXISTS drop_redemptions(
                       claim TEXT PRIMARY KEY REFERENCES drop_receipts(claim),
@@ -105,6 +113,40 @@ class _Redemptions(_Mailbox):
                         (not isinstance(row[3], str) or not HEX.fullmatch(row[3])))):
                 raise Conflict('stored redemption differs from exact immutable entitlement')
         return row
+
+    def pending(self, owner: UUID, *, after: str | None = None, limit: int = 20) -> tuple[PendingDrop, ...]:
+        """Read the eligible recipient's mailbox without issuing, renewing or consuming anything.
+
+        Eventual callers must supply an already authenticated owner; this inactive
+        adapter cannot authenticate an account. Use the last claim as the next cursor.
+        """
+        if type(owner) is not UUID or owner.int == 0:
+            raise ValueError('an explicit nonzero recipient is required')
+        if type(limit) is not int or not 1 <= limit <= 50:
+            raise ValueError('page limit must be from 1 to 50')
+        if after is not None and (not isinstance(after, str) or not HEX.fullmatch(after)):
+            raise ValueError('invalid page cursor')
+        with self._transaction():
+            if self.db.execute('SELECT world FROM redemption_world WHERE singleton=1').fetchone() != (self.world.hex,):
+                raise Conflict('mailbox redemption world identity changed')
+            visible = []
+            for claim, intent, recorded_owner, digest, save, blocked in self.db.execute(
+                'SELECT r.claim,d.intent,d.owner,d.entitlement_digest,d.save_commit_digest,d.blocked '
+                'FROM drop_receipts r LEFT JOIN drop_redemptions d ON d.claim=r.claim '
+                'WHERE r.recipient=? AND r.claim>? AND (d.save_commit_digest IS NULL OR d.blocked=1) '
+                'ORDER BY r.claim LIMIT ?', (owner.hex, after or '', limit)):
+                exact = self._expected(claim, owner)
+                if intent is not None and (intent, recorded_owner, digest) != (
+                    exact.key, exact.owner.hex, exact.entitlement_digest
+                ):
+                    raise Conflict('stored redemption differs from exact immutable entitlement')
+                if blocked == 1 and (not isinstance(save, str) or not HEX.fullmatch(save)):
+                    raise Conflict('quarantined redemption has malformed save evidence')
+                items = tuple(self.db.execute('SELECT item_id,units FROM drop_entitlements '
+                                              'WHERE claim=? ORDER BY item_id', (claim,)))
+                visible.append(PendingDrop(claim, items, 'quarantined' if blocked else
+                                           'pending' if intent is not None else 'available'))
+            return tuple(visible)
 
     def begin(self, claim: str, owner: UUID) -> Intent:
         """Publish one durable immutable intent, never a consumable grant or lease."""

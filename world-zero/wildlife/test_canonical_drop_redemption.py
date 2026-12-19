@@ -68,6 +68,38 @@ class RedemptionTests(unittest.TestCase):
         self.redemption = _Redemptions(self.path, WORLD)
         self.addCleanup(self.redemption.close)
 
+    def test_pending_view_is_owner_scoped_nonmutating_and_restart_safe(self):
+        def grant(claim, owner, item):
+            plan = Plan(claim, owner, 'c' * 64, ((item, 1),))
+            self.redemption.insert_once(plan, hashlib.sha256(plan.payload()).hexdigest())
+        grant('a'*64, OTHER, 'origins:other_token')
+        grant('c'*64, OWNER, 'origins:second_token')
+        listed = self.redemption.pending(OWNER, limit=1)[0]
+        self.assertEqual((listed.claim, listed.status, listed.items),
+                         (CLAIM,'available',(('origins:internal_test_token',1),)))
+        self.assertEqual([r.claim for r in self.redemption.pending(OWNER, after=listed.claim)], ['c'*64])
+        self.assertEqual([r.claim for r in self.redemption.pending(OTHER)], ['a'*64])
+        self.assertEqual(self.redemption.db.execute('SELECT count(*) FROM drop_redemptions').fetchone()[0], 0)
+        intent = self.redemption.begin(CLAIM, OWNER)
+        self.assertEqual(self.redemption.pending(OWNER)[0].status, 'pending')
+        self.assertIsNone(self.redemption.reconcile(CLAIM, OWNER, Witness(None)))
+        second = _Redemptions(self.path, WORLD)
+        try:
+            self.assertEqual(second.pending(OWNER)[0].status, 'pending')
+            second.reconcile(CLAIM, OWNER, Witness(NativeCommit(intent, SAVE)))
+            self.assertEqual([r.claim for r in second.pending(OWNER)], ['c'*64])
+        finally:
+            second.close()
+
+    def test_pending_view_fails_closed_on_invalid_paging_or_inconsistent_entitlement(self):
+        for kwargs in ({'limit': True},{'limit': 0},{'limit': 51},{'after':'not-a-claim'}):
+            with self.assertRaises(ValueError):
+                self.redemption.pending(OWNER, **kwargs)
+        self.redemption.db.execute('DELETE FROM drop_entitlements WHERE claim=?',(CLAIM,))
+        with self.assertRaises(Conflict):
+            self.redemption.pending(OWNER)
+        self.assertEqual(self.redemption.pending(OTHER),())
+
     def run_parallel(self, attempts):
         ctx = multiprocessing.get_context('spawn')
         gate, queue = ctx.Barrier(len(attempts)), ctx.Queue()
@@ -159,6 +191,7 @@ class RedemptionTests(unittest.TestCase):
         self.assertEqual(sum(v[2] is not None for v in votes),1)
         agreed = next(v[1] for v in votes if v[1] is not None)
         self.assertEqual(self.redemption.db.execute('SELECT save_commit_digest,blocked FROM drop_redemptions').fetchall(),[(agreed,1)])
+        self.assertEqual(self.redemption.pending(OWNER)[0].status, "quarantined")
         with self.assertRaisesRegex(Conflict,'quarantined'):
             self.redemption.reconcile(CLAIM,OWNER,Witness(None))
         with self.assertRaisesRegex(Conflict,'quarantined'):

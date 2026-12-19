@@ -54,6 +54,13 @@ All named optional gameplay probes remain explicitly OFF by default.
   (terrain, bystanders, nearby Pokémon) without using up its one attempt.
   Those messages passed compiler and parser tests. Neither result proves
   native Pokémon behavior or an authenticated battle.
+- [Guard Link](combat/PRIVATE_GUARD_LINK.md) processes all consent withdrawals
+  before casts in the same tick, regardless of player order. The candidate
+  stays OFF; the new rules and official command parser passed, not a client cast.
+- The [private pending drop mailbox](wildlife/CANONICAL_DROP_REDEMPTION.md)
+  reports the exact recipient's available, pending, and quarantined entries.
+  This read cannot grant items. The Stage II catalog and 55 tests verified the
+  storage and rarity contracts, not native inventory delivery or an in-game UI.
 - [Measured reference sizes](art/benchmarks/README.md) distinguish 2D
   inventory sprites from held assets and animation sheets. The rejected
   32px studies have not been installed; no visual sign-off is claimed.
