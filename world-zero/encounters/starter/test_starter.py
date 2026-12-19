@@ -151,6 +151,22 @@ def test_pack(actual=None):
             assert len(peer_commands)==1 and life in peer_commands[0]
         cancel=(root/'reconcile.mcfunction').read_text()
         assert all(c.replace('return 0','return run function origins_starter:close') in cancel for c in reject)
+        dispatch=(root/'request.mcfunction').read_text()
+        assert 'ocs_request matches 5 if score @s ocs_stage matches 4' in dispatch
+        returns=(root/'verify_return.mcfunction').read_text()
+        assert tuple(returns.splitlines()[:2])==reject
+        assert 'unless score #alive ocs_ctl matches 1 run return 0' in returns
+        routes=[c for c in returns.splitlines() if c.endswith(':record_return')]
+        assert len(routes)==len(fixture_rooms())
+        for line in routes:
+            assert all(x in line for x in (life, 'distance=..2', 'ocs_stage=4',
+                '#geometry ocs_ctl matches 1','if dimension minecraft:overworld','ocs_nonce = @s ocs_seen',
+                'gamemode=adventure','nbt={OnGround:1b}'))
+            assert line.count('if block ')==3
+        rec=(root/'record_return.mcfunction').read_text()
+        assert rec.splitlines()[0]=='execute if score @s ocs_exit = @s ocs_nonce run return 0'
+        assert 'operation @s ocs_exit = @s ocs_nonce' in rec
+        assert 'close' not in rec and '@a' not in rec and 'macro/cancel' not in rec
         close=(root/'close.mcfunction').read_text()
         assert 'Health' not in close and 'DeathTime' not in close
         assert 'function origins_starter:macro/cancel ' in close

@@ -164,3 +164,35 @@ scaffolds, no account login and no Cobblemon were used.
   corrections after realm choice. This verifies collision and the
   physical route, not client-rendered wayfinding or a final sanctuary
   design. This optional geometry is not the current default.
+
+### December 19 follow-on: return, repairs, and support
+
+The [preceding World Zero run](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50483190080)
+completed all six jobs. Its fresh build and five historical-fixture lanes
+remain separate evidence, not a native Cobblemon playthrough.
+
+- Each armed private dungeon now has a separate physical exit acknowledgment
+  after its room controls. It records the participant's own run nonce without
+  aborting their partner's run. It emits no victory, egg or payout.
+- Paid Frostiron Brace and Cistern Fitting handlers apply the exact issued
+  model check before spending the repair material. Matching provenance
+  metadata alone is not a sufficient tool identity. The [synthetic Emberwell
+  test](qa/evidence/Emberwell-Field-Repair-Issued-Tool-Synthetic-Vanilla.json)
+  verified the denial and payment through the ordinary trigger in Vanilla.
+  It used staged items and did not validate natural acquisition.
+- A Priest heal no longer wins over a recipient's withdrawal queued in the
+  same tick. Both the base and level-four candidate inherit the ordered input
+  phases. The [disposable Vanilla rehearsal](qa/evidence/Stillwing-Priest-Same-Tick-Withdrawal-Vanilla.json)
+  queued both ordinary player commands while frozen, then resumed one game
+  tick stream: both wounded actors stayed at 16 HP and no cooldown was
+  charged. The [unchanged historical control](qa/evidence/Stillwing-Priest-Same-Tick-Withdrawal-Before.json)
+  incorrectly healed the withdrawing ally. With one clearly consenting ally
+  the revised skill still raised 16 to 20 HP.
+  This is not an authenticated Cobblemon or level-four gameplay result; the
+  byte-identical historical level-four replay remains separate.
+- The [Dove Gully South Return](moltres/DOVE_GULLY_SOUTH_RETURN.md) marks a
+  94-step route to Ashford Road using 40 flush stones. It is an optional
+  terrain candidate checked offline, not the installed map.
+
+These do not authorize authenticated access, guardian clears, or real
+inventory payout. Keep the alpha readiness gate open.

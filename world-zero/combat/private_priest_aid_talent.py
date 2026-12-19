@@ -13,8 +13,8 @@ ROOT=f'data/{NS}/function/'
 RECOVERY=150
 
 
-def content(proof):
-    files=base(proof)
+def content(proof, *, historical_replay=False):
+    files=base(proof,historical_replay=historical_replay)
     def fn(key,*lines):files[ROOT+key+'.mcfunction']='\n'.join(lines)+'\n'
     def need(rule):return f'execute unless {rule} run return 0'
     def execute(key):return f'function {NS}:{key}'
@@ -72,10 +72,10 @@ def content(proof):
     return files
 
 
-def export(proof,output):
+def export(proof,output,*,historical_replay=False):
     # Local import avoids art/PNG dependencies in a pure gameplay compiler.
     from zipfile import ZipInfo, ZIP_DEFLATED
-    files=content(proof)
+    files=content(proof,historical_replay=historical_replay)
     with ZipFile(output,'x') as z:
         for name,raw in sorted(files.items()):
             z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),raw,ZIP_DEFLATED)
@@ -83,4 +83,6 @@ def export(proof,output):
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('--proof',type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args(); export(a.proof,a.output)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--historical-replay',action='store_true',help='Rebuild the immutable legacy review fixture only.')
+    a=p.parse_args(); export(a.proof,a.output,historical_replay=a.historical_replay)

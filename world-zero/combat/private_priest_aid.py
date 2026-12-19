@@ -11,7 +11,7 @@ COOLDOWN = 200
 CONSENT = 600
 
 
-def build(proof):
+def build(proof, *, historical_replay=False):
     if sha256(proof.read_bytes()).hexdigest() != PROOF:
         raise ValueError('exact reviewed Stillwing arrival court proof required')
     files = {}
@@ -59,15 +59,25 @@ def build(proof):
        'scoreboard players remove @a[scores={owpy_cool=1..}] owpy_cool 1',
        f'execute as @a at @s unless {call("scope")} run {call("clear")}',
        f'execute as @a at @s if {call("scope")} run {call("player")}')
+    if not historical_replay:
+        # Batch requests by phase rather than by actor. An already queued withdrawal
+        # has priority even when the caster joined before the target.
+        fn('tick',require('score #armed owpy_gate matches 1'),
+           *(f'execute unless {b} run return run '+call('operator/disarm') for b in base),
+           'scoreboard players remove @a[scores={owpy_consent=1..}] owpy_consent 1',
+           'scoreboard players remove @a[scores={owpy_cool=1..}] owpy_cool 1',
+           f'execute as @a at @s unless {call("scope")} run {call("clear")}',
+           *(f'execute as @a[scores={{owpy_use={code}}}] at @s if {call("scope")} run {call(action)}'
+             for code, action in ((2,'withdraw'),(1,'volunteer'),(3,'cast'))),
+           f'execute as @a at @s if {call("scope")} run {call("player")}')
     fn('clear','scoreboard players reset @s owpy_use','scoreboard players reset @s owpy_consent')
     fn('nonpriest',require('score @s owzp_class matches 1..6'),
        'execute if score @s owzp_class matches 5 run return 0','return 1')
     fn('player',require(call('scope')),
        'execute unless score @s owpy_seen matches 1 run '+say('Stillwing private aid: /trigger owpy_use set 1 to volunteer for aid (non-Priest), set 2 to withdraw, or set 3 to aid (Priest).'),
        'scoreboard players set @s owpy_seen 1',
-       f'execute if score @s owpy_use matches 1 run {call("volunteer")}',
-       f'execute if score @s owpy_use matches 2 run {call("withdraw")}',
-       f'execute if score @s owpy_use matches 3 run {call("cast")}',
+       *((f'execute if score @s owpy_use matches {code} run {call(action)}'
+          for code, action in ((1,'volunteer'),(2,'withdraw'),(3,'cast'))) if historical_replay else ()),
        'scoreboard players set @s owpy_use 0','scoreboard players enable @s owpy_use')
     fn('volunteer',require(call('scope')),
        f'execute unless {call("nonpriest")} run return run '+say('This exercise only accepts non-Priest recipients.'),
@@ -79,6 +89,7 @@ def build(proof):
     fn('withdraw','scoreboard players reset @s owpy_consent',say('Withdrew from private Priest aid.'),'return 1')
 
     fn('recipient',require(call('scope')),require(call('nonpriest')),
+       *(() if historical_replay else ('execute if score @s owpy_use matches 2 run return 0',)),
        require('score @s owpy_consent matches 1..'),require('score @s owpy_optleft = @s owpy_leave'),
        require('score @s owpy_optdeath = @s owpy_death'),
        'scoreboard players set @s owpy_hp 0','scoreboard players set @s owpy_max 0',

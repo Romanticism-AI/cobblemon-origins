@@ -249,6 +249,11 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
                     apply=f'effect give @s minecraft:speed {2+q} 0 true'
                 else:raise ValueError('Unapproved use handler')
                 if wear:
+                    # A matching material tag is not the full issued tool
+                    # identity. Repair the same model the native gatherer uses.
+                    if canonical_mastery:
+                        model=423210 if effect=='frostpine_maintenance' else 423232
+                        tool=tool[:-1]+f',custom_model_data={model}]'
                     cmds.extend([need(f'entity @s[tag={tag}]','First obtain the locally issued tool.'),
                                  need(f'items entity @s weapon.mainhand {tool}','Hold the matching tool in your main hand.'),
                                  need(f'score @s {wear} matches 0..{12-gain}',f'Wait until the tool has at least {gain} uses of wear. No item spent.')])

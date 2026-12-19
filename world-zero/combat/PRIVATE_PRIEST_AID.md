@@ -57,3 +57,11 @@ The native heal started the 200-tick cooldown (197 when read). A fresh
 wounded volunteer was refused while recovering. Real death erased
 that player's consent, and the protected home respawn could not opt in.
 The fixture disarmed and shut down cleanly with no XP granted.
+
+## Same-tick consent
+
+An eligible recipient's queued withdrawal takes priority across the whole
+court before opted-in recipients are refreshed or anyone casts. The target
+check also rejects a queued withdrawal directly. A denied cast does not spend
+recovery. The level-four candidate inherits this rule; its explicit historical
+replay option reproduces only the immutable older test fixture.

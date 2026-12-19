@@ -163,13 +163,13 @@ def build(out,rooms,*,verified=False,hooks=False):
                                 'liveAuthority':False,'nativeVictory':False,'rooms':rooms})
     for n in ('load','tick'):js(f'data/minecraft/tags/function/{n}.json',{'values':[f'{NS}:{n}'] if hooks else []})
     objs=('ctl','clock','nonce','group','size','site','role','level','exp','stage','seen',
-          'bg','bz','bs','br','bw','min','dm','live')
+          'bg','bz','bs','br','bw','min','dm','live','exit')
     fn('load','\n'.join([*(f'scoreboard objectives add ocs_{s} dummy' for s in objs),
             'scoreboard objectives add ocs_request trigger','scoreboard objectives add ocs_deaths deathCount',
             'scoreboard players set #armed ocs_ctl 0','scoreboard players set #geometry ocs_ctl 0',*(f'scoreboard players set #room_{k} ocs_ctl 0' for k in rooms)]))
     fn('tick',f'''execute store result score #now ocs_clock run time query gametime
 execute as @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] run function {NS}:reconcile
-execute as @a[scores={{ocs_request=1..4}}] at @s run function {NS}:request
+execute as @a[scores={{ocs_request=1..5}}] at @s run function {NS}:request
 scoreboard players reset @a ocs_request
 scoreboard players enable @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] ocs_request''')
     snapshot='data remove storage origins_starter:tmp nonce\nexecute store result storage origins_starter:tmp nonce int 1 run scoreboard players get @s ocs_nonce'
@@ -179,13 +179,14 @@ scoreboard players enable @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] ocs_reques
     fn('macro/cancel','$scoreboard players set #r$(nonce) ocs_live 0')
     fn('request',f'''execute if score @s ocs_request matches 3 if score @s ocs_stage matches 0..4 if score @s ocs_nonce = @s ocs_seen run function {NS}:close
 execute if score @s ocs_request matches 4 if score @s ocs_stage matches 0..4 run function {NS}:status
+execute if score @s ocs_request matches 5 if score @s ocs_stage matches 4 run function {NS}:verify_return
 execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. run function {NS}:check''')
     fn('status','\n'.join([f'execute if score @s ocs_stage matches {i} run '+tell(s) for i,s in enumerate((
         '0: comienza en el refugio con /trigger ocs_request set 1.',
         '1: preparación. Usa /trigger ocs_request set 2 en el control.',
         '2: prueba. Confirma el siguiente control.',
         '3: combinación. Reúnete si vas en dupla.',
-        '4: trayecto confirmado; no es victoria. Puedes salir con 3.'))]))
+        '4: confirma la salida física con /trigger ocs_request set 5. Usa 3 para abandonar.'))]))
     # Untrusted players can only send a request, never issue a ticket. Nonce
     # lifetime is persisted as its own scoreboard holder for offline revocation.
     fn('close',snapshot+f'\nfunction {NS}:macro/cancel with storage origins_starter:tmp\nfunction {NS}:drop')
@@ -208,7 +209,7 @@ execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:clos
     guards=alive_nbt+' if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
     common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
-    fns=[]; admissions=[]
+    fns=[]; admissions=[]; returns=[]
     for site in rooms:
         code,realm_code,min_level=SITES[site]
         anchors=rooms[site]['anchors']
@@ -220,6 +221,8 @@ execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:clos
             return f'if block {x} {y-1} {z} {mat} if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air'
         realm=f'owz_realm={realm_code},ocs_site={code}'
         admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,gamemode=!spectator,scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
+        exit_pos=pos(anchors['return'])
+        returns.append(f'execute at @s if dimension minecraft:overworld positioned {exit_pos} {siteguard} {footprint("return")} if entity @s[distance=..2,gamemode=adventure,nbt={{OnGround:1b}},scores={{{realm},ocs_stage=4,ocs_nonce=1..}}] {guards} run return run function {NS}:record_return')
         for n,label in enumerate(STAGES):
             point=pos(anchors[label]);requested=1 if n==0 else 2
             a=2 if n==2 else 1;b=3-a
@@ -242,6 +245,11 @@ tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
 function {NS}:step/{site}/{label}''')
+    fn('verify_return',reject_dead+f'\nfunction {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'
+       +'\n'.join(returns)+'\n'+tell('Busca la salida física señalada.','yellow'))
+    fn('record_return','execute if score @s ocs_exit = @s ocs_nonce run return 0\n'
+       'scoreboard players operation @s ocs_exit = @s ocs_nonce\n'
+       +tell('Salida física registrada. No certifica una victoria.'))
     fn('authority/admit',reject_dead+'\n'+'\n'.join(admissions))
     for site in rooms:
         _,bound_realm,required_level=SITES[site]

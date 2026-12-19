@@ -82,6 +82,28 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
   await cast(GAP) // no consent retained on re-entry.
   assert.deepEqual(await readPair(),[16,16])
 
+  // Hold game ticks, queue both real player intents, then release them into one tick.
+  // The Priest was admitted first; selection order must not let the cast win.
+  await volunteer(ally)
+  const tickControl = async (action, expected) => {
+    const start=logIndex()
+    command('tick '+action)
+    await consoleLine(start,l=>l.includes(expected), 'native tick '+action)
+  }
+  try {
+    await tickControl('freeze','The game is frozen')
+    priest.bot.chat('/trigger owpy_use set 3')
+    await priest.awaiting(async () => await score(caster,'owpy_use')===3,'queued actual heal')
+    ally.bot.chat('/trigger owpy_use set 2')
+    await ally.awaiting(async () => await score(a,'owpy_use')===2,'queued actual withdrawal')
+  } finally {
+    await tickControl('unfreeze','The game is running normally')
+  }
+  await ally.awaiting(async () => await score(a,'owpy_consent')===null
+    && await score(caster,'owpy_use')===0, 'same-tick withdrawal and cast processed')
+  assert.deepEqual(await readPair(),[16,16])
+  assert.equal(await score(caster,'owpy_cool'),0)
+
   await volunteer(ally)
   await volunteer(observer)
   await cast(AMBIGUOUS)
@@ -116,6 +138,6 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
   return { realm:'Articuno',court:'Stillwing Sanctuary',role:'Priest',level:1,
     explicitVoluntaryNonPriestRecipient:true,healthBefore:[16,16],healthAfterUniqueAid:[20,16],
     noOptInRejected:true,spectatorRejectedAndConsentCleared:true,outsideCourtRejectedAndConsentCleared:true,
-    ambiguousWoundedRecipientsRejected:true,optOutResolvesAmbiguity:true,positiveHealCooldownRejected:true,
+    sameTickWithdrawalPreventsHealAndCooldown:true,ambiguousWoundedRecipientsRejected:true,optOutResolvesAmbiguity:true,positiveHealCooldownRejected:true,
     deathRevokesConsentAndArrivalProtectionBlocksInput:true,noXpAwarded:true,disarmed:true,nativeAuthenticationTested:false,bondTested:false }
 }

@@ -95,6 +95,21 @@ class CanonicalWorkshop(unittest.TestCase):
                 expected=match[0].split(' run clear @s ')[1].rsplit(' ',1)[0]
                 self.assertEqual(match[1],f'clear @s {expected} 1')
 
+    def test_field_repair_matches_issued_tool_before_any_payment(self):
+        for key,model,wear in (('frostiron_brace',423210,'owze_dur'),
+                               ('cistern_fitting',423232,'owrh_uses3')):
+            for q in (1,2,3):
+                lines=self.files[f'use/{key}/{q}'].splitlines()
+                held=next(i for i,line in enumerate(lines) if 'weapon.mainhand' in line)
+                debit=next(i for i,line in enumerate(lines) if 'run item modify entity' in line)
+                credit=next(i for i,line in enumerate(lines) if f'players add @s {wear}' in line)
+                self.assertIn(f',custom_model_data={model}] run return',lines[held])
+                self.assertLess(held,debit)
+                self.assertLess(debit,credit)
+                self.assertIn('owrp_ok matches 1 run return 0',lines[debit+1])
+        for q in (1,2,3):
+            self.assertNotIn('weapon.mainhand',self.files[f'use/reedlock_poultice/{q}'])
+
     def test_uses_genuine_stock_and_no_xp(self):
         f=''.join(self.files.values())
         self.assertIn('origins_forge:',f)

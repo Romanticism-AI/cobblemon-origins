@@ -127,3 +127,10 @@ origins_canonical_arrival objective #armed owca_gate=1, in addition to the
 independently armed/verified room controller and site flag. The baked Anvil
 save does not initialize old Lab #build owz_state. Do not mint it or substitute
 the Lab controller.
+
+After all four room steps, reach the same dungeon's physical return socket
+and use `/trigger ocs_request set 5`. The proof is the player's own nonce in
+`ocs_exit`; compare it with their current `ocs_nonce` while the attempt is active.
+This records the exit once per player and permitted run without closing a shared
+ticket. It is not a dungeon completion, a reward, or a boss victory. Request 3
+remains the manual abort; no physical exit is required to abandon a run.

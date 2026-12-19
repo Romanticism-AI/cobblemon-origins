@@ -36,11 +36,17 @@ class Aid(unittest.TestCase):
         self.assertIn('unless function '+NS+':scope run function '+NS+':clear',self.function('tick'))
 
     def test_consent_explicit_withdrawal_session_and_positive_health(self):
-        self.assertIn('owpy_use matches 1 run function '+NS+':volunteer',self.function('player'))
-        self.assertIn('owpy_use matches 2 run function '+NS+':withdraw',self.function('player'))
+        phases = self.function('tick')
+        steps = [f'execute as @a[scores={{owpy_use={code}}}] at @s if function {NS}:scope run function {NS}:{action}'
+                 for code, action in ((2,'withdraw'), (1,'volunteer'), (3,'cast'))]
+        order = [phases.index(s) for s in steps]
+        self.assertEqual(order,sorted(order))
+        self.assertLess(phases.index(f'run function {NS}:clear'),order[0])
+        self.assertLess(order[-1],phases.index(f'run function {NS}:player'))
+        self.assertNotIn(':cast',self.function('player'))
         self.assertIn('reset @s owpy_consent',self.function('withdraw'))
         recipient=self.function('recipient')
-        for proof in ('owpy_consent matches 1..','owpy_optleft = @s owpy_leave','owpy_optdeath = @s owpy_death',
+        for proof in ('owpy_use matches 2 run return 0','owpy_consent matches 1..','owpy_optleft = @s owpy_leave','owpy_optdeath = @s owpy_death',
                       ':nonpriest','owpy_hp matches 1..','owpy_hp < @s owpy_max'):
             self.assertIn(proof,recipient)
         self.assertIn('minecraft.custom:minecraft.leave_game',self.function('load'))

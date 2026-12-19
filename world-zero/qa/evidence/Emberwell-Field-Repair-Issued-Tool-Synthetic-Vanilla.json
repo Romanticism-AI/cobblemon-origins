@@ -1,0 +1,37 @@
+{
+  "schema": "origins/vanilla-workshop-issued-tool/1",
+  "runtime": "vanilla-java-1.21.1",
+  "scope": "synthetic exact Emberwell repair trigger; operator issued tools, stocked fitting and initialized wear and terrain",
+  "ordinaryLoopbackClient": true,
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "naturalAcquisitionTested": false,
+  "emittedFunctionsSha256": "3f222b21321c8ead503ef69f20c7960cf5fb7bb0409f5060d1aac50d10a91610",
+  "sourceLogSha256": "00a3a66b6d7a29a745ad0d702a51fdceff3b07a5d57be6c67a1a4a4a6497449d",
+  "fixture": {
+    "site": "Emberwell Sanctuary",
+    "input": "/trigger owrp_input set 91",
+    "fitting": "Q1 Cistern Fitting"
+  },
+  "wrongPickModel": {
+    "itemModel": 423230,
+    "initialUses": 1,
+    "finalUses": 1,
+    "initialFittings": 1,
+    "finalFittings": 1,
+    "refused": true
+  },
+  "issuedPickModel": {
+    "itemModel": 423232,
+    "initialUses": 1,
+    "finalUses": 11,
+    "initialFittings": 1,
+    "finalFittings": 0,
+    "accepted": true
+  },
+  "shutdown": {
+    "exitCode": 0,
+    "allDimensionsSaved": true,
+    "disposableWorldRemoved": true
+  }
+}

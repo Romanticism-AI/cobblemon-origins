@@ -90,7 +90,7 @@ jobs:
             priest-l4)
               proof=world-zero/qa/gameplay/fixtures/Stillwing-Canonical-Arrival-Proof.json
               echo "3d3a3cb2f405d6c983b935a2a328b9cbfe88d4619c9c22c98e3a4b964ab52317  $proof" | sha256sum --check
-              python3 world-zero/combat/private_priest_aid_talent.py --proof "$proof" --output "$d/ORIGINS-Private-Priest-L4-OFF.zip"
+              python3 world-zero/combat/private_priest_aid_talent.py --historical-replay --proof "$proof" --output "$d/ORIGINS-Private-Priest-L4-OFF.zip"
               bash world-zero/qa/gameplay/test_priest_l4_aid.sh \
                 "$d/base/ORIGINS-Private-Rehearsal.zip" "$d/ORIGINS-Private-Priest-L4-OFF.zip" \
                 "$d/$SCENARIO-evidence.json" "$d/server.jar" --accept-eula-for-this-fixture
