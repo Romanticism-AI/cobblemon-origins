@@ -731,6 +731,8 @@ jobs:
           python3 world-zero/qa/visual/check_client_gametest_capability.py "$B/mods/fabric-api-0.116.19+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-client-gametest-capability.json"
           python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
+          javac -Xlint:all -Werror -d "$B/qa-retained-wild" world-zero/wildlife/native/RetainedWildLossObservation*.java
+          java -cp "$B/qa-retained-wild" origins.nativeproof.RetainedWildLossObservationTest
           python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"
           python3 world-zero/qa/run_reedglass_headless.py \

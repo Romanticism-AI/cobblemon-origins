@@ -9,7 +9,7 @@ const ns = 'origins_canonical_drills'
 const dummy = '@e[type=minecraft:husk,tag=qa.origins_aim,limit=1]'
 const use = '/trigger owad_use set 1'
 
-export async function hunterAim({ bot, awaiting, message, command, enable, score, readDummyHealth, confirmStance }) {
+export async function hunterAim({ bot, awaiting, message, command, enable, score, readDummyHealth, confirmStance, hunterMidpoint=false }) {
   const username = bot.username
   const initialPlayerHealth = bot.health
   assert.equal(await score('#armed', 'owad_gate'), 0, 'Drill must start disarmed')
@@ -39,6 +39,25 @@ export async function hunterAim({ bot, awaiting, message, command, enable, score
 
   bot.chat('/trigger owad_use set 2')
   await message('Aim Drill · Use /trigger owad_use set 1')
+  if(hunterMidpoint) {
+    const blocker=[-1295,105,-452]
+    await moveTo([-1294.5,105,-454.9],'signed grounded diagonal stance')
+    await aim()
+    await sleep(300)
+    await enable(ns+':geometry/witness')
+    command('setblock '+blocker.join(' ')+' minecraft:stone')
+    try {
+      await sleep(400)
+      await enable(ns+':geometry/witness') // exact canonical witness still passes: not this brake.
+      bot.chat(use)
+      await message('No effect registered. Check the target, range, and line of sight.')
+      assert.equal(await readDummyHealth(dummy),20)
+      assert.equal(await score(username,'owad_hit'),0)
+    } finally {command('setblock '+blocker.join(' ')+' minecraft:air')}
+    await awaiting(async()=>await score(username,'owad_cool')===0,'ordinary blocked-shot cooldown expiry',22000)
+    await aim()
+    await sleep(300)
+  }
   bot.chat(use)
   await message('The practice target registered a hit.')
   const firstHealth = await readDummyHealth(dummy)
@@ -74,6 +93,7 @@ export async function hunterAim({ bot, awaiting, message, command, enable, score
   assert.equal(await score('#armed', 'owad_gate'), 0)
   assert.equal(await score('#baked', 'owad_gate'), 0)
   return { skill: 'Aim Drill', role: 'Hunter', roleAdoptedThroughPlayerMenu: true, level: 1,
+    ...(hunterMidpoint?{intermediateBlockerDenied:true,sameAimAfterRemovalHits:true}:{}),
     exactBakedLane: true, dummyHealth: [20, firstHealth, earlyHealth, afterRecovery, belowMinimum],
     earlyRepeatDenied: true, threeBlockRangeRejected: true,
     expiryByServerTicks: true, playerHealthUnchanged: true, disarmed: true, stageIIBondVerified: false }

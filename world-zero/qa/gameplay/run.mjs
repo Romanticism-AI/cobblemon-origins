@@ -421,6 +421,14 @@ assert.equal(mageFocusMatches,mageFocusOnly,'Mage Focus replacement requires its
 if(mageFocusOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 const mageTargetTrial=process.env.ORIGINS_MAGE_TARGET_TRIAL==='1'
 assert.ok(!mageTargetTrial||mageBurstOnly,'Mage target replacement requires focused rehearsal')
+const hunterMidpoint=process.env.ORIGINS_HUNTER_MIDPOINT_TRIAL==='1'
+if(hunterMidpoint) {
+  assert.ok(aimOnly,'Hunter midpoint pack is allowed only in its focused rehearsal')
+  requireReviewed()
+  assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+  assert.equal(createHash('sha256').update(readFileSync(input(mageFocusKey))).digest('hex'),
+    '5eae411fe07083138bf6c00da735f26e3a41ac9d0ce06ab0269a92e38ba0e9d6')
+}
 const mageDrillPackSha = mageTargetTrial?'5c54095722c7fd6ed5f3c607924db3e0c207204ed7cadddbfeedd2489271b550':'4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
 if (mageBurstOnly) {
   requireReviewed()
@@ -2018,7 +2026,7 @@ try {
       const line = await consoleLine(from, l => pattern.test(l), 'native practice husk health')
       return Number(line.match(pattern)[1])
     }
-    receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth, confirmStance })
+    receipt.checks.hunterAim = await hunterAim({ ...client, command, enable, score, readDummyHealth, confirmStance, hunterMidpoint })
     await quitBot(client.bot, client.bot.username)
   }
     const health = async name => {

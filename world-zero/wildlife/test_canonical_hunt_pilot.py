@@ -66,6 +66,15 @@ class TestPilot(unittest.TestCase):
         self.assertLess(player.index(':request'),player.index('enable @s owhe_request'))
         self.assertIn('DeathTime:0s',self.function('eligible'))
 
+    def test_bed_occupancy_only_counts_living_corporeal_visitors(self):
+        bed=self.function('bed')
+        guard=next(line for line in bed.splitlines() if 'blocked/visitors' in line)
+        self.assertIn('@a[gamemode=!spectator,nbt={DeathTime:0s},nbt=!{Health:0.0f},distance=..4]',guard)
+        self.assertNotIn('tag=',guard)
+        self.assertNotIn('scores=',guard)
+        self.assertLess(bed.index(guard),bed.index('scoreboard players set #pilot owhe_spent 1'))
+        self.assertIn('type=cobblemon:pokemon,distance=..8',bed)
+
     def test_fixture_no_hooks_or_native_commands_and_no_awards(self):
         fixture=parser_fixture(self.pack)
         self.assertFalse(any('tags/function' in p for p in fixture))

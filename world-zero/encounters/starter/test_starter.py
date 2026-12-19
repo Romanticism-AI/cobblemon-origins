@@ -25,7 +25,7 @@ class Seat:
         return self.health>0 and self.death_time==0
 
 class Trial:
-    def __init__(self):self.closed=set()
+    def __init__(self):self.closed=set();self.retired={};self.stamped=set();self.detached=set()
     def advance(self,actor,peers,stage):
         by_code={code:(realm,min_level) for code,realm,min_level in SITES.values()}
         realm,min_level=by_code[actor.site]
@@ -42,9 +42,39 @@ class Trial:
         elif actor.size!=1 or actor.role!=1:return False
         actor.stage+=1
         return True
+    def stamp(self,p):
+        seat=(p.nonce,p.role,p.person)
+        if p.stage!=4 or not p.near or not p.alive() or p.nonce in self.closed or seat in self.detached:
+            return False
+        self.stamped.add(seat)
+        return True
     def leave(self,p):
+        seat=(p.nonce,p.role,p.person)
+        if p.nonce in self.closed or seat in self.detached:return 'inactive'
+        if p.size==2 and p.stage==4:
+            if seat not in self.stamped or not p.alive():return 'stamp-first'
+            self.detached.add(seat)
+            roles=self.retired.setdefault(p.nonce,set())
+            roles.add(p.role)
+            if roles!={1,2}:return 'seat-only'
         self.closed.add(p.nonce)
         return 'unblocked'
+
+def test_paired_returns():
+    for first, second in ((1,2),(2,1)):
+        tr=Trial()
+        a=Seat('A',1,1,21,57,first,size=2,stage=4)
+        b=Seat('B',1,1,21,57,second,size=2,stage=4,near=False)
+        assert not tr.stamp(b)
+        assert tr.leave(a)=='stamp-first' and not tr.closed
+        assert tr.stamp(a) and tr.leave(a)=='seat-only'
+        assert not tr.closed and tr.leave(a)=='inactive'
+        assert tr.leave(b)=='stamp-first'
+        b.near=True
+        assert tr.stamp(b) and tr.leave(b)=='unblocked' and tr.closed=={57}
+        assert tr.stamped=={(57,first,'A'),(57,second,'B')}
+        nxt=Seat('B',1,1,22,58,1,size=2,stage=4)
+        assert tr.leave(nxt)=='stamp-first'
 
 def test_roles():
     tr=Trial()
@@ -59,7 +89,7 @@ def test_roles():
     assert tr.advance(b,[a],2)
     assert tr.advance(a,[b],3)
     assert not tr.advance(a,[b],4)
-    assert tr.leave(a)=='unblocked' and not tr.advance(b,[a],3)
+    assert tr.leave(a)=='stamp-first' and not tr.advance(b,[a],3)
     assert tr.advance(m,[],0)  # other realm/site unaffected by cancelled Articuno ticket
     m2=Seat('M2',2,2,42,25,1)
     assert tr.advance(m2,[],0)
@@ -186,6 +216,20 @@ def test_pack(actual=None):
         close=(root/'close.mcfunction').read_text()
         assert 'Health' not in close and 'DeathTime' not in close
         assert 'function origins_starter:macro/cancel ' in close
+        assert 'return run function origins_starter:leave' in dispatch
+        leave=(root/'leave.mcfunction').read_text()
+        assert all(x in leave for x in ('ocs_stage matches 4','ocs_size matches 2',
+             'ocs_exit = @s ocs_nonce','ocs_nonce = @s ocs_seen',life,'ocs_deaths = @s ocs_dm',
+             'return run function origins_starter:release_pair_seat'))
+        assert leave.endswith('function origins_starter:close\n')
+        release=(root/'release_pair_seat.mcfunction').read_text()
+        assert 'function origins_starter:authority/read' in release
+        assert 'execute if score #retired ocs_ctl matches 1 run return run function origins_starter:close' in release
+        assert 'function origins_starter:clear_seat' in release
+        macro=(root/'macro/retire_pair_seat.mcfunction').read_text()
+        assert '#r$(nonce)_1 ocs_ret matches 1 if score #r$(nonce)_2 ocs_ret matches 1 run return 1' in macro
+        assert 'ocs_live' not in macro and 'ocs_exit' not in release
+        assert 'ocj_' not in (root/'clear_seat.mcfunction').read_text()
 
         assert not any(any(bad in f.read_text() for bad in ('experience add','native-victory','setblock','fill ~','tp @')) for f in root.rglob('*.mcfunction'))
         assert not json.loads((d/'room-contract.json').read_text())['liveAuthority']
@@ -225,5 +269,5 @@ def test_pack(actual=None):
             else:raise AssertionError('guessed location compiled')
 
 if __name__=='__main__':
-    test_roles();test_lethal_tick();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    test_roles();test_paired_returns();test_lethal_tick();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
     print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')

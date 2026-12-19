@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import combinations_with_replacement
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from stillwing_economy import snbt_string
@@ -57,6 +58,9 @@ def build(sites=()):
     def fn(k,*ls):f[k]='\n'.join(ls)+'\n'
     keys='id mining uses owner lock last due hits now delta q swing count okay work'.split()
     fn('load',*[f'scoreboard objectives add {O+k} '+('trigger' if k=='work' else 'dummy') for k in keys],add('id',0,'#next'),setv('now',10,'#step'))
+    articuno=any(realm=='Articuno' for realm,_,_ in sites)
+    if articuno:
+        f['load']+=''.join(f'scoreboard objectives add owzf_recover{q} dummy\n' for q in (1,2,3))
     work=[]; install=[]
     for realm,forge,nodes in sites:
         r=REALMS[realm]
@@ -70,6 +74,31 @@ def build(sites=()):
         zone=f'x={forge[0]+.5},y={forge[1]},z={forge[2]+.5},distance=..4,scores={{owz_realm={r}}}'
         if realm=='Articuno':
             work.append(f'execute if entity @s[{zone}] if score @s owzf_work matches 4 if score @s om_paid matches 1 if score @s owzc_level matches 3.. run '+call('qualify'))
+            # A qualified miner with mixed leftover grades can fund maintenance,
+            # but this explicit recovery order always discards quality to Q1.
+            work.append(f'execute if entity @s[tag=owzf.qualified,{zone}] if score @s owzf_work matches 8 run '+call('smelt/frostiron_recovery'))
+            selectors={q:f'minecraft:raw_iron[custom_model_data=423213,custom_data={{origins_forge:{{realm:1,quality:{q},ore:1b}}}}]' for q in (1,2,3)}
+            pairs=list(combinations_with_replacement(selectors,2))
+            route=[
+                'execute unless score @s owzf_mining matches 1.. run return 0',
+                'execute unless score @s owzf_id matches 1.. run return 0',
+                'execute unless score @s owzf_uses matches 0..2 run return run '+say('Recovery smelting is for a Moraine Pick with fewer than three uses.'),
+                'execute unless items entity @s weapon.mainhand minecraft:stone_pickaxe[custom_model_data=423215,custom_data={origins_forge:{tier:2}}] run return run '+say('Hold the Moraine Pick.'),
+            ]
+            for q,selector in selectors.items():
+                route.append(f'execute store result score @s owzf_recover{q} run clear @s {selector} 0')
+            for a,b in pairs:
+                condition=(f'if score @s owzf_recover{a} matches 2..' if a==b else
+                           f'if score @s owzf_recover{a} matches 1.. if score @s owzf_recover{b} matches 1..')
+                route.append(f'execute {condition} run return run '+call(f'smelt/recovery/{a}{b}'))
+                costs=((a,2),) if a==b else ((a,1),(b,1))
+                fn(f'smelt/recovery/{a}{b}',
+                   f'execute unless function {N}:space run return run '+say('Make room for the finished ingot. Nothing spent.'),
+                   'execute store success score @s owzf_okay run '+give('iron_ingot',1,1,'Frostiron Ingot Q1','ingot'),
+                   'execute unless score @s owzf_okay matches 1 run return 0',
+                   *(f'clear @s {selectors[q]} {n}' for q,n in costs),
+                   say('Recovery smelt: two Frostiron Ore spent for one Q1 Ingot. Use order 5 to repair.'))
+            fn('smelt/frostiron_recovery',*route,say('Need two genuine Frostiron Ore of any grades. Nothing spent.'))
         for q in (1,2,3):
             work.append(f'execute if entity @s[tag=owzf.qualified,{zone}] if score @s owzf_work matches {4+q} run '+call(f'repair/{r}/{q}'))
             stock=f'minecraft:iron_ingot[custom_data~{{origins_forge:{{realm:{r},quality:{q},ingot:1b}}}}]'
@@ -128,7 +157,8 @@ def build(sites=()):
        'execute store success score @s owzf_okay run give @s '+PICK_STACK+' 1',
        'execute unless score @s owzf_okay matches 1 run return 0',setv('uses',18),
        'tag @s add owzf.qualified',add('id',1,'#next'),op('@s','id','=','#next','id'),setv('mining',1),setv('swing',0),
-       say('Earned Mining Tier II: Moraine Pick delivered. Shape quality-matched ingots and maintain the pick here.'))
+       say('Earned Mining Tier II: Moraine Pick delivered. Shape quality-matched ingots and maintain the pick here.'+
+           (' If stranded below three uses, recovery smelt: /trigger owzf_work set 8 (two ores for one Q1 Ingot).' if articuno else '')))
     return f
 
 def main():

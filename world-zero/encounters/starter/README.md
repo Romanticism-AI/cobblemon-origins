@@ -148,3 +148,15 @@ salida no acumula créditos. La ausencia de marca no cierra ninguna ruta.
 
 Esto no es victoria, derrota Alfa, condición de desbloqueo, XP o recompensa.
 No se infieren marcas de registros antiguos sin identificador de recinto.
+
+### Cerrar un regreso de pareja
+
+Después de la combinación, cada integrante vuelve a la salida física y
+registra su propia posición con `/trigger ocs_request set 5`. A partir de
+ese momento `/trigger ocs_request set 3` libera su turno, sin quitarle al
+otro integrante su tiempo para volver y confirmar. Cerrar antes de
+registrar la propia posición en etapa 4 muestra la instrucción en vez de
+anular la pareja. Cuando salen los dos roles del mismo ticket, éste se
+cierra. Antes de la etapa 4, cancelar sigue cerrando el intento compartido;
+expirar, morir o perder la autoridad siguen invalidándolo como antes.
+Nada de esto acredita jefes, paga recompensas o cambia el retorno físico.

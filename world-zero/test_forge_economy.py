@@ -1,5 +1,7 @@
 import hashlib
 import json
+from itertools import product
+import re
 from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
@@ -42,6 +44,37 @@ class ForgeTests(unittest.TestCase):
             with self.assertRaises(ValueError):placements(manifest,file)
             manifest['voxel_sha256']='forged'
             with self.assertRaises(ValueError):placements(manifest,file)
+
+    def test_recovery_spends_the_two_lowest_authentic_ore_and_never_upgrades(self):
+        f=build([('Articuno',(2,10,8),[])])
+        route=f['smelt/frostiron_recovery']
+        self.assertIn('tag=owzf.qualified,x=2.5,y=10,z=8.5,distance=..4,scores={owz_realm=1}] if score @s owzf_work matches 8',f['player'])
+        self.assertIn('owzf_uses matches 0..2',route)
+        self.assertIn('weapon.mainhand minecraft:stone_pickaxe[custom_model_data=423215,custom_data={origins_forge:{tier:2}}]',route)
+        for q in (1,2,3):
+            self.assertIn(f'owzf_recover{q} run clear @s minecraft:raw_iron[custom_model_data=423213,custom_data={{origins_forge:{{realm:1,quality:{q},ore:1b}}}}] 0',route)
+        branches=[]
+        for line in route.splitlines():
+            if 'run return run function' in line:
+                branches.append((re.findall(r'owzf_recover([1-3]) matches ([12])\.\.',line),line.rsplit(':',1)[1]))
+        for counts in product(range(4),repeat=3):
+            grades=[str(q) for q,n in enumerate(counts,1) for _ in range(n)]
+            hit=next((name for tests,name in branches if all(counts[int(q)-1]>=int(n) for q,n in tests)),None)
+            if len(grades)<2:
+                self.assertIsNone(hit)
+                continue
+            expected=''.join(grades[:2])
+            self.assertEqual(hit,'smelt/recovery/'+expected)
+            effect=f[hit]
+            self.assertLess(effect.index(':space'),effect.index('run give @s'))
+            self.assertEqual(effect.count('run give @s'),1)
+            self.assertIn('minecraft:iron_ingot[custom_model_data=423214,custom_data={origins_forge:{realm:1,quality:1,ingot:1b}}',effect)
+            self.assertLess(effect.index('owzf_okay matches 1'),effect.index('clear @s'))
+            debit=re.findall(r'quality:([1-3]),ore:1b\}\}\] ([12])',effect)
+            self.assertEqual(''.join(q*int(n) for q,n in debit),expected)
+            self.assertNotIn('owzf_uses',effect)
+        self.assertNotIn('smelt/frostiron_recovery',build())
+        self.assertNotIn('smelt/frostiron_recovery',build([('Zapdos',(2,10,8),[])]))
 
     def test_claim_and_persistence_are_shared_not_per_player_resources(self):
         f=build()

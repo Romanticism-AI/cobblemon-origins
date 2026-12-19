@@ -13,3 +13,15 @@ Realm integrations may only expose `origins_forge:qualify` after an approved pro
 At Hangingwater Forge, `owzf_work 4` now issues one **Moraine Pick** (18 working uses) if the player finished the Moraine encounter and reached training level 3. Orders 1–3 smelt two exactly matching ore to one ingot; orders 5–7 spend one matching ingot to restore 8/10/12 pick uses, capped at 18. These are local candidate values, not a regionwide drop table, combat bonus or currency addition. Frostiron is CMD 423213 ore / 423214 ingot; tool CMD 423215. No cross-realm pick or progression integration is enabled in this Articuno slice.
 
 The actual Hangingwater anchor set is `world-zero/articuno/hangingwater-forge-anchors.json`. It references three exposed real iron-ore voxels at Frostiron Cut and the real blast furnace next to the forge player stand. The independent builder checks clearance, stand-to-vein adjacency, exposed top/side faces and path from the exact Stillwing spawn before embedding placements. This data remains specific to Articuno, a private 4–6 candidate, and not a claim of live server gameplay.
+
+### Recovery smelt (private Articuno only)
+
+When a qualified miner has an issued Moraine Pick in the main hand with
+0–2 working uses, order `/trigger owzf_work set 8` at Hangingwater Forge
+converts two genuine Frostiron Ore of any grades into one Q1 Frostiron
+Ingot, spending the lowest grades first. The player explicitly chooses the
+downgrade rather than losing grade on ordinary orders 1–3. Order 5 remains
+the actual paid repair. Insufficient ore or inventory capacity leaves both
+pieces and wear unchanged. Training-tag stock, foreign ore and wrong item
+models cannot pay. This does not create ore or help a player who has fewer
+than two genuine ores and no usable ingot. The dormant default remains inert.

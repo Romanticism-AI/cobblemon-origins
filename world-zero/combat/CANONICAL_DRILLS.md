@@ -156,3 +156,12 @@ for the missing/ambiguous/wrong-position target cases. The normal wall,
 range, and cooldown controls still apply. This is the unmodified Mojang
 game runtime with staged practice targets, not Cobblemon targeting, Bond
 or visual verification.
+
+The optional [Hunter midpoint replay](../qa/evidence/Frostpine-Hunter-Midpoint-Block-Vanilla.json)
+keeps Aim Drill's original hit stations, power, minimum range and recovery,
+and adds the loaded/passable check halfway between adjacent stations.
+The real private Vanilla client no longer hit through the selected diagonal
+obstruction; removing that exact test block restored the hit. Below-minimum
+range and immediate repeat refusals still applied. Sampling more often
+does not prove continuous, hitbox-exact line of sight; no native Pokémon,
+authenticated client or production activation is claimed.

@@ -6,7 +6,7 @@ import sqlite3
 import unittest
 from uuid import UUID
 
-from canonical_drop_evidence_gate import End, Start
+from canonical_drop_evidence_gate import End, RetainedWildEnd, Start
 from canonical_drop_outbox import Conflict, Plan, Receipt, _Outbox
 from canonical_drop_spawn_ledger import _SpawnLedger, open_spawn_ledger
 from canonical_drop_tables import Species, claim_identity
@@ -129,6 +129,95 @@ class TestLedger(unittest.TestCase):
         generic.stage(replace(plan,claim='f'*64))
         self.assertEqual(self.consume(ledger,start,end,plan),'pending')
         self.assertEqual(self.open().lease(0).claim,plan.claim)
+
+    def withdrawn(self, start, outcome='PLAYER_WITHDREW'):
+        return RetainedWildEnd(start.battle,start.participant,start.binding.specimen,
+                               start.binding.world,outcome,True,True,True,True)
+
+    def test_surviving_wild_can_be_fought_again_but_original_battle_never_grants(self):
+        q,binding,start,end,plan=self.setup_encounter()
+        self.assertTrue(q.reserve(start))
+        unpaid=self.withdrawn(start)
+        self.assertTrue(q.release_unpaid(start,unpaid))
+        fresh=self.open()
+        self.assertIsNone(fresh.managed_target_snapshot(binding.specimen).battle)
+        self.assertIsNone(fresh.lease(10))
+        with self.assertRaises(Conflict):
+            fresh.reserve(start)
+        with self.assertRaises(Conflict):
+            self.consume(fresh,start,end,plan)
+        again=replace(start,battle=UUID(int=8),participant=UUID(int=9))
+        self.assertTrue(fresh.reserve(again))
+        self.assertFalse(q.release_unpaid(start,unpaid))
+        self.assertEqual(q.managed_target_snapshot(binding.specimen).battle,again.battle)
+        victory=replace(end,battle=again.battle,participant=again.participant)
+        next_plan=replace(plan,claim=claim_identity(again.battle,binding.specimen),recipient=again.participant)
+        self.assertEqual(self.consume(fresh,again,victory,next_plan),'pending')
+        self.assertEqual(q.lease(10).claim,next_plan.claim)
+        self.assertEqual(q.db.execute('SELECT count(*) FROM claims').fetchone(),(1,))
+
+    def test_unpaid_exit_requires_exact_original_authoritative_terminal_state(self):
+        q,binding,start,_,_=self.setup_encounter()
+        q.reserve(start)
+        unpaid=self.withdrawn(start,'PLAYER_DEFEATED')
+        for invalid in (None,replace(unpaid,outcome='CAPTURE'),replace(unpaid,outcome='TIMEOUT'),
+                        replace(unpaid,pvw=False),replace(unpaid,native_battle_ended=False),
+                        replace(unpaid,original_alive_unowned_base=False),
+                        replace(unpaid,original_not_in_battle=False),
+                        replace(unpaid,world='other-world'),
+                        replace(unpaid,participant=UUID(int=99)),replace(unpaid,original_specimen=UUID(int=99))):
+            with self.assertRaises(ValueError):
+                q.release_unpaid(start,invalid)
+            self.assertEqual(q.managed_target_snapshot(binding.specimen).battle,start.battle)
+            self.assertIsNone(q.lease(0))
+        self.assertTrue(q.release_unpaid(start,unpaid))
+
+    def test_retired_battle_cannot_reserve_another_specimen_or_clear_a_new_battle(self):
+        q,binding,start,_,_=self.setup_encounter()
+        q.reserve(start)
+        q.release_unpaid(start,self.withdrawn(start))
+        other=q.assign(UUID(int=30),binding.world,binding.realm,self.native,base_wild_original=True)
+        with self.assertRaises(Conflict):
+            q.reserve(replace(start,binding=other))
+        with self.assertRaises(Conflict):
+            q.release_unpaid(start,self.withdrawn(start,'PLAYER_DEFEATED'))
+        self.assertIsNone(q.managed_target_snapshot(other.specimen).battle)
+
+    def test_failure_between_retirement_and_release_rolls_back_both(self):
+        q,binding,start,end,plan=self.setup_encounter()
+        q.reserve(start)
+        q.db.execute("""CREATE TRIGGER fail_release BEFORE UPDATE OF battle ON drop_spawns
+                        WHEN NEW.battle IS NULL BEGIN SELECT RAISE(ABORT,'forced unpaid release'); END""")
+        with self.assertRaisesRegex(sqlite3.IntegrityError,'forced unpaid release'):
+            q.release_unpaid(start,self.withdrawn(start))
+        fresh=self.open()
+        self.assertEqual(fresh.managed_target_snapshot(binding.specimen).battle,start.battle)
+        self.assertEqual(fresh.db.execute('SELECT count(*) FROM retired_unpaid_drop_battles').fetchone(),(0,))
+        self.assertEqual(self.consume(fresh,start,end,plan),'pending')
+        with self.assertRaises(Conflict):
+            q.release_unpaid(start,self.withdrawn(start))
+
+    def test_even_empty_staged_roll_prevents_unpaid_release(self):
+        q,binding,start,end,plan=self.setup_encounter()
+        q.reserve(start)
+        self.assertEqual(self.consume(q,start,end,replace(plan,items=())),'empty')
+        with self.assertRaises(Conflict):
+            self.open().release_unpaid(start,self.withdrawn(start))
+        self.assertTrue(q.managed_target_snapshot(binding.specimen).has_staged_claim)
+
+    def test_concurrent_unpaid_calls_retire_only_once(self):
+        q,binding,start,_,_=self.setup_encounter()
+        q.reserve(start)
+        def operation(_):
+            local=_SpawnLedger(self.path)
+            try:
+                return local.release_unpaid(start,self.withdrawn(start))
+            finally:
+                local.close()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(operation,(1,2))),[False,True])
+        self.assertIsNone(q.managed_target_snapshot(binding.specimen).battle)
+        self.assertIsNone(q.lease(999))
 
 if __name__=='__main__':
     unittest.main()

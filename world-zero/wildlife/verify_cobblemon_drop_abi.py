@@ -9,17 +9,18 @@ SIGNATURES = {
     'api.events.CobblemonEvents': ('BATTLE_STARTED_POST;', 'BATTLE_ENDED;', 'POKEMON_CAPTURED;'),
     'api.events.battles.BattleStartedEvent$Post': ('getBattle();',),
     'api.events.battles.BattleEndedEvent': ('getBattle();', 'getResult();', 'isPvW();', 'getWasCapture();',
-                                          'getWasForfeit();', 'getWasFled();', 'getWasStopped();'),
+                                          'getWasForfeit();', 'getWasFled();', 'getWasStopped();', 'getForfeitedBy();'),
     'api.battles.model.BattleEndResult': ('VICTORY;', 'CAPTURE;', 'FORFEIT;', 'FLED;', 'STOPPED;'),
-    'api.battles.model.PokemonBattle': ('isPvW();','getBattleId();','getActors();','getWinners();','getLosers();'),
+    'api.battles.model.PokemonBattle': ('isPvW();','getBattleId();','getActors();','getWinners();','getLosers();','getEnded();'),
+    'battles.BattleRegistry': ('getBattle(java.util.UUID);','closeBattle('),
     'api.battles.model.actor.BattleActor': ('getUuid();', 'getPokemonList();'),
     'battles.actor.PlayerBattleActor': ('class_3222 getEntity();','getPlayerUUIDs();'),
     'battles.actor.PokemonBattleActor': ('PokemonEntity getEntity();', 'getPokemon();'),
     'battles.pokemon.BattlePokemon': ('getOriginalPokemon();', 'getUuid();', 'getHealth();',
                                       'getFacedOpponents();', 'getFaintedAt();'),
-    'pokemon.Pokemon': ('getUuid();','getOwnerUUID();','getOriginalTrainerType();','getSpecies();','getForm();'),
+    'pokemon.Pokemon': ('getUuid();','getOwnerUUID();','getOriginalTrainerType();','getSpecies();','getForm();','getCurrentHealth();'),
     'pokemon.Species': ('getResourceIdentifier();','getStandardForm();'),
-    'entity.pokemon.PokemonEntity': ('isBattleClone();','getPokemon();'),
+    'entity.pokemon.PokemonEntity': ('isBattleClone();','getPokemon();','getBattleId();','isBattling();'),
     'api.events.pokemon.PokemonCapturedEvent': ('getPokemon();', 'getPlayer();', 'getPokeBallEntity();'),
     'entity.pokeball.EmptyPokeBallEntity': ('PlayerPartyStore.add:', 'CobblemonEvents.POKEMON_CAPTURED:'),
     'api.reactive.SimpleObservable': ('subscribe(java.util.function.Consumer<T>);','unsubscribe('),
@@ -43,7 +44,16 @@ def verify(jar, javap):
                     or 'CobblemonEvents.BATTLE_ENDED:' not in ending
                     or 'BattleEndedEvent."<init>":' not in ending):
                 raise ValueError('unexpected native battle identity or end event')
-            hits += 4
+            success_order=('Field ended:Z','CobblemonEvents.BATTLE_ENDED:',
+                           'EventObservable.emit:', 'BattleRegistry.closeBattle:')
+            if any(token not in ending for token in success_order) or sorted(ending.index(token) for token in success_order) != [ending.index(token) for token in success_order]:
+                raise ValueError('native end event must precede registry close')
+            hits += 8
+        if name == 'battles.BattleRegistry':
+            closing = output.split('public static final void closeBattle(',1)[1].split('getBattle(java.util.UUID);',1)[0]
+            if 'getBattleId:' not in closing or 'ConcurrentHashMap.remove:' not in closing:
+                raise ValueError('native close must remove the exact battle UUID')
+            hits += 2
         if name == 'battles.pokemon.BattlePokemon':
             uuid = output.split('java.util.UUID getUuid();',1)[1].split('public final int getHealth();',1)[0]
             if 'Field effectedPokemon:' not in uuid or 'Pokemon.getUuid:' not in uuid:

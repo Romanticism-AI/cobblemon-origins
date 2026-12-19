@@ -39,11 +39,42 @@ class End:
     faced: bool
 
 
+@dataclass(frozen=True)
+class RetainedWildEnd:
+    """Trusted observation: the same original survives a final, unpaid PvW result.
+
+    The future native observer must resolve the original still-loaded entity
+    and its current battle ownership after an authoritative end event. A
+    disconnect, time limit, server restart, capture or missing entity is not
+    sufficient. This record is not a network input or an assertion by the player.
+    """
+    battle: UUID
+    participant: UUID
+    original_specimen: UUID
+    world: str
+    outcome: str
+    pvw: bool
+    original_alive_unowned_base: bool
+    native_battle_ended: bool
+    original_not_in_battle: bool
+
+
+def inspect_unpaid_end(start: Start, end: RetainedWildEnd, current: Binding) -> None:
+    if (type(start) is not Start or type(end) is not RetainedWildEnd or type(current) is not Binding
+            or start.binding != current or current.base_form is not True
+            or (end.battle,end.participant,end.original_specimen,end.world) !=
+               (start.battle,start.participant,current.specimen,current.world)
+            or end.outcome not in ('PLAYER_WITHDREW','PLAYER_DEFEATED')
+            or any(v is not True for v in (start.pvw,end.pvw,end.original_alive_unowned_base,
+                                            end.native_battle_ended,end.original_not_in_battle))):
+        raise ValueError('missing reviewed final unpaid native encounter evidence')
+
+
 def inspect_pair(start: Start | None, end: End, current: Binding | None,
                  profile: Species, won_in_current_instance: bool) -> Binding:
     """Validate comparison only. A caller must obtain every argument from trusted server state."""
     fail = ValueError('missing reviewed current native encounter evidence')
-    if start is None or current is None or current != start.binding:
+    if type(start) is not Start or type(end) is not End or type(current) is not Binding or current != start.binding:
         raise fail
     identities = (start.battle,start.participant,current.specimen,current.encounter)
     if (any(not isinstance(x,UUID) or x.int == 0 for x in identities) or len(set(identities)) != 4

@@ -98,9 +98,12 @@ def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_f
     terrain=refuse('terrain','Frostpine: the bed is not loaded or its footing changed. No attempt was used.')
     visitors=refuse('visitors','Frostpine: ask visitors to step away from the bed, then try again. No attempt was used.')
     occupied=refuse('occupied','Frostpine: a Pokémon is already near the bed. Wait and try again. No attempt was used.')
+    # A camera or a corpse cannot intersect the spawn. Every living corporeal
+    # player still blocks it, regardless of realm, mode, or pilot opt-in.
+    visitors_in_bed='@a[gamemode=!spectator,nbt={DeathTime:0s},nbt=!{Health:0.0f},distance=..4]'
     fn('bed',guard(f'function {NS}:eligible'),guard('score @s owhe_request matches 1'),
        *(line.removesuffix('return 0')+terrain for line in footprint(proof['pins'][1:])),
-       f'execute positioned {x+.5} {y} {z+.5} if entity @a[distance=..4] run {visitors}',
+       f'execute positioned {x+.5} {y} {z+.5} if entity {visitors_in_bed} run {visitors}',
        f'execute positioned {x+.5} {y} {z+.5} if entity @e[type=cobblemon:pokemon,distance=..8] run {occupied}',
        'scoreboard players set #pilot owhe_spent 1',
        'scoreboard players set #pilot owhe_result -1',

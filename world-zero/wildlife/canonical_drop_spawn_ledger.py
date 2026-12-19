@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from canonical_drop_evidence_gate import Binding, End, Start, inspect_pair
+from canonical_drop_evidence_gate import Binding, End, RetainedWildEnd, Start, inspect_pair, inspect_unpaid_end
 from canonical_drop_outbox import Conflict, Plan, _Outbox
 from canonical_drop_tables import Species, claim_identity
 
@@ -33,6 +33,12 @@ class _SpawnLedger(_Outbox):
            battle TEXT UNIQUE, participant TEXT, staged_claim TEXT UNIQUE REFERENCES claims(claim),
            CHECK ((battle IS NULL)=(participant IS NULL)),
            CHECK (staged_claim IS NULL OR battle IS NOT NULL)
+        )''')
+        self.db.execute('''CREATE TABLE IF NOT EXISTS retired_unpaid_drop_battles(
+            battle TEXT PRIMARY KEY,
+            encounter TEXT NOT NULL REFERENCES drop_spawns(encounter),
+            participant TEXT NOT NULL,
+            outcome TEXT NOT NULL CHECK(outcome IN ('PLAYER_WITHDREW','PLAYER_DEFEATED'))
         )''')
 
     def stage(self, plan: Plan) -> str:
@@ -105,6 +111,8 @@ class _SpawnLedger(_Outbox):
             if current != start.binding or start.pvw is not True or len({
                 battle,participant,current.specimen.hex,current.encounter.hex}) != 4:
                 raise Conflict('managed start does not match durable binding')
+            if self.db.execute('SELECT 1 FROM retired_unpaid_drop_battles WHERE battle=?',(battle,)).fetchone():
+                raise Conflict('final unpaid battle cannot reserve another encounter')
             if held_battle is not None:
                 if (battle,participant) != (held_battle,held_player):
                     raise Conflict('encounter already reserved; no change of battle or participant permitted')
@@ -113,6 +121,35 @@ class _SpawnLedger(_Outbox):
                 raise Conflict('battle already bound to a managed encounter')
             self.db.execute('UPDATE drop_spawns SET battle=?,participant=? WHERE encounter=?',
                             (battle,participant,current.encounter.hex))
+        return True
+
+    def release_unpaid(self, start: Start, end: RetainedWildEnd) -> bool:
+        """Atomically retire one final unpaid battle, leaving its surviving specimen available.
+
+        Never clears a newer reservation on replay and never issues an item.
+        Only a future reviewed native host can supply the required observation.
+        """
+        battle, participant = self._uuid(start.battle), self._uuid(start.participant)
+        with self._txn():
+            current, held_battle, held_player, staged = self._read(start.binding.specimen)
+            inspect_unpaid_end(start,end,current)
+            expected=(current.encounter.hex,participant,end.outcome)
+            previous=self.db.execute(
+                'SELECT encounter,participant,outcome FROM retired_unpaid_drop_battles WHERE battle=?',
+                (battle,)).fetchone()
+            if previous is not None:
+                if previous!=expected or held_battle==battle:
+                    raise Conflict('retired unpaid result no longer matches immutable history')
+                return False
+            if (held_battle,held_player)!=(battle,participant) or staged is not None:
+                raise Conflict('no exact unpaid reservation to release')
+            self.db.execute('INSERT INTO retired_unpaid_drop_battles VALUES(?,?,?,?)',(battle,*expected))
+            changed=self.db.execute(
+                """UPDATE drop_spawns SET battle=NULL, participant=NULL
+                   WHERE encounter=? AND battle=? AND participant=? AND staged_claim IS NULL""",
+                 (current.encounter.hex,battle,participant)).rowcount
+            if changed!=1:
+                raise Conflict('exact unpaid release did not clear one reservation')
         return True
 
     def consume(self, start: Start, end: End, profile: Species, plan: Plan,

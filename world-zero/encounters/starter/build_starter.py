@@ -175,7 +175,7 @@ def build(out,rooms,*,verified=False,hooks=False):
                                 'liveAuthority':False,'nativeVictory':False,'rooms':rooms})
     for n in ('load','tick'):js(f'data/minecraft/tags/function/{n}.json',{'values':[f'{NS}:{n}'] if hooks else []})
     objs=('ctl','clock','nonce','group','size','site','role','level','exp','stage','seen',
-          'bg','bz','bs','br','bw','min','dm','live','exit')
+          'bg','bz','bs','br','bw','min','dm','live','exit','ret')
     fn('load','\n'.join([*(f'scoreboard objectives add ocs_{s} dummy' for s in objs),
             'scoreboard objectives add ocs_request trigger','scoreboard objectives add ocs_journal trigger',
             'scoreboard objectives add ocs_deaths deathCount',
@@ -195,7 +195,11 @@ scoreboard players reset @a[scores={{ocs_journal=..-1}}] ocs_journal''')
     fn('macro/read','$execute if score #r$(nonce) ocs_live matches 1 run scoreboard players set #alive ocs_ctl 1')
     fn('macro/admit','$execute unless score #r$(nonce) ocs_live matches 0..1 run scoreboard players set #r$(nonce) ocs_live 1')
     fn('macro/cancel','$scoreboard players set #r$(nonce) ocs_live 0')
-    fn('request',f'''execute if score @s ocs_request matches 3 if score @s ocs_stage matches 0..4 if score @s ocs_nonce = @s ocs_seen run function {NS}:close
+    fn('macro/retire_pair_seat','''$execute if score @s ocs_role matches 1 run scoreboard players set #r$(nonce)_1 ocs_ret 1
+$execute if score @s ocs_role matches 2 run scoreboard players set #r$(nonce)_2 ocs_ret 1
+$execute if score #r$(nonce)_1 ocs_ret matches 1 if score #r$(nonce)_2 ocs_ret matches 1 run return 1
+return 0''')
+    fn('request',f'''execute if score @s ocs_request matches 3 if score @s ocs_stage matches 0..4 if score @s ocs_nonce = @s ocs_seen run return run function {NS}:leave
 execute if score @s ocs_request matches 4 if score @s ocs_stage matches 0..4 run function {NS}:status
 execute if score @s ocs_request matches 5 if score @s ocs_stage matches 4 run function {NS}:verify_return
 execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. run function {NS}:check''')
@@ -204,12 +208,13 @@ execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. r
         '1: preparación. Usa /trigger ocs_request set 2 en el control.',
         '2: prueba. Confirma el siguiente control.',
         '3: combinación. Reúnete si vas en dupla.',
-        '4: confirma la salida física con /trigger ocs_request set 5. Usa 3 para abandonar.'))]))
+        '4: confirma tu salida con /trigger ocs_request set 5. Luego usa 3 para cerrar tu turno.'))]))
     # Untrusted players can only send a request, never issue a ticket. Nonce
     # lifetime is persisted as its own scoreboard holder for offline revocation.
     fn('close',snapshot+f'\nfunction {NS}:macro/cancel with storage origins_starter:tmp\nfunction {NS}:drop')
-    fn('drop','\n'.join([*(f'scoreboard players reset @s ocs_{k}' for k in ('nonce','group','size','site','role','level','exp','stage','bg','bz','bs','br','bw','min','dm')),
-                         tell('Intento cerrado. El camino de regreso sigue libre.','yellow')]))
+    fn('clear_seat','\n'.join(f'scoreboard players reset @s ocs_{k}' for k in
+                             ('nonce','group','size','site','role','level','exp','stage','bg','bz','bs','br','bw','min','dm')))
+    fn('drop',f'function {NS}:clear_seat\n'+tell('Intento cerrado. El camino de regreso sigue libre.','yellow'))
     # Health can reach zero before the native DeathTime/death scoreboard update.
     alive_nbt='if entity @s[nbt={DeathTime:0s}] unless entity @s[nbt={Health:0.0f}]'
     reject_dead=('execute unless entity @s[nbt={DeathTime:0s}] run return 0\n'
@@ -225,6 +230,16 @@ execute unless score @s owz_realm = @s ocs_bw run return run function {NS}:close
 execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close
 execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:close''')
     guards=alive_nbt+' if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
+    fn('leave',f'''execute if score @s ocs_stage matches 4 if score @s ocs_size matches 2 if score @s ocs_role matches 1..2 if score @s ocs_exit = @s ocs_nonce {guards} run return run function {NS}:release_pair_seat
+execute if score @s ocs_stage matches 4 if score @s ocs_size matches 2 run return run {tell('En pareja, confirma primero tu propia salida con /trigger ocs_request set 5.','yellow')}
+function {NS}:close''')
+    fn('release_pair_seat',f'''function {NS}:authority/read
+execute unless score #alive ocs_ctl matches 1 run return run function {NS}:drop
+scoreboard players set #retired ocs_ctl 0
+execute store result score #retired ocs_ctl run function {NS}:macro/retire_pair_seat with storage origins_starter:tmp
+execute if score #retired ocs_ctl matches 1 run return run function {NS}:close
+function {NS}:clear_seat
+'''+tell('Tu salida quedó registrada. El otro integrante conserva su turno para confirmar la suya.'))
     common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
     fns=[]; admissions=[]; returns=[]
