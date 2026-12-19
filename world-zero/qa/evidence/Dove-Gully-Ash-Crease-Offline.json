@@ -1,0 +1,336 @@
+{
+  "addedBlocks": 134676,
+  "addedChunks": 63,
+  "addedColumns": 14964,
+  "ashCreaseFootprint": {
+    "approachVisualReview": "Continuous low cut at floor; approach does not read as a distinct hunt. Keep dormant.",
+    "containedVistas": [
+      [
+        [
+          -1610,
+          83,
+          883
+        ],
+        6.5,
+        "terracotta"
+      ],
+      [
+        [
+          -1608,
+          83,
+          888
+        ],
+        9.815,
+        "calcite"
+      ],
+      [
+        [
+          -1607,
+          83,
+          901
+        ],
+        20.207,
+        "terracotta"
+      ],
+      [
+        [
+          -1617,
+          83,
+          901
+        ],
+        17.5,
+        "calcite"
+      ],
+      [
+        [
+          -1624,
+          83,
+          894
+        ],
+        13.0,
+        "terracotta"
+      ],
+      [
+        [
+          -1624,
+          83,
+          887
+        ],
+        7.506,
+        "terracotta"
+      ],
+      [
+        [
+          -1622,
+          83,
+          883
+        ],
+        4.5,
+        "terracotta"
+      ],
+      [
+        [
+          -1621,
+          83,
+          880
+        ],
+        5.0,
+        "terracotta"
+      ],
+      [
+        [
+          -1621,
+          83,
+          876
+        ],
+        7.506,
+        "terracotta"
+      ],
+      [
+        [
+          -1617,
+          83,
+          867
+        ],
+        15.5,
+        "terracotta"
+      ],
+      [
+        [
+          -1614,
+          83,
+          879
+        ],
+        5.0,
+        "terracotta"
+      ],
+      [
+        [
+          -1613,
+          83,
+          880
+        ],
+        5.0,
+        "terracotta"
+      ]
+    ],
+    "coverScope": "All 12 sampled horizontal eye rays hit contiguous authored rock within 24 blocks; not combat LOS.",
+    "feet": [
+      -1617,
+      82,
+      883
+    ],
+    "flatStances": [
+      [
+        -1619,
+        82,
+        881
+      ],
+      [
+        -1619,
+        82,
+        882
+      ],
+      [
+        -1619,
+        82,
+        883
+      ],
+      [
+        -1619,
+        82,
+        884
+      ],
+      [
+        -1619,
+        82,
+        885
+      ],
+      [
+        -1618,
+        82,
+        881
+      ],
+      [
+        -1618,
+        82,
+        882
+      ],
+      [
+        -1618,
+        82,
+        883
+      ],
+      [
+        -1618,
+        82,
+        884
+      ],
+      [
+        -1618,
+        82,
+        885
+      ],
+      [
+        -1617,
+        82,
+        881
+      ],
+      [
+        -1617,
+        82,
+        882
+      ],
+      [
+        -1617,
+        82,
+        883
+      ],
+      [
+        -1617,
+        82,
+        884
+      ],
+      [
+        -1617,
+        82,
+        885
+      ],
+      [
+        -1616,
+        82,
+        881
+      ],
+      [
+        -1616,
+        82,
+        882
+      ],
+      [
+        -1616,
+        82,
+        883
+      ],
+      [
+        -1616,
+        82,
+        884
+      ],
+      [
+        -1616,
+        82,
+        885
+      ],
+      [
+        -1615,
+        82,
+        881
+      ],
+      [
+        -1615,
+        82,
+        882
+      ],
+      [
+        -1615,
+        82,
+        883
+      ],
+      [
+        -1615,
+        82,
+        884
+      ],
+      [
+        -1615,
+        82,
+        885
+      ]
+    ],
+    "nativeRoadEscapes": {
+      "(-1586, 95, 872)": {
+        "roadFeet": [
+          -1586,
+          95,
+          872
+        ],
+        "steps": 46
+      },
+      "(-1594, 95, 884)": {
+        "roadFeet": [
+          -1594,
+          95,
+          884
+        ],
+        "steps": 36
+      }
+    },
+    "rewardAuthority": false,
+    "spawnAuthority": false
+  },
+  "candidateRegionSHA256": "47d8f97d6c3c79a6d6e0b2d1ab753922ae027ec11af4006dddd9a44c66ba4870",
+  "candidateSHA256": "8a9bda375f43f4f3f5eefd2bcd248f076ee84b0010d35ae993de4c008cd718fc",
+  "hasNativeClientEvidence": false,
+  "hostRegionCount": 42,
+  "hostSHA256": "7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f",
+  "inwardSightlinesUnchanged": 45,
+  "jobSHA256": "b7d04dcdb9a8c08dbaeabe679c89d93ce83545fa63cfecef5a98918840b72b2a",
+  "landing": [
+    -1626,
+    114,
+    820
+  ],
+  "newEncounterActivated": false,
+  "notInstalled": true,
+  "officialMojangAnvilReadPassed": true,
+  "oldChunkPacketsByteIdentical": 72,
+  "originalChunks": 91,
+  "originalChunksAugmented": 19,
+  "otherRegionFilesNotRewritten": 41,
+  "region": "region/r.-4.1.mca",
+  "schema": "origins/dove-gully-native-host-join/1",
+  "sourceRegionSHA256": "37dcc78dbad22e8ee34700a9a878968706077bc3e2885a3f5f97fcfa481aab9b",
+  "unchangedRoadComparisons": 49,
+  "westBearingsStillOpen": [
+    [
+      -22,
+      -15,
+      -6
+    ],
+    [
+      -22,
+      -15,
+      0
+    ],
+    [
+      -22,
+      -15,
+      6
+    ],
+    [
+      -10,
+      0,
+      6
+    ],
+    [
+      -10,
+      15,
+      -6
+    ],
+    [
+      -10,
+      15,
+      0
+    ],
+    [
+      -10,
+      15,
+      6
+    ]
+  ],
+  "westEyeRaySummary": {
+    "hitNewBank": 31,
+    "newHitWithoutUnbuilt": 38,
+    "originalMissWithUnbuilt": 38
+  }
+}

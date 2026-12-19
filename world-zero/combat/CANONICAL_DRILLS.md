@@ -140,3 +140,19 @@ may lose health on the authorized Mage cast and on recast after normal server
 ticks. After the fixtures spawn, no health, cooldown, or eligibility is set from the console; the
 scenario verifies disarm and leaves the original ZIP unchanged. This is not
 production balance, PvP, authenticated-Cobblemon or Stage II Bond evidence.
+
+### Optional Mage Burst target qualification
+
+The separate private replacement makes the existing 3-damage Mage Burst
+spend no cooldown if the exact inert Frostpine fixture is absent, duplicated
+or misplaced. A qualified cast traces only the one authorized fixture.
+Its existing range, obstruction rule and 180-tick cooldown stay unchanged.
+The pack is off at load and no other class code is replaced.
+
+The [native Vanilla receipt](../qa/evidence/Frostpine-Mage-Exact-Target-Vanilla.json)
+records two valid hits on the selected target (20 → 17.06 → 14.12 HP),
+an untouched decoy, and no damage to participants. No cooldown was charged
+for the missing/ambiguous/wrong-position target cases. The normal wall,
+range, and cooldown controls still apply. This is the unmodified Mojang
+game runtime with staged practice targets, not Cobblemon targeting, Bond
+or visual verification.

@@ -4,6 +4,8 @@ import { setTimeout as sleep } from 'node:timers/promises'
 const ds = 'origins_canonical_drills'
 const hit = 'The practice target registered a hit.'
 const noHit = 'No effect registered. Check the target, range, and line of sight.'
+const targetDenied='Burst Drill needs exactly one live practice target'
+const decoyTag='qa.origins_burst_decoy', duplicateTag='qa.origins_burst_duplicate'
 const cooldown = 'Your starter drill is still recovering.'
 const within = [-1295.5,105,-454.5]
 const tooFar = [-1295.5,105,-456.5]
@@ -17,7 +19,7 @@ const summon = (at, tags) => 'summon minecraft:husk ' + at.join(' ') +
   ' {Tags:' + JSON.stringify(tags) + ',NoAI:1b,Silent:1b,PersistenceRequired:1b,' +
   'DeathLootTable:"minecraft:empty",Health:20.0f}'
 
-export async function mageBurst({ mage, priest, command, enable, score, readDummyHealth, confirmStance, consoleLine, logIndex }) {
+export async function mageBurst({ mage, priest, command, enable, score, readDummyHealth, confirmStance, consoleLine, logIndex, strictTarget=false }) {
   const initialMageHealth = mage.bot.health
   const initialPriestHealth = priest.bot.health
   for (const [client,classId] of [[mage,4],[priest,5]]) {
@@ -63,15 +65,31 @@ export async function mageBurst({ mage, priest, command, enable, score, readDumm
   const statuses = mage.messages.length
   mage.bot.chat('/trigger owad_use set 2')
   await mage.awaiting(()=>mage.messages.slice(statuses).some(l=>l.includes('Burst Drill · Use /trigger owad_use set 1')),'Mage status')
-  await cast(mage,noHit)
+  await cast(mage,strictTarget?targetDenied:noHit)
+  if(strictTarget) assert.equal(await score(mage.bot.username,'owad_cool'),0)
   const ordinary = await readDummyHealth(dummy(plainTag))
   assert.equal(ordinary,20)
   // Move only the operator's ordinary QA fixture clear of the exact authorized pocket.
   command(`tp ${dummy(plainTag)} -1297.5 105 -454.5`)
+  if(strictTarget) {
+    command(summon([-1294.7,105,-447.6],['owad.frostpine_dummy',decoyTag]))
+    assert.equal(await readDummyHealth(dummy(decoyTag)),20)
+    await cast(mage,targetDenied)
+    assert.equal(await score(mage.bot.username,'owad_cool'),0)
+  }
   command(summon(target,['owad.frostpine_dummy',qualifiedTag]))
   const scoped = dummy(qualifiedTag)
   command(`attribute ${scoped} minecraft:generic.knockback_resistance base set 1`)
   assert.equal(await readDummyHealth(scoped),20)
+  if(strictTarget) {
+    command(summon(target,['owad.frostpine_dummy',duplicateTag]))
+    assert.equal(await readDummyHealth(dummy(duplicateTag)),20)
+    await cast(mage,targetDenied)
+    assert.equal(await score(mage.bot.username,'owad_cool'),0)
+    assert.equal(await readDummyHealth(scoped),20)
+    assert.equal(await readDummyHealth(dummy(duplicateTag)),20)
+    command('kill '+dummy(duplicateTag))
+  }
   await move(priest,within)
   await cast(priest,'Your self-effect was applied.')
   const wrongClass = await readDummyHealth(scoped)
@@ -120,11 +138,13 @@ export async function mageBurst({ mage, priest, command, enable, score, readDumm
   assert.equal(await readDummyHealth(dummy(plainTag)),20)
   assert.equal(mage.bot.health,initialMageHealth)
   assert.equal(priest.bot.health,initialPriestHealth)
+  if(strictTarget) assert.equal(await readDummyHealth(dummy(decoyTag)),20)
   await enable(ds + ':operator/disarm')
   assert.equal(await score('#armed','owad_gate'),0)
   assert.equal(await score('#baked','owad_gate'),0)
   return {skill:'Burst Drill',role:'Mage',roleAdoptedThroughPlayerMenu:true,level:1,exactBakedLane:true,
     dummyHealth:{initial:20,wrongClass,outOfRange,obstructed,first,immediate,second,ordinary},
+    ...(strictTarget?{absentDuplicateMisplacedDeniedWithoutCooldown:true,misplacedDecoyHealth:20}:{}),
     blockerOutsideGeometryWitnesses:true,blockerRemoved:true,earlyRepeatDenied:true,
     expiryByServerTicks:true,playerHealthUnchanged:true,disarmed:true,stageIIBondVerified:false}
 }

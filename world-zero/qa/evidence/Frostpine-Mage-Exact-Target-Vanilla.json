@@ -1,0 +1,69 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "mage-burst-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "mageBurst": {
+      "exactDrillPackSha256": "5c54095722c7fd6ed5f3c607924db3e0c207204ed7cadddbfeedd2489271b550",
+      "skill": "Burst Drill",
+      "role": "Mage",
+      "roleAdoptedThroughPlayerMenu": true,
+      "level": 1,
+      "exactBakedLane": true,
+      "dummyHealth": {
+        "initial": 20,
+        "wrongClass": 20,
+        "outOfRange": 20,
+        "obstructed": 20,
+        "first": 17.06,
+        "immediate": 17.06,
+        "second": 14.119999,
+        "ordinary": 20
+      },
+      "absentDuplicateMisplacedDeniedWithoutCooldown": true,
+      "misplacedDecoyHealth": 20,
+      "blockerOutsideGeometryWitnesses": true,
+      "blockerRemoved": true,
+      "earlyRepeatDenied": true,
+      "expiryByServerTicks": true,
+      "playerHealthUnchanged": true,
+      "disarmed": true,
+      "stageIIBondVerified": false
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 871,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  }
+}

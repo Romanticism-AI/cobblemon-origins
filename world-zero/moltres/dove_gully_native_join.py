@@ -18,6 +18,7 @@ from sparse_world import DRY
 from verify_anvil_with_minecraft import audit
 
 HOST = 'd1b8125b8a57f1b2d05df991dc1f4d18bfbb264d9e72558db7e6febbd747451b'
+ALTERNATE_HOST = '7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f'
 JOB = 'b7d04dcdb9a8c08dbaeabe679c89d93ce83545fa63cfecef5a98918840b72b2a'
 ROOT_NAME = 'ORIGINS-Private-Rehearsal/'
 REGION = 'region/r.-4.1.mca'
@@ -148,8 +149,9 @@ def two_retreats(blocks, stance, south, north, patch_columns):
     raise ValueError('no stable authored bank landing with two independent retreat routes')
 
 
-def plan(host, bank, route):
-    pin(host, HOST)
+def plan(host, bank, route, *, expected_host=HOST):
+    need(expected_host in (HOST, ALTERNATE_HOST), "unknown exact host scope")
+    pin(host, expected_host)
     job = json.loads(pin(bank, JOB))
     skeleton = list(map(tuple,json.loads(pin(route, ROUTE_SHA))['main_route']))
     idx = skeleton.index(CENTER)
@@ -230,7 +232,7 @@ def plan(host, bank, route):
                                  'dry_blocks':sum(region_counts.values())}},
               'terrain_chunks':len(re_read),'dry_blocks':sum(region_counts.values())}
     report={'schema':'origins/dove-gully-native-host-join/1',
-            'hostSHA256':HOST,'jobSHA256':JOB,'region':REGION,
+            'hostSHA256':expected_host,'jobSHA256':JOB,'region':REGION,
             'hostRegionCount':len(pins),'otherRegionFilesNotRewritten':len(pins)-1,
             'sourceRegionSHA256':pins[REGION],'candidateRegionSHA256':digest(output),
             'originalChunks':len(old),'addedChunks':len(re_read)-len(old),

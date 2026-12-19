@@ -419,7 +419,9 @@ const mageFocusMatches=nativeMarkerExists(mageFocusKey)&&
   createHash('sha256').update(readFileSync(input(mageFocusKey))).digest('hex')===mageFocusHash
 assert.equal(mageFocusMatches,mageFocusOnly,'Mage Focus replacement requires its dedicated scenario')
 if(mageFocusOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-const mageDrillPackSha = '4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
+const mageTargetTrial=process.env.ORIGINS_MAGE_TARGET_TRIAL==='1'
+assert.ok(!mageTargetTrial||mageBurstOnly,'Mage target replacement requires focused rehearsal')
+const mageDrillPackSha = mageTargetTrial?'5c54095722c7fd6ed5f3c607924db3e0c207204ed7cadddbfeedd2489271b550':'4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291'
 if (mageBurstOnly) {
   requireReviewed()
   assert.equal(hash, '865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
@@ -1919,7 +1921,7 @@ try {
       return Number(line.match(pattern)[1])
     }
     receipt.checks.mageBurst = { exactDrillPackSha256:mageDrillPackSha,
-      ...await mageBurst({mage,priest,command,enable,score,readDummyHealth,confirmStance,
+      ...await mageBurst({mage,priest,command,enable,score,readDummyHealth,confirmStance,strictTarget:mageTargetTrial,
         consoleLine,logIndex:()=>lines.length}) }
     await quitBot(priest.bot,priest.bot.username)
     await quitBot(mage.bot,mage.bot.username)

@@ -1062,6 +1062,19 @@ jobs:
           bash world-zero/qa/gameplay/test_priest_l4_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$field" "$RUNNER_TEMP/origins-coop-priest-field-talents-proof.json" "$d/server.jar" \
             --accept-eula-for-this-fixture --frostpine-field
+      - name: Verify private Mage Burst refuses missing, duplicate, and misplaced targets
+        timeout-minutes: 7
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          base="$d/base/ORIGINS-Private-Rehearsal.zip"
+          old="$d/Base-Canonical-Drills.zip"
+          new="$d/Mage-Field-Target-OFF.zip"
+          unzip -p "$base" ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Canonical-Drills-OFF.zip > "$old"
+          ORIGINS_EXACT_DRILLS="$old" python3 -m unittest discover -s world-zero/combat -p test_mage_field_target.py
+          python3 world-zero/combat/mage_field_target.py --base "$old" --out "$new"
+          bash world-zero/qa/gameplay/test_mage_burst.sh "$base" "$RUNNER_TEMP/origins-coop-mage-exact-target-proof.json" \
+            "$d/server.jar" --accept-eula-for-this-fixture "$new"
       - name: Verify grounded Rogue sidestep and solid obstruction refusals
         timeout-minutes: 5
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
