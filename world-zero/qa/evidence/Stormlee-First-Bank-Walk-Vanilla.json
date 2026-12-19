@@ -1,0 +1,48 @@
+{
+  "source": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "overlay": "240a3efe777ef569cfbfa7287aba9df90b36e19f055846ea9e2cfb1beff46ffc",
+  "candidateRegion": "09a228391a8a4e2c48d2d22001f6409c468e6c0ab615f8aa8fe119ac489fd116",
+  "routeSha256": "40c402e1455d832f53993d9cfb849ab6e4929a1aa7c6a54a4340f63daf8f1709",
+  "scope": "Vanilla staged profile and one rim placement; actual old rim onto candidate bank and back",
+  "fullWalkFromSanctuary": false,
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "nativeGraphics": false,
+  "outward": {
+    "walkedCells": 56,
+    "walkedEdges": 55,
+    "jumps": 8,
+    "serverMarkers": [
+      54,
+      55
+    ]
+  },
+  "returned": {
+    "walkedCells": 56,
+    "walkedEdges": 55,
+    "jumps": 9,
+    "serverMarkers": [
+      54,
+      55
+    ]
+  },
+  "forcedCorrections": 0,
+  "inventoryXpAndProfileUnchanged": true,
+  "protocolDiagnostics": {
+    "partialReads": 1,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 1,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 1,
+    "unexpectedPartialReads": 0
+  },
+  "cleanStop": true
+}

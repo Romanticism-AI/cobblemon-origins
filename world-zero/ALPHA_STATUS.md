@@ -300,3 +300,13 @@ profession coverage, and actual visual checks remain open.
   reached an ordinary Vanilla client as real text metadata and was safely
   removed without changing unrelated signage. It stays dormant: receiving
   metadata is not a screenshot or visual approval.
+- The [Stormlee bank candidate](qa/evidence/Stormlee-First-Bank-Offline.json)
+  adds 1,069 land columns off the established first trail without changing
+  its signed footing. A [native Vanilla client](qa/evidence/Stormlee-First-Bank-Walk-Vanilla.json)
+  walked 55 steps from the original rim to the extended bank and 55 back
+  after one disclosed setup placement. Neither the unfinished horizon nor
+  the full walk from spawn is approved.
+- The [private defensive wildlife replay](qa/evidence/Wildlife-Local-Provocation-Vanilla.json)
+  shot a distant inert mock without provoking a different nearby mock.
+  Direct-hit, wall and corpse checks remained intact. No native Cobblemon
+  behavior or production spawn was enabled.

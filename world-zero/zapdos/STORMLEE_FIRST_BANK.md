@@ -32,3 +32,18 @@ python -B world-zero/zapdos/stormlee_first_bank.py \
   --out NEW_PATH --server-jar PINNED_MOJANG_1_21_1_JAR
 python -B -m unittest discover -s world-zero/zapdos -p test_stormlee_first_bank.py -v
 ```
+
+## Traversal of the optional bank
+
+A [native Vanilla walk](../qa/evidence/Stormlee-First-Bank-Walk-Vanilla.json)
+then tested the same original region fingerprint on its pinned 865e
+rehearsal. From one disclosed setup placement on the original rim, the
+ordinary client crossed 55 exact steps onto the candidate bank and all 55
+back, with no forced movement corrections. Native ground checks, unchanged
+inventory/XP/profile, and all-dimension clean save passed. This does not
+claim a walk from sanctuary spawn, native graphics, wildlife or activation.
+
+    node world-zero/qa/gameplay/stormlee_first_bank_native.mjs EXACT_865e.zip EXACT_BANK.zip OFFICIAL_SERVER.jar REPORT.json --accept-eula-for-this-fixture
+
+The runner uses the deterministic route bound to both original and
+candidate region bytes, not a claim derived from an HTML image.

@@ -46,6 +46,49 @@ export async function wildlifeWarningMock({bot,command,score,check,waitUntil,con
     await waitUntil(async()=>await progress()===0,'unprovoked defensive specimen has no warning');
     check(messages.length===0,'nearby defensive specimen gave no unprovoked warning');
 
+    // The placement and bow are disclosed fixture inputs; the ordinary
+    // player draws and releases one live arrow at the distant mock victim.
+    const far='@e[type=minecraft:husk,tag=qa.owzw_far,limit=1]';
+    command('summon minecraft:husk 44.5 81 79.5 {Tags:["owzw.local","qa.owzw_far"],NoAI:1b,PersistenceRequired:1b,DeathLootTable:"minecraft:empty"}');
+    const validStart=logIndex();
+    await waitUntil(async()=>{
+      command('execute if entity @e[type=minecraft:husk,tag=qa.owzw_far,tag=owzw.valid] run say QA_WILD_DISTANT_VICTIM_VALID');
+      try{return await consoleLine(validStart,l=>l.endsWith('[Server] QA_WILD_DISTANT_VICTIM_VALID'),'far specimen is genuinely eligible',300)}
+      catch(err){if(err.message.includes('Timeout:'))return false;throw err}
+    },'both original distant and near valid mock targets');
+    const farBot=await waitUntil(()=>Object.values(bot.entities).find(e=>e.name==='husk'&&Math.abs(e.position.x-44.5)<.35),
+      'live native distant target loaded');
+    check(farBot.position.distanceTo(bot.entity.position)>4,'actual struck victim must be outside the association radius');
+    command('give '+USER+' minecraft:bow 1');
+    command('give '+USER+' minecraft:arrow 1');
+    const bow=await waitUntil(()=>bot.inventory.items().find(i=>i.name==='bow'),'fixture bow present');
+    await waitUntil(()=>bot.inventory.items().some(i=>i.name==='arrow'),'one fixture arrow present');
+    await bot.equip(bow,'hand');
+    await bot.lookAt(farBot.position.offset(0,1.35,0),true);
+    await sleep(250);
+    bot.activateItem();
+    await sleep(1150);
+    bot.deactivateItem();
+    let farDelta;
+    await waitUntil(async()=>{
+      const from=logIndex();
+      command('data get entity '+far+' Health');
+      try{
+        const l=await consoleLine(from,l=>/Husk has the following entity data: [\d.]+f$/.test(l),'distant victim health',600);
+        const v=Number(l.match(/([\d.]+)f$/)[1]);
+        if(v>0&&v<20){farDelta=20-v;return true}
+      }catch(err){if(!err.message.includes('Timeout:'))throw err}
+      return false;
+    },'ordinary arrow actually damaged the distant actor',4500);
+    const afterFar=await scenarioTick();
+    await waitUntil(async()=> (await scenarioTick())-afterFar>=12,'native ticks after verified distant hit');
+    check((await prov()??0)===0&&await progress()===0&&messages.length===0,
+      'actual distant hit never selected or warned on the different nearby animal');
+    command('kill '+far);
+    command('clear '+USER+' minecraft:bow');
+    command('clear '+USER+' minecraft:arrow');
+    await waitUntil(()=>!bot.inventory.items().some(i=>i.name==='bow'||i.name==='arrow'),'temporary test bow and arrow absent');
+
     await bot.lookAt(mock.position.offset(0,1,0),true);
     bot.attack(mock); // one real native direct provocation, no damage to player
     await waitUntil(()=>messages.length===1,'actual first warning on clear line of sight');
@@ -73,7 +116,7 @@ export async function wildlifeWarningMock({bot,command,score,check,waitUntil,con
     check(await progress()===0 && messages.length===2 && bot.health===HP,
       'no replacement or corpse reacquired the old provocation');
     check(await score('#private','owzw_harm')===0&&bot.health===HP,'damage opt-in stayed off and client never lost health');
-    return {unprovokedSilent:true,clearWarning:true,wallReset:true,noNewWarningBehindWall:true,
+    return {unprovokedSilent:true,ordinaryDistantArrowHealthDelta:farDelta,distantArrowDidNotProvokeNearby:true,clearWarning:true,wallReset:true,noNewWarningBehindWall:true,
       blockedForTicks:45,uninterruptedDefensiveProvocation:true,reexposureFreshWarning:true,
       deathClearsPairedWarning:true,harmGateOff:true,simulatedSpecies:false,vanillaMockHusk:true};
   } finally {

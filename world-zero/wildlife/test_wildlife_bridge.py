@@ -78,6 +78,18 @@ class Native(unittest.TestCase):
     guarded=cmd(z,name)
     self.assertTrue(guarded.startswith('execute unless function origins_wild:target_alive run return 0\n'))
     self.assertIn('UUID[3]',guarded)
+ def test_defensive_advancement_cannot_bind_a_nearby_bystander_for_a_distant_hit(self):
+  import json
+  data=build(c,p,s,g,sha)
+  event=json.loads(data['data/origins_wild/advancement/provoke.json'])
+  victim=event['criteria']['near_attack']['conditions']['entity']
+  self.assertEqual(victim['distance'],{'absolute':{'max':4}})
+  self.assertIn('DeathTime:0s',victim['nbt'])
+  reward=cmd(data,'provoke')
+  self.assertLess(reward.index('Health:0.0f'),reward.index('function origins_wild:pair_target'))
+  self.assertLess(reward.index('unless function origins_wild:pair_target run return 0'),
+                  reward.index('set @s owzw_prov 100'))
+  self.assertTrue(cmd(data,'pair_target').endswith('return 1\n'))
  def test_occlusion_clear_and_reacquire_contract(self):
   # Exercise the emitted warning/ray subset with deterministic cell and
   # UUID inputs; this is not Minecraft physics or Cobblemon client testing.

@@ -162,7 +162,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
        fn('pair_target',
           f'execute store result score @s owzw_steps if entity @e[type={et},tag=owzw.valid,distance=..4]',
           'execute unless score @s owzw_steps matches 1 run return run '+call('reset_player'),
-          *capture(tag_window,pair),'scoreboard players set @s owzw_pair 1')
+          *capture(tag_window,pair),'scoreboard players set @s owzw_pair 1','return 1')
        fn('pressure','scoreboard players set @s owzw_warn 0',
           'return 0' if warning_only else 'execute unless score #private owzw_harm matches 1 run return 0',
           'execute unless entity '+user+' run return 0',
@@ -201,18 +201,22 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
     fn('reset_player',call('forget'),'scoreboard players set @s owzw_prov 0','scoreboard players set @s owzw_pair 0')
     fn('after_death',call('reset_player'),'scoreboard players set @s owzw_death 0')
     if mode=='defensive':
+       # The advancement knows the actual victim, unlike its reward function.
+       # Match the exact same radius before selecting its unique living stand-in.
        obj(f'data/{NS}/advancement/provoke.json',
-           {'criteria':{'near_attack':{'trigger':'minecraft:player_hurt_entity','conditions':{'entity':{'type':et,'nbt':'{Tags:["owzw.valid"]}'}}}},'rewards':{'function':NS+':provoke'}})
+           {'criteria':{'near_attack':{'trigger':'minecraft:player_hurt_entity','conditions':{'entity':{'type':et,'distance':{'absolute':{'max':4}},
+                       'nbt':'{Tags:["owzw.valid"],DeathTime:0s}'}}}},'rewards':{'function':NS+':provoke'}})
        fn('provoke',f'advancement revoke @s only {NS}:provoke',
           'execute unless score #build owz_state matches 2 run return 0',
           *([installation_gate] if installation_gate else []),
           'execute unless score #private owzw_on matches 1 run return 0',
           'execute unless dimension minecraft:overworld run return 0',
           'execute unless entity '+user+' run return 0',
+          *alive,
           f'execute unless entity {tag_window} run return 0',
           'scoreboard players operation @s owzw_local = #private owzw_epoch',
           'scoreboard players operation @s owzw_seen = #private owzw_seen',
-          call('pair_target'),
+          f'execute unless {call("pair_target")} run return 0',
           'scoreboard players set @s owzw_prov 100')
     return data
 

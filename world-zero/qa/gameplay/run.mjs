@@ -615,7 +615,7 @@ const hunterTalentHash='a2d97b556cd3d2bedc66c698271013af58478ce81e5c8e7e04d97e8c
 assert.equal(drillHash===hunterTalentHash,hunterTalentsOnly,'Hunter talent replacement is an exact opt-in only')
 if(hunterTalentsOnly) requireReviewed()
 
-const wildMockHash = 'a379d607ac8f7f04670ef946da9ea1798bb2bc381b87d2f171fad52d648c0957'
+const wildMockHash = '93851c718a8b226d23c4f948423386b9f1bcba8949b7501ed72c14c978e3ae60'
 const fulgarHash = '6a19d3faa03e324073908077f8e3585ba1c17b4265cd3aca3df09e4691c667b9'
 const whiteoutPairHash = '41f32f247feb482877b7dd0334b6f943be85d4d66f95cf188996e4cf7b2a1f42'
 const whiteoutPairPack = 'ORIGINS-Whiteout-Paired-Crosswind-OFF.zip'
