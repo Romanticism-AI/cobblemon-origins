@@ -275,3 +275,11 @@ collect evidence or change the server, and a successful synthetic test
 cannot satisfy authenticated arrival. It never produces the wider
 player acceptance, boss, species ownership or reward evidence. The
 existing full journal remains a separate gate.
+
+The disabled writer-side pilot now consumes typed observations and emits
+the eight-record journal in exactly the format the verifier reads. It
+never registers server callbacks itself. The actual packet predecessor,
+canonical dispatch, independent next-tick snapshot and source-build
+attestation remain required on an authorized running host. The Java to
+Python interop test uses synthetic observations; it does not satisfy
+any of those live requirements.

@@ -1,4 +1,4 @@
-"""Compile the pure writer and check its fixture prefix with the existing Python verifier."""
+"""Compile the pure writers and verify their synthetic prefix and sealed pilot."""
 from argparse import ArgumentParser
 import json
 from pathlib import Path
@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]))
 from check_private_player_journal import check, raw, read_json
+from check_private_arrival_pilot import SCENARIO, check as check_pilot
 
 
 def require(condition,label):
@@ -19,9 +20,14 @@ def run(jdk):
     with TemporaryDirectory(prefix='origins-private-writer-') as temp:
         root=Path(temp)
         out=root/'java-classes'
-        subprocess.run([str(jdk/'javac'),'-Xlint:all','-Werror','--release','21','-d',str(out),
+        compiler = [str(jdk/'javac')] if (jdk/'javac').is_file() else [
+            str(jdk/'java'), '-m', 'jdk.compiler/com.sun.tools.javac.Main']
+        subprocess.run([*compiler,'-Xlint:all','-Werror',*(['--release','21'] if len(compiler)==1 else
+                          ['-source','21','-target','21']),'-d',str(out),
                         *map(str,[HERE/name for name in ('PrivateLifecycle.java','PrivateJournalWriter.java',
-                                                        'PrivateJournalWriterTest.java')])],check=True,timeout=25)
+                                                        'PrivateJournalWriterTest.java','ArrivalClassSnapshot.java',
+                                                        'PlainTriggerIntent.java','ArrivalClassWitness.java',
+                                                        'ArrivalClassWitnessTest.java','PrivateArrivalPilotTest.java')])],check=True,timeout=25)
         note=subprocess.check_output([str(jdk/'java'),'-cp',str(out),
                             'origins.qa.lifecycle.PrivateJournalWriterTest',str(root)],text=True,timeout=15)
         trust={'schema':'origins/private-client-trust/1','mode':'fixture','run':'1'*32,
@@ -45,7 +51,28 @@ def run(jdk):
         try: check(damaged,trust,key)
         except ValueError: pass
         else: raise AssertionError('tampered signed record accepted')
-        return {'javaTests':note.strip(),'canonicalByteParity':True,'verifierChain':True,
+        pilot_root=root/'pilot'
+        pilot_root.mkdir(mode=0o700)
+        subprocess.run([str(jdk/'java'),'-cp',str(out),'origins.qa.lifecycle.PrivateArrivalPilotTest',
+                        str(pilot_root)],check=True,timeout=15)
+        scope=dict(trust,schema='origins/private-arrival-pilot/1',scenario=SCENARIO,preflight_sha256='6'*64)
+        pilot_key=b'0123456789abcdef0123456789abcdef' # synthetic fixture only
+        pilot_journal=pilot_root/'arrived.jsonl'
+        require(all(line==raw(read_json(line)) for line in pilot_journal.read_bytes().splitlines()),
+                'noncanonical sealed pilot')
+        expected=(pilot_root/'expected.txt').read_text().strip()
+        report=check_pilot(pilot_journal,scope,pilot_key,expected)
+        require(report['fixture_arrival_choice_verified'] and report['events_checked']==8
+                and not report['authenticated_arrival_choice_verified'] and not report['authenticated_client_verified'],
+                'pilot did not remain scoped to a synthetic Arrival')
+        pilot_negative=[path for path in pilot_root.glob('*.jsonl') if path != pilot_journal]
+        require(len(pilot_negative)==8,'missing Java pilot negative controls')
+        for path in pilot_negative:
+            try: check_pilot(path,scope,pilot_key,expected)
+            except ValueError: pass
+            else: raise AssertionError('aborted native pilot accepted')
+        return {'syntheticArrivalPilotRecords':report['events_checked'],'pilotNegativeControls':len(pilot_negative),
+                'javaTests' :note.strip(),'canonicalByteParity':True,'verifierChain':True,
                 'fixtureRecords':result['events_checked'],'authPlaytestVerified':False,
                 'fixtureStageVerified':False,'partialWrongKeyTamperDenied':True,'serverStarted':False}
 

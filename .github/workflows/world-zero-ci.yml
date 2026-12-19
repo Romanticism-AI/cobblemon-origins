@@ -45,6 +45,7 @@ jobs:
             python3 -B -m unittest discover -s world-zero/combat -p test_private_guard_link.py -v
           python3 world-zero/qa/test_private_player_journal.py
           python3 world-zero/qa/test_private_arrival_pilot.py
+          python3 -B world-zero/qa/native/private_lifecycle/check_writer_interop.py --jdk "$JAVA_HOME/bin"
           python3 -B world-zero/encounters/starter/test_starter.py
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py

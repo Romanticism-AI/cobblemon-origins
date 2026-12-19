@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.Map;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeMap;
 import javax.crypto.Mac;
@@ -52,15 +53,15 @@ final class PrivateJournalWriter implements PrivateLifecycle.Sink, AutoCloseable
     private boolean stopped;
 
     static PrivateJournalWriter open(Path path,Run configured,OpenEvidence proof,long tick,byte[] key) throws IOException {
-        return create(path,configured,proof,tick,key,PrivateJournalWriter::writeExactly);
+        return create(path,configured,proof,tick,key,PrivateJournalWriter::writeExactly,null);
     }
     /** Fault injection permitted only for explicitly non-authenticated test data. */
     static PrivateJournalWriter fixtureWithAppend(Path path,Run configured,OpenEvidence proof,long tick,byte[] key,Append append)
             throws IOException {
         if(configured==null || !"fixture".equals(configured.mode())) throw new IOException("fixture only");
-        return create(path,configured,proof,tick,key,append);
+        return create(path,configured,proof,tick,key,append,null);
     }
-    private static PrivateJournalWriter create(Path path,Run scope,OpenEvidence proof,long tick,byte[] key,Append append)
+    private static PrivateJournalWriter create(Path path,Run scope,OpenEvidence proof,long tick,byte[] key,Append append,String pilotPreflight)
             throws IOException {
         if(path==null || scope==null || proof==null || !scope.equals(proof.observed()) || !proof.online() || !proof.secure()
             || !proof.isolated() || proof.rcon() || !proof.network() || !clock(tick) || append==null
@@ -75,10 +76,15 @@ final class PrivateJournalWriter implements PrivateLifecycle.Sink, AutoCloseable
                 PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
         var writer=new PrivateJournalWriter(scope,output,key,append);
         try {
-            writer.record(tick,"open","server-runtime-config",Map.of(
+            var opened=new HashMap<String,Object>(Map.of(
                 "source_revision",scope.sourceRevision(),"world_sha256",scope.worldSha(),"packset_sha256",scope.packsetSha(),
                 "collector",scope.collector(),"mode",scope.mode(),"online_mode",proof.online(),"secure_profiles",proof.secure(),
                 "isolated",proof.isolated(),"rcon",proof.rcon(),"network_players",proof.network()));
+            if(pilotPreflight!=null) {
+                opened.put("preflight_sha256",pilotPreflight);
+                opened.put("scenario",ArrivalPilot.SCENARIO);
+            }
+            writer.record(tick,"open","server-runtime-config",opened);
         } catch(IOException | RuntimeException failure) {
             writer.stop();
             throw new IOException("private OPEN write refused"); // no raw input path, values, or key in diagnostic
@@ -118,8 +124,144 @@ final class PrivateJournalWriter implements PrivateLifecycle.Sink, AutoCloseable
             throw new IllegalStateException("private journal aborted");
         }
     }
+    /** One unregistered, OFF-by-default consumer. A trusted runtime still has to supply real
+     * admitted callback events and the genuine dispatch lineage; this class does not install them. */
+    static final class ArrivalPilot implements PrivateLifecycle.Sink,AutoCloseable {
+        private static final String SCENARIO="arrival-choice/articuno";
+        private static final String COMMAND="trigger owca_input set 10";
+        private static final String OVERWORLD="minecraft:overworld";
+        private static final String TRANSFER="canonical-arrival-transfer";
+        private final PrivateJournalWriter writer;
+        private final Thread owner;
+        private ArrivalClassSnapshot.Session seat;
+        private ArrivalClassWitness witness;
+        private String token;
+        private boolean finished;
+
+        private ArrivalPilot(PrivateJournalWriter writer) {
+            this.writer=writer;
+            this.owner=Thread.currentThread();
+        }
+        /** The host must compare an externally approved manifest with its independently measured
+         * actual running build before calling. Hash equality is scope custody, not authentication. */
+        static java.util.Optional<ArrivalPilot> candidateOnly(boolean armed,Path target,Run reviewed,
+            OpenEvidence observed,String reviewedPreflight,String observedPreflight,long tick,byte[] key) throws IOException {
+            if(!armed) return java.util.Optional.empty();
+            if(!hex(reviewedPreflight,64) || !reviewedPreflight.equals(observedPreflight))
+                throw new IOException("private pilot preflight differs from reviewed scope");
+            return java.util.Optional.of(new ArrivalPilot(create(target,reviewed,observed,tick,key,
+                                                              PrivateJournalWriter::writeExactly,reviewedPreflight)));
+        }
+
+        @Override public synchronized void observe(PrivateLifecycle.Event event) {
+            ensure();
+            try {
+                if(writer.sequence==1 && event!=null && "join".equals(event.type())) {
+                    writer.observe(event);
+                    seat=new ArrivalClassSnapshot.Session((String)event.payload().get("actor"),
+                                                          (String)event.payload().get("session"));
+                } else if(writer.sequence==6 && event!=null && "leave".equals(event.type())) {
+                    writer.observe(event); // exact lifecycle seat/handler enforced upstream and by writer
+                } else throw new IOException("pilot lifecycle interrupted");
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        synchronized void challenge(ArrivalClassWitness.Request request,String token) {
+            ensure();
+            try {
+                if(writer.sequence!=2 || request==null || !seat.equals(request.admitted()) || !hex(token,32)
+                        || request.operation()!=ArrivalClassWitness.Operation.ARRIVAL_CHOICE
+                        || request.home()!=ArrivalClassSnapshot.Realm.ARTICUNO
+                        || request.command()!=PlainTriggerIntent.Action.ARRIVAL_ARTICUNO)
+                    throw new IOException("invalid exact pilot challenge");
+                witness=ArrivalClassWitness.issue(request);
+                this.token=token;
+                writer.record(request.issuedTick(),"challenge","server-challenge",
+                    Map.of("actor",seat.actor(),"session",seat.session(),"token",token,"scenario",SCENARIO));
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        synchronized void intent(ArrivalClassWitness.Before before,PlainTriggerIntent.Intent intent,long ordinal) {
+            ensure();
+            try {
+                if(writer.sequence!=3 || ordinal<=0 || witness.observeIntent(before,intent,ordinal)
+                        !=ArrivalClassWitness.Status.INTENT_BOUND)
+                    throw new IOException("invalid pilot packet predecessor");
+                writer.record(intent.elapsedTick(),"intent","player-network-command",
+                    payload(ordinal,"command",COMMAND,"before",snapshot(before.snapshot(),false)));
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        synchronized void dispatch(ArrivalClassWitness.NativeOutcome outcome) {
+            ensure();
+            try {
+                if(writer.sequence!=4 || witness.observeSource(outcome)!=ArrivalClassWitness.Status.SOURCE_BOUND)
+                    throw new IOException("invalid pilot canonical dispatch");
+                writer.record(outcome.elapsedTick(),"transfer","server-canonical-arrival-dispatch",
+                    payload(outcome.ordinal(),"operation",TRANSFER));
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        synchronized void readback(ArrivalClassWitness.After after) {
+            ensure();
+            try {
+                if(writer.sequence!=5 || witness.finish(after)!=ArrivalClassWitness.Status.CORRELATED_ARRIVAL)
+                    throw new IOException("unqualified pilot readback");
+                writer.record(after.snapshot().elapsedTick(),"result","server-readonly-observer",
+                    payload(after.ordinal(),"observed",snapshot(after.snapshot(),true)));
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        /** Called by the trusted host for any unclassified actor event/stream loss. Terminal and unsealed. */
+        synchronized void interrupt() {
+            if(!finished) throw abort();
+        }
+
+        synchronized String seal(long tick) {
+            ensure();
+            try {
+                if(writer.sequence!=7 || !writer.active.isEmpty()) throw new IOException("pilot not complete");
+                writer.record(tick,"checkpoint","server-run-seal",Map.of("final",true,"scenario",SCENARIO));
+                String finalDigest=writer.prev;
+                close();
+                return finalDigest; // custody must be independent; it is never inferred from the input journal
+            } catch(IOException | RuntimeException e) { throw abort(); }
+        }
+
+        private Map<String,Object> payload(long ordinal,Object... pairs) {
+            var p=new HashMap<String,Object>(Map.of("actor",seat.actor(),"session",seat.session(),
+                                                  "token",token,"ordinal",ordinal));
+            for(int i=0;i<pairs.length;i+=2) p.put((String)pairs[i],pairs[i+1]);
+            return p;
+        }
+        private static Map<String,Object> snapshot(ArrivalClassSnapshot.Snapshot s,boolean arrived) throws IOException {
+            var point=s.feet();
+            var rounded=new ArrivalClassSnapshot.Feet(half(point.x()),half(point.y()),half(point.z()));
+            var realm=arrived?ArrivalClassSnapshot.Realm.ARTICUNO:ArrivalClassSnapshot.Realm.ARCHIVE;
+            if(!rounded.near(realm,arrived?1.65:6.1)) throw new IOException("redacted position outside pilot");
+            var scores=s.scores();
+            var p=new HashMap<String,Object>(Map.of("world",OVERWORLD,
+                 "feet",new PilotFeet(rounded),"realm",(long)scores.realm().orElseThrow(),
+                 "arrival_armed",(long)scores.arrivalArmed().orElseThrow(),"protection",(long)scores.protection().orElseThrow()));
+            if(arrived) p.put("class_unchanged",true); // correlated witness already compared class/profile scores
+            return p;
+        }
+        private static double half(double value) { return Math.rint(value*2)/2; }
+        private void ensure() {
+            if(finished || Thread.currentThread()!=owner) throw abort();
+        }
+        private IllegalStateException abort() {
+            close();
+            return new IllegalStateException("private arrival pilot stopped");
+        }
+        @Override public synchronized void close() { finished=true; witness=null; token=null; seat=null; writer.stop(); }
+    }
+
+    /** Coordinates are redacted to half-block precision; Python canonicalizes these exactly. */
+    private record PilotFeet(ArrivalClassSnapshot.Feet points) {}
+
     private void record(long now,String type,String source,Map<String,Object> payload) throws IOException {
-        if(stopped || sequence>=MAX_EVENTS) throw new IOException("journal event limit reached");
+        if(stopped || sequence>=MAX_EVENTS || !clock(now) || now<tick) throw new IOException("journal event limit reached");
         var event=Map.of("seq",(long)sequence+1,"run",scope.run(),"prev",prev,"tick",now,
                          "type",type,"source",source,"payload",payload);
         byte[] bytes=canonical(event).getBytes(StandardCharsets.UTF_8);
@@ -162,7 +304,12 @@ final class PrivateJournalWriter implements PrivateLifecycle.Sink, AutoCloseable
             }
             return json.append('}').toString();
         }
-        if(obj instanceof String s && s.matches("[a-z0-9_-]+")) return "\""+s+"\"";
+        if(obj instanceof PilotFeet f) {
+            var pt=f.points();
+            return "["+Double.toString(pt.x())+","+Double.toString(pt.y())+","+Double.toString(pt.z())+"]";
+        }
+        if(obj instanceof String s && (s.matches("[a-z0-9_-]+") || List.of(
+                ArrivalPilot.SCENARIO,ArrivalPilot.COMMAND,ArrivalPilot.OVERWORLD).contains(s))) return "\""+s+"\"";
         if(obj instanceof Long n && clock(n)) return n.toString();
         if(obj instanceof Boolean b) return b.toString();
         throw new IOException("non-schema JSON value");

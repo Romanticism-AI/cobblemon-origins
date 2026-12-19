@@ -35,12 +35,20 @@ lowercase hex pseudonyms and allowed source flags leave the adapter. Native
 Minecraft logs may independently print account names or UUIDs even with IP
 logging disabled; keep those logs private and never use them as player proof.
 
-Still missing: actual runtime authority and exact live preflight; journal MAC
-and serialization; OPEN, CHALLENGE, packet-bound INTENT, real DEATH, verified
-RESPAWN, read-only RESULT, and CHECKPOINT/run seal. Identity handoff and privilege
-revalidation are still needed in later scenario observers. JOIN/LEAVE alone
-cannot prove the full journal, gameplay, or rejoin persistence. No players were
-observed and no Minecraft server started.
+No callbacks are registered and no client is accepted here. The legacy
+lifecycle adapter is still pinned to its historical archive. Separately,
+the bounded arrival writer now consumes a trusted lifecycle sink and typed
+packet, transfer and readback observations for one Articuno selection. It
+checks externally reviewed launch/preflight custody, one seat on one
+thread and the canonical dispatch, and seals only after departure. The
+Java-to-Python proof uses synthetic observations and has no launch,
+client login, death, respawn, combat, or reward authority.
+
+Still missing: actual runtime authority on the current build, independent
+live preflight custody, and the genuine instrumentation that supplies
+the exact packet / canonical transfer / next-tick stream. This library
+does not mint those observations. The 19-case alpha journal is not
+closed by the eight-record pilot, even after a real arrival.
 
 The standalone check_abi.py accepts --server SERVER_INTERMEDIARY,
 --fabric FABRIC_API, --libraries JAR_SEARCH_ROOT, --jdk JAVA21_BIN and
