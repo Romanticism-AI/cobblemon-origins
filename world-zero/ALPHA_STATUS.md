@@ -203,3 +203,33 @@ remain separate evidence, not a native Cobblemon playthrough.
 
 These do not authorize authenticated access, guardian clears, or real
 inventory payout. Keep the alpha readiness gate open.
+
+### Next vertical slice: what to do after the first service
+
+The source [e6dedf2 CI](https://github.com/Romanticism-AI/cobblemon-origins/actions/runs/50488450778)
+and separate terrain workflow passed. These are not an alpha sign-off.
+
+- The Expedition Brief now shows the player's actual reconnaissance tally,
+  a link to the first or next existing checkpoint, or a clear inactive or
+  complete status. In the [Vanilla run with an earned Hunter](qa/evidence/Stillwing-Expedition-Brief-Earned-Hunter-Vanilla.json),
+  the native menu moved from inactive to the specific Moraine checkpoint to
+  7/7 complete, without spending points or adding XP when read. The existing
+  talent choice persisted after rejoining. Survey stances used test
+  placement; this is not a continuous walk or authenticated Cobblemon.
+- The dungeon journal now retains each individual verified physical exit
+  by site, apart from each party's attempt and from native boss victory.
+  A [native Vanilla test with staged authority](qa/evidence/Moraine-Route-Journal-After-Closing-Vanilla.json)
+  verified that an early attempt did not stamp Moraine, and that a valid
+  return remained visible after closing the ticket. Only the home realm's
+  routes were shown. It grants no progress, egg or reward.
+- Optional Hunt Field Intel distinguishes an unowned wild Pokémon in battle
+  from a free sighting at six sites. It leaves the current standard pack
+  byte-identical and does not change native AI, spawns, loot, or drops.
+- The optional Frostpine field Priest aid candidate uses the ordinary support
+  input away from the sanctuary, conditional on exact field geometry and
+  active private drills. [Three Vanilla clients](qa/evidence/Frostpine-Priest-Field-Aid-Vanilla.json)
+  confirmed the one consenting target healed from 16 to 20 HP; same-tick
+  withdrawal, outside-lane and ambiguous requests used no healing. It is
+  off by default and not a Cobblemon or role balance sign-off.
+
+No production deployment, authenticated guardian, loot, or completed alpha.

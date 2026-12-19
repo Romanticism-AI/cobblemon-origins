@@ -54,6 +54,24 @@ class Discovery(unittest.TestCase):
         with self.assertRaises(ValueError):candidates({'stillwing':(0,70,0),'stormlee':(1,70,0),'emberwell':(2,70,0)},
                                                       fields={'Clinker Lee':[(0,70,0)]})
 
+    def test_expedition_reconnaissance_tracks_own_real_ledger(self):
+        default=build(fixture())
+        enabled=build(fixture(),private_survey_brief=True)
+        for realm,n in (('articuno',1),('zapdos',2),('moltres',3)):
+            key=f'data/{N}/function/brief/progression/{realm}.mcfunction'
+            brief=f'data/{N}/function/brief/{realm}.mcfunction'
+            self.assertNotIn(key,default)
+            self.assertIn(f'function {N}:brief/progression/{realm}',enabled[brief])
+            for required in (f'owz_realm matches {n}',f'owpa_home matches {n}',f'owxw_r{n} matches 4',
+                             'owxw_xp_step matches 3','owsuv_gate matches 1','owzp_lv matches 3..9',
+                             'owsuv_step matches 7','owzp_lv matches 10','Dungeon victories are tracked separately',
+                             f'/trigger owdsc_journal set 3'):
+                self.assertIn(required,enabled[key])
+            self.assertNotRegex(enabled[key],r'(?m)\b(?:scoreboard players (?:set|add|operation)|give|summon|advancement grant)\b')
+            guide=enabled[key]
+            self.assertLess(guide.index('owsuv_gate matches 1'),guide.index('owsuv_step matches 7'))
+            self.assertLess(guide.index('owsuv_step matches 7'),guide.index('owdsc_journal set 3'))
+
     def test_brief_checks_real_gates_and_does_not_grant_authority(self):
         files=build(fixture())
         def get(name):return files[f'data/{N}/function/{name}.mcfunction']
@@ -63,6 +81,11 @@ class Discovery(unittest.TestCase):
             self.assertIn(f'unless score @s owxw_r{code} matches 4',brief)
             self.assertIn('owzp_lv matches 6..',brief)
             self.assertIn('owzp_lv matches 10..',brief)
+            journal=next(l for l in brief.splitlines() if 'Dungeon Route Journal' in l)
+            for proof in ('#journal ocs_ctl matches 1','#armed ocs_ctl matches 1',
+                          '#geometry ocs_ctl matches 1','#armed owpa_gate matches 1',
+                          'owpa_home = @s owz_realm','owz_entry_safe matches ..0','/trigger ocs_journal set 1'):
+                self.assertIn(proof,journal)
             self.assertIn('owpa_gate matches 1',get('brief/class/'+realm))
             self.assertIn('owxt_gate matches 1',get('brief/tool/'+realm))
             self.assertIn('origins_canonical_arrival:pad/'+realm,get('brief/tool/'+realm))

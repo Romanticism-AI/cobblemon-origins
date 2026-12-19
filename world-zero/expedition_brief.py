@@ -1,6 +1,6 @@
 """Read-only opening itinerary driven by the actual canonical runtime flags."""
 
-def attach(rows,fn,select,call):
+def attach(rows,fn,select,call,*,survey_navigation=False):
     codes={'articuno':1,'zapdos':2,'moltres':3}
     item={'articuno':('Stillwing Hand Axe','Frostpine Timber','Stillwing Repair Kit','owze_dur'),
           'zapdos':('Stormkeeper Shears','Stormfern Fiber','Stormfern Wrap','owrh_uses2'),
@@ -37,8 +37,17 @@ def attach(rows,fn,select,call):
                  {'text':tool+' · working uses: ','color':'gray'},
                  {'score':{'name':'@s','objective':wear}}, {'text':' / 12','color':'gray'}]),
              text('Hunt approach: '+facts(hunt)),
-             text('Workshop material: '+material+' → '+part),
-             text('Dungeon routes · no admission or completion granted','gold')]
+             text('Workshop material: '+material+' → '+part)]
+        if survey_navigation:
+            # Only assemble the second-stage route on the build that includes
+            # the source-bound survey. Keep unrelated copies self-contained.
+            out.append(call('brief/progression/'+realm))
+        out.append(text('Dungeon routes · no admission or completion granted','gold'))
+        out.append('execute if score #journal ocs_ctl matches 1 if score #armed ocs_ctl matches 1 '
+                   'if score #geometry ocs_ctl matches 1 if score #armed owpa_gate matches 1 '
+                   'if score @s owpa_home = @s owz_realm if score @s owz_entry_safe matches ..0 '
+                   'if entity @s[nbt={DeathTime:0s}] unless entity @s[nbt={Health:0.0f}] run '+
+                   button('Dungeon Route Journal','/trigger ocs_journal set 1'))
         if realm=='zapdos':
             out.extend([
                 'execute if entity @s[tag=origins.reedglass_solo_clear] run '+
@@ -61,6 +70,33 @@ def attach(rows,fn,select,call):
                        text('Runner Vault: take the east aisle to the East Inspection Return. '
                             'The cyan strip comes into view after the bend.','aqua'))
         fn('brief/'+realm,*out,'return 1')
+        if survey_navigation:
+            fn('brief/progression/'+realm,
+               *gates,
+               f'execute unless score @s owz_realm matches {n} run return 0',
+               f'execute unless score @s owpa_home matches {n} run return 0',
+               'execute unless function origins_canonical_class:eligible/starter_slot_1 run return 0',
+               select([{'text':'Character level: ','color':'gold'},
+                       {'score':{'name':'@s','objective':'owzp_lv'}},
+                       {'text':'  •  Expedition XP: ','color':'gray'},
+                       {'score':{'name':'@s','objective':'owzp_xp'}},
+                       {'text':' / 45','color':'gray'}]),
+               'execute unless score #survey owsuv_gate matches 1 run return run '+
+               text('Reconnaissance is inactive in this trial.','gray'),
+               f'execute unless score @s owxw_r{n} matches 4 run return run '+
+               text('Complete the first service circuit before reconnaissance.','gray'),
+               'execute unless score @s owxw_xp_step matches 3 run return run '+
+               text('The first service circuit has no recorded completion.','gray'),
+               'execute if score @s owsuv_step matches 7 if score @s owzp_lv matches 10 run return run '+
+               text('Reconnaissance complete: 7/7. Dungeon victories are tracked separately.','green'),
+               'execute unless score @s owzp_lv matches 3..9 run return run '+
+               text('No next reconnaissance checkpoint is available at this level.','gray'),
+               'execute if score @s owsuv_step matches 1..6 run '+select([
+                   {'text':'Reconnaissance: ','color':'gray'},
+                   {'score':{'name':'@s','objective':'owsuv_step'}},{'text':' / 7','color':'gray'}]),
+               'execute unless score @s owsuv_step matches 1.. run '+text('Reconnaissance: 0 / 7'),
+               button('Next survey checkpoint','/trigger owdsc_journal set 3'),
+               'return 1')
         fn('brief/class/'+realm,'execute unless score #armed owpa_gate matches 1 run return run '+
            text('Class selection is inactive in this trial.','yellow'),
            text('Choose your class at '+facts(site)),

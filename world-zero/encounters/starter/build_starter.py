@@ -158,6 +158,18 @@ def build(out,rooms,*,verified=False,hooks=False):
     def fn(p,s):put(f'data/{NS}/function/'+p+'.mcfunction',s)
     def tell(s,color='aqua'):
         return 'title @s actionbar '+json.dumps({'text':s,'color':color},ensure_ascii=False)
+    def chat(s,color='aqua'):
+        return 'tellraw @s '+json.dumps({'text':s,'color':color},ensure_ascii=False)
+    def journal_objective(site):
+        return 'ocj_'+site
+    names=dict(moraine='Moraine Intake',reedglass='Reedglass Sluice',cinderline='Cinderline Quarry',
+               iceglass='Iceglass Relay',fulgar='Fulgar Runworks',blackglass='Blackglass Hoist',
+               whiteout='Whiteout Roost',thunderhead='Thunderhead Array',ashencrown='Ashen Crown')
+    realm_names={1:'Articuno',2:'Zapdos',3:'Moltres'}
+    journal_gate=('if score #armed owca_gate matches 1 if score #armed owpa_gate matches 1 '
+                  'if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 '
+                  'if score #journal ocs_ctl matches 1')
+    journal_players='@a[gamemode=adventure,scores={owz_realm=1..3,owpa_home=1..3,owzp_class=1..6,owzp_lv=1..10,owz_entry_safe=..0}]'
     js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS canonical physical room readiness L3/L6/L10, dormant'}})
     js('room-contract.json',{'verifiedGeometry':verified,'privateHooks':hooks,
                                 'liveAuthority':False,'nativeVictory':False,'rooms':rooms})
@@ -165,13 +177,19 @@ def build(out,rooms,*,verified=False,hooks=False):
     objs=('ctl','clock','nonce','group','size','site','role','level','exp','stage','seen',
           'bg','bz','bs','br','bw','min','dm','live','exit')
     fn('load','\n'.join([*(f'scoreboard objectives add ocs_{s} dummy' for s in objs),
-            'scoreboard objectives add ocs_request trigger','scoreboard objectives add ocs_deaths deathCount',
+            'scoreboard objectives add ocs_request trigger','scoreboard objectives add ocs_journal trigger',
+            'scoreboard objectives add ocs_deaths deathCount',
+            f'scoreboard players set #journal ocs_ctl {int(hooks)}',
+            *(f'scoreboard objectives add {journal_objective(k)} dummy' for k in rooms),
             'scoreboard players set #armed ocs_ctl 0','scoreboard players set #geometry ocs_ctl 0',*(f'scoreboard players set #room_{k} ocs_ctl 0' for k in rooms)]))
     fn('tick',f'''execute store result score #now ocs_clock run time query gametime
 execute as @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] run function {NS}:reconcile
 execute as @a[scores={{ocs_request=1..5}}] at @s run function {NS}:request
 scoreboard players reset @a ocs_request
-scoreboard players enable @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] ocs_request''')
+scoreboard players enable @a[scores={{ocs_nonce=1..,ocs_stage=0..4}}] ocs_request
+execute {journal_gate} as {journal_players} at @s if dimension minecraft:overworld if score @s owpa_home = @s owz_realm run function {NS}:journal/request
+scoreboard players reset @a[scores={{ocs_journal=1..}}] ocs_journal
+scoreboard players reset @a[scores={{ocs_journal=..-1}}] ocs_journal''')
     snapshot='data remove storage origins_starter:tmp nonce\nexecute store result storage origins_starter:tmp nonce int 1 run scoreboard players get @s ocs_nonce'
     fn('authority/read',snapshot+f'\nscoreboard players set #alive ocs_ctl 0\nfunction {NS}:macro/read with storage origins_starter:tmp')
     fn('macro/read','$execute if score #r$(nonce) ocs_live matches 1 run scoreboard players set #alive ocs_ctl 1')
@@ -249,7 +267,25 @@ function {NS}:step/{site}/{label}''')
        +'\n'.join(returns)+'\n'+tell('Busca la salida física señalada.','yellow'))
     fn('record_return','execute if score @s ocs_exit = @s ocs_nonce run return 0\n'
        'scoreboard players operation @s ocs_exit = @s ocs_nonce\n'
-       +tell('Salida física registrada. No certifica una victoria.'))
+       +'\n'.join(f'execute if score @s ocs_site matches {SITES[site][0]} run scoreboard players set @s {journal_objective(site)} 1\n' for site in rooms)
+       +tell('Salida física registrada. Consulta /trigger ocs_journal set 1. No certifica una victoria.'))
+    journal_rooms=[]
+    for realm,title in realm_names.items():
+        realm_sites=sorted((site for site in rooms if SITES[site][1]==realm),key=lambda site:SITES[site][2])
+        if not realm_sites:continue
+        journal_rooms.append(f'execute if score @s owz_realm matches {realm} run function {NS}:journal/{realm}')
+        lines=[chat(f'{title} · registro de recorridos físicos. No registra victorias.')]
+        for site in realm_sites:
+            score=journal_objective(site)
+            label=f'{names[site]} (nivel {SITES[site][2]})'
+            lines.extend([
+                f'execute if score @s {score} matches 1 run '+chat(f'{label}: salida registrada.','green'),
+                f'execute unless score @s {score} matches 1 run '+chat(f'{label}: sin salida registrada.','gray')
+            ])
+        fn(f'journal/{realm}','\n'.join(lines))
+    fn('journal/request',reject_dead+f'\nexecute if score @s ocs_journal matches 1 run function {NS}:journal/read'
+       +'\nscoreboard players set @s ocs_journal 0\nscoreboard players enable @s ocs_journal')
+    fn('journal/read','\n'.join(journal_rooms))
     fn('authority/admit',reject_dead+'\n'+'\n'.join(admissions))
     for site in rooms:
         _,bound_realm,required_level=SITES[site]

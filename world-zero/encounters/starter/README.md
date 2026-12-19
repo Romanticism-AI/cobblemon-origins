@@ -134,3 +134,17 @@ and use `/trigger ocs_request set 5`. The proof is the player's own nonce in
 This records the exit once per player and permitted run without closing a shared
 ticket. It is not a dungeon completion, a reward, or a boss victory. Request 3
 remains the manual abort; no physical exit is required to abandon a run.
+
+### Registro personal de recorridos
+
+Con el controlador privado ya autorizado, los jugadores con clase canónica
+pueden usar `/trigger ocs_journal set 1` para consultar sólo su propio reino.
+El registro sigue disponible al cerrar o perder el intento. La comprobación
+de salida (`ocs_request set 5`) conserva la evidencia por nonce y escribe
+una marca personal `ocj_<site-id>=1` sólo al llegar vivo al retorno exacto
+tras las cuatro etapas. Cada integrante confirma su propia salida; nadie
+recibe la marca por proximidad o por la salida de otra persona. Repetir la
+salida no acumula créditos. La ausencia de marca no cierra ninguna ruta.
+
+Esto no es victoria, derrota Alfa, condición de desbloqueo, XP o recompensa.
+No se infieren marcas de registros antiguos sin identificador de recinto.

@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 
 const ns = 'origins_private_priest_aid'
-const pads = [[-1176.5,116,-501.5],[-1175.5,116,-501.5],[-1174.5,116,-501.5]]
+const COURT = [[-1176.5,116,-501.5],[-1175.5,116,-501.5],[-1174.5,116,-501.5]]
+const FROSTPINE = [[-1294.5,105,-446.5],[-1293.5,105,-446.5],[-1294.5,105,-445.5]]
 const GAP = 'No wounded volunteer is eligible nearby.'
 const AMBIGUOUS = 'More than one wounded volunteer is eligible. No aid was used.'
 
-export async function priestAllyAid({ priest, ally, observer, command, enable, score, health, consoleLine, logIndex }) {
+export async function priestAllyAid({ priest, ally, observer, command, enable, score, health, consoleLine, logIndex, field=false }) {
+  const pads=field?FROSTPINE:COURT
   const users = [priest,ally,observer]
   const [caster,a,b] = users.map(x => x.bot.username)
   assert.equal(await score('#armed','owpy_gate'),0)
@@ -58,9 +60,10 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
   await move(priest,pads[0]); await move(ally,pads[1],true); await move(observer,pads[2],true)
   assert.deepEqual(await readPair(),[16,16])
   for (const {bot} of users) await bot.waitForChunksToLoad()
+  if (field) await enable('origins_canonical_drills:operator/arm_baked')
   await enable(ns+':operator/arm')
   assert.equal(await score('#armed','owpy_gate'),1)
-  for (const client of users) await client.message('Stillwing private aid:')
+  for (const client of users) await client.message(field?'Frostpine private aid:':'Stillwing private aid:')
   await cast(GAP)
   assert.deepEqual(await readPair(),[16,16])
   assert.equal(await score(caster,'owpy_cool'),0)
@@ -76,7 +79,7 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
   await cast(GAP) // spectator transition must clear earlier opt-in instead of reusing it.
 
   await volunteer(observer)
-  await move(observer,[-1205.5,115,-501.5])
+  await move(observer,field?[-1293.5,105,-454.5]:[-1205.5,115,-501.5])
   await cast(GAP)
   await move(observer,pads[2])
   await cast(GAP) // no consent retained on re-entry.
@@ -120,24 +123,30 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
   await volunteer(ally) // floor and current consent after new fall are good during cooldown.
   await cast('Private Priest aid is still recovering.')
   assert.deepEqual(await readPair(),[16,16])
-  let deaths = 0
-  const dead = () => { deaths++ }
-  ally.bot.on('death',dead)
-  try {
-    command(`tp ${a} ${pads[1][0]} 153 ${pads[1][2]}`)
-    await ally.awaiting(() => deaths===1,'actual death expires volunteer state')
-    await ally.awaiting(async () => ally.bot.health>0 && (await score(a,'owz_entry_safe'))>0,
-      'native home respawn with protection')
-    await input(ally,1,'You cannot trigger this objective yet')
-    assert.equal(await score(a,'owpy_consent'),null)
-  } finally { ally.bot.off('death',dead) }
+  if (!field) {
+    let deaths = 0
+    const dead = () => { deaths++ }
+    ally.bot.on('death',dead)
+    try {
+      command(`tp ${a} ${pads[1][0]} 153 ${pads[1][2]}`)
+      await ally.awaiting(() => deaths===1,'actual death expires volunteer state')
+      await ally.awaiting(async () => ally.bot.health>0 && (await score(a,'owz_entry_safe'))>0,
+        'native home respawn with protection')
+      await input(ally,1,'You cannot trigger this objective yet')
+      assert.equal(await score(a,'owpy_consent'),null)
+    } finally { ally.bot.off('death',dead) }
+  }
   await enable(ns+':operator/disarm')
   assert.equal(await score('#armed','owpy_gate'),0)
+  if (field) {
+    await enable('origins_canonical_drills:operator/disarm')
+    assert.equal(await score('#armed','owad_gate'),0)
+  }
   for (const user of [a,b]) assert.equal(await score(user,'owpy_consent'),null)
   for (const user of [caster,a,b]) assert.equal(await score(user,'owzp_xp'),0)
-  return { realm:'Articuno',court:'Stillwing Sanctuary',role:'Priest',level:1,
+  return { realm:'Articuno',court:field?'Frostpine practice pad':'Stillwing Sanctuary',role:'Priest',level:1,
     explicitVoluntaryNonPriestRecipient:true,healthBefore:[16,16],healthAfterUniqueAid:[20,16],
     noOptInRejected:true,spectatorRejectedAndConsentCleared:true,outsideCourtRejectedAndConsentCleared:true,
     sameTickWithdrawalPreventsHealAndCooldown:true,ambiguousWoundedRecipientsRejected:true,optOutResolvesAmbiguity:true,positiveHealCooldownRejected:true,
-    deathRevokesConsentAndArrivalProtectionBlocksInput:true,noXpAwarded:true,disarmed:true,nativeAuthenticationTested:false,bondTested:false }
+    ...(!field?{deathRevokesConsentAndArrivalProtectionBlocksInput:true}:{}),noXpAwarded:true,disarmed:true,nativeAuthenticationTested:false,bondTested:false }
 }

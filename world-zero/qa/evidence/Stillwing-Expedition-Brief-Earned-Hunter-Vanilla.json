@@ -1,0 +1,67 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f",
+  "scope": "level-ten-talents-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 764,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  },
+  "discoveryReplacementSha256": "a488fe284d4ed1503f11f0838d6eff711b736a39c0ba8e9276e1ba28268691f8",
+  "operatorPlacedAtSurveyStances": true,
+  "earnedXpThroughExistingPaidServiceAndSurvey": true,
+  "checks": {
+    "expeditionBrief": {
+      "inactiveNoLink": true,
+      "earnedL3NextCheckpoint": true,
+      "earnedL10SeparateFromVictory": true,
+      "readOnly": true
+    },
+    "levelTenTalent": {
+      "role": "Hunter",
+      "level": 10,
+      "xp": 45,
+      "branch": "B",
+      "pointsBefore": 8,
+      "pointsAfter": 7,
+      "cost": 1,
+      "level2BranchPreserved": "A",
+      "unspentLowerNodes": [
+        4,
+        7
+      ],
+      "replacementDenied": true,
+      "replayNoAdditionalCost": true,
+      "throughPlayerTrigger": true,
+      "statsOrCombatEffectsVerified": false,
+      "persistedOnReconnect": true
+    }
+  },
+  "passes": true
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "priest-ally-aid-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "priestAllyAid": {
+      "realm": "Articuno",
+      "court": "Frostpine practice pad",
+      "role": "Priest",
+      "level": 1,
+      "explicitVoluntaryNonPriestRecipient": true,
+      "healthBefore": [
+        16,
+        16
+      ],
+      "healthAfterUniqueAid": [
+        20,
+        16
+      ],
+      "noOptInRejected": true,
+      "spectatorRejectedAndConsentCleared": true,
+      "outsideCourtRejectedAndConsentCleared": true,
+      "sameTickWithdrawalPreventsHealAndCooldown": true,
+      "ambiguousWoundedRecipientsRejected": true,
+      "optOutResolvesAmbiguity": true,
+      "positiveHealCooldownRejected": true,
+      "noXpAwarded": true,
+      "disarmed": true,
+      "nativeAuthenticationTested": false,
+      "bondTested": false
+    }
+  },
+  "passes": true,
+  "priestAidPackSha256": "5f6684021dc2fd18663e1fecf288bb7740ec6dac33814f9e7577a833233807bc",
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 959,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  }
+}

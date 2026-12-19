@@ -54,3 +54,15 @@ The other registry entries are design/roster evidence, not automatically
 placed populations. No species is spawned by this pack, and native presence
 still needs a real qualifying entity at runtime. A clean build does not
 establish admitted client interaction or a combat test.
+
+### Optional Field Intel preview
+
+Build with `--enhanced-private-preview --out ORIGINS-Field-Intel-OFF.zip` and
+select it **instead of**, not alongside, the canonical Field Signs pack in the
+disposable Fabric test. They intentionally share the same registration and
+operator switch. The default build remains byte-compatible. At a sign, this
+edition gives territory-aware approach advice and distinguishes a free
+specimen from a nearby already engaged wild specimen or no sighting. When
+both exist the free sighting wins. Owned, trainer-marked, and dying specimens
+are excluded from both reports. This is guidance from the existing habitat
+design, not an AI change, battle invitation, or safe-route promise.

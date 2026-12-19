@@ -151,6 +151,7 @@ def test_pack(actual=None):
             assert len(peer_commands)==1 and life in peer_commands[0]
         cancel=(root/'reconcile.mcfunction').read_text()
         assert all(c.replace('return 0','return run function origins_starter:close') in cancel for c in reject)
+        assert 'scoreboard players set #journal ocs_ctl 0' in (root/'load.mcfunction').read_text()
         dispatch=(root/'request.mcfunction').read_text()
         assert 'ocs_request matches 5 if score @s ocs_stage matches 4' in dispatch
         returns=(root/'verify_return.mcfunction').read_text()
@@ -167,6 +168,21 @@ def test_pack(actual=None):
         assert rec.splitlines()[0]=='execute if score @s ocs_exit = @s ocs_nonce run return 0'
         assert 'operation @s ocs_exit = @s ocs_nonce' in rec
         assert 'close' not in rec and '@a' not in rec and 'macro/cancel' not in rec
+        for site,(code,realm,_) in SITES.items():
+            objective='ocj_'+site
+            writers=[f.name for f in root.rglob('*.mcfunction')
+                     if f'scoreboard players set @s {objective} ' in f.read_text()]
+            assert writers==['record_return.mcfunction'],(site,writers)
+            assert f'ocs_site matches {code} run scoreboard players set @s {objective} 1' in rec
+            for other in (1,2,3):
+                visible=(root/f'journal/{other}.mcfunction').read_text()
+                assert (objective in visible)==(other==realm)
+        tick=(root/'tick.mcfunction').read_text()
+        assert 'if score @s owpa_home = @s owz_realm run function origins_starter:journal/request' in tick
+        assert 'owzp_class=1..6' in tick and 'owz_entry_safe=..0' in tick
+        assert 'ocs_nonce' not in (root/'journal/read.mcfunction').read_text()
+        assert 'ocj_' not in (root/'drop.mcfunction').read_text()
+        assert 'ocj_' not in (root/'authority/bind.mcfunction').read_text()
         close=(root/'close.mcfunction').read_text()
         assert 'Health' not in close and 'DeathTime' not in close
         assert 'function origins_starter:macro/cancel ' in close
@@ -193,6 +209,9 @@ def test_pack(actual=None):
                     room=data['rooms'][key]
                     assert room['minimumLevel']==10 and room['entryBlockedDryRetreat']
                     assert not room['nativeVictory'] and not room['eggRitual']
+        with TemporaryDirectory() as hooked:
+            d=Path(hooked); build(d,specs,verified=True,hooks=True)
+            assert 'scoreboard players set #journal ocs_ctl 1' in (d/'data/origins_starter/function/load.mcfunction').read_text()
         with TemporaryDirectory() as path:
             bad=Path(path)/'mismatch.json';obj=json.loads(actual.read_text())
             for r in obj['rooms'].values():

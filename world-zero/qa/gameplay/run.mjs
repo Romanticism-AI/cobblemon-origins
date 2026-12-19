@@ -47,6 +47,7 @@ import { mageBurst } from './mage_burst.mjs'
 import { hunterAimTalents } from './hunter_aim_talents.mjs'
 import { hunterAim } from './hunter_aim.mjs'
 import { levelTenTalent, levelTenTalentReconnect } from './level_ten_talent.mjs'
+import { expeditionBrief, armBrief, disarmBrief, armReconnaissance, disarmReconnaissance } from './expedition_brief.mjs'
 import { priestSanctuary } from './priest_sanctuary.mjs'
 import { priestCleanse } from './priest_cleanse.mjs'
 import { priestAllyAid } from './priest_ally_aid.mjs'
@@ -2142,8 +2143,13 @@ try {
       const line = await consoleLine(from,l=>pattern.test(l),name+' native health')
       return Number(line.match(pattern)[1])
     }
+    const field = process.env.ORIGINS_QA_PRIEST_FIELD === '1'
+    if (field) {
+      assert.equal(receipt.priestAidPackSha256,'5f6684021dc2fd18663e1fecf288bb7740ec6dac33814f9e7577a833233807bc',
+        'Frostpine field mode requires the reviewed field pack')
+    }
     receipt.checks.priestAllyAid = await priestAllyAid({ priest,ally,observer,command,enable,score,
-      health,consoleLine,logIndex:()=>lines.length })
+      health,consoleLine,logIndex:()=>lines.length,field })
     for (const {bot} of [observer,ally,priest]) await quitBot(bot,bot.username)
   }
   if (priestOnly) {
@@ -2467,7 +2473,25 @@ try {
     const home = realms[0]
     const { bot } = await adopt(...home)
     receipt.checks.professionTalent = await professionTalent({ bot, command, score, check: assert.ok, enable, waitUntil })
+    const checkBrief=process.env.ORIGINS_QA_EXPEDITION_BRIEF==='1'
+    const brief=(expected,extra={})=>expeditionBrief({bot,score,waitUntil,expected,...extra})
+    if (checkBrief) {
+      await armBrief(enable)
+      await brief(['Character level: 3','Reconnaissance is inactive in this trial.'],{absent:['Next survey checkpoint']})
+      await armReconnaissance(enable)
+      await brief(['Reconnaissance: 0 / 7','Next survey checkpoint'])
+      await brief(['Checkpoint 1/7','Moraine Intake'],{request:3})
+      await disarmReconnaissance(enable)
+    }
     receipt.checks.iceglassOptics = await iceglassOptics({ bot, command, score, check: assert.ok, enable, waitUntil, confirmStance })
+    if (checkBrief) {
+      await armReconnaissance(enable)
+      await brief(['Character level: 10','Reconnaissance complete: 7/7. Dungeon victories are tracked separately.'],
+        {absent:['Next survey checkpoint']})
+      await disarmReconnaissance(enable)
+      await disarmBrief(enable)
+      receipt.checks.expeditionBrief={inactiveNoLink:true,earnedL3NextCheckpoint:true,earnedL10SeparateFromVictory:true,readOnly:true}
+    }
     const branch = await levelTenTalent({ bot, score, waitUntil })
     await quitBot(bot, bot.username)
     const returned = joinBot(home[0])

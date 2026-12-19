@@ -38,6 +38,11 @@ RETREATS=(
 )
 ROUTE_FLOOR=FLOOR|{'polished_tuff'}
 ROUTE_MAX=96
+APPROACH={
+    'passive':'Field advice: approach slowly and leave the exit clear.',
+    'defensive':'Field advice: leave an escape route and do not strike first.',
+    'aggressive':'Field advice: watch from the edge of the territory and back out along the dry approach.',
+}
 
 
 def retreat_route(block,start,end):
@@ -128,7 +133,7 @@ def verify(catalog,routes,hunts):
     return profiles,report
 
 
-def build(profiles):
+def build(profiles, *, enhanced=False):
     out={}
     def js(k,v):
         out[k]=json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n'
@@ -161,6 +166,7 @@ def build(profiles):
     for info in profiles:
         realm=info['realm']; code=CODES[realm.title()]
         rank='owze_lvl' if code==1 else 'owrh_rank'
+        advice=[hear(APPROACH[info['behavior']],'gray')] if enhanced else []
         local=(f'gamemode=adventure,tag=owxt.issued,tag={TOOL_ISSUED_TAGS[realm]},'
                f'scores={{owz_entry_safe=..0,owz_realm={code},{rank}=1..}}')
         local_scope=realm+'/admitted'
@@ -206,21 +212,41 @@ def build(profiles):
                 route_read=[call(base+'/route')]
             native=f'@e[type=cobblemon:pokemon,distance=..12,nbt={{Pokemon:{{Species:"{info["species"]}"}}}}]'
             species=info['species'].split(':',1)[1].capitalize()
+            no_sighting='if score' if enhanced else 'unless score'
+            no_sighting_value=0 if enhanced else 1
+            busy=(
+                f'execute if score @s {P}seen matches 0 positioned {X} {y} {Z} if function {NS}:{realm}/engaged run '+setv('seen',2),
+                f'execute if score @s {P}seen matches 2 run '+hear(f'Nearby wild {species} already engaged in a battle. Wait or continue scouting.','gray'),
+            ) if enhanced else ()
             fn(base+'/read',require(call(local_scope)),require(call(base+'/valid')),
-               setv('cool',120),hear(pad['clue']),*route_read,setv('seen',0),
+               setv('cool',120),hear(pad['clue']),*advice,*route_read,setv('seen',0),
                f'execute positioned {X} {y} {Z} if function {NS}:{realm}/presence run '+setv('seen',1),
                f'execute if score @s {P}seen matches 1 run '+hear(f'Nearby wild {species} present. You may not have a clear view.','yellow'),
-               f'execute unless score @s {P}seen matches 1 run '+hear(f'No free-roaming {species} detected nearby right now.','gray'),
+               *busy,
+               f'execute {no_sighting} @s {P}seen matches {no_sighting_value} run '+hear(f'No free-roaming {species} detected nearby right now.','gray'),
                setv('seen',0),'return 1')
         fn('realm/'+realm,require(call(local_scope)),*pairs,setv('hint',0),'return 0')
         fn(realm+'/presence',f'execute as {native} if {call("eligible_specimen")} run return 1','return 0')
-    fn('eligible_specimen',
-       'execute if data entity @s PokemonOwnerId run return 0',
-       'execute if data entity @s Pokemon.PokemonOriginalTrainer run return 0',
-       'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"PLAYER"}}] run return 0',
-       'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"NPC"}}] run return 0',
-       'execute if data entity @s BattleId run return 0',
-       'execute if entity @s[nbt={Health:0.0f}] run return 0','return 1')
+        if enhanced:
+            fn(realm+'/engaged',f'execute as {native} if {call("wild_living")} if data entity @s BattleId run return 1','return 0')
+    if enhanced:
+        fn('eligible_specimen',require(call('wild_living')),
+           'execute if data entity @s BattleId run return 0','return 1')
+        fn('wild_living',
+           'execute if data entity @s PokemonOwnerId run return 0',
+           'execute if data entity @s Pokemon.PokemonOriginalTrainer run return 0',
+           'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"PLAYER"}}] run return 0',
+           'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"NPC"}}] run return 0',
+           require('entity @s[nbt={DeathTime:0s}]'),
+           'execute if entity @s[nbt={Health:0.0f}] run return 0','return 1')
+    else:
+        fn('eligible_specimen',
+           'execute if data entity @s PokemonOwnerId run return 0',
+           'execute if data entity @s Pokemon.PokemonOriginalTrainer run return 0',
+           'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"PLAYER"}}] run return 0',
+           'execute if entity @s[nbt={Pokemon:{PokemonOriginalTrainerType:"NPC"}}] run return 0',
+           'execute if data entity @s BattleId run return 0',
+           'execute if entity @s[nbt={Health:0.0f}] run return 0','return 1')
     fn('dispatch',require(call('world')),require(f'entity @s[{admitted}]'),
        'execute if entity @s[nbt={Health:0.0f}] run return 0',*paths)
     return out
@@ -233,13 +259,13 @@ def parser_fixture(pack):
     fixture['pack.mcmeta']='{"pack":{"pack_format":48,"description":"Parser fixture only; DO NOT INSTALL"}}'
     replaced=0
     for key,value in fixture.items():
-        if key.endswith('/presence.mcfunction'):
+        if key.endswith(('/presence.mcfunction','/engaged.mcfunction')):
             if value.count('type=cobblemon:pokemon')!=1:
                 raise ValueError('unexpected native field selector')
             fixture[key]=value.replace('type=cobblemon:pokemon','type=minecraft:husk')
             replaced+=1
-    if replaced!=3:
-        raise ValueError('parser fixture must cover three exact native selectors')
+    if replaced!=(6 if any(key.endswith('/engaged.mcfunction') for key in pack) else 3):
+        raise ValueError('parser fixture must cover the expected exact native selectors')
     return fixture
 
 
@@ -248,13 +274,16 @@ def main():
     for key in ('catalog','routes','hunts','out'):
         parser.add_argument('--'+key,type=Path,required=True)
     parser.add_argument('--parser-fixture',type=Path)
+    parser.add_argument('--enhanced-private-preview',action='store_true')
     a=parser.parse_args()
+    if a.enhanced_private_preview and not a.out.name.endswith('Field-Intel-OFF.zip'):
+        raise ValueError('use a separate Field-Intel-OFF.zip; never replace the canonical pack')
     if a.out.exists():raise FileExistsError(a.out)
     if a.parser_fixture and (a.parser_fixture.exists() or a.parser_fixture==a.out or
                              not a.parser_fixture.name.endswith('DO-NOT-INSTALL.zip')):
         raise ValueError('fixture must use a new separate DO-NOT-INSTALL.zip path')
     profiles,source=verify(a.catalog,a.routes,a.hunts)
-    pack=build(profiles)
+    pack=build(profiles,enhanced=a.enhanced_private_preview)
     pack['origins-field-signs-proof.json']=json.dumps({
         'schema':'origins/field-signs/1','default_off':True,'client_verified':False,'native_player_verified':False,
         'catalog_sha256':source['catalog_sha256'],'routes_sha256':source['routes_sha256'],'sites':profiles},

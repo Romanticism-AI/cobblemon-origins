@@ -27,6 +27,13 @@ thresholds. It links to the owning menus and only shows the class and supply
 buttons on the physically verified court. Checking a level requirement does
 not give battle admission, credit, tools, materials, or XP.
 
+The assembled private survey build also shows the character level, actual
+earned XP, and the owner's reconnaissance tally after the starter service.
+If the survey is armed, the brief links to the next exact checkpoint before
+level 10. An inactive survey or a completed 7/7 route replaces that link
+with the actual state. The link only opens the existing survey guide; the
+brief never assigns a checkpoint, changes profile state, or records a win.
+
 
 The Zapdos brief can display a locally recorded native Reedglass solo clear.
 It reads the fixed completion tag only; it never sets a completion tag, uses

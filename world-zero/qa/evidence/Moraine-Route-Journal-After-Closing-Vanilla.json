@@ -1,0 +1,15 @@
+{
+  "passes": true,
+  "scope": "one staged Adventure profile, physical return via ordinary trigger",
+  "runtime": "vanilla-java-1.21.1",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "earlyReturnNotStamped": true,
+  "afterClosingRead": true,
+  "homeRealmOnly": true,
+  "allDimensionsSaved": true,
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "replacementRoomPackSha256": "f7e6b120c326a79f9c6209e985df9b409d0bafff1a8a4292896a8b782a14d16d",
+  "oracleLogSha256": "24baeb7553701e9738abe25df04f935333e6de27a3e7f77e00c5a780348958fc",
+  "nativeBossOrRewardsVerified": false
+}

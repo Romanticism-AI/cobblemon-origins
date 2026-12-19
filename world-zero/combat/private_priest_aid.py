@@ -11,9 +11,11 @@ COOLDOWN = 200
 CONSENT = 600
 
 
-def build(proof, *, historical_replay=False):
+def build(proof, *, historical_replay=False, frostpine_field=False):
     if sha256(proof.read_bytes()).hexdigest() != PROOF:
         raise ValueError('exact reviewed Stillwing arrival court proof required')
+    if frostpine_field and historical_replay:
+        raise ValueError('field scope cannot use historical input ordering')
     files = {}
     def fn(name, *lines):
         files[f'data/{NS}/function/{name}.mcfunction'] = '\n'.join(lines)+'\n'
@@ -34,6 +36,19 @@ def build(proof, *, historical_replay=False):
         'court':[-1175.5,116,-501.5],'recipient_range':3,'max_consent_ticks':CONSENT,
         'cooldown_ticks':COOLDOWN,'vanilla_instant_health_amplifier':0,
         'bond_xp_rewards':False,'requires_unique_current_wounded_consent':True})
+    if frostpine_field:
+        js('origins-private-priest-aid.json',{
+            'default_off':True,'approved_combat_kit':False,'frostpine_field':True,
+            'geometry_prerequisite':'origins_canonical_drills:geometry/witness',
+            'recipient_range':3,'max_consent_ticks':CONSENT,'cooldown_ticks':COOLDOWN,
+            'vanilla_instant_health_amplifier':0,'bond_xp_rewards':False,
+            'requires_unique_current_wounded_consent':True})
+    region = ('x=-1294.5,y=105,z=-446.5,distance=..1.35' if frostpine_field
+              else 'x=-1175.5,y=116,z=-501.5,distance=..2')
+    geometry = (['function origins_canonical_drills:world','function origins_canonical_drills:geometry/witness']
+                if frostpine_field else ['function origins_canonical_arrival:pad/articuno'])
+    site = 'Frostpine' if frostpine_field else 'Stillwing'
+    place = 'field lane' if frostpine_field else 'court'
 
     blank = ['scoreboard players set #armed owpy_gate 0',
              *(f'scoreboard players reset * owpy_{o}' for o in ('use','consent','ready','optleft','optdeath'))]
@@ -44,15 +59,19 @@ def build(proof, *, historical_replay=False):
        'scoreboard objectives add owpy_leave minecraft.custom:minecraft.leave_game',
        'scoreboard objectives add owpy_death deathCount',*blank)
     fn('operator/arm',*(require(b) for b in base),require('dimension minecraft:overworld'),
-       require('function origins_canonical_arrival:pad/articuno'),
+       *(require(g) for g in geometry),
        'scoreboard players set #armed owpy_gate 1','return 1')
     fn('operator/disarm',*blank,'return 1')
     fn('scope',require('score #armed owpy_gate matches 1'),*(require(b) for b in base),
        require('dimension minecraft:overworld'),
        require('entity @s[type=minecraft:player,gamemode=adventure,nbt={OnGround:1b,DeathTime:0s},'
-               'scores={owz_realm=1,owpa_home=1,owz_entry_safe=0},x=-1175.5,y=116,z=-501.5,distance=..2]'),
+               'scores={owz_realm=1,owpa_home=1,owz_entry_safe=0},'+region+']'),
        require('function origins_canonical_class:eligible/starter_slot_1'),
-       require('function origins_canonical_class:court'),'return 1')
+       *(require(g) for g in ([geometry[0]] if frostpine_field else ['function origins_canonical_class:court'])),
+       *([require('loaded ~ ~ ~'),require('block ~ ~ ~ minecraft:air'),
+          require('block ~ ~1 ~ minecraft:air'),
+          'execute if block ~ ~-1 ~ minecraft:air run return 0'] if frostpine_field else []),
+       'return 1')
     fn('tick',require('score #armed owpy_gate matches 1'),
        *(f'execute unless {b} run return run '+call('operator/disarm') for b in base),
        'scoreboard players remove @a[scores={owpy_consent=1..}] owpy_consent 1',
@@ -74,7 +93,7 @@ def build(proof, *, historical_replay=False):
     fn('nonpriest',require('score @s owzp_class matches 1..6'),
        'execute if score @s owzp_class matches 5 run return 0','return 1')
     fn('player',require(call('scope')),
-       'execute unless score @s owpy_seen matches 1 run '+say('Stillwing private aid: /trigger owpy_use set 1 to volunteer for aid (non-Priest), set 2 to withdraw, or set 3 to aid (Priest).'),
+       'execute unless score @s owpy_seen matches 1 run '+say(f'{site} private aid: /trigger owpy_use set 1 to volunteer for aid (non-Priest), set 2 to withdraw, or set 3 to aid (Priest).'),
        'scoreboard players set @s owpy_seen 1',
        *((f'execute if score @s owpy_use matches {code} run {call(action)}'
           for code, action in ((1,'volunteer'),(2,'withdraw'),(3,'cast'))) if historical_replay else ()),
@@ -85,7 +104,7 @@ def build(proof, *, historical_replay=False):
        'scoreboard players operation @s owpy_optleft = @s owpy_leave',
        'scoreboard players operation @s owpy_optdeath = @s owpy_death',
        f'scoreboard players set @s owpy_consent {CONSENT}',
-       say('Volunteered to receive private Priest aid at this court.'),'return 1')
+       say(f'Volunteered to receive private Priest aid at this {place}.'),'return 1')
     fn('withdraw','scoreboard players reset @s owpy_consent',say('Withdrew from private Priest aid.'),'return 1')
 
     fn('recipient',require(call('scope')),require(call('nonpriest')),
@@ -101,6 +120,7 @@ def build(proof, *, historical_replay=False):
        'execute store success score #effect owpy_ok run effect give @s minecraft:instant_health 1 0 true',
        'execute if score #effect owpy_ok matches 1 run '+say('A Priest sent you aid.'))
     fn('cast',require(call('scope')),
+       *([require(geometry[1])] if frostpine_field else []),
        'execute unless score @s owzp_class matches 5 run return run '+say('Only a Priest can send aid in this exercise.'),
        'scoreboard players add @s owpy_cool 0',
        'execute unless score @s owpy_cool matches 0 run return run '+say('Private Priest aid is still recovering.'),
@@ -117,9 +137,9 @@ def build(proof, *, historical_replay=False):
     return files
 
 
-def write(proof, output):
+def write(proof, output, *, frostpine_field=False):
     with ZipFile(output,'x') as archive:
-        for name, content in sorted(build(proof).items()):
+        for name, content in sorted(build(proof,frostpine_field=frostpine_field).items()):
             archive.writestr(ZipInfo(name,(2026,1,1,0,0,0)),content,compress_type=ZIP_DEFLATED,compresslevel=9)
 
 
@@ -127,5 +147,6 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('arrival_proof',type=Path)
     cli.add_argument('out',type=Path)
+    cli.add_argument('--frostpine-field',action='store_true')
     args=cli.parse_args()
-    write(args.arrival_proof,args.out)
+    write(args.arrival_proof,args.out,frostpine_field=args.frostpine_field)

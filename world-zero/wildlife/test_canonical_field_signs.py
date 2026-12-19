@@ -14,7 +14,7 @@ class TestFieldSigns(unittest.TestCase):
                     for realm,species,behavior,pads in zip(
                         ('articuno','zapdos','moltres'),('swinub','spearow','numel'),
                         ('defensive','aggressive','defensive'),PADS,strict=True)]
-        self.files=build(self.three)
+        self.files=build(self.three,enhanced=True)
 
     def function(self,field):
         return self.files[f'data/{NS}/function/{field}.mcfunction']
@@ -72,13 +72,34 @@ class TestFieldSigns(unittest.TestCase):
             self.assertIn(f'Species:"{realm["species"]}"',text)
             self.assertIn('if function '+NS+':eligible_specimen',text)
         strict=self.function('eligible_specimen')
+        self.assertIn('BattleId run return 0',strict)
+        self.assertIn(f'function {NS}:wild_living',strict)
+        living=self.function('wild_living')
         for guard in ('PokemonOwnerId','Pokemon.PokemonOriginalTrainer','PokemonOriginalTrainerType:"NPC"',
-                      'PokemonOriginalTrainerType:"PLAYER"','BattleId','Health:0.0f'):
-            self.assertIn(guard,strict)
+                      'PokemonOriginalTrainerType:"PLAYER"','Health:0.0f','DeathTime:0s'):
+            self.assertIn(guard,living)
         text=''.join(self.files.values())
         for avoid in ('spawnpokemon',' summon ',' damage ',' give ','experience ',' tag ','forceload add',
                       ' setblock ',' tp ','minecraft:player_hurt_entity','#build owz_state','owsz_stage'):
             self.assertNotIn(avoid,text)
+
+    def test_field_read_distinguishes_engaged_wildlife_and_territory_advice(self):
+        for info in self.three:
+            realm=info['realm']
+            read=self.function(f'{realm}/sign_1/read')
+            query=self.function(f'{realm}/engaged')
+            self.assertIn(f'Species:"{info["species"]}"',query)
+            self.assertIn('distance=..12',query)
+            self.assertIn(f'if function {NS}:wild_living if data entity @s BattleId',query)
+            self.assertLess(read.index(f'{realm}/presence'),read.index(f'{realm}/engaged'))
+            self.assertIn('owfs_seen matches 0 positioned',read)
+            self.assertIn('owfs_seen matches 2 run tellraw',read)
+            self.assertIn('owfs_seen matches 0 run tellraw',read)
+            self.assertIn('Field advice:',read)
+        self.assertIn('edge of the territory',self.function('zapdos/sign_1/read'))
+        self.assertIn('do not strike first',self.function('articuno/sign_1/read'))
+        compiled=parser_fixture(self.files)
+        self.assertNotIn('type=cobblemon:pokemon',''.join(compiled.values()))
 
     def test_parser_fixture_is_separate_inert_and_preserves_native_source(self):
         fixture=parser_fixture(self.files)
@@ -88,6 +109,14 @@ class TestFieldSigns(unittest.TestCase):
             key=f'data/{NS}/function/{realm["realm"]}/presence.mcfunction'
             self.assertIn('type=cobblemon:pokemon',self.files[key])
             self.assertEqual(fixture[key],self.files[key].replace('type=cobblemon:pokemon','type=minecraft:husk'))
+
+    def test_default_build_stays_baseline_without_enhanced_activation(self):
+        default=build(self.three)
+        for key,body in default.items():
+            self.assertNotIn('/engaged',key)
+            self.assertNotIn('/engaged',body)
+            self.assertNotIn('Field advice:',body)
+        self.assertEqual(len(parser_fixture(default)),len(default)-2)
 
     def test_duplicate_geometry_rejected(self):
         with self.assertRaisesRegex(ValueError,'overlapping habitat voxel'):

@@ -65,3 +65,21 @@ court before opted-in recipients are refreshed or anyone casts. The target
 check also rejects a queued withdrawal directly. A denied cast does not spend
 recovery. The level-four candidate inherits this rule; its explicit historical
 replay option reproduces only the immutable older test fixture.
+
+
+## Optional Frostpine field lane
+
+Export with `--frostpine-field` instead of mounting a second aid pack.
+This is the same command namespace and must not be co-installed with the
+court or level-four addon. It is off on load. The field offer reuses the
+actual bounded Frostpine drills lane and the exact authored block witnesses;
+both the canonical drills gate and the separate aid gate must be armed.
+The normal player must be a grounded, unprotected Adventure actor in the
+lane. Releasing consent denies same-tick aid, and only a successful heal
+charges cooldown. It does not apply to a live Pokémon battle or grant gear,
+XP, Bond, or loot.
+
+To reproduce the isolated field pass against the reviewed Vanilla rehearsal,
+run the normal `qa/gameplay/test_priest_ally_aid.sh` command with the final
+`--frostpine-field` flag. This profile uses controlled native falls and
+operator staging, not an ordinary journey or authenticated Cobblemon.

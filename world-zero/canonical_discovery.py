@@ -105,7 +105,7 @@ def build(doc, *, private_entry_profile=False, private_survey_brief=False):
        *((trail_button,) if first_hunt else ()),
        'execute unless entity @s[tag=owdsc.intro] run '+select({'text':'Visit a marked place to begin.','color':'gray'}),
        *entries)
-    attach(rows,fn,select,lambda name:f'function {N}:{name}')
+    attach(rows,fn,select,lambda name:f'function {N}:{name}',survey_navigation=private_survey_brief)
     if first_hunt:emit_first_hunt_trail(first_hunt,fn,select,N)
     if private_entry_profile:private_entry(fn,N)
     return files

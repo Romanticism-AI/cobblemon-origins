@@ -619,7 +619,9 @@ jobs:
           path: ${{ runner.temp }}/origins-priest-sanctuary-proof.json
           retention-days: 14
           if-no-files-found: warn
-      - name: Verify the level-ten branch menu and persistence with an earned Hunter
+      - name: Verify the expedition brief and level-ten talent with an earned Hunter
+        env:
+          ORIGINS_QA_EXPEDITION_BRIEF: '1'
         run: |
           bash world-zero/qa/gameplay/test_level_ten_talent.sh \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
@@ -1022,6 +1024,21 @@ jobs:
           bash world-zero/qa/gameplay/test_priest_ally_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-priest-aid-proof.json" "$d/server.jar" \
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
+      - name: Exercise the optional Frostpine Priest field aid
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_priest_ally_aid.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-priest-field-proof.json" "$d/server.jar" \
+            "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture --frostpine-field
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && matrix.lane == 'combat' }}
+        with:
+          name: ORIGINS-Vanilla-Frostpine-Priest-Field-Evidence
+          path: ${{ runner.temp }}/origins-coop-priest-field-proof.json
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Verify grounded Rogue sidestep and solid obstruction refusals
         timeout-minutes: 5
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
