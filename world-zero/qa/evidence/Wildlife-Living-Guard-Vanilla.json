@@ -1,0 +1,56 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "d1b8125b8a57f1b2d05df991dc1f4d18bfbb264d9e72558db7e6febbd747451b",
+  "scope": "wildlife-warning-mock-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "wildlifeWarningMock": {
+      "unprovokedSilent": true,
+      "clearWarning": true,
+      "wallReset": true,
+      "noNewWarningBehindWall": true,
+      "blockedForTicks": 45,
+      "uninterruptedDefensiveProvocation": true,
+      "reexposureFreshWarning": true,
+      "deathClearsPairedWarning": true,
+      "harmGateOff": true,
+      "simulatedSpecies": false,
+      "vanillaMockHusk": true,
+      "addonSha256": "a379d607ac8f7f04670ef946da9ea1798bb2bc381b87d2f171fad52d648c0957"
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 832,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 1,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 1,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 1,
+    "unexpectedPartialReads": 0
+  }
+}

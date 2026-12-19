@@ -37,9 +37,12 @@ All named optional gameplay probes remain explicitly OFF by default.
   All five central west rays now reach terrain, but seven sample views
   still cross unbuilt sections. The scoped Anvil file decodes offline;
   the bank is not installed or approved from an in-client walk.
-- The dormant wildlife bridge now rejects moribund specimens before
-  tagging, warning, pressure or leash movement. The existing stock harness
-  includes a new corpse regression, not a verified Cobblemon battle.
+- The dormant wildlife bridge rejects moribund specimens before tagging,
+  warning, pressure or leash movement. In a [scoped Java 1.21.1 run](qa/evidence/Wildlife-Living-Guard-Vanilla.json),
+  a wall suppressed the warning, a clear ray restored it, and ordinary
+  Vanilla death of the paired inert husk cleared the warning and
+  provocation with no player damage. The exact compiler output is pinned.
+  This is neither native Pokémon behavior nor an authenticated battle.
 - [Measured reference sizes](art/benchmarks/README.md) distinguish 2D
   inventory sprites from held assets and animation sheets. The rejected
   32px studies have not been installed; no visual sign-off is claimed.

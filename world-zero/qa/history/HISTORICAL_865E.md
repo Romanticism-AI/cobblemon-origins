@@ -32,3 +32,23 @@ artifact uploads and live Vanilla QA. They are not needed to reproduce
 this output and are not run by this recipe. Only Mojang parsers and
 native file codecs are invoked. No server, EULA, network, GitHub upload,
 authentication, gameplay verification, or production activation.
+
+## Historical cooperative regression versus current World Zero
+
+The cooperative World Zero CI lanes exercise the published 865e fixture.
+They must not read the output named `ORIGINS-Private-Rehearsal-Local-Only`,
+which is rebuilt from the current branch and has its own checks. The two
+editions legitimately differ in canonical packs; successfully exercising one
+does not certify the other. No fresh hash is added to the 865e allowlist.
+
+Each historical lane prepares its own Mojang parser/JAR and uses the
+pinned-input composite. The world, systems, mobility and combat lanes
+rebuild from exact historical source to obtain the proof/job inputs for
+their companion pack compilers. The systems lane additionally verifies
+the exact historical Meltwater companions. Fieldcraft can reuse the
+retained 865e archive and falls back to the same source recipe. The
+lane helper refuses a different base and verifies the historical build's
+copy against the one supplied to the game wrappers. No historical save
+is uploaded again; only the existing scoped receipts are uploaded.
+A failed/missing fixture or companion is still a required check failure,
+not a skipped or passing native scenario.

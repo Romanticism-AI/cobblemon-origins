@@ -909,24 +909,53 @@ jobs:
           if-no-files-found: error
 
   cooperative:
-    name: Exact private checks (${{ matrix.lane }})
-    needs: articuno
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    name: Exact private checks (${{ matrix.lane }}, historical 865e)
+    if: ${{ github.event_name == 'push' }}
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
         lane: [world, systems, mobility, combat, fieldcraft]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
         with:
-          name: ORIGINS-Private-Rehearsal-Local-Only
-          path: ${{ runner.temp }}/origins-coop/base
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin the official Mojang server before historical recovery
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          mkdir -p "$d"
+          PYTHONPATH=world-zero/qa python3 - "$d/server.jar" <<'PYTHON'
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          from verify_with_minecraft import SERVER_SHA256, server
+          jar = server()
+          if sha256(jar).hexdigest() != SERVER_SHA256:
+              raise SystemExit("Official Minecraft server checksum mismatch")
+          with Path(sys.argv[1]).open("xb") as output:
+              output.write(jar)
+          PYTHON
+      - name: Recover exact historical 865e inputs, never the current rehearsal
+        uses: ./.github/actions/origins-exact-inputs
+        with:
+          input-root: ${{ runner.temp }}/origins-coop
+          meltwater: ${{ matrix.lane == 'systems' }}
+          # All lanes other than fieldcraft need companion producer evidence.
+          force-source: ${{ matrix.lane != 'fieldcraft' }}
       - name: Match immutable rehearsal before staging any client
         id: approved
         run: |
@@ -940,86 +969,20 @@ jobs:
             echo "Private cooperative scenarios require the exact reviewed hosted edition." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          echo 'Historical Vanilla regression on exact 865e only; does not certify the current generated rehearsal.' >> "$GITHUB_STEP_SUMMARY"
           echo "match=yes" >> "$GITHUB_OUTPUT"
           echo "edition=$edition" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@v4
-        if: steps.approved.outputs.match == 'yes'
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: actions/setup-node@v4
-        if: steps.approved.outputs.match == 'yes'
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
-        with:
-          name: ORIGINS-Fulgar-Puzzle-OFF-and-Parser-Evidence
-          path: ${{ runner.temp }}/origins-coop/fulgar
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
-        with:
-          name: ORIGINS-Blackglass-Shared-Pool-Candidate
-          path: ${{ runner.temp }}/origins-coop/blackglass
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
-        with:
-          name: ORIGINS-Whiteout-Pair-OFF-and-Parser-Evidence
-          path: ${{ runner.temp }}/origins-coop/whiteout
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'systems'
-        with:
-          name: ORIGINS-Meltwater-Private-Hydrology-OFF
-          path: ${{ runner.temp }}/origins-coop/meltwater
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'combat'
-        with:
-          name: ORIGINS-Private-Class-Drills-and-Court-Proof
-          path: ${{ runner.temp }}/origins-coop/priest
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'combat'
-        with:
-          name: ORIGINS-Front-Guard-Talent-Candidate-OFF
-          path: ${{ runner.temp }}/origins-coop/guard
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
-        with:
-          name: ORIGINS-Cinderline-Lost-Return-OFF
-          path: ${{ runner.temp }}/origins-coop/cinderline
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.edition == 'github-five-roles-clinker' && matrix.lane == 'mobility'
-        with:
-          name: ORIGINS-Stormcut-Handline-Private
-          path: ${{ runner.temp }}/origins-coop/stormcut
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.edition == 'github-five-roles-clinker' && matrix.lane == 'world'
-        with:
-          name: ORIGINS-Reedglass-Gangboard-Private
-          path: ${{ runner.temp }}/origins-coop/reedglass-gangboard
-      - uses: actions/download-artifact@v4
-        if: steps.approved.outputs.edition == 'github-five-roles-clinker' && matrix.lane == 'combat'
-        with:
-          name: ORIGINS-Hunter-Aim-Talent-Candidate-OFF
-          path: ${{ runner.temp }}/origins-coop/hunter-talents
-      - name: Prepare locked Minecraft server and unprivileged clients
+      - name: Prepare historical companion overlays and locked clients
         id: transport
         if: steps.approved.outputs.match == 'yes'
+        env:
+          LANE: ${{ matrix.lane }}
         run: |
+          bash world-zero/qa/history/prepare_cooperative_865e.sh "$LANE" "$RUNNER_TEMP/origins-coop"
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
-          PYTHONPATH=world-zero/qa python3 - "$RUNNER_TEMP/origins-coop/server.jar" <<'PYTHON'
-          from hashlib import sha256
-          from pathlib import Path
-          import sys
-          from verify_with_minecraft import SERVER_SHA256, server
-          jar = server()
-          if sha256(jar).hexdigest() != SERVER_SHA256:
-              raise SystemExit("Official Minecraft server checksum mismatch")
-          with Path(sys.argv[1]).open("xb") as output:
-              output.write(jar)
-          PYTHON
       - name: Exercise two separate Fulgar progress ledgers and the dry retreat
         timeout-minutes: 7
-        if: steps.approved.outputs.match == 'yes' && matrix.lane == 'world'
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
         run: |
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_fulgar_grounding.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
