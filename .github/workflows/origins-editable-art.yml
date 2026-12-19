@@ -128,6 +128,8 @@ jobs:
           # Public discovery verifies selector rejection without claiming a render.
           python3 -m unittest test_bind_canonical_workshop_art test_bind_rootweave_visual_trial test_pixel_studio_seed test_native_pixel_expansion test_native_pixel_coverage test_inspect_native_dark_edges
           python3 -m unittest test_workshop_pixel_silhouette_revision test_bind_timbershape_review test_inspect_inventory_silhouette_overlap test_author_inventory_blind_board test_lullaby_gui_review test_cinderline_apron_face_text
+      - name: Verify manually reconstructed native 32px inventory studies
+        run: python3 -m unittest discover -s world-zero/art/native32-inventory -p test_export_pixels.py -v
       - name: Export the non-installable authored inventory studies
         run: |
           python3 world-zero/art/export_native_pixel_studio.py "$RUNNER_TEMP/ORIGINS-Native-Inventory-Studies.zip"
