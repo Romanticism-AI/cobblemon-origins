@@ -93,3 +93,17 @@ se consume incluso si falla; carga o desarmado borran solicitudes
 pendientes. Reutiliza el emisor verificado, el lease y el contador
 existentes y armar sigue siendo una obligación separada del operador.
 El mensaje de éxito es admisión al recorrido físico, nunca victoria.
+
+The player-request variant now offers a one-time `[Request entry]` hint at
+the exact reviewed entrance. It is visible only to an ordinary, grounded,
+eligible player with the matching home realm, class slot, minimum level and
+no active ticket. It describes a solo survey, never boss credit. The hint
+does not issue, pay or reserve anything; clicking submits the existing
+request, which rechecks the live conditions. The operator-only and unsealed
+variants do not get the hint.
+
+Archived Anvil and compiled witness checks passed at all nine entrances in
+two exact archives. The private optional hint/issuer build was parsed by the
+official Java 1.21.1 commands (226 functions, 1,832 lines, zero rejections).
+That validates the compiler and geometry, not a connected player, victory,
+or visual presentation.

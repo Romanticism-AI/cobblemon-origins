@@ -27,3 +27,15 @@ can proceed to stage zero (no victory); repeat cannot issue a second
 nonce; after disarming the trigger is denied. It then stops the server
 cleanly. If the entrance does not match the verified witness, only a
 negative geometry result is recorded.
+
+The historical compiled inert pack selects **center, east, south** at
+Moraine, not center/east/west. The prior west-column observation above
+was for the separate one-site harness selection. Both reviewed archive
+editions contain all 81 block checks emitted by their own dormant gate
+compilers (9/9 entrances, each with three supports and two clear blocks
+above each support). Reproduce the independent Anvil check:
+
+    python world-zero/qa/audit_solo_entrance_geometry.py EXACT_ARCHIVE.zip NEW_REPORT.json
+
+A missing chunk is not assumed to be air. This proves the installed terrain
+matches those archived predicates, not that any real account was admitted.

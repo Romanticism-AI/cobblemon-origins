@@ -14,6 +14,9 @@ LIMIT=2_147_483_647
 SCHEMA='origins/private-solo-admission-policy/1'
 OPERATOR_SCOPE='isolated_private_solo_only'
 PLAYER_SCOPE='isolated_private_solo_player_request'
+SURVEY_NAMES={'moraine':'Moraine Intake','iceglass':'Iceglass Relay','whiteout':'Whiteout Roost',
+              'reedglass':'Reedglass Sluice','fulgar':'Fulgar Runworks','thunderhead':'Thunderhead Array',
+              'cinderline':'Cinderline Quarry','blackglass':'Blackglass Hoist','ashencrown':'Ashen Crown'}
 POLICY_FIELDS={'schema','scope','policy_id','sites','bindingSha256','nonce_low','nonce_high','lease_ticks'}
 
 def stable(obj):
@@ -128,10 +131,19 @@ scoreboard players set #armed osa_state 1''')
 execute as @a[scores={{osa_enter=1}}] run function {NS}:player/request
 execute as @a[scores={{osa_enter=..-1}}] run scoreboard players reset @s osa_enter
 execute as @a[scores={{osa_enter=2..}}] run scoreboard players reset @s osa_enter
-scoreboard players enable @a[gamemode=adventure] osa_enter''')
+scoreboard players enable @a[gamemode=adventure] osa_enter
+execute as @a[gamemode=adventure] at @s if function {NS}:player/eligible run function {NS}:player/hint''')
+        fn('player/eligible','''execute unless score #armed owca_gate matches 1 run return 0
+execute unless score #armed owpa_gate matches 1 run return 0
+execute unless score @s owpa_home = @s owz_realm run return 0
+execute unless entity @s[type=minecraft:player,gamemode=adventure,nbt={DeathTime:0s,OnGround:1b},scores={owzp_class=1..6,owz_entry_safe=0,owca_death=0}] run return 0
+execute unless function origins_canonical_class:eligible/starter_slot_1 run return 0
+execute if score @s ocs_nonce matches 1.. run return 0
+execute if score @s ocs_stage matches 0..4 run return 0
+return 1''')
         fn('player/request',f'''execute unless score @s osa_enter matches 1 run return 0
 scoreboard players reset @s osa_enter
-execute if score #armed owpa_gate matches 1 if score @s owpa_home = @s owz_realm if entity @s[scores={{owzp_class=1..6}}] if function {NS}:operator/admit run return run tellraw @s {{"text":"Dungeon survey admitted. Use /trigger ocs_request to work through the marked stations.","color":"green"}}
+execute at @s if function {NS}:player/eligible if function {NS}:operator/admit run return run tellraw @s {{"text":"Dungeon survey admitted. Use /trigger ocs_request to work through the marked stations.","color":"green"}}
 tellraw @s {{"text":"Dungeon survey unavailable. Stand on the reviewed local entrance, finish arrival, and meet its level requirement. An active ticket or closed private session also blocks entry.","color":"yellow"}}''')
     # The optional sealed player trigger delegates to this same private issuer.
     eligible='if score #armed osa_state matches 1 if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 if score #armed owca_gate matches 1'
@@ -155,6 +167,7 @@ tellraw @s {{"text":"Dungeon survey unavailable. Stand on the reviewed local ent
             'scoreboard players remove #previous osa_state 1',
             'execute unless score #now osa_state = #now ocs_clock unless score #previous osa_state = #now ocs_clock run return 0']
     precheck='\n'.join(lines)
+    hints=[]
     for name in sites:
         room=rooms[name];x,y,z=room['anchors']['start'];code,realm,lv=SITES[name]
         def fingerprint(a,b,c,raw):
@@ -163,6 +176,13 @@ tellraw @s {{"text":"Dungeon survey unavailable. Stand on the reviewed local ent
         witness=' '.join(fingerprint(*v) for v in room['entranceWitness'])
         zone=f'at @s if dimension minecraft:overworld positioned {x+.5} {y} {z+.5} {eligible} if score #room_{name} ocs_ctl matches 1 {witness} if entity @s[distance=..0.8,scores={{owz_realm={realm},owzp_lv={lv}..10}}]'
         lines.append(f'execute {zone} run return run function {NS}:issue/{name}')
+        if player_request:
+            tag=f'osa.hint.{name}'
+            hints.append(f'execute {zone} unless entity @s[tag={tag}] run return run function {NS}:player/hint/{name}')
+            text=json.dumps([{'text':f'{SURVEY_NAMES[name]} · Level {lv} solo survey. No boss credit. '},
+                             {'text':'[Request entry]','color':'gold','underlined':True,
+                              'clickEvent':{'action':'run_command','value':'/trigger osa_enter set 1'}}])
+            fn(f'player/hint/{name}',f'tellraw @s {text}\ntag @s add {tag}\nreturn 1')
         fn('issue/'+name,precheck+f'\nscoreboard players set #permit osa_state 0\nexecute {zone} run function {NS}:permit\nexecute unless score #permit osa_state matches 1 run return 0\n'+sync()+f'''\nexecute unless score #high osa_state matches ..{high-1} run return 0
 scoreboard players add #high osa_state 1
 execute store result storage {STORE} lease.high int 1 run scoreboard players get #high osa_state
@@ -184,6 +204,8 @@ function origins_starter:authority/admit
 execute unless score @s ocs_stage matches 0 run return run function {NS}:reject
 execute unless score @s ocs_seen = #high osa_state run return run function {NS}:reject
 return 1''')
+    if player_request:
+        fn('player/hint','\n'.join((*hints,'return 0')))
     lines.append('return 0')
     fn('operator/admit','\n'.join(lines))
     fn('permit','scoreboard players set #permit osa_state 1')

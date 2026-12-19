@@ -46,6 +46,8 @@ jobs:
           python3 world-zero/qa/test_private_player_journal.py
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
+          python3 -m unittest discover -s world-zero/qa -p test_solo_entrance_geometry.py
+          python3 -m unittest discover -s world-zero/zapdos -p test_thunderhead_return_cairn.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_arrival_natural_fall_survey.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_cooperative_summary.py
@@ -988,6 +990,13 @@ jobs:
         run: |
           bash world-zero/qa/history/prepare_cooperative_865e.sh "$LANE" "$RUNNER_TEMP/origins-coop"
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
+      - name: Match all nine private solo-entry gates to the exact archived terrain
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          python3 world-zero/qa/audit_solo_entrance_geometry.py "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-solo-entrance-geometry.json"
+          echo 'Offline only: the archived physical witness matched all nine dungeon entrances; no player was admitted by this probe.' >> "$GITHUB_STEP_SUMMARY"
       - name: Exercise two separate Fulgar progress ledgers and the dry retreat
         timeout-minutes: 7
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}

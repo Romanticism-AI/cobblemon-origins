@@ -61,7 +61,9 @@ def test_state():
     assert stale.high==99
 
 def test_policy(placements):
-    rooms=load_reviewed_rooms(placements)
+    test_policy_rooms(load_reviewed_rooms(placements))
+
+def test_policy_rooms(rooms):
     assert all(len(r['entranceWitness'])==3 for r in rooms.values())
     sites=[k for k in ('iceglass','reedglass','whiteout') if k in rooms]
     if not sites:sites=[sorted(rooms)[0]]
@@ -122,8 +124,20 @@ def test_policy(placements):
         assert tick.splitlines()[0]=='execute unless score #armed osa_state matches 1 run return 0'
         assert 'as @a[scores={osa_enter=1}]' in tick
         assert request.index('reset @s osa_enter') < request.index('if function origins_solo:operator/admit')
-        assert 'if score #armed owpa_gate matches 1 if score @s owpa_home = @s owz_realm' in request
-        assert 'owzp_class=1..6' in request
+        assert 'if function origins_solo:player/eligible' in request
+        eligible=(path/'player/eligible.mcfunction').read_text()
+        assert 'unless score #armed owpa_gate matches 1' in eligible
+        assert 'unless score @s owpa_home = @s owz_realm' in eligible
+        assert 'origins_canonical_class:eligible/starter_slot_1' in eligible
+        hints=(path/'player/hint.mcfunction').read_text()
+        assert hints.count('if block ')==len(sites)*9
+        assert hints.count('unless entity @s[tag=osa.hint.')==len(sites)
+        for site in sites:
+            hint=(path/f'player/hint/{site}.mcfunction').read_text()
+            assert '/trigger osa_enter set 1' in hint
+            assert 'No boss credit' in hint
+            assert 'operator/admit' not in hint and 'scoreboard ' not in hint
+        assert 'owzp_class=1..6' in eligible
         assert '#previous osa_state = #now ocs_clock' in (path/f'issue/{sites[0]}.mcfunction').read_text()
         for name in ('load','operator/disarm'):
             assert 'scoreboard players reset * osa_enter' in (path/(name+'.mcfunction')).read_text()
