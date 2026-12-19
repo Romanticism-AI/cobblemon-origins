@@ -13,8 +13,8 @@ ROOT=f'data/{NS}/function/'
 RECOVERY=150
 
 
-def content(proof, *, historical_replay=False):
-    files=base(proof,historical_replay=historical_replay)
+def content(proof, *, historical_replay=False, frostpine_field=False):
+    files=base(proof,historical_replay=historical_replay,frostpine_field=frostpine_field)
     def fn(key,*lines):files[ROOT+key+'.mcfunction']='\n'.join(lines)+'\n'
     def need(rule):return f'execute unless {rule} run return 0'
     def execute(key):return f'function {NS}:{key}'
@@ -30,7 +30,9 @@ def content(proof, *, historical_replay=False):
            'scoreboard players set #armed owpy_gate 0')
     fn('talent4/arm',need('score #armed owpy_gate matches 1'),
        need('score #talents owtal_gate matches 1'),need('dimension minecraft:overworld'),
-       need('function origins_canonical_arrival:pad/articuno'),
+       *(need('function '+rule) for rule in
+         (('origins_canonical_drills:world','origins_canonical_drills:geometry/witness') if frostpine_field
+          else ('origins_canonical_arrival:pad/articuno',))),
        f'scoreboard players set #armed {GATE} 1','return 1')
     fn('talent4/disarm',f'scoreboard players set #armed {GATE} 0',
        f'scoreboard players set #aid {CHOICE} 0','return 1')
@@ -68,14 +70,15 @@ def content(proof, *, historical_replay=False):
              'preserves_preexisting_resistance':True},
         'B':{'name':'Steady Hands','cooldown_ticks':RECOVERY,'positive_cast_only':True},
         'costs_program_points':False,'starts_new_class':False,'alters_bond_or_payout':False,
+        **({'frostpine_field':True,'native_gameplay_tested':False} if frostpine_field else {}),
     },sort_keys=True)+'\n'
     return files
 
 
-def export(proof,output,*,historical_replay=False):
+def export(proof,output,*,historical_replay=False,frostpine_field=False):
     # Local import avoids art/PNG dependencies in a pure gameplay compiler.
     from zipfile import ZipInfo, ZIP_DEFLATED
-    files=content(proof,historical_replay=historical_replay)
+    files=content(proof,historical_replay=historical_replay,frostpine_field=frostpine_field)
     with ZipFile(output,'x') as z:
         for name,raw in sorted(files.items()):
             z.writestr(ZipInfo(name,(2026,1,1,0,0,0)),raw,ZIP_DEFLATED)
@@ -85,4 +88,5 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('--proof',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--historical-replay',action='store_true',help='Rebuild the immutable legacy review fixture only.')
-    a=p.parse_args(); export(a.proof,a.output,historical_replay=a.historical_replay)
+    p.add_argument('--frostpine-field',action='store_true',help='Opt in to the verified Frostpine field scope instead of the court.')
+    a=p.parse_args(); export(a.proof,a.output,historical_replay=a.historical_replay,frostpine_field=a.frostpine_field)

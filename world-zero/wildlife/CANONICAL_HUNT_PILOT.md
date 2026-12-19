@@ -12,7 +12,7 @@ use only a separately authorized, freshly disposable canonical Fabric/Cobblemon 
    and hunt receipts. The optional syntax fixture must never be installed.
 2. In the disposable server, after canonical arrival is armed, use
    `function origins_frostpine_pilot:operator/arm` and explicitly opt in one
-   issued Articuno tester with `tag <tester> add owhe.opt_in`.
+   issued Articuno tester (shared issuance + local Articuno tool) with `tag <tester> add owhe.opt_in`.
 3. At the exact stand near `-1294 105 -455`, the player may request
    `/trigger owhe_request`. A live player, actual stand and all nine checked berths,
    the Overworld and four-block separation from the bed are required; an existing

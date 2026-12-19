@@ -15,6 +15,8 @@ class Rushwater(unittest.TestCase):
         self.assertNotIn('origins_frostpine_pilot',body)
         self.assertNotIn('owhe_',body)
         self.assertIn('owz_realm=2',body)
+        self.assertIn('tag=owxt.issued,tag=owrh.issued2',body)
+        self.assertNotIn('owze.issued',body)
         self.assertIn('tag=owhr.opt_in',body)
         self.assertIn('owhr_gate 0',native[root+'load.mcfunction'])
         bed=native[root+'bed.mcfunction']

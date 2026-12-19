@@ -35,14 +35,14 @@ def verify(catalog,routes,hunts,geometry,verification):
 
 
 def render(proof, *, stand, bed, species, namespace, prefix, name, realm, stock=False, level=2, extra_floor=()):
-    out=build_one_shot(proof,stand=stand,trial=bed,species=species,level=level,extra_floor=extra_floor)
+    out=build_one_shot(proof,stand=stand,trial=bed,species=species,level=level,extra_floor=extra_floor,realm=realm)
     if stock:
         out=parser_fixture(out)
     result={}
     for path,content in out.items():
         if path.endswith('.mcfunction') or '/tags/' in path or path=='pack.mcmeta':
             content=(content.replace(FROSTPINE,namespace).replace('owhe',prefix)
-                     .replace('Frostpine',name).replace('owz_realm=1',f'owz_realm={realm}'))
+                     .replace('Frostpine',name))
         result[path.replace(FROSTPINE,namespace).replace('origins-frostpine-pilot-proof',namespace.replace('_','-')+'-proof')]=content
     return result
 

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from build_solo_admission import LIMIT,SCHEMA,bind_rooms,build,stable,verify_policy,load_reviewed_rooms
+from build_solo_admission import LIMIT,SCHEMA,PLAYER_SCOPE,bind_rooms,build,stable,verify_policy,load_reviewed_rooms
 from build_starter import SITES
 
 @dataclass
@@ -104,6 +104,30 @@ def test_policy(placements):
         assert 'scoreboard players set #armed osa_state 0' in (path/'load.mcfunction').read_text()
         assert json.loads((out/'scope.json').read_text())['armedOnLoad'] is False
         assert not json.loads((out/'scope.json').read_text())['public']
+        assert not json.loads((out/'scope.json').read_text())['playerRequestHook']
+        assert not (path/'player').exists()
+    with TemporaryDirectory() as d:
+        out=Path(d)
+        player_policy=dict(pol,scope=PLAYER_SCOPE)
+        try:build(out,rooms,player_policy,signature=sig,key=key,operator_hooks=True)
+        except PermissionError:pass
+        else:raise AssertionError('operator-only signature cannot enable player requests')
+        psig=hmac.new(key,stable(player_policy),hashlib.sha256).hexdigest()
+        build(out,rooms,player_policy,signature=psig,key=key,operator_hooks=True)
+        assert json.loads((out/'scope.json').read_text())['playerRequestHook']
+        assert json.loads((out/'data/minecraft/tags/function/tick.json').read_text())=={'values':['origins_solo:player/tick']}
+        path=out/'data/origins_solo/function'
+        tick=(path/'player/tick.mcfunction').read_text()
+        request=(path/'player/request.mcfunction').read_text()
+        assert tick.splitlines()[0]=='execute unless score #armed osa_state matches 1 run return 0'
+        assert 'as @a[scores={osa_enter=1}]' in tick
+        assert request.index('reset @s osa_enter') < request.index('if function origins_solo:operator/admit')
+        assert 'if score #armed owpa_gate matches 1 if score @s owpa_home = @s owz_realm' in request
+        assert 'owzp_class=1..6' in request
+        assert '#previous osa_state = #now ocs_clock' in (path/f'issue/{sites[0]}.mcfunction').read_text()
+        for name in ('load','operator/disarm'):
+            assert 'scoreboard players reset * osa_enter' in (path/(name+'.mcfunction')).read_text()
+        assert not any(x in request for x in ('ocs_stage','ocs_live','native-victory','experience','loot'))
 
 if __name__=='__main__':
     test_state();test_policy(Path(sys.argv[1]))

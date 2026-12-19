@@ -19,10 +19,24 @@ class TestPilot(unittest.TestCase):
         self.assertIn('#pilot owhe_gate 0',self.function('load'))
         text=self.function('eligible')
         for required in ('owca_gate','owhe_gate','owhe_spent','minecraft:overworld','gamemode=adventure',
-                         'owze.issued','owhe.opt_in','owz_realm=1','owz_entry_safe=..0','distance=..1.25','Health:0.0f'):
+                         'owxt.issued','owze.issued','owhe.opt_in','owz_realm=1','owz_entry_safe=..0','distance=..1.25','Health:0.0f'):
             self.assertIn(required,text)
         self.assertIn('owhe_request matches 1',self.function('bed'))
         self.assertIn('owhe_request matches 1',self.function('request'))
+
+    def test_each_spawn_route_requires_its_own_issued_tool(self):
+        issued=('owze.issued','owrh.issued2','owrh.issued3')
+        for realm,tag in enumerate(issued,1):
+            compiled=build({'pins':self.pins},realm=realm)
+            for name in ('tick','eligible'):
+                selector=compiled[f'data/{NS}/function/{name}.mcfunction']
+                self.assertIn('tag=owxt.issued,tag='+tag+',tag=owhe.opt_in',selector)
+                self.assertIn('owz_realm='+str(realm),selector)
+                for foreign in set(issued)-{tag}:
+                    self.assertNotIn('tag='+foreign,selector)
+        for invalid in (0,4,True,'2'):
+            with self.assertRaises(ValueError):
+                build({'pins':self.pins},realm=invalid)
 
     def test_bed_exact_nine_cells_occupancy_and_budget_before_native(self):
         text=self.function('bed')

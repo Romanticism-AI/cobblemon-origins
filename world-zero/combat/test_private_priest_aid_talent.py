@@ -46,6 +46,21 @@ class PriestTalent(TestCase):
         extended=''.join(self.fn(k) for k in ('talent4/arm','talent4/select','talent4/ward','talent4/disarm'))
         self.assertFalse(any(t in extended for t in ('experience add','damage ','advancement grant','effect clear','give @a','give @p')))
 
+    def test_frostpine_talent_reuses_field_consent_and_geometry(self):
+        field=content(self.proof,frostpine_field=True)
+        original=base(self.proof,frostpine_field=True)
+        f=lambda n:field[ROOT+n+'.mcfunction']
+        for name in ('scope','tick','recipient','volunteer','withdraw'):
+            self.assertEqual(f(name),original[ROOT+name+'.mcfunction'])
+        self.assertIn('origins_canonical_drills:world',f('talent4/arm'))
+        self.assertIn('origins_canonical_drills:geometry/witness',f('talent4/arm'))
+        self.assertIn('x=-1294.5,y=105,z=-446.5,distance=..1.35',f('scope'))
+        self.assertLess(f('cast').index('geometry/witness'),f('cast').index(':talent4/select'))
+        self.assertLess(f('apply').index('effect give @s minecraft:instant_health'),f('apply').index(':talent4/ward'))
+        self.assertLess(f('cast').index('owpy_cool 200'),f('cast').index('owpy_cool 150'))
+        with self.assertRaisesRegex(ValueError,'historical'):
+            content(self.proof,frostpine_field=True,historical_replay=True)
+
     def test_wrong_proof_does_not_create_even_empty_pack(self):
         with TemporaryDirectory() as name:
             root=Path(name)

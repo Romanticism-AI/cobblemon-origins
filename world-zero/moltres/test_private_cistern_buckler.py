@@ -21,4 +21,27 @@ class Buckler(unittest.TestCase):
             self.assertIn(f'unless items entity @s {slot} * store success',self.f[f'place/{i}'])
             self.assertIn(f'with minecraft:shield[custom_model_data={MODEL}',self.f[f'place/{i}'])
             self.assertIn(f'owcb_slot matches {i} if items entity @s {slot} minecraft:shield[custom_model_data={MODEL}',rollback)
+    def test_optional_player_quote_and_order_share_fail_closed_checks(self):
+        offer=build({'code':3,'anchor':(-896,104,673),'pad':[None]*9},player_offer=True)
+        self.assertNotIn('offer',self.f)
+        self.assertIn('owcb_order=2',offer['tick'])
+        self.assertIn('nbt={OnGround:1b}',offer['eligible'])
+        self.assertIn('owpa_home=3',offer['eligible'])
+        self.assertIn('/trigger owcb_order set 2',offer['offer/hint'])
+        self.assertIn('/trigger owcb_order set 1',offer['offer'])
+        guard='execute unless function '+NS+':offer/check run return 0'
+        self.assertEqual(offer['offer'].splitlines()[0],guard)
+        self.assertEqual(offer['order'].splitlines()[0],guard)
+        check=offer['offer/check']
+        for key in ('issued','tool','stock','capacity'):
+            denial='offer/refuse/'+key
+            self.assertIn('run return run function '+NS+':'+denial,check)
+            self.assertTrue(offer[denial].endswith('return 0\n'))
+        self.assertEqual(check.count(' run clear @s'),3)
+        for line in check.splitlines():
+            if ' run clear @s' in line:self.assertTrue(line.endswith(' 0'))
+        self.assertNotRegex(check, r'item (modify|replace)|tag @s add|:place/')
+        self.assertEqual(check.count('unless items entity @s hotbar.'),9)
+        self.assertEqual(check.count('unless items entity @s inventory.'),27)
+        self.assertEqual(offer['order'].count('owcb_paid run clear'),3)
 if __name__=='__main__':unittest.main()

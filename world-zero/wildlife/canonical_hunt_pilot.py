@@ -6,11 +6,12 @@ from pathlib import Path
 
 from canonical_field_signs import materialize
 from continental_hunt import TRIAL, compile_inputs, read
-from wildlife_bridge import FLOOR, export
+from wildlife_bridge import CODES, FLOOR, export
+from canonical_tool_issue import TAGS as TOOL_ISSUED_TAGS
 
 NS = 'origins_frostpine_pilot'
 STAND = (-1294, 105, -455)
-ACTOR = 'gamemode=adventure,tag=owze.issued,tag=owhe.opt_in,scores={owz_entry_safe=..0,owz_realm=1}'
+REALMS = {code: name.lower() for name, code in CODES.items()}
 OBJECTIVES = {'owhe_gate': 'dummy', 'owhe_spent': 'dummy', 'owhe_result': 'dummy', 'owhe_request': 'trigger'}
 
 
@@ -38,7 +39,12 @@ def verify(catalog, routes, hunts):
             'coordinates_verified':True, 'pins':pins}
 
 
-def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_floor=()):
+def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_floor=(), realm=1):
+    if type(realm) is not int or realm not in REALMS:
+        raise ValueError('Expected a reviewed hunt realm')
+    local = TOOL_ISSUED_TAGS[REALMS[realm]]
+    actor = (f'gamemode=adventure,tag=owxt.issued,tag={local},tag=owhe.opt_in,'
+             f'scores={{owz_entry_safe=..0,owz_realm={realm}}}')
     if [tuple(p[:3]) for p in proof['pins']] != [stand,*[(i,trial[1],k) for i in range(trial[0]-1,trial[0]+2)
                                                          for k in range(trial[2]-1,trial[2]+2)]]:
         raise ValueError('Wrong fixed footing sequence')
@@ -63,7 +69,7 @@ def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_f
            guard('score #pilot owhe_spent matches 0')]
     fn('tick',guard('score #pilot owhe_gate matches 1'),
        f'execute unless score #armed owca_gate matches 1 run return run function {NS}:operator/disarm',
-       f'execute as @a[{ACTOR}] at @s run function {NS}:player',
+       f'execute as @a[{actor}] at @s run function {NS}:player',
        'scoreboard players reset @a[scores={owhe_request=1..}] owhe_request',
        'scoreboard players reset @a[scores={owhe_request=..-1}] owhe_request')
     x,y,z=stand
@@ -72,7 +78,7 @@ def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_f
             yield guard(f'loaded {a} {b} {c}')
             yield guard(f'block {a} {b-1} {c} minecraft:{floor}')
             for dy in range(3):yield guard(f'block {a} {b+dy} {c} minecraft:air')
-    fn('eligible',*ready,guard('dimension minecraft:overworld'),guard(f'entity @s[{ACTOR},x={x+.5},y={y},z={z+.5},distance=..1.25]'),
+    fn('eligible',*ready,guard('dimension minecraft:overworld'),guard(f'entity @s[{actor},x={x+.5},y={y},z={z+.5},distance=..1.25]'),
        guard('entity @s[nbt={DeathTime:0s}]'),
        'execute if entity @s[nbt={Health:0.0f}] run return 0',*footprint(proof['pins'][:1]),'return 1')
     fn('player',guard(f'function {NS}:eligible'),

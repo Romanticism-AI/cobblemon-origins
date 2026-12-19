@@ -12,6 +12,8 @@ STORE=NS+':ledger'
 TEMP=NS+':tmp'
 LIMIT=2_147_483_647
 SCHEMA='origins/private-solo-admission-policy/1'
+OPERATOR_SCOPE='isolated_private_solo_only'
+PLAYER_SCOPE='isolated_private_solo_player_request'
 POLICY_FIELDS={'schema','scope','policy_id','sites','bindingSha256','nonce_low','nonce_high','lease_ticks'}
 
 def stable(obj):
@@ -53,7 +55,7 @@ def bind_rooms(rooms,sites):
 
 def validate_policy(p,rooms):
     if (not isinstance(p,dict) or set(p)!=POLICY_FIELDS or p['schema']!=SCHEMA
-            or p['scope']!='isolated_private_solo_only' or not isinstance(p['policy_id'],str)
+            or p['scope'] not in (OPERATOR_SCOPE,PLAYER_SCOPE) or not isinstance(p['policy_id'],str)
             or not re.fullmatch('[a-z0-9_-]{8,48}',p['policy_id'])):
         raise ValueError('private policy format')
     sites=p['sites']
@@ -82,6 +84,7 @@ def build(out,rooms,policy,*,signature=None,key=None,operator_hooks=False):
     low,high,ttl=policy['nonce_low'],policy['nonce_high'],policy['lease_ticks']
     policy_id=policy['policy_id']
     permitted=sealed and operator_hooks
+    player_request=permitted and policy.get('scope')==PLAYER_SCOPE
     def put(path,text):
         p=out/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text+'\n')
     def js(path,x):put(path,json.dumps(x,ensure_ascii=False,indent=2))
@@ -91,12 +94,16 @@ def build(out,rooms,policy,*,signature=None,key=None,operator_hooks=False):
     js('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS sealed private solo admission; normally inert'}})
     js('scope.json',{'policy':policy_id if permitted else None,'sourceBinding':policy['bindingSha256'],
         'sourceSites':sites,'operatorSealVerified':sealed,'loadHook':permitted,
-        'armedOnLoad':False,'soloOnly':True,'public':False,'nativeVictory':False})
+        'armedOnLoad':False,'soloOnly':True,'public':False,'nativeVictory':False,
+        'playerRequestHook':player_request})
     js('data/minecraft/tags/function/load.json',{'values':[f'{NS}:load'] if permitted else []})
-    js('data/minecraft/tags/function/tick.json',{'values':[]})
-    fn('load','''scoreboard objectives add osa_state dummy
-scoreboard objectives add osa_health dummy
-scoreboard players set #armed osa_state 0''')
+    js('data/minecraft/tags/function/tick.json',{'values':[f'{NS}:player/tick'] if player_request else []})
+    disarm='scoreboard players set #armed osa_state 0'
+    if player_request:
+        disarm+='\nscoreboard players reset * osa_enter'
+    fn('load','scoreboard objectives add osa_state dummy\nscoreboard objectives add osa_health dummy'
+       +('\nscoreboard objectives add osa_enter trigger' if player_request else '')
+       +'\n'+disarm)
     ident=f'{{policy:"{policy_id}",floor:{low},ceiling:{high},lease:{ttl}}}'
     fn('operator/bootstrap',f'''execute if data storage {STORE} lease run return 0
 execute if score #high osa_state matches -2147483648.. run return 0
@@ -114,8 +121,19 @@ execute unless score #high osa_state matches {low-1}..{high} run return 0'''
 execute unless score #geometry ocs_ctl matches 1 run return 0
 execute unless score #armed ocs_ctl matches 1 run return 0
 scoreboard players set #armed osa_state 1''')
-    fn('operator/disarm','scoreboard players set #armed osa_state 0')
-    # No trigger, advancement reward, tick or public route calls this entry.
+    fn('operator/disarm',disarm)
+    if player_request:
+        # The unprivileged input contains no realm, level, room, player or nonce argument.
+        fn('player/tick',f'''execute unless score #armed osa_state matches 1 run return 0
+execute as @a[scores={{osa_enter=1}}] run function {NS}:player/request
+execute as @a[scores={{osa_enter=..-1}}] run scoreboard players reset @s osa_enter
+execute as @a[scores={{osa_enter=2..}}] run scoreboard players reset @s osa_enter
+scoreboard players enable @a[gamemode=adventure] osa_enter''')
+        fn('player/request',f'''execute unless score @s osa_enter matches 1 run return 0
+scoreboard players reset @s osa_enter
+execute if score #armed owpa_gate matches 1 if score @s owpa_home = @s owz_realm if entity @s[scores={{owzp_class=1..6}}] if function {NS}:operator/admit run return run tellraw @s {{"text":"Dungeon survey admitted. Use /trigger ocs_request to work through the marked stations.","color":"green"}}
+tellraw @s {{"text":"Dungeon survey unavailable. Stand on the reviewed local entrance, finish arrival, and meet its level requirement. An active ticket or closed private session also blocks entry.","color":"yellow"}}''')
+    # The optional sealed player trigger delegates to this same private issuer.
     eligible='if score #armed osa_state matches 1 if score #armed ocs_ctl matches 1 if score #geometry ocs_ctl matches 1 if score #armed owca_gate matches 1'
     lines=[
         'execute unless score #armed osa_state matches 1 run return 0',
@@ -129,6 +147,13 @@ scoreboard players set #armed osa_state 1''')
         f'execute unless score #now osa_state matches 0..{LIMIT-ttl} run return 0',
         'execute unless score #now osa_state = #now ocs_clock run return 0',
     ]
+    if player_request:
+        # Tick tags are merged in pack order; the room controller can run after this hook.
+        # Require its clock to be this tick or the previous tick, never a stale controller.
+        lines[-1:]=[
+            'scoreboard players operation #previous osa_state = #now osa_state',
+            'scoreboard players remove #previous osa_state 1',
+            'execute unless score #now osa_state = #now ocs_clock unless score #previous osa_state = #now ocs_clock run return 0']
     precheck='\n'.join(lines)
     for name in sites:
         room=rooms[name];x,y,z=room['anchors']['start'];code,realm,lv=SITES[name]

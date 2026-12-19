@@ -12,3 +12,33 @@ The follow-up proves **pre-debit capacity refusal**, not post-debit rollback. Th
 - V1 failed result `a5d574b6ca4e362aebacda7e300aaff452ad7546569e7afd248b8b076e9bdccc` is retained. Vanilla recorded a blocked statistic, but a composite health/identity assertion failed. V1 is not passing evidence.
 - V2 passed result `5e81bdbdba1f58f65a613658dfc3a1afeadd51f927eecfc95d984d56288166a4`. Two identical unowned Vanilla arrows struck from the same clear forward direction, with the same earned Buckler equipped throughout. Not raised: native health **20 → 16**, block statistic **0 → 0**. Actively raised: native health **16 → 16**, block statistic **0 → 40** (4 damage in tenths), shield damage **0 → 5**. Vanilla confirmed the exact offhand shield ID, CMD 423279 and identity data before and after; client identity and all capacity/repair-reserve/replay checks passed.
 - Opt-in `ORIGINS_BUCKLER_PROJECTILE_PROOF=1` only within the exact private scope. Both trials disabled natural regeneration in the disposable fixture and restored the previous value; no health edits, PvP, Copper or ORIGINS progression grants. Two-arrow fixture verified a Vanilla block, not graphical rendering, Cobblemon combat, post-debit rollback or live deployment.
+
+## Optional Emberwell order preview
+
+The historical output and reserve rule are unchanged by default. The separate
+`--player-offer` variant starts OFF, requires the approved court and a
+grounded, living, full eligible Moltres profile, and provides a one-time
+`[View Cistern Buckler]` prompt. An ordinary player can revisit it with
+`/trigger owcb_order set 2`. The menu shows `[Forge]` only with the issued
+pick in hand, four genuine Copper and room for the shield in a normal slot.
+The order button rechecks all of those before placing the shield and debiting
+one Copper. Three Copper remain for pick repair. No materials move when
+viewing the offer, and declining cannot reissue a shield.
+
+On archived 865e (disposable loopback Vanilla Java 1.21.1), a non-operator
+with a deliberately staged paid profile and fixture-supplied tool/Copper
+received the in-court prompt. Wrong-model, reserve shortage and full inventory
+denied the relevant preview/order and kept inventory. After opening one slot,
+the preview authorized nothing by itself; swapping to the wrong same-base
+tool before taking the offered command still denied it. The valid action
+issued one shield, retained three of the four Copper and the existing
+pick wear/mastery, and replay issued nothing. The gate returned OFF and all
+dimensions saved. The known recipe-book packet exclusion is not an equipment
+failure, nor was recipe-book presentation tested. This is neither earned
+progression, rendered UI, authenticated Cobblemon, loadout nor deployment proof.
+
+Reproduce against the same pinned archive and official Mojang 1.21.1 server
+JAR, with the gameplay bot's pinned `npm ci` dependencies installed:
+
+    python world-zero/qa/gameplay/build_buckler_offer_fixture.py EXACT_ARCHIVE.zip NEW_OFFER.zip
+    node world-zero/qa/gameplay/buckler_offer_native.cjs EXACT_ARCHIVE.zip SERVER.jar NEW_OFFER.zip --accept-eula-for-this-fixture

@@ -2,8 +2,7 @@
 
 Adaptador privado opcional. La exportación normal es **inerte**: load/tick
 vacíos y todos los métodos retornan antes de hacer cambios. No se publica
-un pack armado, no existe comando de jugador, trigger ni advancement que
-pueda emitir una credencial. La función de operador es Vanilla
+un pack armado. El ámbito privado anterior sigue sin trigger de jugador. La función de operador es Vanilla
 `origins_solo:operator/admit`, ejecutada como el jugador presente por un
 operador autorizado (o su puente autenticado futuro), no como una entidad
 sintética. No arrancamos servidores ni montamos el pack.
@@ -80,3 +79,17 @@ partida, autentican un operador ni validan un cliente conectado.
 La admisión en Anvil exige #armed owca_gate=1, además de las propias flags y
 las tres columnas comprobadas. No escribe ni lee el antiguo #build owz_state
 ni falsea una prueba de instalación.
+
+## Solicitud personal opcional (laboratorio privado)
+
+Firmar explícitamente el ámbito `isolated_private_solo_player_request`
+en lugar de `isolated_private_solo_only`. No se acepta un sello previo
+para el ámbito nuevo. Compilar con los mismos hooks privados y usar los
+mismos pasos de revisión, bootstrap y armado del operador. Después, el
+jugador con clase y reino canónicos que está físicamente en la entrada
+puede usar **`/trigger osa_enter set 1`** sin OP. No se permite enviar
+un sitio, jugador, nivel, party o nonce como argumento. La solicitud
+se consume incluso si falla; carga o desarmado borran solicitudes
+pendientes. Reutiliza el emisor verificado, el lease y el contador
+existentes y armar sigue siendo una obligación separada del operador.
+El mensaje de éxito es admisión al recorrido físico, nunca victoria.

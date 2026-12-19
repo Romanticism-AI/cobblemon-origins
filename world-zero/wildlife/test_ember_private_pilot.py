@@ -15,7 +15,8 @@ class Ember(unittest.TestCase):
         base=f'data/{NS}/function/'
         body=f[base+'bed.mcfunction']
         self.assertIn('owz_realm=3',f[base+'eligible.mcfunction'])
-        self.assertIn('owze.issued',f[base+'eligible.mcfunction'])
+        self.assertIn('tag=owxt.issued,tag=owrh.issued3',f[base+'eligible.mcfunction'])
+        self.assertNotIn('owze.issued',f[base+'eligible.mcfunction'])
         self.assertNotIn('owhr_', ''.join(f.values()))
         self.assertIn('owhb_gate 0',f[base+'load.mcfunction'])
         self.assertLess(body.index('if entity @e[type=cobblemon:pokemon,distance=..8]'),body.index('owhb_spent 1'))
