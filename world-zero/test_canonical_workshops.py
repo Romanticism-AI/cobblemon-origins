@@ -110,6 +110,27 @@ class CanonicalWorkshop(unittest.TestCase):
         for q in (1,2,3):
             self.assertNotIn('weapon.mainhand',self.files[f'use/reedlock_poultice/{q}'])
 
+    def test_field_menu_reuses_exact_eligibility_without_spending(self):
+        for realm,key in (('articuno','frostiron_brace'),('zapdos','reedlock_poultice'),
+                          ('moltres','cistern_fitting')):
+            menu=self.files['field/'+realm]
+            self.assertNotIn('clickEvent',menu)
+            for grade in (1,2,3):
+                preview=f'field/check/{key}/{grade}'
+                offered=self.files[preview].splitlines()
+                use=self.files[f'use/{key}/{grade}'].splitlines()
+                preflight=use.index('scoreboard players set @s owrp_ok 0')
+                self.assertEqual(offered[:-1],use[:preflight])
+                self.assertEqual(sum('clickEvent' in line for line in offered),1)
+                self.assertIn('clickEvent',offered[-1])
+                self.assertNotRegex('\n'.join(offered),r'item modify|effect give|scoreboard players (set|add)|clear @s')
+                self.assertTrue(all(' run return run tellraw' in line for line in offered[:-1]))
+                route=next(line for line in menu.splitlines() if line.endswith(':'+preview))
+                self.assertIn(f'quality:{grade}',route)
+                self.assertIn('weapon.offhand',route)
+                blocker='Current Speed' if realm=='zapdos' else 'matching tool'
+                self.assertTrue(any(blocker.lower() in line.lower() for line in offered[:-1]))
+
     def test_uses_genuine_stock_and_no_xp(self):
         f=''.join(self.files.values())
         self.assertIn('origins_forge:',f)

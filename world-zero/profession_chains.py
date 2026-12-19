@@ -231,8 +231,7 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
                 payload=pred(data,k,q)
                 payload=payload[:-1]+f',custom_model_data={data["items"][k]["cmd"]}]'
                 code=use['code']+q
-                field.append(f'execute if items entity @s weapon.offhand {payload} run '+
-                             row({'text':FIELD_HINT[k]+' '},clickable(f'[Use {data["items"][k]["name"]} Q{q}]',code)))
+                offer=row({'text':FIELD_HINT[k]+' '},clickable(f'[Use {data["items"][k]["name"]} Q{q}]',code))
                 def need(condition,note):
                     return 'execute unless '+condition+' run return run '+say(note)
                 cmds=[need(f'items entity @s weapon.offhand {payload}', 'Hold that exact grade in your offhand.')]
@@ -258,6 +257,13 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
                                  need(f'items entity @s weapon.mainhand {tool}','Hold the matching tool in your main hand.'),
                                  need(f'score @s {wear} matches 0..{12-gain}',f'Wait until the tool has at least {gain} uses of wear. No item spent.')])
                     apply=f'scoreboard players add @s {wear} {gain}'
+                preview=f'field/check/{k}/{q}'
+                if canonical_mastery:
+                    # Reuse the exact pre-debit rules, never the mutation.
+                    # A valid preview is not authorization: the click checks again.
+                    fn(preview,*cmds,offer)
+                field.append(f'execute if items entity @s weapon.offhand {payload} run '+
+                             (call(preview) if canonical_mastery else offer))
                 cmds.extend(['scoreboard players set @s owrp_ok 0',
                              f'execute store success score @s owrp_ok run item modify entity @s weapon.offhand {N}:consume_one',
                              'execute unless score @s owrp_ok matches 1 run return 0',apply])
