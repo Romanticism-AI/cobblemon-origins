@@ -26,7 +26,8 @@ class TestPilot(unittest.TestCase):
 
     def test_bed_exact_nine_cells_occupancy_and_budget_before_native(self):
         text=self.function('bed')
-        self.assertEqual(text.count('run return 0'),49)
+        self.assertEqual(text.count('run return 0'),2)
+        self.assertEqual(text.count('run return run function '+NS+':blocked/terrain'),45)
         self.assertEqual(text.count('minecraft:air'),27)
         call=text.index(':native_spawn')
         for required in ('distance=..4','distance=..8','#pilot owhe_spent 1'):
@@ -35,6 +36,21 @@ class TestPilot(unittest.TestCase):
         self.assertIn('add #pilot owhe_spent 0',self.function('load'))
         self.assertIn('#pilot owhe_result matches 1',text)
         self.assertEqual(self.function('native_spawn'),'$spawnpokemon $(species) level=3 uncatchable\n')
+
+    def test_retryable_obstructions_explain_denial_without_burning_attempt(self):
+        bed=self.function('bed')
+        charge=bed.index('scoreboard players set #pilot owhe_spent 1')
+        for key,reason in (('terrain','footing changed'),('visitors','visitors to step away'),
+                           ('occupied','already near the bed')):
+            note=self.function('blocked/'+key)
+            self.assertLess(bed.index(':blocked/'+key),charge)
+            self.assertIn(reason,note)
+            self.assertIn('No attempt was used.',note)
+            self.assertTrue(note.endswith('return 0\n'))
+            self.assertNotIn('scoreboard',note)
+        player=self.function('player')
+        self.assertLess(player.index(':request'),player.index('enable @s owhe_request'))
+        self.assertIn('DeathTime:0s',self.function('eligible'))
 
     def test_fixture_no_hooks_or_native_commands_and_no_awards(self):
         fixture=parser_fixture(self.pack)

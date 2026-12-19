@@ -191,15 +191,21 @@ execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. r
     fn('close',snapshot+f'\nfunction {NS}:macro/cancel with storage origins_starter:tmp\nfunction {NS}:drop')
     fn('drop','\n'.join([*(f'scoreboard players reset @s ocs_{k}' for k in ('nonce','group','size','site','role','level','exp','stage','bg','bz','bs','br','bw','min','dm')),
                          tell('Intento cerrado. El camino de regreso sigue libre.','yellow')]))
+    # Health can reach zero before the native DeathTime/death scoreboard update.
+    alive_nbt='if entity @s[nbt={DeathTime:0s}] unless entity @s[nbt={Health:0.0f}]'
+    reject_dead=('execute unless entity @s[nbt={DeathTime:0s}] run return 0\n'
+                 'execute if entity @s[nbt={Health:0.0f}] run return 0')
     fn('reconcile',f'''execute unless score @s ocs_nonce = @s ocs_seen run return run function {NS}:drop
 function {NS}:authority/read
 execute if score #alive ocs_ctl matches 0 run return run function {NS}:drop
+execute unless entity @s[nbt={{DeathTime:0s}}] run return run function {NS}:close
+execute if entity @s[nbt={{Health:0.0f}}] run return run function {NS}:close
 execute unless score #now ocs_clock matches 0.. run return run function {NS}:close
 execute unless score @s ocs_exp > #now ocs_clock run return run function {NS}:close
 execute unless score @s owz_realm = @s ocs_bw run return run function {NS}:close
 execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close
 execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:close''')
-    guards='if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
+    guards=alive_nbt+' if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
     common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
     fns=[]; admissions=[]
@@ -236,7 +242,7 @@ tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
 function {NS}:step/{site}/{label}''')
-    fn('authority/admit','\n'.join(admissions))
+    fn('authority/admit',reject_dead+'\n'+'\n'.join(admissions))
     for site in rooms:
         _,bound_realm,required_level=SITES[site]
         fn('authority/admit_verified/'+site,f'''execute unless score @s ocs_seen matches 0.. run scoreboard players set @s ocs_seen 0
@@ -255,7 +261,7 @@ scoreboard players operation @s ocs_br = @s ocs_role
 scoreboard players add @s ocs_deaths 0
 scoreboard players operation @s ocs_dm = @s ocs_deaths
 scoreboard players set @s ocs_stage 0''')
-    fn('check',f'function {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'+'\n'.join(fns))
+    fn('check',reject_dead+f'\nfunction {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'+'\n'.join(fns))
     fn('mark','tag @s add ocs_peer\nscoreboard players add #matches ocs_ctl 1')
     # A reviewed package sets no flags on its own. Authority must provision
     # both group identity and explicit realm geometry verification each boot.

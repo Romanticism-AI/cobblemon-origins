@@ -21,7 +21,8 @@ offline parser accepted all 51 emitted functions (874 lines). Successful
 private native log SHA-256:
 1e61a7e09f38e3afa35dbf0c981fa449e1a0a77f3ef86bb9a46b7385dffbaa2a.
 
-From this directory, reproduce the exact dry input:
+From this directory at the historical source revision `0771ee2`, reproduce
+the exact dry input (later workshop changes must not change this receipt):
 
     env -u ORIGINS_EVIDENCE_ROOT python3 -B build_workshop_lethal_fixture.py "$FRESH_ZIP"
 

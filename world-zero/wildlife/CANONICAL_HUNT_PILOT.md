@@ -17,7 +17,7 @@ use only a separately authorized, freshly disposable canonical Fabric/Cobblemon 
    `/trigger owhe_request`. A live player, actual stand and all nine checked berths,
    the Overworld and four-block separation from the bed are required; an existing
    Pokémon within eight blocks blocks the attempt. The floor and clearance must
-   match all loaded check points.
+   match all loaded check points. A refused request explains whether changed or unloaded terrain, visitors, or another Pokémon blocked the bed; these checks never spend the one-shot budget, and an eligible tester can retry.
 4. Record the result with `scoreboard players get #pilot owhe_result`.
    The count must be exactly one matching uncatchable native specimen at the exact bed.
    Independently check native NBT and no unrelated specimen/owner changes. Do

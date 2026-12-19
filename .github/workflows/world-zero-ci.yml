@@ -102,7 +102,7 @@ jobs:
         run: |
           python3 world-zero/zapdos/test_stormlee_terrain.py
           python3 world-zero/moltres/test_ashford_descent.py
-          python3 -B -m unittest discover -s world-zero/moltres -p test_dove_gully_west_bank.py -v
+          python3 -B -m unittest discover -s world-zero/moltres -p 'test_dove_gully_*.py' -v
           python3 world-zero/moltres/test_cinderline_quarry.py
           python3 world-zero/zapdos/test_reedglass_sluice.py
           python3 world-zero/zapdos/test_fulgar_runworks.py

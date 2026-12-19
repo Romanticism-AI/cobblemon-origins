@@ -70,6 +70,31 @@ class CanonicalWorkshop(unittest.TestCase):
         self.assertEqual(rows[-2],'scoreboard players reset @a[scores={owrp_input=1..}] owrp_input')
         self.assertEqual(rows[-1],'scoreboard players reset @a[scores={owrp_input=..-1}] owrp_input')
 
+    def test_canonical_sorting_never_normalizes_a_wrong_model_into_issued_stock(self):
+        cases={'frostpine_timber':423211,'frostiron_ingot':423214,
+               'stormfern_fiber':423231,'copper':423233}
+        for name,model in cases.items():
+            for grade in (2,3):
+                lines=self.files[f'sort/{name}/{grade}'].splitlines()
+                # Both the count and actual debit must require the same
+                # full identity, not merely a matching custom-data tag.
+                source=lines[0].split(' run clear @s ',1)[1].rsplit(' ',1)[0]
+                self.assertIn(f'quality:{grade}',source)
+                self.assertTrue(source.endswith(f',custom_model_data={model}]'))
+                self.assertIn(f'clear @s {source} 1',lines)
+                self.assertIn('matches 1.. run return 0',lines[1])
+                self.assertIn(f'custom_model_data={model}',lines[3])
+
+    def test_articuno_exact_grade_checks_model_at_count_and_debit(self):
+        for grade in (1,2,3):
+            lines=self.files[f'craft/frostiron_brace/{grade}'].splitlines()
+            for model in (423211,423214):
+                match=[x for x in lines if 'clear @s' in x and f'custom_model_data={model}' in x]
+                self.assertEqual(len(match),2)
+                self.assertTrue(all(f'quality:{grade}' in x for x in match))
+                expected=match[0].split(' run clear @s ')[1].rsplit(' ',1)[0]
+                self.assertEqual(match[1],f'clear @s {expected} 1')
+
     def test_uses_genuine_stock_and_no_xp(self):
         f=''.join(self.files.values())
         self.assertIn('origins_forge:',f)

@@ -1,0 +1,93 @@
+{
+  "addedBlocks": 134676,
+  "addedChunks": 63,
+  "addedColumns": 14964,
+  "archiveSHA256": "ae717d57982e52163d7c042ecaf335e25b332bde75b41ab2c1b1d51c96b71695",
+  "candidateRegionSHA256": "47d8f97d6c3c79a6d6e0b2d1ab753922ae027ec11af4006dddd9a44c66ba4870",
+  "hasNativeClientEvidence": false,
+  "hostRegionCount": 42,
+  "hostSHA256": "d1b8125b8a57f1b2d05df991dc1f4d18bfbb264d9e72558db7e6febbd747451b",
+  "inwardSightlinesUnchanged": 45,
+  "jobSHA256": "b7d04dcdb9a8c08dbaeabe679c89d93ce83545fa63cfecef5a98918840b72b2a",
+  "landing": [
+    -1626,
+    114,
+    820
+  ],
+  "mojangReaderCounts": {
+    "chunks": 154,
+    "dryBlocks": 232931,
+    "sections": 338
+  },
+  "newEncounterActivated": false,
+  "northIndependentRetreat": {
+    "existingRoadFeet": [
+      -1540,
+      99,
+      806
+    ],
+    "otherRouteBlockedExceptLanding": true,
+    "stepsBothWays": 104
+  },
+  "notInstalled": true,
+  "officialMojangAnvilReadPassed": true,
+  "oldChunkPacketsByteIdentical": 72,
+  "originalChunks": 91,
+  "originalChunksAugmented": 19,
+  "otherRegionFilesNotRewritten": 41,
+  "region": "region/r.-4.1.mca",
+  "schema": "origins/dove-gully-native-host-join/1",
+  "sourceRegionSHA256": "37dcc78dbad22e8ee34700a9a878968706077bc3e2885a3f5f97fcfa481aab9b",
+  "southIndependentRetreat": {
+    "existingRoadFeet": [
+      -1586,
+      95,
+      872
+    ],
+    "otherRouteBlockedExceptLanding": true,
+    "stepsBothWays": 94
+  },
+  "unchangedRoadComparisons": 49,
+  "westBearingsStillOpen": [
+    [
+      -22,
+      -15,
+      -6
+    ],
+    [
+      -22,
+      -15,
+      0
+    ],
+    [
+      -22,
+      -15,
+      6
+    ],
+    [
+      -10,
+      0,
+      6
+    ],
+    [
+      -10,
+      15,
+      -6
+    ],
+    [
+      -10,
+      15,
+      0
+    ],
+    [
+      -10,
+      15,
+      6
+    ]
+  ],
+  "westEyeRaySummary": {
+    "hitNewBank": 31,
+    "newHitWithoutUnbuilt": 38,
+    "originalMissWithUnbuilt": 38
+  }
+}

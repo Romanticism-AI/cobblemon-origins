@@ -19,7 +19,10 @@ FIELD_HINT={
  'cistern_fitting':'Fit to your Ashford Pick. Restores 10/12/12 uses.',
 }
 CANONICAL_CHAINS={'stormfern_wrap','reedlock_poultice','blackglass_rivet','cistern_fitting'}
-CANONICAL_INGREDIENT_MODELS={'stormfern_fiber':423231,'blackglass_copper':423233}
+CANONICAL_INGREDIENT_MODELS={
+    'frostpine_timber':423211,'frostiron_ingot':423214,
+    'stormfern_fiber':423231,'blackglass_copper':423233,
+}
 CONSUME_ONE=[{'function':'minecraft:set_count','count':-1,'add':True}]
 SORT_SOURCE={
  'articuno':(
@@ -186,7 +189,10 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
                 else:
                     debits=[]
                     for ingredient,count in rec['inputs'].items():
-                        selector=pred(data,ingredient,q)
+                        # Canonical Articuno's exact-grade active chain must
+                        # recognize the same issued identity as conversion.
+                        selector=(canonical_pred if canonical_mastery and not rec.get('dormant_source')
+                                  else pred)(data,ingredient,q)
                         cmds.extend([f'execute store result score @s owrp_count run clear @s {selector} 0',
                           f'execute unless score @s owrp_count matches {count}.. run return run '+say(f'Need {count} {ingredient} Q{q}.')])
                         debits.append(f'clear @s {selector} {count}')
@@ -206,7 +212,9 @@ def build(data,stations=None,*,cook_source=False,skin_source=False,canonical_mas
             menu.append(row({'text':f'Sort {raw.replace("_"," ")} down to Q1: '},
                             *(clickable(f'[from Q{q}] ',sort_code+q) for q in (2,3))))
             for q in (2,3):
-                before=pred(data,raw,q)
+                # Sorting restores the canonical model on output; never
+                # accept a differently issued model as the source material.
+                before=(canonical_pred if canonical_mastery else pred)(data,raw,q)
                 key=f'sort/{("copper" if raw=="blackglass_copper" else raw)}/{q}'
                 fn(key,
                    f'execute store result score @s owrp_count run clear @s {before} 0',

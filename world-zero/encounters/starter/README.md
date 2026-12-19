@@ -22,6 +22,15 @@ remueven ningún bloque ni cambian la geometría. Un nuevo intento
 autorizado usa un nonce más alto, no reactiva el anterior. No se pueden
 descubrir o invocar credenciales ajenas desde un trigger.
 
+Cada alta y cada control exige que el jugador esté vivo. En dupla esta
+condición se comprueba de forma independiente para los dos roles. Si la
+vida llega a cero antes de actualizarse el marcador de muertes, la
+lectura no consume ni avanza ningún paso. La reconciliación cierra el
+ticket ya admitido, también durante esa ventana, sin tocar la salida
+ni impedir que un grupo vuelva a intentarlo con un ticket nuevo.
+La cancelación sigue disponible con cualquier estado de vida.
+
+
 ## Frontera de autoridad
 
 Una futura integración del servidor debe autenticar roster, nivel y

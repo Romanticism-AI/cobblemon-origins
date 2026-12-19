@@ -73,6 +73,7 @@ def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_f
             yield guard(f'block {a} {b-1} {c} minecraft:{floor}')
             for dy in range(3):yield guard(f'block {a} {b+dy} {c} minecraft:air')
     fn('eligible',*ready,guard('dimension minecraft:overworld'),guard(f'entity @s[{ACTOR},x={x+.5},y={y},z={z+.5},distance=..1.25]'),
+       guard('entity @s[nbt={DeathTime:0s}]'),
        'execute if entity @s[nbt={Health:0.0f}] run return 0',*footprint(proof['pins'][:1]),'return 1')
     fn('player',guard(f'function {NS}:eligible'),
        'execute unless entity @s[tag=owhe.hint] run '+say('Frostpine field pilot. /trigger owhe_request to request one observed visit.'),
@@ -85,10 +86,16 @@ def build(proof, *, stand=STAND, trial=TRIAL, species="swinub", level=3, extra_f
        guard('score @s owhe_request matches 1'),
        f'execute positioned {x+.5} {y} {z+.5} run return run function {NS}:bed')
     exactly='type=cobblemon:pokemon,distance=..1.4,nbt={Pokemon:{Species:"cobblemon:'+species+'",PokemonData:["uncatchable"]}}'
+    def refuse(key, message):
+        fn('blocked/'+key,say(message),'return 0')
+        return f'return run function {NS}:blocked/{key}'
+    terrain=refuse('terrain','Frostpine: the bed is not loaded or its footing changed. No attempt was used.')
+    visitors=refuse('visitors','Frostpine: ask visitors to step away from the bed, then try again. No attempt was used.')
+    occupied=refuse('occupied','Frostpine: a Pokémon is already near the bed. Wait and try again. No attempt was used.')
     fn('bed',guard(f'function {NS}:eligible'),guard('score @s owhe_request matches 1'),
-       *footprint(proof['pins'][1:]),
-       f'execute positioned {x+.5} {y} {z+.5} if entity @a[distance=..4] run return 0',
-       f'execute positioned {x+.5} {y} {z+.5} if entity @e[type=cobblemon:pokemon,distance=..8] run return 0',
+       *(line.removesuffix('return 0')+terrain for line in footprint(proof['pins'][1:])),
+       f'execute positioned {x+.5} {y} {z+.5} if entity @a[distance=..4] run {visitors}',
+       f'execute positioned {x+.5} {y} {z+.5} if entity @e[type=cobblemon:pokemon,distance=..8] run {occupied}',
        'scoreboard players set #pilot owhe_spent 1',
        'scoreboard players set #pilot owhe_result -1',
        f'execute positioned {x+.5} {y} {z+.5} run function {NS}:native_spawn {{species:"{species}"}}',

@@ -18,18 +18,23 @@ class Seat:
     level:int=3
     stage:int=0
     near:bool=True
+    health:float=20
+    death_time:int=0
+
+    def alive(self):
+        return self.health>0 and self.death_time==0
 
 class Trial:
     def __init__(self):self.closed=set()
     def advance(self,actor,peers,stage):
         by_code={code:(realm,min_level) for code,realm,min_level in SITES.values()}
         realm,min_level=by_code[actor.site]
-        if (actor.nonce in self.closed or not actor.near or actor.realm!=realm
+        if (actor.nonce in self.closed or not actor.near or not actor.alive() or actor.realm!=realm
                 or actor.level<min_level or actor.stage!=stage or stage>=4):
             return False
         if actor.size==2:
             if actor.role!=(2 if stage==2 else 1):return False
-            other=[p for p in peers if p.near and p.person!=actor.person and
+            other=[p for p in peers if p.near and p.alive() and p.person!=actor.person and
                    (p.site,p.realm,p.group,p.nonce,p.stage,p.role)==
                    (actor.site,actor.realm,actor.group,actor.nonce,stage,3-actor.role) and p.level>=min_level and p.size==2]
             if len(other)!=1:return False
@@ -82,6 +87,29 @@ def test_roles():
     assert not tr.advance(late_lead,[older],0) and not tr.advance(late_lead,[underskilled],0)
     assert tr.advance(late_lead,[late_peer],0)
 
+def test_lethal_tick():
+    tr=Trial()
+    solo=Seat('solo',3,3,100,100,1,health=0,death_time=0)
+    assert not tr.advance(solo,[],0) and solo.stage==0
+    solo.health=20
+    assert tr.advance(solo,[],0) and solo.stage==1
+
+    for stage in range(4):
+        role=2 if stage==2 else 1
+        lead=Seat('lead',7,1,41,42,role,size=2,level=10,stage=stage)
+        peer=Seat('peer',7,1,41,42,3-role,size=2,level=10,stage=stage)
+        for down in (lead,peer):
+            down.health=0  # same-tick zero, before the scoreboard and DeathTime advance
+            assert not tr.advance(lead,[peer],stage)
+            assert (lead.stage,peer.stage)==(stage,stage)
+            down.health=20
+            down.death_time=1  # disallow an incomplete revival as well
+            assert not tr.advance(lead,[peer],stage)
+            assert (lead.stage,peer.stage)==(stage,stage)
+            down.death_time=0
+        assert tr.advance(lead,[peer],stage)
+        assert (lead.stage,peer.stage)==(stage+1,stage+1)
+
 def test_pack(actual=None):
     with TemporaryDirectory() as path:
         d=Path(path)
@@ -109,6 +137,24 @@ def test_pack(actual=None):
                        or 'origins_ashencrown:' in f.read_text() or 'origins_thunderhead:' in f.read_text()
                        for f in root.rglob('*.mcfunction'))
         assert all('ocs_group =' in f.read_text() and 'ocs_nonce =' in f.read_text() for f in (root/'pair').rglob('*.mcfunction'))
+        life='if entity @s[nbt={DeathTime:0s}] unless entity @s[nbt={Health:0.0f}]'
+        reject=('execute unless entity @s[nbt={DeathTime:0s}] run return 0',
+                'execute if entity @s[nbt={Health:0.0f}] run return 0')
+        assert tuple(a.splitlines()[:2])==reject
+        assert tuple(checks.splitlines()[:2])==reject
+        # Every generated control for the active player and subsequent peer
+        # is bound independently, including opposite role at the third step.
+        controls=[line for line in checks.splitlines() if 'origins_starter:step/' in line or 'origins_starter:pair/' in line]
+        assert len(controls)==len(fixture_rooms())*4*2 and all(life in p for p in controls)
+        for f in (root/'pair').rglob('*.mcfunction'):
+            peer_commands=[c for c in f.read_text().splitlines() if c.startswith('execute as @a[')]
+            assert len(peer_commands)==1 and life in peer_commands[0]
+        cancel=(root/'reconcile.mcfunction').read_text()
+        assert all(c.replace('return 0','return run function origins_starter:close') in cancel for c in reject)
+        close=(root/'close.mcfunction').read_text()
+        assert 'Health' not in close and 'DeathTime' not in close
+        assert 'function origins_starter:macro/cancel ' in close
+
         assert not any(any(bad in f.read_text() for bad in ('experience add','native-victory','setblock','fill ~','tp @')) for f in root.rglob('*.mcfunction'))
         assert not json.loads((d/'room-contract.json').read_text())['liveAuthority']
     if actual:
@@ -144,5 +190,5 @@ def test_pack(actual=None):
             else:raise AssertionError('guessed location compiled')
 
 if __name__=='__main__':
-    test_roles();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    test_roles();test_lethal_tick();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
     print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')

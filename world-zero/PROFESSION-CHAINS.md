@@ -59,3 +59,9 @@ player recovered the same Q2 Copper from the ground, made a Q1 Rivet and
 Q1 Cistern Fitting using the retained Copper, and repaired to eleven uses.
 This case used declared fixture placement at work venues, not walking,
 item/progression grants, an authenticated Cobblemon client, or deployment.
+
+Canonical sorting requires the authentic input model as well as the material
+tag and grade, in both the read-only count and the paid removal. It cannot
+convert a matching tag on a different model into valid Q1 stock. The
+Articuno Frostiron Brace also verifies the actual Frostpine Timber and
+Frostiron Ingot models without relaxing its exact-grade or Tier II rules.
