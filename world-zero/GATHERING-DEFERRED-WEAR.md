@@ -28,3 +28,8 @@ It checks all 36 ordinary inventory positions and intentionally rejects
 mutations that refresh the lease before capacity denial or skip the Q3
 occupied-slot guard. This is compiled-command analysis, not a new native
 combined test or permission to co-mount independently pinned variants.
+
+Do not combine standalone replacements by stacking ZIPs. The separate
+[combined conservation + practice compiler](GATHERING-CONSERVATION-PRACTICE.md)
+derives exactly one optional provider per profession and qualifies its own
+sealed test mode. Historical wear-only and practice-only packs are unchanged.

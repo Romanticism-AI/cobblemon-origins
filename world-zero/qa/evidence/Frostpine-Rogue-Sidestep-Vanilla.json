@@ -1,0 +1,61 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "rogue-sidestep-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "rogueSidestep": {
+      "role": "Rogue",
+      "level": 1,
+      "exactCourt": "Frostpine practice pad",
+      "leftDisplacementBlocks": 1,
+      "rightDisplacementBlocks": 1,
+      "serverVerifiedEndpoints": true,
+      "noPostStepDriftOrInvulnerability": true,
+      "headWallRejectedWithoutCooldown": true,
+      "gapRejectedWithoutCooldown": true,
+      "wrongRoleRejectedWithoutCooldown": true,
+      "cooldownOnlyOnSuccessfulMove": true,
+      "excludedIncisionAndBond": true,
+      "dummyOrTagInjected": false,
+      "stockOrXpAwarded": false,
+      "disarmed": true,
+      "authenticatedCobblemonTested": false
+    }
+  },
+  "passes": true,
+  "rogueSidestepPackSha256": "4d0c7179c45233b4e5525f7dc45b285df64908726846e97d5c5402872cf95160",
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 866,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  }
+}

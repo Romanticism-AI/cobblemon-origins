@@ -462,7 +462,10 @@ if (rogueL4Only) {
     'separate scoped Rogue disposable acceptance required')
 } else assert.throws(()=>lstatSync(join(rogueL4Root, ROGUE_L4_PACK)),{code:'ENOENT'},'Rogue L4 pack must stay out of other modes')
 const sidestepPack = 'ORIGINS-Private-Rogue-Sidestep-OFF.zip'
-const sidestepPackHash = '1a22717bfb4107bbd29e4aae2fd7db000f40665e3c201288c96f316586049247'
+const frostpineRogueTrial=process.env.ORIGINS_ROGUE_FIELD_SIDESTEP==='1'
+assert.ok(!frostpineRogueTrial||rogueSidestepOnly,'Frostpine Sidestep scope only')
+if(frostpineRogueTrial) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
+const sidestepPackHash = frostpineRogueTrial?'4d0c7179c45233b4e5525f7dc45b285df64908726846e97d5c5402872cf95160':'1a22717bfb4107bbd29e4aae2fd7db000f40665e3c201288c96f316586049247'
 if (rogueSidestepOnly) {
   requireReviewed()
   assert.equal(createHash('sha256').update(readFileSync(input(`${world}/datapacks/${sidestepPack}`))).digest('hex'),
@@ -629,14 +632,18 @@ for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `$
   assert.throws(() => lstatSync(input(p)), { code: 'ENOENT' }, 'Not a fresh vanilla CI fixture: ' + p)
 }
 
-const wearCandidates = [
-  ['Frostpine','dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9'],
-  ['Stormfern','4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e244384d6'],
+const combinedGathering=process.env.ORIGINS_GATHERING_WEAR_WITH_PRACTICE==='1'
+assert.ok(!combinedGathering||gatheringWearOnly,'combined variants require the dedicated private wear check')
+const wearOptions=[
+  ['Frostpine','dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9','2bfbd498276155595a2d59725119d4c7b3673b20e231f9ffc1db9af5b67e15fc'],
+  ['Stormfern','4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e448384d6','5f3ae792dd68d6cf88ca6d1bb7a36834f1c5af45b9a8e3114b7ea5e68e48c11e'],
 ]
+const wearCandidates=wearOptions.map(([label,a,b])=>[label,combinedGathering?b:a])
 if(gatheringWearOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
-for(const [label,candidate] of wearCandidates) {
+for(const [label,a,b] of wearOptions) {
   const digest=createHash('sha256').update(readFileSync(input(`${world}/datapacks/ORIGINS-Canonical-${label}-OFF.zip`))).digest('hex')
-  assert.equal(digest===candidate,gatheringWearOnly,'candidate pair is admitted only in explicit deferred wear rehearsal')
+  assert.equal(digest===a,gatheringWearOnly&&!combinedGathering,'standalone wear requires its exact scenario')
+  assert.equal(digest===b,gatheringWearOnly&&combinedGathering,'combined wear and practice must use the exact replacement')
 }
 if (stormfernLeaseOnly) requireReviewed()
 const gatheringPacks = [
@@ -647,7 +654,7 @@ const gatheringPacks = [
 if (gatheringPracticeOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 for(const [label,,candidate] of gatheringPacks) {
   const digest=createHash('sha256').update(readFileSync(input(`${world}/datapacks/ORIGINS-Canonical-${label}-OFF.zip`))).digest('hex')
-  assert.equal(digest===candidate,gatheringPracticeOnly,'candidate must use all three exact replacements only in explicit mode')
+  assert.equal(digest===candidate,gatheringPracticeOnly||(combinedGathering&&label==='Blackglass-Copper'),'candidate must match its explicit practice policy')
 }
 const restart = profileRestartOnly ? ownedRestart(root,world,hash) : null
 
@@ -1164,6 +1171,12 @@ try {
     assert.equal(await score('#armed','owxsf_gate'),0,'alternative Stormfern preserves OFF on load')
   }
   if (stormfernLeaseOnly || gatheringWearOnly) await prepareStormfern({command,enable,score,waitUntil})
+  if(combinedGathering) {
+    await prepareBlackglass({command,enable,score,waitUntil})
+    await enable('origins_canonical_contract:operator/arm_onboarding')
+    command('scoreboard players set #moltres owxw_gate 1')
+    await waitUntil(async()=>await score('#moltres','owxw_gate')===1,'prepared exact private Moltres starter service')
+  }
   if (blackglassAliasOnly) await prepareBlackglassAlias({ command, enable, score, check: assert.ok })
   if(residualOnly) assert.equal(await score('#moltres','owrp_gate'),0,'residual workshop OFF at startup')
   if (moltresServiceOnly || cinderlineSurveyOnly || mixedWorkshopOnly || combinedMoltres || crownTraverseOnly || blackglassLatchOnly) {
@@ -2031,7 +2044,7 @@ try {
     const rogue=await adopt('QARogueStep',art[1],art[2],art[3],2,'Rogue')
     const warrior=await adopt('QARogueWitness',art[1],art[2],art[3],1,'Warrior')
     receipt.rogueSidestepPackSha256=sidestepPackHash
-    receipt.checks.rogueSidestep=await rogueSidestep({rogue,warrior,command,enable,score,consoleLine,logIndex:()=>lines.length})
+    receipt.checks.rogueSidestep=await rogueSidestep({rogue,warrior,command,enable,score,consoleLine,logIndex:()=>lines.length,frostpineField:frostpineRogueTrial})
     await quitBot(warrior.bot,warrior.bot.username)
     await quitBot(rogue.bot,rogue.bot.username)
   }
@@ -2415,16 +2428,50 @@ try {
   }
   if (gatheringWearOnly) {
     const frost=await adopt(...realms[0])
-    const frostpine=await professionTalent({bot:frost.bot,command,score,enable,waitUntil,check:assert.ok,
-      capacityControl:true,talentControl:false,deferredWear:true,abandonControl:true})
+    async function practiceArm(ns,realm){
+      assert.equal(await score('#armed','owgp_g'+realm),0,'practice starts OFF')
+      await enable('origins_canonical_'+ns+':operator/practice_arm')
+    }
+    async function practiceDisarm(ns,realm){
+      await enable('origins_canonical_'+ns+':operator/practice_disarm')
+      assert.equal(await score('#armed','owgp_g'+realm),0,'practice returned OFF')
+    }
+    if(combinedGathering) await practiceArm('frostpine',1)
+    const frostpine=await professionTalent({bot:frost.bot,command,enable,score,check:assert.ok,waitUntil,
+      capacityControl:true,talentControl:false,deferredWear:true,abandonControl:true,
+      afterGather:combinedGathering?async count=>assert.equal(await score(frost.bot.username,'owgp_x1'),count):null})
+    if(combinedGathering) await practiceDisarm('frostpine',1)
     await quitBot(frost.bot,frost.bot.username)
     const home=realms[1]
     const first=await adopt(...home)
     const second=await adopt('QAZapdos2',...home.slice(1))
+    if(combinedGathering) await practiceArm('stormfern',2)
     const stormfern=await stormfernLease({first:first.bot,second:second.bot,command,score,waitUntil,check:assert.ok,deferredWear:true})
+    let practice
+    if(combinedGathering){
+      assert.equal(await score(first.bot.username,'owgp_x2'),null,'abandoned and insufficient attempts granted no practice')
+      assert.equal(await score(second.bot.username,'owgp_x2'),1,'exactly one practice for the paid shared harvest')
+      assert.equal(await score(first.bot.username,'owgp_x1'),null)
+      assert.equal(await score(second.bot.username,'owgp_x1'),null)
+      assert.equal(await score(second.bot.username,'owzp_xp'),0)
+      await practiceDisarm('stormfern',2)
+      practice={frostpine:3,stormfernAbandoned:0,stormfernPaid:1}
+    }
     await quitBot(second.bot,second.bot.username)
     await quitBot(first.bot,first.bot.username)
-    receipt.checks.deferredGatheringWear={privateCandidate:true,offOnLoad:true,wearCandidates,frostpine,stormfern}
+    if(combinedGathering){
+      const miner=await adopt(...realms[2])
+      await practiceArm('blackglass',3)
+      await blackglassMastery({bot:miner.bot,command,enable,score,check:assert.ok,waitUntil,firstService:true})
+      assert.equal(await score(miner.bot.username,'owgp_x3'),4)
+      assert.equal(await score(miner.bot.username,'owgp_x2'),null)
+      assert.equal(await score(miner.bot.username,'owzp_xp'),3)
+      await practiceDisarm('blackglass',3)
+      await quitBot(miner.bot,miner.bot.username)
+      practice.moltres=4
+    }
+    receipt.checks.deferredGatheringWear={privateCandidate:true,offOnLoad:true,wearCandidates,frostpine,stormfern,
+      ...(combinedGathering?{practice}: {})}
   }
   if (stormfernLeaseOnly) {
     const home=realms[1]

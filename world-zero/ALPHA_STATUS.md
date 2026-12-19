@@ -246,6 +246,16 @@ No production deployment, authenticated guardian, loot, or completed alpha.
   independently healed the same consenting partner. Shelter Aftercare
   applied temporary Resistance; Steady Hands did not, but reduced the
   observed cooldown by 50 ticks. Progression and the observer were unchanged.
+- The independent [Mage target and cooldown proof](qa/evidence/Frostpine-Mage-Exact-Target-Vanilla.json)
+  and [Rogue guarded movement proof](qa/evidence/Frostpine-Rogue-Sidestep-Vanilla.json)
+  use the authorized Frostpine fixture on Vanilla. Neither proves skill
+  application to native Pokémon. The patched [three-realm border replay](qa/gameplay/ARCHIVE-BORDER-CONTROLS.md)
+  passed all six local crossings without weakening the native landing checks.
+- The [private gathering composition](qa/evidence/Three-Realm-Conserved-Gathering-Practice-Vanilla.json)
+  jointly verified wear and practice in Vanilla. Abandoned Stormfern
+  claims granted neither practice nor stock, and the tool stayed at
+  twelve uses after five genuine expirations. Paid gathers counted
+  in Frostpine, Stormfern and Blackglass. This is not a full economy.
 - Optional solo admission now advertises a request at a matching, armed,
   local entrance only. The official parser passed the private candidate;
   all nine archived gate predicates matched across both reviewed maps.

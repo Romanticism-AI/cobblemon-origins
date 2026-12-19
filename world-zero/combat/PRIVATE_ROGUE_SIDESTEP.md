@@ -54,3 +54,12 @@ a premature opposite request was denied until the cooldown naturally
 reached zero. Both endpoints remained grounded without lateral drift,
 added status effects, or the entity invulnerability flag. No XP was
 issued; the disposable scenario disarmed and stopped cleanly.
+
+The optional `--frostpine-field` version uses the same one-block input
+from the independently signed Frostpine drill pad, not from a broader
+zone. It preserves the prior court archive, starts OFF, and changes
+neither recovery nor movement distance. The [Vanilla field replay](../qa/evidence/Frostpine-Rogue-Sidestep-Vanilla.json)
+observed both one-block directions, denial on a head obstruction, floor gap,
+wrong role and early repeat, and no lateral drift or XP. Physical fixture
+placements are disclosed; the skill uses only the ordinary trigger. No
+clients authenticated to Cobblemon in this private run.

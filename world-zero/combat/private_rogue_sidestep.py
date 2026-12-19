@@ -17,7 +17,7 @@ COOLDOWN = 100
 DIRECTIONS = {'left':1,'right':-1}
 
 
-def build(proof):
+def build(proof, *, frostpine_field=False):
     raw = proof.read_bytes()
     if sha256(raw).hexdigest()!=PROOF:
         raise ValueError('exact reviewed Stillwing arrival proof required')
@@ -29,6 +29,12 @@ def build(proof):
     if not (SWEPT_HALF_WIDTH >= PLAYER_HALF_WIDTH+SAMPLE_SPACING/2
             and STEP+START_RADIUS+SWEPT_HALF_WIDTH<1.5):
         raise ValueError('swept footprint no longer fits the reviewed 3x3 court')
+    center=(-1294.5,105,-446.5) if frostpine_field else CENTER
+    floor='andesite' if frostpine_field else 'polished_andesite'
+    site='Frostpine' if frostpine_field else 'Stillwing'
+    x,y,z=center
+    world_guard=['function origins_canonical_drills:world'] if frostpine_field else []
+    geometry='function origins_canonical_drills:geometry/witness' if frostpine_field else 'function origins_canonical_arrival:pad/articuno'
     files={}
     def fn(name,*lines):
         files[f'data/{NS}/function/{name}.mcfunction']='\n'.join(lines)+'\n'
@@ -41,27 +47,27 @@ def build(proof):
     def message(text):
         return 'tellraw @s '+json.dumps({'text':text},ensure_ascii=False)
 
-    js('pack.mcmeta',{'pack':{'pack_format':48,'description':'Private Stillwing Rogue Sidestep (OFF)'}})
+    js('pack.mcmeta',{'pack':{'pack_format':48,'description':f'Private {site} Rogue Sidestep (OFF)'}})
     for name in ('load','tick'):
         js(f'data/minecraft/tags/function/{name}.json',{'replace':False,'values':[NS+':'+name]})
     js('origins-private-rogue-sidestep.json',{
         'court_arrival_sha256':PROOF,'default_off':True,'role':'Rogue','is_approved_combat_kit':False,
-        'center':CENTER,'start_radius':START_RADIUS,'movement_blocks':STEP,'directions':DIRECTIONS,
+        'center':center,'start_radius':START_RADIUS,'movement_blocks':STEP,'directions':DIRECTIONS,
         'sample_spacing':SAMPLE_SPACING,'swept_half_width':SWEPT_HALF_WIDTH,'cooldown_ticks':COOLDOWN,
-        'bond_damage_invulnerability_xp':False})
+        'bond_damage_invulnerability_xp':False,**({'frostpine_field':True} if frostpine_field else {})})
     base=['score #armed owca_gate matches 1','score #armed owpa_gate matches 1']
     blank=['scoreboard players set #armed owst_gate 0','scoreboard players reset * owst_use']
     fn('load',*(f'scoreboard objectives add owst_{n} dummy' for n in ('gate','cd','move','hundredths','seen')),
        'scoreboard objectives add owst_use trigger',*blank)
     fn('operator/arm',*(require(b) for b in base),require('dimension minecraft:overworld'),
-       require('function origins_canonical_arrival:pad/articuno'),
+       *(require(g) for g in world_guard),require(geometry),
        'scoreboard players set #armed owst_gate 1','return 1')
     fn('operator/disarm',*blank,'return 1')
-    fn('scope',require('score #armed owst_gate matches 1'),*(require(b) for b in base),
+    fn('scope',require('score #armed owst_gate matches 1'),*(require(b) for b in [*base,*world_guard]),
        require('dimension minecraft:overworld'),
        require('entity @s[type=minecraft:player,gamemode=adventure,nbt={OnGround:1b,DeathTime:0s},'
                'scores={owz_realm=1,owpa_home=1,owz_entry_safe=0},'
-               f'x=-1175.5,y=116,z=-501.5,distance=..{START_RADIUS:g}]'),
+               f'x={x:g},y={y:g},z={z:g},distance=..{START_RADIUS:g}]'),
        require('function origins_canonical_class:eligible/starter_slot_1'),'return 1')
     fn('tick',require('score #armed owst_gate matches 1'),
        *(f'execute unless {b} run return run '+call('operator/disarm') for b in base),
@@ -81,7 +87,7 @@ def build(proof):
        'tellraw @s '+json.dumps(['Last Sidestep (hundredths of a block): ',
            {'score':{'name':'@s','objective':'owst_hundredths'}},' · Cooldown (ticks): ',
            {'score':{'name':'@s','objective':'owst_cd'}}]))
-    fn('column',require('loaded ~ ~ ~'),require('block ~ ~-0.1 ~ minecraft:polished_andesite'),
+    fn('column',require('loaded ~ ~ ~'),require(f'block ~ ~-0.1 ~ minecraft:{floor}'),
        *(require(f'block ~ ~{h} ~ minecraft:air') for h in ('','1','1.8')),'return 1')
     corners=[(x,z) for x in (-SWEPT_HALF_WIDTH,SWEPT_HALF_WIDTH) for z in (-SWEPT_HALF_WIDTH,SWEPT_HALF_WIDTH)]
     fn('body',require(call('column')),
@@ -106,9 +112,9 @@ def build(proof):
     return files
 
 
-def write(proof,out):
+def write(proof,out,*,frostpine_field=False):
     with ZipFile(out,'x') as archive:
-        for name, body in sorted(build(proof).items()):
+        for name, body in sorted(build(proof,frostpine_field=frostpine_field).items()):
             archive.writestr(ZipInfo(name,(2026,1,1,0,0,0)),body,compress_type=ZIP_DEFLATED,compresslevel=9)
 
 
@@ -116,5 +122,6 @@ if __name__=='__main__':
     cli=ArgumentParser(description=__doc__)
     cli.add_argument('proof',type=Path)
     cli.add_argument('out',type=Path)
+    cli.add_argument('--frostpine-field',action='store_true')
     args=cli.parse_args()
-    write(args.proof,args.out)
+    write(args.proof,args.out,frostpine_field=args.frostpine_field)

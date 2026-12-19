@@ -1,0 +1,30 @@
+{
+  "activated": false,
+  "back": [
+    -1627,
+    82,
+    884
+  ],
+  "baseSHA256": "8a9bda375f43f4f3f5eefd2bcd248f076ee84b0010d35ae993de4c008cd718fc",
+  "candidateSHA256": "1ebf8407aca9f2b67a1283fb9cb863d39c228801b6bf55f95858d9a452264baf",
+  "carved": 113,
+  "changedChunkPackets": 1,
+  "clientVerified": false,
+  "coveredDryStances": 24,
+  "mojangOfflineReadPassed": true,
+  "mouth": [
+    -1621,
+    82,
+    883
+  ],
+  "newBlocks": 40,
+  "newSurfaceMaterials": 64,
+  "outAndBackStepsEach": 11,
+  "retreats": [
+    36,
+    46
+  ],
+  "schema": "origins/dove-gully-ash-shelter/1",
+  "unchangedApproachChecks": 36,
+  "unchangedPackets": 153
+}

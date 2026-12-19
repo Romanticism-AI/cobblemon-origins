@@ -48,6 +48,9 @@ jobs:
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -m unittest discover -s world-zero/qa -p test_solo_entrance_geometry.py
           python3 -m unittest discover -s world-zero/zapdos -p test_thunderhead_return_cairn.py
+          python3 -m unittest discover -s world-zero/qa -p test_compose_dungeon_wayfinding_review.py
+          ORIGINS_ARRIVAL_PROOF="$PWD/world-zero/qa/gameplay/fixtures/Stillwing-Canonical-Arrival-Proof.json" \
+            python3 -m unittest discover -s world-zero/combat -p test_rogue_field_sidestep.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_summary.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_arrival_natural_fall_survey.py
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_cooperative_summary.py
@@ -1083,6 +1086,14 @@ jobs:
           bash world-zero/qa/gameplay/test_rogue_sidestep.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-rogue-sidestep-proof.json" "$d/server.jar" \
             "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture
+      - name: Verify signed Frostpine Rogue Sidestep endpoints and wall/floor refusals
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          bash world-zero/qa/gameplay/test_rogue_sidestep.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$RUNNER_TEMP/origins-coop-rogue-field-sidestep-proof.json" "$d/server.jar" \
+            "$d/priest/Canonical-Arrival-Proof.json" --accept-eula-for-this-fixture --frostpine-field
       - name: Exercise Mage Burst damage and exact target eligibility
         timeout-minutes: 6
         if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'combat' }}
@@ -1136,6 +1147,17 @@ jobs:
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_gathering_wear.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-gathering-wear-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify gathering practice shares the committed tool debit in the three realms
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.approved.outputs.edition == 'github-five-roles-clinker' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          base="$d/base/ORIGINS-Private-Rehearsal.zip"
+          ORIGINS_REVIEWED_GATHERING_REHEARSAL="$base" \
+            python3 -m unittest discover -s world-zero -p test_gathering_conservation_practice.py
+          bash world-zero/qa/gameplay/test_gathering_wear.sh "$base" \
+            "$RUNNER_TEMP/origins-coop-gathering-conservation-practice-proof.json" "$d/server.jar" \
+            --accept-eula-for-this-fixture --with-practice
       - name: Verify a genuine clean game server restart with earned progression
         timeout-minutes: 6
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}

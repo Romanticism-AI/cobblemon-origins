@@ -6,7 +6,11 @@ const center = [-1175.5,116,-501.5]
 const away = [-1205.5,115,-501.5]
 const blocked = 'Sidestep blocked: solid ground and clear swept space are required.'
 
-export async function rogueSidestep({ rogue, warrior, command, enable, score, consoleLine, logIndex }) {
+export async function rogueSidestep({ rogue, warrior, command, enable, score, consoleLine, logIndex, frostpineField=false }) {
+  const pad=frostpineField?[-1294.5,105,-446.5]:center
+  const outside=frostpineField?[-1293.5,105,-454.5]:away
+  const [x,y,z]=pad.map(Math.floor)
+  const ground=frostpineField?'andesite':'polished_andesite'
   const r = rogue.bot.username
   const w = warrior.bot.username
   assert.equal(await score('#armed','owst_gate'),0)
@@ -57,29 +61,30 @@ export async function rogueSidestep({ rogue, warrior, command, enable, score, co
     await witness(`execute if block ${x} ${y} ${z} minecraft:${material}`,label)
   }
 
-  await position(rogue,away)
-  await position(warrior,center)
+  await position(rogue,outside)
+  await position(warrior,pad)
   await warrior.bot.waitForChunksToLoad()
+  if(frostpineField) await enable('origins_canonical_drills:operator/arm_baked')
   await enable(namespace+':operator/arm')
   assert.equal(await score('#armed','owst_gate'),1)
   await requestReady(warrior)
   await held(warrior,1,'Only a Rogue can use Sidestep Drill.')
   assert.equal(await score(w,'owst_cd'),null)
-  await position(warrior,away)
-  await position(rogue,center)
+  await position(warrior,outside)
+  await position(rogue,pad)
   await rogue.bot.waitForChunksToLoad()
   await requestReady(rogue)
 
   try {
-    await changedBlock(-1175,117,-502,'stone','HEAD_WALL')
+    await changedBlock(x+1,y+1,z,'stone','HEAD_WALL')
     await held(rogue,1,blocked)
     assert.equal(await score(r,'owst_cd'),0)
-  } finally { await changedBlock(-1175,117,-502,'air','CLEAR_HEAD') }
+  } finally { await changedBlock(x+1,y+1,z,'air','CLEAR_HEAD') }
   try {
-    await changedBlock(-1175,115,-502,'air','FLOOR_GAP')
+    await changedBlock(x+1,y-1,z,'air','FLOOR_GAP')
     await held(rogue,1,blocked)
     assert.equal(await score(r,'owst_cd'),0)
-  } finally { await changedBlock(-1175,115,-502,'polished_andesite','SUPPORT_RETURNED') }
+  } finally { await changedBlock(x+1,y-1,z,ground,'SUPPORT_RETURNED') }
 
   async function move(code,direction,end) {
     await requestReady(rogue)
@@ -101,18 +106,19 @@ export async function rogueSidestep({ rogue, warrior, command, enable, score, co
     return moved
   }
 
-  const left = await move(1,'left',[-1174.5,116,-501.5])
+  const left = await move(1,'left',[pad[0]+1,pad[1],pad[2]])
   assert.ok((await score(r,'owst_cd'))>0)
-  await position(rogue,center)
+  await position(rogue,pad)
   await requestReady(rogue)
   await held(rogue,2,'Sidestep Drill is still recovering.')
   await rogue.awaiting(async () => await score(r,'owst_cd')===0,'cooldown naturally expires',14000)
-  const right = await move(2,'right',[-1176.5,116,-501.5])
+  const right = await move(2,'right',[pad[0]-1,pad[1],pad[2]])
   assert.equal(await score(r,'owzp_xp'),0)
   assert.equal(await score(w,'owzp_xp'),0)
   await enable(namespace+':operator/disarm')
+  if(frostpineField) await enable('origins_canonical_drills:operator/disarm')
   assert.equal(await score('#armed','owst_gate'),0)
-  return { role:'Rogue',level:1,exactCourt:'Stillwing Sanctuary',leftDisplacementBlocks:left,
+  return { role:'Rogue',level:1,exactCourt:frostpineField?'Frostpine practice pad':'Stillwing Sanctuary',leftDisplacementBlocks:left,
     rightDisplacementBlocks:right,serverVerifiedEndpoints:true,noPostStepDriftOrInvulnerability:true,headWallRejectedWithoutCooldown:true,
     gapRejectedWithoutCooldown:true,wrongRoleRejectedWithoutCooldown:true,
     cooldownOnlyOnSuccessfulMove:true,excludedIncisionAndBond:true,dummyOrTagInjected:false,
