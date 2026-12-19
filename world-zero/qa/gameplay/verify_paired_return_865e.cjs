@@ -38,11 +38,23 @@ async function join(name){
 }
 function set(who,obj,val){command('scoreboard players set '+who+' '+obj+' '+val)}
 const foot={mouth:[-1790.5,84,-1103.5], exit:[-1784.5,81,-1109.5]}
-async function place(p,at){const [x,y,z]=foot[at];command('tp '+p.name+' '+x+' '+y+' '+z)
- await wait(()=>Math.abs(p.bot.entity.position.x-x)<.2&&Math.abs(p.bot.entity.position.y-y)<.15
-   &&Math.abs(p.bot.entity.position.z-z)<.2&&p.bot.entity.onGround,p.name+' grounded at '+at)}
+async function place(p,at){
+ const [x,y,z]=foot[at];command('tp '+p.name+' '+x+' '+y+' '+z)
+ const local=()=>Math.abs(p.bot.entity.position.x-x)<.2&&Math.abs(p.bot.entity.position.y-y)<.15
+   &&Math.abs(p.bot.entity.position.z-z)<.2&&p.bot.entity.onGround
+ await wait(local,p.name+' client grounded at '+at)
+ // A client can reuse the pre-teleport ground bit until the real server
+ // processes its movement. A read-only native witness must independently agree.
+ for(let k=0;k<35;k++){
+   const from=log.length
+   command(`execute in minecraft:overworld if entity @a[name=${p.name},gamemode=adventure,x=${x},y=${y},z=${z},distance=..0.22,nbt={OnGround:1b}] run data get entity ${p.name} OnGround`)
+   await sleep(150)
+   if(local()&&log.slice(from).includes(p.name+' has the following entity data: 1b'))return
+ }
+ throw Error(p.name+' never grounded on native '+at+' witness\n'+log.slice(-1800))
+}
 const bag=p=>JSON.stringify(p.bot.inventory.slots.map(x=>x&&[x.name,x.count,x.metadata]))
-const receipt={scope:'Vanilla 1.21.1 loopback; scripted Adventure profiles, exact gate flags, staged party admissions and stage 4, one placement per witness; ordinary player triggers only for stamps/close',runtime:'vanilla-java-1.21.1',microsoftAuthenticated:false,cobblemonLoaded:false,guardianVictory:false,overlayDigest,rounds:[]}
+const receipt={scope:'Vanilla 1.21.1 loopback; scripted Adventure profiles, exact gate flags, staged party admissions and stage 4, explicit placements independently grounded by native readback; ordinary player triggers only for stamps/close',runtime:'vanilla-java-1.21.1',microsoftAuthenticated:false,cobblemonLoaded:false,guardianVictory:false,overlayDigest,rounds:[]}
 async function round(firstRole,nonce){
  const players=[await join('DuoR'+nonce+'A'),await join('DuoR'+nonce+'B')]
  for(let i=0;i<players.length;i++){
@@ -57,7 +69,7 @@ async function round(firstRole,nonce){
  set('#r'+nonce,'ocs_live',1)
  for(const p of players)await score(p.name,'ocs_stage',4)
  const [first,second]=firstRole===1?players:players.slice().reverse()
- await place(first,'mouth');await place(second,'exit')
+ await place(first,'mouth')
  await chat(first,'ocs_request',5,'Busca la salida física')
  await chat(first,'ocs_request',3,'confirm')
  await getNoStamp(first); await score('#r'+nonce,'ocs_live',1)
@@ -73,6 +85,8 @@ async function round(firstRole,nonce){
  await absent('#r'+nonce+'_'+(3-firstRole),'ocs_ret')
  await chat(first,'ocs_request',3,'cannot trigger')
  await score('#r'+nonce,'ocs_live',1)
+ // Do not stack the two collision boxes on the one-block exit witness.
+ await place(first,'mouth');await place(second,'exit')
  await chat(second,'ocs_request',5,'Salida física registrada')
  await score(second.name,'ocs_exit',nonce);await score(second.name,'ocj_moraine',1)
  await chat(second,'ocs_request',3,'Intento cerrado')
@@ -96,15 +110,22 @@ let passed=false
  await score('#journal','ocs_ctl',1)
  await round(1,950)
  await round(2,951)
+ const from=log.length
+ command('list')
+ await wait(()=>log.slice(from).includes('There are 0 of a max of 3 players online'),'both fixtures disconnected before save',15000)
+ const save=log.length
+ command('save-all flush')
+ await wait(()=>log.slice(save).includes('Saved the game'),'confirmed explicit full save before shutdown',90000)
  passed=true
 })().catch(err=>{console.error(err);process.exitCode=1}).finally(async()=>{
- for(const bot of bots) if(bot.entity)bot.quit()
+ if(!passed) for(const bot of bots) if(bot.entity)bot.quit()
  command('stop')
- const deadline=setTimeout(()=>j.kill('SIGKILL'),45000)
+ const deadline=setTimeout(()=>j.kill('SIGKILL'),passed?90000:45000)
  const exit=await terminated;clearTimeout(deadline)
  fs.writeFileSync(out+'.log',log)
  if(passed){
    a.deepEqual(exit,{code:0,signal:null},'native process must stop cleanly');a.ok(log.includes('All dimensions are saved'),'disposable world must stop cleanly')
+   receipt.explicitSaveCompleted=true
    receipt.allDimensionsSaved=true
    receipt.cleanStop=true
    receipt.protocolDiagnostics=transportCoverage(diagnostics.snapshot())

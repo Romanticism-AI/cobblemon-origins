@@ -358,3 +358,21 @@ The intended chain remains character level and qualified prior
 milestone within the same realm. All three 3→6→10 paths and 74 rejected
 fee/requirement variants passed source-level checks. This does not change
 party design, award loot, or activate an authenticated guardian.
+
+- The latest [historical Moraine replay](qa/evidence/Moraine-Paired-Independent-Return-Grounded-Save-Vanilla.json)
+  passed both seat orders after waiting for server-grounded witnesses,
+  separating the actors physically, and completing an explicit save.
+  No old pack digest changed and no actual Cobblemon player entered.
+- The private [Meltwater READY guard](fishing/native/settlement/F005-READY-PUBLISHER.md)
+  rejects reuse of a successfully committed reservation after native proof
+  is revoked, even for the same player and float. Four Java suites passed,
+  including actual durable file tests and an abrupt child process. The
+  native listener and spawning remain unregistered.
+- The optional [Cleansing Pulse](combat/PRIVATE_PRIEST_CLEANSE.md) binds
+  one visible consenting ally under the caster's gaze instead of accepting
+  an obstructed volunteer. The historical package is byte-identical;
+  current parser and focused source checks do not prove a client cast.
+- [Dove Gully surfacing](moltres/DOVE_GULLY_WINDBREAK_SURFACE_STUDY.md)
+  separates the materials at the two approaches without changing floor,
+  collision, reachability or routes. Offline reader accepted the combined
+  candidate. Repetitive grades remain and no surface is installed.

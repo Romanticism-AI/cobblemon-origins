@@ -30,9 +30,10 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
 
     /** Trusted immutable native-thread facts only; no packet, client data or claimant-chosen UUID. */
     record Frame(UUID deployment,Object world,Object owner,Object hook,UUID admission,UUID actor,UUID bobber,
-                 long tick,int ticksLeft) {
+                 Object readyWindow,long tick,int ticksLeft) {
         boolean shape() {
             return valid(deployment)&&world!=null&&owner!=null&&hook!=null&&valid(admission)&&valid(actor)&&valid(bobber)
+                &&readyWindow!=null
                 && tick>=0&&tick<=Long.MAX_VALUE-RENEW-40&&ticksLeft>=1&&ticksLeft<=40;
         }
         boolean sameNative(Frame now) {
@@ -41,7 +42,9 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
                 &&actor.equals(now.actor)&&bobber.equals(now.bobber);
         }
         long lastTick() { return tick+ticksLeft-1; }
-        boolean still(Frame now) { return sameNative(now)&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick(); }
+        boolean still(Frame now) {
+            return sameNative(now)&&readyWindow==now.readyWindow&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick();
+        }
     }
     private enum Phase { READY, BURNED, TAKEN, SPAWN_CLAIMED }
     private record Grant(Frame requested,Phase phase,Frame claimed,F005ManagedHandoff.Reservation lease) {}
@@ -98,8 +101,12 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     /** Same-frame pre-discard receipt; never calls a file, waits or starts work. */
     boolean burnOnce(Frame frame) {
         var r=grant.get();
-        return eligible(frame)&&live.get()==frame&&r!=null&&r.phase()==Phase.READY&&r.requested().still(frame)
-            &&grant.compareAndSet(r,new Grant(r.requested(),Phase.BURNED,frame,null));
+        return ready(r,frame)&&grant.compareAndSet(r,new Grant(r.requested(),Phase.BURNED,frame,null));
+    }
+    /** Nonbinding observation only; burnOnce still enforces the exact same-frame CAS. */
+    boolean ready(Frame frame) { return ready(grant.get(),frame); }
+    private boolean ready(Grant r,Frame frame) {
+        return eligible(frame)&&live.get()==frame&&r!=null&&r.phase()==Phase.READY&&r.requested().still(frame);
     }
     /** Same original callback after its independent real discard+clear verification. */
     F005ManagedHandoff.Reservation take(Frame original) {

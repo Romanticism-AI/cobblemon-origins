@@ -12,9 +12,9 @@ import java.util.concurrent.TimeUnit;
 
 final class PrivateMeltwaterLeaseServiceTest {
     private static final UUID DEPLOY=new UUID(111,222), ACTOR=new UUID(333,444), LEASE=new UUID(555,666), HOOK1=new UUID(777,888);
-    private static final Object WORLD=new Object(), OWNER=new Object(), HOOK=new Object();
+    private static final Object WORLD=new Object(), OWNER=new Object(), HOOK=new Object(), WINDOW=new Object();
     private static PrivateMeltwaterLeaseService.Frame f(long tick,UUID bobber) {
-        return new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,ACTOR,bobber,tick,20);
+        return new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,ACTOR,bobber,WINDOW,tick,20);
     }
     private static void ok(boolean v,String m){if(!v)throw new AssertionError(m);}
     @FunctionalInterface private interface Operation {void run() throws IOException;}
@@ -30,6 +30,12 @@ final class PrivateMeltwaterLeaseServiceTest {
             Thread.sleep(5);
         } while(System.nanoTime()<until);
         return false;
+    }
+    private static void awaitPublication(PrivateMeltwaterLeaseService service,PrivateMeltwaterLeaseService.Frame frame)
+            throws InterruptedException {
+        long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(2);
+        while(!service.ready(frame)&&System.nanoTime()<until) Thread.sleep(5);
+        ok(service.ready(frame),"old worker grant actually published after fsync");
     }
     private static void openUnexpected(Path file,UUID deployment,Object world,boolean trusted)throws IOException{
         var service=PrivateMeltwaterLeaseService.open(file,deployment,world,trusted);
@@ -62,13 +68,31 @@ final class PrivateMeltwaterLeaseServiceTest {
                 held.publish(stale);held.publish(current);
                 ok(!held.request(stale)&&!held.burnOnce(stale)&&held.take(stale)==null,"stale actual frame");
                 var alien=new PrivateMeltwaterLeaseService.Frame(DEPLOY,new Object(),OWNER,HOOK,LEASE,ACTOR,
-                    HOOK1,21,20);
+                    HOOK1,WINDOW,21,20);
                 held.publish(alien);ok(!held.request(alien),"wrong world identity");
                 held.publish(stale);
                 ok(!held.request(stale),"monotonic stale frame cannot re-publish");
                 held.publish(current);
                 ok(!held.request(current),"revoked same-tick frame cannot re-publish");
                 ok(Files.size(log)==size,"tick scheduling denials did not write");
+            }
+            Path readyLog=parent.resolve("revoked-ready.lease");
+            PrivateMeltwaterLeaseService.provision(readyLog,DEPLOY,true);
+            try(var service=PrivateMeltwaterLeaseService.open(readyLog,DEPLOY,WORLD,true)) {
+                var current=f(40,HOOK1);
+                service.publish(current);
+                ok(service.request(current),"ordinary worker reservation");
+                awaitPublication(service,current);
+                long committed=Files.size(readyLog);
+                service.publish(null);
+                ok(!service.ready(current),"revoked source frame no longer ready");
+                var reopened=new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,
+                    ACTOR,HOOK1,new Object(),41,19);
+                ok(current.sameNative(reopened)&&reopened.tick()<current.lastTick(),"identity and old deadline alone match");
+                service.publish(reopened);
+                ok(!service.ready(reopened)&&!service.burnOnce(reopened)&&service.take(reopened)==null,
+                    "already durable old grant cannot be spent by a different READY window");
+                ok(Files.size(readyLog)==committed,"durable original cooldown record stays unchanged");
             }
             Process child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
                 "-cp",System.getProperty("java.class.path"),PrivateMeltwaterLeaseServiceTest.class.getName(),log.toString())
@@ -90,7 +114,7 @@ final class PrivateMeltwaterLeaseServiceTest {
                 var available=f(720,new UUID(9,10));service.publish(available);
                 ok(service.request(available)&&awaitBurn(service,available),"fresh later float acquired exact durable combined lease");
                 var foreignOwner=new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,new Object(),HOOK,LEASE,
-                    ACTOR,available.bobber(),720,20);
+                    ACTOR,available.bobber(),WINDOW,720,20);
                 ok(service.take(foreignOwner)==null,"untrusted owner instance cannot take served claim");
                 var sameValues=f(720,available.bobber());
                 ok(service.take(sameValues)==null,"different frame object cannot take exact native same-turn handoff");

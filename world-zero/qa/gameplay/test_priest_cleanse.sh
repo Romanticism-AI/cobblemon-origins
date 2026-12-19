@@ -9,5 +9,5 @@ suite="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(mktemp -d -t origins-priest-cleanse.XXXXXXXX)"
 trap 'rm -rf -- "$root"' EXIT
 python3 "$suite/prepare.py" "$1" "$root/fresh" --server-jar "$3"
-python3 "$suite/../../combat/private_priest_cleanse.py" "$4" "$root/fresh/ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Private-Priest-Cleanse-OFF.zip"
+python3 "$suite/../../combat/private_priest_cleanse.py" "$4" "$root/fresh/ORIGINS-Private-Rehearsal/datapacks/ORIGINS-Private-Priest-Cleanse-OFF.zip" --historical-replay
 node "$suite/run.mjs" "$root/fresh" "$2" --priest-cleanse-only

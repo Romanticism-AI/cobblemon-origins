@@ -54,3 +54,11 @@ The exact 865e regression uses the archived presentation (no clickable
 buttons). The current room pack retains clickable prompts. Presentation
 is isolated so the historical digest and gameplay receipt do not change
 whenever current chat instructions are revised.
+
+A [second exact replay](../evidence/Moraine-Paired-Independent-Return-Grounded-Save-Vanilla.json)
+waits for the server to report the exact grounded position (not the
+bot's earlier client flag) and never stacks two participants on the
+one-block exit. It also confirms both players left and a manual save
+completed before the clean server stop. Both seat orders passed with
+no unexpected transport reads. The pinned world, commands and pickup
+or payout scope are unchanged.

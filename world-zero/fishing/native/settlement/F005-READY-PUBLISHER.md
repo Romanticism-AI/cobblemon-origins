@@ -26,7 +26,11 @@ arrive before the next end tick: it refreshes the current immutable identity
 and time eligibility from the real native hook before CAS, never queues a
 request from the click, and cannot extend the initial observed deadline.
 Replacement, revoked admission, detached/expired hook or changed world do
-not inherit a claim; stale snapshots have no operational use. The successful
+not inherit a claim. The lease also binds one uninterrupted READY window:
+a later read of the same native actor and bobber after revocation cannot reuse
+an earlier fsync result. Repeat callbacks cannot reopen the native observation
+tick that lost proof, even if the last positive sample was earlier. The
+journal format and its conservative site cooldown are unchanged. The successful
 discard join rechecks exactly the accepted frame and authentic owner even
 though their current float link is empty. The publisher never constructs a
 specimen or awards anything. Only the separate optionally supplied provider

@@ -1,10 +1,12 @@
 """Offline command topology against the reviewed court proof, not a native cast."""
 import os
+import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from private_priest_cleanse import build, write, NS, CONSENT, COOLDOWN
+from private_priest_cleanse import build, write, NS, CONSENT, COOLDOWN, TARGET_TAG
 
 
 class Cleanse(TestCase):
@@ -73,9 +75,9 @@ class Cleanse(TestCase):
         self.assertIn('owzp_class matches 5',cast)
         self.assertNotIn('owzp_class',self.fn('volunteer'))
         self.assertNotIn('owzp_class',self.fn('recipient'))
-        self.assertLess(cast.index('set @s owpc_self 1'),cast.index(':pick'))
+        self.assertLess(cast.index('set @s owpc_self 1'),cast.index(':nominate'))
         self.assertEqual(cast.count('reset @a[scores={owpc_self=1}] owpc_self'),2)
-        self.assertLess(cast.index('owpc_cool matches 0'),cast.index(':pick'))
+        self.assertLess(cast.index('owpc_cool matches 0'),cast.index(':nominate'))
         self.assertLess(cast.index('unless score #effect owpc_result matches 1'),
                         cast.index(f'owpc_cool {COOLDOWN}'))
         self.assertLess(apply.index('unless score #effect owpc_result matches 1'),apply.index('reset @s owpc_consent'))
@@ -83,3 +85,37 @@ class Cleanse(TestCase):
         for forbidden in ('damage ', 'attribute ', 'give @','experience ','advancement grant','owzp_xp',
                           'spawnpokemon','teleport ','owad_','loot '):
             self.assertNotIn(forbidden,''.join(self.files.values()))
+
+    def test_native_gaze_uses_caster_view_and_exact_current_volunteer(self):
+        rule=json.loads(self.files[f'data/{NS}/predicate/visible_candidate.json'])
+        self.assertEqual(rule,{'condition':'minecraft:entity_properties','entity':'this',
+            'predicate':{'type_specific':{'type':'minecraft:player','looking_at':{
+                'type':'minecraft:player','nbt':'{Tags:["'+TARGET_TAG+'"]}'}}}})
+        aimed=self.fn('aimed').splitlines()
+        self.assertEqual(aimed,[
+            'scoreboard players set #aimed owpc_result 0',
+            f'tag @s add {TARGET_TAG}',
+            f'execute as @a[scores={{owpc_self=1}},limit=1] at @s if predicate {NS}:visible_candidate '
+            'run scoreboard players set #aimed owpc_result 1',
+            f'tag @s remove {TARGET_TAG}',
+            'execute unless score #aimed owpc_result matches 1 run return 0',
+            'return 1'])
+        self.assertEqual(self.fn('nominate').splitlines(),[
+            f'execute unless function {NS}:aimed run return 0',f'function {NS}:pick'])
+        self.assertLess(self.fn('apply').index(':aimed'),self.fn('apply').index('effect clear'))
+        cast=self.fn('cast')
+        self.assertIn(f'if function {NS}:recipient run function {NS}:nominate',cast)
+        self.assertLess(cast.index(f'tag @a[tag={TARGET_TAG}] remove {TARGET_TAG}'),cast.index(':nominate'))
+
+    def test_lethal_tick_rejected_and_offline_intents_are_flushed(self):
+        self.assertIn('execute if entity @s[nbt={Health:0.0f}] run return 0',self.fn('scope'))
+        tick=self.fn('tick')
+        self.assertLess(tick.index(':cast'),tick.index('scoreboard players reset * owpc_use'))
+        self.assertLess(tick.index('scoreboard players reset * owpc_use'),tick.index(':prompt'))
+
+    def test_reviewed_historical_bytes_stay_immutable(self):
+        with TemporaryDirectory() as d:
+            p=Path(d)/'exact-old.zip'
+            write(self.proof,p,historical_replay=True)
+            self.assertEqual(sha256(p.read_bytes()).hexdigest(),
+                'a28f9f7b29d42c93704c5bcac906e4b17743f7801d33f8a84590705a539c8256')

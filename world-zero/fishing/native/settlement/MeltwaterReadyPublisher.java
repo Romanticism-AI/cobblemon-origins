@@ -55,7 +55,12 @@ final class MeltwaterReadyPublisher implements FrostpineScopedSettlementCallback
         if(player!=null&&isThread()&&actor.equals(player.method_5667())) { departed=player; revoke(); }
     }
     void disarm() { if(isThread()) { retired=true; revoke(); } }
-    private void revoke() { burned=null; window.revoke(); service.publish(null); }
+    private void revoke() {
+        burned=null;
+        try { window.revokeAt(tick()); }
+        catch(RuntimeException | LinkageError unavailable) { window.revoke(); }
+        finally { service.publish(null); }
+    }
 
     @Override public boolean allows(class_3222 owner,class_3218 level,class_1536 hook) {
         if(level!=world||!isThread()||retired) return false;

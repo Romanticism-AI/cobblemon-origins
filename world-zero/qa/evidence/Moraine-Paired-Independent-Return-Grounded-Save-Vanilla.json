@@ -1,0 +1,51 @@
+{
+  "scope": "Vanilla 1.21.1 loopback; scripted Adventure profiles, exact gate flags, staged party admissions and stage 4, explicit placements independently grounded by native readback; ordinary player triggers only for stamps/close",
+  "runtime": "vanilla-java-1.21.1",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "guardianVictory": false,
+  "overlayDigest": "316ec9ba0f61e5abec6d7695375afad4d6bed1c12af27785064cae30f9d61837",
+  "rounds": [
+    {
+      "firstRole": 1,
+      "wrongPositionDenied": true,
+      "earlyCloseDenied": true,
+      "repeatDenied": true,
+      "secondLeaseSurvived": true,
+      "distinctReturnStamps": true,
+      "closedAfterBoth": true,
+      "temporarySeatMarksPurged": true,
+      "inventoryAndXpUnchanged": true
+    },
+    {
+      "firstRole": 2,
+      "wrongPositionDenied": true,
+      "earlyCloseDenied": true,
+      "repeatDenied": true,
+      "secondLeaseSurvived": true,
+      "distinctReturnStamps": true,
+      "closedAfterBoth": true,
+      "temporarySeatMarksPurged": true,
+      "inventoryAndXpUnchanged": true
+    }
+  ],
+  "explicitSaveCompleted": true,
+  "allDimensionsSaved": true,
+  "cleanStop": true,
+  "protocolDiagnostics": {
+    "partialReads": 4,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 4,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 4,
+    "unexpectedPartialReads": 0
+  }
+}

@@ -46,6 +46,7 @@ jobs:
           python3 world-zero/qa/test_private_player_journal.py
           python3 world-zero/qa/test_private_arrival_pilot.py
           python3 -B world-zero/qa/native/private_lifecycle/check_writer_interop.py --jdk "$JAVA_HOME/bin"
+          bash world-zero/fishing/native/settlement/test_ready_lease.sh
           python3 -B world-zero/encounters/starter/test_starter.py
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
@@ -180,6 +181,12 @@ jobs:
             --redwash-proof "$C/Redwash-Quarry-Seam-Proof.json" \
             --route-receipt "$B/ashford-corridor-proof.json" --out "$T/bank"
           ORIGINS_WINDBREAK_INPUTS="$T" python3 -B world-zero/moltres/test_dove_gully_windbreak.py -v
+          python3 -B world-zero/moltres/dove_gully_windbreak.py \
+            --mask "$C/Continental-Masks.json.gz" --redwash "$C/Redwash-Quarry-Sparse-Job.json" \
+            --ashford "$B" --bank "$T/bank/dove-gully-bank-job.json" --out "$T/windbreak"
+          ORIGINS_WINDBREAK_SURFACE_MASK="$C/Continental-Masks.json.gz" \
+            ORIGINS_WINDBREAK_SURFACE_BASE="$T/windbreak/Dove-Gully-Windbreak-Sparse-Job.json" \
+            python3 -B world-zero/moltres/test_dove_gully_windbreak_surface_study.py -v
       - name: Build optional signage and regional profession art
         run: |
           python3 world-zero/regional/build_waycraft_art.py --output world-zero/build/waycraft \
