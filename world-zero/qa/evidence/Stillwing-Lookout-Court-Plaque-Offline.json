@@ -1,0 +1,71 @@
+{
+  "autoscheduledFunctions": 0,
+  "backing": [
+    -1190,
+    117,
+    -492
+  ],
+  "changedTerrainBlocks": 0,
+  "defaultPlaced": false,
+  "eyes": [
+    {
+      "bearingFromNorthDeg": 0.0,
+      "feet": [
+        -1190,
+        116,
+        -486
+      ],
+      "glyphSamples": 80,
+      "projectedStroke1080pAtVFOV70": 3.16
+    },
+    {
+      "bearingFromNorthDeg": 12.53,
+      "feet": [
+        -1191,
+        116,
+        -487
+      ],
+      "glyphSamples": 80,
+      "projectedStroke1080pAtVFOV70": 3.86
+    },
+    {
+      "bearingFromNorthDeg": -12.53,
+      "feet": [
+        -1189,
+        116,
+        -487
+      ],
+      "glyphSamples": 80,
+      "projectedStroke1080pAtVFOV70": 3.86
+    },
+    {
+      "bearingFromNorthDeg": 0.0,
+      "feet": [
+        -1190,
+        116,
+        -485
+      ],
+      "glyphSamples": 80,
+      "projectedStroke1080pAtVFOV70": 2.67
+    }
+  ],
+  "hostSHA256": "7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f",
+  "lookoutReturnSteps": 42,
+  "mojangOfflineCommandParserPassed": true,
+  "nativeClientVerified": false,
+  "originalAir": [
+    -1190,
+    117,
+    -491
+  ],
+  "packSHA256": "5168a7e2fea90a866bf8dc6544a876b28034737c073b98e9a08308a8f3f27a1b",
+  "position": [
+    -1189.5,
+    117.32,
+    -490.998
+  ],
+  "schema": "origins/stillwing-lookout-fixed-plaque/1",
+  "serverStarted": false,
+  "supportRegionSHA256": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+  "text": "COURT >"
+}

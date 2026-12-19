@@ -42,3 +42,20 @@ JAR, with the gameplay bot's pinned `npm ci` dependencies installed:
 
     python world-zero/qa/gameplay/build_buckler_offer_fixture.py EXACT_ARCHIVE.zip NEW_OFFER.zip
     node world-zero/qa/gameplay/buckler_offer_native.cjs EXACT_ARCHIVE.zip SERVER.jar NEW_OFFER.zip --accept-eula-for-this-fixture
+
+The [clean same-save restart proof](../qa/evidence/Emberwell-Buckler-Offer-Clean-Restart-Vanilla.json)
+replayed the complete private offer under staged profile/inputs, then used
+the normal client action to equip the purchased shield in the offhand.
+The server independently reported the exact offhand identity before closing.
+The stopped primary player file contained that shield and the issue tag.
+After a new native server process opened the same save, the ordinary client
+and native console both observed the offhand item; three reserve Copper,
+realm and wear/mastery stayed intact. Repeating the real forge trigger
+explicitly refused reissue. No scoreboard, inventory or player-file edits
+were made between runs. Both processes saved all three dimensions; the
+stock recipe-book decoder gap remained excluded.
+
+Use the existing exact runner with the extra
+`--verify-restart NEW_RECEIPT.json` argument to exercise this path. It does
+not establish crash-time reward atomicity, authenticated play, signature
+loadouts or the complete economy.

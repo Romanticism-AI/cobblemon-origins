@@ -1,0 +1,108 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "gathering-wear-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "deferredGatheringWear": {
+      "privateCandidate": true,
+      "offOnLoad": true,
+      "wearCandidates": [
+        [
+          "Frostpine",
+          "dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9"
+        ],
+        [
+          "Stormfern",
+          "4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e244384d6"
+        ]
+      ],
+      "frostpine": {
+        "treesHarvested": 3,
+        "timberEarned": 3,
+        "timberUnspent": 1,
+        "paidService": true,
+        "level": 3,
+        "xp": 3,
+        "remainingTalentPoints": 2,
+        "talentL2": null,
+        "nativeLeaseExpiryWear": 0,
+        "expiredClaimYield": 0,
+        "partialAndFullSlotDenialWear": 0,
+        "paidWearPerSuccessfulTimber": 3,
+        "fullInventory": {
+          "inertFiller": true,
+          "rejectedByServer": true,
+          "blockedWear": 0,
+          "blockedTimber": 0,
+          "nodeUnspent": true,
+          "retryTimber": 1,
+          "retryWear": 3
+        },
+        "operatorWaypointPlacement": true,
+        "realWalkingVerified": false
+      },
+      "stormfern": {
+        "firstWorkerRealHits": 2,
+        "abandonedQualityBeforeExpiry": 2,
+        "abandonedLeaseUntil": 6794,
+        "observedAt": 6700,
+        "blockedSecondNoWear": true,
+        "noExtensionFromBlockedHit": true,
+        "naturalExpiryNoExtraWear": true,
+        "abandonedCutsAndQualityReset": true,
+        "freshWorkerRealHits": 3,
+        "exclusiveActualFiber": 1,
+        "actualDepletionAfterCompletion": true,
+        "classXpAndWorkshopRankUnchanged": true,
+        "abandonedReservations": 5,
+        "actualExpiryTicks": [
+          6794,
+          6924,
+          7050,
+          7176,
+          7303
+        ],
+        "abandonedAcceptedCuts": 10,
+        "abandoningWorkerWearSpent": 0,
+        "successfulWorkerWearSpent": 3,
+        "noClockInjection": true,
+        "operatorPositioningOnly": true
+      }
+    }
+  },
+  "passes": true,
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 766,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  }
+}

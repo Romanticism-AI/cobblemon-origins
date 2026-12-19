@@ -1,0 +1,38 @@
+{
+  "scope": "Exact historic private Vanilla; staged paid profile and inputs; ordinary forge, switch and rejoin.",
+  "sourceSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "offerSha256": "2df19f4219b93cdfc66aa4dcf0e75d78128f9e96686e6a4e98b452170307579a",
+  "runtime": "vanilla-java-1.21.1",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "offhandPersisted": true,
+  "primarySaveReadBack": true,
+  "realmWearMasteryAndThreeCopperPreserved": true,
+  "replayRefusedAfterCleanRestart": true,
+  "bothStops": [
+    {
+      "nativeExitCode": 0,
+      "allDimensionsSaved": true
+    },
+    {
+      "nativeExitCode": 0,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 2,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 2,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 2,
+    "unexpectedPartialReads": 0
+  }
+}

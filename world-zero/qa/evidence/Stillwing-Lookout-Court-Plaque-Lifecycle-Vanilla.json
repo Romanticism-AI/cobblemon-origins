@@ -1,0 +1,34 @@
+{
+  "sourceSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "plaqueSha256": "5168a7e2fea90a866bf8dc6544a876b28034737c073b98e9a08308a8f3f27a1b",
+  "exactStillwingRegionSha256": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+  "scope": "disposable Vanilla; scripted mount, blocker, neighbor and player position; native text metadata observed",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "nativePanelRendered": false,
+  "dormantOnLoad": true,
+  "blockedFaceRefused": true,
+  "exactTextDeliveredToClient": true,
+  "idempotentPlace": true,
+  "idempotentExactRemoval": true,
+  "unrelatedDisplayPreserved": true,
+  "terrainRestored": true,
+  "protocolDiagnostics": {
+    "partialReads": 1,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 1,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 1,
+    "unexpectedPartialReads": 0
+  },
+  "cleanStop": true,
+  "allDimensionsSaved": true
+}

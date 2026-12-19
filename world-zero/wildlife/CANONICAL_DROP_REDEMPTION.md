@@ -42,3 +42,26 @@ bounded pagination), differentiating available, confirmation pending and
 quarantined entitlements; confirmed paid claims no longer appear. Reading
 does not initiate redemption, query the native provider, apply items, or
 mark anything delivered. The view itself is not registered as a UI or command.
+
+## Exact stock 1.21.1 save boundary
+
+The [read-only vanilla bytecode audit](../qa/evidence/Vanilla-Player-Save-Boundary-Offline.json)
+uses the pinned official server and identifies the classes with the official
+Mojang server mappings. Stock PlayerDataStorage.save writes the compressed
+payload to a temporary file using a synchronous open option. Replacement is
+a sequence of file operations with backup/restore; its public void wrapper
+discards the Boolean result and the caller logs exceptions. The move uses an
+empty Java copy-option array, not an explicit ATOMIC_MOVE option. Stock loading
+can fall back to the previous .dat_old file.
+
+These findings do not prove filesystem-level power-loss failure, and a
+readable .dat alone is not a commit for one exact inventory grant.
+In particular neither a normal method return, a successfully closed
+temporary file, nor a logged save counts as native award evidence. A live
+host must establish exact world/actor authority and serialized write plus
+read-back of the committed inventory and marker generation from the same
+authoritative primary save; absence or mismatched fallback may not regrant
+or complete the intent. This audit neither opens player data nor installs
+a witness.
+
+    python world-zero/qa/audit_vanilla_player_save_boundary.py OFFICIAL_1_21_1_SERVER.jar

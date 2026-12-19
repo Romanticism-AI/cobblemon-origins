@@ -1,9 +1,12 @@
+import hashlib
+import json
 import os
 from pathlib import Path
 from unittest import TestCase
 
 from gathering_conservation_practice import compose
-from gathering_practice_candidate import LANES, fenced
+from gathering_practice_candidate import LANES, WORLD, fenced
+from gathering_wear_candidate import replace as wear_replace
 
 
 class ConservationPractice(TestCase):
@@ -19,6 +22,15 @@ class ConservationPractice(TestCase):
         packs=compose(original)
         self.assertEqual(packs,compose(original))
         self.assertEqual(set(packs),{lane.filename for lane in LANES})
+        pins=json.loads((Path(__file__).parent/'qa/gameplay/gathering-wear-pins.json').read_text())
+        raw=fenced(original)
+        self.assertEqual(set(pins),{'Frostpine','Stormfern'})
+        for lane in LANES[:2]:
+            base=raw[WORLD+lane.filename]
+            self.assertEqual(pins[lane.label],{
+                'deferredWear':hashlib.sha256(wear_replace(base,lane)).hexdigest(),
+                'combinedWearAndPractice':hashlib.sha256(packs[lane.filename]).hexdigest(),
+            })
         for lane in LANES:
             functions=fenced(packs[lane.filename])
             prefix=f'data/origins_canonical_{lane.provider}/function/'

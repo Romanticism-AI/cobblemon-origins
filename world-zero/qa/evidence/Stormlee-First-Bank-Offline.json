@@ -1,0 +1,244 @@
+{
+  "activated": false,
+  "candidateForegroundRayHits": 9,
+  "candidateSHA256": "240a3efe777ef569cfbfa7287aba9df90b36e19f055846ea9e2cfb1beff46ffc",
+  "changedPackets": 10,
+  "clientVerified": false,
+  "hostSHA256": "7995eb602a155b7ecf3bdf5ece4511f9e153eae31f8728e1dd72bafd1c2b471f",
+  "identicalDistanceComparisons": 64,
+  "mojangOfflineReadPassed": true,
+  "newColumns": 1069,
+  "newDryBlocks": 8552,
+  "newReachableColumns": 1031,
+  "offlineStockViews": {
+    "beforeTerrainPercent": [
+      20.6,
+      7.0,
+      19.6
+    ],
+    "cameraDryFeet": [
+      [
+        698,
+        81,
+        365
+      ],
+      [
+        701,
+        83,
+        374
+      ],
+      [
+        704,
+        79,
+        386
+      ]
+    ],
+    "candidateTerrainPercent": [
+      68.3,
+      63.5,
+      70.2
+    ],
+    "clientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "finding": "Continuous foreground bank replaces near void. Horizon remains incomplete. No native visual approval."
+  },
+  "oldRouteStances": 200,
+  "otherPacketsUnchanged": 94,
+  "region": "region/r.1.0.mca",
+  "schema": "origins/stormlee-first-bank/1",
+  "serverStarted": false,
+  "territoryMaskSHA256": "7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c",
+  "views": [
+    {
+      "after": null,
+      "afterEmpty": 51,
+      "before": null,
+      "beforeEmpty": 76,
+      "feet": [
+        698,
+        81,
+        365
+      ],
+      "pitch": -20,
+      "stormleeDrySteps": 101
+    },
+    {
+      "after": [
+        684,
+        74,
+        365
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 81,
+      "feet": [
+        698,
+        81,
+        365
+      ],
+      "pitch": -28,
+      "stormleeDrySteps": 101
+    },
+    {
+      "after": [
+        689,
+        75,
+        365
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 84,
+      "feet": [
+        698,
+        81,
+        365
+      ],
+      "pitch": -36,
+      "stormleeDrySteps": 101
+    },
+    {
+      "after": null,
+      "afterEmpty": 42,
+      "before": null,
+      "beforeEmpty": 76,
+      "feet": [
+        701,
+        83,
+        374
+      ],
+      "pitch": -20,
+      "stormleeDrySteps": 113
+    },
+    {
+      "after": [
+        685,
+        75,
+        374
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 81,
+      "feet": [
+        701,
+        83,
+        374
+      ],
+      "pitch": -28,
+      "stormleeDrySteps": 113
+    },
+    {
+      "after": [
+        691,
+        76,
+        374
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 84,
+      "feet": [
+        701,
+        83,
+        374
+      ],
+      "pitch": -36,
+      "stormleeDrySteps": 113
+    },
+    {
+      "after": [
+        678,
+        70,
+        386
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 76,
+      "feet": [
+        704,
+        79,
+        386
+      ],
+      "pitch": -20,
+      "stormleeDrySteps": 130
+    },
+    {
+      "after": [
+        684,
+        69,
+        386
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 81,
+      "feet": [
+        704,
+        79,
+        386
+      ],
+      "pitch": -28,
+      "stormleeDrySteps": 130
+    },
+    {
+      "after": [
+        691,
+        70,
+        386
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 84,
+      "feet": [
+        704,
+        79,
+        386
+      ],
+      "pitch": -36,
+      "stormleeDrySteps": 130
+    },
+    {
+      "after": null,
+      "afterEmpty": 49,
+      "before": null,
+      "beforeEmpty": 76,
+      "feet": [
+        708,
+        81,
+        396
+      ],
+      "pitch": -20,
+      "stormleeDrySteps": 142
+    },
+    {
+      "after": [
+        688,
+        71,
+        396
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 81,
+      "feet": [
+        708,
+        81,
+        396
+      ],
+      "pitch": -28,
+      "stormleeDrySteps": 142
+    },
+    {
+      "after": [
+        695,
+        72,
+        396
+      ],
+      "afterEmpty": 0,
+      "before": null,
+      "beforeEmpty": 84,
+      "feet": [
+        708,
+        81,
+        396
+      ],
+      "pitch": -36,
+      "stormleeDrySteps": 142
+    }
+  ]
+}

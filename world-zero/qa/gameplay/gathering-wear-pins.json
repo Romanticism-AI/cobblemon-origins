@@ -1,0 +1,10 @@
+{
+  "Frostpine": {
+    "deferredWear": "dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9",
+    "combinedWearAndPractice": "2bfbd498276155595a2d59725119d4c7b3673b20e231f9ffc1db9af5b67e15fc"
+  },
+  "Stormfern": {
+    "deferredWear": "4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e244384d6",
+    "combinedWearAndPractice": "5f3ae792dd68d6cf88ca6d1bb7a36834f1c5af45b9a8e3114b7ea5e68e48c11e"
+  }
+}

@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict')
+const nbt=require('prismarine-nbt')
 const {spawn}=require('node:child_process')
 const { mkdtempSync, writeFileSync, readFileSync, rmSync }=require('node:fs')
 const { join,resolve }=require('node:path')
@@ -7,8 +8,9 @@ const { createServer }=require('node:net')
 const {createHash}=require('node:crypto')
 const {execFileSync}=require('node:child_process')
 const mineflayer=require('mineflayer')
-const [base,jar,pack,mode]=process.argv.slice(2)
+const [base,jar,pack,mode,option,report]=process.argv.slice(2)
 assert.equal(mode,'--accept-eula-for-this-fixture')
+assert.ok(option===undefined||option==='--verify-restart'&&report,'optional exact restart receipt destination required')
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
 assert.equal(hash(base),'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 assert.equal(hash(jar),'e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb')
@@ -27,10 +29,44 @@ async function main(){
  const temp=mkdtempSync(join(tmpdir(),'origins-buckler-offer-'))
  const d=join(temp,'run')
  let server,bot,exit
- let log=''
+ let log='',connectionError
+ const downs=[]
  const chat=[]
  const wait=async(f,label,max=10000)=>{for(let i=0;i<max;i+=50){const v=f();if(v)return v;await delay(50)} throw Error(label+'\n'+log.slice(-2600)+'\n'+chat.slice(-8).map(x=>x.text).join('\n'))}
  const command=s=>server.stdin.write(s+'\n')
+ async function start() {
+  const startAt=log.length
+  server=spawn('java',['-Xms600m','-Xmx2300m','-jar','server.jar','nogui'],{cwd:d})
+  exit=new Promise(resolve=>server.once('close',(code,signal)=>resolve({code,signal})))
+  for(const s of [server.stdout,server.stderr])s.on('data',x=>log+=x)
+  await wait(()=>log.slice(startAt).includes('Done ('),'server startup',90000)
+ }
+ async function connect() {
+  connectionError=undefined
+  bot=mineflayer.createBot({host:'127.0.0.1',port,username:name,version:'1.21.1',auth:'offline'})
+  diagnostics.observe(bot._client)
+  bot.on('error',err=>{connectionError=err})
+  bot.on('message',m=>chat.push({text:m.toString(),raw:JSON.stringify(m.json)}))
+  await wait(()=>bot.entity,'connected non-op player',24000)
+ }
+ async function stop() {
+  if(bot){
+   const from=log.length
+   bot.quit()
+   bot=undefined
+   await wait(()=>log.slice(from).includes(name+' left the game'),'native client detached',12000)
+  }
+  if(server){
+   const from=log.length
+   command('stop')
+   const kill=setTimeout(()=>server.kill('SIGKILL'),45000)
+   const status=await exit;clearTimeout(kill)
+   server=undefined
+   assert.deepEqual(status,{code:0,signal:null})
+   assert.ok(log.slice(from).includes('All dimensions are saved'))
+   downs.push({nativeExitCode:0,allDimensionsSaved:true})
+  }
+ }
  try{
   execFileSync('python3',[join(__dirname,'prepare.py'),resolve(base),d,'--server-jar',resolve(jar)])
   writeFileSync(join(d,'ORIGINS-Private-Rehearsal','datapacks','Buckler-Offer-OFF.zip'),readFileSync(pack))
@@ -38,16 +74,8 @@ async function main(){
   assert.match(props,/server-ip=127\.0\.0\.1/)
   writeFileSync(join(d,'server.properties'),props.replace(/^(online-mode|white-list|enforce-whitelist|enforce-secure-profile)=.*/gm,'$1=false').replace(/^server-port=.*/m,'server-port='+port))
   writeFileSync(join(d,'eula.txt'),'eula=true\n')
-  server=spawn('java',['-Xms256m','-Xmx1250m','-jar','server.jar','nogui'],{cwd:d})
-  exit=new Promise(r=>server.once('exit',r))
-  for(const s of [server.stdout,server.stderr])s.on('data',x=>log+=x)
-  await wait(()=>log.includes('Done ('),'server startup',90000)
-  bot=mineflayer.createBot({host:'127.0.0.1',port,username:name,version:'1.21.1',auth:'offline'})
-  diagnostics.observe(bot._client)
-  let connectionError
-  bot.on('error',err=>{connectionError=err})
-  bot.on('message',m=>chat.push({text:m.toString(),raw:JSON.stringify(m.json)}))
-  await wait(()=>bot.entity,'connected non-op player',24000)
+  await start()
+  await connect()
   const score=async(o,v,p=name)=>{
    const from=log.length
    command('scoreboard players get '+p+' '+o)
@@ -63,7 +91,7 @@ async function main(){
    await wait(()=>stock()===n,'authentic fixture copper')
   }
   const stock=()=>bot.inventory.items().filter(x=>x.componentMap?.get('custom_model_data')?.data===423233).reduce((n,x)=>n+x.count,0)
-  const shields=()=>bot.inventory.items().filter(x=>x.componentMap?.get('custom_model_data')?.data===423279).length
+  const shields=()=>bot.inventory.slots.filter(x=>x?.componentMap?.get('custom_model_data')?.data===423279).length
   const trigger=async(k,text)=>{
    const from=chat.length;await delay(250);bot.chat('/trigger owcb_order set '+k)
    const r=await wait(()=>chat.slice(from).find(x=>x.text.includes(text)),text)
@@ -111,20 +139,68 @@ async function main(){
   command('function origins_private_cistern_buckler:operator/disarm')
   await score('owcb_gate',0,'#armed')
   assert.ifError(connectionError)
+  if(option==='--verify-restart'){
+   const shield=bot.inventory.items().find(x=>x.componentMap?.get('custom_model_data')?.data===423279)
+   await bot.equip(shield,'off-hand')
+   const authenticOffhand=()=>{
+    const item=bot.inventory.slots[45], data=item?.componentMap?.get('custom_data')?.data?.value?.origins_equipment?.value
+    return item?.name==='shield'&&item.count===1&&item.componentMap?.get('custom_model_data')?.data===423279
+     &&data?.key?.value==='cistern_buckler'&&data?.realm?.value===3&&data?.signature?.value===0
+   }
+   async function nativeOffhand() {
+    const from=log.length
+    command('data get entity '+name+' Inventory[{Slot:-106b}]')
+    await wait(()=>log.slice(from).split('\n').some(l=>l.includes(name+' has the following entity data:')
+      &&l.includes('minecraft:shield')&&l.includes('423279')&&l.includes('cistern_buckler')),
+      'server independently confirmed exact offhand identity')
+   }
+   await wait(authenticOffhand,'exact native offhand shield before restart')
+   await nativeOffhand()
+   const uuid=bot.player.uuid
+   assert.match(uuid,/^[0-9a-f-]{36}$/i)
+   await stop()
+   const file=join(d,'ORIGINS-Private-Rehearsal','playerdata',uuid+'.dat')
+   const snapshot=nbt.simplify((await nbt.parse(readFileSync(file))).parsed)
+   const savedShield=snapshot.Inventory.find(item=>item.Slot===-106)
+   assert.equal(savedShield?.id,'minecraft:shield','primary native save has the same offhand shield')
+   assert.equal(savedShield?.components?.['minecraft:custom_model_data'],423279)
+   assert.equal(savedShield?.components?.['minecraft:custom_data']?.origins_equipment?.key,'cistern_buckler')
+   assert.ok(snapshot.Tags.includes('owcb.issued'))
+   await start()
+   // Same world, no NBT/scoreboard edits between runs. Gates load OFF.
+   await score('owcb_gate',0,'#armed')
+   await connect()
+   await nativeOffhand()
+   await wait(authenticOffhand,'same exact offhand shield after the new server has loaded the player')
+   assert.equal(stock(),3)
+   await score('owrh_uses3',1);await score('owrp_3_black',1);await score('owz_realm',3)
+   for(const [p,o,v] of [['#armed','owca_gate',1],['#armed','owpa_gate',1],['#armed','owxt_gate',1],['#moltres','owrp_gate',1]])command('scoreboard players set '+p+' '+o+' '+v)
+   command('function origins_private_cistern_buckler:operator/arm')
+   await score('owcb_gate',1,'#armed')
+   await wait(()=>bot.entity.onGround&&Math.abs(bot.entity.position.x+895.5)<.25,'ordinary position persisted')
+   await trigger(1,'already made for this profile')
+   assert.ok(authenticOffhand())
+   assert.equal(stock(),3)
+   assert.equal(shields(),1)
+   command('function origins_private_cistern_buckler:operator/disarm')
+   await score('owcb_gate',0,'#armed')
+   assert.ifError(connectionError)
+   await stop()
+  }
   const transport=transportCoverage(diagnostics.snapshot())
   assert.equal(transport.unexpectedPartialReads,0)
   assert.equal(transport.unlistedPartialReads,0)
   console.log('BUCKLER_OFFER_NATIVE_PASS: staged profile; wrong tool, shortage and full inventory denied; quote charged nothing; stale click denied; success one shield/one Copper; replay refused')
- }finally{
-  bot?.quit()
-  if(server){
-   command('stop')
-   const kill=setTimeout(()=>server.kill('SIGKILL'),25000)
-   const code=await exit;clearTimeout(kill)
-   assert.equal(code,0)
-   assert.ok(log.includes('All dimensions are saved'))
+  if(option==='--verify-restart'){
+   assert.equal(downs.length,2)
+   const proof={scope:'Exact historic private Vanilla; staged paid profile and inputs; ordinary forge, switch and rejoin.',
+    sourceSha256:hash(base),offerSha256:hash(pack),runtime:'vanilla-java-1.21.1',microsoftAuthenticated:false,cobblemonLoaded:false,
+    offhandPersisted:true,primarySaveReadBack:true,realmWearMasteryAndThreeCopperPreserved:true,replayRefusedAfterCleanRestart:true,
+    bothStops:downs,protocolDiagnostics:transport}
+   writeFileSync(report,JSON.stringify(proof,null,2)+'\n',{flag:'wx'})
   }
-  rmSync(temp,{recursive:true,force:true})
+ }finally{
+  try { await stop() } finally { rmSync(temp,{recursive:true,force:true}) }
  }
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

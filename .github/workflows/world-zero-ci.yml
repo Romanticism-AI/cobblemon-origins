@@ -995,6 +995,14 @@ jobs:
         run: |
           bash world-zero/qa/history/prepare_cooperative_865e.sh "$LANE" "$RUNNER_TEMP/origins-coop"
           npm ci --prefix world-zero/qa/gameplay --ignore-scripts --no-audit --no-fund
+      - name: Verify stock player-save boundaries for future loot redemption
+        timeout-minutes: 3
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'systems' }}
+        run: |
+          ORIGINS_OFFICIAL_SERVER="$RUNNER_TEMP/origins-coop/server.jar" \
+            python3 -m unittest discover -s world-zero/qa -p test_vanilla_player_save_boundary.py
+          python3 world-zero/qa/audit_vanilla_player_save_boundary.py "$RUNNER_TEMP/origins-coop/server.jar" \
+            > "$RUNNER_TEMP/origins-coop-stock-save-boundary.json"
       - name: Match all nine private solo-entry gates to the exact archived terrain
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
         run: |
@@ -1009,6 +1017,21 @@ jobs:
           d="$RUNNER_TEMP/origins-coop"
           bash world-zero/qa/gameplay/test_paired_return_865e.sh "$d/base/ORIGINS-Private-Rehearsal.zip" \
             "$RUNNER_TEMP/origins-coop-moraine-paired-return-proof.json" "$d/server.jar" --accept-eula-for-this-fixture
+      - name: Verify the Stillwing plaque lifecycle and actual text delivery
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
+        run: |
+          d="$RUNNER_TEMP/origins-coop"
+          overlay="$d/Stillwing-Plaque-OFF.zip"
+          PYTHONPATH=world-zero/articuno python3 - "$overlay" <<'PYTHON'
+          from pathlib import Path
+          import sys
+          from stillwing_lookout_plaque import package
+          with Path(sys.argv[1]).open('xb') as packed:
+              packed.write(package())
+          PYTHON
+          node world-zero/qa/gameplay/stillwing_plaque_native.cjs "$d/base/ORIGINS-Private-Rehearsal.zip" \
+            "$d/server.jar" "$overlay" "$RUNNER_TEMP/origins-coop-stillwing-plaque-proof.json" --accept-eula-for-this-fixture
       - name: Exercise two separate Fulgar progress ledgers and the dry retreat
         timeout-minutes: 7
         if: ${{ !cancelled() && steps.approved.outputs.match == 'yes' && steps.transport.outcome == 'success' && matrix.lane == 'world' }}
@@ -1278,8 +1301,9 @@ jobs:
           overlay="$d/Buckler-Offer-Private-OFF.zip"
           python3 world-zero/qa/gameplay/build_buckler_offer_fixture.py "$base" "$overlay"
           node world-zero/qa/gameplay/buckler_offer_native.cjs "$base" "$d/server.jar" "$overlay" \
-            --accept-eula-for-this-fixture | tee "$RUNNER_TEMP/origins-coop-buckler-offer.log"
-          printf '%s\n' 'Private historical Vanilla: Emberwell equipment was offered only with the correct tool, room and Copper reserve. Quote and denied orders charged nothing; one allowed order kept three Copper. Staged profile and stock, not authenticated gameplay.' >> "$GITHUB_STEP_SUMMARY"
+            --accept-eula-for-this-fixture --verify-restart "$RUNNER_TEMP/origins-coop-buckler-offer-restart-proof.json" \
+            | tee "$RUNNER_TEMP/origins-coop-buckler-offer.log"
+          printf '%s\n' 'Private historical Vanilla: Emberwell equipment was offered only with the correct tool, room and Copper reserve. Quote and denied orders charged nothing; one allowed order kept three Copper. Offhand and single issuance survived the clean same-save restart. Staged profile and stock, not authenticated gameplay.' >> "$GITHUB_STEP_SUMMARY"
       - name: Report only results actually witnessed on this exact save
         if: always()
         env:

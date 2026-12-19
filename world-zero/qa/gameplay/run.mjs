@@ -651,10 +651,13 @@ for (const p of ['logs', 'config', 'mods', 'eula.txt', `${world}/playerdata`, `$
 
 const combinedGathering=process.env.ORIGINS_GATHERING_WEAR_WITH_PRACTICE==='1'
 assert.ok(!combinedGathering||gatheringWearOnly,'combined variants require the dedicated private wear check')
-const wearOptions=[
-  ['Frostpine','dd0333d4d27513886ea32398628a773d1551169f0103f14e6bb92d801244a0c9','2bfbd498276155595a2d59725119d4c7b3673b20e231f9ffc1db9af5b67e15fc'],
-  ['Stormfern','4215de02b389fa4567aa7c8d536b332802d41768c4b5666753f6dd0e448384d6','5f3ae792dd68d6cf88ca6d1bb7a36834f1c5af45b9a8e3114b7ea5e68e48c11e'],
-]
+const wearPins=JSON.parse(readFileSync(new URL('./gathering-wear-pins.json',import.meta.url),'utf8'))
+assert.deepEqual(Object.keys(wearPins).sort(),['Frostpine','Stormfern'],'exact reviewed wear lanes')
+const wearOptions=Object.entries(wearPins).map(([name,pins])=>{
+  assert.deepEqual(Object.keys(pins).sort(),['combinedWearAndPractice','deferredWear'])
+  for(const value of Object.values(pins))assert.match(value,/^[a-f0-9]{64}$/)
+  return [name,pins.deferredWear,pins.combinedWearAndPractice]
+})
 const wearCandidates=wearOptions.map(([label,a,b])=>[label,combinedGathering?b:a])
 if(gatheringWearOnly) assert.equal(hash,'865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6')
 for(const [label,a,b] of wearOptions) {

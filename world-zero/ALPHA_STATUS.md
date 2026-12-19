@@ -286,3 +286,17 @@ profession coverage, and actual visual checks remain open.
   Tier-II Hangingwater has an optional paid mixed-ore recovery route
   for the legacy issued pick. Both passed the official parser; neither
   was enabled or observed in real Cobblemon.
+
+
+### Native confirmations from the same archived rehearsal
+
+- The [Emberwell restart test](qa/evidence/Emberwell-Buckler-Offer-Clean-Restart-Vanilla.json)
+  read the bought shield back from the exact primary player file, confirmed
+  the offhand on the next native process, and refused a second purchase.
+  Starting stock and qualification were scripted; this does not prove
+  native loot redemption. The [stock save ABI audit](qa/evidence/Vanilla-Player-Save-Boundary-Offline.json)
+  shows why the vanilla save return cannot be that receipt.
+- The [Stillwing cue](qa/evidence/Stillwing-Lookout-Court-Plaque-Lifecycle-Vanilla.json)
+  reached an ordinary Vanilla client as real text metadata and was safely
+  removed without changing unrelated signage. It stays dormant: receiving
+  metadata is not a screenshot or visual approval.

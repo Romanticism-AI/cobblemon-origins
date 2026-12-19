@@ -33,3 +33,17 @@ Do not combine standalone replacements by stacking ZIPs. The separate
 [combined conservation + practice compiler](GATHERING-CONSERVATION-PRACTICE.md)
 derives exactly one optional provider per profession and qualifies its own
 sealed test mode. Historical wear-only and practice-only packs are unchanged.
+
+A copied Stormfern SHA in the standalone runner once stopped the historical
+case before Minecraft ever started. Both standalone and combined exact
+pins now come from the same reviewed manifest, and an offline regression
+rebuilds both versions for both providers to check the manifest. This did
+not weaken the edition preflight or let either replacement enter the
+other test.
+
+The [corrected exact historical standalone run](qa/evidence/Standalone-Deferred-Wear-Stormfern-Pin-Vanilla.json)
+booted normally, observed five genuine abandoned Stormfern reservations with
+zero tool uses spent, and awarded only the next worker's completed resource.
+The run saved all dimensions and reported zero unexpected protocol reads.
+This was the standalone conservation pair, not the separate combined
+practice variant or a public economy test.

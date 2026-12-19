@@ -1,0 +1,16 @@
+{
+  "accept_stock_save_return_as_redemption_receipt": false,
+  "inner_server_sha256": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+  "native_load_can_fall_back_to_previous_save": true,
+  "official_mappings_sha256": "9d0b04bead421c8229aff14b534432bbc927bea642e7c8593d1276b8df8ba53f",
+  "official_server_sha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "player_save_read_or_written": false,
+  "saved_payload_is_sync_requested_temp_file": true,
+  "schema": "origins/vanilla-player-save-boundary/1",
+  "server_started": false,
+  "stock_only": true,
+  "stock_rename_explicit_atomic_option": false,
+  "stock_replace_has_multiple_operations": true,
+  "stock_save_return_carries_commit_success": false,
+  "transactional_inventory_marker_proven": false
+}
