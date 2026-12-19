@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 LIGHT = '#8b8580'
 DARK = '#2d2b33'
 ORDER = ('ashford_pick', 'blackglass_copper', 'lullaby_microphone', 'stillwing_repair_kit',
-         'thermal_mantle', 'glacial_shard')
+         'thermal_mantle', 'glacial_shard', 'raven_down', 'rift_ring')
 
 def image_of(design):
     rows, palette = design["grid"], design["palette"]
