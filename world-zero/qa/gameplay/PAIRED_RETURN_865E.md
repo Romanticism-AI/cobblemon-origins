@@ -49,3 +49,8 @@ reached both trigger outcomes but did not give a clean shutdown receipt;
 the final version did save all three dimensions and exit cleanly. The known
 recipe-book decoding gap is excluded, not counted as complete native client
 coverage. No guardian, loot, group admission, or signed-in Cobblemon claim.
+
+The exact 865e regression uses the archived presentation (no clickable
+buttons). The current room pack retains clickable prompts. Presentation
+is isolated so the historical digest and gameplay receipt do not change
+whenever current chat instructions are revised.

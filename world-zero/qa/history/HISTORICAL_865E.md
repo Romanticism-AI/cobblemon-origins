@@ -52,3 +52,8 @@ copy against the one supplied to the game wrappers. No historical save
 is uploaded again; only the existing scoped receipts are uploaded.
 A failed/missing fixture or companion is still a required check failure,
 not a skipped or passing native scenario.
+
+The shipped private rehearsal guide is a pinned document. Maintain the
+new authenticated-arrival pilot notes in
+[the separate pilot guide](../PRIVATE_ARRIVAL_PILOT.md), not the historical
+protocol delivered inside the original archive.

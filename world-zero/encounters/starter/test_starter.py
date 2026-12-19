@@ -1,5 +1,6 @@
 """Offline model assertions, exact artifact references and serialized Minecraft hooks."""
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -291,6 +292,18 @@ def test_pack(actual=None):
             except ValueError:pass
             else:raise AssertionError('guessed location compiled')
 
+def test_archive_presentation():
+    # Independent member fingerprint from 6efe08bd, not an approval to start a server.
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        build(root,fixture_rooms(),verified=True,hooks=True,archive_presentation=True)
+        members={f.relative_to(root).as_posix():sha256(f.read_bytes()).hexdigest()
+                 for f in root.rglob('*') if f.is_file()}
+        serialized=json.dumps(members,sort_keys=True,separators=(',',':')).encode()
+        assert len(members)==157
+        assert sha256(serialized).hexdigest()=='45fee8785feb815a1766bdbe264631215745d0d534d2b211812777ebcb7aeb11'
+
+
 if __name__=='__main__':
-    test_roles();test_paired_returns();test_lethal_tick();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    test_roles();test_paired_returns();test_lethal_tick();test_archive_presentation();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
     print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')

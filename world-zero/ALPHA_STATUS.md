@@ -324,7 +324,7 @@ profession coverage, and actual visual checks remain open.
   lethal tick without consuming the material. The four tests used the
   exact two authored stance bindings; the official command parser passed
   with the survey pilot but neither was exercised by a graphical client.
-- A separate [single-action arrival verifier](qa/PRIVATE_PLAYER_RUNBOOK.md#single-action-preflight-pilot-candidate-no-runtime-hook)
+- A separate [single-action arrival verifier](qa/PRIVATE_ARRIVAL_PILOT.md)
   now accepts only independently scoped, sealed evidence for an ordinary
   choice and subsequent arrival. The synthetic positive case and 23
   negative controls passed. No collector was activated and no

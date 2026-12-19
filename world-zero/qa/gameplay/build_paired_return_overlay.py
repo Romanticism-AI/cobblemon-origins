@@ -27,7 +27,7 @@ def export(archive,out):
         raise ValueError('unexpected exact archived room contract')
     with TemporaryDirectory() as tmp:
         directory=Path(tmp)
-        build(directory,rooms,verified=True,hooks=True)
+        build(directory,rooms,verified=True,hooks=True,archive_presentation=True)
         with ZipFile(out,'x') as result:
             for member in sorted(directory.rglob('*')):
                 if member.is_file():

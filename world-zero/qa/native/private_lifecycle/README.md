@@ -37,7 +37,7 @@ logging disabled; keep those logs private and never use them as player proof.
 
 No callbacks are registered and no client is accepted here. The legacy
 lifecycle adapter is still pinned to its historical archive. Separately,
-the bounded arrival writer now consumes a trusted lifecycle sink and typed
+the [bounded arrival writer](../../PRIVATE_ARRIVAL_PILOT.md) now consumes a trusted lifecycle sink and typed
 packet, transfer and readback observations for one Articuno selection. It
 checks externally reviewed launch/preflight custody, one seat on one
 thread and the canonical dispatch, and seals only after departure. The

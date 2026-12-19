@@ -150,7 +150,9 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False):
+    # The exact 865e gameplay rehearsal must remain reproducible. This
+    # changes presentation only, not any state guard, cost or return rule.
     if hooks and not verified:raise ValueError('fixtures cannot enable private hooks')
     def put(p,s):
         fn=out/p;fn.parent.mkdir(parents=True,exist_ok=True);fn.write_text(s+'\n')
@@ -221,23 +223,31 @@ execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. r
     alive_nbt='if entity @s[nbt={DeathTime:0s}] unless entity @s[nbt={Health:0.0f}]'
     reject_dead=('execute unless entity @s[nbt={DeathTime:0s}] run return 0\n'
                  'execute if entity @s[nbt={Health:0.0f}] run return 0')
-    fn('status',reject_dead+'\n'+f'function {NS}:authority/read\n'
-       'execute unless score #alive ocs_ctl matches 1 run return 0\n'
-       'execute unless score @s ocs_nonce = @s ocs_seen run return 0\n'
-       f'function {NS}:prompt/current')
-    fn('prompt/current','\n'.join(f'execute if score @s ocs_stage matches {i} run return run function {NS}:prompt/{i}'
-                                  for i in range(5)))
-    for stage,label in enumerate(('Start at the entrance','Check the preparation station',
-                                  'Check the test station','Confirm at the meeting point')):
-        active=2 if stage==2 else 1
-        fn(f'prompt/{stage}','\n'.join((
-            f'execute if score @s ocs_size matches 2 unless score @s ocs_role matches {active} run return run '+
-            chat('En el siguiente control, confirma tu compañero. Permanece a su lado.','gray'),
-            cue(f'[{label}]',1 if stage==0 else 2))))
-    fn('prompt/4','\n'.join((
-        'execute if score @s ocs_exit = @s ocs_nonce run return run '+cue('[End my survey]',3),
-        chat('Sigue la salida señalada. Confirma tu salida cuando estés de pie en el punto de retorno.','aqua'),
-        cue('[Confirm my exit]',5))))
+    if archive_presentation:
+        fn('status','\n'.join([f'execute if score @s ocs_stage matches {i} run '+tell(s) for i,s in enumerate((
+            '0: comienza en el refugio con /trigger ocs_request set 1.',
+            '1: preparación. Usa /trigger ocs_request set 2 en el control.',
+            '2: prueba. Confirma el siguiente control.',
+            '3: combinación. Reúnete si vas en dupla.',
+            '4: confirma tu salida con /trigger ocs_request set 5. Luego usa 3 para cerrar tu turno.'))]))
+    else:
+        fn('status',reject_dead+'\n'+f'function {NS}:authority/read\n'
+           'execute unless score #alive ocs_ctl matches 1 run return 0\n'
+           'execute unless score @s ocs_nonce = @s ocs_seen run return 0\n'
+           f'function {NS}:prompt/current')
+        fn('prompt/current','\n'.join(f'execute if score @s ocs_stage matches {i} run return run function {NS}:prompt/{i}'
+                                      for i in range(5)))
+        for stage,label in enumerate(('Start at the entrance','Check the preparation station',
+                                      'Check the test station','Confirm at the meeting point')):
+            active=2 if stage==2 else 1
+            fn(f'prompt/{stage}','\n'.join((
+                f'execute if score @s ocs_size matches 2 unless score @s ocs_role matches {active} run return run '+
+                chat('En el siguiente control, confirma tu compañero. Permanece a su lado.','gray'),
+                cue(f'[{label}]',1 if stage==0 else 2))))
+        fn('prompt/4','\n'.join((
+            'execute if score @s ocs_exit = @s ocs_nonce run return run '+cue('[End my survey]',3),
+            chat('Sigue la salida señalada. Confirma tu salida cuando estés de pie en el punto de retorno.','aqua'),
+            cue('[Confirm my exit]',5))))
     fn('reconcile',f'''execute unless score @s ocs_nonce = @s ocs_seen run return run function {NS}:drop
 function {NS}:authority/read
 execute if score #alive ocs_ctl matches 0 run return run function {NS}:drop
@@ -284,7 +294,7 @@ function {NS}:clear_seat
             msg=(HINT[site][n] if n<3 else
                  'Lectura del recorrido registrada; no hay victoria, huevo ni bono.' if min_level==10
                  else 'Ruta de control confirmada, sin guardianes ni pago.')
-            fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+f'\nfunction {NS}:prompt/current')
+            fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
             peers=f'@a[distance=..3.3,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
@@ -296,16 +306,17 @@ execute unless score #matches ocs_ctl matches 1 run {tell('Tu compañero inscrit
 tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
-function {NS}:step/{site}/{label}
-execute as @a[tag=ocs_peer,limit=1] run function {NS}:prompt/current''')
+function {NS}:step/{site}/{label}'''
+               +(f'\nexecute as @a[tag=ocs_peer,limit=1] run function {NS}:prompt/current' if not archive_presentation else ''))
     fn('verify_return',reject_dead+f'\nfunction {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'
        +'\n'.join(returns)+'\n'+tell('Busca la salida física señalada.','yellow'))
     fn('record_return','execute if score @s ocs_exit = @s ocs_nonce run return 0\n'
        'scoreboard players operation @s ocs_exit = @s ocs_nonce\n'
        +'\n'.join(f'execute if score @s ocs_site matches {SITES[site][0]} run scoreboard players set @s {journal_objective(site)} 1\n' for site in rooms)
-       +tell('Salida física registrada. No certifica una victoria.')
-       +'\n'+cue('[Open survey journal]',1,request='ocs_journal')
-       +f'\nfunction {NS}:prompt/current')
+       +(tell('Salida física registrada. Consulta /trigger ocs_journal set 1. No certifica una victoria.')
+         if archive_presentation else tell('Salida física registrada. No certifica una victoria.')
+         +'\n'+cue('[Open survey journal]',1,request='ocs_journal')
+         +f'\nfunction {NS}:prompt/current'))
     journal_rooms=[]
     for realm,title in realm_names.items():
         realm_sites=sorted((site for site in rooms if SITES[site][1]==realm),key=lambda site:SITES[site][2])
@@ -343,7 +354,8 @@ scoreboard players add @s ocs_deaths 0
 scoreboard players operation @s ocs_dm = @s ocs_deaths
 scoreboard players set @s ocs_stage 0''')
     fn('check',reject_dead+f'\nfunction {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'
-       +'\n'.join(fns)+'\n'+tell('Ese control no está listo desde aquí. Sigue la ruta señalada o consulta el estado.','yellow'))
+       +'\n'.join(fns)+('' if archive_presentation else '\n'+
+           tell('Ese control no está listo desde aquí. Sigue la ruta señalada o consulta el estado.','yellow')))
     fn('mark','tag @s add ocs_peer\nscoreboard players add #matches ocs_ctl 1')
     # A reviewed package sets no flags on its own. Authority must provision
     # both group identity and explicit realm geometry verification each boot.
