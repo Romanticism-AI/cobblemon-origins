@@ -9,7 +9,8 @@ from verify_with_minecraft import SERVER_SHA256,JAR_PATH
 
 CLIENT='30c73b1c5da787909b2f73340419fdf13b9def88'
 MODELS={'e92abe35100ab9387594bb19a34e2c9c0aa4e70e822c05b635eebc0a12e5876b':41,
-        'ce714a19fd657b8e32ae35a754b9b3acdec8c31acf83a3041c6715bfd09c87b1':52}
+        'ce714a19fd657b8e32ae35a754b9b3acdec8c31acf83a3041c6715bfd09c87b1':52,
+        '6aa59ca2ad8a71cb922ceb1dfd1f0fa841a315a20fdc83926e2ebcf9408b8dd3':52}
 
 def verify(model,client,server,java='java'):
     count=MODELS.get(sha256(model.read_bytes()).hexdigest())

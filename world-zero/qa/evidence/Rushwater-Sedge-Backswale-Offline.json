@@ -1,0 +1,99 @@
+{
+  "deterministicReplayAndNegativeTests": 3,
+  "geometry": {
+    "archive": "85a317f46d36be5f0c59758fdcd92b354bc0899adeb4f24b170bb878d3a173e2",
+    "bedClayFootprint": 9,
+    "bedFeet": [
+      1315,
+      61,
+      344
+    ],
+    "bodyAirCells": 27,
+    "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "dryBlocks": 45834004,
+    "dryWithdrawalBothWays": 14,
+    "family": "F005",
+    "floorMaterials": {
+      "andesite": 200,
+      "basalt": 4,
+      "clay": 731,
+      "moss_block": 1318,
+      "tuff": 1721
+    },
+    "fluidsPlaced": false,
+    "lookFeet": [
+      1305,
+      65,
+      337
+    ],
+    "nativeChunks": 16331,
+    "newColumns": 3974,
+    "newRegion": "1720f2ee1037248a58862fe2beb3f8ce3a7768ff23bb58d8d381942d9dafe8b6",
+    "newVoxels": 63838,
+    "occupiedBed": false,
+    "oldOccupiedColumnsChanged": 0,
+    "oldRegion": "c5477ca94afef49c360053c0c77159ece0f74888a384d991969926d5d1ce2f89",
+    "parent": "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a",
+    "proposedLevel": 3,
+    "realm": "Zapdos",
+    "region": "region/r.2.0.mca",
+    "resourceNodesPlaced": false,
+    "runtimeVerified": false,
+    "signedOldTie": [
+      1296,
+      69,
+      298
+    ],
+    "spawnEnabled": false,
+    "speciesProposal": "Psyduck",
+    "touchChunks": 25,
+    "unchangedRegions": 54,
+    "visibleEyeDistance": 13.268,
+    "visualApproval": false,
+    "withdrawalFeet": [
+      1297,
+      68,
+      331
+    ],
+    "withdrawalToOldTieEdges": 36
+  },
+  "officialOfflineReader": {
+    "chunks": 16331,
+    "codec": "Mojang Java 1.21.1",
+    "dryBlocks": 45834004,
+    "regions": 55,
+    "sections": 33964
+  },
+  "oldRouteAndDetour": {
+    "allOldRouteGraphPreservedByPortalProof": true,
+    "archive": "85a317f46d36be5f0c59758fdcd92b354bc0899adeb4f24b170bb878d3a173e2",
+    "comparedOldPortalPairs": 171,
+    "detourAddedDryEdges": 74,
+    "largestLocalShortcut": 0,
+    "nativePlayerTest": false,
+    "newSluiceToSpearowEdges": 1542,
+    "newSpearowToSluiceEdges": 1542,
+    "observationRetreatEdges": 14,
+    "observationToOldTieEdges": 48,
+    "observationToSluiceEdges": 774,
+    "oldPortalFootings": 19,
+    "oldSpearowToSluiceEdges": 1542,
+    "pairsChanged": 0,
+    "runtimeVerified": false,
+    "sanctuaryToSluice": 2076,
+    "sanctuaryToSpearow": 634,
+    "source": "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a",
+    "spearowToObservationEdges": 842
+  },
+  "stockRayReview": {
+    "clientScreenshot": false,
+    "coveredRetreatTerrainRays": 0.8352,
+    "dryObservationTerrainRays": 0.8943,
+    "imageSha256": "66ee04366c95fc8b1dc46b0403d1d98f6d257e1af84f69b82ee719b843c6b06c",
+    "oldRoadBeforeAfterTerrainRays": [
+      0.445,
+      0.5375
+    ],
+    "status": "HOLD: visible curved wooded bank; entrance lacks an adequate natural cue and exterior remains unfinished"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "actualSurveySightRays": {
+    "gauge": [
+      -1755,
+      101,
+      1252
+    ],
+    "trace": [
+      -1757,
+      101,
+      1273
+    ]
+  },
+  "archiveSHA256": "1e235cd20df7becc0c610cc24b4904e449ce7e5f784317b37177b12efce440a6",
+  "candidateRegion": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644",
+  "exactRebuild": true,
+  "existingFixtureRays": {
+    "kiln_flues": 2,
+    "return_trace": 13
+  },
+  "extendedRegression": {
+    "allReachableMovementEdgesUnchanged": true,
+    "priorLostReturnSurveyTestsPassed": 4,
+    "threeMutationRefusals": true
+  },
+  "host": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "kilnWindowRays": {
+    "kiln-arrival": 3,
+    "kiln-controls": 3,
+    "kiln-return": 3
+  },
+  "liveGuardianSelected": false,
+  "nativeClient": false,
+  "newReliefVoxels": 31,
+  "officialDecoder": {
+    "blocks": 157664,
+    "chunks": 154,
+    "sections": 310
+  },
+  "oldControlCells": 325,
+  "oldReachableDistances": 20852,
+  "recoloredNativeVoxels": 70,
+  "runtimeEnabled": false,
+  "schema": "origins/dead-kiln-refractory-offline/1",
+  "serverStarted": false,
+  "signedPathSizes": [
+    106,
+    121,
+    25,
+    27,
+    26
+  ],
+  "sourceJob": "5482f1b6e34b3b245aa9a4005da1dd748ed697c891db950323504e3a55c58c49",
+  "sourceProof": "466db0dc52ab3bdd6c97005944033a2e9f5d94990d62ea301abc12fb3130b792",
+  "sourceRegion": "ad84c2540e9aced5d3260215b0e9c6701087b9e8961056693e921799a2bad1db",
+  "standingEye": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "kiln-controls-after.png": {
+        "aim": [
+          -1698.5,
+          98.2,
+          1238.5
+        ],
+        "eyes": [
+          -1697.5,
+          96.62,
+          1249.5
+        ],
+        "feet": [
+          -1698,
+          95,
+          1249
+        ],
+        "nativeFaces": 5392,
+        "sha256": "4416e33a47c845d0b89b8607450f38e0c6a8dadf0ceb83471d19dbdb8fba4aa0",
+        "sourceLamps": [
+          [
+            -1702,
+            98,
+            1238
+          ],
+          [
+            -1698,
+            99,
+            1238
+          ],
+          [
+            -1703,
+            99,
+            1245
+          ],
+          [
+            -1694,
+            98,
+            1238
+          ],
+          [
+            -1693,
+            99,
+            1245
+          ]
+        ],
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      },
+      "kiln-controls-before.png": {
+        "aim": [
+          -1698.5,
+          98.2,
+          1238.5
+        ],
+        "eyes": [
+          -1697.5,
+          96.62,
+          1249.5
+        ],
+        "feet": [
+          -1698,
+          95,
+          1249
+        ],
+        "nativeFaces": 5362,
+        "sha256": "4b8266f892c2e72bc0032c015f1cfb29df1206218e29f8581091895a3e0902ac",
+        "sourceLamps": [
+          [
+            -1703,
+            99,
+            1245
+          ],
+          [
+            -1693,
+            99,
+            1245
+          ]
+        ],
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    },
+    "nativeClient": false,
+    "render": "stock texture studio, point light at each exact native lamp",
+    "seaLanternFrame": 0
+  },
+  "visualNotes": "Larger capped central mouth and smaller maintenance ribs read as one furnace bank rather than the V2 cross silhouettes. Darkness and no native light/client review keep it in review.",
+  "visualStatus": "review_only_visual_hold"
+}

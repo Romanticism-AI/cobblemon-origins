@@ -84,6 +84,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if sha(stdlib)!=KOTLIN:raise ValueError('Wrong Kotlin dependency')
             (root/'kotlin.jar').write_bytes(stdlib)
         modules=('fabric-api-base','fabric-events-interaction-v0','fabric-lifecycle-events-v1','fabric-networking-api-v1')
+        if include_root_bond:
+            modules+=('fabric-entity-events-v1',)
         fabric_modules=[]
         with ZipFile(paths['fabric']) as z:
             for name in modules:
@@ -101,7 +103,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         sources+=list((HERE/'store').glob('*.java'))+list(HERE.parent.glob('Frostpine*.java'))
         sources+=[HERE.parent/'FabricFrostpineReel.java',*(HERE.parent/'psyduck').glob('*.java')]
         if include_root_bond:
-            sources+=sorted((HERE.parents[2]/'wildlife'/'bond'/'root_policy').glob('*.java'))
+            bonds=HERE.parents[2]/'wildlife'/'bond'
+            sources+=sorted((bonds/'root_policy').glob('*.java'))
+            sources+=sorted((bonds/'native_damage').glob('*.java'))
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
             '-Xlint:all,-classfile','-source','21','-target','21','-cp',
             os.pathsep.join(map(str,(runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
@@ -121,6 +125,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
             'origins.fishing.ClosedWorldClockFactoryTest'],cwd=root,text=True,timeout=15).strip()
         blink={}
+        hunter={}
         if include_root_bond:
             names=['origins.partybond.root.NativeRiftRingBlink','origins.partybond.root.NativeRiftRingBlink$1']
             bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),*names],text=True,timeout=20)
@@ -131,7 +136,34 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
                 'origins.partybond.root.NativeRiftRingBlinkClosedTest'],cwd=root,text=True,timeout=15).strip()
             blink={'typedRootBond':True,'typedBlinkClassSha256':sha((out/'origins/partybond/root/NativeRiftRingBlink.class').read_bytes()),'closedBlinkFactoryTest':fact_blink,'nativeHostRegistered':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,
+            hunter_module=root/'fabric-entity-events-v1.jar'
+            fabric_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(hunter_module),'net.fabricmc.fabric.mixin.entity.event.LivingEntityMixin'],
+                text=True,timeout=20)
+            for symbol in ('ALLOW_DAMAGE','AFTER_DAMAGE',
+                           'AllowDamage.allowDamage:(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;F)Z',
+                           'AfterDamage.afterDamage:(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;FFZ)V'):
+                if symbol not in fabric_bytecode:raise ValueError('missing official Fabric damage boundary '+symbol)
+            damage_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(out),'origins.partybond.root.NativeHunterDamageIngress'],
+                text=True,timeout=20)
+            for symbol in ('ServerLivingEntityEvents$AllowDamage','ServerLivingEntityEvents$AfterDamage',
+                           'class_8111.field_42320','class_1282.method_49708','method_6032:()F',
+                           'class_1282.method_5526','class_1282.method_5529','method_43500',
+                           'HunterHitCorrelation.finish','NativePidgeyKeenEye.observe',
+                           'getOriginalTrainerType','getOwnerUUID','method_14602'):
+                if symbol not in damage_bytecode:raise ValueError('missing typed Hunter boundary '+symbol)
+            if any(x in damage_bytecode for x in ('Event.register','onInitialize','method_5643','method_6033','setOwner','giveItem')):
+                raise ValueError('Hunter ingress cannot register events or perform damage, effects, or grants')
+            test_cp=os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath)))
+            tested={}
+            for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest'):
+                tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
+                    cwd=root,text=True,timeout=15).strip()
+            hunter={'typedHunterIngressClassSha256':sha((out/'origins/partybond/root/NativeHunterDamageIngress.class').read_bytes()),
+                    'typedHunterFabricEventModuleSha256':sha(hunter_module.read_bytes()),
+                    'typedHunterDecisions':tested,'nativeDamageCallbackRegistered':False,'realAdmittedHunterHitObserved':False}
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}
@@ -142,5 +174,5 @@ if __name__=='__main__':
     for k in (*PINS,'loader-libs'):
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--java',default='java')
-    p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateway too')
+    p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateways and Hunter damage ingress too')
     print(json.dumps(verify(**vars(p.parse_args())),indent=2))

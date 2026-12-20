@@ -75,6 +75,26 @@ root identities across 106 realm ecology proposals; most are not
 physically sited. Actual drops remain closed; [synthetic save persistence](wildlife/SYNTHETIC_DROP_PERSISTENCE.md)
 verified atomic binary NBT and stock codecs only.
 
+### Latest unified optional compatibility and terrain reviews
+- [Authored habitat fronts](continental/AUTHORED_HABITAT_FRONTS.md) now combines
+  the four access routes, Windfold Grove and five independent local edits:
+  3,621,026 authored columns, all 42 original route distances exact, native
+  reader passed. Visual and gameplay approval remain false.
+- [Integrated Alpha candidate](INTEGRATED_ALPHA_CANDIDATE.md) derives the
+  exact 19 OFF addon set, including scoped workshop/harvest controls,
+  global profession XP, Cook and provisional Guardian. Full stock syntax
+  passes using only a clearly segregated three-selector Cobblemon fixture.
+  No real release or player save is supplied.
+- [Root effect expansions](wildlife/bond/root_policy/ROOT_EFFECTS_EXPANSION.md)
+  have private exact catalog regressions for F002, F013, F028, F033 and
+  F075 and F012 in addition to the earlier F004 mark. Native callback authority,
+  damage/healing/gear settlement and approved balance are still missing.
+- [Cinderline kiln review](moltres/DEAD_KILN_REFRACTORY.md) refaces the
+  interior and adds relief without altering prior signed contacts or
+  floor topology. No boss/loot registration. [Marsh Hideworking](economy/MARSH_HIDEWORKING.md)
+  models exact redeemed common hide and paid output while preserving the
+  shears repair reserve. No live economy changes. The [Skinning pace audit](economy/SKINNING_PACE_SENSITIVITY.md) keeps 8-XP legacy intact and offers separately pinned 64-repeat/32-first XP under explicit modeled cadence assumptions.
+
 ### Current integration checks
 
 - The dormant encounter scheduler now rejects level 6 and level 10 entry

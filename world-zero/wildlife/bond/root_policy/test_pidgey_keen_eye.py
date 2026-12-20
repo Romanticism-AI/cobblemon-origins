@@ -1,4 +1,4 @@
-"""Strict Java 21 rehearsal with the exact rooted registry and Stage II catalog."""
+"""Strict Java 21 F004/F002/F012/F013/F028/F033/F075 rehearsals with exact catalog."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
@@ -17,5 +17,6 @@ if __name__=='__main__':
     with TemporaryDirectory(prefix='origins-pidgey-keen-') as d:
         root=Path(d);manifest=root/'roots.tsv';manifest.write_bytes(data)
         run([a.java,'-m','jdk.compiler/com.sun.tools.javac.Main','-Werror','-Xlint:all','-proc:none','-source','21','-target','21','-d',d,
-             *[str(HERE/(n+'.java')) for n in ('RootBondPolicy','PidgeyKeenEye','PidgeyKeenEyeTest')]],check=True,timeout=30)
-        run([a.java,'-cp',d,'origins.partybond.root.PidgeyKeenEyeTest',str(manifest),str(a.catalog.resolve())],check=True,timeout=20)
+             *[str(HERE/(n+'.java')) for n in ('RootBondPolicy','PidgeyKeenEye','PidgeyKeenEyeTest','IgglybuffSing','IgglybuffSingTest','HoothootDreamEater','HoothootDreamEaterTest','SwinubScentMark','SwinubScentMarkTest','HoundourDuskPen','HoundourDuskPenTest','AronIronBrace','AronIronBraceTest','FrillishHex','FrillishHexTest')]],check=True,timeout=30)
+        for name in ('PidgeyKeenEyeTest','IgglybuffSingTest','HoothootDreamEaterTest','SwinubScentMarkTest','HoundourDuskPenTest','AronIronBraceTest','FrillishHexTest'):
+            run([a.java,'-cp',d,'origins.partybond.root.'+name,str(manifest),str(a.catalog.resolve())],check=True,timeout=20)

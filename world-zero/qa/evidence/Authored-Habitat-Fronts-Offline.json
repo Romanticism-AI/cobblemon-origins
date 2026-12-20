@@ -1,0 +1,74 @@
+{
+  "atlasSha256": "68e1853e2981b1f36c450b8dead4ec65c87b0ea6cc2500b9762506787c7cf6d7",
+  "canvasDesktopMobile": "Actual PNG decoding and interactive canvas in simulated DOM; no Chromium binary",
+  "chunks": 16376,
+  "combinedAuthoredColumns": 3621026,
+  "dryBlocks": 45981476,
+  "localReviews": {
+    "frostiron": {
+      "archive": "b24e016d37e6d3836f200a092e0f5d2453464c45a4ba98ed507d6542d9acdeb8",
+      "changedPackets": 12,
+      "chunks": 607,
+      "newColumns": 1156,
+      "newRegion": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+      "newVoxels": 21933,
+      "oldPacketsPreserved": 595,
+      "region": "region/r.-4.-4.mca"
+    },
+    "hushstone": {
+      "archive": "b5ca11c65c5619e6453b5968c8acf8c470a1f77755c9d03e5c8c9b059563718f",
+      "changedPackets": 24,
+      "chunks": 449,
+      "newColumns": 3716,
+      "newRegion": "3c4232c6556f35e41096f9fed4dac397efaa8cff067be8719dc7c179a52e2bd0",
+      "newVoxels": 57407,
+      "oldPacketsPreserved": 425,
+      "region": "region/r.-4.-2.mca"
+    },
+    "oxide_and_den": {
+      "archive": "c6716f2b7ea36afaab31f68c26310c596ee782d79e09f6f5fca6ce2485f17ecb",
+      "changedPackets": 6,
+      "chunks": 587,
+      "newColumns": 0,
+      "newRegion": "498473be348d1cc216266292ad678163f69f2576a36cb0c760517b9b4d48fbb7",
+      "newVoxels": 1613,
+      "oldPacketsPreserved": 581,
+      "region": "region/r.-2.4.mca"
+    },
+    "sedge_backswale": {
+      "archive": "85a317f46d36be5f0c59758fdcd92b354bc0899adeb4f24b170bb878d3a173e2",
+      "changedPackets": 25,
+      "chunks": 132,
+      "newColumns": 3974,
+      "newRegion": "1720f2ee1037248a58862fe2beb3f8ce3a7768ff23bb58d8d381942d9dafe8b6",
+      "newVoxels": 63838,
+      "oldPacketsPreserved": 107,
+      "region": "region/r.2.0.mca"
+    },
+    "splitbasalt": {
+      "archive": "3bbe1042f324a03ba797965518c93be573a24e420f9634d4dafd47fb010e5dcd",
+      "changedPackets": 27,
+      "chunks": 140,
+      "newColumns": 3875,
+      "newRegion": "8d4d75e9d196ea20b61deef5c008a004b082b84d7bda01ee28bf09b0f72e8c2b",
+      "newVoxels": 57460,
+      "oldPacketsPreserved": 113,
+      "region": "region/r.-4.1.mca"
+    }
+  },
+  "officialMojangOfflineReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 16,376 chunks, 34,134 sections and 45,981,476 dry blocks.",
+  "previousAuthoredColumns": 1069315,
+  "regions": 55,
+  "routeProof": {
+    "exactDistances": 42,
+    "nativeClient": false,
+    "newColumns": 2551711,
+    "newMultilevelColumns": 2233,
+    "waypoints": 21
+  },
+  "runtimeVerified": false,
+  "sha256": "a22a5e31abd3ba66beb77ebe8599490ccfb4de3c401cf4a65a57ecbb09891206",
+  "source": "ffd32e79538ffe8f89fe2290d273163c55f7d4b7e583a5bf2fa9a7a834e1f467",
+  "unchangedRegions": 50,
+  "visualApproval": false
+}

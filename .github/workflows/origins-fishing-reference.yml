@@ -6,6 +6,7 @@ on:
     paths:
       - 'world-zero/fishing/native/**'
       - 'world-zero/wildlife/bond/root_policy/**'
+      - 'world-zero/wildlife/bond/native_damage/**'
       - 'world-zero/qa/visual/check_server_gametest_capability.py'
       - 'world-zero/encounters/guardian_loadouts.py'
       - 'world-zero/encounters/verify_guardian_loadout_abi.py'

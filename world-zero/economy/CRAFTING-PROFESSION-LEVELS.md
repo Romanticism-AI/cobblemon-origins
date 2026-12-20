@@ -36,3 +36,11 @@ ORIGINS_CURRENT_WORKSHOPS=EXACT_WORKSHOP_ZIP python3 -B world-zero/test_crafting
 python3 -B world-zero/crafting_profession_levels.py EXACT_WORKSHOP_ZIP Crafting-Levels-OFF.zip
 ```
 Exact output SHA256 bdaf94c847c42b5c998f189064228c8e2452a575daa158207910c0377d9c1f71.
+
+A separately pinned scoped-workshop variant (exact inspection, deferred
+wear, scoped requests and fitting regrade) accepts the same post-paid
+XP insertion without losing the prior controls. Output SHA256
+a239db367481d20db7503e5f23543c795121be76e45bde2ca44ea7fd46b0f277.
+The integrated 19-pack compatibility candidate uses this exact variant,
+all three matching gathering variants, and an exact scoped Cook peer.
+The original standard XP archive remains unchanged.

@@ -12,14 +12,17 @@ PINS={
  'Stormfern':'544e058ca4ddcbe87607955d4eeb533695bd57440cb7912f5f1eaa45f681232b',
  'Blackglass-Copper':'7ffdf71aa3db2bd0f6f849b23a0ee3ac8a9921b43a79f62a360b5330752ffe83',
 }
+OPTIONAL_PINS={**PINS,'Frostpine':'57be2e408308f42b907bc46794b85f5a26950f26ed056283a18454700e08813c',
+ 'Stormfern':'327bf0177e7261eb9d76ff91b05af35275af20feda1e48b77c411880ae58b01f'}
 # Equal theoretical three-node, fully saturated cooldown exposure:
 # 3 * 1200 / respawn * XP = 36 XP/min in every realm.
 CADENCE={1:(600,6),2:(500,5),3:(700,7)}
 CURVE=(0,24,54,96,150,222,312,420,558,720)
 
 
-def replace(raw,lane):
-    if sha256(raw).hexdigest()!=PINS[lane.label]:raise ValueError('exact current canonical harvesting source required')
+def replace(raw,lane,scoped=False):
+    expected=(OPTIONAL_PINS if scoped else PINS)[lane.label]
+    if sha256(raw).hexdigest()!=expected:raise ValueError('exact current canonical harvesting source required')
     src=fenced(raw);ns='origins_canonical_'+lane.provider;prefix=f'data/{ns}/function/'
     gate=f'owpg_g{lane.realm}';xp=f'owpg_x{lane.realm}';level=f'owpg_l{lane.realm}';prior=f'owpg_p{lane.realm}'
     load=prefix+'load.mcfunction';complete=[k for k in src if k.startswith(prefix+lane.final+'/') and k.endswith('.mcfunction')]
@@ -69,7 +72,7 @@ def replace(raw,lane):
     gained=json.dumps([{'text':lane.profession+' reached level ','color':'gold'},{'score':{'name':'@s','objective':level}}],separators=(',',':'))
     put('profession/announce',call('derive'),f'execute if score @s {level} > @s {prior} run tellraw @s {gained}',f'title @s actionbar {action}','return 1')
     out['origins-gathering-profession-levels.json']=(json.dumps({'schema':'origins/gathering-profession-levels/1','profession':lane.profession,
-        'basePackSha256':PINS[lane.label],'curve':CURVE,'respawnTicks':cooldown,'experiencePerSuccess':weight,'cap':10,
+        'basePackSha256':expected,'curve':CURVE,'respawnTicks':cooldown,'experiencePerSuccess':weight,'cap':10,
         'startsOff':True,'classXP':False,'tierAuthority':False,'rateBalanceValidated':False},sort_keys=True)+'\n').encode()
     mem=BytesIO()
     with ZipFile(mem,'w') as z:
@@ -77,13 +80,13 @@ def replace(raw,lane):
     return mem.getvalue()
 
 
-def build(folder,output):
-    values={lane.filename:replace((folder/lane.filename).read_bytes(),lane) for lane in LANES}
+def build(folder,output,scoped=False):
+    values={lane.filename:replace((folder/lane.filename).read_bytes(),lane,scoped) for lane in LANES}
     output.mkdir()
     for n,raw in values.items():(output/n).write_bytes(raw)
     return {n:sha256(v).hexdigest() for n,v in values.items()}
 
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('folder',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
-    print(json.dumps(build(a.folder,a.output),indent=2))
+    p=ArgumentParser(description=__doc__);p.add_argument('folder',type=Path);p.add_argument('output',type=Path);p.add_argument('--scoped-workshops',action='store_true');a=p.parse_args()
+    print(json.dumps(build(a.folder,a.output,a.scoped_workshops),indent=2))

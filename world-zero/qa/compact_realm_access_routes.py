@@ -17,10 +17,11 @@ def require(ok,why):
 
 class CompactGraph:
     """New terrain is one contiguous solid column per XZ; verify, never assume it."""
-    def __init__(self,old,candidate,expected):
+    def __init__(self,old,candidate,expected,allow_complex=False):
         self.old=load_bits(old,OLD)
         self.oldfeet=feet_masks(self.old)
         self.new={}
+        self.newcomplex=0
         require(sha256(candidate.read_bytes()).hexdigest()==expected,'wrong candidate')
         with ZipFile(old) as base,ZipFile(candidate) as joined:
             prior=set(base.namelist())
@@ -49,13 +50,19 @@ class CompactGraph:
                         if p in self.old:continue
                         height=m.bit_length()-1-OFF
                         bottom=(m&-m).bit_length()-1-OFF
-                        require(m==((1<<(height-bottom+1))-1)<<(bottom+OFF),'new terrain contains unsupported cavity')
+                        if m!=((1<<(height-bottom+1))-1)<<(bottom+OFF):
+                            require(allow_complex,'new terrain contains unsupported cavity')
+                            # Newly authored groves/overhangs need the exact multilevel
+                            # support and headroom mask, never an assumed surface-only step.
+                            self.old[p]=m;self.oldfeet[p]=(m<<1)&~m&~(m>>1)
+                            self.newcomplex+=1
+                            continue
                         chunk=self.new.get((cx,cz))
                         if chunk is None:chunk=self.new[cx,cz]=array('h',[EMPTY])*256
                         at=(p[0]%16)+16*(p[1]%16)
                         require(chunk[at]==EMPTY,'duplicate new coordinate')
                         chunk[at]=height+1
-        self.newcount=sum(v!=EMPTY for chunk in self.new.values() for v in chunk)
+        self.newcount=self.newcomplex+sum(v!=EMPTY for chunk in self.new.values() for v in chunk)
 
     def newfoot(self,x,z):
         chunk=self.new.get((x//16,z//16))

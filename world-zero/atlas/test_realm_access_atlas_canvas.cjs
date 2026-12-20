@@ -13,8 +13,8 @@ async function exercise(name,width,height){
  async function settle(){for(let i=0;i<800;i++){await new Promise(r=>setTimeout(r,10));if(run('images.size>0&&[...images.values()].every(i=>i.complete&&i.naturalWidth)')){run('draw()');return;}}throw Error('Tile decode timeout');}
  await settle();
  assert.equal(run('DATA.tiles.length'),55);assert.equal(run('DATA.waypoints.length'),21);
- assert.equal(run('DATA.access.length'),3);assert.equal(nodes.get('#pois').children.filter(n=>n.onclick).length,24);
- assert.match(nodes.get('#coverage').textContent,/3\.608\.254/);
+ const authored=run('DATA.authored');assert.equal(run('DATA.access.length'),authored?11:3);assert.equal(nodes.get('#pois').children.filter(n=>n.onclick).length,authored?32:24);
+ assert.match(nodes.get('#coverage').textContent,authored?/3\.621\.026/:/3\.608\.254/);
  const initial=hash(cv.toBuffer('image/png'));
  nodes.get('#plan').onclick();run('draw()');assert.notEqual(hash(cv.toBuffer('image/png')),initial);
  nodes.get('#plan').onclick();run('draw()');assert.equal(hash(cv.toBuffer('image/png')),initial);

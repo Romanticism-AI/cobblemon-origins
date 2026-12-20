@@ -7,6 +7,7 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import json
 
 PIN='308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356'
+OPTIONAL_PIN='916183fa0150a9f3a17c909adeb114d275d9825a5388d34b7a354dcbd6824b6e'
 P='data/origins_professions/function/'
 N='origins_professions'
 CURVE=(0,16,40,80,132,196,272,360,460,576)
@@ -28,8 +29,9 @@ def refuse(cond):return f'execute unless {cond} run return 0'
 def call(n):return f'function {N}:craft_profession/{n}'
 def text(value):return json.dumps(value,separators=(',',':'))
 
-def build(raw):
-    need(sha256(raw).hexdigest()==PIN,'Exact paid workshop source required')
+def build(raw,optional=False):
+    expected=OPTIONAL_PIN if optional else PIN
+    need(sha256(raw).hexdigest()==expected,'Exact paid workshop source required')
     with ZipFile(BytesIO(raw)) as z:
         need(len(z.namelist())==len(set(z.namelist())),'Duplicate workshop member')
         files={n:z.read(n) for n in z.namelist()}
@@ -87,7 +89,7 @@ def build(raw):
                 f'execute if score @s {marker} matches 0 run scoreboard players add @s {GAIN} {weight}',
                 f'scoreboard players set @s {marker} 1',
                 f'return run {call("commit/"+suffix)}')
-    files['origins-crafting-profession-levels.json']=(text({'schema':'origins/crafting-profession-levels/1','basePackSha256':PIN,
+    files['origins-crafting-profession-levels.json']=(text({'schema':'origins/crafting-profession-levels/1','basePackSha256':expected,
         'curve':CURVE,'professionLevelsGlobal':True,'localPaidPracticeUnchanged':True,'experienceGradeBonus':2,
         'firstRecipeBaseBonus':True,'active':False,'cookSourceMounted':False,'skinningSourceMounted':False,
         'tierOrGradeGateChanged':False,'nativePlayed':False,'recipes':{r[2]+':'+k:r[4] for k,r in RECIPES.items()}})+'\n').encode()
@@ -97,7 +99,7 @@ def build(raw):
     return out.getvalue()
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path)
-    a=p.parse_args();data=build(a.source.read_bytes())
+    p=ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--scoped-workshops',action='store_true')
+    a=p.parse_args();data=build(a.source.read_bytes(),a.scoped_workshops)
     with a.out.open('xb') as f:f.write(data)
     print(sha256(data).hexdigest())

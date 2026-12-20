@@ -24,9 +24,9 @@ or aggressive. It is not a native AI switch. Arrival approaches only
 include passive/skittish proposals; a future geometry check must place all
 habitat beds outside the protected sanctuary and routes.
 
-The planner preserves 24 previously surveyed primary site/level pairs and
+The planner preserves 25 previously surveyed primary site/level pairs and
 one exact F005 fishing candidate (L3); those receipts are separate maps and
-are not blanket approval. 79 rows are unlocated proposals. Two rows require
+are not blanket approval. 78 rows are unlocated proposals. Two rows require
 a new site entirely: a Diglett clay recess in Zapdos failed visual context
 review, and an Ekans ash shelf in Moltres was held for visual shortcomings.
 Neither is to be treated as a physical spawn ready for installation. The

@@ -13,7 +13,7 @@ const DATA=__ORIGINS_DATA__;
 const Q=s=>document.querySelector(s),cv=Q('#map'),ctx=cv.getContext('2d',{alpha:false});
 const [x0,z0,x1,z1]=DATA.bounds,W=x1-x0+1,H=z1-z0+1,colors={articuno:'#94cfff',zapdos:'#ecd273',moltres:'#ffa589'};
 let w=1,h=1,dpr=1,zoom=1,ox=0,oy=0,mode='new',showPlan=true,filter=null,drag=null,frame=0;
-const kinds=new Set(['sanctuary','hunt','dungeon','field','access']),allPoints=DATA.waypoints.concat(DATA.access.map(x=>({...x,category:'access'})));
+const kinds=new Set(['sanctuary','hunt','dungeon','field','access','hunt_candidate','resource_candidate','landmark']),allPoints=DATA.waypoints.concat(DATA.access.map(x=>({...x,category:x.category||'access',newOnly:true})));
 const images=new Map(),number=n=>n.toLocaleString('es-CL'),button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;};
 function requestDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
 function bitmap(key,data){if(!data)return;let im=images.get(key);if(im)return im;im=new Image();images.set(key,im);im.onload=requestDraw;im.src='data:image/png;base64,'+data;return im;}
@@ -26,11 +26,11 @@ function draw(){
  if(showPlan)layer('reserve',DATA.plan,DATA.planBounds);
  for(const t of DATA.tiles){const [x,z]=t.tile,k=t[mode]==='new'?'new':mode;layer(k+':'+t.tile,t[k],[x,z,x+511,z+511]);}
  for(const p of allPoints){
-   if((filter&&p.realm!==filter)||!kinds.has(p.category)||(mode==='old'&&p.category==='access'))continue;
+   if((filter&&p.realm!==filter)||!kinds.has(p.category)||(mode==='old'&&p.newOnly))continue;
    const x=ox+(p.feet[0]-x0)*zoom,y=oy+(p.feet[2]-z0)*zoom;
    if(x<0||y<0||x>w||y>h)continue;
-   ctx.fillStyle=p.category==='access'?'#f1b2ff':colors[p.realm];ctx.strokeStyle='#17212a';ctx.lineWidth=1.8;ctx.beginPath();
-   if(p.category==='access'){ctx.rect(x-5,y-5,10,10);}
+   ctx.fillStyle=p.category==='access'?'#f1b2ff':p.category==='resource_candidate'?'#90e3ad':p.category==='hunt_candidate'?'#ffc376':p.category==='landmark'?'#b5daba':colors[p.realm];ctx.strokeStyle='#17212a';ctx.lineWidth=1.8;ctx.beginPath();
+   if(p.category==='access'||p.category==='resource_candidate'){ctx.rect(x-5,y-5,10,10);}
    else if(p.category==='dungeon'){ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();}
    else{ctx.arc(x,y,p.category==='sanctuary'?5.5:3.5,0,2*Math.PI);}
    ctx.fill();ctx.stroke();
@@ -38,17 +38,17 @@ function draw(){
  }
  Q('#scale').textContent=number(Math.round(100/zoom))+' bloques ≈ 100 px';
 }
-function setMode(m){mode=m;for(const k of ['old','new'])Q('#'+k).setAttribute('aria-pressed',k===m);const n=Object.values(DATA.counts[m]).reduce((a,b)=>a+b,0);Q('#coverage').textContent=number(n)+' columnas nativas · '+(m==='new'?'55 regiones · 3 enlaces nuevos':'42 regiones · referencia tardía');for(const el of document.querySelectorAll('[data-realm-metric]')){const r=el.dataset.realmMetric;el.textContent=number(DATA.counts[m][r])+' columnas · '+(100*DATA.counts[m][r]/DATA.totals[r]).toFixed(2)+'% de la reserva';}requestDraw();}
+function setMode(m){mode=m;for(const k of ['old','new'])Q('#'+k).setAttribute('aria-pressed',k===m);const n=Object.values(DATA.counts[m]).reduce((a,b)=>a+b,0);Q('#coverage').textContent=number(n)+' columnas nativas · '+(m==='new'?(DATA.authored?'55 regiones · sitios en revisión':'55 regiones · 3 enlaces nuevos'):'42 regiones · referencia tardía');for(const el of document.querySelectorAll('[data-realm-metric]')){const r=el.dataset.realmMetric;el.textContent=number(DATA.counts[m][r])+' columnas · '+(100*DATA.counts[m][r]/DATA.totals[r]).toFixed(2)+'% de la reserva';}requestDraw();}
 function setFilter(r){filter=r;for(const b of Q('#realms').children)b.setAttribute('aria-pressed',b.dataset.realm===r);requestDraw();}
 function zoomAt(k,x=w/2,y=h/2){const prior=zoom;zoom=Math.max(.025,Math.min(12,zoom*k));ox=x-(x-ox)*zoom/prior;oy=y-(y-oy)*zoom/prior;requestDraw();}
 Q('#old').onclick=()=>setMode('old');Q('#new').onclick=()=>setMode('new');Q('#plan').onclick=()=>{showPlan=!showPlan;Q('#plan').setAttribute('aria-pressed',showPlan);requestDraw();};
 Q('#reset').onclick=()=>{setFilter(null);Q('#focus').textContent='';fit();};Q('#plus').onclick=()=>zoomAt(1.42);Q('#minus').onclick=()=>zoomAt(1/1.42);
-for(const [k,label] of Object.entries({sanctuary:'Santuarios',hunt:'Hunts',dungeon:'Mazmorras',field:'Campos',access:'Accesos'})){const b=button(label,()=>{if(kinds.has(k))kinds.delete(k);else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k));requestDraw();});b.setAttribute('aria-pressed',true);Q('#layers').append(b);}
+for(const [k,label] of Object.entries({sanctuary:'Santuarios',hunt:'Hunts',dungeon:'Mazmorras',field:'Campos',access:'Accesos',hunt_candidate:'Hunts propuestos',resource_candidate:'Recursos OFF',landmark:'Paisaje'})){const b=button(label,()=>{if(kinds.has(k))kinds.delete(k);else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k));requestDraw();});b.setAttribute('aria-pressed',true);Q('#layers').append(b);}
 for(const r of ['articuno','zapdos','moltres']){
  const label=r[0].toUpperCase()+r.slice(1),b=button(label,()=>{setFilter(r);recenter(allPoints.find(p=>p.realm===r&&p.category==='sanctuary'),.44);});b.dataset.realm=r;b.style.color=colors[r];Q('#realms').append(b);
  const heading=document.createElement('h2');heading.textContent=label;heading.style.color=colors[r];Q('#pois').append(heading);
  const metric=document.createElement('small');metric.dataset.realmMetric=r;Q('#pois').append(metric);
- for(const p of allPoints.filter(p=>p.realm===r)){const n=button(p.name+(p.level?' · Lv'+p.level:''),()=>{setFilter(r);kinds.add(p.category);if(p.category==='access')setMode('new');recenter(p);}),s=document.createElement('small');if(p.category==='access'){n.className='access';s.textContent=p.detail;}else{s.textContent=number(p.steps_from_sanctuary)+' pasos desde el santuario';}n.append(s);Q('#pois').append(n);}
+ for(const p of allPoints.filter(p=>p.realm===r)){const n=button(p.name+(p.level?' · Lv'+p.level:''),()=>{setFilter(r);kinds.add(p.category);if(p.newOnly)setMode('new');recenter(p);}),s=document.createElement('small');if(p.newOnly){n.className='access';s.textContent=p.detail;}else{s.textContent=number(p.steps_from_sanctuary)+' pasos desde el santuario';}n.append(s);Q('#pois').append(n);}
 }
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0012),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 cv.addEventListener('pointerdown',e=>{drag=[e.pointerId,e.clientX,e.clientY,ox,oy];cv.setPointerCapture(e.pointerId);});

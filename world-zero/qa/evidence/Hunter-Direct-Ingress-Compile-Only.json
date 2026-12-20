@@ -1,0 +1,34 @@
+{
+  "actualAdmittedPrivateHostAvailable": false,
+  "derivedJarSha256": "2089432d5c3075edb3016e83ff0836a1014c35c20c1802b812bc713d02192887",
+  "fullPolicyActivationVerified": false,
+  "historicalRuntimePinChanged": false,
+  "minecraftLaunched": false,
+  "nativeDamageCallbackRegistered": false,
+  "pinnedFabricEventDescriptors": [
+    "(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;F)Z",
+    "(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;FFZ)V"
+  ],
+  "realAdmittedHunterHitObserved": false,
+  "registeredOrAppliedEffects": false,
+  "schema": "origins/hunter-direct-ingress-compile-only/1",
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "sourceSha256": {
+    "HunterHitCorrelation.java": "87c94870659d722306f1af379b4977516ee3875f88945e0e40bf50d0703298d8",
+    "HunterHitCorrelationTest.java": "01b998490a958202de7ba05c10754bda3015038e463743e846feaba61a83114a",
+    "NativeHunterDamageIngress.java": "26d1f1bed4270069644fb62a900af315318f345d598c1fff99f3b6a7bcc89b90",
+    "NativeHunterDamageIngressClosedTest.java": "54752121f99c099e47101364060a4d0feaff11e9d89bb81db483cc308a4ec318"
+  },
+  "typedHunterDecisions": {
+    "HunterHitCorrelationTest": "102 Hunter ingress decision assertions; no native event dispatched",
+    "NativeHunterDamageIngressClosedTest": "closed factory refused activation without exact native scope; no listeners registered"
+  },
+  "typedHunterFabricEventModuleSha256": "b024fe776d38c23517064dcfda1694737cac89ce710413f1f05a17aeff84370c",
+  "typedHunterIngressClassSha256": "0878f11a2462e0eaa3d47ce4c1ddeb5e9b8303ee896ec2d7a07d677d6b1a795a"
+}

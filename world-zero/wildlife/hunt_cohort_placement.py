@@ -32,6 +32,7 @@ WITNESSES={
  ('Articuno','F028'):(3,'survey','wildlife/FROSTPINE_STARTER_HABITATS.md'),
  ('Zapdos','F001'):(8,'survey','wildlife/GUSTBREAK_PRIVATE_HABITATS.md'),
  ('Zapdos','F004'):(2,'survey','wildlife/LEEGRASS_PRIVATE_HABITAT.md'),
+ ('Zapdos','F005'):(3,'survey','wildlife/RUSHWATER_SEDGE_BACKSWALE.md'),
  ('Zapdos','F006'):(7,'survey','wildlife/GUSTBREAK_PRIVATE_HABITATS.md'),
  ('Zapdos','F033'):(4,'survey','wildlife/ZAPDOS_MID_HABITATS.md'),
  ('Zapdos','F047'):(6,'survey','wildlife/ZAPDOS_MID_HABITATS.md'),

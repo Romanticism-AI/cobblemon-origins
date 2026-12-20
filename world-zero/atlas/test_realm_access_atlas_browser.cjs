@@ -10,9 +10,10 @@ const sha=s=>require('node:crypto').createHash('sha256').update(s).digest('hex')
      await page.waitForFunction(()=>images.size>40&&[...images.values()].every(i=>i.complete&&i.naturalWidth));
      assert.equal(await page.evaluate(()=>DATA.tiles.length),55);
      assert.equal(await page.evaluate(()=>DATA.waypoints.length),21);
-     assert.equal(await page.evaluate(()=>DATA.access.length),3);
-     assert.equal(await page.locator('#pois button').count(),24);
-     assert.match(await page.locator('#coverage').textContent(),/3\.608\.254/);
+     const authored=await page.evaluate(()=>DATA.authored);
+     assert.equal(await page.evaluate(()=>DATA.access.length),authored?11:3);
+     assert.equal(await page.locator('#pois button').count(),authored?32:24);
+     assert.match(await page.locator('#coverage').textContent(),authored?/3\.621\.026/:/3\.608\.254/);
      const map=page.locator('#map'),initial=sha(await map.screenshot());
      await page.locator('#plan').click();
      assert.notEqual(sha(await map.screenshot()),initial);

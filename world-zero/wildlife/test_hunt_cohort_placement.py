@@ -16,7 +16,7 @@ class CohortPlacement(unittest.TestCase):
     def test_roster_and_class_density(self):
         r=compile_plan(self.raw)
         self.assertEqual((106,90),(r['realmFamilyPairs'],r['distinctRoots']))
-        self.assertEqual({'proposal':79,'survey':24,'fishing_candidate':1,'rejected_prior_site':2},r['statusCounts'])
+        self.assertEqual({'proposal':78,'survey':25,'fishing_candidate':1,'rejected_prior_site':2},r['statusCounts'])
         for realm,bands in r['bandClasses'].items():
             for counts in bands.values():self.assertEqual(CLASSES,set(counts))
             self.assertEqual(set(range(1,11)),set(r['levelCounts'][realm]))

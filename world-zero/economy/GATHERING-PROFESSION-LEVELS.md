@@ -37,3 +37,10 @@ balance are unverified.
 
     python3 world-zero/gathering_profession_levels.py EXACT_CURRENT_PACK_FOLDER NEW_OFF_FOLDER
     ORIGINS_CURRENT_HARVEST_PACKS=EXACT_CURRENT_PACK_FOLDER python3 -B world-zero/test_gathering_profession_levels.py
+
+A separately pinned scoped-workshop launch profile now overlays XP on the
+two exact deferred-wear providers (Frostpine/Stormfern) and the unchanged
+Blackglass source. The paid delivery/stock/depletion/wear evidence is
+validated before generating each XP variant. No new material or tier.
+All three scoped variants coexist in the integrated 19-pack source-level
+compatibility review; the old standard builds remain byte-identical.
