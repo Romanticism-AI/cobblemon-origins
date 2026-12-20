@@ -23,7 +23,7 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False,deferred_gathering_wear=False,scoped_workshop_requests=False,moltres_fitting_regrade=False):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False,deferred_gathering_wear=False,scoped_workshop_requests=False,moltres_fitting_regrade=False,blackglass_balance=False):
     if craft_inspection and not evidence_root:
         raise ValueError("Craft inspection requires physical workshop evidence")
     if moltres_fitting_regrade and not (evidence_root and scoped_workshop_requests):
@@ -44,7 +44,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
     placement=dungeons/'Starter-Placement-Manifest.json'
     room=output/'room-authority'
     command(ROOT/'encounters/starter/test_starter.py',placement)
-    command(ROOT/'encounters/starter/build_starter.py',room,'--manifest',placement,'--private-hooks')
+    command(ROOT/'encounters/starter/build_starter.py',room,'--manifest',placement,'--private-hooks',
+            *(['--blackglass-balance'] if blackglass_balance else []))
     rooms=output/'ORIGINS-Canonical-Room-Authority-OFF.zip'
     with ZipFile(rooms,'x') as z:
         for path in sorted(room.rglob('*')):
@@ -59,6 +60,12 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         for path in sorted(solo_source.rglob('*')):
             if path.is_file():zip_item(z,path.relative_to(solo_source).as_posix(),path.read_bytes())
     archives=[arrival,classes,rooms,lens/'ORIGINS-Iceglass-Observation-Private.zip',solo]
+    if blackglass_balance:
+        hoist=dungeons/'blackglass'
+        balance=output/'ORIGINS-Blackglass-Counterweight-OFF.zip'
+        command(ROOT/'encounters/blackglass_balance.py',hoist/'Blackglass-Hoist-L6-Sparse-Job.json',
+                hoist/'Blackglass-Hoist-L6-Proof.json',balance)
+        archives.append(balance)
     client_assets=[]
     parser_substitutions={}
     if evidence_root:
@@ -137,6 +144,9 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             'pack_sha256':{path.name:sha256(path.read_bytes()).hexdigest() for path in archives},
             'region_sha256':json.loads(region_proof.read_text())['sha256'] if region_proof else None,
             'optional_client_assets':[path.name for path in client_assets]}
+    if blackglass_balance:
+        report['blackglass_balance']={'provider':'Blackglass-Counterweight','canonicalControl':'combine',
+                                      'perSeat':True,'live_tested':False}
     if moltres_fitting_regrade:
         report['moltres_fitting_regrade']={'provider':'Canonical-Workshops','input_grades':[2,3],'output_grade':1,'singleton_offhand':True,'live_tested':False}
     if scoped_workshop_requests:
@@ -152,6 +162,7 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         zip_item(z,'Trial-Verification.json',(output/'Trial-Verification.json').read_bytes())
         zip_item(z,'READ-ARRIVAL.md',(ROOT/'CANONICAL_ARRIVAL.md').read_bytes())
         zip_item(z,'READ-ROOM-AUTHORITY.md',(ROOT/'encounters/starter/README.md').read_bytes())
+        if blackglass_balance:zip_item(z,'READ-BLACKGLASS-BALANCE.md',(ROOT/'encounters/BLACKGLASS_BALANCE.md').read_bytes())
         zip_item(z,'READ-SOLO-ADMISSION.md',(ROOT/'encounters/starter/SOLO_ADMISSION.md').read_bytes())
         if region_proof:zip_item(z,'READ-DISCOVERY.md',(ROOT/'CANONICAL-DISCOVERY.md').read_bytes())
         if region_proof and evidence_root:
@@ -176,6 +187,7 @@ if __name__=='__main__':
     p.add_argument('--evidence-root',type=Path)
     p.add_argument('--region-proof',type=Path)
     p.add_argument('--craft-inspection',action='store_true')
+    p.add_argument('--blackglass-balance',action='store_true',help='review-only: Blackglass Hoist physical counterweight control')
     p.add_argument('--moltres-fitting-regrade',action='store_true',help='review-only recovery for a single fine Cistern Fitting')
     p.add_argument('--scoped-workshop-requests',action='store_true',help='review-only guard for realm and connection scope')
     p.add_argument('--deferred-gathering-wear',action='store_true',
@@ -185,4 +197,5 @@ if __name__=='__main__':
                            a.region_proof,craft_inspection=a.craft_inspection,
                            deferred_gathering_wear=a.deferred_gathering_wear,
                            scoped_workshop_requests=a.scoped_workshop_requests,
-                           moltres_fitting_regrade=a.moltres_fitting_regrade),indent=2))
+                           moltres_fitting_regrade=a.moltres_fitting_regrade,
+                           blackglass_balance=a.blackglass_balance),indent=2))

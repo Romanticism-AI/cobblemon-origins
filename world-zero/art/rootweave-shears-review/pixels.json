@@ -1,0 +1,8 @@
+{
+ "name":"Rootweave Shears",
+ "carrier":"minecraft:shears",
+ "model":423274,
+ "size":32,
+ "palette":{"o":[32,41,52],"d":[53,70,73],"h":[198,210,190],"e":[158,180,174],"m":[119,148,149],"s":[83,109,112],"b":[200,171,118],"w":[147,117,72],"a":[90,69,57],"g":[82,120,111]},
+ "rows":[[0,""],[0,""],[9,"ooo"],[7,"oohhoooo"],[6,"oheehhedoo"],[6,"ohhemmeddoo"],[7,"oehmmsmeddoo.....ooo"],[8,"oemmssmmeddoo..oodso"],[9,"omssmmmedddoodesso"],[10,"ommmemeddoooeeso"],[11,"omemmedoooeeeso"],[12,"oemeddodeeesso"],[13,"omddodeemdsso"],[13,"oddddbbedso"],[12,"oasmdbbwdso"],[11,"oawsdddwwdsoo"],[10,"oawbdooobwdsoo"],[9,"oawbdo...owwdsoo"],[8,"oawbdo.....oawdsoo"],[7,"oawbdo.......oawdsoo"],[6,"oawado.........oawdsoo"],[5,"oawwdo..........oawwdso"],[4,"oawado............oawdo"],[3,"oawwdoo............owwdo"],[3,"oawaddo............oawdo"],[3,"oawaddo............oawdo"],[4,"oawdoo............oawddo"],[5,"oaddo.............oaaddo"],[6,"oooo..............oaddo"],[24,"ooo"],[0,""],[0,""]]
+}

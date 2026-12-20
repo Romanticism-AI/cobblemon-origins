@@ -81,3 +81,16 @@ Reproduce the hypothetical availability table with
 `python world-zero/wildlife/audit_rare_availability.py`. It has no
 game-data input, provider interface or RNG. Missing eligible access
 reports no finite time instead of a false zero-minute outcome.
+
+For the missing F001–F013 rows, the supplementary
+`propose_early_drop_tables.py` compiler provides an explicit proposed
+common and signature drop for each family. It preserves known names
+and validates the shared reagent categories against the original
+exact catalog. It does not modify the 77 existing tables or authorize
+the newly proposed assignments, item IDs, or rates. Each rare has
+only optional sinks and is never a level, profession, dungeon or skill
+requirement. To review the separate 13-table proposal:
+
+```sh
+python3 world-zero/wildlife/propose_early_drop_tables.py --catalog exact-catalog.json --out early-proposal.json
+```

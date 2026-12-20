@@ -150,7 +150,9 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False):
+    if blackglass_balance and (archive_presentation or not verified or not hooks or 'blackglass' not in rooms):
+        raise ValueError('Blackglass balance requires a separate exact private hooked room build')
     # The exact 865e gameplay rehearsal must remain reproducible. This
     # changes presentation only, not any state guard, cost or return rule.
     if hooks and not verified:raise ValueError('fixtures cannot enable private hooks')
@@ -295,20 +297,25 @@ function {NS}:clear_seat
             point=pos(anchors[label]);requested=1 if n==0 else 2
             a=2 if n==2 else 1;b=3-a
             guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,{physical},scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
+            counterweight=(' if score #armed obhb_gate matches 1 if score @s obhb_done = @s ocs_nonce'
+                           ' if score @s obhb_seen = @s obhb_left'
+                           if blackglass_balance and site=='blackglass' and label=='combine' else '')
+            guard+=counterweight
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
             msg=(HINT[site][n] if n<3 else
                  'Lectura del recorrido registrada; no hay victoria, huevo ni bono.' if min_level==10
                  else 'Ruta de control confirmada, sin guardianes ni pago.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
+            late_hint=('Tu compañero debe estar aquí y calibrar su propio contrapeso.' if counterweight else peer_hint)
             peers=f'@a[distance=..3.3,{physical},scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
-execute as {peers} at @s if dimension minecraft:overworld {guards} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
+execute as {peers} at @s if dimension minecraft:overworld {guards}{counterweight} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
-execute unless score #matches ocs_ctl matches 1 run {tell(peer_hint,'yellow')}
+execute unless score #matches ocs_ctl matches 1 run {tell(late_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
@@ -372,7 +379,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('output',type=Path);p.add_argument('--manifest',type=Path)
     p.add_argument('--private-hooks',action='store_true')
+    p.add_argument('--blackglass-balance',action='store_true')
     a=p.parse_args()
     if a.private_hooks and not a.manifest:p.error('provide verified canonical room artifacts')
     build(a.output,load_manifest(a.manifest) if a.manifest else fixture_rooms(),
-          verified=bool(a.manifest),hooks=a.private_hooks)
+          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance)

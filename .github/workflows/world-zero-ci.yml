@@ -46,6 +46,7 @@ jobs:
           python3 -B world-zero/encounters/test_guardian_window.py
           python3 -B world-zero/encounters/test_party_return_window.py
           python3 -B world-zero/encounters/test_reward_mailbox.py
+          python3 -B world-zero/encounters/test_faction_blessing.py
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
@@ -82,6 +83,7 @@ jobs:
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
           python3 -B world-zero/art/cistern-fitting-clamp-review/test_review.py
+          python3 -B world-zero/art/rootweave-shears-review/test_review.py
           python3 -B world-zero/wildlife/test_stormlee_herbalist_tier2.py
           python3 -m unittest discover -s world-zero/art -p test_rift_scepter.py
           python3 -m unittest discover -s world-zero/art -p test_harmony_ribbon.py
@@ -118,6 +120,9 @@ jobs:
         run: |
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 -m unittest discover -s world-zero/wildlife -p test_audit_rare_drop_cadence.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_propose_early_drop_tables.py
+          python3 -B world-zero/wildlife/propose_early_drop_tables.py --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/ORIGINS-Early-Drop-Proposals.json"
           python3 world-zero/wildlife/audit_rare_drop_cadence.py --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out "$RUNNER_TEMP/ORIGINS-Rare-Drop-Cadence.json"
       - uses: actions/upload-artifact@v4
@@ -253,6 +258,7 @@ jobs:
           python3 world-zero/build_dungeon_terrain.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_starter.py world-zero/build/dungeons/Starter-Placement-Manifest.json
+          python3 -B world-zero/encounters/test_blackglass_balance.py world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_solo_admission.py world-zero/build/dungeons/Starter-Placement-Manifest.json
           python3 world-zero/build_wilderness_fields.py --continent world-zero/build/continent --macro world-zero/build/macro \
             --landmarks world-zero/build/landmarks --hunts world-zero/build/hunts --dungeons world-zero/build/dungeons \
@@ -382,6 +388,12 @@ jobs:
             --java java --evidence-root world-zero/build --region-proof world-zero/build/regions/Region-Preview-Verification.json \
             --craft-inspection --deferred-gathering-wear --scoped-workshop-requests --moltres-fitting-regrade
           python3 world-zero/qa/check_private_profession_combo.py world-zero/build/canonical-runtime "$RUNNER_TEMP/origins-optional-professions"
+          python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
+            --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/origins-optional-blackglass" --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --java java --evidence-root world-zero/build --region-proof world-zero/build/regions/Region-Preview-Verification.json \
+            --blackglass-balance
+          python3 -B world-zero/qa/check_blackglass_balance_combo.py world-zero/build/canonical-runtime "$RUNNER_TEMP/origins-optional-blackglass"
           ORIGINS_CURRENT_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
           ORIGINS_CURRENT_WORKSHOPS=world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
           ORIGINS_EVIDENCE_ROOT=world-zero/build python3 -B world-zero/wildlife/test_stormlee_herbalist_tier2.py

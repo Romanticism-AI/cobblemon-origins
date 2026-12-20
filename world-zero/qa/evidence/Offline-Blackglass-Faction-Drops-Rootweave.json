@@ -1,0 +1,49 @@
+{
+  "schema": "origins/continuation-offline/4",
+  "baseCommit": "7d15f876c3ca7def170b2006c03aad190f8af456",
+  "nativeAuth": false,
+  "liveServer": false,
+  "blackglass": {
+    "optionalProviders": 19,
+    "addedProvider": "ORIGINS-Blackglass-Counterweight-OFF.zip",
+    "addedProviderSHA256": "b51dea57c88c7a3a5693656f0a2b1e12e34f7d485060ec68bdc1f8c3cbb1c5af",
+    "changedProviderSHA256": "1e6f365b2c7ceebfd4510cd6d3c9c9a4c3ef3897214f9f0678d4e7ee02944a3d",
+    "runtimeArchiveSHA256": "9ffe2f4e5951af830ae40b541944e24f3710d16d41fd70af460674482535bfab",
+    "unchangedGeometry": true,
+    "exactFiveFootholds": true,
+    "acceptedLoads": [
+      "2+2",
+      "1+3",
+      "3+1"
+    ],
+    "nativeParser": {
+      "functions": 4996,
+      "lines": 307938,
+      "staticReferences": 23490,
+      "rejects": 0
+    },
+    "livePlayTest": false
+  },
+  "factionFirstEgg": {
+    "fixtureTests": 3,
+    "onePerWorldRealm": true,
+    "authenticatedContribution": false,
+    "actualBuffInstalled": false
+  },
+  "earlyDropTables": {
+    "canonicalUnchanged": 77,
+    "newProposed": 13,
+    "proposalCases": 3,
+    "productionApproved": false,
+    "rareGatesProgression": false
+  },
+  "rootweaveArt": {
+    "pixelResolution": 32,
+    "rgbaSha256": "a1c0a3f4633bb55ff5230fe5bedb786e65283752deb955931b0675c325f0eb04",
+    "opaqueTexels": 337,
+    "connectedRotatedCuboids": 20,
+    "tests": 2,
+    "clientVerified": false,
+    "selectorChanged": false
+  }
+}
