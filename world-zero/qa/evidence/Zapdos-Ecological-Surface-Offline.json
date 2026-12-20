@@ -1,0 +1,212 @@
+{
+  "before": {
+    "andesite": 419185,
+    "basalt": 173030,
+    "blackstone": 0,
+    "clay": 27413,
+    "moss_block": 0,
+    "smooth_basalt": 89577,
+    "tuff": 98161
+  },
+  "changedRegions": [
+    "region/r.3.-1.mca",
+    "region/r.3.-2.mca",
+    "region/r.3.-3.mca",
+    "region/r.4.-1.mca",
+    "region/r.4.-2.mca",
+    "region/r.4.-3.mca",
+    "region/r.5.-1.mca",
+    "region/r.5.-2.mca",
+    "region/r.5.-3.mca"
+  ],
+  "changedSurfaceVoxels": 562549,
+  "exactByteRebuild": true,
+  "geometryOnly": true,
+  "independentTopRaster": {
+    "actualNativeColumnsCompared": 807366,
+    "clientRender": false,
+    "imageSha256": "00750ea7fb54d00ddf8f6e10bcba3f35c0885a64da4eff87ee6c4f7add0137aa",
+    "surfaceTransitions": 562549
+  },
+  "matchedEyes": {
+    "candidateSha256": "b798b3f9646525b9fdcb5d6c89b68c482f742c0d4fb5a80b1b22faf9d6067997",
+    "comparisonBoardSha256": "d3c0fef2de783e880669ed110a6176adab865908a27605532addb5626140b572",
+    "images": {
+      "outcrop-runoff-after.png": {
+        "crop": [
+          2312,
+          -1200,
+          2416,
+          -1102
+        ],
+        "eyes": [
+          2342.5,
+          140.62,
+          -1164.5
+        ],
+        "feet": [
+          2342,
+          139,
+          -1165
+        ],
+        "lookAt": [
+          2391,
+          121,
+          -1149
+        ],
+        "nativeFaces": 31421,
+        "sha256": "f4e77dbd15f76e6d2d19aebae88d3a1f25f2b5fd5af5c1e641e195d9e2001107",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "outcrop-runoff-before.png": {
+        "crop": [
+          2312,
+          -1200,
+          2416,
+          -1102
+        ],
+        "eyes": [
+          2342.5,
+          140.62,
+          -1164.5
+        ],
+        "feet": [
+          2342,
+          139,
+          -1165
+        ],
+        "lookAt": [
+          2391,
+          121,
+          -1149
+        ],
+        "nativeFaces": 31421,
+        "sha256": "f2b47f5b5c21b43906407d789893cc284a85b7d1790b7c00074ae4c62ebaa0e1",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5"
+        }
+      },
+      "woodland-fringe-after.png": {
+        "crop": [
+          2496,
+          -1010,
+          2592,
+          -907
+        ],
+        "eyes": [
+          2512.5,
+          109.62,
+          -956.5
+        ],
+        "feet": [
+          2512,
+          108,
+          -957
+        ],
+        "lookAt": [
+          2566,
+          96,
+          -950
+        ],
+        "nativeFaces": 24356,
+        "sha256": "14a68c2f194f63b740dc770ae9864a17b7eec80e7197bd6dfda4dfc97e04c0a7",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1"
+        }
+      },
+      "woodland-fringe-before.png": {
+        "crop": [
+          2496,
+          -1010,
+          2592,
+          -907
+        ],
+        "eyes": [
+          2512.5,
+          109.62,
+          -956.5
+        ],
+        "feet": [
+          2512,
+          108,
+          -957
+        ],
+        "lookAt": [
+          2566,
+          96,
+          -950
+        ],
+        "nativeFaces": 24356,
+        "sha256": "3bd86c3ee678f3214baf9aa297e39449668fee390d096c5ab1013e3416cad76b",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "matchedEyes": true,
+    "nativeClient": false,
+    "sourceSha256": "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a",
+    "visualVerdict": "HOLD: broad terrain patches improved in plan; exposed grade and moss fill look bare at standing eye."
+  },
+  "occupiedCoordinatesUnchanged": true,
+  "officialMojangOfflineDecoder": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 16,309 chunks, 33,911 sections and 45,770,166 dry blocks.",
+  "oldPacketsUntouched": true,
+  "parent": "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a",
+  "proposed": {
+    "andesite": 174572,
+    "basalt": 149586,
+    "blackstone": 18559,
+    "clay": 21442,
+    "moss_block": 221480,
+    "smooth_basalt": 50916,
+    "tuff": 170811
+  },
+  "protectedModifiedSubstratePackets": 1,
+  "rewrittenPackets": 2812,
+  "runtimeVerified": false,
+  "seamPacketsUntouched": true,
+  "sha256": "b798b3f9646525b9fdcb5d6c89b68c482f742c0d4fb5a80b1b22faf9d6067997",
+  "signedRouteRecheck": {
+    "exactDistances": 42,
+    "nativePlayer": false,
+    "newColumns": 2538990,
+    "waypoints": 21
+  },
+  "source": "0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845",
+  "tests": 2,
+  "transitions": {
+    "andesite\u2192basalt": 10926,
+    "andesite\u2192blackstone": 4184,
+    "andesite\u2192clay": 10733,
+    "andesite\u2192moss_block": 145037,
+    "andesite\u2192smooth_basalt": 293,
+    "andesite\u2192tuff": 130281,
+    "basalt\u2192andesite": 10545,
+    "basalt\u2192blackstone": 8366,
+    "basalt\u2192moss_block": 16508,
+    "basalt\u2192smooth_basalt": 31962,
+    "basalt\u2192tuff": 8318,
+    "clay\u2192moss_block": 500,
+    "clay\u2192tuff": 22335,
+    "smooth_basalt\u2192andesite": 13669,
+    "smooth_basalt\u2192basalt": 41204,
+    "smooth_basalt\u2192blackstone": 6009,
+    "smooth_basalt\u2192moss_block": 6727,
+    "smooth_basalt\u2192tuff": 3307,
+    "tuff\u2192andesite": 32806,
+    "tuff\u2192clay": 6131,
+    "tuff\u2192moss_block": 52708
+  },
+  "visualApproval": false,
+  "waterActivated": false
+}

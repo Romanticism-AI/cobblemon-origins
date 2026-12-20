@@ -21,12 +21,13 @@ def verify(report,pinned,java='java'):
         root=Path(tmp);jar=root/'server.jar';jar.write_bytes(bundle)
         with ZipFile(jar) as z:
             cp=[z.extract(n,root) for n in z.namelist() if JAR_PATH.fullmatch(n) and '..' not in Path(n).parts]
-        source=Path(__file__).resolve().with_name('VanillaDropStackAudit.java')
+        sources=[Path(__file__).resolve().with_name(n+'.java') for n in ('VanillaDropStackAudit','VanillaDropCapacityAudit')]
         classes=root/'classes';classes.mkdir()
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-source','21','-target','21',
-            '-Xlint:all','-Werror','-proc:none','-cp',os.pathsep.join(cp),'-d',str(classes),str(source)],cwd=root,check=True,timeout=60)
-        subprocess.run([java,'-Xmx768m','-cp',os.pathsep.join([str(classes),*cp]),'origins.qa.VanillaDropStackAudit'],
-            cwd=root,input=raw,check=True,timeout=60)
+            '-Xlint:all','-Werror','-proc:none','-cp',os.pathsep.join(cp),'-d',str(classes),*map(str,sources)],cwd=root,check=True,timeout=60)
+        for suite in ('VanillaDropStackAudit','VanillaDropCapacityAudit'):
+            subprocess.run([java,'-Xmx768m','-cp',os.pathsep.join([str(classes),*cp]),'origins.qa.'+suite],
+                cwd=root,input=raw,check=True,timeout=60)
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)

@@ -1,0 +1,131 @@
+{
+  "addedVoxels": 1129,
+  "backing": [
+    -686,
+    140,
+    2239,
+    "calcite"
+  ],
+  "base": "raw_copper",
+  "candidateZIP": "c6716f2b7ea36afaab31f68c26310c596ee782d79e09f6f5fca6ce2485f17ecb",
+  "commodityTier": 1,
+  "currency": false,
+  "denDistancePreserved": 32,
+  "drops": false,
+  "exactRebuild": true,
+  "face": "east",
+  "gradesChanged": false,
+  "harvest": false,
+  "host": "fd91a550b7f833b32dcdf0c3ca5c2ff6c8648e80ff1c1d2b815b597b06695c02",
+  "hostSupport": "terracotta",
+  "installed": false,
+  "lateLandscapeDoesNotSetResourceTier": true,
+  "nativePlayer": false,
+  "newRegion": "498473be348d1cc216266292ad678163f69f2576a36cb0c760517b9b4d48fbb7",
+  "officialReadback": {
+    "dryBlocks": 1694293,
+    "nativeChunks": 587,
+    "sections": 1248
+  },
+  "physicalOreExported": false,
+  "priorRegion": "2f4c33a73e9ffa5f408bb790d1e4e7b94bbbc5e9e3549a1438d88196d0229f55",
+  "profession": "Miner",
+  "realmHarvestProfile": "e0960bc80a76f7df462182703718e16fe319838897a20cb7fd768c04ae42391f",
+  "region": "region/r.-2.4.mca",
+  "registered": false,
+  "reservedHost": [
+    -685,
+    140,
+    2239
+  ],
+  "resource": "blackglass_copper",
+  "retreat": [
+    [
+      -684,
+      140,
+      2239
+    ],
+    [
+      -683,
+      141,
+      2239
+    ],
+    [
+      -682,
+      141,
+      2239
+    ],
+    [
+      -681,
+      141,
+      2239
+    ],
+    [
+      -680,
+      141,
+      2239
+    ],
+    [
+      -679,
+      141,
+      2239
+    ],
+    [
+      -678,
+      141,
+      2239
+    ],
+    [
+      -678,
+      141,
+      2240
+    ],
+    [
+      -678,
+      142,
+      2241
+    ]
+  ],
+  "retreatEdges": 8,
+  "schema": "origins/oxide-cut-offline/1",
+  "serverStarted": false,
+  "site": "Oxide Cut",
+  "stance": [
+    -684,
+    140,
+    2239
+  ],
+  "stanceSupport": "terracotta",
+  "standingEyeRay": [
+    [
+      -684,
+      141,
+      2239
+    ],
+    [
+      -684,
+      140,
+      2239
+    ],
+    [
+      -685,
+      140,
+      2239
+    ]
+  ],
+  "stockEyeReview": {
+    "clientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "apron-into-face-after.png": "e044b6170a472624abcc88d763a1d28b8f6afd6a31102da1a0af5a331e9e3b13",
+      "apron-into-face-before.png": "a823ea8334abbf75f2547b5c1c122dd08ccf51bdbb8b43a8f473459a2a21ce01",
+      "from-saddle-flank-after.png": "2952c18fe77f6ce5b717cdc08da74915d7942d0ff4e2935e68a21793080bde1e",
+      "from-saddle-flank-before.png": "56825a9b66e38fed243ae7bf6e2b5eedaaf8d15162419ea2fb8ff10737dec34b",
+      "return-down-shoulder-after.png": "10eef0e29044f31889c0434cba38eb21f07629e4b4dca38eaacae23b554c2a6e",
+      "return-down-shoulder-before.png": "c9b1425a848dae8b00951369dc3e7de1f24b4c277f63c9ffc8e7cbeab9b44f94"
+    }
+  },
+  "touchedTerrainColumns": 194,
+  "visualNotes": "The restrained rim breaks the wall-like prior revision. The pale vein and runoff-facing bench are legible; the outer crop and terrace edge do not constitute a finished world horizon.",
+  "visualStatus": "review_only_visual_hold",
+  "walkFromSaddle": 31
+}

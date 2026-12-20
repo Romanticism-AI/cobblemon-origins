@@ -1,0 +1,107 @@
+realm	family	level	district	niche	temperament	source
+Articuno	F001	5	Hangingwater Cirque	Exposed moraine rubble	defensive	proposal
+Articuno	F002	1	Shelterwood Basin	Padded sheltered meadow	passive	proposal
+Articuno	F003	2	Shelterwood Basin	Slow meltwater fishing pocket	passive	proposal
+Articuno	F004	1	Shelterwood Basin	Open lower spruce fringe	skittish	proposal
+Articuno	F005	3	Shelterwood Basin	Lower Meltwater Pocket fishing	defensive	fishing_candidate
+Articuno	F006	1	Shelterwood Basin	Rock-root forage under canopy	defensive	proposal
+Articuno	F007	3	Moraine Intake	Hushstone Fold	skittish	survey
+Articuno	F008	6	Iceglass Relay	Split-Ice Wash	defensive	survey
+Articuno	F009	5	Hangingwater Cirque	Fast lower meltwater riffles	defensive	proposal
+Articuno	F010	2	Shelterwood Basin	Frostpine Echo Ledge	passive	survey
+Articuno	F011	1	Shelterwood Basin	East Hollow Calcite Bench	passive	survey
+Articuno	F012	8	Whiteout Roost	Deep glacial tarn margin	defensive	proposal
+Articuno	F013	4	Hangingwater Cirque	Kettlecut Spruce Lee	defensive	survey
+Articuno	F014	7	Iceglass Relay	Abandoned sheltered lamp niches	defensive	proposal
+Articuno	F015	9	Whiteout Roost	Secluded glacier-wall cavities	aggressive	proposal
+Articuno	F016	3	Moraine Intake	Stable shallow glacial shore	defensive	proposal
+Articuno	F017	4	Hangingwater Cirque	Shallow coldwater pebble bank	defensive	proposal
+Articuno	F018	7	Iceglass Relay	Protected moss and snow transition	skittish	proposal
+Articuno	F019	7	Iceglass Relay	Windward ice-free crags	defensive	proposal
+Articuno	F020	7	Iceglass Relay	Cold low beach and water entry	passive	proposal
+Articuno	F021	7	Iceglass Relay	Stone submerged at coldwater edge	defensive	proposal
+Articuno	F022	10	Whiteout Roost	Exposed broken ice shelters	aggressive	proposal
+Articuno	F023	5	Iceglass Relay	Snowcap Terrace	passive	survey
+Articuno	F024	8	Whiteout Roost	Whiteout Calcite Lee	defensive	survey
+Articuno	F025	5	Hangingwater Cirque	Gently sloping snowy lake margin	passive	proposal
+Articuno	F026	4	Hangingwater Cirque	Dry bank beside slow pool	defensive	proposal
+Articuno	F027	3	Moraine Intake	Stillwing–Moraine tuff shoulder	skittish	survey
+Articuno	F028	3	Shelterwood Basin	Frostpine Hollow	defensive	survey
+Articuno	F029	2	Shelterwood Basin	Sheltered warm spruce roots	passive	proposal
+Articuno	F030	8	Whiteout Roost	Stable frozen seep	defensive	proposal
+Articuno	F031	5	Hangingwater Cirque	Shadowed conifer margin	skittish	proposal
+Articuno	F032	6	Iceglass Relay	High dry cave mouth	aggressive	proposal
+Articuno	F087	4	Hangingwater Cirque	Cold decomposing spruce trunks	defensive	proposal
+Articuno	F088	2	Shelterwood Basin	Shallow vegetated meltwater pool	skittish	proposal
+Articuno	F089	10	Whiteout Roost	Deep channeled moraine floor	aggressive	proposal
+Zapdos	F001	8	Thunderhead Divide	Gustbreak Basalt Shoulder	defensive	survey
+Zapdos	F002	1	Stormlee approaches	Soft dry lee meadow	passive	proposal
+Zapdos	F003	2	Rushwater Flats	Quiet fishing backwater	passive	proposal
+Zapdos	F004	2	Rushwater Flats	Leegrass opening	skittish	survey
+Zapdos	F005	3	Reedlock Fen	Sheltered marsh bank	defensive	proposal
+Zapdos	F006	7	Thunderhead Divide	Gustbreak Moss Lee	defensive	survey
+Zapdos	F033	4	Reedglass Sluice	Reedglass Fracture Lee	defensive	survey
+Zapdos	F034	10	Thunderhead Divide	Magnetic rock faults	defensive	proposal
+Zapdos	F035	1	Stormlee approaches	Flowered lee grass	passive	proposal
+Zapdos	F036	4	Reedglass Sluice	Drained sunny fen edge	defensive	proposal
+Zapdos	F037	4	Reedglass Sluice	Low broadleaf canopy	passive	proposal
+Zapdos	F038	2	Rushwater Flats	Verdant drained meadow	passive	proposal
+Zapdos	F039	7	Thunderhead Divide	Mud margin under cover	aggressive	proposal
+Zapdos	F040	10	Thunderhead Divide	Sheltered storm-worn ruins	skittish	proposal
+Zapdos	F041	7	Thunderhead Divide	Quiet disused shelter	defensive	proposal
+Zapdos	F042	5	Fulgar Runworks	Open hedge and reed edge	skittish	proposal
+Zapdos	F043	8	Thunderhead Divide	Unoccupied dark drainage cavity	aggressive	proposal
+Zapdos	F044	4	Reedglass Sluice	Dry roots near wetland bank	defensive	proposal
+Zapdos	F045	2	Rushwater Flats	Still shallow vegetated basin	passive	proposal
+Zapdos	F046	5	Fulgar Runworks	Firm stony training flats	defensive	proposal
+Zapdos	F047	6	Fulgar Runworks	Fulgar High Haul Brow	defensive	survey
+Zapdos	F048	7	Thunderhead Divide	Dry grazing meadow	passive	proposal
+Zapdos	F049	4	Reedglass Sluice	Moist shaded grass	passive	proposal
+Zapdos	F050	1	Stormlee approaches	Protected tall grass	skittish	proposal
+Zapdos	F051	7	Thunderhead Divide	Firm ridge lookout	defensive	proposal
+Zapdos	F052	9	Thunderhead Divide	Thunderhead Scree Perch	defensive	survey
+Zapdos	F053	5	Reedglass Sluice	Open lower forest canopy	skittish	proposal
+Zapdos	F054	8	Thunderhead Divide	Dry tall grass below ridge	aggressive	proposal
+Zapdos	F055	5	Reedglass Sluice	Dense leaf litter	passive	proposal
+Zapdos	F056	7	Thunderhead Divide	Dry grass beside basalt rise	defensive	proposal
+Zapdos	F057	2	Rushwater Flats	Decaying logs at marsh margin	passive	proposal
+Zapdos	F058	8	Thunderhead Divide	Quiet lee stone pockets	skittish	proposal
+Zapdos	F059	2	Rushwater Flats	Rushwater Flats aggressive perch	aggressive	survey
+Zapdos	F060	4	Reedglass Sluice	Ridge-facing flight fringe	defensive	proposal
+Zapdos	F061	6	Fulgar Runworks	Shallow-rooted firm green bank	defensive	proposal
+Zapdos	F062	3	Reedlock Fen	Bramble-rich dry understory	defensive	proposal
+Zapdos	F087	6	Fulgar Runworks	Decaying wetland wood	defensive	proposal
+Zapdos	F088	3	Reedlock Fen	Slow shallow marsh pool	skittish	proposal
+Zapdos	F090	3	Reedlock Fen	Soft clay edge with covered burrows	skittish	rejected_prior_site
+Moltres	F001	8	Kilnward Switchbacks	Slagveil Blackstone Talus	defensive	survey
+Moltres	F002	1	Emberwell approaches	Sheltered oasis meadow	passive	proposal
+Moltres	F003	2	Scoria Foothills	Cool cistern outflow fishing	passive	proposal
+Moltres	F004	2	Scoria Foothills	Lower scrub verge	skittish	proposal
+Moltres	F005	4	Redwash Quarry	Cooled spring outside hot basin	defensive	proposal
+Moltres	F006	1	Scoria Foothills	Split Weir Silt Verge	defensive	survey
+Moltres	F063	6	Blackglass Hoist	Broken volcanic ledge	defensive	proposal
+Moltres	F064	9	Kilnward Switchbacks	Rocky rise with dry retreat	defensive	proposal
+Moltres	F065	4	Redwash Quarry	Sheltered warm stone ledges	defensive	proposal
+Moltres	F066	2	Scoria Foothills	Oasis shrub fringe	passive	proposal
+Moltres	F067	5	Blackglass Hoist	Haul Basin Ash Lee	skittish	survey
+Moltres	F068	10	Ashen Crown	Deep shaded dry fissure	aggressive	proposal
+Moltres	F069	5	Redwash Quarry	Loose stone and dry cave apron	defensive	proposal
+Moltres	F070	3	Scoria Foothills	Open ash shelf with warm crevices	aggressive	rejected_prior_site
+Moltres	F071	4	Redwash Quarry	Warm dry basin with clear floor	defensive	proposal
+Moltres	F072	8	Kilnward Switchbacks	Dry eroded gully burrow	aggressive	proposal
+Moltres	F073	5	Blackglass Hoist	Open warm terrace	defensive	proposal
+Moltres	F074	1	Emberwell approaches	Protected cool cistern garden	passive	proposal
+Moltres	F075	7	Kilnward Switchbacks	Kilnward Rim Lee	aggressive	survey
+Moltres	F076	7	Kilnward Switchbacks	Exposed mineral scree	defensive	proposal
+Moltres	F077	7	Kilnward Switchbacks	Salt mineral seep	passive	proposal
+Moltres	F078	2	Scoria Foothills	Ember Scrape	defensive	survey
+Moltres	F079	4	Redwash Quarry	Protected irrigation soil	passive	proposal
+Moltres	F080	6	Blackglass Hoist	Wide connected ash meadow	defensive	proposal
+Moltres	F081	3	Scoria Foothills	Outwash Basalt Shoulder	defensive	survey
+Moltres	F082	5	Redwash Quarry	Dry sandy drainage bank	aggressive	proposal
+Moltres	F083	3	Cinderline Quarry	Splitbasalt Run	defensive	survey
+Moltres	F084	2	Scoria Foothills	Warm lower scrub	passive	proposal
+Moltres	F085	8	Kilnward Switchbacks	Stable ash depression	aggressive	proposal
+Moltres	F086	7	Kilnward Switchbacks	Embercrust Lee	skittish	survey
+Moltres	F089	10	Ashen Crown	Deep rocky heat-cut tunnel	aggressive	proposal
+Moltres	F090	2	Scoria Foothills	Soft ash bank and dry burrows	skittish	proposal

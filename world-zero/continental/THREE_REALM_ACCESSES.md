@@ -29,3 +29,14 @@ Exact output SHA256 9c92ff138be8f53ef6c458b08ecd61a4ead00ec43067d2c323bfe422029f
 Neither the historic Twelve Fields world nor a production save is changed.
 Unfinished cut slopes remain visually held. The separate second Articuno
 connection and later local Moltres habitat are not silently bundled.
+
+The explicitly selected `--articuno-two-ties` sibling adds the independent
+Iceglass West Fan, increasing the three-realm comparison to 3,608,305 top
+columns. It is the four-access variant: 206 new seam columns and 2,748
+solid voxels, with 52 region members untouched and the original 42 signed
+distances independently exact. Native Mojang reader:
+16,309 chunks / 33,911 sections / 45,770,166 blocks.
+See [four-access receipt](../qa/evidence/Four-Realm-Accesses-Offline.json).
+SHA256 bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a.
+The atlas HTML previously delivered remains deliberately tied to the
+three-access comparison, not silently substituted. No installation.

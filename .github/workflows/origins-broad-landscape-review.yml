@@ -12,6 +12,12 @@ on:
       - 'world-zero/qa/verify_detached_substrate*.py'
       - 'world-zero/qa/compose_substrate_tie_review.py'
       - 'world-zero/qa/verify_east_thunderhead_tie_in.py'
+      - 'world-zero/continental/compose_realm_accesses.py'
+      - 'world-zero/continental/iceglass_*'
+      - 'world-zero/continental/rhyolite_*'
+      - 'world-zero/continental/zapdos_ecological_surface.py'
+      - 'world-zero/atlas/realm_access_atlas*'
+      - 'world-zero/qa/compact_realm_access_routes.py'
       - 'world-zero/zapdos/thunderhead_lee_catchment.py'
       - 'world-zero/zapdos/thunderhead_lee_material_v2.py'
       - 'world-zero/wildlife/calving_habitats.py'
@@ -151,6 +157,11 @@ jobs:
           python3 -B world-zero/continental/compose_realm_accesses.py "$PARENT" "$B/three-substrates-codec.zip" "$B/articuno-sill.zip" "$B/three-substrates-tie.zip" "$B/rhyolite-full.zip" "$B/release/Late-Three-Realm-Routes.json" "$B/three-accesses.zip" "$B/release/Three-Realm-Accesses-Proof.json"
           echo "9c92ff138be8f53ef6c458b08ecd61a4ead00ec43067d2c323bfe422029fa5ee  $B/three-accesses.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/three-accesses.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Three-Accesses-Decode.txt"
+          python3 -B world-zero/continental/iceglass_west_fan.py --first "$B/articuno-sill.zip" --late "$PARENT" --out "$B/articuno-two-ties.zip" > "$B/release/Iceglass-West-Fan-Source.json"
+          python3 -B world-zero/continental/test_iceglass_west_fan.py --first "$B/articuno-sill.zip" --late "$PARENT"
+          python3 -B world-zero/continental/compose_realm_accesses.py "$PARENT" "$B/three-substrates-codec.zip" "$B/articuno-two-ties.zip" "$B/three-substrates-tie.zip" "$B/rhyolite-full.zip" "$B/release/Late-Three-Realm-Routes.json" "$B/four-accesses.zip" "$B/release/Four-Realm-Accesses-Proof.json" --articuno-two-ties
+          echo "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a  $B/four-accesses.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/four-accesses.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Four-Accesses-Decode.txt"
           python3 -B world-zero/continental/embercrust_lee.py "$B/rhyolite-local.zip" "$M" "$B/catalog.json" "$B/cobblemon.jar" "$B/embercrust.zip" --codec "$B/embercrust-codec.zip"
           python3 -B world-zero/continental/test_embercrust_lee.py "$B/rhyolite-local.zip" "$B/embercrust.zip"
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/embercrust-codec.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Embercrust-Decode.txt"
@@ -158,6 +169,7 @@ jobs:
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"
           echo "30c73b1c5da787909b2f73340419fdf13b9def88  $B/client.jar" | sha1sum -c -
+          python3 -B world-zero/atlas/realm_access_atlas.py --old "$PARENT" --new "$B/three-accesses.zip" --client "$B/client.jar" --routes "$B/release/Late-Three-Realm-Routes.json" --mask "$M" --out "$B/release/ORIGINS-Atlas-Tres-Reinos.html"
           python3 -B world-zero/atlas/combined_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Combined-Route-Review.json" --out "$B/release/ORIGINS-Combined-Native-Atlas.html"
           python3 -B world-zero/atlas/extended_resource_markers.py "$B" "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Extended-Atlas-Resource-Witnesses.json"
           python3 -B world-zero/atlas/extended_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Extended-Scoria-Material-V2-Routes.json" --footprint "$B/release/Extended-Scoria-Material-V2-Footprint.json" --mask "$M" --out "$B/release/ORIGINS-Atlas-Extended-Scoria-V2.html" --material-v2 --resources "$B/release/Extended-Atlas-Resource-Witnesses.json"

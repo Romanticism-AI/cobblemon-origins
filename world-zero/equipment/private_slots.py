@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal, Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 import re
 import sqlite3
 from contextlib import contextmanager
@@ -28,6 +28,7 @@ class OwnedItem:
     # Supplied by the trusted item authority's catalog definition, never from a client item tag.
     family: str | None = None
     species: str | None = None
+    grade: int | None = None
 
 
 @dataclass(frozen=True)
@@ -87,12 +88,13 @@ SPECIES = r'cobblemon:[a-z0-9_]{1,48}'
 class _EquipmentSlots:
     """Trusted-server primitive; calls and provider results are never accepted from a client."""
 
-    def __init__(self, path: Path, authority: _Authority):
+    def __init__(self, path: Path, authority: _Authority, *, signature_pilot=None):
         # Host supplies its own dedicated DB directory; this module never handles profile/inventory files.
         if not isinstance(path, Path) or path.is_symlink() or authority is None:
             raise Refused('missing private storage or trusted authority')
         self._db = sqlite3.connect(path, isolation_level=None)
         self._authority = authority
+        self._signature_pilot = signature_pilot
         slots = ', '.join(repr(slot) for slot in SLOTS)
         try:
             with self._txn():
@@ -132,11 +134,20 @@ class _EquipmentSlots:
                 or item.slot_kind != SLOTS[slot] or not _text(item.item_key, ITEM)
                 or not _text(item.identity_evidence, PIN)):
             raise Refused('unverified item identity, ownership, or slot kind')
-        if item.family is None and item.species is None:
-            return item, None
-        if not _text(item.family, FAMILY) or not _text(item.species, SPECIES):
-            raise Refused('unreviewed signature gear family or species')
-        proof = self._authority.signature_eligibility(item)
+        # The reserved pilot namespace may never fall back to generic legacy signatures,
+        # including an attempt to remove the expected family/grade from an instance.
+        if item.item_key.startswith('origins_signature:'):
+            if self._signature_pilot is None:
+                raise Refused('pilot signature authority is off')
+            proof=self._signature_pilot.verify(item)
+            if self._authority.owned_item(owner,instance)!=item:
+                raise Refused('issued item changed during signature verification')
+        else:
+            if item.family is None and item.species is None:
+                return item, None
+            if not _text(item.family, FAMILY) or not _text(item.species, SPECIES):
+                raise Refused('unreviewed signature gear family or species')
+            proof = self._authority.signature_eligibility(item)
         if (not isinstance(proof, SignatureEvidence)
                 or (proof.owner, proof.instance, proof.item_key, proof.family, proof.species)
                 != (owner, instance, item.item_key, item.family, item.species)
@@ -181,6 +192,36 @@ class _EquipmentSlots:
                 self._db.execute('DELETE FROM equipment_slots_v1 WHERE owner=? AND slot=?',(own,slot))
             self._db.execute('INSERT INTO equipment_requests_v1 VALUES(?,?,?,?,?)',(rid,*intent))
         return 'applied'
+
+    def reconcile_pilot_revocation(self, owner: UUID, slot: str, instance: UUID, equip_request: UUID) -> bool:
+        """Trusted host's exact-generation reconciliation, not an externally callable command.
+
+        No current authority or a stale handle is a no-op. Confirmed revocation
+        atomically clears only this recorded intent; no native inventory is changed.
+        """
+        if self._signature_pilot is None or slot not in SLOTS:
+            return False
+        own,iid,generation=_uuid(owner),_uuid(instance),_uuid(equip_request)
+        with self._txn():
+            row=self._db.execute(
+                """SELECT s.item_key,s.identity_evidence,h.id,h.action,h.instance FROM equipment_slots_v1 s
+                   JOIN equipment_requests_v1 h ON h.owner=s.owner AND h.slot=s.slot
+                   WHERE s.owner=? AND s.slot=? AND s.instance=?
+                   ORDER BY h.rowid DESC LIMIT 1""",(own,slot,iid)).fetchone()
+            if row is None or row[2:]!=(generation,'equip',iid) or not row[0].startswith('origins_signature:'):
+                return False
+            try:
+                revoked=self._signature_pilot.revoked(owner,instance,row[0],row[1])
+            except Exception:
+                # A timeout, unknown authorization or malformed provider reply is not a durable revoke.
+                return False
+            if revoked is not True:
+                return False
+            self._db.execute('DELETE FROM equipment_slots_v1 WHERE owner=? AND slot=? AND instance=?',
+                             (own,slot,iid))
+            self._db.execute('INSERT INTO equipment_requests_v1 VALUES(?,?,?,?,?)',
+                             (uuid4().hex,own,'unequip',slot,iid))
+            return True
 
     def snapshot(self, owner: UUID) -> tuple[SlotBinding, ...]:
         """Read stored intentions, not live ownership or authority to use an effect."""

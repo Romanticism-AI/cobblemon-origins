@@ -1,0 +1,289 @@
+{
+  "areaColumns": 3716,
+  "baseForm": "Psychic",
+  "candidateRegion": "3c4232c6556f35e41096f9fed4dac397efaa8cff067be8719dc7c179a52e2bd0",
+  "candidateZIP": "b5ca11c65c5619e6453b5968c8acf8c470a1f77755c9d03e5c8c9b059563718f",
+  "cover": [
+    -1966,
+    94,
+    -619
+  ],
+  "defaultOff": true,
+  "dryRoadToStand": 26,
+  "eyeDistance": 8.269,
+  "family": "F007",
+  "gate": false,
+  "host": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "huntBed": [
+    -1956,
+    88,
+    -611
+  ],
+  "huntStand": [
+    -1953,
+    90,
+    -618
+  ],
+  "installed": false,
+  "levelProposal": 3,
+  "materialColumns": {
+    "andesite": 1726,
+    "calcite": 363,
+    "packed_ice": 8,
+    "snow_block": 454,
+    "stone": 822,
+    "tuff": 343
+  },
+  "nativeClient": false,
+  "nativeCrossings": [
+    [
+      [
+        -1951,
+        91,
+        -642
+      ],
+      [
+        -1951,
+        91,
+        -641
+      ]
+    ]
+  ],
+  "newBlocks": 57407,
+  "newSpawns": false,
+  "officialReadback": {
+    "chunks": 449,
+    "dryBlocks": 1522853,
+    "sections": 1204
+  },
+  "oldRoute": {
+    "allOriginalPathsPreservedByOneSoleSeam": true,
+    "chinglingDirectToMoraine": 1977,
+    "chinglingToHunt": 1015,
+    "chinglingToRoad": 989,
+    "huntToMoraine": 1014,
+    "noWaypointGate": true,
+    "roadToMoraine": 988
+  },
+  "previousStances": 83885,
+  "reachableGround": 3593,
+  "regroup": [
+    [
+      -1953,
+      90,
+      -618
+    ],
+    [
+      -1954,
+      90,
+      -618
+    ],
+    [
+      -1955,
+      91,
+      -618
+    ],
+    [
+      -1956,
+      91,
+      -618
+    ],
+    [
+      -1957,
+      91,
+      -618
+    ],
+    [
+      -1957,
+      91,
+      -619
+    ],
+    [
+      -1958,
+      92,
+      -619
+    ],
+    [
+      -1959,
+      92,
+      -619
+    ],
+    [
+      -1959,
+      92,
+      -620
+    ],
+    [
+      -1960,
+      92,
+      -620
+    ],
+    [
+      -1961,
+      92,
+      -620
+    ],
+    [
+      -1962,
+      93,
+      -620
+    ],
+    [
+      -1963,
+      93,
+      -620
+    ],
+    [
+      -1964,
+      93,
+      -620
+    ],
+    [
+      -1965,
+      93,
+      -620
+    ],
+    [
+      -1966,
+      94,
+      -620
+    ],
+    [
+      -1967,
+      94,
+      -620
+    ]
+  ],
+  "regroupSteps": 16,
+  "reward": false,
+  "role": "Mage",
+  "roleApproval": "user_approved",
+  "schema": "origins/hushstone-fold-offline/1",
+  "serverStarted": false,
+  "shelter": "calcite bench in a quiet crossed glacial fold",
+  "sourceRegion": "c9e01edb61e79c5fa278859fc037afd2da78e38cdd8e474585e44cc70f94319d",
+  "species": "Abra",
+  "stockEyeProof": {
+    "cropXZ": [
+      -2003,
+      -655,
+      -1919,
+      -563
+    ],
+    "images": {
+      "from-moraine-road-after.png": {
+        "aim": [
+          -1964.5,
+          106,
+          -588.5
+        ],
+        "eyes": [
+          -1950.5,
+          92.62,
+          -641.5
+        ],
+        "feet": [
+          -1951,
+          91,
+          -642
+        ],
+        "nativeFaces": 25803,
+        "sha256": "0bf6120522f26314b9d906c862f97608f114cb849d285a42976834b7051d70ce",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "from-moraine-road-before.png": {
+        "aim": [
+          -1964.5,
+          106,
+          -588.5
+        ],
+        "eyes": [
+          -1950.5,
+          92.62,
+          -641.5
+        ],
+        "feet": [
+          -1951,
+          91,
+          -642
+        ],
+        "nativeFaces": 3063,
+        "sha256": "4ae053803ce24fe94c1593cdb5c3fe9f2ef577fb7979a39931675a826779c349",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "quiet-crystal-bed-after.png": {
+        "aim": [
+          -1955.5,
+          89,
+          -610.5
+        ],
+        "eyes": [
+          -1952.5,
+          91.62,
+          -617.5
+        ],
+        "feet": [
+          -1953,
+          90,
+          -618
+        ],
+        "nativeFaces": 25803,
+        "sha256": "eb3af68f338901a2301a7464b7a58f8212927f367e64c0c9f555e3c861bf49aa",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "regroup-behind-scarp-after.png": {
+        "aim": [
+          -1984.5,
+          100,
+          -590.5
+        ],
+        "eyes": [
+          -1966.5,
+          95.62,
+          -619.5
+        ],
+        "feet": [
+          -1967,
+          94,
+          -620
+        ],
+        "nativeFaces": 25803,
+        "sha256": "96eb403f32e91c20751a1746656ee07a387ae86f7f7e75ab9e6358fcf2c42273",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false,
+    "newRegion": "3c4232c6556f35e41096f9fed4dac397efaa8cff067be8719dc7c179a52e2bd0",
+    "officialClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "oldRegion": "c9e01edb61e79c5fa278859fc037afd2da78e38cdd8e474585e44cc70f94319d",
+    "sameMatchedCamera": true
+  },
+  "visualNotes": "The two pale strata converge into a visible narrow lee where the calm floor has room to stand. Upper surfaces still read broad and nearly monochrome; not final realm visual acceptance.",
+  "visualStatus": "review_only_visual_hold"
+}

@@ -18,6 +18,7 @@ SIBLINGS={
     'zapdos':('144e073490947cb3201c1aead6144bacbcf89ab35c53e789961aa91a576a0657','region/r.4.-2.mca',33,462),
     'moltres':('26138fcd4b795c13fc9f1b1ba4c0520f87301289c43fca59289cd219c0857d3f','region/r.-2.4.mca',52,677),
 }
+ARTICUNO_TWO_TIES=('5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6','region/r.-4.-4.mca',121,1609)
 REFERENCE='bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93'
 
 def digest(raw):return sha256(raw).hexdigest()
@@ -36,13 +37,15 @@ def manifest(container):
     req(sum(s['dry_blocks'] for s in m['regions'].values())==m['dry_blocks'],'Dry block total disagreement')
     return m
 
-def compose(parent,candidates,out):
+def compose(parent,candidates,out,articuno_two=False):
     check(parent,PARENT)
     req(set(candidates)==set(SIBLINGS),'Exactly three separately reviewed access archives required')
     modified={}; proof={}
     with ZipFile(parent) as base:
         initial=manifest(base)
-        for realm,(pin,region,columns,voxels) in SIBLINGS.items():
+        variants=dict(SIBLINGS)
+        if articuno_two:variants['articuno']=ARTICUNO_TWO_TIES
+        for realm,(pin,region,columns,voxels) in variants.items():
             path=candidates[realm];check(path,pin)
             with ZipFile(path) as child:
                 state=manifest(child)
@@ -82,6 +85,7 @@ def verify_routes(old,candidate,reference,expected):
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for n in ('old','parent','articuno','zapdos','moltres','reference','out','proof'):p.add_argument(n,type=Path)
-    a=p.parse_args();result=compose(a.parent,{r:getattr(a,r) for r in SIBLINGS},a.out)
+    p.add_argument('--articuno-two-ties',action='store_true')
+    a=p.parse_args();result=compose(a.parent,{r:getattr(a,r) for r in SIBLINGS},a.out,a.articuno_two_ties)
     result['routeProof']=verify_routes(a.old,a.out,a.reference,result['sha256'])
     with a.proof.open('x') as output:json.dump(result,output,sort_keys=True,indent=2);output.write('\n')

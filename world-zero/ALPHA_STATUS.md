@@ -46,7 +46,8 @@ See [detached realm submissions](continental/DETACHED_REALM_SUBSTRATES.md),
 [Iceglass](continental/ICEGLASS_MORAINE_SILL.md) and
 [Rhyolite](continental/RHYOLITE_SADDLE.md). The root verified the
 Zapdos Galespine connection to 806,933 of its 807,366 newly added top
-columns; the Articuno Iceglass sill opens 656,837 of 875,941. The full
+columns; the Articuno Iceglass sill opens 656,837 of 875,941; its separate West Fan now
+connects 211,177 more, totaling 868,014. The full
 [three-access union](continental/THREE_REALM_ACCESSES.md) preserved all 42 signed distances;
 Moltres Rhyolite connects all 855,477 new top columns.
 These dry-support graphs are not native client walks, nor is this land
@@ -62,7 +63,17 @@ and recovery playtests are indispensable. The
 now has 153 native codec-roundtripped descriptors; 13 species remain
 proposal-only. [Three signature recipe plans](economy/OPTIONAL-SIGNATURE-RECIPES.md)
 use exact registry keys and offer common-only or rare substitution without
-gating progression. Settlement and actual equipment remain unimplemented.
+gating progression. Settlement and actual equipment remain unimplemented. [Ten-slot equipment](equipment/PILOT_SIGNATURE_ADMISSION.md)
+now has guarded pilot admission and generation-specific revocation.
+[Guardian](combat/GUARDIAN_STARTER_CANDIDATE.md) has a separate six-role
+enrollment candidate with five skill intents/eight modifiers and durable
+saved-clock journal. No actual authenticated Guardian combat/equip is
+available. [Craft XP](economy/CRAFTING-PROFESSION-LEVELS.md) adds three
+profession level curves after exact successful paid workshop operations.
+[Primary hunt cohorts](wildlife/HUNT_COHORT_PLACEMENT.md) preserve the 90
+root identities across 106 realm ecology proposals; most are not
+physically sited. Actual drops remain closed; [synthetic save persistence](wildlife/SYNTHETIC_DROP_PERSISTENCE.md)
+verified atomic binary NBT and stock codecs only.
 
 ### Current integration checks
 

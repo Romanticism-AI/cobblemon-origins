@@ -1,0 +1,109 @@
+{
+  "access": {
+    "allOtherRegionAndChunkBytesMatch": true,
+    "archive": "b24e016d37e6d3836f200a092e0f5d2453464c45a4ba98ed507d6542d9acdeb8",
+    "campaignWaypoints": 21,
+    "changedSignedWaypoints": [],
+    "directFullAuditorRerunCompleted": false,
+    "exactSolidCoordinateMasksMatch": true,
+    "feetGraphOnly": true,
+    "firstLandingFromIceglassEdges": 291,
+    "inlandRetreat": [
+      -1675,
+      85,
+      -1966
+    ],
+    "inlandToWorkEdges": 19,
+    "lookToWorkEdges": 13,
+    "materialOnlyChunksDiffer": 3,
+    "originalAuditedMaterialReference": "ba25b7aaa32729b4bc782f92525ac082f6649ff3b40f7235ccdda2f4ea7842ca",
+    "proofMode": "full 21-waypoint audit on same solid-coordinate geometry, then independent whole-archive shape equivalence",
+    "runtimeVerified": false,
+    "verifiedClientUse": false,
+    "westLandingFromIceglassEdges": 257,
+    "westToFirstLookEdges": 128,
+    "westToWorkEdges": 141,
+    "workFaceFromIceglassEdges": 398,
+    "workToInlandRetreatEdges": 19,
+    "workToWestReturnEdges": 141
+  },
+  "deterministicReplayTests": 3,
+  "geometry": {
+    "archive": "b24e016d37e6d3836f200a092e0f5d2453464c45a4ba98ed507d6542d9acdeb8",
+    "changedRegion": "region/r.-4.-4.mca",
+    "dryBlocks": 45790960,
+    "economyReference": {
+      "accessTool": "Moraine Pick (Tier II)",
+      "existingSink": "Frostiron Brace",
+      "profession": "Miner",
+      "prospectMaterial": "Frostiron Ore",
+      "refinedMaterial": "Frostiron Ingot"
+    },
+    "faceBlock": "minecraft:terracotta",
+    "firstHitBothEyes": true,
+    "lookFeet": [
+      -1683,
+      85,
+      -1964
+    ],
+    "nativeChunks": 16317,
+    "newColumns": 1156,
+    "newRegion": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+    "newVoxels": 21933,
+    "nodesInstalled": false,
+    "oldRegion": "8bf35a28b4229292ed97c78cd63369461afa424581a9ff2d4c586891dc27a06e",
+    "oppositeAimRejected": true,
+    "parentTwoSills": "5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6",
+    "priorOccupiedColumnsChanged": 0,
+    "rockCapMaterials": {
+      "andesite": 601,
+      "calcite": 101,
+      "cobbled_deepslate": 76,
+      "tuff": 378
+    },
+    "runtimeActivated": false,
+    "runtimeVerified": false,
+    "touchedChunks": 12,
+    "unchangedRegions": 54,
+    "untouchedSignedTiePackets": 6,
+    "visibleInertFace": [
+      -1694,
+      86,
+      -1967
+    ],
+    "visualApproval": false,
+    "workFeet": [
+      -1693,
+      84,
+      -1967
+    ]
+  },
+  "independentLocalAccess": {
+    "new": 122,
+    "old": 122,
+    "oldDryRetreatHeld": true,
+    "refinedCollisionMasksIdenticalToFirstMaterialPass": true,
+    "westToLook": 128,
+    "westToWork": 141,
+    "workToRetreat": 19,
+    "workToWest": 141
+  },
+  "officialOfflineReader": {
+    "chunks": 16317,
+    "dryBlocks": 45790960,
+    "regions": 55,
+    "sections": 33932,
+    "version": "Mojang Java 1.21.1"
+  },
+  "stockEyeReview": {
+    "clientScreenshot": false,
+    "imageSha256": "192ef9791304a5dd26720e7967893150d794fc1d79b9c87140c432130f2cfc8c",
+    "inertSeamVisible": true,
+    "newDryAdvanceCoverage": 0.7942,
+    "retainedEyeTerrainRaysBeforeAfter": [
+      0,
+      0.6274
+    ],
+    "visualHold": "rust fracture is legible; approach floor and surrounding rock still sparse"
+  }
+}
