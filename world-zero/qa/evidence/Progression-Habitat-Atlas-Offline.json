@@ -1,0 +1,27 @@
+{
+  "accessMarkers": 23,
+  "allSelectableDestinations": 44,
+  "artifactSha256": "6c307b3e3a17926210dc433c4598f745e404ee53ee281746f975e06c64caacea",
+  "correctedCroagunkDesignLevel": 7,
+  "desktopCanvasSimulatedDOM": true,
+  "liveChromiumVerified": false,
+  "maxTileColumns": 243642,
+  "mobileCanvasSimulatedDOM": true,
+  "modeColumns": {
+    "new": 3645449,
+    "old": 1069315
+  },
+  "nativeClient": false,
+  "nativeVisualApproval": false,
+  "newHuntMarkers": 6,
+  "realmCounts": {
+    "articuno": 1254686,
+    "moltres": 1201188,
+    "neutral": 17946,
+    "zapdos": 1171629
+  },
+  "regionTiles": 55,
+  "sourceGeometry": "c8ac6cbd83bf13f122790eb24455bedd9651be2757a428057105cdf989ddbe60",
+  "visualApproval": false,
+  "waypoints": 21
+}

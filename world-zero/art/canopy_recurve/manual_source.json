@@ -1,0 +1,638 @@
+{
+  "parts": [
+    [
+      "Short central solid red ash core",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        8.6,
+        6.38,
+        7.55
+      ],
+      [
+        9.63,
+        9.53,
+        8.48
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Mid-bow ivory perch grip",
+      "Ivory wrapped central perch section",
+      "ivory",
+      [
+        8.43,
+        6.79,
+        7.35
+      ],
+      [
+        9.76,
+        9.18,
+        8.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bottom collar red trimmed wood",
+      "Ivory wrapped central perch section",
+      "rim",
+      [
+        8.42,
+        6.47,
+        7.34
+      ],
+      [
+        9.76,
+        6.94,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top collar upper red wood",
+      "Ivory wrapped central perch section",
+      "rim",
+      [
+        8.43,
+        9.03,
+        7.34
+      ],
+      [
+        9.76,
+        9.53,
+        8.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Low green return inset",
+      "Ivory wrapped central perch section",
+      "green",
+      [
+        8.42,
+        8.78,
+        8.55
+      ],
+      [
+        9.27,
+        9.28,
+        8.87
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper shallow strong limb elbow",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        8.5,
+        8.97,
+        7.55
+      ],
+      [
+        9.36,
+        11.2,
+        8.47
+      ],
+      22.5,
+      [
+        8.96,
+        10.14,
+        8
+      ]
+    ],
+    [
+      "Short upper limb turned branch",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        7.43,
+        10.59,
+        7.58
+      ],
+      [
+        8.32,
+        12.2,
+        8.42
+      ],
+      45,
+      [
+        7.93,
+        11.42,
+        8
+      ]
+    ],
+    [
+      "Inward upper elbow recurves to nock",
+      "Short recurved red canopy ash limbs",
+      "rim",
+      [
+        6.27,
+        11.61,
+        7.56
+      ],
+      [
+        7.47,
+        12.44,
+        8.46
+      ],
+      22.5,
+      [
+        6.81,
+        12.02,
+        8
+      ]
+    ],
+    [
+      "Upper reverse low nock arc",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        5.8,
+        11.51,
+        7.49
+      ],
+      [
+        6.61,
+        12.34,
+        8.5
+      ],
+      -22.5,
+      [
+        6.16,
+        11.93,
+        8
+      ]
+    ],
+    [
+      "Lower strong limb left elbow",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        8.46,
+        4.97,
+        7.57
+      ],
+      [
+        9.34,
+        7.06,
+        8.48
+      ],
+      -22.5,
+      [
+        8.91,
+        5.91,
+        8
+      ]
+    ],
+    [
+      "Lower outward ash shoulder",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        7.34,
+        3.9,
+        7.59
+      ],
+      [
+        8.26,
+        5.55,
+        8.4
+      ],
+      -45,
+      [
+        7.78,
+        4.78,
+        8
+      ]
+    ],
+    [
+      "Lower recurved branch inward",
+      "Short recurved red canopy ash limbs",
+      "rim",
+      [
+        6.23,
+        3.56,
+        7.59
+      ],
+      [
+        7.54,
+        4.46,
+        8.45
+      ],
+      -22.5,
+      [
+        6.84,
+        4.06,
+        8
+      ]
+    ],
+    [
+      "Lower reverse low nock arc",
+      "Short recurved red canopy ash limbs",
+      "wood",
+      [
+        5.83,
+        3.63,
+        7.5
+      ],
+      [
+        6.62,
+        4.53,
+        8.51
+      ],
+      22.5,
+      [
+        6.16,
+        4.1,
+        8
+      ]
+    ],
+    [
+      "Pale upper short horn cap",
+      "Short recurved red canopy ash limbs",
+      "ivory",
+      [
+        5.75,
+        11.55,
+        7.41
+      ],
+      [
+        6.15,
+        12.21,
+        8.55
+      ],
+      -22.5,
+      [
+        6.16,
+        11.93,
+        8
+      ]
+    ],
+    [
+      "Pale lower short horn cap",
+      "Short recurved red canopy ash limbs",
+      "ivory",
+      [
+        5.75,
+        3.7,
+        7.42
+      ],
+      [
+        6.15,
+        4.42,
+        8.57
+      ],
+      22.5,
+      [
+        6.16,
+        4.1,
+        8
+      ]
+    ],
+    [
+      "Lower tied string split loop",
+      "Stopped string at both nocks",
+      "cord",
+      [
+        5.92,
+        3.94,
+        7.66
+      ],
+      [
+        6.28,
+        4.53,
+        8.24
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper tied string split loop",
+      "Stopped string at both nocks",
+      "cord",
+      [
+        5.91,
+        11.51,
+        7.65
+      ],
+      [
+        6.27,
+        12.12,
+        8.24
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Middle taut wax line",
+      "Stopped string at both nocks",
+      "cord",
+      [
+        6.02,
+        4.27,
+        7.88
+      ],
+      [
+        6.16,
+        11.77,
+        8.05
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Dark single serving compact",
+      "Stopped string at both nocks",
+      "cord",
+      [
+        5.97,
+        7.31,
+        7.81
+      ],
+      [
+        6.22,
+        8.52,
+        8.13
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top green low-index dot",
+      "Ivory wrapped central perch section",
+      "green",
+      [
+        8.56,
+        9.09,
+        8.7
+      ],
+      [
+        8.88,
+        9.42,
+        8.94
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#50353e",
+      "#744a47",
+      "#a06a59",
+      "#bb8171",
+      "#d9a591"
+    ],
+    "rim": [
+      "#5e4147",
+      "#83564f",
+      "#a67562",
+      "#c69b80",
+      "#d9b39a"
+    ],
+    "ivory": [
+      "#8a7a6e",
+      "#af9d86",
+      "#cbb594",
+      "#e0c8a6",
+      "#f0dfbb"
+    ],
+    "green": [
+      "#465c4d",
+      "#60785a",
+      "#819575",
+      "#9eab83",
+      "#bac398"
+    ],
+    "cord": [
+      "#514250",
+      "#7a676a",
+      "#a29289",
+      "#c3b6a2",
+      "#dacabb"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ivory": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "green": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "cord": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        9,
+        13,
+        -31
+      ],
+      [
+        0.05,
+        0.19,
+        0
+      ],
+      1.08
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -42
+      ],
+      [
+        0,
+        2.08,
+        0
+      ],
+      0.59
+    ],
+    "fixed": [
+      [
+        -5,
+        159,
+        10
+      ],
+      [
+        0,
+        0.17,
+        0
+      ],
+      1.03
+    ],
+    "firstperson_righthand": [
+      [
+        16,
+        22,
+        -16
+      ],
+      [
+        0.63,
+        1.06,
+        0.12
+      ],
+      0.93
+    ],
+    "firstperson_lefthand": [
+      [
+        16,
+        -22,
+        16
+      ],
+      [
+        -0.63,
+        1.06,
+        0.12
+      ],
+      0.93
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.62,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.62,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F053",
+    "name": "Canopy Recurve",
+    "rows": [
+      "................",
+      "................",
+      ".........DD.....",
+      "........DrhD....",
+      "......Dk.DrD....",
+      ".....jk...hrD...",
+      "....jk....DWD...",
+      "...jk....DWLd...",
+      "..jk....DWLd....",
+      "..k....DhrD.....",
+      "..k...DhrD......",
+      "..kj.DhrD.......",
+      "..DhrhDD........",
+      "...DDD..........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "492f3c",
+      "d": "332d35",
+      "k": "9e8580",
+      "h": "b27669",
+      "r": "925647",
+      "W": "dfc7a3",
+      "L": "81926a",
+      "j": "665051"
+    }
+  }
+}

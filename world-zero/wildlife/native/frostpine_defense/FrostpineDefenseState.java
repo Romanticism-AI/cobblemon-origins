@@ -1,7 +1,7 @@
 package origins.frostpine.defense;
 
 /** One first-hit contact, never damage/target authority or a free-running hostility loop. */
-final class FrostpineDefenseState {
+public final class FrostpineDefenseState {
     private static final int WARNING_DELAY=8, CONTACT_LIMIT=60;
     private record Pre(int tick,Object victim,Object source,float hp){}
     private record Contact(int start,int last,Object victim,boolean warned){}
@@ -14,7 +14,7 @@ final class FrostpineDefenseState {
         if(tick>seen){pending=null;used=false;seen=tick;}
         return true;
     }
-    void before(int tick,Object victim,Object source,float hp,float amount,boolean exact){
+    public void before(int tick,Object victim,Object source,float hp,float amount,boolean exact){
         if(!time(tick)||victim==null||source==null)return;
         if(pending!=null){
             if(pending.victim==victim||pending.source==source)pending=null;
@@ -24,8 +24,8 @@ final class FrostpineDefenseState {
         used=true;
         pending=new Pre(tick,victim,source,hp);
     }
-    boolean tracks(int tick,Object victim){return time(tick)&&pending!=null&&pending.victim==victim;}
-    void after(int tick,Object victim,Object source,float hp,float base,float taken,boolean blocked,boolean exact){
+    public boolean tracks(int tick,Object victim){return time(tick)&&pending!=null&&pending.victim==victim;}
+    public void after(int tick,Object victim,Object source,float hp,float base,float taken,boolean blocked,boolean exact){
         if(!tracks(tick,victim))return;
         var start=pending;
         pending=null;
@@ -34,7 +34,7 @@ final class FrostpineDefenseState {
         if(delta>0&&delta<=taken+slack)contact=new Contact(tick,tick,victim,false);
     }
     /** No seam continuation after leaving sight/range/territory, a skipped tick or the fixed deadline. */
-    boolean endTick(int tick,Object victim,boolean continuouslyEligible){
+    public boolean endTick(int tick,Object victim,boolean continuouslyEligible){
         if(!time(tick))return false;
         var previous=contact;
         if(previous==null)return false;
@@ -48,8 +48,8 @@ final class FrostpineDefenseState {
         contact=new Contact(previous.start,tick,victim,previous.warned||cue);
         return cue;
     }
-    boolean hasContact(){return contact!=null;}
-    void cancel(int tick){if(time(tick))clear();}
+    public boolean hasContact(){return contact!=null;}
+    public void cancel(int tick){if(time(tick))clear();}
     private void clear(){pending=null;contact=null;used=true;}
     private static boolean positive(float f){return Float.isFinite(f)&&f>0;}
 }

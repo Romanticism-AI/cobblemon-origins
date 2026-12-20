@@ -111,7 +111,12 @@ verified atomic binary NBT and stock codecs only.
   all 10,103 earlier local stance distances remain exact, no other falls
   claimed fixed. V5 adds continuous exposure materials onto V4 (not V3),
   preserving all occupancy and prior recovery; revised stock-eye geology
-  stays held for far landform quality.
+  stays held for far landform quality. [Cinderthread Wash](continental/CINDERTHREAD_WASH.md)
+  is an L3 optional Ekans route mid-way between Scoria and Cinderline.
+  Combined native 16,480 chunks retain all 42 signed route distances.
+  [Updated atlas](qa/evidence/Progression-Habitat-Atlas-Offline.json)
+  contains 55 native tiles, 44 selectable destinations, 3,645,449 columns.
+  Both canvas sizes passed simulated DOM, not actual game rendering.
 - [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
   rejects reused entity or Pokémon UUIDs across four exact sites even after
   close or restart; 150 typed/storage assertions passed. Native activation
@@ -132,12 +137,30 @@ verified atomic binary NBT and stock codecs only.
   tickets close when either seat leaves. A group-bound guardian cannot
   become a free solo completion after a group shrinks; a new genuine
   challenge and verified physical return are required. No runtime clear.
+- Three distinct optional room challenges are available as independent
+  review sources: [Iceglass Cross-Lens](encounters/ICEGLASS_CROSS_LENS.md)
+  has solo timed carry and duo opposing lenses;
+  [Cinderline Tram Detour](encounters/CINDERLINE_TRAM_DETOUR.md)
+  requires reading a real obstruction and certifying its bypass;
+  [Thunderhead Shunt](encounters/THUNDERHEAD_SHUNT.md) configures two
+  alternative branches with a safe fault reset. Each matching controller
+  passes the official command parser; none is activated or client-tested.
+- The [Icewash native brace](wildlife/native/signed_population/README.md)
+  and [Backswale quiet watch](wildlife/native/psyduck_backswale/README.md)
+  provide distinct closed Bergmite and Psyduck behavior cues; no new
+  live entity, authenticated actor, damage, or catch was observed. A
+  separate Chingling spacing cue
+  reacts to voluntary movement on exact Frostpine treads; no native play.
 - [Paid gear journal](equipment/NATIVE_GEAR_GENESIS_JOURNAL.md) and
   [workshop entitlement](economy/SIGNATURE_PAID_ENTITLEMENT.md) keep
   one durable paid order, serial and primary proof, prevent duplicate
   issue/alternate sources and fence uncertain receipt; no native writer. [Official codec debit checks](equipment/native/NATIVE_SIGNATURE_DEBIT_EVIDENCE.md)
   now cover both common/rare paths for F028 and F075 while preserving
-  Q1 Cistern reserve. F033 remains blocked. No real payment.
+  Q1 Cistern reserve. F033 remains blocked. No real payment. Separate paid practice for Articuno Frostiron,
+  [Zapdos Edge Shim](economy/LOCKBANK_EDGE_SHIM.md), and
+  [Articuno Meltwater Lantern Salve](economy/MELTWATER_LANTERN_SALVE.md)
+  preserves repair/food reserves, and advances profession only after the
+  exact paid placement. All remain OFF.
 - [Faction reconciliation](encounters/FACTION_FIRST_EGG.md) refuses
   stale/cross-attempt returns and preserves existing award IDs without
   making unverifiable boon evidence visible.
@@ -148,16 +171,18 @@ verified atomic binary NBT and stock codecs only.
   [Seven model previews](equipment/SIGNATURE_ART_PREVIEW.md) now resolve
   exact model IDs through the official native client selector, not an
   actual window/render or legal item issue. [Art source index](qa/evidence/Signature-Art-Source-Audit-Offline.json)
-  finds 62/106 candidate piece sources across 59/90 roots at this
+  finds 74/106 candidate piece sources across 71/90 roots at this
   exact scan; no native visual approval implied.
 - [Named talent and practice V7/V8](qa/INTEGRATED_TALENT_PRACTICE_REVIEW.md)
   preserves all point/choice writes; V8 has 23 OFF candidate packs.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
-- Exact 90-root catalog coverage: 76 have source-tested OFF effect
-  candidates (73 main and three separate policy suites), and 14 remain
-  without that candidate coverage. No active mapping or authenticated
+- Exact 90-root catalog coverage: 89 have source-tested OFF effect
+  candidates (86 main and three separate policy suites), and one remains
+  without canonical numeric coverage. A separate F005 Psyduck Headache
+  proposal passed strict source tests without treating its unapproved
+  timing or coefficients as Stage II authority. No active mapping or authenticated
   combat is established by these counts. Native owner, affinity,
   encounter, reward and actual client verification remain gatekeepers.
 - [Regional ecology successor](qa/REGIONAL_ECOLOGY_REVIEW.md) adds

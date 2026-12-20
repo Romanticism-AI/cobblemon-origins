@@ -1,0 +1,49 @@
+{
+  "id": "F052",
+  "name": "Briar Crest",
+  "rows": [
+    "................",
+    "................",
+    "................",
+    "..........ddd...",
+    "......ddddLld...",
+    ".....dGGGdLld...",
+    "....dGLGGGLdD...",
+    "...dGLGGGGLBd...",
+    "..dGGHHHhhdBd...",
+    "..dHHd..DGBdD...",
+    ".dHHd...DGBdD...",
+    "..DDddd.DBdD....",
+    ".......DDDdD....",
+    "................",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "d": "3a3945",
+    "D": "30343f",
+    "G": "677683",
+    "L": "8ba5b9",
+    "l": "6d86a6",
+    "B": "536478",
+    "H": "ced2cb",
+    "h": "9fa7b0"
+  },
+  "pixels": 80,
+  "components": [
+    80
+  ],
+  "bbox": [
+    1,
+    3,
+    13,
+    13
+  ],
+  "rgbaSha256": "2729ab9c9e7310abe1b384b226a212df50b24ab2dea2eeb70052b3b27ac188d4",
+  "species": "Rookidee",
+  "realm": "Zapdos",
+  "role": "Warrior",
+  "slot": "Head",
+  "ability": "Briar Deflection",
+  "art": "Low slate leather visor and blue squared feather accent with pale brow band. Profile deliberately helmet/cap, though on dark the narrow nape can read as a guard first. Inventory art only."
+}

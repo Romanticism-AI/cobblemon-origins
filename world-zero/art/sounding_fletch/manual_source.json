@@ -1,0 +1,594 @@
+{
+  "parts": [
+    [
+      "Small dark shaft stem",
+      "Slender shaft and retaining clip",
+      "wood",
+      [
+        7.76,
+        2.28,
+        7.65
+      ],
+      [
+        8.3,
+        12.4,
+        8.36
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower matte retaining sleeve",
+      "Slender shaft and retaining clip",
+      "rim",
+      [
+        7.54,
+        2.56,
+        7.47
+      ],
+      [
+        8.53,
+        3.69,
+        8.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top narrow tie stern",
+      "Slender shaft and retaining clip",
+      "edge",
+      [
+        7.57,
+        11.38,
+        7.54
+      ],
+      [
+        8.56,
+        12.82,
+        8.43
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower ferrule anchor",
+      "Slender shaft and retaining clip",
+      "rim",
+      [
+        7,
+        4.21,
+        7.44
+      ],
+      [
+        8.97,
+        5.3,
+        8.57
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper ferrule anchor",
+      "Slender shaft and retaining clip",
+      "rim",
+      [
+        7.03,
+        10.2,
+        7.48
+      ],
+      [
+        8.98,
+        11.24,
+        8.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Flat violet first left fin",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        5.17,
+        4.83,
+        7.42
+      ],
+      [
+        7.11,
+        10.85,
+        7.88
+      ],
+      -22.5,
+      [
+        6.92,
+        7.77,
+        8
+      ]
+    ],
+    [
+      "Flat violet second right fin",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        8.93,
+        4.83,
+        8.18
+      ],
+      [
+        10.91,
+        10.81,
+        8.64
+      ],
+      22.5,
+      [
+        9.2,
+        7.79,
+        8
+      ]
+    ],
+    [
+      "Left fin lower V inner branch",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        6.26,
+        4.23,
+        7.38
+      ],
+      [
+        7.64,
+        6.73,
+        7.93
+      ],
+      22.5,
+      [
+        7.06,
+        5.37,
+        8
+      ]
+    ],
+    [
+      "Left fin upper V inner branch",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        6.53,
+        8.97,
+        7.45
+      ],
+      [
+        7.82,
+        11.32,
+        7.96
+      ],
+      -22.5,
+      [
+        7.23,
+        9.88,
+        8
+      ]
+    ],
+    [
+      "Right fin lower V inner fork",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        8.42,
+        4.23,
+        8.18
+      ],
+      [
+        9.78,
+        6.73,
+        8.69
+      ],
+      -22.5,
+      [
+        9.09,
+        5.34,
+        8
+      ]
+    ],
+    [
+      "Right fin upper V inner fork",
+      "Twin amethyst-edged fins",
+      "plum",
+      [
+        8.23,
+        8.97,
+        8.17
+      ],
+      [
+        9.46,
+        11.31,
+        8.69
+      ],
+      22.5,
+      [
+        8.87,
+        9.88,
+        8
+      ]
+    ],
+    [
+      "Left exterior frosted purple fine edge",
+      "Twin amethyst-edged fins",
+      "amethyst",
+      [
+        5.14,
+        5.12,
+        7.29
+      ],
+      [
+        5.56,
+        10.54,
+        7.55
+      ],
+      -22.5,
+      [
+        6.92,
+        7.77,
+        8
+      ]
+    ],
+    [
+      "Right exterior frosted purple fine edge",
+      "Twin amethyst-edged fins",
+      "amethyst",
+      [
+        10.47,
+        5.13,
+        8.57
+      ],
+      [
+        10.92,
+        10.56,
+        8.82
+      ],
+      22.5,
+      [
+        9.2,
+        7.79,
+        8
+      ]
+    ],
+    [
+      "Left pale chamfer near cutout",
+      "Twin amethyst-edged fins",
+      "edge",
+      [
+        6.37,
+        8.22,
+        7.31
+      ],
+      [
+        6.78,
+        9.98,
+        7.55
+      ],
+      -22.5,
+      [
+        6.92,
+        7.77,
+        8
+      ]
+    ],
+    [
+      "Right pale chamfer near cutout",
+      "Twin amethyst-edged fins",
+      "edge",
+      [
+        9.26,
+        8.14,
+        8.54
+      ],
+      [
+        9.78,
+        9.93,
+        8.79
+      ],
+      22.5,
+      [
+        9.2,
+        7.79,
+        8
+      ]
+    ],
+    [
+      "Lower soft copper retaining mark",
+      "Slender shaft and retaining clip",
+      "edge",
+      [
+        7.8,
+        4.16,
+        8.49
+      ],
+      [
+        8.25,
+        4.68,
+        8.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Simple low shaft leather grip mark",
+      "Slender shaft and retaining clip",
+      "wood",
+      [
+        7.69,
+        3.03,
+        7.58
+      ],
+      [
+        8.4,
+        4.5,
+        8.47
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Quiet upper small node at double fin root",
+      "Slender shaft and retaining clip",
+      "amethyst",
+      [
+        7.62,
+        10.87,
+        8.45
+      ],
+      [
+        8.43,
+        11.6,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#3e343f",
+      "#594859",
+      "#776274",
+      "#978294",
+      "#bbacad"
+    ],
+    "rim": [
+      "#37374a",
+      "#4d4c65",
+      "#6b6882",
+      "#8f8ba0",
+      "#b5b2c3"
+    ],
+    "edge": [
+      "#554f6b",
+      "#706480",
+      "#9d91ab",
+      "#bdb1c8",
+      "#ddd2df"
+    ],
+    "plum": [
+      "#392f52",
+      "#574669",
+      "#79658c",
+      "#9982a8",
+      "#bdadc4"
+    ],
+    "amethyst": [
+      "#614a7a",
+      "#866e9b",
+      "#a28cb5",
+      "#bfaad0",
+      "#ded1e4"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "plum": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "amethyst": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        8,
+        16,
+        -29
+      ],
+      [
+        0.02,
+        0.14,
+        0
+      ],
+      1.08
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -27
+      ],
+      [
+        0,
+        2.01,
+        0
+      ],
+      0.58
+    ],
+    "fixed": [
+      [
+        -6,
+        160,
+        9
+      ],
+      [
+        0,
+        0.37,
+        0
+      ],
+      1.03
+    ],
+    "firstperson_righthand": [
+      [
+        16,
+        23,
+        -19
+      ],
+      [
+        0.62,
+        1.08,
+        0.1
+      ],
+      0.91
+    ],
+    "firstperson_lefthand": [
+      [
+        16,
+        -23,
+        19
+      ],
+      [
+        -0.62,
+        1.08,
+        0.1
+      ],
+      0.91
+    ],
+    "thirdperson_righthand": [
+      [
+        12,
+        14,
+        -10
+      ],
+      [
+        0.25,
+        1.61,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        12,
+        -14,
+        10
+      ],
+      [
+        -0.25,
+        1.61,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F032",
+    "name": "Sounding Fletch",
+    "rows": [
+      "................",
+      "................",
+      ".........DD.....",
+      "........DpvD....",
+      ".......DpvLDD...",
+      ".......DvL.ppD..",
+      "......DvLD.pvD..",
+      "..d..DvLDpLvD...",
+      "..DDDvLDpLvD....",
+      "...DDpDpLvD.....",
+      "....DDpLvD......",
+      ".....DvLD.......",
+      "......DD........",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3b354a",
+      "d": "4d4056",
+      "p": "8b79aa",
+      "v": "5d5677",
+      "L": "c4bed9",
+      "g": "a3a4b6"
+    }
+  }
+}

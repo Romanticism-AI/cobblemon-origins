@@ -1,0 +1,79 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedBackswalePsyduckQuietCrySha256": "3835841744426fa6e9e82cb4663015f198371ce0c65d6b51b962031346bc2429",
+  "backswaleNativeEffectObserved": false,
+  "backswaleQuietWatchTests": "110 Psyduck quiet tracking, exact body and one-shot private cue assertions passed; no game.",
+  "sharedHuntControlTests": "48 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "icewashBraceClosedTest": "37 Icewash body/retreat, one brace and irreversible contact retirement cases passed; no live callbacks.",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "archiveSha256": "85a317f46d36be5f0c59758fdcd92b354bc0899adeb4f24b170bb878d3a173e2",
+  "nativeRegionSha256": "1720f2ee1037248a58862fe2beb3f8ce3a7768ff23bb58d8d381942d9dafe8b6",
+  "body": {
+    "fixed": false,
+    "height": 1,
+    "width": 0.8
+  },
+  "verifiedNativeAssetSha256": {
+    "data/cobblemon/species/generation1/psyduck.json": "55fb17c9eb4a42f2c6efba5fb0742cca79c777f2564372177b4c9f2e8de5d9fa",
+    "assets/cobblemon/bedrock/pokemon/animations/0054_psyduck/psyduck.animation.json": "705b76131b5080b43a196ee11c78608027faa32421cd947c9edeca1cc56b4f66",
+    "assets/cobblemon/sounds/pokemon/psyduck/psyduck_cry.ogg": "0f49ad763eddbf8b910b7efd9a348cc21116cc7c1aec50d60c52a8dd7913bf6d"
+  },
+  "stockCryAnimationSeconds": 0.91667,
+  "crouchedStaticSight": [
+    {
+      "targetEyeY": 61.35,
+      "distance": 13.161,
+      "traversedAirVoxels": 23
+    },
+    {
+      "targetEyeY": 61.45,
+      "distance": 13.124,
+      "traversedAirVoxels": 23
+    },
+    {
+      "targetEyeY": 61.55,
+      "distance": 13.087,
+      "traversedAirVoxels": 23
+    },
+    {
+      "targetEyeY": 61.65,
+      "distance": 13.052,
+      "traversedAirVoxels": 23
+    },
+    {
+      "targetEyeY": 61.8,
+      "distance": 12.999,
+      "traversedAirVoxels": 23
+    }
+  ],
+  "lookout": [
+    1305,
+    65,
+    337
+  ],
+  "bed": [
+    1315,
+    61,
+    344
+  ],
+  "withdrawalEndpoint": [
+    1297,
+    68,
+    331
+  ],
+  "withdrawalBreaksExactStaticEyeRay": true,
+  "nativeApprovedSpecimenProviderProvisioned": false,
+  "visualTerrainHold": true
+}

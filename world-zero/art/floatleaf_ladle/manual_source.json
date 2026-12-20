@@ -1,0 +1,655 @@
+{
+  "parts": [
+    [
+      "Square wooden ladle well floor",
+      "Wet wood body and neck",
+      "wood",
+      [
+        5.48,
+        8.54,
+        7.41
+      ],
+      [
+        10.46,
+        12.39,
+        8.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left sawn side wooden wall",
+      "Wet wood body and neck",
+      "wood",
+      [
+        5.25,
+        8.32,
+        7.44
+      ],
+      [
+        6.1,
+        12.54,
+        9.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right sawn side wooden wall",
+      "Wet wood body and neck",
+      "wood",
+      [
+        9.77,
+        8.31,
+        7.46
+      ],
+      [
+        10.65,
+        12.53,
+        9.13
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Back of square ladle bowl",
+      "Wet wood body and neck",
+      "wood",
+      [
+        5.25,
+        11.86,
+        7.42
+      ],
+      [
+        10.65,
+        12.67,
+        9.15
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Front of square ladle bowl",
+      "Wet wood body and neck",
+      "wood",
+      [
+        5.25,
+        8.16,
+        7.41
+      ],
+      [
+        10.65,
+        8.98,
+        9.11
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Neck under curved fixture",
+      "Wet wood body and neck",
+      "wood",
+      [
+        7.29,
+        6.65,
+        7.41
+      ],
+      [
+        8.77,
+        8.54,
+        8.65
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower dark handle flat plank",
+      "Ribbed counterbalanced handle",
+      "bark",
+      [
+        7.4,
+        2.22,
+        7.41
+      ],
+      [
+        8.68,
+        7.21,
+        8.51
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Broad counterweight brow heel",
+      "Ribbed counterbalanced handle",
+      "bark",
+      [
+        7.19,
+        1.73,
+        7.28
+      ],
+      [
+        8.95,
+        3,
+        8.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Counterweight raised vein",
+      "Ribbed counterbalanced handle",
+      "warm",
+      [
+        7.46,
+        1.82,
+        8.48
+      ],
+      [
+        8.69,
+        3.22,
+        8.88
+      ],
+      22.5,
+      [
+        8.03,
+        2.48,
+        8
+      ]
+    ],
+    [
+      "Short raised root handle grain",
+      "Ribbed counterbalanced handle",
+      "warm",
+      [
+        7.51,
+        3.54,
+        8.46
+      ],
+      [
+        7.85,
+        6.84,
+        8.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Moist left bound collar",
+      "Ribbed counterbalanced handle",
+      "bark",
+      [
+        7.23,
+        6.85,
+        7.26
+      ],
+      [
+        8.8,
+        7.54,
+        8.77
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Front green pliant lip",
+      "Far green perforated leaf rim",
+      "leaf",
+      [
+        5.27,
+        8.22,
+        8.96
+      ],
+      [
+        10.64,
+        8.91,
+        9.38
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear green pliant lip",
+      "Far green perforated leaf rim",
+      "leaf",
+      [
+        5.25,
+        11.92,
+        8.98
+      ],
+      [
+        10.64,
+        12.68,
+        9.4
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left forward green segment",
+      "Far green perforated leaf rim",
+      "leaf",
+      [
+        5.21,
+        8.72,
+        8.96
+      ],
+      [
+        6.04,
+        10.35,
+        9.42
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left rear green segment",
+      "Far green perforated leaf rim",
+      "leaf",
+      [
+        5.22,
+        11.26,
+        8.96
+      ],
+      [
+        6.02,
+        12.18,
+        9.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right side uninterrupted green segment",
+      "Far green perforated leaf rim",
+      "leaf",
+      [
+        9.82,
+        8.72,
+        8.96
+      ],
+      [
+        10.64,
+        12.21,
+        9.43
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West perforation outer bridge",
+      "Far green perforated leaf rim",
+      "dark",
+      [
+        5.2,
+        10.15,
+        9
+      ],
+      [
+        5.47,
+        11.42,
+        9.43
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West perforation inner bridge",
+      "Far green perforated leaf rim",
+      "dark",
+      [
+        5.76,
+        10.14,
+        8.98
+      ],
+      [
+        6.07,
+        11.43,
+        9.42
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Small lit right edge",
+      "Far green perforated leaf rim",
+      "light",
+      [
+        10.1,
+        10.31,
+        9.23
+      ],
+      [
+        10.69,
+        12.27,
+        9.46
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Tiny carried dark pin at root",
+      "Ribbed counterbalanced handle",
+      "bark",
+      [
+        7.74,
+        7.31,
+        8.58
+      ],
+      [
+        8.08,
+        7.82,
+        8.87
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#4c3a3f",
+      "#6b4f47",
+      "#8b6955",
+      "#aa8a6e",
+      "#caae8c"
+    ],
+    "bark": [
+      "#493943",
+      "#684d4c",
+      "#87675d",
+      "#a8836f",
+      "#c6a899"
+    ],
+    "warm": [
+      "#69534b",
+      "#8b705b",
+      "#b19472",
+      "#caaa86",
+      "#e6c79f"
+    ],
+    "leaf": [
+      "#46594c",
+      "#678065",
+      "#8ba37e",
+      "#a8b68d",
+      "#cadaac"
+    ],
+    "dark": [
+      "#364b47",
+      "#526b59",
+      "#718570",
+      "#8f9d82",
+      "#b2bca0"
+    ],
+    "light": [
+      "#596754",
+      "#85916e",
+      "#a9b18b",
+      "#c4ca9c",
+      "#daddb3"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "warm": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "leaf": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "dark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "light": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        9,
+        14,
+        -28
+      ],
+      [
+        0,
+        0.22,
+        0
+      ],
+      1.1
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -55
+      ],
+      [
+        0,
+        2.08,
+        0
+      ],
+      0.6
+    ],
+    "fixed": [
+      [
+        -7,
+        160,
+        9
+      ],
+      [
+        0,
+        0.18,
+        0
+      ],
+      1.02
+    ],
+    "firstperson_righthand": [
+      [
+        14,
+        22,
+        -17
+      ],
+      [
+        0.61,
+        1.13,
+        0.1
+      ],
+      0.94
+    ],
+    "firstperson_lefthand": [
+      [
+        14,
+        -22,
+        17
+      ],
+      [
+        -0.61,
+        1.13,
+        0.1
+      ],
+      0.94
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        14,
+        -10
+      ],
+      [
+        0.26,
+        1.63,
+        0
+      ],
+      0.82
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -14,
+        10
+      ],
+      [
+        -0.26,
+        1.63,
+        0
+      ],
+      0.82
+    ]
+  },
+  "icon": {
+    "id": "F045",
+    "name": "Floatleaf Ladle",
+    "rows": [
+      "................",
+      "................",
+      "........DDDD....",
+      ".......DGLGGDD..",
+      "......DGL.GGLD..",
+      ".....DGLgGLGBD..",
+      ".....DGgGGBBD...",
+      ".....DGGBHBBD...",
+      ".....DDHBHBbD...",
+      "....DhbDDDDD....",
+      "...DhbD.........",
+      "...DhbD.........",
+      "..DhbD..........",
+      "..DDD...........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "403640",
+      "G": "82936d",
+      "L": "acb585",
+      "g": "4c6a58",
+      "B": "6e544d",
+      "H": "b48c62",
+      "b": "84644e",
+      "h": "c4a176"
+    }
+  }
+}

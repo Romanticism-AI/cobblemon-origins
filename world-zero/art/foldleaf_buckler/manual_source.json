@@ -1,0 +1,677 @@
+{
+  "parts": [
+    [
+      "Ocher grain shoulder backing",
+      "Broad irregular folded backing",
+      "wood",
+      [
+        3.4,
+        5.19,
+        7.29
+      ],
+      [
+        12.51,
+        10.2,
+        8.15
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower tapered leaf foundation",
+      "Broad irregular folded backing",
+      "wood",
+      [
+        4.56,
+        3.94,
+        7.32
+      ],
+      [
+        11.42,
+        6.49,
+        8.17
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper irregular shoulder lip",
+      "Broad irregular folded backing",
+      "wood",
+      [
+        4.64,
+        9.85,
+        7.28
+      ],
+      [
+        11.19,
+        11.75,
+        8.16
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Panel left matte tile",
+      "Three separate folded leaf shingles",
+      "leaf",
+      [
+        3.25,
+        5.91,
+        8.02
+      ],
+      [
+        6.63,
+        10.62,
+        8.54
+      ],
+      -22.5,
+      [
+        5.56,
+        8,
+        8
+      ]
+    ],
+    [
+      "Panel center bright tile",
+      "Three separate folded leaf shingles",
+      "vein",
+      [
+        6.22,
+        4.39,
+        8.03
+      ],
+      [
+        9.58,
+        11.53,
+        8.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Panel right darker folded tile",
+      "Three separate folded leaf shingles",
+      "dark",
+      [
+        9.25,
+        5.31,
+        8.01
+      ],
+      [
+        12.26,
+        10.6,
+        8.53
+      ],
+      22.5,
+      [
+        10.47,
+        7.93,
+        8
+      ]
+    ],
+    [
+      "Left panel exposed small jagged frond toe",
+      "Three separate folded leaf shingles",
+      "leaf",
+      [
+        3.65,
+        5.54,
+        8.03
+      ],
+      [
+        4.51,
+        6.37,
+        8.55
+      ],
+      -22.5,
+      [
+        5.56,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left rough frond outer saw step",
+      "Three separate folded leaf shingles",
+      "leaf",
+      [
+        3.34,
+        7.98,
+        8
+      ],
+      [
+        4.22,
+        8.91,
+        8.49
+      ],
+      -22.5,
+      [
+        5.56,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right irregular widest saw notch leaf tab",
+      "Three separate folded leaf shingles",
+      "dark",
+      [
+        11.84,
+        7,
+        8.07
+      ],
+      [
+        12.6,
+        8.12,
+        8.55
+      ],
+      22.5,
+      [
+        10.47,
+        7.93,
+        8
+      ]
+    ],
+    [
+      "Top folded hook leaf notch edge",
+      "Three separate folded leaf shingles",
+      "vein",
+      [
+        7.29,
+        11.05,
+        8.02
+      ],
+      [
+        8.58,
+        12.12,
+        8.59
+      ],
+      22.5,
+      [
+        7.9,
+        11.55,
+        8
+      ]
+    ],
+    [
+      "Central raised brightest path fold",
+      "Three separate folded leaf shingles",
+      "vein",
+      [
+        7.4,
+        5.59,
+        8.43
+      ],
+      [
+        8.14,
+        10.82,
+        8.71
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left crosswise dry linen stitch",
+      "Hand loop and stitching",
+      "linen",
+      [
+        5.38,
+        6.9,
+        8.49
+      ],
+      [
+        6.74,
+        7.28,
+        8.77
+      ],
+      -22.5,
+      [
+        6.03,
+        7.13,
+        8
+      ]
+    ],
+    [
+      "Left slack linen stitch",
+      "Hand loop and stitching",
+      "linen",
+      [
+        5.65,
+        9.32,
+        8.49
+      ],
+      [
+        7.24,
+        9.67,
+        8.76
+      ],
+      22.5,
+      [
+        6.36,
+        9.49,
+        8
+      ]
+    ],
+    [
+      "Right ochre cloth stitch upper",
+      "Hand loop and stitching",
+      "linen",
+      [
+        8.97,
+        8.94,
+        8.46
+      ],
+      [
+        10.12,
+        9.35,
+        8.75
+      ],
+      -22.5,
+      [
+        9.59,
+        9.12,
+        8
+      ]
+    ],
+    [
+      "Right ochre cloth stitch lower",
+      "Hand loop and stitching",
+      "linen",
+      [
+        8.96,
+        6.37,
+        8.42
+      ],
+      [
+        10.16,
+        6.77,
+        8.76
+      ],
+      22.5,
+      [
+        9.54,
+        6.56,
+        8
+      ]
+    ],
+    [
+      "Rear upper grip mounted peg",
+      "Hand loop and stitching",
+      "wood",
+      [
+        7.22,
+        9.31,
+        6.41
+      ],
+      [
+        8.83,
+        10.31,
+        7.34
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear lower grip mounted peg",
+      "Hand loop and stitching",
+      "wood",
+      [
+        7.17,
+        5.25,
+        6.39
+      ],
+      [
+        8.8,
+        6.29,
+        7.36
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear soft cinched scroll handle",
+      "Hand loop and stitching",
+      "wrap",
+      [
+        7.27,
+        5.93,
+        5.86
+      ],
+      [
+        8.78,
+        9.54,
+        6.67
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Back knotted dark thread at waist",
+      "Hand loop and stitching",
+      "wrap",
+      [
+        7.04,
+        7.26,
+        5.8
+      ],
+      [
+        8.94,
+        7.85,
+        6.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Visible palm rear fiber loop",
+      "Hand loop and stitching",
+      "linen",
+      [
+        8.45,
+        7.49,
+        6.32
+      ],
+      [
+        9.5,
+        7.89,
+        7.48
+      ],
+      22.5,
+      [
+        9.11,
+        7.69,
+        7
+      ]
+    ],
+    [
+      "Low curved wood edge guard",
+      "Broad irregular folded backing",
+      "wood",
+      [
+        6.02,
+        3.69,
+        7.34
+      ],
+      [
+        9.7,
+        4.27,
+        8.38
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#523d3b",
+      "#735348",
+      "#977359",
+      "#b49470",
+      "#cdb18b"
+    ],
+    "leaf": [
+      "#3e574c",
+      "#607f68",
+      "#7e9979",
+      "#9bb084",
+      "#b7c598"
+    ],
+    "vein": [
+      "#566b54",
+      "#71866a",
+      "#8d9f7c",
+      "#adba90",
+      "#cad1aa"
+    ],
+    "dark": [
+      "#354f4e",
+      "#4d6c5e",
+      "#668777",
+      "#88a18c",
+      "#aec4a2"
+    ],
+    "linen": [
+      "#735957",
+      "#93785f",
+      "#b79970",
+      "#d3b486",
+      "#e6ca9e"
+    ],
+    "wrap": [
+      "#493943",
+      "#65555b",
+      "#866c6b",
+      "#ac8e7c",
+      "#c4a496"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "leaf": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "vein": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "dark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "linen": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        12,
+        17,
+        -12
+      ],
+      [
+        0,
+        0.71,
+        0
+      ],
+      1.14
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -42
+      ],
+      [
+        0,
+        2.08,
+        0
+      ],
+      0.59
+    ],
+    "fixed": [
+      [
+        -5,
+        159,
+        10
+      ],
+      [
+        0,
+        0.17,
+        0
+      ],
+      1.03
+    ],
+    "firstperson_righthand": [
+      [
+        15,
+        24,
+        -16
+      ],
+      [
+        0.62,
+        1.17,
+        0.12
+      ],
+      1
+    ],
+    "firstperson_lefthand": [
+      [
+        15,
+        -24,
+        16
+      ],
+      [
+        -0.62,
+        1.17,
+        0.12
+      ],
+      1
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.62,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.62,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F055",
+    "name": "Foldleaf Buckler",
+    "rows": [
+      "................",
+      "................",
+      "....DDD.........",
+      "...DGGGDDD......",
+      "..DGLGLGgGDD....",
+      "..DGGHGGSGGLD...",
+      ".DGLGlShLlGGLD..",
+      ".DGGgHlSGLGgGD..",
+      "..DGLlSSLGGLd...",
+      ".DGGHLSGLGgGd...",
+      "..DGGlSgGgGd....",
+      "...DGSgGGGd.....",
+      "...DggGDDd......",
+      "....DDd.........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "364038",
+      "d": "34353a",
+      "G": "6e926e",
+      "L": "a2ae74",
+      "g": "4b6d5b",
+      "S": "514444",
+      "l": "b19b6d",
+      "H": "c3ac79",
+      "h": "897452"
+    }
+  }
+}

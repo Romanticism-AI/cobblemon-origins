@@ -47,7 +47,22 @@ final class HuntControlSlotsTest {
         var tb=reserve(Kind.RUSHWATER_PURSUIT,b); var tc=reserve(Kind.EMBER_REFUGE,c); var td=reserve(Kind.SNOWCAP_REST,d);
         need(tb!=null&&tc!=null&&td!=null);
         need(reserve(Kind.SNOWCAP_REST,scope(500))==null);
-        finishRelease(tb);finishRelease(tc);finishRelease(td);
+        var icewash=scope(550);
+        need(reserve(Kind.ICEWASH_BRACE,rewrite(icewash,10,d.specimenId()))==null);
+        var ice=reserve(Kind.ICEWASH_BRACE,icewash);
+        need(ice!=null&&current(ice));
+        need(reserve(Kind.ICEWASH_BRACE,scope(570))==null);
+        var backswale=scope(580);
+        need(reserve(Kind.BACKSWALE_CRY,rewrite(backswale,8,icewash.accountId()))==null);
+        var quiet=reserve(Kind.BACKSWALE_CRY,backswale);
+        need(quiet!=null&&current(quiet));
+        need(reserve(Kind.BACKSWALE_CRY,scope(590))==null);
+        var ledge=scope(610);
+        need(reserve(Kind.FROSTPINE_CHIME,rewrite(ledge,9,backswale.specimenId()))==null);
+        var bell=reserve(Kind.FROSTPINE_CHIME,ledge);
+        need(bell!=null&&current(bell));
+        need(reserve(Kind.FROSTPINE_CHIME,scope(630))==null);
+        finishRelease(bell);finishRelease(quiet);finishRelease(ice);finishRelease(tb);finishRelease(tc);finishRelease(td);
 
         need(beginEffect(ta)&&!beginEffect(ta)); // no recursive effect
         var offthread=new AtomicBoolean();

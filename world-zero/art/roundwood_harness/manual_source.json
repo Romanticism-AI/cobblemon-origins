@@ -1,0 +1,49 @@
+{
+  "id": "F025",
+  "name": "Roundwood Harness",
+  "rows": [
+    "................",
+    "................",
+    "...dd....dd.....",
+    "..dGLd..dLGd....",
+    "..dGLddddLGd....",
+    "..dhGLwWLGhDd...",
+    ".dhWGLhWLGWhDd..",
+    ".dWhGLhWLGWwDd..",
+    ".dWhGLwWLGWhDd..",
+    ".dWhGLwWLGWhDd..",
+    "..dWhGLgLhWwD...",
+    "...dWhGLGLWd....",
+    "....dWhwhDd.....",
+    ".....ddddd......",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "d": "493742",
+    "D": "392f39",
+    "G": "698798",
+    "L": "a0bac0",
+    "w": "9b765d",
+    "W": "c59f78",
+    "h": "ac855f",
+    "g": "51737f"
+  },
+  "pixels": 117,
+  "components": [
+    117
+  ],
+  "bbox": [
+    1,
+    2,
+    14,
+    14
+  ],
+  "rgbaSha256": "55ae1b708a2fd5734a4619e8f860e97741fac214b1524ea9a8ea6abfa84e7a84",
+  "species": "Spheal",
+  "realm": "Articuno",
+  "role": "Guardian",
+  "slot": "Chest",
+  "ability": "Anchor Drift",
+  "art": "Strong open-neck protective harness formed from curved warm wood strips and two blue bindings. Intentional circular chest shape within straps, no creature disguise. Assessed next to exact stock chest and shell. No held model needed."
+}

@@ -102,3 +102,31 @@ No game-thread file access was added. The independent retained-world
 issuer must verify the exact same identity fence scope for all sites;
 this source does not supply that authority. Arbitrary other native
 spawners or forced outside file replacements are not covered.
+
+## Split-Ice Wash defensive brace (separate optional native controller)
+
+No wild attack or movement policy is authorized by this candidate.
+F008's released base body is 0.95 blocks wide by 0.8 high; the
+controller only accepts a live, ownerless, unstored, uncatchable
+Level 6 standard Bergmite, with an idle native navigation and no
+native target at the exact signed bed. The proof worker must hold
+both the real site B and its fleet identity pair. It does not consume
+the future defeat proof or alter any P/B rows. An independent host
+must still approve the exact private Calving world, signed level
+6–10 Articuno participant and explicit current scope. Historical
+`owcb_*` presence and ownership by any other native hunt controller
+deny arming.
+
+Only genuine direct nonlethal damage from that same participant
+can start a window. The controller waits for eight continuous
+server samples of grounded short-range mutual native sight while
+the authored bed, lookout, sight cells and retreat remain loaded
+and unchanged. It can turn the specimen's head once and send that
+participant a private cue, without assigning a target, starting a
+battle or navigation, modifying health, teleporting, catching or
+granting anything. It retires on the first lost sample, missing
+tick, timeout, invalid session, unload, death or server stop;
+re-entry cannot restore the expired controller. The ordinary
+lookout and signed cobblestone retreat are outside this contact
+boundary. The compiled source and offline geometry do not show a
+native player reaction or a game session.

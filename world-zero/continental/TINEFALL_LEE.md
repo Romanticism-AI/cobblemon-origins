@@ -49,3 +49,8 @@ not the rejected V3. Oblique rock bedding replaces oval material patches;
 no dry occupancy or apron cell changes. Exact official changed-packet
 readback: 43 chunks, 138 sections, 248,720 dry blocks. Preferred visual
 study but the far slope remains artificial and visual HOLD is retained.
+
+The frozen primary cohort table separately proposes F022 Sneasel at
+Whiteout Lv10; this L5 midpoint alternative is intentionally not a
+primary cohort replacement. A future cross-realm ecology decision must
+resolve the roster before any spawn is enabled.

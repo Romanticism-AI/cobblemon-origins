@@ -1,0 +1,654 @@
+{
+  "parts": [
+    [
+      "Short off-grain wood shaft",
+      "Curved ashwood fork and grip",
+      "wood",
+      [
+        7.45,
+        1.43,
+        7.42
+      ],
+      [
+        8.51,
+        9.14,
+        8.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Narrow wooden heel bevel",
+      "Curved ashwood fork and grip",
+      "bark",
+      [
+        7.36,
+        1.32,
+        7.31
+      ],
+      [
+        8.64,
+        2.26,
+        8.65
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Quarter grain lower forearm",
+      "Curved ashwood fork and grip",
+      "bark",
+      [
+        7.4,
+        3.88,
+        8.37
+      ],
+      [
+        7.86,
+        7.14,
+        8.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Light green handle fitting slot",
+      "Curved ashwood fork and grip",
+      "wood",
+      [
+        7.51,
+        6.88,
+        7.44
+      ],
+      [
+        8.72,
+        8.74,
+        8.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Fork shoulder partially carved upper",
+      "Curved ashwood fork and grip",
+      "wood",
+      [
+        7.11,
+        8.36,
+        7.37
+      ],
+      [
+        8.92,
+        9.53,
+        8.64
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Long left branch extends low",
+      "Curved ashwood fork and grip",
+      "wood",
+      [
+        6.62,
+        8.78,
+        7.44
+      ],
+      [
+        7.57,
+        12.22,
+        8.51
+      ],
+      22.5,
+      [
+        7.13,
+        9.31,
+        8
+      ]
+    ],
+    [
+      "Left curved returned hand tip",
+      "Curved ashwood fork and grip",
+      "bark",
+      [
+        5.61,
+        11.78,
+        7.45
+      ],
+      [
+        6.53,
+        13.41,
+        8.49
+      ],
+      22.5,
+      [
+        6.14,
+        12.19,
+        8
+      ]
+    ],
+    [
+      "Rounded left warm nick",
+      "Curved ashwood fork and grip",
+      "wood",
+      [
+        5.26,
+        12.94,
+        7.59
+      ],
+      [
+        6.1,
+        13.84,
+        8.39
+      ],
+      -22.5,
+      [
+        5.77,
+        13.33,
+        8
+      ]
+    ],
+    [
+      "Short right live-green branch",
+      "Curved ashwood fork and grip",
+      "live",
+      [
+        8.54,
+        8.84,
+        7.45
+      ],
+      [
+        9.41,
+        11.61,
+        8.57
+      ],
+      -22.5,
+      [
+        8.91,
+        9.57,
+        8
+      ]
+    ],
+    [
+      "Rising upward right bending segment",
+      "Curved ashwood fork and grip",
+      "live",
+      [
+        9.42,
+        10.96,
+        7.55
+      ],
+      [
+        10.23,
+        12.43,
+        8.46
+      ],
+      -22.5,
+      [
+        9.9,
+        11.39,
+        8
+      ]
+    ],
+    [
+      "Small right cleft tip",
+      "Curved ashwood fork and grip",
+      "bark",
+      [
+        9.73,
+        11.88,
+        7.51
+      ],
+      [
+        10.73,
+        12.76,
+        8.49
+      ],
+      22.5,
+      [
+        10.22,
+        12.11,
+        8
+      ]
+    ],
+    [
+      "Ceramic root support close to fork",
+      "Fired ceramic top collar",
+      "ceramic",
+      [
+        7.11,
+        7.77,
+        7.17
+      ],
+      [
+        8.87,
+        8.6,
+        8.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Ceramic upper square shallow shoulder",
+      "Fired ceramic top collar",
+      "ceramic",
+      [
+        7.07,
+        8.51,
+        7.19
+      ],
+      [
+        8.96,
+        9.18,
+        8.87
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Partial warm lip of ceramic collar",
+      "Fired ceramic top collar",
+      "light",
+      [
+        7.4,
+        7.98,
+        8.67
+      ],
+      [
+        8.59,
+        8.42,
+        8.98
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Thin green fiber anchor cord incomplete band",
+      "Two distinct green cord bands",
+      "live",
+      [
+        7.37,
+        5.46,
+        7.31
+      ],
+      [
+        8.66,
+        5.8,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Distinct second thick green cord loop",
+      "Two distinct green cord bands",
+      "green",
+      [
+        7.31,
+        6.21,
+        7.27
+      ],
+      [
+        8.72,
+        6.71,
+        8.75
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower dark cord knot point",
+      "Two distinct green cord bands",
+      "green",
+      [
+        7.35,
+        5.42,
+        8.57
+      ],
+      [
+        7.78,
+        5.84,
+        8.9
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top pressed loop cord slack short",
+      "Two distinct green cord bands",
+      "live",
+      [
+        8.3,
+        6.31,
+        8.64
+      ],
+      [
+        8.79,
+        6.65,
+        8.91
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Separate ceramic flare keeper",
+      "Fired ceramic top collar",
+      "light",
+      [
+        8.43,
+        8.57,
+        8.68
+      ],
+      [
+        8.92,
+        8.93,
+        9
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wood warm crossgrain raised tick",
+      "Curved ashwood fork and grip",
+      "bark",
+      [
+        7.53,
+        3.58,
+        8.46
+      ],
+      [
+        8.22,
+        3.96,
+        8.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#4c3e3d",
+      "#6b5245",
+      "#8e6b50",
+      "#af8c61",
+      "#c8a47a"
+    ],
+    "bark": [
+      "#453940",
+      "#684d4b",
+      "#947260",
+      "#b58969",
+      "#d4aa7e"
+    ],
+    "ceramic": [
+      "#695d61",
+      "#948478",
+      "#bcaa95",
+      "#dcc8ac",
+      "#e9dec7"
+    ],
+    "light": [
+      "#89796e",
+      "#af9982",
+      "#ccb899",
+      "#e5d3b5",
+      "#f1e8d0"
+    ],
+    "live": [
+      "#36534b",
+      "#507463",
+      "#688d71",
+      "#88a881",
+      "#a6b896"
+    ],
+    "green": [
+      "#365649",
+      "#4d7a5f",
+      "#729776",
+      "#90ad84",
+      "#abc39b"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ceramic": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "light": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "live": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "green": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        8,
+        14,
+        -30
+      ],
+      [
+        0,
+        0.24,
+        0
+      ],
+      1.11
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -46
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.59
+    ],
+    "fixed": [
+      [
+        -7,
+        161,
+        8
+      ],
+      [
+        0,
+        0.18,
+        0
+      ],
+      1
+    ],
+    "firstperson_righthand": [
+      [
+        14,
+        22,
+        -17
+      ],
+      [
+        0.64,
+        1.09,
+        0.12
+      ],
+      0.92
+    ],
+    "firstperson_lefthand": [
+      [
+        14,
+        -22,
+        17
+      ],
+      [
+        -0.64,
+        1.09,
+        0.12
+      ],
+      0.92
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        15,
+        -11
+      ],
+      [
+        0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -15,
+        11
+      ],
+      [
+        -0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F036",
+    "name": "Seedline Crook",
+    "rows": [
+      "................",
+      "................",
+      "..DD............",
+      "..DHD.....dDd...",
+      "...DHd...dgLd...",
+      "...DhHd.dgLD....",
+      "....DhDDgLD.....",
+      "....DWWHHD......",
+      "....DWWWd.......",
+      ".....Dhd........",
+      "....Dhd.........",
+      "...Dhd..........",
+      "...Dhd..........",
+      "..DhD...........",
+      "..DD............",
+      "................"
+    ],
+    "palette": {
+      "D": "423743",
+      "d": "354345",
+      "H": "bc9c73",
+      "h": "8b6c59",
+      "W": "decdb4",
+      "g": "527c61",
+      "L": "a0af77"
+    }
+  }
+}

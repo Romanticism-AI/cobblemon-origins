@@ -1,0 +1,147 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedFrostpineChinglingBellSha256": "d107be22e1dfb7d9829e84e0a4e41baf346b53e3ac75d0e51e9599b9fad5f1e9",
+  "frostpineChinglingBellNativeEffectObserved": false,
+  "frostpineChinglingSpacingTests": "114 Chingling native OFF, voluntary spacing, occlusion, motion and replay decisions passed; no game.",
+  "sharedHuntControlTests": "51 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "exactCurrentLocalGeometry": {
+    "currentArchiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "currentRegionSha256": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "bed": [
+      -1357,
+      111,
+      -384
+    ],
+    "lookout": [
+      -1352,
+      110,
+      -384
+    ],
+    "site": "Frostpine Echo Ledge",
+    "family": "F010",
+    "catalogApproved": true,
+    "levelProposal": 2,
+    "snowSupports": 9,
+    "clearBedVoxels": 27,
+    "entireOriginalRouteAuditedOnCurrentArchive": [
+      {
+        "position": [
+          -1357,
+          111,
+          -384
+        ],
+        "floor": "minecraft:snow_block",
+        "staticEyeDistance": 1.22
+      },
+      {
+        "position": [
+          -1356,
+          111,
+          -384
+        ],
+        "floor": "minecraft:snow_block",
+        "staticEyeDistance": 1.577
+      },
+      {
+        "position": [
+          -1355,
+          111,
+          -384
+        ],
+        "floor": "minecraft:snow_block",
+        "staticEyeDistance": 2.343
+      },
+      {
+        "position": [
+          -1354,
+          110,
+          -384
+        ],
+        "floor": "minecraft:snow_block",
+        "staticEyeDistance": 3.008
+      },
+      {
+        "position": [
+          -1353,
+          110,
+          -384
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 4.006
+      },
+      {
+        "position": [
+          -1352,
+          110,
+          -384
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 5.005
+      },
+      {
+        "position": [
+          -1351,
+          110,
+          -384
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 6.004
+      },
+      {
+        "position": [
+          -1351,
+          110,
+          -385
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 6.087
+      }
+    ],
+    "voluntaryLevelTreads": [
+      [
+        -1353,
+        110,
+        -384
+      ],
+      [
+        -1352,
+        110,
+        -384
+      ],
+      [
+        -1351,
+        110,
+        -384
+      ]
+    ],
+    "nativeClientMovementObserved": false,
+    "historicalStarterArchiveReplayed": false
+  },
+  "exactNativeSpeciesBody": {
+    "fixed": false,
+    "height": 0.5,
+    "width": 0.45
+  },
+  "exactStockNativeAssetSha256": {
+    "data/cobblemon/species/generation4/chingling.json": "7cfb4cba674321c35d283cd2cc77a74d1ed45d0bd27aaf13ce8e171c1948a58e",
+    "assets/cobblemon/bedrock/pokemon/animations/0433_chingling/chingling.animation.json": "a937791f6d420cc6f42e3bc02e1756ef718f86838ccd289fc7fe7c5c0bb458ae",
+    "assets/cobblemon/sounds/pokemon/chingling/chingling_cry.ogg": "f996ffdf43b4d393ee6109a4df877a1b5a95965e1194d16a67d43fcf6ed832c3"
+  },
+  "stockBellClipSeconds": 1.6667,
+  "nativeListenersOrPlayerAuthorityInstalled": false,
+  "newSpawnCombatOrWorldWrite": false
+}

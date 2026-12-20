@@ -106,7 +106,7 @@ final class SignedPopulationJournalTest {
             byte[] old=Files.readAllBytes(legacy);
             refuses(legacy,KEY);
             need(Arrays.equals(old,Files.readAllBytes(legacy)));
-            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);captureExclusion(temp);boundDefeat(temp);
+            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);captureExclusion(temp);boundDefeat(temp);braceBinding(temp);
             var swapped=temp.resolve("swap");
             SignedPopulationJournal.provision(swapped,KEY,true);
             try(var open=SignedPopulationJournal.open(swapped,KEY,true)){
@@ -344,6 +344,29 @@ final class SignedPopulationJournalTest {
         try(var proof=SignedPopulationBoundDefeat.consumePrivate(path,claim,requested,approved)){
             throw new AssertionError("unexpected bound defeat ticket: "+proof);
         }catch(IOException denied){need(true);}
+    }
+    private static void braceBinding(Path root)throws IOException{
+        var path=scopeFile(root,"icewash-brace","site");
+        var key=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,ICEWASH_F008);
+        var original=new SignedPopulationJournal.Original(T+10,ENTITY,POKEMON);
+        SignedPopulationIdentityFence.provision(path,key,true);
+        SignedPopulationJournal.provision(path,key,true);
+        try(var j=SignedPopulationJournal.open(path,key,true);
+            var f=SignedPopulationIdentityFence.open(SignedPopulationIdentityFence.scope(path,key))){
+            need(f.burn(key.site(),original)&&j.reserve(original));
+        }
+        try(var pending=IcewashBoundSpecimen.openPrivate(path,DEPLOYMENT,WORLD,true,true)){
+            throw new AssertionError("pending native specimen armed: "+pending);
+        }catch(IOException expected){need(true);}
+        try(var j=SignedPopulationJournal.open(path,key,true)){need(j.bind(original));}
+        var owned=IcewashBoundSpecimen.openPrivate(path,DEPLOYMENT,WORLD,true,true);
+        try(owned){
+            need(owned.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+10));
+            need(!owned.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+9));
+            need(!owned.matches(DEPLOYMENT,id(999),ENTITY,POKEMON,T+10));
+            need(!owned.matches(DEPLOYMENT,WORLD,POKEMON,ENTITY,T+10));
+        }
+        need(!owned.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+11));
     }
     private static boolean restart(Path path,String state,SignedPopulationJournal.Key scope)throws IOException,InterruptedException{
         var child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),

@@ -1,0 +1,655 @@
+{
+  "parts": [
+    [
+      "Center main smoky plane",
+      "Smoked gray frosted glass",
+      "glass",
+      [
+        4.74,
+        6.16,
+        5.79
+      ],
+      [
+        11.24,
+        9.53,
+        10.31
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower narrow smoky face belt",
+      "Smoked gray frosted glass",
+      "glass",
+      [
+        5.57,
+        4.67,
+        6.25
+      ],
+      [
+        10.38,
+        10.72,
+        9.77
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper narrower beveled smoky cut",
+      "Smoked gray frosted glass",
+      "glass",
+      [
+        6.18,
+        9.96,
+        6.61
+      ],
+      [
+        9.76,
+        11.65,
+        9.4
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near smoked face bulge",
+      "Smoked gray frosted glass",
+      "gray",
+      [
+        5.7,
+        6.37,
+        10.05
+      ],
+      [
+        10.25,
+        9.53,
+        10.73
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear frosted body bulge",
+      "Smoked gray frosted glass",
+      "glass",
+      [
+        5.53,
+        6.25,
+        5.26
+      ],
+      [
+        10.38,
+        9.56,
+        5.98
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near pale front highlight cloud",
+      "Smoked gray frosted glass",
+      "mist",
+      [
+        6.04,
+        8.41,
+        10.57
+      ],
+      [
+        7.45,
+        9.48,
+        10.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Front low mottled smoky pane",
+      "Smoked gray frosted glass",
+      "gray",
+      [
+        7.24,
+        5.66,
+        10.22
+      ],
+      [
+        9.38,
+        6.41,
+        10.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Foot steady dark square clasp",
+      "Upright base and stopped pulse",
+      "iron",
+      [
+        6.39,
+        3.95,
+        6.47
+      ],
+      [
+        9.54,
+        5.15,
+        9.52
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower small constricted edge band",
+      "Upright base and stopped pulse",
+      "rim",
+      [
+        5.79,
+        4.74,
+        6.29
+      ],
+      [
+        10.23,
+        5.59,
+        9.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left rib rising under arc",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        4.77,
+        5.83,
+        7.48
+      ],
+      [
+        5.53,
+        10.62,
+        8.55
+      ],
+      -22.5,
+      [
+        5.22,
+        7.08,
+        8
+      ]
+    ],
+    [
+      "Left rib outward upper end contact",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        4.66,
+        9.37,
+        7.21
+      ],
+      [
+        6.28,
+        10.69,
+        8.9
+      ],
+      22.5,
+      [
+        5.73,
+        9.99,
+        8
+      ]
+    ],
+    [
+      "Right rib rising under arc",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        10.49,
+        5.83,
+        7.49
+      ],
+      [
+        11.25,
+        10.61,
+        8.56
+      ],
+      22.5,
+      [
+        10.83,
+        7.07,
+        8
+      ]
+    ],
+    [
+      "Right rib outward upper end contact",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        9.81,
+        9.36,
+        7.21
+      ],
+      [
+        11.38,
+        10.68,
+        8.92
+      ],
+      -22.5,
+      [
+        10.54,
+        9.99,
+        8
+      ]
+    ],
+    [
+      "Near slender rib planar upright curved face",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        7.73,
+        5.27,
+        10.62
+      ],
+      [
+        8.29,
+        10.31,
+        10.98
+      ],
+      -22.5,
+      [
+        7.98,
+        7.74,
+        10.71
+      ]
+    ],
+    [
+      "Near small upper hooked contact",
+      "Four swept metal cradle ribs",
+      "rim",
+      [
+        8.62,
+        9.85,
+        10.03
+      ],
+      [
+        9.1,
+        10.7,
+        10.96
+      ],
+      22.5,
+      [
+        8.88,
+        10.2,
+        10.46
+      ]
+    ],
+    [
+      "Far narrow rib upright back guide",
+      "Four swept metal cradle ribs",
+      "iron",
+      [
+        7.83,
+        5.28,
+        5.04
+      ],
+      [
+        8.39,
+        10.28,
+        5.47
+      ],
+      22.5,
+      [
+        8.1,
+        7.76,
+        5.21
+      ]
+    ],
+    [
+      "Far upper bent contact",
+      "Four swept metal cradle ribs",
+      "rim",
+      [
+        6.98,
+        9.84,
+        5.11
+      ],
+      [
+        7.54,
+        10.76,
+        6.04
+      ],
+      -22.5,
+      [
+        7.27,
+        10.19,
+        5.55
+      ]
+    ],
+    [
+      "Near lower violet inactive gradient disk",
+      "Upright base and stopped pulse",
+      "violet",
+      [
+        7.34,
+        4.95,
+        9.72
+      ],
+      [
+        8.63,
+        5.45,
+        10.27
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Small rear violet rim shade",
+      "Upright base and stopped pulse",
+      "violet",
+      [
+        7.29,
+        4.91,
+        5.73
+      ],
+      [
+        8.67,
+        5.49,
+        6.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear matte metal attachment on bottom",
+      "Upright base and stopped pulse",
+      "iron",
+      [
+        6.92,
+        4.25,
+        5.94
+      ],
+      [
+        9.11,
+        4.99,
+        6.73
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "glass": [
+      "#454456",
+      "#626176",
+      "#807e90",
+      "#9b9aa9",
+      "#bfc0c5"
+    ],
+    "gray": [
+      "#4c4b64",
+      "#65647c",
+      "#848398",
+      "#a4a4b1",
+      "#c2c2c8"
+    ],
+    "mist": [
+      "#6c627d",
+      "#9288a1",
+      "#b0a9bb",
+      "#c7c0cc",
+      "#dad6de"
+    ],
+    "iron": [
+      "#282839",
+      "#3e4054",
+      "#57586b",
+      "#73748a",
+      "#9698a8"
+    ],
+    "rim": [
+      "#3e4053",
+      "#575a70",
+      "#74798e",
+      "#949ca9",
+      "#b4bcc4"
+    ],
+    "violet": [
+      "#514168",
+      "#6c5387",
+      "#8d73a0",
+      "#aa8bb6",
+      "#c4acd2"
+    ]
+  },
+  "atlasPatterns": {
+    "glass": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "gray": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "mist": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "violet": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        15,
+        14,
+        -11
+      ],
+      [
+        0,
+        0.6,
+        0
+      ],
+      1.2
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -46
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.59
+    ],
+    "fixed": [
+      [
+        -7,
+        161,
+        8
+      ],
+      [
+        0,
+        0.18,
+        0
+      ],
+      1
+    ],
+    "firstperson_righthand": [
+      [
+        18,
+        22,
+        -11
+      ],
+      [
+        0.64,
+        1.15,
+        0.12
+      ],
+      1.06
+    ],
+    "firstperson_lefthand": [
+      [
+        18,
+        -22,
+        11
+      ],
+      [
+        -0.64,
+        1.15,
+        0.12
+      ],
+      1.06
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        15,
+        -11
+      ],
+      [
+        0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -15,
+        11
+      ],
+      [
+        -0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F043",
+    "name": "Smokeglass Globe",
+    "rows": [
+      "................",
+      "................",
+      "......DDD.......",
+      "....DDLLLDD.....",
+      "...DPLxLxPDd....",
+      "..DPLLLxLPPDd...",
+      "..DPLlLxLPGDd...",
+      "..DGxxDDDGGd....",
+      "..DGGSlLGGPDd...",
+      "..DdGGGGPGDd....",
+      "...DdGPGddD.....",
+      "....dddDD.......",
+      "......DDD.......",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3b354c",
+      "d": "2f2b3f",
+      "L": "92929f",
+      "x": "57586e",
+      "P": "9c8ca9",
+      "G": "77758a",
+      "l": "afb1b9",
+      "S": "c8bed2"
+    }
+  }
+}

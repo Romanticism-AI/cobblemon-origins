@@ -1,0 +1,200 @@
+{
+  "actualHabitatDistances": {
+    "Cinderline Quarry": 946,
+    "Emberwell Sanctuary": 1225,
+    "Scoria Foothills": 1095
+  },
+  "addedDryVoxels": 207636,
+  "archive": "35195e97933a37c931bad38bdf62458d1895e53df358ef3ec406393d7db805b9",
+  "bedFeet": [
+    -1648,
+    84,
+    880
+  ],
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    630,
+    631,
+    632,
+    661,
+    662,
+    663,
+    664,
+    665,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    824,
+    825,
+    826
+  ],
+  "codec": "45b8112e1de4215a200c87acfc7237e2fcd8163fa0fcbe2e5e1432235a05b10b",
+  "firstScreenedRetreatEdge": 2,
+  "nativeChangedPackets": {
+    "chunks": 37,
+    "dryBlocks": 216746,
+    "sections": 114
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "35e026ccad364e5dde16c427c1339b3c6875f3bee17d4100fb586ada73967d04",
+  "newColumns": 6343,
+  "newLocalDryStances": 6137,
+  "newLocalReachableStances": 6137,
+  "newPackets": 28,
+  "newSeamFeet": [
+    -1607,
+    86,
+    873
+  ],
+  "oldLocalDistancesExact": 8833,
+  "oldLocalReachableDistancesPreserved": 8833,
+  "oldRegionSHA256": "8d4d75e9d196ea20b61deef5c008a004b082b84d7bda01ee28bf09b0f72e8c2b",
+  "oldRimFeet": [
+    -1606,
+    86,
+    873
+  ],
+  "oldRouteFeet": [
+    -1582,
+    98,
+    877
+  ],
+  "oldRouteToBed": 79,
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "proposal": "Cinderthread Wash \u00b7 Ekans F070 L3",
+  "refugeFeet": [
+    -1626,
+    84,
+    872
+  ],
+  "retreatPath": [
+    [
+      -1642,
+      85,
+      874
+    ],
+    [
+      -1641,
+      85,
+      874
+    ],
+    [
+      -1640,
+      85,
+      874
+    ],
+    [
+      -1639,
+      85,
+      874
+    ],
+    [
+      -1638,
+      85,
+      874
+    ],
+    [
+      -1637,
+      85,
+      874
+    ],
+    [
+      -1636,
+      85,
+      874
+    ],
+    [
+      -1635,
+      85,
+      874
+    ],
+    [
+      -1634,
+      85,
+      874
+    ],
+    [
+      -1633,
+      85,
+      874
+    ],
+    [
+      -1632,
+      85,
+      874
+    ],
+    [
+      -1631,
+      85,
+      874
+    ],
+    [
+      -1630,
+      85,
+      874
+    ],
+    [
+      -1629,
+      84,
+      874
+    ],
+    [
+      -1628,
+      84,
+      874
+    ],
+    [
+      -1627,
+      84,
+      874
+    ],
+    [
+      -1626,
+      84,
+      874
+    ],
+    [
+      -1626,
+      84,
+      873
+    ],
+    [
+      -1626,
+      84,
+      872
+    ]
+  ],
+  "runtimeEnabled": false,
+  "signedDistancesPreserved": 42,
+  "stockRimAfterSha256": "116ba997342c996b62d76644402751082d51676c947d4d53cd72a407595e0bee",
+  "visualApproval": false,
+  "visualHold": "Rooted basalt wash reads as connected geography, but old orange terrace and far cutoff are generic; unapproved native client.",
+  "watchFeet": [
+    -1642,
+    85,
+    874
+  ]
+}

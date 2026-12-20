@@ -1,7 +1,7 @@
 {
   "candidateIsNotQualityApproval": true,
   "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
-  "familiesWithSourceCandidates": 59,
+  "familiesWithSourceCandidates": 71,
   "familyCount": 90,
   "namedPieces": 106,
   "nativeClientApprovedCountClaimed": 0,
@@ -249,7 +249,7 @@
     {
       "family": "F025",
       "label": "Roundwood Harness",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -291,7 +291,7 @@
     {
       "family": "F032",
       "label": "Sounding Fletch",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -303,7 +303,7 @@
     {
       "family": "F034",
       "label": "Lode Slider",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -315,13 +315,13 @@
     {
       "family": "F036",
       "label": "Seedline Crook",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
       "family": "F037",
       "label": "Spoolgrip Bracer",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -357,7 +357,7 @@
     {
       "family": "F043",
       "label": "Smokeglass Globe",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -369,13 +369,13 @@
     {
       "family": "F045",
       "label": "Floatleaf Ladle",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
       "family": "F046",
       "label": "Quarry Knuckles",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -411,13 +411,13 @@
     {
       "family": "F052",
       "label": "Briar Crest",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
       "family": "F053",
       "label": "Canopy Recurve",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -429,13 +429,13 @@
     {
       "family": "F055",
       "label": "Foldleaf Buckler",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
       "family": "F056",
       "label": "Forkflash Claws",
-      "sourceCandidates": 0,
+      "sourceCandidates": 2,
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     },
     {
@@ -643,10 +643,10 @@
       "sourceNameStatus": "stage_ii_v022_current_review_row"
     }
   ],
-  "piecesWithSourceCandidates": 62,
+  "piecesWithSourceCandidates": 74,
   "registrySha256": "5a0f0d5565908d57171a95d22f85cfbab0f2c968ee2163d5aa60c059a16bb95a",
   "runtimeBindingCountClaimed": 0,
-  "scannedHead": "cb27fbf8f9e7d94e10a7bf552a15e39d9229736b",
+  "scannedHead": "22bf27ee394e2c719c31854ddd45961041b95e5b",
   "schema": "origins/signature-art-source-audit/2",
-  "unmatchedPieces": 44
+  "unmatchedPieces": 32
 }

@@ -1,0 +1,35 @@
+{
+  "addedDryVoxels": 207636,
+  "archive": "c8ac6cbd83bf13f122790eb24455bedd9651be2757a428057105cdf989ddbe60",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 37,
+  "chunks": 16480,
+  "dryBlocks": 46801420,
+  "exactChangedRegionCodecInheritedFromIndependentCinderthread": true,
+  "installed": false,
+  "local": "35195e97933a37c931bad38bdf62458d1895e53df358ef3ec406393d7db805b9",
+  "newChunks": 28,
+  "parent": "fb491bbdcb8cd9236bd8a78581ab270a2ec4ef8ddfbbccf5cbb4393062ba5f89",
+  "region": "region/r.-4.1.mca",
+  "routeProof": {
+    "actualNativeClient": false,
+    "candidateHuntDistances": {
+      "articuno": {
+        "Iceglass Relay": 1311,
+        "Moraine Intake": 622,
+        "home": 2507
+      },
+      "moltres": {
+        "Blackglass Hoist": 2963,
+        "Cinderline Quarry": 946,
+        "home": 1225
+      }
+    },
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6832
+  },
+  "runtimeVerified": false,
+  "unchangedRegions": 54,
+  "visualApproval": false
+}

@@ -2,22 +2,24 @@
   "activeMappingsClaimed": 0,
   "authenticatedCombatVerified": false,
   "candidateRealmCounts": {
-    "Articuno": 31,
-    "Moltres": 20,
-    "Zapdos": 35
+    "Articuno": 34,
+    "Moltres": 31,
+    "Zapdos": 38
   },
   "candidateRoleCounts": {
-    "Guardian": 11,
-    "Hunter": 14,
-    "Mage": 14,
-    "Priest": 13,
-    "Rogue": 12,
-    "Warrior": 12
+    "Guardian": 14,
+    "Hunter": 16,
+    "Mage": 16,
+    "Priest": 15,
+    "Rogue": 14,
+    "Warrior": 14
   },
   "exactRoots": 90,
-  "mainSourceSuiteCandidates": 73,
-  "offlineCandidateRoots": 76,
+  "mainSourceSuiteCandidates": 86,
+  "offlineCandidateRoots": 89,
+  "provisionalF005NotCountedAsCanonicalCoverage": true,
   "runtimeRegistrationVerified": false,
+  "separateF005UnapprovedProposalTestPassed": true,
   "separatePurePolicyRoots": [
     "F006",
     "F007",
@@ -26,19 +28,6 @@
   "separatePureSuitesPassed": true,
   "strictMainRootSuitePassed": true,
   "uncoveredRoots": [
-    "F005",
-    "F078",
-    "F079",
-    "F080",
-    "F081",
-    "F082",
-    "F083",
-    "F084",
-    "F085",
-    "F086",
-    "F087",
-    "F088",
-    "F089",
-    "F090"
+    "F005"
   ]
 }

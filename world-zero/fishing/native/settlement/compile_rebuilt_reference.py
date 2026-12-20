@@ -172,9 +172,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         if include_root_bond:
             wildlife=HERE.parents[2]/'wildlife'
             sources+=sorted((wildlife/'native'/'frostpine_defense').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'frostpine_chingling').glob('*.java'))
             sources+=sorted((wildlife/'native'/'rushwater_pursuit').glob('*.java'))
             sources+=sorted((wildlife/'native'/'ember_refuge').glob('*.java'))
             sources+=sorted((wildlife/'native'/'snowcap_snom').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'psyduck_backswale').glob('*.java'))
             sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
@@ -452,7 +454,52 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for token in ('SignedObservation.consumedClaim:','SignedObservation.consumedSerial:',
                           'Review.current:','HmacSHA256','Mac.doFinal:','ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V1'):
                 if token not in held_signer:raise ValueError('Incomplete opaque entitlement signer: '+token)
-            signed_population={'closedBergmiteReceiptSignerTest':subprocess.check_output([java,'-ea','-cp',str(out),
+            icewash_brace=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.population.signed.IcewashNativeBrace'],text=True,timeout=20)
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','AFTER_DEATH','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING',
+                          'END_SERVER_TICK','IcewashBoundSpecimen.matches:','IcewashBraceGeometry.body:',
+                          'IcewashBraceGeometry.contact:','method_6057:','method_5951:','method_7353:',
+                          'getStoreCoordinates','HuntControlSlots.beginEffect:','HuntControlSlots.endEffect:'):
+                if token not in icewash_brace:raise ValueError('Incomplete exact Icewash brace native boundary: '+token)
+            if icewash_brace.count('method_5951:')!=1 or any(t in icewash_brace for t in ('onInitialize','JOIN.register',
+                          'method_18768:','createEntity','giveItem','method_5643:','method_5968:('+'L',
+                          'method_6339:','method_6342:','method_6354:','FileChannel')):
+                raise ValueError('Icewash brace must not chase, spawn, deal damage or access files')
+            backswale=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.backswale.psyduck.BackswaleNativePsyduckCry'],text=True,timeout=20)
+            for token in ('PlayerLookup.tracking:','PlayPosableAnimationPacket.sendToPlayer:',
+                          'PsyduckQuietWatch.sample:','PsyduckQuietWatch.aims:','method_6057:','method_5715:',
+                          'method_5624:','HuntControlSlots.beginEffect:','HuntControlSlots.endEffect:',
+                          'ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','END_SERVER_TICK'):
+                if token not in backswale:raise ValueError('Incomplete private Backswale cue: '+token)
+            if backswale.count('PlayPosableAnimationPacket.sendToPlayer:')!=1 or any(t in backswale for t in
+                ('sendToAllPlayers','sendToPlayers','PokemonEntity.cry:','method_5951:','method_18768:',
+                 'method_5643:','onInitialize','ALLOW_DAMAGE','AFTER_DAMAGE','startBattle','giveItem')):
+                raise ValueError('Backswale may only play the native cue for one admitted tracking client')
+            chingling=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.frostpine.chingling.FrostpineNativeChinglingBell'],text=True,timeout=20)
+            for token in ('ChinglingSpaceWindow.sample:','ChinglingSpaceWindow.physicalTread:',
+                          'PlayerLookup.tracking:','PlayPosableAnimationPacket.sendToPlayer:',
+                          'method_6057:','method_24828:','method_5624:','HuntControlSlots.beginEffect:',
+                          'HuntControlSlots.endEffect:','getStoreCoordinates','isUncatchable'):
+                if token not in chingling:raise ValueError('Incomplete non-hostile Frostpine Chingling cue: '+token)
+            if chingling.count('PlayPosableAnimationPacket.sendToPlayer:')!=1 or any(t in chingling for t in
+                ('Event.register','onInitialize','sendToAllPlayers','sendToPlayers','method_5951:',
+                 'method_18768:', 'method_5643:', 'method_6342:', 'startBattle','giveItem')):
+                raise ValueError('Unregistered one-recipient Chingling must never push, fight, spawn or broadcast')
+            signed_population={'typedFrostpineChinglingBellSha256':sha((out/'origins/frostpine/chingling/FrostpineNativeChinglingBell.class').read_bytes()),
+                'frostpineChinglingBellNativeEffectObserved':False,
+                'frostpineChinglingSpacingTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.chingling.ChinglingSpacingTest'],cwd=root,text=True,timeout=20).strip(),
+                'typedBackswalePsyduckQuietCrySha256':sha((out/'origins/backswale/psyduck/BackswaleNativePsyduckCry.class').read_bytes()),
+                'backswaleNativeEffectObserved':False,
+                'backswaleQuietWatchTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.backswale.psyduck.PsyduckQuietWatchTest'],cwd=root,text=True,timeout=20).strip(),
+                'typedIcewashBraceSha256':sha((out/'origins/population/signed/IcewashNativeBrace.class').read_bytes()),
+                'icewashBraceNativeEventOrTurnObserved':False,
+                'icewashBraceClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.population.signed.IcewashNativeBraceClosedTest'],cwd=root,text=True,timeout=20).strip(),
+                'closedBergmiteReceiptSignerTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.SignedBergmiteEntitlementReceiptTest'],cwd=root,text=True,timeout=20).strip(),
                 'bergmiteReceiptSignerSha256':sha((out/'origins/nativeproof/SignedBergmiteEntitlementReceipt.class').read_bytes()),
                 'privateBergmiteBoundProofOnly':True,'signedBergmiteVictoryObserved':False,

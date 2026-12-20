@@ -151,11 +151,15 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False,iceglass_cross_lens=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False):
     if blackglass_balance and (archive_presentation or not verified or not hooks or 'blackglass' not in rooms):
         raise ValueError('Blackglass balance requires a separate exact private hooked room build')
     if iceglass_cross_lens and (archive_presentation or not verified or not hooks or 'iceglass' not in rooms):
         raise ValueError('Iceglass cross-lens requires a separate exact private hooked room build')
+    if cinderline_tram_detour and (archive_presentation or not verified or not hooks or 'cinderline' not in rooms):
+        raise ValueError('Cinderline median detour requires a separate exact private hooked room build')
+    if thunderhead_shunt and (archive_presentation or not verified or not hooks or 'thunderhead' not in rooms):
+        raise ValueError('Thunderhead shunt requires a separate exact private hooked room build')
     # The exact 865e gameplay rehearsal must remain reproducible. This
     # changes presentation only, not any state guard, cost or return rule.
     if hooks and not verified:raise ValueError('fixtures cannot enable private hooks')
@@ -305,7 +309,13 @@ function {NS}:clear_seat
                            if blackglass_balance and site=='blackglass' and label=='combine' else '')
             cross_lens=(' if score #armed oir_ctl matches 1 if score @s oir_done = @s ocs_nonce'
                         if iceglass_cross_lens and site=='iceglass' and label=='test' else '')
-            guard+=counterweight+cross_lens
+            tram=(' if score #armed otr_ctl matches 1 if score @s otr_done = @s ocs_nonce'
+                  ' if score @s otr_stamp = @s otr_leave'
+                  if cinderline_tram_detour and site=='cinderline' and label=='test' else '')
+            shunt=(' if score #armed ots_ctl matches 1 if score @s ots_done = @s ocs_nonce'
+                   ' if score @s ots_stamp = @s ots_leave'
+                   if thunderhead_shunt and site=='thunderhead' and label=='combine' else '')
+            guard+=counterweight+cross_lens+tram+shunt
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
             msg=(HINT[site][n] if n<3 else
@@ -314,8 +324,16 @@ function {NS}:clear_seat
             if iceglass_cross_lens and site=='iceglass' and label=='prepare':
                 msg=('Split Lens Gallery: solo, charge West Lens and cross to East in 9 seconds. '
                      'In a duo, role 1 holds West; role 2 fires East. Regroup after alignment.')
+            if cinderline_tram_detour and site=='cinderline' and label=='prepare':
+                msg=('Split Tram: check the basalt median at its west face, then mark the south detour. '
+                     'In a duo, role 1 inspects and meets at the marker; role 2 walks the detour and signals.')
+            if thunderhead_shunt and site=='thunderhead' and label=='test':
+                msg=('Thunderhead: record a feed at Weather Chart; set both the exposed Vane and sheltered Lee. '
+                     'Only the selected feed may be live. Test at Array Threshold before you confirm.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
-            late_hint=('Both players must align the West and East Lenses, then regroup here.' if cross_lens else
+            late_hint=('Both seats must test the single selected feed at Array Threshold.' if shunt else
+                       'Inspect the basalt median and certify both south shoulders first.' if tram else
+                       'Both players must align the West and East Lenses, then regroup here.' if cross_lens else
                        'Tu compañero debe estar aquí y calibrar su propio contrapeso.' if counterweight else peer_hint)
             peers=f'@a[distance=..3.3,{physical},scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             # The peer selector is centered on the actor and must stay
@@ -328,7 +346,7 @@ function {NS}:clear_seat
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
-execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
+execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens}{tram}{shunt} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
 execute unless score #matches ocs_ctl matches 1 run {tell(late_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor
@@ -396,7 +414,9 @@ if __name__=='__main__':
     p.add_argument('--private-hooks',action='store_true')
     p.add_argument('--blackglass-balance',action='store_true')
     p.add_argument('--iceglass-cross-lens',action='store_true')
+    p.add_argument('--cinderline-tram-detour',action='store_true')
+    p.add_argument('--thunderhead-shunt',action='store_true')
     a=p.parse_args()
     if a.private_hooks and not a.manifest:p.error('provide verified canonical room artifacts')
     build(a.output,load_manifest(a.manifest) if a.manifest else fixture_rooms(),
-          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens)
+          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt)

@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /** Shared safety exclusion only. This cannot authenticate, authorize, or produce a native effect. */
 public final class HuntControlSlots {
-    public enum Kind { FROSTPINE_WARNING, RUSHWATER_PURSUIT, EMBER_REFUGE, SNOWCAP_REST }
+    public enum Kind { FROSTPINE_WARNING, RUSHWATER_PURSUIT, EMBER_REFUGE, SNOWCAP_REST, ICEWASH_BRACE, BACKSWALE_CRY, FROSTPINE_CHIME }
     public record Scope(Object server,Object world,Object actor,Object connection,Object signedSession,
                         Object entity,Object specimen,UUID deployment,UUID accountId,UUID entityId,UUID specimenId) {
         boolean valid(){

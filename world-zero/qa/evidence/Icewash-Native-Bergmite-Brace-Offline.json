@@ -1,0 +1,85 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedIcewashBraceSha256": "5eb16d81c15aecefac01e75f7724eb1680625806fe9d82fd87aeb0e9461234b2",
+  "icewashBraceNativeEventOrTurnObserved": false,
+  "icewashBraceClosedTest": "37 Icewash body/retreat, one brace and irreversible contact retirement cases passed; no live callbacks.",
+  "signedRushwaterTests": [
+    "226 signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "relatedSharedOccupancy": {
+    "typedSharedHuntControlSha256": "ba05138d36b47057eb6ca13ede6b8cc000d52be58d94e325c3d4c4a9bb28b3df",
+    "sharedHuntControlLiveCallbacksDispatched": false,
+    "sharedHuntControlTests": "45 exact shared hunt occupancy, concurrent reservations and teardown assertions passed"
+  },
+  "exactBodySource": {
+    "CobblemonSpeciesJsonSha256": "e0e92e7dc197243be1fa324b397ecb155cfabe2b2f6a2686fd75688e75ce7383",
+    "width": 0.95,
+    "height": 0.8,
+    "baseScale": 0.95
+  },
+  "exactArticunoGeometry": {
+    "archiveSha256": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d",
+    "regionSha256": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "site": "Split-Ice Wash",
+    "family": "F008",
+    "species": "cobblemon:bergmite",
+    "level": 6,
+    "bed": [
+      -1870,
+      116,
+      -1826
+    ],
+    "fiveReversibleLevelCobblestoneEdges": [
+      [
+        -1864,
+        116,
+        -1828
+      ],
+      [
+        -1865,
+        116,
+        -1828
+      ],
+      [
+        -1866,
+        116,
+        -1828
+      ],
+      [
+        -1867,
+        116,
+        -1828
+      ],
+      [
+        -1867,
+        116,
+        -1827
+      ],
+      [
+        -1868,
+        116,
+        -1827
+      ]
+    ],
+    "staticContactEyeDistance": 2.547,
+    "staticContactEyeSampledAir": true,
+    "lookoutOutsideContact": true
+  },
+  "actualMovementOrTargetAssignment": false,
+  "nativePlayerAdmissionOrIssuerProvisioned": false,
+  "noHealthCaptureRewardOrWorldWrites": true
+}
