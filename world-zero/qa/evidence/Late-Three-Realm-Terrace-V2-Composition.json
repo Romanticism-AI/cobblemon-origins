@@ -1,0 +1,33 @@
+{
+  "archive": "3adaea7b76780ecc19cbcc52630c5afd657b730ed9492a21dda9ed5bc8d439a2",
+  "nativeChunks": 5929,
+  "dryBlocks": 10260535,
+  "nativeColumns": 1069315,
+  "parent": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "changedRegions": {
+    "region/r.-3.1.mca": {
+      "candidate": "gauge",
+      "source": "d45ce6e915134298a30cf16274eb4dd0167acd8a00ad68ee86f3b100e60d8b9d",
+      "result": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96",
+      "newColumns": 0,
+      "newVoxels": 1157
+    },
+    "region/r.-4.-4.mca": {
+      "candidate": "calving",
+      "source": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+      "result": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+      "newColumns": 67809,
+      "newVoxels": 1250368
+    },
+    "region/r.4.-1.mca": {
+      "candidate": "thunderhead",
+      "source": "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc",
+      "result": "47a71cfe4e49af81f782024abb51583bc14d3898eacb81f326faf3560dc0fc85",
+      "newColumns": 88385,
+      "newVoxels": 1331882
+    }
+  },
+  "unchangedRegions": 39,
+  "visualApproval": false,
+  "runtimeVerified": false
+}

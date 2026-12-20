@@ -1,0 +1,119 @@
+{
+  "archive": "3d599f27ad901c212b09d4d99d87ebd6a7a26315fd8a10229ee907c3747a63f3",
+  "authoredColumns": 88385,
+  "availableSurfaceFeet": 87912,
+  "campaign": {
+    "changedDistancesComparedToV1": 0,
+    "changesComparedToScoria": [
+      [
+        "Thunderhead Array",
+        6267,
+        6247
+      ],
+      [
+        "Galespine Pasture",
+        5463,
+        5443
+      ]
+    ],
+    "milestones": {
+      "articuno": {
+        "10": 5387,
+        "3": 1941,
+        "6": 3724
+      },
+      "moltres": {
+        "10": 6257,
+        "3": 2023,
+        "6": 4040
+      },
+      "zapdos": {
+        "10": 6247,
+        "3": 2076,
+        "6": 4080
+      }
+    },
+    "waypoints": 21
+  },
+  "changedRegion": "region/r.4.-1.mca",
+  "changedReliefColumns": 21268,
+  "deploymentAuthorized": false,
+  "fluids": false,
+  "gradeDeltas": {
+    "-1": 886,
+    "-2": 618,
+    "-3": 418,
+    "-4": 280,
+    "0": 52452,
+    "1": 8259,
+    "2": 4767,
+    "3": 2840,
+    "4": 1815,
+    "5": 1385
+  },
+  "historicalTwelveFieldsCompatible": false,
+  "nativeShortest": {
+    "northToClay": 235,
+    "northToUpperSpur": 276,
+    "oldRoadTies": 196,
+    "southToClay": 161
+  },
+  "newColumnsOverV1": 0,
+  "officialOfflineReader": {
+    "chunks": 5636,
+    "dryBlocks": 9009010,
+    "sections": 11395,
+    "version": "Mojang Java 1.21.1"
+  },
+  "oldOccupiedColumnsChanged": 0,
+  "population": false,
+  "replacementRegion": "47a71cfe4e49af81f782024abb51583bc14d3898eacb81f326faf3560dc0fc85",
+  "resourcesPlaced": false,
+  "runtimeVerified": false,
+  "sourceV1": "859b97c41372be29ab73f6408710dbeff1283d0bc967a8420c07406ad1a3caf7",
+  "sourceV1Region": "7f1ada95635c9d3c964ea4ebf9bd201184a506ffd538b6e6eeee2ebb63d49484",
+  "standardComparisonParent": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "stockRayReview": {
+    "clientScreenshot": false,
+    "imageSha256": "081cbeeca028e7447f7fb1270960193c476c0f3b6d47a646ee64d976009c703a",
+    "matchedAtExactV1Eyes": true,
+    "status": "HOLD: deeper readable terraces but dominant gray clay and distant masonry reads weak",
+    "textures": "official stock Java 1.21.1",
+    "visibleTerrainRaysV1AndV2": {
+      "clayShelf": [
+        0.7852,
+        0.811
+      ],
+      "highWindbreak": [
+        0.6643,
+        0.6646
+      ],
+      "northRoad": [
+        0.7897,
+        0.7909
+      ],
+      "southRoad": [
+        0.8079,
+        0.814
+      ]
+    }
+  },
+  "surfaceMaterialsInRevision": {
+    "andesite": 17377,
+    "calcite": 345,
+    "clay": 1497,
+    "diorite": 2379,
+    "granite": 183,
+    "moss_block": 20611,
+    "smooth_basalt": 18,
+    "tuff": 31310
+  },
+  "unchangedRegions": 41,
+  "v1ProtectedColumns": 14665,
+  "v1RoutesToClayRetained": [
+    235,
+    161
+  ],
+  "v1SignedStances": 594,
+  "visualApproval": false
+}

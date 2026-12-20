@@ -7,6 +7,8 @@ on:
       - 'world-zero/continental/rimecross_valley.py'
       - 'world-zero/continental/calving_basin.py'
       - 'world-zero/zapdos/thunderhead_lee_catchment.py'
+      - 'world-zero/zapdos/thunderhead_lee_material_v2.py'
+      - 'world-zero/wildlife/calving_habitats.py'
       - 'world-zero/zapdos/test_thunderhead_lee_catchment.py'
       - 'world-zero/continental/fulgar_floodplain_reach.py'
       - 'world-zero/continental/lower_articuno_saddle.py'
@@ -40,7 +42,7 @@ permissions:
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -111,6 +113,17 @@ jobs:
           python3 -B world-zero/qa/compare_three_realm_fronts.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$B/release/Extended-Scoria-Material-V2-Routes.json" "$B/release/Late-Three-Realm-Routes.json"
           python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$M" --exact-late-fronts > "$B/release/Late-Three-Realm-Footprint.json"
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Late-Three-Realm-History.json"
+          python3 -B world-zero/zapdos/thunderhead_lee_material_v2.py --base "$LATE" --v1path "$B/thunderhead-lee.zip" --mask-path "$M" --out "$B/thunderhead-lee-v2.zip" --proof "$B/release/Thunderhead-Lee-Erosion-V2.json"
+          python3 -B world-zero/zapdos/test_thunderhead_lee_material_v2.py --base "$LATE" --v1path "$B/thunderhead-lee.zip" --mask "$M" --prior "$B/release/Extended-Scoria-Material-V2-Routes.json" --receipt world-zero/qa/evidence/Thunderhead-Lee-Erosion-V2-Offline.json
+          python3 -B world-zero/qa/compose_three_realm_fronts.py --parent "$LATE" --calving "$B/calving-basin.zip" --thunderhead "$B/thunderhead-lee-v2.zip" --gauge "$B/release/Ashfall-Gauge-Ruin-DO-NOT-INSTALL.zip" --out "$B/release/ORIGINS-Late-Three-Realm-Terrace-V2-DO-NOT-INSTALL.zip" --thunderhead-v2 > "$B/release/Late-Three-Realm-Terrace-V2-Composition.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Late-Three-Realm-Terrace-V2-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Late-Three-Realm-Terrace-V2-Decode.txt"
+          python3 -B world-zero/qa/compare_three_realm_fronts.py "$B/release/ORIGINS-Late-Three-Realm-Terrace-V2-DO-NOT-INSTALL.zip" "$B/release/Extended-Scoria-Material-V2-Routes.json" "$B/release/Late-Three-Realm-Terrace-V2-Routes.json" --thunderhead-v2
+          python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Late-Three-Realm-Terrace-V2-DO-NOT-INSTALL.zip" "$M" --exact-late-fronts-v2 > "$B/release/Late-Three-Realm-Terrace-V2-Footprint.json"
+          curl --fail --silent --show-error --location --retry 2 https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar --output "$B/cobblemon.jar"
+          echo "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978  $B/cobblemon.jar" | sha256sum -c -
+          python3 -B world-zero/wildlife/test_calving_habitats.py "$LATE" "$B/calving-basin.zip" "$B/catalog.json" "$B/cobblemon.jar"
+          python3 -B world-zero/wildlife/calving_habitats.py "$LATE" "$B/calving-basin.zip" "$B/catalog.json" "$B/cobblemon.jar" "$B/calving-habitats" --private-proposal-only
+          cp "$B/calving-habitats/Calving-Habitat-Proof.json" "$B/release/"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"

@@ -12,7 +12,7 @@ import json,zlib,os,tempfile
 from compose_landscape_review import BASE,REGION,decoded,h,need,chunk_key,chunk_nbt,parse_chunk,payload,records,SECTOR,zip_item
 from compare_landscape_routes import COMBINED
 from compare_scoria_landscape_routes import SCORIA_REVIEW,SCORIA_MATERIAL_REVIEW
-from realm_footprint import THUNDERHEAD_REVIEW,LATE_FRONTS
+from realm_footprint import THUNDERHEAD_REVIEW,LATE_FRONTS,LATE_FRONTS_V2
 HISTORY='83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856'
 SEALED='abc4c2106c924157a79ea35f6ceb368a83630a3b80d6a9bd4772eee474ba1595'
 
@@ -76,7 +76,7 @@ def reconcile_region(a,b,c,rx,rz):
 
 def candidate_pin(candidate):
     pin=h(candidate.read_bytes())
-    need(pin in (COMBINED,SCORIA_REVIEW,SCORIA_MATERIAL_REVIEW,THUNDERHEAD_REVIEW,LATE_FRONTS),'unreviewed broad landscape variant')
+    need(pin in (COMBINED,SCORIA_REVIEW,SCORIA_MATERIAL_REVIEW,THUNDERHEAD_REVIEW,LATE_FRONTS,LATE_FRONTS_V2),'unreviewed broad landscape variant')
     return pin
 
 

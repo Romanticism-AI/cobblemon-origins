@@ -6,6 +6,7 @@ on:
     paths:
       - 'world-zero/fishing/native/**'
       - 'world-zero/wildlife/bond/root_policy/**'
+      - 'world-zero/qa/visual/check_server_gametest_capability.py'
       - '.github/workflows/origins-fishing-reference.yml'
 permissions:
   contents: read
@@ -33,6 +34,7 @@ jobs:
           base="$RUNNER_TEMP/origins-fishing-inputs"
           scope=world-zero/fishing/native/settlement
           python3 -B "$scope/stage_rebuilt_reference.py" "$base"
+          python3 -B world-zero/qa/visual/check_server_gametest_capability.py "$base/mojang.jar" "$base/fabric.jar" > "$RUNNER_TEMP/Server-GameTest-Capability.json"
           python3 -B "$scope/compile_rebuilt_reference.py" \
             --mojang "$base/mojang.jar" --loader "$base/loader.jar" \
             --intermediary "$base/intermediary.jar" --fabric "$base/fabric.jar" \
@@ -41,6 +43,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Meltwater-compile-receipt-no-runtime
-          path: ${{ runner.temp }}/Meltwater-Fabric-Compile.json
+          path: |
+            ${{ runner.temp }}/Meltwater-Fabric-Compile.json
+            ${{ runner.temp }}/Server-GameTest-Capability.json
           retention-days: 14
           if-no-files-found: error

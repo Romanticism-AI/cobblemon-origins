@@ -1,0 +1,13 @@
+{
+  "geometryProofSha256": "c30eb57c5e26edb9b76af3fa1c1c95d5808b93401ffbfe60877f7116f937bcef",
+  "offOneShotPackSha256": "b3ad51e00f0b79ec9618c6ece14de9a986c3163912f87c35380a5ea99d5aa8b4",
+  "isolatedParserPackSha256": "2f675daa5ddc6b1b9ce8cf5b0d04f4ffc69feb633f1e6eb6e475a4b16d653163",
+  "parser": {
+    "functions": 4151,
+    "lines": 299629,
+    "references": 22197,
+    "rejected": 0
+  },
+  "spawnActivated": false,
+  "nativeGameplayVerified": false
+}

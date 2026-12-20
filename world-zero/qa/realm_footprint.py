@@ -22,6 +22,7 @@ SCORIA_REVIEW='342eaaef6f64e57a631106181188be6488c4f977fd5d7af68c38504a7e48d861'
 SCORIA_MATERIAL_REVIEW='46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95'
 THUNDERHEAD_REVIEW='859b97c41372be29ab73f6408710dbeff1283d0bc967a8420c07406ad1a3caf7'
 LATE_FRONTS='3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92'
+LATE_FRONTS_V2='3adaea7b76780ecc19cbcc52630c5afd657b730ed9492a21dda9ed5bc8d439a2'
 GEOMETRY_REGION=re.compile(r'region/r\.(-?\d+)\.(-?\d+)\.mca\Z')
 REALMS=('articuno','zapdos','moltres')
 OUTSIDE='neutral_or_unreserved'
@@ -78,12 +79,12 @@ def chunk_measures(data,mask):
     return used,out
 
 
-def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False,exact_scoria_material_review=False,exact_thunderhead_review=False,exact_late_fronts=False):
-    if sum((exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts))>1:raise ValueError("Choose one exact standalone profile")
-    if exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts:
+def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False,exact_scoria_material_review=False,exact_thunderhead_review=False,exact_late_fronts=False,exact_late_fronts_v2=False):
+    if sum((exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts,exact_late_fronts_v2))>1:raise ValueError("Choose one exact standalone profile")
+    if exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts or exact_late_fronts_v2:
         with archive.open('rb') as handle:
             observed=file_digest(handle,'sha256').hexdigest()
-        if observed!=(LATE_FRONTS if exact_late_fronts else THUNDERHEAD_REVIEW if exact_thunderhead_review else SCORIA_MATERIAL_REVIEW if exact_scoria_material_review else SCORIA_REVIEW if exact_scoria_review else BROAD_GEOMETRY if exact_broad_review else CURRENT_GEOMETRY if exact_current_geometry else TWELVE_GEOMETRY):
+        if observed!=(LATE_FRONTS_V2 if exact_late_fronts_v2 else LATE_FRONTS if exact_late_fronts else THUNDERHEAD_REVIEW if exact_thunderhead_review else SCORIA_MATERIAL_REVIEW if exact_scoria_material_review else SCORIA_REVIEW if exact_scoria_review else BROAD_GEOMETRY if exact_broad_review else CURRENT_GEOMETRY if exact_current_geometry else TWELVE_GEOMETRY):
             raise ValueError('Not the exact canonical geometry profile')
         return observed,observed
     view=classify(archive)
@@ -92,15 +93,15 @@ def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False,e
     return view['archive_sha256'],json.loads(PIN_FILE.read_text())[edition]['geometry_sha256']
 
 
-def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False,exact_scoria_material_review=False,exact_thunderhead_review=False,exact_late_fronts=False):
-    identity=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts)
-    standalone=exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts
+def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False,exact_scoria_material_review=False,exact_thunderhead_review=False,exact_late_fronts=False,exact_late_fronts_v2=False):
+    identity=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts,exact_late_fronts_v2)
+    standalone=exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts or exact_late_fronts_v2
     rows,reserve=owners(bounded_read(maskfile))
     totals={r:Counter() for r in (*REALMS,OUTSIDE)}
     bounds={}
     chunks=set()
     pattern=GEOMETRY_REGION if standalone else REGION
-    decoder=partial(parse_chunk,persistent_spruce=True,extra_dry={'moss_block'},wetland_plants=exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts) if standalone else parse_chunk
+    decoder=partial(parse_chunk,persistent_spruce=True,extra_dry={'moss_block'},wetland_plants=exact_broad_review or exact_scoria_review or exact_scoria_material_review or exact_thunderhead_review or exact_late_fronts or exact_late_fronts_v2) if standalone else parse_chunk
     with ZipFile(archive) as source:
         for p in source.namelist():
             matched=pattern.fullmatch(p)
@@ -115,7 +116,7 @@ def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=
                     if realm not in bounds:bounds[realm]=[wx,wz,wx,wz]
                     a,b,c,d=bounds[realm]
                     bounds[realm]=[min(a,wx),min(b,wz),max(c,wx),max(d,wz)]
-    if identity!=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts) or not chunks or not all(totals[r]['columns'] for r in REALMS):
+    if identity!=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review,exact_scoria_material_review,exact_thunderhead_review,exact_late_fronts,exact_late_fronts_v2) or not chunks or not all(totals[r]['columns'] for r in REALMS):
         raise ValueError('Missing all-realm native source or changed archive')
     realm_fields={}
     for realm in REALMS:
@@ -150,5 +151,6 @@ if __name__=='__main__':
     mode.add_argument("--exact-scoria-material-review",action="store_true")
     mode.add_argument("--exact-thunderhead-review",action="store_true")
     mode.add_argument("--exact-late-fronts",action="store_true")
+    mode.add_argument("--exact-late-fronts-v2",action="store_true")
     a=p.parse_args()
-    print(json.dumps(audit(a.reviewed_archive,a.exact_mask,exact_twelve_geometry=a.exact_twelve_geometry,exact_current_geometry=a.exact_current_geometry,exact_broad_review=a.exact_broad_review,exact_scoria_review=a.exact_scoria_review,exact_scoria_material_review=a.exact_scoria_material_review,exact_thunderhead_review=a.exact_thunderhead_review,exact_late_fronts=a.exact_late_fronts),indent=2))
+    print(json.dumps(audit(a.reviewed_archive,a.exact_mask,exact_twelve_geometry=a.exact_twelve_geometry,exact_current_geometry=a.exact_current_geometry,exact_broad_review=a.exact_broad_review,exact_scoria_review=a.exact_scoria_review,exact_scoria_material_review=a.exact_scoria_material_review,exact_thunderhead_review=a.exact_thunderhead_review,exact_late_fronts=a.exact_late_fronts,exact_late_fronts_v2=a.exact_late_fronts_v2),indent=2))

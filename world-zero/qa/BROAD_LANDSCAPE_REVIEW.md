@@ -152,3 +152,17 @@ mostly unbuilt. Stock renders show recognizable glacial relief and
 continuity in what had been void, but repetitive faces and the
 architecture need further visual craft. All OFF/HOLD, never a
 replacement for the separately sealed historical world.
+
+The separately pinned Thunderhead terrace V2 replaces repetitive
+moss/plain clay faces with broken gravel, ribs and erosion profiles.
+It changes relief in 21,268 of the earlier new columns, preserves
+14,665 previously protected columns and 594 signed stances, and does
+not alter old road ties or any of the 21 campaign distances. The full
+composition still has 1,069,315 actual columns, 5,929 chunks and
+10,260,535 solid voxels across 12,222 sections. The direct V2
+replay, actual official native codec and route audit passed; no
+visual or runtime approval. The gray clay shelf still needs work.
+
+The Calving geometry now also has two exact distinct habitat surveys,
+with an optional OFF-only Bergmite test provider and no Snom activation.
+See [Calving habitats](../wildlife/CALVING_HABITATS.md).

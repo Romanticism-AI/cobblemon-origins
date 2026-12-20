@@ -1,0 +1,26 @@
+{
+  "schema": "origins/pinned-server-gametest-capability/1",
+  "minecraft": "1.21.1",
+  "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+  "nativeMockActorABI": [
+    {
+      "intermediary": "method_36021",
+      "descriptor": "(Ldct;)Lcmx;",
+      "returnType": "PlayerEntity",
+      "mockOnly": true
+    },
+    {
+      "intermediary": "method_51891",
+      "descriptor": "()Laqv;",
+      "returnType": "ServerPlayerEntity",
+      "mockOnly": true
+    }
+  ],
+  "gametestModulesInPinnedFabricDistribution": [],
+  "devGameTestModuleBundled": false,
+  "clientGameTestModuleBundled": false,
+  "gameTestExecuted": false,
+  "serverStarted": false,
+  "nativePlayerAuthenticationVerified": false
+}

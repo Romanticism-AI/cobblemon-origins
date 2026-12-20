@@ -1,0 +1,424 @@
+{
+  "icewash": {
+    "ambientSpawning": false,
+    "approachEdges": 386,
+    "bed": [
+      -1870,
+      116,
+      -1826
+    ],
+    "candidateRegion": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "catchable": false,
+    "cover": [
+      -1866,
+      113,
+      -1831,
+      "cobblestone"
+    ],
+    "defaultOff": true,
+    "ecology": "incised glacial ice bank",
+    "ecologyColumns": 60,
+    "eyeDistance": 6.441,
+    "family": "F008",
+    "level": 6,
+    "nativeRuntimeTested": false,
+    "nativeTypes": [
+      "ice"
+    ],
+    "payouts": false,
+    "pins": [
+      [
+        -1864,
+        116,
+        -1828,
+        "cobblestone"
+      ],
+      [
+        -1871,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1871,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1871,
+        116,
+        -1825,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1825,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1825,
+        "packed_ice"
+      ]
+    ],
+    "progression": false,
+    "protectMargin": 14,
+    "retreat": [
+      [
+        -1864,
+        115,
+        -1829,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        114,
+        -1830,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        113,
+        -1831,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        112,
+        -1832,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        111,
+        -1833,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        110,
+        -1834,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        110,
+        -1835,
+        "andesite"
+      ],
+      [
+        -1864,
+        110,
+        -1836,
+        "andesite"
+      ],
+      [
+        -1863,
+        110,
+        -1836,
+        "andesite"
+      ]
+    ],
+    "retreatEdges": 9,
+    "role": "Guardian",
+    "scriptedAggression": false,
+    "sightRay": [
+      [
+        -1864,
+        117,
+        -1828
+      ],
+      [
+        -1865,
+        117,
+        -1828
+      ],
+      [
+        -1866,
+        117,
+        -1827
+      ],
+      [
+        -1867,
+        117,
+        -1827
+      ],
+      [
+        -1867,
+        116,
+        -1827
+      ],
+      [
+        -1868,
+        116,
+        -1827
+      ],
+      [
+        -1869,
+        116,
+        -1826
+      ],
+      [
+        -1870,
+        116,
+        -1826
+      ]
+    ],
+    "site": "Split-Ice Wash",
+    "sourceRegion": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+    "species": "Bergmite",
+    "stageII": "user_approved",
+    "stand": [
+      -1864,
+      116,
+      -1828
+    ],
+    "terrain": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d"
+  },
+  "snowcap": {
+    "ambientSpawning": false,
+    "approachEdges": 400,
+    "bed": [
+      -1847,
+      142,
+      -1882
+    ],
+    "candidateRegion": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "catchable": false,
+    "cover": [
+      -1845,
+      142,
+      -1877,
+      "snow_block"
+    ],
+    "defaultOff": true,
+    "ecology": "wind-loaded snow above calcite",
+    "ecologyColumns": 83,
+    "eyeDistance": 6.274,
+    "family": "F023",
+    "level": 5,
+    "nativeRuntimeTested": false,
+    "nativeTypes": [
+      "ice",
+      "bug"
+    ],
+    "payouts": false,
+    "pins": [
+      [
+        -1842,
+        144,
+        -1880,
+        "snow_block"
+      ],
+      [
+        -1848,
+        142,
+        -1883,
+        "snow_block"
+      ],
+      [
+        -1848,
+        142,
+        -1882,
+        "snow_block"
+      ],
+      [
+        -1848,
+        142,
+        -1881,
+        "snow_block"
+      ],
+      [
+        -1847,
+        142,
+        -1883,
+        "snow_block"
+      ],
+      [
+        -1847,
+        142,
+        -1882,
+        "snow_block"
+      ],
+      [
+        -1847,
+        142,
+        -1881,
+        "snow_block"
+      ],
+      [
+        -1846,
+        142,
+        -1883,
+        "snow_block"
+      ],
+      [
+        -1846,
+        142,
+        -1882,
+        "snow_block"
+      ],
+      [
+        -1846,
+        142,
+        -1881,
+        "snow_block"
+      ]
+    ],
+    "progression": false,
+    "protectMargin": 5,
+    "retreat": [
+      [
+        -1842,
+        144,
+        -1879,
+        "snow_block"
+      ],
+      [
+        -1842,
+        144,
+        -1878,
+        "snow_block"
+      ],
+      [
+        -1842,
+        143,
+        -1877,
+        "snow_block"
+      ],
+      [
+        -1842,
+        143,
+        -1876,
+        "snow_block"
+      ],
+      [
+        -1842,
+        142,
+        -1875,
+        "snow_block"
+      ],
+      [
+        -1842,
+        142,
+        -1874,
+        "snow_block"
+      ],
+      [
+        -1842,
+        142,
+        -1873,
+        "snow_block"
+      ],
+      [
+        -1842,
+        142,
+        -1872,
+        "andesite"
+      ],
+      [
+        -1842,
+        142,
+        -1871,
+        "andesite"
+      ]
+    ],
+    "retreatEdges": 9,
+    "role": "Mage",
+    "scriptedAggression": false,
+    "sightRay": [
+      [
+        -1842,
+        145,
+        -1880
+      ],
+      [
+        -1843,
+        145,
+        -1880
+      ],
+      [
+        -1843,
+        144,
+        -1880
+      ],
+      [
+        -1843,
+        144,
+        -1881
+      ],
+      [
+        -1844,
+        144,
+        -1881
+      ],
+      [
+        -1845,
+        144,
+        -1881
+      ],
+      [
+        -1845,
+        143,
+        -1881
+      ],
+      [
+        -1846,
+        143,
+        -1881
+      ],
+      [
+        -1846,
+        143,
+        -1882
+      ],
+      [
+        -1846,
+        142,
+        -1882
+      ],
+      [
+        -1847,
+        142,
+        -1882
+      ]
+    ],
+    "site": "Snowcap Terrace",
+    "sourceRegion": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+    "species": "Snom",
+    "stageII": "agent_reviewed",
+    "stand": [
+      -1842,
+      144,
+      -1880
+    ],
+    "terrain": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d"
+  }
+}
