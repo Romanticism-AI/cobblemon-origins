@@ -63,11 +63,12 @@ def area(point,energy,color,size):
     aim(obj,(0,0,0))
 
 
-def run(package,out):
+def run(package,out,review_v2=False):
     if not bpy.app.background:
         raise SystemExit('Use a separate --background process; never reset an open Blender scene.')
-    model_path=PREFIX+'/models/item/lullaby_microphone.json'
-    texture_path=PREFIX+'/textures/item/lullaby_microphone.png'
+    prefix='assets/origins_lullaby_review' if review_v2 else PREFIX
+    model_path=prefix+'/models/item/lullaby_microphone.json'
+    texture_path=prefix+'/textures/item/lullaby_microphone.png'
     limits={'Art-Candidate-Proof.json':4096,model_path:100_000,texture_path:16_000}
     inputs={}
     with ZipFile(package) as archive:
@@ -77,8 +78,9 @@ def run(package,out):
                 raise ValueError('Missing, duplicated or oversized candidate member: '+name)
             inputs[name]=archive.read(records[0])
     identity=json.loads(inputs['Art-Candidate-Proof.json'])
-    if (identity.get('schema')!='origins/lullaby-microphone-art/1'
-            or identity.get('preview_only_cmd')!=923202 or identity.get('item')!='Lullaby Microphone'
+    old=identity.get('schema')=='origins/lullaby-microphone-art/1' and identity.get('preview_only_cmd')==923202
+    new=identity.get('schema')=='origins/lullaby-microphone-art-review/2' and identity.get('selectorChanged') is False
+    if (not (new if review_v2 else old) or identity.get('item')!='Lullaby Microphone'
             or identity.get('production_mount') is not False):
         raise ValueError('Require the exact read-only Lullaby Microphone candidate format')
     model=json.loads(inputs[model_path])
@@ -139,6 +141,6 @@ def run(package,out):
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
-    if len(args)!=2:
-        raise SystemExit('Usage: blender --background --python render_lullaby_microphone.py -- ART.zip NEW_DIRECTORY')
-    run(*map(Path,args))
+    if len(args) not in (2,3) or (len(args)==3 and args[2]!='--review-v2'):
+        raise SystemExit('Usage: blender --background --python render_lullaby_microphone.py -- ART.zip NEW_DIRECTORY [--review-v2]')
+    run(*map(Path,args[:2]),review_v2=len(args)==3)

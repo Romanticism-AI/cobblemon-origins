@@ -104,7 +104,7 @@ jobs:
           if-no-files-found: error
 
   bond-editable-source-check:
-    name: Verify exact F014–F018 editable art sources (no client)
+    name: Verify exact F002/F014–F018 editable art sources (no client)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -122,6 +122,9 @@ jobs:
           export ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/origins-stage-ii-exact.json"
           export ORIGINS_WICKGLASS_CATALOG="$ORIGINS_STAGE_II_CATALOG"
           export PYTHONPATH=world-zero/art
+          export ORIGINS_ART_CATALOG="$ORIGINS_STAGE_II_CATALOG"
+          python3 -m unittest test_lullaby_microphone_review_v2
+          python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
           python3 -m unittest test_bind_issued_workshop_materials test_redraw_common_wayfinding
           # The private exact visual source bundle is not installed on CI.
@@ -143,5 +146,6 @@ jobs:
           path: |
             ${{ runner.temp }}/ORIGINS-Native-Inventory-Studies.zip
             ${{ runner.temp }}/ORIGINS-Inventory-Silhouette-Review.json
+            ${{ runner.temp }}/ORIGINS-Lullaby-Microphone-V2-Review.zip
           retention-days: 14
           if-no-files-found: error

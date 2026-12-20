@@ -1,0 +1,13 @@
+{
+  "schema": "origins/lullaby-microphone-blender-review/1",
+  "candidate_sha256": "100bb91ec3a4a03a986ea0c57af26fcc438d8252f167146d6727763a06760ba0",
+  "model_sha256": "c64102038d6b28ef84663a36c76a649afd2150acd3b3634b49ada34193208b5a",
+  "texture_sha256": "70b7917edc2fe912650edfc77f94b0a304e7ac14883749f587c61974055e0e1b",
+  "images": {
+    "front.png": "b05ecd56fe7d08a683093c2d5d3e40894547bfece724cd7f2bb6dd4219abc744",
+    "reverse.png": "d6cb9591dd7ec5c0b468f19d48150b3a0c3993450da348687b0ce3fa11e1ab61"
+  },
+  "blender_version": "4.3.2",
+  "minecraft_render": false,
+  "held_pose_verified": false
+}
