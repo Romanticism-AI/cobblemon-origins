@@ -1,0 +1,11 @@
+{
+  "readOnlyTypedCompile": true,
+  "nativeObservationExecuted": false,
+  "battleStarted": false,
+  "authorization": false,
+  "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "officialServer": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "remappedReferenceSha256": "6b64d7b393b88473b3c3599e7eff88ede77df4f67ae5b648c27cccbcee8e6516",
+  "pureObservationCasesPassed": true,
+  "proposalSha256": "4732a45c93c71efe333594b486e0253b430aa443f096a1d0fa3a8c098155b0f4"
+}

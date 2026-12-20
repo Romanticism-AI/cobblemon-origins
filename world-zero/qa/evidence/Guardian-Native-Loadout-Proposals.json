@@ -1,0 +1,515 @@
+{
+  "activation": false,
+  "legalNativeLearnsetsChecked": true,
+  "nativeCombatBalancedInClient": false,
+  "rows": [
+    {
+      "ancestry": [
+        "cobblemon:swinub"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 3,
+      "dungeon": "moraine",
+      "eggRitualSeparate": false,
+      "family": "F028",
+      "form": "standard",
+      "level": 3,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "powdersnow",
+          "learnedAt": 5,
+          "name": "Powder Snow",
+          "pp": 25,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "frz",
+            "kind": "status"
+          },
+          "target": "allAdjacentFoes",
+          "type": "Ice"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 5,
+      "partyMinimum": 1,
+      "realm": "articuno",
+      "requiredPriorNativeClear": null,
+      "rewardPolicy": null,
+      "scopeNote": "Ice pressure and a simple neutral fallback.",
+      "species": "cobblemon:swinub",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:snorunt"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 6,
+      "dungeon": "iceglass",
+      "eggRitualSeparate": false,
+      "family": "F024",
+      "form": "standard",
+      "level": 6,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "powdersnow",
+          "learnedAt": 1,
+          "name": "Powder Snow",
+          "pp": 25,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "frz",
+            "kind": "status"
+          },
+          "target": "allAdjacentFoes",
+          "type": "Ice"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 30,
+          "category": "Physical",
+          "id": "astonish",
+          "learnedAt": 1,
+          "name": "Astonish",
+          "pp": 15,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 30,
+            "id": "flinch",
+            "kind": "volatileStatus"
+          },
+          "target": "normal",
+          "type": "Ghost"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "leer",
+          "learnedAt": 5,
+          "name": "Leer",
+          "pp": 30,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 8,
+      "partyMinimum": 1,
+      "realm": "articuno",
+      "requiredPriorNativeClear": "moraine",
+      "rewardPolicy": null,
+      "scopeNote": "Ice pressure, low-power flinch and one defense tell.",
+      "species": "cobblemon:snorunt",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:sneasel"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 10,
+      "dungeon": "whiteout",
+      "eggRitualSeparate": true,
+      "family": "F022",
+      "form": "standard",
+      "level": 10,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "scratch",
+          "learnedAt": 1,
+          "name": "Scratch",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "leer",
+          "learnedAt": 1,
+          "name": "Leer",
+          "pp": 30,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 10,
+      "partyMinimum": 2,
+      "realm": "articuno",
+      "requiredPriorNativeClear": "iceglass",
+      "rewardPolicy": null,
+      "scopeNote": "Fast physical guardian; Feint Attack is Past-format in this jar. Do not invent early Ice/Dark attacks.",
+      "species": "cobblemon:sneasel",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:poliwag"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 3,
+      "dungeon": "reedglass",
+      "eggRitualSeparate": false,
+      "family": "F088",
+      "form": "standard",
+      "level": 3,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "watergun",
+          "learnedAt": 1,
+          "name": "Water Gun",
+          "pp": 25,
+          "priority": 0,
+          "target": "normal",
+          "type": "Water"
+        }
+      ],
+      "nativeLevel": 5,
+      "partyMinimum": 1,
+      "realm": "zapdos",
+      "requiredPriorNativeClear": null,
+      "rewardPolicy": null,
+      "scopeNote": "Low-power Water primer. Exclude sleep; Bubble and Water Sport are Past-format.",
+      "species": "cobblemon:poliwag",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:magnemite"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 6,
+      "dungeon": "fulgar",
+      "eggRitualSeparate": false,
+      "family": "F047",
+      "form": "standard",
+      "level": 6,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "thundershock",
+          "learnedAt": 1,
+          "name": "Thunder Shock",
+          "pp": 30,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "par",
+            "kind": "status"
+          },
+          "target": "normal",
+          "type": "Electric"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 8,
+      "partyMinimum": 1,
+      "realm": "zapdos",
+      "requiredPriorNativeClear": "reedglass",
+      "rewardPolicy": null,
+      "scopeNote": "Electric pressure without magnet-bomb or extra guaranteed paralysis.",
+      "species": "cobblemon:magnemite",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:shinx",
+        "cobblemon:luxio",
+        "cobblemon:luxray"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 10,
+      "dungeon": "thunderhead",
+      "eggRitualSeparate": true,
+      "family": "F056",
+      "form": "standard",
+      "level": 10,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "thundershock",
+          "learnedAt": 1,
+          "name": "Thunder Shock",
+          "pp": 30,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "par",
+            "kind": "status"
+          },
+          "target": "normal",
+          "type": "Electric"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "leer",
+          "learnedAt": 1,
+          "name": "Leer",
+          "pp": 30,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 10,
+      "partyMinimum": 2,
+      "realm": "zapdos",
+      "requiredPriorNativeClear": "fulgar",
+      "rewardPolicy": null,
+      "scopeNote": "High native Attack already matters; no Electric Terrain or Charge stacking.",
+      "species": "cobblemon:luxray",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:numel"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 3,
+      "dungeon": "cinderline",
+      "eggRitualSeparate": false,
+      "family": "F078",
+      "form": "standard",
+      "level": 3,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "ember",
+          "learnedAt": 5,
+          "name": "Ember",
+          "pp": 25,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "brn",
+            "kind": "status"
+          },
+          "target": "normal",
+          "type": "Fire"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "growl",
+          "learnedAt": 1,
+          "name": "Growl",
+          "pp": 40,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 5,
+      "partyMinimum": 1,
+      "realm": "moltres",
+      "requiredPriorNativeClear": null,
+      "rewardPolicy": null,
+      "scopeNote": "Conservative Fire primer, without Magnitude.",
+      "species": "cobblemon:numel",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:rhyhorn"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 6,
+      "dungeon": "blackglass",
+      "eggRitualSeparate": false,
+      "family": "F081",
+      "form": "standard",
+      "level": 6,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 50,
+          "category": "Physical",
+          "id": "smackdown",
+          "learnedAt": 5,
+          "name": "Smack Down",
+          "pp": 15,
+          "priority": 0,
+          "target": "normal",
+          "type": "Rock"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "tailwhip",
+          "learnedAt": 1,
+          "name": "Tail Whip",
+          "pp": 30,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 8,
+      "partyMinimum": 1,
+      "realm": "moltres",
+      "requiredPriorNativeClear": "cinderline",
+      "rewardPolicy": null,
+      "scopeNote": "Rock and defense pressure without multi-strike or later Bulldoze.",
+      "species": "cobblemon:rhyhorn",
+      "status": "proposed"
+    },
+    {
+      "ancestry": [
+        "cobblemon:numel",
+        "cobblemon:camerupt"
+      ],
+      "canAuthorizeOrAssign": false,
+      "characterGate": 10,
+      "dungeon": "ashencrown",
+      "eggRitualSeparate": true,
+      "family": "F078",
+      "form": "standard",
+      "level": 10,
+      "moveOrder": [
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Special",
+          "id": "ember",
+          "learnedAt": 1,
+          "name": "Ember",
+          "pp": 25,
+          "priority": 0,
+          "secondaryEffect": {
+            "chancePct": 10,
+            "id": "brn",
+            "kind": "status"
+          },
+          "target": "normal",
+          "type": "Fire"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 40,
+          "category": "Physical",
+          "id": "tackle",
+          "learnedAt": 1,
+          "name": "Tackle",
+          "pp": 35,
+          "priority": 0,
+          "target": "normal",
+          "type": "Normal"
+        },
+        {
+          "accuracy": 100,
+          "basePower": 0,
+          "category": "Status",
+          "id": "growl",
+          "learnedAt": 1,
+          "name": "Growl",
+          "pp": 40,
+          "priority": 0,
+          "target": "allAdjacentFoes",
+          "type": "Normal"
+        }
+      ],
+      "nativeLevel": 10,
+      "partyMinimum": 2,
+      "realm": "moltres",
+      "requiredPriorNativeClear": "blackglass",
+      "rewardPolicy": null,
+      "scopeNote": "Fire and mass at capstone; exclude Fissure, Magnitude, Eruption and higher-power coverage.",
+      "species": "cobblemon:camerupt",
+      "status": "proposed"
+    }
+  ],
+  "runtimeAssignment": false,
+  "schema": "origins/native-guardian-loadout-proposals/1",
+  "sources": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "milestones": "c3e34b1998a240c10678b541c9b17ee4c5f73a14936c2f19f066ef10e20dc3ce",
+    "showdownMovesSha256": "2eddea9a4e4b5fd9e0d57ec264ea3c45d17c717207aa0ab7daad2472473811f2",
+    "stageII": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"
+  }
+}
