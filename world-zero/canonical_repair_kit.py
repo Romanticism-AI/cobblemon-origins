@@ -20,7 +20,7 @@ SLOTS=tuple(f'{k}.{i}' for k,n in [('hotbar',9),('inventory',27)] for i in range
 PAIRS=tuple(combinations_with_replacement(TIMBER,2))
 
 
-def build(site=None):
+def build(site=None, *, fresh_private_requests=False):
     f={}
     def put(k,*lines):f[k]='\n'.join(lines)+'\n'
     def call(k):return f'function {NS}:{k}'
@@ -62,6 +62,34 @@ def build(site=None):
         f'execute if function {NS}:court if score @s {O}input matches 2 run '+call('craft'),
         f'execute if function {NS}:court if score @s {O}input matches 3 run '+call('repair'),
         setv('input',0))
+    if fresh_private_requests:
+        f['load']+=('scoreboard objectives add owxk_seen dummy\n'
+                    'scoreboard objectives add owxk_age dummy\n'
+                    'scoreboard objectives add owxk_left minecraft.custom:minecraft.leave_game\n'
+                    'scoreboard objectives add owxk_lastleft dummy\n'
+                    'scoreboard players reset * owxk_seen\n')
+        purges=('scoreboard players reset * owxk_input','scoreboard players reset * owxk_seen')
+        for operation in ('arm','disarm'):
+            handler=f'operator/{operation}'
+            f[handler]=f[handler].removesuffix('return 1\n')+'\n'.join((*purges,'return 1'))+'\n'
+        marker=stop('function origins_canonical_class:eligible/starter_slot_1')
+        f['court']=f['court'].replace(marker,'\n'.join((
+            stop('entity @s[nbt={DeathTime:0s}]'),
+            'execute if entity @s[nbt={Health:0.0f}] run return 0',marker)))
+        put('tick',stop(f'score #armed {O}gate matches 1'),
+            'execute store result score #now owxk_seen run time query gametime',
+            f'execute as @a[gamemode=adventure,scores={{owz_realm=1}}] at @s if function {NS}:court run '+call('present'),
+            'scoreboard players reset @a[scores={owxk_input=1..}] owxk_input',
+            'scoreboard players reset @a[scores={owxk_input=..-1}] owxk_input')
+        put('present','scoreboard players add @s owxk_left 0',
+            f'execute if score @s owxk_input matches 1.. run '+call('request'),
+            'scoreboard players operation @s owxk_seen = #now owxk_seen',
+            'scoreboard players operation @s owxk_lastleft = @s owxk_left',call('desk'))
+        put('request',stop('score @s owxk_seen matches 0..'),
+            stop('score @s owxk_left = @s owxk_lastleft'),
+            'scoreboard players operation @s owxk_age = #now owxk_seen',
+            'scoreboard players operation @s owxk_age -= @s owxk_seen',
+            stop('score @s owxk_age matches 0..1'),call('dispatch'))
     put('menu',say('Two genuine Frostpine Timber (any combination of Q1–3) craft one basic Stillwing Repair Kit.'),
         button('[Craft one repair kit]',f'/trigger {O}input set 2'),
         'execute if score #articuno owxw_gate matches 1 unless score @s owxw_r1 matches 4 run '+
@@ -117,14 +145,17 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('output',type=Path)
     p.add_argument('--evidence-root',type=Path)
+    p.add_argument('--fresh-private-requests',action='store_true')
     a=p.parse_args()
+    if a.fresh_private_requests and a.evidence_root is None:
+        p.error('fresh private requests require the exact Stillwing court evidence')
     site=inputs(a.evidence_root/'landmarks',a.evidence_root/'neutral')[0]['articuno'] if a.evidence_root else None
     with ZipFile(a.output,'w') as z:
         def write(k,v):z.writestr(ZipInfo(k,(2026,1,1,0,0,0)),v,ZIP_DEFLATED,compresslevel=9)
         write('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS Stillwing Repair Kit (off)'}}))
         for tag in ('load','tick'):
             write(f'data/minecraft/tags/function/{tag}.json',json.dumps({'values':[f'{NS}:{tag}']}))
-        for name,commands in sorted(build(site).items()):
+        for name,commands in sorted(build(site,fresh_private_requests=a.fresh_private_requests).items()):
             write(f'data/{NS}/function/{name}.mcfunction',commands)
         if site:
             write(f'data/{NS}/item_modifier/consume_one.json',json.dumps(CONSUME_ONE))

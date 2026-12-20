@@ -51,3 +51,26 @@ ORIGINS_GEOMETRY=EXACT_CANONICAL_OR_PINNED_REVIEW python3 -B -m unittest discove
 python3 -B world-zero/qa/verify_ashford_haul_journal.py NEW_OFF_ZIP \
   --server-jar PINNED_MOJANG_1_21_1_JAR
 ```
+
+## Optional apron prompt (separate OFF build)
+
+Add `--apron-wayfinding` to the journal compiler for a replacement pack.
+Do not use it alongside the original pack; their function namespace is
+shared. Omit the flag to reproduce the exact original archive.
+
+With both outdoor readings complete, the five consecutive grounded places
+on the existing lower apron tread can now accept the hand-in. Those seats
+all face the same visible pale strip in the old quarry rock wall before
+the uphill turn. On the first eligible visit the adventurer alone gets
+one tappable **File the Haul Journal** chat notice. If they keep walking,
+the notice doesn't repeat; the normal status link still works. The prompt
+does not install a sign, text display or new point of interest. It requires
+the real calcite backing and its original unobstructed west face, and
+still refuses hand-in away from one of the verified seats.
+
+All 45 offline first-hit rays (nine per seat) reach that exact face,
+and stock-textured player-eye projections show the pale strip from first
+approach, the old arrival and the near turn. This is an architecture cue
+with a per-player UI prompt, not evidence of in-game noticeability or a
+tested player hand-in. See the
+[separate apron receipt](../qa/evidence/Ashford-Haul-Apron-Offline.json).

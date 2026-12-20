@@ -55,6 +55,33 @@ class RepairKitTests(unittest.TestCase):
         self.assertGreater(repair.index('add @s owze_dur 9'),debit)
         self.assertNotRegex('\n'.join(f.values()),r'\b(?:give|loot|summon|owzc_xp|owzp_xp|setblock)\b')
 
+    @unittest.skipUnless(ROOT,'Need exact canonical pad receipts')
+    def test_fresh_paid_requests_check_life_and_prior_court_presence(self):
+        p=Path(ROOT);site=inputs(p/'landmarks',p/'neutral')[0]['articuno']
+        f=build(site,fresh_private_requests=True)
+        for guard in ('DeathTime:0s','Health:0.0f'):
+            self.assertIn(guard,f['court'])
+        self.assertIn('at @s if function origins_canonical_repair_kit:court run function origins_canonical_repair_kit:present',
+                      f['tick'])
+        self.assertLess(f['present'].index(':request'),f['present'].index('owxk_seen = #now'))
+        request=f['request'].splitlines()
+        self.assertTrue(request[0].startswith('execute unless score @s owxk_seen matches 0..'))
+        self.assertIn('owxk_left = @s owxk_lastleft',request[1])
+        self.assertIn('owxk_left minecraft.custom:minecraft.leave_game',f['load'])
+        self.assertLess(f['present'].index(':request'),f['present'].index('owxk_lastleft = @s owxk_left'))
+        self.assertEqual(request[3],'scoreboard players operation @s owxk_age -= @s owxk_seen')
+        self.assertTrue(request[4].startswith('execute unless score @s owxk_age matches 0..1'))
+        self.assertTrue(request[-1].endswith(':dispatch'))
+        for qty in ('1..','..-1'):
+            self.assertTrue(any(line==f'scoreboard players reset @a[scores={{owxk_input={qty}}}] owxk_input'
+                                for line in f['tick'].splitlines()))
+        for action in ('load','operator/arm','operator/disarm'):
+            for objective in ('owxk_seen','owxk_input'):
+                self.assertIn('scoreboard players reset * '+objective,f[action])
+        historical=build(site)
+        for content in ('dispatch','craft','repair','debit/1','debit/6','menu'):
+            self.assertEqual(historical[content],f[content])
+
 
 if __name__=='__main__':
     unittest.main()

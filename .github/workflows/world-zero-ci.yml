@@ -254,6 +254,16 @@ jobs:
             --output world-zero/build/regions/ORIGINS-Continental-Geometry.zip --java java
           ORIGINS_STORMLEE_TRAIL_REGION_ZIP=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             python3 world-zero/test_stormlee_first_hunt.py
+          ORIGINS_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            python3 -B -m unittest discover -s world-zero/encounters -p test_ashford_haul_journal.py -v
+          python3 -B world-zero/encounters/ashford_haul_journal.py \
+            world-zero/build/regions/ORIGINS-Continental-Geometry.zip "$RUNNER_TEMP/Ashford-Haul-Journal-OFF.zip"
+          python3 -B world-zero/qa/verify_ashford_haul_journal.py "$RUNNER_TEMP/Ashford-Haul-Journal-OFF.zip" \
+            --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
+          python3 -B world-zero/encounters/ashford_haul_journal.py \
+            world-zero/build/regions/ORIGINS-Continental-Geometry.zip "$RUNNER_TEMP/Ashford-Apron-OFF.zip" --apron-wayfinding
+          python3 -B world-zero/qa/verify_ashford_haul_journal.py "$RUNNER_TEMP/Ashford-Apron-OFF.zip" \
+            --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
@@ -340,6 +350,13 @@ jobs:
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
           node world-zero/combat/test_canonical_class.mjs "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json
+          ORIGINS_CANONICAL_ROOT=world-zero/build python3 -B world-zero/test_canonical_repair_kit.py
+          python3 -B world-zero/canonical_repair_kit.py "$RUNNER_TEMP/Stillwing-Repair-Fresh-OFF.zip" \
+            --evidence-root world-zero/build --fresh-private-requests
+          python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Arrival-OFF.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Class-OFF.zip \
+            --addon-pack "$RUNNER_TEMP/Stillwing-Repair-Fresh-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
             --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out "$RUNNER_TEMP/origins-optional-professions" --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \

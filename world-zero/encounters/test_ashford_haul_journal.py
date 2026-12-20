@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from ashford_haul_journal import NS,STATIONS,build,inspect,manifests,read
+from ashford_haul_journal import BASE,REVIEW,APRON_FACE,APRON_STANDS,NS,STATIONS,apron_proof,build,inspect,manifests,read
 
 
 class HaulJournal(unittest.TestCase):
@@ -68,6 +68,40 @@ class ExactHaulJournal(unittest.TestCase):
                 for denied in ('setblock ', 'forceload ', 'give @s', 'experience add', 'xp add',
                                'scoreboard players set @s owzp_', 'set @s owca_'):
                     self.assertNotIn(denied.encode(),code)
+
+    def test_optional_apron_notice_keeps_old_archive_and_native_seat_proof(self):
+        with TemporaryDirectory() as tmp:
+            original=Path(tmp)/'original.zip'
+            build(self.bundle,original)
+            # Archive provenance is embedded in the manifest: raw geometry and
+            # the exact review save differ only in that source identity.
+            unchanged={
+                BASE:'0685bfb9634d38eab60d87eca3c09810fbffa5af3cfd19e06b82bbe93c290533',
+                REVIEW:'08b859ee5800c3674394fff8ed7bd86c9e4966d0cf6e0543196fe06dba3cba48',
+            }
+            self.assertEqual(sha256(original.read_bytes()).hexdigest(),unchanged[self.proof['sourceSHA256']])
+        files,p=manifests(self.bundle,apron_wayfinding=True)
+        cue=p['outdoorApronCue']
+        self.assertFalse(cue['drawsWorldGeometry'])
+        self.assertFalse(cue['scheduledEntityPlacement'])
+        self.assertEqual(cue['existingCalciteFace'],APRON_FACE)
+        self.assertEqual([s['feet'] for s in cue['standingEyes']],[q for q,m in APRON_STANDS])
+        self.assertEqual(sum(s['westFaceSamples'] for s in cue['standingEyes']),45)
+        actors=files[f'data/{NS}/function/actor.mcfunction'].decode()
+        self.assertIn('if score @s oahj_stage matches 3 if score @s oahj_ttl matches 1.. unless score @s oahj_notice matches 1',actors)
+        checks=files[f'data/{NS}/function/apron/notice.mcfunction'].decode()
+        self.assertLess(checks.index('minecraft:calcite'),checks.index('apron/check/0'))
+        for i in range(len(APRON_STANDS)):
+            for kind,score in (('check','oahj_notice'),('file','oahj_done')):
+                f=files[f'data/{NS}/function/apron/{kind}/{i}.mcfunction'].decode()
+                self.assertLess(f.index('OnGround:1b'),f.index(score+' 1'))
+                self.assertIn('minecraft:air',f)
+        self.assertIn('reset @s oahj_notice',files[f'data/{NS}/function/invalidate.mcfunction'].decode())
+
+    def test_apron_cue_rejects_missing_wrong_or_occluded_backing(self):
+        for edited in (self.blocks|{APRON_FACE:'tuff'},self.blocks|{(-1787,91,1254):'stone'}):
+            with self.assertRaisesRegex(ValueError,'west face'):
+                apron_proof(edited)
 
     def test_identical_archives_and_no_hooks_outside_own_entry(self):
         with TemporaryDirectory() as tmp:

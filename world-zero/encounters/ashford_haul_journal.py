@@ -24,13 +24,17 @@ REGIONS={
 BOUNDS=(-1945,-1660,959,1262)
 BEGIN=COUNTERSHELF[0]
 ARRIVAL=END
+APRON_FACE=(-1786,91,1254)  # Existing west-facing calcite; same backing as private apron lettering.
+APRON_STANDS=tuple(((x,89,1254),material) for x,material in
+                   ((-1795,'tuff'),(-1794,'andesite'),(-1793,'andesite'),
+                    (-1792,'andesite'),(-1791,'andesite')))
 STATIONS={
  'lower':(COUNTERSHELF[1],(-1702,89,980),'polished_tuff'),
  'upper':(COUNTERSHELF[4],(-1783,91,992),'andesite'),
 }
 ORDER=(BEGIN,*(v[0] for v in STATIONS.values()),COUNTERSHELF[-1],ARRIVAL)
 KEYS=('ctl','action','ttl','stage','guide','done','deaths','death','leaves','leave')
-S={k:'oahj_'+k for k in KEYS}
+S={k:'oahj_'+k for k in (*KEYS,'notice')}
 CLEAN=('action','ttl','stage','guide','death','leave')
 PROFILE='owz_realm=3,owpa_home=3,owpa_slot1=1,owzp_class=1..6,owzp_lv=2..10,owxw_xp_step=3,owca_death=0'
 ZONE='x=-1945,y=71,z=959,dx=285,dy=69,dz=303'
@@ -126,10 +130,33 @@ def inspect(blocks):
                 gatesDungeon=False,requiresAuthenticatedClientForPlayProof=True)
 
 
-def manifests(bundle):
+def apron_proof(old):
+    ground=stance_graph(old)
+    _,d=walk(old,ground,ARRIVAL)
+    need(old.get(APRON_FACE)=='calcite' and (-1787,91,1254) not in old,
+         'Cannot identify west face of the original Quarry Apron')
+    sights=[]
+    for p,mat in APRON_STANDS:
+        x,y,z=p
+        need(p in d and d[p]==abs(ARRIVAL[0]-x) and old.get((x,y-1,z))==mat
+             and all((x,y+i,z) not in old for i in range(3)),
+             'Arrival notice seat is not on the original dry tread')
+        eye=(x+.5,y+1.62,z+.5)
+        samples=tuple((-1785.99,v,1254.5+w) for v in (91.2,91.5,91.8) for w in (-.28,0.,.28))
+        need(all(first_hit(old,eye,q)==APRON_FACE for q in samples),'Apron cue obstructed from prior road')
+        sights.append(dict(feet=p,floor=mat,westFaceSamples=len(samples),dryMovesFromOriginalArrival=d[p]))
+    return dict(existingCalciteFace=APRON_FACE,facing='east from the lower dry apron',
+                standingEyes=sights,drawsWorldGeometry=False,scheduledEntityPlacement=False,
+                notification='player-specific tappable chat, once per eligible draft')
+
+
+def manifests(bundle, *, apron_wayfinding=False):
     old,digest=read(bundle)
     proof=inspect(old)
     proof.update(sourceSHA256=digest,sourceRegions={f'r.{x}.{z}.mca':v for (x,z),v in REGIONS.items()})
+    if apron_wayfinding:proof['outdoorApronCue']=apron_proof(old)
+    keys=(*KEYS,'notice') if apron_wayfinding else KEYS
+    cleanup=(*CLEAN,'notice') if apron_wayfinding else CLEAN
     files={}
     def obj(path,doc):
         files[path]=(json.dumps(doc,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
@@ -145,24 +172,24 @@ def manifests(bundle):
     def say(t,c='aqua'):return 'tellraw @s '+json.dumps({'text':t,'color':c},ensure_ascii=False)
     def link(t,n):return {'text':t,'color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {S["action"]} set {n}'}}
     def chat(*p):return 'tellraw @s '+json.dumps(p,ensure_ascii=False,separators=(',',':'))
-    def clear(who):return [f'scoreboard players reset {val(k,who)}' for k in CLEAN]
+    def clear(who):return [f'scoreboard players reset {val(k,who)}' for k in cleanup]
     def scope(who,zone=False):
         return f'{who}[gamemode=adventure,nbt={{DeathTime:0s}},nbt=!{{Health:0.0f}},scores={{{PROFILE}}}'+(','+ZONE if zone else '')+']'
-    def standing(p,mat):
+    def standing(p,mat,radius=.44):
         x,y,z=p
-        return (req(f'entity @s[x={x+.5},y={y},z={z+.5},distance=..0.44,nbt={{OnGround:1b,DeathTime:0s}},nbt=!{{Health:0.0f}}]'),
+        return (req(f'entity @s[x={x+.5},y={y},z={z+.5},distance=..{radius},nbt={{OnGround:1b,DeathTime:0s}},nbt=!{{Health:0.0f}}]'),
                 req(f'loaded {x} {y} {z}'),req(f'block {x} {y-1} {z} minecraft:{mat}'),
                 *(req(f'block {x} {y+i} {z} minecraft:air') for i in range(3)))
-    def seat(p):
+    def seat(p,radius=.44):
         x,y,z=p
-        return f'entity @s[x={x+.5},y={y},z={z+.5},distance=..0.44]'
+        return f'entity @s[x={x+.5},y={y},z={z+.5},distance=..{radius}]'
     core=[f'score #armed {x} matches 1' for x in AUTH]
     obj('pack.mcmeta',{'pack':{'pack_format':48,'description':'ORIGINS Ashford Haul Journal (private OFF)'}})
     obj('origins-ashford-haul-evidence.json',proof)
     for tag in ('load','tick'):
         obj(f'data/minecraft/tags/function/{tag}.json',{'values':[f'{NS}:{tag}']})
     kinds={'action':'trigger','deaths':'deathCount','leaves':'minecraft.custom:minecraft.leave_game'}
-    fn('load',*(f'scoreboard objectives add {S[k]} {kinds.get(k,"dummy")}' for k in KEYS),ref('operator/disarm'))
+    fn('load',*(f'scoreboard objectives add {S[k]} {kinds.get(k,"dummy")}' for k in keys),ref('operator/disarm'))
     fn('operator/disarm',put('ctl',0,'#armed'),*clear('*'), 'return 1')
     fn('operator/arm',*(req(q) for q in core),*clear('*'),put('ctl',1,'#armed'),'return 1')
     fn('tick',req(is_('ctl',1,'#armed')),
@@ -181,6 +208,8 @@ def manifests(bundle):
     start_near=f'entity @s[x={x+.5},y={y},z={z+.5},distance=..5]'
     fn('actor',
        f'execute if {start_near} unless {is_("guide",1)} run '+ref('guide'),
+       *((f'execute if {is_("stage",3)} if {is_("ttl","1..")} unless {is_("notice",1)} run '+ref('apron/notice'),)
+         if apron_wayfinding else ()),
        *(f'execute if {is_("action",n)} run '+ref(p) for n,p in
          ((1,'start'),(2,'read'),(3,'finish'),(5,'status'),(9,'invalidate'))),
        put('action',0),f'scoreboard players enable @s {S["action"]}')
@@ -189,7 +218,9 @@ def manifests(bundle):
     fn('status',
        f'execute if {is_("done",1)} run return run '+ref('brief'),
        f'execute if {is_("stage",3)} run return run '+chat(
-         {'text':'Both faces logged. Return to the ordinary road and go to the Cinderline exterior arrival (-1792 / 89 / 1254). '},link('[File journal]',3)),
+         {'text':('Both faces logged. Take the ordinary road to Cinderline. Stop on the lower stone tread facing the pale crossband, before the left uphill turn. '
+                   if apron_wayfinding else 'Both faces logged. Return to the ordinary road and go to the Cinderline exterior arrival (-1792 / 89 / 1254). ')},
+         link('[File journal]',3)),
        f'execute if {is_("stage",2)} run return run '+chat(
          {'text':'Follow the shelf west to the descent shoulder (-1777 / 89 / 992). Look due west at the pale edge of the cut. '},link('[Read Pale Cut]',2)),
        f'execute if {is_("stage",1)} run return run '+chat(
@@ -220,16 +251,31 @@ def manifests(bundle):
            'execute unless block ~ ~ ~ minecraft:air unless block ~ ~ ~ minecraft:cave_air run return 0',
            add('ctl',1,'#ray'),req(is_('ctl','..44','#ray')),
            'execute positioned ^ ^ ^0.20 run return run '+ref('ray/'+name))
-    fn('finish',f'execute if {is_("done",1)} run return run '+ref('brief'),
-       f'execute unless {is_("stage",3)} run return run '+ref('status'),req(is_('ttl','1..')),
-       f'execute unless {seat(ARRIVAL)} run return run '+ref('status'),
-       *standing(ARRIVAL,'andesite'),put('done',1),*clear('@s'),ref('brief'),'return 1')
+    base_finish=(f'execute if {is_("done",1)} run return run '+ref('brief'),
+                 f'execute unless {is_("stage",3)} run return run '+ref('status'),req(is_('ttl','1..')))
+    if apron_wayfinding:
+        physical=(req('loaded -1786 91 1254'),req('block -1786 91 1254 minecraft:calcite'),
+                  req('block -1787 91 1254 minecraft:air'))
+        fn('apron/notice',*physical,*(
+            f'execute if {seat(p,.52)} run return run '+ref(f'apron/check/{i}')
+            for i,(p,_) in enumerate(APRON_STANDS)))
+        for i,(p,mat) in enumerate(APRON_STANDS):
+            fn(f'apron/check/{i}',*standing(p,mat,.52),put('notice',1),
+               chat({'text':'Cinderline Quarry · lower apron. Face the pale crossband along the rock wall. You can file here before climbing. '},
+                    link('[File the Haul Journal]',3)),'return 1')
+            fn(f'apron/file/{i}',*standing(p,mat,.52),put('done',1),*clear('@s'),ref('brief'),'return 1')
+        fn('finish',*base_finish,*physical,*(
+            f'execute if {seat(p,.52)} run return run '+ref(f'apron/file/{i}')
+            for i,(p,_) in enumerate(APRON_STANDS)),ref('status'))
+    else:
+        fn('finish',*base_finish,f'execute unless {seat(ARRIVAL)} run return run '+ref('status'),
+           *standing(ARRIVAL,'andesite'),put('done',1),*clear('@s'),ref('brief'),'return 1')
     fn('brief',say('Ashford Haul Journal filed. Cinderline note: the pale quarry intake is not the high return. If you take the survey inside, look for the cyan mark along the upper gallery. No dungeon clear was granted.','green'),'return 1')
     return files,proof
 
 
-def build(bundle,output):
-    files,proof=manifests(bundle)
+def build(bundle,output, *, apron_wayfinding=False):
+    files,proof=manifests(bundle,apron_wayfinding=apron_wayfinding)
     with ZipFile(output,'x',compression=ZIP_DEFLATED,compresslevel=9) as archive:
         for name,data in sorted(files.items()):
             item=ZipInfo(name,(2024,1,1,0,0,0));item.compress_type=ZIP_DEFLATED
@@ -241,5 +287,6 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('bundle',type=Path)
     p.add_argument('output',type=Path)
+    p.add_argument('--apron-wayfinding',action='store_true')
     a=p.parse_args()
-    print(json.dumps(build(a.bundle,a.output),indent=2))
+    print(json.dumps(build(a.bundle,a.output,apron_wayfinding=a.apron_wayfinding),indent=2))

@@ -1,0 +1,94 @@
+{
+  "activeByDefault": false,
+  "clientLaunched": false,
+  "cue": {
+    "drawsWorldGeometry": false,
+    "existingCalciteFace": [
+      -1786,
+      91,
+      1254
+    ],
+    "facing": "east from the lower dry apron",
+    "notification": "player-specific tappable chat, once per eligible draft",
+    "scheduledEntityPlacement": false,
+    "standingEyes": [
+      {
+        "dryMovesFromOriginalArrival": 3,
+        "feet": [
+          -1795,
+          89,
+          1254
+        ],
+        "floor": "tuff",
+        "westFaceSamples": 9
+      },
+      {
+        "dryMovesFromOriginalArrival": 2,
+        "feet": [
+          -1794,
+          89,
+          1254
+        ],
+        "floor": "andesite",
+        "westFaceSamples": 9
+      },
+      {
+        "dryMovesFromOriginalArrival": 1,
+        "feet": [
+          -1793,
+          89,
+          1254
+        ],
+        "floor": "andesite",
+        "westFaceSamples": 9
+      },
+      {
+        "dryMovesFromOriginalArrival": 0,
+        "feet": [
+          -1792,
+          89,
+          1254
+        ],
+        "floor": "andesite",
+        "westFaceSamples": 9
+      },
+      {
+        "dryMovesFromOriginalArrival": 1,
+        "feet": [
+          -1791,
+          89,
+          1254
+        ],
+        "floor": "andesite",
+        "westFaceSamples": 9
+      }
+    ]
+  },
+  "exactTestsPassed": 7,
+  "nativePredicateFixtureAdvancements": 1,
+  "oldPackByteIdentical": true,
+  "oldPackSHA256": "08b859ee5800c3674394fff8ed7bd86c9e4966d0cf6e0543196fe06dba3cba48",
+  "oldRouteStances": 820,
+  "optionalPackSHA256": "744acaecf1fcd6216bb250cea053050c89a43996bf58c3fed7a0dc4a6e593732",
+  "parsedNativeFunctions": 28,
+  "parsedNativeLines": 280,
+  "rejected": 0,
+  "routeDryMoves": 643,
+  "runtimeInstalled": false,
+  "schema": "origins/ashford-haul-apron-wayfinding/1",
+  "serverStarted": false,
+  "sourceRegions": {
+    "r.-4.1.mca": "37dcc78dbad22e8ee34700a9a878968706077bc3e2885a3f5f97fcfa481aab9b",
+    "r.-4.2.mca": "ad84c2540e9aced5d3260215b0e9c6701087b9e8961056693e921799a2bad1db"
+  },
+  "sourceSHA256": "544b21b4fc5a2bc3e91dd6a29cb5463b528b1507a72cf03fe111306f8f991fd5",
+  "stockEyePreview": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "facePixels": [
+      380,
+      928,
+      1312
+    ],
+    "findings": "Exact old pale band visible at initial approach, ordinary arrival and near turn; no in-client notice test."
+  }
+}

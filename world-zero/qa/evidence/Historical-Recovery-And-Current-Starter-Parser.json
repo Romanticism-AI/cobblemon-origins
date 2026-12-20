@@ -1,0 +1,41 @@
+{
+  "scope": "Historical 865e rebuilt from exact archived source, current runtime compiled separately from reviewed geometry. No Minecraft session.",
+  "historicalSourceCommit": "271c5ad822d89e2ed30ffc4ed144683cc93a6456",
+  "historicalArchiveSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "historicalDoctorChecked": true,
+  "historicalAuthVerified": false,
+  "historicalCombatVerified": false,
+  "canonicalGeometrySha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "currentPacks": 18,
+  "currentStarterServiceSha256": "2ad20a63f9260dd0392a03e91e9aae5b30f42a73c4d7f4bc279c6dfd540c1b0d",
+  "currentNativeParser": {
+    "functionFiles": 4970,
+    "lines": 307772,
+    "rejects": 0,
+    "syntaxOnlySubstitute": [
+      "ORIGINS-Field-Signs-OFF.zip"
+    ]
+  },
+  "defaultGatesUnarmed": true,
+  "serverStarted": false,
+  "canonicalHaulJournalOptionalSha256": "0685bfb9634d38eab60d87eca3c09810fbffa5af3cfd19e06b82bbe93c290533",
+  "currentWarningSha256": "c543be30b3f75f2aab8674412065515c7898d3143cfdfc5b170428832569dd99",
+  "currentWarningReplaySha256": "c6f3e0fab9e47124157b2c30e2792bb6b0f8e7e662cb06866f6385d00bf11124",
+  "canonicalAshfordApron": {
+    "sha256": "e7d7c60d2ce25cd877ff0ef20c1edea7b280449f5a51283ce371f31f684fae81",
+    "testsEachSource": 7,
+    "functions": 28,
+    "lines": 280,
+    "rejects": 0,
+    "clientVerified": false
+  },
+  "freshRepairOptional": {
+    "sha256": "3b3d69730b6dbdc6b507984985c3627825b41fdf13ec209ff29c78516715d661",
+    "stockUnchangedSha256": "59187fbabb8af8c7012d6f02ea6f8520b913428d2acc8daf83b46b595c3ff458",
+    "tests": 5,
+    "functions": 4284,
+    "lines": 300579,
+    "rejects": 0,
+    "clientVerified": false
+  }
+}
