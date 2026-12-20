@@ -139,3 +139,23 @@ dispatched on abandonment. Three persistent SQLite fixture cases cover
 pre-egg and post-egg abandonment after restart, plus a viable three-to-two
 party return. Related scheduler/mailbox, ownership and faction tests
 passed. Native Cobblemon/qualified authority remains untested.
+
+### Durable entrance credit
+
+An L3/L6 milestone index cannot open the next room without both the exact
+prior room's original native guardian proof and each named entrant's
+own settled physical return after that room's return gate. Reopening the
+fixture database or reusing a prior proof in another attempt does not
+restore entry. A fresh valid re-clear can repair the index of a broken
+old attempt; an intact first clear keeps its original pointers.
+
+The normal L3/L6 solo alternative uses a singleton guardian binding.
+A player may still open a fresh solo attempt, and a genuinely earned
+post-victory personal return retains its existing credit. Once a
+guardian is bound with a group, however, dropping to a single remaining
+seat before victory closes that attempt instead of changing its
+difficulty retroactively. The surviving player can immediately bind
+another guardian in a fresh solo challenge. Old in-flight bindings
+without the original headcount cannot be inferred to be solo. The
+signed fixture inbox does not stage a lone outcome for a group
+specimen. This does not alter signed receipt bytes or enable a host.

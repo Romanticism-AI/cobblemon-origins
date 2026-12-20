@@ -12,6 +12,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import origins.population.signed.SignedPopulationBoundDefeat;
+import origins.population.signed.SignedPopulationCaptureExclusion;
+import origins.population.signed.SignedPopulationDefeatEligibility;
+import origins.population.signed.SignedPopulationDefeatEligibility.Scope;
 
 /** Optional, pinned observer only. Nothing registers it or consumes its observations. */
 public final class WildDropEndObserver {
@@ -23,9 +27,25 @@ public final class WildDropEndObserver {
     public record Observation(UUID encounter, UUID battle, UUID participant, UUID originalSpecimen,
                               String instance, String nativeSpecies) {}
 
+    public static final class SignedObservation {
+        private final String instance;
+        private final SignedPopulationBoundDefeat.Claim consumedClaim;
+        private SignedObservation(Observation fields,SignedPopulationBoundDefeat.Claim claim){
+            instance=fields.instance();consumedClaim=claim;
+        }
+        public String instance(){return instance;}
+        public SignedPopulationBoundDefeat.Claim consumedClaim(){return consumedClaim;}
+    }
+
     public interface Host {
         boolean privateSandbox();
         boolean serverThread();
+        default Scope approvedDefeatScope(){return null;}
+        /** Separate independent native PvW admission; negative by default, not inferred from site B. */
+        default boolean approvedSignedDefeat(SignedPopulationBoundDefeat.Claim claim,Object exactNativePlayer,
+                Object exactWildEntity,Object exactNativeBattle){return false;}
+        /** No payout or ordinary observer fallthrough; the production consumer is deliberately absent. */
+        default void observedSigned(SignedObservation proof){}
         /**
          * Must check the passed native player and wild entities together against the same
          * live server instance; confirm the active exact reservation in durable storage
@@ -38,19 +58,53 @@ public final class WildDropEndObserver {
     }
 
     private final Host host;
-    private final Class<?> ended, playerActor, wildActor;
+    private final Class<?> ended,battleClass,playerActor,wildActor,entityClass;
+    private final Method registeredBattle;
+    private final SignedPopulationCaptureExclusion exclusion;
+    private final Scope scope;
+    private final SignedPopulationBoundDefeat bound;
     private boolean closed;
 
-    private WildDropEndObserver(Host host, ClassLoader loader, Path source) throws Exception {
+    private WildDropEndObserver(Host host,ClassLoader loader,Path source,
+            SignedPopulationCaptureExclusion exclusion,Scope scope,SignedPopulationBoundDefeat bound)throws Exception {
+        this.bound=bound;
+        this.exclusion=exclusion;
+        this.scope=scope;
         this.host = host;
         ended = sameSource("api.events.battles.BattleEndedEvent",loader,source);
         playerActor = sameSource("battles.actor.PlayerBattleActor",loader,source);
         wildActor = sameSource("battles.actor.PokemonBattleActor",loader,source);
+        battleClass=sameSource("api.battles.model.PokemonBattle",loader,source);
+        entityClass=sameSource("entity.pokemon.PokemonEntity",loader,source);
+        registeredBattle=sameSource("battles.BattleRegistry",loader,source).getMethod("getBattle",UUID.class);
     }
 
-    public static AutoCloseable openPrivate(Host host, ClassLoader loader) throws Exception {
+    /** Existing controlled negative fixture: subscribes explicitly, but can never consult payout authority. */
+    public static AutoCloseable openPrivate(Host host,ClassLoader loader)throws Exception {
+        return open(host,loader,null,null,false);
+    }
+
+    public static AutoCloseable openPrivate(Host host,ClassLoader loader,
+            SignedPopulationCaptureExclusion held)throws Exception{
+        return open(host,loader,held,null,true);
+    }
+
+    public static AutoCloseable openSignedPrivate(Host host,ClassLoader loader,
+            SignedPopulationBoundDefeat consumed)throws Exception{
+        if(consumed==null)throw new IllegalStateException("consumed signed defeat proof is required");
+        return open(host,loader,null,consumed,true);
+    }
+
+    private static AutoCloseable open(Host host,ClassLoader loader,SignedPopulationCaptureExclusion held,
+                                      SignedPopulationBoundDefeat bound,
+                                      boolean proofRequested)throws Exception {
         Objects.requireNonNull(host);
         if (!host.privateSandbox() || !host.serverThread()) throw new IllegalStateException("private server only");
+        Scope scope=proofRequested?host.approvedDefeatScope():null;
+        if(proofRequested&&(scope==null||(held==null&&bound==null)))
+            throw new IllegalStateException("exact retained defeat proof required");
+        if(bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!bound.armOnce()))
+            throw new IllegalStateException("wrong or spent signed defeat proof");
         var events = Class.forName(PREFIX+"api.events.CobblemonEvents",false,loader);
         Path jar = source(events);
         if (!Files.isRegularFile(jar)) throw new IllegalStateException("Cobblemon pin needs the actual loaded jar");
@@ -62,7 +116,7 @@ public final class WildDropEndObserver {
             digest = hasher.digest();
         }
         if (!JAR_SHA.equals(HexFormat.of().formatHex(digest))) throw new IllegalStateException("unreviewed Cobblemon");
-        var observer = new WildDropEndObserver(host,loader,jar);
+        var observer=new WildDropEndObserver(host,loader,jar,held,scope,bound);
         Object signal = events.getField("BATTLE_ENDED").get(null);
         Method unsubscribe = signal.getClass().getMethod("unsubscribe",
             sameSource("api.reactive.ObservableSubscription",loader,jar));
@@ -107,10 +161,47 @@ public final class WildDropEndObserver {
         Optional<Observation> snapshot;
         try {
             snapshot = inspect(event);
-        } catch (ReflectiveOperationException | ClassCastException | IllegalArgumentException incompatible) {
+        } catch (ReflectiveOperationException | RuntimeException incompatible) {
             return; // fail closed for missing native facts; no attempted recovery or payout.
         }
-        snapshot.ifPresent(host::observed);
+        if(bound==null)snapshot.ifPresent(host::observed);
+        else if(snapshot.isPresent()&&bound.issueOnce())
+            host.observedSigned(new SignedObservation(snapshot.get(),bound.claim()));
+    }
+
+    private boolean populationNonmatch(UUID entity,UUID pokemon){
+        return SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(exclusion,scope,entity,pokemon)
+            &&scope.equals(host.approvedDefeatScope());
+    }
+    private boolean signedMatch(UUID entity,UUID pokemon,UUID participant,UUID battleId,String species,
+            Object player,Object wild,Object battle,Object original){
+        if(bound==null||scope==null)return false;
+        var exact=bound.claim();
+        return bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
+            &&bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
+            &&scope.equals(host.approvedDefeatScope())&&host.approvedSignedDefeat(exact,player,wild,battle)
+            &&bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
+            &&currentOriginal(wild,original,entity,pokemon)&&exactSignedSpecimen(original);
+    }
+    private boolean exactSignedSpecimen(Object original){
+        try{return Boolean.TRUE.equals(call(original,"isUncatchable"))&&Integer.valueOf(6).equals(call(original,"getLevel"));}
+        catch(ReflectiveOperationException incompatible){return false;}
+    }
+    private boolean registeredBattleStillExact(UUID id,Object battle){
+        try{return registeredBattle.invoke(null,id)==battle;}
+        catch(ReflectiveOperationException incompatible){return false;}
+    }
+
+    static boolean exactOriginal(Object battleOriginal,Object entityOriginal){
+        return battleOriginal!=null&&battleOriginal==entityOriginal;
+    }
+    private boolean currentOriginal(Object entity,Object original,UUID entityId,UUID pokemonId) {
+        try{
+            Object store=call(original,"getStoreCoordinates");
+            return exactOriginal(original,call(entity,"getPokemon"))&&entityId.equals(uuid(entity,"method_5667"))
+                &&pokemonId.equals(uuid(original,"getUuid"))&&call(original,"getOwnerUUID")==null
+                &&store!=null&&call(store,"get")==null;
+        }catch(ReflectiveOperationException incompatible){return false;}
     }
 
     private Optional<Observation> inspect(Object event) throws ReflectiveOperationException {
@@ -122,7 +213,8 @@ public final class WildDropEndObserver {
                 || !Boolean.FALSE.equals(call(event,"getWasStopped"))) return Optional.empty();
         Object battle = call(event,"getBattle");
         UUID battleId = uuid(battle,"getBattleId");
-        if (battleId == null || !yes(battle,"isPvW")
+        if (battleId==null||battle.getClass()!=battleClass||!yes(battle,"isPvW")||!yes(battle,"getEnded")
+                ||registeredBattle.invoke(null,battleId)!=battle
                 || !(call(battle,"getWinners") instanceof List<?> winners) || winners.size()!=1
                 || !(call(battle,"getLosers") instanceof List<?> losers) || losers.size()!=1) return Optional.empty();
         Object player = winners.getFirst(), wild = losers.getFirst();
@@ -130,12 +222,12 @@ public final class WildDropEndObserver {
             return Optional.empty();
         UUID participant = uuid(player,"getUuid");
         Object playerEntity = call(player,"getEntity"), entity = call(wild,"getEntity");
-        if (participant == null || playerEntity == null || entity == null
+        if (participant==null||!participant.equals(uuid(playerEntity,"method_5667"))||entity==null||entity.getClass()!=entityClass
                 || !Boolean.FALSE.equals(call(entity,"isBattleClone"))) return Optional.empty();
         Object defeated = call(wild,"getPokemon"), original = call(defeated,"getOriginalPokemon");
         UUID specimen = uuid(original,"getUuid");
-        if (specimen == null || !specimen.equals(uuid(call(entity,"getPokemon"),"getUuid"))
-                || call(original,"getOwnerUUID")!=null
+        UUID entityId=uuid(entity,"method_5667");
+        if (entityId==null||specimen==null||!currentOriginal(entity,original,entityId,specimen)
                 || !(call(original,"getOriginalTrainerType") instanceof Enum<?> trainer) || !trainer.name().equals("NONE")
                 || !Integer.valueOf(0).equals(call(defeated,"getHealth"))
                 || call(defeated,"getFaintedAt")==null) return Optional.empty();
@@ -150,10 +242,19 @@ public final class WildDropEndObserver {
         if (!faced || identifier==null || form==null || !form.equals(call(species,"getStandardForm"))) return Optional.empty();
         String canonicalSpecies = identifier.toString();
         if (!canonicalSpecies.matches("cobblemon:[a-z][a-z0-9_]{0,63}")) return Optional.empty();
+        if(bound==null){
+            if(!populationNonmatch(entityId,specimen))return Optional.empty();
+        }else if(!exactSignedSpecimen(original)
+                ||!signedMatch(entityId,specimen,participant,battleId,canonicalSpecies,playerEntity,entity,battle,original))
+            return Optional.empty();
         Optional<ManagedBinding> current = host.current(playerEntity,entity,specimen,participant,battleId);
         return current.filter(b -> b.encounter()!=null && b.instance()!=null && !b.instance().isBlank()
                 && battleId.equals(b.exactBattle()) && participant.equals(b.exactParticipant())
                 && specimen.equals(b.originalSpecimen()) && canonicalSpecies.equals(b.nativeSpecies()))
+            .filter(b->bound==null?populationNonmatch(entityId,specimen)
+                :b.encounter().equals(bound.claim().encounter())
+                 &&signedMatch(entityId,specimen,participant,battleId,canonicalSpecies,playerEntity,entity,battle,original))
+            .filter(b->currentOriginal(entity,original,entityId,specimen)&&registeredBattleStillExact(battleId,battle))
             .map(b -> new Observation(b.encounter(),battleId,participant,specimen,b.instance(),canonicalSpecies));
     }
 }

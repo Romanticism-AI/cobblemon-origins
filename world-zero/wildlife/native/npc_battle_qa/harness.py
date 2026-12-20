@@ -72,7 +72,9 @@ def stage(cache, jdk, out, port, source=HERE):
         subprocess.run([jdk/'bin/javac', '--release','21','-proc:none','-cp',cp,'-d',classes,
                         source.parent/'WildDropEndObserver.java', source.parent/'PrivateNpcBattleNegative.java',
                         source.parent/'NpcBattleProgress.java', source.parent/'DeferredNativeNpcChoice.java',
-                        source/'PrivateNpcBattleBoot.java'], check=True)
+                        source/'PrivateNpcBattleBoot.java',
+                        *(source.parent/'signed_population'/f'SignedPopulation{name}.java' for name in
+                          ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat'))], check=True)
         out.mkdir(mode=0o700)
         try:
             for path in files(cache):

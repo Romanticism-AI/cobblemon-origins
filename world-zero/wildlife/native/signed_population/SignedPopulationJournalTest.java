@@ -34,6 +34,10 @@ final class SignedPopulationJournalTest {
     public static void main(String[] args)throws IOException,InterruptedException{
         if(args.length==3){
             var scope=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,SignedPopulationSite.valueOf(args[2]));
+            if(args[0].equals("DEFEAT")){
+                var same=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,POKEMON,id(200),id(201),id(202),T+16);
+                refusesDefeat(Path.of(args[1]),same,true,true);return;
+            }
             if(args[0].equals("FLEET")){
                 var q=SignedPopulationQueue.candidateOnly(true,Path.of(args[1]),scope,true);waitFor(q::available);
                 var t=q.submit(T+30,T+36,id(16),id(15));need(t!=null);
@@ -102,7 +106,7 @@ final class SignedPopulationJournalTest {
             byte[] old=Files.readAllBytes(legacy);
             refuses(legacy,KEY);
             need(Arrays.equals(old,Files.readAllBytes(legacy)));
-            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);captureExclusion(temp);
+            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);captureExclusion(temp);boundDefeat(temp);
             var swapped=temp.resolve("swap");
             SignedPopulationJournal.provision(swapped,KEY,true);
             try(var open=SignedPopulationJournal.open(swapped,KEY,true)){
@@ -261,6 +265,19 @@ final class SignedPopulationJournalTest {
                 need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(100+2*site.ordinal())));
                 need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(101+2*site.ordinal())));
             }
+            var defeat=new SignedPopulationDefeatEligibility.Scope(DEPLOYMENT,WORLD,scope.canonicalFile());
+            for(var site:SignedPopulationSite.values()){
+                var entity=id(100+2*site.ordinal());var mon=id(101+2*site.ordinal());
+                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,entity,id(112)));
+                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(112),mon));
+                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,mon,entity));
+            }
+            need(SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(112),id(113)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(null,defeat,id(112),id(113)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,null,id(112),id(113)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,null,id(113)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,
+                new SignedPopulationDefeatEligibility.Scope(DEPLOYMENT,id(90),scope.canonicalFile()),id(112),id(113)));
             need(capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(112)));
             need(!capture.omits(DEPLOYMENT,id(90),scope.canonicalFile(),id(112)));
             need(!capture.omits(id(89),WORLD,scope.canonicalFile(),id(112)));
@@ -277,6 +294,56 @@ final class SignedPopulationJournalTest {
         try(var absent=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,WORLD,false)){
             throw new AssertionError("unattested scope opened: "+absent);
         }catch(IOException expected){need(true);}
+    }
+    private static void boundDefeat(Path root)throws IOException,InterruptedException {
+        var dir=scopeFile(root,"eventual-battle-proof","icewash");
+        var k=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,ICEWASH_F008);
+        var exact=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,POKEMON,id(200),id(201),id(202),T+16);
+        var wrongPokemon=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,id(220),id(200),id(201),id(202),T+16);
+        SignedPopulationIdentityFence.provision(dir,k,true);
+        SignedPopulationJournal.provision(dir,k,true);
+        var scope=SignedPopulationIdentityFence.scope(dir,k);
+        var original=new SignedPopulationJournal.Original(T+16,ENTITY,POKEMON);
+        refusesDefeat(dir,exact,false,true);
+        refusesDefeat(dir,exact,true,false);
+        refusesDefeat(dir,exact,true,true);
+        var frost=dir.resolveSibling("frost");
+        SignedPopulationJournal.provision(frost,FROST,true);
+        try(var f=SignedPopulationJournal.open(frost,FROST,true)){need(f.reserve(original)&&f.bind(original));}
+        refusesDefeat(frost,exact,true,true);
+        try(var j=SignedPopulationJournal.open(dir,k,true)){need(j.reserve(original));}
+        try(var durable=SignedPopulationIdentityFence.open(scope)){need(durable.burn(ICEWASH_F008,original));}
+        refusesDefeat(dir,exact,true,true); // P plus fleet burn is not a positive native bind.
+        try(var j=SignedPopulationJournal.open(dir,k,true)){need(j.bind(original));}
+        refusesDefeat(dir,wrongPokemon,true,true);
+        var wrongTick=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,POKEMON,id(200),id(201),id(202),T+17);
+        refusesDefeat(dir,wrongTick,true,true);
+        var privateProof=SignedPopulationBoundDefeat.consumePrivate(dir,exact,true,true);
+        try(privateProof){
+            need(!privateProof.scopeIs(DEPLOYMENT,id(300),scope.canonicalFile()));
+            need(privateProof.scopeIs(DEPLOYMENT,WORLD,scope.canonicalFile()));
+            need(!privateProof.matches(ENTITY,POKEMON,id(200),id(201),id(202),"cobblemon:bergmite"));
+            need(privateProof.armOnce()&&!privateProof.armOnce());
+            need(privateProof.matches(ENTITY,POKEMON,id(200),id(201),id(202),"cobblemon:bergmite"));
+            need(!privateProof.matches(ENTITY,POKEMON,id(200),id(201),id(202),"cobblemon:swinub"));
+            need(!privateProof.matches(ENTITY,POKEMON,id(300),id(201),id(202),"cobblemon:bergmite"));
+            need(!privateProof.matches(ENTITY,POKEMON,id(200),id(300),id(202),"cobblemon:bergmite"));
+            need(!privateProof.matches(ENTITY,POKEMON,id(200),id(201),id(300),"cobblemon:bergmite"));
+            need(!privateProof.matches(POKEMON,ENTITY,id(200),id(201),id(202),"cobblemon:bergmite"));
+            need(privateProof.issueOnce()&&!privateProof.issueOnce());
+            need(!privateProof.matches(ENTITY,POKEMON,id(200),id(201),id(202),"cobblemon:bergmite"));
+        }
+        need(!privateProof.scopeIs(DEPLOYMENT,WORLD,scope.canonicalFile()));
+        refusesDefeat(dir,exact,true,true);
+        var replay=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,POKEMON,id(204),id(205),id(206),T+16);
+        refusesDefeat(dir,replay,true,true);
+        need(restart(dir,"DEFEAT",k));
+        try(var j=SignedPopulationJournal.open(dir,k,true)){need(j.phase()==SignedPopulationJournal.Phase.BOUND&&j.original().equals(original));}
+    }
+    private static void refusesDefeat(Path path,SignedPopulationBoundDefeat.Claim claim,boolean requested,boolean approved)throws IOException{
+        try(var proof=SignedPopulationBoundDefeat.consumePrivate(path,claim,requested,approved)){
+            throw new AssertionError("unexpected bound defeat ticket: "+proof);
+        }catch(IOException denied){need(true);}
     }
     private static boolean restart(Path path,String state,SignedPopulationJournal.Key scope)throws IOException,InterruptedException{
         var child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),

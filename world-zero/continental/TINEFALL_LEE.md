@@ -34,3 +34,12 @@ python3 -B world-zero/qa/verify_anvil_with_minecraft.py CODEC --server-jar EXACT
 Use the evidence JSONs for exact pins. The codec fixtures are never a
 world installation. The paired Blender renders use the exact Minecraft
 textures and foot camera, not in-game visuals.
+
+V3 recovers less monochrome material in the far bank but the stock-eye
+render shows artificial dark patches; not selected. V4 descends from V2
+instead, adding 155 dry columns and 2,625 blocks at the documented refuge
+edge. The two-block landing has a ten-step return to the new side of a
+one-step exit. All 10,103 prior local stances/distances remain unchanged;
+10,258 are reachable. Official native decoder accepted 3 changed packets,
+8 sections and 9,818 dry blocks. This local safety correction does not
+assert that unrelated original terrain gaps have been eliminated.

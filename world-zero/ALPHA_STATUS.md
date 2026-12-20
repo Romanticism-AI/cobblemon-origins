@@ -106,7 +106,10 @@ verified atomic binary NBT and stock codecs only.
 - [Tinefall Lee](continental/TINEFALL_LEE.md) adds an optional L5 Sneasel
   habitat and a physically reachable new glacial shoulder. V2 has 8,705
   additional reachable stands, all 42 signed distances preserved, and
-  exact changed native codecs; the visually uniform gray slope remains held.
+  exact changed native codecs; the visually uniform gray slope remains held. V4 adds a separate
+  155-column dry catch apron and climb-back at the documented refuge gap;
+  all 10,103 earlier local stance distances remain exact, no other falls
+  claimed fixed.
 - [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
   rejects reused entity or Pokémon UUIDs across four exact sites even after
   close or restart; 150 typed/storage assertions passed. Native activation
@@ -114,10 +117,23 @@ verified atomic binary NBT and stock codecs only.
   [Capture policy and L3/L6](qa/evidence/Integrated-L3-L6-Capture-Compile-Only.json)
   now exclude signed aliases from verified catches and add ten exact
   solo/duo native return modes in five rooms, not real boss victories.
+  [Defeat observers](qa/evidence/Integrated-L3-L6-Defeat-Compile-Only.json)
+  retain exact original actor and registered battle identity. 190 private
+  storage/policy cases passed, with no native combat or payout. Separate
+  [Bergmite-only binding](qa/evidence/Integrated-Bergmite-Bound-Proof-Compile-Only.json)
+  verifies 218 persistent decisions, one signed and approved-root
+  observation at most, never a paid or native victory claim.
+- Dungeon L10 admission now verifies exact L6 victory/return provenance;
+  a genuine re-clear can repair a broken historical index. Fixed party
+  tickets close when either seat leaves. A group-bound guardian cannot
+  become a free solo completion after a group shrinks; a new genuine
+  challenge and verified physical return are required. No runtime clear.
 - [Paid gear journal](equipment/NATIVE_GEAR_GENESIS_JOURNAL.md) and
   [workshop entitlement](economy/SIGNATURE_PAID_ENTITLEMENT.md) keep
   one durable paid order, serial and primary proof, prevent duplicate
-  issue/alternate sources and fence uncertain receipt; no native writer.
+  issue/alternate sources and fence uncertain receipt; no native writer. [Official codec debit checks](equipment/native/NATIVE_SIGNATURE_DEBIT_EVIDENCE.md)
+  now cover both common/rare paths for F028 and F075 while preserving
+  Q1 Cistern reserve. F033 remains blocked. No real payment.
 - [Faction reconciliation](encounters/FACTION_FIRST_EGG.md) refuses
   stale/cross-attempt returns and preserves existing award IDs without
   making unverifiable boon evidence visible.
@@ -133,8 +149,8 @@ verified atomic binary NBT and stock codecs only.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
-- Exact 90-root catalog coverage: 62 have source-tested OFF effect
-  candidates (59 main and three separate policy suites), and 28 remain
+- Exact 90-root catalog coverage: 71 have source-tested OFF effect
+  candidates (68 main and three separate policy suites), and 19 remain
   without that candidate coverage. No active mapping or authenticated
   combat is established by these counts. Native owner, affinity,
   encounter, reward and actual client verification remain gatekeepers.

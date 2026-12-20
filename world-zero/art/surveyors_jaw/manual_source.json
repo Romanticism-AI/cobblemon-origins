@@ -1,0 +1,741 @@
+{
+  "parts": [
+    [
+      "Dull graphite crossbeam base",
+      "Small leather-faced crossbeam",
+      "iron",
+      [
+        4.55,
+        6.75,
+        7.2
+      ],
+      [
+        11.44,
+        7.85,
+        8.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Compact thick leather hand-rest",
+      "Small leather-faced crossbeam",
+      "wrap",
+      [
+        7.02,
+        4.88,
+        7.27
+      ],
+      [
+        8.98,
+        6.96,
+        8.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower hand-rest dark heel",
+      "Small leather-faced crossbeam",
+      "iron",
+      [
+        6.9,
+        4.61,
+        7.17
+      ],
+      [
+        9.08,
+        5.33,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left slide saddle",
+      "Squared survey measuring jaws",
+      "rail",
+      [
+        4.3,
+        6.62,
+        6.97
+      ],
+      [
+        5.7,
+        8.22,
+        8.82
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right slide saddle",
+      "Squared survey measuring jaws",
+      "rail",
+      [
+        10.3,
+        6.6,
+        7.02
+      ],
+      [
+        11.67,
+        8.21,
+        8.84
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West squared jaw standing elbow",
+      "Squared survey measuring jaws",
+      "iron",
+      [
+        4.32,
+        7.75,
+        7.17
+      ],
+      [
+        5.64,
+        9.64,
+        8.71
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "East squared jaw standing elbow",
+      "Squared survey measuring jaws",
+      "iron",
+      [
+        10.36,
+        7.77,
+        7.17
+      ],
+      [
+        11.67,
+        9.62,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West short square survey nose",
+      "Squared survey measuring jaws",
+      "rail",
+      [
+        5.27,
+        8.9,
+        7.24
+      ],
+      [
+        7.56,
+        9.73,
+        8.66
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "East short square survey nose",
+      "Squared survey measuring jaws",
+      "rail",
+      [
+        8.46,
+        8.88,
+        7.24
+      ],
+      [
+        10.7,
+        9.71,
+        8.66
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West jaw contact pad",
+      "Squared survey measuring jaws",
+      "edge",
+      [
+        7.16,
+        8.87,
+        7.18
+      ],
+      [
+        7.67,
+        9.66,
+        8.76
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "East jaw contact pad",
+      "Squared survey measuring jaws",
+      "edge",
+      [
+        8.33,
+        8.88,
+        7.18
+      ],
+      [
+        8.88,
+        9.68,
+        8.74
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West jaw steel folded undercut",
+      "Squared survey measuring jaws",
+      "iron",
+      [
+        5.24,
+        8.1,
+        7.29
+      ],
+      [
+        6.27,
+        9.16,
+        8.5
+      ],
+      -22.5,
+      [
+        5.67,
+        8.62,
+        8
+      ]
+    ],
+    [
+      "East jaw steel folded undercut",
+      "Squared survey measuring jaws",
+      "iron",
+      [
+        9.76,
+        8.12,
+        7.28
+      ],
+      [
+        10.78,
+        9.14,
+        8.5
+      ],
+      22.5,
+      [
+        10.31,
+        8.63,
+        8
+      ]
+    ],
+    [
+      "Square marked central wood datum",
+      "Slotted wooden datum stake",
+      "stake",
+      [
+        7.52,
+        3.22,
+        7.4
+      ],
+      [
+        8.47,
+        13.03,
+        8.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Datum split top tall light",
+      "Slotted wooden datum stake",
+      "edge",
+      [
+        7.84,
+        10.86,
+        8.28
+      ],
+      [
+        8.3,
+        12.96,
+        8.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Datum low bronze construction fillet",
+      "Slotted wooden datum stake",
+      "stake",
+      [
+        7.38,
+        2.99,
+        7.34
+      ],
+      [
+        8.59,
+        3.64,
+        8.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "One bold tick etched high",
+      "Slotted wooden datum stake",
+      "wrap",
+      [
+        7.58,
+        11.42,
+        8.4
+      ],
+      [
+        8.32,
+        11.68,
+        8.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "One bold tick etched low",
+      "Slotted wooden datum stake",
+      "wrap",
+      [
+        7.58,
+        10.56,
+        8.4
+      ],
+      [
+        8.32,
+        10.83,
+        8.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Metal fastener on west saddle",
+      "Small leather-faced crossbeam",
+      "bronze",
+      [
+        4.53,
+        7.09,
+        8.67
+      ],
+      [
+        4.99,
+        7.62,
+        8.99
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Metal fastener on east saddle",
+      "Small leather-faced crossbeam",
+      "bronze",
+      [
+        10.96,
+        7.07,
+        8.7
+      ],
+      [
+        11.43,
+        7.61,
+        9
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left outer dull hook witness",
+      "Squared survey measuring jaws",
+      "edge",
+      [
+        4.32,
+        8.41,
+        8.56
+      ],
+      [
+        4.79,
+        9.44,
+        8.8
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right outer dull hook witness",
+      "Squared survey measuring jaws",
+      "edge",
+      [
+        11.18,
+        8.41,
+        8.55
+      ],
+      [
+        11.67,
+        9.43,
+        8.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Centered faint gauge clamp backing",
+      "Small leather-faced crossbeam",
+      "wrap",
+      [
+        7.14,
+        6.53,
+        6.91
+      ],
+      [
+        8.86,
+        7.82,
+        7.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Crossbar tick mark near front",
+      "Small leather-faced crossbeam",
+      "bronze",
+      [
+        5.83,
+        6.96,
+        8.47
+      ],
+      [
+        6.59,
+        7.47,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "iron": [
+      "#30313f",
+      "#4d5162",
+      "#697183",
+      "#87909a",
+      "#aab2b8"
+    ],
+    "rail": [
+      "#485161",
+      "#5f7080",
+      "#80959e",
+      "#9aadad",
+      "#bccecb"
+    ],
+    "edge": [
+      "#666a71",
+      "#828f92",
+      "#a0acad",
+      "#c0c6be",
+      "#d8ddd2"
+    ],
+    "wrap": [
+      "#453646",
+      "#62494f",
+      "#7c6064",
+      "#9f7c7a",
+      "#b89b8a"
+    ],
+    "stake": [
+      "#745545",
+      "#946b51",
+      "#b18863",
+      "#d2aa7d",
+      "#e5c093"
+    ],
+    "bronze": [
+      "#674b52",
+      "#8c6858",
+      "#b88a64",
+      "#c9a174",
+      "#e0bc91"
+    ]
+  },
+  "atlasPatterns": {
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rail": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "stake": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bronze": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        9,
+        13,
+        -13
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1.04
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -32
+      ],
+      [
+        0,
+        2.01,
+        0
+      ],
+      0.56
+    ],
+    "fixed": [
+      [
+        -6,
+        162,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1
+    ],
+    "firstperson_righthand": [
+      [
+        16,
+        21,
+        -15
+      ],
+      [
+        0.62,
+        1,
+        0.12
+      ],
+      0.92
+    ],
+    "firstperson_lefthand": [
+      [
+        16,
+        -21,
+        15
+      ],
+      [
+        -0.62,
+        1,
+        0.12
+      ],
+      0.92
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.24,
+        1.6,
+        0
+      ],
+      0.79
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.24,
+        1.6,
+        0
+      ],
+      0.79
+    ]
+  },
+  "icon": {
+    "id": "F085",
+    "name": "Surveyor's Jaw",
+    "rows": [
+      "................",
+      "................",
+      ".......dD.......",
+      "......dbbd......",
+      "......dWbd......",
+      "...DDDdWbdDDDD..",
+      "..DGLGDWbdGhHD..",
+      ".DGHGGDWbdGcdbd.",
+      ".DGLddDWbdGGdbd.",
+      ".DGhd.dWbdDGdd..",
+      ".DGGd.dWbd.Dd...",
+      "..DgDDdWbdDD....",
+      "...DDDbddd......",
+      "......ddd.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3d3540",
+      "d": "332c39",
+      "G": "77848a",
+      "L": "a8b6b1",
+      "H": "9da29c",
+      "h": "776b63",
+      "b": "96715d",
+      "W": "c6a782",
+      "g": "5b686d",
+      "c": "b38c68"
+    }
+  }
+}

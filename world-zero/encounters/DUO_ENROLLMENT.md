@@ -39,3 +39,13 @@ reabre la misma base, repite simultáneamente ocho veces, rechaza mundos y
 épocas ajenos, grupos/roles alterados, IDs vencidos, doble asiento y nivel
 o reino incorrecto; el modo live sigue rechazado. Estado de combate
 permanece en 0, sin eventos de victoria ni outbox.
+
+A fixed duo is also a persisted scheduler rule, not just a ticket-lookup
+rule. Both original living roster seats must contribute to qualify a
+guardian victory. If either leaves before journal settlement, the run
+ends and both reservations are freed atomically. A surviving seat's
+early physical return cannot turn the pair into a normal solo clear.
+Historical tickets and witnesses are retained; a known half-live old
+ticket is retired when reopening the enrollment store. An independently
+issued higher-revision pair can then re-enroll, and revoking the old
+ticket cannot affect its replacement.

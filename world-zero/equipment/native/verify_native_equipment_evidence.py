@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
 WORLD=HERE.parents[1]
-SOURCES=tuple(HERE/name for name in ('NativeEquipmentEvidence.java','NativeEquipmentEvidenceTest.java','NativeGearGenesisEvidence.java'))
+SOURCES=tuple(HERE/name for name in ('NativeEquipmentEvidence.java','NativeEquipmentEvidenceTest.java','NativeGearGenesisEvidence.java','NativeSignatureDebitEvidence.java','NativePilotSignatureDebits.java'))
 sys.path.insert(0,str(WORLD/'fishing'/'native'/'settlement'))
 from compile_rebuilt_reference import REMAPPER,PINS
 
@@ -76,7 +76,9 @@ def official_fixture(root,out,official,intermediary,libraries,java):
     runner=root/'ReviewedFixtureLauncher.java';runner.write_text(OFFICIAL_FIXTURE_LAUNCHER)
     result=subprocess.check_output([*flags,'-Xmx245m','-ea','-cp',cp,str(runner),str(out)],
                                    cwd=root,text=True,timeout=70)
-    check('Pinned equipment ItemStack exact custody evidence controls passed' in result,'missing actual native test')
+    check('Pinned equipment ItemStack exact custody evidence controls passed' in result
+          and 'Exact offline F028 native debit-only snapshot evidence passed' in result
+          and 'Exact offline signature pilots: F028 both; F075 both with Q1 reserve; F033 blocked' in result,'missing actual native test')
     return dict(schema='origins/native-equipment-evidence/1',verifiedAbi='exact official-names fixture',
         officialInnerSha256=sha(official),nativeCodecFixture=True,realClientObserved=False,
         inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,
@@ -132,7 +134,9 @@ def verify(inputs,rift,java,official_names=False):
         result=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2',
             '-ea','-cp',cp(out,runtime),'origins.equipment.NativeEquipmentEvidenceTest'],
             cwd=root,text=True,timeout=70)
-        check('Pinned equipment ItemStack exact custody evidence controls passed' in result,'missing native codec test receipt')
+        check('Pinned equipment ItemStack exact custody evidence controls passed' in result
+              and 'Exact offline F028 native debit-only snapshot evidence passed' in result
+          and 'Exact offline signature pilots: F028 both; F075 both with Q1 reserve; F033 blocked' in result,'missing native codec test receipt')
         return dict(schema='origins/native-equipment-evidence/1',referenceSha256=sha(runtime),legacyRiftRingSha256=sha(rift),
             source={p.name:sha(p) for p in SOURCES},
             nativeCodecFixture=True,realClientObserved=False,inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,

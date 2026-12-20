@@ -1,0 +1,55 @@
+{
+  "afterReachableStances": 10258,
+  "archive": "519cd10ae5eaaa400d26c0735a4a6fce516c473246003b7963f6989a2b4fdfde",
+  "beforeReachableStances": 10103,
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    284,
+    285,
+    286
+  ],
+  "codec": "6fdb31a90f96975ab90e6d96503c93a729f06e8b6b03da61d5f8e588e21a157d",
+  "doglegRefugeFeet": [
+    -2085,
+    108,
+    -1390
+  ],
+  "dropFromNativeLip": 2,
+  "dryStepsLandingToNewSideOfLink": 10,
+  "dryStepsLandingToOldLink": 11,
+  "formerVoidLandingFeet": [
+    -2084,
+    106,
+    -1393
+  ],
+  "nativeChangedPackets": {
+    "chunks": 3,
+    "dryBlocks": 9818,
+    "sections": 8
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "62ccb157e6ecb52300a9d747437ed46e95f398e49bd790fc29760f88f968f5ed",
+  "newColumns": 155,
+  "newLinkFeet": [
+    -2088,
+    107,
+    -1399
+  ],
+  "newPackets": 0,
+  "newVoxels": 2625,
+  "oldLinkFeet": [
+    -2088,
+    108,
+    -1398
+  ],
+  "original": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "parent": "f614dfe4b6130f9cce06e9b7172dfc77f3a3118b44d59371c3cf0db1260f8278",
+  "priorDistancesPreserved": 10103,
+  "priorLocalStanceDistancesPreserved": 10103,
+  "runtimeEnabled": false,
+  "screenedRetreatLength": 18,
+  "stockLandingAfterSha256": "265bc2b8fd1caf39f36433777ccf2a7b8baf7a2c0b73df04c529bc20e31a73ba",
+  "totalReachableLocalStances": 10258,
+  "visualApproval": false,
+  "visualHold": "Specific lower dry landing and climb-back verified; unrelated original far-side gaps remain. Broader terrain visual quality unapproved."
+}

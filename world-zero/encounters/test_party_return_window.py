@@ -87,5 +87,43 @@ class PartyReturnWindow(unittest.TestCase):
             s.close()
 
 
+    def test_each_capstone_refuses_wrong_attempt_victory_and_repairs_on_fresh_clear(self):
+        tiers=(('articuno','moraine','iceglass','whiteout'),
+               ('zapdos','reedglass','fulgar','thunderhead'),
+               ('moltres','cinderline','blackglass','ashencrown'))
+        for realm,early,mid,late in tiers:
+            with self.subTest(realm=realm),TemporaryDirectory() as tmp:
+                path=Path(tmp)/'world.sqlite'
+                world='origins:'+realm
+                party=[Participant(p,10,realm) for p in ('a','b')]
+                s=Scheduler(path,catalog(),fixture=True)
+                visit_fixture(s,early,world,party,10)
+                visit_fixture(s,mid,world,party,20)
+                clear=s.db.execute('SELECT DISTINCT run,native_victory FROM milestone_clears WHERE dungeon=?',
+                                   (mid,)).fetchone()
+                self.assertIsNotNone(clear)
+                # True per-member exits remain. Only the guardian victory is
+                # orphaned, as it may be in a retained wrong-epoch import.
+                with s.db:
+                    s.db.execute('UPDATE proofs SET run=? WHERE id=?',('other-attempt',clear[1]))
+                s.close()
+                s=Scheduler(path,catalog(),fixture=True)
+                try:
+                    with self.assertRaises(PermissionError):s.open(late,world,party,30,60)
+                    self.assertEqual(s.db.execute('SELECT count(*) FROM runs WHERE dungeon=?',(late,)).fetchone(),(0,))
+                    self.assertEqual(s.db.execute('SELECT count(*) FROM milestone_clears WHERE run=?',(clear[0],)).fetchone(),(2,))
+                    visit_fixture(s,mid,world,party,40)
+                    updated=s.db.execute('SELECT DISTINCT run,native_victory FROM milestone_clears WHERE dungeon=?',
+                                         (mid,)).fetchone()
+                    self.assertNotEqual(updated,clear)
+                    capstone=s.open(late,world,party,50,80)
+                    self.assertTrue(capstone)
+                    s.leave(capstone,'a',51)
+                    visit_fixture(s,mid,world,party,60)
+                    self.assertEqual(s.db.execute('SELECT DISTINCT run,native_victory FROM milestone_clears WHERE dungeon=?',
+                                                  (mid,)).fetchone(),updated)
+                finally:s.close()
+
+
 if __name__=='__main__':
     unittest.main()

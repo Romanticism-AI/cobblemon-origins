@@ -1,0 +1,27 @@
+{
+  "F033BothRejectedBeforeReader": true,
+  "closedUnlessReviewed": true,
+  "custodyMutation": false,
+  "exactRecipePathsObservedInCodecFixtures": [
+    "F028 common only",
+    "F028 rare assisted",
+    "F075 common only",
+    "F075 rare assisted"
+  ],
+  "inventoryMutation": false,
+  "legacyRiftRingAdmitted": false,
+  "legacyRiftRingSha256": "7c2e0c999ac147bf39033d5a4bbaab4db4a0e8c45793fc3a29b8bdc871ad440b",
+  "nativeCodecFixture": true,
+  "officialInnerSha256": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+  "realClientObserved": false,
+  "schema": "origins/native-equipment-evidence/1",
+  "source": {
+    "NativeEquipmentEvidence.java": "49e7746c487fb1c02438a60f2dba052ee7cc53d2a47efd4aba2d6e8eb9cca020",
+    "NativeEquipmentEvidenceTest.java": "9dbbf9ede2b44d6fe25ed24450c0aadcd253ff0f707fad15fc5f11a94e4e53d6",
+    "NativeGearGenesisEvidence.java": "a26e2a3347c1651a18c0cd66ef4f3a5b3bff7a2f3bd5ee317f094b1892f675aa",
+    "NativePilotSignatureDebits.java": "09c5c17cfd7d65d21dc0fcd868bb0bb4f8e465e6198f0445218a6af59cfa70a3",
+    "NativeSignatureDebitEvidence.java": "5e5fae51177e42e302bc2409d0b744ecff565bb521ec12d323aa2a8f7473ec2d"
+  },
+  "startedMinecraftServer": false,
+  "verifiedAbi": "exact official-names fixture"
+}

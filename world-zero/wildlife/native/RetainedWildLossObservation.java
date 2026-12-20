@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import origins.population.signed.SignedPopulationCaptureExclusion;
+import origins.population.signed.SignedPopulationDefeatEligibility;
+import origins.population.signed.SignedPopulationDefeatEligibility.Scope;
 
 /** Private read-only adapter. No entrypoint, registration, scheduler or award path. */
 public final class RetainedWildLossObservation {
@@ -21,6 +24,7 @@ public final class RetainedWildLossObservation {
     public interface Host {
         boolean privateOnlineServerThread();
         long nativeTick();
+        default Scope approvedDefeatScope(){return null;}
         /**
          * Require exact same loaded native wild entity (no chunk loading), active qualifying
          * original authenticated player, and a still-held exact unpaid durable reservation.
@@ -32,22 +36,31 @@ public final class RetainedWildLossObservation {
     /** Opaque and restricted to its creating inspector and immediate next tick. */
     public final class Candidate {
         private final RetainedWildLossObservation inspector=RetainedWildLossObservation.this;
-        private final Object player, entity;
+        private final Object player,entity,exactPokemon;
+        private final UUID exactEntityId;
         private final Reservation reservation;
         private final long observedTick;
         private boolean issued;
-        private Candidate(Object player,Object entity,Reservation reservation,long observedTick) {
-            this.player=player; this.entity=entity; this.reservation=reservation; this.observedTick=observedTick;
+        private Candidate(Object player,Object entity,Object exactPokemon,UUID exactEntityId,
+                          Reservation reservation,long observedTick) {
+            this.player=player;this.entity=entity;this.exactPokemon=exactPokemon;this.exactEntityId=exactEntityId;
+            this.reservation=reservation;this.observedTick=observedTick;
         }
     }
 
     private final Host host;
     private final Class<?> eventClass,battleClass,playerActor,wildActor,pokemonEntity;
     private final Method registryGet;
+    private final SignedPopulationCaptureExclusion exclusion;
+    private final Scope scope;
 
-    private RetainedWildLossObservation(Host host, ClassLoader loader) throws Exception {
+    private RetainedWildLossObservation(Host host,ClassLoader loader,
+            SignedPopulationCaptureExclusion exclusion)throws Exception {
         this.host=Objects.requireNonNull(host);
         if(!host.privateOnlineServerThread()) throw new IllegalStateException("private online host only");
+        this.exclusion=exclusion;
+        scope=host.approvedDefeatScope();
+        if(exclusion==null||scope==null)throw new IllegalStateException("exact retained defeat proof required");
         var events=Class.forName(PKG+"api.events.CobblemonEvents",false,loader);
         Path jar=source(events);
         var hash=MessageDigest.getInstance("SHA-256");
@@ -65,7 +78,11 @@ public final class RetainedWildLossObservation {
     }
 
     public static RetainedWildLossObservation openPrivate(Host host, ClassLoader loader) throws Exception {
-        return new RetainedWildLossObservation(host,loader);
+        return new RetainedWildLossObservation(host,loader,null);
+    }
+    public static RetainedWildLossObservation openPrivate(Host host,ClassLoader loader,
+            SignedPopulationCaptureExclusion exclusion)throws Exception{
+        return new RetainedWildLossObservation(host,loader,exclusion);
     }
 
     private static Path source(Class<?> cls) throws Exception {
@@ -98,7 +115,8 @@ public final class RetainedWildLossObservation {
         if(entity==null||entity.getClass()!=pokemonEntity||!no(entity,"isBattleClone")
                 ||!yes(entity,"method_5805")||!no(entity,"method_31481"))return null;
         Object original=call(entity,"getPokemon");
-        if(!specimen.equals(id(original,"getUuid"))||call(original,"getOwnerUUID")!=null
+        Object store=call(original,"getStoreCoordinates");
+        if(!specimen.equals(id(original,"getUuid"))||call(original,"getOwnerUUID")!=null||store==null||call(store,"get")!=null
                 ||!(call(original,"getCurrentHealth") instanceof Integer hp)||hp<=0
                 ||!(call(original,"getOriginalTrainerType") instanceof Enum<?> trainer)||!trainer.name().equals("NONE"))return null;
         Object species=call(original,"getSpecies"), form=call(original,"getForm"), name=call(species,"getResourceIdentifier");
@@ -106,6 +124,10 @@ public final class RetainedWildLossObservation {
         return name.toString().matches("cobblemon:[a-z][a-z0-9_]{0,63}")?name.toString():null;
     }
 
+    private boolean populationNonmatch(Object entity,UUID pokemon)throws ReflectiveOperationException{
+        return SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(exclusion,scope,id(entity,"method_5667"),pokemon)
+            &&scope.equals(host.approvedDefeatScope());
+    }
     static boolean isEligibleDirection(String result, boolean wildWinner, boolean playerLoser,
                                        boolean exactEndedPvW, boolean wasInterrupted) {
         return "VICTORY".equals(result)&&wildWinner&&playerLoser&&exactEndedPvW&&!wasInterrupted;
@@ -126,23 +148,33 @@ public final class RetainedWildLossObservation {
                 return Optional.empty();
             UUID battleId=id(battle,"getBattleId"), participant=id(player,"getUuid");
             Object playerEntity=call(player,"getEntity"), wildEntity=call(wild,"getEntity");
-            UUID specimen=id(call(call(wild,"getPokemon"),"getOriginalPokemon"),"getUuid");
+            Object original=call(call(wild,"getPokemon"),"getOriginalPokemon");
+            UUID specimen=id(original,"getUuid"),entityId=id(wildEntity,"method_5667");
             if(battleId==null||participant==null||specimen==null||wildEntity==null||playerEntity==null
-                    ||registryGet.invoke(null,battleId)!=battle||!participant.equals(id(playerEntity,"method_5667")))
+                    ||registryGet.invoke(null,battleId)!=battle||!participant.equals(id(playerEntity,"method_5667"))
+                    ||entityId==null||!WildDropEndObserver.exactOriginal(original,call(wildEntity,"getPokemon"))
+                    ||!populationNonmatch(wildEntity,specimen))
                 return Optional.empty();
             Object entityBattle=call(wildEntity,"getBattleId");
             if(entityBattle!=null&&!battleId.equals(entityBattle))return Optional.empty();
             String species=originalSpecies(wildEntity,specimen);
             long tick=host.nativeTick();
             if(species==null||tick<0||tick==Long.MAX_VALUE)return Optional.empty();
-            return host.resolve(playerEntity,wildEntity,specimen,participant,battleId)
+            var candidate=host.resolve(playerEntity,wildEntity,specimen,participant,battleId)
                     .filter(r->r.encounter()!=null&&r.world()!=null&&!r.world().isBlank()
                             &&specimen.equals(r.specimen())&&participant.equals(r.participant())
                             &&battleId.equals(r.battle())&&species.equals(r.species()))
-                    .map(r->new Candidate(playerEntity,wildEntity,r,tick));
-        } catch(ReflectiveOperationException|IllegalArgumentException|ClassCastException incompatible) {
+                    .map(r->new Candidate(playerEntity,wildEntity,original,entityId,r,tick));
+            return populationNonmatch(wildEntity,specimen)&&entityId.equals(id(wildEntity,"method_5667"))
+                &&WildDropEndObserver.exactOriginal(original,call(wildEntity,"getPokemon"))?candidate:Optional.empty();
+        } catch(ReflectiveOperationException|RuntimeException incompatible) {
             return Optional.empty();
         }
+    }
+
+    private boolean exactLossOriginal(Candidate c)throws ReflectiveOperationException{
+        return c.exactEntityId.equals(id(c.entity,"method_5667"))
+            &&WildDropEndObserver.exactOriginal(c.exactPokemon,call(c.entity,"getPokemon"));
     }
 
     /** On the next server tick only. Does not load entities, publish events, or mutate the battle or player. */
@@ -151,14 +183,15 @@ public final class RetainedWildLossObservation {
                 ||host.nativeTick()!=candidate.observedTick+1)return Optional.empty();
         var r=candidate.reservation;
         try {
-            if(registryGet.invoke(null,r.battle())!=null||!no(candidate.entity,"isBattling")
+            if(!exactLossOriginal(candidate)||!populationNonmatch(candidate.entity,r.specimen())||registryGet.invoke(null,r.battle())!=null||!no(candidate.entity,"isBattling")
                     ||call(candidate.entity,"getBattleId")!=null||!r.species().equals(originalSpecies(candidate.entity,r.specimen()))
                     ||!r.participant().equals(id(candidate.player,"method_5667"))
-                    ||host.resolve(candidate.player,candidate.entity,r.specimen(),r.participant(),r.battle()).filter(r::equals).isEmpty())
+                    ||host.resolve(candidate.player,candidate.entity,r.specimen(),r.participant(),r.battle()).filter(r::equals).isEmpty()
+                    ||!populationNonmatch(candidate.entity,r.specimen())||!exactLossOriginal(candidate))
                 return Optional.empty();
             candidate.issued=true;
             return Optional.of(new Loss(r,"PLAYER_DEFEATED"));
-        } catch(ReflectiveOperationException|IllegalArgumentException|ClassCastException incompatible) {
+        } catch(ReflectiveOperationException|RuntimeException incompatible) {
             return Optional.empty();
         }
     }

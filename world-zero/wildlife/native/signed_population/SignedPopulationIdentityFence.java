@@ -8,7 +8,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
-import java.util.EnumSet;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -33,7 +34,8 @@ final class SignedPopulationIdentityFence implements AutoCloseable {
     private final Object identity,parentIdentity;
     private final Thread owner=Thread.currentThread();
     private final Set<UUID> seen=new HashSet<>();
-    private final Set<SignedPopulationSite> spent=EnumSet.noneOf(SignedPopulationSite.class);
+    private record Pair(UUID entity,UUID pokemon){}
+    private final Map<SignedPopulationSite,Pair> spent=new EnumMap<>(SignedPopulationSite.class);
     private boolean failed;
 
     private SignedPopulationIdentityFence(FileChannel f,FileLock l,Scope s,Object id,Object parent){
@@ -86,8 +88,11 @@ final class SignedPopulationIdentityFence implements AutoCloseable {
             throw new IOException("signed identity fence unavailable",suspect);
         }
     }
+    boolean matches(SignedPopulationSite site,Original row){
+        return row!=null&&new Pair(row.entity(),row.pokemon()).equals(spent.get(site));
+    }
     Set<UUID> identities(){return Set.copyOf(seen);}
-    boolean denies(SignedPopulationSite site){return spent.contains(site);}
+    boolean denies(SignedPopulationSite site){return spent.containsKey(site);}
     boolean burn(SignedPopulationSite site,Original o){
         if(failed||o==null||!o.valid()||!fresh(site,o.entity(),o.pokemon()))return false;
         try{
@@ -104,10 +109,10 @@ final class SignedPopulationIdentityFence implements AutoCloseable {
             "identity fence file replaced");
     }
     private boolean fresh(SignedPopulationSite site,UUID entity,UUID pokemon){
-        return site!=null&&!spent.contains(site)&&real(entity)&&real(pokemon)&&!seen.contains(entity)&&!seen.contains(pokemon);
+        return site!=null&&!spent.containsKey(site)&&real(entity)&&real(pokemon)&&!seen.contains(entity)&&!seen.contains(pokemon);
     }
     private void record(SignedPopulationSite site,UUID entity,UUID pokemon){
-        spent.add(site);seen.add(entity);seen.add(pokemon);
+        spent.put(site,new Pair(entity,pokemon));seen.add(entity);seen.add(pokemon);
     }
     private static String body(SignedPopulationSite site,UUID entity,UUID pokemon){return site.name()+" "+entity+" "+pokemon;}
     @Override public void close()throws IOException{file.close();}

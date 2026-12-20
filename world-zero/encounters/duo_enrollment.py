@@ -68,6 +68,19 @@ class DuoEnrollment:
         self.s=scheduler
         self.db=scheduler.db
         self.db.executescript(SCHEMA)
+        with self.db:
+            self.s._begin()
+            # Older disposable ledgers already persisted the exact duo seat
+            # count implicitly. Keep old tickets, but close half-live runs
+            # once instead of restoring their occupied seats until timeout.
+            self.db.execute('INSERT OR IGNORE INTO strict_party_attempts(run,expected_size) '
+                            'SELECT e.run,2 FROM duo_enrollments e JOIN runs r ON r.id=e.run')
+            broken=self.db.execute(
+                "SELECT r.id FROM duo_enrollments e JOIN runs r ON r.id=e.run WHERE r.status='running' "
+                'AND ((SELECT count(*) FROM roster k WHERE k.run=r.id AND k.present=1)<>2 '
+                'OR (SELECT count(*) FROM duo_seats d JOIN roster k ON k.player=d.player '
+                'AND k.run=r.id AND k.present=1 WHERE d.ticket=e.ticket)<>2)').fetchall()
+            for (run,) in broken:self.s._end(run,'abandoned')
 
     @staticmethod
     def _clock(n):
@@ -147,6 +160,7 @@ class DuoEnrollment:
             # scheduler party. Roll back all three if another run owns a seat.
             self.db.execute('INSERT OR IGNORE INTO duo_world_clock VALUES(?,?)',(req.world,req.clock_epoch))
             run=self.s._open_locked(req.site,req.world,req.players,now,req.expires)
+            self.db.execute('INSERT INTO strict_party_attempts VALUES(?,2)',(run,))
             ticket=self.db.execute('INSERT INTO duo_enrollments(request,digest,run,group_id,revision,epoch,site,issued,expiry) '
                 'VALUES(?,?,?,?,?,?,?,?,?)',(req.event,digest,run,group,req.membership_revision,req.clock_epoch,req.site,now,req.expires)).lastrowid
             if group>INT_MAX or ticket>INT_MAX:raise OverflowError('scoreboard ticket space exhausted')

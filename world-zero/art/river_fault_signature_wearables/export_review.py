@@ -1,0 +1,41 @@
+"""Original 16px flat signature art; no selectors, model alterations or resource pack."""
+import argparse,json
+from pathlib import Path
+from hashlib import sha256
+from PIL import Image
+EXPECTED={'whorl_knot_sash': 'e8c102730b73f876a891a3bda7330c808074d458c4e192e27862c9dc4e7da853', 'faultline_chain': '666a6100255a4cd394e26b01f5cfe2973dea65018ab0fdf15413c2253f1fbeb1'}
+def need(ok,message):
+    if not ok:raise ValueError(message)
+def raster(key,row):
+    im=Image.new('RGBA',(16,16))
+    need(len(row['rows'])==16,'Non-native source')
+    cells=set()
+    for y,chars in enumerate(row['rows']):
+        need(len(chars)==16,'Clipped source row')
+        for x,c in enumerate(chars):
+            if c!='.':
+                need(x not in (0,15) and y not in (0,15),'Transparent border required')
+                rgb=bytes.fromhex(row['palette'][c]);need(len(rgb)==3,'Invalid RGB')
+                im.putpixel((x,y),tuple(rgb)+(255,));cells.add((x,y))
+    need(sha256(im.tobytes()).hexdigest()==row['rgbaSha256']==EXPECTED[key],'Unexpected raw bitmap')
+    need(len(cells)==row['pixels'] and list(im.getbbox())==row['bbox'],'Invalid shape witness')
+    seen=set();todo=[next(iter(cells))]
+    while todo:
+        p=todo.pop()
+        if p in seen:continue
+        seen.add(p);x,y=p
+        todo.extend(q for q in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)) if q in cells-seen)
+    need(seen==cells,'Disconnected relic silhouette')
+    return im
+def build(src):
+    need(set(src)==set(EXPECTED),'Unexpected scope')
+    return {key:raster(key,row) for key,row in src.items()}
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('source',type=Path);p.add_argument('directory',type=Path)
+    a=p.parse_args();art=build(json.loads(a.source.read_text()))
+    a.directory.mkdir()
+    for key,im in art.items():
+        im.save(a.directory/(key+'_16.png'))
+        im.resize((32,32),Image.Resampling.NEAREST).save(a.directory/(key+'_2x_sample.png'))
+if __name__=='__main__':main()

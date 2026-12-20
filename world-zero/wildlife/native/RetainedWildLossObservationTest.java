@@ -8,6 +8,10 @@ public final class RetainedWildLossObservationTest {
         check(!RetainedWildLossObservation.isEligibleDirection("VICTORY",true,false,true,false));
         check(!RetainedWildLossObservation.isEligibleDirection("VICTORY",true,true,false,false));
         check(!RetainedWildLossObservation.isEligibleDirection("VICTORY",true,true,true,true));
+        Object exact=new Object(),replace=new Object();
+        check(WildDropEndObserver.exactOriginal(exact,exact));
+        check(!WildDropEndObserver.exactOriginal(exact,replace));
+        check(!WildDropEndObserver.exactOriginal(null,null));
         final RetainedWildLossObservation.Host closed=new RetainedWildLossObservation.Host(){
             public boolean privateOnlineServerThread(){return false;}
             public long nativeTick(){throw new AssertionError("public factory reached tick");}

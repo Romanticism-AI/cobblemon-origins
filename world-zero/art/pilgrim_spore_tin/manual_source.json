@@ -1,0 +1,714 @@
+{
+  "parts": [
+    [
+      "Narrow raised square bottom plate",
+      "Patinated pilgrim tin body",
+      "gray",
+      [
+        4.87,
+        4.29,
+        5.06
+      ],
+      [
+        11.13,
+        5.19,
+        11.08
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared tin lip-bearing front wall",
+      "Patinated pilgrim tin body",
+      "tin",
+      [
+        4.78,
+        4.92,
+        10.33
+      ],
+      [
+        11.23,
+        8.62,
+        11.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared tin lip-bearing rear wall",
+      "Patinated pilgrim tin body",
+      "tin",
+      [
+        4.78,
+        4.92,
+        5.04
+      ],
+      [
+        11.23,
+        8.62,
+        5.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared tin deep left wall",
+      "Patinated pilgrim tin body",
+      "tin",
+      [
+        4.74,
+        4.89,
+        5.61
+      ],
+      [
+        5.62,
+        8.63,
+        10.59
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared tin deep right wall",
+      "Patinated pilgrim tin body",
+      "tin",
+      [
+        10.42,
+        4.91,
+        5.62
+      ],
+      [
+        11.29,
+        8.57,
+        10.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bottom rolled off-center brace",
+      "Patinated pilgrim tin body",
+      "edge",
+      [
+        4.93,
+        4.37,
+        10.93
+      ],
+      [
+        11.11,
+        4.88,
+        11.31
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Pale thin front lip blocker",
+      "Patinated pilgrim tin body",
+      "edge",
+      [
+        4.76,
+        8.43,
+        10.37
+      ],
+      [
+        11.22,
+        8.82,
+        11.18
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Fixed right square hinge mount",
+      "Square double-ended hinge",
+      "dark",
+      [
+        10.77,
+        7.33,
+        6.11
+      ],
+      [
+        11.9,
+        8.79,
+        7.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Fixed left square hinge mount",
+      "Square double-ended hinge",
+      "dark",
+      [
+        10.8,
+        7.34,
+        8.74
+      ],
+      [
+        11.91,
+        8.8,
+        9.95
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Square hinge bridge",
+      "Square double-ended hinge",
+      "edge",
+      [
+        11.09,
+        8.42,
+        6.9
+      ],
+      [
+        11.9,
+        9.21,
+        9.17
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "One copper rolled carry hook witness",
+      "Patinated pilgrim tin body",
+      "bronze",
+      [
+        5.27,
+        6.93,
+        11.06
+      ],
+      [
+        6.03,
+        8.12,
+        11.48
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top sliding guide left",
+      "Partly open perforated lid",
+      "dark",
+      [
+        5.4,
+        8.5,
+        5.37
+      ],
+      [
+        6.02,
+        9.22,
+        10.92
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top sliding guide right",
+      "Partly open perforated lid",
+      "dark",
+      [
+        11.29,
+        8.51,
+        5.38
+      ],
+      [
+        11.93,
+        9.22,
+        10.88
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lid front squared openable rail",
+      "Partly open perforated lid",
+      "edge",
+      [
+        5.74,
+        8.58,
+        10.25
+      ],
+      [
+        11.62,
+        9.23,
+        10.96
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lid rear squared openable rail",
+      "Partly open perforated lid",
+      "edge",
+      [
+        5.75,
+        8.57,
+        5.35
+      ],
+      [
+        11.61,
+        9.23,
+        6.06
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised lengthwise strips center left",
+      "Partly open perforated lid",
+      "ring",
+      [
+        6.44,
+        8.76,
+        5.78
+      ],
+      [
+        6.79,
+        9.13,
+        10.57
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised lengthwise strips center",
+      "Partly open perforated lid",
+      "ring",
+      [
+        8.2,
+        8.76,
+        5.77
+      ],
+      [
+        8.57,
+        9.15,
+        10.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised lengthwise strips center right",
+      "Partly open perforated lid",
+      "ring",
+      [
+        9.94,
+        8.75,
+        5.78
+      ],
+      [
+        10.3,
+        9.15,
+        10.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised cross strip rear",
+      "Partly open perforated lid",
+      "mesh",
+      [
+        5.9,
+        8.81,
+        6.44
+      ],
+      [
+        11.55,
+        9.2,
+        6.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised cross strip center",
+      "Partly open perforated lid",
+      "mesh",
+      [
+        5.88,
+        8.8,
+        7.88
+      ],
+      [
+        11.55,
+        9.19,
+        8.25
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Perforated lid raised cross strip front",
+      "Partly open perforated lid",
+      "mesh",
+      [
+        5.89,
+        8.81,
+        9.35
+      ],
+      [
+        11.55,
+        9.2,
+        9.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lid flat pull witness",
+      "Partly open perforated lid",
+      "bronze",
+      [
+        9.8,
+        9.12,
+        10.22
+      ],
+      [
+        10.66,
+        9.51,
+        10.74
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "gray": [
+      "#394352",
+      "#566775",
+      "#7a8c9b",
+      "#a1abb0",
+      "#bec6c4"
+    ],
+    "tin": [
+      "#404756",
+      "#5f6f78",
+      "#849097",
+      "#a9b6b4",
+      "#c7d0c9"
+    ],
+    "edge": [
+      "#626d78",
+      "#7d8b93",
+      "#a4b2b5",
+      "#c8cfcb",
+      "#e0e5dc"
+    ],
+    "dark": [
+      "#363843",
+      "#48505d",
+      "#697784",
+      "#82939e",
+      "#a6b1b8"
+    ],
+    "bronze": [
+      "#725253",
+      "#98745e",
+      "#b48e70",
+      "#cfaa85",
+      "#e3c3a1"
+    ],
+    "ring": [
+      "#415b58",
+      "#708778",
+      "#8da297",
+      "#acb7a8",
+      "#c7cfc4"
+    ],
+    "mesh": [
+      "#343f47",
+      "#546863",
+      "#748678",
+      "#8d9d90",
+      "#aebcad"
+    ]
+  },
+  "atlasPatterns": {
+    "gray": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "tin": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "dark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bronze": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ring": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "mesh": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        27,
+        15,
+        -10
+      ],
+      [
+        0,
+        0.56,
+        0
+      ],
+      1.21
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -27
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      0.58
+    ],
+    "fixed": [
+      [
+        -4,
+        163,
+        8
+      ],
+      [
+        0,
+        0.12,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        22,
+        20,
+        -12
+      ],
+      [
+        0.62,
+        1.1,
+        0.11
+      ],
+      0.97
+    ],
+    "firstperson_lefthand": [
+      [
+        22,
+        -20,
+        12
+      ],
+      [
+        -0.62,
+        1.1,
+        0.11
+      ],
+      0.97
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.22,
+        1.55,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.22,
+        1.55,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F087",
+    "name": "Pilgrim Spore Tin",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "......DDDD......",
+      "....DDLLGLDD....",
+      "...DLgLGhGLLD...",
+      "..DLhGgGhGLLDD..",
+      "..DGLhGgGLDDhD..",
+      "..DGLGLHLDSShD..",
+      "..DSDSDGLDSShD..",
+      "..DSSSGGLDSSdD..",
+      "..DSSGGLDSSdD...",
+      "...DDGGLDSDD....",
+      ".....DDDDDD.....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3b414b",
+      "L": "a0a5a2",
+      "G": "788b88",
+      "h": "616e69",
+      "g": "455d57",
+      "S": "687980",
+      "d": "4d5965",
+      "H": "b9bcb2"
+    }
+  }
+}

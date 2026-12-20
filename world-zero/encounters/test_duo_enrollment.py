@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from duo_enrollment import DuoEnrollment,Request
-from scheduler import Scheduler,Participant,catalog
+from scheduler import Scheduler,Participant,Proof,PHASES,SOURCES,catalog
 
 def pair(a='A',b='B',realm='articuno',level=3):
     return (Participant(a,level,realm),Participant(b,level,realm))
@@ -90,6 +90,57 @@ def concurrent_check():
         assert j.db.execute('SELECT count(*) FROM duo_seats').fetchone()==(2,)
         j.close()
 
+def departed_pair_check():
+    with TemporaryDirectory() as d:
+        path=Path(d)/'duo.db';world='lab-world'
+        s=Scheduler(path,catalog(),fixture=True)
+        en=DuoEnrollment(s,fixture=True)
+        _,old=en.admit(req(),100)
+        for i,(phase,source) in enumerate(zip(PHASES[:3],SOURCES[:3])):
+            at=101+i
+            assert s.record(Proof(old.run+phase,old.run,'A',phase,source,at),world,at)=='advanced'
+        assert s.bind_native_entity(old.run,'first-guardian',world,104)
+        assert s.record(Proof('only-one-fought',old.run,'A','guardian','native-victory',105,
+                              'first-guardian',('A',)),world,105)=='rejected'
+        assert s.record(Proof('both-won',old.run,'A','guardian','native-victory',105,
+                              'first-guardian',('A','B')),world,105)=='advanced'
+        assert s.record(Proof('a-return',old.run,'A','return','server-spatial',106),world,106)=='return-witnessed'
+        assert s.leave(old.run,'B',107)=='unblocked'
+        s.close()
+
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        assert s.db.execute('SELECT status FROM runs WHERE id=?',(old.run,)).fetchone()==('abandoned',)
+        assert s.db.execute('SELECT count(*) FROM milestone_clears WHERE run=?',(old.run,)).fetchone()==(0,)
+        assert en.admit(req(),108)==('stale',None)
+        assert s.record(Proof('b-old-return',old.run,'B','return','server-spatial',109),world,109)=='rejected'
+        status,new=en.admit(req('replacement',players=pair('A','C'),membership_revision=2,expires=140),110)
+        assert status=='created' and new.ticket>old.ticket
+        assert tuple((m.player,m.role) for m in new.members)==(('A',1),('C',2))
+        assert en.revoke(ticket=old.ticket,world=world,source_group='authority-group-a',
+                         epoch='clock-a',revision=1,now=111)
+        assert en.resolve(ticket=new.ticket,world=world,realm='articuno',epoch='clock-a',
+                          revision=2,player='A',now=112)==new
+        s.close()
+
+def retained_half_pair_check():
+    with TemporaryDirectory() as d:
+        path=Path(d)/'old.duo'
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        _,old=en.admit(req(),100)
+        with s.db:
+            # The old enrollment format never recorded its strict party
+            # requirement in the scheduler. Retain the old roster/ticket.
+            s.db.execute('DELETE FROM strict_party_attempts WHERE run=?',(old.run,))
+            s.db.execute("UPDATE roster SET present=0 WHERE run=? AND player='B'",(old.run,))
+        s.close()
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        assert s.db.execute('SELECT status FROM runs WHERE id=?',(old.run,)).fetchone()==('abandoned',)
+        assert en.admit(req(),102)==('stale',None)
+        assert en.admit(req('replacement-legacy',players=pair('A','C'),membership_revision=2),103)[0]=='created'
+        assert s.db.execute('SELECT count(*) FROM duo_seats WHERE ticket=?',(old.ticket,)).fetchone()==(2,)
+        s.close()
+
+
 if __name__=='__main__':
-    check();concurrent_check()
+    check();concurrent_check();departed_pair_check();retained_half_pair_check()
     print('Duo enrollment freezes same realm members/ticket, survives restart and concurrent retry, rejects foreign and stale identity without native progress')

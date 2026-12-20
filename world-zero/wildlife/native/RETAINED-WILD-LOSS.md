@@ -30,3 +30,12 @@ files with Java 21 and run `origins.nativeproof.RetainedWildLossObservationTest`
 `../verify_cobblemon_drop_abi.py` checks the pinned Cobblemon JAR including end
 event order, registry removal and the relevant native member descriptors.
 No runtime/authenticated callback or claim is asserted by these checks.
+
+Retained loss now follows the same signed identity exclusion as the
+drop observer. An independently authorized retained-world lease must
+omit both exact native UUIDs at end-event capture and next-tick
+confirmation. The next tick must also show the same entity UUID
+and exact Pokémon object, an unstored still-ownerless original and
+the already reviewed authenticated reservation. No signed wildlife
+entity creates a defeat, loss penalty, or paid record under either
+proof path. No loss issuer or event registration is added.

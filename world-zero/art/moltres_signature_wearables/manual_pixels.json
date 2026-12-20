@@ -1,0 +1,85 @@
+{
+  "duneglass_goggles": {
+    "id": "F082",
+    "name": "Duneglass Goggles",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................",
+      "..ddddd.........",
+      ".dbHhhhDDddddd..",
+      ".dHhggHDwHhhhDd.",
+      ".DHgggHDDhggHDd.",
+      "..DHgGDD.DggHDd.",
+      "...DDDD...DDDd..",
+      "................",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "45353c",
+      "D": "35303b",
+      "b": "73524c",
+      "H": "cfa279",
+      "h": "ae845f",
+      "g": "82714d",
+      "G": "ac9361",
+      "w": "d6c198"
+    },
+    "rawRGBA": "04bb2102af9472619fbd0a7a63bac57c7b352536e01bc626435bf63ea1684695",
+    "opaquePixels": 66,
+    "bbox": [
+      1,
+      6,
+      15,
+      12
+    ]
+  },
+  "spinefold_cuirass": {
+    "id": "F083",
+    "name": "Spinefold Cuirass",
+    "rows": [
+      "................",
+      "................",
+      "...ddd....dddd..",
+      "..dLLhddddhHGd..",
+      ".dLLLhghgLHHbDd.",
+      ".dHhghgLLHHGMDd.",
+      "..dHHHGhggLLZD..",
+      "...dHHGLLhHMbD..",
+      "...dHhhhgggMBD..",
+      "...dHHGLLLGHZD..",
+      "...dHghgghMbbD..",
+      "...dHHGLLGMbd...",
+      "....dHhhgBbdd...",
+      ".....dddddd.....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "46373f",
+      "D": "382e35",
+      "L": "e1b483",
+      "h": "a97f63",
+      "H": "c49b70",
+      "G": "b88869",
+      "g": "856758",
+      "b": "795349",
+      "B": "966645",
+      "M": "5e5156",
+      "Z": "d49c6d"
+    },
+    "rawRGBA": "6e5ddb325204d9aa74218350c204097d733b1900a023979f249cab7da42948bc",
+    "opaquePixels": 128,
+    "bbox": [
+      1,
+      2,
+      15,
+      14
+    ]
+  }
+}

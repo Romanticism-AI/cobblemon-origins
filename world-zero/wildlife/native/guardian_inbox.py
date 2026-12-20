@@ -46,7 +46,7 @@ class Inbox:
 
     def _stage(self, run, world, now):
         return self.db.execute(
-            "SELECT native_entity,started,observed,dungeon,native_bound_at FROM runs WHERE id=? AND world=? "
+            "SELECT native_entity,started,observed,dungeon,native_bound_at,native_bound_size FROM runs WHERE id=? AND world=? "
             "AND stage=3 AND status='running' AND expires>?",
             (run, world, now),
         ).fetchone()
@@ -135,7 +135,9 @@ class Inbox:
                 or len(players)<self.minimum.get(stage[3],17)):
             return False
         frozen=self._frozen(run,stage[3])
-        return frozen is not None and set(players)<=(frozen & self._present(run))
+        present=self._present(run)
+        return (frozen is not None and set(players)<=(frozen & present)
+                and (len(present)!=1 or (stage[5]==1 and len(frozen)==1)))
 
     def ingest(self, payload: bytes, mac: str, now: int):
         packet=self._verified(payload,mac)

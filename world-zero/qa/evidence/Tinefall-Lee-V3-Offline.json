@@ -1,0 +1,37 @@
+{
+  "addedPackets": 0,
+  "archive": "c709e61ca34b85e7018f406d7e22867cbd9d075ef1f33e5752a9149cf4c7b78c",
+  "baseline": "4ddfe63d7f16e0bf3cca7bc167deb1ed640ec249777d3753fb7b7078898f9ab5",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 44,
+  "codec": "9f569407af0ed987143ba205d623cd3187f0319b87c7ba31bc7a9a6d9df3ada6",
+  "columns": 1973,
+  "exactAllOccupancyAndPassabilityPreserved": true,
+  "inheritedGlobalRouteDistancesExact": 42,
+  "materials": {
+    "minecraft:andesite": 578,
+    "minecraft:calcite": 9,
+    "minecraft:cobbled_deepslate": 530,
+    "minecraft:deepslate": 106,
+    "minecraft:diorite": 46,
+    "minecraft:moss_block": 31,
+    "minecraft:snow_block": 107,
+    "minecraft:stone": 348,
+    "minecraft:tuff": 399
+  },
+  "nativeChangedPackets": {
+    "chunks": 44,
+    "dryBlocks": 263822,
+    "sections": 142
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "a1d1386e47d5ff8dea66ff79a593f136cedb084b9541bd905a5df043b8a63acb",
+  "parent": "f614dfe4b6130f9cce06e9b7172dfc77f3a3118b44d59371c3cf0db1260f8278",
+  "recolorCount": 2154,
+  "runtimeEnabled": false,
+  "stockRimAfterSha256": "7b547b0fdafdccca26a51441003d0e9c5345f8df14c6ad081b7e3d9641f22c30",
+  "visualApproval": false,
+  "visualHold": "Very dark oval patches read as artificial circular material islands; V3 not used by V4.",
+  "voxelsAdded": 0,
+  "voxelsRemoved": 0
+}

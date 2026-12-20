@@ -108,9 +108,12 @@ class Proof:
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, dungeon TEXT NOT NULL, world TEXT NOT NULL,
   stage INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'running', expires INTEGER NOT NULL, started INTEGER NOT NULL, observed INTEGER NOT NULL,
-  native_entity TEXT UNIQUE, native_bound_at INTEGER, return_opened_at INTEGER, victory_event TEXT UNIQUE, policy TEXT);
+  native_entity TEXT UNIQUE, native_bound_at INTEGER, native_bound_size INTEGER, return_opened_at INTEGER, victory_event TEXT UNIQUE, policy TEXT);
 CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NULL DEFAULT 1,
   qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
+CREATE TABLE IF NOT EXISTS strict_party_attempts(
+  run TEXT PRIMARY KEY, expected_size INTEGER NOT NULL CHECK(expected_size>=2)
+);
 CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
 CREATE TABLE IF NOT EXISTS proofs(id TEXT PRIMARY KEY, run TEXT, digest TEXT);
 CREATE TABLE IF NOT EXISTS return_witness(
@@ -143,6 +146,22 @@ REWARD_CHAIN=(
 )
 
 
+# A milestone index is not proof by itself. Use the same durable lineage
+# at admission and when deciding whether freshly earned evidence may replace
+# a broken legacy clear. Keep valid earlier clears and their exact witnesses.
+MILESTONE_LINKS=(
+    'FROM runs r JOIN roster k ON k.run=r.id AND k.player=c.player AND k.qualified=1 '
+    'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
+    'JOIN return_witness w ON w.run=r.id AND w.player=c.player AND w.settled=1 '
+    'JOIN proofs p ON p.id=w.event AND p.run=w.run '
+    "WHERE r.id=c.run AND r.world=c.world AND r.dungeon=c.dungeon AND r.status='complete' "
+    'AND r.victory_event=c.native_victory AND w.event=c.return_event AND w.observed=c.completed_at '
+    'AND w.event<>r.victory_event AND r.native_entity IS NOT NULL '
+    'AND r.native_bound_at BETWEEN r.started AND r.return_opened_at '
+    'AND w.observed BETWEEN r.return_opened_at AND r.observed AND r.observed<r.expires '
+)
+
+
 class Scheduler:
     def __init__(self, path, catalog, *, fixture=False):
         self.entries=validated_milestones(catalog)
@@ -155,6 +174,9 @@ class Scheduler:
             if 'native_bound_at' not in run_columns:
                 # Do not infer old binding times from unrelated room actions.
                 self.db.execute('ALTER TABLE runs ADD COLUMN native_bound_at INTEGER')
+            if 'native_bound_size' not in run_columns:
+                # An old in-flight guardian cannot prove it began as solo.
+                self.db.execute('ALTER TABLE runs ADD COLUMN native_bound_size INTEGER')
             if 'return_opened_at' not in run_columns:
                 self.db.execute('ALTER TABLE runs ADD COLUMN return_opened_at INTEGER')
             columns={row[1] for row in self.db.execute('PRAGMA table_info(outbox)')}
@@ -185,6 +207,12 @@ class Scheduler:
         self.db.execute('UPDATE runs SET status=? WHERE id=?',(status,run))
         self.db.execute('UPDATE roster SET present=0 WHERE run=?',(run,))
 
+    def _strict_viable(self,run):
+        row=self.db.execute('SELECT expected_size FROM strict_party_attempts WHERE run=?',(run,)).fetchone()
+        if row is None:return True
+        total,live=self.db.execute('SELECT count(*),coalesce(sum(present=1),0) FROM roster WHERE run=?',(run,)).fetchone()
+        return total==live==row[0]
+
     def _expire(self,now):
         for (run,) in self.db.execute("SELECT id FROM runs WHERE status='running' AND expires<=?",(now,)).fetchall():
             self._end(run,'expired')
@@ -212,14 +240,9 @@ class Scheduler:
                 raise PermissionError('invalid prerequisite contract')
             for participant in party:
                 if not self.db.execute(
-                    'SELECT 1 FROM milestone_clears c JOIN runs r ON r.id=c.run '
-                    'JOIN roster k ON k.run=c.run AND k.player=c.player '
-                    'JOIN proofs p ON p.id=c.return_event AND p.run=c.run '
-                    'JOIN return_witness w ON w.run=c.run AND w.player=c.player '
-                    'AND w.event=c.return_event AND w.observed=c.completed_at AND w.settled=1 '
+                    'SELECT 1 FROM milestone_clears c '
                     'WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? '
-                    "AND r.world=c.world AND r.dungeon=c.dungeon AND r.status='complete' "
-                    'AND r.victory_event=c.native_victory AND k.qualified=1 AND r.observed<=?',
+                    'AND EXISTS(SELECT 1 '+MILESTONE_LINKS+'AND r.stage=4 AND r.observed<=?)',
                     (world,previous,participant.player,now,now),
                 ).fetchone():
                     raise PermissionError('all enrolled players require the previous milestone clear')
@@ -237,8 +260,10 @@ class Scheduler:
         if not entity:raise ValueError('entity required')
         with self.db:
             self._begin();self._expire(now)
+            if not self._strict_viable(run):return False
             cur=self.db.execute(
-                "UPDATE runs SET native_entity=?,native_bound_at=? "
+                "UPDATE runs SET native_entity=?,native_bound_at=?,native_bound_size="
+                "(SELECT count(*) FROM roster WHERE run=runs.id AND present=1) "
                 "WHERE id=? AND world=? AND stage=3 AND status='running' "
                 "AND native_entity IS NULL AND observed<=? "
                 "AND NOT EXISTS(SELECT 1 FROM runs WHERE native_entity=?)",
@@ -265,10 +290,13 @@ class Scheduler:
         if old:
             if old[2]!=world:return 'rejected'
             return 'repeat' if old[:2]==(p.encounter_id,digest) else 'conflict'
-        run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,return_opened_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
+        run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,return_opened_at,policy,started,observed,native_bound_size FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
         if not run or run[3]!='running' or run[2]!=world:
             return 'rejected'
-        dungeon,stage,_,_,native,bound_at,opened_at,policy,started,observed=run
+        if not self._strict_viable(p.encounter_id):
+            self._end(p.encounter_id,'abandoned')
+            return 'rejected'
+        dungeon,stage,_,_,native,bound_at,opened_at,policy,started,observed,bound_size=run
         if p.observed_at<started or (p.phase!='return' and p.observed_at<observed):return 'rejected'
         phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
         sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
@@ -279,8 +307,11 @@ class Scheduler:
         # victory. The adapter must independently verify active contribution.
         if p.phase=='guardian':
             if (not native or native!=p.guardian_entity or bound_at is None or p.observed_at<bound_at
+                    or (len(roster)==1 and bound_size!=1)
                     or p.actor not in p.participants
                     or set(p.participants)-roster
+                    or (set(p.participants)!=roster and self.db.execute(
+                        'SELECT 1 FROM strict_party_attempts WHERE run=?',(p.encounter_id,)).fetchone())
                     or len(set(p.participants))<self.entries[dungeon]['admission']['partyMinimum']):
                 return 'rejected'
             self.db.execute('UPDATE runs SET victory_event=? WHERE id=?',(p.event_id,p.encounter_id))
@@ -354,13 +385,11 @@ class Scheduler:
             self.db.execute('UPDATE egg_seals SET sealed=1 WHERE run=?',(run,))
         # Replace pre-witness records only after fresh, attributable proof.
         self.db.executemany(
-            'INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?) '
+            'INSERT INTO milestone_clears AS c VALUES(?,?,?,?,?,?,?) '
             'ON CONFLICT(world,dungeon,player) DO UPDATE SET '
             'run=excluded.run,native_victory=excluded.native_victory,'
             'return_event=excluded.return_event,completed_at=excluded.completed_at '
-            'WHERE NOT EXISTS(SELECT 1 FROM return_witness w '
-            'WHERE w.run=milestone_clears.run AND w.player=milestone_clears.player '
-            'AND w.event=milestone_clears.return_event AND w.observed=milestone_clears.completed_at AND w.settled=1)',
+            'WHERE NOT EXISTS(SELECT 1 '+MILESTONE_LINKS+')',
             ((world,dungeon,player,run,victory,*returned[player]) for player in sorted(qualified)),
         )
         if policy:
@@ -376,18 +405,27 @@ class Scheduler:
         self._gate()
         with self.db:
             self._begin();self._expire(now)
-            state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)) FROM runs "
+            state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)),native_entity,native_bound_size FROM runs "
                                   "WHERE id=? AND status='running'",(run,)).fetchone()
             if state:
-                dungeon,world,policy,stage,observed=state
+                dungeon,world,policy,stage,observed,native,bound_size=state
                 if now<observed:return 'rejected'
                 removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
                 if removed.rowcount==1:
+                    # The reserved duo cannot be downgraded to a regular
+                    # solo Lv3 clear when a member disconnects.
+                    if not self._strict_viable(run):
+                        self._end(run,'abandoned')
+                        return 'unblocked'
                     left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
                     minimum=self.entries[dungeon]['admission']['partyMinimum']
                     needs_egg=self.entries[dungeon]['egg']
                     return_stage=5 if needs_egg else 4
-                    if stage==return_stage:
+                    if stage==3 and native is not None and left==1 and bound_size!=1:
+                        # The last member must face a fresh singleton
+                        # specimen, not finish one bound to a group.
+                        self._end(run,'abandoned')
+                    elif stage==return_stage:
                         # The final cohort includes previous independent
                         # return proofs, not all remaining online players.
                         if self._return_roster(run,dungeon):

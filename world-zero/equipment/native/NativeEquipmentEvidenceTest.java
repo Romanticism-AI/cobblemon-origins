@@ -5,6 +5,8 @@ import net.minecraft.class_155;
 import net.minecraft.class_1799;
 import net.minecraft.class_1802;
 import net.minecraft.class_2487;
+import net.minecraft.class_2499;
+import net.minecraft.class_2509;
 import net.minecraft.class_2966;
 import net.minecraft.class_7887;
 import net.minecraft.class_9279;
@@ -39,7 +41,7 @@ final class NativeEquipmentEvidenceTest {
         set(nativeStack,"origins_equipment",c);
         return nativeStack;
     }
-    public static void main(String[] args){
+    public static void main(String[] args)throws Exception{
         class_155.method_36208();class_2966.method_12851();
         var reg=class_7887.method_46817();
         var owner=UUID.randomUUID();var serial=UUID.randomUUID();
@@ -122,6 +124,126 @@ final class NativeEquipmentEvidenceTest {
         check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
         h.issued=a1; h.changed=true;
         check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        var ds=new NativeSignatureDebitEvidence.PaidScope(NativeSignatureDebitEvidence.SCOPE,world,owner,
+            UUID.randomUUID(),serial,UUID.randomUUID(),UUID.randomUUID(),7,18,"1".repeat(64));
+        var dp=new NativeSignatureDebitEvidence.PrimaryDebit(ds,19,"2".repeat(64));
+        class DebitHost implements NativeSignatureDebitEvidence.ClosedPrimaryReader {
+            class_1799[] before=new class_1799[41],after=new class_1799[41];
+            NativeSignatureDebitEvidence.PrimaryDebit primary=dp;
+            boolean drift=false,duplicate=false;int reads;
+            public NativeSignatureDebitEvidence.PaidScope sealedOrder(UUID w,UUID s){return ds;}
+            public NativeSignatureDebitEvidence.PrimaryDebit durablePrimary(UUID w,UUID s){return primary;}
+            class_2499 serialize(class_1799[] slots){
+                var result=new class_2499();
+                var ops=reg.method_57093(class_2509.field_11560);
+                for(int j=0;j<slots.length;j++)if(!slots[j].method_7960()){
+                    var n=(class_2487)class_1799.field_24671.encodeStart(ops,slots[j]).getOrThrow();
+                    n.method_10567("Slot",(byte)(j<36?j:j<40?j+64:150));
+                    result.add(n);
+                }
+                return result;
+            }
+            public class_2499 copySealedBefore(NativeSignatureDebitEvidence.PaidScope i){return serialize(before);}
+            public class_2499 copyPrimaryAfter(NativeSignatureDebitEvidence.PrimaryDebit p){
+                if(drift&&++reads>1)return null;
+                var result=serialize(after);
+                if(duplicate)result.add(result.get(0));
+                return result;
+            }
+        }
+        var dh=new DebitHost();
+        java.util.Arrays.fill(dh.before,class_1799.field_8037);
+        java.util.Arrays.fill(dh.after,class_1799.field_8037);
+        var shard=NativeSignatureDebitEvidence.definition(0,reg);
+        var timber=NativeSignatureDebitEvidence.definition(1,reg);
+        var ingot=NativeSignatureDebitEvidence.definition(2,reg);
+        dh.before[0]=shard.method_46651(12);dh.before[2]=timber.method_46651(4);dh.before[3]=ingot;
+        dh.after[2]=timber.method_46651(2);
+        var debit=NativeSignatureDebitEvidence.inspect(dh,world,serial,reg);
+        check(debit!=null&&debit.debits().size()==3);
+        dh.before[0]=shard.method_46651(5);dh.before[1]=shard.method_46651(7);
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg).debits().size()==4);
+        dh.after[1]=shard.method_46651(1); // restored stock or partial debit
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.after[1]=class_1799.field_8037;
+        dh.after[2]=timber.method_46651(1); // reserve overcharge
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.after[2]=timber.method_46651(2);dh.after[7]=a1;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.after[7]=class_1799.field_8037;dh.after[40]=timber;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.after[40]=class_1799.field_8037;dh.primary=null;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.primary=new NativeSignatureDebitEvidence.PrimaryDebit(ds,18,"1".repeat(64));
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.primary=dp;dh.drift=true;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.drift=false;dh.duplicate=true;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        dh.duplicate=false;
+        var spoof=ingot.method_7972();spoof.method_57379(class_9334.field_49637,new class_9280(123));
+        dh.before[3]=spoof;
+        check(NativeSignatureDebitEvidence.inspect(dh,world,serial,reg)==null);
+        System.out.println("Exact offline F028 native debit-only snapshot evidence passed");
+        class PilotReader extends DebitHost implements NativePilotSignatureDebits.Reader {
+            NativeSignatureDebitEvidence.PaidScope scope;
+            NativePilotSignatureDebits.Practice witnessed;
+            int practiceReads,primaryReads;
+            void scope(String recipe){
+                scope=new NativeSignatureDebitEvidence.PaidScope(recipe,world,owner,ds.session(),serial,ds.order(),
+                    ds.payment(),7,18,"1".repeat(64));
+                primary=new NativeSignatureDebitEvidence.PrimaryDebit(scope,19,"2".repeat(64));
+                witnessed=new NativePilotSignatureDebits.Practice(owner,world,ds.session(),"Moltres","Artisan",18,"1".repeat(64),3);
+                java.util.Arrays.fill(before,class_1799.field_8037);
+                java.util.Arrays.fill(after,class_1799.field_8037);
+            }
+            @Override public NativeSignatureDebitEvidence.PaidScope sealedOrder(UUID w,UUID s){return scope;}
+            @Override public NativeSignatureDebitEvidence.PrimaryDebit durablePrimary(UUID w,UUID s){primaryReads++;return primary;}
+            public NativePilotSignatureDebits.Practice paidPractice(NativeSignatureDebitEvidence.PaidScope i){practiceReads++;return witnessed;}
+        }
+        var ph=new PilotReader();
+        var scentstone=NativePilotSignatureDebits.definition(5,reg);
+        var soot=NativePilotSignatureDebits.definition(6,reg);
+        var hornstone=NativePilotSignatureDebits.definition(7,reg);
+        var fitting=NativePilotSignatureDebits.definition(8,reg);
+        var rivet=NativePilotSignatureDebits.definition(9,reg);
+        var reserve=NativePilotSignatureDebits.definition(10,reg);
+        ph.scope(NativeSignatureDebitEvidence.SCOPE);
+        ph.before[0]=shard.method_46651(12);ph.before[2]=timber.method_46651(4);ph.before[3]=ingot;
+        ph.after[2]=timber.method_46651(2);
+        check(NativePilotSignatureDebits.inspect(ph,world,serial,reg).debits().size()==3);
+        ph.scope(NativePilotSignatureDebits.F028_RARE);
+        ph.before[0]=shard.method_46651(5);ph.before[1]=scentstone;ph.before[2]=timber.method_46651(4);ph.before[3]=ingot;
+        ph.after[2]=timber.method_46651(2);
+        check(NativePilotSignatureDebits.inspect(ph,world,serial,reg).debits().size()==4);
+        ph.before[1]=hornstone;
+        check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+        for(boolean rarePath:new boolean[]{false,true}){
+            ph.scope(rarePath?NativePilotSignatureDebits.F075_RARE:NativePilotSignatureDebits.F075_COMMON);
+            ph.before[0]=soot.method_46651(rarePath?4:11);
+            if(rarePath)ph.before[1]=hornstone;
+            ph.before[2]=fitting;ph.before[3]=rivet;ph.before[4]=reserve;ph.after[4]=reserve;
+            var result75=NativePilotSignatureDebits.inspect(ph,world,serial,reg);
+            check(result75!=null&&result75.debits().size()==(rarePath?4:3));
+            ph.before[4]=fitting;ph.after[4]=fitting; // Q3 reserve cannot stand in for Q1
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+            ph.before[4]=reserve;ph.after[4]=class_1799.field_8037; // never take the actual repair reserve
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+            ph.after[4]=reserve;ph.before[2]=reserve; // repair fitting cannot pay Q3
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+            ph.before[2]=fitting;ph.witnessed=new NativePilotSignatureDebits.Practice(owner,world,ds.session(),
+                "Moltres","Artisan",18,"1".repeat(64),2);
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+            ph.witnessed=new NativePilotSignatureDebits.Practice(owner,world,ds.session(),"Moltres","Artisan",18,"3".repeat(64),3);
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+        }
+        for(var blocked:new String[]{NativePilotSignatureDebits.F033_COMMON,NativePilotSignatureDebits.F033_RARE}){
+            ph.scope(blocked);int practiceBefore=ph.practiceReads,primaryBefore=ph.primaryReads;
+            check(NativePilotSignatureDebits.inspect(ph,world,serial,reg)==null);
+            check(ph.practiceReads==practiceBefore&&ph.primaryReads==primaryBefore);
+        }
+        System.out.println("Exact offline signature pilots: F028 both; F075 both with Q1 reserve; F033 blocked");
+
         check(held.method_7947()==1&&expected.method_7947()==1&&legacy.method_7947()==1);
         System.out.println("Pinned equipment ItemStack exact custody evidence controls passed");
     }

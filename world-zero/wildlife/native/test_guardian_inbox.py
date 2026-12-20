@@ -18,13 +18,13 @@ class Receipt(unittest.TestCase):
     def setUp(self):
         self.db=sqlite3.connect(':memory:')
         self.db.executescript("""CREATE TABLE runs(id TEXT PRIMARY KEY, world TEXT, stage INTEGER, status TEXT,
-            expires INTEGER,native_entity TEXT,started INTEGER,observed INTEGER,dungeon TEXT,native_bound_at INTEGER);
+            expires INTEGER,native_entity TEXT,started INTEGER,observed INTEGER,dungeon TEXT,native_bound_at INTEGER,native_bound_size INTEGER);
         CREATE TABLE roster(run TEXT,player TEXT,present INTEGER);""")
         self.seed(RUN,ENTITY)
         self.inbox=Inbox(self.db,KEY,CATALOG,fixture=True)
     def seed(self,run,entity):
         with self.db:
-            self.db.execute("INSERT INTO runs VALUES(?,?,3,'running',230,?,150,180,'s',180)",(run,WORLD,entity))
+            self.db.execute("INSERT INTO runs VALUES(?,?,3,'running',230,?,150,180,'s',180,2)",(run,WORLD,entity))
             self.db.executemany("INSERT INTO roster VALUES(?,?,1)",[(run,u(i)) for i in (1,2)])
     def test_default_disabled(self):
         with self.assertRaises(PermissionError):Inbox(self.db,KEY,CATALOG)

@@ -179,7 +179,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java',
-                        'PrivateCaptureAuditJournal.java')]
+                        'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
+                        'RetainedWildLossObservationTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -429,7 +430,31 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                           'POKEMON_CAPTURED','method_24921','isUncatchable','Host.acceptsLive:',
                           'Host.acceptsRestart:','Host.approvedPopulationScope:'):
                 if token not in capture_observer:raise ValueError('Incomplete capture proof exclusion: '+token)
-            signed_population={'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
+            battle_dump=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.api.battles.model.PokemonBattle'],text=True,timeout=25)
+            if not (0<=battle_dump.find('CobblemonEvents.BATTLE_ENDED:')<battle_dump.find('BattleRegistry.closeBattle:')):
+                raise ValueError('Pinned BATTLE_ENDED no longer observes a registered battle')
+            for fixture,authority in (('WildDropEndObserver','Host.current:'),('RetainedWildLossObservation','Host.resolve:')):
+                verifier=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                    '-classpath',str(out),'origins.nativeproof.'+fixture],text=True,timeout=20)
+                if not all(t in verifier for t in ('populationNonmatch:',authority,'SignedPopulationDefeatEligibility.bothNativeAliasesAbsent:',
+                                             'getOriginalPokemon','getPokemon','getBattle','getEnded','approvedDefeatScope:')):
+                    raise ValueError('Incomplete native defeat eligibility: '+fixture)
+            signed_win=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.nativeproof.WildDropEndObserver'],text=True,timeout=20)
+            for token in ('SignedPopulationBoundDefeat.armOnce:','SignedPopulationBoundDefeat.matches:',
+                          'SignedPopulationBoundDefeat.issueOnce:','Host.approvedSignedDefeat:','Host.observedSigned:',
+                          'exactSignedSpecimen:','getLevel','isUncatchable'):
+                if token not in signed_win:raise ValueError('Incomplete private signed battle proof: '+token)
+            signed_population={'privateBergmiteBoundProofOnly':True,'signedBergmiteVictoryObserved':False,
+                'typedSignedPopulationBoundDefeatSha256':sha((out/'origins/population/signed/SignedPopulationBoundDefeat.class').read_bytes()),
+                'signedDefeatProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
+                'origins.nativeproof.RetainedWildLossObservationTest'],cwd=root,text=True,timeout=20).strip(),
+                'signedDefeatNativeEventsObserved':False,
+                'typedSignedDefeatEligibilitySha256':sha((out/'origins/population/signed/SignedPopulationDefeatEligibility.class').read_bytes()),
+                'nativeWildDropEndObserverSha256':sha((out/'origins/nativeproof/WildDropEndObserver.class').read_bytes()),
+                'nativeRetainedWildLossObserverSha256':sha((out/'origins/nativeproof/RetainedWildLossObservation.class').read_bytes()),
+                'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.NativeCaptureInspectionTest'],cwd=root,text=True,timeout=20).strip(),
                 'signedCaptureExclusionNativeEventsObserved':False,
                 'typedSignedCaptureExclusionSha256':sha((out/'origins/population/signed/SignedPopulationCaptureExclusion.class').read_bytes()),

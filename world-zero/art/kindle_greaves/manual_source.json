@@ -1,0 +1,50 @@
+{
+  "id": "F084",
+  "name": "Kindle Greaves",
+  "rows": [
+    "................",
+    "................",
+    "..DDDD..........",
+    "..DSHD..DDDD....",
+    "..DHRD..DSHD....",
+    "..DHRD..DHRD....",
+    "..DSSDD.DHRD....",
+    ".DDGSHD.DSSDD...",
+    ".DHBGHd.DDGSHD..",
+    ".DHBhDd.DHBGHd..",
+    "..DDdD..DHBhDd..",
+    ".......DDDDdD...",
+    "........DddD....",
+    "................",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "D": "3c303b",
+    "d": "302935",
+    "S": "9b6d57",
+    "H": "c08a68",
+    "R": "c55445",
+    "G": "795450",
+    "B": "625059",
+    "h": "d2a17a"
+  },
+  "pixels": 92,
+  "components": [
+    49,
+    43
+  ],
+  "bbox": [
+    1,
+    2,
+    14,
+    13
+  ],
+  "rgbaSha256": "f7daafb5a2b35296cf89c202ef9ff5816c5f0c96d30547a96e2cd29710b6be16",
+  "species": "Torchic",
+  "realm": "Moltres",
+  "role": "Warrior",
+  "slot": "Feet",
+  "ability": "Planted Heel",
+  "art": "Two upright charred ceramic greaves with contrasting red square vents and otherwise neutral dull low claw-like toes. Distinct forge padding, not a bird silhouette or stock gold armor. No equipped appearance inferred."
+}

@@ -121,5 +121,35 @@ class Handoff(unittest.TestCase):
             s.close()
 
 
+    def test_group_specimen_cannot_be_finished_solo_after_departure_but_fresh_solo_can(self):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'fallback.sqlite'
+            a,b,entity,pokemon,event,fresh_entity,fresh_mon,fresh_event,*_=UUIDS
+            s=Scheduler(db,catalog(),fixture=True)
+            run=prepared(s,'moraine',(a,b),10,'fixture-reward')
+            self.assertTrue(s.bind_native_entity(run,entity,WORLD,13))
+            box=Inbox(s.db,KEY,catalog(),fixture=True)
+            self.assertTrue(box.bind(run,WORLD,entity,pokemon,13))
+            self.assertEqual(s.leave(run,b,14),'unblocked')
+            s.close()
+            s=Scheduler(db,catalog(),fixture=True)
+            box=Inbox(s.db,KEY,catalog(),fixture=True)
+            self.assertEqual(box.ingest(*packet(run,entity,pokemon,event,15,(a,)),15),'rejected')
+            no=Proof('direct-old',run,a,'guardian','native-victory',15,entity,(a,))
+            self.assertEqual(s.record(no,WORLD,15),'rejected')
+            self.assertEqual(s.db.execute('SELECT status FROM runs WHERE id=?',(run,)).fetchone(),('abandoned',))
+            self.assertIsNone(s.claim(16,25))
+            solo=prepared(s,'moraine',(a,),20,'fixture-reward')
+            self.assertFalse(s.bind_native_entity(solo,entity,WORLD,23))
+            self.assertTrue(s.bind_native_entity(solo,fresh_entity,WORLD,23))
+            self.assertTrue(box.bind(solo,WORLD,fresh_entity,fresh_mon,23))
+            self.assertEqual(box.ingest(*packet(solo,fresh_entity,fresh_mon,fresh_event,24,(a,)),24),'fixture-staged')
+            self.assertEqual(box.apply_fixture(s,solo,WORLD,25),'fixture-applied')
+            self.assertIsNone(s.claim(25,28))
+            self.assertEqual(s.record(Proof('solo-exit',solo,a,'return','server-spatial',26),WORLD,26),'complete')
+            self.assertEqual(s.claim(26,29)[2],a)
+            self.assertIsNone(s.claim(26,29))
+            s.close()
+
 if __name__=='__main__':
     unittest.main()
