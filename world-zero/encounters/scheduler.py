@@ -113,6 +113,9 @@ CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NUL
   qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
 CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
 CREATE TABLE IF NOT EXISTS proofs(id TEXT PRIMARY KEY, run TEXT, digest TEXT);
+CREATE TABLE IF NOT EXISTS return_witness(
+  run TEXT NOT NULL, player TEXT NOT NULL, event TEXT NOT NULL UNIQUE, observed INTEGER NOT NULL,
+  settled INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
 CREATE TABLE IF NOT EXISTS milestone_clears(
   world TEXT NOT NULL, dungeon TEXT NOT NULL, player TEXT NOT NULL, run TEXT NOT NULL,
   native_victory TEXT NOT NULL, return_event TEXT NOT NULL, completed_at INTEGER NOT NULL,
@@ -174,10 +177,12 @@ class Scheduler:
                     'SELECT 1 FROM milestone_clears c JOIN runs r ON r.id=c.run '
                     'JOIN roster k ON k.run=c.run AND k.player=c.player '
                     'JOIN proofs p ON p.id=c.return_event AND p.run=c.run '
+                    'JOIN return_witness w ON w.run=c.run AND w.player=c.player '
+                    'AND w.event=c.return_event AND w.observed=c.completed_at AND w.settled=1 '
                     'WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? '
                     "AND r.world=c.world AND r.dungeon=c.dungeon AND r.status='complete' "
-                    'AND r.victory_event=c.native_victory AND k.qualified=1',
-                    (world,previous,participant.player,now),
+                    'AND r.victory_event=c.native_victory AND k.qualified=1 AND r.observed<=?',
+                    (world,previous,participant.player,now,now),
                 ).fetchone():
                     raise PermissionError('all enrolled players require the previous milestone clear')
         # A policy token is only representable in fixture tests. Do not
@@ -237,47 +242,78 @@ class Scheduler:
                 self.db.executemany('INSERT INTO egg_witness VALUES(?,?)',
                                     ((p.encounter_id,player) for player in set(p.participants)))
             if p.phase=='return':
-                if not self.db.execute('SELECT qualified FROM roster WHERE run=? AND player=?',(p.encounter_id,p.actor)).fetchone()[0]:
-                    return 'rejected'
-                qualified=self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,)).fetchall()
-                if self.entries[dungeon]['egg']:
-                    witnesses={player for (player,) in self.db.execute(
-                        'SELECT player FROM egg_witness WHERE run=?',(p.encounter_id,))}
-                    if p.actor not in witnesses or len(witnesses.intersection(player for (player,) in qualified))<2:
-                        return 'rejected'
-                    self.db.execute('UPDATE egg_seals SET sealed=1 WHERE run=?',(p.encounter_id,))
-                    qualified=[(player,) for (player,) in qualified if player in witnesses]
-                # A separate progression credit is not an item payout. Only write
-                # credits on qualified return, in the same transaction as completion.
-                victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
-                if not victory:
-                    return 'rejected'
-                self.db.executemany(
-                    'INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?) '
-                    'ON CONFLICT(world,dungeon,player) DO NOTHING',
-                    ((world,dungeon,player,p.encounter_id,victory,p.event_id,p.observed_at)
-                     for (player,) in qualified),
-                )
-                if policy:
-                    for (player,) in qualified:
-                        key=hashlib.sha256((p.encounter_id+'\0'+player).encode()).hexdigest()
-                        self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy) VALUES(?,?,?,?)',
-                                        (key,p.encounter_id,player,policy))
-                self._end(p.encounter_id,'complete')
+                qualified=self._return_roster(p.encounter_id,dungeon)
+                if p.actor not in qualified:return 'rejected'
+                # A personal return does not close the frozen run for the others.
+                inserted=self.db.execute('INSERT INTO return_witness(run,player,event,observed) VALUES(?,?,?,?) '
+                                         'ON CONFLICT(run,player) DO NOTHING',
+                                         (p.encounter_id,p.actor,p.event_id,p.observed_at))
+                if inserted.rowcount!=1:return 'rejected'
+                self.db.execute('UPDATE runs SET observed=? WHERE id=?',(p.observed_at,p.encounter_id))
+                self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
+                return ('complete' if self._settle_returns(p.encounter_id,dungeon,world,policy,p.observed_at)
+                        else 'return-witnessed')
             else:
                 self.db.execute('UPDATE runs SET stage=stage+1, observed=? WHERE id=?',(p.observed_at,p.encounter_id))
             self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
-            return 'complete' if p.phase=='return' else 'advanced'
+            return 'advanced'
+
+    def _return_roster(self,run,dungeon):
+        qualified={player for (player,) in self.db.execute(
+            'SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(run,))}
+        if self.entries[dungeon]['egg']:
+            qualified.intersection_update(player for (player,) in self.db.execute(
+                'SELECT player FROM egg_witness WHERE run=?',(run,)))
+        return qualified if len(qualified)>=self.entries[dungeon]['admission']['partyMinimum'] else set()
+
+    def _settle_returns(self,run,dungeon,world,policy,at):
+        qualified=self._return_roster(run,dungeon)
+        if not qualified:return False
+        returned={player:(event,observed) for player,event,observed in self.db.execute(
+            'SELECT w.player,w.event,w.observed FROM return_witness w JOIN proofs p '
+            'ON p.id=w.event AND p.run=w.run WHERE w.run=?',(run,))}
+        if qualified-returned.keys():return False
+        victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(run,)).fetchone()[0]
+        if not victory:return False
+        self.db.executemany('UPDATE return_witness SET settled=1 WHERE run=? AND player=?',
+                            ((run,player) for player in sorted(qualified)))
+        if self.entries[dungeon]['egg']:
+            self.db.execute('UPDATE egg_seals SET sealed=1 WHERE run=?',(run,))
+        # Replace pre-witness records only after fresh, attributable proof.
+        self.db.executemany(
+            'INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?) '
+            'ON CONFLICT(world,dungeon,player) DO UPDATE SET '
+            'run=excluded.run,native_victory=excluded.native_victory,'
+            'return_event=excluded.return_event,completed_at=excluded.completed_at '
+            'WHERE NOT EXISTS(SELECT 1 FROM return_witness w '
+            'WHERE w.run=milestone_clears.run AND w.player=milestone_clears.player '
+            'AND w.event=milestone_clears.return_event AND w.observed=milestone_clears.completed_at AND w.settled=1)',
+            ((world,dungeon,player,run,victory,*returned[player]) for player in sorted(qualified)),
+        )
+        if policy:
+            for player in sorted(qualified):
+                key=hashlib.sha256((run+'\0'+player).encode()).hexdigest()
+                self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy) VALUES(?,?,?,?)',
+                                (key,run,player,policy))
+        self.db.execute('UPDATE runs SET observed=max(observed,?) WHERE id=?',(at,run))
+        self._end(run,'complete')
+        return True
 
     def leave(self,run,player,now):
         self._gate()
         with self.db:
             self._begin();self._expire(now)
-            d=self.db.execute("SELECT dungeon FROM runs WHERE id=? AND status='running'",(run,)).fetchone()
-            if d:
-                self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=?',(run,player))
-                left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
-                if left<self.entries[d[0]]['admission']['partyMinimum']:self._end(run,'abandoned')
+            state=self.db.execute("SELECT dungeon,world,policy,stage,observed FROM runs "
+                                  "WHERE id=? AND status='running'",(run,)).fetchone()
+            if state:
+                dungeon,world,policy,stage,observed=state
+                removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
+                if removed.rowcount==1:
+                    left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
+                    if left<self.entries[dungeon]['admission']['partyMinimum']:
+                        self._end(run,'abandoned')
+                    elif stage==(5 if self.entries[dungeon]['egg'] else 4) and now>=observed:
+                        self._settle_returns(run,dungeon,world,policy,now)
         return 'unblocked'
 
     def claim(self,now,lease):

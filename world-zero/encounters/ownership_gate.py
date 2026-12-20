@@ -45,6 +45,14 @@ class OwnershipGate:
         # Production provisioning, authorization and sink are not wired.
         self.policies=set(policies)
 
+    def _independent_returns(self,run):
+        counted=self.db.execute(
+            'SELECT count(*) FROM return_witness w JOIN proofs p ON p.id=w.event AND p.run=w.run '
+            'JOIN egg_witness e ON e.run=w.run AND e.player=w.player '
+            'JOIN roster r ON r.run=w.run AND r.player=w.player AND r.qualified=1 '
+            'WHERE w.run=? AND w.settled=1',(run,)).fetchone()[0]
+        return counted>=2
+
     def claim(self,p):
         self.scheduler._gate()
         if (p.source!='realm-authority' or (p.world,p.realm,p.policy) not in self.policies
@@ -59,7 +67,7 @@ class OwnershipGate:
                 'SELECT r.dungeon,r.world,r.status,r.victory_event,e.event,e.native_victory,e.sealed '
                 'FROM runs r JOIN egg_seals e ON e.run=r.id WHERE r.id=?',(p.run,)).fetchone()
             if (not raid or raid[1]!=p.world or raid[2]!='complete'
-                    or not raid[3] or raid[3]!=raid[5] or raid[4]!=p.egg_event or not raid[6]):
+                    or not raid[3] or raid[3]!=raid[5] or raid[4]!=p.egg_event or not raid[6] or not self._independent_returns(p.run)):
                 return 'rejected'
             d=self.scheduler.entries[raid[0]]
             if d['realm']!=p.realm or not d['egg'] or d['level']!=10:
@@ -86,9 +94,9 @@ class OwnershipGate:
         # No query by a player-claimed tag at this boundary. The future
         # adapter must derive faction from authenticated realm authority.
         row=self.db.execute(
-            'SELECT b.receipt,b.policy FROM boon_entitlement b '
+            'SELECT b.receipt,b.policy,b.run FROM boon_entitlement b '
             'JOIN realm_ownership o ON o.run=b.run AND o.world=b.world AND o.realm=b.realm '
             'AND o.faction=b.faction AND o.policy=b.policy '
             'WHERE b.world=? AND b.realm=? AND b.faction=?',
             (world,realm,verified_faction)).fetchone()
-        return row if row and (world,realm,row[1]) in self.policies else None
+        return row[:2] if row and (world,realm,row[1]) in self.policies and self._independent_returns(row[2]) else None

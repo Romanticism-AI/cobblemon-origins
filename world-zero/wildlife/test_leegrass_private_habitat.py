@@ -10,8 +10,10 @@ class Leegrass(unittest.TestCase):
         f=build(p)
         root=f'data/{NS}/function/'
         gate=f[root+'eligible.mcfunction']
-        for token in ('owz_realm=2','owze.issued','owz_entry_safe=..0','owlg.opt_in'):
+        for token in ('owz_realm=2','tag=owrh.issued2,','owz_entry_safe=..0','owlg.opt_in'):
             self.assertIn(token,gate)
+        for foreign in ('tag=owze.issued,','tag=owrh.issued3,'):
+            self.assertNotIn(foreign,gate)
         bed=f[root+'bed.mcfunction']
         self.assertIn('Species:"cobblemon:pidgey"',bed)
         self.assertEqual(bed.count('minecraft:air'),27)

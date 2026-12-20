@@ -65,3 +65,21 @@ tag and grade, in both the read-only count and the paid removal. It cannot
 convert a matching tag on a different model into valid Q1 stock. The
 Articuno Frostiron Brace also verifies the actual Frostpine Timber and
 Frostiron Ingot models without relaxing its exact-grade or Tier II rules.
+
+### Optional canonical order inspection
+
+The private runtime compiler's `--craft-inspection` option (also available on
+`canonical_workshops.py`) adds **[Check Q1/Q2/Q3]** to the existing workshop
+book. Inspection gives the first blocker or **[Craft one]** if the order is
+ready. It checks the same cost, material identity and grade, local mastery,
+repair reserve (where active), and delivery space as the paid order. A check
+never debits stock or earns practice. The actual order rechecks everything;
+walking away or moving materials cannot turn an old message into permission.
+This replaces, rather than stacks with, the default dormant workshop pack.
+
+Reproduce the synthetic-court compiler and offline 1.21.1 parser checks:
+```sh
+python3 -B -m unittest discover -s world-zero -p 'test_canonical_workshop*.py'
+PYTHONPATH=world-zero python3 -B world-zero/qa/verify_workshop_inspection.py
+```
+No server start, release activation, or player click-through is implied.

@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 import json
 from hashlib import sha256
 from pathlib import Path
+import re
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 
 from canonical_arrival import inputs
@@ -111,7 +112,74 @@ def protect_moltres_repair(data,files):
     files['load']+=f'scoreboard objectives add {count} dummy\n'
 
 
-def build(data,realms,*,moltres_reserve=False):
+# Keep the inspection path incapable of issuing/debiting an item, granting
+# practice, or calling arbitrary future helper functions.
+PREFLIGHT_LINE=re.compile(
+    r'(?:scoreboard players set @s owrp_(?:count|grade) 0'
+    r'|scoreboard players operation @s owrp_count \+= @s owrp_grade'
+    r'|execute store result score @s owrp_(?:count|grade) run clear @s .+ 0'
+    r'|execute unless (?:score @s owrp_(?:count|[123]_[a-z]+) matches \d+\.\.'
+    r'|entity @s\[tag=owzf\.qualified,scores=\{owzf_mining=1\.\.\}\]'
+    r'|function origins_professions:(?:space|safety/(?:stormfern_reserve|moltres_reserve)))'
+    r' run return run tellraw @s \{.+\})'
+)
+CHECK_OFFSET=200
+
+
+def add_craft_inspection(data,realms,files):
+    """Switch the existing menu to inspect before the existing paid craft."""
+    for realm,info in realms.items():
+        dispatch=f'player/{realm}'
+        menu=f'menu/{realm}'
+        x,y,z=info['anchor']
+        nearby=f'if entity @s[x={x+.5},y={y},z={z+.5},distance=..3]'
+        rows=[]
+        for rec in data['recipes']:
+            if rec['realm']!=realm or rec.get('dormant_source'):
+                continue
+            for q in (1,2,3):
+                code=rec['code']+q
+                preview_code=CHECK_OFFSET+code
+                path=f'{rec["id"]}/{q}'
+                source=files[f'craft/{path}'].splitlines()
+                give=next(i for i,line in enumerate(source) if line.startswith(
+                    'execute store success score @s owrp_ok run give @s '))
+                checks=source[:give]
+                if not checks or not all(PREFLIGHT_LINE.fullmatch(line) for line in checks):
+                    raise ValueError(f'Unsafe workshop inspection prefix: {path}')
+                if not checks[-1].startswith(f'execute unless function {recipes.N}:space '):
+                    raise ValueError(f'Workshop inspection requires the delivery-space guard: {path}')
+                menu_rows=files[menu].splitlines()
+                matches=0
+                for i,line in enumerate(menu_rows):
+                    if not line.startswith('tellraw @s ['):
+                        continue
+                    parts=json.loads(line.removeprefix('tellraw @s '))
+                    for part in parts:
+                        if part.get('clickEvent')=={'action':'run_command','value':f'/trigger owrp_input set {code}'}:
+                            part['text']=f'[Check Q{q}] '
+                            part['clickEvent']['value']=f'/trigger owrp_input set {preview_code}'
+                            menu_rows[i]='tellraw @s '+json.dumps(parts,ensure_ascii=False)
+                            matches+=1
+                if matches!=1:
+                    raise ValueError(f'Expected exactly one workbench menu click for {path}')
+                files[menu]='\n'.join(menu_rows)+'\n'
+                response=json.dumps([
+                    {'text':f'Ready: {data["items"][rec["output"]]["name"]} Q{q}. Nothing spent. '},
+                    {'text':'[Craft one]', 'color':'green','clickEvent':{'action':'run_command','value':f'/trigger owrp_input set {code}'}},
+                    {'text':' Requirements are checked again when you pay.'},
+                ],ensure_ascii=False)
+                files[f'craft/check/{path}']='\n'.join((*checks,'tellraw @s '+response))+'\n'
+                rows.append(f'execute {nearby} if score @s owrp_input matches {preview_code} run function {recipes.N}:craft/check/{path}')
+        files[menu]+='tellraw @s {"text":"Checks do not spend materials. Choose [Craft one] to place the order."}\n'
+        # Keep the same fresh-request, court and reset discipline as paid clicks.
+        reset='scoreboard players set @s owrp_input 0\n'
+        if files[dispatch].count(reset)!=1:
+            raise ValueError(f'Unknown workshop dispatch reset for {realm}')
+        files[dispatch]=files[dispatch].replace(reset,'\n'.join(rows)+'\n'+reset)
+
+
+def build(data,realms,*,moltres_reserve=False,craft_inspection=False):
     stations={realm:tuple(p['anchor']) for realm,p in realms.items()}
     files=recipes.build(data,stations,canonical_mastery=True)
     if "zapdos" in realms:
@@ -172,6 +240,8 @@ def build(data,realms,*,moltres_reserve=False):
                     'scoreboard players reset * owrp_seen\n')
     # No canonical authenticated hunt adapter exists for this slot yet.
     files['bridge/skinning']='return 0\n'
+    if craft_inspection:
+        add_craft_inspection(data,realms,files)
     return files
 
 
@@ -196,6 +266,8 @@ if __name__=='__main__':
     p.add_argument('--landmarks',type=Path,required=True)
     p.add_argument('--neutral',type=Path,required=True)
     p.add_argument('--moltres-repair-reserve',action='store_true',help='Exact private repair-reserve candidate; normal bundle unchanged')
+    p.add_argument('--craft-inspection',action='store_true',help='Optional check-before-pay workshop menu; normal bundle unchanged')
     args=p.parse_args()
     realms,_=inputs(args.landmarks,args.neutral)
-    write(args.output,realms,build(json.loads(recipes.BASE.read_text()),realms,moltres_reserve=args.moltres_repair_reserve))
+    write(args.output,realms,build(json.loads(recipes.BASE.read_text()),realms,moltres_reserve=args.moltres_repair_reserve,
+                                      craft_inspection=args.craft_inspection))

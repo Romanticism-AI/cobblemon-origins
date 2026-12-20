@@ -35,7 +35,9 @@ def main():
         assert s.record(replace(egg,participants=('A','outsider')),'world',16)=='rejected'
         assert s.record(egg,'world',16)=='advanced'
         assert gate.claim(p)=='rejected'  # unsealed before required return
-        assert s.record(Proof('return-1',run,'A','return','server-spatial',17),'world',17)=='complete'
+        assert s.record(Proof('return-1',run,'A','return','server-spatial',17),'world',17)=='return-witnessed'
+        assert gate.claim(p)=='rejected'
+        assert s.record(Proof('return-2',run,'B','return','server-spatial',18),'world',18)=='complete'
         assert gate.claim(replace(p,policy='unapproved'))=='rejected'
         assert gate.claim(replace(p,source='datapack-display'))=='rejected'
         assert gate.claim(replace(p,egg_event='other-egg'))=='rejected'
@@ -60,7 +62,8 @@ def main():
                               'rival-real-uuid',('F','G')),'world',15)=='advanced'
         assert s.record(Proof('er',rival,'F','egg','server-ritual',16,
                               participants=('F','G')),'world',16)=='advanced'
-        assert s.record(Proof('rr',rival,'G','return','server-spatial',17),'world',17)=='complete'
+        assert s.record(Proof('rr',rival,'G','return','server-spatial',17),'world',17)=='return-witnessed'
+        assert s.record(Proof('rr2',rival,'F','return','server-spatial',18),'world',18)=='complete'
         assert gate.claim(OwnershipProof('rival-event','world','articuno','rival',rival,'er','test-policy'))=='conflict'
         s.close()
         reopened=Scheduler(path,cfg,fixture=True)

@@ -1,10 +1,12 @@
 from dataclasses import replace
+from hashlib import sha256
+import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from uuid import UUID
 
-from canonical_drop_outbox import Conflict, Plan, Receipt, _Outbox, open_delivery
+from canonical_drop_outbox import Conflict, Lease, Plan, Receipt, _Outbox, open_delivery
 
 
 class DropOutboxTest(unittest.TestCase):
@@ -50,6 +52,47 @@ class DropOutboxTest(unittest.TestCase):
         self.assertFalse(restarted.acknowledge(b,receipt))
         self.assertEqual(self.store().stage(self.fixture),'done')
         self.assertIsNone(self.store().lease(1000))
+
+    def test_legacy_migration_preserves_old_claims_and_live_lease(self):
+        plans = [replace(self.fixture, claim=c * 64) for c in 'abc']
+        empty = replace(self.fixture,claim='d'*64,items=())
+        token = 'e'*32
+        with sqlite3.connect(self.path) as old:
+            old.execute("""CREATE TABLE claims(
+                claim TEXT PRIMARY KEY, payload BLOB NOT NULL, digest TEXT NOT NULL,
+                recipient TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('pending','empty','done')),
+                lease_token TEXT, lease_until INTEGER,
+                CHECK ((lease_token IS NULL)=(lease_until IS NULL)),
+                CHECK (state='pending' OR lease_token IS NULL))""")
+            for plan,state,lease,until in ((plans[0],'pending',token,10),
+                                           (plans[1],'pending',None,None),
+                                           (plans[2],'done',None,None),(empty,'empty',None,None)):
+                payload = plan.payload()
+                old.execute('INSERT INTO claims VALUES(?,?,?,?,?,?,?)',
+                            (plan.claim,payload,sha256(payload).hexdigest(),plan.recipient.hex,
+                             state,lease,until))
+        old.close()
+        q = self.store()
+        self.assertEqual(q.stage(plans[2]),'done')
+        self.assertEqual(q.stage(empty),'empty')
+        self.assertEqual(q.lease(9).claim,plans[1].claim)
+        body = plans[0].payload()
+        digest = sha256(body).hexdigest()
+        self.assertTrue(q.acknowledge(Lease(plans[0].claim,token,10,body,digest),
+                                      Receipt(plans[0].claim,digest,plans[0].recipient)))
+        restarted = self.store()
+        self.assertEqual(restarted.stage(plans[0]),'done')
+        self.assertEqual(restarted.lease(100).claim,plans[1].claim)
+
+    def test_rotation_neither_starves_deferred_claim_nor_later_arrivals(self):
+        a,b,c = [replace(self.fixture,claim=k*64) for k in 'abc']
+        q = self.store()
+        q.stage(a)
+        q.stage(b)
+        self.assertEqual(q.lease(0,ttl=1).claim,a.claim)
+        q.stage(c)  # A belongs ahead of C, but behind B.
+        for t, plan in ((10,b),(20,a),(30,c),(40,b),(50,a)):
+            self.assertEqual(self.store().lease(t,ttl=1).claim,plan.claim)
 
     def test_identity_rebinding_prevented(self):
         q = self.store()

@@ -57,6 +57,9 @@ async function main(){
    await wait(()=>log.slice(from).includes(name+' left the game'),'native client detached',12000)
   }
   if(server){
+   const fromSave=log.length
+   command('save-all flush')
+   await wait(()=>log.slice(fromSave).includes('Saved the game'),'flushed native player/world save',30000)
    const from=log.length
    command('stop')
    const kill=setTimeout(()=>server.kill('SIGKILL'),45000)
@@ -148,11 +151,23 @@ async function main(){
      &&data?.key?.value==='cistern_buckler'&&data?.realm?.value===3&&data?.signature?.value===0
    }
    async function nativeOffhand() {
-    const from=log.length
-    command('data get entity '+name+' Inventory[{Slot:-106b}]')
-    await wait(()=>log.slice(from).split('\n').some(l=>l.includes(name+' has the following entity data:')
-      &&l.includes('minecraft:shield')&&l.includes('423279')&&l.includes('cistern_buckler')),
-      'server independently confirmed exact offhand identity')
+    // Mineflayer's equip() updates its local window before the server applies the clicks.
+    // Only accept a fresh server-side read. A missing slot is transient; a wrong item isn't.
+    for(let attempt=0;attempt<20;attempt++){
+     const from=log.length
+     command('data get entity '+name+' Inventory[{Slot:-106b}]')
+     const reply=await wait(()=>log.slice(from).split('\n').slice(0,-1).find(l=>
+       l.includes(name+' has the following entity data:')||l.includes('Found no elements matching Inventory[{Slot:-106b}]')),
+       'server replied to the exact offhand probe',5000)
+     if(reply.includes(name+' has the following entity data:')){
+      assert.match(reply,/id: "minecraft:shield"/)
+      assert.match(reply,/"minecraft:custom_model_data": 423279/)
+      assert.match(reply,/key: "cistern_buckler"/)
+      return
+     }
+     await delay(100)
+    }
+    throw Error('server never confirmed the independently equipped offhand shield')
    }
    await wait(authenticOffhand,'exact native offhand shield before restart')
    await nativeOffhand()

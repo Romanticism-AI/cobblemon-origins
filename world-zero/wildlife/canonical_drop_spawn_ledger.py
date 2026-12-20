@@ -49,8 +49,9 @@ class _SpawnLedger(_Outbox):
         return self.db.execute(
             """SELECT c.claim,c.payload,c.digest FROM claims c
                JOIN drop_spawns s ON s.staged_claim=c.claim AND s.participant=c.recipient
-               WHERE c.state='pending' AND (c.lease_until IS NULL OR c.lease_until<=?)
-               ORDER BY c.rowid LIMIT 1""",(now,)).fetchone()
+               WHERE c.state='pending' AND c.dispatch_order IS NOT NULL
+                 AND (c.lease_until IS NULL OR c.lease_until<=?)
+               ORDER BY c.dispatch_order LIMIT 1""",(now,)).fetchone()
 
     def _allow_ack_in_transaction(self, receipt) -> bool:
         return self.db.execute(

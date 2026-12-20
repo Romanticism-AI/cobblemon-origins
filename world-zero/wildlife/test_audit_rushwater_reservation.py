@@ -27,8 +27,13 @@ class Reservation(unittest.TestCase):
         functions=build({'pins':self.pins})
         path=f'data/{NS}/function/'
         bed=functions[path+'bed.mcfunction']
-        for s in ('if entity @a[distance=..4]', 'if entity @e[type=cobblemon:pokemon,distance=..8]'):
-            self.assertLess(bed.index(s),bed.index(':native_spawn'))
+        visitors = ('if entity @a[gamemode=!spectator,nbt={DeathTime:0s},'
+                    'nbt=!{Health:0.0f},distance=..4]')
+        pokemon = 'if entity @e[type=cobblemon:pokemon,distance=..8]'
+        for selector, message in ((visitors, 'visitors'), (pokemon, 'occupied')):
+            fence = f'{selector} run return run function {NS}:blocked/{message}'
+            self.assertLess(bed.index(fence),bed.index('owhr_spent 1'))
+        self.assertLess(bed.index('owhr_spent 1'),bed.index(':native_spawn'))
         tick=functions[path+'tick.mcfunction']
         self.assertIn('unless score #armed owca_gate matches 1 run return run function',tick)
         self.assertIn(':operator/disarm',tick)

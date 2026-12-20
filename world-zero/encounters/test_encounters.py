@@ -26,9 +26,11 @@ def finish_fixture(s,run,world,players,start,*,egg=False):
     if egg:
         ceremony=Proof(run+'-egg',run,actor,'egg','server-ritual',start+1,participants=tuple(players))
         assert s.record(ceremony,world,start+1)=='advanced'
-    end=Proof(run+'-return',run,actor,'return','server-spatial',start+2)
-    assert s.record(end,world,start+2)=='complete'
-    assert s.record(end,world,start+2)=='repeat'
+    for i,member in enumerate(players):
+        at=start+2
+        end=Proof(run+'-return-'+member,run,member,'return','server-spatial',at)
+        assert s.record(end,world,at)==('complete' if i==len(players)-1 else 'return-witnessed')
+        assert s.record(end,world,at)=='repeat'
 
 
 def visit_fixture(s,dungeon,world,group,start):
@@ -99,7 +101,8 @@ def test_durable():
         assert t.record(Proof('f',alpha,'A','return','server-spatial',91),'world',91)=='rejected'
         assert t.record(Proof('e',alpha,'A','egg','server-ritual',92,participants=('A',)),'world',92)=='rejected'
         assert t.record(Proof('e',alpha,'A','egg','server-ritual',92,participants=('A','B')),'world',92)=='advanced'
-        assert t.record(Proof('f',alpha,'A','return','server-spatial',93),'world',93)=='complete'
+        assert t.record(Proof('f',alpha,'A','return','server-spatial',93),'world',93)=='return-witnessed'
+        assert t.record(Proof('f2',alpha,'B','return','server-spatial',94),'world',94)=='complete'
         assert t.claim(100,120) is None  # no policy, no implicit payout
         t.close()
 
@@ -146,6 +149,59 @@ def test_prerequisites():
             ).fetchone()==(2,)
             assert s.claim(70,80) is None
             s.close()
+
+
+def test_independent_returns():
+    with TemporaryDirectory() as d:
+        db=Path(d)/'independent.db'; cfg=catalog()
+        for first,last in (('A','B'),('B','A')):
+            world=f'world-{first}'
+            s=Scheduler(db,cfg,fixture=True)
+            run=prepare_fixture(s,'moraine',world,[player('A'),player('B')],10)
+            win=Proof(run+'-win',run,first,'guardian','native-victory',14,run+'-entity',('A','B'))
+            assert s.record(win,world,14)=='advanced'
+            home=Proof(run+'-first',run,first,'return','server-spatial',15)
+            assert s.record(home,world,15)=='return-witnessed'
+            assert s.record(Proof(run+'-dup',run,first,'return','server-spatial',16),world,16)=='rejected'
+            assert not s.db.execute('SELECT 1 FROM milestone_clears WHERE world=?',(world,)).fetchone()
+            s.close()
+            s=Scheduler(db,cfg,fixture=True)
+            assert s.record(home,world,17)=='repeat'
+            last_step=Proof(run+'-last',run,last,'return','server-spatial',17)
+            assert s.record(last_step,'other-world',17)=='rejected'
+            assert s.record(last_step,world,17)=='complete'
+            assert dict(s.db.execute('SELECT player,return_event FROM milestone_clears WHERE world=?',(world,)))=={
+                first:home.event_id,last:last_step.event_id}
+            # The first player cannot use the credit at a time before group settlement.
+            try:s.open('iceglass',world,[player(first)],16,50)
+            except PermissionError:pass
+            else:raise AssertionError('partial progress escaped its pending party')
+            followup=s.open('iceglass',world,[player(first)],17,50)
+            s.leave(followup,first,18)
+            s.close()
+
+        s=Scheduler(db,cfg,fixture=True)
+        world='departure'
+        run=s.open('moraine',world,[player('A'),player('B')],24,50,'fixture-token')
+        for i in range(3):
+            assert s.record(Proof(run+str(i),run,'A',PHASES[i],SOURCES[i],24+i),world,24+i)=='advanced'
+        assert s.bind_native_entity(run,run+'-entity',world,27)
+        assert s.record(Proof(run+'-win',run,'A','guardian','native-victory',28,run+'-entity',('A','B')),world,28)=='advanced'
+        assert s.record(Proof(run+'-return',run,'A','return','server-spatial',29),world,29)=='return-witnessed'
+        assert s.claim(29,35) is None
+        assert s.leave(run,'B',30)=='unblocked'
+        assert s.claim(30,35)[2:]==('A','fixture-token')
+        assert s.claim(30,35) is None
+        # Simulate older non-attributable fixture credit: a return-event pointer alone is insufficient.
+        s.db.execute('INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?)',
+                     (world,'moraine','B',run,run+'-win',run+'-return',29))
+        s.db.commit()
+        try:s.open('iceglass',world,[player('B')],31,50)
+        except PermissionError:pass
+        else:raise AssertionError('legacy proof credited somebody who never returned')
+        visit_fixture(s,'moraine',world,[player('B')],32)
+        assert s.open('iceglass',world,[player('B')],39,80)
+        s.close()
 
 
 def test_no_optional_admission_gate(world):
@@ -202,5 +258,6 @@ if __name__=='__main__':
     test_match(Path(sys.argv[1]))
     test_durable()
     test_prerequisites()
+    test_independent_returns()
     test_no_optional_admission_gate(Path(sys.argv[1]))
     print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart, all 3 prerequisite paths, and fail-closed optional-cost guard PASS')

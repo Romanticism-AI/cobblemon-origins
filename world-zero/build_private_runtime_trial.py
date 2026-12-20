@@ -22,7 +22,9 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False):
+    if craft_inspection and not evidence_root:
+        raise ValueError("Craft inspection requires physical workshop evidence")
     output.mkdir(parents=True,exist_ok=False)
     realms,archive=inputs(landmarks,neutral)
     arrival=output/'ORIGINS-Canonical-Arrival-OFF.zip'
@@ -61,7 +63,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
         client_assets=[art/n for n in ('ORIGINS-Canonical-Starter-Art.zip','ORIGINS-Canonical-Starter-Blockbench.zip',
                                       'Canonical-Starter-Art-Proof.json')]
         workshop=output/'ORIGINS-Canonical-Workshops-OFF.zip'
-        command(ROOT/'canonical_workshops.py',workshop,'--landmarks',landmarks,'--neutral',neutral)
+        command(ROOT/'canonical_workshops.py',workshop,'--landmarks',landmarks,'--neutral',neutral,
+                *(['--craft-inspection'] if craft_inspection else []))
         archives.append(workshop)
         timber=output/'ORIGINS-Canonical-Frostpine-OFF.zip'
         command(ROOT/'canonical_frostpine.py',timber,'--evidence-root',evidence_root)
@@ -155,5 +158,7 @@ if __name__=='__main__':
     p.add_argument('--server-jar',type=Path)
     p.add_argument('--evidence-root',type=Path)
     p.add_argument('--region-proof',type=Path)
+    p.add_argument('--craft-inspection',action='store_true')
     a=p.parse_args()
-    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root,a.region_proof),indent=2))
+    print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root,
+                           a.region_proof,craft_inspection=a.craft_inspection),indent=2))

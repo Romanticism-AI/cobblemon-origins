@@ -72,13 +72,27 @@ class _Outbox:
     def __init__(self, path: Path):
         self.db = sqlite3.connect(path, timeout=4, isolation_level=None)
         self.db.execute('PRAGMA synchronous=FULL')
-        self.db.execute('''CREATE TABLE IF NOT EXISTS claims(
-            claim TEXT PRIMARY KEY, payload BLOB NOT NULL, digest TEXT NOT NULL,
-            recipient TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('pending','empty','done')),
-            lease_token TEXT, lease_until INTEGER,
-            CHECK ((lease_token IS NULL)=(lease_until IS NULL)),
-            CHECK (state='pending' OR lease_token IS NULL)
-        )''')
+        try:
+            with self._txn():
+                self.db.execute('''CREATE TABLE IF NOT EXISTS claims(
+                    claim TEXT PRIMARY KEY, payload BLOB NOT NULL, digest TEXT NOT NULL,
+                    recipient TEXT NOT NULL,
+                    state TEXT NOT NULL CHECK(state IN ('pending','empty','done')),
+                    lease_token TEXT, lease_until INTEGER, dispatch_order INTEGER,
+                    CHECK ((lease_token IS NULL)=(lease_until IS NULL)),
+                    CHECK (state='pending' OR lease_token IS NULL)
+                )''')
+                columns = {column[1] for column in self.db.execute('PRAGMA table_info(claims)')}
+                if 'dispatch_order' not in columns:
+                    self.db.execute('ALTER TABLE claims ADD COLUMN dispatch_order INTEGER')
+                    self.db.execute(
+                        "UPDATE claims SET dispatch_order=rowid WHERE state='pending'")
+                self.db.execute(
+                    'CREATE UNIQUE INDEX IF NOT EXISTS claim_dispatch_order ON claims(dispatch_order) '
+                    'WHERE dispatch_order IS NOT NULL')
+        except BaseException:
+            self.close()
+            raise
 
     def close(self):
         self.db.close()
@@ -109,15 +123,26 @@ class _Outbox:
             if row[0] != body:
                 raise Conflict('native claim cannot be rebound or rerolled')
             return row[1]
-        self.db.execute('INSERT INTO claims VALUES(?,?,?,?,?,NULL,NULL)',
-                        (plan.claim, body, digest, plan.recipient.hex, state))
+        self.db.execute(
+            '''INSERT INTO claims(claim,payload,digest,recipient,state,dispatch_order)
+               VALUES(?,?,?,?,?,?)''',
+            (plan.claim,body,digest,plan.recipient.hex,state,
+             self._next_dispatch_in_transaction() if state == 'pending' else None))
         return state
+
+    def _next_dispatch_in_transaction(self) -> int:
+        tail, = self.db.execute(
+            'SELECT max(dispatch_order) FROM claims WHERE dispatch_order IS NOT NULL').fetchone()
+        if tail is not None and tail >= (1 << 63) - 1:
+            raise Conflict('dispatch sequence exhausted')
+        return 1 if tail is None else tail + 1
 
     def _pending_in_transaction(self, now: int):
         return self.db.execute(
             """SELECT claim,payload,digest FROM claims
-               WHERE state='pending' AND (lease_until IS NULL OR lease_until<=?)
-               ORDER BY rowid LIMIT 1""",(now,)).fetchone()
+               WHERE state='pending' AND dispatch_order IS NOT NULL
+                 AND (lease_until IS NULL OR lease_until<=?)
+               ORDER BY dispatch_order LIMIT 1""",(now,)).fetchone()
 
     def _allow_ack_in_transaction(self, receipt: Receipt) -> bool:
         return True
@@ -134,7 +159,11 @@ class _Outbox:
                 raise ValueError('stored delivery plan digest mismatch')
             token = uuid4().hex
             expires = now + ttl
-            self.db.execute('UPDATE claims SET lease_token=?,lease_until=? WHERE claim=?', (token, expires, claim))
+            # Rotate the attempted claim at lease time, before contacting the sink.
+            # The next poll can make progress even when this lease has already expired.
+            self.db.execute(
+                'UPDATE claims SET lease_token=?,lease_until=?,dispatch_order=? WHERE claim=?',
+                (token,expires,self._next_dispatch_in_transaction(),claim))
         return Lease(claim, token, expires, payload, digest)
 
     def acknowledge(self, lease: Lease, receipt: Receipt) -> bool:
@@ -154,6 +183,7 @@ class _Outbox:
                 return False
             if state != 'pending' or token != lease.token:
                 raise Conflict('lease has been recovered by another worker')
-            self.db.execute("UPDATE claims SET state='done',lease_token=NULL,lease_until=NULL WHERE claim=?",
-                            (lease.claim,))
+            self.db.execute(
+                "UPDATE claims SET state='done',lease_token=NULL,lease_until=NULL,dispatch_order=NULL "
+                "WHERE claim=?", (lease.claim,))
         return True

@@ -54,6 +54,15 @@ mundo, ámbito/posición, entidad, callback nativo y ventana del intento.
 La prueba de retiro no llama teletransporte: salir a pie permanece disponible.
 El reloj monotónico se valida en el adaptador con base estable tras reinicio.
 
+El retorno deja un evento espacial distinto por jugador que aportó en la
+batalla (y, en nivel 10, que también presenció el huevo). El primer retorno
+no da crédito a los otros ni cierra el intento. Se liquida una vez que
+todos los elegibles aún presentes registran su propio regreso. Una salida
+voluntaria sin regreso verificado no cobra; la liquidación del huevo aún
+exige dos regresos acreditados. Un registro antiguo que heredó el evento
+de otro jugador no desbloquea el hito: debe verificarse en una nueva visita.
+Esto sólo está probado en el scheduler de ensayo, no en Cobblemon autenticado.
+
 El scheduler de referencia comprueba el prerrequisito de nivel 6/10 para
 cada jugador inscrito, en el mismo mundo y antes de abrir el intento. La
 victoria de fixture no basta: el crédito se escribe al completar el

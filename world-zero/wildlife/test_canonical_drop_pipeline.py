@@ -71,6 +71,29 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_receipts').fetchone(),(1,))
         self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_entitlements').fetchone(),(2,))
 
+    def test_deferred_encounter_cannot_block_other_earners_across_restart(self):
+        ledger,mail,first,end = self.context()
+        binding = ledger.assign(UUID(int=201),'test-world','Articuno',self.table,base_wild_original=True)
+        second = Start(UUID(int=202),UUID(int=203),binding,True)
+        second_end = replace(end,battle=second.battle,participant=second.participant,original_specimen=binding.specimen)
+        ledger.reserve(second)
+        first_args, second_args = [(start,finish,self.policy,self.salt(start)) for start,finish in
+                                   ((first,end),(second,second_end))]
+        for args in (first_args,second_args):
+            self.assertEqual(_stage_bound_result(ledger,*args,won_in_current_instance=True),'pending')
+        with patch.object(mail,'insert_once',return_value=None):
+            self.assertIs(_drain_one(ledger,mail,0,ttl=2),Result.DEFERRED)
+        # Use intervals longer than the lease; the old FIFO would retry first forever.
+        restarted, fresh_mail = self.store()
+        self.assertIs(_drain_one(restarted,fresh_mail,10,ttl=2),Result.INSERTED_OR_ALREADY_PRESENT)
+        self.assertEqual(fresh_mail.db.execute('SELECT recipient FROM drop_receipts').fetchall(),
+                         [(second.participant.hex,)])
+        self.assertEqual(_stage_bound_result(restarted,*first_args,won_in_current_instance=True),'pending')
+        self.assertEqual(_stage_bound_result(restarted,*second_args,won_in_current_instance=True),'done')
+        self.assertIs(_drain_one(restarted,fresh_mail,20,ttl=2),Result.INSERTED_OR_ALREADY_PRESENT)
+        self.assertIs(_drain_one(restarted,fresh_mail,30,ttl=2),Result.IDLE)
+        self.assertEqual(fresh_mail.db.execute('SELECT count(*) FROM drop_entitlements').fetchone(),(4,))
+
     def test_empty_roll_is_consumed_cannot_restart_into_reward(self):
         ledger,mail,start,end = self.context()
         empty = self.salt(start,empty=True)
