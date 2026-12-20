@@ -1,0 +1,287 @@
+{
+  "activated": false,
+  "candidateSHA256": "3257f459ccde878632af881f9368e3a3f66546d256cfd346ac8d8020a4684e77",
+  "clientVerified": false,
+  "eyes": [
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 52,
+      "before": null,
+      "beforeGap": 67,
+      "feet": [
+        -1577,
+        102,
+        911
+      ],
+      "pitch": -15
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 55,
+      "before": null,
+      "beforeGap": 73,
+      "feet": [
+        -1577,
+        102,
+        911
+      ],
+      "pitch": -25
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1566,
+        95,
+        911
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 76,
+      "feet": [
+        -1577,
+        102,
+        911
+      ],
+      "pitch": -35
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 37,
+      "before": null,
+      "beforeGap": 67,
+      "feet": [
+        -1571,
+        101,
+        925
+      ],
+      "pitch": -15
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1563,
+        98,
+        925
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 73,
+      "feet": [
+        -1571,
+        101,
+        925
+      ],
+      "pitch": -25
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1566,
+        98,
+        925
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 76,
+      "feet": [
+        -1571,
+        101,
+        925
+      ],
+      "pitch": -35
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 25,
+      "before": null,
+      "beforeGap": 67,
+      "feet": [
+        -1561,
+        97,
+        939
+      ],
+      "pitch": -15
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1534,
+        85,
+        939
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 73,
+      "feet": [
+        -1561,
+        97,
+        939
+      ],
+      "pitch": -25
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1542,
+        84,
+        939
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 76,
+      "feet": [
+        -1561,
+        97,
+        939
+      ],
+      "pitch": -35
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 30,
+      "before": null,
+      "beforeGap": 67,
+      "feet": [
+        -1567,
+        100,
+        953
+      ],
+      "pitch": -15
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1538,
+        87,
+        953
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 73,
+      "feet": [
+        -1567,
+        100,
+        953
+      ],
+      "pitch": -25
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1550,
+        89,
+        953
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 76,
+      "feet": [
+        -1567,
+        100,
+        953
+      ],
+      "pitch": -35
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 44,
+      "before": null,
+      "beforeGap": 67,
+      "feet": [
+        -1572,
+        102,
+        967
+      ],
+      "pitch": -15
+    },
+    {
+      "addedHit": false,
+      "after": null,
+      "afterGap": 46,
+      "before": null,
+      "beforeGap": 73,
+      "feet": [
+        -1572,
+        102,
+        967
+      ],
+      "pitch": -25
+    },
+    {
+      "addedHit": true,
+      "after": [
+        -1565,
+        98,
+        967
+      ],
+      "afterGap": 0,
+      "before": null,
+      "beforeGap": 76,
+      "feet": [
+        -1572,
+        102,
+        967
+      ],
+      "pitch": -35
+    }
+  ],
+  "nativeMojangOfflineRead": true,
+  "newColumns": 1662,
+  "newDryBlocks": 18282,
+  "oldColumnsModified": 0,
+  "originalRows": [
+    904,
+    981
+  ],
+  "reachableCandidateColumns": 1633,
+  "realm": "moltres",
+  "reviewedWindowChunks": 41,
+  "reviewedWindowDryBlocks": 45270,
+  "reviewedWindowRegions": 2,
+  "rootedOldSeamVoxels": 530,
+  "segment": "Ashford Channel",
+  "serverStarted": false,
+  "signedDryStances": 183,
+  "sourceSHA256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "sparseSHA256": "676ecf3a7107ae3ba6f8b784606deee61453704783988e245100a18f030f69cb",
+  "stockOfflineReview": {
+    "beforeTerrainPercent": [
+      69.97,
+      0.0,
+      0.0
+    ],
+    "cameraFeet": [
+      [
+        -1583,
+        92,
+        922
+      ],
+      [
+        -1561,
+        97,
+        939
+      ],
+      [
+        -1561,
+        97,
+        939
+      ]
+    ],
+    "candidateTerrainPercent": [
+      70.17,
+      42.3,
+      59.17
+    ],
+    "clientLaunched": false,
+    "finding": "The connected eastern bank fills previously empty foreground at the side rim. The normal forward route changes almost imperceptibly and an unbuilt horizon is still visible. No visual approval.",
+    "status": "HOLD",
+    "stockClientArchiveSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88"
+  },
+  "unchangedCheckpointPairs": 49
+}

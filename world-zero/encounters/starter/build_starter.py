@@ -269,6 +269,12 @@ execute store result score #retired ocs_ctl run function {NS}:macro/retire_pair_
 execute if score #retired ocs_ctl matches 1 run return run function {NS}:close
 function {NS}:clear_seat
 '''+tell('Tu salida quedó registrada. El otro integrante conserva su turno para confirmar la suya.'))
+    # Physical progress starts at admission, not only at the final return.
+    # In paired checks, independently bind both participants to grounded
+    # Adventure Mode; the acting player's input is not evidence for a peer.
+    physical=('gamemode=!spectator' if archive_presentation else 'gamemode=adventure,nbt={OnGround:1b}')
+    peer_hint=('Tu compañero inscrito debe estar presente en este control.' if archive_presentation else
+               'Tu compañero inscrito debe estar de pie cerca del control en modo aventura.')
     common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
     fns=[]; admissions=[]; returns=[]
@@ -282,27 +288,27 @@ function {NS}:clear_seat
             mat=material if ':' in material else 'minecraft:'+material
             return f'if block {x} {y-1} {z} {mat} if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air'
         realm=f'owz_realm={realm_code},ocs_site={code}'
-        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,gamemode=!spectator,scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
+        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,{physical},scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
         exit_pos=pos(anchors['return'])
         returns.append(f'execute at @s if dimension minecraft:overworld positioned {exit_pos} {siteguard} {footprint("return")} if entity @s[distance=..2,gamemode=adventure,nbt={{OnGround:1b}},scores={{{realm},ocs_stage=4,ocs_nonce=1..}}] {guards} run return run function {NS}:record_return')
         for n,label in enumerate(STAGES):
             point=pos(anchors[label]);requested=1 if n==0 else 2
             a=2 if n==2 else 1;b=3-a
-            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
+            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,{physical},scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
             msg=(HINT[site][n] if n<3 else
                  'Lectura del recorrido registrada; no hay victoria, huevo ni bono.' if min_level==10
                  else 'Ruta de control confirmada, sin guardianes ni pago.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
-            peers=f'@a[distance=..3.3,gamemode=!spectator,scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
+            peers=f'@a[distance=..3.3,{physical},scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
 execute as {peers} at @s if dimension minecraft:overworld {guards} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
-execute unless score #matches ocs_ctl matches 1 run {tell('Tu compañero inscrito debe estar presente en este control.','yellow')}
+execute unless score #matches ocs_ctl matches 1 run {tell(peer_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer''')
             fn(f'accept/{site}/{label}',f'''scoreboard players add @a[tag=ocs_peer,limit=1] ocs_stage 1
@@ -355,7 +361,7 @@ scoreboard players operation @s ocs_dm = @s ocs_deaths
 scoreboard players set @s ocs_stage 0''')
     fn('check',reject_dead+f'\nfunction {NS}:authority/read\nexecute unless score #alive ocs_ctl matches 1 run return 0\n'
        +'\n'.join(fns)+('' if archive_presentation else '\n'+
-           tell('Ese control no está listo desde aquí. Sigue la ruta señalada o consulta el estado.','yellow')))
+           tell('Ponte de pie junto al control indicado en modo aventura, o consulta el estado.','yellow')))
     fn('mark','tag @s add ocs_peer\nscoreboard players add #matches ocs_ctl 1')
     # A reviewed package sets no flags on its own. Authority must provision
     # both group identity and explicit realm geometry verification each boot.

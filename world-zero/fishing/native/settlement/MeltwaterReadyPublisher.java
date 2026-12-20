@@ -46,8 +46,8 @@ final class MeltwaterReadyPublisher implements FrostpineScopedSettlementCallback
         if(exact!=world||!isThread()||retired) return;
         try {
             var p=onlinePlayer();
-            var frame=refresh(p,p==null?null:p.field_7513);
-            if(frame!=null&&window.requestOnce()) service.request(frame);
+            refresh(p,p==null?null:p.field_7513);
+            window.tryRequest(frame -> service.request(frame));
         } catch(RuntimeException | LinkageError unavailable) { revoke(); }
     }
     /** Host should call on disconnect/retirement; tick and cutover independently recheck identity. */

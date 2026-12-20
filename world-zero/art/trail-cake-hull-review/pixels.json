@@ -1,0 +1,73 @@
+{
+  "canvas": [
+    16,
+    16
+  ],
+  "sprites": {
+    "trail_cake": {
+      "palette": {
+        "o": "#452923",
+        "k": "#7c4333",
+        "s": "#bc753d",
+        "m": "#dda25c",
+        "h": "#f1ba70",
+        "i": "#dabb8e",
+        "l": "#f2dbac",
+        "w": "#fff0c9",
+        "r": "#b83342",
+        "d": "#783440",
+        "b": "#e16b60"
+      },
+      "rows": [
+        "................",
+        "................",
+        "................",
+        ".....oo.........",
+        "....owlooo......",
+        "...owlwdiloo....",
+        "..olwlwbrwlio...",
+        "..olwwldriwwlio.",
+        "..olwliwliwliio.",
+        "..oklwsssiiikoo.",
+        "..oksmssshmsoo..",
+        "..okmmhhhhmso...",
+        "..ookssmmso.....",
+        "...ooooooo......",
+        "................",
+        "................"
+      ]
+    },
+    "squirtle_hull": {
+      "palette": {
+        "o": "#352b28",
+        "b": "#5b4539",
+        "s": "#82543d",
+        "m": "#a5714a",
+        "h": "#c79759",
+        "k": "#967e5f",
+        "l": "#dac6a3",
+        "w": "#efdfb9",
+        "d": "#433d3f",
+        "n": "#211e26"
+      },
+      "rows": [
+        "................",
+        ".........oooo...",
+        ".......oohhlko..",
+        "......ohmmhlsko.",
+        "......ohmmbhhko.",
+        ".....ohmbbbhmko.",
+        ".....ombmhhbmko.",
+        "....l.obmhmhmko.",
+        "...lw..ohmmhlko.",
+        "..lwn..olbhlwko.",
+        "..olnd.olllwko..",
+        "...olndowwloo...",
+        "...olkkwwloo....",
+        "....olllooo.....",
+        ".....oooo.......",
+        "................"
+      ]
+    }
+  }
+}

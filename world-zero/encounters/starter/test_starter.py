@@ -21,6 +21,11 @@ class Seat:
     near:bool=True
     health:float=20
     death_time:int=0
+    adventure:bool=True
+    grounded:bool=True
+
+    def physically_present(self):
+        return self.near and self.alive() and self.adventure and self.grounded
 
     def alive(self):
         return self.health>0 and self.death_time==0
@@ -30,12 +35,12 @@ class Trial:
     def advance(self,actor,peers,stage):
         by_code={code:(realm,min_level) for code,realm,min_level in SITES.values()}
         realm,min_level=by_code[actor.site]
-        if (actor.nonce in self.closed or not actor.near or not actor.alive() or actor.realm!=realm
+        if (actor.nonce in self.closed or not actor.physically_present() or actor.realm!=realm
                 or actor.level<min_level or actor.stage!=stage or stage>=4):
             return False
         if actor.size==2:
             if actor.role!=(2 if stage==2 else 1):return False
-            other=[p for p in peers if p.near and p.alive() and p.person!=actor.person and
+            other=[p for p in peers if p.physically_present() and p.person!=actor.person and
                    (p.site,p.realm,p.group,p.nonce,p.stage,p.role)==
                    (actor.site,actor.realm,actor.group,actor.nonce,stage,3-actor.role) and p.level>=min_level and p.size==2]
             if len(other)!=1:return False
@@ -45,7 +50,7 @@ class Trial:
         return True
     def stamp(self,p):
         seat=(p.nonce,p.role,p.person)
-        if p.stage!=4 or not p.near or not p.alive() or p.nonce in self.closed or seat in self.detached:
+        if p.stage!=4 or not p.physically_present() or p.nonce in self.closed or seat in self.detached:
             return False
         self.stamped.add(seat)
         return True
@@ -141,6 +146,26 @@ def test_lethal_tick():
         assert tr.advance(lead,[peer],stage)
         assert (lead.stage,peer.stage)==(stage+1,stage+1)
 
+def test_physical_presence():
+    for site,(code,realm,min_level) in SITES.items():
+        for stage in range(4):
+            role=2 if stage==2 else 1
+            for size in (1,2):
+                lead=Seat('lead',code,realm,4,51,role if size==2 else 1,size=size,level=min_level,stage=stage)
+                peer=Seat('peer',code,realm,4,51,3-role,size=2,level=min_level,stage=stage)
+                trial=Trial()
+                for seat in ((lead,peer) if size==2 else (lead,)):
+                    for field in ('grounded','adventure','near'):
+                        setattr(seat,field,False)
+                        assert not trial.advance(lead,[peer] if size==2 else [],stage),(site,stage,size,field)
+                        assert (lead.stage,peer.stage)==(stage,stage)
+                        setattr(seat,field,True)
+                assert trial.advance(lead,[peer] if size==2 else [],stage)
+        finisher=Seat('finish',code,realm,4,52,1,level=min_level,stage=4,grounded=False)
+        assert not Trial().stamp(finisher)
+        finisher.grounded=True
+        assert Trial().stamp(finisher)
+
 def test_pack(actual=None):
     with TemporaryDirectory() as path:
         d=Path(path)
@@ -189,16 +214,20 @@ def test_pack(actual=None):
         assert p4.splitlines()[0].startswith('execute if score @s ocs_exit = @s ocs_nonce run return run tellraw @s')
         assert click_routes(p4)==['/trigger ocs_request set 3','/trigger ocs_request set 5']
         assert click_routes((root/'record_return.mcfunction').read_text())==['/trigger ocs_journal set 1']
-        assert 'Ese control no está listo' in checks
+        assert 'Ponte de pie junto al control' in checks
         for f in (root/'step').rglob('*.mcfunction'):
             assert f.read_text().splitlines()[-1]=='function origins_starter:prompt/current'
         for f in (root/'accept').rglob('*.mcfunction'):
             assert f.read_text().splitlines()[-1]=='execute as @a[tag=ocs_peer,limit=1] run function origins_starter:prompt/current'
         controls=[line for line in checks.splitlines() if 'origins_starter:step/' in line or 'origins_starter:pair/' in line]
         assert len(controls)==len(fixture_rooms())*4*2 and all(life in p for p in controls)
+        physical='gamemode=adventure,nbt={OnGround:1b},scores='
+        admissions=[line for line in a.splitlines() if ':authority/admit_verified/' in line]
+        assert len(admissions)==len(fixture_rooms()) and all(physical in line for line in admissions)
+        assert all(physical in line for line in controls)
         for f in (root/'pair').rglob('*.mcfunction'):
             peer_commands=[c for c in f.read_text().splitlines() if c.startswith('execute as @a[')]
-            assert len(peer_commands)==1 and life in peer_commands[0]
+            assert len(peer_commands)==1 and life in peer_commands[0] and physical in peer_commands[0]
         cancel=(root/'reconcile.mcfunction').read_text()
         assert all(c.replace('return 0','return run function origins_starter:close') in cancel for c in reject)
         assert 'scoreboard players set #journal ocs_ctl 0' in (root/'load.mcfunction').read_text()
@@ -305,5 +334,5 @@ def test_archive_presentation():
 
 
 if __name__=='__main__':
-    test_roles();test_paired_returns();test_lethal_tick();test_archive_presentation();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    test_roles();test_paired_returns();test_lethal_tick();test_physical_presence();test_archive_presentation();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
     print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')

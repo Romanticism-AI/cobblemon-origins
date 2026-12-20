@@ -26,8 +26,12 @@ remueven ningún bloque ni cambian la geometría. Un nuevo intento
 autorizado usa un nonce más alto, no reactiva el anterior. No se pueden
 descubrir o invocar credenciales ajenas desde un trigger.
 
-Cada alta y cada control exige que el jugador esté vivo. En dupla esta
-condición se comprueba de forma independiente para los dos roles. Si la
+Cada alta y cada control exige un jugador vivo, en modo aventura y con
+los pies en el suelo, igual que la salida verificada. En dupla se exige
+presencia física de forma independiente para los dos roles: tener al otro
+miembro flotando o en creativo dentro del radio no avanza el recorrido.
+Saltar o perder el modo requerido no gasta el ticket, y se puede corregir
+la posición o abandonar sin necesidad de validar otro control. Si la
 vida llega a cero antes de actualizarse el marcador de muertes, la
 lectura no consume ni avanza ningún paso. La reconciliación cierra el
 ticket ya admitido, también durante esa ventana, sin tocar la salida

@@ -1,0 +1,21 @@
+{
+  "scope": "All nine authored rooms and optional professions compiled for a fresh closed rehearsal; not a player test.",
+  "canonicalGeometrySha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "rehearsalSourceSha256": "77678f84aaa771ff19a068637603a5774eb66a78385aedefa283367fd6b7b13d",
+  "roomPackSha256": "87bbe0daa3cd2e8445a47d47755813440a86a62f6c79ecd9c0eb2957f4716b1f",
+  "handshakeOrAuthenticationTested": false,
+  "serverStarted": false,
+  "eulaPresent": false,
+  "privatePreparePassed": true,
+  "canonicalRoomCount": 9,
+  "reviewPackCount": 18,
+  "historicalPairedReturnOverlaySha256": "316ec9ba0f61e5abec6d7695375afad4d6bed1c12af27785064cae30f9d61837",
+  "mojangJava1211Parser": {
+    "functionFiles": 4967,
+    "lines": 307876,
+    "rejects": 0,
+    "syntaxOnlySubstitute": [
+      "ORIGINS-Field-Signs-OFF.zip"
+    ]
+  }
+}

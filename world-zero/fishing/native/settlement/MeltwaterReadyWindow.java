@@ -1,12 +1,14 @@
 package origins.fishing;
 
 import java.util.UUID;
+import java.util.function.Predicate;
 
 /** Immutable no-IO native identity/effective-deadline window; one site request per hook window. */
 final class MeltwaterReadyWindow {
     private PrivateMeltwaterLeaseService.Frame published;
     private long deadline=-1, observedTick=-1;
     private boolean requested;
+    private PrivateMeltwaterLeaseService.Frame attempted;
     PrivateMeltwaterLeaseService.Frame sample(UUID deployment,Object world,Object owner,Object hook,
             UUID admission,UUID actor,UUID bobber,long tick,int nativeLeft) {
         if(nativeLeft<1||nativeLeft>40||tick<0||tick>Long.MAX_VALUE-640) { revokeAt(tick); return null; }
@@ -38,8 +40,12 @@ final class MeltwaterReadyWindow {
             (int)(deadline-tick+1));
         return published;
     }
-    boolean requestOnce() {
-        if(requested||published==null) return false;
+    /** One accepted handoff per READY window; a busy queue is not an accepted handoff. */
+    boolean tryRequest(Predicate<PrivateMeltwaterLeaseService.Frame> enqueue) {
+        var frame=published;
+        if(requested||frame==null||frame==attempted) return false;
+        attempted=frame; // Never retry a rejected handoff in the same native tick.
+        if(!enqueue.test(frame)) return false;
         requested=true;
         return true;
     }
@@ -50,5 +56,5 @@ final class MeltwaterReadyWindow {
         if(observedTick>=0 && tick>=observedTick && tick<=Long.MAX_VALUE-640) observedTick=tick;
         revoke();
     }
-    void revoke() { published=null; deadline=-1; requested=false; }
+    void revoke() { published=null; attempted=null; deadline=-1; requested=false; }
 }

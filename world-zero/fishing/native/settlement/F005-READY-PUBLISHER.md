@@ -21,7 +21,10 @@ a newly admitted connection may only use its own fresh hook. Retirement
 does not silently rearm.
 
 The end-of-tick entry publishes an immutable frame and requests an off-tick
-precommit once for the observed window. The server item-use callback can
+precommit at most once successfully per observed window. A busy in-memory
+queue can be offered the current frame at the next observed native tick; it
+cannot retry in the same tick, extend the deadline, or requeue an accepted
+window even if the durable write later refuses it. The server item-use callback can
 arrive before the next end tick: it refreshes the current immutable identity
 and time eligibility from the real native hook before CAS, never queues a
 request from the click, and cannot extend the initial observed deadline.
@@ -37,7 +40,8 @@ specimen or awards anything. Only the separate optionally supplied provider
 can consume the authorized result.
 
 The pinned strict ABI and pure regression tests cover readiness-window
-identity, expiration, no deadline inflation, one request, revoke and
+identity, expiration, no deadline inflation, next-tick retry after a busy
+queue, one accepted request, revoke and
 replacement; existing relay and actual off-tick crash/store tests also pass.
 No Minecraft boot, live authenticated actor, actual spawned result, or
 default gameplay verification is claimed. A fast first reel may arrive
