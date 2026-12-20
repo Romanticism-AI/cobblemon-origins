@@ -1,0 +1,30 @@
+{
+  "scope": "Unbound source art. Original icon tested byte-identical. No installation or in-game proof.",
+  "observation": "Old looked like a box. New shallow octagonal rim, exposed actual woven grid and hand-sized angled stem read a sieve or racket depending on angle, much clearer even at 16. Six suspended strands and 48 open witnesses.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "openMeshWitnessPoints": 48,
+    "workingGrainChoiceVerified": false,
+    "schema": "origins/brine-sifter-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "ec15dd8107d583b3ae37ab58036032874ee9053ea3774e932286ee438981ba0d",
+    "spriteRGBA": "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "a4e2b2f22d4b813a210736ab137cee4f69d956b5f015835fcde62e57cbbaacb0"
+  },
+  "baseSourcePath": "world-zero/art/brine_sifter/manual_source.json",
+  "baseSourceSHA256": "1f496d4d6c36c0924213e3cd3646a4edec82d52448f613690489ccf432a6d07c",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "a4e2b2f22d4b813a210736ab137cee4f69d956b5f015835fcde62e57cbbaacb0"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

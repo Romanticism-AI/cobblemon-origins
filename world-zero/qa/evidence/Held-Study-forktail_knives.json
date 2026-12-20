@@ -1,0 +1,82 @@
+{
+  "scope": "Unbound virtual item art. No mount, no game semantics, no Minecraft native client or parser validation.",
+  "baseSourcePath": "world-zero/art/forktail_knives/manual_source.json",
+  "baseSourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+  "observation": "The crossed pair looked like scissors. Side-by-side GUI-only arrangement has true lateral separation; both standalone blade coordinate sets remain exactly unchanged. The crossed inventory icon remains unchanged and may need its own redraw.",
+  "proof": {
+    "pair": {
+      "legalElementAngles": [
+        -22.5,
+        0,
+        22.5
+      ],
+      "componentCuboids": [
+        12,
+        12
+      ],
+      "pairHorizontalClearance": 2.3838,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 144,
+      "modelJsonSha256": "7cdf6bd3aa086d51132a7ff6cc71bb4f997c9c0c8bad8bc37f7f18dd68b36ed6"
+    },
+    "left": {
+      "legalElementAngles": [
+        -22.5,
+        0,
+        22.5
+      ],
+      "componentCuboids": [
+        12
+      ],
+      "pairHorizontalClearance": null,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 72,
+      "modelJsonSha256": "7aea9eca8fc9a6cd37107401db45a788d9fc4a6b4e51b6e741997c54a7f9a092"
+    },
+    "right": {
+      "legalElementAngles": [
+        -22.5,
+        0,
+        22.5
+      ],
+      "componentCuboids": [
+        12
+      ],
+      "pairHorizontalClearance": null,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 72,
+      "modelJsonSha256": "79e7b27f95531fbf5eb4fc3318bd511f36ebfb6d99994c2cda6e4af67c2cff63"
+    }
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "79e7b27f95531fbf5eb4fc3318bd511f36ebfb6d99994c2cda6e4af67c2cff63",
+      "7aea9eca8fc9a6cd37107401db45a788d9fc4a6b4e51b6e741997c54a7f9a092",
+      "7cdf6bd3aa086d51132a7ff6cc71bb4f997c9c0c8bad8bc37f7f18dd68b36ed6"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "scope": "Exact independently hand-authored variants and inventory-size offline QA. No held model alterations, selector changes, activation, or client test. Board shows 16-pixel projected reads and 32-pixel magnification; the two large variants are authored at 32 and use native 32 in the right-hand tile within each pair.",
+  "choices": {
+    "F077": "Prefer 32px alternate: unmistakable enclosed mesh over a broad flattened pan with a short angled handle, steadier than the 16px blocky checker. At a glance still resembles a small racket; do not claim a host-world camera result.",
+    "F085": "Prefer 32px alternate: pronounced hooked crescent void and tighter tooth cluster read as crescent jaws. May read as caliper; no assertion of moving pieces or existing held parity.",
+    "F019": "Prefer new 16px as cuff-first inventory-only candidate, strongest form gain. It reads as a rigid fitted arm cuff instead of a free hook; hook/pin is secondary on dark and can look like a dark buckle. The old held model is separate.",
+    "F057": "Keep first 16px redraw, not the fragmented chain alternate. Additions to new study obscure the silhouette and four disconnected opaque components include smoke. First redraw reads hanging lamp or vessel, cannot establish incense specifically."
+  },
+  "variants": [
+    {
+      "id": "F077",
+      "name": "Brine Sifter",
+      "rows": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        ".......dddddddddddd.............",
+        ".....ddTTwwhwhhTTddd............",
+        "....dzTwSsssSssSwTTzzd..........",
+        "...dzTwsgsgsgsgsgGwTzzd.........",
+        "...dTwsGsgsgsgsgsgsSwTzd........",
+        "...dThsGsgGGsgsgsgGGwTzd........",
+        "...dTwsGGsgsgsgsgsgSwTzd........",
+        "...dTwsGsgsGGsgsgsgsSTzd........",
+        "...dTwsGGsgsgsgsgsGGhTzd........",
+        "...dzTwsgsgsGGsgsgGwzzd.........",
+        "...dzTwhsGsGsGsGsSwwzzd.........",
+        "...dzTTwwhSShSShhwTTzzd.........",
+        "....dzTTTwwwwwhTTTTzzdd.........",
+        ".....dzTTTTTTTTTzzzddd..........",
+        "......ddzzzzzzzzdztTTd..........",
+        "........ddddddddddzdTTtd........",
+        "..................dzttTzd.......",
+        "...................dzTtTzd......",
+        "...................dztTTzd......",
+        "....................dzTtTzd.....",
+        ".....................zzwtTzd....",
+        ".....................dztTTzd....",
+        "......................dztTzd....",
+        ".......................dddd.....",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
+      ],
+      "palette": {
+        "d": "332e38",
+        "z": "534349",
+        "t": "8e6656",
+        "T": "bd9477",
+        "w": "ded0ac",
+        "g": "4a6267",
+        "G": "657b7d",
+        "s": "8b9692",
+        "S": "adb6a8",
+        "h": "c7c8ab"
+      },
+      "before": {
+        "opaque": 106,
+        "components": 1,
+        "bbox": [
+          2,
+          2,
+          15,
+          15
+        ],
+        "sha256": "c6e9640c5803a34b6ab8a430726760c412178a0af77dc5b7f6ed6f8dca5aa225"
+      },
+      "after": {
+        "opaque": 350,
+        "components": 1,
+        "bbox": [
+          3,
+          4,
+          28,
+          28
+        ],
+        "sha256": "ece1499c81090a5287b167643f3742e66f05dfe194503210cafd55adffd7061d"
+      },
+      "preferred": true
+    },
+    {
+      "id": "F085",
+      "name": "Surveyor's Jaw",
+      "rows": [
+        "................................",
+        "................................",
+        "................................",
+        "................................",
+        "....ddddd.......................",
+        "..ddhTTtdddddd..................",
+        ".dhTTTtBBttttdddd...............",
+        ".dtTTBbbbtTTTtBBddd.............",
+        ".dtTBBd.ddhTTTttBbbd............",
+        "..dBBd.....ddtTTttBBbd..........",
+        "..dd.........dtTtBTBBbd.........",
+        "..............dttTtBbbd.........",
+        "..............dTttBBbd..........",
+        "..............dTtBBSgd..........",
+        "...............dTBBgSgdd........",
+        "...............dtBBsSSBd........",
+        "..............dttBgsBBbd........",
+        "..............dtTTBtBbtdd.......",
+        "...dd........dtTTtBbdttbd.......",
+        "..dTtd......dtTTtBbdtTbd........",
+        ".dhTTd....dtTTTBbbddtTbd........",
+        ".dtTTTddddtTTTBBbdd.dttbd.......",
+        "..dbTTtttTTTttBBbdd...dtTbd.....",
+        "...dbTTTTTTttBBbbd.....dttbd....",
+        "....ddtttBBbBbbdd.......dtTbd...",
+        "......dddddddddd..........dttbd.",
+        "..........................dTbd..",
+        "...........................dbd..",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
+      ],
+      "palette": {
+        "d": "372a35",
+        "b": "68443e",
+        "B": "985f46",
+        "t": "bc8257",
+        "T": "d4a270",
+        "h": "e7c48d",
+        "s": "68747f",
+        "S": "9aa6a7",
+        "g": "4d555e"
+      },
+      "before": {
+        "opaque": 87,
+        "components": 1,
+        "bbox": [
+          1,
+          2,
+          14,
+          15
+        ],
+        "sha256": "09d96dc89ca24fb77f9c5a92488b4bfc80ed196dd6ac48c82f2fc0a7fbedae16"
+      },
+      "after": {
+        "opaque": 314,
+        "components": 1,
+        "bbox": [
+          1,
+          4,
+          31,
+          28
+        ],
+        "sha256": "e88588de2b011b951cdf94e5ea3c90aa97e7921330d07020a5ca401ba75e92a4"
+      },
+      "preferred": true
+    },
+    {
+      "id": "F019",
+      "name": "Cliffhook Bracers",
+      "rows": [
+        "................",
+        ".....dddddd.....",
+        "....dHHHBbdd....",
+        "...dHbBBbBBd....",
+        "...dTbBBbBBdd...",
+        "...dHbBBbTBSd...",
+        "...dHbBBbTBSdd..",
+        "...dHbBBbTBSmhd.",
+        "...dHbBBbTBSm.d.",
+        "...dTbBBbTSm..d.",
+        "...dTbBBbTSm.dd.",
+        "...dHBTTTBSd....",
+        "....dHBTBbd.....",
+        ".....dddddd.....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "342c36",
+        "b": "704c46",
+        "B": "99684d",
+        "T": "b58156",
+        "H": "d3a97b",
+        "m": "52616e",
+        "S": "81929e",
+        "h": "bfc8c7"
+      },
+      "before": {
+        "opaque": 92,
+        "components": 1,
+        "bbox": [
+          1,
+          2,
+          14,
+          14
+        ],
+        "sha256": "abbe4e3470733057163f1a1be63535d5f15e16cab6af5654c447a1454a748b65"
+      },
+      "after": {
+        "opaque": 120,
+        "components": 1,
+        "bbox": [
+          3,
+          1,
+          15,
+          14
+        ],
+        "sha256": "0b6a0ca3dfe86568b09c2fd7eec55e45a387a8b1958342f20413ed2b48b524b4"
+      },
+      "preferred": true
+    },
+    {
+      "id": "F057",
+      "name": "Silt Gill Censer",
+      "rows": [
+        "................",
+        "..........qq....",
+        ".........q..q...",
+        "...q......qq....",
+        "...qs....dLhd...",
+        "....qs..dLhLBd..",
+        "....qs.dLhLLBdd.",
+        ".....sqLdBLdBbd.",
+        "......dBdgdgdBd.",
+        "......dBdgLdGBd.",
+        "......dBBgLBGBd.",
+        "......dLdhhdLbd.",
+        ".......dLLLBBd..",
+        "........ddBbd...",
+        "........dddd....",
+        "................"
+      ],
+      "palette": {
+        "d": "312e36",
+        "b": "634b42",
+        "B": "9a704b",
+        "L": "d8ab6a",
+        "h": "ecce95",
+        "g": "395b5c",
+        "G": "678784",
+        "s": "a3aea0",
+        "q": "8d8c8c"
+      },
+      "before": {
+        "opaque": 92,
+        "components": 1,
+        "bbox": [
+          3,
+          1,
+          14,
+          15
+        ],
+        "sha256": "ca2e2d6cd83a8e7daf1847b5325aa99712f45c685a13c4a529a64d1223d5a128"
+      },
+      "after": {
+        "opaque": 93,
+        "components": 4,
+        "bbox": [
+          3,
+          1,
+          15,
+          15
+        ],
+        "sha256": "88916ed1285689ce70a83b89c4f8a4e3a30542bbac469c6d164a8e3e7ae66043"
+      },
+      "preferred": false
+    }
+  ]
+}

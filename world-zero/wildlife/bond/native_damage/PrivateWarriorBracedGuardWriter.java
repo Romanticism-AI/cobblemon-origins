@@ -122,6 +122,7 @@ final class PrivateWarriorBracedGuardWriter {
         }
         return pt+used==lv-1&&branch==1?new Ledger(lv,branch,xp,pt):null;
     }
+    static int exactBranchALevel(MinecraftServer server,class_3222 player){var admitted=ledger(server,player);return admitted==null?0:admitted.level;}
     private boolean liveFacts(){
         if(closed||checking||!binding.server.method_18854())return false;
         checking=true;

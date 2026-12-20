@@ -1,0 +1,30 @@
+{
+  "scope": "Unbound source art. Original icon tested byte-identical. No installation or in-game proof.",
+  "observation": "Old all-grey cage had rock silhouette. New glass crest falls 4.4 model units narrower than its equator and sits on a separate-color copper pedestal. Tiny on dark can still read as a stone on a stand; opaque stepped crystal, not refractive or native client.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "crestWidthReduction": 4.4,
+    "workingEllipticApertureVerified": false,
+    "schema": "origins/smokeglass-globe-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "b3abf91b39a1b4e3dbc252e08d8bbd482e6012c4ab00f896187dd95cf094e369",
+    "spriteRGBA": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "783fec31899e33613f0170d40c7e7508573a0e107c623e63b715ca7760789bb0"
+  },
+  "baseSourcePath": "world-zero/art/smokeglass_globe/manual_source.json",
+  "baseSourceSHA256": "d0e5607ebf10636d0e67635999a81a7886f5a3ebe8257c35330b32f0b531f998",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "783fec31899e33613f0170d40c7e7508573a0e107c623e63b715ca7760789bb0"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

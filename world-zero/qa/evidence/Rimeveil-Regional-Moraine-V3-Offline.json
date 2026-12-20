@@ -1,0 +1,35 @@
+{
+  "addedPackets": 0,
+  "archive": "0c8f3757f4a1bfce4489a01d5b9db23702c78b0d1982886f9f62e832c5d08c10",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 15,
+  "codec": "0cbe55df25f569021d883ba75bfdcade5c255ad5250effca142dca85ca9902b9",
+  "columns": 2087,
+  "exactAllOccupancyAndPassabilityPreserved": true,
+  "materialSourceReference": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "materials": {
+    "minecraft:andesite": 1202,
+    "minecraft:calcite": 47,
+    "minecraft:diorite": 123,
+    "minecraft:moss_block": 96,
+    "minecraft:stone": 139,
+    "minecraft:tuff": 480
+  },
+  "nativeChangedPackets": {
+    "chunks": 15,
+    "dryBlocks": 52590,
+    "sections": 38
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "65b87a173724a1a82f6c9ae3b24528e81ef39a041a8d82858b323e371fa1a16c",
+  "parent": "38ef4ff184fe9165367cae359613b63431d670e1a036bef94deb5459318a0712",
+  "preservationAncestor": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "recolorCount": 2087,
+  "runtimeEnabled": false,
+  "stockAfterSha256": "9536afc5b7fbcfac27d4a7a152724e3e4f9e74ac64866cf851fb1319d42330b9",
+  "unchangedCollisionAndPassability": true,
+  "visualApproval": false,
+  "visualHold": "Specific new snow sheet is broken subtly; earlier pillar and cliffs remain artificial; separate optional material study.",
+  "voxelsAdded": 0,
+  "voxelsRemoved": 0
+}

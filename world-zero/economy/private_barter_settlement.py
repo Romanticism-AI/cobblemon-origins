@@ -231,6 +231,10 @@ class _BarterSettlement:
              and tick>=record[2],'barter clock or stable world identity changed')
         return tick
 
+    def _dry_quote(self,view,actors,consents):
+        return barter.evaluate_all_realms(tuple(actors),tuple(consents),session=view.rendezvous,nonce=view.nonce,
+                                          tick=view.tick,archive_job=self.archive_job)
+
     def _view(self,rendezvous,nonce):
         tick=self._clock()
         view=self.host.current_court(self.world,rendezvous,nonce)
@@ -255,8 +259,7 @@ class _BarterSettlement:
                  'exact metadata fingerprint required for every occupied normal slot')
             actors.append(a.observation);consents.append(proof.consent)
         need(view.people[0].session!=view.people[1].session,'same native session cannot authorize both sides')
-        dry=barter.evaluate_all_realms(tuple(actors),tuple(consents),session=rendezvous,nonce=nonce,
-                                      tick=tick,archive_job=self.archive_job)
+        dry=self._dry_quote(view,actors,consents)
         # A second identical dual read is required after computation; a singular live lookup can
         # otherwise pair one player's pre-change slot with another player's post-change consent.
         need(self.host.current_court(self.world,rendezvous,nonce)==view and self._clock()==tick,

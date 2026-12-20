@@ -1,0 +1,26 @@
+{
+  "schema": "origins-rushwater-pre-entity-pursuit-retirement-offline-v1",
+  "scope": "Rushwater Flats F059 Spearow, optional existing private territorial pursuit; no approval, new species, spawn, activation or general combat target writer",
+  "baselineGap": "No START_WORLD_TICK hook; an existing controlled path remained assigned until END_SERVER_TICK on loss of contact or existing target acquisition, if not retired by another lifecycle event",
+  "verification": {
+    "java": 21,
+    "minecraft": "1.21.1",
+    "fabricLoader": "0.20.1",
+    "fabricApi": "0.116.19+1.21.1",
+    "cobblemon": "1.8.4+1.21.1",
+    "typedControllerSha256": "bc457afbe923b55218aaa9e317fb6ca887a61efab099c4e334623965c03d422d",
+    "fabricEvent": "ServerWorldMixin.startWorldTick injects after first inBlockTick field store; official intermediary ServerWorld.tick first field_13953 write offset 7, entity-list iteration offset 447",
+    "territoryAssertions": 193,
+    "closedArmingFixturePassed": true,
+    "freshRemapForThisReceipt": false
+  },
+  "state": {
+    "normalBundleChanged": false,
+    "realCallbacksRegistered": false,
+    "nativeMovementObserved": false,
+    "nativeAttackOrDamageObserved": false,
+    "authenticatedActorObserved": false,
+    "serverLaunched": false
+  },
+  "limitation": "This verifies pre-first-entity-loop guard ordering and pure retention/refusal logic, not target changes arising inside the entity loop or gameplay. The independent live deployment/managed encounter authority remains absent. There is no damage or attack writer."
+}

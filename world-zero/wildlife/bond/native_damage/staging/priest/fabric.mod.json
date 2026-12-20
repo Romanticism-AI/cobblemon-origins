@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_priest_aid_trigger_review",
+  "version": "0.0.1",
+  "name": "ORIGINS private Priest aid trigger review",
+  "environment": "server",
+  "mixins": [
+    "origins.priest-aid-trigger.private.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": "0.20.1",
+    "fabric-api": "0.116.19+1.21.1",
+    "cobblemon": "1.8.4+1.21.1"
+  }
+}

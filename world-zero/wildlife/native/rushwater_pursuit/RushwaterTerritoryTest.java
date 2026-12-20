@@ -52,6 +52,22 @@ final class RushwaterTerritoryTest {
         need(partial.tick(f(3))==Mode.IDLE);
         need(partial.tick(f(4))==Mode.INTEREST);
         need(partial.tick(f(Long.MAX_VALUE))==Mode.IDLE);
+        var anchored=engaged();
+        need(anchored.keepBeforeMovement(f(6),5));
+        need(anchored.tick(f(6))==Mode.STALK); // pre-check did not consume the tick
+        need(!anchored.keepBeforeMovement(new Frame(7,false,true,A,B),5));
+        need(anchored.tick(f(7))==Mode.IDLE); // native target/exit cannot restart it this tick
+        need(!engaged().keepBeforeMovement(f(7),5)); // skipped tick
+        need(!engaged().keepBeforeMovement(f(5),5)); // same tick replay
+        need(!engaged().keepBeforeMovement(f(6),6)); // current or future issue time
+        need(!engaged().keepBeforeMovement(null,5));
+        need(!engaged().keepBeforeMovement(f(Long.MAX_VALUE),5));
+        var replaced=engaged();
+        replaced.interruptedBeforeMovement(6);
+        need(replaced.tick(f(6))==Mode.IDLE);
+        var aged=engaged();
+        for(int t=6;t<16;t++)need(aged.tick(f(t))==Mode.STALK);
+        need(!aged.keepBeforeMovement(f(16),5));
         System.out.println(passed+" Rushwater exact territorial acquisition/pursuit/disengagement assertions passed");
     }
 }

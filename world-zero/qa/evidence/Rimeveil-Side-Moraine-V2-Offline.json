@@ -1,0 +1,49 @@
+{
+  "actualNativeOldNewDryEdge": [
+    [
+      [
+        -961,
+        145,
+        -2445
+      ],
+      [
+        -961,
+        145,
+        -2446
+      ]
+    ]
+  ],
+  "archive": "38ef4ff184fe9165367cae359613b63431d670e1a036bef94deb5459318a0712",
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    227,
+    228,
+    229,
+    260,
+    261
+  ],
+  "codec": "cdcadddfa2ca4394526293d54ac0dbc080ef3a74b21ef2e5328366245d4711f5",
+  "exactRetreatPreserved": true,
+  "nativeChangedPackets": {
+    "chunks": 5,
+    "dryBlocks": 15975,
+    "sections": 16
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "961e74672df4b3a5354e4441ec12b9ecc36d2d331fc4b39582055f7ccc011c28",
+  "newColumns": 270,
+  "newDryBlocks": 6598,
+  "newLocalReachableStances": 263,
+  "newPackets": 0,
+  "newReachableStances": 263,
+  "oldLocalDistancesExact": 3514,
+  "oldNativeGroundContactColumns": 55,
+  "oldRegionSHA256": "1bb38e1d119c454d5f47fee1aa963a25949227f949b75059cf3f47525b4ef4e2",
+  "parent": "12b69618360203bbffae7d835817f480b6c86189d862a052bcf09bfd39602aee",
+  "priorLocalStanceDistancesPreserved": 3514,
+  "proposal": "Rimeveil lateral opening terrain continuation",
+  "runtimeEnabled": false,
+  "stockAfterSha256": "b949542eca7c65d9e4bcf0f6664e95f0d2a3e9c3a13e11bf92160731b2ea9bf3",
+  "visualApproval": false,
+  "visualHold": "Former side opening is now grounded; dim cave/exterior remain unapproved."
+}

@@ -151,7 +151,7 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False,fulgar_loop=False,whiteout_compass=False,reedglass_load=False):
     if blackglass_balance and (archive_presentation or not verified or not hooks or 'blackglass' not in rooms):
         raise ValueError('Blackglass balance requires a separate exact private hooked room build')
     if iceglass_cross_lens and (archive_presentation or not verified or not hooks or 'iceglass' not in rooms):
@@ -164,6 +164,12 @@ def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blac
         raise ValueError('Moraine clarifier requires a separate exact private hooked room build')
     if ashen_vows and (archive_presentation or not verified or not hooks or 'ashencrown' not in rooms):
         raise ValueError('Ashen vows require a separate exact private hooked room build')
+    if fulgar_loop and (archive_presentation or not verified or not hooks or 'fulgar' not in rooms):
+        raise ValueError('Fulgar loop requires a separate exact private hooked room build')
+    if whiteout_compass and (archive_presentation or not verified or not hooks or 'whiteout' not in rooms):
+        raise ValueError('Whiteout compass requires a separate exact private hooked room build')
+    if reedglass_load and (archive_presentation or not verified or not hooks or 'reedglass' not in rooms):
+        raise ValueError('Reedglass load trial requires a separate exact private hooked room build')
     # The exact 865e gameplay rehearsal must remain reproducible. This
     # changes presentation only, not any state guard, cost or return rule.
     if hooks and not verified:raise ValueError('fixtures cannot enable private hooks')
@@ -325,7 +331,16 @@ function {NS}:clear_seat
             vows=(' if score #armed oav_ctl matches 1 if score @s oav_done = @s ocs_nonce'
                   ' if score @s oav_stamp = @s oav_leave'
                   if ashen_vows and site=='ashencrown' and label=='combine' else '')
-            guard+=counterweight+cross_lens+tram+shunt+clarify+vows
+            fulgar_trace=(' if score #armed ofl_ctl matches 1 if score @s ofl_done = @s ocs_nonce'
+                          ' if score @s ofl_stamp = @s ofl_leave'
+                          if fulgar_loop and site=='fulgar' and label=='combine' else '')
+            compass=(' if score #armed owq_ctl matches 1 if score @s owq_done = @s ocs_nonce'
+                     ' if score @s owq_stamp = @s owq_leave'
+                     if whiteout_compass and site=='whiteout' and label=='combine' else '')
+            load_trial=(' if score #armed orl_ctl matches 1 if score #armed owrg_ctl matches 1'
+                        ' if score @s orl_done = @s ocs_nonce if score @s orl_stamp = @s orl_leave'
+                        if reedglass_load and site=='reedglass' and label=='test' else '')
+            guard+=counterweight+cross_lens+tram+shunt+clarify+vows+fulgar_trace+compass+load_trial
             fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
             fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
             msg=(HINT[site][n] if n<3 else
@@ -347,8 +362,20 @@ function {NS}:clear_seat
                 msg=('Ashen Crown: read a Crown Survey fragment and the Feather Vault inscription. '
                      'Use both to order the three standards in the Observatory. '
                      'In a duo, role 1 reads the Survey, role 2 reads the Vault.')
+            if fulgar_loop and site=='fulgar' and label=='prepare':
+                msg=('Conductor Split: duo role 1 traces High Walk, role 2 traces Low Walk. '
+                     'Solo, trace High Walk outward and follow Low Walk back. The center freight path does not count.')
+            if whiteout_compass and site=='whiteout' and label=='test':
+                msg=('At Crown Perch, align intake North and outlet East. The drive wheel advances both; '
+                     'the trim wheel only adjusts outlet. In a duo, role 1 drives and role 2 trims.')
+            if reedglass_load and site=='reedglass' and label=='prepare':
+                msg=('Diversion Gallery: lower and witness each physical gangboard deck, then cross both north to south. '
+                     'In a duo, role 1 supervises at the winch and role 2 crosses.')
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
-            late_hint=('Both original readers must record the three pledges before this survey control.' if vows else
+            late_hint=('Both normal seats must file the two physical gangboard loads before this survey.' if load_trial else
+                       'Both original compass operators must finish alignment at Crown Perch.' if compass else
+                       'Both original seats must finish their assigned dry conductor traces.' if fulgar_trace else
+                       'Both original readers must record the three pledges before this survey control.' if vows else
                        'Test two clear measures at Runner Ledge with both original roles.' if clarify else
                        'Both seats must test the single selected feed at Array Threshold.' if shunt else
                        'Inspect the basalt median and certify both south shoulders first.' if tram else
@@ -365,7 +392,7 @@ function {NS}:clear_seat
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
-execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens}{tram}{shunt}{clarify}{vows} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
+execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens}{tram}{shunt}{clarify}{vows}{fulgar_trace}{compass}{load_trial} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
 execute unless score #matches ocs_ctl matches 1 run {tell(late_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor
@@ -437,7 +464,10 @@ if __name__=='__main__':
     p.add_argument('--thunderhead-shunt',action='store_true')
     p.add_argument('--moraine-clarifier',action='store_true')
     p.add_argument('--ashen-vows',action='store_true')
+    p.add_argument('--fulgar-loop',action='store_true')
+    p.add_argument('--whiteout-compass',action='store_true')
+    p.add_argument('--reedglass-load',action='store_true')
     a=p.parse_args()
     if a.private_hooks and not a.manifest:p.error('provide verified canonical room artifacts')
     build(a.output,load_manifest(a.manifest) if a.manifest else fixture_rooms(),
-          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows)
+          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows,fulgar_loop=a.fulgar_loop,whiteout_compass=a.whiteout_compass,reedglass_load=a.reedglass_load)

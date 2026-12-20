@@ -1,0 +1,141 @@
+{
+  "hinged_spike_rail": {
+    "id": "F021",
+    "name": "Hinged Spike Rail",
+    "rows": [
+      "................",
+      "................",
+      "...........d....",
+      "..........dSd...",
+      "......d..dWSd...",
+      ".....dSd.dSgd...",
+      "..d.dWSddggd....",
+      ".dSddSgdsSgd....",
+      ".dWSdgSdSsSgd...",
+      "..dSgdsSSsggd...",
+      "..dbSdSSgdbg....",
+      "..dHBbggddBd....",
+      "..dbBSbddddd....",
+      "...dddddd.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "302c3a",
+      "g": "514f62",
+      "s": "738697",
+      "S": "a3bac0",
+      "W": "d1dfdc",
+      "b": "805647",
+      "B": "b48059",
+      "H": "d4a774"
+    },
+    "rgbaSha256": "d5919db7333ed960d3329639be512eb34103f19d3d824d9b661bfe82313b6df3",
+    "pixels": 95,
+    "components": [
+      95
+    ],
+    "bbox": [
+      1,
+      2,
+      13,
+      14
+    ],
+    "beforeRawRGBA": "52e50c512bc7aebece7ef6c3ae1e7134f5b44d789da59585edbff34bd2402489",
+    "existing": "world-zero/art/hinged_spike_rail/manual_source.json"
+  },
+  "cliffhook_bracers": {
+    "id": "F019",
+    "name": "Cliffhook Bracers",
+    "rows": [
+      "................",
+      "................",
+      "...........dd...",
+      "..........dSSd..",
+      ".........dGdd...",
+      "........dGGd....",
+      "...ddddGGdd.....",
+      "..dbttdGdbBd....",
+      ".dbBttGdd.tBd...",
+      ".dBlltBBd..bd...",
+      ".dbBttBbD..bd...",
+      ".dBbtttBD.bd....",
+      "..dbtBbBDBbd....",
+      "...ddbbBBddd....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "322d39",
+      "D": "453642",
+      "b": "6c4a46",
+      "B": "996b50",
+      "t": "ba875c",
+      "l": "d5a77b",
+      "g": "586675",
+      "G": "8d9ca5",
+      "S": "c2cac6"
+    },
+    "rgbaSha256": "abbe4e3470733057163f1a1be63535d5f15e16cab6af5654c447a1454a748b65",
+    "pixels": 92,
+    "components": [
+      92
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      14
+    ],
+    "beforeRawRGBA": "0528ab6b2412f77d33a3431e603ea7984a93f3fe198da2645cf8cfeba602f72b",
+    "existing": "world-zero/art/early_relic_silhouettes_v2/manual_pixels.json"
+  },
+  "concord_prism": {
+    "id": "F018",
+    "name": "Concord Prism",
+    "rows": [
+      "................",
+      ".......d........",
+      "......dHd.......",
+      ".....dwwgd......",
+      "....dHwGgd......",
+      "....dPwGGbd.....",
+      "...dPHgGGbD.....",
+      "...dPHgGVbDd....",
+      "..dDPHVGVbbd....",
+      "..dbPVGVbvDDd...",
+      "...dPbVvvbDDd...",
+      "....dvPvbDDd....",
+      ".....dvbbDDd....",
+      "......dDDDd.....",
+      ".......ddd......",
+      "................"
+    ],
+    "palette": {
+      "d": "292b41",
+      "D": "393953",
+      "b": "53476c",
+      "v": "785782",
+      "V": "a786a6",
+      "p": "7569a4",
+      "P": "9696c6",
+      "H": "b2c4cc",
+      "w": "dde4d9",
+      "g": "688f9b",
+      "G": "87a9aa"
+    },
+    "rgbaSha256": "e2f7f40e117054494e5c7e2d585576cd9e8ed1988ef64c95a5271a3ce429e559",
+    "pixels": 93,
+    "components": [
+      93
+    ],
+    "bbox": [
+      2,
+      1,
+      13,
+      15
+    ],
+    "beforeRawRGBA": "1ce49c57a0cc8de2c6ff5f12eea88bf1db1bbe69d4f67cf165458cea64f1349f",
+    "existing": "concord_prism.py"
+  }
+}

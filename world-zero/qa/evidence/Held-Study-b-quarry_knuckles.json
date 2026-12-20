@@ -1,0 +1,31 @@
+{
+  "scope": "Unbound authored cuboid item art only.",
+  "baseSourcePath": "world-zero/art/quarry_knuckles/manual_source.json",
+  "baseSourceSHA256": "e09dc158ee82b7f86ff2399641696a78ab245924a2209c6f5de962bfedce78c5",
+  "observation": "Original broad plate looked like a stone box. Separate knuckle peaks reveal brawler profile under the front view; the authored held angle still partially hides the cuff opening. 27 clear points; three geometrically independent caps share cloth backing.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "openClothCuffWitnessPoints": 27,
+    "distinctCapCount": 3,
+    "workingBracedGripVerified": false,
+    "schema": "origins/quarry-knuckles-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "9fc4aa30d10edb453ae5363b0828637aa7b44823a4ef31e157c2cc7898992197",
+    "spriteRGBA": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "c429843e56608958ebdc3a24b55df41acb8369d0a960f0b0db22d1068bf6d8cb"
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "c429843e56608958ebdc3a24b55df41acb8369d0a960f0b0db22d1068bf6d8cb"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

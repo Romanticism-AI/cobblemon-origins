@@ -115,6 +115,123 @@ def hunter_staging(root,bonds,out,test_cp,java):
         'primaryMixinMounted':False,'primaryMixinTransformedLive':False}
 
 
+
+def warrior_transform_review(root,bonds,out,test_cp,java):
+    """Real required Mixin transform on official native bytes, isolated descriptor stub."""
+    src=bonds/'native_damage'/'staging'/'warrior'
+    config='origins.warrior-guard-trigger.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server':
+        raise ValueError('Unexpected Warrior staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin',
+            'compatibilityLevel':'JAVA_21','server':['WarriorGuardTriggerMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected required Warrior trigger Mixin config')
+    stage=root/'warrior-transform';stage.mkdir()
+    (stage/config).write_bytes((src/config).read_bytes())
+    # Stub is descriptor-only; actual full provider was separately compiled and
+    # passed the closed native tests. No game class or bridge is executed here.
+    stub=stage/'PrivateWarriorGuardTrigger.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.class_2168;
+import net.minecraft.class_3222;
+import net.minecraft.class_266;
+public final class PrivateWarriorGuardTrigger {
+ public static void observedVanillaSet(class_2168 s,class_3222 p,class_266 o,int a,int b){}
+ public static void observedVanillaCommandRegistration(){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),
+        str(bonds/'native_damage'/'mixin'/'WarriorGuardTriggerMixin.java'),
+        str(src/'WarriorGuardTriggerTransformCheck.java')],cwd=root,check=True,timeout=45)
+    results={}
+    for mode in ('exact','missing','duplicate','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',
+            os.pathsep.join((str(stage),cp)),'origins.partybond.root.WarriorGuardTriggerTransformCheck',mode],
+            cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing Warrior transform evidence '+mode)
+        results[mode]=lines[0]
+    return {'warriorTriggerPrivateOfflineTransforms':results,'warriorTransformDescriptorStubOnly':True,
+            'warriorTriggerMixinMounted':False,'warriorTriggerMixinLiveTransformed':False}
+def priest_transform_review(root,bonds,out,test_cp,java):
+    """Real required Mixin transform on official native bytes, isolated descriptor stub."""
+    src=bonds/'native_damage'/'staging'/'priest'
+    config='origins.priest-aid-trigger.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server':
+        raise ValueError('Unexpected Priest staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin',
+            'compatibilityLevel':'JAVA_21','server':['PriestAidTriggerMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected required Priest trigger Mixin config')
+    stage=root/'priest-transform';stage.mkdir()
+    (stage/config).write_bytes((src/config).read_bytes())
+    # Stub is descriptor-only; actual full provider was separately compiled and
+    # passed the closed native tests. No game class or bridge is executed here.
+    stub=stage/'PrivatePriestAidTrigger.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.class_2168;
+import net.minecraft.class_3222;
+import net.minecraft.class_266;
+public final class PrivatePriestAidTrigger {
+ public static void observedVanillaSet(class_2168 s,class_3222 p,class_266 o,int a,int b){}
+ public static void observedVanillaRegistration(){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),
+        str(bonds/'native_damage'/'mixin'/'PriestAidTriggerMixin.java'),
+        str(src/'PriestAidTriggerTransformCheck.java')],cwd=root,check=True,timeout=45)
+    results={}
+    for mode in ('exact','missing','duplicate','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',
+            os.pathsep.join((str(stage),cp)),'origins.partybond.root.PriestAidTriggerTransformCheck',mode],
+            cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing Priest transform evidence '+mode)
+        results[mode]=lines[0]
+    return {'priestTriggerPrivateOfflineTransforms':results,'priestTransformDescriptorStubOnly':True,
+            'priestTriggerMixinMounted':False,'priestTriggerMixinLiveTransformed':False}
+
+def mage_transform_review(root,bonds,out,test_cp,java):
+    """Real required Mixin transform on official native bytes, isolated descriptor stub."""
+    src=bonds/'native_damage'/'staging'/'mage'
+    config='origins.mage-focus-trigger.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server':
+        raise ValueError('Unexpected Mage staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin',
+            'compatibilityLevel':'JAVA_21','server':['MageFocusTriggerMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected required Mage trigger Mixin config')
+    stage=root/'mage-transform';stage.mkdir()
+    (stage/config).write_bytes((src/config).read_bytes())
+    # Stub is descriptor-only; actual full provider was separately compiled and
+    # passed the closed native tests. No game class or bridge is executed here.
+    stub=stage/'PrivateMageFocusTrigger.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.class_2168;
+import net.minecraft.class_3222;
+import net.minecraft.class_266;
+public final class PrivateMageFocusTrigger {
+ public static void observedVanillaSet(class_2168 s,class_3222 p,class_266 o,int a,int b){}
+ public static void observedVanillaRegistration(){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),
+        str(bonds/'native_damage'/'mixin'/'MageFocusTriggerMixin.java'),
+        str(src/'MageFocusTriggerTransformCheck.java')],cwd=root,check=True,timeout=45)
+    results={}
+    for mode in ('exact','missing','duplicate','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',
+            os.pathsep.join((str(stage),cp)),'origins.partybond.root.MageFocusTriggerTransformCheck',mode],
+            cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing Mage transform evidence '+mode)
+        results[mode]=lines[0]
+    return {'mageTriggerPrivateOfflineTransforms':results,'mageTransformDescriptorStubOnly':True,
+            'mageTriggerMixinMounted':False,'mageTriggerMixinLiveTransformed':False}
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -186,6 +303,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'frostpine_chingling').glob('*.java'))
             sources+=sorted((wildlife/'native'/'frostpine_cleffa').glob('*.java'))
             sources+=sorted((wildlife/'native'/'hushstone_abra').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'hangingwater_hoothoot').glob('*.java'))
             sources+=sorted((wildlife/'native'/'rushwater_pursuit').glob('*.java'))
             sources+=sorted((wildlife/'native'/'ember_refuge').glob('*.java'))
             sources+=sorted((wildlife/'native'/'snowcap_snom').glob('*.java'))
@@ -193,6 +311,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
@@ -253,21 +372,60 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             name='origins.rushwater.pursuit.RushwaterNativePursuit'
             native=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(out),name],text=True,timeout=20)
-            for token in ('END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING','SERVER_STOPPED',
+            for token in ('START_WORLD_TICK','END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING','SERVER_STOPPED',
                           'OmniPathNavigation.method_6334','OmniPathNavigation.method_6340',
                           'OmniPathNavigation.method_6345','method_6357','method_6355','class_7.field_12',
                           'method_12123','method_8320','method_8333','method_45163','method_51466','method_14587',
-                          'getOwnerUUID','isUncatchable','getBattleId','method_6057','PrivateEncounter.current'):
+                          'getOwnerUUID','isUncatchable','getBattleId','method_6057','PrivateEncounter.current','method_5968','beforeMovement','keepBeforeMovement'):
                 if token not in native:raise ValueError('Missing Rushwater native pursuit boundary: '+token)
-            if native.count('Event.register:')!=6 or any(x in native for x in ('onInitialize',
+            if native.count('Event.register:')!=7 or any(x in native for x in ('onInitialize',
                 'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','method_5980','method_6335',
                 'method_6348','setTarget','setVelocity','teleport','createEntity','startBattle','giveItem')):
                 raise ValueError('Rushwater pursuit must not target, damage, teleport, force battle or grant loot')
+            def rushwater_disassemble(jar,klass,option):
+                return subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',option,
+                    '-classpath',str(jar),klass],text=True,timeout=20)
+            fabric_world=rushwater_disassemble(root/'fabric-lifecycle-events-v1.jar',
+                'net.fabricmc.fabric.mixin.event.lifecycle.ServerWorldMixin','-v')
+            start_world=fabric_world.split('  private void startWorldTick(',1)[1].split('  private void endWorldTick(',1)[0]
+            for token in ('ServerTickEvents.START_WORLD_TICK','method=["tick"]','inBlockTick:Z',
+                          'opcode=181','ordinal=0','At$Shift;.AFTER'):
+                if token not in start_world:raise ValueError('Rushwater Fabric world tick ordering missing: '+token)
+            native_world=rushwater_disassemble(runtime,'net.minecraft.class_3218','-s')
+            world_tick=native_world.split('  public void method_18765(java.util.function.BooleanSupplier);',1)[1].split('\n  private ',1)[0]
+            first_block_store=next(line for line in world_tick.splitlines() if 'putfield' in line and 'field_13953:Z' in line)
+            entity_iteration=next(line for line in world_tick.splitlines() if 'class_5574.method_31791:' in line)
+            if world_tick.index(first_block_store)>=world_tick.index(entity_iteration):
+                raise ValueError('Rushwater world guard no longer runs before native entity iteration')
             rushwater={'rushwaterPursuitClassSha256':sha((out/'origins/rushwater/pursuit/RushwaterNativePursuit.class').read_bytes()),
-                'rushwaterPursuitCallbacksRegistered':False,'rushwaterNativePursuitMoved':False,
+                'rushwaterFabricStartBeforeEntityIteration':True,'rushwaterPursuitCallbacksRegistered':False,'rushwaterNativePursuitMoved':False,
                 'rushwaterPursuitTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.rushwater.pursuit.'+fixture],cwd=root,text=True,timeout=15).strip()
                     for fixture in ('RushwaterTerritoryTest','RushwaterNativePursuitClosedTest')]}
+            melee_name='origins.rushwater.pursuit.RushwaterNativeMelee'
+            melee=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),melee_name],text=True,timeout=20)
+            for token in ('method_48812','method_5643','class_8111.field_42360','method_5526','method_5529',
+                          'securePlayer','exactBankLoaded','beginEffect','PrivateHost.current','method_8510',
+                          'method_6057','method_5968','method_8333','RushwaterBoundOriginal.matches','RushwaterContactWindow.consume'):
+                if token not in melee:raise ValueError('Missing exact Rushwater melee seam: '+token)
+            if melee.count('method_5643:')!=1 or any(x in melee for x in (
+                    'Event.register:','onInitialize','method_5980','startBattle','executeCommand','setVelocity',
+                    'teleport','giveItem','createEntity','setHealth','method_6334')):
+                raise ValueError('Rushwater melee has an unexpected registration, damage or side-effect writer')
+            sources_api=rushwater_disassemble(runtime,'net.minecraft.class_8109','-s')
+            if 'class_8111.field_42360' not in sources_api.split(' method_48812(',1)[1].split('\n  public ',1)[0]:
+                raise ValueError('Pinned Rushwater melee no longer has the stock mob attack source')
+            types_api=rushwater_disassemble(runtime,'net.minecraft.class_8111','-s')
+            registry_static=types_api.rsplit('  static {};',1)[1].splitlines()
+            mob_attack_store=next(i for i,line in enumerate(registry_static)
+                if 'putstatic' in line and 'Field field_42360:' in line)
+            if not any(line.strip().endswith('// String mob_attack') for line in registry_static[mob_attack_store-3:mob_attack_store]):
+                raise ValueError('Pinned Rushwater attack-source registry ID drift')
+            rushwater.update({'rushwaterMeleeClassSha256':sha((out/'origins/rushwater/pursuit/RushwaterNativeMelee.class').read_bytes()),
+                'rushwaterMeleeHasApprovedHost':False,'rushwaterNativeMeleeExecuted':False,
+                'rushwaterMeleeTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.rushwater.pursuit.RushwaterContactWindowTest'],cwd=root,text=True,timeout=15).strip()})
         ember={}
         if include_root_bond:
             name='origins.ember.refuge.EmberNumelNativeRefuge'
@@ -526,7 +684,70 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 ('Event.register','onInitialize','PlayPosableAnimationPacket','method_18768:', 'method_5643:',
                  'method_5951:', 'method_5859:', 'method_19538:', 'method_5969:', 'startBattle','giveItem','FileChannel')):
                 raise ValueError('Unregistered Abra may only request/cancel its own bounded native ground path')
-            signed_population={'typedHushstoneAbraWithdrawalSha256':sha((out/'origins/hushstone/abra/HushstoneNativeAbraWithdrawal.class').read_bytes()),
+            hoothoot=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.hangingwater.hoothoot.HangingwaterNativeHoothootCall'],text=True,timeout=20)
+            for token in ('HoothootReceiverWindow.sample:','HoothootReceiverWindow.tread:','PlayerLookup.tracking:',
+                          'class_2767."<init>":','class_3244.method_14364:','pokemon.hoothoot.ambient','class_3419.field_15254',
+                          'class_3218.method_8532:','PoseType.STAND','Statuses.SLEEP','method_6057:','method_5715:','method_23320:',
+                          'HuntControlSlots.beginEffect:','getStoreCoordinates','isUncatchable'):
+                if token not in hoothoot:raise ValueError('Incomplete private Hoothoot positional sound: '+token)
+            if hoothoot.count('class_3244.method_14364:')!=1 or any(t in hoothoot for t in
+                ('Event.register','onInitialize','sendToAllPlayers','sendToPlayers','PokemonEntity.cry:',
+                 'method_18768:','method_5643:','method_6342:','Pokemon.setStatus:','startBattle','giveItem')):
+                raise ValueError('Unregistered native Hoothoot may send audio only to its exact actor')
+            def exact_battle_disassemble(jar,klass):
+                return subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-v','-p','-c',
+                    '-classpath',str(jar),klass],text=True,timeout=20)
+            prefix='com.cobblemon.mod.common.'
+            challenge_handler=exact_battle_disassemble(paths['cobblemon'],prefix+'net.serverhandling.ChallengeHandler')
+            wild_handler=challenge_handler.split('  public void handle(com.cobblemon.mod.common.net.messages.server.BattleChallengePacket,',1)[1].split('  private ',1)[0]
+            start_calls=[line for line in wild_handler.splitlines() if 'invoke' in line and
+                         ('BattleBuilder.pve$default:' in line or 'BattleStartResult.ifSuccessful:' in line)]
+            if len(start_calls)!=2 or 'BattleBuilder.pve$default:' not in start_calls[0]:
+                raise ValueError('Icewash ordinary accepted native PvW path drift')
+            fabric_packet=exact_battle_disassemble(paths['cobblemon'],'com.cobblemon.mod.fabric.net.FabricPacketInfo')
+            ingress=fabric_packet.split('  private static final void registerServerHandler$lambda$0(',1)[1]
+            if 'ServerPlayNetworking$Context.player:' not in ingress or 'ServerNetworkPacketHandler.handle:' not in ingress:
+                raise ValueError('Icewash native C2S dispatch is no longer carrying authenticated actor')
+            start_mixin=exact_battle_disassemble(out,'origins.population.signed.mixin.IcewashChallengeSuccessMixin')
+            for token in ('BattleStartResult;ifSuccessful','require=1','expect=1','allow=1',
+                          'IcewashNaturalChallenge.afterNativeSuccess','BattleStartResult.ifSuccessful'):
+                if token not in start_mixin:raise ValueError('Icewash exact unmounted success witness missing '+token)
+            start_observer=exact_battle_disassemble(out,'origins.population.signed.IcewashNaturalChallenge')
+            for token in ('IcewashChallengeIngress.nativeStack','BattleRegistry.getBattle','getBattleByParticipatingPlayer',
+                          'getOriginalPokemon','IcewashBoundSpecimen.matches','getSelectedPokemonId','getTargetedEntityId'):
+                if token not in start_observer:raise ValueError('Icewash exact native race or scope witness missing '+token)
+            if any(token in start_observer for token in ('BattleBuilder.pve','startBattle','executeCommand',
+                'Event.register:','method_5643','giveItem','getWinners','setBattleId')):
+                raise ValueError('Icewash challenge observer must not start battle, install callbacks, grant or damage')
+            icewash_config={'required':True,'minVersion':'0.8.7','package':'origins.population.signed.mixin',
+                'compatibilityLevel':'JAVA_21','mixins':['IcewashChallengeSuccessMixin'],'injectors':{'defaultRequire':1}}
+            (root/'origins.icewash-challenge.offline-test.mixins.json').write_text(json.dumps(icewash_config))
+            icewash_transform_source=wildlife/'native'/'signed_population'/'offline'/'IcewashChallengeTransformCheck.java'
+            icewash_transform_cp=os.pathsep.join((str(root),frostpine_cp))
+            subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+                '-Xlint:all,-classfile','-source','21','-target','21','-cp',icewash_transform_cp,'-d',str(root),
+                str(icewash_transform_source)],cwd=root,check=True,timeout=30)
+            icewash_transform={}
+            for scenario in ('exact','missing','duplicate'):
+                lines=subprocess.check_output([java,'-ea','-cp',icewash_transform_cp,
+                    'IcewashChallengeTransformCheck',scenario,str(root/'icewash-transformed.class')],
+                    cwd=root,text=True,timeout=45).strip().splitlines()
+                marker=('exact offline Cobblemon success redirect ' if scenario=='exact' else
+                    f'required Icewash redirect rejected {scenario} Cobblemon target')
+                observed=[line for line in lines if line.startswith(marker)]
+                if len(observed)!=1:raise ValueError('Icewash offline transform result missing: '+scenario)
+                icewash_transform[scenario]=observed[0]
+            signed_population={'icewashChallengeOfflineTransform':icewash_transform,'typedIcewashNaturalChallengeSha256':sha((out/'origins/population/signed/IcewashNaturalChallenge.class').read_bytes()),
+                'typedIcewashChallengeSuccessMixinSha256':sha((out/'origins/population/signed/mixin/IcewashChallengeSuccessMixin.class').read_bytes()),
+                'icewashNativeChallengeObserved':False,'icewashNativeChallengeMounted':False,
+                'icewashNaturalChallengeTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.population.signed.IcewashNaturalChallengeTest'],cwd=root,text=True,timeout=15).strip(),
+                'typedHangingwaterHoothootCallSha256':sha((out/'origins/hangingwater/hoothoot/HangingwaterNativeHoothootCall.class').read_bytes()),
+                'hangingwaterHoothootNativeSoundObserved':False,
+                'hangingwaterHoothootReceiverTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.hangingwater.hoothoot.HoothootReceiverWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'typedHushstoneAbraWithdrawalSha256':sha((out/'origins/hushstone/abra/HushstoneNativeAbraWithdrawal.class').read_bytes()),
                 'hushstoneAbraNativeMovementObserved':False,
                 'hushstoneAbraWithdrawalTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.hushstone.abra.AbraSpaceDecisionTest'],cwd=root,text=True,timeout=20).strip(),
@@ -590,6 +811,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'l6NativeVictoryObserved':False,'l6AuthenticatedReturnObserved':False}
         blink={}
         hunter={}
+        warrior_transform={}
         if include_root_bond:
             names=['origins.partybond.root.NativeRiftRingBlink','origins.partybond.root.NativeRiftRingBlink$1']
             bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),*names],text=True,timeout=20)
@@ -632,7 +854,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
                             'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest',
                             'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest','HunterPrimaryDamageTest',
-                            'HunterGrantAuditStoreTest','NativeHunterGrantCaptureClosedTest','PrivateWarriorGuardIngressTest','PrivateWarriorBracedGuardWriterTest'):
+                            'HunterGrantAuditStoreTest','NativeHunterGrantCaptureClosedTest','PrivateWarriorGuardIngressTest','PrivateWarriorBracedGuardWriterTest','PrivateWarriorGuardTriggerTest','PrivatePriestShelterAftercareWriterTest','PrivatePriestAidTriggerTest','PrivateMageFocusPracticeWriterTest','PrivateMageFocusTriggerTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
             lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
@@ -708,7 +930,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'verifiedActiveAffinityProviderProvisioned':False,'nativeHunterDamagePermitIssued':False,
                     'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,
+        if include_root_bond:
+            warrior_transform=warrior_transform_review(root,bonds,out,test_cp,java)
+            warrior_transform.update(priest_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(mage_transform_review(root,bonds,out,test_cp,java))
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}

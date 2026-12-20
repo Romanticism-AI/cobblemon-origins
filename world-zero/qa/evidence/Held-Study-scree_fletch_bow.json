@@ -1,0 +1,40 @@
+{
+  "scope": "Unbound virtual item art. No mount, no game semantics, no Minecraft native client or parser validation.",
+  "baseSourcePath": "world-zero/art/scree_fletch_bow/manual_source.json",
+  "baseSourceSHA256": "6cebc863b72b51d4ed04b9c3690f6f03e331dee2ae15f1932930d441684308e7",
+  "observation": "Old chunky brown shortbow was hard to tell apart from Canopy Recurve. Revised proportion extends height 12%, reduces depth by 31%, and moves cool mineral laminate to both limb tips. The bend still reads as belonging to the same bow family, not radical differentiation. Static upright rest, no draw-animation or native check.",
+  "proof": {
+    "single": {
+      "legalElementAngles": [
+        -45,
+        -22.5,
+        0,
+        22.5,
+        45
+      ],
+      "componentCuboids": [
+        20
+      ],
+      "apertureWitnessPoints": 36,
+      "cordWitnessPoints": 7,
+      "workingGroundedDrawVerified": false,
+      "schema": "origins/scree-fletch-bow-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "151782a20947536daec9b965e55e61127762c4505be2d5b1673ebb1e8c7b8964",
+      "spriteRGBA": "71890a88ab8bd5592308d7ad8c5d0968cfe2cf962f7d92b0802d44c543cffce3",
+      "uvFacesVerified": 120,
+      "modelJsonSha256": "a863bf01484ed19d262e6c97d6066fc14f9994b59f186bda85163c4050af6156"
+    }
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "a863bf01484ed19d262e6c97d6066fc14f9994b59f186bda85163c4050af6156"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

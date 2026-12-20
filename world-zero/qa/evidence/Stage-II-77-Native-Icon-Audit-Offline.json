@@ -1,0 +1,1258 @@
+{
+  "scope": "77 exact current v0.22 candidates verified from source at native size and matched light/dark backgrounds. No claim of user approval, in-game check, activation, wearable layer, or rendering of held meshes. Six disconnected silhouettes are visibly paired designs. None touch a canvas edge.",
+  "sourceAuditCommit": "6c48ca7",
+  "holds": {
+    "F058": "Original reads like opera goggles on a stick; redraw uses a brass rim and a clear single glass disc with paired internal lobes.",
+    "F046": "Original reads like a flat grey rock; redraw has three protruding knuckle crowns and a brown hand-loop with an aperture.",
+    "F034": "Original reads like a barcode or furnace face; redraw has two offset guides and a copper sliding collar, but may still read as hardware.",
+    "F021": "Comb rather than hinged spike rail.",
+    "F019": "V2 hook and loop obscure bracer form.",
+    "F018": "Crown or curved grabber rather than glass prism.",
+    "F043": "Faceted puck rather than globe.",
+    "F057": "Bottle rather than hanging censer, especially dark.",
+    "F077": "Grey lump or ring rather than tool with mesh.",
+    "F085": "Small calipers or glyph; jaw contour remains weak."
+  },
+  "inventory": [
+    {
+      "id": "F014",
+      "name": "Wickglass Lantern",
+      "path": "wickglass_lantern.py",
+      "n": 16,
+      "opaque": 113,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "sha256": "e4b053c8d5054a5adca77fc0cd64ab9ecdd8edd6f5b9d6cdb979fb8d0998facc"
+    },
+    {
+      "id": "F015",
+      "name": "Hushbead Choker",
+      "path": "hushbead_choker.py",
+      "n": 16,
+      "opaque": 94,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "sha256": "78d369d12815d356a40604e2caa91fedcd202a7cb8fd0917fbd0ee9bfa85ddee"
+    },
+    {
+      "id": "F016",
+      "name": "Ribshell Buckler",
+      "path": "ribshell_buckler.py",
+      "n": 16,
+      "opaque": 107,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        15,
+        15
+      ],
+      "sha256": "a048b46d987a7c5de8cb6641eba94902d8c424b2ca5f71f3c2755278374160e6"
+    },
+    {
+      "id": "F017",
+      "name": "Breakwater Treads",
+      "path": "breakwater_treads.py",
+      "n": 16,
+      "opaque": 114,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        15,
+        15
+      ],
+      "sha256": "e7d36e78b6d098c8d79f52a834a8ab5d754bc96b3b695b95c4563a1855706c5f"
+    },
+    {
+      "id": "F018",
+      "name": "Concord Prism",
+      "path": "concord_prism.py",
+      "n": 16,
+      "opaque": 105,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        15,
+        15
+      ],
+      "sha256": "1ce49c57a0cc8de2c6ff5f12eea88bf1db1bbe69d4f67cf165458cea64f1349f"
+    },
+    {
+      "id": "F019",
+      "name": "Cliffhook Bracers",
+      "path": "world-zero/art/early_relic_silhouettes_v2/manual_pixels.json",
+      "n": 16,
+      "opaque": 75,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        13,
+        13
+      ],
+      "sha256": "0528ab6b2412f77d33a3431e603ea7984a93f3fe198da2645cf8cfeba602f72b"
+    },
+    {
+      "id": "F020",
+      "name": "Floebraid Mantle",
+      "path": "world-zero/art/floebraid_mantle/manual_source.json",
+      "n": 16,
+      "opaque": 114,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        15,
+        15
+      ],
+      "sha256": "88a9b4e590f42cc44bfb770bb24052387e9b229324b19fbaea1c4100843b20de"
+    },
+    {
+      "id": "F021",
+      "name": "Hinged Spike Rail",
+      "path": "world-zero/art/hinged_spike_rail/manual_source.json",
+      "n": 16,
+      "opaque": 75,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        14,
+        13
+      ],
+      "sha256": "52e50c512bc7aebece7ef6c3ae1e7134f5b44d789da59585edbff34bd2402489"
+    },
+    {
+      "id": "F022",
+      "name": "Rimeclaw Wraps",
+      "path": "world-zero/art/rimeclaw_wraps/manual_source.json",
+      "n": 16,
+      "opaque": 97,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "sha256": "7c8a15695f55cf3370806f97ae85f71a2a5e3e9cb5548b64e6db54a4e19254d4"
+    },
+    {
+      "id": "F023",
+      "name": "Reed Loom Focus",
+      "path": "world-zero/art/early_relic_silhouettes_v2/manual_pixels.json",
+      "n": 16,
+      "opaque": 103,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        15
+      ],
+      "sha256": "c651019de7aad5ab432a587133d70713dde208bb8bb666a2f643b4562516ae0f"
+    },
+    {
+      "id": "F024",
+      "name": "Hollowstone Focus",
+      "path": "world-zero/art/hollowstone_focus/manual_source.json",
+      "n": 16,
+      "opaque": 101,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "sha256": "5febb17b695d619f475b346c08f0c0ceb415dcde5186aca1e0bad63c36132f4f"
+    },
+    {
+      "id": "F025",
+      "name": "Roundwood Harness",
+      "path": "world-zero/art/roundwood_harness/manual_source.json",
+      "n": 16,
+      "opaque": 117,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "sha256": "55ae1b708a2fd5734a4619e8f860e97741fac214b1524ea9a8ea6abfa84e7a84"
+    },
+    {
+      "id": "F026",
+      "name": "Riverhull Shield",
+      "path": "world-zero/art/riverhull_shield/manual_source.json",
+      "n": 16,
+      "opaque": 127,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        13
+      ],
+      "sha256": "4d4d34ad22dbd74a5bfdbcb4554c732d758782cb996b72f0a7474f105ec33800"
+    },
+    {
+      "id": "F027",
+      "name": "Flockfork Sight",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 71,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        12
+      ],
+      "sha256": "dbb97c19b3a39258e802b61bf3e7d6caf19c7a34d93d00af56e454e2cb04c6be"
+    },
+    {
+      "id": "F028",
+      "name": "Trackplate Greaves",
+      "path": "trackplate_greaves/trackplate_greaves_source.json",
+      "n": 32,
+      "opaque": 584,
+      "components": 1,
+      "bbox": [
+        3,
+        2,
+        31,
+        30
+      ],
+      "sha256": "9a9fca3b3ee67ae6cd6237f17fae8f8f77dd25d9c2c38d943e9e5b1c84859eba"
+    },
+    {
+      "id": "F029",
+      "name": "Fortune Mosaic",
+      "path": "world-zero/art/fortune_mosaic/manual_source.json",
+      "n": 16,
+      "opaque": 115,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        15,
+        13
+      ],
+      "sha256": "cc0e995d97877347bcd93e806c0b007ab769b1e786ff39adcea26130b9d63134"
+    },
+    {
+      "id": "F030",
+      "name": "Rimeglass Nozzle",
+      "path": "world-zero/art/rimeglass_nozzle_editable/rimeglass_nozzle_source.json",
+      "n": 16,
+      "opaque": 96,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "sha256": "b55cbbb7ba098ef3211fa40c8ae28ff6bfb89aa22464e219ef76705607fa4995"
+    },
+    {
+      "id": "F031",
+      "name": "Falsegrain Clasp",
+      "path": "world-zero/art/falsegrain_clasp/manual_source.json",
+      "n": 16,
+      "opaque": 79,
+      "components": 1,
+      "bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "sha256": "4e23c1e44bf9e40ff03c89f78bdf327cb571d677c561976c7ceb777c589333a5"
+    },
+    {
+      "id": "F032",
+      "name": "Sounding Fletch",
+      "path": "world-zero/art/sounding_fletch/manual_source.json",
+      "n": 16,
+      "opaque": 64,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        13
+      ],
+      "sha256": "485ac6e8d46e72701fdb8d9b772443bf660c1f77c8fcfca5d538ceb4e0914569"
+    },
+    {
+      "id": "F033",
+      "name": "Riveted Oreguard",
+      "path": "riveted_oreguard/riveted_oreguard_source.json",
+      "n": 32,
+      "opaque": 596,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        31,
+        31
+      ],
+      "sha256": "812964585839c61ab5466b266122fd2d8602b445f7bb6084d5b50f3d1c3f2ce3"
+    },
+    {
+      "id": "F034",
+      "name": "Lode Slider",
+      "path": "world-zero/art/lode_slider/manual_source.json",
+      "n": 16,
+      "opaque": 85,
+      "components": 1,
+      "bbox": [
+        1,
+        4,
+        14,
+        11
+      ],
+      "sha256": "dd6bef9e98b2fad9895512c976df178c77aa26d4d5d6899195634c952b005353"
+    },
+    {
+      "id": "F035",
+      "name": "Dewcup Brooch",
+      "path": "world-zero/art/dewcup_brooch/dewcup_brooch_source.json",
+      "n": 16,
+      "opaque": 94,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "sha256": "66af3fafa0dfe15f53fa7e3d9f4f75e45b712d9621ec6419c9331877dfa24453"
+    },
+    {
+      "id": "F036",
+      "name": "Seedline Crook",
+      "path": "world-zero/art/seedline_crook/manual_source.json",
+      "n": 16,
+      "opaque": 58,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        15
+      ],
+      "sha256": "1314c9981ca60e4a7d0da90b7a40c6ce62eff7b359a6de95be08973c60a2c69d"
+    },
+    {
+      "id": "F037",
+      "name": "Spoolgrip Bracer",
+      "path": "world-zero/art/spoolgrip_bracer/manual_source.json",
+      "n": 16,
+      "opaque": 77,
+      "components": 1,
+      "bbox": [
+        2,
+        3,
+        13,
+        12
+      ],
+      "sha256": "d044b4935b1bc0e81db2478fbb63a2b165b1e1ed9f122f35e95894ec02ba7839"
+    },
+    {
+      "id": "F038",
+      "name": "Herbal Wind Fan",
+      "path": "world-zero/art/herbal_fan_inventory_v2/manual_source.json",
+      "n": 16,
+      "opaque": 87,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "sha256": "8bab324d44c877b10cd92c5e38cca05655aa4895abae93d7a91d376f7b8c91a3"
+    },
+    {
+      "id": "F039",
+      "name": "Reedseal Gauntlets",
+      "path": "world-zero/art/reedseal_gauntlets/manual_source.json",
+      "n": 16,
+      "opaque": 108,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "sha256": "be1ee048453bde2c9e1cb87efbf3c37c27f853e18bb3ccf8bb158899722623f1"
+    },
+    {
+      "id": "F040",
+      "name": "Drift Reed Bow",
+      "path": "world-zero/art/drift_reed_bow/manual_source.json",
+      "n": 16,
+      "opaque": 71,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        15,
+        15
+      ],
+      "sha256": "e5de7a17e8148ff789f56b7da51a4efbe61bcf4cfbc006028bad10ac11a735ad"
+    },
+    {
+      "id": "F041",
+      "name": "Sentry Eye Torque",
+      "path": "world-zero/art/sentry_eye_torque/manual_source.json",
+      "n": 16,
+      "opaque": 77,
+      "components": 1,
+      "bbox": [
+        2,
+        3,
+        15,
+        15
+      ],
+      "sha256": "6a673b1ce850b0c8d5d5b7f821d9e80ffab4092bb9a690ae314c18fafa0b073d"
+    },
+    {
+      "id": "F042",
+      "name": "Crosswind Anklets",
+      "path": "world-zero/art/crag_crosswind_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 86,
+      "components": 2,
+      "bbox": [
+        1,
+        2,
+        15,
+        12
+      ],
+      "sha256": "72097ce0e055558b8936389c84d60fc2ccfd432a3bc475f34e1a5a1bf9b364fa"
+    },
+    {
+      "id": "F043",
+      "name": "Smokeglass Globe",
+      "path": "world-zero/art/smokeglass_globe/manual_source.json",
+      "n": 16,
+      "opaque": 88,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "sha256": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611"
+    },
+    {
+      "id": "F044",
+      "name": "Spool Talons",
+      "path": "world-zero/art/spool_talons/manual_source.json",
+      "n": 16,
+      "opaque": 102,
+      "components": 2,
+      "bbox": [
+        1,
+        1,
+        15,
+        13
+      ],
+      "sha256": "1f1b8a7b3d23ef8fbb195eab750594ed77db3ff3f332be266b0bd1e173bb8355"
+    },
+    {
+      "id": "F045",
+      "name": "Floatleaf Ladle",
+      "path": "world-zero/art/floatleaf_ladle/manual_source.json",
+      "n": 16,
+      "opaque": 74,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "sha256": "96b94e8903169af4412249d1ad597de992a301ca7567ca356f18535934b308cd"
+    },
+    {
+      "id": "F046",
+      "name": "Quarry Knuckles",
+      "path": "world-zero/art/quarry_knuckles/manual_source.json",
+      "n": 16,
+      "opaque": 94,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "sha256": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f"
+    },
+    {
+      "id": "F047",
+      "name": "Bipolar Fork",
+      "path": "world-zero/art/bipolar_fork/manual_source.json",
+      "n": 16,
+      "opaque": 62,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "sha256": "7ce1aec9a77b533c2c7f1d0449c930396161daf44a53cd1c87657624deaffcb3"
+    },
+    {
+      "id": "F048",
+      "name": "Fleece Grounder",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 126,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        14
+      ],
+      "sha256": "5713c163910c5cf901592641fbfa55c747da390e63244fd34b31c3c40d503523"
+    },
+    {
+      "id": "F049",
+      "name": "Spore Mortar",
+      "path": "world-zero/art/spore_mortar/manual_source.json",
+      "n": 16,
+      "opaque": 102,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        15,
+        13
+      ],
+      "sha256": "f86d9b905af461f7dc0847e9b6290b879a95fe5301637b0e4b9b0d000ecae911"
+    },
+    {
+      "id": "F050",
+      "name": "Sparkwell Cap",
+      "path": "world-zero/art/sparkwell_cap/manual_source.json",
+      "n": 16,
+      "opaque": 92,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        13,
+        12
+      ],
+      "sha256": "3c8e455dae97d6ea3e78d9bf94176535f73709e61b8b48f66db7f1fc983bfbf6"
+    },
+    {
+      "id": "F051",
+      "name": "Pulsebound Wraps",
+      "path": "world-zero/art/pulsebound_wraps/manual_source.json",
+      "n": 16,
+      "opaque": 98,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "sha256": "be09890ba0557cbdc07d9372b3303148c5adef1c6f533a5bdd0a74fd56e88b1d"
+    },
+    {
+      "id": "F052",
+      "name": "Briar Crest",
+      "path": "world-zero/art/briar_crest/manual_source.json",
+      "n": 16,
+      "opaque": 80,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        13,
+        13
+      ],
+      "sha256": "2729ab9c9e7310abe1b384b226a212df50b24ab2dea2eeb70052b3b27ac188d4"
+    },
+    {
+      "id": "F053",
+      "name": "Canopy Recurve",
+      "path": "world-zero/art/canopy_recurve/manual_source.json",
+      "n": 16,
+      "opaque": 58,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        14
+      ],
+      "sha256": "eb656ec69f583d4a67897449976609b045a82943db6d7ef7ef82bf0e5e3b8425"
+    },
+    {
+      "id": "F054",
+      "name": "Mantid Sickles",
+      "path": "world-zero/art/mantid_sickles/manual_source.json",
+      "n": 16,
+      "opaque": 103,
+      "components": 2,
+      "bbox": [
+        2,
+        1,
+        15,
+        15
+      ],
+      "sha256": "05ed0e5f4a3f5b3fc1014c1b430d27a20076f497e2b9e4e7076ef4c6f1364439"
+    },
+    {
+      "id": "F055",
+      "name": "Foldleaf Buckler",
+      "path": "world-zero/art/foldleaf_buckler/manual_source.json",
+      "n": 16,
+      "opaque": 108,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "sha256": "94671e1679d6795a1869b6b7f8c043ffe063294237eafd104fca39edb1111950"
+    },
+    {
+      "id": "F056",
+      "name": "Forkflash Claws",
+      "path": "world-zero/art/forkflash_claws/manual_source.json",
+      "n": 16,
+      "opaque": 69,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "sha256": "f1174f239f2eeb538470337291ba427b0961cc5a63c874aecc9fbd34690fca5b"
+    },
+    {
+      "id": "F057",
+      "name": "Silt Gill Censer",
+      "path": "world-zero/art/silt_gill_censer/manual_source.json",
+      "n": 16,
+      "opaque": 77,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "sha256": "be64783df2837c9b5ee02ad5b4d15a4f2dc3a03be5f47a09d12340e31ae280d0"
+    },
+    {
+      "id": "F058",
+      "name": "Mitosis Lens",
+      "path": "world-zero/art/mitosis_lens/manual_source.json",
+      "n": 16,
+      "opaque": 79,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "sha256": "ef14aa544e4d6a9fc15418146f1c9dc8325d807b6e503ebf430ac0d38bfd5506"
+    },
+    {
+      "id": "F059",
+      "name": "Scree Fletch Bow",
+      "path": "world-zero/art/scree_fletch_bow/manual_source.json",
+      "n": 16,
+      "opaque": 64,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "sha256": "71890a88ab8bd5592308d7ad8c5d0968cfe2cf962f7d92b0802d44c543cffce3"
+    },
+    {
+      "id": "F060",
+      "name": "Forktail Knives",
+      "path": "world-zero/art/forktail_knives/manual_source.json",
+      "n": 16,
+      "opaque": 86,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "sha256": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad"
+    },
+    {
+      "id": "F061",
+      "name": "Riverbed Carapace",
+      "path": "world-zero/art/riverbed_twinpit_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 120,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "sha256": "eae78f6871dd4f59dd29f06e281cd07d459f1a5e5aa8e3a969f8784ba5ff34a2"
+    },
+    {
+      "id": "F062",
+      "name": "Canopy Lancet",
+      "path": "world-zero/art/canopy_lancet/manual_source.json",
+      "n": 16,
+      "opaque": 60,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "sha256": "8f568271d8c4813ef5bab189ff0f17321fb957e3e55232afa58348f5b20f1f9b"
+    },
+    {
+      "id": "F063",
+      "name": "Renewal Axe",
+      "path": "world-zero/art/renewal_axe/manual_source.json",
+      "n": 16,
+      "opaque": 86,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "sha256": "941c2bcf2c5b5a6ff13c3cc7ea8268530ce444e23681953ca0df5686cb2ae57c"
+    },
+    {
+      "id": "F064",
+      "name": "Crag Crest Helm",
+      "path": "world-zero/art/crag_crosswind_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 116,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "sha256": "f73914859cd851efc87d4237b139723cf42721173ee06ed60132187bc71d0fd6"
+    },
+    {
+      "id": "F065",
+      "name": "Cinderrail Focus",
+      "path": "world-zero/art/cinderrail_focus/manual_source.json",
+      "n": 16,
+      "opaque": 79,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "sha256": "c6dc8fe443e2fb0bd56ce5ee3747022feab760f2e434974e2de26e3388dd31f2"
+    },
+    {
+      "id": "F066",
+      "name": "Twinpit Brooch",
+      "path": "world-zero/art/riverbed_twinpit_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 85,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        14,
+        13
+      ],
+      "sha256": "f9086b90f918948b7188714432d6eb65f2e6c43bd46abd33c1de02c45dcc0826"
+    },
+    {
+      "id": "F067",
+      "name": "Smolder Weave",
+      "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 105,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "sha256": "479b6363746b49d89d0803687c11df1d14c71fe9bc2f59c46b4f97cc72f2f2ae"
+    },
+    {
+      "id": "F068",
+      "name": "Hewjaw Cestus",
+      "path": "world-zero/art/hewjaw_cestus/manual_source.json",
+      "n": 16,
+      "opaque": 104,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "sha256": "a152f4cf6ffc412604fb48f4cc912f82d68b0e65d1bfa51921b526f160bd86db"
+    },
+    {
+      "id": "F069",
+      "name": "Hewn Shelter",
+      "path": "world-zero/art/hewn_shelter/manual_source.json",
+      "n": 16,
+      "opaque": 115,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "sha256": "61ece180c45f8155e388db5601feab3ae8b48d1c289ff69cc765c8c1ce448abe"
+    },
+    {
+      "id": "F070",
+      "name": "Adderline Sash",
+      "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 76,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        13,
+        14
+      ],
+      "sha256": "3bc8200464923b0e6f42ff53f0780caf59e134b7a4f3eded21b3c48d7ce24208"
+    },
+    {
+      "id": "F071",
+      "name": "Hearthreed Mouthpiece",
+      "path": "world-zero/art/hearthreed_mouthpiece/manual_source.json",
+      "n": 16,
+      "opaque": 75,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        14,
+        12
+      ],
+      "sha256": "d7eed10f7fe4d77868ca6948797f9220c4fdd6afcddbf8afd2b2806570774b49"
+    },
+    {
+      "id": "F072",
+      "name": "Faultline Spurs",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 104,
+      "components": 2,
+      "bbox": [
+        1,
+        2,
+        15,
+        14
+      ],
+      "sha256": "e4d207391608b0944e771ce606ae6f55c3ae3bdb6441664345fca55eb7674198"
+    },
+    {
+      "id": "F073",
+      "name": "Scentglass Visor",
+      "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+      "n": 16,
+      "opaque": 71,
+      "components": 1,
+      "bbox": [
+        1,
+        4,
+        14,
+        12
+      ],
+      "sha256": "a7d45ed1260683672e42a75278eb19a4468d8c18bb8ff66de11a5215f799e29a"
+    },
+    {
+      "id": "F074",
+      "name": "Pebblekeeper Satchel",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 137,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        14
+      ],
+      "sha256": "e736f226ab009b43452effcf13151d0e815115a3ca2363c46ed7331e4b095fae"
+    },
+    {
+      "id": "F075",
+      "name": "Pursuit Horn",
+      "path": "pursuit_horn/pursuit_horn_java_source.json",
+      "n": 32,
+      "opaque": 424,
+      "components": 1,
+      "bbox": [
+        3,
+        3,
+        31,
+        31
+      ],
+      "sha256": "1506a6363c70ffc211d30ae4e7c20108b5c33ab02e40f7338983b43135dee82b"
+    },
+    {
+      "id": "F076",
+      "name": "Strata Ram",
+      "path": "world-zero/art/strata_ram/manual_source.json",
+      "n": 16,
+      "opaque": 94,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "sha256": "43110fac07581256c69664be87bb85a516cec7a6a9f04d9e3f53d3c4d9bb6edc"
+    },
+    {
+      "id": "F077",
+      "name": "Brine Sifter",
+      "path": "world-zero/art/brine_sifter/manual_source.json",
+      "n": 16,
+      "opaque": 94,
+      "components": 1,
+      "bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "sha256": "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61"
+    },
+    {
+      "id": "F078",
+      "name": "Basalt Bellows",
+      "path": "world-zero/art/basalt_bellows/manual_source.json",
+      "n": 16,
+      "opaque": 104,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        15,
+        14
+      ],
+      "sha256": "9301afc62af8c84af3766294cd388342be04447ef201945dade4f00d9fabe273"
+    },
+    {
+      "id": "F079",
+      "name": "Sunleaf Cowl",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 129,
+      "components": 1,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "sha256": "6dec6e1e2e6a5479902561f485b4a79e20fc099c83047134688c47134184b43f"
+    },
+    {
+      "id": "F080",
+      "name": "Cinder Cleats",
+      "path": "world-zero/art/cinder_cleats/manual_source.json",
+      "n": 16,
+      "opaque": 93,
+      "components": 2,
+      "bbox": [
+        1,
+        2,
+        14,
+        13
+      ],
+      "sha256": "834eceb544e5dee285e6630aba502e3bb5be366ca6269bbd066b347a019f7ff8"
+    },
+    {
+      "id": "F081",
+      "name": "Quarry Gorget",
+      "path": "world-zero/art/late_signature_inventory/manual_source.json",
+      "n": 16,
+      "opaque": 119,
+      "components": 1,
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "sha256": "73f9a6a1e3dc494bea0944b1cb4d76e89df05372e3e33dc157e324457fe6035a"
+    },
+    {
+      "id": "F082",
+      "name": "Duneglass Goggles",
+      "path": "world-zero/art/moltres_signature_wearables/manual_pixels.json",
+      "n": 16,
+      "opaque": 66,
+      "components": 1,
+      "bbox": [
+        1,
+        6,
+        15,
+        12
+      ],
+      "sha256": "04bb2102af9472619fbd0a7a63bac57c7b352536e01bc626435bf63ea1684695"
+    },
+    {
+      "id": "F083",
+      "name": "Spinefold Cuirass",
+      "path": "world-zero/art/moltres_signature_wearables/manual_pixels.json",
+      "n": 16,
+      "opaque": 128,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        15,
+        14
+      ],
+      "sha256": "6e5ddb325204d9aa74218350c204097d733b1900a023979f249cab7da42948bc"
+    },
+    {
+      "id": "F084",
+      "name": "Kindle Greaves",
+      "path": "world-zero/art/kindle_greaves/manual_source.json",
+      "n": 16,
+      "opaque": 92,
+      "components": 2,
+      "bbox": [
+        1,
+        2,
+        14,
+        13
+      ],
+      "sha256": "f7daafb5a2b35296cf89c202ef9ff5816c5f0c96d30547a96e2cd29710b6be16"
+    },
+    {
+      "id": "F085",
+      "name": "Surveyor's Jaw",
+      "path": "world-zero/art/surveyors_jaw/manual_source.json",
+      "n": 16,
+      "opaque": 103,
+      "components": 1,
+      "bbox": [
+        1,
+        2,
+        15,
+        14
+      ],
+      "sha256": "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6"
+    },
+    {
+      "id": "F086",
+      "name": "Saffron Shutter",
+      "path": "world-zero/art/saffron_shutter/manual_source.json",
+      "n": 16,
+      "opaque": 82,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        12
+      ],
+      "sha256": "8d5669614645f455816b4ec5fcebc8fe57a45a9fe3df5f92ad64c4f213c3c0d3"
+    },
+    {
+      "id": "F087",
+      "name": "Pilgrim Spore Tin",
+      "path": "world-zero/art/pilgrim_spore_tin/manual_source.json",
+      "n": 16,
+      "opaque": 108,
+      "components": 1,
+      "bbox": [
+        2,
+        3,
+        14,
+        14
+      ],
+      "sha256": "20a8084d1c5c3fe917661904aee0133aad7a0117c9d5b19a4cbb883f0fd926d4"
+    },
+    {
+      "id": "F088",
+      "name": "Whorl-Knot Sash",
+      "path": "world-zero/art/river_fault_signature_wearables/manual_pixels.json",
+      "n": 16,
+      "opaque": 92,
+      "components": 1,
+      "bbox": [
+        1,
+        3,
+        15,
+        14
+      ],
+      "sha256": "e8c102730b73f876a891a3bda7330c808074d458c4e192e27862c9dc4e7da853"
+    },
+    {
+      "id": "F089",
+      "name": "Faultline Chain",
+      "path": "world-zero/art/river_fault_signature_wearables/manual_pixels.json",
+      "n": 16,
+      "opaque": 56,
+      "components": 1,
+      "bbox": [
+        3,
+        2,
+        11,
+        15
+      ],
+      "sha256": "666a6100255a4cd394e26b01f5cfe2973dea65018ab0fdf15413c2253f1fbeb1"
+    },
+    {
+      "id": "F090",
+      "name": "Plumbhook",
+      "path": "world-zero/art/plumbhook/manual_source.json",
+      "n": 16,
+      "opaque": 68,
+      "components": 1,
+      "bbox": [
+        2,
+        2,
+        13,
+        15
+      ],
+      "sha256": "dcb34b405483883642244f0b31f9d3258a244ee054bb0ede7b7a8d9e015bed1b"
+    }
+  ],
+  "redraws": [
+    {
+      "id": "F034",
+      "name": "Lode Slider",
+      "existing": "world-zero/art/lode_slider/manual_source.json",
+      "before": {
+        "opaque": 85,
+        "components": 1,
+        "bbox": [
+          1,
+          4,
+          14,
+          11
+        ],
+        "sha256": "dd6bef9e98b2fad9895512c976df178c77aa26d4d5d6899195634c952b005353"
+      },
+      "after": {
+        "opaque": 71,
+        "components": 1,
+        "bbox": [
+          2,
+          4,
+          14,
+          13
+        ],
+        "sha256": "6a2b56406ee7a0b378ae2addebc18289b58e7f9e686154cfa65ba629bc5d7cc0"
+      }
+    },
+    {
+      "id": "F046",
+      "name": "Quarry Knuckles",
+      "existing": "world-zero/art/quarry_knuckles/manual_source.json",
+      "before": {
+        "opaque": 94,
+        "components": 1,
+        "bbox": [
+          2,
+          2,
+          13,
+          13
+        ],
+        "sha256": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f"
+      },
+      "after": {
+        "opaque": 111,
+        "components": 1,
+        "bbox": [
+          2,
+          2,
+          15,
+          14
+        ],
+        "sha256": "ce46b008104236c06435cdc35d7854508e874b9a277c325964fc48fddfd8666c"
+      }
+    },
+    {
+      "id": "F058",
+      "name": "Mitosis Lens",
+      "existing": "world-zero/art/mitosis_lens/manual_source.json",
+      "before": {
+        "opaque": 79,
+        "components": 1,
+        "bbox": [
+          1,
+          2,
+          13,
+          14
+        ],
+        "sha256": "ef14aa544e4d6a9fc15418146f1c9dc8325d807b6e503ebf430ac0d38bfd5506"
+      },
+      "after": {
+        "opaque": 104,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "sha256": "2296e6e2137bb562bbb59488c9b2c062e97c33dc67bc86431e88472c479e455f"
+      }
+    }
+  ],
+  "nativeClient": false,
+  "runtimeChanged": false
+}

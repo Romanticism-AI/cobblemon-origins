@@ -1,0 +1,38 @@
+{
+  "scope": "Unbound virtual item art. No mount, no game semantics, no Minecraft native client or parser validation.",
+  "baseSourcePath": "world-zero/art/hollowstone_focus/manual_source.json",
+  "baseSourceSHA256": "9426db3158355ed609aab0756afa222abd511775943d9767b764212699c26c36",
+  "observation": "Old oversized V reads as a chair. Revised mineral form centered on a real see-through pocket, with snow tucked under the aperture (60 air checks). Cramped at 1x, but materially stronger; inventory icon was not changed.",
+  "proof": {
+    "single": {
+      "legalElementAngles": [
+        -45,
+        -22.5,
+        0,
+        45
+      ],
+      "componentCuboids": [
+        18
+      ],
+      "throughPocketWitnessPoints": 60,
+      "workingShelterTurnVerified": false,
+      "schema": "origins/hollowstone-focus-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "e92b6c8ff52394e1e313f4815fd79abbe1e4a540d7842e5c953643116fb79bcd",
+      "spriteRGBA": "5febb17b695d619f475b346c08f0c0ceb415dcde5186aca1e0bad63c36132f4f",
+      "uvFacesVerified": 108,
+      "modelJsonSha256": "7d46eef078fc3b43064478389504dc4a129922783fc8f800ac4938dfce1e9008"
+    }
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "7d46eef078fc3b43064478389504dc4a129922783fc8f800ac4938dfce1e9008"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

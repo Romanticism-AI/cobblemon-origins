@@ -111,6 +111,10 @@ final class RushwaterNativePursuit {
         finally{preparing=false;}
     }
     private static void events(){
+        ServerTickEvents.START_WORLD_TICK.register(w->{
+            var self=ACTIVE.get();
+            if(self!=null&&self.world==w&&self.server.method_18854())self.beforeMovement();
+        });
         ServerTickEvents.END_SERVER_TICK.register(s->{
             var self=ACTIVE.get();if(self!=null&&self.server==s&&s.method_18854())self.tick();
         });
@@ -186,7 +190,7 @@ final class RushwaterNativePursuit {
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
         finally{checking=false;}
     }
-    private static boolean runtime(MinecraftServer s,class_3218 w){
+    static boolean runtime(MinecraftServer s,class_3218 w){
         if(!s.method_18854()||!(s instanceof class_3176 d)||!s.method_3860()||!s.method_3828()||s.method_3724()
             ||!s.method_43500()||s.method_30002()!=w||w.method_8503()!=s||!w.method_27983().equals(class_1937.field_25179))return false;
         var cfg=d.method_16705();
@@ -194,7 +198,7 @@ final class RushwaterNativePursuit {
             &&!cfg.field_44985&&"127.0.0.1".equals(cfg.field_16829)&&"127.0.0.1".equals(s.method_3819())
             &&"ORIGINS-Private-Rehearsal".equals(cfg.field_16820)&&s.method_3760().method_14614();
     }
-    private static boolean securePlayer(MinecraftServer s,class_3218 w,class_3222 a,class_3244 h,class_2535 c,class_7822 signed){
+    static boolean securePlayer(MinecraftServer s,class_3218 w,class_3222 a,class_3244 h,class_2535 c,class_7822 signed){
         if(h==null||c==null||signed==null||signed.method_51466()||!id(signed.comp_1085())||a.field_13987!=h
             ||h.method_32311()!=a||a.method_45163()!=signed||a.method_37908()!=w||a.method_31481()||!a.method_5805()
             ||a.field_13974.method_14257()!=class_1934.field_9216||PlayerExtensionsKt.isInBattle(a)
@@ -204,7 +208,7 @@ final class RushwaterNativePursuit {
             &&mgr.method_14587(profile)&&!mgr.method_14569(profile)
             &&peer instanceof InetSocketAddress ip&&ip.getAddress()!=null&&ip.getAddress().isLoopbackAddress();
     }
-    private static boolean original(class_3218 w,PokemonEntity bird){
+    static boolean original(class_3218 w,PokemonEntity bird){
         var p=bird.getPokemon();
         return bird.method_37908()==w&&w.method_14190(bird.method_5667())==bird&&!bird.method_31481()&&bird.method_5805()
             &&bird.getBattleId()==null&&!bird.isBattling()&&!bird.isBattleClone()&&p!=null&&!p.isBattleClone()
@@ -213,7 +217,7 @@ final class RushwaterNativePursuit {
             &&p.getSpecies()!=null&&p.getForm()==p.getSpecies().getStandardForm()
             &&"cobblemon:spearow".equals(p.getSpecies().getResourceIdentifier().toString());
     }
-    private static boolean versions(){
+    static boolean versions(){
         return mod("minecraft","1.21.1")&&mod("fabricloader","0.20.1")
             &&mod("fabric-api","0.116.19+1.21.1")&&mod("cobblemon","1.8.4+1.21.1");
     }
@@ -227,11 +231,11 @@ final class RushwaterNativePursuit {
         boolean near=territorial(p)&&territorial(b)&&actor.method_24828()&&bird.method_24828()&&bird.method_5968()==null;
         return new Frame(tick,near,near&&actor.method_6057(bird)&&bird.method_6057(actor),p,b);
     }
-    private static boolean exactBankLoaded(class_3218 w){
+    static boolean exactBankLoaded(class_3218 w){
         for(int x=MIN_X;x<=MAX_X;x++)for(int z=MIN_Z;z<=MAX_Z;z++)if(!dry(w,new Cell(x,z)))return false;
         return true;
     }
-    private static boolean dry(class_3218 w,Cell cell){
+    static boolean dry(class_3218 w,Cell cell){
         int x=cell.x(),z=cell.z();
         if(!cell.inside()||!w.method_8398().method_12123(x>>4,z>>4))return false;
         var floor=w.method_8320(new class_2338(x,Y-1,z)).method_26204();
@@ -255,6 +259,27 @@ final class RushwaterNativePursuit {
         var x=new class_9(p.x(),Y,p.z());
         x.field_41=class_7.field_12; // WALKABLE; do not invoke Omni path search or a flying path type.
         return x;
+    }
+    private void beforeMovement(){
+        var own=flight;
+        if(own==null)return;
+        if(checking||writing||cleaning){close();return;}
+        try{
+            int now=server.method_3780();
+            if(!current(now)){close();return;}
+            var nav=bird.getNavigation();
+            if(nav.method_6345()!=own.path()){
+                flight=null; // Another native owner replaced it; do not stop its route.
+                state.interruptedBeforeMovement(now);
+                return;
+            }
+            var observed=frame(now); // Already-native targets make frame.current false.
+            if(!state.keepBeforeMovement(observed,own.startTick())||nav.method_6357()
+                ||!safe(own.start(),own.end(),observed)){
+                state.interruptedBeforeMovement(now);
+                if(!releaseNavigation())close();
+            }
+        }catch(RuntimeException|LinkageError unavailable){close();}
     }
     private void tick(){
         if(!server.method_18854()||checking)return;

@@ -34,6 +34,19 @@ final class RushwaterTerritory {
         if(had)quietUntil=t+COOLDOWN;
         return had?Mode.RELEASE:Mode.IDLE;
     }
+    /** Recheck an in-flight step before the next world entity movement, not only after it. */
+    boolean keepBeforeMovement(Frame view,long started){
+        if(view==null)return false;
+        long t=view.tick;
+        if(t<0||t>Long.MAX_VALUE-COOLDOWN-HOLD)return false;
+        if(active&&t==seen+1&&started>=0&&started<t&&t-started<=10&&t<until&&contact(view))return true;
+        clear(t);
+        return false;
+    }
+    void interruptedBeforeMovement(long tick){
+        if(tick>=0&&tick<=Long.MAX_VALUE-COOLDOWN-HOLD)clear(tick);
+    }
+
     Mode tick(Frame view){
         if(view==null||view.tick<0||view.tick<seen||view.tick>Long.MAX_VALUE-COOLDOWN-HOLD)
             return Mode.IDLE;

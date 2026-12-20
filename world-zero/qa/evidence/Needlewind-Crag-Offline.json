@@ -1,0 +1,166 @@
+{
+  "actualHabitatDistances": {
+    "Iceglass Relay": 137,
+    "Stillwing Sanctuary": 3779,
+    "Whiteout Roost": 1676
+  },
+  "actualSignedRoadFeet": [
+    -1482,
+    126,
+    -1983
+  ],
+  "all42SignedDistancesPreserved": true,
+  "archive": "a8911937a8705db989511df42354720718a5a126b6f62b94db13716e94e80a1b",
+  "bedFeet": [
+    -1458,
+    136,
+    -1985
+  ],
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    67,
+    68,
+    99,
+    100,
+    101,
+    132,
+    133,
+    165
+  ],
+  "codec": "39656e4fc6026631fcc773708f3038ac09b62114bdee71275e765805780e92b3",
+  "firstScreenedRetreatStep": 4,
+  "matchedRidgeCueFeet": [
+    [
+      -1482,
+      126,
+      -1983
+    ],
+    [
+      -1478,
+      126,
+      -1977
+    ],
+    [
+      -1487,
+      125,
+      -1988
+    ],
+    [
+      -1491,
+      127,
+      -1994
+    ]
+  ],
+  "nativeChangedPackets": {
+    "chunks": 8,
+    "dryBlocks": 25130,
+    "sections": 25
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "8d3e495efcf75941212aa1a4a3b0b6cdaf4d97fc3a7fe7cd6d50cacf108f79ff",
+  "newColumns": 571,
+  "newDryBlocks": 14335,
+  "newLocalReachableStances": 423,
+  "newPackets": 0,
+  "newSeamFeet": [
+    -1469,
+    137,
+    -1995
+  ],
+  "oldLocalDistancesExact": 1716,
+  "oldNativeGroundContactColumns": 86,
+  "oldRegionSHA256": "c8fb7c1ae200e303215b26d352859fadde60e80d2c36f354e58bfd0e1a272c70",
+  "oldRimFeet": [
+    -1470,
+    137,
+    -1995
+  ],
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "proposal": "Needlewind Crag \u00b7 Rufflet F019 L7",
+  "refugeFeet": [
+    -1465,
+    136,
+    -1995
+  ],
+  "runtimeEnabled": false,
+  "screenedRetreatPath": [
+    [
+      -1458,
+      137,
+      -1990
+    ],
+    [
+      -1459,
+      136,
+      -1990
+    ],
+    [
+      -1460,
+      136,
+      -1990
+    ],
+    [
+      -1461,
+      136,
+      -1990
+    ],
+    [
+      -1462,
+      136,
+      -1990
+    ],
+    [
+      -1463,
+      136,
+      -1990
+    ],
+    [
+      -1464,
+      136,
+      -1990
+    ],
+    [
+      -1465,
+      136,
+      -1990
+    ],
+    [
+      -1465,
+      136,
+      -1991
+    ],
+    [
+      -1465,
+      136,
+      -1992
+    ],
+    [
+      -1465,
+      136,
+      -1993
+    ],
+    [
+      -1465,
+      136,
+      -1994
+    ],
+    [
+      -1465,
+      136,
+      -1995
+    ]
+  ],
+  "stockAfterSha256": "5a81c55cf4f1e2405e484bb4887b8455eb042eb77b844bcd8b179e1b1567f263",
+  "upperShoulderFeet": [
+    -1454,
+    135,
+    -1984
+  ],
+  "visualApproval": false,
+  "visualHold": "Peak visible but sparse angular stone with nearby blank cut-off.",
+  "watchFeet": [
+    -1458,
+    137,
+    -1990
+  ]
+}

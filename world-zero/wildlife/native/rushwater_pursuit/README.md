@@ -47,9 +47,59 @@ the candidate stops only its identical path on the still-original
 native specimen, never a replacement or a captured/battling Pokémon.
 An already lost or replaced path is dropped, not reclaimed.
 
+The pinned Fabric start-world callback runs before the world's entity
+iteration. In-flight paths recheck before that iteration: a newly
+acquired native target, lost sight, unsafe tread/occupancy, skipped
+tick, out-of-range participant, or expiry cancels only the path this
+candidate owns. A replacement path is left untouched. The end-tick
+check remains, but cannot restart a just interrupted path. This is
+not a guarantee about target changes that first arise inside entity
+iteration; it neither changes nor authorizes Cobblemon's combat AI.
+
+**Capability boundary:** the passive habitat cues expose sound,
+particles or voluntary movement; Swinub/Bergmite defensive candidates
+react without damage; Rushwater actively pursues an exact admitted
+player but neither targets combat nor attacks. None of those is
+evidence of an ordinary hostile live attack. There is no mounted
+independent host authorizing one in this candidate.
+
 The [offline receipt](../../../qa/evidence/Rushwater-Exact-Native-Pursuit-Offline.json)
 shows Java 21/pinned API compilation, typed refusal, source-terrain
 evidence and pure territory checks. It does not show an actual
 authenticated encounter, callback registration, in-game movement,
 damage, or a launched server. This source is not part of any
 normal bundle.
+
+## Separate contact-only melee candidate (OFF, not approved)
+
+The prior pursuit remains explicitly non-damaging. This separate
+candidate calls the real Minecraft 1.21.1 stock `mob_attack` damage
+path for the exact native Spearow against only its explicitly opted-in
+participant. It proposes **one raw damage point** per attempt: armor,
+other native mitigation, player immunity and Fabric damage hooks
+still decide the result. It is not a guaranteed one-health subtraction.
+
+The exact authentic signed population original, current issued
+Zapdos level 2–10 profile, realm, authenticated native Adventure
+session, independent melee approval, and archive/region are required
+from the missing private supervisor. It must independently verify
+the retained original in both the durable B journal and fleet fence,
+prevent simultaneous legacy/pursuit controllers, and retire on
+disconnect, unload, death, session replacement, or server stop.
+Nothing auto-arms, mounts, or registers a callback.
+
+An attempted strike requires eight continuous grounded mutual-sight
+ticks inside the **inner** bank (x 930.25–936.75, z 569.25–570.75,
+feet y 70), a horizontal range of 0.8–1.4 blocks, no existing native
+target or assigned navigator, and clean dry tuff with a 3×3 clear
+landing buffer around the player. The signed lookout x=925 and the
+bank margins cannot be hit, so walking away interrupts the windup
+without a chase. Nearby third-party living bodies veto the attempt;
+player health must be at least eight. There are at most two attempts
+per admitted window and a 60-tick shared in-instance cooldown (even
+if native immunity cancels damage); closing and rearming this
+candidate on the same JVM/server cannot reset the cooldown.
+The controller writes no target, path, explicit knockback, teleport,
+PvP, battle, inventory, capture, or rewards. Vanilla damage reactions
+are not suppressed. Offline tests check the source and bounds, not
+native damage, knockback, competing inputs or live combat balance.

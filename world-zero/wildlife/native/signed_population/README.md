@@ -130,3 +130,35 @@ re-entry cannot restore the expired controller. The ordinary
 lookout and signed cobblestone retreat are outside this contact
 boundary. The compiled source and offline geometry do not show a
 native player reaction or a game session.
+
+### Split-Ice Wash: voluntary Bergmite battle-start witness (OFF)
+
+This is a separate proposed observer for the existing ordinary
+Cobblemon challenge, not an encounter-start command. The released
+Fabric C2S dispatcher provides its actual context player to the
+pinned Cobblemon `ChallengeHandler`. The one wild branch first
+checks its normal range and battle eligibility, calls its own PvE
+builder, then dispatches `BattleStartResult.ifSuccessful`. The
+optional source-only Mixin redirects only that single success
+dispatch, invokes the original callback once, preserves return
+identity and native exceptions, and checks the authentic Fabric
+dispatcher/erased/typed handler stack. An unrelated global battle
+start event or a direct handler call is not enough. No descriptor,
+automatic registration or integration with the shipped pack exists.
+
+An independent private host would need to approve the exact Calving
+deployment/world and session, an issued Articuno level 6–10 player
+and an explicit challenge opt-in. The controller must hold the
+existing durable **B + fleet** original lock and excludes overlapping
+brace control. It recognizes only one currently registered singles
+PvW with the real admitted native player, the exact original
+uncatchable ownerless level-6 Bergmite on its signed bed, the actual
+selected native party lead, two exact actors, grounded dry mutual
+sight and the short contact range. The upper signed retreat does not
+qualify. None of those checks creates permission. One in-process
+evidence object can be taken once, no later than the following tick,
+while the same battle and exact native roster are still current.
+The host must close on disconnect, world/entity unload, expiry or
+stop; no such host is supplied and no battle was invoked. This is not
+a victory, contribution, reward, capture, damage or item-delivery
+receipt.

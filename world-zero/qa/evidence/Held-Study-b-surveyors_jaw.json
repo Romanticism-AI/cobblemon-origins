@@ -1,0 +1,31 @@
+{
+  "scope": "Unbound authored cuboid item art only.",
+  "baseSourcePath": "world-zero/art/surveyors_jaw/manual_source.json",
+  "baseSourceSHA256": "4930fefdf8e38e9742e684d316853f92c7bbb5d71b213179b8a10da4fa914fa0",
+  "observation": "Original could look like a cross or sword guard. Side-open crescent and its offset handle align with the alternate icon concept while the canonical icon stays unchanged. Fixed casts; no jaw movement/game claims.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "jawApertureWitnessPoints": 48,
+    "jawContactPads": 2,
+    "workingWideStakesVerified": false,
+    "schema": "origins/surveyors-jaw-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "9927fe8462bc0bd8df8aa5ccfd154eaacf53e16b0b7faf2b8c97c03f5b98e48f",
+    "spriteRGBA": "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "bc95f850b68ff005ac8cc3c6d781d9ae68bc5a3c5cd659325abe85f9acb860c8"
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "bc95f850b68ff005ac8cc3c6d781d9ae68bc5a3c5cd659325abe85f9acb860c8"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

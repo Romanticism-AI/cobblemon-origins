@@ -1,0 +1,64 @@
+{
+  "archive": "081ecea5386d0ee567f9dd7e6e6cb11d0d754ea054b1c71c8af03b9cb02a64b0",
+  "byteIdenticalRebuild": true,
+  "chunks": 16503,
+  "dryBlocks": 46930734,
+  "exactChangedRegionCodecInheritedFromIndependentStudies": true,
+  "installed": false,
+  "parent": "67f3544f3a513d20c4327003d46a7d7f1bc37ce93d986055897421634106a199",
+  "routeProof": {
+    "candidateHuntDistances": {
+      "Brackenwake Hollow": {
+        "Fulgar Runworks": 1013,
+        "Reedglass Sluice": 1159,
+        "Thunderhead Array": 3180,
+        "home": 3163
+      },
+      "Cinderthread Wash": {
+        "Ashen Crown": 5180,
+        "Blackglass Hoist": 2963,
+        "Cinderline Quarry": 946,
+        "home": 1225
+      },
+      "Needlewind Crag": {
+        "Iceglass Relay": 137,
+        "Moraine Intake": 1894,
+        "Whiteout Roost": 1676,
+        "home": 3779
+      },
+      "Rimeveil Grotto": {
+        "Iceglass Relay": 1269,
+        "Moraine Intake": 3026,
+        "Whiteout Roost": 526,
+        "home": 4911
+      },
+      "Tinefall Lee": {
+        "Iceglass Relay": 1311,
+        "Moraine Intake": 622,
+        "Whiteout Roost": 2974,
+        "home": 2507
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6892
+  },
+  "runtimeVerified": false,
+  "studies": {
+    "needlewind": {
+      "addedDryVoxels": 14335,
+      "changedPackets": 8,
+      "proposalArchive": "a8911937a8705db989511df42354720718a5a126b6f62b94db13716e94e80a1b",
+      "region": "region/r.-3.-4.mca"
+    },
+    "rimeveil": {
+      "addedDryVoxels": 6598,
+      "changedPackets": 5,
+      "proposalArchive": "38ef4ff184fe9165367cae359613b63431d670e1a036bef94deb5459318a0712",
+      "region": "region/r.-2.-5.mca"
+    }
+  },
+  "unchangedRegions": 53,
+  "visualApproval": false
+}

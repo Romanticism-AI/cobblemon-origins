@@ -1,0 +1,36 @@
+{
+  "rushwaterMeleeClassSha256": "aede28ee0b86c3ef4da527027b99977390720ca39ad09cf97c3cd193303b10b8",
+  "rushwaterMeleeTests": "225 contact bounds, interrupted or replayed tick, cooldown, ceiling and typed refusal assertions passed",
+  "rushwaterMeleeHasApprovedHost": false,
+  "rushwaterNativeMeleeExecuted": false,
+  "sharedHuntControlTests": "63 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "signedRushwaterTests": [
+    "235 signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "typedCompile": true,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshRemapForThisReceipt": false,
+  "schema": "origins-rushwater-f059-off-private-melee-v1",
+  "archiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "regionSha256": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd",
+  "geometry": {
+    "nativeRegions": 1,
+    "exactChunksRead": 2,
+    "tuffFootingCells": 48,
+    "signedRetreatLookoutCellsOutsideCore": 1,
+    "airCells": 147
+  },
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "mountChanged": false,
+  "nativeDamageSource": "minecraft:mob_attack",
+  "note": "Unregistered separate candidate. No real independently approved host, gameplay attack, knockback review or native player session."
+}

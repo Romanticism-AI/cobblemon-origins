@@ -1,0 +1,187 @@
+{
+  "smokeglass_globe": {
+    "id": "F043",
+    "name": "Smokeglass Globe",
+    "rows": [
+      "................",
+      "................",
+      "......ddddd.....",
+      "....ddvHvfdd....",
+      "...dfvWHvPpfd...",
+      "..dfvHWPPGGpfd..",
+      "..dpvHpvPGvPfd..",
+      "..dfvPPvGpvPfd..",
+      "..dfPvPPvPpvfd..",
+      "...dfPvPpvvfd...",
+      "....ddfPPfdd....",
+      ".....dbHBHbd....",
+      "....dBbBbBbBd...",
+      "....ddddddddd...",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "302938",
+      "f": "493f53",
+      "p": "695978",
+      "P": "866d89",
+      "G": "75577a",
+      "v": "ab93a0",
+      "H": "d2bcb5",
+      "W": "e9d7cc",
+      "b": "795548",
+      "B": "b58762"
+    },
+    "rgbaSha256": "e8f12b9e7415fef13e51114869cbb62760411090c18edc9204f991617a737232",
+    "pixels": 114,
+    "components": [
+      114
+    ],
+    "bbox": [
+      2,
+      2,
+      14,
+      14
+    ],
+    "beforeRawRGBA": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611",
+    "existing": "world-zero/art/smokeglass_globe/manual_source.json"
+  },
+  "silt_gill_censer": {
+    "id": "F057",
+    "name": "Silt Gill Censer",
+    "rows": [
+      "................",
+      ".......ddd......",
+      "......dL.Ld.....",
+      ".......dLd......",
+      "......dL.Ld.....",
+      ".......dLd......",
+      "......dddLd.....",
+      ".....dBLhLbd....",
+      "....dhBGBGBLd...",
+      "...dBbGgBgGBBd..",
+      "...dBbgGbGBBBd..",
+      "...dBGBbGbbBmd..",
+      "....dBghhLBmd...",
+      ".....ddBbbdd....",
+      "......ddddd.....",
+      "................"
+    ],
+    "palette": {
+      "d": "332e37",
+      "b": "644b42",
+      "B": "95724d",
+      "L": "d7ad6a",
+      "h": "edd7a2",
+      "g": "456063",
+      "G": "77938c",
+      "s": "a3b59a",
+      "m": "6a514b"
+    },
+    "rgbaSha256": "ca2e2d6cd83a8e7daf1847b5325aa99712f45c685a13c4a529a64d1223d5a128",
+    "pixels": 92,
+    "components": [
+      92
+    ],
+    "bbox": [
+      3,
+      1,
+      14,
+      15
+    ],
+    "beforeRawRGBA": "be64783df2837c9b5ee02ad5b4d15a4f2dc3a03be5f47a09d12340e31ae280d0",
+    "existing": "world-zero/art/silt_gill_censer/manual_source.json"
+  },
+  "brine_sifter": {
+    "id": "F077",
+    "name": "Brine Sifter",
+    "rows": [
+      "................",
+      "................",
+      "....dddddd......",
+      "...dSHHLHSdd....",
+      "..dHpqpqpHpdd...",
+      "..dHqpqpqsHLd...",
+      "..dHpqpqpqSLd...",
+      "..dSpqpqpqSbd...",
+      "..dSspqpqSLdd...",
+      "...dSSHSLSbdd...",
+      "....ddddddBbd...",
+      ".........dBLbd..",
+      "..........dBbBd.",
+      "...........dBbd.",
+      "............ddd.",
+      "................"
+    ],
+    "palette": {
+      "d": "33313a",
+      "b": "684b43",
+      "B": "9d745d",
+      "L": "d3a589",
+      "S": "958c8b",
+      "s": "6f686e",
+      "q": "6e777a",
+      "H": "cec8b1",
+      "p": "989388"
+    },
+    "rgbaSha256": "c6e9640c5803a34b6ab8a430726760c412178a0af77dc5b7f6ed6f8dca5aa225",
+    "pixels": 106,
+    "components": [
+      106
+    ],
+    "bbox": [
+      2,
+      2,
+      15,
+      15
+    ],
+    "beforeRawRGBA": "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61",
+    "existing": "world-zero/art/brine_sifter/manual_source.json"
+  },
+  "surveyor_s_jaw": {
+    "id": "F085",
+    "name": "Surveyor's Jaw",
+    "rows": [
+      "................",
+      "................",
+      "...ddd..........",
+      "..dLhddd........",
+      ".dLLbbHd........",
+      ".dhb..dHdd......",
+      "..dd...dLbd.....",
+      ".......dsSbd....",
+      "..dd...dmLbd....",
+      ".dLb..dbLLd.....",
+      ".dhLbbHbsSbd....",
+      "..dLLBHbmbLbd...",
+      "...dddddddbLbd..",
+      "..........dBd...",
+      "...........dd...",
+      "................"
+    ],
+    "palette": {
+      "d": "392e38",
+      "b": "69473b",
+      "B": "97614b",
+      "L": "c18c59",
+      "h": "e6b67a",
+      "H": "d5ad81",
+      "m": "5c5661",
+      "S": "92939b",
+      "s": "6e737b"
+    },
+    "rgbaSha256": "09d96dc89ca24fb77f9c5a92488b4bfc80ed196dd6ac48c82f2fc0a7fbedae16",
+    "pixels": 87,
+    "components": [
+      87
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      15
+    ],
+    "beforeRawRGBA": "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6",
+    "existing": "world-zero/art/surveyors_jaw/manual_source.json"
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "parts": [
+    [
+      "Orb deep broad equatorial bulk",
+      "Asymmetric lavender hand-ground globe",
+      "glass",
+      [
+        4.05,
+        5.91,
+        5.62
+      ],
+      [
+        11.88,
+        10.97,
+        10.31
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Orb tall central vertical bulk",
+      "Asymmetric lavender hand-ground globe",
+      "gray",
+      [
+        5.5,
+        4.97,
+        5.43
+      ],
+      [
+        10.53,
+        12.26,
+        10.59
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Center front visible bright glass bulge",
+      "Asymmetric lavender hand-ground globe",
+      "glass",
+      [
+        5.4,
+        6.44,
+        10.01
+      ],
+      [
+        10.54,
+        10.56,
+        11.06
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Center stepped rear glass bulge",
+      "Asymmetric lavender hand-ground globe",
+      "violet",
+      [
+        5.47,
+        6.4,
+        4.91
+      ],
+      [
+        10.56,
+        10.46,
+        5.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top curved chamfer left",
+      "Asymmetric lavender hand-ground globe",
+      "gray",
+      [
+        4.36,
+        10.34,
+        5.92
+      ],
+      [
+        7.22,
+        11.91,
+        10.1
+      ],
+      45,
+      [
+        5.79,
+        11.14,
+        8
+      ]
+    ],
+    [
+      "Top curved chamfer right",
+      "Asymmetric lavender hand-ground globe",
+      "glass",
+      [
+        8.68,
+        10.34,
+        5.91
+      ],
+      [
+        11.52,
+        11.96,
+        10.07
+      ],
+      -45,
+      [
+        10.1,
+        11.15,
+        8
+      ]
+    ],
+    [
+      "Misted rounded crown",
+      "Asymmetric lavender hand-ground globe",
+      "mist",
+      [
+        6.29,
+        11.56,
+        6.38
+      ],
+      [
+        9.72,
+        12.73,
+        9.42
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Low curve left",
+      "Asymmetric lavender hand-ground globe",
+      "glass",
+      [
+        4.27,
+        5.48,
+        5.89
+      ],
+      [
+        7.22,
+        6.92,
+        10.14
+      ],
+      -45,
+      [
+        5.74,
+        6.2,
+        8
+      ]
+    ],
+    [
+      "Low curve right",
+      "Asymmetric lavender hand-ground globe",
+      "gray",
+      [
+        8.7,
+        5.49,
+        5.9
+      ],
+      [
+        11.62,
+        6.93,
+        10.19
+      ],
+      45,
+      [
+        10.16,
+        6.21,
+        8
+      ]
+    ],
+    [
+      "Narrow rounded bottom",
+      "Asymmetric lavender hand-ground globe",
+      "violet",
+      [
+        6.2,
+        4.48,
+        6.32
+      ],
+      [
+        9.78,
+        5.49,
+        9.76
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Broad misted diagonal flare",
+      "Asymmetric lavender hand-ground globe",
+      "mist",
+      [
+        5.61,
+        8.41,
+        10.81
+      ],
+      [
+        8.02,
+        9.58,
+        11.23
+      ],
+      22.5,
+      [
+        6.83,
+        8.95,
+        11
+      ]
+    ],
+    [
+      "Trailing dim glass glint",
+      "Asymmetric lavender hand-ground globe",
+      "gray",
+      [
+        7.42,
+        9.51,
+        10.84
+      ],
+      [
+        9.28,
+        10.07,
+        11.15
+      ],
+      22.5,
+      [
+        8.33,
+        9.78,
+        11
+      ]
+    ],
+    [
+      "Facet shadow short southeast",
+      "Asymmetric lavender hand-ground globe",
+      "violet",
+      [
+        8.99,
+        6.65,
+        10.87
+      ],
+      [
+        10.48,
+        7.27,
+        11.12
+      ],
+      -22.5,
+      [
+        9.73,
+        6.98,
+        11
+      ]
+    ],
+    [
+      "Short copper equatorial socket",
+      "Small warm copper stand",
+      "iron",
+      [
+        6.08,
+        3.97,
+        6.02
+      ],
+      [
+        9.91,
+        4.76,
+        9.9
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Slim upright pedestal",
+      "Small warm copper stand",
+      "rim",
+      [
+        7.21,
+        3.1,
+        7.17
+      ],
+      [
+        8.81,
+        4.16,
+        8.84
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Low broad balancing plinth",
+      "Small warm copper stand",
+      "iron",
+      [
+        5.93,
+        2.72,
+        5.99
+      ],
+      [
+        10.09,
+        3.42,
+        10.03
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Front bright lathe flare",
+      "Small warm copper stand",
+      "rim",
+      [
+        6.05,
+        2.95,
+        9.68
+      ],
+      [
+        9.95,
+        3.4,
+        10.23
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Circular plinth cross inner",
+      "Small warm copper stand",
+      "rim",
+      [
+        6.45,
+        2.6,
+        6.42
+      ],
+      [
+        9.64,
+        3.14,
+        9.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "glass": [
+      "#454456",
+      "#626176",
+      "#807e90",
+      "#9b9aa9",
+      "#bfc0c5"
+    ],
+    "gray": [
+      "#4c4b64",
+      "#65647c",
+      "#848398",
+      "#a4a4b1",
+      "#c2c2c8"
+    ],
+    "mist": [
+      "#6c627d",
+      "#9288a1",
+      "#b0a9bb",
+      "#c7c0cc",
+      "#dad6de"
+    ],
+    "iron": [
+      "#493039",
+      "#674742",
+      "#875f51",
+      "#a87f61",
+      "#cea679"
+    ],
+    "rim": [
+      "#573e41",
+      "#76564a",
+      "#986f54",
+      "#bf9365",
+      "#dbbd8f"
+    ],
+    "violet": [
+      "#514168",
+      "#6c5387",
+      "#8d73a0",
+      "#aa8bb6",
+      "#c4acd2"
+    ]
+  },
+  "atlasPatterns": {
+    "glass": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "gray": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "mist": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "violet": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        15,
+        14,
+        -11
+      ],
+      [
+        0,
+        0.6,
+        0
+      ],
+      1.2
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -46
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.59
+    ],
+    "fixed": [
+      [
+        -7,
+        161,
+        8
+      ],
+      [
+        0,
+        0.18,
+        0
+      ],
+      1
+    ],
+    "firstperson_righthand": [
+      [
+        18,
+        22,
+        -11
+      ],
+      [
+        0.64,
+        1.15,
+        0.12
+      ],
+      1.06
+    ],
+    "firstperson_lefthand": [
+      [
+        18,
+        -22,
+        11
+      ],
+      [
+        -0.64,
+        1.15,
+        0.12
+      ],
+      1.06
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        15,
+        -11
+      ],
+      [
+        0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -15,
+        11
+      ],
+      [
+        -0.25,
+        1.64,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F043",
+    "name": "Smokeglass Globe",
+    "rows": [
+      "................",
+      "................",
+      "......DDD.......",
+      "....DDLLLDD.....",
+      "...DPLxLxPDd....",
+      "..DPLLLxLPPDd...",
+      "..DPLlLxLPGDd...",
+      "..DGxxDDDGGd....",
+      "..DGGSlLGGPDd...",
+      "..DdGGGGPGDd....",
+      "...DdGPGddD.....",
+      "....dddDD.......",
+      "......DDD.......",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3b354c",
+      "d": "2f2b3f",
+      "L": "92929f",
+      "x": "57586e",
+      "P": "9c8ca9",
+      "G": "77758a",
+      "l": "afb1b9",
+      "S": "c8bed2"
+    }
+  }
+}

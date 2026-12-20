@@ -1,0 +1,143 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedHangingwaterHoothootCallSha256": "6b2dada8c640746ed2a2017e5edae7147dea404dfb4218bde1ce7034ce8050b1",
+  "hangingwaterHoothootNativeSoundObserved": false,
+  "hangingwaterHoothootReceiverTests": "44 Hoothoot exact bend, natural wake, intentional occlusion and no-replay cases passed; no game.",
+  "sharedHuntControlTests": "60 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "currentLocalPhysicalWitness": {
+    "archiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "regionSha256": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+    "regionMember": "region/r.-4.-4.mca",
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "approvedRoot": "F013 Hoothoot",
+    "currentSite": "Hangingwater Dry Glacier Receiver",
+    "levelProposal": 4,
+    "bed": [
+      -1675,
+      102,
+      -1635
+    ],
+    "cap": [
+      -1675,
+      105,
+      -1635
+    ],
+    "offOldTreadColumns": 2,
+    "offTreadBedMaterial": "andesite",
+    "retreatApproachExisting": true,
+    "decodedSignedRoute": [
+      {
+        "tread": [
+          -1669,
+          100,
+          -1624
+        ],
+        "support": "andesite",
+        "clearHeadroom": 3,
+        "staticRayCount": 7,
+        "distanceRange": [
+          12.564,
+          12.576
+        ],
+        "firstOccludingBlocks": []
+      },
+      {
+        "tread": [
+          -1669,
+          100,
+          -1625
+        ],
+        "support": "andesite",
+        "clearHeadroom": 3,
+        "staticRayCount": 7,
+        "distanceRange": [
+          11.699,
+          11.712
+        ],
+        "firstOccludingBlocks": [
+          [
+            -1671,
+            101,
+            -1629
+          ]
+        ]
+      },
+      {
+        "tread": [
+          -1670,
+          100,
+          -1625
+        ],
+        "support": "andesite",
+        "clearHeadroom": 3,
+        "staticRayCount": 7,
+        "distanceRange": [
+          11.219,
+          11.232
+        ],
+        "firstOccludingBlocks": [
+          [
+            -1672,
+            101,
+            -1628
+          ]
+        ]
+      },
+      {
+        "tread": [
+          -1670,
+          100,
+          -1626
+        ],
+        "support": "andesite",
+        "clearHeadroom": 3,
+        "staticRayCount": 7,
+        "distanceRange": [
+          10.338,
+          10.352
+        ],
+        "firstOccludingBlocks": [
+          [
+            -1671,
+            101,
+            -1629
+          ]
+        ]
+      }
+    ],
+    "exactNativeBody": {
+      "fixed": false,
+      "height": 1,
+      "width": 0.7
+    },
+    "nativeSpeciesSha256": "c8f5eff5e40064f92b2c6e8c5918a467e728ba61e7416eb69a2761e196ea5121",
+    "stockAmbientOggSha256": "dceded5814ec0c2cfb202c70e502bc0ddf7f4d8028cf794e5897a80314e8a311",
+    "historicKettlecutExactRebuilt": false
+  },
+  "nativeSound": {
+    "asset": "cobblemon:pokemon.hoothoot.ambient",
+    "category": "neutral",
+    "volume": 0.55,
+    "onePrivatePlaySoundS2CPacketOnly": true,
+    "viewerMustStandNormally": true,
+    "owlEyeBracket": [
+      102.55,
+      102.7
+    ]
+  },
+  "nativeListenerOrPlayerAuthorityProvisioned": false,
+  "worldMovementStatusCombatOrRewardWritten": false
+}

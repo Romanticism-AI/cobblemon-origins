@@ -1,0 +1,29 @@
+{
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshOfficialRemapPerformed": false,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "retainedCompileReferenceOnly": true,
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "typedClosedTests": {
+    "PrivateWarriorBracedGuardWriterTest": "PASS verified vanilla Braced Guard gate one 60t application, no overwrite/replay or role-B fallback",
+    "PrivateWarriorGuardIngressTest": "PASS pinned Warrior ingress closed factory and exact sole positive frontal hit receipt",
+    "PrivateWarriorGuardTriggerTest": "PASS native trigger provenance, exact baked court, persistent cooldown and lock negatives"
+  },
+  "typedCompile": true,
+  "warriorTransformDescriptorStubOnly": true,
+  "warriorTriggerMixinLiveTransformed": false,
+  "warriorTriggerMixinMounted": false,
+  "warriorTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> 7e94ad3101206fc2bb04a1fb959ed41556a81fe4ebd93b45fb9a032af72b9409",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  }
+}

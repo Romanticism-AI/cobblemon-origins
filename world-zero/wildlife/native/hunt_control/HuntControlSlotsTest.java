@@ -72,7 +72,18 @@ final class HuntControlSlotsTest {
         var withdraw=reserve(Kind.HUSHSTONE_WITHDRAWAL,fold);
         need(withdraw!=null&&current(withdraw));
         need(reserve(Kind.HUSHSTONE_WITHDRAWAL,scope(694))==null);
-        finishRelease(withdraw);finishRelease(glint);finishRelease(bell);finishRelease(quiet);finishRelease(ice);finishRelease(tb);finishRelease(tc);finishRelease(td);
+        var receiver=scope(710);
+        need(reserve(Kind.RECEIVER_HOOT,rewrite(receiver,8,fold.accountId()))==null);
+        var hoot=reserve(Kind.RECEIVER_HOOT,receiver);
+        need(hoot!=null&&current(hoot));
+        need(reserve(Kind.RECEIVER_HOOT,scope(730))==null);
+        var meleeScope=scope(760);
+        need(reserve(Kind.RUSHWATER_MELEE,rewrite(meleeScope,9,b.entityId()))==null);
+        var melee=reserve(Kind.RUSHWATER_MELEE,meleeScope);
+        need(melee!=null&&current(melee));
+        need(reserve(Kind.RUSHWATER_MELEE,scope(780))==null);
+        finishRelease(melee);
+        finishRelease(hoot);finishRelease(withdraw);finishRelease(glint);finishRelease(bell);finishRelease(quiet);finishRelease(ice);finishRelease(tb);finishRelease(tc);finishRelease(td);
 
         need(beginEffect(ta)&&!beginEffect(ta)); // no recursive effect
         var offthread=new AtomicBoolean();

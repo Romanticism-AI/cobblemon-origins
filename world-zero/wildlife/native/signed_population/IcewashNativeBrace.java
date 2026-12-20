@@ -142,7 +142,7 @@ final class IcewashNativeBrace {
             &&x.until()-(long)tick<=240;
     }
     private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
-    private static boolean privateWorld(MinecraftServer s,class_3218 w){
+    static boolean privateWorld(MinecraftServer s,class_3218 w){
         if(!s.method_18854()||!(s instanceof class_3176 d)||!s.method_3860()||!s.method_3828()||s.method_3724()
             ||!s.method_43500()||s.method_30002()!=w||w.method_8503()!=s||!w.method_27983().equals(class_1937.field_25179))return false;
         var cfg=d.method_16705();
@@ -150,7 +150,7 @@ final class IcewashNativeBrace {
             &&!cfg.field_44985&&"127.0.0.1".equals(cfg.field_16829)&&"127.0.0.1".equals(s.method_3819())
             &&"ORIGINS-Private-Rehearsal".equals(cfg.field_16820)&&s.method_3760().method_14614();
     }
-    private static boolean validTransport(MinecraftServer s,class_3218 w,class_3222 a,class_3244 h,class_2535 c,class_7822 signed){
+    static boolean validTransport(MinecraftServer s,class_3218 w,class_3222 a,class_3244 h,class_2535 c,class_7822 signed){
         if(h==null||c==null||signed==null||signed.method_51466()||!real(signed.comp_1085())||a.field_13987!=h
             ||h.method_32311()!=a||a.method_45163()!=signed||a.method_37908()!=w||a.method_31481()||!a.method_5805()
             ||a.field_13974.method_14257()!=class_1934.field_9216||!c.method_10758()
@@ -162,7 +162,7 @@ final class IcewashNativeBrace {
             &&mgr.method_14587(profile)&&!mgr.method_14569(profile)
             &&peer instanceof InetSocketAddress ip&&ip.getAddress()!=null&&ip.getAddress().isLoopbackAddress();
     }
-    private static boolean original(class_3218 w,PokemonEntity target){
+    static boolean original(class_3218 w,PokemonEntity target){
         var p=target.getPokemon();
         if(p==null||target.method_37908()!=w||w.method_14190(target.method_5667())!=target
             ||target.method_31481()||!target.method_5805()||target.getBattleId()!=null||target.isBattling()
@@ -189,7 +189,7 @@ final class IcewashNativeBrace {
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
         finally{checking=false;}
     }
-    private static boolean pins(){
+    static boolean pins(){
         return loaded("minecraft","1.21.1")&&loaded("fabricloader","0.20.1")
             &&loaded("fabric-api","0.116.19+1.21.1")&&loaded("cobblemon","1.8.4+1.21.1");
     }
@@ -203,7 +203,7 @@ final class IcewashNativeBrace {
         var b=p.method_5829();
         return IcewashBraceGeometry.body(b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324);
     }
-    private static boolean exactLoadedBed(class_3218 w){
+    static boolean exactLoadedBed(class_3218 w){
         for(int x=-1871;x<=-1869;x++)for(int z=-1827;z<=-1825;z++){
             var p=new SignedPopulationSite.Feet(x,116,z);
             if(!tread(w,p,SITE.footing(p)))return false;
@@ -224,6 +224,13 @@ final class IcewashNativeBrace {
         if(!loaded(w,p)||expected==null||!expected.equals(block(w,p.x(),p.y()-1,p.z())))return false;
         for(int y=p.y();y<p.y()+3;y++)if(!w.method_8320(new class_2338(p.x(),y,p.z())).method_26215())return false;
         return true;
+    }
+    static boolean dryContactFloor(class_3218 w,class_3222 player){
+        var feet=new SignedPopulationSite.Feet((int)Math.floor(player.method_23317()),
+                  (int)Math.floor(player.method_23318()+.08),(int)Math.floor(player.method_23321()));
+        if(!loaded(w,feet))return false;
+        String floor=block(w,feet.x(),feet.y()-1,feet.z());
+        return IcewashBraceGeometry.dry(floor)&&tread(w,feet,floor);
     }
     private boolean contact(){
         if(!player.method_24828()||!nativeBedPose(target)

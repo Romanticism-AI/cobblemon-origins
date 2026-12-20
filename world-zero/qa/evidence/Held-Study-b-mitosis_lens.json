@@ -1,0 +1,31 @@
+{
+  "scope": "Unbound authored cuboid item art only.",
+  "baseSourcePath": "world-zero/art/mitosis_lens/manual_source.json",
+  "baseSourceSHA256": "0a38984023f099ab068cb68a6fcfa1a0fa2667e7ad29fb0cf6c7c5464438dd39",
+  "observation": "Original appeared as opera glasses instead of one lens. Single covered perimeter around a continuous lashed olive glass surface with two non-overlapping relief lobes. Minecraft Java-style material is opaque; no refractive simulation.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "glassWitnessPoints": 8,
+    "lobes": 2,
+    "workingProofMarkVerified": false,
+    "schema": "origins/mitosis-lens-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "ec86e0e4d69cfa36b50561a7864c5549fbe31826396f369c23ff456a521e53fe",
+    "spriteRGBA": "ef14aa544e4d6a9fc15418146f1c9dc8325d807b6e503ebf430ac0d38bfd5506",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "a8003cc6490833c6189f250ff3318161145e188a4a2e3e001bcce25213b8f89b"
+  },
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "a8003cc6490833c6189f250ff3318161145e188a4a2e3e001bcce25213b8f89b"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

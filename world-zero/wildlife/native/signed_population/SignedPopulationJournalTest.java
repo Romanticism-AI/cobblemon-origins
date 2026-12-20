@@ -88,6 +88,21 @@ final class SignedPopulationJournalTest {
             need(b.commit(t,T+10,ENTITY,POKEMON));
             b.fence(t);b.requestClose();waitFor(b::workerStopped);
             need(b.status(t)==SignedPopulationQueue.Phase.BOUND&&restart(bound,"BOUND",KEY));
+            for(var notBound:new Path[]{path,bound}){
+                try(var rejected=RushwaterBoundOriginal.openPrivate(notBound,DEPLOYMENT,WORLD,true,notBound==path)){
+                    throw new AssertionError("pending or unreviewed melee scope armed: "+rejected);
+                }catch(IOException expected){need(true);}
+            }
+            var melee=RushwaterBoundOriginal.openPrivate(bound,DEPLOYMENT,WORLD,true,true);
+            try(melee){
+                need(melee.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+10,T+10));
+                need(!melee.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+10,T+9));
+                need(!melee.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+9,T+11));
+                need(!melee.matches(DEPLOYMENT,id(9),ENTITY,POKEMON,T+10,T+11));
+                need(!melee.matches(DEPLOYMENT,WORLD,POKEMON,ENTITY,T+10,T+11));
+                refuses(bound,KEY);
+            }
+            need(!melee.matches(DEPLOYMENT,WORLD,ENTITY,POKEMON,T+10,T+11));
             byte[] clean=Files.readAllBytes(bound);
             try(var j=SignedPopulationJournal.open(bound,KEY,true)){
                 need(j.original().pokemon().equals(POKEMON)&&j.original().savedTick()==T+10

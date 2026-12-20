@@ -1,0 +1,136 @@
+{
+  "floatguard_vest": {
+    "id": "F009",
+    "name": "Floatguard Vest",
+    "rows": [
+      "................",
+      "................",
+      "...DD.....DD....",
+      "..DGLD...DLGD...",
+      ".dDGLGDDDGLGDd..",
+      ".dDhGLHHHLGhDd..",
+      "..DHhGLhLGhHD...",
+      "..DHhGLhLGhHD...",
+      "...DhhGhGhHD....",
+      "...DHhGhGhhD....",
+      "...DHhGLGhhD....",
+      "...DdDGDDdD.....",
+      "....DDDDDDD.....",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "453a45",
+      "d": "382f3b",
+      "G": "577983",
+      "L": "96aba7",
+      "H": "d0a277",
+      "h": "a6785d"
+    },
+    "pixels": 102,
+    "components": [
+      102
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      13
+    ],
+    "rgbaSha256": "551d423aab38d4ee95eb3580430e2e4235bedbb723d4aa350054c07e545fd6ca",
+    "page": 29,
+    "slot": "chest",
+    "sourceNameAndSlotEvidence": "archival_slot"
+  },
+  "starweaver_mace": {
+    "id": "F011",
+    "name": "Starweaver Mace",
+    "rows": [
+      "................",
+      "........D.......",
+      ".......DHD..D...",
+      ".......DkD.DHD..",
+      "......DkkHDHHd..",
+      ".....DHhWHDad...",
+      "....DkHkHHadD...",
+      ".....DDHkdD.....",
+      "......Dkd.......",
+      ".....Ddhd.......",
+      "....Ddhd........",
+      "...Ddhd.........",
+      "..Ddhd..........",
+      "..DDD...........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "413951",
+      "d": "342d41",
+      "H": "baacd0",
+      "k": "716e99",
+      "h": "9183aa",
+      "W": "e5d4db",
+      "a": "695b82"
+    },
+    "pixels": 64,
+    "components": [
+      64
+    ],
+    "bbox": [
+      2,
+      1,
+      14,
+      14
+    ],
+    "rgbaSha256": "3cc9d42ef7380d83ba1ebca1aad47397413f479d032bca6cb06472d61836910b",
+    "page": 37,
+    "slot": "weapon",
+    "sourceNameAndSlotEvidence": "slot_before_profile_revision"
+  },
+  "lunar_aegis": {
+    "id": "F011",
+    "name": "Lunar Aegis",
+    "rows": [
+      "................",
+      "................",
+      ".....DDDD.......",
+      "....DHHLHDDD....",
+      "...DHLLHLgGDD...",
+      "..DHLLHgLGgGD...",
+      "..DHLLgLGgGGd...",
+      "..DHLLLGGgGGd...",
+      "..DHLLLHGGgGd...",
+      "...DHLWLLGgGd...",
+      "...DGHLLLLGd....",
+      "....DGLLGGd.....",
+      ".....DDDDD......",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "454057",
+      "d": "383449",
+      "H": "bcb3c8",
+      "L": "cec5d7",
+      "W": "e7e2de",
+      "g": "655d82",
+      "G": "85819b"
+    },
+    "pixels": 97,
+    "components": [
+      97
+    ],
+    "bbox": [
+      2,
+      2,
+      13,
+      13
+    ],
+    "rgbaSha256": "318d56ceaf3aefe279ca3ecc96ef5f54d210df2ecefefa6db928b480068c3679",
+    "page": 38,
+    "slot": "shield",
+    "sourceNameAndSlotEvidence": "slot_before_profile_revision"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Unbound source art. Original icon tested byte-identical. No installation or in-game proof.",
+  "observation": "Old square bowl looked like a sign or a block on a stick. New recessed oblong bowl, chamfered lip, tapered leaf pouring edge and shorter swell. Broadly spoony at 16 but shallow, bowl depth best seen oblique; 27 empty witnesses above floor.",
+  "proof": {
+    "componentCuboids": [
+      18
+    ],
+    "openBowlWitnessPoints": 27,
+    "workingBackwaterTippingVerified": false,
+    "schema": "origins/floatleaf-ladle-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "767c180e94326b701d91930e886be9f222bdd7b76ab9efb64348c8e6cc34551c",
+    "spriteRGBA": "96b94e8903169af4412249d1ad597de992a301ca7567ca356f18535934b308cd",
+    "uvFacesVerified": 108,
+    "modelJsonSha256": "807036b114a72683dd2d32a8922f29277311fdc292ec77d66feecb28696076cd"
+  },
+  "baseSourcePath": "world-zero/art/floatleaf_ladle/manual_source.json",
+  "baseSourceSHA256": "40e0e8e4c24760bc16390f5075b6f68d519c927ffb334b2dc7cd4edaf85379a4",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "807036b114a72683dd2d32a8922f29277311fdc292ec77d66feecb28696076cd"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

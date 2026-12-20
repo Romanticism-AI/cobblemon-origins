@@ -1,0 +1,47 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "typedIcewashNaturalChallengeSha256": "18bb207f8bb7a79be8e61e6d1fd4df312a4de88f38a0c3fd1f696b6868dd7430",
+  "typedIcewashChallengeSuccessMixinSha256": "289c103dd5a39ba243e30c750797ec400fe688f5d38de5ea64ec6a2c45931063",
+  "icewashNaturalChallengeTests": "16 native challenge route/refusal/no-altered-callback assertions passed",
+  "icewashNativeChallengeMounted": false,
+  "icewashNativeChallengeObserved": false,
+  "icewashChallengeOfflineTransform": {
+    "exact": "exact offline Cobblemon success redirect preserves builder and error paths; before=3b82f279c64f80c0456ed36d88690ef8d828b2a9612ffffff7ef316b483c6bf5 after=a43db13ed0d986d743ed85697a733671c01d630dffc43b0bd3dce8bdecd2df24",
+    "missing": "required Icewash redirect rejected missing Cobblemon target",
+    "duplicate": "required Icewash redirect rejected duplicate Cobblemon target"
+  },
+  "sharedHuntControlTests": "63 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "signedRushwaterTests": [
+    "235 signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "schema": "origins-icewash-f008-ordinary-voluntary-start-offline-v1",
+  "scope": "Split-Ice Wash original ownerless/uncatchable L6 F008 Bergmite, existing authenticated issued Articuno L6-10 participant with additional independent challenge opt-in",
+  "geometry": {
+    "archive": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d",
+    "region": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "nativeChunksRead": 1,
+    "packedIceBedSupports": 9,
+    "dryCobblestonePositions": 6,
+    "lookoutHorizontalBlocksFromBed": 6.325,
+    "lastContactHorizontalBlocksFromBed": 2.236,
+    "maximumContactBlocks": 4
+  },
+  "approvedHostPresent": false,
+  "battleForced": false,
+  "stockCallbackAltered": false,
+  "nativeClientLaunched": false,
+  "victoryOrDeliveryObserved": false,
+  "normalBundleChanged": false
+}
