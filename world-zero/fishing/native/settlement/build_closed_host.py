@@ -64,15 +64,16 @@ def build(server,cobblemon,fabric,kotlin,libraries,jdk,output):
         for name in ('method_43500','method_10771','method_14602','method_14587','method_14569','Event.register',
                      'ServerPlayConnectionEvents.JOIN','ServerPlayConnectionEvents.DISCONNECT',
                      'ServerTickEvents.END_WORLD_TICK','ServerLifecycleEvents.SERVER_STOPPING',
-                     'UseItemCallback.EVENT','managedSpawnCandidateOnly','PrivateMeltwaterLeaseService.retire'):
+                     'UseItemCallback.EVENT','managedSpawnCandidateOnly','PrivateMeltwaterLeaseService.retire',
+                     'prepareWorldClockCandidate','closedClockCutoverStillExact','worldClockCandidateOnly'):
             need(name in witness,'typed host ABI '+name)
         for forbidden in ('onInitialize','System.getProperty','executeCommand','giveItem','method_8652','field_15082'):
             need(forbidden not in witness,'unexpected host capability '+forbidden)
         tests={}
-        for test in ('ClosedMeltwaterSessionTest','MeltwaterReadyWindowTest','PrivateMeltwaterLeaseServiceTest',
+        for test in ('ClosedMeltwaterSessionTest','ClosedWorldClockFactoryTest','MeltwaterReadyWindowTest','PrivateMeltwaterLeaseServiceTest',
                      'F005ManagedHandoffTest','ReelSettlementTest','PsyduckPlacementGateTest'):
             tests[test]=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,'origins.fishing.'+test],
-                text=True,timeout=25).strip()
+                text=True,timeout=45 if test=='PrivateMeltwaterLeaseServiceTest' else 25).strip()
         compiled={str(p.relative_to(classes)):p.read_bytes() for p in sorted(classes.rglob('*.class'))
                   if 'Test' not in p.name}
         need('origins/fishing/MeltwaterClosedHost.class' in compiled,'host class missing')

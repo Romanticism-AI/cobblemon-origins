@@ -27,7 +27,18 @@ configuration. Existing source and candidate must never be used concurrently;
 a failure after publication leaves an uncertain candidate, not permission to
 activate. No automatic live migration is wired.
 
-A separate unregistered V2 publisher path samples `World.getTime`; the
-existing closed host still selects V1. The source and pure timing tests were
-checked, but the pinned remapped intermediary JAR needed for the full Fabric
-compile was not available. Neither path was started for this test.
+A separate unregistered V2 publisher path samples `World.getTime`. The
+ordinary closed host factory still selects V1. V2 has an uncalled explicit
+factory that requires an independent reviewed supervisor to re-attest the
+closed clock lineage and retirement of any retained V1 source at runtime;
+passing a disk attestation or building the library does not activate it. The separately pinned historical
+remap archive was not available, so its exact replay gate remains unchanged.
+The [independent typed compile](../../../qa/evidence/Meltwater-V2-Typed-Reference-Compile.json)
+rebuilt a compile-only intermediary reference from the pinned official and
+Fabric release inputs and verified both call descriptors without launch.
+It is not the historic binary or a successful native callback test.
+
+Use `compile_rebuilt_reference.py --help` to repeat the typed reference
+check from local copies of the release artifacts and Fabric Loader's
+checksum-pinned common dependencies. The tool remaps only in a temporary
+directory; it never invokes a server entry point or writes an EULA.

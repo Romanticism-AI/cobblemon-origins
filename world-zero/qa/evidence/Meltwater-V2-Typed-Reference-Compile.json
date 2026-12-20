@@ -1,0 +1,23 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "5198fbe573f1d48b6942affbbea1afd49fdb34e5b44fe7ad2f330429c886d864",
+  "typedPublisherSha256": "5788d717b93d10532658a63d4b91d0995c6fd965c4edf0d28ea549e2550714b2",
+  "typedClosedHostSha256": "41919a457afe193e61e3510532a9cd7b66fc5049bdb7faf75dc93489f921a911",
+  "closedFactoryTest": "PASS closed V1/V2 OFF and V2 independent cutover required; no runtime",
+  "typedCompile": true,
+  "historicalRuntimePinChanged": false,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "scope": "Independent compile using pinned release inputs and a newly remapped local server jar, not an exact historical remap digest replay. Closed host tests only verify OFF and missing-independent-custody refusal.",
+  "nativeSymbols": {
+    "longSavedWorldTime": "class_3218.method_8510()J",
+    "intProcessCallbackTick": "MinecraftServer.method_3780()I"
+  },
+  "nativeCallbackExecuted": false
+}

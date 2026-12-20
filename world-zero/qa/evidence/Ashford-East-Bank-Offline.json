@@ -1,0 +1,91 @@
+{
+  "activated": false,
+  "candidateSHA256": "09eab0279a6ea4c5b055943cea7de521642e7c387412dd0edfcc9ff0b94f8a3f",
+  "cleanNewEyeRays": 19,
+  "clientVerified": false,
+  "compatibleWithV1": false,
+  "continuousAuthoredRows": 88,
+  "nativeMojangOfflineRead": true,
+  "newColumns": 5752,
+  "newDryBlocks": 74776,
+  "newReachableColumns": 5167,
+  "oldColumnsModified": 0,
+  "preservedOldRoadDistances": 2277,
+  "realm": "moltres",
+  "reviewedWindowChunks": 65,
+  "reviewedWindowDryBlocks": 107581,
+  "reviewedWindowRegions": 2,
+  "rootedOldSeamVoxels": 586,
+  "segment": "Ashford Channel",
+  "serverStarted": false,
+  "signedDryStances": 253,
+  "sourceRegionSHA256": {
+    "r.-3.1.mca": "9f96e560253455413421900a386f12af0e0182fb084a0aa2dd9a8f974ab3607f",
+    "r.-4.1.mca": "37dcc78dbad22e8ee34700a9a878968706077bc3e2885a3f5f97fcfa481aab9b"
+  },
+  "sourceSHA256": "544b21b4fc5a2bc3e91dd6a29cb5463b528b1507a72cf03fe111306f8f991fd5",
+  "sparseSHA256": "ab14bec335f48476963972479892f2b6e298a2c3784a3d1102de8af91c8092c4",
+  "stockOfflineReview": {
+    "beforeTerrainPercent": [
+      70.15,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "cameraFeet": [
+      [
+        -1583,
+        92,
+        922
+      ],
+      [
+        -1561,
+        97,
+        939
+      ],
+      [
+        -1561,
+        97,
+        939
+      ],
+      [
+        -1567,
+        100,
+        953
+      ]
+    ],
+    "candidateTerrainPercent": [
+      70.39,
+      71.18,
+      82.03,
+      45.43
+    ],
+    "clientLaunched": false,
+    "finding": "Matched player-height projections replace the empty east foreground with one oblique rock bed. No ordinary route landmark change. Outer horizon remains unfinished; no client visual approval.",
+    "stockClientArchiveSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88"
+  },
+  "totalEyeRays": 20,
+  "visualStatus": "HOLD; archived study only",
+  "eyes": [
+    {"after": null, "afterGap": 49, "before": null, "beforeGap": 113, "feet": [-1577, 102, 911], "newHit": false, "pitch": -8},
+    {"after": [-1522, 89, 911], "afterGap": 0, "before": null, "beforeGap": 123, "feet": [-1577, 102, 911], "newHit": true, "pitch": -15},
+    {"after": [-1527, 80, 911], "afterGap": 0, "before": null, "beforeGap": 133, "feet": [-1577, 102, 911], "newHit": true, "pitch": -25},
+    {"after": [-1532, 71, 911], "afterGap": 0, "before": null, "beforeGap": 139, "feet": [-1577, 102, 911], "newHit": true, "pitch": -35},
+    {"after": [-1523, 95, 925], "afterGap": 0, "before": null, "beforeGap": 113, "feet": [-1571, 101, 925], "newHit": true, "pitch": -8},
+    {"after": [-1525, 90, 925], "afterGap": 0, "before": null, "beforeGap": 123, "feet": [-1571, 101, 925], "newHit": true, "pitch": -15},
+    {"after": [-1528, 82, 925], "afterGap": 0, "before": null, "beforeGap": 133, "feet": [-1571, 101, 925], "newHit": true, "pitch": -25},
+    {"after": [-1532, 74, 925], "afterGap": 0, "before": null, "beforeGap": 139, "feet": [-1571, 101, 925], "newHit": true, "pitch": -35},
+    {"after": [-1527, 93, 939], "afterGap": 0, "before": null, "beforeGap": 113, "feet": [-1561, 97, 939], "newHit": true, "pitch": -8},
+    {"after": [-1529, 90, 939], "afterGap": 0, "before": null, "beforeGap": 123, "feet": [-1561, 97, 939], "newHit": true, "pitch": -15},
+    {"after": [-1532, 85, 939], "afterGap": 0, "before": null, "beforeGap": 133, "feet": [-1561, 97, 939], "newHit": true, "pitch": -25},
+    {"after": [-1535, 80, 939], "afterGap": 0, "before": null, "beforeGap": 139, "feet": [-1561, 97, 939], "newHit": true, "pitch": -35},
+    {"after": [-1515, 94, 953], "afterGap": 0, "before": null, "beforeGap": 113, "feet": [-1567, 100, 953], "newHit": true, "pitch": -8},
+    {"after": [-1518, 88, 953], "afterGap": 0, "before": null, "beforeGap": 123, "feet": [-1567, 100, 953], "newHit": true, "pitch": -15},
+    {"after": [-1522, 80, 953], "afterGap": 0, "before": null, "beforeGap": 133, "feet": [-1567, 100, 953], "newHit": true, "pitch": -25},
+    {"after": [-1536, 79, 953], "afterGap": 0, "before": null, "beforeGap": 139, "feet": [-1567, 100, 953], "newHit": true, "pitch": -35},
+    {"after": [-1518, 96, 967], "afterGap": 0, "before": null, "beforeGap": 113, "feet": [-1572, 102, 967], "newHit": true, "pitch": -8},
+    {"after": [-1529, 91, 967], "afterGap": 0, "before": null, "beforeGap": 123, "feet": [-1572, 102, 967], "newHit": true, "pitch": -15},
+    {"after": [-1539, 87, 967], "afterGap": 0, "before": null, "beforeGap": 133, "feet": [-1572, 102, 967], "newHit": true, "pitch": -25},
+    {"after": [-1545, 84, 967], "afterGap": 0, "before": null, "beforeGap": 139, "feet": [-1572, 102, 967], "newHit": true, "pitch": -35}
+  ]
+}

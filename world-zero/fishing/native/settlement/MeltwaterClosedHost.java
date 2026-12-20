@@ -43,10 +43,17 @@ final class MeltwaterClosedHost {
          * Called on the server thread; must be memory-only. No score or network packet can supply this. */
         boolean stillExact(MinecraftServer server,class_3218 world,UUID deployment);
     }
+    interface ReviewedWorldClockDeployment extends ReviewedDeployment {
+        /** Independent supervisor proof for this live world/data lineage and V2 journal.
+         * Must also prove any retained V1 source is retired. No save or disk I/O on tick. */
+        boolean closedClockCutoverStillExact(MinecraftServer server,class_3218 world,UUID deployment);
+    }
+
     private final MinecraftServer server;
     private final class_3218 world;
     private final PrivateMeltwaterLeaseService service;
     private final ReviewedDeployment reviewed;
+    private final ReviewedWorldClockDeployment clockReview;
     private final UUID deployment,roster;
     private final Field channelField;
     private final ClosedMeltwaterSession admission;
@@ -56,9 +63,9 @@ final class MeltwaterClosedHost {
     private volatile boolean retired;
 
     private MeltwaterClosedHost(MinecraftServer server,class_3218 world,UUID deployment,UUID roster, Field field,
-            PrivateMeltwaterLeaseService service,ReviewedDeployment reviewed) {
+            PrivateMeltwaterLeaseService service,ReviewedDeployment reviewed,ReviewedWorldClockDeployment clockReview) {
         this.server=server; this.world=world; this.deployment=deployment; this.roster=roster;
-        this.service=service; this.reviewed=reviewed; this.channelField=field;
+        this.service=service; this.reviewed=reviewed; this.clockReview=clockReview; this.channelField=field;
         this.admission=new ClosedMeltwaterSession(deployment);
     }
 
@@ -68,12 +75,31 @@ final class MeltwaterClosedHost {
             UUID intendedActor,Path hosted,Path wet,Path exactJournal,boolean posixAndRollbackAttested,
             ReviewedDeployment reviewed) throws IOException,ReflectiveOperationException {
         if(!armed) return null;
+        return prepareClosed(server,world,deployment,intendedActor,hosted,wet,exactJournal,
+            posixAndRollbackAttested,reviewed,null);
+    }
+
+    /** Uncalled opt-in boundary: never prepares a V2 journal from V1 implicitly. */
+    static MeltwaterClosedHost prepareWorldClockCandidate(boolean armed,MinecraftServer server,class_3218 world,
+            UUID deployment,UUID intendedActor,Path hosted,Path wet,Path exactV2,boolean posixAndRollbackAttested,
+            ReviewedWorldClockDeployment reviewed) throws IOException,ReflectiveOperationException {
+        if(!armed) return null;
+        if(reviewed==null) throw new IOException("independent V2 cutover custody required");
+        return prepareClosed(server,world,deployment,intendedActor,hosted,wet,exactV2,
+            posixAndRollbackAttested,reviewed,reviewed);
+    }
+
+    private static MeltwaterClosedHost prepareClosed(MinecraftServer server,class_3218 world,UUID deployment,
+            UUID intendedActor,Path hosted,Path wet,Path exactJournal,boolean posixAndRollbackAttested,
+            ReviewedDeployment reviewed,ReviewedWorldClockDeployment clockReview) throws IOException,ReflectiveOperationException {
         if(server==null||world==null||server.method_18854()||!nonzero(deployment)||!nonzero(intendedActor)
             ||reviewed==null||!match(hosted,HOSTED,96_000_000)||!match(wet,WET,2_000_000))
             throw new IOException("private rehearsal inputs or supervisor thread not verified");
         var field=FabricFrostpineReel.exactConnectionField();
-        var service=PrivateMeltwaterLeaseService.open(exactJournal,deployment,world,posixAndRollbackAttested);
-        return new MeltwaterClosedHost(server,world,deployment,intendedActor,field,service,reviewed);
+        var service=clockReview==null
+            ?PrivateMeltwaterLeaseService.open(exactJournal,deployment,world,posixAndRollbackAttested)
+            :PrivateMeltwaterLeaseService.openWorldClockCandidate(exactJournal,deployment,world,posixAndRollbackAttested);
+        return new MeltwaterClosedHost(server,world,deployment,intendedActor,field,service,reviewed,clockReview);
     }
 
     /** Trusted host after exact world load, before an invited player connects. No commands or config activator. */
@@ -83,7 +109,9 @@ final class MeltwaterClosedHost {
             ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4")
             ||!installing.compareAndSet(false,true)||!SPENT.compareAndSet(false,true)) return false;
         try {
-            publisher=MeltwaterReadyPublisher.candidateOnly(true,service,world,deployment,roster,this::current);
+            publisher=clockReview==null
+                ?MeltwaterReadyPublisher.candidateOnly(true,service,world,deployment,roster,this::current)
+                :MeltwaterReadyPublisher.worldClockCandidateOnly(true,service,world,deployment,roster,this::current);
             var specimen=MeltwaterF005Spawn.candidateOnly(true,service,world);
             reel=FrostpineScopedSettlementCallback.managedSpawnCandidateOnly(true,publisher,specimen);
             // Fabric arrays are append-only. These method references never capture the session,
@@ -123,7 +151,8 @@ final class MeltwaterClosedHost {
         try {
             if(!server.method_18854()||retired||world.method_8503()!=server||server.method_30002()!=world
                 ||!class_1937.field_25179.equals(world.method_27983())||!secureListener(server)) return false;
-            return reviewed.stillExact(server,world,deployment);
+            return reviewed.stillExact(server,world,deployment)
+                &&(clockReview==null||clockReview.closedClockCutoverStillExact(server,world,deployment));
         } catch(RuntimeException | LinkageError unverified) { return false; }
     }
     static boolean secureListener(MinecraftServer server) {
