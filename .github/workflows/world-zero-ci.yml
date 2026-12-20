@@ -73,6 +73,7 @@ jobs:
           python3 -m unittest discover -s world-zero/qa -p 'test_reedglass_headless*.py'
           python3 -m unittest discover -s world-zero/qa -p test_realm_route_parity.py
           python3 -B world-zero/qa/test_terrain_sector_queue.py
+          python3 -B world-zero/qa/test_terrain_relief_scaffold.py
           python3 -m unittest discover -s world-zero/qa -p test_solo_entrance_geometry.py
           python3 -m unittest discover -s world-zero/zapdos -p test_thunderhead_return_cairn.py
           python3 -m unittest discover -s world-zero/qa -p test_compose_dungeon_wayfinding_review.py
@@ -276,6 +277,8 @@ jobs:
             world-zero/build/continent/Continental-Masks.json.gz --exact-current-geometry > "$RUNNER_TEMP/ORIGINS-Current-Footprint.json"
           python3 -B world-zero/qa/terrain_sector_queue.py world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             world-zero/build/continent/Continental-Masks.json.gz "$RUNNER_TEMP/ORIGINS-Current-Sector-Queue.json"
+          python3 -B world-zero/qa/terrain_relief_scaffold.py world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            world-zero/build/continent/Continental-Masks.json.gz world-zero/continental/continental_layout.json "$RUNNER_TEMP/ORIGINS-Relief-Scaffold.json.gz"
           ORIGINS_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             python3 -B -m unittest discover -s world-zero/encounters -p test_ashford_haul_journal.py -v
           python3 -B world-zero/encounters/ashford_haul_journal.py \

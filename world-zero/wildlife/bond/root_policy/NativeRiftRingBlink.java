@@ -25,7 +25,7 @@ final class NativeRiftRingBlink {
                 &&activeBond==p.activeBond&&exactOffhand==p.exactOffhand;
         }
     }
-    interface TrustedHost {
+    interface TrustedPermit {
         /** Attest against a server-owned issuance/equipment ledger and a current active Psychic
          * Bond for this exact native Pokemon; also require the current signed rehearsal room,
          * movement eligibility, and mutually exclusive legacy datapack writer being inactive.
@@ -33,6 +33,8 @@ final class NativeRiftRingBlink {
          * A name, model, command tag, score or raw client ItemStack cannot create this permit.
          */
         Permit verified(MinecraftServer server,class_3218 world,class_3222 owner,int tick,UUID pokemon);
+    }
+    interface TrustedHost extends TrustedPermit {
         /** Confirm all permit records and the actual native position/collision again, then write
          * exactly one position on the server thread or return false without a mutation.
          * No delayed command, permission setter, iframes, or movement beyond this path.
@@ -44,21 +46,32 @@ final class NativeRiftRingBlink {
     private final UUID account;
     private final NativeRootBondEligibility nativeRoots;
     private final RiftRingBlink state;
-    private final TrustedHost host;
+    private final TrustedPermit host;
+    private final boolean nativeWriter;
     private NativeRiftRingBlink(MinecraftServer server,UUID account,NativeRootBondEligibility nativeRoots,
-                                RiftRingBlink state,TrustedHost host) {
-        this.server=server;this.account=account;this.nativeRoots=nativeRoots;this.state=state;this.host=host;
+                                RiftRingBlink state,TrustedPermit host,boolean nativeWriter) {
+        this.server=server;this.account=account;this.nativeRoots=nativeRoots;this.state=state;this.host=host;this.nativeWriter=nativeWriter;
     }
     static NativeRiftRingBlink candidateOnly(boolean enabled,MinecraftServer server,UUID account,
             Path roots,Path catalog,NativeRootBondEligibility.PrivateAdmission admission,TrustedHost host) throws IOException {
-        if(!enabled)return new NativeRiftRingBlink(null,null,null,null,null);
+        return create(enabled,server,account,roots,catalog,admission,host,false);
+    }
+    /** Compile-only concrete positional writer. The same independent server-owned permit still must exist. */
+    static NativeRiftRingBlink candidateNativeWriterOnly(boolean enabled,MinecraftServer server,UUID account,
+            Path roots,Path catalog,NativeRootBondEligibility.PrivateAdmission admission,TrustedPermit host) throws IOException {
+        return create(enabled,server,account,roots,catalog,admission,host,true);
+    }
+    private static NativeRiftRingBlink create(boolean enabled,MinecraftServer server,UUID account,
+            Path roots,Path catalog,NativeRootBondEligibility.PrivateAdmission admission,TrustedPermit host,
+            boolean nativeWriter) throws IOException {
+        if(!enabled)return new NativeRiftRingBlink(null,null,null,null,null,false);
         if(server==null||!server.method_18854()||account==null||account.equals(new UUID(0L,0L))
             ||roots==null||catalog==null||admission==null||host==null)
             throw new IllegalArgumentException("exact F007 native scope required");
         if(!CATALOG.equals(RootBondPolicy.digest(catalog)))throw new IOException("unreviewed Rift Ring catalog");
         var nativeRoots=NativeRootBondEligibility.candidateOnly(true,server,roots,admission);
         var state=RiftRingBlink.candidateOnly(true,RootBondPolicy.readExact(roots),server,account);
-        return new NativeRiftRingBlink(server,account,nativeRoots,state,host);
+        return new NativeRiftRingBlink(server,account,nativeRoots,state,host,nativeWriter);
     }
     private record NativeWitness(RiftRingBlink.Witness effect,Permit permit) {}
     private static Integer score(class_3218 world,class_3222 owner,String key) {
@@ -104,7 +117,19 @@ final class NativeRiftRingBlink {
                 if(again==null||latest==null||!latest.permit().same(again.permit())
                     ||!expected.same(again.effect())||!path.equals(RiftRingBlink.forward(again.effect(),ground())))
                     return false;
-                return host.compareAndMove(server,world,owner,tick,pokemon,again.permit(),expected.frame().position(),path.arrival());
+                if(!nativeWriter)return ((TrustedHost)host).compareAndMove(server,world,owner,tick,pokemon,again.permit(),expected.frame().position(),path.arrival());
+                // These current observations were verified on the same server thread.
+                // The native API is void: a mismatch after its return is ambiguous,
+                // not a no-write refusal. The outer policy disables this lease.
+                var arrival=path.arrival();
+                owner.method_5859(arrival.x(),arrival.y(),arrival.z());
+                var observed=owner.method_19538();
+                if(owner.method_37908()!=world || !Double.isFinite(observed.method_10216())
+                    ||!Double.isFinite(observed.method_10214())||!Double.isFinite(observed.method_10215())
+                    ||Math.abs(observed.method_10216()-arrival.x())>1e-8
+                    ||Math.abs(observed.method_10214()-arrival.y())>1e-8||Math.abs(observed.method_10215()-arrival.z())>1e-8)
+                    throw new IllegalStateException("native Blink position readback differs");
+                return true;
             }
         });
     }

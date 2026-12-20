@@ -36,3 +36,15 @@ ledger, active Bond ledger, signed room authority and restart-persistent
 cooldown remain absent. The closed factory test refuses without authority;
 no callbacks are registered or game launched. The same compile reference
 rebuilds the historical fishing classes without altering their class digests.
+
+A distinct candidate factory can now select the concrete same-world native
+position writer after the same final independent permit and path checks.
+It uses the pinned Java 1.21.1 server player
+[`requestTeleport(DDD)V`](https://maven.fabricmc.net/docs/yarn-1.21.1%2Bbuild.3/net/minecraft/server/network/ServerPlayerEntity.html#requestTeleport(double,double,double))
+(intermediary method_5859) and immediately rereads the world and exact
+server position. Because the native API is void, a mismatch or exception
+is ambiguous and invalidates that private policy instance instead of
+allowing another movement attempt. It neither writes invulnerability nor
+registers input. Both closed factories refuse missing authority. Exact
+typed compilation passed; this does not establish native packet delivery,
+real position changes, live permissions or the genuine permit provider.

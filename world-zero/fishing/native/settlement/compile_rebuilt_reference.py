@@ -124,7 +124,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         if include_root_bond:
             names=['origins.partybond.root.NativeRiftRingBlink','origins.partybond.root.NativeRiftRingBlink$1']
             bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),*names],text=True,timeout=20)
-            for required in ('method_6079','NativeRootBondEligibility.observe','nativeGround','compareAndMove'):
+            for required in ('method_6079','NativeRootBondEligibility.observe','nativeGround','compareAndMove','method_5859','method_19538'):
                 if required not in bytecode:raise ValueError('missing typed Blink boundary '+required)
             if any(x in bytecode for x in ('onInitialize','register','setOwnership')):raise ValueError('Blink automatically registers or grants')
             fact_blink=subprocess.check_output([java,'-ea','-cp',

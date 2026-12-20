@@ -1,0 +1,46 @@
+{
+  "cellSize": 16,
+  "exactSource": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "guideColumns": [
+    "chunkX",
+    "chunkZ",
+    "coarseY",
+    "ecologicalMaterial",
+    "plannedWet",
+    "reservedBlockCells",
+    "nativeMedianAnchored"
+  ],
+  "layoutSha256": "8431ba4681405153aa53a88a42746153b91dc8ae460fe1b1f6491af3386d6f69",
+  "metrics": {
+    "articuno": {
+      "coarseChunks": 27524,
+      "heightAnchors": 1081,
+      "maxGuideY": 177,
+      "minGuideY": 54,
+      "plannedWetCoarseChunks": 579,
+      "reserveCells": 6974016
+    },
+    "moltres": {
+      "coarseChunks": 28070,
+      "heightAnchors": 1326,
+      "maxGuideY": 177,
+      "minGuideY": 54,
+      "plannedWetCoarseChunks": 322,
+      "reserveCells": 7124544
+    },
+    "zapdos": {
+      "coarseChunks": 25284,
+      "heightAnchors": 1212,
+      "maxGuideY": 167,
+      "minGuideY": 54,
+      "plannedWetCoarseChunks": 757,
+      "reserveCells": 6422752
+    }
+  },
+  "nativeBlocksCreated": false,
+  "schema": "origins/terrain-relief-authoring-scaffold/1",
+  "visualApproval": false,
+  "waterActivated": false,
+  "generatedScaffoldSha256": "c547c93314e19f303de97bc6c73e2fa3c0fd2469f48b8d06fe88d3210095d15b",
+  "scope": "coarse geographic authoring guide, actual terrain is the exact prior native archive; do not mount or import blindly"
+}
