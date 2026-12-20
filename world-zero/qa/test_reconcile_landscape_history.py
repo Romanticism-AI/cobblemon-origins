@@ -1,4 +1,9 @@
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from zipfile import ZipFile
+from reconcile_landscape_history import reconcile,BASE,HISTORY,COMBINED
 from reconcile_landscape_history import plan,reconcile_region,decoded,chunk_nbt,records,chunk_key,SECTOR
 from galespine_lee_spall import write_region
 
@@ -49,6 +54,30 @@ class HistoricalMerge(unittest.TestCase):
         self.assertEqual(conflicts,[])
         self.assertEqual(decoded(out,0,0,plants=True)[1],expect)
 
+    def test_full_conflict_refuses_archive_and_unchanged_regions_are_retained(self):
+        a,b,c=map(fixture,(self.base,self.history,self.candidate))
+        names=['region/r.0.0.mca','region/r.1.0.mca']
+        # Isolate archive orchestration with known actual generated MCA bytes.
+        # Second region is an empty but well-formed native region.
+        empty=bytes(2*SECTOR)
+        sources={BASE:{names[0]:a,names[1]:empty},HISTORY:{names[0]:b,names[1]:empty},COMBINED:{names[0]:c,names[1]:empty}}
+        with TemporaryDirectory() as work,patch('reconcile_landscape_history.regions',side_effect=lambda p,pin:sources[pin]):
+            out=Path(work)/'merged.zip'
+            result=reconcile(None,None,None,out)
+            self.assertTrue(result['written'])
+            with ZipFile(out) as z:
+                self.assertEqual(z.read(names[1]),empty)
+                self.assertEqual(decoded(z.read(names[0]),0,0,plants=True)[1],self.history|self.candidate)
+            # Existing outputs cannot be replaced.
+            exact=out.read_bytes()
+            with self.assertRaises(ValueError):reconcile(None,None,None,out)
+            self.assertEqual(exact,out.read_bytes())
+            sources[COMBINED][names[0]]=fixture(self.base|{(1,72,0):'stone'})
+            second=Path(work)/'blocked.zip'
+            refused=reconcile(None,None,None,second)
+            self.assertFalse(refused['written'])
+            self.assertEqual(refused['conflicts'][names[0]]['count'],1)
+            self.assertFalse(second.exists())
     def test_base_unchanged_history_can_use_exact_candidate(self):
         a,c=map(fixture,(self.base,self.candidate))
         out,_,_,conflicts=reconcile_region(a,a,c,0,0)

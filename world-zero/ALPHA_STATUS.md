@@ -17,6 +17,23 @@ for reproduction.
 
 All named optional gameplay probes remain explicitly OFF by default.
 
+### Separate broad geography and economy candidates
+
+- [Broad combined landscape](qa/BROAD_LANDSCAPE_REVIEW.md): 820,505 actual
+  top columns, up 178,366 from its separate 642,139-column standard base.
+  The official codec readback and independent dry-graph comparison
+  preserve all 21 signed destinations. These candidates are on visual
+  hold; the separately sealed Twelve Fields world is not their base
+  and must not be replaced. The [recovery guide](qa/TWELVE_FIELDS_RECOVERY.md)
+  identifies the exact archive chain required before three-way merge.
+- [Three-realm barter](economy/PRIVATE-BARTER-QUOTE.md) admits reciprocal
+  Q1 regional goods in all three pairings while preserving each local
+  material repair reserve; tested dry quotes, no native settlement.
+- [Native comparison atlas](atlas/combined_native_atlas.py) derives both
+  views from actual region blocks, not concept art. A separate fresh
+  Creative inspection save is deliberately devoid of MMO runtime.
+  The overview still shows mostly unbuilt terrain between major routes.
+
 ### Current integration checks
 
 - The dormant encounter scheduler now rejects level 6 and level 10 entry

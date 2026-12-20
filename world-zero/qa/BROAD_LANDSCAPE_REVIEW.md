@@ -67,14 +67,18 @@ Run `reconcile_landscape_history.py` with the two current exact archives
 and the sealed historical receipt to reproduce the preflight. Supplying
 the exact Twelve Fields geometry archive and a fresh output path performs
 a full three-way review. If both histories changed the same X/Z column
-differently, the whole merge is withheld; no archive is written. Otherwise
+differently, the whole merge is withheld; no archive is written. The archive-level test also
+checks no overwrite of an existing output. Otherwise
 the historical voxels outside the requested columns and unaffected chunk
 packets are preserved. Historical metadata not covered by the generator
 is rejected before rewriting any affected chunk. No default save, signed
 stage, runtime or previously reviewed terrain is modified.
 
-Six offline synthetic region tests passed (including plants, disjoint
+Seven offline synthetic region and archive tests passed (including plants, disjoint
 same-chunk edits, retained untouched packets, exact overlap and conflict
 refusal). The exact historic ZIP is not present locally, so only the
 sealed-receipt preflight is presently verified. The merged world, routes
 and native client appearance remain unverified.
+
+See [the exact Twelve Fields recovery chain](TWELVE_FIELDS_RECOVERY.md)
+for the archived inputs that still need recovering.
