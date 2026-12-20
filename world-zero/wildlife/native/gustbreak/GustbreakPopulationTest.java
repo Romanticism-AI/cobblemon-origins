@@ -26,7 +26,7 @@ final class GustbreakPopulationTest {
         @Override public GustbreakPopulation.Original verifyInsertion(Object w,GustbreakPopulation.Habitat h,
                 GustbreakPopulation.Ticket t,UUID e) {return specimen;}
         @Override public GustbreakPopulation.Terminal verifyTerminal(Object w,GustbreakPopulation.Habitat h,
-                GustbreakPopulation.Original p) {return terminal;}
+                UUID entity,UUID pokemon) {return terminal;}
     }
     private static void check(boolean ok,String label){if(!ok)throw new AssertionError(label);}
     private static GustbreakPopulation.Original original(UUID e,UUID p,GustbreakPopulation.Habitat h,boolean wild){
@@ -34,8 +34,8 @@ final class GustbreakPopulationTest {
     }
     public static void main(String[] args) throws InterruptedException {
         var f=new Fixture();
-        var p=new GustbreakPopulation(true,WORLD,f);
-        check(new GustbreakPopulation(false,WORLD,f).seek(MOSS_LEE)==null&&f.reads==0,"default off");
+        var p=GustbreakPopulation.transientUnitTest(true,WORLD,f);
+        check(GustbreakPopulation.transientUnitTest(false,WORLD,f).seek(MOSS_LEE)==null&&f.reads==0,"default off");
         f.authorized=false;check(p.seek(MOSS_LEE)==null&&f.reads==0,"no authority");f.authorized=true;
         var raced=new AtomicReference<GustbreakPopulation.Ticket>();
         var t=new Thread(()->raced.set(p.seek(MOSS_LEE)));

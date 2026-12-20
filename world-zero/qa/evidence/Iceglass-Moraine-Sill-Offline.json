@@ -1,0 +1,135 @@
+{
+  "componentSurvey": {
+    "detachedComponents": 1254,
+    "largestTopColumnCount": 656837,
+    "secondComponentConnected": false,
+    "secondTopColumnCount": 211177
+  },
+  "geometry": {
+    "archive": "b52e5629fd9c324d354edeaa5705c6afa5979099db0d0710f9ab2bc0989d1359",
+    "baseUnion": "5bd3ecb106764be5ded388132850e2f3ecec9fbc11c4d2b8a39eedf440d5f32b",
+    "deploymentAuthorized": false,
+    "dryBlocks": 45768398,
+    "laneEndpoints": [
+      [
+        [
+          -1611,
+          137,
+          -1869
+        ],
+        [
+          -1611,
+          136,
+          -1854
+        ]
+      ],
+      [
+        [
+          -1610,
+          136,
+          -1869
+        ],
+        [
+          -1610,
+          136,
+          -1854
+        ]
+      ],
+      [
+        [
+          -1609,
+          136,
+          -1869
+        ],
+        [
+          -1609,
+          136,
+          -1854
+        ]
+      ],
+      [
+        [
+          -1608,
+          135,
+          -1869
+        ],
+        [
+          -1608,
+          136,
+          -1854
+        ]
+      ],
+      [
+        [
+          -1607,
+          135,
+          -1869
+        ],
+        [
+          -1607,
+          136,
+          -1854
+        ]
+      ]
+    ],
+    "matchedSource": "526e44589aa5dcd57e1a6c8298f16fb4e11599c556d6bf3efb57ef25c9801f3d",
+    "meaningfulBase": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+    "nativeChunks": 16309,
+    "newColumns": 70,
+    "newRegion": "5bbc6a33c5408a4d4bf99436436f5ab2b5bcdf099259ad3a74e8d5e23aa8aebb",
+    "newVoxels": 980,
+    "oldOccupiedVoxelsChanged": 0,
+    "oldRegion": "5976e547b816e5793a03d63a6d2c4f885bbb4a4e6cb6047534769145dd01885b",
+    "region": "region/r.-4.-4.mca",
+    "runtimeVerified": false,
+    "touchedChunks": 2,
+    "untouchedRegions": 54,
+    "visualApproval": false
+  },
+  "officialOfflineNative": {
+    "chunks": 16309,
+    "codec": "Mojang Java 1.21.1",
+    "dryBlocks": 45768398,
+    "regions": 55,
+    "sections": 33909
+  },
+  "replayTestsPassed": 3,
+  "routes": {
+    "archive": "b52e5629fd9c324d354edeaa5705c6afa5979099db0d0710f9ab2bc0989d1359",
+    "changedCampaignWaypoints": [],
+    "comparedCampaignWaypoints": 21,
+    "iceglassToOldLipEdges": 276,
+    "iceglassToSubstrateLandingEdges": 291,
+    "priorRouteProof": "bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93",
+    "reachableNativeTopSurfaceColumnsFromSill": 656837,
+    "rowsWalkableNativeEdgeCounts": [
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "runtimeVerified": false,
+    "signedOldApproach": "Iceglass Relay stair feet from retained late-front geometry",
+    "substrateTopColumns": 875941,
+    "topSurfaceGraphOnly": true,
+    "unreachedOrSteepFromSill": 219104,
+    "visualApproval": false
+  },
+  "stockEyes": {
+    "beforeAfterGroundVisibleRays": {
+      "oldApproach": [
+        0.5571,
+        0.5571
+      ],
+      "substrateLanding": [
+        0.6592,
+        0.6592
+      ]
+    },
+    "clientScreenshot": false,
+    "coverageUnchangedByJoiningGap": true,
+    "sha256": "fdbf87891a7112e4cb861a07d8f16ec8380dd894edd8a7e1ea4d475686611bae",
+    "visualHold": "straight narrow causeway against a uniform native substrate cut"
+  }
+}

@@ -27,22 +27,40 @@ payout, register, or configuration method. No other habitats are authorized.
   exact confirmed removal/death or newly owned capture for the bound native
   identity. The current typed Gustbreak behavior and drop authority are not
   called. A threat, withdrawal, false terminal read, or cooldown alone cannot
-  create any reward. A future host must retain a durable never-reuse identity
-  ledger and independently connect reward semantics; this file keeps only the
-  most recently retired UUID pair per site as a small defensive check.
-- Uses a monotonic validated saved-world tick within this policy instance
-  (not JVM uptime/daylight time). Slot leases and cooldown are **not persisted**.
-  Before any real startup, the host needs durable cooldown and restart
-  reconciliation tied to the same exact populated territory; starting another
-  policy object is not production recovery. No armed host ships here.
+  create any reward. The durable population journal keeps all
+  admitted original UUID pairs; reward authority remains separate.
+- Uses a validated monotonic saved-world tick, not JVM uptime/daylight time.
+  `durable` requires an exclusively locked, world-UUID-bound, owner-managed
+  journal and a trusted host which proves the exact native-world association
+  every time. Explicit initialize-on-absent is a distinct operator-only choice
+  for a qualified empty world; ordinary restart **requires** the retained file.
+  Do not replace, rename, restore an older copy, or unlink the file under a
+  running writer. This assumes a local filesystem with reliable exclusive locks,
+  append and `force(true)`; CRC32C detects accidental record damage, not
+  hostile rewriting or intentional rollback. No armed host ships here.
+
+Each pending intent is forced before the ticket is returned, each exact bind and
+retirement is forced before it can alter in-memory eligibility, and persisted
+cooldown starts at the confirmed saved-world end. After abrupt process loss, a
+pending record remains quarantined (not silently treated as empty); a live record
+requires an independently certified end for both native UUIDs. Persisted rows
+retain every original UUID pair. A damaged/torn row, unexpected transition,
+missing retained file, or failed write never becomes a permissive empty journal.
+The file is bounded to 64 MiB and full capacity fails closed. This proposal has
+no compaction or runtime asynchronous I/O, no on-tick latency benchmark, and no
+claim of power-loss simulation or native recovery. Review an off-thread
+publisher/forced acknowledgement before any latency-sensitive native hook.
 
 Compile/run the pure Java 21 test without Minecraft:
 ```sh
 mkdir -p /tmp/origins-gustbreak-classes
 java -m jdk.compiler/com.sun.tools.javac.Main -Xlint:all -Werror \
   -d /tmp/origins-gustbreak-classes world-zero/wildlife/native/gustbreak/GustbreakPopulation.java \
-  world-zero/wildlife/native/gustbreak/GustbreakPopulationTest.java
+  world-zero/wildlife/native/gustbreak/GustbreakPopulationTest.java \
+  world-zero/wildlife/native/gustbreak/GustbreakPopulationJournal.java \
+  world-zero/wildlife/native/gustbreak/GustbreakPopulationJournalTest.java
 java -cp /tmp/origins-gustbreak-classes origins.gustbreak.GustbreakPopulationTest
+java -cp /tmp/origins-gustbreak-classes origins.gustbreak.GustbreakPopulationJournalTest
 ```
 
 
