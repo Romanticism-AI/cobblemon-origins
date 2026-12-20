@@ -11,6 +11,7 @@ import json,zlib,os,tempfile
 
 from compose_landscape_review import BASE,REGION,decoded,h,need,chunk_key,chunk_nbt,parse_chunk,payload,records,SECTOR,zip_item
 from compare_landscape_routes import COMBINED
+from compare_scoria_landscape_routes import SCORIA_REVIEW
 HISTORY='83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856'
 SEALED='abc4c2106c924157a79ea35f6ceb368a83630a3b80d6a9bd4772eee474ba1595'
 
@@ -72,12 +73,19 @@ def reconcile_region(a,b,c,rx,rz):
     return out,len(changes),len(by),[]
 
 
+def candidate_pin(candidate):
+    pin=h(candidate.read_bytes())
+    need(pin in (COMBINED,SCORIA_REVIEW),'unreviewed broad landscape variant')
+    return pin
+
+
 def audit(base,candidate,receipt):
-    a=regions(base,BASE);c=regions(candidate,COMBINED)
+    pin=candidate_pin(candidate)
+    a=regions(base,BASE);c=regions(candidate,pin)
     raw=receipt.read_bytes();need(h(raw)==SEALED,'wrong historical receipt')
     d=json.loads(raw);need(d['geometrySha256']==HISTORY,'wrong historical target')
     authored={n for n in a if a[n]!=c[n]}
-    return {'schema':'origins/landscape-history-preflight/1','base':BASE,'candidate':COMBINED,'history':HISTORY,
+    return {'schema':'origins/landscape-history-preflight/1','base':BASE,'candidate':pin,'history':HISTORY,
             'broadChangedRegions':sorted(authored),'sealedHistoricalChangedRegions':sorted(d['changedRegions']),
             'definiteSharedRegion':sorted(authored & d['changedRegions'].keys()),
             'historicalBeforeHashDiffersFromBase':sorted(n for n,v in d['changedRegions'].items() if h(a[n])!=v['before']),
@@ -85,7 +93,8 @@ def audit(base,candidate,receipt):
 
 
 def reconcile(base,history,candidate,output):
-    a=regions(base,BASE);b=regions(history,HISTORY);c=regions(candidate,COMBINED)
+    pin=candidate_pin(candidate)
+    a=regions(base,BASE);b=regions(history,HISTORY);c=regions(candidate,pin)
     need(a.keys()==b.keys()==c.keys(),'region sets differ')
     result={};notes={};conflicts={}
     for n in sorted(a):
@@ -94,7 +103,7 @@ def reconcile(base,history,candidate,output):
         result[n]=out
         if blocked:conflicts[n]={'count':len(blocked),'sample':blocked[:30]}
         if a[n]!=c[n]:notes[n]={'changedColumns':ncols,'rewrittenChunks':nchunks,'sourceHistoricalSha256':h(b[n]),'resultSha256':h(out)}
-    report={'schema':'origins/landscape-history-reconciliation/1','history':HISTORY,'candidate':COMBINED,
+    report={'schema':'origins/landscape-history-reconciliation/1','history':HISTORY,'candidate':pin,
             'historicalArchiveRead':True,'conflicts':conflicts,'regions':notes,'written':False,'runtimeVerified':False,'visualApproval':False}
     if conflicts:return report
     # Full archive output only if all shared columns and chunk preservation checks pass.

@@ -1,0 +1,24 @@
+{
+  "sha256": "342eaaef6f64e57a631106181188be6488c4f977fd5d7af68c38504a7e48d861",
+  "nativeChunks": 5287,
+  "dryBlocks": 7677128,
+  "parent": "3a8b68781b664a692d84ca1c79215b6b025c4d0cabb797362fd740283f6d21dd",
+  "scoria": "a3820efdce131032100288cee86fb248249b1e1fe5d36f669677c96797626b7b",
+  "changedRegions": {
+    "region/r.-2.1.mca": {
+      "source": "6c407b80d2cf9254e23396fda3e9cd3fcd5bbe1cef010a155a3de27d0b878d20",
+      "candidate": "cd5ba4798ce1295ac1c126ec5d91785050a965a3423657b11d284ad327714a40",
+      "addedColumns": 1712,
+      "addedVoxels": 13696
+    },
+    "region/r.-3.1.mca": {
+      "source": "9f96e560253455413421900a386f12af0e0182fb084a0aa2dd9a8f974ab3607f",
+      "candidate": "a7f9d5bdcdab955ffad1acd3d6f2ad4e809755830967eebea32c8b5618bf6552",
+      "addedColumns": 90904,
+      "addedVoxels": 727973
+    }
+  },
+  "unchangedRegions": 40,
+  "visualApproval": false,
+  "runtimeVerified": false
+}

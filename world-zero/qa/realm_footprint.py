@@ -17,6 +17,8 @@ from reviewed_rehearsal import PIN_FILE,classify
 MASK='7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c'
 TWELVE_GEOMETRY='83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856'
 CURRENT_GEOMETRY='7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95'
+BROAD_GEOMETRY='3a8b68781b664a692d84ca1c79215b6b025c4d0cabb797362fd740283f6d21dd'
+SCORIA_REVIEW='342eaaef6f64e57a631106181188be6488c4f977fd5d7af68c38504a7e48d861'
 GEOMETRY_REGION=re.compile(r'region/r\.(-?\d+)\.(-?\d+)\.mca\Z')
 REALMS=('articuno','zapdos','moltres')
 OUTSIDE='neutral_or_unreserved'
@@ -73,12 +75,12 @@ def chunk_measures(data,mask):
     return used,out
 
 
-def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False):
-    if exact_twelve_geometry and exact_current_geometry:raise ValueError("Choose one exact standalone profile")
-    if exact_twelve_geometry or exact_current_geometry:
+def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False):
+    if sum((exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review))>1:raise ValueError("Choose one exact standalone profile")
+    if exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review:
         with archive.open('rb') as handle:
             observed=file_digest(handle,'sha256').hexdigest()
-        if observed!=(CURRENT_GEOMETRY if exact_current_geometry else TWELVE_GEOMETRY):
+        if observed!=(SCORIA_REVIEW if exact_scoria_review else BROAD_GEOMETRY if exact_broad_review else CURRENT_GEOMETRY if exact_current_geometry else TWELVE_GEOMETRY):
             raise ValueError('Not the exact canonical geometry profile')
         return observed,observed
     view=classify(archive)
@@ -87,15 +89,15 @@ def source_identity(archive,exact_twelve_geometry,exact_current_geometry=False):
     return view['archive_sha256'],json.loads(PIN_FILE.read_text())[edition]['geometry_sha256']
 
 
-def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=False):
-    identity=source_identity(archive,exact_twelve_geometry,exact_current_geometry)
-    standalone=exact_twelve_geometry or exact_current_geometry
+def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=False,exact_broad_review=False,exact_scoria_review=False):
+    identity=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review)
+    standalone=exact_twelve_geometry or exact_current_geometry or exact_broad_review or exact_scoria_review
     rows,reserve=owners(bounded_read(maskfile))
     totals={r:Counter() for r in (*REALMS,OUTSIDE)}
     bounds={}
     chunks=set()
     pattern=GEOMETRY_REGION if standalone else REGION
-    decoder=partial(parse_chunk,persistent_spruce=True,extra_dry={'moss_block'}) if standalone else parse_chunk
+    decoder=partial(parse_chunk,persistent_spruce=True,extra_dry={'moss_block'},wetland_plants=exact_broad_review or exact_scoria_review) if standalone else parse_chunk
     with ZipFile(archive) as source:
         for p in source.namelist():
             matched=pattern.fullmatch(p)
@@ -110,7 +112,7 @@ def audit(archive,maskfile,*,exact_twelve_geometry=False,exact_current_geometry=
                     if realm not in bounds:bounds[realm]=[wx,wz,wx,wz]
                     a,b,c,d=bounds[realm]
                     bounds[realm]=[min(a,wx),min(b,wz),max(c,wx),max(d,wz)]
-    if identity!=source_identity(archive,exact_twelve_geometry,exact_current_geometry) or not chunks or not all(totals[r]['columns'] for r in REALMS):
+    if identity!=source_identity(archive,exact_twelve_geometry,exact_current_geometry,exact_broad_review,exact_scoria_review) or not chunks or not all(totals[r]['columns'] for r in REALMS):
         raise ValueError('Missing all-realm native source or changed archive')
     realm_fields={}
     for realm in REALMS:
@@ -140,5 +142,7 @@ if __name__=='__main__':
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--exact-twelve-geometry',action='store_true',help='pinned standalone twelve-field geometry')
     mode.add_argument('--exact-current-geometry',action='store_true',help='pinned current standard geometry, not full playable coverage')
+    mode.add_argument('--exact-broad-review',action='store_true',help='pinned comparison terrain only; not historical Twelve Fields')
+    mode.add_argument('--exact-scoria-review',action='store_true',help='pinned extended broad Scoria comparison; not historical Twelve Fields')
     a=p.parse_args()
-    print(json.dumps(audit(a.reviewed_archive,a.exact_mask,exact_twelve_geometry=a.exact_twelve_geometry,exact_current_geometry=a.exact_current_geometry),indent=2))
+    print(json.dumps(audit(a.reviewed_archive,a.exact_mask,exact_twelve_geometry=a.exact_twelve_geometry,exact_current_geometry=a.exact_current_geometry,exact_broad_review=a.exact_broad_review,exact_scoria_review=a.exact_scoria_review),indent=2))

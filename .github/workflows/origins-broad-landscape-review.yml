@@ -8,9 +8,14 @@ on:
       - 'world-zero/continental/fulgar_floodplain_reach.py'
       - 'world-zero/continental/lower_articuno_saddle.py'
       - 'world-zero/moltres/ashford_runout.py'
+      - 'world-zero/moltres/scoria_runoff_basin.py'
+      - 'world-zero/moltres/test_scoria_runoff_basin.py'
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
       - 'world-zero/qa/compare_landscape_routes.py'
+      - 'world-zero/qa/compare_scoria_landscape_routes.py'
+      - 'world-zero/qa/extend_landscape_scoria.py'
+      - 'world-zero/qa/realm_footprint.py'
       - 'world-zero/qa/reconcile_landscape_history.py'
       - 'world-zero/qa/test_reconcile_landscape_history.py'
       - 'world-zero/qa/build_combined_exploration.py'
@@ -68,6 +73,13 @@ jobs:
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Combined-History-Preflight.json"
           python3 -B world-zero/qa/test_compare_landscape_routes.py
           python3 -B world-zero/qa/compare_landscape_routes.py "$G" "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" "$B/Region-Preview-Verification.json" "$B/release/Combined-Route-Review.json"
+          ORIGINS_EVIDENCE_ROOT="$B" python3 -B world-zero/moltres/test_scoria_runoff_basin.py
+          python3 -B world-zero/moltres/scoria_runoff_basin.py --base "$G" --mask "$M" --ash-proof "$B/macro/emberwell-cinderline/ashford-corridor-proof.json" --scoria-proof "$B/fields/Scoria-Foothills-Proof.json" --out "$B/scoria-runoff.zip"
+          python3 -B world-zero/qa/extend_landscape_scoria.py --parent "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --scoria "$B/scoria-runoff.zip" --out "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" > "$B/release/Extended-Scoria-Composition.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Extended-Scoria-Decode.txt"
+          python3 -B world-zero/qa/compare_scoria_landscape_routes.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" "$B/release/Combined-Route-Review.json" "$B/release/Extended-Scoria-Routes.json"
+          python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" "$M" --exact-scoria-review > "$B/release/Extended-Scoria-Footprint.json"
+          python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Extended-Scoria-History-Preflight.json"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"

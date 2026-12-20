@@ -82,3 +82,31 @@ and native client appearance remain unverified.
 
 See [the exact Twelve Fields recovery chain](TWELVE_FIELDS_RECOVERY.md)
 for the archived inputs that still need recovering.
+
+## Extended comparison: Scoria Runoff Basin
+
+This separately authored Moltres candidate adds 92,616 native columns
+across two regions. 92,276 new surfaces are reachable from the basin
+origin; 1,428 existing checked stances and their headroom are unchanged.
+Two actual dry routes share only their origin: 826 edges to the existing
+Scoria Shelf, and 366 to the Cinderline-bound Ashford Road (another 1,224
+existing authored edges to the quarry apron). No resource nodes, water,
+spawns or dungeon authority are activated. Stock-material eye renders
+show recognizable incised wash but excessive uniform terracotta/grey
+faces. It is on visual hold.
+
+The separate extension archive includes **913,121** actual columns;
+official Java 1.21.1 decoded 5,287 chunks / 10,559 sections / 7,677,128
+dry blocks. All 21 original broad waypoints retain their exact shortest
+distances: none of the three Lv3/6/10 routes became shorter. Measured
+coverage by realm is 292,466 Articuno (4.19%), 271,313 Zapdos (4.22%),
+331,396 Moltres (4.65%) of the reserved cells, excluding the neutral
+17,946. The ratio of largest to smallest authored kingdom is 1.22145.
+These are columns, not completed-player coverage. Most of the reserves
+are visibly not built.
+
+The extended comparison overlaps two definite changed regions of the
+historical Twelve Fields receipt, not one. Both composition profiles
+stay unmounted and separate. The strict three-way merger refuses any
+unapproved candidate digest or incompatible shared column. Neither
+historical runtime nor main is modified.

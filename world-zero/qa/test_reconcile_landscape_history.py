@@ -61,7 +61,7 @@ class HistoricalMerge(unittest.TestCase):
         # Second region is an empty but well-formed native region.
         empty=bytes(2*SECTOR)
         sources={BASE:{names[0]:a,names[1]:empty},HISTORY:{names[0]:b,names[1]:empty},COMBINED:{names[0]:c,names[1]:empty}}
-        with TemporaryDirectory() as work,patch('reconcile_landscape_history.regions',side_effect=lambda p,pin:sources[pin]):
+        with TemporaryDirectory() as work,patch('reconcile_landscape_history.regions',side_effect=lambda p,pin:sources[pin]),patch('reconcile_landscape_history.candidate_pin',return_value=COMBINED):
             out=Path(work)/'merged.zip'
             result=reconcile(None,None,None,out)
             self.assertTrue(result['written'])
