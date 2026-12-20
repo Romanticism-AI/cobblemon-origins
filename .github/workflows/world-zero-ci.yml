@@ -352,6 +352,11 @@ jobs:
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
           ORIGINS_RIFT_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             python3 -m unittest discover -s world-zero -p 'test_canonical_*.py'
+          ORIGINS_ARCHIVE_JOB=world-zero/build/neutral/Threshold-Archive-Neutral-Job.json python3 -B world-zero/economy/test_private_barter.py
+          python3 -B world-zero/canonical_emergency_maintenance.py world-zero/build "$RUNNER_TEMP/ORIGINS-Emergency-Maintenance-OFF.zip"
+          maintenance_addons=()
+          for pack in world-zero/build/canonical-runtime/ORIGINS-Canonical-*-OFF.zip; do maintenance_addons+=(--addon-pack "$pack"); done
+          python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip "${maintenance_addons[@]}" --addon-pack "$RUNNER_TEMP/ORIGINS-Emergency-Maintenance-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 world-zero/wildlife/test_canonical_drop_tables.py
           python3 world-zero/wildlife/test_canonical_drop_outbox.py
