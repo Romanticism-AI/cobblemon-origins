@@ -22,6 +22,7 @@ import java.util.concurrent.locks.LockSupport;
 /** Unregistered single-site journal. Construct, provision and close only off the game thread. */
 final class PrivateMeltwaterLeaseService implements AutoCloseable {
     private static final long MAGIC=0x4f57464c54303031L;
+    private static final long MAGIC_WORLD_CLOCK=0x4f57464c54303032L;
     private static final int HEADER=24, BODY=72, HASH=32, RECORD=BODY+HASH, LIMIT=4096;
     private static final String SITE=F005ManagedHandoff.SITE;
     private static final long RENEW=F005ManagedHandoff.COOLDOWN;
@@ -30,7 +31,11 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
 
     /** Trusted immutable native-thread facts only; no packet, client data or claimant-chosen UUID. */
     record Frame(UUID deployment,Object world,Object owner,Object hook,UUID admission,UUID actor,UUID bobber,
-                 Object readyWindow,long tick,int ticksLeft) {
+                 Object readyWindow,long tick,int ticksLeft,long worldTick) {
+        Frame(UUID deployment,Object world,Object owner,Object hook,UUID admission,UUID actor,UUID bobber,
+              Object readyWindow,long tick,int ticksLeft) {
+            this(deployment,world,owner,hook,admission,actor,bobber,readyWindow,tick,ticksLeft,-1);
+        }
         boolean shape() {
             return valid(deployment)&&world!=null&&owner!=null&&hook!=null&&valid(admission)&&valid(actor)&&valid(bobber)
                 &&readyWindow!=null
@@ -42,8 +47,10 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
                 &&actor.equals(now.actor)&&bobber.equals(now.bobber);
         }
         long lastTick() { return tick+ticksLeft-1; }
+        boolean hasWorldTick() { return worldTick>=0&&worldTick<=Long.MAX_VALUE-RENEW-40; }
         boolean still(Frame now) {
-            return sameNative(now)&&readyWindow==now.readyWindow&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick();
+            return sameNative(now)&&readyWindow==now.readyWindow&&now.shape()&&now.tick()>=tick&&now.tick()<=lastTick()
+                &&(worldTick<0?now.worldTick()<0:now.worldTick()-worldTick==now.tick()-tick);
         }
     }
     private enum Phase { READY, BURNED, TAKEN, SPAWN_CLAIMED }
@@ -55,6 +62,7 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     private final AtomicReference<Frame> live=new AtomicReference<>(), pending=new AtomicReference<>();
     private final AtomicReference<Grant> grant=new AtomicReference<>();
     private volatile boolean closed, unavailable;
+    private long publishedWorldTick=-1;
     private long publishedTick=-1; // publisher is the one trusted server thread
     private PrivateMeltwaterLeaseService(UUID deployment,Object world,Journal journal) {
         this.deployment=deployment; this.world=Objects.requireNonNull(world); this.journal=journal;
@@ -64,33 +72,50 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
 
     /** Exact external immutable deployment ID and a previously nonexistent, operator-owned path. */
     static void provision(Path absent,UUID deployment,boolean localPosixAndRollbackAttested) throws IOException {
+        provisionVersion(absent,deployment,localPosixAndRollbackAttested,MAGIC);
+    }
+    static void provisionWorldClockCandidate(Path absent,UUID deployment,boolean attested) throws IOException {
+        provisionVersion(absent,deployment,attested,MAGIC_WORLD_CLOCK);
+    }
+    private static void provisionVersion(Path absent,UUID deployment,boolean localPosixAndRollbackAttested,long magic)
+            throws IOException {
         check(localPosixAndRollbackAttested&&valid(deployment),"private durable local deployment required");
         Path p=trustedLocation(absent);
         try(var journal=FileChannel.open(p,Set.of(StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,NOFOLLOW),
             PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString(FILE_MODE)));
             var dir=FileChannel.open(p.getParent(),StandardOpenOption.READ,NOFOLLOW)) {
-            write(journal,ByteBuffer.wrap(header(deployment)));
+            write(journal,ByteBuffer.wrap(header(deployment,magic)));
             journal.force(true); dir.force(true);
         }
     }
     static PrivateMeltwaterLeaseService open(Path exact,UUID deployment,Object realmWorld,boolean localPosixAndRollbackAttested)
             throws IOException {
+        return openVersion(exact,deployment,realmWorld,localPosixAndRollbackAttested,MAGIC);
+    }
+    static PrivateMeltwaterLeaseService openWorldClockCandidate(Path exact,UUID deployment,Object realmWorld,
+            boolean attested) throws IOException {
+        return openVersion(exact,deployment,realmWorld,attested,MAGIC_WORLD_CLOCK);
+    }
+    private static PrivateMeltwaterLeaseService openVersion(Path exact,UUID deployment,Object realmWorld,
+            boolean localPosixAndRollbackAttested,long magic) throws IOException {
         check(localPosixAndRollbackAttested&&valid(deployment)&&realmWorld!=null,"private durable local deployment required");
-        return new PrivateMeltwaterLeaseService(deployment,realmWorld,new Journal(trustedLocation(exact),deployment));
+        return new PrivateMeltwaterLeaseService(deployment,realmWorld,new Journal(trustedLocation(exact),deployment,magic));
     }
 
     /** Single trusted server thread can revoke admission with null. This touches memory only. */
     void publish(Frame current) {
-        if(!eligible(current) || current.tick()<publishedTick
+        if(!eligible(current) || current.tick()<publishedTick || current.worldTick()<publishedWorldTick
             || (current.tick()==publishedTick && live.get()!=current)) {
             live.set(null); // reject an earlier tick or replacement after same-tick revocation
             return;
         }
         publishedTick=current.tick();
+        publishedWorldTick=current.worldTick();
         live.set(current);
     }
     private boolean eligible(Frame f) {
-        return !closed&&!unavailable&&f!=null&&f.shape()&&world==f.world()&&deployment.equals(f.deployment());
+        return !closed&&!unavailable&&f!=null&&f.shape()&&world==f.world()&&deployment.equals(f.deployment())
+            &&(journal.worldClock?f.hasWorldTick():f.worldTick()==-1);
     }
     /** Bounded one-element CAS buffer; no waiting on the writer, files, futures or locks. */
     boolean request(Frame realNativeBite) {
@@ -160,14 +185,16 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     }
     private static final class Journal implements AutoCloseable {
         private final Path path;
+        private final boolean worldClock;
         private final FileChannel channel;
         private final FileLock lock;
         private final Object fileKey,parentKey;
         private final Set<UUID> spent=new HashSet<>();
         private long siteUntil,lastTick=-1,count;
         private byte[] previous;
-        Journal(Path path,UUID deployment) throws IOException {
+        Journal(Path path,UUID deployment,long magic) throws IOException {
             this.path=path;
+            this.worldClock=magic==MAGIC_WORLD_CLOCK;
             var parent=attrs(path.getParent());var file=attrs(path);
             check(safeFile(file,parent)&&parent.fileKey()!=null,"unsafe journal");
             this.fileKey=file.fileKey();this.parentKey=parent.fileKey();
@@ -181,7 +208,7 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
                 check(size>=HEADER&&(size-HEADER)%RECORD==0&&(size-HEADER)/RECORD<=LIMIT,
                     "torn/oversize journal: never repair or truncate");
                 byte[] header=read(channel,HEADER);
-                check(MessageDigest.isEqual(header,header(deployment)),"wrong immutable world deployment");
+                check(MessageDigest.isEqual(header,header(deployment,magic)),"wrong immutable world deployment or clock version");
                 previous=hash(header,null);
                 while(channel.position()<size) {
                     byte[] body=read(channel,BODY), expected=hash(body,previous), actual=read(channel,HASH);
@@ -202,19 +229,20 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
             }
         }
         boolean append(Frame f) throws IOException {
-            if(count>=LIMIT || f.tick()<lastTick || f.tick()<siteUntil || spent.contains(f.bobber())) return false;
+            long clock=worldClock?f.worldTick():f.tick();
+            if(count>=LIMIT || clock<lastTick || clock<siteUntil || spent.contains(f.bobber())) return false;
             stable();
             check(channel.size()==HEADER+count*RECORD&&channel.position()==channel.size(),"journal changed while locked");
-            long expires=f.lastTick()+RENEW;
+            long expires=clock+f.ticksLeft()-1+RENEW;
             var entry=ByteBuffer.allocate(BODY);
-            entry.putLong(count+1).putLong(f.tick()).putLong(expires);
+            entry.putLong(count+1).putLong(clock).putLong(expires);
             put(entry,f.actor());put(entry,f.bobber());put(entry,f.admission());
             var body=entry.array();var checksum=hash(body,previous);
             write(channel,ByteBuffer.wrap(body));write(channel,ByteBuffer.wrap(checksum));
             channel.force(true); // one combined durable publication, on the dedicated worker ONLY
             stable();
             check(channel.size()==HEADER+(count+1)*RECORD,"incomplete journal append");
-            spent.add(f.bobber());count++;lastTick=f.tick();siteUntil=expires;previous=checksum;
+            spent.add(f.bobber());count++;lastTick=clock;siteUntil=expires;previous=checksum;
             return true;
         }
         private void stable() throws IOException {
@@ -226,8 +254,8 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     }
     private static void put(ByteBuffer b,UUID u) { b.putLong(u.getMostSignificantBits()).putLong(u.getLeastSignificantBits()); }
     private static UUID id(ByteBuffer b) { return new UUID(b.getLong(),b.getLong()); }
-    private static byte[] header(UUID deployment) {
-        var b=ByteBuffer.allocate(HEADER);b.putLong(MAGIC);put(b,deployment);return b.array();
+    private static byte[] header(UUID deployment,long magic) {
+        var b=ByteBuffer.allocate(HEADER);b.putLong(magic);put(b,deployment);return b.array();
     }
     private static byte[] hash(byte[] body,byte[] prior) {
         try { var d=MessageDigest.getInstance("SHA-256"); if(prior!=null)d.update(prior); return d.digest(body); }

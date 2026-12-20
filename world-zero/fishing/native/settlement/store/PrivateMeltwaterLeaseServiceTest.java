@@ -16,6 +16,10 @@ final class PrivateMeltwaterLeaseServiceTest {
     private static PrivateMeltwaterLeaseService.Frame f(long tick,UUID bobber) {
         return new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,ACTOR,bobber,WINDOW,tick,20);
     }
+    private static PrivateMeltwaterLeaseService.Frame at(long callback,UUID bobber,long worldTick) {
+        return new PrivateMeltwaterLeaseService.Frame(DEPLOY,WORLD,OWNER,HOOK,LEASE,ACTOR,bobber,WINDOW,
+            callback,20,worldTick);
+    }
     private static void ok(boolean v,String m){if(!v)throw new AssertionError(m);}
     @FunctionalInterface private interface Operation {void run() throws IOException;}
     private static void refused(Operation op) {
@@ -93,9 +97,47 @@ final class PrivateMeltwaterLeaseServiceTest {
             PosixFilePermissions.fromString("rwx------")));
         try {
             Path log=parent.resolve("meltwater.lease");
+            Path v2=parent.resolve("meltwater-world-clock.lease");
+            long t=1L<<33;
+            PrivateMeltwaterLeaseService.provisionWorldClockCandidate(v2,DEPLOY,true);
+            var freshV2Bytes=Files.readAllBytes(v2);
+            refused(()->openUnexpected(v2,DEPLOY,WORLD,true));
+            ok(java.util.Arrays.equals(freshV2Bytes,Files.readAllBytes(v2)),"legacy reader did not rewrite V2");
+            try(var writer=PrivateMeltwaterLeaseService.openWorldClockCandidate(v2,DEPLOY,WORLD,true)) {
+                var wrong=f(8,HOOK1);
+                writer.publish(wrong);
+                ok(!writer.request(wrong),"world clock is required");
+                var before=at(1728000,HOOK1,t);
+                ok(before.still(at(1728001,HOOK1,t+1))&&!before.still(at(1728001,HOOK1,t+2)),
+                    "only the same continuing clock interval can reuse a READY grant");
+                writer.publish(before);
+                ok(writer.request(before)&&awaitBurn(writer,before),"durable high uptime and long world clock");
+            }
+            try(var writer=PrivateMeltwaterLeaseService.openWorldClockCandidate(v2,DEPLOY,WORLD,true)) {
+                long heldSize=Files.size(v2);
+                var fresh=at(1200,new UUID(1,2),t+618);
+                writer.publish(fresh);
+                ok(writer.request(fresh)&&!awaitBurn(writer,fresh),"site still held until exact world tick");
+                var burnedBefore=at(1201,HOOK1,t+619);
+                writer.publish(burnedBefore);
+                ok(writer.request(burnedBefore)&&!awaitBurn(writer,burnedBefore),"old durable UUID remains spent");
+                ok(Files.size(v2)==heldSize,"denials leave journal unchanged");
+                var availableWorld=at(1202,new UUID(1,2),t+620);
+                writer.publish(availableWorld);
+                ok(writer.request(availableWorld)&&awaitBurn(writer,availableWorld)
+                    &&writer.take(availableWorld).tick()==1202,"fresh float admitted after restart; relay receives callback tick");
+            }
+
             refused(()->openUnexpected(log,DEPLOY,WORLD,true));
             PrivateMeltwaterLeaseService.provision(log,DEPLOY,true);
             refused(()->PrivateMeltwaterLeaseService.provision(log,DEPLOY,true));
+            var freshV1Bytes=Files.readAllBytes(log);
+            refused(()-> {
+                try(var legacy=PrivateMeltwaterLeaseService.openWorldClockCandidate(log,DEPLOY,WORLD,true)) {
+                    ok(legacy==null,"V2 may not adopt or reinterpret V1");
+                }
+            });
+            ok(java.util.Arrays.equals(freshV1Bytes,Files.readAllBytes(log)),"V2 reader did not rewrite V1");
             refused(()->openUnexpected(log,new UUID(9,9),WORLD,true));
             refused(()->openUnexpected(log,DEPLOY,WORLD,false));
             try(var held=PrivateMeltwaterLeaseService.open(log,DEPLOY,WORLD,true)) {

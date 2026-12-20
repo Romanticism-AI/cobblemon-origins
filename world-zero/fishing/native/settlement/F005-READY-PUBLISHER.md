@@ -69,3 +69,10 @@ candidate. Moving durability to a persisted world clock needs separate
 exact native ABI verification, a versioned journal and preservation of
 all spent float receipts. Never reinterpret old process ticks as world
 ticks or silently discard the original journal.
+
+The pinned bytecode check `verify_world_clock_abi.py --server SERVER_JAR
+--mappings MOJANG_SERVER_MAPPINGS --yarn YARN_1_21_1_BUILD_3_V2_JAR`
+distinguishes the server's local `getTicks` from `World.getTime` and
+`World.getTimeOfDay`. Mojang's world-data codec saves and reloads the
+game clock under the long field `Time`. This is source/ABI evidence for
+the new clock domain, not a Fabric compile or migration proof.
