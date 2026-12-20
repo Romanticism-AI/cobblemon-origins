@@ -1,0 +1,17 @@
+{
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "mounted": false,
+  "nativeClientLaunched": false,
+  "negativeAngleAndExtentRejected": true,
+  "officialCodec": {
+    "Fortune Mosaic": {
+      "cuboids": 22,
+      "modelSHA256": "16f1ccc50db2e993f2f9f59db4e7e48a56a034849b821a702fd4f88798e4f464"
+    },
+    "Riverhull Shield": {
+      "cuboids": 37,
+      "modelSHA256": "34cb6c8922fa5a30ed5abd77c54d2c9182cc17f2b5524afd5e636fe31bd7894d"
+    }
+  },
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+}

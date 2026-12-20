@@ -144,7 +144,7 @@ final class PrivateHunterDamageHost {
     }
     private static boolean pinnedVersions(){
         return loaded("minecraft","1.21.1")&&loaded("fabricloader","0.20.1")
-            &&loaded("fabric-api","0.116.19+1.21.1")&&loaded("cobblemon","1.8.4");
+            &&loaded("fabric-api","0.116.19+1.21.1")&&loaded("cobblemon","1.8.4+1.21.1");
     }
     private static boolean loaded(String id,String version){
         return FabricLoader.getInstance().getModContainer(id)

@@ -1,0 +1,324 @@
+{
+  "schema": "origins/gathering-state-guide/1",
+  "presentation": "Static illustrative guide only; no live polling or state inferences.",
+  "semantics": {
+    "available": {
+      "label": "Disponible",
+      "condition": "A valid, loaded, armed node has exactly known due=0 and owner=0. Server emits happy_villager when sampled."
+    },
+    "recovering": {
+      "label": "En recuperación",
+      "condition": "A valid, loaded, armed node has server-validated positive due after successful harvest, not a guess from visual particles. Server emits smoke when sampled."
+    },
+    "leased": {
+      "label": "Reservado",
+      "condition": "Current legitimate claim. Do not show either glyph; existing crit only during its precision window."
+    },
+    "unknown": {
+      "label": "Sin datos",
+      "condition": "Unknown/off/unloaded/stale/unverified. Do not show either glyph. Never infer state from absence of particles."
+    }
+  },
+  "entries": {
+    "frostpine_timber": {
+      "name": "Frostpine Timber",
+      "role": "Articuno / Lumberjack",
+      "source": "world-zero/canonical_frostpine.py",
+      "hostBlock": "minecraft:stripped_spruce_log",
+      "harvestedItem": {
+        "carrier": "minecraft:stick",
+        "cmd": 423211
+      },
+      "recoveryTicks": 600,
+      "anchors": {
+        "Upper Tree Bank": [
+          -1252,
+          107,
+          -434
+        ],
+        "Kettle Rim": [
+          -1294,
+          102,
+          -420
+        ],
+        "Outwash Shoulder": [
+          -1250,
+          101,
+          -377
+        ]
+      },
+      "anchorProof": "Canonical Articuno frostwood_west / frostwood_east files under audited terrain source; 8/9/9 block shafts respectively.",
+      "palette": {
+        "D": "483c3a",
+        "B": "795a4c",
+        "L": "d0a47c",
+        "O": "a57761",
+        "H": "e0be8d",
+        "W": "f4d9a6",
+        "b": "62494c",
+        "d": "38434d",
+        "s": "695c5b",
+        "I": "d3e5e1",
+        "g": "8ba4a7"
+      },
+      "states": {
+        "available": {
+          "rows": [
+            "................",
+            ".....DDDD.......",
+            "....DBLLBD......",
+            "....DBLOBD......",
+            "....DBLOBDD.....",
+            "....DBLLODbD....",
+            "....DBHWODDD....",
+            "....DBHWOD......",
+            "....DBHWOD......",
+            "....DBLWOD......",
+            "....DBLOBD......",
+            "...dDBLOBdD.....",
+            "..dIsDggDId.....",
+            "..dggsIDDgd.....",
+            "...ddddddd......",
+            "................"
+          ],
+          "opaquePixels": 96,
+          "rawRGBA": "89f210499a54494a78db02b92d824d3a8799f9a6288588f09b6dc4856fbc0c57",
+          "bbox": [
+            2,
+            1,
+            12,
+            15
+          ]
+        },
+        "recovering": {
+          "rows": [
+            "................",
+            ".....DDDD.......",
+            "....DBLLBD......",
+            "....DBLOBD......",
+            "....DBLOBDD.....",
+            "....DBLOODbD....",
+            "....DBssODDD....",
+            "....DBBsO.......",
+            "....DBsD........",
+            "....DBBD........",
+            "....DBBOD.......",
+            "...dDBLOBdD.....",
+            "..dIsDggDId.....",
+            "..dggsIDDgd.....",
+            "...ddddddd......",
+            "................"
+          ],
+          "opaquePixels": 90,
+          "rawRGBA": "bff4a95a161a63b00a131b63fa3f868c756191dd2c8e8ca5a8e727496aea64a3",
+          "bbox": [
+            2,
+            1,
+            12,
+            15
+          ]
+        }
+      }
+    },
+    "stormfern_fiber": {
+      "name": "Stormfern Fiber",
+      "role": "Zapdos / Herbalist",
+      "source": "world-zero/canonical_stormfern.py",
+      "hostBlock": "minecraft:fern",
+      "harvestedItem": {
+        "carrier": "minecraft:string",
+        "cmd": 423231
+      },
+      "recoveryTicks": 500,
+      "anchors": {
+        "shelf": [
+          923,
+          70,
+          567
+        ],
+        "clay": [
+          929,
+          71,
+          580
+        ],
+        "bank": [
+          943,
+          71,
+          570
+        ]
+      },
+      "anchorProof": "Canonical Zapdos exact Rushwater Flats job, not the optional Leegrass overlay.",
+      "palette": {
+        "D": "294542",
+        "d": "3c4b3f",
+        "g": "69855a",
+        "h": "86a764",
+        "H": "a2bd70",
+        "L": "bdd17e",
+        "G": "818765",
+        "r": "776649",
+        "c": "ab9b72"
+      },
+      "states": {
+        "available": {
+          "rows": [
+            "................",
+            "......Dd........",
+            ".....Dgdd...d...",
+            ".....DHLdd.dgD..",
+            "...D..DHD.dghD..",
+            "..Dgdd.DDdghD...",
+            "..DLhgDDdghD....",
+            "...DHHhgDHD..d..",
+            "....DDHgDHdddgD.",
+            "..d...DDDghghD..",
+            "..Dgd..DLgDDd...",
+            "...DgddDDL......",
+            "....DDGDL.......",
+            ".......Gd.......",
+            ".....ddrDdd.....",
+            "................"
+          ],
+          "opaquePixels": 101,
+          "rawRGBA": "b64bcf955f171b0ec10fe7bc96e0b6ff873f2a0c1f88a2a2baf55e28937e4828",
+          "bbox": [
+            2,
+            1,
+            15,
+            15
+          ]
+        },
+        "recovering": {
+          "rows": [
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "......c.........",
+            ".....dc..c......",
+            ".....dG.cd......",
+            ".....DgDDGd.....",
+            "......GGLd......",
+            ".....ddrDdd.....",
+            "................"
+          ],
+          "opaquePixels": 24,
+          "rawRGBA": "234f86f64ac0c8f9ad4d91b6772370c76cc8e3560669daca477f9c2cb3d470f2",
+          "bbox": [
+            5,
+            9,
+            11,
+            15
+          ]
+        }
+      }
+    },
+    "blackglass_copper": {
+      "name": "Blackglass Copper",
+      "role": "Moltres / Miner",
+      "source": "world-zero/moltres/canonical_blackglass.py",
+      "hostBlock": "minecraft:copper_ore",
+      "harvestedItem": {
+        "carrier": "minecraft:raw_copper",
+        "cmd": 423233
+      },
+      "recoveryTicks": 700,
+      "anchors": {
+        "basalt_shoulder": [
+          -1077,
+          99,
+          665
+        ],
+        "calcite_rib": [
+          -1031,
+          94,
+          713
+        ],
+        "dry_fan": [
+          -967,
+          91,
+          675
+        ]
+      },
+      "anchorProof": "Canonical Moltres Scoria Foothills three faces, not the later one-shot Ashford Channel candidate.",
+      "palette": {
+        "D": "30292f",
+        "g": "776974",
+        "l": "99838b",
+        "v": "62958a",
+        "T": "cb854f",
+        "t": "aa5f46",
+        "k": "594b5b",
+        "P": "edb57e",
+        "s": "56515d",
+        "m": "694751",
+        "S": "453d4a",
+        "b": "3b383f",
+        "B": "292a33"
+      },
+      "states": {
+        "available": {
+          "rows": [
+            "................",
+            ".......DDD......",
+            ".....DDgggDD....",
+            "...DDglvvtgDDD..",
+            "..DgglvTtkggsD..",
+            ".DgglPPTkggssDD.",
+            ".DlvPlTkggsmmSD.",
+            ".DkkTTkggmmmSSD.",
+            ".DsgkggsmssSSSD.",
+            ".DssgsmssSvTtSD.",
+            "..DssmSSvPTkkD..",
+            "...DssSSkktSD...",
+            "....DssSSSSD....",
+            ".....DDSSDD.....",
+            ".......DD.......",
+            "................"
+          ],
+          "opaquePixels": 141,
+          "rawRGBA": "61c07474c3c59891f47f4bb72251c743110ef521017082e6fe1201534d353b05",
+          "bbox": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "recovering": {
+          "rows": [
+            "................",
+            "..........DD....",
+            ".....DD...gD....",
+            "...DDglD.DgDDD..",
+            "..DgglbBkggssD..",
+            ".DgglBBbkggssDD.",
+            ".DlvBbkgggsmmSD.",
+            ".DksbgggsmmmSSD.",
+            ".DsggggsmssSSSD.",
+            ".DssgsmssSbsSSD.",
+            "..DssmSSbBBksD..",
+            "...DssSSkksSD...",
+            "....DssSSSSD....",
+            ".....DDSSDD.....",
+            ".......DD.......",
+            "................"
+          ],
+          "opaquePixels": 136,
+          "rawRGBA": "9224585955054c1b1416760c703537411ed80a2ec3eaa5416862051e646d8c8f",
+          "bbox": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    }
+  }
+}

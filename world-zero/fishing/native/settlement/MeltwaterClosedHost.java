@@ -106,7 +106,7 @@ final class MeltwaterClosedHost {
     boolean attach() throws ReflectiveOperationException {
         if(!server.method_18854()||retired||!exact()||server.method_3788()!=0
             ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
-            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4")
+            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1")
             ||!installing.compareAndSet(false,true)||!SPENT.compareAndSet(false,true)) return false;
         try {
             publisher=clockReview==null

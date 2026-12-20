@@ -139,3 +139,67 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   power/current shield read and max remaining wins without stacking or
   refreshing a better/equal shield. No damage transfer, no native shield
   writer, no Heal Pulse or equipment transfer claim.
+
+- **F019 Rufflet / Skyward Challenge:** reviewed 9-tick anticipation,
+  320 cooldown, fixed facing frontal ±52° cone and 3.5 range; ordinary
+  safe supported targets only may be shoved .8, elite/boss damage-class
+  eligible but never moved. No arbitrary cap, PvP, allies or aggro
+  coercion, exact scope and atomic clearance revalidation. No native
+  damage/movement writer or Cliffhook sidegrade.
+- **F020 Seel / Diving Rescue:** 7-tick cast, 300 cooldown, living
+  consented Priest ally within 8 blocks and loaded LOS, self only truly
+  solo. Proposed .78 H or .55 H self capped by missing health, at most
+  one independently eligible nonscripted Slow selected deterministically.
+  Roots, bosses and immune/scripted effects are excluded. No movement,
+  native heal, automatic passive or Floebraid sidegrade.
+- **F021 Shellder / Spike Volley & Skill Link:** exact owned Water Hunter,
+  seven-tick cast at one first hostile within 14 blocks, three scheduled
+  pulses spaced three ticks. Independent target identity and cover
+  each wave. Fourth conditional only from first positive settlement
+  plus verified uninterrupted 16-tick voluntary movement lock and
+  160-tick ICD. No retroactive pulses, position mutation, projectile
+  writer or guessed damage coefficient.
+
+- **F022 Sneasel / Keen Eye:** complete independently agreeing hostile
+  surveys in 3-block native radius distinguish isolated victim; the
+  grouped fallback requires a verified same-scope settled Shadow Out
+  within 50 ticks and no alternate isolated target. Both share 180-tick
+  ICD, one claw only, no numerical damage/stealth/movement writer.
+- **F023 Snom / Silk Line:** two validated flat virtual anchors within
+  nine blocks, length at most five/width one, seven-tick cast, 120-tick
+  lifetime and 160 cooldown. Swept continuous body crossing only, no
+  teleport, no stay-inside proc. Reviewed normal slow 15% for 40 ticks,
+  susceptible elite 8% for 20; boss/PvP refused; per-target 80-tick rearm.
+  No blocks, collision, movement or native slow.
+- **F024 Snorunt / Snow Hollow:** virtual placement within nine blocks,
+  eight-tick cast, 240 cooldown, 140 life, personal 2.5 radius. Up to
+  reviewed 10% reduction of the first ordinary controlled direct Ice
+  hit per 80 ticks only on the exact caster, after independently
+  attested damage/geometry. Not a global effect, boss script, ally buff
+  or native mitigation writer.
+
+- **F025 Spheal / Pack Shelter:** seven-tick windup, 280 cooldown and
+  80-tick anchored radius three with consenting party allies; caster
+  position or independent actual Roll In endpoint. Strongest-only 6%
+  ordinary hostile pending-loss plan for exact noncaster members, leaving
+  coverage or losing consent/life/identity retires retained enrollment.
+  Reserved Guardian scope, no stacking/aggro/transfer or native writer.
+- **F026 Squirtle / Torrent:** exact independent reconciled hostile hit
+  either verified Shell Brace prevention at least 5% max HP or true
+  crossing from above 35% to at-or-below 35% while living. One charge of
+  80 ticks with shared 240-tick ICD, consumed only after confirmed exact
+  first visible hostile Water Jet within ten blocks. Miss keeps original
+  expiry; no low-health repeated farming, environmental/periodic loss or
+  unverified threat/damage writer. Guardian provisional.
+
+- **F027 Starly / Flock Rhythm:** 7-tick windup, 240 cooldown,
+  100-tick stance with fixed 1.5-block radius. Next exact authorized
+  direct manual first-target Gust 8–14 blocks qualifies for one
+  enhancement; real release consumes once, refused shot cannot.
+  Exiting the radius permanently retires the stance, independently
+  observed. No auto-fire, damage multiplier or native writer.
+- **F029 Togepi / Wish:** 8-tick cast within ten to exact consented
+  living party target, fixed 40-tick delayed heal with same scope
+  and LOS within twelve, 340 cooldown. Proposed .85 H ally /
+  .60 H self capped to missing HP. No resurrection, Favor, retarget,
+  overheal, or native healing/Relic effect.

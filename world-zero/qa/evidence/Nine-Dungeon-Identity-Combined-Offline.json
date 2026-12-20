@@ -1,0 +1,219 @@
+{
+  "archive": "30a30fd05f54269ffa97a20359f6ec8fefc380124fc1ea907f519615adbcec74",
+  "authoredColumnCounts": {
+    "articuno": 1244257,
+    "moltres": 1190800,
+    "neutral": 17946,
+    "zapdos": 1171071
+  },
+  "chunks": 16376,
+  "dryBlocks": 46086455,
+  "exactRebuild": true,
+  "liveGuardianVictory": false,
+  "nativeClient": false,
+  "officialNative": {
+    "chunks": 16376,
+    "clientLaunched": false,
+    "dryBlocks": 46086455,
+    "sections": 34302
+  },
+  "packetRegression": {
+    "exactChangedRoomPackets": 19,
+    "negativeControls": 18,
+    "preservedSameRegionBasePackets": 3203,
+    "rooms": 9
+  },
+  "regions": 55,
+  "rooms": {
+    "ashen": {
+      "addedDryVoxels": 123,
+      "archive": "eb7c7ef9946f74050d54ecdc0c4c91843fda706a595daa71dddf0ed29c9e52c9",
+      "changedPackets": 2,
+      "newRegion": "234e521a1434ecf7e11a0e1da168f5684ad7e55edc591b72081035849c87e1fc",
+      "preservedBasePackets": 391,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.0.4.mca",
+      "roomPackets": {
+        "172": {
+          "additions": 8,
+          "refacedExisting": 0
+        },
+        "204": {
+          "additions": 115,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "blackglass": {
+      "addedDryVoxels": 45,
+      "archive": "99814268518e53f424ba5233036fdc0445c89c25c75d3f29d9df2ee3f1bbf54b",
+      "changedPackets": 1,
+      "newRegion": "c66d1b8c55e55fff2ec2eeeb23c320c799ec8178cfebf1e6989114dc6977e5e1",
+      "preservedBasePackets": 87,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.-3.3.mca",
+      "roomPackets": {
+        "917": {
+          "additions": 45,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "cinderline": {
+      "addedDryVoxels": 31,
+      "archive": "1e235cd20df7becc0c610cc24b4904e449ce7e5f784317b37177b12efce440a6",
+      "changedPackets": 2,
+      "newRegion": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644",
+      "preservedBasePackets": 152,
+      "refacedExistingVoxels": 70,
+      "region": "region/r.-4.2.mca",
+      "roomPackets": {
+        "437": {
+          "additions": 20,
+          "refacedExisting": 42
+        },
+        "438": {
+          "additions": 11,
+          "refacedExisting": 28
+        }
+      }
+    },
+    "fulgar": {
+      "addedDryVoxels": 29,
+      "archive": "0ffc4c848e8e93cc5adfb6820b502192f356e8aa47c2462b4a6e775236024558",
+      "changedPackets": 2,
+      "newRegion": "f770800543b19641c8e2794917d7c65ee5b615d78e592daba32e65161a3d751c",
+      "preservedBasePackets": 118,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.4.0.mca",
+      "roomPackets": {
+        "438": {
+          "additions": 20,
+          "refacedExisting": 0
+        },
+        "470": {
+          "additions": 9,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "iceglass": {
+      "addedDryVoxels": 30,
+      "archive": "46d60a359c0840353d57c26e8b5d86042eb59ae247931b3a470a80351f3b8200",
+      "changedPackets": 2,
+      "newRegion": "c8fb7c1ae200e303215b26d352859fadde60e80d2c36f354e58bfd0e1a272c70",
+      "preservedBasePackets": 896,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.-3.-4.mca",
+      "roomPackets": {
+        "358": {
+          "additions": 28,
+          "refacedExisting": 0
+        },
+        "359": {
+          "additions": 2,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "moraine": {
+      "addedDryVoxels": 10,
+      "archive": "c48dd19e5a3d596ce9b22bd80216deecc98ea71dbd06ac8e1eae10a3d3373e1c",
+      "changedPackets": 1,
+      "newRegion": "fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3",
+      "preservedBasePackets": 174,
+      "refacedExistingVoxels": 51,
+      "region": "region/r.-4.-3.mca",
+      "roomPackets": {
+        "977": {
+          "additions": 10,
+          "refacedExisting": 51
+        }
+      }
+    },
+    "reedglass": {
+      "addedDryVoxels": 18,
+      "archive": "4ea4ca106576be0dbf9ae9738959298e1e6c6f58fc30209f583068065860e065",
+      "changedPackets": 2,
+      "newRegion": "6930c963086ad47162882595c6044fdb3554adc3dcb8a79b9d181f31481c0b3b",
+      "preservedBasePackets": 60,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.2.1.mca",
+      "roomPackets": {
+        "350": {
+          "additions": 8,
+          "refacedExisting": 0
+        },
+        "351": {
+          "additions": 10,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "thunderhead": {
+      "addedDryVoxels": 698,
+      "archive": "992b9dd4293240e02878f2da1148b1650fb3086d6eeab02832577ace41ad1002",
+      "changedPackets": 5,
+      "newRegion": "0d35894012dc23889647ea9be19a9ad719fa375dd4c14a9a9fef343ab48db8d2",
+      "preservedBasePackets": 510,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.3.-2.mca",
+      "roomPackets": {
+        "183": {
+          "additions": 21,
+          "refacedExisting": 0
+        },
+        "214": {
+          "additions": 55,
+          "refacedExisting": 0
+        },
+        "215": {
+          "additions": 515,
+          "refacedExisting": 0
+        },
+        "246": {
+          "additions": 7,
+          "refacedExisting": 0
+        },
+        "247": {
+          "additions": 100,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "whiteout": {
+      "addedDryVoxels": 90,
+      "archive": "b787ca91ab11a6fddb438ea71f7307d6879ca7fa832988df5cd0a0fdd6e1a6c0",
+      "changedPackets": 2,
+      "newRegion": "77bfc5a47c9f1994d16285e29a261204c1a29828d009db18989cbca3a32889ea",
+      "preservedBasePackets": 815,
+      "refacedExistingVoxels": 0,
+      "region": "region/r.-2.-5.mca",
+      "roomPackets": {
+        "602": {
+          "additions": 7,
+          "refacedExisting": 0
+        },
+        "634": {
+          "additions": 83,
+          "refacedExisting": 0
+        }
+      }
+    }
+  },
+  "signedRoutes": {
+    "actualChunks": 16376,
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 5675
+  },
+  "unchangedRegions": 45,
+  "visualApproval": false,
+  "whiteoutEscarpment": {
+    "addedDryVoxels": 87043,
+    "archive": "c9ef42b30b84725d6564d49d986de35dfb1f163b730fc8f91204e0a107a40eaf",
+    "existingClimateCoverPreserved": true,
+    "region": "region/r.-3.-5.mca"
+  }
+}

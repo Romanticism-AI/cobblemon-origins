@@ -302,7 +302,15 @@ class Scheduler:
             'SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(run,))}
 
     def _return_roster(self,run,dungeon):
-        qualified=self._present_fighters(run)
+        # A member who physically returned may sign off before the other
+        # members arrive. Keep their already accepted personal witness,
+        # not their connection. Orphan/cross-run witness rows cannot retain
+        # a departed member, and prior combat/egg qualification still applies.
+        qualified={player for (player,) in self.db.execute(
+            'SELECT r.player FROM roster r WHERE r.run=? AND r.qualified=1 AND '
+            '(r.present=1 OR EXISTS(SELECT 1 FROM return_witness w JOIN proofs p '
+            'ON p.id=w.event AND p.run=w.run WHERE w.run=r.run AND w.player=r.player))',
+            (run,))}
         if self.entries[dungeon]['egg']:
             qualified.intersection_update(player for (player,) in self.db.execute(
                 'SELECT player FROM egg_witness WHERE run=?',(run,)))
@@ -356,15 +364,15 @@ class Scheduler:
                     minimum=self.entries[dungeon]['admission']['partyMinimum']
                     needs_egg=self.entries[dungeon]['egg']
                     return_stage=5 if needs_egg else 4
-                    if left<minimum:
-                        self._end(run,'abandoned')
-                    elif stage==return_stage:
-                        # Present players outside the frozen victory/egg
-                        # cohort cannot finish for an absent witness.
+                    if stage==return_stage:
+                        # The final cohort includes previous independent
+                        # return proofs, not all remaining online players.
                         if self._return_roster(run,dungeon):
                             self._settle_returns(run,dungeon,world,policy,now)
                         else:
                             self._end(run,'abandoned')
+                    elif left<minimum:
+                        self._end(run,'abandoned')
                     elif needs_egg and stage==4 and len(self._present_fighters(run))<max(2,minimum):
                         self._end(run,'abandoned')
         return 'unblocked'

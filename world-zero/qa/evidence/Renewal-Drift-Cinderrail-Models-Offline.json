@@ -1,0 +1,19 @@
+{
+  "nativeClientOpened": false,
+  "negativeAngleAndExtentRefused": true,
+  "officialClientModelParser": {
+    "Cinderrail Focus": {
+      "elements": 25,
+      "modelSHA256": "d293d7a55360e06d2ed0eec05d8de4944becdeff80a6f489c9bb8f90a9362b63"
+    },
+    "Drift Reed Bow": {
+      "elements": 21,
+      "modelSHA256": "c4d34d053fb06510aa93e49d00a4107cb41e8f9d67fccf47d75ca9cfd946a79b"
+    },
+    "Renewal Axe": {
+      "elements": 25,
+      "modelSHA256": "b80a7fd3841039e0024d3a5b833b06b642b36643db2a30ecf64a018a84171f7e"
+    }
+  },
+  "productionMounted": false
+}

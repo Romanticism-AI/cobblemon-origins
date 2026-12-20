@@ -168,3 +168,25 @@ anular la pareja. Cuando salen los dos roles del mismo ticket, éste se
 cierra. Antes de la etapa 4, cancelar sigue cerrando el intento compartido;
 expirar, morir o perder la autoridad siguen invalidándolo como antes.
 Nada de esto acredita jefes, paga recompensas o cambia el retorno físico.
+
+### Current paired station envelope
+
+In the current standard and optional room compilers, each of the two
+registered players must stand within 2.7 blocks of the same signed station
+center. The witness continues to be selected within 3.3 blocks of the acting
+player, in the correct realm, role, phase, group, and nonce. Before this
+guard a valid partner could be almost 6 blocks from the station, such as in
+an adjacent passage, yet still advance without visiting the control.
+
+Only the 36 generated pair-control entrypoints (four stages × nine rooms)
+change in either current variant. Solo checks, independent return, late
+Blackglass calibration, reward and combat boundaries, geometry and the
+historical archived output do not change. This is a shared proximity
+witness, not ray-cast line-of-sight; it does not claim to detect every wall
+between two correctly positioned witnesses.
+
+The exact manifest regression is
+`python -B world-zero/encounters/starter/test_pair_station.py PATH/Starter-Placement-Manifest.json`.
+It reads emitted commands, reproduces the remote witness against the old
+output and checks both current variants with boundary and valid-seat cases.
+It does not boot a server or progress an authenticated player.

@@ -32,3 +32,13 @@ No server, credentials, Cobblemon callbacks, client packets, withdrawal,
 inventory delivery, or faction effects are enabled. The tests exercise
 the real isolated scheduler and SQLite mailbox against synthetic resolved
 guardian/return events, not authenticated player victories.
+
+An already accepted independent physical return survives departure while
+the other members finish. It retains that player's qualified proof, not
+their connection or active seat. The previous victory and where applicable
+egg witness still qualify the player; an unreturned departing member or
+a cross-run/orphan witness cannot substitute. No envelope posts before
+the entire remaining eligible cohort has its independently accepted returns.
+The original minimum for capstone ownership stays two. This is tested against
+the isolated database, including restart and exact-once mailbox and
+ownership settlement; it is not native receipt delivery.

@@ -1,0 +1,54 @@
+{
+  "alteredOccupiedColumns": 0,
+  "byteIdenticalSecondBuild": true,
+  "capTypes": {
+    "andesite": 701,
+    "blue_ice": 64,
+    "calcite": 339,
+    "packed_ice": 657,
+    "snow_block": 427,
+    "tuff": 860
+  },
+  "changedPackets": 31,
+  "crossSections": 163,
+  "exactNativeAdditions": 53044,
+  "independentNativeReview": {
+    "changedPackets": 31,
+    "dryBlocksInChangedPackets": 102144,
+    "firstHitNowOnNewTerrain": 11,
+    "matchedOldRidgeSightRays": 32,
+    "nativeColumns": 3048,
+    "nativeVoxels": 53044,
+    "protectedOldStandingColumnChecksInRetouchedPackets": 2063,
+    "raysWithNoPriorNativeHitNowFilled": 1,
+    "sameOtherRegions": 54
+  },
+  "independentSignedRoutes": {
+    "candidateSha256": "c9ef42b30b84725d6564d49d986de35dfb1f163b730fc8f91204e0a107a40eaf",
+    "distancesExact": 42,
+    "nativeClient": false,
+    "waypointsExact": 21
+  },
+  "mojangChangedPacketFixture": {
+    "chunks": 31,
+    "dryVoxels": 102144,
+    "sections": 102,
+    "sha256": "4e6352247ef3b2c672ba11f13be1ec07d6a231cc857c3451b41e3a893cb4963f"
+  },
+  "nativeClient": false,
+  "nativePlanSha256": "2a1c99bf060f865d2597f43103ecae1b7fd43c2d38b98be5864cca410dd5e3aa",
+  "newLiquid": false,
+  "newNativeColumns": 3048,
+  "newPackets": 0,
+  "oldCoreTrailAltered": false,
+  "parent": "818b5666fc55277ea1354937716686c1fa0e6086285e9e00c9f4d15a78383f1f",
+  "region": "region/r.-3.-5.mca",
+  "retouchedHistoricPacketCount": 19,
+  "runtimeEnabled": false,
+  "schema": "origins/whiteout-lee-escarpment-offline/1",
+  "sha256": "c9ef42b30b84725d6564d49d986de35dfb1f163b730fc8f91204e0a107a40eaf",
+  "stockEyeBoardSha256": "6c92e26c7088ab329dcab6932c8d9ee70358a6037529d8ba107a4977d2af254d",
+  "unitTestsPassed": 2,
+  "visualApproval": false,
+  "visualHold": "The original ridge view now shows solid shoulders; unmodified sheer inherited faces and the distant unfinished seam remain visible."
+}

@@ -1,0 +1,19 @@
+{
+  "accessMarkers": 17,
+  "canvasDesktopSimulatedDOM": true,
+  "canvasMobileSimulatedDOM": true,
+  "chromiumBinaryAvailable": false,
+  "htmlSha256": "db2b50888aa0a575d37ec9af59e080b13ca409e8ef500f79aff2418f796e15d5",
+  "liveResourceStatus": false,
+  "maxTileColumns": 243642,
+  "modeColumns": {
+    "new": 3624074,
+    "old": 1069315
+  },
+  "nativeVisualApproval": false,
+  "nineDungeonReviews": 9,
+  "regionTiles": 55,
+  "sourceGeometry": "30a30fd05f54269ffa97a20359f6ec8fefc380124fc1ea907f519615adbcec74",
+  "staticGuide": true,
+  "waypoints": 21
+}

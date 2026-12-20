@@ -1,0 +1,135 @@
+{
+  "braced_guard": {
+    "role": "Warrior",
+    "name": "Braced Guard",
+    "source": "world-zero/combat/front_guard_talent_trial.py:BRANCHES['A']",
+    "rows": [
+      "................",
+      "................",
+      ".......DDDD.....",
+      "......DOHYOD....",
+      ".....DOHHYOD....",
+      "....DOHYYOOD....",
+      "...DOHYYOOCd....",
+      "...DOYYOOCdd....",
+      "...DYOOCdCdd....",
+      "....DOCdCdCd....",
+      "....DDdCd.DCd...",
+      "....ddCd...DCd..",
+      "...dCCd.....dCd.",
+      "..dddd......ddd.",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "43333d",
+      "O": "c7804a",
+      "Y": "e5aa65",
+      "H": "ffe1a3",
+      "C": "857d96",
+      "c": "aaa0a3",
+      "d": "514756"
+    },
+    "pixels": 89,
+    "components": [
+      89
+    ],
+    "bbox": [
+      2,
+      2,
+      15,
+      14
+    ],
+    "rgbaSha256": "0b06a006f1387bc14773057f92f3545276a650c10a261dd5b9c1f0c18bfcb169",
+    "pngB64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA0ElEQVR4nGNgGGjAiE/S2dj2PzJ/79nDGOpZ8Glu8eVlsEiMZHh28hDDo2tPGRgYbP+jG8JESDMhgOECdJsZGBigtmMHKC7Ap3nfXx8GPhFJ/AbAADbNZ04dIM4LclrSGBpNzHD6ANUFe88eZozrvIGm2QFOE+UCBgYGhprNnxn4RBCa1+9cxfjpzfP/Tl6RDAwMDP/X71zFiNMAWEAha4a5joGBAcMQFAMC3cP+w5yKrBnZi3wikjA1/9fvXMXIgqwZppGBgQFDMzLAFSMDAwCW1ne+z622vQAAAABJRU5ErkJggg=="
+  },
+  "piercing_aim": {
+    "role": "Hunter",
+    "name": "Piercing Aim",
+    "source": "world-zero/combat/hunter_aim_talent_trial.py: A name",
+    "rows": [
+      "................",
+      "................",
+      ".......bb.......",
+      "......bcc..nnn..",
+      ".....bcb..ncGn..",
+      ".....bb..nchGn..",
+      "........nchGnn..",
+      ".......nchGn.b..",
+      "......nchGn..bc.",
+      ".....nchGn..bcb.",
+      "....nchGn...bc..",
+      "...nchGn...bb...",
+      "..nchGn.........",
+      "..nnnn..........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "b": "596f67",
+      "c": "87ad82",
+      "n": "243747",
+      "h": "adca89",
+      "G": "edf1b9"
+    },
+    "pixels": 72,
+    "components": [
+      62,
+      10
+    ],
+    "bbox": [
+      2,
+      2,
+      15,
+      14
+    ],
+    "rgbaSha256": "5d20197742188adc86c0b176512ec6fb0a0abd68a8d4055adcb0cfed2f8300dc",
+    "pngB64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuElEQVR4nGNgGNQgMj/9f2R++n98aljwadazk2ZgYGBgWD4RIqZi7g437M7JnYwMDAwMTPg0Xzr0lKEyuI4Rpjm5zJrh5K4iFLVYDWBgYGC4dOgpw/KJM1E0q8myY6hjxGUADCBrdlA3YDB36yPsBXya75zcyWhqoUDYC7g0w+Tb1zb9x2kAPs3IAYzVAEI2wwAsgDE0t69t+r/2VOf/tx93/keOd5jtOBMWIc24ANwZ6BqwOXtwAgBHM21/O9b0pAAAAABJRU5ErkJggg=="
+  },
+  "shelter_aftercare": {
+    "role": "Priest",
+    "name": "Shelter Aftercare",
+    "source": "world-zero/combat/private_priest_aid_talent.py: A name",
+    "rows": [
+      "................",
+      "................",
+      ".......qq.......",
+      ".....qqatqq.....",
+      "...qqatAttaqq...",
+      "..qtaA...Aatq...",
+      "..qa.......aq...",
+      "...q.......q....",
+      ".......rr.......",
+      "......rHhR......",
+      "....rrrHhRrr....",
+      "....rHHHHHRr....",
+      "....rrrHhRrr....",
+      "......rHhR......",
+      ".......rr.......",
+      "................"
+    ],
+    "palette": {
+      "q": "463f68",
+      "a": "8d84b5",
+      "A": "f4e8f5",
+      "t": "c0b8da",
+      "r": "75445b",
+      "R": "a65872",
+      "H": "f2bcaa",
+      "h": "ffa38d"
+    },
+    "pixels": 68,
+    "components": [
+      36,
+      32
+    ],
+    "bbox": [
+      2,
+      2,
+      13,
+      15
+    ],
+    "rgbaSha256": "f53d556af6ad7d7f178a6e299b59f481075ee76d652dfdb645fef0979974d128",
+    "pngB64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nGNgGNTAzT7jv5t9xn98alhwaWRgYGBwd/VlMDZRZWBgYPjPwMDAsOvgDEZ0tYz4NJoYSDOcufCUgYGBgeHsmdsMO3dvZsBlEIObfcb/Aztu/e9t2fr/y4uvKM7+8uLr/96Wrf8P7LiF4SUmZM7ZM7cZimu8GXkkuFFs4JHgZiyu8WY8e+Y2Nh9jeoFceQxQ6hL9v9QlmjRNyJo/7Vn1///i3v/LIopwGoIRjbhshIl371mKEj5Y00FthT+c/VlSlsEnRZaBYc4JhvNvXhJ2AQMDA0Nzx0a4QbzPHzMs3/oUq2asBsCciO4VdKcTBSiKBWIBADFNat/mJPyAAAAAAElFTkSuQmCC"
+  }
+}

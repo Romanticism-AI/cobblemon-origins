@@ -1,0 +1,137 @@
+{
+  "items": {
+    "sturdy": {
+      "name": "Sturdy",
+      "id": "F001",
+      "rows": [
+        "................",
+        "................",
+        "......abc.......",
+        ".....abbbb......",
+        "....abbbbc......",
+        "...abbbcbc.e....",
+        "...abcbcdd..e...",
+        "...abbcdd..eY...",
+        "...abcddd.eY....",
+        "...abddcd..eY...",
+        "...abddbd...e...",
+        "...abbcbd.......",
+        "....abcd........",
+        ".....dd.........",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "a": "394a55",
+        "b": "8facb0",
+        "c": "d7ded0",
+        "d": "546d78",
+        "e": "bf6542",
+        "Y": "ffd497"
+      },
+      "direction": "F001 Geodude passive preserves Sturdy; mineral monolith intercepts short copper-orange impact. Not a generic heraldic shield. Could still be read as generic block or resist at 1×.",
+      "pixels": 73,
+      "components": [
+        64,
+        8,
+        1
+      ],
+      "bbox": [
+        3,
+        2,
+        13,
+        14
+      ],
+      "rgbaSha256": "2482f75af2abcc250e8575437180803cf47200f4a206951f7338df2ce81a8e05"
+    },
+    "keen_eye": {
+      "name": "Keen Eye",
+      "id": "F004",
+      "rows": [
+        "................",
+        "................",
+        "..gg......gg....",
+        "..g........g....",
+        "......wwww......",
+        "....wwaabbww....",
+        "...waabccbaaw...",
+        "..wabbcpccbbaw..",
+        "...waabcpcbaw...",
+        "....wwaabbww....",
+        "......wwww......",
+        "..g........g....",
+        "..gg......gg....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "g": "d7a064",
+        "w": "614758",
+        "a": "c8a9a1",
+        "b": "544057",
+        "c": "e1b888",
+        "e": "f3e4bc",
+        "p": "2a2c42"
+      },
+      "direction": "F004 Pidgey Keen Eye personal mark, not wall vision. Warm angular iris with dark pupil and four open tracking corners. Readable as marked eye; bracket pixels deliberately disconnected.",
+      "pixels": 68,
+      "components": [
+        56,
+        3,
+        3,
+        3,
+        3
+      ],
+      "bbox": [
+        2,
+        2,
+        14,
+        13
+      ],
+      "rgbaSha256": "0bd6e41f0f3ca810ff305189f1198626195304bda1edd49ca9b607130dcd912e"
+    },
+    "quick_attack": {
+      "name": "Quick Attack",
+      "id": "F004",
+      "rows": [
+        "................",
+        "................",
+        "...........n....",
+        "..........ngn...",
+        ".......nnnggGn..",
+        "......ngggCCCn..",
+        ".....nggCCCCn...",
+        "...nngggCCgn....",
+        "..nggCCggn......",
+        "...nnnggn.......",
+        ".nggn...........",
+        "..nn....nngn....",
+        "......nggn......",
+        ".....nnn........",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "n": "3c4565",
+        "g": "729bae",
+        "G": "bce4db",
+        "C": "e8f1d5"
+      },
+      "direction": "F004 Pidgey Quick Attack causes damage during forward movement toward view direction. Bright air wedge and two short wakes; can read forward dash or slash at 1×. Cool hue differentiates from Keen Eye gold and Sturdy slate.",
+      "pixels": 67,
+      "components": [
+        56,
+        11
+      ],
+      "bbox": [
+        1,
+        2,
+        14,
+        14
+      ],
+      "rgbaSha256": "6a92a3a07b0c6ca99762351d4278bdf0414809324c2ea2abed13745a97db795f"
+    }
+  },
+  "purpose": "Native 16×16 authored interface glyph studies for exact canonical ability names/directions. Original palette; no live HUD selector, no resource pack activation, no numerical skill changes."
+}

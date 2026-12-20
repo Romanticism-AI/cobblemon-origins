@@ -76,6 +76,39 @@ physically sited. Actual drops remain closed; [synthetic save persistence](wildl
 verified atomic binary NBT and stock codecs only.
 
 ### Latest unified optional compatibility and terrain reviews
+- [Regional ecology successor](qa/REGIONAL_ECOLOGY_REVIEW.md) adds
+  two broad native dry-basin/volcanic treatments in Zapdos and Moltres
+  without changing the 53 other region members. All 42 signed shortest
+  route distances remain exact. Both still have landscape visual HOLD.
+- [Paired stations V6](qa/INTEGRATED_PAIRED_STATIONS_REVIEW.md) is
+  the exact 20-member compatibility review; the Room Authority is the
+  only changed pack from V5. Both players must occupy the same signed
+  station independently. Separately, completed qualified return proofs
+  survive a prior member's disconnect in exact SQLite fixture tests.
+  Live authentic guardian victory, ownership and item delivery remain
+  unverified.
+- [Nine-dungeon native identity review](qa/NINE_DUNGEON_IDENTITY_REVIEW.md)
+  combines all nine room studies, native Whiteout ecology and the
+  earlier authored terrain into 55 regions / 16,376 chunks, 46,086,455
+  dry blocks. Original 42 signed distances remain exact. The matching
+  atlas has 3,624,074 native columns and 38 selectable locations, with
+  static gathering art. No native client visual signoff or guardian fight.
+- [Integrated paid economy](qa/AUTHORED_HABITAT_AND_PAID_ECONOMY_REVIEW.md)
+  V4 preserves shared stock and two payment-first Workshop/Cook member
+  replacements. [Lockbank V5 review](qa/INTEGRATED_LOCKBANK_REVIEW.md)
+  adds a grounded Zapdos Blacksmith foundation and the exact separate
+  Lockbank clay issuer: 1,454 dry steps from Stormlee Workshop. The
+  qualifying Miner stage and native pick custody remain closed. These
+  20 members are uninstalled, no actual player payout.
+- [Pinned runtime version correction](qa/native/RUNTIME_VERSION_GATES.md)
+  removes a real private launch dead-end: four sources now compare to
+  the actual official qualified Cobblemon metadata 1.8.4+1.21.1.
+  Official independent typed reference build passes; no login or
+  native activation occurred.
+- New root-specific OFF policies cover F001/F003/F008-F009 and
+  F014-F016/F018-F027/F029, tested against the exact 90-root registry.
+  They do not establish active role admission, live coefficients,
+  real native damage, shields, movement, loot, or authentication.
 - [Authored habitat fronts](continental/AUTHORED_HABITAT_FRONTS.md) now combines
   the four access routes, Windfold Grove and five independent local edits:
   3,621,026 authored columns, all 42 original route distances exact, native

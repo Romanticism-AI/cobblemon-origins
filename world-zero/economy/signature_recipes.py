@@ -13,6 +13,8 @@ sys.path[:0] = [str(WORLD), str(WORLD/'wildlife')]
 from drop_item_registry import Registry, RUNTIME_PIN  # noqa: E402
 from profession_chains import MASTER, compile_graph  # noqa: E402
 
+EQUIPPABLE_PILOT_ROLES=frozenset(('Warrior','Rogue','Hunter','Mage','Priest'))
+
 WORKSHOP_SHA = 'e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6'
 
 
@@ -67,6 +69,9 @@ class Recipe:
     design_status: str
     forge_qualification: bool
     drop_policy_digest: str
+    role: str
+    paid_practice_sources: tuple
+    blockers: tuple
     gold: int = 0
 
 
@@ -141,9 +146,17 @@ def compile_recipes(catalog: bytes, workshop: bytes, runtime: bytes, proposals=P
         output='origins_signature:'+p.family.lower()+'/'+item_slug
         if output in result:
             raise ValueError('signature output reused')
+        sources=tuple(rec['id'] for rec in graph['recipes']
+                      if (rec['realm'],rec['profession'])==(home,p.profession)
+                      and not rec.get('dormant_source'))
+        role=profile['class']
+        blockers=tuple(s for s,holds in (
+            ('no_local_paid_practice_source',MASTER[p.grade]>0 and not sources),
+            ('pilot_equipment_role_reserved',role not in EQUIPPABLE_PILOT_ROLES),
+        ) if holds)
         result[output]=Recipe(p,output,common.identity,rare.identity,common.label,rare.label,
                              common.chance_pct,rare.chance_pct,MASTER[p.grade],legacy,
-                             profile['approval'],any(graph['items'][k]['tier']>=2 for k in mats),policy_digest)
+                             profile['approval'],any(graph['items'][k]['tier']>=2 for k in mats),policy_digest,role,sources,blockers)
     return RecipeBook(MappingProxyType(result),registry)
 
 
@@ -175,6 +188,13 @@ def quote(book: RecipeBook, output: str, path: str, context: Context, materials,
     recipe=book.recipes.get(output)
     if recipe is None:
         raise ValueError('unknown optional signature output')
+    if recipe.blockers:
+        raise ValueError('currently unavailable signature recipe: '+', '.join(recipe.blockers))
+    return _quote_review_math(book,recipe,path,context,materials,drop_stacks)
+
+
+def _quote_review_math(book,recipe,path,context,materials,drop_stacks):
+    """Closed design arithmetic, not a payable quote for a blocked proposal."""
     p=recipe.source
     if (context.realm!=p.realm or context.at_exact_workshop is not True or context.arrival_complete is not True
             or context.profession!=p.profession or type(context.paid_local_practice) is not int
@@ -249,6 +269,8 @@ def report(book):
         rows.append(dict(output=r.output,item=p.item,realm=p.realm,family=p.family,species='cobblemon:'+p.species,
             hunt=p.hunt,hunt_level=p.hunt_level,slot=p.slot,profession=p.profession,grade=p.grade,
             required_paid_local_practice=r.practice,extra_tier2_forge_qualification=r.forge_qualification,
+            role=r.role,paid_local_practice_sources=r.paid_practice_sources,
+            eligible_for_quote=not r.blockers,availability_blockers=r.blockers,
             common_only={r.common_name:p.substitute},rare_substitution={r.common_name:p.common,r.rare_name:1},
             exact_drop_item_identities={r.common_name:r.common_key,r.rare_name:r.rare_key},
             exact_drop_policy_sha256=r.drop_policy_digest,

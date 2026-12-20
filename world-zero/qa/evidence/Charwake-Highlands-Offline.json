@@ -1,0 +1,58 @@
+{
+  "channeledColumns": 14204,
+  "deepestCut": 12,
+  "deltas": {
+    "addedRock": 156591,
+    "cap:andesite": 462,
+    "cap:basalt": 558,
+    "cap:blackstone": 9,
+    "cap:moss_block": 672,
+    "cap:smooth_basalt": 5106,
+    "cap:terracotta": 21980,
+    "cap:tuff": 46470,
+    "ferns": 63,
+    "removedRock": 69223
+  },
+  "exactByteIdenticalSecondBuild": true,
+  "highestBuiltRib": 16,
+  "independentNativeDelta": {
+    "added": 156644,
+    "candidateSha256": "a48544e0c6ba8ba62c0f759a3b64f0a5a6c8c58116c860d4ba436cfc209e6b5c",
+    "changedNativeChunks": 612,
+    "ferns": 63,
+    "fernsReplacingCutRock": 10,
+    "nativeVoxelsInFixture": 2277577,
+    "otherExactRegions": 54,
+    "removed": 69213
+  },
+  "independentSignedCampaign": {
+    "candidateSha256": "a48544e0c6ba8ba62c0f759a3b64f0a5a6c8c58116c860d4ba436cfc209e6b5c",
+    "nativeClient": false,
+    "unchangedSignedDestinations": 21,
+    "unchangedSignedDistances": 42
+  },
+  "label": "Charwake Highlands",
+  "nativeClient": false,
+  "nativePlanSha256": "012fa9027601510b60ead7743e610351ac9980a544897a654055446100b79786",
+  "officialMojangChangedNativeFixture": {
+    "chunks": 612,
+    "dryVoxels": 2277577,
+    "sections": 1228,
+    "sha256": "78f2955a1ad118fec18360eb0e48fbb0c0218353e0d4028db948c7aa93ca2711"
+  },
+  "oldAuthoredPacketsInRegion": 0,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "region": "region/r.-1.3.mca",
+  "runtimeEnabled": false,
+  "schema": "origins/charwake-highlands-offline/1",
+  "sha256": "a48544e0c6ba8ba62c0f759a3b64f0a5a6c8c58116c860d4ba436cfc209e6b5c",
+  "sourceRegionSha256": "07bacff3e1f4514deb8ded1657f7dd0a20b854cee36de988e16f5e09cd4f808d",
+  "spineAndRibColumns": 22984,
+  "stockEyesSha256": "05fddfce438551b22552f5407da266502c1ba72720ea78c286a5e91e9dbb4aa9",
+  "surveyedNativeColumns": 223007,
+  "treatedPackets": 612,
+  "unitTestsPassed": 2,
+  "visualApproval": false,
+  "visualHold": "Deep new wash and ridges visible in valid matched stock eyes; one upper dark wall reads continuous and one moist pocket looks like carpet.",
+  "waterOrLavaAdded": false
+}

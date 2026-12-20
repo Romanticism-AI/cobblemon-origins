@@ -1,0 +1,41 @@
+{
+  "actualRuntime": false,
+  "archive": "0d34f8dfdb498e1dac276293070531994c6329c85c9865db61fbf52064844244",
+  "chunks": 16376,
+  "dryBlocks": 46138276,
+  "exactRebuild": true,
+  "fronts": {
+    "charwake": {
+      "archive": "a48544e0c6ba8ba62c0f759a3b64f0a5a6c8c58116c860d4ba436cfc209e6b5c",
+      "deltaDryVoxels": 87431,
+      "newRegion": "4b9bd5eaa9873bbea067bf2aaa3f2096283aeb4ed68921dee468884111a40d65",
+      "region": "region/r.-1.3.mca"
+    },
+    "stormbent": {
+      "archive": "fbe12f8c950751e062a43787d4010742e12bdb7c6aa696012fb805344ad59959",
+      "deltaDryVoxels": -35610,
+      "newRegion": "d7da8761f38ce003a0679fdf122a90696a7271559443916d08efa18054a3929c",
+      "region": "region/r.3.-3.mca"
+    }
+  },
+  "fullCombinedCodecAttemptKilledMemory": true,
+  "fullCombinedCodecRunCompleted": false,
+  "independentNativeRoutes": {
+    "actualChunks": 16376,
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6569
+  },
+  "nativeClient": false,
+  "officialNativeTwoFullChangedRegions": {
+    "chunks": 1261,
+    "dryBlocks": 4421599,
+    "fixtureSHA256": "07851405f54170f87d8c344fed8152bd45bd79da1f201a7bf6c0d62a4a005e14",
+    "sections": 2535
+  },
+  "regions": 55,
+  "unchangedRegions": 53,
+  "unchangedRegionsAlreadyOfficiallyDecoded": 53,
+  "visualApproval": false
+}

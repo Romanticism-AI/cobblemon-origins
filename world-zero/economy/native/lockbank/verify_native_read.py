@@ -1,0 +1,75 @@
+"""Pinned rebuild/compiler for Lockbank read-only Fabric ABI. Never run a server."""
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+HERE=Path(__file__).resolve().parent
+WORLD=HERE.parents[2]
+sys.path.insert(0,str(WORLD/'fishing'/'native'/'settlement'))
+from compile_rebuilt_reference import REMAPPER,PINS
+
+
+def check(ok,msg):
+    if not ok:raise ValueError(msg)
+
+
+def sha(path):return sha256(path.read_bytes()).hexdigest()
+
+
+def verify(inputs,java):
+    mojang,loader,intermediary=[(inputs/(n+'.jar')).resolve() for n in ('mojang','loader','intermediary')]
+    for n,p in zip(('mojang','loader','intermediary'),(mojang,loader,intermediary),strict=True):
+        check(sha(p)==PINS[n],f'exact {n} required')
+    with TemporaryDirectory(prefix='lockbank-native-read-') as td:
+        root=Path(td); libs=root/'libs'; libs.mkdir(); out=root/'classes';out.mkdir()
+        with ZipFile(loader) as z:
+            deps=json.loads(z.read('fabric-installer.json'))['libraries']['common']
+        for r in deps:
+            _,key,version=r['name'].split(':')
+            n=f'{key}-{version}.jar'; p=inputs/'loader-libs'/n
+            check(sha(p)==r['sha256'],'wrong loader dependency')
+            (libs/n).write_bytes(p.read_bytes())
+        with ZipFile(mojang) as z:
+            (root/'official-inner.jar').write_bytes(z.read('META-INF/versions/1.21.1/server-1.21.1.jar'))
+            for n in z.namelist():
+                if n.startswith('META-INF/libraries/') and n.endswith('.jar'):
+                    p=libs/Path(n).name; check(not p.exists(),'duplicate library')
+                    p.write_bytes(z.read(n))
+        script=root/'RemapOnly.java';script.write_text(REMAPPER)
+        libraries=sorted(libs.glob('*.jar'))
+        def cp(*p):return os.pathsep.join(map(str,(*p,*libraries)))
+        subprocess.run([java,'-Xmx600m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2',
+            '-Dfabric.runtimeMappingNamespace=intermediary','-cp',cp(loader,intermediary),str(script)],
+            cwd=root,check=True,stdout=sys.stderr,timeout=100)
+        runtime=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
+        subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile',
+            '-source','21','-target','21','-cp',cp(runtime),'-d',str(out),
+            *map(str,sorted(HERE.glob('*.java')))],cwd=root,check=True,timeout=45)
+        view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+            'origins.lockbank.LockbankNativeRead'],cwd=root,text=True,timeout=40)
+        for call in ('method_31548:()Lnet/minecraft/class_1661;',
+                     'method_5438:(I)Lnet/minecraft/class_1799;', 'method_57824:', 'method_57461:',
+                     'method_8510:()J','method_8390:', 'method_8398:', 'method_25926:', 'method_55430:'):
+            check(call in view,'Missing native read ABI: '+call)
+        for call in ('method_57379:', 'method_5447:', 'method_1180:', 'method_55410:',
+                     'method_44252:', 'onInitialize', 'ServerPlayConnectionEvents'):
+            check(call not in view,'Unexpected writer or auto-registration ABI: '+call)
+        result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2',
+            '-ea','-cp',cp(out,runtime),'origins.lockbank.LockbankNativeReadTest'],
+            cwd=root,text=True,timeout=70)
+        check('Lockbank native inventory codec and closed controls passed' in result,'missing native test receipt')
+        return dict(schema='origins/lockbank-native-read/1',referenceSha256=sha(runtime),
+            source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
+            nativeCodecFixture=True,realClientObserved=False,inventoryMutation=False,stageMutation=False,
+            startedMinecraftServer=False,closedUnlessReviewed=True)
+
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java')
+    a=p.parse_args();print(json.dumps(verify(a.inputs,a.java),sort_keys=True))

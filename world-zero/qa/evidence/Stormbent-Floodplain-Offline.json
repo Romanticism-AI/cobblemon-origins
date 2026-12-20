@@ -1,0 +1,74 @@
+{
+  "aboveGroundGrowthVoxels": 4993,
+  "allSignedDistances": {
+    "candidateSha256": "fbe12f8c950751e062a43787d4010742e12bdb7c6aa696012fb805344ad59959",
+    "nativeClient": false,
+    "unchangedSignedDestinations": 21,
+    "unchangedSignedDistances": 42
+  },
+  "bankColumnsRaised": 3616,
+  "byteIdenticalSecondBuild": true,
+  "changedPacketsOnlyMojangFixture": {
+    "chunks": 119,
+    "dryVoxels": 389136,
+    "sections": 269,
+    "sha256": "d22578f78d1a7fa8e5ac8775f061fe5d1bf2ef8ae2d94463d07bbb3562b643de"
+  },
+  "cutColumns": 10166,
+  "deepestChannel": 11,
+  "deltas": {
+    "cap:andesite": 541,
+    "cap:basalt": 2194,
+    "cap:clay": 5260,
+    "cap:granite": 213,
+    "cap:moss_block": 2470,
+    "cap:smooth_basalt": 163,
+    "cap:stone": 1942,
+    "cap:tuff": 2802,
+    "excavated": 50054,
+    "raisedBankFill": 9451
+  },
+  "highestAdditionalBank": 6,
+  "independentNativeAndDryBankProof": {
+    "added": 14440,
+    "candidateSha256": "fbe12f8c950751e062a43787d4010742e12bdb7c6aa696012fb805344ad59959",
+    "changedNativeChunks": 119,
+    "growth": 4993,
+    "growthReplacingCutTerrain": 4,
+    "nativeClient": false,
+    "nativeVoxelsInFixture": 389136,
+    "newCandidateDryBankLegs": [
+      74,
+      49,
+      36,
+      46,
+      126
+    ],
+    "notAnAddedQuestOrSignedRoute": true,
+    "otherExactRegions": 54,
+    "removed": 50050,
+    "smallPlants": 111,
+    "totalBankInterwaypointEdges": 331
+  },
+  "liquidAdded": false,
+  "nativeClient": false,
+  "nativeColumnsSurveyed": 89120,
+  "nativePacketsChanged": 119,
+  "nativePlanSha256": "5d775e14cd839f31b8b8f1117710ac9d60bdf51f5eeb4a421266842b9e19c3ba",
+  "oldAuthoredPacketsInRegion": 0,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "region": "region/r.3.-3.mca",
+  "riparianTrees": {
+    "flag": 12,
+    "fork": 29,
+    "tall": 18
+  },
+  "runtimeEnabled": false,
+  "schema": "origins/stormbent-floodplain-offline/1",
+  "sha256": "fbe12f8c950751e062a43787d4010742e12bdb7c6aa696012fb805344ad59959",
+  "smallUnderstoryAndReeds": 111,
+  "stockEyeBoardSha256": "3ebb5ff6fd81ddaa7457837f11d129d26b2e6cfa3036abd4a8f3e0c68105994a",
+  "unitTestsPassed": 2,
+  "visualApproval": false,
+  "visualHold": "White dry sediment is too continuous and some shoulders still look engineered. No real client or water."
+}

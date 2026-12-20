@@ -50,6 +50,13 @@
       "oldRegion": "2768221c55e71e2ae2bded08c290322f872bb526686997f509cd2f54a8b4ff5d"
     }
   },
+  "independentPooledReplay": {
+    "actualChunks": 16376,
+    "independentPooledGraph": true,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 4094
+  },
   "officialNative": {
     "chunks": 16376,
     "dryBlocks": 45998338,

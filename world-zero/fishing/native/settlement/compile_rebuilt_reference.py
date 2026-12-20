@@ -170,7 +170,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         sources+=list((HERE/'store').glob('*.java'))+list(HERE.parent.glob('Frostpine*.java'))
         sources+=[HERE.parent/'FabricFrostpineReel.java',*(HERE.parent/'psyduck').glob('*.java')]
         if include_root_bond:
-            bonds=HERE.parents[2]/'wildlife'/'bond'
+            wildlife=HERE.parents[2]/'wildlife'
+            sources+=sorted((wildlife/'native'/'frostpine_defense').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'rushwater_pursuit').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'ember_refuge').glob('*.java'))
+            bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
             sources+=sorted((bonds/'native_damage'/'mixin').glob('*.java'))
@@ -192,6 +196,75 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         fact=subprocess.check_output([java,'-ea','-cp',
             os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
             'origins.fishing.ClosedWorldClockFactoryTest'],cwd=root,text=True,timeout=15).strip()
+        frostpine={}
+        if include_root_bond:
+            name='origins.frostpine.defense.FrostpineNativeWarning'
+            bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),name],text=True,timeout=20)
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','AFTER_DEATH','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING',
+                          'END_SERVER_TICK','class_8111.field_42320','method_5526','method_5529','method_6032',
+                          'method_45163','method_51466','method_14587','isLoopbackAddress','getOwnerUUID',
+                          'isUncatchable','getBattleId','method_6057','method_7353','FrostpineDefenseState.endTick',
+                          'method_12123','method_8320','legacyWarningActive'):
+                if token not in bytecode:raise ValueError('Missing Frostpine native warning witness: '+token)
+            if bytecode.count('Event.register:')!=7 or any(x in bytecode for x in ('onInitialize',
+                'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','setTarget','setVelocity','teleport',
+                'createEntity','startBattle','giveItem')):
+                raise ValueError('Frostpine private warning must not alter damage, target, travel, spawn or loot')
+            frostpine_cp=os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath)))
+            access=wildlife/'native'/'frostpine_defense'/'offline'/'FrostpineOfflineAccess.java'
+            widened=root/'frostpine-cobblemon-access-only.jar'
+            exact_access=subprocess.check_output([java,'-cp',frostpine_cp,str(access),str(runtime),
+                str(paths['cobblemon']),str(widened)],cwd=root,text=True,timeout=30).strip()
+            frostpine_cp=os.pathsep.join((str(widened),frostpine_cp))
+            frostpine={'frostpineDefenseOnlyCompile':True,'frostpineCallbacksRegistered':False,
+                'frostpineExactReleaseAccess':exact_access,
+                'frostpineNativeWarningShown':False,
+                'frostpineWarningClassSha256':sha((out/'origins/frostpine/defense/FrostpineNativeWarning.class').read_bytes()),
+                'frostpineDefenseTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.defense.'+fixture],cwd=root,text=True,timeout=15).strip()
+                    for fixture in ('FrostpineDefenseStateTest','FrostpineNativeWarningClosedTest')]}
+        rushwater={}
+        if include_root_bond:
+            name='origins.rushwater.pursuit.RushwaterNativePursuit'
+            native=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),name],text=True,timeout=20)
+            for token in ('END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING',
+                          'OmniPathNavigation.method_6334','OmniPathNavigation.method_6340',
+                          'OmniPathNavigation.method_6345','method_6357','method_6355','class_7.field_12',
+                          'method_12123','method_8320','method_8333','method_45163','method_51466','method_14587',
+                          'getOwnerUUID','isUncatchable','getBattleId','method_6057','PrivateEncounter.current'):
+                if token not in native:raise ValueError('Missing Rushwater native pursuit boundary: '+token)
+            if native.count('Event.register:')!=5 or any(x in native for x in ('onInitialize',
+                'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','method_5980','method_6335',
+                'method_6348','setTarget','setVelocity','teleport','createEntity','startBattle','giveItem')):
+                raise ValueError('Rushwater pursuit must not target, damage, teleport, force battle or grant loot')
+            rushwater={'rushwaterPursuitClassSha256':sha((out/'origins/rushwater/pursuit/RushwaterNativePursuit.class').read_bytes()),
+                'rushwaterPursuitCallbacksRegistered':False,'rushwaterNativePursuitMoved':False,
+                'rushwaterPursuitTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.rushwater.pursuit.'+fixture],cwd=root,text=True,timeout=15).strip()
+                    for fixture in ('RushwaterTerritoryTest','RushwaterNativePursuitClosedTest')]}
+        ember={}
+        if include_root_bond:
+            name='origins.ember.refuge.EmberNumelNativeRefuge'
+            bite=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),name],text=True,timeout=20)
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD',
+                          'AFTER_DEATH','SERVER_STOPPING','class_8111.field_42320','method_5526','method_5529',
+                          'method_6032','method_5951','method_5968','OmniPathNavigation.method_6334',
+                          'OmniPathNavigation.method_6340','OmniPathNavigation.method_6345','method_8320',
+                          'method_12123','method_8333','method_45163','method_51466','PrivateEncounter.current',
+                          'getOwnerUUID','isUncatchable','getBattleId','NumelRefugeDecision.goesAway'):
+                if token not in bite:raise ValueError('Missing Ember native defensive boundary: '+token)
+            if bite.count('Event.register:')!=7 or any(x in bite for x in ('onInitialize',
+                'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','method_5980','method_6335',
+                'method_6348','setTarget','setVelocity','teleport','createEntity','startBattle','giveItem','PokemonEntity.cry')):
+                raise ValueError('Ember defensive refuge cannot alter damage, target, teleport, battle, spawn, or broadcast')
+            ember={'emberRefugeClassSha256':sha((out/'origins/ember/refuge/EmberNumelNativeRefuge.class').read_bytes()),
+                'emberRefugeCallbacksRegistered':False,'emberRefugeNativeMovementObserved':False,
+                'emberRefugeTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.ember.refuge.'+fixture],cwd=root,text=True,timeout=15).strip()
+                    for fixture in ('NumelRefugeDecisionTest','EmberNumelNativeRefugeClosedTest')]}
         blink={}
         hunter={}
         if include_root_bond:
@@ -235,7 +308,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             tested={}
             for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
                             'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest',
-                            'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest','HunterPrimaryDamageTest'):
+                            'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest','HunterPrimaryDamageTest',
+                            'HunterGrantAuditStoreTest','NativeHunterGrantCaptureClosedTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
             lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
@@ -285,6 +359,16 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             payload,staging=hunter_staging(root,bonds,out,test_cp,java)
             if hunter_private_review_jar is not None:
                 with hunter_private_review_jar.open('xb') as file:file.write(payload)
+            grant='origins.partybond.root.NativeHunterGrantCapture'
+            grant_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(out),grant,grant+'$Prepared'],text=True,timeout=20)
+            for symbol in ('PrivateHunterSessionObserver.current','NativeRootBondEligibility.observe',
+                           'IndependentEncounter.current','class_7822.comp_1085','HunterGrantAuditStore.record',
+                           'HunterGrantAuditStore.retire','Thread.currentThread','F004'):
+                if symbol not in grant_bytecode:raise ValueError('missing exact Hunter proposal witness '+symbol)
+            if any(x in grant_bytecode for x in ('NativeHunterDamageIngress','Event.register','onInitialize',
+                'method_5643','executeCommand','giveItem')):
+                raise ValueError('Hunter durable proposal cannot create a permit, enter events, or mutate gameplay')
             hunter={'typedHunterIngressClassSha256':sha((out/'origins/partybond/root/NativeHunterDamageIngress.class').read_bytes()),
                     'typedHunterFabricEventModuleSha256':sha(hunter_module.read_bytes()),
                     'typedHunterLifecycleClassSha256':sha((out/'origins/partybond/root/PrivateHunterDamageHost.class').read_bytes()),
@@ -296,9 +380,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'vanillaPrimaryDamageInvokeCount':1,'vanillaSeparateSweepInvokeCount':1,
                     'cobblemonInheritedDamageBeforeOuterPostHit':True,'keenEyeRequiresOuterDamageTrue':True,
                     **staging,
+                    'typedHunterGrantCaptureSha256':sha((out/'origins/partybond/root/NativeHunterGrantCapture.class').read_bytes()),
+                    'hunterDurableGrantProposalsAreAuditOnly':True,'nativeEncounterProviderProvisioned':False,
+                    'verifiedActiveAffinityProviderProvisioned':False,'nativeHunterDamagePermitIssued':False,
                     'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}

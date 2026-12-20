@@ -11,6 +11,7 @@ SITES={'moraine':(1,1,3),'reedglass':(2,2,3),'cinderline':(3,3,3),
        'iceglass':(4,1,6),'fulgar':(5,2,6),'blackglass':(6,3,6),
        'whiteout':(7,1,10),'thunderhead':(8,2,10),'ashencrown':(9,3,10)}
 STAGES=('start','prepare','test','combine')
+STATION_RADIUS=2.7
 REVIEWED={
 'moraine':{'proof':'4fbfebe8fa75cf8df6319f8632ade6673d6f60bc6e4956090d04b5c26876029a',
  'jobs':['53ee2fb251c29a3e66b4646288777c667cecab1778e277ed32e1dda4101c205f',
@@ -296,7 +297,7 @@ function {NS}:clear_seat
         for n,label in enumerate(STAGES):
             point=pos(anchors[label]);requested=1 if n==0 else 2
             a=2 if n==2 else 1;b=3-a
-            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..2.7,{physical},scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
+            guard=f'execute at @s if dimension minecraft:overworld positioned {point} {siteguard} {footprint(label)} if entity @s[distance=..{STATION_RADIUS},{physical},scores={{{realm},ocs_stage={n},ocs_request={requested},ocs_level={min_level}..}}] {guards}'
             counterweight=(' if score #armed obhb_gate matches 1 if score @s obhb_done = @s ocs_nonce'
                            ' if score @s obhb_seen = @s obhb_left'
                            if blackglass_balance and site=='blackglass' and label=='combine' else '')
@@ -309,11 +310,17 @@ function {NS}:clear_seat
             fn(f'step/{site}/{label}',f'scoreboard players add @s ocs_stage 1\n'+tell(msg)+(f'\nfunction {NS}:prompt/current' if not archive_presentation else ''))
             late_hint=('Tu compañero debe estar aquí y calibrar su propio contrapeso.' if counterweight else peer_hint)
             peers=f'@a[distance=..3.3,{physical},scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
+            # The peer selector is centered on the actor and must stay
+            # that way for partner proximity. After selecting the peer,
+            # independently bound that seat to the signed station too.
+            # The archived rehearsal preserves its original bytes.
+            peer_station=('' if archive_presentation else
+                          f' positioned {point} if entity @s[distance=..{STATION_RADIUS}]')
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
-execute as {peers} at @s if dimension minecraft:overworld {guards}{counterweight} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
+execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
 execute unless score #matches ocs_ctl matches 1 run {tell(late_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor

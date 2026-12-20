@@ -47,7 +47,7 @@ final class FabricPrivateLifecycle {
                 || testRoster==null || testRoster.isEmpty() || testRoster.size()>4
                 || testRoster.contains(new UUID(0,0)) || !hostedArchive(exactHostedArchive)
                 || !loaded("minecraft","1.21.1") || !loaded("fabricloader","0.20.1")
-                || !loaded("fabric-api","0.116.19+1.21.1") || !loaded("cobblemon","1.8.4"))
+                || !loaded("fabric-api","0.116.19+1.21.1") || !loaded("cobblemon","1.8.4+1.21.1"))
             throw new IOException("unverified private lifecycle deployment");
         // Same exact pinned server-common field used for the reel ABI. No reflective writes.
         Field f=class_8609.class.getDeclaredField("field_45013");

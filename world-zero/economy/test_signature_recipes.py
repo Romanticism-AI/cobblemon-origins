@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 
-from signature_recipes import Context, PROPOSALS, REPAIR, WORLD, compile_recipes, quote, report
+from signature_recipes import Context, PROPOSALS, REPAIR, WORLD, compile_recipes, quote, report, _quote_review_math
 
 CAT=Path(os.environ['ORIGINS_STAGE_II'])
 RUNTIME=Path(os.environ['ORIGINS_CURRENT_RUNTIME_ZIP']).read_bytes()
@@ -42,6 +42,8 @@ class SignatureRecipeTest(unittest.TestCase):
     def plan(self,r,path,context,stock,descriptors=None):
         if descriptors is None:
             descriptors=self.descriptors(r)
+        if r.blockers: # exercise exact draft arithmetic separately from public availability
+            return _quote_review_math(self.book,r,path,context,stock,descriptors)
         return quote(self.book,r.output,path,context,stock,descriptors)
 
     def test_exact_roster_and_two_sources_for_every_pilot(self):
@@ -161,6 +163,19 @@ class SignatureRecipeTest(unittest.TestCase):
             compile_recipes(self.raw+b' ',WORK,RUNTIME)
         with self.assertRaises(ValueError):
             compile_recipes(self.raw,WORK,RUNTIME+b' ')
+
+    def test_public_quote_refuses_unearnable_and_reserved_pilot(self):
+        a,z,m=self.recipes
+        self.assertEqual(a.paid_practice_sources,('frostiron_brace',))
+        self.assertEqual(m.paid_practice_sources,('cistern_fitting',))
+        self.assertEqual(z.paid_practice_sources,())
+        self.assertEqual(z.blockers,('no_local_paid_practice_source','pilot_equipment_role_reserved'))
+        for path in ('common_only','rare_substitution'):
+            with self.assertRaisesRegex(ValueError,'no_local_paid_practice_source'):
+                quote(self.book,z.output,path,self.context(z),self.stock(z),self.descriptors(z))
+            for r in (a,m):
+                self.assertEqual(quote(self.book,r.output,path,self.context(r),self.stock(r),self.descriptors(r)),
+                                 self.plan(r,path,self.context(r),self.stock(r)))
 
     def test_dry_report_never_implies_runtime_border_or_level_gate(self):
         receipt=report(self.book)
