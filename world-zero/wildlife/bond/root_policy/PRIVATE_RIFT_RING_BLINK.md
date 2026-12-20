@@ -48,3 +48,35 @@ allowing another movement attempt. It neither writes invulnerability nor
 registers input. Both closed factories refuse missing authority. Exact
 typed compilation passed; this does not establish native packet delivery,
 real position changes, live permissions or the genuine permit provider.
+
+## Durable restart-safe cooldown candidate (not attached)
+
+The separate `RiftBlinkCooldownLog` reserves a per-world/per-account
+one-shot movement permission before the caller could attempt an already
+authorized Blink. A private worker owns the file lock, appends and fsyncs
+the reservation, then returns an 8-tick memory grant. The native callback
+would claim and settle it using the saved world game clock
+(`World.getTime()`, intermediary `method_8510()J`), not the resetting
+server callback tick. The trusted native callback reports its actual
+movement tick, not the delayed worker tick. A successful move debits
+500 ticks from the exact native completion; a verified no-write retires
+the grant. Uncertain movement or a process crash keeps the original
+lease deadline plus 500 ticks. A later expired grant cannot be claimed
+or settled. No native-thread disk IO is performed by grant operations.
+
+A dedicated JDK 21 filesystem regression actually opened and fsynced
+records, forced reopen at a saved tick above 2^33, rejected a reset
+clock, expired/replaced permits, concurrent worker, wrong UUID scope,
+torn/checksum-invalid logs and one remaining record slot. The 4,096
+record format is bounded; at most 2,048 fully settled casts fit, fewer
+after unresolved reservations. The worker refuses before granting
+unless there is room for both records. Capacity/ambiguity needs a
+reviewed offline maintenance path; no compaction or silent reset
+exists yet.
+
+This is not registered or called by the native position writer: the
+trusted coordinator must bind the grant to the same exact current
+authenticated account, world, request, ownership and ring issuance,
+and never treat the log as an affiliation or equipment permit. No
+actual Minecraft movement, restart of the native server or player
+gameplay was tested.

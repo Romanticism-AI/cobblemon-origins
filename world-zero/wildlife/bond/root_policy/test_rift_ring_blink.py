@@ -23,8 +23,8 @@ def main():
         root=Path(temp)
         manifest=root/'roots.tsv';manifest.write_bytes(data)
         run([str(a.jdk/'javac'),'-Werror','-Xlint:all','-proc:none','--release','21','-d',temp,
-             *[str(HERE/(stem+'.java')) for stem in ('RootBondPolicy','TideSlidePolicy','RiftRingBlink','RiftRingBlinkTest','RattataSuckerPunch','RattataSuckerPunchTest')]],check=True,timeout=30)
-        for test in ('RiftRingBlinkTest','RattataSuckerPunchTest'):
+             *[str(HERE/(stem+'.java')) for stem in ('RootBondPolicy','TideSlidePolicy','RiftRingBlink','RiftRingBlinkTest','RattataSuckerPunch','RattataSuckerPunchTest','RiftBlinkCooldownLog','RiftBlinkCooldownLogTest')]],check=True,timeout=30)
+        for test in ('RiftRingBlinkTest','RattataSuckerPunchTest','RiftBlinkCooldownLogTest'):
             run([str(a.jdk/'java'),'-cp',temp,'origins.partybond.root.'+test,str(manifest)],check=True,timeout=20)
 
 if __name__=='__main__':main()
