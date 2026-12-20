@@ -337,6 +337,12 @@ jobs:
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
           node world-zero/combat/test_canonical_class.mjs "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json
+          python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
+            --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out "$RUNNER_TEMP/origins-optional-professions" --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --java java --evidence-root world-zero/build --region-proof world-zero/build/regions/Region-Preview-Verification.json \
+            --craft-inspection --deferred-gathering-wear
+          python3 world-zero/qa/check_private_profession_combo.py world-zero/build/canonical-runtime "$RUNNER_TEMP/origins-optional-professions"
           python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip
       - uses: actions/upload-artifact@v4
