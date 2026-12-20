@@ -24,8 +24,10 @@ class Stock:
     typed_custom_data: str
 
 def timber(q):return Stock('minecraft:stick',423211,f'{{stillwing:{{timber:1b,quality:{q}}}}}')
+def fiber(q):return Stock('minecraft:string',423231,f'{{origins_realm_harvest:{{realm:2,quality:{q},gather:1b}}}}')
 def copper(q):return Stock('minecraft:raw_copper',423233,f'{{origins_realm_harvest:{{realm:3,quality:{q},gather:1b}}}}')
 AXE=Stock('minecraft:wooden_axe',423210,'{stillwing:{tool:1b}}')
+SHEARS=Stock('minecraft:shears',423230,'{origins_realm_harvest:{realm:2,tier:1,tool:1b}}')
 PICK=Stock('minecraft:wooden_pickaxe',423232,'{origins_realm_harvest:{realm:3,tier:1,tool:1b}}')
 
 @dataclass(frozen=True)
@@ -69,13 +71,18 @@ def archive_feet(path):
     need(set(STANDS)<=foot,'stands do not share certified dry headroom')
     return STANDS
 
-def evaluate(pair,consents,*,session,nonce,tick,archive_job,used=frozenset()):
+def _evaluate(pair,consents,*,session,nonce,tick,archive_job,used=frozenset(),all_realms=False):
     """Returns an immutable-by-convention dry quote, NOT a settlement receipt."""
     need(type(tick) is int and tick>=0 and type(session) is UUID and type(nonce) is UUID,'bad observation clock or token')
     need(len(pair)==2 and len(consents)==2,'exactly two participants')
     a,b=pair
     need(type(a.uuid) is UUID and type(b.uuid) is UUID and a.uuid!=b.uuid,'duplicate player UUID')
-    need((a.realm,b.realm)==(1,3),'one Articuno, one Moltres')
+    need(all(type(p.realm) is int for p in pair),'invalid realm type')
+    allowed={(1,2),(1,3),(2,3)} if all_realms else {(1,3)}
+    need((a.realm,b.realm) in allowed,'distinct supported realms in stand order required')
+    factories={1:(timber,AXE,2),2:(fiber,SHEARS,2),3:(copper,PICK,3)}
+    first,second=(factories[p.realm] for p in pair)
+
     need(all(type(p.issuer_id) is int and p.issuer_id>0 for p in pair),'missing exact issuer ID')
     # Native counters can coincide across realms: UUID is authoritative
     # identity, (realm,issuer ID) is only a scoped provenance cross-check.
@@ -83,7 +90,9 @@ def evaluate(pair,consents,*,session,nonce,tick,archive_job,used=frozenset()):
     token=(session,nonce)
     need(token not in used,'already used quote nonce')
     edits=[]
-    for p,other,consent,material,incoming,tool,reserve in zip(pair,(b,a),consents,(timber,copper),(copper,timber),(AXE,PICK),(2,3),strict=True):
+    for p,other,consent,own,foreign in zip(pair,(b,a),consents,(first,second),(second,first),strict=True):
+        material,tool,reserve=own
+        incoming=foreign[0]
         need(consent.actor==p.uuid and consent.partner==other.uuid and (consent.session,consent.nonce)==token,'mutual independent opt-in required')
         need(type(consent.tick) is int and max(0,tick-LEASE)<=consent.tick<=tick,'stale/future opt-in')
         need(all(f is True for f in (p.adventure,p.alive,p.overworld,p.issued,p.paid_service)),'ordinary eligible paid profile required')
@@ -108,7 +117,17 @@ def evaluate(pair,consents,*,session,nonce,tick,archive_job,used=frozenset()):
                           offer=dict(slot=debit,before=before,after=remainder),
                           receive=dict(slot=empty,before=None,after=asdict(Cell(incoming(1),1))),
                           retained_repair_stock=total-1))
-    shadow={'schema':'origins/private-barter-dry/1','session':str(session),'nonce':str(nonce),'observation_tick':tick,
+    shadow={'schema':'origins/private-barter-dry/'+('2' if all_realms else '1'),'session':str(session),'nonce':str(nonce),'observation_tick':tick,
             'stand_feet':STANDS,'plan':edits,'settlement_authorized':False,'live_server_writes':0}
     encoded=json.dumps(shadow,sort_keys=True,separators=(',',':')).encode()
     return shadow|{'dry_quote_sha256':sha256(encoded).hexdigest()}
+
+
+def evaluate(pair,consents,*,session,nonce,tick,archive_job,used=frozenset()):
+    """Historical exact A/M dry quote, no runtime settlement."""
+    return _evaluate(pair,consents,session=session,nonce=nonce,tick=tick,archive_job=archive_job,used=used)
+
+
+def evaluate_all_realms(pair,consents,*,session,nonce,tick,archive_job,used=frozenset()):
+    """New optional pairwise economy quote, inclusive of Zapdos. No writes."""
+    return _evaluate(pair,consents,session=session,nonce=nonce,tick=tick,archive_job=archive_job,used=used,all_realms=True)

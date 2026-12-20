@@ -21,6 +21,7 @@ class Barter(unittest.TestCase):
         return b.evaluate((a or self.a,m or self.m),c or self.c,**(self.args|kw))
     def test_exact_and_no_mutation(self):
         expected=self.quote();self.assertEqual(self.quote(),expected)
+        self.assertEqual(expected['dry_quote_sha256'],'6075178ef152990e281fb057c851bb1791a366179930de99ddde0a5d061775af')
         self.assertFalse(expected['settlement_authorized']);self.assertEqual(expected['live_server_writes'],0)
         self.assertEqual([x['retained_repair_stock'] for x in expected['plan']],[2,3])
         self.assertEqual([x['receive']['slot'] for x in expected['plan']],[2,2])
@@ -53,5 +54,43 @@ class Barter(unittest.TestCase):
         for invalid in (replace(self.c[0],tick=59),replace(self.c[0],tick=101),replace(self.c[0],partner=uid(1)),
                         replace(self.c[0],actor=uid(2)),replace(self.c[0],nonce=uid(6)),replace(self.c[0],session=uid(6))):
             with self.assertRaises(b.Refused):self.quote(c=(invalid,self.c[1]))
+
+@unittest.skipUnless(os.environ.get('ORIGINS_ARCHIVE_JOB'),'exact archive geometry needed')
+class ThreeRealmBarter(unittest.TestCase):
+    def setUp(self):
+        self.args=dict(session=uid(14),nonce=uid(13),tick=100,archive_job=Path(os.environ['ORIGINS_ARCHIVE_JOB']))
+        self.c=(b.Consent(uid(1),uid(2),uid(14),uid(13),99),b.Consent(uid(2),uid(1),uid(14),uid(13),100))
+        self.profiles={1:(b.timber,b.AXE,2),2:(b.fiber,b.SHEARS,2),3:(b.copper,b.PICK,3)}
+    def player(self,pos,realm,qty=None,grade=1):
+        material,tool,reserve=self.profiles[realm]
+        return make(pos,realm,reserve+1 if qty is None else qty,material(grade),tool)
+    def test_all_three_pairs_exact_output_and_reserves(self):
+        for realms in ((1,2),(1,3),(2,3)):
+            p=tuple(self.player(i,r) for i,r in enumerate(realms,1))
+            receipt=b.evaluate_all_realms(p,self.c,**self.args)
+            self.assertEqual(receipt['schema'],'origins/private-barter-dry/2')
+            self.assertFalse(receipt['settlement_authorized'])
+            self.assertEqual([row['retained_repair_stock'] for row in receipt['plan']],[self.profiles[r][2] for r in realms])
+            self.assertEqual([row['receive']['after']['item']['model'] for row in receipt['plan']],[self.profiles[r][0](1).model for r in reversed(realms)])
+            for i,r in enumerate(realms):
+                depleted=list(p);depleted[i]=self.player(i+1,r,self.profiles[r][2])
+                with self.assertRaises(b.Refused):b.evaluate_all_realms(tuple(depleted),self.c,**self.args)
+                high=list(p);high[i]=self.player(i+1,r,grade=2)
+                with self.assertRaises(b.Refused):b.evaluate_all_realms(tuple(high),self.c,**self.args)
+    def test_exact_canonical_zapdos_item_identity(self):
+        from realm_harvest import PROFILES,item
+        for q in (1,2,3):
+            stock=b.fiber(q)
+            expected=f'{stock.base}[custom_model_data={stock.model},custom_data={stock.typed_custom_data},'
+            self.assertTrue(item(PROFILES['zapdos'],'material',q).startswith(expected))
+        self.assertTrue(item(PROFILES['zapdos'],'tool').startswith(f'{b.SHEARS.base}[custom_model_data={b.SHEARS.model},custom_data={b.SHEARS.typed_custom_data},'))
+    def test_zapdos_fake_or_stale_or_legacy_refusal(self):
+        p=(self.player(1,1),self.player(2,2))
+        with self.assertRaises(b.Refused):b.evaluate(p,self.c,**self.args)
+        bad=replace(p[1],inventory=(p[1].inventory[0],b.Cell(b.Stock('minecraft:shears',423230,'{}'),1))+p[1].inventory[2:])
+        with self.assertRaises(b.Refused):b.evaluate_all_realms((p[0],bad),self.c,**self.args)
+        with self.assertRaises(b.Refused):b.evaluate_all_realms(p,(replace(self.c[0],tick=59),self.c[1]),**self.args)
+        with self.assertRaises(b.Refused):b.evaluate_all_realms((replace(p[0],realm=True),p[1]),self.c,**self.args)
+
 
 if __name__=='__main__':unittest.main()
