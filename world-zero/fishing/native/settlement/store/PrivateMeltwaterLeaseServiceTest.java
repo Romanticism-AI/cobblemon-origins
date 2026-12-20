@@ -214,10 +214,51 @@ final class PrivateMeltwaterLeaseServiceTest {
                 ok(!service.stillClaimedForSpawn(grant,key),"revocation before insertion blocks");
                 ok(service.take(available)==null&&!service.burnOnce(available),"same frame replay");
             }
+            Path migrated=parent.resolve("retired-v1-export.lease");
+            byte[] preserved=Files.readAllBytes(log);
+            try(var live=PrivateMeltwaterLeaseService.open(log,DEPLOY,WORLD,true)) {
+                ok(live!=null,"legacy open");
+                refused(()->PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(log,migrated,DEPLOY,t,true));
+            }
+            ok(!Files.exists(migrated),"busy source is not exported");
+            refused(()->PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(log,migrated,DEPLOY,t,false));
+            refused(()->PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(v2,migrated,DEPLOY,t,true));
+            PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(log,migrated,DEPLOY,t,true);
+            byte[] exported=Files.readAllBytes(migrated);
+            refused(()->PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(log,migrated,DEPLOY,t,true));
+            ok(java.util.Arrays.equals(exported,Files.readAllBytes(migrated))
+                &&java.util.Arrays.equals(preserved,Files.readAllBytes(log)),"no clobber, source remains byte-exact");
+            refused(()->openUnexpected(migrated,DEPLOY,WORLD,true));
+            ok(exported.length==24+2*104,"exactly two spent rows emitted");
+            for(int row=24;row<exported.length;row+=104) {
+                var prefix=java.nio.ByteBuffer.wrap(exported);
+                ok(prefix.getLong(row+8)==-1&&prefix.getLong(row+16)==t+639,"fixed conservative saved-clock fence");
+                for(int j=24;j<72;j++) ok(exported[row+j]==preserved[row+j],"all three exact identities retained");
+            }
+            try(var imported=PrivateMeltwaterLeaseService.openWorldClockCandidate(migrated,DEPLOY,WORLD,true)) {
+                var beforeFence=at(1,new UUID(86,87),t+638);
+                imported.publish(beforeFence);
+                ok(imported.request(beforeFence)&&!awaitBurn(imported,beforeFence),"new float denied until transition fence");
+                var firstSpent=at(2,HOOK1,t+639);
+                imported.publish(firstSpent);
+                ok(imported.request(firstSpent)&&!awaitBurn(imported,firstSpent),"first previously spent float remains closed");
+                var secondSpent=at(3,new UUID(9,10),t+640);
+                imported.publish(secondSpent);
+                ok(imported.request(secondSpent)&&!awaitBurn(imported,secondSpent),"second previously spent float remains closed");
+                var fresh=at(4,new UUID(86,87),t+641);
+                imported.publish(fresh);
+                ok(imported.request(fresh)&&awaitBurn(imported,fresh)&&imported.take(fresh).tick()==4,"new reward can proceed with fresh live tick");
+            }
+            try(var now=PrivateMeltwaterLeaseService.openWorldClockCandidate(migrated,DEPLOY,WORLD,true)) {
+                ok(now!=null,"valid import prefix followed by live record reopens");
+            }
+            System.out.println("PASS offline retained-source export: busy and wrong-version refusal, exact identities, no clobber, conservative transition fence");
             // A trailing interrupted record is never silently ignored, compacted, or repaired.
             Files.write(log,new byte[]{7},StandardOpenOption.APPEND);
             long corrupt=Files.size(log);
             refused(()->openUnexpected(log,DEPLOY,WORLD,true));
+            refused(()->PrivateMeltwaterLeaseService.exportLegacyWorldClockCandidate(log,parent.resolve("bad-import"),DEPLOY,t,true));
+            ok(!Files.exists(parent.resolve("bad-import")),"torn source does not publish candidate");
             ok(Files.size(log)==corrupt,"torn journal preserved for independent operator review");
             System.out.println("PASS exclusive writer, immutable scope, stale/wrong-owner refusal, abrupt child after fsync, no lease replay, shared site cooldown, permanent float duplicate block, exact same-frame transfer, torn journal fail-closed");
         } finally {

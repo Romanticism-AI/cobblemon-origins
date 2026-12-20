@@ -6,6 +6,18 @@ const FROSTPINE = [[-1294.5,105,-446.5],[-1293.5,105,-446.5],[-1294.5,105,-445.5
 const GAP = 'No wounded volunteer is eligible nearby.'
 const AMBIGUOUS = 'More than one wounded volunteer is eligible. No aid was used.'
 
+// Server-side scope is a read-only predicate. A trigger can still be enabled
+// from the previous tick while the player is floating after a teleport.
+export async function nativeAidScope({name,command,consoleLine,logIndex}) {
+  if(!/^[A-Za-z0-9_]{1,16}$/.test(name)) throw Error('Invalid fixture player')
+  const from=logIndex()
+  const prefix='Function '+ns+':scope returned '
+  command('execute as '+name+' at @s run function '+ns+':scope')
+  const row=await consoleLine(from,l=>l.endsWith(prefix+'0')||l.endsWith(prefix+'1'),
+    'native grounded Priest scope for '+name,3000)
+  return row.endsWith(prefix+'1')
+}
+
 export async function priestAllyAid({ priest, ally, observer, command, enable, score, health, consoleLine, logIndex, field=false }) {
   const pads=field?FROSTPINE:COURT
   const users = [priest,ally,observer]
@@ -48,13 +60,20 @@ export async function priestAllyAid({ priest, ally, observer, command, enable, s
         'actual private aid input '+code+': '+expected)
     } finally {client.bot.off('messagestr',capture)}
   }
+  async function awaitEligibleInput(client) {
+    const name=client.bot.username
+    await client.awaiting(async () => await nativeAidScope({name,command,consoleLine,logIndex})
+      && (await score(name,'owpy_use'))===0, 'native grounded scope and renewed input for '+name)
+  }
   async function volunteer(client) {
-    await client.awaiting(async () => (await score(client.bot.username,'owpy_use'))===0,
-      'server renewed eligible request at exact court');
+    await awaitEligibleInput(client)
     await input(client,1,'Volunteered to receive private Priest aid')
     assert.ok(await score(client.bot.username,'owpy_consent')>0)
   }
-  async function cast(expected) { await input(priest,3,expected) }
+  async function cast(expected) {
+    await awaitEligibleInput(priest)
+    await input(priest,3,expected)
+  }
   async function readPair() { return Promise.all([health(a),health(b)]) }
 
   await move(priest,pads[0]); await move(ally,pads[1],true); await move(observer,pads[2],true)

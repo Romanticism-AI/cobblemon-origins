@@ -43,9 +43,11 @@ jobs:
         run: |
           python3 -m unittest discover -s world-zero/tests -v
           python3 -B world-zero/encounters/test_encounters.py world-zero
+          python3 -B world-zero/encounters/test_guardian_window.py
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
+          node --test world-zero/qa/gameplay/test_priest_native_scope.mjs
           python3 world-zero/test_stillwing_economy.py
           python3 world-zero/test_stormlee_first_hunt.py
           python3 -m unittest discover -s world-zero -p "test_canonical_*.py"

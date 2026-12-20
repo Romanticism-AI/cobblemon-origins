@@ -57,6 +57,17 @@ final class MeltwaterReadyWindowTest {
         need(!expiredGate.tryRequest(frame->false),"one-tick window may miss a full queue");
         need(expiredGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,201,1)==null
             &&!expiredGate.tryRequest(frame->{ throw new AssertionError("retried expired window"); }),"no retry past deadline");
+        var clockGate=new MeltwaterReadyWindow();
+        long saved=1L<<33;
+        var original=clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,4,20,saved);
+        need(original!=null&&original.worldTick()==saved&&original.tick()==4,"separate long saved clock");
+        need(clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,4,20,saved)==original,"both clocks same frame");
+        var advanced=clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,5,19,saved+1);
+        need(advanced!=null&&original.still(advanced),"unchanged live clock and saved elapsed");
+        need(clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,6,18,saved+1)==null,"stalled game time cannot reuse frame");
+        need(clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,6,18,saved+2)==null,"cannot rearm a mismatched tick");
+        need(clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,7,17,saved)==null,"rollback refused across revoke");
+        need(clockGate.sample(DEPLOY,world,player,old,JOIN,PLAYER,FLOAT,8,16,saved+4)!=null,"new positive observation");
         System.out.println("PASS native countdown bound, same-tick identity, no deadline inflation, one accepted request, bounded next-tick queue retry, same-tick revoke fence, and no reuse across reopened READY windows");
     }
 }

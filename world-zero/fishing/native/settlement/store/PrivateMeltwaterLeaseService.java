@@ -102,6 +102,46 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         return new PrivateMeltwaterLeaseService(deployment,realmWorld,new Journal(trustedLocation(exact),deployment,magic));
     }
 
+    /** Offline candidate export only. Caller must keep the independently quiesced source retired;
+     * the retained source is not marked, removed, or selected by this helper. A failure after
+     * link publication makes the candidate uncertain: never promote it. */
+    static void exportLegacyWorldClockCandidate(Path exactV1,Path absentSibling,UUID deployment,
+            long savedWorldTick,boolean retiredSourceAndRollbackAttested) throws IOException {
+        check(retiredSourceAndRollbackAttested&&valid(deployment)&&savedWorldTick>=0
+            &&savedWorldTick<=Long.MAX_VALUE-2*(RENEW+40),"offline world lineage and a safe saved tick required");
+        var source=trustedLocation(exactV1);
+        var candidate=trustedLocation(absentSibling);
+        check(!source.equals(candidate)&&source.getParent().equals(candidate.getParent()),"distinct sibling required");
+        try(var old=new Journal(source,deployment,MAGIC,true)) {
+            check(old.count>0,"empty source has no legacy spent rows to import");
+            var temp=Files.createTempFile(source.getParent(),".clock-candidate-",".tmp",
+                PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString(FILE_MODE)));
+            try {
+                try(var staged=FileChannel.open(temp,StandardOpenOption.WRITE,NOFOLLOW)) {
+                    byte[] header=header(deployment,MAGIC_WORLD_CLOCK), previous=hash(header,null);
+                    write(staged,ByteBuffer.wrap(header));
+                    long fence=savedWorldTick+RENEW+39;
+                    for(var row:old.importRows) {
+                        row.putLong(8,-1L);
+                        row.putLong(16,fence);
+                        var body=row.array();
+                        previous=hash(body,previous);
+                        write(staged,ByteBuffer.wrap(body));
+                        write(staged,ByteBuffer.wrap(previous));
+                    }
+                    staged.force(true);
+                }
+                try(var verify=new Journal(temp,deployment,MAGIC_WORLD_CLOCK)) {
+                    check(verify.count==old.count&&verify.spent.equals(old.spent),"imported spent rows differ");
+                    old.stable(); verify.stable();
+                    // Atomic no-overwrite, unlike an atomic rename on POSIX.
+                    Files.createLink(candidate,temp);
+                }
+                try(var dir=FileChannel.open(source.getParent(),StandardOpenOption.READ,NOFOLLOW)) { dir.force(true); }
+            } finally { Files.deleteIfExists(temp); }
+        }
+    }
+
     /** Single trusted server thread can revoke admission with null. This touches memory only. */
     void publish(Frame current) {
         if(!eligible(current) || current.tick()<publishedTick || current.worldTick()<publishedWorldTick
@@ -191,8 +231,10 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         private final Object fileKey,parentKey;
         private final Set<UUID> spent=new HashSet<>();
         private long siteUntil,lastTick=-1,count;
+        private final java.util.List<ByteBuffer> importRows=new java.util.ArrayList<>();
         private byte[] previous;
-        Journal(Path path,UUID deployment,long magic) throws IOException {
+        Journal(Path path,UUID deployment,long magic) throws IOException { this(path,deployment,magic,false); }
+        Journal(Path path,UUID deployment,long magic,boolean collectImport) throws IOException {
             this.path=path;
             this.worldClock=magic==MAGIC_WORLD_CLOCK;
             var parent=attrs(path.getParent());var file=attrs(path);
@@ -216,9 +258,14 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
                     ByteBuffer b=ByteBuffer.wrap(body);
                     long seq=b.getLong(),tick=b.getLong(),until=b.getLong();
                     UUID actor=id(b),bobber=id(b),admission=id(b);
-                    check(seq==count+1&&tick>=siteUntil&&tick>=lastTick&&tick<=Long.MAX_VALUE-RENEW-40
-                        &&until>=tick+RENEW&&until<tick+RENEW+40&&valid(actor)&&valid(admission)&&valid(bobber)
+                    boolean imported=worldClock&&tick==-1;
+                    boolean validClock=imported
+                        ? lastTick==-1&&until>=RENEW+39&&until<=Long.MAX_VALUE-RENEW-40&&(count==0||until==siteUntil)
+                        : tick>=siteUntil&&tick>=lastTick&&tick<=Long.MAX_VALUE-RENEW-40
+                            &&until>=tick+RENEW&&until<tick+RENEW+40;
+                    check(seq==count+1&&validClock&&valid(actor)&&valid(admission)&&valid(bobber)
                         &&spent.add(bobber),"inconsistent or duplicate durable reservation");
+                    if(collectImport) importRows.add(b);
                     count=seq;lastTick=tick;siteUntil=until;previous=actual;
                 }
                 stable();

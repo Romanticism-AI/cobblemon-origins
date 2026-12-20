@@ -108,7 +108,7 @@ class Proof:
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, dungeon TEXT NOT NULL, world TEXT NOT NULL,
   stage INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'running', expires INTEGER NOT NULL, started INTEGER NOT NULL, observed INTEGER NOT NULL,
-  native_entity TEXT UNIQUE, victory_event TEXT UNIQUE, policy TEXT);
+  native_entity TEXT UNIQUE, native_bound_at INTEGER, victory_event TEXT UNIQUE, policy TEXT);
 CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NULL DEFAULT 1,
   qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
 CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
@@ -132,6 +132,10 @@ class Scheduler:
         self.db.executescript(SCHEMA+OWNERSHIP_SCHEMA)
         with self.db:
             self._begin()
+            run_columns={row[1] for row in self.db.execute('PRAGMA table_info(runs)')}
+            if 'native_bound_at' not in run_columns:
+                # Do not infer old binding times from unrelated room actions.
+                self.db.execute('ALTER TABLE runs ADD COLUMN native_bound_at INTEGER')
             columns={row[1] for row in self.db.execute('PRAGMA table_info(outbox)')}
             if 'dispatch_order' not in columns:
                 self.db.execute('ALTER TABLE outbox ADD COLUMN dispatch_order INTEGER')
@@ -208,8 +212,13 @@ class Scheduler:
         if not entity:raise ValueError('entity required')
         with self.db:
             self._begin();self._expire(now)
-            cur=self.db.execute("UPDATE runs SET native_entity=? WHERE id=? AND world=? AND stage=3 AND status='running' AND native_entity IS NULL",
-                                (entity,run,world))
+            cur=self.db.execute(
+                "UPDATE runs SET native_entity=?,native_bound_at=? "
+                "WHERE id=? AND world=? AND stage=3 AND status='running' "
+                "AND native_entity IS NULL AND observed<=? "
+                "AND NOT EXISTS(SELECT 1 FROM runs WHERE native_entity=?)",
+                (entity,now,run,world,now,entity),
+            )
             return cur.rowcount==1
 
     def record(self,p,world,now):
@@ -219,12 +228,15 @@ class Scheduler:
         digest=hashlib.sha256(repr(p).encode()).hexdigest()
         with self.db:
             self._begin();self._expire(now)
-            old=self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(p.event_id,)).fetchone()
-            if old:return 'repeat' if old==(p.encounter_id,digest) else 'conflict'
-            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
+            old=self.db.execute('SELECT p.run,p.digest,r.world FROM proofs p JOIN runs r ON r.id=p.run '
+                                'WHERE p.id=?',(p.event_id,)).fetchone()
+            if old:
+                if old[2]!=world:return 'rejected'
+                return 'repeat' if old[:2]==(p.encounter_id,digest) else 'conflict'
+            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
             if not run or run[3]!='running' or run[2]!=world:
                 return 'rejected'
-            dungeon,stage,_,_,native,policy,started,observed=run
+            dungeon,stage,_,_,native,bound_at,policy,started,observed=run
             if p.observed_at<started or p.observed_at<observed:return 'rejected'
             phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
             sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
@@ -234,7 +246,8 @@ class Scheduler:
             # No group credit for a spectator, absent player, or cross-instance
             # victory. The adapter must independently verify active contribution.
             if p.phase=='guardian':
-                if (not native or native!=p.guardian_entity or p.actor not in p.participants
+                if (not native or native!=p.guardian_entity or bound_at is None or p.observed_at<bound_at
+                        or p.actor not in p.participants
                         or set(p.participants)-roster
                         or len(set(p.participants))<self.entries[dungeon]['admission']['partyMinimum']):
                     return 'rejected'

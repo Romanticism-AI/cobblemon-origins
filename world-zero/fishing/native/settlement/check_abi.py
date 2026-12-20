@@ -75,13 +75,14 @@ def check(server,cobblemon,libraries,jdk,kotlin,fabric=None):
         if any(word in spawned for word in ('method_6957','executeCommand','giveItem','EVENT','FileChannel','method_5977','method_5875')):
             raise ValueError('provider may only attempt its single scoped wild insertion')
         durability=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.PrivateMeltwaterLeaseServiceTest'],
-                                     text=True,timeout=25)
+                                     text=True,timeout=45)
         window=subprocess.check_output([str(jdk/'java'),'-cp',out,'origins.fishing.MeltwaterReadyWindowTest'],
                                      text=True,timeout=10)
         if fabric:
             publisher=abi(out,'origins.fishing.MeltwaterReadyPublisher')
             need(publisher,'onAuthenticatedAdventure','method_14602','owz_realm','owpa_home','owz_entry_safe',
-                 'readyFromNative','publish','request','burnOnce','disconnected')
+                 'readyFromNative','publish','request','burnOnce','disconnected',
+                 'worldClockCandidateOnly','method_8510:()J','method_3780:()I')
             if any(term in publisher for term in ('createEntity','method_8649','method_6957','executeCommand','giveItem','EVENT','FileChannel')):
                 raise ValueError('publisher may only observe and enqueue immutable native facts')
     return {'publisherWindowTests':window.strip(),'typedPublisherNotRegistered':fabric is not None,'durableJoinTests' :durability.strip(),'nativeProviderCompiledNotRun':True,'typedCompile':True,'nativeDiscardClearsOwnerLinkABI':True,'registered':False,

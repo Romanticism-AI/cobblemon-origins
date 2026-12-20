@@ -1,0 +1,72 @@
+{
+  "schema": "origins/vanilla-bot-gameplay/1",
+  "sourceZipSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "scope": "priest-ally-aid-only",
+  "runtime": "vanilla-java-1.21.1",
+  "transport": "loopback-disposable-offline",
+  "microsoftAuthenticated": false,
+  "cobblemonLoaded": false,
+  "excludedPacks": [
+    "ORIGINS-Field-Signs-OFF.zip"
+  ],
+  "checks": {
+    "priestAllyAid": {
+      "realm": "Articuno",
+      "court": "Stillwing Sanctuary",
+      "role": "Priest",
+      "level": 1,
+      "explicitVoluntaryNonPriestRecipient": true,
+      "healthBefore": [
+        16,
+        16
+      ],
+      "healthAfterUniqueAid": [
+        20,
+        16
+      ],
+      "noOptInRejected": true,
+      "spectatorRejectedAndConsentCleared": true,
+      "outsideCourtRejectedAndConsentCleared": true,
+      "sameTickWithdrawalPreventsHealAndCooldown": true,
+      "ambiguousWoundedRecipientsRejected": true,
+      "optOutResolvesAmbiguity": true,
+      "positiveHealCooldownRejected": true,
+      "deathRevokesConsentAndArrivalProtectionBlocksInput": true,
+      "noXpAwarded": true,
+      "disarmed": true,
+      "nativeAuthenticationTested": false,
+      "bondTested": false
+    }
+  },
+  "passes": true,
+  "priestAidPackSha256": "4df772edfbb5d0192788565a2cf0d7b49c361caaa0d51cb2dba2767ae3340260",
+  "cleanStop": true,
+  "shutdownDiagnostics": [
+    {
+      "stopRequested": true,
+      "code": 0,
+      "signal": null,
+      "deadlineElapsed": false,
+      "elapsedMs": 1087,
+      "allDimensionsSaved": true
+    }
+  ],
+  "protocolDiagnostics": {
+    "partialReads": 3,
+    "unlistedPartialReads": 0,
+    "packets": [
+      {
+        "state": "play",
+        "packetId": 119,
+        "packet": "declare_recipes",
+        "count": 3,
+        "largestFrameBytes": 108271
+      }
+    ],
+    "vanillaRecipeBookVerified": false,
+    "excludedRecipeBookReads": 3,
+    "unexpectedPartialReads": 0
+  },
+  "harnessObservation": "After the Observer spectator round-trip, the server scope returned 0 then 1 before the next voluntary trigger. Probe was read-only. No Priest datapack rules changed.",
+  "previousHostedFailureScopedOnly": 156108498664
+}

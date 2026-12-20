@@ -52,7 +52,13 @@ cuando el harness lo abre como fixture explícito. No contiene autorización
 criptográfica. Un adaptador futuro debe autenticar jugadores, grupo,
 mundo, ámbito/posición, entidad, callback nativo y ventana del intento.
 La prueba de retiro no llama teletransporte: salir a pie permanece disponible.
-El reloj monotónico se valida en el adaptador con base estable tras reinicio.
+El reloj monotónico se valida en el adaptador con base estable tras reinicio. El
+ensayo persiste el momento de vinculación del guardián: la victoria no puede
+ser anterior a la vinculación ni ésta al último control. Un identificador de
+guardián solo se vincula una vez; una repetición en otro mundo no se acepta.
+Una vinculación antigua sin fecha conserva el asiento, pero no admite una
+victoria nueva: se debe salir y crear un intento con otro guardián.
+
 
 El retorno deja un evento espacial distinto por jugador que aportó en la
 batalla (y, en nivel 10, que también presenció el huevo). El primer retorno

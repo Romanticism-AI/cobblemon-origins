@@ -16,3 +16,18 @@ The test uses a synthetic world clock past the 32-bit range, a callback clock
 reset, the durable spent-float set, and the exact same-turn handoff tick.
 No Minecraft/Fabric callback is wired, and this does not qualify native timing,
 migration, reward delivery or preservation of world saves across rollback.
+
+An explicit offline export helper now validates a retired V1 source under its
+exclusive lock and copies every spent float, actor and admission receipt into
+a distinct V2 sibling. It keeps the original byte-for-byte, never overwrites a
+destination, reopens the temporary candidate for full validation, and gives
+the new world clock one full conservative hold (639 ticks from the supplied
+saved world time). It does not retire a deployment or rewrite launch
+configuration. Existing source and candidate must never be used concurrently;
+a failure after publication leaves an uncertain candidate, not permission to
+activate. No automatic live migration is wired.
+
+A separate unregistered V2 publisher path samples `World.getTime`; the
+existing closed host still selects V1. The source and pure timing tests were
+checked, but the pinned remapped intermediary JAR needed for the full Fabric
+compile was not available. Neither path was started for this test.

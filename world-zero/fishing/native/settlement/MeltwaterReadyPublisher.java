@@ -18,6 +18,7 @@ final class MeltwaterReadyPublisher implements FrostpineScopedSettlementCallback
     private final UUID deployment,actor;
     private final Field connection;
     private final PrivateSeat seat;
+    private final boolean worldClock;
     private final MeltwaterReadyWindow window=new MeltwaterReadyWindow();
     private PrivateMeltwaterLeaseService.Frame burned;
     private boolean retired;
@@ -30,17 +31,26 @@ final class MeltwaterReadyPublisher implements FrostpineScopedSettlementCallback
     }
 
     private MeltwaterReadyPublisher(PrivateMeltwaterLeaseService service,class_3218 world,
-            UUID deployment,UUID actor,PrivateSeat seat,Field connection) {
+            UUID deployment,UUID actor,PrivateSeat seat,Field connection,boolean worldClock) {
         this.service=service; this.world=world; this.deployment=deployment; this.actor=actor;
-        this.seat=seat; this.connection=connection;
+        this.seat=seat; this.connection=connection; this.worldClock=worldClock;
     }
     static MeltwaterReadyPublisher candidateOnly(boolean enabled,PrivateMeltwaterLeaseService service,
         class_3218 world,UUID deployment,UUID actor,PrivateSeat seat) throws ReflectiveOperationException {
         if(!enabled) return null;
         return new MeltwaterReadyPublisher(Objects.requireNonNull(service),Objects.requireNonNull(world),
             Objects.requireNonNull(deployment),Objects.requireNonNull(actor),Objects.requireNonNull(seat),
-            FabricFrostpineReel.exactConnectionField());
+            FabricFrostpineReel.exactConnectionField(),false);
     }
+    /** Fresh V2 candidate only. No host invokes this factory or registers it. */
+    static MeltwaterReadyPublisher worldClockCandidateOnly(boolean enabled,PrivateMeltwaterLeaseService service,
+        class_3218 world,UUID deployment,UUID actor,PrivateSeat seat) throws ReflectiveOperationException {
+        if(!enabled) return null;
+        return new MeltwaterReadyPublisher(Objects.requireNonNull(service),Objects.requireNonNull(world),
+            Objects.requireNonNull(deployment),Objects.requireNonNull(actor),Objects.requireNonNull(seat),
+            FabricFrostpineReel.exactConnectionField(),true);
+    }
+
     /** Invoke only from the isolated host at one end-of-world-tick for this exact world. */
     void endTick(class_3218 exact) {
         if(exact!=world||!isThread()||retired) return;
@@ -106,7 +116,9 @@ final class MeltwaterReadyPublisher implements FrostpineScopedSettlementCallback
             return null;
         }
         if(burned!=null&&burned.tick()!=tick()) burned=null;
-        var frame=window.sample(deployment,world,owner,hook,admission,actor,hook.method_5667(),tick(),ready);
+        long worldTick=worldClock?world.method_8510():-1L;
+        if(worldClock&&worldTick<0) { revoke(); return null; }
+        var frame=window.sample(deployment,world,owner,hook,admission,actor,hook.method_5667(),tick(),ready,worldTick);
         service.publish(frame);
         return frame;
     }

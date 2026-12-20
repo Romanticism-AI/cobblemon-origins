@@ -6,20 +6,31 @@ import java.util.function.Predicate;
 /** Immutable no-IO native identity/effective-deadline window; one site request per hook window. */
 final class MeltwaterReadyWindow {
     private PrivateMeltwaterLeaseService.Frame published;
-    private long deadline=-1, observedTick=-1;
+    private long deadline=-1, observedTick=-1, observedWorldTick=-1;
     private boolean requested;
     private PrivateMeltwaterLeaseService.Frame attempted;
     PrivateMeltwaterLeaseService.Frame sample(UUID deployment,Object world,Object owner,Object hook,
             UUID admission,UUID actor,UUID bobber,long tick,int nativeLeft) {
+        return sample(deployment,world,owner,hook,admission,actor,bobber,tick,nativeLeft,-1);
+    }
+    PrivateMeltwaterLeaseService.Frame sample(UUID deployment,Object world,Object owner,Object hook,
+            UUID admission,UUID actor,UUID bobber,long tick,int nativeLeft,long worldTick) {
+        if(worldTick<observedWorldTick || worldTick< -1 || worldTick>Long.MAX_VALUE-640) {
+            revokeAt(tick); return null;
+        }
+        if(published!=null&&published.hasWorldTick()&&worldTick-published.worldTick()!=tick-published.tick()) {
+            revokeAt(tick); return null;
+        }
         if(nativeLeft<1||nativeLeft>40||tick<0||tick>Long.MAX_VALUE-640) { revokeAt(tick); return null; }
         Object epoch=published==null?new Object():published.readyWindow();
-        var next=new PrivateMeltwaterLeaseService.Frame(deployment,world,owner,hook,admission,actor,bobber,epoch,tick,nativeLeft);
+        var next=new PrivateMeltwaterLeaseService.Frame(deployment,world,owner,hook,admission,actor,bobber,epoch,tick,nativeLeft,worldTick);
         if(!next.shape()) { revokeAt(tick); return null; }
         // Keep the latest accepted tick across revocation. Repeated callbacks may not
         // immediately reopen a revoked or replaced opportunity in that tick.
         if(tick<observedTick || (published==null&&tick==observedTick)) { revoke(); return null; }
         long previousTick=observedTick;
         observedTick=tick;
+        observedWorldTick=worldTick;
         if(published==null||!published.sameNative(next)) {
             if(published!=null) {
                 revoke();
@@ -37,7 +48,7 @@ final class MeltwaterReadyWindow {
         // Input can run before bobber tick and see the previous countdown. Never buy extra time.
         deadline=Math.min(deadline,next.lastTick());
         published=new PrivateMeltwaterLeaseService.Frame(deployment,world,owner,hook,admission,actor,bobber,epoch,tick,
-            (int)(deadline-tick+1));
+            (int)(deadline-tick+1),worldTick);
         return published;
     }
     /** One accepted handoff per READY window; a busy queue is not an accepted handoff. */
