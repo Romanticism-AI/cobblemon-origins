@@ -50,11 +50,11 @@ def validate(catalog,profile,spec,g,actual_sha):
         if profile['behavior']!='passive':raise ValueError('underwater warning/pressure not supported')
     return lowx,lowz,highx,highz,x,y,z,block(x,y-1,z)
 
-def build(catalog,profile,spec,g,actual_sha):
+def build(catalog,profile,spec,g,actual_sha,*,historical_replay=False):
     a,c,b,d,x,y,z,floor=validate(catalog,profile,spec,g,actual_sha)
-    return _emit(profile,spec,(a,c,b,d,x,y,z,floor))
+    return _emit(profile,spec,(a,c,b,d,x,y,z,floor),historical_replay=historical_replay)
 
-def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
+def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False,historical_replay=False):
     a,c,b,d,x,y,z,floor=placement
     native=spec['backend']=='native'; et='cobblemon:pokemon' if native else 'minecraft:husk'
     mode=profile['behavior']; sp=profile['species']
@@ -78,6 +78,17 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
         passage += ['execute unless block ~ ~ ~ minecraft:water run return 0','execute unless block ~ ~1 ~ minecraft:water run return 0']
     else:
         passage += ['execute unless block ~ ~ ~ minecraft:air run return 0','execute unless block ~ ~1 ~ minecraft:air run return 0',f'execute unless block ~ ~-1 ~ minecraft:{floor} run return 0']
+    # This function runs positioned at the anchor (never at the pursuing
+    # player or the outside specimen). Any living physical visitor blocks
+    # placement, including players who never opted into this experiment.
+    if historical_replay:
+        landing_guard=[]
+    else:
+        landing_guard=['execute unless function '+NS+':landing_clear run return 0']
+        fn('landing_clear',*passage,
+           'execute if entity @a[gamemode=!spectator,nbt={DeathTime:0s},nbt=!{Health:0.0f},distance=..2] run return 0',
+           f'execute if entity @e[type={et},distance=..2] run return 0',
+           'return 1')
     obj('pack.mcmeta',{'pack':{'pack_format':48,'description':'Private wildlife test, disabled by default'}})
     for k in ('load','tick'):obj(f'data/minecraft/tags/function/{k}.json',{'replace':False,'values':[NS+':'+k]})
     pair=tuple(f'owzw_u{i}' for i in range(4))
@@ -114,11 +125,11 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
     fn('leash',*([installation_gate] if installation_gate else []),*owner_guard,*confirm_root,*no_battle,*alive,
        f'execute unless loaded {x} {y} {z} run return 0',
        f'execute positioned {X} {y} {Z} run '+call('return_to_anchor'))
-    fn('return_to_anchor',*owner_guard,*confirm_root,*no_battle,*alive,*passage,'tp @s ~ ~ ~','tag @s add owzw.valid')
+    fn('return_to_anchor',*owner_guard,*confirm_root,*no_battle,*alive,*(passage if historical_replay else landing_guard),'tp @s ~ ~ ~','tag @s add owzw.valid')
     if native:
        exact=f'@e[type={et},distance=..1.4,nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'
        fn('native_spawn',['$spawnpokemon $(species) level='+str(profile['level'])+' uncatchable'][0])
-       spawn=[f'execute if entity @e[type={et},distance=..2] run return 0',
+       spawn=[*([f'execute if entity @e[type={et},distance=..2] run return 0'] if historical_replay else []),
               f'function {NS}:native_spawn {{species:"{sp}"}}',
               f'execute store result score #new owzw_spawn if entity {exact}',
               'execute unless score #new owzw_spawn matches 1 run return 0',
@@ -126,7 +137,8 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False):
        fn('tag_new',*owner_guard,*alive,'tag @s add owzw.local')
     else:
        spawn=['summon minecraft:husk ~ ~ ~ {Tags:["owzw.local"],NoAI:1b,CanPickUpLoot:0b,DeathLootTable:"minecraft:empty"}']
-    fn('spawn',*([installation_gate] if installation_gate else []),*passage,'scoreboard players set #private owzw_spawn 900',*spawn,
+    fn('spawn',*([installation_gate] if installation_gate else []),*(passage if historical_replay else landing_guard),
+       'scoreboard players set #private owzw_spawn 900',*spawn,
        f'execute positioned {X} {y} {Z} if entity @e[tag=owzw.local,type={et},distance=..2] run scoreboard players add #private owzw_epoch 1')
     def capture(selector,keys):
        return [f'execute store result score @s {key} run data get entity {selector} UUID[{i}] 1' for i,key in enumerate(keys)]

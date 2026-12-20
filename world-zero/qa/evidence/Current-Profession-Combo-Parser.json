@@ -1,0 +1,42 @@
+{
+  "scope": "Current private canonical terrain and 18-pack profession compiler comparison; no activation or live play.",
+  "canonicalGeometrySha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "packComparison": {
+    "providers": 18,
+    "changed": [
+      "ORIGINS-Canonical-Frostpine-OFF.zip",
+      "ORIGINS-Canonical-Stormfern-OFF.zip",
+      "ORIGINS-Canonical-Workshops-OFF.zip"
+    ],
+    "liveVerified": false
+  },
+  "stockBundleSha256": "5eb73e554fc04d905368bafb656cf915f42fe2db02890a4fad672b9b178c13e0",
+  "candidateBundleSha256": "19113b232acfc405d18b4ffa96e30e58561c76f6b26ae7dc9f2a969e2550825c",
+  "changedPackSha256": {
+    "ORIGINS-Canonical-Frostpine-OFF.zip": [
+      "0073250a10e432b9685d7ec146feeab5cfedab50c936fe87cf0bc01e6293b828",
+      "57be2e408308f42b907bc46794b85f5a26950f26ed056283a18454700e08813c"
+    ],
+    "ORIGINS-Canonical-Stormfern-OFF.zip": [
+      "544e058ca4ddcbe87607955d4eeb533695bd57440cb7912f5f1eaa45f681232b",
+      "327bf0177e7261eb9d76ff91b05af35275af20feda1e48b77c411880ae58b01f"
+    ],
+    "ORIGINS-Canonical-Workshops-OFF.zip": [
+      "308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356",
+      "4a1a928887f89b7565e7f309dd3b6858a0d907796614ed701167e59f314c92ac"
+    ]
+  },
+  "mojangJavaVersion": "1.21.1",
+  "originalParser": {
+    "functions": 4967,
+    "lines": 307876,
+    "rejects": 0,
+    "parserSubstitutionOnly": [
+      "ORIGINS-Field-Signs-OFF.zip"
+    ]
+  },
+  "defaultGatesUnarmed": true,
+  "serverStarted": false,
+  "nativeClientTested": false,
+  "eligiblePlayerCraftVerified": false
+}

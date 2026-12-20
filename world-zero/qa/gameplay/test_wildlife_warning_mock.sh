@@ -16,6 +16,6 @@ from pathlib import Path
 import sys
 from test_wildlife_bridge import c, p, s, g, sha
 from wildlife_bridge import build, export
-export(build(c,p,s,g,sha),Path(sys.argv[1]))
+export(build(c,p,s,g,sha,historical_replay=True),Path(sys.argv[1]))
 PY
 node "$suite/run.mjs" "$root/fresh" "$2" --wildlife-warning-mock-only

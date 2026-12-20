@@ -57,7 +57,7 @@ def read_habitat_proof(path, key, realm, digest):
     return proof,sha256(data).hexdigest()
 
 
-def compile_inputs(catalog_path, routes_path, hunts):
+def compile_inputs(catalog_path, routes_path, hunts, *, historical_replay=False):
     raw_catalog=catalog_path.read_bytes()
     catalog_sha=sha256(raw_catalog).hexdigest()
     if catalog_sha not in CATALOGS:raise ValueError('unreviewed input: catalog')
@@ -109,7 +109,7 @@ def compile_inputs(catalog_path, routes_path, hunts):
         if min(abs(x-proof['mouth'][0]),abs(z-proof['mouth'][2]))<=6:
             raise ValueError('leash must not reach the approach')
         trial=_emit(profile,{'backend':'native'},(x-6,z-6,x+6,z+6,x,y,z,blocks[(x,y-1,z)]),
-                    installation_gate=STAGE,warning_only=True)
+                    installation_gate=STAGE,warning_only=True,historical_replay=historical_replay)
     return {'catalog_sha256':catalog_sha,'routes_sha256':ROUTES,'mask_sha256':MASK,'live_verified':False,
             'sites':reports,'articuno_trial_feet':TRIAL},trial
 
@@ -119,7 +119,8 @@ if __name__=='__main__':
     for k in ('catalog','routes','hunts','report'):
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--private-warning-trial',type=Path)
+    p.add_argument('--historical-replay',action='store_true',help='reproduce the immutable archived warning pack only')
     a=p.parse_args()
-    report,trial=compile_inputs(a.catalog,a.routes,a.hunts)
+    report,trial=compile_inputs(a.catalog,a.routes,a.hunts,historical_replay=a.historical_replay)
     a.report.write_text(json.dumps(report,indent=2)+'\n')
     if a.private_warning_trial:export(trial,a.private_warning_trial)

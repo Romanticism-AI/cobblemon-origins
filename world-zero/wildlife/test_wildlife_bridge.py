@@ -1,6 +1,8 @@
+from hashlib import sha256
+from io import BytesIO
 import re
 import unittest
-from wildlife_bridge import _emit,build,check
+from wildlife_bridge import _emit,build,check,export
 F='data/origins_wild/function/'
 sha='ab'*32
 c={'registry':[dict(id='F001',species='Geodude',realms=['Articuno'])]}
@@ -158,6 +160,36 @@ class Native(unittest.TestCase):
   for i in range(4):
    other=list(alice);other[i]+=1
    self.assertFalse(permits(alice,other))
+ def test_spawn_and_leash_require_clear_authored_landing_before_side_effects(self):
+  for backend,mob,spawn_action in [('mock','minecraft:husk','summon minecraft:husk'),
+                                    ('native','cobblemon:pokemon','function origins_wild:native_spawn')]:
+   with self.subTest(backend=backend):
+    z=_emit(dict(p,species='swinub'),{'backend':backend},(30,66,50,86,40,81,76,'stone'))
+    gate='execute unless function origins_wild:landing_clear run return 0'
+    spawn=cmd(z,'spawn')
+    self.assertLess(spawn.index(gate),spawn.index('owzw_spawn 900'))
+    self.assertLess(spawn.index('owzw_spawn 900'),spawn.index(spawn_action))
+    leash=cmd(z,'return_to_anchor')
+    self.assertLess(leash.index('nbt={Health:0.0f}'),leash.index(gate))
+    self.assertLess(leash.index(gate),leash.index('tp @s ~ ~ ~'))
+    self.assertLess(leash.index('tp @s ~ ~ ~'),leash.index('tag @s add owzw.valid'))
+    self.assertIn('positioned 40.5 81 76.5 run function origins_wild:return_to_anchor',cmd(z,'leash'))
+    self.assertIn('positioned 40.5 81 76.5 run function origins_wild:spawn',cmd(z,'tick_world'))
+    entry=cmd(z,'landing_clear')
+    visitor='@a[gamemode=!spectator,nbt={DeathTime:0s},nbt=!{Health:0.0f},distance=..2]'
+    self.assertIn(f'execute if entity {visitor} run return 0',entry)
+    self.assertIn(f'execute if entity @e[type={mob},distance=..2] run return 0',entry)
+    self.assertNotIn('owzw.opt_in',entry)
+    self.assertTrue(entry.startswith('execute unless loaded ~ ~ ~ run return 0\n'))
+    self.assertIn('unless block ~ ~-1 ~ minecraft:stone run return 0',entry)
+    self.assertTrue(entry.endswith('return 1\n'))
+ def test_historical_vanilla_pack_is_pinned_without_new_landing_behavior(self):
+  out=BytesIO()
+  z=build(c,p,s,g,sha,historical_replay=True)
+  self.assertNotIn(F+'landing_clear.mcfunction',z)
+  export(z,out)
+  self.assertEqual(sha256(out.getvalue()).hexdigest(),
+                   '93851c718a8b226d23c4f948423386b9f1bcba8949b7501ed72c14c978e3ae60')
  def test_native_fail_closed(self):
   with self.assertRaises(ValueError):build(c,p,dict(s,backend='native'),g,sha)
   private=dict(s,backend='native',native_console_proof='cobblemon-1.8.4-swinub-nbt-only')

@@ -28,6 +28,13 @@ original freight road.
   regions (old window plus candidate). See the
   [offline receipt](../qa/evidence/Siltbell-Embankment-Offline.json).
 
+The [current continental side-by-side read](../qa/evidence/Siltbell-Full-Geometry-Comparison.json)
+accepted both complete 42-region exports. Forty regions are byte-identical;
+the two neighboring Zapdos regions add exactly 22,772 dry blocks. All
+canonical waypoint distances and all 27 reachable dungeon chambers are
+preserved. From the canonical Stormlee spawn, the two mouths and the
+ruin are 690, 775 and 769 dry edges away. This is not a native player walk.
+
 Validation:
 
 ```sh

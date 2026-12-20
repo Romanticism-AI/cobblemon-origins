@@ -1,0 +1,89 @@
+{
+  "baseline_dry_blocks": 4585033,
+  "baseline_sha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "candidate_chunks": 4197,
+  "candidate_columns_added": 2840,
+  "candidate_dry_blocks": 4607805,
+  "candidate_sha256": "4761ac9fb54331443f62b7e829fdb679d07be9865e2652ae2b7cd33189eeeaa5",
+  "canonical_dungeon_chambers_reachable": 27,
+  "canonical_route_waypoints_and_distances_unchanged": true,
+  "client_verified": false,
+  "delta_by_changed_region": {
+    "region/r.1.1.mca": {
+      "affected_chunk_packets": 15,
+      "only_added_dry_blocks": 14412,
+      "unchanged_chunk_packets": 126
+    },
+    "region/r.2.1.mca": {
+      "affected_chunk_packets": 10,
+      "only_added_dry_blocks": 8360,
+      "unchanged_chunk_packets": 59
+    }
+  },
+  "exact_untouched_region_files": 40,
+  "installed": false,
+  "kind": "OFFLINE current full native geometry comparison; visual HOLD",
+  "native_mojang_read": true,
+  "native_offline_mojang_version": "1.21.1",
+  "region_files": 42,
+  "server_started": false,
+  "siltbell_embankment": {
+    "activated": false,
+    "east_contact": [
+      1050,
+      72,
+      687
+    ],
+    "east_to_landmark_dry_steps": 60,
+    "landmark_feet": [
+      1017,
+      69,
+      714
+    ],
+    "name": "Siltbell Embankment",
+    "native_visual_verified": false,
+    "new_blocks": 22772,
+    "new_columns": 2840,
+    "old_columns_modified": 0,
+    "reachable_new_columns": 2818,
+    "stormlee_dry_steps": {
+      "east_contact": 775,
+      "landmark_feet": 769,
+      "west_contact": 690
+    },
+    "trace_steps": 147,
+    "unchanged_freight_comparisons": 49,
+    "visible_landmark_witnesses": [
+      [
+        [
+          1010,
+          69,
+          713
+        ],
+        [
+          1018,
+          75,
+          718
+        ]
+      ],
+      [
+        [
+          1017,
+          69,
+          714
+        ],
+        [
+          1019,
+          74,
+          718
+        ]
+      ]
+    ],
+    "west_contact": [
+      990,
+      74,
+      662
+    ],
+    "west_to_landmark_dry_steps": 79
+  }
+}
