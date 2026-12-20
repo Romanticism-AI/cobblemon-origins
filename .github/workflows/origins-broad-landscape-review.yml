@@ -6,6 +6,12 @@ on:
     paths:
       - 'world-zero/continental/rimecross_valley.py'
       - 'world-zero/continental/calving_basin.py'
+      - 'world-zero/continental/east_thunderhead_substrate.py'
+      - 'world-zero/continental/matched_realm_substrates.py'
+      - 'world-zero/continental/east_thunderhead_tie_in.py'
+      - 'world-zero/qa/verify_detached_substrate*.py'
+      - 'world-zero/qa/compose_substrate_tie_review.py'
+      - 'world-zero/qa/verify_east_thunderhead_tie_in.py'
       - 'world-zero/zapdos/thunderhead_lee_catchment.py'
       - 'world-zero/zapdos/thunderhead_lee_material_v2.py'
       - 'world-zero/wildlife/calving_habitats.py'
@@ -39,10 +45,13 @@ on:
       - '.github/workflows/origins-broad-landscape-review.yml'
 permissions:
   contents: read
+concurrency:
+  group: origins-broad-landscape-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -124,6 +133,17 @@ jobs:
           python3 -B world-zero/wildlife/test_calving_habitats.py "$LATE" "$B/calving-basin.zip" "$B/catalog.json" "$B/cobblemon.jar"
           python3 -B world-zero/wildlife/calving_habitats.py "$LATE" "$B/calving-basin.zip" "$B/catalog.json" "$B/cobblemon.jar" "$B/calving-habitats" --private-proposal-only
           cp "$B/calving-habitats/Calving-Habitat-Proof.json" "$B/release/"
+          PARENT="$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip"
+          python3 -B world-zero/continental/east_thunderhead_substrate.py --archive "$PARENT" --mask "$M" --scaffold "$B/relief.json.gz" --plan world-zero/continental/continental_layout.json --out "$B/zapdos-substrate.zip" > "$B/release/Zapdos-Substrate-Source.json"
+          python3 -B world-zero/continental/matched_realm_substrates.py --archive "$PARENT" --mask "$M" --scaffold "$B/relief.json.gz" --plan world-zero/continental/continental_layout.json --out "$B/other-substrates.zip" --realm both > "$B/release/Other-Substrates-Source.json"
+          python3 -B world-zero/qa/verify_detached_substrate.py "$PARENT" "$B/zapdos-substrate.zip" "$M" "$B/zapdos-substrate-codec.zip" > "$B/release/Zapdos-Substrate-Independent.json"
+          python3 -B world-zero/qa/verify_detached_substrate_union.py "$PARENT" "$B/zapdos-substrate.zip" "$B/other-substrates.zip" "$M" "$B/three-substrates-codec.zip" > "$B/release/Three-Substrates-Independent.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/three-substrates-codec.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Three-Substrates-Decode.txt"
+          ORIGINS_ZAPDOS_SUBSTRATE="$B/zapdos-substrate.zip" ORIGINS_ZAPDOS_CODEC="$B/zapdos-substrate-codec.zip" ORIGINS_RESERVE_MASK="$M" python3 -B world-zero/continental/test_east_thunderhead_tie_in.py
+          python3 -B world-zero/continental/east_thunderhead_tie_in.py "$B/zapdos-substrate.zip" "$B/zapdos-substrate-codec.zip" "$M" "$B/zapdos-tie.zip" > "$B/release/Zapdos-Tie-Source.json"
+          python3 -B world-zero/qa/verify_east_thunderhead_tie_in.py "$B/zapdos-tie.zip" "$PARENT" "$B/release/Late-Three-Realm-Routes.json" "$B/release/Zapdos-Tie-Routes.json"
+          python3 -B world-zero/qa/compose_substrate_tie_review.py "$B/three-substrates-codec.zip" "$B/zapdos-substrate.zip" "$B/zapdos-tie.zip" "$B/three-substrates-tie.zip" > "$B/release/Three-Substrates-Zapdos-Tie.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/three-substrates-tie.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Three-Substrates-Tie-Decode.txt"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"

@@ -1,0 +1,27 @@
+{
+  "schema": "origins/substrate-independent-review/1",
+  "parent": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "substrateSha256": "0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845",
+  "oldPacketsVerified": 5929,
+  "allNewColumnsMaskVerified": true,
+  "allAdjacentNewChunksBufferVerified": true,
+  "newChunks": 3301,
+  "newColumns": 807366,
+  "newVoxels": 11303124,
+  "detachedSeams": 218,
+  "regions": 47,
+  "nativeChunks": 9230,
+  "dryBlocks": 21527566,
+  "nativeCodecFixtureSha256": "4a15a0b6893297aaed3a265f39bfea95e2a3f63f2c69fb973f61bb333c8827fd",
+  "runtimeVerified": false,
+  "visualApproval": false,
+  "newTerrainConnectedToOldRoute": false,
+  "verifiedOriginalArchiveSha256": "eb5a75d7ce835d3ecdafddd0e6c3b6c1ada2cf9da4a1c10545bf7092ca009321",
+  "allDeterministicArchiveMembersMatchOfficiallyDecodedSource": true,
+  "officialNativeReader": {
+    "chunks": 9230,
+    "sections": 19352,
+    "dryBlocks": 21527566,
+    "passed": true
+  }
+}

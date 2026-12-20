@@ -1,0 +1,71 @@
+{
+  "archive": "4b3567f805895c6fb61365aea206717e3811e4e5f69842e1458f9a42f8fd1bf4",
+  "source": "0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845",
+  "region": "region/r.4.-2.mca",
+  "newRegion": "90b7cf24eec3df91a8ce662214d0e1a4f8204cbbb006311ddc80a83d58c0fd7e",
+  "newColumns": 33,
+  "newVoxels": 462,
+  "touchedChunks": 2,
+  "oldOccupiedVoxelsChanged": 0,
+  "nativeChunks": 9230,
+  "dryBlocks": 21528028,
+  "visualApproval": false,
+  "runtimeVerified": false,
+  "rows": [
+    [
+      -599,
+      2189,
+      128,
+      2197,
+      123
+    ],
+    [
+      -598,
+      2189,
+      128,
+      2197,
+      123
+    ],
+    [
+      -597,
+      2189,
+      128,
+      2197,
+      124
+    ],
+    [
+      -596,
+      2189,
+      128,
+      2196,
+      123
+    ],
+    [
+      -595,
+      2189,
+      129,
+      2196,
+      124
+    ]
+  ],
+  "nativeDecoder": {
+    "chunks": 9230,
+    "sections": 19353,
+    "dryBlocks": 21528028,
+    "passed": true
+  },
+  "routeAudit": {
+    "schema": "origins/substrate-scree-connection-review/1",
+    "candidate": "4b3567f805895c6fb61365aea206717e3811e4e5f69842e1458f9a42f8fd1bf4",
+    "newScreeColumns": 33,
+    "substrateColumns": 807366,
+    "reachableNativeTopSurfaceColumnsFromTie": 806933,
+    "isolatedOrSteepSurfaceColumns": 433,
+    "GalespineToNewFootDryEdges": 57,
+    "signedCampaignWaypoints": 21,
+    "differences": [],
+    "runtimeVerified": false,
+    "visualApproval": false,
+    "topSurfaceGraphOnly": true
+  }
+}

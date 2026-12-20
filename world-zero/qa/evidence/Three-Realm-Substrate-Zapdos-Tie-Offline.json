@@ -1,0 +1,20 @@
+{
+  "archive": "144e073490947cb3201c1aead6144bacbcf89ab35c53e789961aa91a576a0657",
+  "parent": "5bd3ecb106764be5ded388132850e2f3ecec9fbc11c4d2b8a39eedf440d5f32b",
+  "changedRegion": "region/r.4.-2.mca",
+  "changedChunkPackets": 2,
+  "oldOccupiedVoxelChanges": 0,
+  "addedColumns": 33,
+  "addedBlocks": 462,
+  "nativeChunks": 16309,
+  "dryBlocks": 45767880,
+  "visualApproval": false,
+  "runtimeVerified": false,
+  "officialNativeReader": {
+    "chunks": 16309,
+    "sections": 33909,
+    "dryBlocks": 45767880,
+    "passed": true
+  },
+  "routeEvidenceScope": "Zapdos tie directly tested on its 9230-chunk archive; other two substrate regions retained byte-identically from the independent detached union."
+}

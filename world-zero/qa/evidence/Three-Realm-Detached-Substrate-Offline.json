@@ -1,0 +1,53 @@
+{
+  "schema": "origins/three-realm-detached-geometry-audit/1",
+  "parent": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "regions": 55,
+  "oldPacketsVerified": 5929,
+  "nativeChunks": 16309,
+  "dryBlocks": 45767418,
+  "realms": {
+    "articuno": {
+      "newChunks": 3589,
+      "newColumns": 875941,
+      "newVoxels": 12263174,
+      "seams": 291,
+      "oldColumns": 360275,
+      "coveredReserveColumns": 1236216,
+      "unfilledReserveColumns": 5737800,
+      "reserveCoverage": 0.17726
+    },
+    "zapdos": {
+      "newChunks": 3301,
+      "newColumns": 807366,
+      "newVoxels": 11303124,
+      "seams": 218,
+      "oldColumns": 359698,
+      "coveredReserveColumns": 1167064,
+      "unfilledReserveColumns": 5255688,
+      "reserveCoverage": 0.181708
+    },
+    "moltres": {
+      "newChunks": 3490,
+      "newColumns": 855477,
+      "newVoxels": 11976678,
+      "seams": 157,
+      "oldColumns": 331396,
+      "coveredReserveColumns": 1186873,
+      "unfilledReserveColumns": 5937671,
+      "reserveCoverage": 0.166589
+    }
+  },
+  "newOldRouteEdges": false,
+  "runtimeVerified": false,
+  "visualApproval": false,
+  "nativeCodecFixtureSha256": "5bd3ecb106764be5ded388132850e2f3ecec9fbc11c4d2b8a39eedf440d5f32b",
+  "officialNativeReader": {
+    "chunks": 16309,
+    "sections": 33908,
+    "dryBlocks": 45767418,
+    "passed": true
+  },
+  "nativeColumnsIncludingNeutral": 3608099,
+  "decoratedPlayableCoverageClaim": false,
+  "jumpTraversalTested": false
+}
