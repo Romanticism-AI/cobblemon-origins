@@ -121,7 +121,7 @@ CREATE TABLE IF NOT EXISTS milestone_clears(
   native_victory TEXT NOT NULL, return_event TEXT NOT NULL, completed_at INTEGER NOT NULL,
   PRIMARY KEY(world,dungeon,player));
 CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT,
-  delivery TEXT, lease_until INTEGER);
+  delivery TEXT, lease_until INTEGER, dispatch_order INTEGER);
 """
 
 class Scheduler:
@@ -130,6 +130,15 @@ class Scheduler:
         self.db=sqlite3.connect(path, timeout=10)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.executescript(SCHEMA+OWNERSHIP_SCHEMA)
+        with self.db:
+            self._begin()
+            columns={row[1] for row in self.db.execute('PRAGMA table_info(outbox)')}
+            if 'dispatch_order' not in columns:
+                self.db.execute('ALTER TABLE outbox ADD COLUMN dispatch_order INTEGER')
+                # Preserve exact pending receipts and any outstanding leases.
+                self.db.execute('UPDATE outbox SET dispatch_order=rowid WHERE delivery IS NULL')
+            self.db.execute('CREATE UNIQUE INDEX IF NOT EXISTS one_outbox_dispatch_order '
+                            'ON outbox(dispatch_order) WHERE dispatch_order IS NOT NULL')
         self.fixture=fixture
 
     def close(self):
@@ -293,8 +302,8 @@ class Scheduler:
         if policy:
             for player in sorted(qualified):
                 key=hashlib.sha256((run+'\0'+player).encode()).hexdigest()
-                self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy) VALUES(?,?,?,?)',
-                                (key,run,player,policy))
+                self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy,dispatch_order) VALUES(?,?,?,?,?)',
+                                (key,run,player,policy,self._next_dispatch()))
         self.db.execute('UPDATE runs SET observed=max(observed,?) WHERE id=?',(at,run))
         self._end(run,'complete')
         return True
@@ -316,13 +325,24 @@ class Scheduler:
                         self._settle_returns(run,dungeon,world,policy,now)
         return 'unblocked'
 
+    def _next_dispatch(self):
+        current=self.db.execute('SELECT max(dispatch_order) FROM outbox').fetchone()[0] or 0
+        if current>=2**63-1:
+            raise OverflowError('private dungeon dispatch queue exhausted')
+        return current+1
+
     def claim(self,now,lease):
         self._gate()
         if lease<=now:raise ValueError('expected future lease end')
         with self.db:
             self._begin()
-            row=self.db.execute('SELECT id,run,player,policy FROM outbox WHERE delivery IS NULL AND coalesce(lease_until,0)<=? ORDER BY id LIMIT 1',(now,)).fetchone()
-            if row:self.db.execute('UPDATE outbox SET lease_until=? WHERE id=?',(lease,row[0]))
+            row=self.db.execute('SELECT id,run,player,policy FROM outbox '
+                                'WHERE delivery IS NULL AND dispatch_order IS NOT NULL '
+                                'AND coalesce(lease_until,0)<=? ORDER BY dispatch_order LIMIT 1',(now,)).fetchone()
+            if row:
+                # Rotate once for each attempt, atomically with the lease.
+                self.db.execute('UPDATE outbox SET lease_until=?,dispatch_order=? WHERE id=?',
+                                (lease,self._next_dispatch(),row[0]))
             return row
 
     def acknowledge(self,receipt,delivery):
@@ -333,7 +353,7 @@ class Scheduler:
             p=self.db.execute('SELECT delivery FROM outbox WHERE id=?',(receipt,)).fetchone()
             if not p:return False
             if p[0] is not None:return p[0]==delivery
-            self.db.execute('UPDATE outbox SET delivery=? WHERE id=?',(delivery,receipt))
+            self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL WHERE id=?',(delivery,receipt))
             return True
 
 def catalog():

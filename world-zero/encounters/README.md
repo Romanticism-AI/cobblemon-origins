@@ -61,7 +61,12 @@ todos los elegibles aún presentes registran su propio regreso. Una salida
 voluntaria sin regreso verificado no cobra; la liquidación del huevo aún
 exige dos regresos acreditados. Un registro antiguo que heredó el evento
 de otro jugador no desbloquea el hito: debe verificarse en una nueva visita.
-Esto sólo está probado en el scheduler de ensayo, no en Cobblemon autenticado.
+Esto sólo está probado en el scheduler de ensayo, no en Cobblemon autenticado. Cada intento de
+entrega en el fixture rota la solicitud al final de una cola persistente,
+en la misma transacción que toma su lease. Una entrega aplazada no bloquea
+las ya en espera, ni los nuevos regresos adelantan indefinidamente un
+reintento. Se conservan el identificador del recibo y las entregas ya
+confirmadas. No hay un proveedor de recompensas activo.
 
 El scheduler de referencia comprueba el prerrequisito de nivel 6/10 para
 cada jugador inscrito, en el mismo mundo y antes de abrir el intento. La

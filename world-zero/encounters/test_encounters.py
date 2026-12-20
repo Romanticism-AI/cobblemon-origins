@@ -204,6 +204,73 @@ def test_independent_returns():
         s.close()
 
 
+def test_reward_dispatch_fairness():
+    def earn(s,who,at):
+        w='private-world'
+        run=s.open('moraine',w,[player(who,3)],at,at+20,'fixture-policy')
+        for i in range(3):
+            assert s.record(Proof(run+str(i),run,who,PHASES[i],SOURCES[i],at+i),w,at+i)=='advanced'
+        assert s.bind_native_entity(run,run+'-entity',w,at+3)
+        finish_fixture(s,run,w,[who],at+3)
+
+    with TemporaryDirectory() as d:
+        db=Path(d)/'fair.sqlite'
+        s=Scheduler(db,catalog(),fixture=True)
+        earn(s,'A',1)
+        earn(s,'B',10)
+        first=s.claim(16,20)
+        second=s.claim(21,26)
+        assert first and first[2:] == ('A','fixture-policy')
+        assert second and second[2:] == ('B','fixture-policy')
+        assert s.acknowledge(second[0],'B-delivered')
+        earn(s,'C',30)
+        s.close()
+        s=Scheduler(db,catalog(),fixture=True)
+        retry=s.claim(40,45)
+        assert retry==first
+        assert s.acknowledge(retry[0],'A-delivered')
+        third=s.claim(40,47)
+        assert third and third[2:] == ('C','fixture-policy')
+        assert s.acknowledge(third[0],'C-delivered')
+        assert not s.acknowledge(third[0],'second-different-delivery')
+        assert s.claim(50,60) is None
+        earn(s,'E',51)
+        earn(s,'F',60)
+        s.close()
+
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        joined=Barrier(2)
+        def simultaneous_claim():
+            worker=Scheduler(db,catalog(),fixture=True)
+            try:
+                joined.wait(timeout=5)
+                return worker.claim(66,75)
+            finally:
+                worker.close()
+        with ThreadPoolExecutor(2) as pool:
+            results=[pool.submit(simultaneous_claim) for _ in range(2)]
+            assert {item.result(timeout=10)[2] for item in results}=={'E','F'}
+
+    with TemporaryDirectory() as d:
+        db=Path(d)/'previous-format.sqlite'
+        with sqlite3.connect(db) as old:
+            old.execute('CREATE TABLE outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT, delivery TEXT, lease_until INTEGER)')
+            old.executemany('INSERT INTO outbox VALUES(?,?,?,?,?,?)',[
+                ('old-A','A-run','A','fixture-policy',None,30),
+                ('old-B','B-run','B','fixture-policy',None,None),
+                ('old-Done','Done-run','D','fixture-policy','delivered',None),
+            ])
+        s=Scheduler(db,catalog(),fixture=True)
+        assert s.claim(10,15)==('old-B','B-run','B','fixture-policy')
+        assert s.acknowledge('old-B','delivered')
+        assert s.claim(25,29) is None
+        assert s.claim(30,35)==('old-A','A-run','A','fixture-policy')
+        assert s.acknowledge('old-Done','delivered')
+        assert not s.acknowledge('old-Done','replaced')
+        s.close()
+
+
 def test_no_optional_admission_gate(world):
     from copy import deepcopy
     from unittest.mock import patch
@@ -259,5 +326,6 @@ if __name__=='__main__':
     test_durable()
     test_prerequisites()
     test_independent_returns()
+    test_reward_dispatch_fairness()
     test_no_optional_admission_gate(Path(sys.argv[1]))
     print('9 authored anchors; 3 dormant plans; native rejection, alpha-plus-egg, idempotent receipt/restart, all 3 prerequisite paths, and fail-closed optional-cost guard PASS')
