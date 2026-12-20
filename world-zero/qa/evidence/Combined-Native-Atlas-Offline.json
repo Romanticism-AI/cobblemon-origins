@@ -1,0 +1,29 @@
+{
+  "baseColumns": 642139,
+  "combinedColumns": 820505,
+  "regionBounds": [
+    -2159,
+    -2534,
+    2549,
+    2602
+  ],
+  "nativeGameplayVerified": false,
+  "visualApproval": false,
+  "htmlSha256": "01b4834352541edb60555e1cad361444f0780fe3ce5ecbfb847da884155bec02",
+  "canvasSimulation": {
+    "passed": true,
+    "waypointButtons": 21,
+    "checks": [
+      "PNG decoding",
+      "canvas drawing",
+      "comparison",
+      "waypoint selection",
+      "zoom",
+      "reset"
+    ]
+  },
+  "browserEndToEnd": {
+    "passed": false,
+    "status": "not run: no installed Chromium binary; browser download unavailable"
+  }
+}

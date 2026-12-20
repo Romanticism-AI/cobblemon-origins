@@ -34,3 +34,18 @@ Use the dedicated Broad Landscape Comparison GitHub workflow to rebuild
 the exact candidates, proofs and native readback. Its limited-retention
 artifact contains only geometry and evidence, not a runnable save, game
 binaries or an EULA acceptance.
+
+The independent combined route audit decodes all 42 regions a second
+time into passable surfaces and reproduces the old one-block dry walking
+graph before comparing all 21 current signed waypoints. Short grass and
+fern are treated as passable, never floor. The revised geometry retains
+all sanctuary connections and the same increasing Lv3/6/10 route order.
+The only signed home-route changes are 20 fewer dry steps to Fulgar
+Runworks, Thunderhead Array and Galespine Pasture. This is a graph audit,
+not a native player's travel, terrain quality, or gate override proof.
+
+A separate *new* Creative inspection save can be produced only after
+checking that exact route proof and rereading regions with the original
+native codec. It includes no MMO runtime and never overwrites an
+existing world. The dedicated workflow may expose this optional review
+artifact alongside (not in place of) the raw region comparison.

@@ -10,6 +10,10 @@ on:
       - 'world-zero/moltres/ashford_runout.py'
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
+      - 'world-zero/qa/compare_landscape_routes.py'
+      - 'world-zero/qa/build_combined_exploration.py'
+      - 'world-zero/atlas/combined_native_atlas.py'
+      - 'world-zero/atlas/combined_native_atlas.html'
       - 'world-zero/qa/terrain_relief_scaffold.py'
       - 'world-zero/platform/offline_anvil.py'
       - '.github/workflows/origins-broad-landscape-review.yml'
@@ -58,6 +62,13 @@ jobs:
           python3 -B world-zero/qa/test_compose_landscape_review.py
           python3 -B world-zero/qa/compose_landscape_review.py --base "$G" --rimecross "$B/rimecross.zip" --lower-saddle "$B/saddle/Lower-Articuno-Saddle.zip" --fulgar "$B/fulgar-reach.zip" --ash-before "$B/ashford/before-window-job.json" --ash-after "$B/ashford/candidate-window-job.json" --out "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" | tee "$B/release/Combined-Comparison.json"
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Offline-Native-Decode.txt"
+          python3 -B world-zero/qa/test_compare_landscape_routes.py
+          python3 -B world-zero/qa/compare_landscape_routes.py "$G" "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" "$B/Region-Preview-Verification.json" "$B/release/Combined-Route-Review.json"
+          python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
+          python3 -m pip install Pillow==11.3.0
+          curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"
+          echo "30c73b1c5da787909b2f73340419fdf13b9def88  $B/client.jar" | sha1sum -c -
+          python3 -B world-zero/atlas/combined_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Combined-Route-Review.json" --out "$B/release/ORIGINS-Combined-Native-Atlas.html"
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-broad-landscape-geometry-only

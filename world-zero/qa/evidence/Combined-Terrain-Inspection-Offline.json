@@ -1,0 +1,14 @@
+{
+  "sha256": "0cb50a22ff5b1504278c88bc22b54abb4cea72542496e6371677b6ceec8584b9",
+  "official_metadata_parser": true,
+  "java_version": "1.21.1",
+  "starter_spawn": [
+    -1176,
+    116,
+    -502
+  ],
+  "creative_inspection_only": true,
+  "client_opened": false,
+  "server_started": false,
+  "existing_saves_written": false
+}
