@@ -66,6 +66,9 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False,his
     X=x+.5;Z=z+.5
     arena=f'x={a},y={y-5},z={c},dx={b-a},dy=10,dz={d-c}'
     user=f'@s[{arena},gamemode=adventure,tag=owzw.opt_in,scores={{owz_realm={CODES[profile["realm"]]},owz_entry_safe=..0}}]'
+    # A dead opted-in actor can still be selected before death animation finishes.
+    # Retain prior replay bytes only, not the old production-demand semantics.
+    demand_vitals='' if historical_replay else ',nbt={DeathTime:0s},nbt=!{Health:0.0f}'
     entity=f'@e[type={et},tag=owzw.local]'
     tag_window=f'@e[type={et},tag=owzw.valid,distance=..4,sort=nearest,limit=1]'
     owner_guard=[
@@ -104,7 +107,7 @@ def _emit(profile,spec,placement,*,installation_gate=None,warning_only=False,his
     fn('tick_world','scoreboard players add #private owzw_seen 1','execute if score #private owzw_spawn matches 1.. run scoreboard players remove #private owzw_spawn 1',
        f'tag @e[type={et},tag=owzw.valid] remove owzw.valid',
        f'execute as {entity} at @s run '+call('validate_entity'),
-       f'execute if entity @a[{arena},tag=owzw.opt_in,gamemode=adventure,scores={{owz_realm={CODES[profile["realm"]]},owz_entry_safe=..0}}] unless entity {entity} if score #private owzw_spawn matches 0 positioned {X} {y} {Z} run '+call('spawn'),
+       f'execute if entity @a[{arena},tag=owzw.opt_in,gamemode=adventure,scores={{owz_realm={CODES[profile["realm"]]},owz_entry_safe=..0}}{demand_vitals}] unless entity {entity} if score #private owzw_spawn matches 0 positioned {X} {y} {Z} run '+call('spawn'),
        'execute as @a[tag=owzw.opt_in] at @s run '+call('player'))
     detach=[q.replace('run return 0','run tag @s remove owzw.local') for q in owner_guard]
     proof_pred=f'@s[nbt={{Pokemon:{{Species:"cobblemon:{sp}",PokemonData:["uncatchable"]}}}}]'

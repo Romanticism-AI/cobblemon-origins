@@ -14,7 +14,10 @@ p build_macro_corridors.py --continent "$c" --output-dir "$m" --lab "$a" --java 
 p continental/threshold_archive.py --mask "$c/Continental-Masks.json.gz" --out "$n"
 p build_canonical_landmarks.py --continent "$c" --macro "$m" --neutral "$n" --out "$l"
 p build_hunt_terrain.py --continent "$c" --macro "$m" --landmarks "$l" --out "$h"
-p wildlife/continental_hunt.py --catalog "$catalog" --routes "$c/Continental-Routes.json" --hunts "$h" --report "$h/Continental-Habitats.json" --private-warning-trial "$h/ORIGINS-Frostpine-Warning-OFF.zip" --historical-replay
+# This script executes the immutable 271c5ad source selected by rebuild_865e.sh.
+# Its original CLI has no --historical-replay flag; that flag belongs only to
+# current-source producers asked to emit an older presentation.
+p wildlife/continental_hunt.py --catalog "$catalog" --routes "$c/Continental-Routes.json" --hunts "$h" --report "$h/Continental-Habitats.json" --private-warning-trial "$h/ORIGINS-Frostpine-Warning-OFF.zip"
 p build_dungeon_terrain.py --continent "$c" --macro "$m" --landmarks "$l" --out "$d"
 p build_wilderness_fields.py --continent "$c" --macro "$m" --landmarks "$l" --hunts "$h" --dungeons "$d" --neutral "$n" --out "$f"
 mkdir -p "$r" world-zero/build/private-rehearsal

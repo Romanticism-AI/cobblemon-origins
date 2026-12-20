@@ -190,6 +190,17 @@ class Native(unittest.TestCase):
   export(z,out)
   self.assertEqual(sha256(out.getvalue()).hexdigest(),
                    '93851c718a8b226d23c4f948423386b9f1bcba8949b7501ed72c14c978e3ae60')
+ def test_corporeal_demand_precedes_spawn_cooldown(self):
+  for backend in ('mock','native'):
+   for mode in ('defensive','aggressive','passive'):
+    with self.subTest(backend=backend,mode=mode):
+     z=_emit(dict(p,species='swinub',behavior=mode),{'backend':backend},(30,66,50,86,40,81,76,'stone'))
+     demand=next(x for x in cmd(z,'tick_world').splitlines() if x.endswith('function origins_wild:spawn'))
+     selector=demand.split(' unless entity ',1)[0]
+     for guard in ('gamemode=adventure','tag=owzw.opt_in','owz_realm=1','owz_entry_safe=..0',
+                   'nbt={DeathTime:0s}','nbt=!{Health:0.0f}'):
+      self.assertIn(guard,selector)
+     self.assertIn('if score #private owzw_spawn matches 0',demand)
  def test_native_fail_closed(self):
   with self.assertRaises(ValueError):build(c,p,dict(s,backend='native'),g,sha)
   private=dict(s,backend='native',native_console_proof='cobblemon-1.8.4-swinub-nbt-only')
