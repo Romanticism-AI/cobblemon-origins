@@ -38,3 +38,20 @@ supervisor wiring for clean-stop attestation, no authenticated client,
 and no proof that a captured Pokémon survived a real server restart.
 The checksum detects accidental damage, not capture authority or evidence
 that the external clean-stop seal represents a completed native save.
+
+### Signed wildlife is never capture evidence
+
+The four signed wildlife cohorts remain explicitly uncatchable. The
+observer (including restart inspection) now requires a real, exclusive
+`SignedPopulationCaptureExclusion` lease from the independently
+approved exact private world's shared identity file. Open and close that
+file on the proof worker, not the server thread. No signed population
+writer can run under the lease; both UUID axes of every permanently
+burned identity are excluded, with or without a site P/B, after unload
+or restart. Failure to open the right scope, a missing/revoked host
+scope, an uncatchable native specimen, or a signed identity suppresses
+proof. The view does not grant catch rights, modify capture chance or
+disable normal gameplay. Live captured evidence additionally requires
+the exact native projectile owner to be the same authenticated native
+player accepted by the host for this exact reservation, not merely a
+matching UUID. No production host or capture issuer is supplied here.

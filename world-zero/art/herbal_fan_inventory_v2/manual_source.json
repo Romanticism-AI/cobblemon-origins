@@ -1,0 +1,46 @@
+{
+  "id": "F038",
+  "name": "Herbal Wind Fan",
+  "rows": [
+    "................",
+    ".....DDDDD......",
+    "...DDgGhgGDD....",
+    "..DhhGghGghhD...",
+    "..DGghghGhgGD...",
+    ".DGgghGhghGgbD..",
+    "..DDGghhhgGDD...",
+    "....DghWhgD.....",
+    ".....DhWhD......",
+    "......DWD.......",
+    "......DWD.......",
+    "......DWD.......",
+    "......DWD.......",
+    "......DDD.......",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "D": "323838",
+    "g": "70866b",
+    "G": "92a774",
+    "L": "526e5e",
+    "b": "57675a",
+    "h": "a98b64",
+    "W": "d0b785"
+  },
+  "pixels": 87,
+  "components": [
+    87
+  ],
+  "bbox": [
+    1,
+    1,
+    14,
+    14
+  ],
+  "rgbaSha256": "8bab324d44c877b10cd92c5e38cca05655aa4895abae93d7a91d376f7b8c91a3",
+  "oldRawRGBA": "78926220bdee88f16752f52b0e9b4a849b6474e0b43bd6db916726ec733f5d76",
+  "subject": "F038 Chikorita Herbal Wind Fan / Crossbreeze",
+  "scope": "Alternate unbound icon only; old exact 3D model and its original raster kept intact.",
+  "art": "Frontal centered shaft and opened near horizontal round fan head; three visible ash-brown ribs rather than single plant stem. Original hand-keyed 16 and private comparative variants."
+}

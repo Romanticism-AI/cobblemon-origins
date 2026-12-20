@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import re
 from scheduler import Scheduler
+from ownership_gate import settled_egg_members
 
 CAPSTONES={'articuno':'whiteout','zapdos':'thunderhead','moltres':'ashencrown'}
 RULE='fixture:first-egg-v1'
@@ -53,7 +54,11 @@ class FactionBlessing:
         with self.db:
             self.s._begin()
             old=self._get(world,realm)
-            if old is not None:return old if old.attained<=now else None
+            if old is not None:
+                if old.attained>now:return None
+                current=self.db.execute('SELECT victory_event,observed,policy FROM runs WHERE id=?',(old.run,)).fetchone()
+                return old if current==(old.victory_event,old.attained,RULE) and old.members==settled_egg_members(
+                    self.db,old.run,world,CAPSTONES[realm],old.egg_event) else None
             candidates=self.db.execute('''SELECT r.id,r.victory_event,e.event,r.observed
                 FROM runs r JOIN egg_seals e ON e.run=r.id AND e.sealed=1 AND e.native_victory=r.victory_event
                 JOIN proofs v ON v.id=r.victory_event AND v.run=r.id
@@ -61,13 +66,8 @@ class FactionBlessing:
                 WHERE r.world=? AND r.dungeon=? AND r.status='complete' AND r.policy=? AND r.observed<=?
                 ORDER BY r.observed,r.id''',(world,CAPSTONES[realm],RULE,now)).fetchall()
             for run,victory,egg,attained in candidates:
-                people=self.db.execute('''SELECT k.player FROM roster k
-                    JOIN egg_witness e ON e.run=k.run AND e.player=k.player
-                    JOIN return_witness w ON w.run=k.run AND w.player=k.player AND w.settled=1
-                    JOIN proofs p ON p.id=w.event AND p.run=k.run
-                    WHERE k.run=? AND k.qualified=1 AND w.observed<=? ORDER BY k.player''',(run,attained)).fetchall()
-                members=tuple(p[0] for p in people)
-                if len(members)<2:continue
+                members=settled_egg_members(self.db,run,world,CAPSTONES[realm],egg)
+                if not members:continue
                 body=json.dumps(['origins/fixture/faction-first-egg/v1',world,realm,run,egg,victory,members,attained],
                                 separators=(',',':'))
                 receipt=sha256(body.encode()).hexdigest()

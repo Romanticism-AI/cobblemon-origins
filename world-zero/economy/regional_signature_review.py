@@ -75,11 +75,40 @@ def opportunity_curve(recipe):
             'hypotheticalSixWinsPerHourP90Minutes':p90*10,
             'excludesGatheringCraftingTravelAndSpawnAvailability':True}
 
-def review_report(book,site_meta):
+def resource_bill(book,recipe,workshop):
+    """Minimum ideal same-grade inputs for one craft; no yield or timing claim."""
+    graph=json.loads(workshop)
+    made={row['output']:row for row in graph['recipes']}
+    external=Counter()
+    stages=Counter()
+    def expand(k,n,stack=()):
+        if k in stack:raise ValueError('Cyclic resource bill')
+        if k not in graph['items']:raise ValueError('Missing resource')
+        if k not in made:
+            if 'external' not in graph['items'][k]:raise ValueError('Missing terminal resource')
+            external[k]+=n;return
+        row=made[k];stages[row['id']]+=n
+        for child,amount in row['inputs'].items():expand(child,n*amount,(*stack,k))
+    for k,n in recipe.source.materials:expand(k,n)
+    consumed=dict(sorted(external.items()));paid=dict(sorted(stages.items()))
+    # Repair reserve is physically separate, never treated like another ingredient.
+    from signature_recipes import REPAIR
+    key,grades,n=REPAIR[recipe.source.realm]
+    external.clear();stages.clear();expand(key,n)
+    return {'minimumExternalResourceUnitsConsumed':consumed,
+        'minimumIntermediateWorkshopOperations':paid,
+        'extraSeparateRepairReserveTerminalUnits':dict(sorted(external.items())),
+        'extraRepairReserveIntermediateOperations':dict(sorted(stages.items())),
+        'recipeGrade':recipe.source.grade,'repairReserveAllowedGrades':grades,
+        'excludesFailedGatheringRefiningAndToolWear':True}
+
+def review_report(book,site_meta,workshop=None):
+    if workshop is None:workshop=(WORLD/'profession_chains.json').read_bytes()
     d=report(book);d['schema']='origins/regional-signature-review/1'
     d['payable']=False;d['independentConditionalRollScenarioOnly']=True
     for row in d['recipes']:
-        row['opportunityCurve']=opportunity_curve(book.recipes[row['output']])
+        recipe=book.recipes[row['output']];row['opportunityCurve']=opportunity_curve(recipe)
+        row['minimumResourceBill']=resource_bill(book,recipe,workshop)
         source=site_meta.get(row['family'])
         if source is not None:
             row['plannedDistrict']=source['district'];row['siteStatus']=source['source']

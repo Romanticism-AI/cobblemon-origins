@@ -178,6 +178,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
+            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java',
+                        'PrivateCaptureAuditJournal.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -413,7 +415,26 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for token in ('SignedPopulationIdentityFence.open:', 'SignedPopulationJournal.validateRetained:',
                           'SignedPopulationIdentityFence.stable:', 'persisted:'):
                 if token not in signed_queue:raise ValueError('Incomplete signed identity boundary: '+token)
-            signed_population={'signedNativeCrossSiteIdentityFence':True,
+            projectile=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.entity.pokeball.EmptyPokeBallEntity'],text=True,timeout=20)
+            if not (0<=projectile.find('UncatchableProperty.isCatchable:')<
+                       projectile.find('CobblemonEvents.THROWN_POKEBALL_HIT:')<
+                       projectile.find('CobblemonEvents.POKEMON_CAPTURED:')):
+                raise ValueError('Pinned native uncatchable/throw/capture boundary order changed')
+            if 'method_24921:' not in projectile:
+                raise ValueError('Pinned native projectile owner read changed')
+            capture_observer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.nativeproof.NativeCaptureInspection'],text=True,timeout=20)
+            for token in ('currentPopulationNonmatch:','SignedPopulationCaptureExclusion.omits:',
+                          'POKEMON_CAPTURED','method_24921','isUncatchable','Host.acceptsLive:',
+                          'Host.acceptsRestart:','Host.approvedPopulationScope:'):
+                if token not in capture_observer:raise ValueError('Incomplete capture proof exclusion: '+token)
+            signed_population={'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
+                'origins.nativeproof.NativeCaptureInspectionTest'],cwd=root,text=True,timeout=20).strip(),
+                'signedCaptureExclusionNativeEventsObserved':False,
+                'typedSignedCaptureExclusionSha256':sha((out/'origins/population/signed/SignedPopulationCaptureExclusion.class').read_bytes()),
+                'typedSignedNativeCaptureInspectionSha256':sha((out/'origins/nativeproof/NativeCaptureInspection.class').read_bytes()),
+                'signedNativeCrossSiteIdentityFence':True,
                 'typedSignedIdentityFenceSha256':sha((out/'origins/population/signed/SignedPopulationIdentityFence.class').read_bytes()),
                 'typedSignedPopulationQueueSha256':sha((out/'origins/population/signed/SignedPopulationQueue.class').read_bytes()),
                 'signedIcewashSeparateSitePin':True,'signedIcewashActualNativeAddObserved':False,

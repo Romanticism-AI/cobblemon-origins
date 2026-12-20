@@ -1,0 +1,50 @@
+{
+  "id": "F080",
+  "name": "Cinder Cleats",
+  "rows": [
+    "................",
+    "................",
+    "...DDD..........",
+    "..DGGDD.........",
+    "..DGGGD..dddd...",
+    "..DGBBD.dhWhdd..",
+    "..DGBGD.dhddWd..",
+    ".DGBBGD.dGBdhd..",
+    ".DGBHCd.dhddWd..",
+    ".DGHhDd..dhWdd..",
+    "..Dddd...dhdhd..",
+    "...dd....ddddd..",
+    "..........ddd...",
+    "................",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "D": "4a363f",
+    "d": "2d2934",
+    "G": "8c6150",
+    "B": "684a46",
+    "H": "c18c63",
+    "h": "ad784e",
+    "W": "d9a575",
+    "C": "db925c"
+  },
+  "pixels": 93,
+  "components": [
+    47,
+    46
+  ],
+  "bbox": [
+    1,
+    2,
+    14,
+    13
+  ],
+  "rgbaSha256": "834eceb544e5dee285e6630aba502e3bb5be366ca6269bbd066b347a019f7ff8",
+  "species": "Ponyta",
+  "realm": "Moltres",
+  "role": "Hunter",
+  "slot": "Feet",
+  "ability": "Outer Stirrup",
+  "art": "Side view of worn copper-and-dark riding cleat and underside companion clearly showing horseshoe-style studded rim and dark recessed center, no hooves or creature imagery. At 1× front and underside silhouettes read boot pair or one cleat plus horseshoe; exactly stamped feet in catalog, no automatic layer."
+}

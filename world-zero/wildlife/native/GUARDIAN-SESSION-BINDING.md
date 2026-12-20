@@ -113,3 +113,22 @@ receipt without the native showdown attestation. These tests do not
 load Minecraft, run an actual Cobblemon battle, or create an
 authenticated player's record. Legacy receipt fixture bytes are
 unchanged and no approved species, pack or V6 handoff changes.
+
+### Closed native winner observation (not a gameplay host)
+
+The legacy private exact Reedglass flow and its signed receipt remain
+unchanged. The separate, package-private observation entry point is not
+called by any shipped host; it opts out of receipt submission entirely.
+It can only emit from the correlated native winner callback after registry
+removal, with the exact battle/guardian and every enrolled owner present,
+actually engaged and still on the original native player/listener/channel
+in the same world. It includes the world's saved long clock and never
+reconstructs native objects from profile UUIDs or old receipts.
+
+This is the narrow event-to-memory seam for a future reviewed host, not a
+standalone new source of authority. The host still has to bind an
+independently approved guardian and room, authentic owner roster/death
+snapshots and deployment, exact role order, room ticket/group and bounded
+saved-clock lease. A lab admission or terrain anchor is not species
+approval. No additional L3/L6 host, return lease, grant, release or native
+deployment is implemented here.

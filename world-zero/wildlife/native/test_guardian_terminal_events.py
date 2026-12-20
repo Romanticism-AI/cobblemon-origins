@@ -83,7 +83,7 @@ import java.util.*;
 import net.minecraft.class_3222;
 public final class PlayerBattleActor {
     public class_3222 player;
-    private final Object faced;
+    public Object faced;
     public PlayerBattleActor(class_3222 player,Object faced){this.player=player;this.faced=faced;}
     public class_3222 getEntity(){return player;}
     public UUID getUuid(){return player.id;}
@@ -136,11 +136,19 @@ import net.minecraft.class_8609;
 public final class GuardianTerminalEventTest {
     static void check(boolean yes,String label){if(!yes)throw new AssertionError(label);}
     static UUID id(int i){return new UUID(0,i);}
+    public static final class World {
+        public long tick=12_000_000_123L;
+        public long method_8510(){return tick;}
+    }
     static final class Host implements GuardianEvidence.Authority {
         Instant now=Instant.ofEpochSecond(200);
-        final Object world=new Object();
-        final GuardianEvidence.Binding binding=new GuardianEvidence.Binding(
-            "11111111111111111111111111111111","minecraft:overworld",id(11),id(12),Set.of(id(1),id(2)),now.plusSeconds(20));
+        final World world=new World();
+        final GuardianEvidence.Binding binding;
+        Host(){this(false);}
+        Host(boolean solo){
+            binding=new GuardianEvidence.Binding("11111111111111111111111111111111","minecraft:overworld",
+                id(11),id(12),solo?Set.of(id(1)):Set.of(id(1),id(2)),now.plusSeconds(20));
+        }
         final PokemonBattleActor wild=new PokemonBattleActor(world,id(11),id(12));
         final PlayerBattleActor a=new PlayerBattleActor(new class_3222(id(1),world),wild.mon);
         final PlayerBattleActor b=new PlayerBattleActor(new class_3222(id(2),world),wild.mon);
@@ -167,14 +175,14 @@ public final class GuardianTerminalEventTest {
         public UUID getBattleId(){return id;}
         public boolean getEnded(){return ended;}
         public boolean isPvW(){return true;}
-        public List<Object> getActors(){return List.of(h.a,h.b,h.wild);}
-        public List<Object> getWinners(){return shrink && ++reads>1?List.of(h.a):List.of(h.a,h.b);}
+        public List<Object> getActors(){return h.binding.enrolled().size()==1?List.of(h.a,h.wild):List.of(h.a,h.b,h.wild);}
+        public List<Object> getWinners(){return (h.binding.enrolled().size()==1||shrink && ++reads>1)?List.of(h.a):List.of(h.a,h.b);}
         public List<Object> getLosers(){return List.of(h.wild);}
         void start(){BattleRegistry.LIVE.put(id,this);BATTLE_STARTED_POST.emit(new BattleStartedEvent.Post(this));}
         void end(BattleEndedEvent.Result r){ended=true;BATTLE_ENDED.emit(new BattleEndedEvent(this,r));}
         void close(){BattleRegistry.LIVE.remove(id);}
         void win(){win(false);}
-        void win(boolean capture){BATTLE_VICTORY.emit(new BattleVictoryEvent(this,List.of(h.a,h.b),getLosers(),capture));}
+        void win(boolean capture){BATTLE_VICTORY.emit(new BattleVictoryEvent(this,getWinners(),getLosers(),capture));}
     }
     interface Case {void at(Host h,Battle b);}
     static void run(Case verify)throws Exception {
@@ -182,6 +190,41 @@ public final class GuardianTerminalEventTest {
         try(var relay=GuardianEvidence.openPrivate(h,GuardianTerminalEventTest.class.getClassLoader())){
             if(relay==null)throw new AssertionError();
             verify.at(h,new Battle(h));
+        } finally {BattleRegistry.LIVE.clear();}
+    }
+    static void runObservation(int mode)throws Exception{
+        var h=new Host(mode==6);
+        var b=new Battle(h);
+        var values=new ArrayList<GuardianEvidence.NativeVictoryObservation>();
+        try(var relay=GuardianEvidence.openPrivateObservation(h,GuardianTerminalEventTest.class.getClassLoader(),values::add)){
+            check(relay!=null,"Observer fixture attached");
+            if(mode==5)h.b.faced=new Object();
+            b.start();
+            b.end(BattleEndedEvent.Result.VICTORY);
+            b.win();
+            check(values.isEmpty(),"Only authentic post-close winner may emit");
+            b.close();
+            if(mode==1)h.b.player.field_13987=new class_8609(h.b.player);
+            if(mode==2)h.revoked=true;
+            if(mode==3)h.world.tick=-1;
+            b.win(mode==4);
+            b.win();
+            check(h.proofs.isEmpty(),"Read-only observer must not submit legacy proof");
+            check(values.size()==(mode==0||mode==6?1:0),"Exact native winner and same party: "+mode);
+            if(mode==0||mode==6){
+                var e=values.getFirst();
+                check(e.binding().equals(h.binding)&&e.proof().participants().equals(h.binding.enrolled())
+                    &&e.world()==h.world&&e.worldTick()==h.world.tick&&e.battle().equals(b.getBattleId()),
+                    "Exact original world, saved clock, battle and authority");
+                var a=e.seats().get(h.a.player.id);
+                check(a.nativePlayer()==h.a.player&&a.listener()==h.a.player.field_13987,
+                    "Original first owner's native references");
+                if(mode==0){
+                    var c=e.seats().get(h.b.player.id);
+                    check(c.nativePlayer()==h.b.player&&c.listener()==h.b.player.field_13987
+                        &&a.connection()!=c.connection(),"Original second owner's unique connection");
+                }
+            }
         } finally {BattleRegistry.LIVE.clear();}
     }
     public static void main(String[] ignored)throws Exception {
@@ -234,6 +277,8 @@ public final class GuardianTerminalEventTest {
             BATTLE_VICTORY.emit(new BattleVictoryEvent(b,List.of(h.a),b.getLosers(),false));b.win();
             check(h.proofs.isEmpty(),"Different actor roster cannot be repaired by a retry");
         });
+        for(int i=0;i<7;i++)runObservation(i);
+        System.out.println("Seven closed same-session observation cases passed without submitting legacy proof.");
         System.out.println("Nine real dispatcher cases passed with isolated ABI fixtures. No game.");
     }
 }'''

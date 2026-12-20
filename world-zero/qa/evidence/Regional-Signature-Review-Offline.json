@@ -4,7 +4,7 @@
   "historicThreePilotRegressionPassed": 10,
   "independentConditionalRollScenarioOnly": true,
   "native_issuance": false,
-  "newRegressionTestsPassed": 4,
+  "newRegressionTestsPassed": 5,
   "payable": false,
   "proposal_not_approval": true,
   "recipes": [
@@ -38,6 +38,24 @@
       "materials": {
         "frostiron_ingot": 1,
         "frostpine_timber": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {},
+        "extraSeparateRepairReserveTerminalUnits": {
+          "frostpine_timber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "frostiron_ingot": 1,
+          "frostpine_timber": 2
+        },
+        "minimumIntermediateWorkshopOperations": {},
+        "recipeGrade": 1,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -106,6 +124,27 @@
         "stormfern_fiber": 1,
         "stormfern_wrap": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "stormfern_wrap": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "stormfern_fiber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "stormfern_fiber": 3
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "stormfern_wrap": 1
+        },
+        "recipeGrade": 2,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 11.096,
@@ -169,6 +208,27 @@
         "blackglass_rivet": 1,
         "cistern_fitting": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "blackglass_copper": 3
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "blackglass_copper": 5
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "blackglass_rivet": 2,
+          "cistern_fitting": 1
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 12.308,
@@ -231,6 +291,24 @@
       "materials": {
         "frostiron_ingot": 2,
         "frostpine_timber": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {},
+        "extraSeparateRepairReserveTerminalUnits": {
+          "frostpine_timber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "frostiron_ingot": 2,
+          "frostpine_timber": 2
+        },
+        "minimumIntermediateWorkshopOperations": {},
+        "recipeGrade": 1,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -296,6 +374,26 @@
       "materials": {
         "frostiron_brace": 1,
         "frostpine_timber": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {},
+        "extraSeparateRepairReserveTerminalUnits": {
+          "frostpine_timber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "frostiron_ingot": 1,
+          "frostpine_timber": 3
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "frostiron_brace": 1
+        },
+        "recipeGrade": 2,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -365,6 +463,26 @@
         "frostiron_ingot": 1,
         "frostpine_timber": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {},
+        "extraSeparateRepairReserveTerminalUnits": {
+          "frostpine_timber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "frostiron_ingot": 2,
+          "frostpine_timber": 2
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "frostiron_brace": 1
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 12.308,
@@ -431,6 +549,26 @@
       "materials": {
         "frostiron_brace": 2,
         "frostpine_timber": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {},
+        "extraSeparateRepairReserveTerminalUnits": {
+          "frostpine_timber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "frostiron_ingot": 2,
+          "frostpine_timber": 4
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "frostiron_brace": 2
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -499,6 +637,27 @@
         "stormfern_fiber": 3,
         "stormfern_wrap": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "stormfern_wrap": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "stormfern_fiber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "stormfern_fiber": 5
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "stormfern_wrap": 1
+        },
+        "recipeGrade": 1,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 11.096,
@@ -565,6 +724,27 @@
       "materials": {
         "stormfern_fiber": 1,
         "stormfern_wrap": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "stormfern_wrap": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "stormfern_fiber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "stormfern_fiber": 5
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "stormfern_wrap": 2
+        },
+        "recipeGrade": 2,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -634,6 +814,27 @@
         "stormfern_fiber": 2,
         "stormfern_wrap": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "stormfern_wrap": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "stormfern_fiber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "stormfern_fiber": 4
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "stormfern_wrap": 1
+        },
+        "recipeGrade": 2,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 12.445,
@@ -698,6 +899,27 @@
       "materials": {
         "stormfern_fiber": 3,
         "stormfern_wrap": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "stormfern_wrap": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "stormfern_fiber": 2
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "stormfern_fiber": 7
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "stormfern_wrap": 2
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1,
+          2,
+          3
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -766,6 +988,27 @@
         "blackglass_copper": 2,
         "cistern_fitting": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "blackglass_copper": 3
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "blackglass_copper": 5
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "recipeGrade": 1,
+        "repairReserveAllowedGrades": [
+          1
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 11.664,
@@ -830,6 +1073,27 @@
       "materials": {
         "blackglass_rivet": 2,
         "cistern_fitting": 1
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "blackglass_copper": 3
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "blackglass_copper": 7
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "blackglass_rivet": 3,
+          "cistern_fitting": 1
+        },
+        "recipeGrade": 2,
+        "repairReserveAllowedGrades": [
+          1
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
@@ -897,6 +1161,27 @@
         "blackglass_rivet": 2,
         "cistern_fitting": 1
       },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "blackglass_copper": 3
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "blackglass_copper": 9
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "blackglass_rivet": 3,
+          "cistern_fitting": 1
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1
+        ]
+      },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,
         "expectedEligibleWinsAdaptive": 12.308,
@@ -961,6 +1246,27 @@
       "materials": {
         "blackglass_rivet": 1,
         "cistern_fitting": 2
+      },
+      "minimumResourceBill": {
+        "excludesFailedGatheringRefiningAndToolWear": true,
+        "extraRepairReserveIntermediateOperations": {
+          "blackglass_rivet": 1,
+          "cistern_fitting": 1
+        },
+        "extraSeparateRepairReserveTerminalUnits": {
+          "blackglass_copper": 3
+        },
+        "minimumExternalResourceUnitsConsumed": {
+          "blackglass_copper": 8
+        },
+        "minimumIntermediateWorkshopOperations": {
+          "blackglass_rivet": 3,
+          "cistern_fitting": 2
+        },
+        "recipeGrade": 3,
+        "repairReserveAllowedGrades": [
+          1
+        ]
       },
       "opportunityCurve": {
         "excludesGatheringCraftingTravelAndSpawnAvailability": true,

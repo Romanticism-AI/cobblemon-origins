@@ -102,7 +102,7 @@ final class SignedPopulationJournalTest {
             byte[] old=Files.readAllBytes(legacy);
             refuses(legacy,KEY);
             need(Arrays.equals(old,Files.readAllBytes(legacy)));
-            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);
+            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);captureExclusion(temp);
             var swapped=temp.resolve("swap");
             SignedPopulationJournal.provision(swapped,KEY,true);
             try(var open=SignedPopulationJournal.open(swapped,KEY,true)){
@@ -241,6 +241,42 @@ final class SignedPopulationJournalTest {
         Files.writeString(scope.canonicalFile(),"torn",java.nio.file.StandardOpenOption.APPEND);
         try(var torn=SignedPopulationIdentityFence.open(scope)){throw new AssertionError("accepted torn identity fence: "+torn);}
         catch(IOException expected){need(true);}
+    }
+    private static void captureExclusion(Path root)throws IOException,InterruptedException{
+        var first=scopeFile(root,"capture-world","first");
+        SignedPopulationIdentityFence.provision(first,KEY,true);
+        var scope=SignedPopulationIdentityFence.scope(first,KEY);
+        try(var f=SignedPopulationIdentityFence.open(scope)){
+            for(var site:SignedPopulationSite.values()){
+                need(f.burn(site,new SignedPopulationJournal.Original(T,id(100+2*site.ordinal()),id(101+2*site.ordinal()))));
+            }
+            try(var overlap=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,WORLD,true)){
+                throw new AssertionError("read lease overlapped writer: "+overlap);
+            }catch(IOException expected){need(true);}
+        }
+        byte[] before=Files.readAllBytes(scope.canonicalFile());
+        var capture=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,WORLD,true);
+        try(capture){
+            for(var site:SignedPopulationSite.values()){
+                need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(100+2*site.ordinal())));
+                need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(101+2*site.ordinal())));
+            }
+            need(capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(112)));
+            need(!capture.omits(DEPLOYMENT,id(90),scope.canonicalFile(),id(112)));
+            need(!capture.omits(id(89),WORLD,scope.canonicalFile(),id(112)));
+            need(!capture.omits(DEPLOYMENT,WORLD,first,id(112)));
+            need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),null));
+            try(var writer=SignedPopulationIdentityFence.open(scope)){throw new AssertionError("writer active: "+writer);}
+            catch(IOException expected){need(true);}
+        }
+        need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(112)));
+        need(Arrays.equals(before,Files.readAllBytes(scope.canonicalFile())));
+        try(var wrong=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,id(90),true)){
+            throw new AssertionError("foreign fence opened: "+wrong);
+        }catch(IOException expected){need(true);}
+        try(var absent=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,WORLD,false)){
+            throw new AssertionError("unattested scope opened: "+absent);
+        }catch(IOException expected){need(true);}
     }
     private static boolean restart(Path path,String state,SignedPopulationJournal.Key scope)throws IOException,InterruptedException{
         var child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),

@@ -1,0 +1,85 @@
+{
+  "reed_loom_focus": {
+    "id": "F023",
+    "name": "Reed Loom Focus",
+    "rows": [
+      "................",
+      "................",
+      "..dddddddddddd..",
+      "..dHhqhqhqhhd...",
+      "..dW.s.s.s.hd...",
+      "..dW.s.s.s.hd...",
+      "..dw.l.l.l.hd...",
+      "..dw.l.l.l.hd...",
+      "..dw.l.l.l.hd...",
+      "..dW.s.s.s.hd...",
+      "..dW.s.s.s.hd...",
+      "..dHhqhqhqhhd...",
+      "..dddddddddddd..",
+      "......dbbd......",
+      "......dddd......",
+      "................"
+    ],
+    "palette": {
+      "d": "40313c",
+      "H": "ad8567",
+      "h": "886c5e",
+      "W": "926a57",
+      "w": "73544d",
+      "q": "e4d5a6",
+      "s": "9bcad2",
+      "l": "b7dae0",
+      "b": "79594b"
+    },
+    "oldRawRGBA": "c2758ac04e262fb688277a170902c71d5537b54ffcf6b7ad9930feabeef89b36",
+    "rawRGBA": "c651019de7aad5ab432a587133d70713dde208bb8bb666a2f643b4562516ae0f",
+    "opaquePixels": 103,
+    "bbox": [
+      2,
+      2,
+      14,
+      15
+    ]
+  },
+  "cliffhook_bracers": {
+    "id": "F019",
+    "name": "Cliffhook Bracers",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "..........ddd...",
+      "...dddd..dgGd...",
+      "..dHHHdddgGd....",
+      ".dHhd..dhgDd....",
+      ".dHd....hBGd....",
+      ".dHd...dhBBd....",
+      ".dHhd.ddBHd.....",
+      "..dhHHhBHBd.....",
+      "...dBBHBdd......",
+      "....ddddd.......",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "44323c",
+      "H": "bc936c",
+      "h": "9d765e",
+      "B": "7c544c",
+      "b": "5e4247",
+      "g": "747d89",
+      "G": "a7b4be",
+      "D": "382c3c"
+    },
+    "oldRawRGBA": "fc51322a0bb94e156c97d78d67df2f345a17673786b1d0fa0e2260d2856a80e8",
+    "rawRGBA": "0528ab6b2412f77d33a3431e603ea7984a93f3fe198da2645cf8cfeba602f72b",
+    "opaquePixels": 75,
+    "bbox": [
+      1,
+      3,
+      13,
+      13
+    ]
+  }
+}

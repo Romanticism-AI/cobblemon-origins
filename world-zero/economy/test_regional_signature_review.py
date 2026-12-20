@@ -45,6 +45,21 @@ class RegionalSignatureReviewTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'protected repair reserve'):
                     less=bag.copy();less[key]-=keep
                     _quote_review_math(self.book,r,'common_only',context,less,[(0,stack)])
+    def test_consumption_bill_expands_real_workshop_dependencies(self):
+        rows={r['item']:r for r in review_report(self.book,self.sites)['recipes']}
+        # One fitting = one rivet (two copper) plus one additional copper.
+        bellows=rows['Basalt Bellows']['minimumResourceBill']
+        self.assertEqual(bellows['minimumExternalResourceUnitsConsumed'],{'blackglass_copper':5})
+        self.assertEqual(bellows['minimumIntermediateWorkshopOperations'],{'blackglass_rivet':1,'cistern_fitting':1})
+        self.assertEqual(bellows['extraSeparateRepairReserveTerminalUnits'],{'blackglass_copper':3})
+        wraps=rows['Crosswind Anklets']['minimumResourceBill']
+        self.assertEqual(wraps['minimumExternalResourceUnitsConsumed'],{'stormfern_fiber':5})
+        self.assertEqual(wraps['extraSeparateRepairReserveTerminalUnits'],{'stormfern_fiber':2})
+        for r in rows.values():
+            bill=r['minimumResourceBill']
+            self.assertTrue(bill['minimumExternalResourceUnitsConsumed'])
+            self.assertTrue(bill['excludesFailedGatheringRefiningAndToolWear'])
+            self.assertTrue(bill['extraSeparateRepairReserveTerminalUnits'])
     def test_exact_adaptive_distribution_crosschecked_small_enumeration(self):
         # All four outcomes per independent win; compare terminal collection criteria.
         d={(0,False):1.}

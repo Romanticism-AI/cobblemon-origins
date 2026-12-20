@@ -21,7 +21,8 @@ or site availability. All 15 common-only routes work with zero rare items.
 These are optional skill-sidegrade concepts, not progression requirements
 or a live economy simulation.
 
-Four expanded regressions verify two routes across all 15 recipes, exact
+Five expanded regressions verify two routes across all 15 recipes, exact
 repair reserves and fail-closed payment, independently enumerated probability
 states, and distribution quantiles. Ten historical pilot tests still pass.
+Each bill recursively expands the exact modern local workshop graph: for example one Basalt Bellows consumes five Blackglass Copper via one Rivet and one Fitting, while the separate repair reserve needs three more Copper. A Crosswind Anklets consumes five Stormfern Fiber and keeps a separate two-Fiber Wrap. Minimum ideal same-grade bill, not elapsed extraction time.
 No inventory, escrow, model assignment or native issuance occurs.

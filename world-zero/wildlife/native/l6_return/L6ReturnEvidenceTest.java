@@ -1,5 +1,7 @@
 package origins.nativeproof.l6return;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.*;
 
 final class L6ReturnEvidenceTest {
@@ -75,8 +77,31 @@ final class L6ReturnEvidenceTest {
         eq(expired.observe(tick(v,id(1),1,v.expiresAt(),OWN,OWN,11,true,site.exit,true)).isEmpty(),"Closed victory window");
         System.out.println(site+" roles="+owners+" exact return and refusal cases passed");
     }
+    interface Checked { void run() throws Exception; }
+    static void denies(Checked checked)throws Exception{
+        try{checked.run();}catch(IOException correct){return;}
+        throw new AssertionError("Wrong original geometry input was accepted");
+    }
+    static void checkStarterPins(Path d)throws Exception{
+        var moraine=d.resolve("moraine/Moraine-Intake-Geometry-Proof.json");
+        var rooms=d.resolve("moraine/moraine_rooms.json");
+        var back=d.resolve("moraine/moraine_return.json");
+        var cinder=d.resolve("cinderline/Cinderline-Quarry-L3-Proof.json");
+        var kiln=d.resolve("cinderline/Cinderline-Quarry-L3-Sparse-Job.json");
+        var m=L6ReturnEvidence.Site.MORAINE;
+        var c=L6ReturnEvidence.Site.CINDERLINE;
+        L6NativeReturn.verifyGeometryInputs(m,moraine,rooms,back);
+        L6NativeReturn.verifyGeometryInputs(c,cinder,kiln);
+        denies(()->L6NativeReturn.verifyGeometryInputs(m,moraine,rooms));
+        denies(()->L6NativeReturn.verifyGeometryInputs(m,moraine,back,rooms));
+        denies(()->L6NativeReturn.verifyGeometryInputs(m,moraine,rooms,kiln));
+        denies(()->L6NativeReturn.verifyGeometryInputs(c,moraine,kiln));
+        denies(()->L6NativeReturn.verifyGeometryInputs(c,cinder,kiln,back));
+        System.out.println("Two exact L3 source contracts and five fail-closed file mutations passed");
+    }
     public static void main(String[] args)throws Exception{
         for(var s:L6ReturnEvidence.Site.values())for(int r=1;r<=2;r++)run(s,r);
-        eq(L6NativeReturn.reviewedCandidateOnly(false,null,null,null,null,null)==null,"No implicit observer");
+        eq(L6NativeReturn.reviewedCandidateOnly(false,null,null,null,null)==null,"No implicit observer");
+        if(args.length==1)checkStarterPins(Path.of(args[0]));
     }
 }

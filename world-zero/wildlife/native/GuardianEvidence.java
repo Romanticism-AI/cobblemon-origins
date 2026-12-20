@@ -67,6 +67,27 @@ public final class GuardianEvidence {
         active.remove(key); // an authentic terminal event consumes the handoff even on denial
         return current;
     }
+    /** In-memory same-session outcome from the exact post-close callback, not a persisted grant. */
+    static final class NativeVictoryObservation {
+        private final Binding binding;
+        private final Proof proof;
+        private final UUID battle;
+        private final long worldTick;
+        private final Object world;
+        private final Map<UUID,PlayerSession> seats;
+
+        private NativeVictoryObservation(Binding binding,Proof proof,UUID battle,long worldTick,
+                                         Object world,Map<UUID,PlayerSession> seats) {
+            this.binding=binding;this.proof=proof;this.battle=battle;
+            this.worldTick=worldTick;this.world=world;this.seats=Map.copyOf(seats);
+        }
+        Binding binding(){return binding;}
+        Proof proof(){return proof;}
+        UUID battle(){return battle;}
+        long worldTick(){return worldTick;}
+        Object world(){return world;}
+        Map<UUID,PlayerSession> seats(){return seats;}
+    }
     record Terminal(Active active,Proof proof) {
         boolean unexpired(Instant now) {
             return !now.isBefore(proof.observedAt()) && active.run.expires.isAfter(now)
@@ -88,13 +109,14 @@ public final class GuardianEvidence {
     private final Map<UUID,Active> battle = new HashMap<>();
     private final Map<UUID,Terminal> terminal = new HashMap<>();
     private final Authority host;
+    private final Consumer<NativeVictoryObservation> observer;
     private final Class<?> wildType, playerType, startEvent, endEvent, victoryEvent;
     private final Field playerListener, listenerConnection;
     private final Method registeredBattle;
     private final List<Runnable> close = new ArrayList<>();
 
-    private GuardianEvidence(Authority host, ClassLoader l) throws ReflectiveOperationException {
-        this.host = Objects.requireNonNull(host);
+    private GuardianEvidence(Authority host, ClassLoader l,Consumer<NativeVictoryObservation> observer) throws ReflectiveOperationException {
+        this.host = Objects.requireNonNull(host);this.observer=observer;
         wildType = Class.forName("com.cobblemon.mod.common.battles.actor.PokemonBattleActor", false, l);
         playerType = Class.forName("com.cobblemon.mod.common.battles.actor.PlayerBattleActor", false, l);
         startEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleStartedEvent$Post",false,l);
@@ -108,7 +130,16 @@ public final class GuardianEvidence {
     }
     // Pass the pinned Cobblemon classloader ONLY from an opt-in private server integration.
     public static AutoCloseable openPrivate(Authority host, ClassLoader l) throws ReflectiveOperationException {
-        GuardianEvidence r = new GuardianEvidence(host, l);
+        return subscribePrivate(new GuardianEvidence(host,l,null),l);
+    }
+    // No shipped entry point calls this. Future hosts must separately
+    // authorize their exact guardian species, world/room, owner and lease.
+    // Observation is exclusive of the legacy receipt submission path.
+    static AutoCloseable openPrivateObservation(Authority host,ClassLoader l,
+            Consumer<NativeVictoryObservation> observer) throws ReflectiveOperationException {
+        return subscribePrivate(new GuardianEvidence(host,l,Objects.requireNonNull(observer)),l);
+    }
+    private static AutoCloseable subscribePrivate(GuardianEvidence r,ClassLoader l) throws ReflectiveOperationException {
         var events = Class.forName("com.cobblemon.mod.common.api.events.CobblemonEvents", true, l);
         try {
             r.subscribe(events, "BATTLE_STARTED_POST", r::start);
@@ -267,7 +298,25 @@ public final class GuardianEvidence {
                 var frozen=seat.getValue();
                 if (!frozen.same(nativeSession(frozen.actor(),seat.getKey())) || !host.eligible(run,seat.getKey())) return;
             }
-            host.submit(run,match.proof);
+            if(observer==null){host.submit(run,match.proof);return;}
+            // A lab/enrolled roster alone is not a winner set. Every exact
+            // winner must have faced the original guardian and remain eligible.
+            if(!match.proof.participants().equals(run.enrolled())
+                    || !match.active.players.keySet().equals(run.enrolled()) || run.enrolled().size()>2)return;
+            var seats=match.active.players;
+            var world=seats.values().iterator().next().world();
+            var entities=Collections.newSetFromMap(new IdentityHashMap<>());
+            var listeners=Collections.newSetFromMap(new IdentityHashMap<>());
+            var channels=Collections.newSetFromMap(new IdentityHashMap<>());
+            for(var seat:seats.values()){
+                if(seat.world()!=world||!entities.add(seat.nativePlayer())||!listeners.add(seat.listener())
+                        ||!channels.add(seat.connection()))return;
+            }
+            // World game time survives process restarts. Never use a local
+            // server tick, a wall clock, an exit stamp, or persisted UUIDs.
+            if(!(call(world,"method_8510") instanceof Long tick)||tick<0)return;
+            var evidence=new NativeVictoryObservation(run,match.proof,id,tick,world,seats);
+            observer.accept(evidence);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) { /* Deny unavailable native evidence. */ }
     }
     static Optional<Proof> receipt(Binding run, UUID id, Instant now, Set<UUID> start,

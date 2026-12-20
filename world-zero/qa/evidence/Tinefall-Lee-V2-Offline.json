@@ -1,0 +1,67 @@
+{
+  "addedColumns": 8705,
+  "addedDryVoxels": 346603,
+  "archive": "f614dfe4b6130f9cce06e9b7172dfc77f3a3118b44d59371c3cf0db1260f8278",
+  "byteIdenticalRebuild": true,
+  "codec": "e6f15bdf0861167d79aebb9e87b3f82f825fc5c06c82c6be1d165450fa4d7de5",
+  "exactLegs": [
+    38,
+    18,
+    12,
+    50
+  ],
+  "localReachableStancesAfter": 10103,
+  "localReachableStancesBefore": 1398,
+  "nativeMojangChangedPackets": {
+    "chunks": 51,
+    "dryBlocks": 358966,
+    "sections": 171
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "4b9b39d93b60df0162763e8bd3ae9548a27757ea1495e3fcc0388321f6f66e3a",
+  "newPackets": 45,
+  "newReachableStances": 8705,
+  "oldCampaignTerrainContactColumns": 0,
+  "oldStanceDistancesUnchanged": 1398,
+  "parent": "4ddfe63d7f16e0bf3cca7bc167deb1ed640ec249777d3753fb7b7078898f9ab5",
+  "rayFields": [
+    "V1Hit",
+    "V2Hit",
+    "newlyFilled",
+    "priorHitChanged"
+  ],
+  "retouchedPackets": 51,
+  "rootOriginal": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "runtimeEnabled": false,
+  "sameEyeNativeRays": {
+    "old_rim": [
+      70,
+      104,
+      34,
+      0
+    ],
+    "upper": [
+      2,
+      87,
+      85,
+      0
+    ],
+    "watch": [
+      98,
+      104,
+      6,
+      0
+    ]
+  },
+  "signedDistancesPreserved": 42,
+  "signedDistancesReplayed": true,
+  "stockVisualBoardSha256": "fc3c23cda27bf091834a27aa82469cf5fb2ff9ed256dca4654906ece72d9d8ea",
+  "v1CardinalContactColumns": 53,
+  "verifiedHabitatDistances": {
+    "Iceglass Relay": 1311,
+    "Moraine Intake": 622,
+    "Stillwing Sanctuary": 2507
+  },
+  "visualApproval": false,
+  "visualHold": "Connected depth improved materially; uniform gray face and stepped scree still hold for terrain texture zoning."
+}

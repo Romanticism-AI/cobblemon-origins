@@ -98,15 +98,29 @@ verified atomic binary NBT and stock codecs only.
   includes 16,400 chunks, unmounted and visually held.
 - [Fifteen regional signature recipes](economy/REGIONAL_SIGNATURE_REVIEW.md)
   allow exact alternative common-only and rare-assisted paths, preserve
-  repair reserve and hold every expanded payment. Four new and ten
+  repair reserve and hold every expanded payment. Five new and ten
   historical tests passed; no native issuance.
 - [L6 return observer](wildlife/native/l6_return/README.md) covers each
   exact native exit for solo and duo; six typed modes passed without any
   actual native victory or registered observation.
+- [Tinefall Lee](continental/TINEFALL_LEE.md) adds an optional L5 Sneasel
+  habitat and a physically reachable new glacial shoulder. V2 has 8,705
+  additional reachable stands, all 42 signed distances preserved, and
+  exact changed native codecs; the visually uniform gray slope remains held.
 - [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
   rejects reused entity or Pokémon UUIDs across four exact sites even after
   close or restart; 150 typed/storage assertions passed. Native activation
   and approved retained fence provisioning are still absent.
+  [Capture policy and L3/L6](qa/evidence/Integrated-L3-L6-Capture-Compile-Only.json)
+  now exclude signed aliases from verified catches and add ten exact
+  solo/duo native return modes in five rooms, not real boss victories.
+- [Paid gear journal](equipment/NATIVE_GEAR_GENESIS_JOURNAL.md) and
+  [workshop entitlement](economy/SIGNATURE_PAID_ENTITLEMENT.md) keep
+  one durable paid order, serial and primary proof, prevent duplicate
+  issue/alternate sources and fence uncertain receipt; no native writer.
+- [Faction reconciliation](encounters/FACTION_FIRST_EGG.md) refuses
+  stale/cross-attempt returns and preserves existing award IDs without
+  making unverifiable boon evidence visible.
 - [Signature equipment registry](equipment/SIGNATURE_EQUIPMENT_REGISTRY.md)
   covers 106 named pieces across all 90 families, with 102 codec-tested
   proposed identities and four unresolved. Generation-specific native
@@ -119,8 +133,8 @@ verified atomic binary NBT and stock codecs only.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
-- Exact 90-root catalog coverage: 56 have source-tested OFF effect
-  candidates (53 main and three separate policy suites), and 34 remain
+- Exact 90-root catalog coverage: 62 have source-tested OFF effect
+  candidates (59 main and three separate policy suites), and 28 remain
   without that candidate coverage. No active mapping or authenticated
   combat is established by these counts. Native owner, affinity,
   encounter, reward and actual client verification remain gatekeepers.

@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import origins.population.signed.SignedPopulationCaptureExclusion;
 
 /** Read-only inspection of an already reserved private attempt. Not loaded or registered by default. */
 public final class NativeCaptureInspection implements AutoCloseable {
@@ -29,9 +30,15 @@ public final class NativeCaptureInspection implements AutoCloseable {
         private CallbackObservation(Observation observation){this.observation=observation;}
         Observation data(){return observation;}
     }
+    public record PrivateCaptureScope(UUID deployment,UUID world,Path canonicalIdentityFence) {}
     public interface Host {
         boolean sealedPrivateServerThread();
         UUID boot();
+        /**
+         * Reviewed retained-world scope for this exact capture. The production authority is not
+         * supplied by this observer; callback data alone must never fill it.
+         */
+        default PrivateCaptureScope approvedPopulationScope(Attempt attempt){return null;}
         /** Match exact current authenticated native player (instance by reference), and reserved live capture. */
         boolean acceptsLive(Attempt attempt, Object nativePlayer, Object nativeBall);
         /**
@@ -49,17 +56,23 @@ public final class NativeCaptureInspection implements AutoCloseable {
     private final Host host;
     private final Attempt attempt;
     private final UUID boot;
-    private final Class<?> event, pokemon, party, pc;
+    private final Class<?> event,pokemon,party,pc,nativePlayer,nativeBall;
+    private final PrivateCaptureScope scope;
+    private final SignedPopulationCaptureExclusion exclusion;
     private final Method getParty, getPC, unsubscribe;
     private final Object storage, signal, token;
     private boolean closed, observed;
 
-    private NativeCaptureInspection(Host host, Attempt attempt, ClassLoader loader, boolean subscribe) throws Exception {
+    private NativeCaptureInspection(Host host,Attempt attempt,ClassLoader loader,
+        SignedPopulationCaptureExclusion exclusion,boolean subscribe)throws Exception {
         this.host = Objects.requireNonNull(host);
         this.attempt = Objects.requireNonNull(attempt);
         this.boot = host.boot();
-        if (!host.sealedPrivateServerThread() || !id(boot)
-            || subscribe != attempt.originBoot().equals(boot)) throw new IllegalStateException("wrong capture scope");
+        this.exclusion=exclusion;
+        if(!host.sealedPrivateServerThread()||!id(boot)||subscribe!=attempt.originBoot().equals(boot))
+            throw new IllegalStateException("wrong capture scope");
+        scope=host.approvedPopulationScope(attempt);
+        if(!populationNonmatch(exclusion,scope,attempt))throw new IllegalStateException("capture terrain identity not proven");
         Class<?> cobblemon = Class.forName(PACKAGE + "Cobblemon", false, loader);
         Path jar = source(cobblemon);
         try (var stream = Files.newInputStream(jar)) {
@@ -69,7 +82,8 @@ public final class NativeCaptureInspection implements AutoCloseable {
             if (!PIN.equals(HexFormat.of().formatHex(digest.digest()))) throw new IllegalStateException("wrong native ABI");
         }
         var manager = nativeClass(loader, jar, "api.storage.PokemonStoreManager");
-        var nativePlayer = Class.forName("net.minecraft.class_3222", false, loader);
+        nativePlayer=Class.forName("net.minecraft.class_3222",false,loader);
+        nativeBall=nativeClass(loader,jar,"entity.pokeball.EmptyPokeBallEntity");
         event = nativeClass(loader, jar, "api.events.pokemon.PokemonCapturedEvent");
         pokemon = nativeClass(loader, jar, "pokemon.Pokemon");
         party = nativeClass(loader, jar, "api.storage.party.PlayerPartyStore");
@@ -90,12 +104,22 @@ public final class NativeCaptureInspection implements AutoCloseable {
         }
     }
 
-    public static NativeCaptureInspection observePrivate(Host host, Attempt attempt, ClassLoader loader) throws Exception {
-        return new NativeCaptureInspection(host, attempt, loader, true);
+    public static NativeCaptureInspection observePrivate(Host host,Attempt attempt,ClassLoader loader,
+            SignedPopulationCaptureExclusion exclusion)throws Exception {
+        return new NativeCaptureInspection(host,attempt,loader,exclusion,true);
     }
 
-    public static NativeCaptureInspection inspectAfterRestartPrivate(Host host, Attempt attempt, ClassLoader loader) throws Exception {
-        return new NativeCaptureInspection(host, attempt, loader, false);
+    public static NativeCaptureInspection inspectAfterRestartPrivate(Host host,Attempt attempt,ClassLoader loader,
+            SignedPopulationCaptureExclusion exclusion)throws Exception {
+        return new NativeCaptureInspection(host,attempt,loader,exclusion,false);
+    }
+
+    static boolean populationNonmatch(SignedPopulationCaptureExclusion exclusion,PrivateCaptureScope scope,Attempt a){
+        return exclusion!=null&&scope!=null&&a!=null
+            &&exclusion.omits(scope.deployment(),scope.world(),scope.canonicalIdentityFence(),a.specimen());
+    }
+    private boolean currentPopulationNonmatch(){
+        return populationNonmatch(exclusion,scope,attempt)&&scope.equals(host.approvedPopulationScope(attempt));
     }
 
     private static Path source(Class<?> type) throws Exception {
@@ -126,6 +150,7 @@ public final class NativeCaptureInspection implements AutoCloseable {
 
     private boolean specimenMatches(Object mon, boolean owned) throws ReflectiveOperationException {
         if (mon == null || mon.getClass() != pokemon || !attempt.specimen().equals(uuid(mon, "getUuid"))
+            || !Boolean.FALSE.equals(read(mon,"isUncatchable"))
             || (owned && !attempt.profile().equals(uuid(mon, "getOwnerUUID")))) return false;
         Object species = read(mon, "getSpecies");
         return attempt.species().equals(Objects.toString(read(species, "getResourceIdentifier"), ""))
@@ -133,7 +158,7 @@ public final class NativeCaptureInspection implements AutoCloseable {
     }
 
     private Optional<Location> lookup(Object player, Object callbackMon) throws ReflectiveOperationException {
-        if (!attempt.profile().equals(uuid(player, "method_5667"))) return Optional.empty();
+        if (player==null||player.getClass()!=nativePlayer||!attempt.profile().equals(uuid(player,"method_5667"))) return Optional.empty();
         Object activeParty = getParty.invoke(storage, player), activePC = getPC.invoke(storage, player);
         if (activeParty == null || activePC == null || activeParty.getClass() != party || activePC.getClass() != pc
             || !attempt.profile().equals(uuid(activeParty, "getPlayerUUID"))
@@ -173,13 +198,15 @@ public final class NativeCaptureInspection implements AutoCloseable {
         try {
             Object mon = read(payload, "getPokemon"), player = read(payload, "getPlayer"),
                 ball = read(payload, "getPokeBallEntity");
+            if(player==null||player.getClass()!=nativePlayer||ball==null||ball.getClass()!=nativeBall
+                ||read(ball,"method_24921")!=player||!currentPopulationNonmatch())return;
             UUID ballId = uuid(ball, "method_5667");
             if (!id(ballId) || !specimenMatches(mon, true) || !attempt.profile().equals(uuid(player, "method_5667"))
                 || !host.acceptsLive(attempt, player, ball)) return;
             var location = lookup(player, mon);
-            if (location.isEmpty()) return; // Native event/storage add alone is not evidence.
+            if (location.isEmpty()||!currentPopulationNonmatch()) return; // Native event/storage add alone is not evidence.
             result = new Observation(attempt, boot, ballId, location.get());
-        } catch (ReflectiveOperationException | ClassCastException incompatible) {
+        } catch (ReflectiveOperationException | RuntimeException incompatible) {
             return;
         }
         observed = true;
@@ -195,10 +222,11 @@ public final class NativeCaptureInspection implements AutoCloseable {
         if (closed || signal != null || !host.sealedPrivateServerThread()
             || !boot.equals(host.boot()) || !matchesRestart(attempt, boot, prior)) return Optional.empty();
         try {
-            if (!attempt.profile().equals(uuid(currentNativePlayer, "method_5667"))
+            if (!currentPopulationNonmatch()||!attempt.profile().equals(uuid(currentNativePlayer, "method_5667"))
                 || !host.acceptsRestart(prior, currentNativePlayer)) return Optional.empty();
-            return lookup(currentNativePlayer, null);
-        } catch (ReflectiveOperationException | ClassCastException incompatible) {
+            var found=lookup(currentNativePlayer,null);
+            return currentPopulationNonmatch()?found:Optional.empty();
+        } catch (ReflectiveOperationException | RuntimeException incompatible) {
             return Optional.empty();
         }
     }

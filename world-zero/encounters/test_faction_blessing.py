@@ -4,6 +4,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from scheduler import Participant, Proof, Scheduler, catalog
 from test_encounters import visit_fixture
+from ownership_gate import OwnershipGate, OwnershipProof
+from reward_mailbox import Mailbox
 from faction_blessing import FactionBlessing, CAPSTONES, RULE
 
 class FirstEgg(unittest.TestCase):
@@ -60,5 +62,56 @@ class FirstEgg(unittest.TestCase):
         self.assertIsNone(self.f.review_first('origins:world1','articuno',end))
         with self.assertRaises(PermissionError):FactionBlessing(self.s)
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM faction_blessing_fixture').fetchone(),(0,))
+
+    def test_reopened_pre_egg_return_never_creates_faction_or_personal_reward(self):
+        world,realm='origins:retained','articuno'
+        run,end=self.scenario(realm,world,10)
+        # Emulate a retained early-ledger return whose event remains linked,
+        # but which was recorded before this attempt's actual egg gate.
+        with self.s.db:
+            self.s.db.execute('UPDATE return_witness SET observed=? WHERE run=?',(end-3,run))
+        second=Scheduler(self.path,catalog(),fixture=True)
+        try:
+            own=OwnershipGate(second,{(world,realm,RULE)})
+            p=OwnershipProof('retained-owner',world,realm,'fixture:faction',run,run+'egg',RULE)
+            self.assertIsNone(FactionBlessing(second,fixture=True).review_first(world,realm,end))
+            self.assertEqual(own.claim(p),'rejected')
+            self.assertEqual(Mailbox(second,{(world,'whiteout',RULE):(('fixture:marker',1),)},fixture=True).dispatch(end),())
+            self.assertEqual(second.db.execute('SELECT count(*) FROM boon_entitlement').fetchone(),(0,))
+        finally:second.close()
+
+    def test_old_receipts_stay_identical_but_wrong_attempt_epoch_is_hidden_after_restart(self):
+        world,realm='origins:season-one','moltres'
+        run,end=self.scenario(realm,world,10)
+        faction=OwnershipGate(self.s,{(world,realm,RULE)})
+        p=OwnershipProof('old-owner',world,realm,'fixture:faction',run,run+'egg',RULE)
+        old=self.f.review_first(world,realm,end)
+        self.assertIsNotNone(old)
+        self.assertEqual(faction.claim(p),'settled')
+        mail=Mailbox(self.s,{(world,'ashencrown',RULE):(('fixture:marker',1),)},fixture=True)
+        good=mail.dispatch(end)
+        self.assertEqual(len(good),2)
+        previous=faction.entitlement(world,realm,p.faction)
+        self.assertIsNotNone(previous)
+        with self.s.db:
+            self.s.db.execute('UPDATE proofs SET run=? WHERE id=?',('other-attempt',run+'egg'))
+        second=Scheduler(self.path,catalog(),fixture=True)
+        try:
+            review=FactionBlessing(second,fixture=True)
+            own=OwnershipGate(second,{(world,realm,RULE)})
+            self.assertIsNone(review.review_first(world,realm,end))
+            self.assertIsNone(own.entitlement(world,realm,p.faction))
+            self.assertEqual(own.claim(p),'rejected')
+            self.assertEqual(second.db.execute('SELECT receipt FROM faction_blessing_fixture').fetchone(),(old.receipt,))
+            self.assertEqual(second.db.execute('SELECT receipt FROM boon_entitlement').fetchone(),(previous[0],))
+            new_mail=Mailbox(second,{(world,'ashencrown',RULE):(('fixture:marker',1),)},fixture=True)
+            self.assertEqual(new_mail.dispatch(end+1),())
+            self.assertEqual(tuple(new_mail.mail(m.owner,world)[0] for m in good),good)
+        finally:second.close()
+        with self.s.db:
+            self.s.db.execute('UPDATE proofs SET run=? WHERE id=?',(run,run+'egg'))
+        self.assertEqual(self.f.review_first(world,realm,end),old)
+        self.assertEqual(faction.entitlement(world,realm,p.faction),previous)
+        self.assertEqual(faction.claim(p),'repeat')
 
 if __name__=='__main__':unittest.main()

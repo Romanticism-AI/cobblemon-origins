@@ -26,6 +26,34 @@ CREATE TABLE IF NOT EXISTS boon_entitlement(
 );
 """
 
+def settled_egg_members(db,run,world,dungeon,egg):
+    """Reconcile one exact sealed egg with its original independent returns."""
+    raid=db.execute(
+        'SELECT r.started,r.return_opened_at,r.observed,e.event,r.victory_event '
+        'FROM runs r JOIN egg_seals e ON e.run=r.id AND e.sealed=1 AND e.native_victory=r.victory_event '
+        'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
+        'JOIN proofs p ON p.id=e.event AND p.run=r.id '
+        "WHERE r.id=? AND r.world=? AND r.dungeon=? AND r.status='complete' AND r.stage=5 "
+        'AND e.event=? AND e.event<>r.victory_event AND r.native_entity IS NOT NULL '
+        'AND r.native_bound_at BETWEEN r.started AND r.return_opened_at '
+        'AND r.return_opened_at BETWEEN r.started AND r.observed AND r.observed<r.expires',
+        (run,world,dungeon,egg)).fetchone()
+    if not raid:return ()
+    _,opened,observed,egg_event,victory=raid
+    # Read every settled seat, not just the successful joins. A damaged
+    # third seat cannot be silently omitted to leave an apparent good duo.
+    rows=db.execute(
+        'SELECT w.player,p.id,e.player,k.player,w.observed,w.event '
+        'FROM return_witness w LEFT JOIN proofs p ON p.id=w.event AND p.run=w.run '
+        'LEFT JOIN egg_witness e ON e.run=w.run AND e.player=w.player '
+        'LEFT JOIN roster k ON k.run=w.run AND k.player=w.player AND k.qualified=1 '
+        'WHERE w.run=? AND w.settled=1 ORDER BY w.player',(run,)).fetchall()
+    if len(rows)<2 or any(p is None or e is None or k is None or at<opened or at>observed
+                           or ev in (egg_event,victory) for _,p,e,k,at,ev in rows):
+        return ()
+    return tuple(player for player,*_ in rows)
+
+
 @dataclass(frozen=True)
 class OwnershipProof:
     event_id: str
@@ -45,14 +73,6 @@ class OwnershipGate:
         # Production provisioning, authorization and sink are not wired.
         self.policies=set(policies)
 
-    def _independent_returns(self,run):
-        counted=self.db.execute(
-            'SELECT count(*) FROM return_witness w JOIN proofs p ON p.id=w.event AND p.run=w.run '
-            'JOIN egg_witness e ON e.run=w.run AND e.player=w.player '
-            'JOIN roster r ON r.run=w.run AND r.player=w.player AND r.qualified=1 '
-            'WHERE w.run=? AND w.settled=1',(run,)).fetchone()[0]
-        return counted>=2
-
     def claim(self,p):
         self.scheduler._gate()
         if (p.source!='realm-authority' or (p.world,p.realm,p.policy) not in self.policies
@@ -67,7 +87,7 @@ class OwnershipGate:
                 'SELECT r.dungeon,r.world,r.status,r.victory_event,e.event,e.native_victory,e.sealed '
                 'FROM runs r JOIN egg_seals e ON e.run=r.id WHERE r.id=?',(p.run,)).fetchone()
             if (not raid or raid[1]!=p.world or raid[2]!='complete'
-                    or not raid[3] or raid[3]!=raid[5] or raid[4]!=p.egg_event or not raid[6] or not self._independent_returns(p.run)):
+                    or not raid[3] or raid[3]!=raid[5] or raid[4]!=p.egg_event or not raid[6] or not settled_egg_members(self.db,p.run,p.world,raid[0],p.egg_event)):
                 return 'rejected'
             d=self.scheduler.entries[raid[0]]
             if d['realm']!=p.realm or not d['egg'] or d['level']!=10:
@@ -93,10 +113,22 @@ class OwnershipGate:
         self.scheduler._gate()
         # No query by a player-claimed tag at this boundary. The future
         # adapter must derive faction from authenticated realm authority.
+        # Both lookups must use the same SQLite snapshot; a concurrent
+        # writer cannot move an entitlement to a different epoch in between.
+        if self.db.in_transaction:return self._entitlement_locked(world,realm,verified_faction)
+        with self.db:
+            self.db.execute('BEGIN')
+            return self._entitlement_locked(world,realm,verified_faction)
+
+    def _entitlement_locked(self,world,realm,verified_faction):
         row=self.db.execute(
-            'SELECT b.receipt,b.policy,b.run FROM boon_entitlement b '
+            'SELECT b.receipt,b.policy,b.run,r.dungeon,e.event FROM boon_entitlement b '
             'JOIN realm_ownership o ON o.run=b.run AND o.world=b.world AND o.realm=b.realm '
             'AND o.faction=b.faction AND o.policy=b.policy '
+            'JOIN runs r ON r.id=o.run JOIN egg_seals e ON e.run=r.id '
             'WHERE b.world=? AND b.realm=? AND b.faction=?',
             (world,realm,verified_faction)).fetchone()
-        return row[:2] if row and (world,realm,row[1]) in self.policies and self._independent_returns(row[2]) else None
+        if row is None or (world,realm,row[1]) not in self.policies:return None
+        d=self.scheduler.entries.get(row[3])
+        if not d or d['realm']!=realm or not d['egg'] or d['level']!=10:return None
+        return row[:2] if settled_egg_members(self.db,row[2],world,row[3],row[4]) else None

@@ -86,6 +86,7 @@ final class SignedPopulationIdentityFence implements AutoCloseable {
             throw new IOException("signed identity fence unavailable",suspect);
         }
     }
+    Set<UUID> identities(){return Set.copyOf(seen);}
     boolean denies(SignedPopulationSite site){return spent.contains(site);}
     boolean burn(SignedPopulationSite site,Original o){
         if(failed||o==null||!o.valid()||!fresh(site,o.entity(),o.pokemon()))return false;

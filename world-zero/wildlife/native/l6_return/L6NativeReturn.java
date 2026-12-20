@@ -14,7 +14,7 @@ import net.minecraft.class_7923;
 import net.minecraft.class_8609;
 import net.minecraft.class_9015;
 
-/** Closed, unregistered native observation at each exact L6 dry return. */
+/** Closed, unregistered native observation at each exact L3/L6 dry return. */
 final class L6NativeReturn {
     record CurrentVictory(L6ReturnEvidence.Victory victory,L6ReturnEvidence.NativeSession sameVictorySession) {}
     interface NativeVictoryAuthority {
@@ -24,6 +24,13 @@ final class L6NativeReturn {
         CurrentVictory currentNativeVictory(class_3218 world,class_3222 player);
     }
     private static final Map<L6ReturnEvidence.Site,List<String>> PINS=Map.of(
+        L6ReturnEvidence.Site.MORAINE,List.of(
+            "4fbfebe8fa75cf8df6319f8632ade6673d6f60bc6e4956090d04b5c26876029a",
+            "53ee2fb251c29a3e66b4646288777c667cecab1778e277ed32e1dda4101c205f",
+            "bc4313e59afcca39f144a9523f58fb0af18e209fa2cfa1e362b5390105cc7858"),
+        L6ReturnEvidence.Site.CINDERLINE,List.of(
+            "466db0dc52ab3bdd6c97005944033a2e9f5d94990d62ea301abc12fb3130b792",
+            "5482f1b6e34b3b245aa9a4005da1dd748ed697c891db950323504e3a55c58c49"),
         L6ReturnEvidence.Site.ICEGLASS,List.of(
             "0cb2908b10c2b3ed6546925ca53ad78fe22efce0a1f7d2807ba05ebf6c2af687",
             "bbc2ad11fd68b11dd99b5233a27e52d2f6cc13072c7e5b163acc426f5392f193"),
@@ -43,21 +50,28 @@ final class L6NativeReturn {
         exact=world;authority=a;expected=v;witness=new L6ReturnEvidence(v);this.connection=connection;
     }
     static L6NativeReturn reviewedCandidateOnly(boolean enabled,class_3218 world,NativeVictoryAuthority a,
-            L6ReturnEvidence.Victory victory,Path proof,Path job) throws IOException,ReflectiveOperationException,NoSuchAlgorithmException{
+            L6ReturnEvidence.Victory victory,Path proof,Path... jobs) throws IOException,ReflectiveOperationException,NoSuchAlgorithmException{
         if(!enabled)return null;
         Objects.requireNonNull(world);Objects.requireNonNull(a);Objects.requireNonNull(victory);
-        var pins=PINS.get(victory.site());
-        pin(proof,pins.getFirst());pin(job,pins.getLast());
+        verifyGeometryInputs(victory.site(),proof,jobs);
         var field=class_8609.class.getDeclaredField("field_45013");
         if(!field.trySetAccessible())throw new IllegalAccessException("Same native player connection required");
         return new L6NativeReturn(world,a,victory,field);
     }
+    static void verifyGeometryInputs(L6ReturnEvidence.Site site,Path proof,Path... jobs)
+            throws IOException,NoSuchAlgorithmException {
+        var pins=PINS.get(site);
+        if(jobs==null||jobs.length!=pins.size()-1||proof==null||Arrays.stream(jobs).anyMatch(Objects::isNull))
+            throw new IOException("Complete original dungeon sparse proof/jobs required");
+        pin(proof,pins.getFirst());
+        for(int i=0;i<jobs.length;i++)pin(jobs[i],pins.get(i+1));
+    }
     private static void pin(Path file,String expected) throws IOException,NoSuchAlgorithmException{
         if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)||Files.size(file)>524288)
-            throw new IOException("Original L6 sparse proof/job required");
+            throw new IOException("Original dungeon sparse proof/job required");
         var raw=Files.readAllBytes(file);
         if(raw.length>524288||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(expected))
-            throw new IOException("Unreviewed L6 proof/job");
+            throw new IOException("Unreviewed dungeon proof/job");
     }
     private boolean context(){
         var s=exact.method_8503();
@@ -93,7 +107,7 @@ final class L6NativeReturn {
         var s=expected.site();
         int level=score(p,"owzp_lv"),cl=score(p,"owzp_class"),boundLevel=score(p,"ocs_level");
         return score(p,"owz_realm")==s.realm&&score(p,"owpa_home")==s.realm&&score(p,"owpa_slot1")==1
-            &&score(p,"owz_entry_safe")==0&&score(p,"owca_death")==0&&level>=6&&level<=10&&boundLevel>=6&&boundLevel<=level
+            &&score(p,"owz_entry_safe")==0&&score(p,"owca_death")==0&&level>=s.minimumLevel&&level<=10&&boundLevel>=s.minimumLevel&&boundLevel<=level
             &&cl>=1&&cl<=6&&score(p,"ocs_nonce")==expected.ticket()&&score(p,"ocs_seen")==expected.ticket()
             &&score(p,"ocs_group")==expected.group()&&score(p,"ocs_bg")==expected.group()
             &&score(p,"ocs_site")==s.id&&score(p,"ocs_bs")==s.id&&score(p,"ocs_stage")==4

@@ -1,0 +1,50 @@
+{
+  "id": "F050",
+  "name": "Sparkwell Cap",
+  "rows": [
+    "................",
+    "................",
+    "................",
+    ".....DDDDD......",
+    "...DDbchchDD....",
+    "...DbbLhwhbDd...",
+    "..DbbLhDwhbDd...",
+    "..DhbLhDwhbDd...",
+    ".DhbHbbhDbbDd...",
+    ".DbHbbhDccccD...",
+    ".DBbDDDBbbdDD...",
+    "..DDDDDddddd....",
+    "................",
+    "................",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "D": "473441",
+    "d": "332e36",
+    "b": "93644e",
+    "h": "bc8e65",
+    "H": "d1a679",
+    "c": "70595a",
+    "L": "d5c2a1",
+    "w": "f3e3c1",
+    "B": "776152"
+  },
+  "pixels": 92,
+  "components": [
+    92
+  ],
+  "bbox": [
+    1,
+    3,
+    13,
+    12
+  ],
+  "rgbaSha256": "3c8e455dae97d6ea3e78d9bf94176535f73709e61b8b48f66db7f1fc983bfbf6",
+  "species": "Pichu",
+  "realm": "Zapdos",
+  "role": "Mage",
+  "slot": "Head",
+  "ability": "Pressure Vent",
+  "art": "Low waxed leather cap with short peak and two cream ceramic blocks separated by dark wire. Reads annotated cap, not ears or Pokémon silhouette. Flat icon only."
+}

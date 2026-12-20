@@ -8,14 +8,16 @@ final class L6ReturnEvidence {
     enum Site {
         // The second point is a native geometry witness only, not approval
         // of a guardian at a position labeled candidate in old terrain.
-        ICEGLASS("iceglass",1,4,new Point(-1445,122,-1919,"cyan_terracotta"),new Point(-1446,122,-1919,"andesite")),
-        FULGAR("fulgar",2,5,new Point(2425,113,238,"tuff_bricks"),new Point(2426,113,227,"tuff_bricks")),
-        BLACKGLASS("blackglass",3,6,new Point(-1175,101,2071,"tuff"),new Point(-1175,101,2072,"blackstone"));
+        MORAINE("moraine",1,1,3,new Point(-1785,81,-1110,"andesite"),new Point(-1786,81,-1110,"tuff")),
+        CINDERLINE("cinderline",3,3,3,new Point(-1788,99,1269,"tuff"),new Point(-1789,99,1269,"basalt")),
+        ICEGLASS("iceglass",1,4,6,new Point(-1445,122,-1919,"cyan_terracotta"),new Point(-1446,122,-1919,"andesite")),
+        FULGAR("fulgar",2,5,6,new Point(2425,113,238,"tuff_bricks"),new Point(2426,113,227,"tuff_bricks")),
+        BLACKGLASS("blackglass",3,6,6,new Point(-1175,101,2071,"tuff"),new Point(-1175,101,2072,"blackstone"));
         final String name;
-        final int realm,id;
+        final int realm,id,minimumLevel;
         final Point exit,witness;
-        Site(String name,int realm,int id,Point exit,Point witness){
-            this.name=name;this.realm=realm;this.id=id;this.exit=exit;this.witness=witness;
+        Site(String name,int realm,int id,int minimumLevel,Point exit,Point witness){
+            this.name=name;this.realm=realm;this.id=id;this.minimumLevel=minimumLevel;this.exit=exit;this.witness=witness;
         }
     }
     record Victory(Site site,UUID deployment,String run,UUID nativeBattle,UUID originalGuardian,UUID originalPokemon,
@@ -28,7 +30,7 @@ final class L6ReturnEvidence {
                 ||roleOwners.isEmpty()||roleOwners.size()>2||roleOwners.stream().anyMatch(p->!valid(p))
                 ||new HashSet<>(roleOwners).size()!=roleOwners.size()||ticket<1||group<1
                 ||verifiedAt<0||expiresAt<=verifiedAt||expiresAt-verifiedAt>12000)
-                throw new IllegalArgumentException("invalid exact L6 native victory scope");
+                throw new IllegalArgumentException("invalid exact dungeon native victory scope");
         }
         static boolean valid(UUID p){return p!=null&&(p.getMostSignificantBits()!=0||p.getLeastSignificantBits()!=0);}
         boolean during(long tick){return verifiedAt<=tick&&tick<expiresAt;}

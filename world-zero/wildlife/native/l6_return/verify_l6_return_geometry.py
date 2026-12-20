@@ -1,4 +1,4 @@
-"""Confirm review-only L6 return pads against exact original and optional Anvil sources."""
+"""Confirm review-only L3/L6 return pads against exact original and optional Anvil sources."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
@@ -12,6 +12,14 @@ from rimecross_valley import distances,floors,read
 
 HOST='3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92'
 SET={
+ 'moraine':(('region/r.-4.-3.mca',(-4,-3),'beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d'),
+      ('region/r.-4.-3.mca','c48dd19e5a3d596ce9b22bd80216deecc98ea71dbd06ac8e1eae10a3d3373e1c',
+       'fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3'),
+       (-1785,81,-1110),'andesite',(-1786,81,-1110),'tuff'),
+ 'cinderline':(('region/r.-4.2.mca',(-4,2),'ad84c2540e9aced5d3260215b0e9c6701087b9e8961056693e921799a2bad1db'),
+      ('region/r.-4.2.mca','1e235cd20df7becc0c610cc24b4904e449ce7e5f784317b37177b12efce440a6',
+       '6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644'),
+       (-1788,99,1269),'tuff',(-1789,99,1269),'basalt'),
  'iceglass':(('region/r.-3.-4.mca',(-3,-4),'8fc166eeae5a08a8ba49d54b3ac2c482f64e5df73c52d5334723d94fd25a0f5d'),
       ('region/r.-3.-4.mca','46d60a359c0840353d57c26e8b5d86042eb59ae247931b3a470a80351f3b8200',
        '53ea8c4937c30fd32aa0035e9c664e9bd81daa7679575d2000518a98227be37c'),
@@ -59,7 +67,8 @@ if __name__=='__main__':
         import json
         r=json.loads((a.manifest.parent/proof).read_text())
         witness=(r['old_return_contact'] if key=='iceglass' else
-                 r['anchors']['guardian'] if key=='fulgar' else r['source_road_joins'][-1])
+                 r['anchors']['guardian'] if key=='fulgar' else
+                 r['return_contact'] if key=='moraine' else r['source_road_joins'][-1])
         need(list(w)==witness,'Unapproved independent local terrain witness')
         d=inspect(base,k,m,w,n)
         path=getattr(a,key)
