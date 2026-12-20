@@ -39,3 +39,17 @@ the pending exact-object lease. The pinned API check requires the static
 lookup and the existing dispatch-before-close order. The additional
 object checks are offline tests; authenticated native battles, faction
 membership, egg release and reward delivery remain unverified.
+
+## Fixture-only durable handoff
+
+`Inbox.ingest` stages a signed terminal callback but does not advance
+progression. The explicit `Inbox.apply_fixture` entry point requires the
+same fixture scheduler connection. It rechecks the signature, world, native
+entity and Pokémon IDs, frozen roster, current participants, binding time,
+and expiry, then atomically marks the victory and the consumed receipt.
+An unsigned legacy staged row or a binding without recorded time is never
+adopted. A retry after restart sees the same receipt. Receipt acceptance
+does not grant a reward: Level 10 still requires the separate egg ritual
+and each eligible participant needs a verified personal return. Tests use
+fixtures only; no callback activation or authenticated Cobblemon behavior
+has been validated by this path.

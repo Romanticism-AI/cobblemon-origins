@@ -1,0 +1,47 @@
+{
+  "schema": "origins/offline-growing-progression/1",
+  "baseCommit": "8830cf7d52b16bcee96d4ba8f264d94939ffdd49",
+  "nativeServerStarted": false,
+  "authenticatedPlayerVerified": false,
+  "terrainUnchanged": true,
+  "geometrySha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "guardian": {
+    "handoffCases": 3,
+    "fixtureMailboxCases": 5,
+    "calledActualScheduler": true,
+    "nativeGameplay": false,
+    "symbolicRewardsOnly": true
+  },
+  "riftRingBlink": {
+    "java21": true,
+    "distanceBlocks": 4,
+    "cooldownTicks": 500,
+    "mockSinkOnly": true,
+    "acrossProcessRestart": false
+  },
+  "rootweaveBank": {
+    "stockWorkshopsSha256": "308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356",
+    "qualificationSha256": "b70241dab8a6af6d22390aafda491bb8fea4cd9a27dabe77d8f3e5e6fe1703e2",
+    "alternateStormfernSha256": "294208e2bcfd386e6183d25ea2b624f621a6733299400a72b0826d6105ccf065",
+    "exactBenchPins": 9,
+    "sameSharedStock": true,
+    "qualificationCases": 5,
+    "stormfernCases": 6,
+    "parser": {
+      "functions": 172,
+      "lines": 2280,
+      "references": 244,
+      "rejects": 0,
+      "scope": "actual generated packs with minimal offline core preset"
+    }
+  },
+  "cisternClamp": {
+    "reviewOnly": true,
+    "rgbaSha256": "2c4a3b1b85df2529c90ace5acc4cf8a27ef1e8d71a9b440edee3ae8c4b04b671",
+    "opaqueTexels": 461,
+    "parts": 23,
+    "gap": 1.32,
+    "offlineBlenderViews": 4,
+    "clientTested": false
+  }
+}

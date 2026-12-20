@@ -1,0 +1,8 @@
+{
+  "name": "Cistern Fitting",
+  "resolution": 32,
+  "base_source": "ea5dedfdc7f3468dfc9a99cf7aeb16ae7f254803",
+  "palette": {"o":[43,38,43],"s":[79,54,51],"a":[117,72,58],"c":[157,97,70],"w":[188,120,77],"h":[222,152,94],"p":[245,190,121],"b":[53,68,67],"v":[67,96,91],"t":[104,139,123],"g":[149,169,132],"d":[116,107,94],"k":[160,143,108],"e":[197,175,133],"n":[74,72,68],"l":[227,199,151]},
+  "rows": [[0,""],[0,""],[10,"oooooooooo"],[8,"ooppphhhwwcooo"],[7,"ophhhhhhwwcasso"],[6,"ophhhwwwwccasssoo"],[5,"ophhwwwcaaaasssoooo"],[4,"owhhwwccaaasssvtggkkoo"],[4,"owwwcccaaasssvtggtbooo"],[3,"owwwwcaaasssovvvvbkkko"],[3,"owwwcaasso......obbbbo"],[3,"owwcaasso"],[3,"owcaassso"],[3,"owcaassso...........oooo"],[3,"owcaassso...........oleko"],[3,"owcaassso...........okdno"],[3,"owcaassso...........oleko"],[3,"owcaassso...........okdno"],[3,"owcaaassso..........oleko"],[4,"owccaaassso.........okdno"],[4,"owwccaaasssoooooooookdno"],[5,"owwwccccaassvttgggkkldo"],[6,"owhhwwcccassvttgggkkddo"],[7,"oowwcccaaassvvvvvgksso"],[9,"oocaaassssssssbbkdsoo"],[11,"ooosssssssssbokdno"],[14,"oooooooo.oleko"],[23,"okdno"],[18,"oollkkddkkddo"],[18,"ooddkknnkkddo"],[19,"ooooooooooo"],[0,""]],
+  "rgba_sha256": "2c4a3b1b85df2529c90ace5acc4cf8a27ef1e8d71a9b440edee3ae8c4b04b671"
+}

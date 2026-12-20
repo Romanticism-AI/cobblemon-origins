@@ -10,6 +10,14 @@ from profession_chains import BASE, pred
 EVIDENCE=os.environ.get('ORIGINS_EVIDENCE_ROOT')
 
 
+def fern_test_fixture():
+    nodes=[dict(id=key,host=host,feet=feet,soil='moss_block',floor='moss_block')
+           for key,host,feet in fern.ANCHORS]
+    court=dict(code=2,anchor=(672,79,290),
+               pad=[(x,78,z,'andesite') for x in range(671,674) for z in range(289,292)])
+    return nodes,court
+
+
 class StormfernTests(unittest.TestCase):
     def test_empty_pack_never_works(self):
         f=fern.build()
@@ -29,6 +37,29 @@ class StormfernTests(unittest.TestCase):
             self.assertIn(f'realm:2,quality:{q},gather:1b',spec)
             self.assertIn('custom_model_data=423231',spec)
             self.assertIn(f'realm:2,gather:1b,quality:{q}',pred(d,'stormfern_fiber',q))
+
+    def test_rootweave_uses_only_the_existing_shared_bank_and_paid_owner(self):
+        nodes,court=fern_test_fixture()
+        baseline=fern.build(nodes,court)
+        candidate=fern.build(nodes,court,rootweave_bank=True)
+        self.assertEqual({k for k in baseline if baseline[k]!=candidate[k]},{'node/bank'})
+        self.assertEqual(set(baseline),set(candidate))
+        entries=[line for line in candidate['node/bank'].splitlines() if 'attack on attacker' in line]
+        self.assertEqual(len(entries),2)
+        self.assertIn('if items entity @s weapon.mainhand '+fern.TOOL,entries[0])
+        self.assertIn('unless items entity @s weapon.mainhand '+fern.TOOL,entries[1])
+        self.assertIn('if function origins_stormlee_herbalist_tier2:held_tier2',entries[1])
+        self.assertTrue(all('Health:0.0f' in x and x.endswith(':hit/bank') for x in entries))
+        self.assertEqual(sum('data remove entity @s attack' in line for line in candidate['node/bank'].splitlines()),1)
+        self.assertIn('#sf_bank owxsf_owner = @s owrh_id',candidate['hit/bank'])
+        self.assertIn('#sf_bank owxsf_ready 500',candidate['finish/bank'])
+        self.assertIn('scoreboard players remove @s owrh_uses2 1',candidate['wear'])
+        altered=deepcopy(nodes)
+        altered[2]['host']=(943,71,571)
+        with self.assertRaisesRegex(ValueError,'exact reviewed canonical Bank'):
+            fern.build(altered,court,rootweave_bank=True)
+        with self.assertRaisesRegex(ValueError,'no alias overlay'):
+            fern.build(nodes,court,early={'id':'leegrass','pool':'bank'},rootweave_bank=True)
 
     @unittest.skipUnless(EVIDENCE,'Exact Rushwater evidence root needed')
     def test_exact_source_and_all_witnesses(self):

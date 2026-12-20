@@ -66,13 +66,16 @@ def bind(root):
     return nodes,courts['zapdos']
 
 
-def build(nodes=(),court=None, *, early=None):
+def build(nodes=(),court=None, *, early=None, rootweave_bank=False):
     p=PROFILES['zapdos']
     if (p['realm'],p['host'],p['tool_cmd'],p['material'],p['cmd'],p['respawn'])!=(2,'fern',423230,'string',423231,500):
         raise ValueError('Unexpected change in approved Zapdos profile')
     wear,gain=SCOPE['zapdos'][-2:]
     if (wear,gain)!=('owrh_uses2',8):
         raise ValueError('Unexpected change in established Stormkeeper maintenance')
+    if rootweave_bank and (early is not None
+            or tuple((n['id'],tuple(n['host']),tuple(n['feet'])) for n in nodes)!=ANCHORS):
+        raise ValueError('Rootweave requires the exact reviewed canonical Bank and no alias overlay')
     if early is not None and (tuple(n['id'] for n in nodes)!=('shelf','clay','bank')
                              or early['id']!='leegrass' or early['pool']!='bank'):
         raise ValueError('Early face requires its exact three-site canonical parent and the Bank stock pool')
@@ -161,6 +164,17 @@ def build(nodes=(),court=None, *, early=None):
             at_site+f'unless function {NS}:shape/{key} run kill {selector}',
             at_site+f'{mode}if function {NS}:shape/{key} if entity @a[gamemode=adventure,tag=owrh.issued2,distance=..14,scores={{owz_realm=2}}] unless entity {selector} run summon minecraft:interaction ~ ~ ~ {{width:.55f,height:1.25f,response:1b,Tags:["owxsf.node","{tag}"]}}',
             at_site+f'{mode}if function {NS}:shape/{key} as {selector} run '+call('node/'+key)))
+        strike=(f'execute {mode}if data entity @s attack on attacker if entity {near} '
+                f'if function {NS}:eligible ')
+        if rootweave_bank and key=='bank':
+            strike+='unless entity @s[nbt={Health:0.0f}] '
+            attacks=(
+                strike+f'if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),
+                strike+f'unless items entity @s weapon.mainhand {TOOL} '
+                'if function origins_stormlee_herbalist_tier2:held_tier2 run '+call('hit/'+key),
+            )
+        else:
+            attacks=(strike+f'if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),)
         put('node/'+key,add('owner',0,n),add('ready',0,n),
             f'execute if score {n} {O}ready matches 1.. if score {n} {O}ready <= #now {O}time run '+setv('ready',0,n),
             f'execute if score {n} {O}owner matches 1.. if score {n} {O}until <= #now {O}time run '+call('release/'+key),
@@ -168,7 +182,7 @@ def build(nodes=(),court=None, *, early=None):
             f'execute if score #now {O}phase matches 0 if score {n} {O}ready matches 1.. run particle minecraft:smoke ~ ~0.3 ~ 0.08 0.08 0.08 0 1 normal @a[distance=..10]',
             op(n,'delta','=','#now','time'),op(n,'delta','-=',n,'last'),
             f'execute if score {n} {O}owner matches 1.. if score {n} {O}delta matches 8..14 run particle minecraft:crit ~ ~0.6 ~ 0.07 0.08 0.07 0 1 normal @a[distance=..7]',
-            f'execute {mode}if data entity @s attack on attacker if entity {near} if function {NS}:eligible if items entity @s weapon.mainhand {TOOL} run '+call('hit/'+key),
+            *attacks,
             'execute if data entity @s attack run data remove entity @s attack')
         put('release/'+key,*(setv(k,v,n) for k,v in (('owner',0),('until',0),('hits',0),('quality',1),('last',0))),
             *((f'scoreboard players set {n} owxsf_origin 0',) if shared else ()))
@@ -249,7 +263,7 @@ def build(nodes=(),court=None, *, early=None):
     return f
 
 
-def write(output,sites=(),court=None, *, early=None, early_proof=None):
+def write(output,sites=(),court=None, *, early=None, early_proof=None, rootweave_bank=False):
     if bool(early)!=bool(early_proof):
         raise ValueError('Optional output requires its separate exact evidence')
     with ZipFile(output,'x') as z:
@@ -257,12 +271,17 @@ def write(output,sites=(),court=None, *, early=None, early_proof=None):
         emit('pack.mcmeta',json.dumps({'pack':{'pack_format':48,'description':'ORIGINS canonical Stormfern and Stormkeeper service (OFF)'}}))
         for event in ('load','tick'):
             emit(f'data/minecraft/tags/function/{event}.json',json.dumps({'values':[NS+':'+event]}))
-        for k,v in sorted(build(sites,court,early=early).items()):
+        for k,v in sorted(build(sites,court,early=early,rootweave_bank=rootweave_bank).items()):
             emit(f'data/{NS}/function/{k}.mcfunction',v)
         if sites:
             emit(f'data/{NS}/item_modifier/consume_one.json',json.dumps(CONSUME_ONE))
             emit('origins-canonical-stormfern-proof.json',json.dumps({'nodes':sites,'court':court,'mask':MASK,'rushwater':JOB,
                  'starts_off':True,'automatic_placement':False,'client_verified':False,'server_launched':False},sort_keys=True))
+        if rootweave_bank:
+            emit('origins-rootweave-bank-proof.json',json.dumps({
+                'node':'bank','authority':'origins_stormlee_herbalist_tier2:held_tier2',
+                'starts_off':True,'companion_required':True,'independent_stock':False,
+                'extra_harvest':False,'server_tested':False},sort_keys=True))
         if early:
             emit('origins-leegrass-stormfern-proof.json',json.dumps(early_proof,sort_keys=True))
 
@@ -271,8 +290,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
     parser.add_argument('--evidence-root',type=Path)
+    parser.add_argument('--rootweave-bank',action='store_true',help='Private optional Rootweave authority at exact existing Bank')
     args=parser.parse_args()
-    write(args.output,*bind(args.evidence_root)) if args.evidence_root else write(args.output)
+    if args.rootweave_bank and (args.evidence_root is None or not args.output.name.endswith('-OFF.zip')):
+        parser.error('Rootweave needs exact canonical evidence and a separate OFF variant filename')
+    write(args.output,*bind(args.evidence_root),rootweave_bank=args.rootweave_bank) if args.evidence_root else write(args.output)
 
 
 if __name__=='__main__':

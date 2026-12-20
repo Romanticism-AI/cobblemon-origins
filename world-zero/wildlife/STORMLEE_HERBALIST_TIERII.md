@@ -38,3 +38,31 @@ material economy, transit, dungeon, live repairs, pack registration or
 client item model. Use the existing repair loop with the retained
 original shears. Require a genuine eligible client test before making
 any live qualification or harvest claim.
+
+## Current source-bound Rootweave Bank variant
+
+The historical rehearsal remains pinned and unchanged. The separate
+`--current-geometry` and `--current-workshops` inputs require the exact
+baseline raw region archive, all nine actual dry court supports, and
+byte-exact current unmodified canonical workshop reconstructed from its
+source. The qualification packs are intentionally separate from the
+standard runtime, start disarmed, and do not auto-equip or mint another
+tool.
+
+```sh
+python3 world-zero/wildlife/stormlee_herbalist_tier2.py \
+  --current-geometry ORIGINS-Continental-Geometry.zip \
+  --current-workshops ORIGINS-Canonical-Workshops-OFF.zip \
+  --canonical path/to/current-evidence --private-off \
+  --out ORIGINS-Stormlee-Qualification-OFF.zip
+python3 world-zero/canonical_stormfern.py ORIGINS-Stormfern-Rootweave-OFF.zip \
+  --evidence-root path/to/current-evidence --rootweave-bank
+```
+
+The latter substitutes for the exact ordinary Stormfern provider, never
+stacks with it or the Leegrass alias. A held valid Tier II tool may work
+the same reviewed Rushwater Bank as Tier I. Reservation, grades, wear,
+500-tick regeneration and payout remain the same shared pool, not a
+meaningful higher-tier yield advantage yet. The exact owner predicate
+is necessary for compatibility, not proof of authenticated use.
+Higher-tier resources and client art remain separate work.

@@ -45,6 +45,7 @@ jobs:
           python3 -B world-zero/encounters/test_encounters.py world-zero
           python3 -B world-zero/encounters/test_guardian_window.py
           python3 -B world-zero/encounters/test_party_return_window.py
+          python3 -B world-zero/encounters/test_reward_mailbox.py
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
@@ -80,6 +81,8 @@ jobs:
           python3 -m unittest discover -s world-zero/qa/gameplay -p test_cooperative_summary.py
           python3 -m unittest discover -s world-zero/qa/visual -p test_capture_contract.py
           python3 -m unittest discover -s world-zero/art -p test_pebble_guard.py
+          python3 -B world-zero/art/cistern-fitting-clamp-review/test_review.py
+          python3 -B world-zero/wildlife/test_stormlee_herbalist_tier2.py
           python3 -m unittest discover -s world-zero/art -p test_rift_scepter.py
           python3 -m unittest discover -s world-zero/art -p test_harmony_ribbon.py
           python3 -m unittest discover -s world-zero/articuno -p test_whiteout_threshold_masonry.py
@@ -108,6 +111,8 @@ jobs:
       - name: Test Spirit adjudication with the exact rooted Bond catalog
         run: |
           python3 -B world-zero/wildlife/bond/root_policy/test_spirit_projection.py \
+            --catalog "$RUNNER_TEMP/stage-ii.json" --jdk "$JAVA_HOME/bin"
+          python3 -B world-zero/wildlife/bond/root_policy/test_rift_ring_blink.py \
             --catalog "$RUNNER_TEMP/stage-ii.json" --jdk "$JAVA_HOME/bin"
       - name: Audit proposal rarity without inventing missing rows or granting loot
         run: |
@@ -171,6 +176,7 @@ jobs:
           python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
           python3 world-zero/wildlife/test_wildlife_bridge.py
           python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
+          python3 -B world-zero/wildlife/native/test_guardian_progression_handoff.py
           python3 -m unittest discover -s world-zero/wildlife/native -p 'test_*reedglass*.py' -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
@@ -368,6 +374,21 @@ jobs:
             --java java --evidence-root world-zero/build --region-proof world-zero/build/regions/Region-Preview-Verification.json \
             --craft-inspection --deferred-gathering-wear --scoped-workshop-requests --moltres-fitting-regrade
           python3 world-zero/qa/check_private_profession_combo.py world-zero/build/canonical-runtime "$RUNNER_TEMP/origins-optional-professions"
+          ORIGINS_CURRENT_GEOMETRY=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+          ORIGINS_CURRENT_WORKSHOPS=world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
+          ORIGINS_EVIDENCE_ROOT=world-zero/build python3 -B world-zero/wildlife/test_stormlee_herbalist_tier2.py
+          python3 -B world-zero/wildlife/stormlee_herbalist_tier2.py \
+            --current-geometry world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            --current-workshops world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
+            --canonical world-zero/build --private-off --out "$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip"
+          python3 -B world-zero/canonical_stormfern.py "$RUNNER_TEMP/ORIGINS-Stormfern-Rootweave-OFF.zip" \
+            --evidence-root world-zero/build --rootweave-bank
+          python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Arrival-OFF.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Class-OFF.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
+            --addon-pack "$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip" \
+            --addon-pack "$RUNNER_TEMP/ORIGINS-Stormfern-Rootweave-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip
       - uses: actions/upload-artifact@v4

@@ -1,7 +1,10 @@
 from dataclasses import replace
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from stormlee_herbalist_tier2 import NS,Transaction,build,paper_transaction
+from stormlee_herbalist_tier2 import NS,Transaction,build,paper_transaction,survey_current
 
 
 class Qualification(unittest.TestCase):
@@ -49,6 +52,31 @@ class Qualification(unittest.TestCase):
                 'scoreboard players set @s owrh_uses2','scoreboard players add @s owrh_uses2',
                 'scoreboard players remove @s owrh_uses2','teleport ','summon ','setblock '):
                 self.assertNotIn(forbidden,content)
+
+    def test_fresh_survey_never_accepts_unreviewed_geometry(self):
+        with TemporaryDirectory() as scratch:
+            root=Path(scratch)
+            bad=root/'arbitrary.zip'; bad.write_bytes(b'arbitrary geometry')
+            with self.assertRaises(ValueError):
+                survey_current(bad,root,bad)
+
+    @unittest.skipUnless(all(os.environ.get(k) for k in ('ORIGINS_CURRENT_GEOMETRY','ORIGINS_CURRENT_WORKSHOPS','ORIGINS_EVIDENCE_ROOT')),
+                         'Exact fresh geometry and stock Workshop required')
+    def test_reviewed_current_survey_and_wrong_workshop(self):
+        geometry,root,workshop=(Path(os.environ[k]) for k in
+              ('ORIGINS_CURRENT_GEOMETRY','ORIGINS_EVIDENCE_ROOT','ORIGINS_CURRENT_WORKSHOPS'))
+        proof=survey_current(geometry,root,workshop)
+        self.assertEqual(proof['court'],(672,79,290))
+        self.assertEqual(len(proof['benchPins']),9)
+        self.assertTrue(proof['startsOff'])
+        self.assertEqual(proof['source'],'current_canonical_baseline')
+        self.assertFalse(proof['liveTested'])
+        with TemporaryDirectory() as scratch:
+            bad=Path(scratch)/'wrong.zip'
+            raw=bytearray(workshop.read_bytes()); raw[-1]^=1
+            bad.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError,'Wrong current stock Workshop bytes'):
+                survey_current(geometry,root,bad)
 
 
 if __name__=='__main__':unittest.main()

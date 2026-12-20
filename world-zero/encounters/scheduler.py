@@ -225,70 +225,77 @@ class Scheduler:
 
     def record(self,p,world,now):
         self._gate()
+        with self.db:
+            self._begin()
+            return self._record_locked(p,world,now)
+
+    def _record_locked(self,p,world,now):
+        """Apply a fixture proof while the caller owns this connection's write transaction."""
+        self._gate()
+        if not self.db.in_transaction:raise RuntimeError('require owning transaction')
         if not p.event_id or p.observed_at>now:
             return 'rejected'
         digest=hashlib.sha256(repr(p).encode()).hexdigest()
-        with self.db:
-            self._begin();self._expire(now)
-            old=self.db.execute('SELECT p.run,p.digest,r.world FROM proofs p JOIN runs r ON r.id=p.run '
-                                'WHERE p.id=?',(p.event_id,)).fetchone()
-            if old:
-                if old[2]!=world:return 'rejected'
-                return 'repeat' if old[:2]==(p.encounter_id,digest) else 'conflict'
-            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,return_opened_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
-            if not run or run[3]!='running' or run[2]!=world:
+        self._expire(now)
+        old=self.db.execute('SELECT p.run,p.digest,r.world FROM proofs p JOIN runs r ON r.id=p.run '
+                            'WHERE p.id=?',(p.event_id,)).fetchone()
+        if old:
+            if old[2]!=world:return 'rejected'
+            return 'repeat' if old[:2]==(p.encounter_id,digest) else 'conflict'
+        run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,return_opened_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
+        if not run or run[3]!='running' or run[2]!=world:
+            return 'rejected'
+        dungeon,stage,_,_,native,bound_at,opened_at,policy,started,observed=run
+        if p.observed_at<started or (p.phase!='return' and p.observed_at<observed):return 'rejected'
+        phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
+        sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
+        roster={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1',(p.encounter_id,))}
+        if p.actor not in roster or p.phase!=phases[stage] or p.source!=sources[stage]:
+            return 'rejected'
+        # No group credit for a spectator, absent player, or cross-instance
+        # victory. The adapter must independently verify active contribution.
+        if p.phase=='guardian':
+            if (not native or native!=p.guardian_entity or bound_at is None or p.observed_at<bound_at
+                    or p.actor not in p.participants
+                    or set(p.participants)-roster
+                    or len(set(p.participants))<self.entries[dungeon]['admission']['partyMinimum']):
                 return 'rejected'
-            dungeon,stage,_,_,native,bound_at,opened_at,policy,started,observed=run
-            if p.observed_at<started or (p.phase!='return' and p.observed_at<observed):return 'rejected'
-            phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
-            sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
-            roster={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1',(p.encounter_id,))}
-            if p.actor not in roster or p.phase!=phases[stage] or p.source!=sources[stage]:
-                return 'rejected'
-            # No group credit for a spectator, absent player, or cross-instance
-            # victory. The adapter must independently verify active contribution.
-            if p.phase=='guardian':
-                if (not native or native!=p.guardian_entity or bound_at is None or p.observed_at<bound_at
-                        or p.actor not in p.participants
-                        or set(p.participants)-roster
-                        or len(set(p.participants))<self.entries[dungeon]['admission']['partyMinimum']):
-                    return 'rejected'
-                self.db.execute('UPDATE runs SET victory_event=? WHERE id=?',(p.event_id,p.encounter_id))
-                self.db.executemany('UPDATE roster SET qualified=1 WHERE run=? AND player=?',
-                                    ((p.encounter_id,player) for player in set(p.participants)))
-            if p.phase=='egg':
-                eligible={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,))}
-                if (p.actor not in p.participants or set(p.participants)-eligible or len(set(p.participants))<2):return 'rejected'
-                victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
-                if not victory:return 'rejected'
-                self.db.execute('INSERT INTO egg_seals(run,event,native_victory) VALUES(?,?,?)',
-                                (p.encounter_id,p.event_id,victory))
-                self.db.executemany('INSERT INTO egg_witness VALUES(?,?)',
-                                    ((p.encounter_id,player) for player in set(p.participants)))
-            if p.phase=='return':
-                # Personal proofs can arrive in either order. Use the shared
-                # gate-opening event, not the last other member's return, as
-                # the minimum. A migrated run never guesses an earlier gate.
-                return_floor=observed if opened_at is None else opened_at
-                if p.observed_at<return_floor:return 'rejected'
-                qualified=self._return_roster(p.encounter_id,dungeon)
-                if p.actor not in qualified:return 'rejected'
-                # A personal return does not close the frozen run for the others.
-                inserted=self.db.execute('INSERT INTO return_witness(run,player,event,observed) VALUES(?,?,?,?) '
-                                         'ON CONFLICT(run,player) DO NOTHING',
-                                         (p.encounter_id,p.actor,p.event_id,p.observed_at))
-                if inserted.rowcount!=1:return 'rejected'
-                self.db.execute('UPDATE runs SET observed=max(observed,?),return_opened_at=coalesce(return_opened_at,?) '
-                                'WHERE id=?',(p.observed_at,return_floor,p.encounter_id))
-                self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
-                return ('complete' if self._settle_returns(p.encounter_id,dungeon,world,policy,p.observed_at)
-                        else 'return-witnessed')
-            else:
-                next_open=p.observed_at if phases[stage+1]=='return' else None
-                self.db.execute('UPDATE runs SET stage=stage+1,observed=?,return_opened_at=? WHERE id=?',
-                                (p.observed_at,next_open,p.encounter_id))
+            self.db.execute('UPDATE runs SET victory_event=? WHERE id=?',(p.event_id,p.encounter_id))
+            self.db.executemany('UPDATE roster SET qualified=1 WHERE run=? AND player=?',
+                                ((p.encounter_id,player) for player in set(p.participants)))
+        if p.phase=='egg':
+            eligible={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,))}
+            if (p.actor not in p.participants or set(p.participants)-eligible or len(set(p.participants))<2):return 'rejected'
+            victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
+            if not victory:return 'rejected'
+            self.db.execute('INSERT INTO egg_seals(run,event,native_victory) VALUES(?,?,?)',
+                            (p.encounter_id,p.event_id,victory))
+            self.db.executemany('INSERT INTO egg_witness VALUES(?,?)',
+                                ((p.encounter_id,player) for player in set(p.participants)))
+        if p.phase=='return':
+            # Personal proofs can arrive in either order. Use the shared
+            # gate-opening event, not the last other member's return, as
+            # the minimum. A migrated run never guesses an earlier gate.
+            return_floor=observed if opened_at is None else opened_at
+            if p.observed_at<return_floor:return 'rejected'
+            qualified=self._return_roster(p.encounter_id,dungeon)
+            if p.actor not in qualified:return 'rejected'
+            # A personal return does not close the frozen run for the others.
+            inserted=self.db.execute('INSERT INTO return_witness(run,player,event,observed) VALUES(?,?,?,?) '
+                                     'ON CONFLICT(run,player) DO NOTHING',
+                                     (p.encounter_id,p.actor,p.event_id,p.observed_at))
+            if inserted.rowcount!=1:return 'rejected'
+            self.db.execute('UPDATE runs SET observed=max(observed,?),return_opened_at=coalesce(return_opened_at,?) '
+                            'WHERE id=?',(p.observed_at,return_floor,p.encounter_id))
             self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
-            return 'advanced'
+            return ('complete' if self._settle_returns(p.encounter_id,dungeon,world,policy,p.observed_at)
+                    else 'return-witnessed')
+        else:
+            next_open=p.observed_at if phases[stage+1]=='return' else None
+            self.db.execute('UPDATE runs SET stage=stage+1,observed=?,return_opened_at=? WHERE id=?',
+                            (p.observed_at,next_open,p.encounter_id))
+        self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
+        return 'advanced'
 
     def _return_roster(self,run,dungeon):
         qualified={player for (player,) in self.db.execute(

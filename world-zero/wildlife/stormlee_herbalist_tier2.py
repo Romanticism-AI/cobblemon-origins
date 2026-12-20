@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from dataclasses import dataclass,replace
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -85,6 +86,35 @@ def survey(archive,canonical):
                 earnedMinimum=['paid first Stormfern service','three existing Artisan craft completions'],
                 qualificationLedger=RANK,canonicalHerbalistRankModified=False,
                 noHarvestProvider=True,noRefillOrReplacement=True,liveTested=False)
+
+
+# Current baseline region archive; optional terrain is a separate review.
+CURRENT_GEOMETRY='7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95'
+
+
+def survey_current(geometry, canonical, workshops):
+    """Bind the default current Workshop and dry bench to the exact reviewed terrain."""
+    from canonical_workshops import build as workshop_build, write as workshop_write, recipes
+    pin(geometry,CURRENT_GEOMETRY)
+    realms, archive=inputs(canonical/'landmarks',canonical/'neutral')
+    c=realms['zapdos']
+    if c['code']!=2 or tuple(c['anchor'])!=STORMLEE or len(c['pad'])!=9:
+        raise ValueError('Only the existing exact Stormlee workshop can issue')
+    reconstructed=BytesIO()
+    workshop_write(reconstructed,realms,workshop_build(json.loads(recipes.BASE.read_text()),realms))
+    expected=reconstructed.getvalue()
+    if workshops.stat().st_size!=len(expected) or workshops.read_bytes()!=expected:
+        raise ValueError('Wrong current stock Workshop bytes; optional variants are separate')
+    with ZipFile(geometry) as z:
+        raw=z.read(REGION)
+    b=read_region(raw,1,0)
+    for x,y,z,m in c['pad']:
+        if b.get((x,y,z))!=m.removeprefix('minecraft:') or any((x,y+i,z) in b for i in (1,2,3)):
+            raise ValueError('Exact dry legal current bench pad differs')
+    return dict(source='current_canonical_baseline',geometry=CURRENT_GEOMETRY,region=sha256(raw).hexdigest(),
+                arrivalGeometry=archive,workshops=sha256(expected).hexdigest(),court=STORMLEE,
+                benchPins=c['pad'],issuedCMD=CMD,startsOff=True,noHarvestProvider=True,
+                requiresSeparateRootweaveBankVariant=True,liveTested=False)
 
 
 def build(proof):
@@ -180,8 +210,15 @@ def build(proof):
 
 if __name__=='__main__':
     a=ArgumentParser(description=__doc__)
-    for n in ('archive','canonical','out'):a.add_argument('--'+n,type=Path,required=True)
+    for n in ('canonical','out'):a.add_argument('--'+n,type=Path,required=True)
+    source=a.add_mutually_exclusive_group(required=True)
+    source.add_argument('--archive',type=Path)
+    source.add_argument('--current-geometry',type=Path)
+    a.add_argument('--current-workshops',type=Path)
     a.add_argument('--private-off',action='store_true',required=True)
     v=a.parse_args()
     if v.out.exists() or not v.out.name.endswith('-OFF.zip'):a.error('Expected a fresh OFF filename')
-    export(build(survey(v.archive,v.canonical)),v.out)
+    if bool(v.current_geometry)!=bool(v.current_workshops):
+        a.error('Current qualification requires current geometry and exact stock workshops')
+    proof=survey(v.archive,v.canonical) if v.archive else survey_current(v.current_geometry,v.canonical,v.current_workshops)
+    export(build(proof),v.out)
