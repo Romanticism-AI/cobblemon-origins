@@ -264,7 +264,7 @@ class Scheduler:
             self.db.executemany('UPDATE roster SET qualified=1 WHERE run=? AND player=?',
                                 ((p.encounter_id,player) for player in set(p.participants)))
         if p.phase=='egg':
-            eligible={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(p.encounter_id,))}
+            eligible=self._present_fighters(p.encounter_id)
             if (p.actor not in p.participants or set(p.participants)-eligible or len(set(p.participants))<2):return 'rejected'
             victory=self.db.execute('SELECT victory_event FROM runs WHERE id=?',(p.encounter_id,)).fetchone()[0]
             if not victory:return 'rejected'
@@ -297,9 +297,12 @@ class Scheduler:
         self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
         return 'advanced'
 
-    def _return_roster(self,run,dungeon):
-        qualified={player for (player,) in self.db.execute(
+    def _present_fighters(self,run):
+        return {player for (player,) in self.db.execute(
             'SELECT player FROM roster WHERE run=? AND present=1 AND qualified=1',(run,))}
+
+    def _return_roster(self,run,dungeon):
+        qualified=self._present_fighters(run)
         if self.entries[dungeon]['egg']:
             qualified.intersection_update(player for (player,) in self.db.execute(
                 'SELECT player FROM egg_witness WHERE run=?',(run,)))
@@ -350,10 +353,20 @@ class Scheduler:
                 removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
                 if removed.rowcount==1:
                     left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
-                    if left<self.entries[dungeon]['admission']['partyMinimum']:
+                    minimum=self.entries[dungeon]['admission']['partyMinimum']
+                    needs_egg=self.entries[dungeon]['egg']
+                    return_stage=5 if needs_egg else 4
+                    if left<minimum:
                         self._end(run,'abandoned')
-                    elif stage==(5 if self.entries[dungeon]['egg'] else 4):
-                        self._settle_returns(run,dungeon,world,policy,now)
+                    elif stage==return_stage:
+                        # Present players outside the frozen victory/egg
+                        # cohort cannot finish for an absent witness.
+                        if self._return_roster(run,dungeon):
+                            self._settle_returns(run,dungeon,world,policy,now)
+                        else:
+                            self._end(run,'abandoned')
+                    elif needs_egg and stage==4 and len(self._present_fighters(run))<max(2,minimum):
+                        self._end(run,'abandoned')
         return 'unblocked'
 
     def _next_dispatch(self):

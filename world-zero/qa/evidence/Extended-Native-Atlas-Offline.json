@@ -12,5 +12,6 @@
   "simulatedDomControls": true,
   "realBrowserTested": false,
   "nativeClientVisualApproval": false,
-  "runtimeVerified": false
+  "runtimeVerified": false,
+  "freshSourceBuildByteIdentical": true
 }

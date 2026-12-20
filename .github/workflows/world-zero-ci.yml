@@ -44,6 +44,7 @@ jobs:
           python3 -m unittest discover -s world-zero/tests -v
           python3 -B world-zero/encounters/test_encounters.py world-zero
           python3 -B world-zero/encounters/test_guardian_window.py
+          python3 -B world-zero/encounters/test_guardian_departure.py
           python3 -B world-zero/encounters/test_party_return_window.py
           python3 -B world-zero/encounters/test_reward_mailbox.py
           python3 -B world-zero/encounters/test_faction_blessing.py

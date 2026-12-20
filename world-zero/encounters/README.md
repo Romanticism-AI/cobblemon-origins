@@ -125,3 +125,17 @@ retrovalidan.
 `python -B world-zero/encounters/test_ownership_gate.py` verifica rechazo de
 un eco, un tercero, una política desconocida, pérdida de testigo, cambio
 de dueño por replay, retraso antes del retorno y persistencia tras reinicio.
+
+## Guardian/egg cohort departure
+
+A running Alpha attempt previously survived a qualified departure when
+present players met the numerical admission minimum but some never earned
+the guardian victory or egg witness. Those remaining seats could be
+locked until attempt expiry with no possible settlement. The scheduler
+now abandons an impossible post-victory cohort and releases its seats;
+viable remaining qualified/egg witnesses can still complete. No lost
+witness receives credit, no incomplete egg is sealed, and no reward is
+dispatched on abandonment. Three persistent SQLite fixture cases cover
+pre-egg and post-egg abandonment after restart, plus a viable three-to-two
+party return. Related scheduler/mailbox, ownership and faction tests
+passed. Native Cobblemon/qualified authority remains untested.
