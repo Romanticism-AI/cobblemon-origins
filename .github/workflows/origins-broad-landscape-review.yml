@@ -11,6 +11,8 @@ on:
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
       - 'world-zero/qa/compare_landscape_routes.py'
+      - 'world-zero/qa/reconcile_landscape_history.py'
+      - 'world-zero/qa/test_reconcile_landscape_history.py'
       - 'world-zero/qa/build_combined_exploration.py'
       - 'world-zero/atlas/combined_native_atlas.py'
       - 'world-zero/atlas/combined_native_atlas.html'
@@ -62,6 +64,8 @@ jobs:
           python3 -B world-zero/qa/test_compose_landscape_review.py
           python3 -B world-zero/qa/compose_landscape_review.py --base "$G" --rimecross "$B/rimecross.zip" --lower-saddle "$B/saddle/Lower-Articuno-Saddle.zip" --fulgar "$B/fulgar-reach.zip" --ash-before "$B/ashford/before-window-job.json" --ash-after "$B/ashford/candidate-window-job.json" --out "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" | tee "$B/release/Combined-Comparison.json"
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Offline-Native-Decode.txt"
+          python3 -B world-zero/qa/test_reconcile_landscape_history.py
+          python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Combined-History-Preflight.json"
           python3 -B world-zero/qa/test_compare_landscape_routes.py
           python3 -B world-zero/qa/compare_landscape_routes.py "$G" "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" "$B/Region-Preview-Verification.json" "$B/release/Combined-Route-Review.json"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"

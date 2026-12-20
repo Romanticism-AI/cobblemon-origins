@@ -1,5 +1,10 @@
 # ORIGINS broad landscape review (not a playable save)
 
+The standard authored baseline used for this comparison has 642,139
+columns. This is separate from the historical Twelve Fields candidate
+(835,406 columns); the broad comparison does not replace that historical
+review. The two archives have not yet been joined.
+
 The current standard sparse terrain reserves are much larger than the
 actually authored area. The separate exact footprint report is the
 relevant baseline, not the total number of reserved columns. Articuno
@@ -32,8 +37,9 @@ installable server.
 
 Use the dedicated Broad Landscape Comparison GitHub workflow to rebuild
 the exact candidates, proofs and native readback. Its limited-retention
-artifact contains only geometry and evidence, not a runnable save, game
-binaries or an EULA acceptance.
+artifact contains the isolated geometry and evidence, plus a separate
+optional creative inspection save with no MMO runtime, game binaries or
+EULA acceptance.
 
 The independent combined route audit decodes all 42 regions a second
 time into passable surfaces and reproduces the old one-block dry walking
@@ -49,3 +55,26 @@ checking that exact route proof and rereading regions with the original
 native codec. It includes no MMO runtime and never overwrites an
 existing world. The dedicated workflow may expose this optional review
 artifact alongside (not in place of) the raw region comparison.
+
+## Preserving the historical world
+
+The exact historical zero-client receipt identifies one definite shared
+changed region (the Rimecross region). Two other historical before-region
+hashes differ from the standard base. The region list alone does not
+establish that the other regions are compatible.
+
+Run `reconcile_landscape_history.py` with the two current exact archives
+and the sealed historical receipt to reproduce the preflight. Supplying
+the exact Twelve Fields geometry archive and a fresh output path performs
+a full three-way review. If both histories changed the same X/Z column
+differently, the whole merge is withheld; no archive is written. Otherwise
+the historical voxels outside the requested columns and unaffected chunk
+packets are preserved. Historical metadata not covered by the generator
+is rejected before rewriting any affected chunk. No default save, signed
+stage, runtime or previously reviewed terrain is modified.
+
+Six offline synthetic region tests passed (including plants, disjoint
+same-chunk edits, retained untouched packets, exact overlap and conflict
+refusal). The exact historic ZIP is not present locally, so only the
+sealed-receipt preflight is presently verified. The merged world, routes
+and native client appearance remain unverified.
