@@ -41,3 +41,15 @@ shared recovery after 500 ticks. Negatives include missing authentication
 or held tool, wrong level, no wear, failed timing, and an old Bank lease
 only becoming available on expiry. These are policy and parser results,
 not a native multiplayer harvest test. No game was launched.
+
+## Current baseline linkage (not native authority)
+The opt-in `--current-baseline` dry compiler mode consumes the exact
+current 42-region baseline while retaining the original signed Fulgar
+region bytes and all protected route comparisons. Then
+`--current-qualification` accepts only the exact fresh dry draft and
+Stormlee Tier II qualification provider. The fresh lease differs from
+the historical lease only in proof metadata; its native host remains
+pinned to the historical reviewed pair. No native access is granted by
+compiling this candidate. A separately reviewed native host approval,
+real authenticated clients and the actual harvest/competition test are
+required before using the new pair.

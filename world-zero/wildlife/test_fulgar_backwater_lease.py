@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import unittest
 
-from fulgar_backwater_lease import Bank,Sample,NS,bind,build,model
+from fulgar_backwater_lease import Bank,Sample,NS,bind,build,model,evidence
 
 
 class BackwaterLease(unittest.TestCase):
@@ -63,6 +63,25 @@ class BackwaterLease(unittest.TestCase):
                 self.assertNotIn('experience add',v)
                 self.assertNotIn('scoreboard players set @s owrh_rank',v)
                 self.assertNotIn('scoreboard players set @s owbwh_cap 1',v)
+
+    def test_current_qualified_fulgar_requires_both_pins_and_does_not_activate(self):
+        args=[os.getenv(k) for k in ('ORIGINS_CURRENT_FULGAR_DRY','ORIGINS_CURRENT_ISSUER','ORIGINS_CANONICAL_FIXTURE')]
+        if not all(args):
+            self.skipTest('Exact current Fulgar/issuer/canonical fixtures required')
+        dry,issuer,root=map(Path,args)
+        proof=evidence(dry,issuer,current_qualification=True)
+        self.assertFalse(proof['nativeAuthorityAcceptsCurrentPair'])
+        self.assertTrue(proof['nativeAuthorityStillRequiresIndependentReview'])
+        self.assertEqual(proof['grantedQuality'],2)
+        self.assertFalse(proof['independentStock'])
+        with self.assertRaises(ValueError):
+            evidence(dry,issuer)
+        with self.assertRaises(ValueError):
+            evidence(dry,dry,current_qualification=True)
+        sockets=bind(root)
+        old=build(*sockets,{})
+        fresh=build(*sockets,proof)
+        self.assertEqual({k for k in fresh if fresh[k]!=old[k]},{'origins-fulgar-backwater-lease.json'})
 
 
 if __name__=='__main__':unittest.main()

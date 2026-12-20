@@ -18,6 +18,8 @@ GEO='a2e14cefd49f84667f3f1164e2ea66d8602b9965a3f67ced6070ed372ce5e37f'
 REGION='region/r.3.1.mca'
 R_SHA='7fcc1f561253305a9a625e765e822c21a2a774af53c73c769341521b241a32db'
 TIER='de4501de065ab4c841808d1918b393538615d65d9ff1cb3cecc801926bed5423'
+CURRENT_DRY='4bceb1b008678924bf6406adad0dd924eb7a54588995c6c9908695c717273b82'
+CURRENT_ISSUER='b70241dab8a6af6d22390aafda491bb8fea4cd9a27dabe77d8f3e5e6fe1703e2'
 HNS='origins_stormlee_herbalist_tier2'
 HOST=(1959,79,854)
 FEET=(1958,79,854)
@@ -74,8 +76,9 @@ def model(s,b,t):
     return replace(n,owner=s.claimant,source=s.source,hits=n.hits+1,precision=precise,last=t,until=t+LEASE),s.wear-1,0
 
 
-def evidence(draft,tier):
-    pin(draft,GEO);pin(tier,TIER)
+def evidence(draft,tier,*,current_qualification=False):
+    draft_id,issuer_id=(CURRENT_DRY,CURRENT_ISSUER) if current_qualification else (GEO,TIER)
+    pin(draft,draft_id);pin(tier,issuer_id)
     with ZipFile(draft) as z:
         raw=z.read(REGION);p=json.loads(z.read('Fulgar-Backwater-Proof.json'))
     if sha256(raw).hexdigest()!=R_SHA or p['nativeWaterApplied'] or p['registered'] or p['resource']['extraStock']:
@@ -87,11 +90,15 @@ def evidence(draft,tier):
     if tuple(p['resource']['feet'])!=FEET or tuple(p['resource']['habitatMoss'])!=(1959,78,854):
         raise ValueError('Wrong source reservation')
     w=p['resource']['dryRetreatBothContacts']
-    return dict(terrain=GEO,region=R_SHA,qualifiedIssuer=TIER,host=HOST,feet=FEET,retreat=w,
+    report=dict(terrain=draft_id,region=R_SHA,qualifiedIssuer=issuer_id,host=HOST,feet=FEET,retreat=w,
                 material='Stormfern Fiber',requiredGrade='one timed cut',grantedQuality=2,
                 startingGateOff=True,independentStock=False,shares='Rushwater Bank',
                 leaseTicks=LEASE,regenTicks=REGEN,requiredPlayerLevels=[5,6],
                 nativeAuthenticationRequired=True,clientOrGameTested=False,approvedPackFamily='canonicalStormfern replacement only')
+    if current_qualification:
+        report.update(source='current_canonical_dry_baseline',nativeAuthorityAcceptsCurrentPair=False,
+                      nativeAuthorityStillRequiresIndependentReview=True)
+    return report
 
 
 def build(nodes,court,proof):
@@ -194,7 +201,8 @@ if __name__=='__main__':
     a=ArgumentParser(description=__doc__)
     for n in ('draft','tier','canonical-root','out'):a.add_argument('--'+n,type=Path,required=True)
     a.add_argument('--private-exclusive-off',action='store_true',required=True)
+    a.add_argument('--current-qualification',action='store_true')
     v=a.parse_args()
     if v.out.exists() or not v.out.name.endswith('-OFF.zip'):a.error('Expected distinct OFF variant name')
-    e=evidence(v.draft,v.tier)
+    e=evidence(v.draft,v.tier,current_qualification=v.current_qualification)
     export(build(*bind(v.canonical_root),e),v.out)

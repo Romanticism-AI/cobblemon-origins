@@ -275,6 +275,14 @@ jobs:
             world-zero/build/regions/ORIGINS-Continental-Geometry.zip "$RUNNER_TEMP/Ashford-Apron-OFF.zip" --apron-wayfinding
           python3 -B world-zero/qa/verify_ashford_haul_journal.py "$RUNNER_TEMP/Ashford-Apron-OFF.zip" \
             --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
+          ORIGINS_TERRAIN=world-zero/build/regions/ORIGINS-Continental-Geometry.zip ORIGINS_CATALOG="$RUNNER_TEMP/stage-ii.json" \
+            python3 -B -m unittest discover -s world-zero/wildlife -p test_ashford_lower_wash.py
+          python3 -B world-zero/wildlife/ashford_lower_wash.py world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            "$RUNNER_TEMP/stage-ii.json" "$RUNNER_TEMP/Lower-Wash-OFF.zip"
+          python3 -B world-zero/wildlife/ashford_lower_wash.py world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            "$RUNNER_TEMP/stage-ii.json" "$RUNNER_TEMP/Lower-Wash-DO-NOT-INSTALL.zip" --parser-fixture
+          python3 -B world-zero/qa/verify_ashford_lower_wash.py "$RUNNER_TEMP/Lower-Wash-DO-NOT-INSTALL.zip" \
+            --native-input "$RUNNER_TEMP/Lower-Wash-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \
@@ -389,6 +397,23 @@ jobs:
             --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
             --addon-pack "$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip" \
             --addon-pack "$RUNNER_TEMP/ORIGINS-Stormfern-Rootweave-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
+          python3 -B world-zero/continental/fulgar_backwater.py \
+            --terrain world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            --mask world-zero/build/continent/Continental-Masks.json.gz \
+            --macro world-zero/build/macro/reedglass-fulgar/Reedglass-Fulgar-Approach-Proof.json \
+            --catalog "$RUNNER_TEMP/stage-ii.json" --out "$RUNNER_TEMP/Fulgar-Fresh-Dry.zip" --current-baseline
+          ORIGINS_CURRENT_FULGAR_DRY="$RUNNER_TEMP/Fulgar-Fresh-Dry.zip" \
+          ORIGINS_CURRENT_ISSUER="$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip" \
+          ORIGINS_CANONICAL_FIXTURE=world-zero/build python3 -B world-zero/wildlife/test_fulgar_backwater_lease.py
+          python3 -B world-zero/wildlife/fulgar_backwater_lease.py --draft "$RUNNER_TEMP/Fulgar-Fresh-Dry.zip" \
+            --tier "$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip" --canonical-root world-zero/build \
+            --out "$RUNNER_TEMP/Fulgar-Fresh-Lease-OFF.zip" --private-exclusive-off --current-qualification
+          python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Arrival-OFF.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Class-OFF.zip \
+            --addon-pack world-zero/build/canonical-runtime/ORIGINS-Canonical-Workshops-OFF.zip \
+            --addon-pack "$RUNNER_TEMP/ORIGINS-Stormlee-Qualification-OFF.zip" \
+            --addon-pack "$RUNNER_TEMP/Fulgar-Fresh-Lease-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip
       - uses: actions/upload-artifact@v4

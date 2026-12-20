@@ -1,0 +1,94 @@
+{
+  "schema": "origins/offline-progress/3",
+  "baseCommit": "04219e6ef4b55962364a04d3e80c098e2337e3f1",
+  "nativeAuth": false,
+  "liveServer": false,
+  "geometry": {
+    "region_files": 42,
+    "terrain_chunks": 4178,
+    "dry_columns": 642139,
+    "dry_blocks": 4585033,
+    "sha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "native_minecraft_decode": true,
+    "region_readback_verified": true,
+    "runtime_client_verified": false,
+    "complete_campaign_runtime": false,
+    "home_progression_steps": {
+      "articuno": {
+        "3": 1941,
+        "10": 5387,
+        "6": 3724
+      },
+      "zapdos": {
+        "3": 2076,
+        "6": 4100,
+        "10": 6287
+      },
+      "moltres": {
+        "3": 2023,
+        "6": 4040,
+        "10": 6257
+      }
+    }
+  },
+  "currentRuntime": {
+    "standardArchiveSha256": "c3980ea5c25865dd9b3d270bcc2e180c6618a7a5ce9629038165f88af582d275",
+    "optionalArchiveSha256": "0a0417bac64852fbcbcfb25623eb61a0de7d89d693ba290eb01463c6bb7b3c30",
+    "providerCount": 18,
+    "changedProviders": [
+      "ORIGINS-Canonical-Workshops-OFF.zip",
+      "ORIGINS-Canonical-Frostpine-OFF.zip",
+      "ORIGINS-Canonical-Stormfern-OFF.zip"
+    ],
+    "standardParser": {
+      "functions": 4970,
+      "lines": 307772,
+      "staticReferences": 23451,
+      "rejects": 0
+    },
+    "optionalParser": {
+      "functions": 4987,
+      "lines": 308049,
+      "staticReferences": 23470,
+      "rejects": 0
+    },
+    "allDefaultGatesUnarmed": true
+  },
+  "ashfordLowerWash": {
+    "exactRawSourceOfflineTests": 6,
+    "nativeCandidateSha256": "6b4301e96f125c870107a7ab5a22e2e438defaaa9f8d46aef9b995d9ca635c32",
+    "parserFixtureSha256": "75955e4157a51d3111de20f13a1fce33f830a3215d9d7515a3892ed6fb363b37",
+    "parserFunctions": 22,
+    "parserLines": 308,
+    "parserRejects": 0,
+    "visualStatus": "HOLD: entrance reads as a flat orange lip, proposed resource not convincingly rooted",
+    "backgroundTreatmentRejected": true,
+    "terrainChanged": false,
+    "nativeSpawnVerified": false
+  },
+  "fulgarFresh": {
+    "draftSha256": "4bceb1b008678924bf6406adad0dd924eb7a54588995c6c9908695c717273b82",
+    "leaseSha256": "607be16bff62d71567fe37844a342cd7d1d38e43aa3b73ef77f8ee9245326a4b",
+    "exactLinkageTests": 4,
+    "nativeHostAcceptsFreshPair": false,
+    "officialOfflineAnvil": {
+      "chunks": 213,
+      "sections": 390,
+      "dryBlocks": 266006
+    },
+    "parser": {
+      "functions": 187,
+      "lines": 2478,
+      "references": 279,
+      "rejects": 0,
+      "scope": "actual generated packs with minimal offline core preset"
+    }
+  },
+  "F006": {
+    "exactPinnedManifest": true,
+    "java21": true,
+    "onlyAuthenticWindup": true,
+    "maxConfirmedWindups": 1024,
+    "damageHostInstalled": false
+  }
+}

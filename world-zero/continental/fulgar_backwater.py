@@ -77,8 +77,9 @@ def reach(blocks, start, bounds):
     return costs
 
 
-def build(terrain,mask,macro,catalog):
-    pinned(terrain.read_bytes(),TERRAIN)
+def build(terrain,mask,macro,catalog,*,current_baseline=False):
+    base='7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95' if current_baseline else TERRAIN
+    pinned(terrain.read_bytes(),base)
     reg=parse_masks(json.loads(decompress(pinned(mask.read_bytes(),MASK))))['zapdos']
     author=json.loads(pinned(macro.read_bytes(),MACRO))
     track=set(map(tuple,author['route']))
@@ -211,7 +212,7 @@ def build(terrain,mask,macro,catalog):
     rp,rb=flat_state(compiled)
     req(rb==old|blocks and all(rp[k]==p for k,p in packets.items() if k not in
         {chunk_key(x//16,z//16) for x,z in field}),'lossy snapshot rewrite')
-    proof=dict(site=NAME,terrain=TERRAIN,oldRegion=SOURCE,candidateRegion=digest(compiled),
+    proof=dict(site=NAME,terrain=base,oldRegion=SOURCE,candidateRegion=digest(compiled),
         oldOccupiedColumnsEdited=0,oldDryBlocks=len(old),newColumns=len(field),newDryBlocks=len(blocks),changedChunks=changed,
         exactOldSeamFootPairComparisons=checked,oldMacroFeet=[WEST_TRUNK,EAST_TRUNK],
         deflector=deflector,
@@ -269,6 +270,7 @@ if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__)
     for n in ('terrain','mask','macro','catalog','out'):a.add_argument('--'+n,type=Path,required=True)
     for n in ('wet-out','dry-audit','wet-audit','plan-svg'):a.add_argument('--'+n,type=Path)
+    a.add_argument('--current-baseline',action='store_true')
     args=vars(a.parse_args());out=args.pop('out')
     wet_out=args.pop('wet_out');dry_audit=args.pop('dry_audit');wet_audit=args.pop('wet_audit');plan_svg=args.pop('plan_svg')
     if wet_audit and not wet_out:a.error('Wet audit needs its separate wet snapshot')
