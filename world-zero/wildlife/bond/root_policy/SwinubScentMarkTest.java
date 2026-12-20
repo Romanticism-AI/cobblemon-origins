@@ -78,6 +78,14 @@ public final class SwinubScentMarkTest {
         r.set(f(316,10,REAL,true,false));outcome(Outcome.REFUSED,m.visibleMark(25,316));
         r.set(f(317,10,REAL,true,true));outcome(Outcome.NO_MARK,m.visibleMark(26,317));
         m.revoke();outcome(Outcome.OFF,m.cast(27,318));
+        var zero=SwinubScentMark.candidateOnly(true,roots,SERVER,ACCOUNT,r,0,catalog);
+        r.set(f(1,10,REAL,true,true));
+        eq(new Result(Outcome.MARKED,Shape.SHORT_SCENT,161),zero.cast(0,1));
+        int reads=r.reads;
+        outcome(Outcome.REPLAY,zero.cast(1,1));eq(reads,r.reads);
+        eq(new Result(Outcome.VISIBLE,Shape.SHORT_SCENT,161),zero.visibleMark(2,1));
+        outcome(Outcome.REPLAY,zero.cast(1,2));
+        r.set(f(2,10,REAL,true,true));outcome(Outcome.MARKED,zero.cast(3,2));
         System.out.println("PASS F028 base and Short Scent exact range/lifetime, revalidated equipment and visibility");
     }
 }

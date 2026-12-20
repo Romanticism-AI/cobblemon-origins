@@ -1,0 +1,150 @@
+{
+  "reviewOnly": true,
+  "nativeClientVerified": false,
+  "items": [
+    {
+      "study": "frostpine_timber",
+      "id": "frostpine_timber",
+      "name": "Frostpine Timber",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "36e9d7012a7dd995e3068c0dd0da795835f13dea7124a49b65169ee095bcb253",
+      "decision": "Prefer previous billet\u2014the new undercut sample can look like a seed or cooked food at 16. Preserve as a contrast test.",
+      "mounted": false
+    },
+    {
+      "study": "stormfern_fiber",
+      "id": "stormfern_fiber",
+      "name": "Stormfern Fiber",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "fe60c0ac661c724d9f4ac2b74f796565787bb6f9a5ea695df9252a889b44da7d",
+      "decision": "Prefer new 16 for inventory separation: multiple long twisted strands with dark splits rather than plant clump; changes resource item art only, not fiction or extraction node.",
+      "mounted": false
+    },
+    {
+      "study": "blackglass_copper",
+      "id": "blackglass_copper",
+      "name": "Blackglass Copper",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "b226131cd0dcc8381e498e5596f90788e9450800c75d9bcc0c36091a04c5e434",
+      "decision": "New 16 rounds off shard for a dark raw ore distinct from the rivet's copper plate and stem; old retains sharper blackglass identity. Optional.",
+      "mounted": false
+    },
+    {
+      "study": "glacial_shard",
+      "id": "glacial_shard",
+      "name": "Glacial Shard",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "3cd24f20bc46135926157c7f47af514867b0808e63200970a44a71fb415a544e",
+      "decision": "Prefer new 16 narrow cold fracture, clear unequal thickness/termination, distinct from Ironstone Chip. Existing 32 viewed at native is still sharper.",
+      "mounted": false
+    },
+    {
+      "study": "ironstone_chip",
+      "id": "ironstone_chip",
+      "name": "Ironstone Chip",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "1d257c47a057d8f6c84eb91b1a0d84dd5f94b57e8356ecf3ab50697ae00011ff",
+      "decision": "New 16 lower grey angular fragment and small warm seam clearer than shiny silver ingot, but generic pebble read remains. Optional.",
+      "mounted": false
+    },
+    {
+      "study": "dusk_soot",
+      "id": "dusk_soot",
+      "name": "Dusk Soot",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "fdcee970e359fe09dae3c9a06c02ac8b201d5f5a90d2473c19346aaca8fc2709",
+      "decision": "New 16 improves dark-slot visibility with a loose three-peak powder pile; stock gunpowder comparison remains near visual vicinity.",
+      "mounted": false
+    },
+    {
+      "study": "scentstone_nodule",
+      "id": "scentstone_nodule",
+      "name": "Scentstone Nodule",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "89a5e03f414fa5831a11cc69dd16becd533edd849838a7c40d45405ce4916f0d",
+      "decision": "New 16 cavity/rim reads distinct from Magnetite Scale, but coin or shell ambiguity stays. Keep optional.",
+      "mounted": false
+    },
+    {
+      "study": "magnetite_scale",
+      "id": "magnetite_scale",
+      "name": "Magnetite Scale",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "02c1866a5ad1d5570df6124733cdbf34541b9e9e4f6cfd2ea5cea723076ce929",
+      "decision": "Prefer previous pointed striated scale; new 16 reads like small flat grey coin in dark slot.",
+      "mounted": false
+    },
+    {
+      "study": "hollow_hornstone",
+      "id": "hollow_hornstone",
+      "name": "Hollow Hornstone",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34",
+      "decision": "Prefer earlier longer crooked hornstone; new round mouth helps the aperture but curled overall shape could read peg.",
+      "mounted": false
+    },
+    {
+      "study": "raven_down",
+      "id": "raven_down",
+      "name": "Raven Down",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "4dbfa48b19f793e042bd4b8424a8eb8e6af1005836224fa551f70914ad40b12b",
+      "decision": "Prefer previous tuft on pale; new darker diagonal feather no longer suggests soft down enough. Its blocky short width distinguishes Colored Feather but quality uncertain.",
+      "mounted": false
+    },
+    {
+      "study": "blackglass_rivet",
+      "id": "blackglass_rivet",
+      "name": "Blackglass Rivet",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "875eb30ed87168bccfd36ed1b7a16c0a5147081c7a8f3ae4bb67db00bb9c4572",
+      "decision": "Prefer new broad warm forged head and visible grey square shank at 16; possible tool/pin read is acceptable, not claimed to be an activated item.",
+      "mounted": false
+    },
+    {
+      "study": "colored_feather",
+      "id": "colored_feather",
+      "name": "Colored Feather",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "e21e583a33e7c1513699bea0ab201337c0248c528bc70ad9abebf5a672c1941f",
+      "decision": "Keep existing verified art. New smooth shaft drops the recognizably patterned wing colours; proof only, never swap a matched carrier.",
+      "mounted": false
+    }
+  ]
+}

@@ -95,3 +95,38 @@ No runtime Mixin descriptor, mounted callback, boot, actual actor,
 inventory debit, capture, payout, or proof of persistence is supplied
 by these fixtures. Offline transformed class files and descriptors are
 temporary QA outputs only.
+
+### V2: durable linked paid capture and restart ownership (OFF)
+
+V1 is unchanged and can never be opened as paid evidence. The new
+owner-only V2 file is provisioned from the exact deployment, retained
+world and approved attempt **before** a projectile UUID exists. The
+first record can bind a concrete ball only from the inspector's opaque
+paid native callback, after its ordinary-C2S debit witness, exact
+callback publisher, unique native Party/PC re-read, and live signed
+session check. The old diagnostic callback type cannot append this
+record.
+
+One private off-thread worker holds an exclusive lock, refuses links,
+and fsyncs each accepted phase. The chain requires captured storage,
+externally verified clean stop with an exact saved-export manifest
+SHA-256, distinct independently admitted boot of the same sealed save,
+then an opaque **new native ownership** observation. The restart
+inspector requires the exact V2 lease, independent current-world/save
+authority, a fresh unexpired signed channel/player and native online
+session, and unchanged retained-world exclusion. It rechecks both
+ordinary native stores: changed object identity after load is allowed,
+but wrong owner/species/form, absent or duplicated original UUID,
+stale signed session, or closed/replaced journal are not. Only the
+worker holding the original V2 lease can fsync a final result; ownership
+can validly be found in a different slot/store.
+
+There is no supervisor in this candidate. In particular, the
+`SaveAuthority` receives no authority from the journal or its CRC:
+it must independently establish actual scheduled save completion,
+clean shutdown and restart provenance; arbitrary digest text or
+historical V1 logs are not evidence. Tests use an explicitly synthetic
+private authority and fixture callback objects. Worker reopen and
+distinct test-process durability are real file operations, not a
+Minecraft save/restart; no production authentication, inventory change,
+capture, ownership, Showdown result, progression, or payout was observed.

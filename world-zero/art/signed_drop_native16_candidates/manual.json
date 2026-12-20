@@ -1,0 +1,2455 @@
+{
+  "schema": "origins/signed-drop-native16-candidates/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "study": "wick_wax",
+      "manual": {
+        "family": "F014",
+        "name": "Wick Wax",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "........dd......",
+          ".......d6d......",
+          ".......d6d......",
+          ".....dd454ddd...",
+          "....d454544dd...",
+          "...d4535332dd...",
+          "...d45343321d...",
+          "...d4344321d....",
+          "...d4454321d....",
+          "...d434321dd....",
+          "....d4321dd.....",
+          ".....ddddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "866653",
+          "2": "ab855e",
+          "3": "d3ad78",
+          "4": "edcc92",
+          "5": "f2dbaa",
+          "6": "776679",
+          "d": "3d2c36"
+        },
+        "id": "F014"
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "sha256": "7e78eb343a94884a4220744b86064236e089e5778fb8a9ae1159b04cf7e41408"
+        }
+      },
+      "nativeRead": "Short candle-wax stub with visible wick; dark-slot appears as a wax lump rather than lit flame.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "emberglass_bead",
+      "manual": {
+        "family": "F014",
+        "name": "Emberglass Bead",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d45442dd...",
+          "....d4543226dd..",
+          "...d45233262d...",
+          "...d45236326d...",
+          "...d24323462d...",
+          "...d24346361d...",
+          "....d2342611d...",
+          ".....d23621dd...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "674557",
+          "2": "a15358",
+          "3": "c17764",
+          "4": "e79568",
+          "5": "f1c182",
+          "6": "766477",
+          "d": "392d3d"
+        },
+        "id": "F014"
+      },
+      "proof": {
+        "after": {
+          "opaque": 87,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            14,
+            13
+          ],
+          "sha256": "d0cc3bb85964a1b47af9bfc19641033135dcbfcd58536b3a7c81c8f5f4b6d1e8"
+        }
+      },
+      "nativeRead": "Small bead with two ember-colored internal bands; light slot still risks generic orange gem.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "shell_sliver",
+      "manual": {
+        "family": "F016",
+        "name": "Shell Sliver",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "...........ddd..",
+          "..........d56dd.",
+          "........dd5633d.",
+          ".......d656332d.",
+          "......d6553321d.",
+          "......d554321d..",
+          ".....d654321d...",
+          "....d55422d.....",
+          "...d65431d......",
+          "..d5431d........",
+          "..d431d.........",
+          "...ddd..........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "627b7c",
+          "2": "7d9490",
+          "3": "a1aea0",
+          "4": "c0c2a9",
+          "5": "d6cfaa",
+          "6": "e6dbbd",
+          "d": "3a3941"
+        },
+        "id": "F016"
+      },
+      "proof": {
+        "after": {
+          "opaque": 76,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "29cc788c39330b08f88fac4f8eb29d41a0b8490160b9a110a6d91f989e045ba8"
+        }
+      },
+      "nativeRead": "Narrow split shell offcut; distinct silhouette from scute and common spear/crystal art side by side.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "ribbed_scute",
+      "manual": {
+        "family": "F016",
+        "name": "Ribbed Scute",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".....dddddd.....",
+          "....d55445ddd...",
+          "...d54454555d...",
+          "..d543535355d...",
+          "..d553232325d...",
+          "..d553232325d...",
+          "...d45323232d...",
+          "...d55332321d...",
+          "....d4533231d...",
+          ".....d552321d...",
+          "......dd532dd...",
+          "........ddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "526761",
+          "2": "738778",
+          "3": "9ca58c",
+          "4": "d8cfaa",
+          "5": "c1b795",
+          "6": "8b7d68",
+          "d": "3a3941"
+        },
+        "id": "F016"
+      },
+      "proof": {
+        "after": {
+          "opaque": 105,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "sha256": "e60937c85f3f3253cced2b1cbb88c4d8ac17d8311be78997462b689ee20fc9a0"
+        }
+      },
+      "nativeRead": "Rounded shell plate with three long ridges; can resemble a tiny shield in isolation.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "meadow_fiber",
+      "manual": {
+        "family": "F036",
+        "name": "Meadow Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "..........ddd...",
+          ".........d4d2d..",
+          "........d4d12d..",
+          ".......d4d123dd.",
+          ".......d4d214d..",
+          "......d23214d...",
+          "......d2146d....",
+          ".....d2336d.....",
+          "....d2363dd.....",
+          "....d236dd......",
+          "...d235dd.......",
+          "..d235dd........",
+          "..dddd..........",
+          "................"
+        ],
+        "palette": {
+          "1": "526651",
+          "2": "748860",
+          "3": "9ba878",
+          "4": "c2c28c",
+          "5": "886a4f",
+          "6": "b18d63",
+          "d": "343a3a"
+        },
+        "id": "F036"
+      },
+      "proof": {
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            15
+          ],
+          "sha256": "d269dbf8e46d64e3959c9ac1181cbee1642c593e4f632a3cda1684f8460e6749"
+        }
+      },
+      "nativeRead": "Three slim plant-fibre strands and tied roots; shared category. Native can look like grass, which is expected source association.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "sunfed_kernel",
+      "manual": {
+        "family": "F036",
+        "name": "Sunfed Kernel",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "........dddd....",
+          "......dd54d.....",
+          ".....d56443d....",
+          "....d565432d....",
+          "....d565432d....",
+          "...d565432dd....",
+          "...d5454321d....",
+          "...d5444321d....",
+          "....d444321d....",
+          "....dd44321d....",
+          ".....d7321dd....",
+          "......dd1dd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "775139",
+          "2": "a56c43",
+          "3": "bf854c",
+          "4": "d6a45b",
+          "5": "eec178",
+          "6": "f6d89c",
+          "7": "8a8562",
+          "d": "4a323e"
+        },
+        "id": "F036"
+      },
+      "proof": {
+        "after": {
+          "opaque": 87,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            12,
+            14
+          ],
+          "sha256": "22bb6a9d5d68665f902d7fa98ea14fbe8a952dc790090630f5e19d1cf4e2c1a0"
+        }
+      },
+      "nativeRead": "Short asymmetric golden kernel with brown germ base, separate from fibre silhouette.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "pondleaf_pith",
+      "manual": {
+        "family": "F045",
+        "name": "Pondleaf Pith",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "........ddddd...",
+          ".......d4554dd..",
+          "......d453542d..",
+          "......d434321d..",
+          ".....d3453321d..",
+          ".....d4334321d..",
+          "....d3435521d...",
+          "....d4343221d...",
+          "...d332221d.....",
+          "...d22126dd.....",
+          "....d2236dd.....",
+          ".....dddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4d6c58",
+          "2": "728b67",
+          "3": "9eaa77",
+          "4": "c3c48d",
+          "5": "e0d6a8",
+          "6": "6e6355",
+          "d": "343d3f"
+        },
+        "id": "F045"
+      },
+      "proof": {
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "b306b4ff1609fcfd77e6ba36130f71e0c0043138f5551a70f9a52c13e41943c6"
+        }
+      },
+      "nativeRead": "Wide porous green plug; can resemble unprocessed leaf but distinct from Pearl.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "laminar_pearl",
+      "manual": {
+        "family": "F045",
+        "name": "Laminar Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......ddddd.....",
+          ".....d5665dd....",
+          "....d665544dd...",
+          "...d66544442d...",
+          "...d55544442d...",
+          "...d44445523d...",
+          "...d55445523d...",
+          "...d54434422d...",
+          "....d4434211d...",
+          ".....d3421ddd...",
+          "......ddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "62586b",
+          "2": "787789",
+          "3": "98919e",
+          "4": "b3aab0",
+          "5": "d6c8c2",
+          "6": "ebddd0",
+          "d": "383a4b"
+        },
+        "id": "F045"
+      },
+      "proof": {
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "sha256": "e5f287e8d10f8013df327c10cbadf104a41356443230f75ad41e9aab6d160aed"
+        }
+      },
+      "nativeRead": "Small striped opalescent sphere; bands evident at 2\u00d7 not reliably distinct from a pearl on dark.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "warm_clay",
+      "manual": {
+        "family": "F071",
+        "name": "Warm Clay",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          ".....ddddddd....",
+          "....d555433ddd..",
+          "...d55433323dd..",
+          "..d544432324dd..",
+          "..d4443323221d..",
+          "..d4343232211d..",
+          "..d4322222111d..",
+          "...d222222211d..",
+          "....dddddddddd..",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "784a4c",
+          "2": "9b6155",
+          "3": "b57960",
+          "4": "c99473",
+          "5": "e0ae8a",
+          "d": "432f37"
+        },
+        "id": "F071"
+      },
+      "proof": {
+        "after": {
+          "opaque": 97,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "sha256": "8571a66fa36d7330acc0edd990c4c26e82668ab02f512de7a219d124f70ecd0f"
+        }
+      },
+      "nativeRead": "Soft uneven terracotta lump; in isolation can read as a small brick under dark slot.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "hearthreed_core",
+      "manual": {
+        "family": "F071",
+        "name": "Hearthreed Core",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddddd..",
+          "........d5545d..",
+          ".......d54245d..",
+          "......d541245d..",
+          ".....d542454d...",
+          ".....d244536d...",
+          "....d254236d....",
+          "....d243236d....",
+          "...d25426dd.....",
+          "...d23226dd.....",
+          "..d236ddd.......",
+          "...dddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "6f4c45",
+          "2": "94614d",
+          "3": "b1805e",
+          "4": "c99d72",
+          "5": "e6bf8a",
+          "6": "7e7c64",
+          "d": "392e37"
+        },
+        "id": "F071"
+      },
+      "proof": {
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "sha256": "9bff3c15703aa5f34bb08322868b8ae9f1d5a73be8a11511d5707b0dde9c0358"
+        }
+      },
+      "nativeRead": "Trimmed hollow reed stem in warm material with offset notch; can resemble a wooden stick.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "salt_grain",
+      "manual": {
+        "family": "F077",
+        "name": "Salt Grain",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "........ddddd...",
+          ".......d5431d...",
+          "......d45432d...",
+          "....dd434322dd..",
+          "...d45434322dd..",
+          "..d543423432dd..",
+          "..d4342432321d..",
+          "...d433223221d..",
+          "....dddddddddd..",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "697688",
+          "2": "919ea6",
+          "3": "b4c1c0",
+          "4": "d4d8c7",
+          "5": "eeeadb",
+          "d": "3e434a"
+        },
+        "id": "F077"
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            2,
+            5,
+            14,
+            14
+          ],
+          "sha256": "cf3e7b9f831b65b1d4999bac34c3f2f7e64a4dad2de49b89aebfe6d4b975f162"
+        }
+      },
+      "nativeRead": "New coarse white crystalline pile distinguishes archived pink lump (comparison only; untouched).",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "clear_halite",
+      "manual": {
+        "family": "F077",
+        "name": "Clear Halite",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".......ddddd....",
+          ".....dd5432dd...",
+          "....d554322dd...",
+          "...d5543322dd...",
+          "...d55433222d...",
+          "...d54314322d...",
+          "...d54314322d...",
+          "...d54312322d...",
+          "...d34312322d...",
+          "....d3431222d...",
+          ".....d331222d...",
+          "......dddddd....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "657c90",
+          "2": "839ba5",
+          "3": "adc2c7",
+          "4": "c4d6cf",
+          "5": "ebead5",
+          "6": "b6a1a9",
+          "d": "34414e"
+        },
+        "id": "F077"
+      },
+      "proof": {
+        "after": {
+          "opaque": 105,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "sha256": "adc2034a283c65c730c5f248d94ba03226d53279e669ae24bc73c93c96ab8ae1"
+        }
+      },
+      "nativeRead": "Single translucent square prism motif and beveled edge distinguish pile; visibility at dark is strong, no transparency shader.",
+      "baseline": "Exact-name repo searches found legacy Salt Grain `archived_final_materials.py`, ID 901, measured and retained unchanged. Other 11 are first visual candidates within inspected source paths; not compared with fabricated placeholders. Mojang item art rendered as a separate private QA reference only.",
+      "scope": "Twelve independent 16px hand-authored visual candidates. Names/family/category checked exactly against signed Stage II v0.22 pinned JSON. Six common (Meadow Fiber shared) and six rare signature drafts across F014/F016 Articuno, F036/F045 Zapdos and F071/F077 Moltres. No loot definition, chance, source activation, resource selector or equip approval was changed."
+    },
+    {
+      "study": "dream_dust",
+      "manual": {
+        "family": "F015",
+        "name": "Dream Dust",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          "..........dd....",
+          ".........d4dd...",
+          ".......dd343dd..",
+          "......d454332d..",
+          ".....d453323dd..",
+          "....d43342322d..",
+          "...d433432321d..",
+          "..d432342322dd..",
+          "..dd321321211d..",
+          "....dddddddddd..",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "624d69",
+          "2": "876782",
+          "3": "a987a5",
+          "4": "d5aeca",
+          "5": "e5cbd1",
+          "d": "3c3149"
+        },
+        "id": "F015"
+      },
+      "proof": {
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            14,
+            14
+          ],
+          "sha256": "f83d60cc510ae88d1f64929b640dd20907cbfe8bbf42182bc682567659246991"
+        }
+      },
+      "nativeRead": "Lilac loose dust silhouette, with small crest. In the dark slot can suggest amethyst dust.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "hollow_bead",
+      "manual": {
+        "family": "F015",
+        "name": "Hollow Bead",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddd....",
+          "....dd4554ddd...",
+          "...d55444223d...",
+          "..d544dddd23d...",
+          "..d54d...d23d...",
+          "..d54d...d23d...",
+          "..d43d..d231d...",
+          "...d43ddd231d...",
+          "...d43232311d...",
+          "....d432321d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "503f54",
+          "2": "755870",
+          "3": "977889",
+          "4": "b998a8",
+          "5": "d8bdc1",
+          "d": "302b3a"
+        },
+        "id": "F015"
+      },
+      "proof": {
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            13
+          ],
+          "sha256": "c22ba94903f60ab0221d91b22f698373edd4aea90f037e0b990dfffc15de92c8"
+        }
+      },
+      "nativeRead": "Muted lilac bead with native-sized aperture; reads ring-like but geometry differentiates Dream Dust and Venom Seal.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "waterproof_plumage",
+      "manual": {
+        "family": "F017",
+        "name": "Waterproof Plumage",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          ".........ddddd..",
+          ".......dd4544dd.",
+          "......d454334d..",
+          ".....d4543332d..",
+          "....d45433432d..",
+          "....d45433322d..",
+          "....d44433322d..",
+          "...d44343322d...",
+          "...d434322dd....",
+          "..d43322dd......",
+          "..d332dd........",
+          "...ddd..........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "435a73",
+          "2": "596f8a",
+          "3": "789ba9",
+          "4": "9cb8c2",
+          "5": "c5d6d1",
+          "d": "303342"
+        },
+        "id": "F017"
+      },
+      "proof": {
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "f8ca930e0c7e4a368bae9af9f307a26af142e5ad18f6f3e65d443769f9307804"
+        }
+      },
+      "nativeRead": "Broad low-blue waxed feather distinct from narrow prickly fibers. At 16 some readings tend to tropical fish shape.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "keelplate",
+      "manual": {
+        "family": "F017",
+        "name": "Keelplate",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "........dddd....",
+          "......dd54dd....",
+          "....dd5443dd....",
+          "...d544343dd....",
+          "...d5434332dd...",
+          "..d544343323d...",
+          "..d543433223d...",
+          "...d44343223d...",
+          "...d4343223d....",
+          "....d343223d....",
+          ".....d34223d....",
+          "......dd22d.....",
+          ".......ddd......",
+          "................"
+        ],
+        "palette": {
+          "1": "48536a",
+          "2": "597887",
+          "3": "7795a3",
+          "4": "a5bcb9",
+          "5": "d0dcd2",
+          "d": "2d3447"
+        },
+        "id": "F017"
+      },
+      "proof": {
+        "after": {
+          "opaque": 101,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            15
+          ],
+          "sha256": "c2a8f0215d5228a95d4238200762dde458babf371879d283e1cf2815d52bcddd"
+        }
+      },
+      "nativeRead": "Split central ridge plate with a downturned end, clearly different from plume silhouette. Can resemble ordinary plate/shard at 16.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "forest_fiber",
+      "manual": {
+        "family": "F037",
+        "name": "Forest Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "....ddd.ddd.....",
+          "....d2ddd3d.....",
+          "....d212d3d.....",
+          ".....d21233d....",
+          ".....d21323d....",
+          ".....d21232d....",
+          ".....d21322d....",
+          "......d2323d....",
+          "......d2323d....",
+          "......d2133d....",
+          "......dd.ddd....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "536b50",
+          "2": "72825d",
+          "3": "929263",
+          "4": "b2aa73",
+          "5": "cbb481",
+          "d": "303b3d"
+        },
+        "id": "F037"
+      },
+      "proof": {
+        "after": {
+          "opaque": 71,
+          "components": 1,
+          "bbox": [
+            4,
+            3,
+            12,
+            14
+          ],
+          "sha256": "7bd5a308d1490f234cb026b93078c462ec62cdcb67f87e9958a3c1470519b7c9"
+        }
+      },
+      "nativeRead": "Leaves and side shoots avoided; compact straight twin brown-green trimmings differentiate meadow field strands.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "hollow_silk_spool",
+      "manual": {
+        "family": "F037",
+        "name": "Hollow Silk Spool",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......dddddddd..",
+          "....dd44445dd...",
+          "...d44442233d...",
+          "...d42ddd43dd...",
+          "...d42d.d43dd...",
+          "...d4433343dd...",
+          "....d433333dd...",
+          "....d434333dd...",
+          "...d4433333dd...",
+          "...d5333333dd...",
+          "....ddddddddd...",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "73504b",
+          "2": "9f7770",
+          "3": "c3a4a1",
+          "4": "d5c3bb",
+          "5": "e7dad1",
+          "d": "41333f"
+        },
+        "id": "F037"
+      },
+      "proof": {
+        "after": {
+          "opaque": 103,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            14,
+            14
+          ],
+          "sha256": "c8756e84c9d24e15e0d03a40d067b3a8348c07cc41b69fc4b6d47e5424a8e3b4"
+        }
+      },
+      "nativeRead": "Rectangular roll silhouette and black core; front end shares flat token-like expression at native scale. Optional.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "marsh_hide",
+      "manual": {
+        "family": "F039",
+        "name": "Marsh Hide",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "...ddd.....ddd..",
+          "...d34ddddd34d..",
+          "....d34434432d..",
+          ".....d433432d...",
+          ".....d432332d...",
+          ".....d433332d...",
+          "....d4433212d...",
+          "...d44322122d...",
+          "..dd3212212dd...",
+          "..ddddddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4f6463",
+          "2": "71847b",
+          "3": "8fa08d",
+          "4": "adb19a",
+          "5": "c3c0a7",
+          "d": "343441"
+        },
+        "id": "F039"
+      },
+      "proof": {
+        "after": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "sha256": "62589856c580ad087ea1649d9fc6d511542952b37906e81e897cbe75376a8342"
+        }
+      },
+      "nativeRead": "Spread muted green piece with two shouldered cut corners, clearly different from round seal.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "venom_seal",
+      "manual": {
+        "family": "F039",
+        "name": "Venom Seal",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d4554ddd...",
+          "....d454333dd...",
+          "...d455dd33dd...",
+          "...d443d.343d...",
+          "...d44333343d...",
+          "...d443d.333d...",
+          "....d443dd32d...",
+          ".....d333322d...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "594760",
+          "2": "7e597c",
+          "3": "a16e91",
+          "4": "c295a7",
+          "5": "d7b1bf",
+          "d": "3b2d42"
+        },
+        "id": "F039"
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "sha256": "0b7574736e5bb0c573f8272b86f900fe4607c7562b07e4af62bf864408fb95c5"
+        }
+      },
+      "nativeRead": "Violet seal token with opposed channels; tiny slot can suggest a potion chip. Keep optional.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "tusk_shaving",
+      "manual": {
+        "family": "F063",
+        "name": "Tusk Shaving",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "........ddddd...",
+          "......dd4554dd..",
+          ".....d455433dd..",
+          "....d454dd33d...",
+          "...d454d.d2d....",
+          "...d54d..ddd....",
+          "..d54d..........",
+          "..d43d..........",
+          "..ddd...........",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "7f6554",
+          "2": "a08669",
+          "3": "c0a181",
+          "4": "d7bfa1",
+          "5": "e9d8bd",
+          "d": "45343d"
+        },
+        "id": "F063"
+      },
+      "proof": {
+        "after": {
+          "opaque": 57,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "sha256": "244bec55a54bf23af7aae2d0f034f74b80a1b9ddf4ffcf9b466758cbbb018fb8"
+        }
+      },
+      "nativeRead": "Shallow ring shaving reads curled unlike the solid long pointed Honed Tusk Tip.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "honed_tusk_tip",
+      "manual": {
+        "family": "F063",
+        "name": "Honed Tusk Tip",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "............dd..",
+          "...........d5d..",
+          "..........d55d..",
+          "..........d545d.",
+          ".........d5432d.",
+          ".........d5442d.",
+          "........d5442d..",
+          ".......d5442d...",
+          "......d5443d....",
+          ".....d55432d....",
+          "....d544332d....",
+          "...d443322d.....",
+          "...dd3322d......",
+          "....ddddd.......",
+          "................"
+        ],
+        "palette": {
+          "1": "785a4b",
+          "2": "a78466",
+          "3": "c7a383",
+          "4": "e1bfa0",
+          "5": "f0d8ba",
+          "d": "423440"
+        },
+        "id": "F063"
+      },
+      "proof": {
+        "after": {
+          "opaque": 79,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            15,
+            15
+          ],
+          "sha256": "62a8961191f6fdf0a3adbcc63537098b012fd66b3c49552c8650333c39bd2c95"
+        }
+      },
+      "nativeRead": "Long ivory point, pronounced broad foot; retains read against cropped vanilla bone.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "cinder_scale",
+      "manual": {
+        "family": "F065",
+        "name": "Cinder Scale",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "........ddddd...",
+          ".....ddd4544dd..",
+          "....d45432322dd.",
+          "...d454323221dd.",
+          "..d4543232212d..",
+          "..d443232112d...",
+          "..d4432321dd....",
+          "...d43231dd.....",
+          "....dddddd......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "5c4347",
+          "2": "825650",
+          "3": "a96751",
+          "4": "c67f5d",
+          "5": "dca381",
+          "d": "382e37"
+        },
+        "id": "F065"
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            15,
+            12
+          ],
+          "sha256": "9c060fe6270d8782f8fe00d54f619ff2490f15aefb748d7530eef29c07162fe0"
+        }
+      },
+      "nativeRead": "Thin warm mottled plate read opposed to dense broken Coal. Can still resemble ember scrap; optional.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "heartspark_coal",
+      "manual": {
+        "family": "F065",
+        "name": "Heartspark Coal",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......ddddd.....",
+          "....dd2223dd....",
+          "...d2223322dd...",
+          "...d222334232d..",
+          "..d2213345543d..",
+          "..d2223445432dd.",
+          "..d22334543222d.",
+          "...d2334543222d.",
+          "...d233433222d..",
+          "....d2333222dd..",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4f3842",
+          "2": "6a4249",
+          "3": "a4574a",
+          "4": "d87a51",
+          "5": "f3ae6b",
+          "d": "2e2732"
+        },
+        "id": "F065"
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            13
+          ],
+          "sha256": "f25fee01e48e30f24fe3a6bd96bfcf4d61869d3267eaf0e52f8ab8be39a34dc0"
+        }
+      },
+      "nativeRead": "Blackened rough nodule with luminous fire seam and subdued surrounding charcoal; more specific than just round red ore.",
+      "baseline": "Exact human-readable label search across repository art Python and JSON sources found no prior raster. Some item names do exist in registries. Center intentionally blank rather than compare a different historical object; private stock actual vanilla comparisons only.",
+      "scope": "Twelve independent hand-authored item icons for candidate common/rare materials, not active drops. Exact name, family and category verified against the signed Stage II v0.22 catalog. Chosen early-numbered families in all three realms; catalog order does not attest their actual spawn band. Common shared keys must remain shared. No rates, items, recipes, selectors or installs change."
+    },
+    {
+      "study": "resonant_prism_shard",
+      "manual": {
+        "family": "F018",
+        "name": "Resonant Prism Shard",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddd....",
+          "........d65dd...",
+          ".......d5563dd..",
+          "......d565333d..",
+          ".....d5662333d..",
+          "....d55623334d..",
+          "....d56223334d..",
+          "...d56223343d...",
+          "...d5223343d....",
+          "....d533443d....",
+          ".....d3443dd....",
+          "......ddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "6a5360",
+          "2": "8d6a75",
+          "3": "778f86",
+          "4": "a1ae92",
+          "5": "c5c7a7",
+          "6": "ded9bd",
+          "d": "34333e"
+        },
+        "id": "F018"
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "54b6d82b3c7f519125fceaa3a28a24672d4c1ff13d92081be53cde108356e605"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "coarse_flight_feather",
+      "manual": {
+        "family": "F019",
+        "name": "Coarse Flight Feather",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          ".........ddddd..",
+          ".......dd5554dd.",
+          "......d554433d..",
+          "......d544332d..",
+          ".....d544433dd..",
+          "....d544332dd...",
+          "....d443332d....",
+          "...d443332d.....",
+          "...d44322dd.....",
+          "...d432dd.......",
+          "..d32dd.........",
+          "..ddd...........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "54454a",
+          "2": "765f57",
+          "3": "977f6d",
+          "4": "b5a18b",
+          "5": "d8c5a9",
+          "d": "362f3b"
+        },
+        "id": "F019"
+      },
+      "proof": {
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "57f2eedc38fe329428882c1275f7969f98f0a60590f089febca0192468417600"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "ridge_quill",
+      "manual": {
+        "family": "F019",
+        "name": "Ridge Quill",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "............ddd.",
+          "...........d55d.",
+          "..........d545d.",
+          "..........d443d.",
+          ".........d543d..",
+          "........d543d...",
+          ".......d543d....",
+          ".......d434d....",
+          "......d543d.....",
+          ".....d543d......",
+          "....d543d.......",
+          "...d543d........",
+          "..d543d.........",
+          "..ddd...........",
+          "................"
+        ],
+        "palette": {
+          "1": "544f57",
+          "2": "746970",
+          "3": "938391",
+          "4": "b4a4ab",
+          "5": "d9c4b8",
+          "d": "302c36"
+        },
+        "id": "F019"
+      },
+      "proof": {
+        "after": {
+          "opaque": 65,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "sha256": "b64127d319b70ee081ae6d545bb818525c127f8d3a12e37bb1e9ac84a46abcab"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "coldwater_down",
+      "manual": {
+        "family": "F020",
+        "name": "Coldwater Down",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".......dd.......",
+          "......d5ddddd...",
+          ".....d554544dd..",
+          "...dd5454443d...",
+          "..d554454433dd..",
+          "..d5454544332d..",
+          "..d4454443342d..",
+          "...d443433342d..",
+          "....d44333322d..",
+          ".....d433322d...",
+          "......ddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "536577",
+          "2": "718998",
+          "3": "93a6ac",
+          "4": "aec6c4",
+          "5": "d6dbcc",
+          "d": "354255"
+        },
+        "id": "F020"
+      },
+      "proof": {
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "sha256": "1944b8be65e1cc952d357cd3af4fa2f8246c5d450834750bb096af7c8f74e04b"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "floebraid_filament",
+      "manual": {
+        "family": "F020",
+        "name": "Floebraid Filament",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".......dddddd...",
+          ".....dd54445dd..",
+          "....d45432322d..",
+          "...d553dddd22d..",
+          "...d54d...d23d..",
+          "...d54d...d23d..",
+          "...d443...d23d..",
+          "....d443ddd32d..",
+          ".....d544332d...",
+          ".....d543322d...",
+          "....d543322d....",
+          "...ddddddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "526f82",
+          "2": "6594a1",
+          "3": "8bafb4",
+          "4": "b4cfcd",
+          "5": "d8e0d2",
+          "d": "2f4051"
+        },
+        "id": "F020"
+      },
+      "proof": {
+        "after": {
+          "opaque": 101,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "2f0c59050728b3fa37fae7d60a926480c0140ef394e896cd458bc866dd0fc369"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "hinged_pearl",
+      "manual": {
+        "family": "F021",
+        "name": "Hinged Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".....dddddd.....",
+          "....d32233ddd...",
+          "...d32332222d...",
+          "...d322dddd2d...",
+          "...ddd..54d.....",
+          "....d..d554d....",
+          "...d5d.5443dd...",
+          "..d5344d443d....",
+          "..d544433322d...",
+          "...d4433322dd...",
+          "....ddddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "615667",
+          "2": "848193",
+          "3": "a2a0a8",
+          "4": "cbc1b9",
+          "5": "e4d8c9",
+          "d": "36354a"
+        },
+        "id": "F021"
+      },
+      "proof": {
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            13
+          ],
+          "sha256": "8b24dd9684fc24857499f0bb2260d214302630f7d8db252620fd011a327dc06e"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "rimeclaw_plate",
+      "manual": {
+        "family": "F022",
+        "name": "Rimeclaw Plate",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".....dddddddd...",
+          "....d5544432dd..",
+          "...d55443332d...",
+          "...d54453322d...",
+          "...d54354322d...",
+          "...d44354322d...",
+          "...d44454322d...",
+          "....d4434322d...",
+          "....dd44322d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "546576",
+          "2": "6f8c99",
+          "3": "8fa9ab",
+          "4": "b4c7bd",
+          "5": "d6d9c9",
+          "d": "313748"
+        },
+        "id": "F022"
+      },
+      "proof": {
+        "after": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            12
+          ],
+          "sha256": "1bf9fb7f69de4201cbb5c30770e8f73200253147bafe9fdede5470ef4c88b795"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "tide_resin",
+      "manual": {
+        "family": "F040",
+        "name": "Tide Resin",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "...........ddd..",
+          ".........dd45d..",
+          "........d4543d..",
+          "......dd4543d...",
+          "....dd454433d...",
+          "...d444443332dd.",
+          "..d4444343332d..",
+          "..d443423332dd..",
+          "...d3343322dd...",
+          "....ddddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "596b64",
+          "2": "779580",
+          "3": "91ae8b",
+          "4": "c6bc87",
+          "5": "e5cb9a",
+          "d": "334147"
+        },
+        "id": "F040"
+      },
+      "proof": {
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            15,
+            13
+          ],
+          "sha256": "f13ff143a5b7f5a0a60e4f3cd77fdff0c4b8cd48154320b5899f65f85300d4ae"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "driftglass_spur",
+      "manual": {
+        "family": "F040",
+        "name": "Driftglass Spur",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "............dd..",
+          "...........d5d..",
+          "..........d55d..",
+          ".........d544d..",
+          "........d5443d..",
+          "........d5433d..",
+          ".......d54432d..",
+          "......d54432dd..",
+          ".....d54432dd...",
+          "....d544322d....",
+          "...d544322d.....",
+          "..d544322d......",
+          "...ddddddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "516c80",
+          "2": "668e9b",
+          "3": "8cb5b6",
+          "4": "b2cecb",
+          "5": "dbddd0",
+          "d": "303e53"
+        },
+        "id": "F040"
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "8b8ac8ec677a944157b7e8185fa31ead4c0c216cc8471b01970f000ae795aa0a"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "orchard_pulp",
+      "manual": {
+        "family": "F066",
+        "name": "Orchard Pulp",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          "......ddd.......",
+          ".....d454dddd...",
+          "....d454432ddd..",
+          "...d454443322d..",
+          "..d454433332d...",
+          "..d443433322d...",
+          "..d443433322d...",
+          "...d4333222d....",
+          "....dddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "784958",
+          "2": "a25b63",
+          "3": "c47470",
+          "4": "df9686",
+          "5": "ecbaa5",
+          "d": "412c3b"
+        },
+        "id": "F066"
+      },
+      "proof": {
+        "after": {
+          "opaque": 82,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "sha256": "455db5f7bc2504784b35b749b6c2e2e53b9c4301f2f24b37cf28bb71ea8f40d9"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "sunpit_seed",
+      "manual": {
+        "family": "F066",
+        "name": "Sunpit Seed",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddd....",
+          "........d54dd...",
+          ".......d5443dd..",
+          "......d544433d..",
+          ".....d544332d...",
+          ".....d544433d...",
+          "....d544433d....",
+          "....d544332d....",
+          "....d543332d....",
+          "....d433322d....",
+          ".....d33322d....",
+          "......dddddd....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "71484a",
+          "2": "a2644f",
+          "3": "c1835a",
+          "4": "dca576",
+          "5": "e6c19b",
+          "d": "432c3e"
+        },
+        "id": "F066"
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            4,
+            2,
+            14,
+            14
+          ],
+          "sha256": "82faae2d914865511ca87a88faa6d3e95eb58df552325d503b6d5794facf6ef0"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "smolder_yarn",
+      "manual": {
+        "family": "F067",
+        "name": "Smolder Yarn",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".....dddddddd...",
+          "....d454444ddd..",
+          "...d454443332d..",
+          "...d444333332d..",
+          "...d454443322d..",
+          "...d444333322d..",
+          "....d4443332d...",
+          ".....dddd332dd..",
+          ".........d32ddd.",
+          "...........d32d.",
+          "............ddd.",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "684355",
+          "2": "8e5666",
+          "3": "aa6e74",
+          "4": "c98987",
+          "5": "e1aaa0",
+          "d": "3d2a3b"
+        },
+        "id": "F067"
+      },
+      "proof": {
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            15,
+            14
+          ],
+          "sha256": "c06abdd19444fbfd86eae33d10b76b193ab5df034d27635f128229b46f62a421"
+        }
+      },
+      "baseline": "Exact search of item art Python / JSON: only coarse-flight-feather mentions in provenance saying archived Wind Crest was NOT this item. Shell Flake and Soot Thread already have exact distinct art and were excluded. No fabricated prior row on proof sheet.",
+      "scope": "12 independent native-16 manual visual candidates only. Exact names, category and first referenced representative family checked against Stage II v0.22 SHA. Shared materials remain shared; no loot, rates, recipes, activation, or superseded archived IDs."
+    },
+    {
+      "study": "frozen_spinneret",
+      "manual": {
+        "family": "F023",
+        "name": "Frozen Spinneret",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "....ddd...ddd...",
+          "...d554ddd45d...",
+          "...d54444345d...",
+          "....d443332d....",
+          "....d543432d....",
+          "....d543432d....",
+          ".....d433322d...",
+          ".....d443322d...",
+          "......d45432dd..",
+          "......d5d3d2d...",
+          "......ddd3ddd...",
+          "........ddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4a7082",
+          "2": "6b91a0",
+          "3": "89afb0",
+          "4": "afc9c6",
+          "5": "e2e0cd",
+          "d": "344555"
+        },
+        "id": "F023"
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "496fb7f378954f022ac721e885dcd9badddade49adf1305d7f7cb9adb55b6492"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Icicle pouch with three short exits; reads tap or organ nozzle at 16.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "hollowice_knot",
+      "manual": {
+        "family": "F024",
+        "name": "Hollowice Knot",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddd....",
+          "....dd5544ddd...",
+          "...d55433332d...",
+          "..d544dddd32d...",
+          "..d543d..d32d...",
+          "..d543d..d32d...",
+          "..d544dddd32d...",
+          "..d444333332d...",
+          "...d4432322dd...",
+          "....d443322d....",
+          ".....dd3322d....",
+          "......ddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "546b82",
+          "2": "6e8f9c",
+          "3": "8fb3b7",
+          "4": "b4d0ca",
+          "5": "d8e1cd",
+          "d": "303f56"
+        },
+        "id": "F024"
+      },
+      "proof": {
+        "after": {
+          "opaque": 106,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "sha256": "d9a977b0d17da18520ee353f8ee797c87d8bf5180ef7d10375c3ed96fda80b5c"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Strong open circular notch distinguishes solid floe below. Tiny looks like pale button, leave suggested only.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "rounded_floe_core",
+      "manual": {
+        "family": "F025",
+        "name": "Rounded Floe Core",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d55444dd...",
+          "....d554434dd...",
+          "...d544333432d..",
+          "..d544333432d...",
+          "..d544333432d...",
+          "..d443344332d...",
+          "...d44344322d...",
+          "...d4343322d....",
+          "....d433322d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4f6f86",
+          "2": "6c8b9f",
+          "3": "90aab4",
+          "4": "b5cac7",
+          "5": "e0ddc7",
+          "d": "344256"
+        },
+        "id": "F025"
+      },
+      "proof": {
+        "after": {
+          "opaque": 101,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            13
+          ],
+          "sha256": "6def35762a8151772c0557545ff69521abecd55eb2cf439bbd13f40cba3af7a0"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Biscuit-shaped solid ice with curved blue layers, can resemble frozen chip. Better when beside hollow knot.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "riverhull_plate",
+      "manual": {
+        "family": "F026",
+        "name": "Riverhull Plate",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "....dddddddd....",
+          "...d5544443dd...",
+          "..d554223433d...",
+          "..d544424233dd..",
+          "..d5444242322d..",
+          "..d5444243222d..",
+          "...d443242322d..",
+          "....d44343222d..",
+          ".....d433322d...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "53675e",
+          "2": "758b77",
+          "3": "99a692",
+          "4": "bbc4a4",
+          "5": "dad3b2",
+          "d": "363d46"
+        },
+        "id": "F026"
+      },
+      "proof": {
+        "after": {
+          "opaque": 100,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "sha256": "ef75302ee575c8548d05765d00564f74963255ae617cc46bf8db652c926110eb"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Lower-profile bronze-green armor-like plate, rhythm of rippled ribs. Native may look shell shield; distinct hue from the core.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "graveglow_cabochon",
+      "manual": {
+        "family": "F041",
+        "name": "Graveglow Cabochon",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".......dddd.....",
+          "......d544dd....",
+          ".....d544432d...",
+          "....d5444332d...",
+          "....d5444332d...",
+          "...d54454332d...",
+          "...d44354432d...",
+          "...d43344322d...",
+          "....d4333322d...",
+          "....d333322d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "574766",
+          "2": "746089",
+          "3": "887fa1",
+          "4": "a998bf",
+          "5": "d5bad3",
+          "d": "322c43"
+        },
+        "id": "F041"
+      },
+      "proof": {
+        "after": {
+          "opaque": 90,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            13
+          ],
+          "sha256": "5bb1bf1eaf76f3f30d4395b01b5e19a1b5cd706d45f836b9965185b2fd46b56f"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Dark purple opaque polished oval with small top highlight. Reads gemstone type.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "cinnabar_quill",
+      "manual": {
+        "family": "F042",
+        "name": "Cinnabar Quill",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...........ddd..",
+          "..........d55d..",
+          ".........d545d..",
+          "........d5433d..",
+          "........d5432d..",
+          ".......d5432d...",
+          ".......d4432d...",
+          "......d5432d....",
+          ".....d5432d.....",
+          ".....d432d......",
+          "....d432d.......",
+          "...d322d........",
+          "...dddd.........",
+          "..ddd...........",
+          "................"
+        ],
+        "palette": {
+          "1": "6e434a",
+          "2": "a65c58",
+          "3": "c57860",
+          "4": "dc986f",
+          "5": "f1c69a",
+          "d": "382934"
+        },
+        "id": "F042"
+      },
+      "proof": {
+        "after": {
+          "opaque": 70,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "sha256": "202c286d8abfd03e681f488f3e19f88746168f7cc699581d650b95e40b8c4dd1"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Warm rusty diagonal long single quill, narrower than coarse feather.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "vesper_glass",
+      "manual": {
+        "family": "F043",
+        "name": "Vesper Glass",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddd....",
+          ".......dd54dd...",
+          "......d54432d...",
+          ".....d544332d...",
+          "....d544332d....",
+          "...d5443332d....",
+          "...d4433332d....",
+          "..d443322dd.....",
+          "..d433222d......",
+          "...dd33222d.....",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4d4564",
+          "2": "676084",
+          "3": "86749a",
+          "4": "a48db1",
+          "5": "c3aac5",
+          "d": "302c40"
+        },
+        "id": "F043"
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            13
+          ],
+          "sha256": "ded493adeafb5e63d7c780fb3a7a46cce076a03b5222a2c74027492a3129083c"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Thin triangular lilac broken glass plane, shape stays angular against cabochon rounded smooth.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "static_nodule",
+      "manual": {
+        "family": "F044",
+        "name": "Static Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......ddd..ddd..",
+          ".....d432dd43d..",
+          "....d44354332d..",
+          "...d443553322d..",
+          "..d443555432dd..",
+          "..d4435543322d..",
+          "..d433443322dd..",
+          "...d33343322d...",
+          "....d3333222d...",
+          "......ddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "65574f",
+          "2": "887052",
+          "3": "a38255",
+          "4": "c5a35e",
+          "5": "e5ce83",
+          "d": "3b343f"
+        },
+        "id": "F044"
+      },
+      "proof": {
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            12
+          ],
+          "sha256": "7f926a141301f27fd700ac66cfd20c5fa1eaf9730603699267e713779d477d4a"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Rough angular ochre node with split bright core. Could read as dull gold ore without tooltip.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "echo_fang",
+      "manual": {
+        "family": "F068",
+        "name": "Echo Fang",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "...dddddd.......",
+          "...d5543dd......",
+          "...d543233d.....",
+          "...d5432332d....",
+          "....d5442332d...",
+          ".....d5444332d..",
+          "......d4433322d.",
+          ".......d443332d.",
+          "........d44332d.",
+          ".........d4432d.",
+          ".........d332d..",
+          ".........d22dd..",
+          "........ddd.....",
+          "................"
+        ],
+        "palette": {
+          "1": "615668",
+          "2": "80757d",
+          "3": "a49a99",
+          "4": "c4b9aa",
+          "5": "e4d9c5",
+          "d": "37343f"
+        },
+        "id": "F068"
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            15,
+            15
+          ],
+          "sha256": "d9ccf40116a9dbdbf23c2e11b9ed2fa3d7f19f940350967ab7c750eadc526640"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Bright hook with dark groove and pointed return; pale ivory tooth distinct from slate/brown fault tooth.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "keystone_nodule",
+      "manual": {
+        "family": "F069",
+        "name": "Keystone Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".....ddddddd....",
+          "....d554444dd...",
+          "...d55544433dd..",
+          "...d553432332d..",
+          "....d44342332d..",
+          "....d44323322d..",
+          ".....d433322d...",
+          "......d3322d....",
+          "......dddddd....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "625556",
+          "2": "807069",
+          "3": "9d8b7c",
+          "4": "bcaa92",
+          "5": "dbccad",
+          "d": "3d353d"
+        },
+        "id": "F069"
+      },
+      "proof": {
+        "after": {
+          "opaque": 78,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            14,
+            12
+          ],
+          "sha256": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Wide stone shoulders step narrowing to short lower edge; may read ordinary tan ore and remains optional.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "scentglass_lens",
+      "manual": {
+        "family": "F073",
+        "name": "Scentglass Lens",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d55444dd...",
+          "....d54d3332dd..",
+          "...d54d333432d..",
+          "...d543354432d..",
+          "...d543444432d..",
+          "...d543443332d..",
+          "....d4433332d...",
+          ".....d433332d...",
+          "......ddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "72545f",
+          "2": "906d72",
+          "3": "a78686",
+          "4": "c3a5a0",
+          "5": "e5c6b3",
+          "d": "42323f"
+        },
+        "id": "F073"
+      },
+      "proof": {
+        "after": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            12
+          ],
+          "sha256": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Rose disk with bevel and offset clear sector. Still medal-like at dark; no claim of ready quality.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "fault_tooth",
+      "manual": {
+        "family": "F072",
+        "name": "Fault Tooth",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d55d...",
+          "........d544d...",
+          "........d5433d..",
+          ".......d54432d..",
+          "......d54432dd..",
+          ".....d544322dd..",
+          ".....d443322d...",
+          "....d443322d....",
+          "...d443322d.....",
+          "...d433322d.....",
+          "....ddddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "625059",
+          "2": "7d6268",
+          "3": "9e7b74",
+          "4": "bd9781",
+          "5": "d9b899",
+          "d": "382f39"
+        },
+        "id": "F072"
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            13
+          ],
+          "sha256": "4073d6a9cef82f01768984fe7be3da2c21a371abdbefb096ef4031e6ded8833e"
+        }
+      },
+      "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
+      "readability": "Tall taper and broader raw sediment base, warmer and taller than curved biological fang.",
+      "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    }
+  ]
+}

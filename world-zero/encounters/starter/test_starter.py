@@ -226,7 +226,7 @@ def test_pack(actual=None):
         assert len(admissions)==len(fixture_rooms()) and all(physical in line for line in admissions)
         assert all(physical in line for line in controls)
         for f in (root/'pair').rglob('*.mcfunction'):
-            peer_commands=[c for c in f.read_text().splitlines() if c.startswith('execute as @a[')]
+            peer_commands=[c for c in f.read_text().splitlines() if c.startswith('execute at @s as @a[')]
             assert len(peer_commands)==1 and life in peer_commands[0] and physical in peer_commands[0]
         cancel=(root/'reconcile.mcfunction').read_text()
         assert all(c.replace('return 0','return run function origins_starter:close') in cancel for c in reject)

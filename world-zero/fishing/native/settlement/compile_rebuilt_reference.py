@@ -310,6 +310,35 @@ public final class PrivateRogueSidestepTrigger {
     return {'rogueTriggerPrivateOfflineTransforms':results,'rogueTransformDescriptorStubOnly':True,
             'rogueTriggerMixinMounted':False,'rogueTriggerMixinLiveTransformed':False}
 
+def aron_transform_review(root,bonds,out,test_cp,java):
+    src=bonds/'root_policy'/'staging'/'aron';config='origins.aron-iron-brace.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server' or len(desc.get('breaks',{}))!=6:
+        raise ValueError('Unexpected Aron staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin','compatibilityLevel':'JAVA_21','server':['AronPostArmorMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected exact Aron Mixin config')
+    stage=root/'aron-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    stub=stage/'PrivateAronDamageHook.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.class_1282;
+import net.minecraft.class_1657;
+public final class PrivateAronDamageHook {
+ public static void head(class_1657 p,class_1282 source){}
+ public static float postArmor(class_1657 p,class_1282 source,float stock){return stock;}
+ public static void finish(class_1657 p,class_1282 source){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(bonds/'root_policy'/'mixin'/'AronPostArmorMixin.java'),str(src/'AronPostArmorTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('exact','missing','extra-return','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.partybond.root.AronPostArmorTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing Aron transform '+mode)
+        receipts[mode]=lines[0]
+    return {'aronPrivateDamageOfflineTransforms':receipts,'aronDescriptorStubOnly':True,'aronNativeDamageObserved':False,'aronMounted':False}
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -389,16 +418,21 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'slatejaw_gible').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'cindervein_larvitar').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
-            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java',
+            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
                         'SignedBergmiteEntitlementReceiptTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
+            eq=HERE.parents[2]/'equipment'/'native'
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java')]
             sources+=sorted((bonds/'root_policy').glob('*.java'))
+            sources+=sorted((bonds/'root_policy'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
             sources+=sorted((bonds/'native_damage'/'mixin').glob('*.java'))
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
@@ -548,6 +582,39 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'captureThrowOfflineTransforms':transformed,
                 'captureThrowTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,capture_pkg+'CaptureThrowWitnessTest'],
                     cwd=root,text=True,timeout=15).strip()})
+            gible='origins.slatejaw.gible.SlatejawNativeGibleLunge'
+            gible_help=rushwater_disassemble(out,gible,'-s')
+            for token in ('PlayerLookup.tracking','PlayPosableAnimationPacket.sendToPlayer','OmniPathNavigation.method_6334',
+                          'OmniPathNavigation.method_6340','class_7.field_12','method_6057','method_8333','method_14190',
+                          'HuntControlSlots.beginEffect','beforeWorldMovement','endWorldTick','getStoreCoordinates','isUncatchable'):
+                if token not in gible_help:raise ValueError('Missing Slatejaw exact native world boundary '+token)
+            if any(token in gible_help for token in ('Event.register:','method_5980','method_5643','startBattle','setVelocity',
+                'executeCommand','giveItem','createEntity','teleport','method_6335')):
+                raise ValueError('Slatejaw Gible accidentally registers or mutates combat, terrain or player')
+            rushwater.update({'slatejawGibleClassSha256':sha((out/'origins/slatejaw/gible/SlatejawNativeGibleLunge.class').read_bytes()),
+                'slatejawGibleMounted':False,'slatejawGibleMotionObserved':False,
+                'slatejawGibleTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.slatejaw.gible.SlatejawLungeWindowTest'],cwd=root,text=True,timeout=20).strip()})
+            dust='origins.cindervein.larvitar.CinderveinNativeLarvitarDust'
+            dust_abi=rushwater_disassemble(out,dust,'-s')
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','END_WORLD_TICK','method_5526','method_5529','method_6032',
+                          'LarvitarDustWindow.before','LarvitarDustWindow.after','PlayerLookup.tracking',
+                          'method_14364','class_2767','pokemon.larvitar.cry','method_37222','method_6059','class_1294.field_5909',
+                          'ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','method_51466'):
+                if token not in dust_abi:raise ValueError('Missing Cindervein exact native defense boundary '+token)
+            if dust_abi.count('Event.register:')!=7 or dust_abi.count('method_37222:')!=1 or any(token in dust_abi for token in (
+                'onInitialize','ServerPlayConnectionEvents.JOIN','method_5643','method_5980','method_6334','setVelocity',
+                'teleport','executeCommand','giveItem','createEntity','startBattle','method_6016','method_6060')):
+                raise ValueError('Cindervein dust introduced an extra gameplay or startup writer')
+            effects=rushwater_disassemble(runtime,'net.minecraft.class_1294','-s').rsplit('  static {};',1)[1].splitlines()
+            slow=next(i for i,line in enumerate(effects) if 'putstatic' in line and 'Field field_5909:' in line)
+            previous=max(i for i,line in enumerate(effects[:slow]) if 'putstatic' in line)
+            if not any(line.strip().endswith('// String slowness') for line in effects[previous+1:slow]):
+                raise ValueError('Cindervein exact native Slowness registry identity changed')
+            rushwater.update({'cinderveinLarvitarClassSha256':sha((out/'origins/cindervein/larvitar/CinderveinNativeLarvitarDust.class').read_bytes()),
+                'cinderveinLarvitarMounted':False,'cinderveinLarvitarNativeStatusObserved':False,
+                'cinderveinLarvitarTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.cindervein.larvitar.LarvitarDustWindowTest'],cwd=root,text=True,timeout=20).strip()})
         ember={}
         if include_root_bond:
             name='origins.ember.refuge.EmberNumelNativeRefuge'
@@ -902,6 +969,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'nativeRetainedWildLossObserverSha256':sha((out/'origins/nativeproof/RetainedWildLossObservation.class').read_bytes()),
                 'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.NativeCaptureInspectionTest'],cwd=root,text=True,timeout=20).strip(),
+                'paidCaptureV2Tests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.nativeproof.PrivatePaidCaptureJournalTest'],cwd=root,text=True,timeout=25).strip(),
+                'paidCaptureV2JournalSha256':sha((out/'origins/nativeproof/PrivatePaidCaptureJournal.class').read_bytes()),
+                'paidCaptureV2OwnershipWasObserved':False,'paidCaptureV2LiveAuthPresent':False,
                 'signedCaptureExclusionNativeEventsObserved':False,
                 'typedSignedCaptureExclusionSha256':sha((out/'origins/population/signed/SignedPopulationCaptureExclusion.class').read_bytes()),
                 'typedSignedNativeCaptureInspectionSha256':sha((out/'origins/nativeproof/NativeCaptureInspection.class').read_bytes()),
@@ -1067,6 +1138,16 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if len(lines)!=1:raise ValueError('Missing exact five-lane loader SAT proof')
             warrior_transform['privatePracticeMountExclusionOffline']=lines[0]
             warrior_transform['privatePracticeMountExclusionLive']=False
+            warrior_transform['equippedProfileFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.EquippedProfileFenceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['equippedProfileNativeReaderCompiled']=True
+            warrior_transform['equippedProfileNativeObserved']=False
+            warrior_transform['swinubNativeSightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSwinubMarkSightTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['swinubNativeSightObserved']=False
+            warrior_transform['aronReservedGuardianChestOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.NativeReservedGuardianChestTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['aronIronBraceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAronIronBraceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform['litwickWicklightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickWicklightTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['litwickNativeDisplayObserved']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

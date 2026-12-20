@@ -40,7 +40,7 @@ final class SwinubScentMark {
     private final int pendingCooldownTicks;
     private final Thread worker=Thread.currentThread();
     private boolean revoked,reading;
-    private int lastTick=-1,readyAt;
+    private int lastTick=-1,lastAcceptedCastTick=-1,readyAt;
     private long sequence=-1;
     private Mark mark;
 
@@ -91,6 +91,8 @@ final class SwinubScentMark {
         if(tick<0||tick<lastTick||tick>Integer.MAX_VALUE-Math.max(160,pendingCooldownTicks))return no(Outcome.INVALID);
         if(event<0||event<=sequence)return no(Outcome.REPLAY);
         lastTick=tick;sequence=event;
+        // Keep the original mark; distinct request serials in its same application tick cannot replace it.
+        if(cast&&tick==lastAcceptedCastTick)return no(Outcome.REPLAY);
         if(mark!=null&&tick>=mark.expiresAt)mark=null;
         Frame a,b;
         reading=true;
@@ -109,7 +111,7 @@ final class SwinubScentMark {
         if(b.eye.distance2(b.contact)>s.range*s.range)return no(Outcome.REFUSED);
         if(cast){
             if(tick<readyAt)return no(Outcome.COOLDOWN);
-            mark=new Mark(b,s,tick+s.ticks);readyAt=tick+pendingCooldownTicks;
+            mark=new Mark(b,s,tick+s.ticks);lastAcceptedCastTick=tick;readyAt=tick+pendingCooldownTicks;
         }
         if(mark==null)return no(Outcome.NO_MARK);
         return new Result(cast?Outcome.MARKED:Outcome.VISIBLE,mark.shape,mark.expiresAt);

@@ -358,9 +358,9 @@ jobs:
           python3 "$S/build_private.py" --loader "$B/loader.jar" --javac "$(command -v javac)" --out "$B/private-guardian-OFF.jar"
           # The direct native NPC probe has a separate Cobblemon/Minecraft ABI classpath.
           javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" \
-            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,WildDropEndObserver}.java \
+            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest,WildDropEndObserver}.java \
             "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat}.java
-          for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest NativeCaptureInspectionTest PrivateCaptureAuditJournalTest; do
+          for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest NativeCaptureInspectionTest PrivateCaptureAuditJournalTest PrivatePaidCaptureJournalTest; do
             java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
           done
           java -cp "$B/classes:$B/loader.jar" origins.nativeproof.CanonicalSeatTest \

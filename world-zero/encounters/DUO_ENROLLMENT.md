@@ -20,10 +20,13 @@ admisión automática.
 
 - `admit(req,now)`: ensayo devuelve created/repeat y mapeo,
   occupied/conflict/stale sin credencial para defectos esperables.
+  Si un integrante conserva un asiento de una sala ordinaria ya vencida
+  en el mismo mundo, lo libera antes de comprobar la disponibilidad;
+  no libera salas activas, de otro mundo ni de otra época del laboratorio.
 - `resolve(ticket=...,world=...,realm=...,epoch=...,revision=...,player=...,now=...)`:
   ambos asientos deben continuar presentes y exactos. Solo la autoridad
   futura puede entregar ese resultado al receptor de pruebas de combate.
-- `revoke(...)`: confirma alcance y revisión del grupo, termina ambos
+- `revoke(...)`: confirma alcance, revisión del grupo y que el evento no preceda la emisión del ticket; termina ambos
   asientos del intento y no toca victorias ni recompensas. El adaptador
   eventual debe revocar también scoreboards de ambos jugadores al salir
   o al reemplazar un grupo, incluyendo desconexiones. No emite comandos
@@ -42,10 +45,14 @@ permanece en 0, sin eventos de victoria ni outbox.
 
 A fixed duo is also a persisted scheduler rule, not just a ticket-lookup
 rule. Both original living roster seats must contribute to qualify a
-guardian victory. If either leaves before journal settlement, the run
-ends and both reservations are freed atomically. A surviving seat's
-early physical return cannot turn the pair into a normal solo clear.
-Historical tickets and witnesses are retained; a known half-live old
-ticket is retired when reopening the enrollment store. An independently
+guardian victory. A member who leaves without their own qualified,
+independent return still abandons both reservations. After the exact
+original member's accepted return, releasing their seat preserves just
+that evidence; their teammate may return on the same frozen attempt even
+after reopening. No old pair grant is reissued and the released player
+cannot act again on the old run. The return-only fixture resolver
+`resolve_return` exposes just the pending original seat, never room
+control, victory, or reward authority. A half-live ticket without the
+original accepted witness is retired on reopening. An independently
 issued higher-revision pair can then re-enroll, and revoking the old
 ticket cannot affect its replacement.

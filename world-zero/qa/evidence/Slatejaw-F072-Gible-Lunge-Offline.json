@@ -1,0 +1,70 @@
+{
+  "archive": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+  "region": "31ed1ae9ca93db8018682e0950bf4673455b567f643afc91c5cbe759fe4b5a0f",
+  "member": "region/r.-2.4.mca",
+  "den": [
+    -775,
+    133,
+    2289
+  ],
+  "sill": [
+    -774,
+    133,
+    2289
+  ],
+  "actualTriggerTread": [
+    -772,
+    134,
+    2291
+  ],
+  "watch": [
+    -766,
+    134,
+    2292
+  ],
+  "retreat": [
+    -750,
+    137,
+    2303
+  ],
+  "retreatDryEdges": 34,
+  "routeFromDenToSillEdges": 1,
+  "exactTuffTreads": 3,
+  "exactAirClearanceCells": 9,
+  "minimumPlayerClearance": 1.6971,
+  "eightLookAndRetreatHeightsVerified": true,
+  "gibleAssetSha256": {
+    "species": "dc95b5aa876778461a678af3725fac995e69ee26fd8fb1c1dd83138cb28f8248",
+    "poser": "2a375f259e2b697dc2d22b5a28114f6efb45e41b9aaa732784101311a8560934",
+    "cry": "43028ce85e01485701e88e8de44597ea8829a8b0eab911af4509f323c7bb4428"
+  },
+  "nativeClientLaunched": false,
+  "geometryOrSiteInstalled": false,
+  "schema": "origins-slatejaw-f072-native-territorial-lunge-offline-v1",
+  "stageIIAgentProposalOnly": true,
+  "nativeClassSha256": "0ddd8e49ae7567be3ff867fd9e8a8a7aa600ccead28d56089413e591e6aee9e5",
+  "strictPinnedTypedCompile": true,
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "independentlyRemappedMinecraft": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f"
+  },
+  "nativeAbi": [
+    "released access widener, 45 classes",
+    "PlayerLookup.tracking",
+    "PlayPosableAnimationPacket.sendToPlayer",
+    "OmniPathNavigation.method_6334",
+    "OmniPathNavigation.method_6340",
+    "class_7.field_12 WALKABLE",
+    "loaded native collision sweep"
+  ],
+  "policyAssertions": 179,
+  "sharedControlAssertions": 63,
+  "nativePublisherWired": false,
+  "controllerArmed": false,
+  "serverLaunched": false,
+  "actualNativeMovementObserved": false,
+  "actualDamageObserved": false,
+  "actualAuthorizedActorObserved": false,
+  "dropOrXpEnabled": false,
+  "terrainVisualHold": true
+}

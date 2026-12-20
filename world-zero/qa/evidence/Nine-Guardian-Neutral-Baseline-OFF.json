@@ -1,0 +1,676 @@
+{
+  "activation": false,
+  "authorization": false,
+  "method": {
+    "EV": 0,
+    "effectiveIV": [
+      0,
+      31
+    ],
+    "nature": "neutral",
+    "pressureTimesTwo": "2 * attack-stat * move-base-power * own-type bonus (1 or 1.5); not damage",
+    "spreadRule": "per-target index only; no doubles damage reduction or target-count multiplier"
+  },
+  "nativeBattleExecuted": false,
+  "rows": [
+    {
+      "defaultFormAbilityOptions": [
+        "oblivious",
+        "snowcloak",
+        "h:thickfat"
+      ],
+      "dungeon": "moraine",
+      "levelGate": 3,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "powdersnow",
+          "pressureTimesTwo": {
+            "iv0": 960,
+            "iv31": 1080
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "allAdjacentFoes"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 800,
+            "iv31": 880
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        }
+      ],
+      "nativeLevel": 5,
+      "neutralStats": {
+        "attack": {
+          "iv0": 10,
+          "iv31": 11
+        },
+        "defence": {
+          "iv0": 9,
+          "iv31": 10
+        },
+        "hp": {
+          "iv0": 20,
+          "iv31": 21
+        },
+        "special_attack": {
+          "iv0": 8,
+          "iv31": 9
+        },
+        "special_defence": {
+          "iv0": 8,
+          "iv31": 9
+        },
+        "speed": {
+          "iv0": 10,
+          "iv31": 11
+        }
+      },
+      "proposalSpecies": "cobblemon:swinub",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 960,
+        "iv31": 1080
+      },
+      "types": [
+        "ice",
+        "ground"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "innerfocus",
+        "icebody",
+        "h:moody"
+      ],
+      "dungeon": "iceglass",
+      "levelGate": 6,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "powdersnow",
+          "pressureTimesTwo": {
+            "iv0": 1560,
+            "iv31": 1800
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "allAdjacentFoes"
+        },
+        {
+          "basePower": 30,
+          "category": "Physical",
+          "move": "astonish",
+          "pressureTimesTwo": {
+            "iv0": 780,
+            "iv31": 900
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "leer",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 8,
+      "neutralStats": {
+        "attack": {
+          "iv0": 13,
+          "iv31": 15
+        },
+        "defence": {
+          "iv0": 13,
+          "iv31": 15
+        },
+        "hp": {
+          "iv0": 26,
+          "iv31": 28
+        },
+        "special_attack": {
+          "iv0": 13,
+          "iv31": 15
+        },
+        "special_defence": {
+          "iv0": 13,
+          "iv31": 15
+        },
+        "speed": {
+          "iv0": 13,
+          "iv31": 15
+        }
+      },
+      "proposalSpecies": "cobblemon:snorunt",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 1560,
+        "iv31": 1800
+      },
+      "types": [
+        "ice"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "innerfocus",
+        "keeneye",
+        "h:pickpocket"
+      ],
+      "dungeon": "whiteout",
+      "levelGate": 10,
+      "minimumParticipants": 2,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "scratch",
+          "pressureTimesTwo": {
+            "iv0": 1920,
+            "iv31": 2160
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "leer",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 10,
+      "neutralStats": {
+        "attack": {
+          "iv0": 24,
+          "iv31": 27
+        },
+        "defence": {
+          "iv0": 16,
+          "iv31": 19
+        },
+        "hp": {
+          "iv0": 31,
+          "iv31": 34
+        },
+        "special_attack": {
+          "iv0": 12,
+          "iv31": 15
+        },
+        "special_defence": {
+          "iv0": 20,
+          "iv31": 23
+        },
+        "speed": {
+          "iv0": 28,
+          "iv31": 31
+        }
+      },
+      "proposalSpecies": "cobblemon:sneasel",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 1920,
+        "iv31": 2160
+      },
+      "types": [
+        "dark",
+        "ice"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "waterabsorb",
+        "damp",
+        "h:swiftswim"
+      ],
+      "dungeon": "reedglass",
+      "levelGate": 3,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "watergun",
+          "pressureTimesTwo": {
+            "iv0": 1080,
+            "iv31": 1200
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "normal"
+        }
+      ],
+      "nativeLevel": 5,
+      "neutralStats": {
+        "attack": {
+          "iv0": 10,
+          "iv31": 11
+        },
+        "defence": {
+          "iv0": 9,
+          "iv31": 10
+        },
+        "hp": {
+          "iv0": 19,
+          "iv31": 20
+        },
+        "special_attack": {
+          "iv0": 9,
+          "iv31": 10
+        },
+        "special_defence": {
+          "iv0": 9,
+          "iv31": 10
+        },
+        "speed": {
+          "iv0": 14,
+          "iv31": 15
+        }
+      },
+      "proposalSpecies": "cobblemon:poliwag",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 1080,
+        "iv31": 1200
+      },
+      "types": [
+        "water"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "magnetpull",
+        "sturdy",
+        "h:analytic"
+      ],
+      "dungeon": "fulgar",
+      "levelGate": 6,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "thundershock",
+          "pressureTimesTwo": {
+            "iv0": 2400,
+            "iv31": 2640
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "normal"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 800,
+            "iv31": 1040
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        }
+      ],
+      "nativeLevel": 8,
+      "neutralStats": {
+        "attack": {
+          "iv0": 10,
+          "iv31": 13
+        },
+        "defence": {
+          "iv0": 16,
+          "iv31": 18
+        },
+        "hp": {
+          "iv0": 22,
+          "iv31": 24
+        },
+        "special_attack": {
+          "iv0": 20,
+          "iv31": 22
+        },
+        "special_defence": {
+          "iv0": 13,
+          "iv31": 16
+        },
+        "speed": {
+          "iv0": 12,
+          "iv31": 14
+        }
+      },
+      "proposalSpecies": "cobblemon:magnemite",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 2400,
+        "iv31": 2640
+      },
+      "types": [
+        "electric",
+        "steel"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "rivalry",
+        "intimidate",
+        "h:guts"
+      ],
+      "dungeon": "thunderhead",
+      "levelGate": 10,
+      "minimumParticipants": 2,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "thundershock",
+          "pressureTimesTwo": {
+            "iv0": 2880,
+            "iv31": 3240
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "normal"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 2320,
+            "iv31": 2560
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "leer",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 10,
+      "neutralStats": {
+        "attack": {
+          "iv0": 29,
+          "iv31": 32
+        },
+        "defence": {
+          "iv0": 20,
+          "iv31": 23
+        },
+        "hp": {
+          "iv0": 36,
+          "iv31": 39
+        },
+        "special_attack": {
+          "iv0": 24,
+          "iv31": 27
+        },
+        "special_defence": {
+          "iv0": 20,
+          "iv31": 23
+        },
+        "speed": {
+          "iv0": 19,
+          "iv31": 22
+        }
+      },
+      "proposalSpecies": "cobblemon:luxray",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 2880,
+        "iv31": 3240
+      },
+      "types": [
+        "electric"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "oblivious",
+        "simple",
+        "h:owntempo"
+      ],
+      "dungeon": "cinderline",
+      "levelGate": 3,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "ember",
+          "pressureTimesTwo": {
+            "iv0": 1320,
+            "iv31": 1560
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "normal"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 880,
+            "iv31": 960
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "growl",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 5,
+      "neutralStats": {
+        "attack": {
+          "iv0": 11,
+          "iv31": 12
+        },
+        "defence": {
+          "iv0": 9,
+          "iv31": 10
+        },
+        "hp": {
+          "iv0": 21,
+          "iv31": 22
+        },
+        "special_attack": {
+          "iv0": 11,
+          "iv31": 13
+        },
+        "special_defence": {
+          "iv0": 9,
+          "iv31": 11
+        },
+        "speed": {
+          "iv0": 8,
+          "iv31": 10
+        }
+      },
+      "proposalSpecies": "cobblemon:numel",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 1320,
+        "iv31": 1560
+      },
+      "types": [
+        "fire",
+        "ground"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "lightningrod",
+        "rockhead",
+        "h:reckless"
+      ],
+      "dungeon": "blackglass",
+      "levelGate": 6,
+      "minimumParticipants": 1,
+      "moveLanes": [
+        {
+          "basePower": 50,
+          "category": "Physical",
+          "move": "smackdown",
+          "pressureTimesTwo": {
+            "iv0": 2700,
+            "iv31": 3150
+          },
+          "relevantStat": "attack",
+          "stab": true,
+          "target": "normal"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 1440,
+            "iv31": 1680
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "tailwhip",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 8,
+      "neutralStats": {
+        "attack": {
+          "iv0": 18,
+          "iv31": 21
+        },
+        "defence": {
+          "iv0": 20,
+          "iv31": 22
+        },
+        "hp": {
+          "iv0": 30,
+          "iv31": 33
+        },
+        "special_attack": {
+          "iv0": 9,
+          "iv31": 12
+        },
+        "special_defence": {
+          "iv0": 9,
+          "iv31": 12
+        },
+        "speed": {
+          "iv0": 9,
+          "iv31": 11
+        }
+      },
+      "proposalSpecies": "cobblemon:rhyhorn",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 2700,
+        "iv31": 3150
+      },
+      "types": [
+        "ground",
+        "rock"
+      ]
+    },
+    {
+      "defaultFormAbilityOptions": [
+        "magmaarmor",
+        "solidrock",
+        "h:angerpoint"
+      ],
+      "dungeon": "ashencrown",
+      "levelGate": 10,
+      "minimumParticipants": 2,
+      "moveLanes": [
+        {
+          "basePower": 40,
+          "category": "Special",
+          "move": "ember",
+          "pressureTimesTwo": {
+            "iv0": 3120,
+            "iv31": 3480
+          },
+          "relevantStat": "special_attack",
+          "stab": true,
+          "target": "normal"
+        },
+        {
+          "basePower": 40,
+          "category": "Physical",
+          "move": "tackle",
+          "pressureTimesTwo": {
+            "iv0": 2000,
+            "iv31": 2240
+          },
+          "relevantStat": "attack",
+          "stab": false,
+          "target": "normal"
+        },
+        {
+          "category": "Status",
+          "move": "growl",
+          "statusOnly": true
+        }
+      ],
+      "nativeLevel": 10,
+      "neutralStats": {
+        "attack": {
+          "iv0": 25,
+          "iv31": 28
+        },
+        "defence": {
+          "iv0": 19,
+          "iv31": 22
+        },
+        "hp": {
+          "iv0": 34,
+          "iv31": 37
+        },
+        "special_attack": {
+          "iv0": 26,
+          "iv31": 29
+        },
+        "special_defence": {
+          "iv0": 20,
+          "iv31": 23
+        },
+        "speed": {
+          "iv0": 13,
+          "iv31": 16
+        }
+      },
+      "proposalSpecies": "cobblemon:camerupt",
+      "topNeutralPressureTimesTwo": {
+        "iv0": 3120,
+        "iv31": 3480
+      },
+      "types": [
+        "fire",
+        "ground"
+      ]
+    }
+  ],
+  "schema": "origins/dormant-guardian-neutral-baseline/1",
+  "source": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "defaultStatProviderClassSha256": "544b394adfdb84eadfd4cf1e67f80808878d96db601f4c5f18c4d5d66df6770c",
+    "milestones": "c3e34b1998a240c10678b541c9b17ee4c5f73a14936c2f19f066ef10e20dc3ce",
+    "showdownMovesSha256": "2eddea9a4e4b5fd9e0d57ec264ea3c45d17c717207aa0ab7daad2472473811f2",
+    "stageII": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "Unbound F046 exact original design: unobstructed grey-fabric wrist bracer and ONE bevel rectangular stone plate; literally no spikes or modern boxing gloves. Previously authored 3 raised caps merged into a noncanonical concept and remain held. Geometry QA only; new model still can resemble a stone rectangle at 16, fold and wrist hole are clearer at held scale. Original icon unchanged; artwork changes optional and separate.",
+  "baseSourcePath": "world-zero/art/quarry_knuckles/manual_source.json",
+  "baseSourceSHA256": "e09dc158ee82b7f86ff2399641696a78ab245924a2209c6f5de962bfedce78c5",
+  "proof": {
+    "componentCuboids": [
+      20
+    ],
+    "openClothCuffWitnessPoints": 27,
+    "continuousBeveledFaceWitnessPoints": 48,
+    "workingBracedGripVerified": false,
+    "schema": "origins/quarry-knuckles-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "2e78cd0dfce4394842512671cbc6f038f7d3f2791ebf3d720bcabd643289de69",
+    "spriteRGBA": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f",
+    "uvFacesVerified": 120
+  },
+  "reviewFiles": [
+    "world-zero/art/quarry_knuckles_held_v3/manual_source.json",
+    "world-zero/art/quarry_knuckles_held_v3/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": [
+      "fe42ad4051307872b512d8c7657d26490fed15c298c312ccd65f4fbf8e46292a"
+    ],
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": [
+      "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+    ]
+  }
+}

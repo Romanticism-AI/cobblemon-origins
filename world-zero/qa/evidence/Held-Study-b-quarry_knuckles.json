@@ -30,5 +30,6 @@
     "codecModelFiles": [
       "quarry_knuckles.json"
     ]
-  }
+  },
+  "conceptDecision": "HOLD: prior geometry/pose comparison diverges from exact canonical visual description. Separate unmounted V3 restores canonical form."
 }

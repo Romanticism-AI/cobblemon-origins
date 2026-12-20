@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from reward_mailbox import Mailbox
+from ownership_gate import OwnershipGate, OwnershipProof
 from scheduler import Participant, Proof, Scheduler, catalog
 from test_encounters import visit_fixture
 
@@ -128,6 +129,61 @@ class RewardMailbox(unittest.TestCase):
         self.assertEqual(inbox.mail('A',other),())
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox WHERE run=? AND delivery IS NULL',
                                           (pending,)).fetchone(),(2,))
+
+    def test_legacy_incomplete_terminal_lineage_never_delivers_pending_receipts(self):
+        # Reach Whiteout through actual earned L3 and L6 fixture milestones.
+        party=PARTY[:2]
+        visit_fixture(self.s,'moraine',W,party,10)
+        visit_fixture(self.s,'iceglass',W,party,20)
+        rule='fixture:alpha-v1'
+        run=self.begin('whiteout',30,rule=rule,group=party)
+        self.assertEqual(self.s.record(Proof('sealed-ritual',run,'A','egg','server-ritual',36,
+                                             participants=('A','B')),W,36),'advanced')
+        self.assertEqual(self.exit(run,'B',37),'return-witnessed')
+        self.assertEqual(self.exit(run,'A',38),'complete')
+        good=self.s.db.execute('SELECT native_entity,native_bound_at,return_opened_at,observed,expires FROM runs WHERE id=?',
+                               (run,)).fetchone()
+        rows=self.s.db.execute('SELECT id FROM outbox WHERE run=? ORDER BY id',(run,)).fetchall()
+        lease=self.s.claim(38,45)
+        self.assertIsNotNone(lease)
+        fields=('native_entity','native_bound_at','return_opened_at','observed','expires')
+        for column,bad in zip(fields,(None,29,None,131,38)):
+            with self.subTest(column=column):
+                with self.s.db:self.s.db.execute(f'UPDATE runs SET {column}=? WHERE id=?',(bad,run))
+                other=self.open()
+                try:
+                    self.assertIsNone(other.claim(40,44))
+                    self.assertFalse(other.acknowledge(lease,'fixture:not-earned',now=40))
+                    proof=OwnershipProof('fixture:attempt',W,'articuno','fixture:birds',run,'sealed-ritual',rule)
+                    self.assertEqual(OwnershipGate(other,{(W,'articuno',rule)}).claim(proof),'rejected')
+                    inbox=Mailbox(other,ALPHA,fixture=True)
+                    self.assertEqual(inbox.dispatch(50),())
+                    self.assertEqual(inbox.mail('A',W),())
+                    self.assertEqual(other.db.execute('SELECT id FROM outbox WHERE run=? AND delivery IS NULL ORDER BY id',
+                                                       (run,)).fetchall(),rows)
+                finally:other.close()
+                with self.s.db:self.s.db.execute(f'UPDATE runs SET {column}=? WHERE id=?',
+                                                 (good[fields.index(column)],run))
+        for collision in (run+'-win',run+'-return-A'):
+            with self.subTest(egg_evidence_collision=collision):
+                with self.s.db:self.s.db.execute('UPDATE egg_seals SET event=? WHERE run=?',(collision,run))
+                other=self.open()
+                try:
+                    inbox=Mailbox(other,ALPHA,fixture=True)
+                    if collision.endswith('-win'):
+                        self.assertIsNone(other.claim(50,60))
+                        self.assertEqual(inbox.dispatch(50),())
+                    else:
+                        # This worker’s own personal return cannot double
+                        # as the faction ritual witness.
+                        self.assertFalse(other.acknowledge(lease,'fixture:not-earned',now=40))
+                finally:other.close()
+                with self.s.db:self.s.db.execute('UPDATE egg_seals SET event=? WHERE run=?',('sealed-ritual',run))
+        self.assertEqual(OwnershipGate(self.s,{(W,'articuno',rule)}).claim(proof),'settled')
+        self.assertEqual({m.receipt for m in Mailbox(self.s,ALPHA,fixture=True).dispatch(50)},
+                         {row[0] for row in rows})
+        self.assertEqual(Mailbox(self.s,ALPHA,fixture=True).dispatch(50),())
+
 
     def test_alpha_mail_requires_separate_egg_and_personal_return(self):
         party=PARTY[:2]

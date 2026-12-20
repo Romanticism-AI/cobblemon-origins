@@ -1,0 +1,838 @@
+{
+  "schema": "origins/canonical-inventory-alternatives/1",
+  "unbound": true,
+  "studies": [
+    {
+      "study": "early-F002-16",
+      "manual": {
+        "id": "F002",
+        "name": "Lullaby Microphone",
+        "rows": [
+          "................",
+          ".......dddd.....",
+          "......dHWWMd....",
+          ".....dHMMMHHd...",
+          ".....dHhHhMHd...",
+          ".....dHMMMHHdd..",
+          ".....dHhHhMHdSd.",
+          "....ds.dHHMdsd..",
+          "....dSd.dddsd...",
+          ".....dSSSsSd....",
+          "......daBdd.....",
+          ".....dBBbd......",
+          "....dBBbd.......",
+          "....dBbddd......",
+          "...ddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "35283a",
+          "m": "514553",
+          "M": "786b70",
+          "h": "b8a69d",
+          "H": "e0cbbb",
+          "W": "f0ded0",
+          "s": "9e5974",
+          "S": "ca7892",
+          "b": "694656",
+          "B": "8b607b",
+          "a": "b48763"
+        }
+      },
+      "proof": {
+        "before": {
+          "pixels": 290,
+          "components": 1,
+          "bbox": [
+            9,
+            2,
+            30,
+            31
+          ],
+          "rawSha256": "3c9a54dfd2b7f4074904bbaed936b9b099c1e6cd4cab29184eec53676d411d78"
+        },
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            15,
+            15
+          ],
+          "sha256": "e7f1e93cdce6477e8de085ec0340d5863dcf1cfe7dcc7bc1b37238b19893af19"
+        }
+      },
+      "scope": "Unbound artwork only. Genuine hand32 Windward Mantle and hand16 Lullaby/Mindcrest. No exact roles, names or runtime selectors changed. Matching stock spyglass, leather chestplate, and mace only private QA."
+    },
+    {
+      "study": "early-F004-32",
+      "manual": {
+        "id": "F004",
+        "name": "Windward Mantle",
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          ".........ddddd..ddddd...........",
+          ".......ddcCCcddddcCcdd..........",
+          ".....ddchhPcddddcPhhdd..........",
+          "....dhhPhPPd..dhPPhPdd..........",
+          "...dhPPhPPDd..dPGhPPhd..........",
+          "...dPPPPhPdd..dPPGPPPhd.........",
+          "..dPPGGhPPDd..dPhPPGGdd.........",
+          "..dPPGhPhPDd..dPGGGhPPdd........",
+          "..dPGGGPGPDd..dPGhGGGGd.........",
+          "...dPGhPGPDd...dPGPGGgdd........",
+          "...dPGPGPGPDd...dPGGGGGdd.......",
+          "...dGGGPGGPDd....dGGGGgGd.......",
+          "...dGPGgGGGDd....dGPGGggd.......",
+          "...dGGGGgGGDd....dPGGGGgdd......",
+          "....dGGgGGGDd.....dGGgGGgGd.....",
+          "....dGgGgGGDd.....dGGgGGGgd.....",
+          "....dGGgGGGDd.....dGGGGgGgd.....",
+          ".....dGGgGdDd......dGgGGgGgd....",
+          ".....dGgGgdDdd......dGGgGGgd....",
+          "......dGGgGddd........dGgGgGd...",
+          ".......dGgGddd..........dGgGGd..",
+          ".......dGgd..............dGGgd..",
+          "........ddd...............dGgd..",
+          ".........................ddd....",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "2e313e",
+          "D": "414755",
+          "g": "4b6569",
+          "G": "628186",
+          "p": "70949a",
+          "P": "8bacac",
+          "h": "b4c9c0",
+          "B": "6c554c",
+          "c": "a28867",
+          "C": "c9a773",
+          "w": "d9c3a1"
+        }
+      },
+      "proof": {
+        "before": {
+          "pixels": 99,
+          "components": 1,
+          "bbox": [
+            1,
+            2,
+            13,
+            14
+          ],
+          "rawSha256": "debec65bd93d2340f8d3b937c63dd99f9488bd21f916644eae9c0f095953aa2b"
+        },
+        "after": {
+          "opaque": 378,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            30,
+            28
+          ],
+          "sha256": "60e605c72f2c44ef1c917b27325ee9d095f7e5113205c2002d6be52e6fad4814"
+        }
+      },
+      "scope": "Unbound artwork only. Genuine hand32 Windward Mantle and hand16 Lullaby/Mindcrest. No exact roles, names or runtime selectors changed. Matching stock spyglass, leather chestplate, and mace only private QA."
+    },
+    {
+      "study": "early-F005-16",
+      "manual": {
+        "id": "F005",
+        "name": "Mindcrest Staff",
+        "rows": [
+          "................",
+          ".........ddddd..",
+          "........dwcwcdd.",
+          ".......dcw..Gcd.",
+          ".......dB.P.Gwd.",
+          ".......dc.P.Gcd.",
+          "........dcGGwcd.",
+          "........ddBGdd..",
+          ".......dccbd....",
+          "......dcBbd.....",
+          ".....dcBbd......",
+          "....dcBbd.......",
+          "...dcBbd........",
+          "..dcBdd.........",
+          "..dddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "35283a",
+          "D": "4a4555",
+          "b": "6c504d",
+          "B": "9b7254",
+          "c": "c29664",
+          "w": "dfbd8c",
+          "G": "74848b",
+          "g": "53656f",
+          "p": "837888",
+          "P": "a293a4",
+          "m": "5f697d"
+        }
+      },
+      "proof": {
+        "before": {
+          "pixels": 63,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "rawSha256": "4c27d5be5aaa411c52a2a9fbfa7422a5b121b1466573567573f660ba19922fe0"
+        },
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "sha256": "2e96cde85e65f295d241bd02d1a8966011e539e2e624f3f3b36a4208b81869b7"
+        }
+      },
+      "scope": "Unbound artwork only. Genuine hand32 Windward Mantle and hand16 Lullaby/Mindcrest. No exact roles, names or runtime selectors changed. Matching stock spyglass, leather chestplate, and mace only private QA."
+    },
+    {
+      "study": "recheck-F018-32",
+      "manual": {
+        "id": "F018",
+        "name": "Concord Prism",
+        "rows": [
+          "................................",
+          "................................",
+          "..............dddd..............",
+          ".............dwLLdd.............",
+          "............dwLLGdd.............",
+          "...........dLwLGqdd.............",
+          "..........dLwLgqGdd.............",
+          "....dd....dwwLgGrGd....dd.......",
+          "....dhd..dwLLgGrGGdd..dhd.......",
+          "...dShd..dLLggRrGqdd..dhSd......",
+          "...dSMd..dLgGGGRrGd..dMSd.......",
+          "...dSMd..dLGGGGgrGd..dMSd.......",
+          "...dSMd...dLGggrGGd...dMSd......",
+          "...dSMd...dLgGgrGqd...dMSd......",
+          "...dSMd....dLgGrGGd....dMSd.....",
+          "...dSMd....dLgRqGd....dMSd......",
+          "....dSMd....dgrGdd....dMSd......",
+          "....dSMd....dqGd.....dMSd.......",
+          ".....dSMd...dGd.....dMSd........",
+          ".....dSSMd..ddd....dMSSd........",
+          "......dSMd..dhMd...dMSd.........",
+          "......dSSMddhMMdddMSSd..........",
+          ".......dSSShMMMMMMSSd...........",
+          "........dSSShMMSSSSd............",
+          "..........ddSSMMSSdd............",
+          "............dmSMMSd.............",
+          ".............dMMSd..............",
+          ".............dSMmd..............",
+          ".............dMMmd..............",
+          "..............ddd...............",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "2c293a",
+          "m": "475565",
+          "M": "617686",
+          "S": "8c9da2",
+          "h": "b7c6bd",
+          "q": "586b6b",
+          "G": "829f93",
+          "g": "a1bc9e",
+          "L": "c8d6ae",
+          "w": "e1e6c7",
+          "r": "8a474a",
+          "R": "b66b63"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "e2f7f40e117054494e5c7e2d585576cd9e8ed1988ef64c95a5271a3ce429e559"
+        },
+        "after": {
+          "opaque": 323,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            27,
+            30
+          ],
+          "sha256": "01dfd8a07235847e4fab94022d167d68272be44881cf0c0b4815f459c976abe7"
+        }
+      },
+      "scope": "Exact Stage II v0.22 original visual concepts only. Native 32 sheets independently keyed; projection column manually resamples for readability QA; optional alternative hand-keyed 16 for explicit Concord discipline. No composite model selector, approval, or in-game asset changes."
+    },
+    {
+      "study": "recheck-F077-32",
+      "manual": {
+        "id": "F077",
+        "name": "Brine Sifter",
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          ".........ddddddddd..............",
+          ".......ddwwiiwwwddd.............",
+          ".....ddhwwwGhGwwwddd............",
+          "....dwhwGgGgGgGwwwddd...........",
+          "...dwihGgGgGgGgGhwRddd..........",
+          "...dwhGgGgGgGgGgGwhRddd.........",
+          "...dwhgGgGgGgGgGgGwhRddd........",
+          "...dwwGgGgGgGgGgGgGhwhddd.......",
+          "...dwwhGgGgGgGgGgGgGhiwTddd.....",
+          "...dwhhwhGgGgGgGgGgGhiihdd......",
+          "...dTwwhhhwhGgGgGgGGwhhTd.......",
+          "...dTwhwhhhhhhGhGhGwhhTTd.......",
+          "...dTwhhhhwRhhwhwhwwhTTd........",
+          "....dTThhhwRhwhhiwwhTTdd........",
+          ".....dTTThhhwRhhhwhTTTdd........",
+          "......ddTTThhhwRhhhTTTddd.......",
+          "........ddddTTThhThTTddBddd.....",
+          "............ddTTTTTTTTddB..dBd..",
+          "...............dddddd..dB..dBd..",
+          "......................dB..dBd...",
+          "......................dB.dBddd..",
+          "......................dBBdd.....",
+          ".......................ddd......",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "35313a",
+          "t": "706566",
+          "T": "a49989",
+          "h": "c9c1aa",
+          "w": "e3dec3",
+          "i": "f0ebd4",
+          "G": "81968f",
+          "g": "5c716f",
+          "r": "956e7d",
+          "R": "bf8a94",
+          "B": "926a51"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 350,
+          "components": 1,
+          "bbox": [
+            3,
+            4,
+            28,
+            28
+          ],
+          "sha256": "ece1499c81090a5287b167643f3742e66f05dfe194503210cafd55adffd7061d"
+        },
+        "after": {
+          "opaque": 371,
+          "components": 1,
+          "bbox": [
+            3,
+            4,
+            30,
+            27
+          ],
+          "sha256": "f8b29379c0f6c8bb5964ea2e80a7d52af3fa9fb3b36a2d0a0f05f6af5ad75476"
+        }
+      },
+      "scope": "Exact Stage II v0.22 original visual concepts only. Native 32 sheets independently keyed; projection column manually resamples for readability QA; optional alternative hand-keyed 16 for explicit Concord discipline. No composite model selector, approval, or in-game asset changes."
+    },
+    {
+      "study": "recheck-F043-32",
+      "manual": {
+        "id": "F043",
+        "name": "Smokeglass Globe",
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "............dddddddd............",
+          "..........ddHhHhHMMddd..........",
+          "........ddHhhHhKHhHMddd.........",
+          ".......dMHhHhKKKMhHMMMd.........",
+          "......dMHhHhMKsMHhHMqMd.........",
+          ".....dMHhHhMsKsMHMHMMqMd........",
+          ".....dHMhHhMsKsMmHqMHMMqd.......",
+          "....dMMhHhMsKsMmHqMHqMMd........",
+          "....dMHhHhMMsKsMHqMHqMMqd.......",
+          "....dMhHhHMMsKsMMqMVqqMMd.......",
+          "....dMHhMHMMsKsMMqMVVqMMd.......",
+          "....dKMMHMqvMsKsMMqVVqMMKd......",
+          "....dKKMMMqVMsKsMMqVvqMKKd......",
+          "....dKsKMMqVVqsKMqqqMMKsKd......",
+          "....dKsKsMMqVqsKMqMMKsKsKd......",
+          ".....dKsKsMMqVqKsMMKsKsKd.......",
+          ".....dKsKsMMqqKsMMKsKsKd........",
+          "......dKssKsMMqKMKsKsKd.........",
+          ".......dKssKsMMKsKsKd...........",
+          "........dMKsKsKKsKsKd...........",
+          ".........ddKsKsKsKdd............",
+          "..........dKsKKsKd..............",
+          "..........dBBbBBbd..............",
+          "...........ddbbbdd..............",
+          ".............dddd...............",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "2b2534",
+          "m": "4b4353",
+          "M": "716675",
+          "H": "a296a0",
+          "h": "c8bac0",
+          "v": "8e7396",
+          "V": "b188b0",
+          "q": "625570",
+          "K": "38333e",
+          "s": "5a5260",
+          "b": "73605f",
+          "B": "9a7e73"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 114,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "sha256": "e8f12b9e7415fef13e51114869cbb62760411090c18edc9204f991617a737232"
+        },
+        "after": {
+          "opaque": 399,
+          "components": 1,
+          "bbox": [
+            4,
+            3,
+            26,
+            28
+          ],
+          "sha256": "c64b5f6c34bb5ffcec7b82473d4ee3fd75c1c7bcc3b18b094fa1bc992f336a91"
+        }
+      },
+      "scope": "Exact Stage II v0.22 original visual concepts only. Native 32 sheets independently keyed; projection column manually resamples for readability QA; optional alternative hand-keyed 16 for explicit Concord discipline. No composite model selector, approval, or in-game asset changes."
+    },
+    {
+      "study": "recheck-F018-16",
+      "manual": {
+        "id": "F018",
+        "name": "Concord Prism",
+        "palette": {
+          "d": "393746",
+          "m": "637884",
+          "s": "93a9ad",
+          "h": "c9d6ca",
+          "G": "7b9888",
+          "g": "a0b79b",
+          "l": "e0e5be",
+          "r": "a3615d",
+          "R": "c98873"
+        },
+        "rows": [
+          "................",
+          ".......dd.......",
+          "......dlgdd.....",
+          ".....dlggGd.....",
+          ".....dlgrGd.....",
+          ".dd..dlgRGd..dd.",
+          ".dsd..dgRd..dsd.",
+          ".dmd..dgRd..dmd.",
+          ".dmd...dd...dmd.",
+          ".dmsd..dd..dsmd.",
+          "..dmsdddddsmd...",
+          "...dmsmmmsmd....",
+          "....ddmmmdd.....",
+          "......dmd.......",
+          "......ddd.......",
+          "................"
+        ]
+      },
+      "proof": {
+        "before": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "e2f7f40e117054494e5c7e2d585576cd9e8ed1988ef64c95a5271a3ce429e559"
+        },
+        "after": {
+          "opaque": 100,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "sha256": "0dd7725a3995bf09ceea56b2029dcdef29720df8f9d929777b72ba39d4685f41"
+        }
+      },
+      "scope": "Exact Stage II v0.22 original visual concepts only. Native 32 sheets independently keyed; projection column manually resamples for readability QA; optional alternative hand-keyed 16 for explicit Concord discipline. No composite model selector, approval, or in-game asset changes."
+    },
+    {
+      "study": "relic-F049-16",
+      "manual": {
+        "id": "F049",
+        "name": "Spore Mortar",
+        "rows": [
+          "................",
+          "................",
+          "....ddddddd.....",
+          "...dTTGGGTTd....",
+          "..dTBgGlGgBTd...",
+          "..dTgGlGgGTBd...",
+          "..dBTTBTTTBBdd..",
+          "..dBBTdBBbBdd...",
+          "..dBTBBBBbBdhVd.",
+          "..dBTBBbBbBdhVd.",
+          "..dBBBBBBbBdVVd.",
+          "...dBBbBBBbdvVd.",
+          "...dBBbBbBBdVd..",
+          "....ddddddddd...",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "2c2e40",
+          "b": "394d60",
+          "B": "5d7480",
+          "T": "82999a",
+          "g": "385c53",
+          "G": "78967a",
+          "l": "a8b299",
+          "v": "775279",
+          "V": "b086a8",
+          "h": "d8b4cc"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 102,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            13
+          ],
+          "sha256": "f86d9b905af461f7dc0847e9b6290b879a95fe5301637b0e4b9b0d000ecae911"
+        },
+        "after": {
+          "opaque": 132,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "28777809daf475fc5437c13a3a2bbf6740f679d713064eaa45bd078424c850f4"
+        }
+      },
+      "scope": "Unbound inked raster studies with authentic stock bowl and lantern comparison in actual 1.21.1 reference jar; original source variants remain unchanged. No selector or native client approval."
+    },
+    {
+      "study": "relic-F057-32",
+      "manual": {
+        "id": "F057",
+        "name": "Silt Gill Censer",
+        "rows": [
+          "................................",
+          "................................",
+          "..............ddd...............",
+          ".............dShSd..............",
+          ".............ds.Sd..............",
+          "..............dSd...............",
+          ".............ds.Sd..............",
+          ".............dSdSd..............",
+          "..............dSd...............",
+          ".............dthhd..............",
+          "............ddlhldd.............",
+          "..........ddGLlllLGdd...........",
+          "........ddhGlLGlllLhdd..........",
+          ".......dBhLGlllLGllLBd..........",
+          "......dhBLlGlGLlGLlLBdd.........",
+          ".....dBhhhhBhhhBhhhhBTd.........",
+          ".....dThTddTddTddTddTBd.........",
+          ".....dBhTdgTdgTdgTdgTBd.........",
+          ".....dTBtdgTdgTdgTdgTBd.........",
+          ".....dBBTddTddTddTddTBd.........",
+          ".....dThBTTBTBTTBTBBBTd.........",
+          "......dBhhTBBTBTBhhBTd..........",
+          ".......dTBpBTTBTTBpBTd..........",
+          "........dBBBBhhBBhBBd...........",
+          ".........ddBBhhBBBdd............",
+          "...........ddddddddd............",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "302932",
+          "t": "67483c",
+          "T": "96664b",
+          "B": "b9875c",
+          "h": "d9ae7b",
+          "p": "e7c291",
+          "g": "324e50",
+          "G": "4e6f62",
+          "l": "7f9570",
+          "L": "a8ae79",
+          "s": "4f555c",
+          "S": "7f8987"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            15
+          ],
+          "sha256": "ca2e2d6cd83a8e7daf1847b5325aa99712f45c685a13c4a529a64d1223d5a128"
+        },
+        "after": {
+          "opaque": 268,
+          "components": 1,
+          "bbox": [
+            5,
+            2,
+            23,
+            26
+          ],
+          "sha256": "ef826825d0308cf647218144318c0c12834f3e82ab93ba8591941b616a10d0c9"
+        }
+      },
+      "scope": "Unbound inked raster studies with authentic stock bowl and lantern comparison in actual 1.21.1 reference jar; original source variants remain unchanged. No selector or native client approval."
+    },
+    {
+      "study": "melee-F046-16",
+      "manual": {
+        "id": "F046",
+        "name": "Quarry Knuckles",
+        "rows": [
+          "................",
+          "................",
+          ".....ddddddd....",
+          "....dhhhhhhdd...",
+          "...dhSSSSSShd...",
+          "...dSSgGGGGSd...",
+          "...dSGGGSSGSd...",
+          "...dSGGSSGGSd...",
+          "...dSGGGGGGSd...",
+          "....dddddddd....",
+          "....dLBLLBdd....",
+          "....dBLB..LBd...",
+          ".....dLb..BBd...",
+          ".....dbLBBbd....",
+          "......dddddd....",
+          "................"
+        ],
+        "palette": {
+          "d": "342d39",
+          "g": "595967",
+          "G": "757b88",
+          "S": "969da7",
+          "h": "c6c7c2",
+          "b": "555260",
+          "B": "82808d",
+          "L": "a8a5ac",
+          "m": "a48978"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 111,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "ce46b008104236c06435cdc35d7854508e874b9a277c325964fc48fddfd8666c"
+        },
+        "after": {
+          "opaque": 108,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            15
+          ],
+          "sha256": "fa7203f369d5b63133b43b6c53264e1dadce654edc4a6ff66df9bdffed65dd21"
+        }
+      },
+      "scope": "Independent hand16, true Mojang stock iron ingot and golden sword as scale comparators. No select, no native approval."
+    },
+    {
+      "study": "melee-F062-16",
+      "manual": {
+        "id": "F062",
+        "name": "Canopy Lancet",
+        "rows": [
+          "................",
+          "............dd..",
+          "...........dhdd.",
+          "..........dwhHd.",
+          ".........dwhHAd.",
+          "........dhHHHd..",
+          ".......dwhHBd...",
+          "......dhHBdd....",
+          ".....dhcCd......",
+          ".....dCCdd......",
+          "....dCcsd.......",
+          "...dsamd........",
+          "..dsamdd........",
+          "..dmadd.........",
+          "...ddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "352831",
+          "a": "70493f",
+          "A": "966142",
+          "B": "b67c49",
+          "H": "d6a060",
+          "h": "efc578",
+          "w": "f5dca1",
+          "c": "b27a55",
+          "C": "e09d65",
+          "m": "4c3b42",
+          "s": "7a5c61"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 60,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "sha256": "8f568271d8c4813ef5bab189ff0f17321fb957e3e55232afa58348f5b20f1f9b"
+        },
+        "after": {
+          "opaque": 69,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "sha256": "86038e5d7b6a97aa275a03f9594b4d148df7b915428a1d0621b67a854f0c2422"
+        }
+      },
+      "scope": "Independent hand16, true Mojang stock iron ingot and golden sword as scale comparators. No select, no native approval."
+    },
+    {
+      "study": "armour-F022-16",
+      "manual": {
+        "id": "F022",
+        "name": "Rimeclaw Wraps",
+        "palette": {
+          "d": "302d3d",
+          "b": "48414d",
+          "B": "655c68",
+          "m": "85808b",
+          "M": "9d9aa3",
+          "g": "527587",
+          "G": "7ca3b0",
+          "h": "b8c9c9",
+          "s": "67798a"
+        },
+        "rows": [
+          "................",
+          "......ddd.......",
+          ".....dBmd.......",
+          "....dBmBd.dd....",
+          "...dBmbBddBmd...",
+          "...dmbBmbBmBd...",
+          "..dBBBmmBmbd....",
+          "..dBBbBBMBbd....",
+          "...dBgGgBBbdd...",
+          "...dBGGBBdsdd...",
+          "....dBggdshd....",
+          "....dgGBshd.....",
+          ".....dBdsd......",
+          ".....dddd.......",
+          "................",
+          "................"
+        ]
+      },
+      "proof": {
+        "before": {
+          "opaque": 97,
+          "components": 1,
+          "bbox": [
+            1,
+            2,
+            13,
+            14
+          ],
+          "sha256": "7c8a15695f55cf3370806f97ae85f71a2a5e3e9cb5548b64e6db54a4e19254d4"
+        },
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "f6fffca337706629d1d5a05e254491f1add64cb39600642079e9faf3f8e4c39b"
+        }
+      },
+      "scope": "Three independent high-impact candidate source models, software preview only. These are handled/display poses and not actual wearable layers."
+    }
+  ]
+}

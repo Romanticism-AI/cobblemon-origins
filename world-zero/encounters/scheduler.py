@@ -13,9 +13,9 @@ import sqlite3
 import uuid
 
 if __package__:
-    from .ownership_gate import OWNERSHIP_SCHEMA
+    from .ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA
 else:
-    from ownership_gate import OWNERSHIP_SCHEMA
+    from ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA
 
 PHASES=('prepare','test','combine','guardian','return')
 SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')
@@ -154,9 +154,10 @@ REWARD_JOINS=(
     'LEFT JOIN egg_witness h ON h.run=e.run AND h.player=o.player '
 )
 REWARD_CHAIN=(
-    "r.status='complete' AND w.observed BETWEEN r.started AND r.observed "
-    'AND (r.return_opened_at IS NULL OR w.observed>=r.return_opened_at) '
+    f"r.status='complete' AND {NATIVE_RETURN_WINDOW}"
+    'AND w.observed BETWEEN r.return_opened_at AND r.observed AND w.event<>r.victory_event '
     'AND ((a.egg=0 AND r.stage=4) OR (a.egg=1 AND r.stage=5 AND h.player IS NOT NULL '
+    'AND e.event NOT IN (r.victory_event,w.event) '
     'AND EXISTS(SELECT 1 FROM proofs q WHERE q.id=e.event AND q.run=r.id))) '
 )
 
@@ -171,9 +172,8 @@ MILESTONE_LINKS=(
     'JOIN proofs p ON p.id=w.event AND p.run=w.run '
     "WHERE r.id=c.run AND r.world=c.world AND r.dungeon=c.dungeon AND r.status='complete' "
     'AND r.victory_event=c.native_victory AND w.event=c.return_event AND w.observed=c.completed_at '
-    'AND w.event<>r.victory_event AND r.native_entity IS NOT NULL '
-    'AND r.native_bound_at BETWEEN r.started AND r.return_opened_at '
-    'AND w.observed BETWEEN r.return_opened_at AND r.observed AND r.observed<r.expires '
+    f'AND w.event<>r.victory_event AND {NATIVE_RETURN_WINDOW}'
+    'AND w.observed BETWEEN r.return_opened_at AND r.observed '
 )
 
 
@@ -230,7 +230,26 @@ class Scheduler:
         row=self.db.execute('SELECT expected_size FROM strict_party_attempts WHERE run=?',(run,)).fetchone()
         if row is None:return True
         total,live=self.db.execute('SELECT count(*),coalesce(sum(present=1),0) FROM roster WHERE run=?',(run,)).fetchone()
-        return total==live==row[0]
+        if total!=row[0]:return False
+        if live==total:return True
+        # The surveyed duo controller frees an individual seat only after
+        # that seat proves its own dry return. Preserve those real witnesses,
+        # never treat a departed fighter as a present actor or a new solo.
+        if row[0]!=2 or live!=1:return False
+        state=self.db.execute(
+            f"SELECT r.dungeon FROM runs r JOIN proofs v ON v.id=r.victory_event AND v.run=r.id "
+            f"WHERE r.id=? AND r.status='running' AND r.stage=4 AND r.native_bound_size=2 AND {NATIVE_RETURN_WINDOW}",
+            (run,)).fetchone()
+        if not state or self.entries[state[0]]['egg']:return False
+        qualified,=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND qualified=1',(run,)).fetchone()
+        if qualified!=total:return False
+        returned,=self.db.execute(
+            'SELECT count(*) FROM roster k JOIN runs r ON r.id=k.run '
+            'JOIN return_witness w ON w.run=k.run AND w.player=k.player AND w.settled=0 '
+            'JOIN proofs p ON p.id=w.event AND p.run=w.run '
+            'WHERE k.run=? AND k.present=0 AND w.event<>r.victory_event '
+            'AND w.observed BETWEEN r.return_opened_at AND r.observed',(run,)).fetchone()
+        return returned==total-live
 
     def _expire(self,world,now,*,run=None):
         # Independent saved clocks cannot sweep a different world.

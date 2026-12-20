@@ -1,0 +1,147 @@
+{
+  "accessMarkers": 29,
+  "canvasChecks": [
+    "desktop-viewport: real PNG and canvas decode, both geometry modes, reserve, focus, zoom, pointer and reset PASS (simulated DOM)",
+    "mobile-viewport: real PNG and canvas decode, both geometry modes, reserve, focus, zoom, pointer and reset PASS (simulated DOM)"
+  ],
+  "census": {
+    "candidate": "b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc",
+    "changedRegions": {
+      "region/r.-2.-5.mca": {
+        "after": {
+          "articuno": 188369
+        },
+        "before": {
+          "articuno": 187166
+        }
+      },
+      "region/r.-3.-4.mca": {
+        "after": {
+          "articuno": 216767
+        },
+        "before": {
+          "articuno": 216196
+        }
+      },
+      "region/r.-4.-2.mca": {
+        "after": {
+          "articuno": 108472
+        },
+        "before": {
+          "articuno": 92886
+        }
+      },
+      "region/r.-4.3.mca": {
+        "after": {
+          "moltres": 44370
+        },
+        "before": {
+          "moltres": 21343
+        }
+      },
+      "region/r.2.0.mca": {
+        "after": {
+          "zapdos": 24284
+        },
+        "before": {
+          "zapdos": 21917
+        }
+      },
+      "region/r.4.1.mca": {
+        "after": {
+          "zapdos": 59816
+        },
+        "before": {
+          "zapdos": 55422
+        }
+      }
+    },
+    "nativeColumns": {
+      "articuno": 1272046,
+      "moltres": 1224215,
+      "neutral": 17946,
+      "zapdos": 1178390
+    },
+    "previous": "c8ac6cbd83bf13f122790eb24455bedd9651be2757a428057105cdf989ddbe60",
+    "runtimeVerified": false,
+    "visualApproval": false
+  },
+  "htmlSha256": "6dbe5abab8b42531f047148f336d6ecd25feb12c2ceb46c5f576e4d301555db7",
+  "landformReviewMarkers": 3,
+  "markedDestinations": 50,
+  "maxTileColumns": 243642,
+  "modeColumns": {
+    "new": 3692597,
+    "old": 1069315
+  },
+  "nativeClient": false,
+  "nativeVisualApproval": false,
+  "newHuntMarkers": 9,
+  "realmCounts": {
+    "articuno": 1272046,
+    "moltres": 1224215,
+    "neutral": 17946,
+    "zapdos": 1178390
+  },
+  "regionTiles": 55,
+  "routeProof": {
+    "candidate": "b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc",
+    "chunks": 16680,
+    "eastShoulderDryApproaches": {
+      "Reedglass Sluice": {
+        "northRim": 918,
+        "scour": 983,
+        "southRim": 985
+      },
+      "home": {
+        "northRim": 1158,
+        "scour": 1151,
+        "southRim": 1125
+      }
+    },
+    "glacialShoulderDryApproaches": {
+      "Moraine Intake": {
+        "eastRim": 1365,
+        "lowIncision": 1359,
+        "shoulderCenter": 1337,
+        "westRim": 1211
+      },
+      "home": {
+        "eastRim": 576,
+        "lowIncision": 720,
+        "shoulderCenter": 692,
+        "westRim": 750
+      }
+    },
+    "haulDryApproaches": {
+      "Blackglass Hoist": {
+        "lowerFan": 1054,
+        "oldRim": 1007,
+        "oppositeShoulder": 1139,
+        "outerValley": 1125,
+        "runoff": 1081
+      },
+      "Cinderline Quarry": {
+        "lowerFan": 1151,
+        "oldRim": 1104,
+        "oppositeShoulder": 1236,
+        "outerValley": 1222,
+        "runoff": 1178
+      },
+      "home": {
+        "lowerFan": 3080,
+        "oldRim": 3033,
+        "oppositeShoulder": 3165,
+        "outerValley": 3151,
+        "runoff": 3107
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 7088
+  },
+  "sourceGeometry": "b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc",
+  "visualApproval": false,
+  "waypoints": 21
+}

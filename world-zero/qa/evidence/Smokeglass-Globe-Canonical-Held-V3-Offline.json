@@ -27,6 +27,7 @@
     "modelCanonicalSha256": "eec56d8f3ddab2ef6642cc5377b9cadcc173098797114bedddc339c80f4259f8",
     "originalSourceVerified": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
+    "modelCodecConfirmed": true,
+    "codec": "Official 1.21.1 client model parser: 21 elements, angle and extent negatives; no GPU or client opened"
   }
 }

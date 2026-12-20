@@ -3,6 +3,11 @@ from dataclasses import dataclass,asdict
 import hashlib
 import json
 
+if __package__:
+    from .ownership_gate import NATIVE_RETURN_WINDOW
+else:
+    from ownership_gate import NATIVE_RETURN_WINDOW
+
 INT_MAX=2_147_483_647
 SITES={'moraine':('articuno',1),'reedglass':('zapdos',2),'cinderline':('moltres',3)}
 SCHEMA="""
@@ -59,6 +64,15 @@ class Enrollment:
     epoch: str
     revision: int
 
+@dataclass(frozen=True)
+class ReturnSeat:
+    """Scoped fixture witness routing, never an ordinary pair grant."""
+    run: str
+    member: Grant
+    epoch: str
+    revision: int
+
+
 class DuoEnrollment:
     def __init__(self,scheduler,*,fixture=False):
         # Do not infer identity or permissions from scoreboard keys, compiled
@@ -72,15 +86,21 @@ class DuoEnrollment:
             self.s._begin()
             # Older disposable ledgers already persisted the exact duo seat
             # count implicitly. Keep old tickets, but close half-live runs
-            # once instead of restoring their occupied seats until timeout.
+            # once instead of restoring their occupied seats until timeout,
+            # except a genuinely returned member's deliberate seat release.
             self.db.execute('INSERT OR IGNORE INTO strict_party_attempts(run,expected_size) '
                             'SELECT e.run,2 FROM duo_enrollments e JOIN runs r ON r.id=e.run')
-            broken=self.db.execute(
-                "SELECT r.id FROM duo_enrollments e JOIN runs r ON r.id=e.run WHERE r.status='running' "
-                'AND ((SELECT count(*) FROM roster k WHERE k.run=r.id AND k.present=1)<>2 '
-                'OR (SELECT count(*) FROM duo_seats d JOIN roster k ON k.player=d.player '
-                'AND k.run=r.id AND k.present=1 WHERE d.ticket=e.ticket)<>2)').fetchall()
-            for (run,) in broken:self.s._end(run,'abandoned')
+            running=self.db.execute(
+                "SELECT r.id,e.ticket FROM duo_enrollments e JOIN runs r ON r.id=e.run "
+                "WHERE r.status='running'").fetchall()
+            for run,ticket in running:
+                if not self._exact_original_roster(run,ticket) or not self.s._strict_viable(run):
+                    self.s._end(run,'abandoned')
+
+    def _exact_original_roster(self,run,ticket):
+        seats=self.db.execute('SELECT seat,player FROM duo_seats WHERE ticket=? ORDER BY seat',(ticket,)).fetchall()
+        players={player for player, in self.db.execute('SELECT player FROM roster WHERE run=?',(run,))}
+        return tuple(role for role,_ in seats)==(1,2) and len(players)==2 and players=={player for _,player in seats}
 
     @staticmethod
     def _clock(n):
@@ -138,8 +158,20 @@ class DuoEnrollment:
                 if h!=digest:return 'conflict',None
                 return ('repeat',self._payload(t)) if self._current(t,now,req.clock_epoch) else ('stale',None)
             if req.expires<=now:return 'stale',None
+            players=tuple(p.player for p in req.players)
+            # Ordinary and lab attempts share the same seat lock. Reconcile
+            # only the incoming pair's expired ordinary rooms on this world
+            # clock; foreign worlds and lab epochs are never swept here.
+            retired=self.db.execute(
+                "SELECT DISTINCT r.id FROM runs r JOIN roster k ON k.run=r.id "
+                "WHERE r.world=? AND r.status='running' AND r.expires<=? "
+                "AND k.present=1 AND k.player IN (?,?) "
+                "AND NOT EXISTS(SELECT 1 FROM duo_enrollments e WHERE e.run=r.id) "
+                "AND NOT EXISTS(SELECT 1 FROM strict_party_attempts s WHERE s.run=r.id)",
+                (req.world,now,*players)).fetchall()
+            for (run,) in retired:self.s._end(run,'expired')
             if self.db.execute('SELECT 1 FROM roster WHERE present=1 AND player IN (?,?)',
-                               tuple(p.player for p in req.players)).fetchone():
+                               players).fetchone():
                 return 'occupied',None
             row=self.db.execute('SELECT id,realm,version,membership FROM duo_groups WHERE world=? AND upstream=?',
                                 (req.world,req.source_group)).fetchone()
@@ -180,15 +212,42 @@ class DuoEnrollment:
                 return None
             return payload
 
+    def resolve_return(self,*,ticket,world,realm,epoch,revision,player,now):
+        """Route only the current original seat's physical return observation."""
+        self._clock(now)
+        with self.db:
+            self.s._begin();self._expire(world,epoch,now)
+            row=self.db.execute(
+                'SELECT e.run FROM duo_enrollments e JOIN duo_groups g ON g.id=e.group_id '
+                'JOIN runs r ON r.id=e.run JOIN roster k ON k.run=r.id AND k.player=? '
+                'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
+                'JOIN duo_seats d ON d.ticket=e.ticket AND d.player=k.player '
+                "WHERE e.ticket=? AND r.world=? AND g.world=r.world AND g.realm=? AND e.epoch=? "
+                'AND g.version=e.revision AND e.revision=? AND e.issued<=? AND e.expiry>? '
+                f"AND r.status='running' AND r.stage=4 AND r.native_bound_size=2 "
+                f"AND r.return_opened_at<=? AND {NATIVE_RETURN_WINDOW}"
+                'AND r.dungeon=e.site '
+                'AND k.present=1 AND k.qualified=1 '
+                'AND NOT EXISTS(SELECT 1 FROM return_witness w WHERE w.run=r.id AND w.player=k.player)',
+                (player,ticket,world,realm,epoch,revision,now,now,now)).fetchone()
+            if (row is None or not self._exact_original_roster(row[0],ticket)
+                    or not self.s._strict_viable(row[0])):return None
+            payload=self._payload(ticket)
+            member=next(seat for seat in payload.members if seat.player==player)
+            return ReturnSeat(payload.run,member,payload.epoch,payload.revision)
+
+
     def revoke(self,*,ticket,world,source_group,epoch,revision,now):
         """Trusted membership invalidation only; never grant or reseat."""
         self._clock(now)
         with self.db:
             self.s._begin();self._expire(world,epoch,now)
-            row=self.db.execute('SELECT e.run,e.revision,r.status FROM duo_enrollments e '
+            row=self.db.execute('SELECT e.run,e.revision,r.status,e.issued FROM duo_enrollments e '
                 'JOIN runs r ON r.id=e.run JOIN duo_groups g ON g.id=e.group_id '
                 'WHERE e.ticket=? AND g.world=? AND g.upstream=? AND e.epoch=?',
                 (ticket,world,source_group,epoch)).fetchone()
-            if not row or row[1]!=revision:return False
+            # Even the same group/revision can be re-enrolled after a
+            # departure. A historical invalidation cannot predate this ticket.
+            if not row or row[1]!=revision or now<row[3]:return False
             if row[2]=='running':self.s._end(row[0],'abandoned')
             return row[2] in ('running','abandoned')

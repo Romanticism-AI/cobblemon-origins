@@ -19,7 +19,8 @@ class Receipt(unittest.TestCase):
         self.db=sqlite3.connect(':memory:')
         self.db.executescript("""CREATE TABLE runs(id TEXT PRIMARY KEY, world TEXT, stage INTEGER, status TEXT,
             expires INTEGER,native_entity TEXT,started INTEGER,observed INTEGER,dungeon TEXT,native_bound_at INTEGER,native_bound_size INTEGER);
-        CREATE TABLE roster(run TEXT,player TEXT,present INTEGER);""")
+        CREATE TABLE roster(run TEXT,player TEXT,present INTEGER);
+        CREATE TABLE strict_party_attempts(run TEXT PRIMARY KEY,expected_size INTEGER NOT NULL);""")
         self.seed(RUN,ENTITY)
         self.inbox=Inbox(self.db,KEY,CATALOG,fixture=True)
     def seed(self,run,entity):

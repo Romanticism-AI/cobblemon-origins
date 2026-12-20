@@ -30,6 +30,29 @@ public final class NativeCaptureInspection implements AutoCloseable {
         private CallbackObservation(Observation observation){this.observation=observation;}
         Observation data(){return observation;}
     }
+    /** Live paid event only; unlike the legacy diagnostic object, this can enter the new V2 journal. */
+    public static final class PaidCallbackObservation {
+        private final Observation observation;
+        private final UUID deployment,world,signedSession;
+        private PaidCallbackObservation(Observation observation,UUID deployment,UUID world,UUID signedSession){
+            this.observation=observation;this.deployment=deployment;this.world=world;this.signedSession=signedSession;
+        }
+        Observation observation(){return observation;}
+        UUID deployment(){return deployment;}
+        UUID world(){return world;}
+        UUID signedSession(){return signedSession;}
+    }
+    static final class PaidRestartOwnership {
+        private final PrivatePaidCaptureJournal.RestartView view;
+        private final UUID currentSigned;
+        private final Location location;
+        private PaidRestartOwnership(PrivatePaidCaptureJournal.RestartView view,UUID signed,Location location){
+            this.view=view;currentSigned=signed;this.location=location;
+        }
+        PrivatePaidCaptureJournal.RestartView view(){return view;}
+        UUID currentSigned(){return currentSigned;}
+        Location location(){return location;}
+    }
     public record PrivateCaptureScope(UUID deployment,UUID world,Path canonicalIdentityFence) {}
     public interface Host {
         boolean sealedPrivateServerThread();
@@ -51,6 +74,12 @@ public final class NativeCaptureInspection implements AutoCloseable {
         void observed(Observation observation);
         /** Native wrapper for a private worker journal; old diagnostic hosts remain compatible. */
         default void observedNative(CallbackObservation observation){observed(observation.data());}
+        /** Must enqueue to the configured exact private worker; never save or grant from the callback tick. */
+        default void observedPaid(PaidCallbackObservation observation){
+            observedNative(new CallbackObservation(observation.observation()));
+        }
+        /** Independent attestation of this retained world's exact sealed save and native restarted boot. */
+        default boolean acceptsPaidRestart(Observation prior,UUID seal,String manifestSha256,Object nativePlayer){return false;}
     }
 
     private final Host host;
@@ -197,10 +226,38 @@ public final class NativeCaptureInspection implements AutoCloseable {
             ? Optional.empty() : Optional.of(location);
     }
 
+    private record LiveSession(Object player,Object world,Object listener,Object transport,Object signed,UUID id){
+        boolean same(LiveSession x){
+            return x!=null&&player==x.player&&world==x.world&&listener==x.listener&&transport==x.transport
+                &&signed==x.signed&&id.equals(x.id);
+        }
+    }
+    private LiveSession liveSession(Object player)throws ReflectiveOperationException{
+        if(player==null||player.getClass()!=nativePlayer||!attempt.profile().equals(uuid(player,"method_5667")))return null;
+        var world=read(player,"method_37908");
+        var server=read(world,"method_8503");
+        if(!Boolean.TRUE.equals(read(server,"method_3860"))||!Boolean.TRUE.equals(read(server,"method_3828"))
+            ||!Boolean.FALSE.equals(read(server,"method_3724"))||!Boolean.TRUE.equals(read(server,"method_43500")))return null;
+        var listener=nativePlayer.getField("field_13987").get(player);
+        if(listener==null||read(listener,"method_32311")!=player)return null;
+        var listenerType=Class.forName("net.minecraft.class_8609",false,nativePlayer.getClassLoader());
+        if(!listenerType.isInstance(listener))return null;
+        var channel=listenerType.getDeclaredField("field_45013");
+        if(!channel.trySetAccessible())return null;
+        var connection=channel.get(listener);
+        var signed=read(player,"method_45163");
+        var id=uuid(signed,"comp_1085");
+        var players=read(server,"method_3760");
+        if(!Boolean.TRUE.equals(read(connection,"method_10758"))||!Boolean.TRUE.equals(read(connection,"method_10771"))
+            ||!Boolean.FALSE.equals(read(connection,"method_10756"))||!Boolean.FALSE.equals(read(signed,"method_51466"))
+            ||id==null||players==null||players.getClass().getMethod("method_14602",UUID.class).invoke(players,attempt.profile())!=player)
+            return null;
+        return new LiveSession(player,world,listener,connection,signed,id);
+    }
     private void onNativeCapture(Object payload) {
         if (closed || observed || payload == null || payload.getClass() != event
             || !host.sealedPrivateServerThread() || !boot.equals(host.boot())) return;
-        Observation result;
+        PaidCallbackObservation result;
         try {
             Object mon = read(payload, "getPokemon"), player = read(payload, "getPlayer"),
                 ball = read(payload, "getPokeBallEntity");
@@ -209,15 +266,18 @@ public final class NativeCaptureInspection implements AutoCloseable {
             UUID ballId = uuid(ball, "method_5667");
             if (!id(ballId) || !specimenMatches(mon, true) || !attempt.profile().equals(uuid(player, "method_5667"))
                 || !host.acceptsLive(attempt, player, ball)) return;
+            var session=liveSession(player);
+            if(session==null)return;
             var location = lookup(player, mon);
-            if (location.isEmpty()||!currentPopulationNonmatch()||!Boolean.TRUE.equals(
+            if (location.isEmpty()||!currentPopulationNonmatch()||!session.same(liveSession(player))||!Boolean.TRUE.equals(
                     consumeDebit.invoke(null,attempt.reservation(),player,ball))) return; // Neither event nor storage alone is authority.
-            result = new Observation(attempt, boot, ballId, location.get());
+            result = new PaidCallbackObservation(new Observation(attempt,boot,ballId,location.get()),
+                scope.deployment(),scope.world(),session.id());
         } catch (ReflectiveOperationException | RuntimeException incompatible) {
             return;
         }
         observed = true;
-        host.observedNative(new CallbackObservation(result));
+        host.observedPaid(result);
     }
 
     static boolean matchesRestart(Attempt attempt, UUID currentBoot, Observation prior) {
@@ -242,6 +302,22 @@ public final class NativeCaptureInspection implements AutoCloseable {
             UUID actualWorld,UUID actualSeal,Object currentNativePlayer) {
         if(journal==null||!journal.matches(actualWorld,actualSeal,boot,attempt))return Optional.empty();
         return verifyAfterRestart(journal.observation(),currentNativePlayer);
+    }
+
+    /** Requires current V2 lease, independent current save seal, and the exact normally loaded native session/store. */
+    PaidRestartOwnership verifyPaidAfterRestartPrivate(PrivatePaidCaptureJournal.RestartView journal,Object currentNativePlayer){
+        if(closed||signal!=null||journal==null||!host.sealedPrivateServerThread()||!boot.equals(host.boot()))return null;
+        try{
+            var session=liveSession(currentNativePlayer);
+            var seal=journal.sealed();
+            if(session==null||!currentPopulationNonmatch()||!journal.matches(scope.deployment(),scope.world(),boot,attempt,session.id())
+                ||!host.acceptsRestart(journal.prior(),currentNativePlayer)
+                ||!host.acceptsPaidRestart(journal.prior(),seal.id(),seal.manifestSha256(),currentNativePlayer))return null;
+            var found=lookup(currentNativePlayer,null);
+            if(found.isEmpty()||!session.same(liveSession(currentNativePlayer))||!currentPopulationNonmatch()
+                ||!boot.equals(host.boot())||!journal.matches(scope.deployment(),scope.world(),boot,attempt,session.id()))return null;
+            return new PaidRestartOwnership(journal,session.id(),found.get());
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return null;}
     }
 
     @Override public void close() throws ReflectiveOperationException {

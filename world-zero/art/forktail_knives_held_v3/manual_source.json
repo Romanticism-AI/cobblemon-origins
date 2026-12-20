@@ -1,0 +1,1242 @@
+{
+  "parts": [
+    [
+      "Near open-tail left/Left single / Fitted plum hand wrap",
+      "Near open-tail left",
+      "wrap",
+      [
+        7.869719,
+        3.466278,
+        8.272552
+      ],
+      [
+        9.012791,
+        6.62031,
+        9.267448
+      ],
+      22.5,
+      [
+        8.441255,
+        5.043294,
+        8.77
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Black iron heel",
+      "Near open-tail left",
+      "iron",
+      [
+        8.415341,
+        3.229633,
+        8.166712
+      ],
+      [
+        9.759509,
+        3.875257,
+        9.341536
+      ],
+      22.5,
+      [
+        9.087425,
+        3.552445,
+        8.754124
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Open quillon shelf",
+      "Near open-tail left",
+      "iron",
+      [
+        6.663203,
+        6.149059,
+        8.325472
+      ],
+      [
+        8.917595,
+        6.720595,
+        9.267448
+      ],
+      22.5,
+      [
+        7.790399,
+        6.434827,
+        8.79646
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Upper wrap tie",
+      "Near open-tail left",
+      "wrap",
+      [
+        7.437052,
+        5.81021,
+        8.198464
+      ],
+      [
+        8.685964,
+        6.275906,
+        9.341536
+      ],
+      22.5,
+      [
+        8.061508,
+        6.043058,
+        8.77
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Warm granate single face pin",
+      "Near open-tail left",
+      "rivets",
+      [
+        8.381281,
+        4.546376,
+        9.172192
+      ],
+      [
+        8.772889,
+        5.022656,
+        9.383872
+      ],
+      22.5,
+      [
+        8.577085,
+        4.784516,
+        9.278032
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Narrow forged serrif toe heel",
+      "Near open-tail left",
+      "blade",
+      [
+        6.974169,
+        6.499362,
+        8.473648
+      ],
+      [
+        8.011401,
+        8.277474,
+        9.151024
+      ],
+      22.5,
+      [
+        7.492785,
+        7.388418,
+        8.812336
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Reverse sweep core",
+      "Near open-tail left",
+      "blade",
+      [
+        6.664922,
+        7.572098,
+        8.515984
+      ],
+      [
+        7.606898,
+        9.87941,
+        9.151024
+      ],
+      0,
+      [
+        7.13591,
+        8.725754,
+        8.833504
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Pale bevel on concave edge",
+      "Near open-tail left",
+      "edge",
+      [
+        7.352885,
+        7.963705,
+        9.002848
+      ],
+      [
+        7.628069,
+        9.710065,
+        9.24628
+      ],
+      0,
+      [
+        7.490477,
+        8.836885,
+        9.124564
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Slowly unturned tip flank",
+      "Near open-tail left",
+      "blade",
+      [
+        6.265169,
+        9.033066,
+        8.579488
+      ],
+      [
+        7.037801,
+        11.287458,
+        9.119272
+      ],
+      45,
+      [
+        6.651485,
+        10.160262,
+        8.84938
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Fine bright nib",
+      "Near open-tail left",
+      "edge",
+      [
+        5.591726,
+        10.505628,
+        8.642992
+      ],
+      [
+        6.216182,
+        11.564028,
+        9.108688
+      ],
+      45,
+      [
+        5.903954,
+        11.034828,
+        8.87584
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Black iron return witness",
+      "Near open-tail left",
+      "iron",
+      [
+        7.775126,
+        7.183672,
+        9.098104
+      ],
+      [
+        7.976222,
+        7.818712,
+        9.278032
+      ],
+      22.5,
+      [
+        7.875674,
+        7.501192,
+        9.188068
+      ]
+    ],
+    [
+      "Near open-tail left/Left single / Tiny garnet crosspiece rivet",
+      "Near open-tail left",
+      "rivets",
+      [
+        6.988719,
+        6.033616,
+        9.214528
+      ],
+      [
+        7.263903,
+        6.3088,
+        9.362704
+      ],
+      22.5,
+      [
+        7.126311,
+        6.171208,
+        9.288616
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Fitted plum hand wrap",
+      "Far open-tail right",
+      "wrap",
+      [
+        6.859014,
+        3.142702,
+        6.68702
+      ],
+      [
+        8.083734,
+        6.522022,
+        7.75298
+      ],
+      -22.5,
+      [
+        7.471374,
+        4.832362,
+        7.22
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Black iron heel",
+      "Far open-tail right",
+      "iron",
+      [
+        6.058958,
+        2.889153,
+        6.57362
+      ],
+      [
+        7.499138,
+        3.580893,
+        7.83236
+      ],
+      -22.5,
+      [
+        6.779048,
+        3.235023,
+        7.20299
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Open quillon shelf",
+      "Far open-tail right",
+      "iron",
+      [
+        6.961009,
+        6.017109,
+        6.74372
+      ],
+      [
+        9.376429,
+        6.629469,
+        7.75298
+      ],
+      -22.5,
+      [
+        8.168719,
+        6.323289,
+        7.24835
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Upper wrap tie",
+      "Far open-tail right",
+      "wrap",
+      [
+        7.209186,
+        5.654057,
+        6.60764
+      ],
+      [
+        8.547306,
+        6.153017,
+        7.83236
+      ],
+      -22.5,
+      [
+        7.878246,
+        5.903537,
+        7.22
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Warm granate single face pin",
+      "Far open-tail right",
+      "rivets",
+      [
+        7.116052,
+        4.299949,
+        7.65092
+      ],
+      [
+        7.535632,
+        4.810249,
+        7.87772
+      ],
+      -22.5,
+      [
+        7.325842,
+        4.555099,
+        7.76432
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Narrow forged serrif toe heel",
+      "Far open-tail right",
+      "blade",
+      [
+        7.931932,
+        6.392435,
+        6.90248
+      ],
+      [
+        9.043252,
+        8.297555,
+        7.62824
+      ],
+      -22.5,
+      [
+        8.487592,
+        7.344995,
+        7.26536
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Reverse sweep core",
+      "Far open-tail right",
+      "blade",
+      [
+        8.36533,
+        7.541796,
+        6.94784
+      ],
+      [
+        9.37459,
+        10.013916,
+        7.62824
+      ],
+      0,
+      [
+        8.86996,
+        8.777856,
+        7.28804
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Pale bevel on concave edge",
+      "Far open-tail right",
+      "edge",
+      [
+        8.342646,
+        7.961379,
+        7.46948
+      ],
+      [
+        8.637486,
+        9.832479,
+        7.7303
+      ],
+      0,
+      [
+        8.490066,
+        8.896929,
+        7.59989
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Slowly unturned tip flank",
+      "Far open-tail right",
+      "blade",
+      [
+        8.975077,
+        9.107126,
+        7.01588
+      ],
+      [
+        9.802897,
+        11.522546,
+        7.59422
+      ],
+      -45,
+      [
+        9.388987,
+        10.314836,
+        7.30505
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Fine bright nib",
+      "Far open-tail right",
+      "edge",
+      [
+        9.855378,
+        10.684863,
+        7.08392
+      ],
+      [
+        10.524438,
+        11.818863,
+        7.58288
+      ],
+      -45,
+      [
+        10.189908,
+        11.251863,
+        7.3334
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Black iron return witness",
+      "Far open-tail right",
+      "iron",
+      [
+        7.969623,
+        7.125624,
+        7.57154
+      ],
+      [
+        8.185083,
+        7.806024,
+        7.76432
+      ],
+      -22.5,
+      [
+        8.077353,
+        7.465824,
+        7.66793
+      ]
+    ],
+    [
+      "Far open-tail right/Right single / Tiny garnet crosspiece rivet",
+      "Far open-tail right",
+      "rivets",
+      [
+        8.732822,
+        5.893421,
+        7.69628
+      ],
+      [
+        9.027662,
+        6.188261,
+        7.85504
+      ],
+      -22.5,
+      [
+        8.880242,
+        6.040841,
+        7.77566
+      ]
+    ]
+  ],
+  "lhs": [
+    [
+      "Left single / Fitted plum hand wrap",
+      "Left single",
+      "wrap",
+      [
+        7.4708,
+        3.5802,
+        7.5394
+      ],
+      [
+        8.5292,
+        6.5006,
+        8.4606
+      ],
+      0,
+      [
+        8,
+        5.0404,
+        8
+      ]
+    ],
+    [
+      "Left single / Black iron heel",
+      "Left single",
+      "iron",
+      [
+        7.4022,
+        3.2372,
+        7.4414
+      ],
+      [
+        8.6468,
+        3.835,
+        8.5292
+      ],
+      0,
+      [
+        8.0245,
+        3.5361,
+        7.9853
+      ]
+    ],
+    [
+      "Left single / Open quillon shelf",
+      "Left single",
+      "iron",
+      [
+        6.8926,
+        6.1968,
+        7.5884
+      ],
+      [
+        8.98,
+        6.726,
+        8.4606
+      ],
+      0,
+      [
+        7.9363,
+        6.4614,
+        8.0245
+      ]
+    ],
+    [
+      "Left single / Upper wrap tie",
+      "Left single",
+      "wrap",
+      [
+        7.4512,
+        5.8146,
+        7.4708
+      ],
+      [
+        8.6076,
+        6.2458,
+        8.5292
+      ],
+      0,
+      [
+        8.0294,
+        6.0302,
+        8
+      ]
+    ],
+    [
+      "Left single / Warm granate single face pin",
+      "Left single",
+      "rivets",
+      [
+        7.8432,
+        4.5504,
+        8.3724
+      ],
+      [
+        8.2058,
+        4.9914,
+        8.5684
+      ],
+      0,
+      [
+        8.0245,
+        4.7709,
+        8.4704
+      ]
+    ],
+    [
+      "Left single / Narrow forged serrif toe heel",
+      "Left single",
+      "blade",
+      [
+        7.5394,
+        6.5594,
+        7.7256
+      ],
+      [
+        8.4998,
+        8.2058,
+        8.3528
+      ],
+      0,
+      [
+        8.0196,
+        7.3826,
+        8.0392
+      ]
+    ],
+    [
+      "Left single / Reverse sweep core",
+      "Left single",
+      "blade",
+      [
+        7.75208,
+        7.58487,
+        7.7648
+      ],
+      [
+        8.62428,
+        9.72127,
+        8.3528
+      ],
+      -22.5,
+      [
+        8.18818,
+        8.65307,
+        8.0588
+      ]
+    ],
+    [
+      "Left single / Pale bevel on concave edge",
+      "Left single",
+      "edge",
+      [
+        8.40347,
+        7.814,
+        8.2156
+      ],
+      [
+        8.65827,
+        9.431,
+        8.441
+      ],
+      -22.5,
+      [
+        8.53087,
+        8.6225,
+        8.3283
+      ]
+    ],
+    [
+      "Left single / Slowly unturned tip flank",
+      "Left single",
+      "blade",
+      [
+        7.92438,
+        9.00816,
+        7.8236
+      ],
+      [
+        8.63978,
+        11.09556,
+        8.3234
+      ],
+      22.5,
+      [
+        8.28208,
+        10.05186,
+        8.0735
+      ]
+    ],
+    [
+      "Left single / Fine bright nib",
+      "Left single",
+      "edge",
+      [
+        7.6634,
+        10.57488,
+        7.8824
+      ],
+      [
+        8.2416,
+        11.55488,
+        8.3136
+      ],
+      22.5,
+      [
+        7.9525,
+        11.06488,
+        8.098
+      ]
+    ],
+    [
+      "Left single / Black iron return witness",
+      "Left single",
+      "iron",
+      [
+        8.294,
+        7.0494,
+        8.3038
+      ],
+      [
+        8.4802,
+        7.6374,
+        8.4704
+      ],
+      0,
+      [
+        8.3871,
+        7.3434,
+        8.3871
+      ]
+    ],
+    [
+      "Left single / Tiny garnet crosspiece rivet",
+      "Left single",
+      "rivets",
+      [
+        7.1474,
+        6.3438,
+        8.4116
+      ],
+      [
+        7.4022,
+        6.5986,
+        8.5488
+      ],
+      0,
+      [
+        7.2748,
+        6.4712,
+        8.4802
+      ]
+    ]
+  ],
+  "rhs": [
+    [
+      "Right single / Fitted plum hand wrap",
+      "Right single",
+      "wrap",
+      [
+        7.433,
+        3.2645,
+        7.5065
+      ],
+      [
+        8.567,
+        6.3935,
+        8.4935
+      ],
+      0,
+      [
+        8,
+        4.829,
+        8
+      ]
+    ],
+    [
+      "Right single / Black iron heel",
+      "Right single",
+      "iron",
+      [
+        7.307,
+        2.897,
+        7.4015
+      ],
+      [
+        8.6405,
+        3.5375,
+        8.567
+      ],
+      0,
+      [
+        7.97375,
+        3.21725,
+        7.98425
+      ]
+    ],
+    [
+      "Right single / Open quillon shelf",
+      "Right single",
+      "iron",
+      [
+        6.95,
+        6.068,
+        7.559
+      ],
+      [
+        9.1865,
+        6.635,
+        8.4935
+      ],
+      0,
+      [
+        8.06825,
+        6.3515,
+        8.02625
+      ]
+    ],
+    [
+      "Right single / Upper wrap tie",
+      "Right single",
+      "wrap",
+      [
+        7.349,
+        5.6585,
+        7.433
+      ],
+      [
+        8.588,
+        6.1205,
+        8.567
+      ],
+      0,
+      [
+        7.9685,
+        5.8895,
+        8
+      ]
+    ],
+    [
+      "Right single / Warm granate single face pin",
+      "Right single",
+      "rivets",
+      [
+        7.7795,
+        4.304,
+        8.399
+      ],
+      [
+        8.168,
+        4.7765,
+        8.609
+      ],
+      0,
+      [
+        7.97375,
+        4.54025,
+        8.504
+      ]
+    ],
+    [
+      "Right single / Narrow forged serrif toe heel",
+      "Right single",
+      "blade",
+      [
+        7.4645,
+        6.4565,
+        7.706
+      ],
+      [
+        8.4935,
+        8.2205,
+        8.378
+      ],
+      0,
+      [
+        7.979,
+        7.3385,
+        8.042
+      ]
+    ],
+    [
+      "Right single / Reverse sweep core",
+      "Right single",
+      "blade",
+      [
+        7.33113,
+        7.55522,
+        7.748
+      ],
+      [
+        8.26563,
+        9.84422,
+        8.378
+      ],
+      22.5,
+      [
+        7.79838,
+        8.69972,
+        8.063
+      ]
+    ],
+    [
+      "Right single / Pale bevel on concave edge",
+      "Right single",
+      "edge",
+      [
+        7.29471,
+        7.80072,
+        8.231
+      ],
+      [
+        7.56771,
+        9.53322,
+        8.4725
+      ],
+      22.5,
+      [
+        7.43121,
+        8.66697,
+        8.35175
+      ]
+    ],
+    [
+      "Right single / Slowly unturned tip flank",
+      "Right single",
+      "blade",
+      [
+        7.31452,
+        9.08018,
+        7.811
+      ],
+      [
+        8.08102,
+        11.31668,
+        8.3465
+      ],
+      -22.5,
+      [
+        7.69777,
+        10.19843,
+        8.07875
+      ]
+    ],
+    [
+      "Right single / Fine bright nib",
+      "Right single",
+      "edge",
+      [
+        7.74114,
+        10.7588,
+        7.874
+      ],
+      [
+        8.36064,
+        11.8088,
+        8.336
+      ],
+      -22.5,
+      [
+        8.05089,
+        11.2838,
+        8.105
+      ]
+    ],
+    [
+      "Right single / Black iron return witness",
+      "Right single",
+      "iron",
+      [
+        7.4855,
+        6.9815,
+        8.3255
+      ],
+      [
+        7.685,
+        7.6115,
+        8.504
+      ],
+      0,
+      [
+        7.58525,
+        7.2965,
+        8.41475
+      ]
+    ],
+    [
+      "Right single / Tiny garnet crosspiece rivet",
+      "Right single",
+      "rivets",
+      [
+        8.6405,
+        6.2255,
+        8.441
+      ],
+      [
+        8.9135,
+        6.4985,
+        8.588
+      ],
+      0,
+      [
+        8.777,
+        6.362,
+        8.5145
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wrap": [
+      "#38283b",
+      "#583f55",
+      "#785169",
+      "#9d6c7b",
+      "#c49291"
+    ],
+    "iron": [
+      "#2c303e",
+      "#4a4a56",
+      "#646571",
+      "#777b85",
+      "#a3a5af"
+    ],
+    "rivets": [
+      "#4d3148",
+      "#69415c",
+      "#93536d",
+      "#bc7787",
+      "#cd9da2"
+    ],
+    "blade": [
+      "#49535a",
+      "#708178",
+      "#96a5a4",
+      "#b9c4bc",
+      "#d0d8ca"
+    ],
+    "edge": [
+      "#748076",
+      "#a2ada1",
+      "#becab9",
+      "#d9e0cc",
+      "#f1f3df"
+    ]
+  },
+  "atlasPatterns": {
+    "wrap": [
+      "22332211",
+      "23332211",
+      "23332111",
+      "23333211",
+      "22332211",
+      "23332211",
+      "23332111",
+      "11222111"
+    ],
+    "iron": [
+      "22333211",
+      "23433211",
+      "23333211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "11222111"
+    ],
+    "rivets": [
+      "22332211",
+      "34433211",
+      "33332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "11222211"
+    ],
+    "blade": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34433321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        6,
+        7,
+        -3
+      ],
+      [
+        0,
+        -0.9,
+        0
+      ],
+      1.36
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -26
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -8,
+        160,
+        -10
+      ],
+      [
+        0,
+        -0.9,
+        0
+      ],
+      1.2
+    ],
+    "firstperson_righthand": [
+      [
+        15,
+        18,
+        -14
+      ],
+      [
+        0.68,
+        0.45,
+        0.11
+      ],
+      1.16
+    ],
+    "firstperson_lefthand": [
+      [
+        15,
+        -18,
+        14
+      ],
+      [
+        -0.68,
+        0.45,
+        0.11
+      ],
+      1.16
+    ],
+    "thirdperson_righthand": [
+      [
+        7,
+        15,
+        -10
+      ],
+      [
+        0.25,
+        1.47,
+        0
+      ],
+      0.93
+    ],
+    "thirdperson_lefthand": [
+      [
+        7,
+        -15,
+        10
+      ],
+      [
+        -0.25,
+        1.47,
+        0
+      ],
+      0.93
+    ]
+  },
+  "icon": {
+    "id": "F060",
+    "name": "Forktail Knives",
+    "rows": [
+      "................",
+      "..Dd........dD..",
+      "..DLd......dLD..",
+      "...DLd....dLD...",
+      "...DHLd..dLHD...",
+      "....DHLddLHD....",
+      ".....DHLLHD.....",
+      "......DHHD......",
+      ".....DBhDBD.....",
+      "....dDbdDbDd....",
+      "....dDb..bDd....",
+      "...dDd....dDd...",
+      "..dDdh....hdDd..",
+      "..Dhd......dhD..",
+      "...dd......dd...",
+      "................"
+    ],
+    "palette": {
+      "D": "394052",
+      "d": "262934",
+      "L": "dbe1ce",
+      "H": "aeb6b3",
+      "B": "8d5d6d",
+      "b": "624757",
+      "h": "b58688"
+    }
+  },
+  "pairGui": [
+    [
+      6,
+      13,
+      -9
+    ],
+    [
+      0,
+      -0.12,
+      0
+    ],
+    1.21
+  ]
+}

@@ -1,4 +1,5 @@
 """Exercise native fixture handoff through the actual durable dungeon scheduler."""
+import hashlib
 import hmac
 from pathlib import Path
 import sqlite3
@@ -8,6 +9,7 @@ import unittest
 from uuid import UUID
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from encounters.duo_enrollment import DuoEnrollment, Request
 from encounters.scheduler import Participant, PHASES, Proof, Scheduler, SOURCES, catalog
 from guardian_inbox import Inbox
 
@@ -57,6 +59,64 @@ class Handoff(unittest.TestCase):
             self.assertIsNone(s.claim(17,22))
             self.assertEqual(inbox.apply_fixture(s,run,WORLD,18),'repeat')
             s.close()
+
+    def strict_duo_handoff(self,*,retained=False):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'committed-duo.sqlite'
+            a,b,entity,pokemon,incomplete_event,full_event,*_=UUIDS
+            s=Scheduler(db,catalog(),fixture=True)
+            duo=DuoEnrollment(s,fixture=True)
+            req=Request('duo-battle',WORLD,'save-epoch','pair-1',1,'articuno','moraine',
+                        tuple(Participant(member,10,'articuno') for member in (a,b)),99)
+            status,trial=duo.admit(req,10)
+            self.assertEqual(status,'created')
+            run=trial.run
+            for i,(phase,source) in enumerate(zip(PHASES[:3],SOURCES[:3])):
+                p=Proof(run+phase,run,a,phase,source,10+i)
+                self.assertEqual(s.record(p,WORLD,10+i),'advanced')
+            self.assertTrue(s.bind_native_entity(run,entity,WORLD,13))
+            box=Inbox(s.db,KEY,catalog(),fixture=True)
+            self.assertTrue(box.bind(run,WORLD,entity,pokemon,13))
+            one=packet(run,entity,pokemon,incomplete_event,14,(a,))
+            self.assertEqual(box.ingest(*one,14),'rejected')
+            self.assertEqual(s.db.execute('SELECT count(*) FROM native_guardian_inbox').fetchone(),(0,))
+            if retained:
+                # Exact original pre-fix on-disk state, unchanged receipt and MAC.
+                with s.db:
+                    original=(run,'cobblemon:'+incomplete_event,hashlib.sha256(one[0]).hexdigest(),one[0])
+                    s.db.execute('INSERT INTO native_guardian_inbox VALUES(?,?,?,?,1)',original)
+                    s.db.execute('INSERT INTO native_guardian_staged_mac VALUES(?,?)',(run,one[1]))
+                self.assertEqual(box.apply_fixture(s,run,WORLD,14),'rejected')
+            s.close()
+
+            s=Scheduler(db,catalog(),fixture=True)
+            try:
+                box=Inbox(s.db,KEY,catalog(),fixture=True)
+                if not retained:self.assertEqual(box.ingest(*one,15),'rejected')
+                full=packet(run,entity,pokemon,full_event,15,(a,b))
+                if retained:
+                    self.assertEqual(box.ingest(*packet(run,entity,pokemon,full_event,13,(a,b)),15),'conflict')
+                    with s.db:s.db.execute('UPDATE native_guardian_staged_mac SET mac=? WHERE run=?',('0'*64,run))
+                    self.assertEqual(box.ingest(*full,15),'conflict')
+                    self.assertEqual(s.db.execute('SELECT count(*) FROM native_guardian_superseded_partial').fetchone(),(0,))
+                    with s.db:s.db.execute('UPDATE native_guardian_staged_mac SET mac=? WHERE run=?',(one[1],run))
+                self.assertEqual(box.ingest(*full,15),'fixture-staged')
+                self.assertEqual(box.ingest(*one,16),'rejected' if retained else 'conflict')
+                old=s.db.execute('SELECT run,event,digest,payload,mac FROM native_guardian_superseded_partial').fetchall()
+                self.assertEqual(old,[(*original,one[1])] if retained else [])
+                self.assertEqual(box.apply_fixture(s,run,WORLD,15),'fixture-applied')
+                self.assertEqual(s.record(Proof('duo-return-A',run,a,'return','server-spatial',16),WORLD,16),
+                                 'return-witnessed')
+                self.assertEqual(s.record(Proof('duo-return-B',run,b,'return','server-spatial',17),WORLD,17),'complete')
+                self.assertEqual(s.db.execute('SELECT player FROM milestone_clears WHERE run=? ORDER BY player',
+                                              (run,)).fetchall(),[(a,),(b,)])
+            finally:s.close()
+
+    def test_strict_duo_rejects_single_contributor_before_earmarking_terminal(self):
+        self.strict_duo_handoff()
+
+    def test_reopen_retained_partial_strict_victory_preserves_receipt_and_accepts_full(self):
+        self.strict_duo_handoff(retained=True)
 
     def test_alpha_apply_transaction_rolls_back_and_egg_remains_required(self):
         with TemporaryDirectory() as tmp:

@@ -1,0 +1,28 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "typedSignedNativeCaptureInspectionSha256": "5f6238e1dfce188e651f4622875f6ac63a7ca446bab3f0799d601afb38e2c9c1",
+  "paidCaptureV2JournalSha256": "bf7f5816bb8da244ca0b04eb763e5ad894b22c59dd15dfa19c9698c31dfd07d6",
+  "paidCaptureV2Tests": "40 paid capture V2 scope, actual-ball binding, stop/restart, fresh session, persisted ownership and format refusals passed; synthetic input only",
+  "signedCaptureProofExclusionTest": "13 private capture policy cases passed (no native event supplied)",
+  "paidCaptureV2OwnershipWasObserved": false,
+  "paidCaptureV2LiveAuthPresent": false,
+  "schema": "origins-private-paid-capture-v2-restart-offline-v1",
+  "legacyV1Migration": false,
+  "fileTestsUseSyntheticPaidAndOwnershipObjects": true,
+  "childJavaProcessReopenedActualFile": true,
+  "supervisorPresent": false,
+  "realCleanSaveSealObserved": false,
+  "nativeOwnershipObserved": false,
+  "rewardWriterPresent": false
+}

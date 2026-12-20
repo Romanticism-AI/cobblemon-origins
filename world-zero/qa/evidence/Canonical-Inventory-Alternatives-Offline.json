@@ -1,0 +1,138 @@
+{
+  "reviewOnly": true,
+  "nativeClientVerified": false,
+  "items": [
+    {
+      "study": "early-F002-16",
+      "id": "F002",
+      "name": "Lullaby Microphone",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "e7f1e93cdce6477e8de085ec0340d5863dcf1cfe7dcc7bc1b37238b19893af19",
+      "mounted": false
+    },
+    {
+      "study": "early-F004-32",
+      "id": "F004",
+      "name": "Windward Mantle",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "60e605c72f2c44ef1c917b27325ee9d095f7e5113205c2002d6be52e6fad4814",
+      "mounted": false
+    },
+    {
+      "study": "early-F005-16",
+      "id": "F005",
+      "name": "Mindcrest Staff",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "2e96cde85e65f295d241bd02d1a8966011e539e2e624f3f3b36a4208b81869b7",
+      "mounted": false
+    },
+    {
+      "study": "recheck-F018-32",
+      "id": "F018",
+      "name": "Concord Prism",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "01dfd8a07235847e4fab94022d167d68272be44881cf0c0b4815f459c976abe7",
+      "mounted": false
+    },
+    {
+      "study": "recheck-F077-32",
+      "id": "F077",
+      "name": "Brine Sifter",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "f8b29379c0f6c8bb5964ea2e80a7d52af3fa9fb3b36a2d0a0f05f6af5ad75476",
+      "mounted": false
+    },
+    {
+      "study": "recheck-F043-32",
+      "id": "F043",
+      "name": "Smokeglass Globe",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "c64b5f6c34bb5ffcec7b82473d4ee3fd75c1c7bcc3b18b094fa1bc992f336a91",
+      "mounted": false
+    },
+    {
+      "study": "recheck-F018-16",
+      "id": "F018",
+      "name": "Concord Prism",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "0dd7725a3995bf09ceea56b2029dcdef29720df8f9d929777b72ba39d4685f41",
+      "mounted": false
+    },
+    {
+      "study": "relic-F049-16",
+      "id": "F049",
+      "name": "Spore Mortar",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "28777809daf475fc5437c13a3a2bbf6740f679d713064eaa45bd078424c850f4",
+      "mounted": false
+    },
+    {
+      "study": "relic-F057-32",
+      "id": "F057",
+      "name": "Silt Gill Censer",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "ef826825d0308cf647218144318c0c12834f3e82ab93ba8591941b616a10d0c9",
+      "mounted": false
+    },
+    {
+      "study": "melee-F046-16",
+      "id": "F046",
+      "name": "Quarry Knuckles",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "fa7203f369d5b63133b43b6c53264e1dadce654edc4a6ff66df9bdffed65dd21",
+      "mounted": false
+    },
+    {
+      "study": "melee-F062-16",
+      "id": "F062",
+      "name": "Canopy Lancet",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "86038e5d7b6a97aa275a03f9594b4d148df7b915428a1d0621b67a854f0c2422",
+      "mounted": false
+    },
+    {
+      "study": "armour-F022-16",
+      "id": "F022",
+      "name": "Rimeclaw Wraps",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "f6fffca337706629d1d5a05e254491f1add64cb39600642079e9faf3f8e4c39b",
+      "mounted": false
+    }
+  ]
+}

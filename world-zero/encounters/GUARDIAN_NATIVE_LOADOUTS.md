@@ -41,3 +41,10 @@ reward-policy states remain unchanged.
 
     python3 -B world-zero/encounters/guardian_loadouts.py --catalog EXACT_STAGE_II.json --jar EXACT_COBBLEMON.jar --out NEW_PROPOSAL.json
     python3 -B world-zero/encounters/verify_guardian_loadout_abi.py --catalog EXACT_STAGE_II.json --typed-inputs EXACT_COMPILE_DIRECTORY
+
+A proposed baseline observation now also requires exact native maximum
+HP at observation time, no persistent status and an empty held-item slot.
+A weakened specimen, healed-but-statused specimen or item-bearing specimen
+is not comparable to the authored baseline even with the same moves.
+This does not enforce fixed IVs, EVs, Nature, Ability, ownership or live
+battle outcome. The comparator still provides no readiness authorization.

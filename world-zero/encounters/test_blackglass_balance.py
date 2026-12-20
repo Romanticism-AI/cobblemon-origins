@@ -161,7 +161,7 @@ def exact(inputs):
         actor=[line for line in check.splitlines() if line.endswith(('step/blackglass/combine','pair/blackglass/combine'))]
         assert len(actor)==2 and all(binding in line for line in actor)
         peer=(alternate/'data/origins_starter/function/pair/blackglass/combine.mcfunction').read_text()
-        assert binding in next(line for line in peer.splitlines() if line.startswith('execute as @a['))
+        assert binding in next(line for line in peer.splitlines() if line.startswith('execute at @s as @a['))
     print('Blackglass 2+2 and 1+3, exact five footholds and unmodified exits, reset, retry, both seat guards, and reproducible OFF packs PASS')
 
 

@@ -1,0 +1,325 @@
+{
+  "archive": "b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc",
+  "chunks": 16680,
+  "dryBlocks": 48394270,
+  "localReviews": {
+    "articuno": {
+      "addedDryVoxels": 564020,
+      "alternateDryLength": 222,
+      "archive": "02c4dae8c7c5369eb00473f6557cc2ab56554ad21cc3c31b850d0e50d07dd501",
+      "changedPackets": 81,
+      "codec": "ffcaf093ada5b769945e777f00a9ed4a76497f38dc31b0bd0e043d0a2a36a486",
+      "eastOldRim": [
+        -1610,
+        95,
+        -606
+      ],
+      "lowIncisionDryRecoverySteps": 52,
+      "lowIncisionFeet": [
+        -1683,
+        77,
+        -603
+      ],
+      "lowIncisionFloorStancesSafe": 145,
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 81 chunks, 273 sections and 578,068 dry blocks.",
+      "nativeGroundedContactColumns": 229,
+      "nativeRegionSHA256": "37dde62f1217a18816bf463431ffadda3326c699cbdbb3da1a14cd37e23c96e2",
+      "newColumns": 15586,
+      "newDryTies": [
+        [
+          [
+            -1756,
+            97,
+            -613
+          ],
+          [
+            -1756,
+            97,
+            -614
+          ]
+        ],
+        [
+          [
+            -1610,
+            95,
+            -605
+          ],
+          [
+            -1610,
+            95,
+            -606
+          ]
+        ]
+      ],
+      "newPackets": 64,
+      "newReachableDryStances": 15444,
+      "oldDryLength": 174,
+      "oldLocalDistancesExact": 10766,
+      "oldRegionSHA256": "3c4232c6556f35e41096f9fed4dac397efaa8cff067be8719dc7c179a52e2bd0",
+      "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+      "runtimeEnabled": false,
+      "scrubVoxels": {
+        "minecraft:spruce_leaves": 206,
+        "minecraft:spruce_log": 72
+      },
+      "surfaceMaterials": {
+        "andesite": 4434,
+        "packed_ice": 126,
+        "snow_block": 5341,
+        "stone": 42,
+        "tuff": 5643
+      },
+      "throughShoulderCenter": [
+        -1682,
+        99,
+        -562
+      ],
+      "visualApproval": false,
+      "visualDecision": "HOLD: stock texture software paired views show grounded approach, but angular terraces and region identity remain inadequate; no native client approval.",
+      "westOldRim": [
+        -1756,
+        97,
+        -614
+      ]
+    },
+    "moltres": {
+      "actualLowThroughRoadSample": [
+        -1854,
+        90,
+        1795
+      ],
+      "addedDryVoxels": 846156,
+      "archive": "3d43e7a216732195001bbc76427f4fc8b0b8af012576aac1188a7f606e11a1e9",
+      "changedPackets": 114,
+      "codec": "9bd53ad22ec2d12f1903b6c06a636105566e3a4d2719a20fb5e9d5a1dbb57015",
+      "exactDryLegs": [
+        12,
+        22,
+        47,
+        27,
+        44,
+        36
+      ],
+      "lowerFanFeet": [
+        -1850,
+        88,
+        1857
+      ],
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 114 chunks, 352 sections and 859,609 dry blocks.",
+      "nativeGroundedContactColumns": 180,
+      "nativeRegionSHA256": "899679890e991ec85bad44f6e86c5a41417a6bf95cbfec12fde0a8df8efa19cb",
+      "newColumns": 23027,
+      "newPackets": 101,
+      "newReachableDryStances": 22912,
+      "newSeamFeet": [
+        -1857,
+        107,
+        1818
+      ],
+      "oldAuthoredUpperRoadFeet": [
+        -1855,
+        99,
+        1807
+      ],
+      "oldLocalDistancesExact": 10877,
+      "oldRegionSHA256": "1b568053526662505105c16072d03e0ae91d7f067c196aed263bab3a6c4e962f",
+      "oldRimFeet": [
+        -1857,
+        107,
+        1817
+      ],
+      "oppositeShoulderFeet": [
+        -1808,
+        104,
+        1900
+      ],
+      "outerValleyFeet": [
+        -1833,
+        91,
+        1911
+      ],
+      "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+      "runoffFeet": [
+        -1845,
+        84,
+        1879
+      ],
+      "runtimeEnabled": false,
+      "slopeViewFeet": [
+        -1854,
+        97,
+        1836
+      ],
+      "surfaceMaterials": {
+        "andesite": 12983,
+        "basalt": 1876,
+        "cyan_terracotta": 359,
+        "tuff": 7809
+      },
+      "visualApproval": false,
+      "visualDecision": "HOLD: stock texture software paired views show grounded approach, but angular terraces and region identity remain inadequate; no native client approval."
+    },
+    "zapdos": {
+      "addedNativeVoxels": 40681,
+      "alternativeDrySteps": 79,
+      "archive": "12a3750e30b377da0dcc38a97882be945ba39a4bb66ef6d1084ccaa295e970e4",
+      "changedPackets": 19,
+      "codec": "1efc724bd034bda3524ca924a36fccdc794c64b2851d9477af51b498d2e7305a",
+      "finalRimToRimDrySteps": 67,
+      "materials": {
+        "minecraft:andesite": 3192,
+        "minecraft:basalt": 81,
+        "minecraft:clay": 24,
+        "minecraft:cyan_terracotta": 139,
+        "minecraft:fern": 9,
+        "minecraft:moss_block": 61,
+        "minecraft:short_grass": 43,
+        "minecraft:spruce_leaves": 282,
+        "minecraft:spruce_log": 58,
+        "minecraft:stone": 30114,
+        "minecraft:tuff": 6678
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 19 chunks, 43 sections and 48,052 dry blocks.",
+      "nativeLinks": [
+        [
+          [
+            1217,
+            66,
+            394
+          ],
+          [
+            1216,
+            66,
+            394
+          ]
+        ],
+        [
+          [
+            1228,
+            63,
+            438
+          ],
+          [
+            1227,
+            63,
+            438
+          ]
+        ]
+      ],
+      "nativeRegionSHA256": "3c9256cee7c9b37db28e98d88ef6196abb59f7b35d2f8343575a05679a2ddc7d",
+      "newColumns": 2367,
+      "newPackets": 12,
+      "newReachableDryStances": 2400,
+      "oldLocalDistancesExact": 4896,
+      "oldRimToRimDrySteps": 67,
+      "originalRegionSHA256": "1720f2ee1037248a58862fe2beb3f8ce3a7768ff23bb58d8d381942d9dafe8b6",
+      "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+      "rootColumns": 60,
+      "runtimeEnabled": false,
+      "scourFooting": [
+        1229,
+        53,
+        414
+      ],
+      "scourToSouthSeamDrySteps": 25,
+      "visualApproval": false,
+      "visualDecision": "HOLD: stock texture software paired views show grounded approach, but angular terraces and region identity remain inadequate; no native client approval."
+    }
+  },
+  "parent": "54cfb6834125548c5ce3dbebe56622b208dd87830b69e73d7e6e95eccd8088db",
+  "realms": {
+    "articuno": {
+      "addedVoxels": 564020,
+      "allAddedVoxelColumns": 15586,
+      "changedPackets": 81,
+      "newGroundColumns": 15586,
+      "newPackets": 64,
+      "oldMaterialChanges": 0,
+      "region": "region/r.-4.-2.mca",
+      "regionSha256": "37dde62f1217a18816bf463431ffadda3326c699cbdbb3da1a14cd37e23c96e2",
+      "source": "02c4dae8c7c5369eb00473f6557cc2ab56554ad21cc3c31b850d0e50d07dd501"
+    },
+    "moltres": {
+      "addedVoxels": 846156,
+      "allAddedVoxelColumns": 23027,
+      "changedPackets": 114,
+      "newGroundColumns": 23027,
+      "newPackets": 101,
+      "oldMaterialChanges": 0,
+      "region": "region/r.-4.3.mca",
+      "regionSha256": "899679890e991ec85bad44f6e86c5a41417a6bf95cbfec12fde0a8df8efa19cb",
+      "source": "3d43e7a216732195001bbc76427f4fc8b0b8af012576aac1188a7f606e11a1e9"
+    },
+    "zapdos": {
+      "addedVoxels": 40681,
+      "allAddedVoxelColumns": 2367,
+      "changedPackets": 19,
+      "newGroundColumns": 2367,
+      "newPackets": 12,
+      "oldMaterialChanges": 0,
+      "region": "region/r.2.0.mca",
+      "regionSha256": "3c9256cee7c9b37db28e98d88ef6196abb59f7b35d2f8343575a05679a2ddc7d",
+      "source": "12a3750e30b377da0dcc38a97882be945ba39a4bb66ef6d1084ccaa295e970e4"
+    }
+  },
+  "runtimeVerified": false,
+  "signedRouteProof": {
+    "candidate": "b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc",
+    "chunks": 16680,
+    "eastShoulderDryApproaches": {
+      "Reedglass Sluice": {
+        "northRim": 918,
+        "scour": 983,
+        "southRim": 985
+      },
+      "home": {
+        "northRim": 1158,
+        "scour": 1151,
+        "southRim": 1125
+      }
+    },
+    "glacialShoulderDryApproaches": {
+      "Moraine Intake": {
+        "eastRim": 1365,
+        "lowIncision": 1359,
+        "shoulderCenter": 1337,
+        "westRim": 1211
+      },
+      "home": {
+        "eastRim": 576,
+        "lowIncision": 720,
+        "shoulderCenter": 692,
+        "westRim": 750
+      }
+    },
+    "haulDryApproaches": {
+      "Blackglass Hoist": {
+        "lowerFan": 1054,
+        "oldRim": 1007,
+        "oppositeShoulder": 1139,
+        "outerValley": 1125,
+        "runoff": 1081
+      },
+      "Cinderline Quarry": {
+        "lowerFan": 1151,
+        "oldRim": 1104,
+        "oppositeShoulder": 1236,
+        "outerValley": 1222,
+        "runoff": 1178
+      },
+      "home": {
+        "lowerFan": 3080,
+        "oldRim": 3033,
+        "oppositeShoulder": 3165,
+        "outerValley": 3151,
+        "runoff": 3107
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 7088
+  },
+  "unchangedRegions": 52,
+  "visualApproval": false
+}

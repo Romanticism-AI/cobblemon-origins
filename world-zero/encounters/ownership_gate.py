@@ -26,6 +26,15 @@ CREATE TABLE IF NOT EXISTS boon_entitlement(
 );
 """
 
+# Canonical durable guard shared by faction achievements, milestone admission
+# and pending personal delivery. Legacy NULLs cannot prove event chronology.
+NATIVE_RETURN_WINDOW=(
+    'r.native_entity IS NOT NULL '
+    'AND r.native_bound_at BETWEEN r.started AND r.return_opened_at '
+    'AND r.return_opened_at BETWEEN r.started AND r.observed AND r.observed<r.expires '
+)
+
+
 def settled_egg_members(db,run,world,dungeon,egg):
     """Reconcile one exact sealed egg with its original independent returns."""
     raid=db.execute(
@@ -34,9 +43,7 @@ def settled_egg_members(db,run,world,dungeon,egg):
         'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
         'JOIN proofs p ON p.id=e.event AND p.run=r.id '
         "WHERE r.id=? AND r.world=? AND r.dungeon=? AND r.status='complete' AND r.stage=5 "
-        'AND e.event=? AND e.event<>r.victory_event AND r.native_entity IS NOT NULL '
-        'AND r.native_bound_at BETWEEN r.started AND r.return_opened_at '
-        'AND r.return_opened_at BETWEEN r.started AND r.observed AND r.observed<r.expires',
+        f'AND e.event=? AND e.event<>r.victory_event AND {NATIVE_RETURN_WINDOW}',
         (run,world,dungeon,egg)).fetchone()
     if not raid:return ()
     _,opened,observed,egg_event,victory=raid

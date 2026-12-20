@@ -1,0 +1,747 @@
+{
+  "schema": "origins/material-native-alternatives/1",
+  "scope": "Twelve offline before/after studies of existing gathering resources, exact reviewed common and rare recipe-family drops, and material/craft reference art. All new images hand entered at 16, connected and transparent one-pixel outer border. Some earlier comparison source is 32; boards display both at exact 16 render and 32 diagnostic. Not approval, issuing, mounting, economy/rarity changes, or a runtime selector match.",
+  "authority": {
+    "gathering": "Exact key names from inventory_material_sprites.MATERIALS (Frostpine Timber, Stormfern Fiber, Blackglass Copper).",
+    "commonRare": "Unchanged exact names from signature_common_inventory_review and signature_rare_inventory_review for recipe pilot, not additional public world drops.",
+    "manufactured": "Blackglass Rivet from material_inventory_review_v4; no registration.",
+    "other": "Raven Down from material_inventory_review_v4 and Colored Feather F004 from recovered precise source. No aliases."
+  },
+  "stock": "Actual vanilla Java 1.21.1 client JAR SHA1 30c73b1c5da787909b2f73340419fdf13b9def88, private stock art comparators only.",
+  "unbound": true,
+  "studies": [
+    {
+      "study": "frostpine_timber",
+      "manual": {
+        "name": "Frostpine Timber",
+        "rows": [
+          "................",
+          "................",
+          ".........ddd....",
+          ".......ddhHdd...",
+          "......dhHChGd...",
+          ".....dhhCcCGd...",
+          "....dHhCcCGgd...",
+          "...dhhCcCGgd....",
+          "..dhhhCcCGgd....",
+          "..dcChhCcCGgd...",
+          "..dcChCCCGgd....",
+          "..dccCCCGgd.....",
+          "...dccCCGgd.....",
+          "....dddddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3d3038",
+          "b": "66545a",
+          "G": "455f65",
+          "g": "789192",
+          "c": "966848",
+          "C": "b78957",
+          "h": "d4a977",
+          "H": "ebc994"
+        },
+        "id": "frostpine_timber"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 112,
+          "bbox": [
+            1,
+            2,
+            15,
+            15
+          ],
+          "rawRGBA": "4b6bdc5e5b76809b8f81b15cf13ab9f39fc5c10cc3f1303da4617d68580b07b6"
+        },
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "sha256": "36e9d7012a7dd995e3068c0dd0da795835f13dea7124a49b65169ee095bcb253"
+        }
+      },
+      "decision": "Prefer previous billet—the new undercut sample can look like a seed or cooked food at 16. Preserve as a contrast test.",
+      "source": "inventory_material_sprites.py",
+      "stock": "stick"
+    },
+    {
+      "study": "stormfern_fiber",
+      "manual": {
+        "name": "Stormfern Fiber",
+        "rows": [
+          "................",
+          "................",
+          "..........d.dd..",
+          ".........dGddGd.",
+          "........dGgGdGd.",
+          ".......dGdgGld..",
+          "......dGdGgld...",
+          ".....dGGgGld....",
+          ".....dGlHld.....",
+          "....dGldHld.....",
+          "...dGldHld......",
+          "...dGddhld......",
+          "..dGd.dld.......",
+          "...dd.dd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "33353c",
+          "g": "435e4d",
+          "G": "618267",
+          "l": "aa9e63",
+          "h": "cfbd80",
+          "t": "87704e",
+          "H": "e4d2a1"
+        },
+        "id": "stormfern_fiber"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 103,
+          "bbox": [
+            1,
+            2,
+            15,
+            15
+          ],
+          "rawRGBA": "7affd145ea3b8de6fec9c6be43e8fc2b06a99eb51f3ab10b437db22ee33d8c98"
+        },
+        "after": {
+          "opaque": 74,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "fe60c0ac661c724d9f4ac2b74f796565787bb6f9a5ea695df9252a889b44da7d"
+        }
+      },
+      "decision": "Prefer new 16 for inventory separation: multiple long twisted strands with dark splits rather than plant clump; changes resource item art only, not fiction or extraction node.",
+      "source": "inventory_material_sprites.py",
+      "stock": "string"
+    },
+    {
+      "study": "blackglass_copper",
+      "manual": {
+        "name": "Blackglass Copper",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......dddddd....",
+          "....ddgDGgdd....",
+          "...dDgGgcGgdd...",
+          "..dDGGchhcgDd...",
+          "..dDghhcRcgDd...",
+          "..dggccRcGDgdd..",
+          "..dGdcRchcDDGd..",
+          "..ddGDcRhhcggd..",
+          "...ddDgRcdGDd...",
+          "....ddgGDGddd...",
+          "......ddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "322c38",
+          "D": "4f4553",
+          "g": "526e68",
+          "G": "7c9682",
+          "r": "774a44",
+          "R": "a85e48",
+          "c": "cf7e54",
+          "h": "e9a476",
+          "l": "f2c195"
+        },
+        "id": "blackglass_copper"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 122,
+          "bbox": [
+            1,
+            2,
+            15,
+            15
+          ],
+          "rawRGBA": "aba2feb1898c4cd7081fd9aba92a6ab215f49e5f5702f16093ed3eaadeb39565"
+        },
+        "after": {
+          "opaque": 106,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "sha256": "b226131cd0dcc8381e498e5596f90788e9450800c75d9bcc0c36091a04c5e434"
+        }
+      },
+      "decision": "New 16 rounds off shard for a dark raw ore distinct from the rivet's copper plate and stem; old retains sharper blackglass identity. Optional.",
+      "source": "inventory_material_sprites.py",
+      "stock": "raw_copper"
+    },
+    {
+      "study": "glacial_shard",
+      "manual": {
+        "name": "Glacial Shard",
+        "rows": [
+          "................",
+          "............dd..",
+          "..........ddwd..",
+          ".........dwwHd..",
+          "........dwHHGd..",
+          ".......dHhHGgd..",
+          ".......dHhHGgd..",
+          "......dHhhGGgd..",
+          ".....dHhghGgd...",
+          ".....dhggGgd....",
+          "....dHhgGgd.....",
+          "....dhhGGd......",
+          "...dGgGdd.......",
+          "...dggdd........",
+          "....ddd.........",
+          "................"
+        ],
+        "palette": {
+          "d": "2b3d54",
+          "g": "487888",
+          "G": "649baa",
+          "h": "9cc3cc",
+          "H": "c1dde0",
+          "w": "ebecdb"
+        },
+        "id": "glacial_shard"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 284,
+          "bbox": [
+            3,
+            2,
+            24,
+            30
+          ],
+          "rawRGBA": "0701c95a0f8535c3482dc2414d514cc2fdbc4d125ab189f64499ba3949178e49"
+        },
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            15
+          ],
+          "sha256": "3cd24f20bc46135926157c7f47af514867b0808e63200970a44a71fb415a544e"
+        }
+      },
+      "decision": "Prefer new 16 narrow cold fracture, clear unequal thickness/termination, distinct from Ironstone Chip. Existing 32 viewed at native is still sharper.",
+      "source": "signature_common_inventory_review.py",
+      "stock": "amethyst_shard"
+    },
+    {
+      "study": "ironstone_chip",
+      "manual": {
+        "name": "Ironstone Chip",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".........ddd....",
+          "......dddhMdd...",
+          "....ddhhGGGMdd..",
+          "...dhGhhGccGMd..",
+          "..dGGhGGcCCGmd..",
+          "..dMhGGcCcmMmd..",
+          "..dmMMccGGmmmd..",
+          "...ddMmmGGmmd...",
+          ".....dddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "35333d",
+          "m": "565660",
+          "M": "74757c",
+          "G": "90898a",
+          "h": "b0a69b",
+          "c": "8f6151",
+          "C": "aa7d64"
+        },
+        "id": "ironstone_chip"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 349,
+          "bbox": [
+            3,
+            9,
+            28,
+            27
+          ],
+          "rawRGBA": "9b33b36896a006384a4324e7a173b101cb97984b17964b546e410a430a067422"
+        },
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "sha256": "1d257c47a057d8f6c84eb91b1a0d84dd5f94b57e8356ecf3ab50697ae00011ff"
+        }
+      },
+      "decision": "New 16 lower grey angular fragment and small warm seam clearer than shiny silver ingot, but generic pebble read remains. Optional.",
+      "source": "signature_common_inventory_review.py",
+      "stock": "raw_iron"
+    },
+    {
+      "study": "dusk_soot",
+      "manual": {
+        "name": "Dusk Soot",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "................",
+          "........ddd.....",
+          ".......dMmd.....",
+          "......dMmDdd....",
+          "......dmmDMd.dd.",
+          ".....dMmmDDdmMd.",
+          "....dMmDMmDDmmd.",
+          "...dMmmMmmmDmmD.",
+          "..dMmmDmmDmmDDd.",
+          "..ddDMmDDmDDDd..",
+          "....dddddddddd..",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "342c38",
+          "D": "50404e",
+          "m": "6b5665",
+          "M": "876f7b",
+          "h": "a59095"
+        },
+        "id": "dusk_soot"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 379,
+          "bbox": [
+            2,
+            9,
+            31,
+            30
+          ],
+          "rawRGBA": "c84c54031da66ac7e139316cb390ba2b8e9d574e465d65ec344b66dbe04a594a"
+        },
+        "after": {
+          "opaque": 89,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            15,
+            14
+          ],
+          "sha256": "fdcee970e359fe09dae3c9a06c02ac8b201d5f5a90d2473c19346aaca8fc2709"
+        }
+      },
+      "decision": "New 16 improves dark-slot visibility with a loose three-peak powder pile; stock gunpowder comparison remains near visual vicinity.",
+      "source": "signature_common_inventory_review.py",
+      "stock": "gunpowder"
+    },
+    {
+      "study": "scentstone_nodule",
+      "manual": {
+        "name": "Scentstone Nodule",
+        "rows": [
+          "................",
+          "................",
+          ".....dddddd.....",
+          "....dHwwHhdd....",
+          "...dHwHhGhgdd...",
+          "..dHwhgGGGRddd..",
+          "..dHhhGGddRrgd..",
+          "..dhGGddrRHggd..",
+          "..dhHhGdRrhGgd..",
+          "..dhhGGrrRGGgd..",
+          "...dhHGhGrGggd..",
+          "....dHGhGGggdd..",
+          ".....dHGGggdd...",
+          "......dddddd....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "37414a",
+          "g": "5d7373",
+          "G": "76908a",
+          "h": "a3ae9f",
+          "H": "c1c7ae",
+          "w": "dedcc1",
+          "r": "9b775a",
+          "R": "ba9774"
+        },
+        "id": "scentstone_nodule"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 461,
+          "bbox": [
+            3,
+            3,
+            27,
+            29
+          ],
+          "rawRGBA": "744007a327216f904ad28c71d3e27ca2f137e96032e69b823b65bc3aa0d3f55c"
+        },
+        "after": {
+          "opaque": 119,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "sha256": "89a5e03f414fa5831a11cc69dd16becd533edd849838a7c40d45405ce4916f0d"
+        }
+      },
+      "decision": "New 16 cavity/rim reads distinct from Magnetite Scale, but coin or shell ambiguity stays. Keep optional.",
+      "source": "signature_rare_inventory_review.py",
+      "stock": "flint"
+    },
+    {
+      "study": "magnetite_scale",
+      "manual": {
+        "name": "Magnetite Scale",
+        "rows": [
+          "................",
+          "................",
+          "........dddd....",
+          "......ddHHdd....",
+          ".....dHHhGGdd...",
+          "....dHhGGGGmdd..",
+          "...dHhGmGhGGgd..",
+          "...dhmGhGGGGgd..",
+          "...dhGmGhGGGgd..",
+          "...dhmGGGGmggd..",
+          "....dGGmGGggd...",
+          ".....dGmGggd....",
+          "......dGmgd.....",
+          ".......ddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "2b2f3f",
+          "g": "445064",
+          "G": "63748b",
+          "h": "8b9db0",
+          "H": "b3c2c6",
+          "m": "5a6376"
+        },
+        "id": "magnetite_scale"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 372,
+          "bbox": [
+            4,
+            3,
+            23,
+            30
+          ],
+          "rawRGBA": "90a5c72c27849a8fc4b566b51664cd739d462ba2777f62efba85791bb17f5b36"
+        },
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "02c1866a5ad1d5570df6124733cdbf34541b9e9e4f6cfd2ea5cea723076ce929"
+        }
+      },
+      "decision": "Prefer previous pointed striated scale; new 16 reads like small flat grey coin in dark slot.",
+      "source": "signature_rare_inventory_review.py",
+      "stock": "iron_nugget"
+    },
+    {
+      "study": "hollow_hornstone",
+      "manual": {
+        "name": "Hollow Hornstone",
+        "rows": [
+          "................",
+          "................",
+          "....dddddd......",
+          "...dhHRRhdd.....",
+          "..dhHdddRrdd....",
+          "..dhHd..dRrGd...",
+          "..dRhdddRrGGd...",
+          "..drhRRRGrGGd...",
+          "...drRRGrGGgd...",
+          "....dGGGrGGgd...",
+          ".....ddGGGGgd...",
+          ".......dGGGgd...",
+          "........ddGgd...",
+          ".........dddd...",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "352a35",
+          "g": "5b4857",
+          "G": "7c5d63",
+          "r": "94725e",
+          "R": "b78c6d",
+          "h": "dcad81",
+          "H": "efd1a1"
+        },
+        "id": "hollow_hornstone"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 386,
+          "bbox": [
+            3,
+            3,
+            27,
+            30
+          ],
+          "rawRGBA": "4fd29132a723b30aa64520a2eb6141883a4baf4d3323c56d1b69c36fc48482c9"
+        },
+        "after": {
+          "opaque": 97,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "sha256": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34"
+        }
+      },
+      "decision": "Prefer earlier longer crooked hornstone; new round mouth helps the aperture but curled overall shape could read peg.",
+      "source": "signature_rare_inventory_review.py",
+      "stock": "goat_horn"
+    },
+    {
+      "study": "raven_down",
+      "manual": {
+        "name": "Raven Down",
+        "rows": [
+          "................",
+          "................",
+          "..........ddd...",
+          "........ddhGd...",
+          ".......dhHGggd..",
+          "......dhGgGGd...",
+          ".....dhHGgGdd...",
+          "....dghGhgGGd...",
+          "....dhHGgGGdd...",
+          "...dhhGgggdd....",
+          "...dHhgGdd......",
+          "..dhcgdd........",
+          "..dHgd..........",
+          "...dcd..........",
+          "...ddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "2d2e3f",
+          "g": "46566b",
+          "G": "63748e",
+          "h": "8898aa",
+          "H": "b6bdc4",
+          "c": "b4a18e"
+        },
+        "id": "raven_down"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 377,
+          "bbox": [
+            3,
+            2,
+            28,
+            31
+          ],
+          "rawRGBA": "c622e6e6d7642483485f1850e5033a1509f993c15038b4e7b4ac5125d6902c19"
+        },
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            15
+          ],
+          "sha256": "4dbfa48b19f793e042bd4b8424a8eb8e6af1005836224fa551f70914ad40b12b"
+        }
+      },
+      "decision": "Prefer previous tuft on pale; new darker diagonal feather no longer suggests soft down enough. Its blocky short width distinguishes Colored Feather but quality uncertain.",
+      "source": "material_inventory_review_v4.py",
+      "stock": "feather"
+    },
+    {
+      "study": "blackglass_rivet",
+      "manual": {
+        "name": "Blackglass Rivet",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......ddddddd...",
+          "....ddhHHhhdd...",
+          "...dhHHhCCCcd...",
+          "..dhHhCCCCccd...",
+          "..dhhCCCCccdd...",
+          "..dCcccCCcddd...",
+          "...ddddddGgdd...",
+          ".......dsGgdd...",
+          ".......dGGgdd...",
+          "........dGGgd...",
+          "........ddddd...",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "352b36",
+          "c": "925647",
+          "C": "bd744f",
+          "h": "df945e",
+          "H": "f2bc83",
+          "g": "4e5969",
+          "G": "71818e",
+          "s": "9da7a5"
+        },
+        "id": "blackglass_rivet"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 450,
+          "bbox": [
+            3,
+            3,
+            28,
+            29
+          ],
+          "rawRGBA": "44473e5708477a61eab88e4c9d8d94445e1da9bc6b119dc809f46d51cf459b95"
+        },
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            13,
+            14
+          ],
+          "sha256": "875eb30ed87168bccfd36ed1b7a16c0a5147081c7a8f3ae4bb67db00bb9c4572"
+        }
+      },
+      "decision": "Prefer new broad warm forged head and visible grey square shank at 16; possible tool/pin read is acceptable, not claimed to be an activated item.",
+      "source": "material_inventory_review_v4.py",
+      "stock": "copper_ingot"
+    },
+    {
+      "study": "colored_feather",
+      "manual": {
+        "name": "Colored Feather",
+        "rows": [
+          "................",
+          "...........ddd..",
+          "..........dHhHd.",
+          ".........dhRhhd.",
+          "........dRRhRbd.",
+          "........dhhRRbd.",
+          ".......dhRhRbd..",
+          "......dhRhRbd...",
+          "......dhhRbd....",
+          ".....dRhRbd.....",
+          "....dBhRbd......",
+          "....dhhbd.......",
+          "...dtbd.........",
+          "..dtdd..........",
+          ".ddd............",
+          "................"
+        ],
+        "palette": {
+          "d": "3b2b37",
+          "b": "684745",
+          "B": "865b47",
+          "r": "a8664b",
+          "R": "c28a58",
+          "h": "e7b678",
+          "H": "edd39b",
+          "t": "a99679"
+        },
+        "id": "colored_feather"
+      },
+      "proof": {
+        "before": {
+          "connectedComponents": 1,
+          "pixels": 84,
+          "bbox": [
+            2,
+            1,
+            15,
+            15
+          ],
+          "rawRGBA": "7363314166a1c0e19f739eed1d2566c837f5b76715af68ee0e35caa377e1cd10"
+        },
+        "after": {
+          "opaque": 76,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "sha256": "e21e583a33e7c1513699bea0ab201337c0248c528bc70ad9abebf5a672c1941f"
+        }
+      },
+      "decision": "Keep existing verified art. New smooth shaft drops the recognizably patterned wing colours; proof only, never swap a matched carrier.",
+      "source": "colored_feather/colored_feather_source.json",
+      "stock": "feather"
+    }
+  ]
+}

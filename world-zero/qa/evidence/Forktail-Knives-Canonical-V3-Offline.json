@@ -1,0 +1,79 @@
+{
+  "scope": "Unbound static model, no selector, native behavior, or client QA. Original icons byte-identical.",
+  "baseSourcePath": "world-zero/art/forktail_knives/manual_source.json",
+  "baseSourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+  "observation": "Crossing restored in paired GUI with blades opening into a more pronounced tail and separate plain grips. Crossings are projection only (no blur or illegal fused voxel): two physically separate bodies, 20 projected element overlaps, 0.28899 model-unit depth gap, 4.286 tip separation. Curved individual held meshes and each stock transform stay unchanged. Parallel pair from previous work remains readability comparator only; old and new cross can still suggest shears at tiny inventory size.",
+  "proof": {
+    "pair": {
+      "componentCuboids": [
+        12,
+        12
+      ],
+      "pairDepthClearance": 0.28899,
+      "projectionCrossings": 20,
+      "tipCenterSeparation": 4.285954000000002,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 144
+    },
+    "left": {
+      "componentCuboids": [
+        12
+      ],
+      "pairDepthClearance": null,
+      "projectionCrossings": 0,
+      "tipCenterSeparation": null,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 72
+    },
+    "right": {
+      "componentCuboids": [
+        12
+      ],
+      "pairDepthClearance": null,
+      "projectionCrossings": 0,
+      "tipCenterSeparation": null,
+      "workingSecondFeatherVerified": false,
+      "schema": "origins/forktail-knives-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "b9cc76a1e84e59202f45d928dc65b2b06d4efbabafbccf22654f36a8627e982e",
+      "spriteRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "uvFacesVerified": 72
+    }
+  },
+  "reviewFiles": [
+    "world-zero/art/forktail_knives_held_v3/manual_source.json",
+    "world-zero/art/forktail_knives_held_v3/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": [
+      "0fc58f9119d0a5cd61baa36f310e49c32a4d87463923edf631fc00f66dd992fc",
+      "3034f79d09d56c8b8dffa5d12f2a2706fc1989f28c8042a6b4aa476d9bb8cb1e",
+      "a666454431d12d666c41baba015efac25196d2fac9716bf408d8744dad228852"
+    ],
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": [
+      "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened",
+      "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened",
+      "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+    ]
+  }
+}

@@ -87,3 +87,11 @@ when no current lease blocks it. Its durable commits clear the token;
 historical receipts and delivery identifiers are unchanged. A future
 external sink must be idempotent on the stable receipt independently
 of this fixture commit fence. This adds no live grant or integration.
+
+Pending worker claims, acknowledgments and mailbox dispatch use the same
+native binding/return chronology as milestone admission and faction
+ownership: a missing anchor or completion outside the signed run window
+withholds the pending receipt without changing it. Restoring verified
+lineage makes that same receipt eligible again; already committed historic
+delivery IDs are still read-only. An egg, guardian victory and personal
+return cannot share a single evidence ID.

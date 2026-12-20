@@ -1,0 +1,69 @@
+{
+  "archive": "f0d45d30351411f4fc07d7cab3261c2954eeb69ba343b80eca8bb48be0eaf66f",
+  "region": "ee3ac4ef0364a0db7ba004bd3b7e13fa8ffcb3a4aa612c64a82047b4e635283a",
+  "bed": [
+    -1111,
+    137,
+    2327
+  ],
+  "innerContactTreads": [
+    [
+      -1111,
+      137,
+      2328
+    ],
+    [
+      -1110,
+      137,
+      2328
+    ]
+  ],
+  "dryExit": [
+    -1111,
+    138,
+    2329
+  ],
+  "exitEdges": 1,
+  "exitUp": 1,
+  "walkFromExitToRetreatEdges": 32,
+  "watch": [
+    -1106,
+    137,
+    2334
+  ],
+  "retreat": [
+    -1093,
+    140,
+    2343
+  ],
+  "exactSupports": 4,
+  "exactClearanceCells": 8,
+  "eyeTests": 16,
+  "nativeSpeciesSha256": "27b6076b974af1b51c4235d9945e5bb1554325b380f1e554782e74a42f6bb339",
+  "nativeResolverSha256": "67ec810643bed1ad3247d82932db48a63db92fbd652823db6b64d2c56e3c54c8",
+  "nativeCryAnimationSha256": "0ae1fcaabe60866d0ada68e275f8b998b412f49be6c32fd657ff84b3d772233b",
+  "nativeCryOggSha256": "67e1ea14aed7204cc0758f0b63f15ca4c1b874823c66bfc3afcc0c90bc4763b2",
+  "nativeClientLaunched": false,
+  "terrainChanged": false,
+  "visualHoldStillApplies": true,
+  "schema": "origins-cindervein-f076-defensive-dust-offline-v1",
+  "stageIIAgentProposalOnly": true,
+  "typedClassSha256": "2a3195c55ac41e59cb117287a46df0a2ec1b395e9109a6dc90706693ad7de050",
+  "strictPinnedCompile": true,
+  "baseNative": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "independentlyRemappedMinecraft": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f"
+  },
+  "pureAssertions": 83,
+  "sharedExclusionAssertions": 63,
+  "nativeEffect": "minecraft:slowness",
+  "nativeEffectTicks": 24,
+  "nativeEffectAmplifier": 0,
+  "preexistingSlowPreserved": true,
+  "privateCry": true,
+  "actualStatusObserved": false,
+  "actualWoundObserved": false,
+  "scopeHostInstalled": false,
+  "nativeServerLaunched": false,
+  "rewardOrDropInstalled": false
+}

@@ -190,3 +190,17 @@ The exact manifest regression is
 It reads emitted commands, reproduces the remote witness against the old
 output and checks both current variants with boundary and valid-seat cases.
 It does not boot a server or progress an authenticated player.
+
+The current paired checkpoint measures the enrolled teammate within 3.3
+blocks of the acting player, and independently requires both players within
+2.7 blocks of the signed station (grounded Adventure Mode). Two players on
+opposite edges of a station must regroup before signing. The historical
+Nine Dungeon review reproducer explicitly selects the old station-centered
+query to reproduce its issued artifact, not for current runtime assembly.
+
+With a reviewed room challenge selected, a valid active seat at that
+checkpoint is told what local puzzle step remains if the provider is armed.
+If a required provider is inactive, the message instead identifies
+unavailable controls and reminds the player that the physical exit is open.
+The existing progression checks still run first. These messages do not
+change player scores, provider state, terrain, guardian or reward logic.

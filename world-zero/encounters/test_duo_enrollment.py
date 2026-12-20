@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from duo_enrollment import DuoEnrollment,Request
+from duo_enrollment import DuoEnrollment,Request,ReturnSeat
 from scheduler import Scheduler,Participant,Proof,PHASES,SOURCES,catalog
 
 def pair(a='A',b='B',realm='articuno',level=3):
@@ -141,6 +141,100 @@ def retained_half_pair_check():
         s.close()
 
 
+def revoke_cannot_predate_reissued_ticket():
+    with TemporaryDirectory() as d:
+        path=Path(d)/'rejoin.db';world='lab-world'
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        _,old=en.admit(req(),100)
+        assert s.leave(old.run,'B',105)=='unblocked'
+        # Same original pair, group and membership revision, but a new run.
+        status,fresh=en.admit(req('rejoined',expires=160),110)
+        assert status=='created' and fresh.ticket>old.ticket
+        assert s.record(Proof('new-prepare',fresh.run,'A','prepare','server-spatial',111),world,111)=='advanced'
+        s.close()
+
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        try:
+            scope=dict(world=world,source_group='authority-group-a',epoch='clock-a',revision=1)
+            assert en.revoke(ticket=old.ticket,now=105,**scope)
+            assert en.revoke(ticket=fresh.ticket,now=105,**scope) is False, 'pre-issue invalidation ended rejoined duo'
+            assert en.resolve(ticket=fresh.ticket,world=world,realm='articuno',
+                              epoch='clock-a',revision=1,player='B',now=112)==fresh
+            assert s.record(Proof('new-test',fresh.run,'B','test','server-mechanic',112),world,112)=='advanced'
+            assert en.revoke(ticket=fresh.ticket,now=113,**scope)
+            assert en.revoke(ticket=fresh.ticket,now=114,**scope)
+            assert s.db.execute('SELECT stage,status FROM runs WHERE id=?',(fresh.run,)).fetchone()==(2,'abandoned')
+        finally:s.close()
+
+
+def expired_regular_room_cannot_strand_duo_after_restart():
+    with TemporaryDirectory() as d:
+        path=Path(d)/'regular-to-duo.db';world='lab-world'
+        s=Scheduler(path,catalog(),fixture=True);DuoEnrollment(s,fixture=True)
+        local=s.open('moraine',world,pair('A','C')[:1],100,110)
+        unrelated=s.open('moraine',world,pair('H','I')[:1],100,110)
+        foreign=s.open('moraine','foreign-world',pair('Y','Z')[:1],100,110)
+        assert s.record(Proof('before-restart',local,'A','prepare','server-spatial',105),world,105)=='advanced'
+        s.close()
+
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        try:
+            assert en.admit(req('too-soon'),109)==('occupied',None)
+            assert en.admit(req('foreign-occupant',players=pair('A','Y')),110)==('occupied',None)
+            status,fresh=en.admit(req('local-expired'),110)
+            assert status=='created', 'expired normal room still locks returning duo seat'
+            assert [(m.player,m.role) for m in fresh.members]==[('A',1),('B',2)]
+            for run,want in [(local,'expired'),(unrelated,'running'),(foreign,'running')]:
+                assert s.db.execute('SELECT status FROM runs WHERE id=?',(run,)).fetchone()==(want,)
+            assert s.db.execute('SELECT run FROM proofs WHERE id=?',('before-restart',)).fetchone()==(local,)
+            assert s.record(Proof('late-old-control',local,'A','test','server-mechanic',111),world,111)=='rejected'
+            assert s.record(Proof('duo-start',fresh.run,'B','prepare','server-spatial',111),world,111)=='advanced'
+        finally:s.close()
+
+
+def earned_return_survives_partner_release_and_restart(corrupt=False):
+    with TemporaryDirectory() as d:
+        path=Path(d)/'earned-release.db';world='lab-world'
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        _,trial=en.admit(req(),100)
+        for i,(phase,source) in enumerate(zip(PHASES[:3],SOURCES[:3])):
+            at=101+i
+            assert s.record(Proof(trial.run+phase,trial.run,'A',phase,source,at),world,at)=='advanced'
+        assert s.bind_native_entity(trial.run,'paired-moraine-guardian',world,104)
+        assert s.record(Proof('pair-won',trial.run,'A','guardian','native-victory',105,
+                              'paired-moraine-guardian',('A','B')),world,105)=='advanced'
+        assert s.record(Proof('a-returned',trial.run,'A','return','server-spatial',106),world,106)=='return-witnessed'
+        assert s.leave(trial.run,'A',107)=='unblocked'
+        assert s.db.execute('SELECT status FROM runs WHERE id=?',(trial.run,)).fetchone()==('running',), 'earned seat release abandoned original duo'
+        if corrupt:
+            with s.db:s.db.execute('UPDATE proofs SET run=? WHERE id=?',('other-run','a-returned'))
+        s.close()
+
+        s=Scheduler(path,catalog(),fixture=True);en=DuoEnrollment(s,fixture=True)
+        try:
+            scope=dict(ticket=trial.ticket,world=world,realm='articuno',epoch='clock-a',revision=1,now=108)
+            if corrupt:
+                assert s.db.execute('SELECT status FROM runs WHERE id=?',(trial.run,)).fetchone()==('abandoned',)
+                assert en.resolve_return(player='B',**scope) is None
+                assert s.record(Proof('b-orphan-return',trial.run,'B','return','server-spatial',109),world,109)=='rejected'
+                assert not s.db.execute('SELECT 1 FROM milestone_clears WHERE run=?',(trial.run,)).fetchone()
+                return
+            assert en.admit(req(),108)==('stale',None)  # no repeat enrollment/grant
+            assert en.resolve(player='B',**scope) is None  # no regular station/battle authority
+            assert en.resolve_return(player='B',**scope)==ReturnSeat(trial.run,trial.members[1],'clock-a',1)
+            assert en.resolve_return(player='A',**scope) is None
+            assert en.resolve_return(player='B',**{**scope,'world':'origins:foreign'}) is None
+            assert en.resolve_return(player='B',**{**scope,'epoch':'foreign-clock'}) is None
+            assert s.record(Proof('a-repeated',trial.run,'A','return','server-spatial',108),world,108)=='rejected'
+            fresh=s.open('moraine',world,pair()[:1],108,155)
+            assert s.record(Proof('b-returned',trial.run,'B','return','server-spatial',109),world,109)=='complete'
+            assert s.db.execute('SELECT player,return_event FROM milestone_clears WHERE run=? ORDER BY player',
+                                (trial.run,)).fetchall()==[('A','a-returned'),('B','b-returned')]
+            assert s.db.execute('SELECT present FROM roster WHERE run=? AND player=?',(fresh,'A')).fetchone()==(1,)
+            assert en.resolve_return(player='B',**{**scope,'now':110}) is None
+        finally:s.close()
+
+
 if __name__=='__main__':
-    check();concurrent_check();departed_pair_check();retained_half_pair_check()
+    check();concurrent_check();departed_pair_check();retained_half_pair_check();revoke_cannot_predate_reissued_ticket();expired_regular_room_cannot_strand_duo_after_restart();earned_return_survives_partner_release_and_restart();earned_return_survives_partner_release_and_restart(corrupt=True)
     print('Duo enrollment freezes same realm members/ticket, survives restart and concurrent retry, rejects foreign and stale identity without native progress')

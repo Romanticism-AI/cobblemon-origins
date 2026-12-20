@@ -1,0 +1,30 @@
+{
+  "aronDescriptorStubOnly": true,
+  "aronIronBraceOffline": "PASS typed Aron closed seam, 20/32/25 conservative amount conversion, no immunity",
+  "aronMounted": false,
+  "aronNativeDamageObserved": false,
+  "aronPrivateDamageOfflineTransforms": {
+    "exact": "PASS exact after armor/effects before absorption, all three returns: 375e7691940b1b0d39539caa0b6379f5493aeb347dcd803f3048433bd90047e1 -> a111b838de4ca6595622eb3d09faa9a9227af2db14d24b051956e0f25be8dc4f (raw); normalized runtime session SHA 22733acaf76bd6c19631a74a2265348fec192bdcc1c5b87925a281e7711235de",
+    "extra-return": "PASS missing or extra raw damage callback rejected: extra-return",
+    "missing": "PASS missing or extra raw damage callback rejected: missing",
+    "unmounted": "PASS unmounted PlayerEntity byte exact: 375e7691940b1b0d39539caa0b6379f5493aeb347dcd803f3048433bd90047e1"
+  },
+  "aronReservedGuardianChestOffline": "PASS typed Aron reserved noncanonical scope, true chest/epoch/fingerprint binding, closed host",
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshOfficialRemapPerformed": false,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "retainedCompileReferenceOnly": true,
+  "slatejawGibleClassSha256": "0ddd8e49ae7567be3ff867fd9e8a8a7aa600ccead28d56089413e591e6aee9e5",
+  "slatejawGibleMotionObserved": false,
+  "slatejawGibleMounted": false,
+  "slatejawGibleTests": "179 Gible one-shot warning/ambush/return, retreat, missed tick and native OFF assertions passed",
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "typedCompile": true
+}

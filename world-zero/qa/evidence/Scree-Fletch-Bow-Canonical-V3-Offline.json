@@ -1,0 +1,41 @@
+{
+  "scope": "Unbound static model, no selector, native behavior, or client QA. Original icons byte-identical.",
+  "baseSourcePath": "world-zero/art/scree_fletch_bow/manual_source.json",
+  "baseSourceSHA256": "6cebc863b72b51d4ed04b9c3690f6f03e331dee2ae15f1932930d441684308e7",
+  "observation": "Robust shortbow visual: exact 10.76 model-unit bow envelope unchanged, brown-striped belly and pale leather, two small V indent marks replicated on front and back. At 16 px feather streaks can merge; not mechanical nock cutouts, replaced draw behavior, or proof of actual movement. Tall desaturated variant remains unbound and held.",
+  "proof": {
+    "static": {
+      "componentCuboids": [
+        28
+      ],
+      "shortBowHeight": 10.760907308899256,
+      "apertureWitnessPoints": 36,
+      "cordWitnessPoints": 7,
+      "featherBroadFaces": 4,
+      "workingGroundedDrawVerified": false,
+      "schema": "origins/scree-fletch-bow-java-review/1",
+      "mounted": false,
+      "gameIssued": false,
+      "nativeClientVerified": false,
+      "javaParserVerified": false,
+      "atlasRGB": "8ad1f4ac482273f73ba996428d6c5705591791f27cdd584f08e6e39bf7f311f1",
+      "spriteRGBA": "71890a88ab8bd5592308d7ad8c5d0968cfe2cf962f7d92b0802d44c543cffce3",
+      "uvFacesVerified": 168
+    }
+  },
+  "reviewFiles": [
+    "world-zero/art/scree_fletch_bow_held_v3/manual_source.json",
+    "world-zero/art/scree_fletch_bow_held_v3/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": [
+      "90c7a6cf448526e2c9302e8aa7f46075756f97c6d97eca0d04434cf35443b9f6"
+    ],
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": [
+      "Official 1.21.1 client model parser: 28 elements, angle and extent negatives; no GPU or client opened"
+    ]
+  }
+}

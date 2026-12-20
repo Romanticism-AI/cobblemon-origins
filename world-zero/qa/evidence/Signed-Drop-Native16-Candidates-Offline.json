@@ -1,0 +1,390 @@
+{
+  "reviewOnly": true,
+  "sourceCatalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "items": [
+    {
+      "family": "F014",
+      "name": "Wick Wax",
+      "category": "common_specific",
+      "rgbaSha256": "7e78eb343a94884a4220744b86064236e089e5778fb8a9ae1159b04cf7e41408",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F014",
+      "name": "Emberglass Bead",
+      "category": "rare_signature",
+      "rgbaSha256": "d0cc3bb85964a1b47af9bfc19641033135dcbfcd58536b3a7c81c8f5f4b6d1e8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F016",
+      "name": "Shell Sliver",
+      "category": "common_specific",
+      "rgbaSha256": "29cc788c39330b08f88fac4f8eb29d41a0b8490160b9a110a6d91f989e045ba8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F016",
+      "name": "Ribbed Scute",
+      "category": "rare_signature",
+      "rgbaSha256": "e60937c85f3f3253cced2b1cbb88c4d8ac17d8311be78997462b689ee20fc9a0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F036",
+      "name": "Meadow Fiber",
+      "category": "common_shared",
+      "rgbaSha256": "d269dbf8e46d64e3959c9ac1181cbee1642c593e4f632a3cda1684f8460e6749",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F036",
+      "name": "Sunfed Kernel",
+      "category": "rare_signature",
+      "rgbaSha256": "22bb6a9d5d68665f902d7fa98ea14fbe8a952dc790090630f5e19d1cf4e2c1a0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F045",
+      "name": "Pondleaf Pith",
+      "category": "common_specific",
+      "rgbaSha256": "b306b4ff1609fcfd77e6ba36130f71e0c0043138f5551a70f9a52c13e41943c6",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F045",
+      "name": "Laminar Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "e5f287e8d10f8013df327c10cbadf104a41356443230f75ad41e9aab6d160aed",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F071",
+      "name": "Warm Clay",
+      "category": "common_specific",
+      "rgbaSha256": "8571a66fa36d7330acc0edd990c4c26e82668ab02f512de7a219d124f70ecd0f",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F071",
+      "name": "Hearthreed Core",
+      "category": "rare_signature",
+      "rgbaSha256": "9bff3c15703aa5f34bb08322868b8ae9f1d5a73be8a11511d5707b0dde9c0358",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F077",
+      "name": "Salt Grain",
+      "category": "common_specific",
+      "rgbaSha256": "cf3e7b9f831b65b1d4999bac34c3f2f7e64a4dad2de49b89aebfe6d4b975f162",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F077",
+      "name": "Clear Halite",
+      "category": "rare_signature",
+      "rgbaSha256": "adc2034a283c65c730c5f248d94ba03226d53279e669ae24bc73c93c96ab8ae1",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F015",
+      "name": "Dream Dust",
+      "category": "common_shared",
+      "rgbaSha256": "f83d60cc510ae88d1f64929b640dd20907cbfe8bbf42182bc682567659246991",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F015",
+      "name": "Hollow Bead",
+      "category": "rare_signature",
+      "rgbaSha256": "c22ba94903f60ab0221d91b22f698373edd4aea90f037e0b990dfffc15de92c8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F017",
+      "name": "Waterproof Plumage",
+      "category": "common_shared",
+      "rgbaSha256": "f8ca930e0c7e4a368bae9af9f307a26af142e5ad18f6f3e65d443769f9307804",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F017",
+      "name": "Keelplate",
+      "category": "rare_signature",
+      "rgbaSha256": "c2a8f0215d5228a95d4238200762dde458babf371879d283e1cf2815d52bcddd",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F037",
+      "name": "Forest Fiber",
+      "category": "common_shared",
+      "rgbaSha256": "7bd5a308d1490f234cb026b93078c462ec62cdcb67f87e9958a3c1470519b7c9",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F037",
+      "name": "Hollow Silk Spool",
+      "category": "rare_signature",
+      "rgbaSha256": "c8756e84c9d24e15e0d03a40d067b3a8348c07cc41b69fc4b6d47e5424a8e3b4",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F039",
+      "name": "Marsh Hide",
+      "category": "common_shared",
+      "rgbaSha256": "62589856c580ad087ea1649d9fc6d511542952b37906e81e897cbe75376a8342",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F039",
+      "name": "Venom Seal",
+      "category": "rare_signature",
+      "rgbaSha256": "0b7574736e5bb0c573f8272b86f900fe4607c7562b07e4af62bf864408fb95c5",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F063",
+      "name": "Tusk Shaving",
+      "category": "common_specific",
+      "rgbaSha256": "244bec55a54bf23af7aae2d0f034f74b80a1b9ddf4ffcf9b466758cbbb018fb8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F063",
+      "name": "Honed Tusk Tip",
+      "category": "rare_signature",
+      "rgbaSha256": "62a8961191f6fdf0a3adbcc63537098b012fd66b3c49552c8650333c39bd2c95",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F065",
+      "name": "Cinder Scale",
+      "category": "common_specific",
+      "rgbaSha256": "9c060fe6270d8782f8fe00d54f619ff2490f15aefb748d7530eef29c07162fe0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F065",
+      "name": "Heartspark Coal",
+      "category": "rare_signature",
+      "rgbaSha256": "f25fee01e48e30f24fe3a6bd96bfcf4d61869d3267eaf0e52f8ab8be39a34dc0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F018",
+      "name": "Resonant Prism Shard",
+      "category": "rare_signature",
+      "rgbaSha256": "54b6d82b3c7f519125fceaa3a28a24672d4c1ff13d92081be53cde108356e605",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F019",
+      "name": "Coarse Flight Feather",
+      "category": "common_shared",
+      "rgbaSha256": "57f2eedc38fe329428882c1275f7969f98f0a60590f089febca0192468417600",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F019",
+      "name": "Ridge Quill",
+      "category": "rare_signature",
+      "rgbaSha256": "b64127d319b70ee081ae6d545bb818525c127f8d3a12e37bb1e9ac84a46abcab",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F020",
+      "name": "Coldwater Down",
+      "category": "common_shared",
+      "rgbaSha256": "1944b8be65e1cc952d357cd3af4fa2f8246c5d450834750bb096af7c8f74e04b",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F020",
+      "name": "Floebraid Filament",
+      "category": "rare_signature",
+      "rgbaSha256": "2f0c59050728b3fa37fae7d60a926480c0140ef394e896cd458bc866dd0fc369",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F021",
+      "name": "Hinged Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "8b24dd9684fc24857499f0bb2260d214302630f7d8db252620fd011a327dc06e",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F022",
+      "name": "Rimeclaw Plate",
+      "category": "rare_signature",
+      "rgbaSha256": "1bf9fb7f69de4201cbb5c30770e8f73200253147bafe9fdede5470ef4c88b795",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F040",
+      "name": "Tide Resin",
+      "category": "common_shared",
+      "rgbaSha256": "f13ff143a5b7f5a0a60e4f3cd77fdff0c4b8cd48154320b5899f65f85300d4ae",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F040",
+      "name": "Driftglass Spur",
+      "category": "rare_signature",
+      "rgbaSha256": "8b8ac8ec677a944157b7e8185fa31ead4c0c216cc8471b01970f000ae795aa0a",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F066",
+      "name": "Orchard Pulp",
+      "category": "common_specific",
+      "rgbaSha256": "455db5f7bc2504784b35b749b6c2e2e53b9c4301f2f24b37cf28bb71ea8f40d9",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F066",
+      "name": "Sunpit Seed",
+      "category": "rare_signature",
+      "rgbaSha256": "82faae2d914865511ca87a88faa6d3e95eb58df552325d503b6d5794facf6ef0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F067",
+      "name": "Smolder Yarn",
+      "category": "rare_signature",
+      "rgbaSha256": "c06abdd19444fbfd86eae33d10b76b193ab5df034d27635f128229b46f62a421",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F023",
+      "name": "Frozen Spinneret",
+      "category": "rare_signature",
+      "rgbaSha256": "496fb7f378954f022ac721e885dcd9badddade49adf1305d7f7cb9adb55b6492",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F024",
+      "name": "Hollowice Knot",
+      "category": "rare_signature",
+      "rgbaSha256": "d9a977b0d17da18520ee353f8ee797c87d8bf5180ef7d10375c3ed96fda80b5c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F025",
+      "name": "Rounded Floe Core",
+      "category": "rare_signature",
+      "rgbaSha256": "6def35762a8151772c0557545ff69521abecd55eb2cf439bbd13f40cba3af7a0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F026",
+      "name": "Riverhull Plate",
+      "category": "rare_signature",
+      "rgbaSha256": "ef75302ee575c8548d05765d00564f74963255ae617cc46bf8db652c926110eb",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F041",
+      "name": "Graveglow Cabochon",
+      "category": "rare_signature",
+      "rgbaSha256": "5bb1bf1eaf76f3f30d4395b01b5e19a1b5cd706d45f836b9965185b2fd46b56f",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F042",
+      "name": "Cinnabar Quill",
+      "category": "rare_signature",
+      "rgbaSha256": "202c286d8abfd03e681f488f3e19f88746168f7cc699581d650b95e40b8c4dd1",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F043",
+      "name": "Vesper Glass",
+      "category": "rare_signature",
+      "rgbaSha256": "ded493adeafb5e63d7c780fb3a7a46cce076a03b5222a2c74027492a3129083c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F044",
+      "name": "Static Nodule",
+      "category": "rare_signature",
+      "rgbaSha256": "7f926a141301f27fd700ac66cfd20c5fa1eaf9730603699267e713779d477d4a",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F068",
+      "name": "Echo Fang",
+      "category": "rare_signature",
+      "rgbaSha256": "d9ccf40116a9dbdbf23c2e11b9ed2fa3d7f19f940350967ab7c750eadc526640",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F069",
+      "name": "Keystone Nodule",
+      "category": "rare_signature",
+      "rgbaSha256": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F073",
+      "name": "Scentglass Lens",
+      "category": "rare_signature",
+      "rgbaSha256": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F072",
+      "name": "Fault Tooth",
+      "category": "rare_signature",
+      "rgbaSha256": "4073d6a9cef82f01768984fe7be3da2c21a371abdbefb096ef4031e6ded8833e",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    }
+  ]
+}

@@ -151,7 +151,7 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False,fulgar_loop=False,whiteout_compass=False,reedglass_load=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,archive_pair_origin=False,archive_challenge_feedback=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False,fulgar_loop=False,whiteout_compass=False,reedglass_load=False):
     if blackglass_balance and (archive_presentation or not verified or not hooks or 'blackglass' not in rooms):
         raise ValueError('Blackglass balance requires a separate exact private hooked room build')
     if iceglass_cross_lens and (archive_presentation or not verified or not hooks or 'iceglass' not in rooms):
@@ -296,6 +296,17 @@ function {NS}:clear_seat
                'Tu compañero inscrito debe estar de pie cerca del control en modo aventura.')
     common='if score #armed owca_gate matches 1 if score #armed ocs_ctl matches 1 if score #now ocs_clock matches 0..'
     verified_guard='if score #geometry ocs_ctl matches 1'
+    recovery={
+        'moraine':'Meltwater Clarifier: screen out grit, settle the silt, then finish testing two clear measures at Runner Ledge.',
+        'reedglass':'Gangboard Load Trial: witness and cross both decks north to south. In a duo, keep the winch operator in place.',
+        'cinderline':'Split Tram: inspect the west face of the basalt median, then mark and signal the south detour.',
+        'iceglass':'Split Lens Gallery: charge West Lens, fire East Lens, then regroup. Solo transfer expires after 9 seconds.',
+        'fulgar':'Conductor Split: take High Walk out and Low Walk back alone; as a duo, each maintain your assigned dry walk.',
+        'blackglass':'Blackglass: test a balanced counterweight at the brake before confirming the survey.',
+        'whiteout':'Crown Compass: set intake North and outlet East, then check alignment together at Crown Perch.',
+        'thunderhead':'Branch Shunt: mark the feed at Weather Chart, leave exactly one feed live, and test at Array Threshold.',
+        'ashencrown':'Three Pledges: read Crown Survey and Feather Vault, then invoke the three standards in the pledged order.',
+    }
     fns=[]; admissions=[]; returns=[]
     for site in rooms:
         code,realm_code,min_level=SITES[site]
@@ -340,9 +351,21 @@ function {NS}:clear_seat
             load_trial=(' if score #armed orl_ctl matches 1 if score #armed owrg_ctl matches 1'
                         ' if score @s orl_done = @s ocs_nonce if score @s orl_stamp = @s orl_leave'
                         if reedglass_load and site=='reedglass' and label=='test' else '')
-            guard+=counterweight+cross_lens+tram+shunt+clarify+vows+fulgar_trace+compass+load_trial
-            fns.append(f'{guard} if score @s ocs_size matches 1 if score @s ocs_role matches 1 run return run function {NS}:step/{site}/{label}')
-            fns.append(f'{guard} if score @s ocs_size matches 2 if score @s ocs_role matches {a} run return run function {NS}:pair/{site}/{label}')
+            challenge=counterweight+cross_lens+tram+shunt+clarify+vows+fulgar_trace+compass+load_trial
+            active=[f' if score @s ocs_size matches {size} if score @s ocs_role matches {role}'
+                    for size,role in ((1,1),(2,a))]
+            for seat,action in zip(active,('step','pair')):
+                fns.append(f'{guard}{challenge}{seat} run return run function {NS}:{action}/{site}/{label}')
+            if challenge and not archive_challenge_feedback:
+                # Valid, grounded active seats at this exact checkpoint get
+                # specific guidance. All normal progress branches above
+                # retain both provenance checks and both required roles.
+                armed=''.join(' if score #armed '+token.split(' ',1)[0]+' matches 1'
+                              for token in challenge.split(' if score #armed ')[1:])
+                for seat in active:
+                    fns.append(f'{guard}{seat}{armed} run return run '+chat(recovery[site],'yellow'))
+                    fns.append(f'{guard}{seat} run return run '+chat(
+                        'This room’s challenge controls are unavailable. The physical exit is still open.','yellow'))
             msg=(HINT[site][n] if n<3 else
                  'Lectura del recorrido registrada; no hay victoria, huevo ni bono.' if min_level==10
                  else 'Ruta de control confirmada, sin guardianes ni pago.')
@@ -382,17 +405,18 @@ function {NS}:clear_seat
                        'Both players must align the West and East Lenses, then regroup here.' if cross_lens else
                        'Tu compañero debe estar aquí y calibrar su propio contrapeso.' if counterweight else peer_hint)
             peers=f'@a[distance=..3.3,{physical},scores={{{realm},ocs_stage={n},ocs_role={b},ocs_size=2,ocs_level={min_level}..}}]'
-            # The peer selector is centered on the actor and must stay
-            # that way for partner proximity. After selecting the peer,
-            # independently bound that seat to the signed station too.
-            # The archived rehearsal preserves its original bytes.
+            # check dispatches from the signed station. Recenter explicitly
+            # on the actor before evaluating pair distance, then bound the
+            # peer independently to that same signed station.
+            # Historical reproducibility opts into the old command context.
+            actor_origin='' if archive_presentation or archive_pair_origin else 'at @s '
             peer_station=('' if archive_presentation else
                           f' positioned {point} if entity @s[distance=..{STATION_RADIUS}]')
             fn(f'pair/{site}/{label}',f'''tag @a[tag=ocs_actor] remove ocs_actor
 tag @a[tag=ocs_peer] remove ocs_peer
 tag @s add ocs_actor
 scoreboard players set #matches ocs_ctl 0
-execute as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens}{tram}{shunt}{clarify}{vows}{fulgar_trace}{compass}{load_trial} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
+execute {actor_origin}as {peers} at @s if dimension minecraft:overworld{peer_station} {guards}{counterweight}{cross_lens}{tram}{shunt}{clarify}{vows}{fulgar_trace}{compass}{load_trial} if score @s ocs_group = @a[tag=ocs_actor,limit=1] ocs_group if score @s ocs_nonce = @a[tag=ocs_actor,limit=1] ocs_nonce run function {NS}:mark
 execute if score #matches ocs_ctl matches 1 run function {NS}:accept/{site}/{label}
 execute unless score #matches ocs_ctl matches 1 run {tell(late_hint,'yellow')}
 tag @a[tag=ocs_actor] remove ocs_actor
@@ -458,6 +482,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('output',type=Path);p.add_argument('--manifest',type=Path)
     p.add_argument('--private-hooks',action='store_true')
+    p.add_argument('--archive-challenge-feedback',action='store_true',help='Preserve historical failure prompts')
+    p.add_argument('--archive-pair-origin',action='store_true',help='Reproduce historical station-centered witness commands only')
     p.add_argument('--blackglass-balance',action='store_true')
     p.add_argument('--iceglass-cross-lens',action='store_true')
     p.add_argument('--cinderline-tram-detour',action='store_true')
@@ -470,4 +496,4 @@ if __name__=='__main__':
     a=p.parse_args()
     if a.private_hooks and not a.manifest:p.error('provide verified canonical room artifacts')
     build(a.output,load_manifest(a.manifest) if a.manifest else fixture_rooms(),
-          verified=bool(a.manifest),hooks=a.private_hooks,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows,fulgar_loop=a.fulgar_loop,whiteout_compass=a.whiteout_compass,reedglass_load=a.reedglass_load)
+          verified=bool(a.manifest),hooks=a.private_hooks,archive_pair_origin=a.archive_pair_origin,archive_challenge_feedback=a.archive_challenge_feedback,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows,fulgar_loop=a.fulgar_loop,whiteout_compass=a.whiteout_compass,reedglass_load=a.reedglass_load)

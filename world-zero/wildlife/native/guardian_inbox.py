@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS native_guardian_binding_time(
   run TEXT PRIMARY KEY, observed INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS native_guardian_staged_mac(
   run TEXT PRIMARY KEY, mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS native_guardian_superseded_partial(
+  run TEXT PRIMARY KEY, event TEXT NOT NULL UNIQUE, digest TEXT NOT NULL,
+  payload BLOB NOT NULL, mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native_guardian_fixture_applied(
   run TEXT PRIMARY KEY, event TEXT NOT NULL UNIQUE, applied_at INTEGER NOT NULL);
 """
@@ -123,7 +126,7 @@ class Inbox:
             return None
         observed=int(timestamp)
         return run,world,entity,pokemon,event,observed,actor,tuple(players)
-    def _eligible(self, packet, now):
+    def _eligible(self, packet, now, *, legacy_partial=False):
         run,world,entity,pokemon,_,observed,_,players=packet
         registered=self.db.execute(
             'SELECT 1 FROM native_guardian_binding WHERE run=? AND world=? AND entity=? AND pokemon=?',
@@ -136,21 +139,56 @@ class Inbox:
             return False
         frozen=self._frozen(run,stage[3])
         present=self._present(run)
-        return (frozen is not None and set(players)<=(frozen & present)
-                and (len(present)!=1 or (stage[5]==1 and len(frozen)==1)))
+        if (frozen is None or not set(players)<=(frozen & present)
+                or len(present)==1 and (stage[5]!=1 or len(frozen)!=1)):
+            return False
+        strict=self.db.execute('SELECT expected_size FROM strict_party_attempts WHERE run=?',(run,)).fetchone()
+        if strict is None:return not legacy_partial
+        size=strict[0]
+        total,=self.db.execute('SELECT count(*) FROM roster WHERE run=?',(run,)).fetchone()
+        if stage[5]!=size or total!=size or len(present)!=size or frozen!=present:
+            return False
+        return set(players)<present if legacy_partial else set(players)==present
+
+    def _supersede_partial(self,run,world,entity,pokemon,event,observed,now):
+        # Recover older fixture attempts that staged a partial strict victory
+        # but never applied it. Keep original bytes/MAC, and replace only
+        # when the newly verified complete packet is already eligible.
+        row=self.db.execute(
+            'SELECT i.event,i.digest,i.payload,g.mac FROM native_guardian_inbox i '
+            'JOIN native_guardian_staged_mac g USING(run) '
+            'WHERE i.run=? AND i.fixture=1 AND i.event<>? '
+            'AND NOT EXISTS(SELECT 1 FROM native_guardian_fixture_applied a WHERE a.run=i.run) '
+            'AND NOT EXISTS(SELECT 1 FROM native_guardian_superseded_partial s WHERE s.run=i.run)',(run,event)).fetchone()
+        if row is None:return False
+        prior=self._verified(row[2],row[3])
+        if (prior is None or prior[:4]!=(run,world,entity,pokemon) or prior[4]!=row[0] or prior[5]>observed
+                or hashlib.sha256(row[2]).hexdigest()!=row[1] or not self._eligible(prior,now,legacy_partial=True)):
+            return False
+        self.db.execute('INSERT INTO native_guardian_superseded_partial VALUES(?,?,?,?,?)',(run,*row))
+        self.db.execute('DELETE FROM native_guardian_staged_mac WHERE run=?',(run,))
+        self.db.execute('DELETE FROM native_guardian_inbox WHERE run=?',(run,))
+        return True
 
     def ingest(self, payload: bytes, mac: str, now: int):
         packet=self._verified(payload,mac)
         if packet is None:return 'rejected'
-        run,_,_,_,event,_,_,_=packet
+        run,world,entity,pokemon,event,observed,_,_=packet
         digest=hashlib.sha256(payload).hexdigest()
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
             existing=self.db.execute('SELECT run,event,digest FROM native_guardian_inbox WHERE run=? OR event=?',
                                      (run,event)).fetchall()
+            if self.db.execute('SELECT 1 FROM native_guardian_superseded_partial WHERE event=?',(event,)).fetchone():
+                return 'rejected'
+            if existing==[(run,event,digest)]:
+                return 'repeat'
             if existing:
-                return 'repeat' if existing==[(run,event,digest)] else 'conflict'
-            if not self._eligible(packet,now):return 'rejected'
+                if (len(existing)!=1 or existing[0][0]!=run or existing[0][1]==event
+                        or not self._eligible(packet,now)
+                        or not self._supersede_partial(run,world,entity,pokemon,event,observed,now)):
+                    return 'conflict'
+            elif not self._eligible(packet,now):return 'rejected'
             self.db.execute('INSERT INTO native_guardian_inbox VALUES(?,?,?,?,1)',(run,event,digest,payload))
             self.db.execute('INSERT INTO native_guardian_staged_mac VALUES(?,?)',(run,mac))
             return 'fixture-staged'

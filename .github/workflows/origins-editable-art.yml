@@ -127,6 +127,9 @@ jobs:
           python3 -m unittest test_verify_signature_sources
           python3 world-zero/art/verify_held_studies.py "$RUNNER_TEMP/ORIGINS-Held-Studies"
           python3 world-zero/art/canonical_gear_inventory_v6/export_review.py world-zero/art/canonical_gear_inventory_v6/manual.json "$RUNNER_TEMP/ORIGINS-Canonical-Gear-Inventory-Review"
+          python3 world-zero/art/canonical_inventory_alternatives/export_review.py world-zero/art/canonical_inventory_alternatives/manual.json "$RUNNER_TEMP/ORIGINS-Canonical-Inventory-Alternatives"
+          python3 world-zero/art/material_native_alternatives/export_review.py world-zero/art/material_native_alternatives/manual.json "$RUNNER_TEMP/ORIGINS-Material-Native-Alternatives"
+          python3 world-zero/art/signed_drop_native16_candidates/export_review.py world-zero/art/signed_drop_native16_candidates/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Signed-Drop-Native16"
           python3 -m unittest test_lullaby_microphone_review_v2
           python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
@@ -153,5 +156,8 @@ jobs:
             ${{ runner.temp }}/ORIGINS-Lullaby-Microphone-V2-Review.zip
             ${{ runner.temp }}/ORIGINS-Held-Studies/Held-Studies-Rebuild.json
             ${{ runner.temp }}/ORIGINS-Canonical-Gear-Inventory-Review/
+            ${{ runner.temp }}/ORIGINS-Canonical-Inventory-Alternatives/
+            ${{ runner.temp }}/ORIGINS-Material-Native-Alternatives/
+            ${{ runner.temp }}/ORIGINS-Signed-Drop-Native16/
           retention-days: 14
           if-no-files-found: error

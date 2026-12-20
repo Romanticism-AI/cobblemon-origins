@@ -67,8 +67,10 @@ def run(catalog,cobblemon,server,hosted,libraries,jdk):
         classes=root/'classes'
         deps=[server,cobblemon,*sorted(libraries.rglob('*.jar'))]
         cp=':'.join(map(str,deps))
+        equipment=HERE.parents[2]/'equipment'/'native'
+        sources=sorted(HERE.glob('*.java'))+[equipment/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','NativeReservedGuardianChest.java')]
         subprocess.run([str(jdk/'javac'),'-Werror','-Xlint:all,-classfile','-proc:none','--release','21',
-                        '-cp',cp,'-d',str(classes),*map(str,sorted(HERE.glob('*.java')))],check=True,timeout=30)
+                        '-cp',cp,'-d',str(classes),*map(str,sources)],check=True,timeout=30)
         typed=subprocess.check_output([str(jdk/'javap'),'-p','-c','-classpath',str(classes),
                     'origins.partybond.root.NativeRootBondEligibility'],text=True,timeout=15)
         for symbol in ('getStorage','getParty','getPlayerUUID','getOwnerUUID','getSpecies','getStandardForm',

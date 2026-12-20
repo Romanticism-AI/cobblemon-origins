@@ -9,20 +9,20 @@ from build_starter import SITES, STAGES, build, load_manifest
 
 
 def station_ranges(command):
-    nearby=re.search(r'^execute as @a\[distance=\.\.([0-9.]+),',command)
+    nearby=re.search(r'^execute (at @s )?as @a\[distance=\.\.([0-9.]+),',command)
     if nearby is None:raise AssertionError(command)
     station=re.search(r' positioned (-?[0-9.]+) (-?[0-9.]+) (-?[0-9.]+) '
                       r'if entity @s\[distance=\.\.([0-9.]+)\]',command)
-    return float(nearby[1]),((tuple(float(station[i]) for i in range(1,4)),float(station[4])) if station else None)
+    return bool(nearby[1]),float(nearby[2]),((tuple(float(station[i]) for i in range(1,4)),float(station[4])) if station else None)
 
 
-def relative_test(nearby,station):
+def relative_test(actor_origin,nearby,station):
     """Apply only the generated position predicates; authority is tested separately."""
     def within(start,end,r):
         return sum((a-b)**2 for a,b in zip(start,end))<=r*r
     # Use offsets relative to the inspected control so the exact same
     # witness cases apply to every realm and all four phase stations.
-    return lambda actor,witness:(within(actor,witness,nearby) and
+    return lambda actor,witness:(within(actor if actor_origin else (0,0,0),witness,nearby) and
                                (station is None or within((0,0,0),witness,station[1])))
 
 
@@ -37,22 +37,31 @@ def main(manifest):
     with TemporaryDirectory() as d:
         root=Path(d)
         for label,opts in [('current-standard',{}),('current-optional',{'blackglass_balance':True}),
-                           ('archived',{'archive_presentation':True})]:
+                           ('archived-pair-origin',{'archive_pair_origin':True}),('archived',{'archive_presentation':True})]:
             out=root/label
             build(out,rooms,verified=True,hooks=True,**opts)
             pack=out/'data/origins_starter/function'
+            dispatcher=(pack/'check.mcfunction').read_text()
             for site in rooms:
                 for phase in STAGES:
                     raw=(pack/f'pair/{site}/{phase}.mcfunction').read_text()
-                    pick,= [line for line in raw.splitlines() if line.startswith('execute as @a[')]
-                    near,station=station_ranges(pick)
-                    permits=relative_test(near,station)
+                    pick,= [line for line in raw.splitlines() if re.match(r'^execute (at @s )?as @a\[',line)]
+                    actor_origin,near,station=station_ranges(pick)
+                    permits=relative_test(actor_origin,near,station)
+                    # Match the actual call site: positioned is downstream of
+                    # at @s, so the callees inherit the station, not the actor.
+                    dispatch,=[line for line in dispatcher.splitlines() if line.endswith(f'run return run function origins_starter:pair/{site}/{phase}')]
+                    assert re.search(r'^execute at @s if dimension minecraft:overworld positioned ',dispatch)
                     assert near==3.3,(label,site,phase)
                     assert permits((1.1,0,0),(-1.1,0,0)),(label,site,phase)
-                    assert not permits((2.7,0,0),(-2.7,0,0)),(label,site,phase)
+                    assert actor_origin==label.startswith('current'),('inherited checkpoint origin',label,site,phase,pick)
+                    assert permits((2.6,0,0),(-2.6,0,0)) is (not actor_origin),(label,site,phase)
+                    if actor_origin:
+                        assert permits((-1.5,0,0),(1.8,0,0)),(label,site,phase)
+                        assert not permits((-1.5,0,0),(1.8001,0,0)),(label,site,phase)
                     remote=permits((2.6,0,0),(5.7,0,0))
                     if label=='archived':
-                        assert station is None and remote,(label,site,phase)
+                        assert station is None and permits((2.6,0,0),(-3.2,0,0)) and not remote,(label,site,phase)
                         continue
                     assert not remote,('accepted remote co-witness',label,site,phase)
                     x,y,z=rooms[site]['anchors'][phase]
