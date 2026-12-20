@@ -1,0 +1,355 @@
+{
+  "schema": "origins/scoria-landscape-route-review/1",
+  "baseline": "3a8b68781b664a692d84ca1c79215b6b025c4d0cabb797362fd740283f6d21dd",
+  "candidate": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "waypointsCompared": 21,
+  "oldProgression": {
+    "articuno": {
+      "3": 1941,
+      "10": 5387,
+      "6": 3724
+    },
+    "zapdos": {
+      "3": 2076,
+      "6": 4080,
+      "10": 6267
+    },
+    "moltres": {
+      "3": 2023,
+      "6": 4040,
+      "10": 6257
+    }
+  },
+  "candidateProgression": {
+    "articuno": {
+      "3": 1941,
+      "10": 5387,
+      "6": 3724
+    },
+    "zapdos": {
+      "3": 2076,
+      "6": 4080,
+      "10": 6267
+    },
+    "moltres": {
+      "3": 2023,
+      "6": 4040,
+      "10": 6257
+    }
+  },
+  "differences": [],
+  "candidateWaypoints": [
+    {
+      "id": "stillwing_sanctuary",
+      "realm": "articuno",
+      "category": "sanctuary",
+      "name": "Stillwing Sanctuary",
+      "feet": [
+        -1176,
+        116,
+        -502
+      ],
+      "floor": "polished_andesite",
+      "steps_from_archive": 1497,
+      "steps_from_sanctuary": 0
+    },
+    {
+      "id": "stormlee_sanctuary",
+      "realm": "zapdos",
+      "category": "sanctuary",
+      "name": "Stormlee Sanctuary",
+      "feet": [
+        672,
+        79,
+        290
+      ],
+      "floor": "andesite",
+      "steps_from_archive": 1299,
+      "steps_from_sanctuary": 0
+    },
+    {
+      "id": "emberwell_sanctuary",
+      "realm": "moltres",
+      "category": "sanctuary",
+      "name": "Emberwell Sanctuary",
+      "feet": [
+        -896,
+        104,
+        673
+      ],
+      "floor": "polished_tuff",
+      "steps_from_archive": 1580,
+      "steps_from_sanctuary": 0
+    },
+    {
+      "id": "frostpine_hollow",
+      "realm": "articuno",
+      "category": "hunt",
+      "name": "Frostpine Hollow",
+      "feet": [
+        -1285,
+        108,
+        -472
+      ],
+      "floor": "andesite",
+      "steps_from_archive": 1636,
+      "steps_from_sanctuary": 139
+    },
+    {
+      "id": "rushwater_flats",
+      "realm": "zapdos",
+      "category": "hunt",
+      "name": "Rushwater Flats",
+      "feet": [
+        919,
+        69,
+        614
+      ],
+      "floor": "polished_tuff",
+      "steps_from_archive": 1798,
+      "steps_from_sanctuary": 585
+    },
+    {
+      "id": "ember_scrape",
+      "realm": "moltres",
+      "category": "hunt",
+      "name": "Ember Scrape",
+      "feet": [
+        -1009,
+        87,
+        614
+      ],
+      "floor": "tuff",
+      "steps_from_archive": 1664,
+      "steps_from_sanctuary": 224
+    },
+    {
+      "id": "moraine_intake",
+      "realm": "articuno",
+      "category": "dungeon",
+      "name": "Moraine Intake",
+      "feet": [
+        -1791,
+        84,
+        -1092
+      ],
+      "level": 3,
+      "floor": "andesite",
+      "steps_from_archive": 3438,
+      "steps_from_sanctuary": 1941
+    },
+    {
+      "id": "reedglass_sluice",
+      "realm": "zapdos",
+      "category": "dungeon",
+      "name": "Reedglass Sluice",
+      "feet": [
+        1534,
+        69,
+        672
+      ],
+      "level": 3,
+      "floor": "stone_bricks",
+      "steps_from_archive": 3289,
+      "steps_from_sanctuary": 2076
+    },
+    {
+      "id": "cinderline_quarry",
+      "realm": "moltres",
+      "category": "dungeon",
+      "name": "Cinderline Quarry",
+      "feet": [
+        -1755,
+        96,
+        1249
+      ],
+      "level": 3,
+      "floor": "tuff_bricks",
+      "steps_from_archive": 3463,
+      "steps_from_sanctuary": 2023
+    },
+    {
+      "id": "whiteout_roost",
+      "realm": "articuno",
+      "category": "dungeon",
+      "name": "Whiteout Roost",
+      "feet": [
+        -645,
+        158,
+        -2298
+      ],
+      "level": 10,
+      "floor": "polished_tuff",
+      "steps_from_archive": 6884,
+      "steps_from_sanctuary": 5387
+    },
+    {
+      "id": "iceglass_relay",
+      "realm": "articuno",
+      "category": "dungeon",
+      "name": "Iceglass Relay",
+      "feet": [
+        -1450,
+        123,
+        -1902
+      ],
+      "level": 6,
+      "floor": "andesite",
+      "steps_from_archive": 5221,
+      "steps_from_sanctuary": 3724
+    },
+    {
+      "id": "fulgar_runworks",
+      "realm": "zapdos",
+      "category": "dungeon",
+      "name": "Fulgar Runworks",
+      "feet": [
+        2381,
+        113,
+        227
+      ],
+      "level": 6,
+      "floor": "tuff_bricks",
+      "steps_from_archive": 5293,
+      "steps_from_sanctuary": 4080
+    },
+    {
+      "id": "blackglass_hoist",
+      "realm": "moltres",
+      "category": "dungeon",
+      "name": "Blackglass Hoist",
+      "feet": [
+        -1208,
+        101,
+        2053
+      ],
+      "level": 6,
+      "floor": "andesite",
+      "steps_from_archive": 5480,
+      "steps_from_sanctuary": 4040
+    },
+    {
+      "id": "thunderhead_array",
+      "realm": "zapdos",
+      "category": "dungeon",
+      "name": "Thunderhead Array",
+      "feet": [
+        1945,
+        137,
+        -918
+      ],
+      "level": 10,
+      "floor": "polished_andesite",
+      "steps_from_archive": 7480,
+      "steps_from_sanctuary": 6267
+    },
+    {
+      "id": "ashen_crown",
+      "realm": "moltres",
+      "category": "dungeon",
+      "name": "Ashen Crown",
+      "feet": [
+        132,
+        162,
+        2128
+      ],
+      "level": 10,
+      "floor": "polished_andesite",
+      "steps_from_archive": 7697,
+      "steps_from_sanctuary": 6257
+    },
+    {
+      "id": "frostpine_woodland",
+      "realm": "articuno",
+      "category": "field",
+      "name": "Frostpine Woodland",
+      "feet": [
+        -1265,
+        103,
+        -423
+      ],
+      "band": "early",
+      "floor": "andesite",
+      "steps_from_archive": 1665,
+      "steps_from_sanctuary": 168
+    },
+    {
+      "id": "rushwater_washlands",
+      "realm": "zapdos",
+      "category": "field",
+      "name": "Rushwater Washlands",
+      "feet": [
+        828,
+        72,
+        524
+      ],
+      "band": "early",
+      "floor": "polished_tuff",
+      "steps_from_archive": 1881,
+      "steps_from_sanctuary": 668
+    },
+    {
+      "id": "scoria_foothills",
+      "realm": "moltres",
+      "category": "field",
+      "name": "Scoria Foothills",
+      "feet": [
+        -1040,
+        94,
+        661
+      ],
+      "band": "early",
+      "floor": "polished_tuff",
+      "steps_from_archive": 1742,
+      "steps_from_sanctuary": 302
+    },
+    {
+      "id": "hangingwater_cirque",
+      "realm": "articuno",
+      "category": "field",
+      "name": "Hangingwater Cirque",
+      "feet": [
+        -1731,
+        111,
+        -1603
+      ],
+      "band": "late",
+      "floor": "andesite",
+      "steps_from_archive": 4537,
+      "steps_from_sanctuary": 3040
+    },
+    {
+      "id": "galespine_pasture",
+      "realm": "zapdos",
+      "category": "field",
+      "name": "Galespine Pasture",
+      "feet": [
+        2228,
+        143,
+        -581
+      ],
+      "band": "late",
+      "floor": "polished_tuff",
+      "steps_from_archive": 6676,
+      "steps_from_sanctuary": 5463
+    },
+    {
+      "id": "clinker_lee",
+      "realm": "moltres",
+      "category": "field",
+      "name": "Clinker Lee",
+      "feet": [
+        -1179,
+        125,
+        2422
+      ],
+      "band": "late",
+      "floor": "polished_tuff",
+      "steps_from_archive": 5890,
+      "steps_from_sanctuary": 4450
+    }
+  ],
+  "allSignedWaypointsReachable": true,
+  "runtimeVerified": false,
+  "visualApproval": false
+}

@@ -110,3 +110,23 @@ historical Twelve Fields receipt, not one. Both composition profiles
 stay unmounted and separate. The strict three-way merger refuses any
 unapproved candidate digest or incompatible shared column. Neither
 historical runtime nor main is modified.
+
+## Scoria material review V2 and reserve layer
+
+V2 is an alternative with identical solid and plant positions, preserving
+the V1 source and exact output. The weathered ochre top coverage drops
+from 41,638 terracotta cells to 4,003 terracotta and 338 yellow terracotta
+cells. Volcanic caps and erosion channels are more apparent in three
+paired stock-texture views; the fan still reads as a broad flat plane.
+No visual sign-off. The independently composed exact full V2 terrain
+passed the same official region decoder (5,287 chunks, 10,559 sections,
+7,677,128 dry blocks); all 21 waypoint route records match V1 exactly.
+The historical reconciliation remains blocked.
+
+The separate extended atlas allows a toggleable approximate reserve
+overlay (16-block grid, clearly distinct from opaque native blocks),
+category controls, realm percentages, nine OFF resource stand witnesses
+and a distinct unapproved basin
+marker. It is generated from the exact V2 native terrain and verified
+footprint plus realm mask, not an artistic image. A separate Canvas/PNG
+test exercises its controls through a simulated DOM, not a real browser.

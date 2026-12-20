@@ -1,0 +1,171 @@
+{
+  "schema": "origins/extended-atlas-resource-witness/1",
+  "geometrySha256": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "witnessVoxels": 86,
+  "nodes": [
+    {
+      "realm": "articuno",
+      "name": "Frostpine Timber \u00b7 Upper Tree Bank",
+      "category": "resource",
+      "profession": "Lumberjack",
+      "feet": [
+        -1253,
+        107,
+        -434
+      ],
+      "host": [
+        -1252,
+        107,
+        -434
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "articuno",
+      "name": "Frostpine Timber \u00b7 Kettle Rim",
+      "category": "resource",
+      "profession": "Lumberjack",
+      "feet": [
+        -1294,
+        102,
+        -421
+      ],
+      "host": [
+        -1294,
+        102,
+        -420
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "articuno",
+      "name": "Frostpine Timber \u00b7 Outwash Shoulder",
+      "category": "resource",
+      "profession": "Lumberjack",
+      "feet": [
+        -1251,
+        101,
+        -377
+      ],
+      "host": [
+        -1250,
+        101,
+        -377
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "zapdos",
+      "name": "Stormfern Fiber \u00b7 Shelf",
+      "category": "resource",
+      "profession": "Herbalist",
+      "feet": [
+        923,
+        70,
+        568
+      ],
+      "host": [
+        923,
+        70,
+        567
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "zapdos",
+      "name": "Stormfern Fiber \u00b7 Clay",
+      "category": "resource",
+      "profession": "Herbalist",
+      "feet": [
+        928,
+        71,
+        580
+      ],
+      "host": [
+        929,
+        71,
+        580
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "zapdos",
+      "name": "Stormfern Fiber \u00b7 Bank",
+      "category": "resource",
+      "profession": "Herbalist",
+      "feet": [
+        944,
+        71,
+        570
+      ],
+      "host": [
+        943,
+        71,
+        570
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "moltres",
+      "name": "Blackglass Copper \u00b7 Basalt Shoulder",
+      "category": "resource",
+      "profession": "Miner",
+      "feet": [
+        -1077,
+        99,
+        664
+      ],
+      "host": [
+        -1077,
+        99,
+        665
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "moltres",
+      "name": "Blackglass Copper \u00b7 Calcite Rib",
+      "category": "resource",
+      "profession": "Miner",
+      "feet": [
+        -1032,
+        94,
+        713
+      ],
+      "host": [
+        -1031,
+        94,
+        713
+      ],
+      "startsOff": true,
+      "playerTested": false
+    },
+    {
+      "realm": "moltres",
+      "name": "Blackglass Copper \u00b7 Dry Fan",
+      "category": "resource",
+      "profession": "Miner",
+      "feet": [
+        -968,
+        91,
+        675
+      ],
+      "host": [
+        -967,
+        91,
+        675
+      ],
+      "startsOff": true,
+      "playerTested": false
+    }
+  ],
+  "allNodesStartOff": true,
+  "nativeGameplayVerified": false
+}

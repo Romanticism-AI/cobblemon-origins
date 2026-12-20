@@ -21,6 +21,10 @@ on:
       - 'world-zero/qa/build_combined_exploration.py'
       - 'world-zero/atlas/combined_native_atlas.py'
       - 'world-zero/atlas/combined_native_atlas.html'
+      - 'world-zero/atlas/extended_native_atlas.py'
+      - 'world-zero/atlas/extended_resource_markers.py'
+      - 'world-zero/atlas/extended_native_atlas.html'
+      - 'world-zero/atlas/test_extended_native_atlas_canvas.cjs'
       - 'world-zero/qa/terrain_relief_scaffold.py'
       - 'world-zero/platform/offline_anvil.py'
       - '.github/workflows/origins-broad-landscape-review.yml'
@@ -29,7 +33,7 @@ permissions:
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,11 +84,19 @@ jobs:
           python3 -B world-zero/qa/compare_scoria_landscape_routes.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" "$B/release/Combined-Route-Review.json" "$B/release/Extended-Scoria-Routes.json"
           python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" "$M" --exact-scoria-review > "$B/release/Extended-Scoria-Footprint.json"
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Extended-Scoria-History-Preflight.json"
+          python3 -B world-zero/moltres/scoria_runoff_basin.py --base "$G" --mask "$M" --ash-proof "$B/macro/emberwell-cinderline/ashford-corridor-proof.json" --scoria-proof "$B/fields/Scoria-Foothills-Proof.json" --out "$B/scoria-runoff-material-v2.zip" --material-v2
+          python3 -B world-zero/qa/extend_landscape_scoria.py --parent "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --scoria "$B/scoria-runoff-material-v2.zip" --out "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --material-v2 > "$B/release/Extended-Scoria-Material-V2-Composition.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Extended-Scoria-Material-V2-Decode.txt"
+          python3 -B world-zero/qa/compare_scoria_landscape_routes.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Combined-Route-Review.json" "$B/release/Extended-Scoria-Material-V2-Routes.json" --material-v2
+          python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$M" --exact-scoria-material-review > "$B/release/Extended-Scoria-Material-V2-Footprint.json"
+          python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Extended-Scoria-Material-V2-History-Preflight.json"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"
           echo "30c73b1c5da787909b2f73340419fdf13b9def88  $B/client.jar" | sha1sum -c -
           python3 -B world-zero/atlas/combined_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Combined-Route-Review.json" --out "$B/release/ORIGINS-Combined-Native-Atlas.html"
+          python3 -B world-zero/atlas/extended_resource_markers.py "$B" "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Extended-Atlas-Resource-Witnesses.json"
+          python3 -B world-zero/atlas/extended_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Extended-Scoria-Material-V2-Routes.json" --footprint "$B/release/Extended-Scoria-Material-V2-Footprint.json" --mask "$M" --out "$B/release/ORIGINS-Atlas-Extended-Scoria-V2.html" --material-v2 --resources "$B/release/Extended-Atlas-Resource-Witnesses.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-broad-landscape-geometry-only

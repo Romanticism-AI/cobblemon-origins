@@ -1,0 +1,16 @@
+{
+  "schema": "origins/extended-native-atlas-review/1",
+  "htmlSha256": "b461ab93068b3c0fd43986dfae5f854f72bb2e02374aa04575d7b9bf3a4c0c63",
+  "baseColumns": 642139,
+  "candidateColumns": 913121,
+  "reservationGridBlocks": 16,
+  "signedWaypoints": 21,
+  "unapprovedReviewSites": 1,
+  "offResourceWorkFaces": 9,
+  "resourceWitnessVoxels": 86,
+  "actualCanvasAndPngDecode": true,
+  "simulatedDomControls": true,
+  "realBrowserTested": false,
+  "nativeClientVisualApproval": false,
+  "runtimeVerified": false
+}

@@ -85,6 +85,52 @@ def sculpt(x,z,base,d):
     return h,wash,shoulder,fan
 
 
+def material_v2(x,z,y,depth,wash,ridge,fan,quartz,slope):
+    """Deterministic weathering on a tilted volcanic formation, not independent noise."""
+    # A bedding surface tilted east and down the wash. Three long rock tongues
+    # interrupt its strata; broad connected outcrops become exposed on scarps.
+    datum=y-.027*(x+1280)+.043*(z-800)-1.9*sin(z/32+x/49)-1.2*cos(x/25)
+    seam=(datum+.3*sin(z/14))%8
+    ribbon=sin((z+12*sin(x/41))/27-x/61)+.65*cos(x/37+z/52)
+    melt=max(exp(-((x-a)/rx)**2-((z-b)/rz)**2)
+             for a,b,rx,rz in ((-1405,744,35,21),(-1295,775,41,19),(-1178,824,24,35),(-1080,758,32,15)))
+    pocket=sin(x/15+z/22)+.56*cos(z/8-x/33)
+    bank=exp(-((wash-.49)/.17)**2)
+    ash=max(0,wash-.42)+.24*bank
+    if depth==0:
+        if quartz:return 'calcite'
+        if wash>.72:
+            if .1<ribbon<.66 and pocket>.03:return 'clay'
+            if pocket>.47:return 'cobblestone'
+            return 'tuff' if ribbon>-.47 else 'andesite'
+        if melt>.49 and (slope or ridge>5 or seam>4.9):
+            return 'blackstone' if seam>4.05 or pocket>.33 else 'basalt'
+        # Ash collects on the sheltered downstream faces. The oxidized
+        # orange cap remains discontinuous and never paints every fan surface.
+        if zone_oxide(fan,ribbon,seam,bank):
+            return 'yellow_terracotta' if .34<bank and .9<seam<1.8 else 'terracotta'
+        if (.4<bank and pocket>.38) or (melt>.3 and ribbon<-.23):
+            return 'smooth_basalt'
+        if ridge>4 and pocket>.25:return 'basalt'
+        return 'tuff' if ash+pocket*.32>-.11 else 'andesite'
+    # Covering all depths avoids the anonymous gray faces seen in V1. The
+    # ash ribbon follows the same real fold into the exposed side slopes.
+    if quartz and depth<=2:return 'calcite'
+    if .6<seam<1.9 and (ribbon>-.18 or fan>.28):
+        return 'terracotta' if pocket<.44 else 'yellow_terracotta'
+    if melt>.38 and (seam>=3.2 or slope):
+        return 'blackstone' if seam>5.9 else 'basalt'
+    if ash>.20 and .9<seam<3.3:
+        return 'clay' if wash>.78 and pocket>.04 else 'tuff'
+    return 'andesite' if seam<3.8 else 'tuff' if ribbon>-.4 else 'basalt'
+
+
+def zone_oxide(fan,ribbon,seam,bank):
+    return ((fan>.27 and ribbon>-.03 and seam<3.45)
+            or (bank>.40 and ribbon>.53 and seam<2.75)
+            or (fan>.62 and ribbon>-.46 and 4.4<seam<6.1))
+
+
 def walk(closed,a,b,avoid=frozenset()):
     """Reciprocal dry voxel movement, fixed old endpoints and real headroom."""
     q=deque([a]);par={a:None}
@@ -105,7 +151,7 @@ def walk(closed,a,b,avoid=frozenset()):
     return []
 
 
-def make(base,mask_path,ash_path,scoria_path):
+def make(base,mask_path,ash_path,scoria_path,*,material_v2_enabled=False):
     pinned(base.read_bytes(),BASE)
     ash=json.loads(pinned(ash_path.read_bytes(),ASH));scoria=json.loads(pinned(scoria_path.read_bytes(),SCORIA))
     with ZipFile(base) as z:
@@ -116,9 +162,10 @@ def make(base,mask_path,ash_path,scoria_path):
     for x,y,z in static:top[x,z]=max(top.get((x,z),-64),y)
     mask=parse_masks(json.loads(decompress(pinned(mask_path.read_bytes(),MASK))))['moltres']
     area=footprint(top,mask);outline=anchors(area,top)
-    hmap={};ground={};zones=Counter()
+    hmap={};ground={};zones=Counter();legacy_surface={};v2_colors=Counter()
+    sample={p:sculpt(*p,*v) for p,v in outline.items()} if material_v2_enabled else {}
     for (x,z),(base_h,d) in outline.items():
-        y,wash,ridge,fan=sculpt(x,z,base_h,d)
+        y,wash,ridge,fan=sample[x,z] if material_v2_enabled else sculpt(x,z,base_h,d)
         hmap[x,z]=y
         quartz=abs(x+1192+.5*(z-806)+11*sin(z/18))<2.8 and ridge>5 and 761<z<861
         if quartz:
@@ -132,11 +179,18 @@ def make(base,mask_path,ash_path,scoria_path):
             surface='terracotta';zones['oxidized outwash']+=1
         else:
             surface='tuff' if sin(z/13+x/26)>.25 else 'andesite';zones['dry lee slope']+=1
+        legacy_surface[x,z]=surface
+        slope=any(y-(sample[p][0] if p in sample else top.get(p,y))>=1 for p in near((x,z))) if material_v2_enabled else False
+        if material_v2_enabled:
+            surface=material_v2(x,z,y,0,wash,ridge,fan,quartz,slope)
+            v2_colors[surface]+=1
         for h in range(y-7,y+1):
             # Thin dark cooling seams follow the profile; unlike random ore
             # markers, all light bands are geological solids without drops.
             m='tuff' if (h+round(2*sin(z/31)+sin(x/19)))%6<=2 else 'basalt'
             if quartz and h in (y-1,y-2):m='calcite'
+            if material_v2_enabled and h!=y:
+                m=material_v2(x,z,h,y-h,wash,ridge,fan,quartz,slope)
             ground[x,h,z]=surface if h==y else m
     ecology={};trees=[]
     for i,(a,b) in enumerate(GROVES):
@@ -146,7 +200,7 @@ def make(base,mask_path,ash_path,scoria_path):
                 if (x,z) not in area:continue
                 y=hmap[x,z]
                 fringe={(x+dx,z+dz) for dx in range(-2,3) for dz in range(-2,3)}
-                if (outline[x,z][1]<10 or ground[x,y,z] not in ('andesite','tuff') or
+                if (outline[x,z][1]<10 or legacy_surface[x,z] not in ('andesite','tuff') or
                         any(p not in area for p in fringe) or any(hypot(x-u,z-v)<6 for u,_,v in trees)):
                     continue
                 n=4+(x+z+i)%3
@@ -196,6 +250,9 @@ def make(base,mask_path,ash_path,scoria_path):
                no_class_dungeon_gate_test=True,
                regions={n:dict(source=sha(raw[n]),sha256=sha(output[n]),chunks=len(records(output[n])),
                                dry_blocks=len(read_region(output[n],i-3,1))) for i,n in enumerate(NAMES)})
+    if material_v2_enabled:
+        proof['surface_variant']='erosional-strata-v2'
+        proof['surface_material_distribution']=dict(v2_colors)
     return output,proof,hmap,static,composed
 
 
@@ -203,8 +260,9 @@ if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for n in ('base','mask','ash-proof','scoria-proof','out'):
         p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--material-v2',action='store_true',help='Separate offline material-only review; stock V1 preserved')
     a=p.parse_args()
-    regions,proof,_,_,_=make(a.base,a.mask,a.ash_proof,a.scoria_proof)
+    regions,proof,_,_,_=make(a.base,a.mask,a.ash_proof,a.scoria_proof,material_v2_enabled=a.material_v2)
     with ZipFile(a.out,'x') as z:
         for name,raw in regions.items():zip_item(z,name,raw)
         zip_item(z,'Scoria-Runoff-Basin-Proof.json',(json.dumps(proof,indent=2,sort_keys=True)+'\n').encode())

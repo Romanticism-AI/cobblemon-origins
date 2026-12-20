@@ -1,0 +1,74 @@
+{
+  "activation_authorized": false,
+  "archiveSha256": "f273ec87175a3fd75d5a17342a41aa0f03dee69c596a315b2b8d3ff4ef8479d1",
+  "columns": 92616,
+  "fluids": false,
+  "ground_voxels": 740928,
+  "land_use": "dry Moltres geomorphology only",
+  "landforms": {
+    "cooled hogback": 6720,
+    "cut mineral rib": 161,
+    "dry lee slope": 31177,
+    "oxidized outwash": 41638,
+    "scoured wash": 12920
+  },
+  "nativeDecoder": {
+    "chunks": 675,
+    "dryBlocks": 1095530,
+    "passed": true,
+    "sections": 1202
+  },
+  "no_class_dungeon_gate_test": true,
+  "old_occupied_columns_edited": 0,
+  "reachable_surface_columns": 92276,
+  "regions": {
+    "region/r.-2.1.mca": {
+      "chunks": 138,
+      "dry_blocks": 152280,
+      "sha256": "b9c32ae23f41e8f6c9a9d253a229f5dfe4eec22d38f23360680ec32c5abf62ef",
+      "source": "6c407b80d2cf9254e23396fda3e9cd3fcd5bbe1cef010a155a3de27d0b878d20"
+    },
+    "region/r.-3.1.mca": {
+      "chunks": 537,
+      "dry_blocks": 943250,
+      "sha256": "d45ce6e915134298a30cf16274eb4dd0167acd8a00ad68ee86f3b100e60d8b9d",
+      "source": "9f96e560253455413421900a386f12af0e0182fb084a0aa2dd9a8f974ab3607f"
+    }
+  },
+  "resource_nodes": false,
+  "retreats": {
+    "ashford_steps": 366,
+    "existing_ashford_edges_to_quarry_apron": 1224,
+    "from_basin": [
+      -1271,
+      86,
+      817
+    ],
+    "quarry_apron": [
+      -1792,
+      89,
+      1254
+    ],
+    "scoria_steps": 826,
+    "shared_feet": 1
+  },
+  "schema": "origins/scoria-runoff-basin/1",
+  "signed_route_stances_preserved": 1428,
+  "source": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "spawns": false,
+  "spruce": 15,
+  "surface_material_distribution": {
+    "andesite": 26150,
+    "basalt": 6187,
+    "blackstone": 2316,
+    "calcite": 161,
+    "clay": 797,
+    "cobblestone": 2138,
+    "smooth_basalt": 4915,
+    "terracotta": 4003,
+    "tuff": 45611,
+    "yellow_terracotta": 338
+  },
+  "surface_variant": "erosional-strata-v2",
+  "visualReview": "HOLD: 3 of 4 paired views improved, oxidized fan still too flat"
+}
