@@ -23,6 +23,12 @@ public final class NativeCaptureInspection implements AutoCloseable {
     }
     public enum Location { PARTY, PC }
     public record Observation(Attempt attempt, UUID boot, UUID ball, Location location) {}
+    /** Created only after the exact native callback and unique owner-store re-read. */
+    public static final class CallbackObservation {
+        private final Observation observation;
+        private CallbackObservation(Observation observation){this.observation=observation;}
+        Observation data(){return observation;}
+    }
     public interface Host {
         boolean sealedPrivateServerThread();
         UUID boot();
@@ -36,6 +42,8 @@ public final class NativeCaptureInspection implements AutoCloseable {
         boolean acceptsRestart(Observation prior, Object nativePlayer);
         /** Private in-memory diagnostic only; no gameplay authority, registration or storage writer. */
         void observed(Observation observation);
+        /** Native wrapper for a private worker journal; old diagnostic hosts remain compatible. */
+        default void observedNative(CallbackObservation observation){observed(observation.data());}
     }
 
     private final Host host;
@@ -175,7 +183,7 @@ public final class NativeCaptureInspection implements AutoCloseable {
             return;
         }
         observed = true;
-        host.observed(result);
+        host.observedNative(new CallbackObservation(result));
     }
 
     static boolean matchesRestart(Attempt attempt, UUID currentBoot, Observation prior) {
@@ -193,6 +201,12 @@ public final class NativeCaptureInspection implements AutoCloseable {
         } catch (ReflectiveOperationException | ClassCastException incompatible) {
             return Optional.empty();
         }
+    }
+
+    Optional<Location> verifyAfterRestartJournalPrivate(PrivateCaptureAuditJournal.RestartView journal,
+            UUID actualWorld,UUID actualSeal,Object currentNativePlayer) {
+        if(journal==null||!journal.matches(actualWorld,actualSeal,boot,attempt))return Optional.empty();
+        return verifyAfterRestart(journal.observation(),currentNativePlayer);
     }
 
     @Override public void close() throws ReflectiveOperationException {
