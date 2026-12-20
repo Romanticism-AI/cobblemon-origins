@@ -1,0 +1,26 @@
+{
+  "artifactSha256": "9bca9ae52679bf65bb7f979814a3622f6c58a448cad952d22165cc043f0ddda4",
+  "availablePreparedOptions": 90,
+  "canWriteProfile": false,
+  "existingPracticePairsPreserved": 5,
+  "levelOnePoints": 0,
+  "levelTenEarnedPoints": 9,
+  "newExtraTierVariants": 50,
+  "newMissingCanonicalTierVariants": 30,
+  "nodeTiers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "realNativeEffectObserved": false,
+  "roleCount": 5,
+  "strictNodePolicyTestsPassed": true,
+  "treeKind": "unapproved_private_review",
+  "uiDOMTestPassed": true
+}

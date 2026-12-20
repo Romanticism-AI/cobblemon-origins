@@ -1,0 +1,714 @@
+{
+  "parts": [
+    [
+      "Stacked basal polished slab",
+      "Polished basalt slab steps",
+      "basalt",
+      [
+        4.13,
+        3.69,
+        7.17
+      ],
+      [
+        11.98,
+        5.08,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Stacked visible middle slab",
+      "Polished basalt slab steps",
+      "slab",
+      [
+        3.62,
+        4.93,
+        7.13
+      ],
+      [
+        12.37,
+        6.31,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Stacked foremost low raised ash bevel",
+      "Polished basalt slab steps",
+      "edge",
+      [
+        3.89,
+        4.98,
+        8.51
+      ],
+      [
+        12.11,
+        5.51,
+        8.93
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Stacked broad shaped upper slab",
+      "Polished basalt slab steps",
+      "basalt",
+      [
+        3.58,
+        6.17,
+        7.1
+      ],
+      [
+        12.43,
+        7.8,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper ledge narrow thin gray witness",
+      "Polished basalt slab steps",
+      "edge",
+      [
+        3.92,
+        6.89,
+        8.52
+      ],
+      [
+        12.14,
+        7.29,
+        8.89
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left wide stone post front body",
+      "Open hand grip framing",
+      "slab",
+      [
+        3.73,
+        7.6,
+        7.12
+      ],
+      [
+        6.95,
+        11.32,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right narrow stone post front body",
+      "Open hand grip framing",
+      "slab",
+      [
+        8.94,
+        7.61,
+        7.12
+      ],
+      [
+        12.3,
+        11.29,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lintel spanning rectangular fist relief",
+      "Open hand grip framing",
+      "basalt",
+      [
+        4.42,
+        10.87,
+        7.15
+      ],
+      [
+        11.59,
+        12.03,
+        8.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top cap gray polished short left ridge",
+      "Polished basalt slab steps",
+      "edge",
+      [
+        4.37,
+        11.68,
+        7.06
+      ],
+      [
+        8.31,
+        12.2,
+        8.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top cap second brown gray facet",
+      "Polished basalt slab steps",
+      "slab",
+      [
+        8.04,
+        11.67,
+        7.06
+      ],
+      [
+        11.74,
+        12.13,
+        8.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left walnut veneer visible side",
+      "Visible burnt wood border",
+      "wood",
+      [
+        3.36,
+        4.76,
+        6.53
+      ],
+      [
+        4.01,
+        11.12,
+        8.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right walnut veneer visible side",
+      "Visible burnt wood border",
+      "wood",
+      [
+        12.04,
+        4.69,
+        6.53
+      ],
+      [
+        12.7,
+        11.06,
+        8.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower exposed wood rim",
+      "Visible burnt wood border",
+      "wood",
+      [
+        4.04,
+        3.4,
+        6.56
+      ],
+      [
+        12.04,
+        4.22,
+        8.77
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left curved wood beveled lower segment",
+      "Visible burnt wood border",
+      "wood",
+      [
+        3.54,
+        3.89,
+        6.55
+      ],
+      [
+        4.42,
+        5.2,
+        8.65
+      ],
+      22.5,
+      [
+        4,
+        4.54,
+        8
+      ]
+    ],
+    [
+      "Right curved wood beveled lower segment",
+      "Visible burnt wood border",
+      "wood",
+      [
+        11.7,
+        3.86,
+        6.56
+      ],
+      [
+        12.59,
+        5.14,
+        8.65
+      ],
+      -22.5,
+      [
+        12.1,
+        4.5,
+        8
+      ]
+    ],
+    [
+      "Near crosswise wood stitch smoke stripe",
+      "Visible burnt wood border",
+      "char",
+      [
+        4.51,
+        3.52,
+        8.48
+      ],
+      [
+        11.77,
+        3.93,
+        8.87
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear upper hand slot softer leather lip",
+      "Open hand grip framing",
+      "wrap",
+      [
+        6.61,
+        10.66,
+        6.96
+      ],
+      [
+        9.34,
+        11.25,
+        7.4
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear lower hand slot softer leather lip",
+      "Open hand grip framing",
+      "wrap",
+      [
+        6.59,
+        7.37,
+        6.84
+      ],
+      [
+        9.34,
+        7.98,
+        7.4
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Nearby outer wood rivet on left",
+      "Visible burnt wood border",
+      "pin",
+      [
+        3.52,
+        9.27,
+        8.39
+      ],
+      [
+        3.99,
+        9.79,
+        8.66
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Nearby outer wood rivet on right",
+      "Visible burnt wood border",
+      "pin",
+      [
+        12.12,
+        9.24,
+        8.39
+      ],
+      [
+        12.59,
+        9.73,
+        8.65
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Offset ash fine side notch under lip",
+      "Polished basalt slab steps",
+      "edge",
+      [
+        4.11,
+        8.64,
+        8.46
+      ],
+      [
+        6.63,
+        9,
+        8.86
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Second side ash scratched polished strip",
+      "Polished basalt slab steps",
+      "edge",
+      [
+        9.43,
+        9.08,
+        8.47
+      ],
+      [
+        11.98,
+        9.47,
+        8.89
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "basalt": [
+      "#333541",
+      "#50525e",
+      "#70727e",
+      "#8f8e96",
+      "#afb0ae"
+    ],
+    "slab": [
+      "#474955",
+      "#686b78",
+      "#82828d",
+      "#a2a2aa",
+      "#c6c5c0"
+    ],
+    "edge": [
+      "#555764",
+      "#767987",
+      "#9b9da3",
+      "#b7b5b8",
+      "#d8d5d1"
+    ],
+    "wood": [
+      "#4d3a43",
+      "#704f49",
+      "#916b55",
+      "#b28a6b",
+      "#c9a785"
+    ],
+    "char": [
+      "#3c333b",
+      "#5b4647",
+      "#7a5a51",
+      "#9d7562",
+      "#ba9b80"
+    ],
+    "wrap": [
+      "#3a303c",
+      "#584450",
+      "#7b5960",
+      "#a07577",
+      "#bc9693"
+    ],
+    "pin": [
+      "#695257",
+      "#8d6e62",
+      "#aa8c75",
+      "#c2a58c",
+      "#dfc5aa"
+    ]
+  },
+  "atlasPatterns": {
+    "basalt": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "slab": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "char": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pin": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0,
+        0.37,
+        0
+      ],
+      1.13
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -32
+      ],
+      [
+        0,
+        2.12,
+        0
+      ],
+      0.57
+    ],
+    "fixed": [
+      [
+        -5,
+        164,
+        8
+      ],
+      [
+        0,
+        0.36,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        15,
+        22,
+        -16
+      ],
+      [
+        0.62,
+        1.08,
+        0.11
+      ],
+      0.96
+    ],
+    "firstperson_lefthand": [
+      [
+        15,
+        -22,
+        16
+      ],
+      [
+        -0.62,
+        1.08,
+        0.11
+      ],
+      0.96
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.23,
+        1.61,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.23,
+        1.61,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F069",
+    "name": "Hewn Shelter",
+    "rows": [
+      "................",
+      "................",
+      "....DDDDD.......",
+      "...DGGHHGDD.....",
+      "..DGLGGLgGGD....",
+      "..DGgGD..DGGD...",
+      ".DGLGGD..DGGd...",
+      ".DGLGGDDDgGGd...",
+      ".DGgGGGLGggbd...",
+      ".DGGGGLgGLGbd...",
+      "..DGGgGGLgbbd...",
+      "..DGGGLgbbwd....",
+      "...DGGbbbbwd....",
+      "....DdddDDD.....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3e333d",
+      "d": "302f39",
+      "G": "777781",
+      "H": "939299",
+      "L": "a7a49e",
+      "g": "595967",
+      "b": "73564f",
+      "w": "a17d62"
+    }
+  }
+}

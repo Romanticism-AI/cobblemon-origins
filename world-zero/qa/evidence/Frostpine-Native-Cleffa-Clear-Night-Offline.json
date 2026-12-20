@@ -1,0 +1,263 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedFrostpineCleffaGlintsSha256": "6d1165f8b599db33282df4c01c6200ddeafd5d87e9a86a800ad4950267307f42",
+  "frostpineCleffaGlintsNativeEffectObserved": false,
+  "frostpineCleffaNightTests": "111 Cleffa clear natural night, exact feet/body and one-viewer cue cases passed; no game.",
+  "sharedHuntControlTests": "54 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "exactCurrentLocalGeometry": {
+    "currentArchiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "currentRegionSha256": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "bed": [
+      -1237,
+      106,
+      -448
+    ],
+    "lookout": [
+      -1243,
+      105,
+      -448
+    ],
+    "site": "East Hollow Calcite Bench",
+    "family": "F011",
+    "catalogApproved": true,
+    "levelProposal": 1,
+    "calciteBedSupports": 9,
+    "clearBedVoxels": 27,
+    "allOriginalRouteTreadsAndOpenSkyOnCurrentArchive": [
+      {
+        "position": [
+          -1237,
+          106,
+          -448
+        ],
+        "floor": "minecraft:calcite",
+        "staticEyeDistance": 1.22,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1238,
+          106,
+          -448
+        ],
+        "floor": "minecraft:calcite",
+        "staticEyeDistance": 1.577,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1239,
+          106,
+          -448
+        ],
+        "floor": "minecraft:calcite",
+        "staticEyeDistance": 2.343,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1240,
+          106,
+          -448
+        ],
+        "floor": "minecraft:calcite",
+        "staticEyeDistance": 3.239,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1241,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 4.006,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1242,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 5.005,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1243,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 6.004,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1244,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 7.003,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1245,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 8.003,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1246,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 9.003,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1247,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 10.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1248,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 11.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1249,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 12.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1250,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 13.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1251,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 14.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1252,
+          105,
+          -448
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 15.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1253,
+          105,
+          -448
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 16.002,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1254,
+          105,
+          -448
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 17.001,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1255,
+          105,
+          -448
+        ],
+        "floor": "minecraft:tuff",
+        "staticEyeDistance": 18.001,
+        "openSky": true
+      },
+      {
+        "position": [
+          -1256,
+          105,
+          -448
+        ],
+        "floor": "minecraft:andesite",
+        "staticEyeDistance": 19.001,
+        "openSky": true
+      }
+    ],
+    "routeEdges": 19,
+    "lookoutEyeDistance": 6.004,
+    "clientMovementOrSkyObserved": false,
+    "historicalStarterArchiveReplayed": false
+  },
+  "exactNativeSpeciesBody": {
+    "fixed": false,
+    "height": 0.8,
+    "width": 0.8
+  },
+  "exactNativeSpeciesJsonSha256": "b08d37db1a8f8d8d98b158144fd38e37e46b93d31191e0d270f4a0aca0743288",
+  "standardParticle": {
+    "nativeField": "class_2398.field_11207",
+    "id": "minecraft:end_rod",
+    "exactServerOverload": "class_3218.method_14166",
+    "viewerLimit": 1,
+    "count": 3,
+    "force": false
+  },
+  "nativeListenersOrPlayerAuthorityInstalled": false,
+  "newSpawnCombatMotionOrWorldWrite": false
+}

@@ -1,0 +1,136 @@
+{
+  "actualHabitatDistances": {
+    "Iceglass Relay": 1269,
+    "Stillwing Sanctuary": 4911,
+    "Whiteout Roost": 526
+  },
+  "actualSignedRoadFeet": [
+    -980,
+    150,
+    -2468
+  ],
+  "addedDryVoxels": 15332,
+  "archive": "12b69618360203bbffae7d835817f480b6c86189d862a052bcf09bfd39602aee",
+  "bedFeet": [
+    -959,
+    146,
+    -2450
+  ],
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    193,
+    194,
+    195,
+    196,
+    226,
+    227,
+    228
+  ],
+  "codec": "77e8c4255ea66164439ed2d559395b29639e758b6e62705c9fbdabe28b3f8e58",
+  "firstScreenedRetreatStep": 3,
+  "mouthFeet": [
+    -969,
+    149,
+    -2459
+  ],
+  "nativeChangedPackets": {
+    "chunks": 7,
+    "dryBlocks": 25940,
+    "sections": 24
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "1bb38e1d119c454d5f47fee1aa963a25949227f949b75059cf3f47525b4ef4e2",
+  "newColumns": 495,
+  "newLocalReachableStances": 138,
+  "newPackets": 0,
+  "newSeamFeet": [
+    -969,
+    149,
+    -2461
+  ],
+  "oldLocalDistancesExact": 3142,
+  "oldLocalStanceDistancesExact": 3142,
+  "oldNativeGroundContactColumns": 62,
+  "oldRegionSHA256": "f79aa3817abaaa49bb18ee9784939cc1c46bb35143b281794b5f9be64da3c7c3",
+  "oldRimFeet": [
+    -969,
+    149,
+    -2462
+  ],
+  "oldRoadToBed": 41,
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "porchFeet": [
+    -969,
+    149,
+    -2458
+  ],
+  "positiveBedRay": true,
+  "proposal": "Rimeveil Grotto \u00b7 Misdreavus F015 L9",
+  "runtimeEnabled": false,
+  "screenedRetreatPath": [
+    [
+      -966,
+      148,
+      -2455
+    ],
+    [
+      -967,
+      148,
+      -2455
+    ],
+    [
+      -968,
+      148,
+      -2455
+    ],
+    [
+      -969,
+      149,
+      -2455
+    ],
+    [
+      -969,
+      149,
+      -2456
+    ],
+    [
+      -969,
+      149,
+      -2457
+    ],
+    [
+      -969,
+      149,
+      -2458
+    ],
+    [
+      -969,
+      149,
+      -2459
+    ],
+    [
+      -969,
+      149,
+      -2460
+    ],
+    [
+      -969,
+      149,
+      -2461
+    ],
+    [
+      -969,
+      149,
+      -2462
+    ]
+  ],
+  "signedDistancesPreserved": 42,
+  "stockApproachAfterSha256": "e4cd4d36923d791e3b7e0d86c442a2879754e0754d4e71bfb885b17f4d3e595f",
+  "visualApproval": false,
+  "visualHold": "Readable ice grotto mouth; side opening shows unfinished void and interior is dark. No entire area safety or graphical game approval.",
+  "watchFeet": [
+    -966,
+    148,
+    -2455
+  ]
+}

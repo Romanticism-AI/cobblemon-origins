@@ -1,0 +1,655 @@
+{
+  "parts": [
+    [
+      "Wrist dark rear wall",
+      "Open charcoal wrist seams",
+      "leather",
+      [
+        6.26,
+        3.31,
+        6.61
+      ],
+      [
+        9.69,
+        7.56,
+        7.2
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist dark near wall",
+      "Open charcoal wrist seams",
+      "leather",
+      [
+        6.25,
+        3.32,
+        8.82
+      ],
+      [
+        9.69,
+        7.56,
+        9.4
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist dark left seam",
+      "Open charcoal wrist seams",
+      "wrap",
+      [
+        6.17,
+        3.33,
+        7.08
+      ],
+      [
+        6.82,
+        7.55,
+        8.92
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist dark right seam",
+      "Open charcoal wrist seams",
+      "wrap",
+      [
+        9.15,
+        3.34,
+        7.08
+      ],
+      [
+        9.8,
+        7.55,
+        8.93
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cool cuff base edge loop",
+      "Open charcoal wrist seams",
+      "wrap",
+      [
+        6.17,
+        3.16,
+        9.07
+      ],
+      [
+        9.79,
+        3.95,
+        9.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Thin icy fiber seam around upper wrist",
+      "Open charcoal wrist seams",
+      "ice",
+      [
+        6.23,
+        5.93,
+        9.25
+      ],
+      [
+        9.68,
+        6.34,
+        9.52
+      ],
+      22.5,
+      [
+        7.86,
+        6.01,
+        9.37
+      ]
+    ],
+    [
+      "Icy seam lower edge",
+      "Open charcoal wrist seams",
+      "ice",
+      [
+        6.24,
+        4.67,
+        9.25
+      ],
+      [
+        9.67,
+        5.03,
+        9.51
+      ],
+      22.5,
+      [
+        7.89,
+        4.89,
+        9.37
+      ]
+    ],
+    [
+      "Dense fisted leather palm",
+      "Articulated matte leather fingers",
+      "leather",
+      [
+        6.11,
+        7.32,
+        6.69
+      ],
+      [
+        9.76,
+        9.7,
+        9.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Pinned knuckle first cap",
+      "Articulated matte leather fingers",
+      "wrap",
+      [
+        6.09,
+        9.15,
+        6.78
+      ],
+      [
+        7.27,
+        10.52,
+        9.42
+      ],
+      22.5,
+      [
+        6.75,
+        9.75,
+        8
+      ]
+    ],
+    [
+      "Pinned knuckle second cap",
+      "Articulated matte leather fingers",
+      "wrap",
+      [
+        7.13,
+        9.21,
+        6.75
+      ],
+      [
+        8.46,
+        10.58,
+        9.46
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Pinned knuckle short third cap",
+      "Articulated matte leather fingers",
+      "wrap",
+      [
+        8.32,
+        9.13,
+        6.81
+      ],
+      [
+        9.47,
+        10.43,
+        9.45
+      ],
+      -22.5,
+      [
+        8.98,
+        9.68,
+        8
+      ]
+    ],
+    [
+      "Thumb folded low about grapple",
+      "Articulated matte leather fingers",
+      "leather",
+      [
+        5.5,
+        7.47,
+        7.5
+      ],
+      [
+        6.76,
+        9.51,
+        9.32
+      ],
+      -22.5,
+      [
+        6.17,
+        8.23,
+        8
+      ]
+    ],
+    [
+      "Thumb folded fine blue fiber tie",
+      "Articulated matte leather fingers",
+      "ice",
+      [
+        5.51,
+        8.44,
+        9.1
+      ],
+      [
+        6.48,
+        8.74,
+        9.43
+      ],
+      -22.5,
+      [
+        6.17,
+        8.23,
+        8
+      ]
+    ],
+    [
+      "Low slate edge sheath under wrist",
+      "Short curved underwrist edge",
+      "metal",
+      [
+        8.47,
+        4.61,
+        9.21
+      ],
+      [
+        9.69,
+        7.84,
+        9.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "First short underwrist curved edge",
+      "Short curved underwrist edge",
+      "edge",
+      [
+        9.31,
+        5.2,
+        9.39
+      ],
+      [
+        10.15,
+        7.02,
+        9.93
+      ],
+      -22.5,
+      [
+        9.65,
+        6.1,
+        9.64
+      ]
+    ],
+    [
+      "Second small curved end sharp silhouette",
+      "Short curved underwrist edge",
+      "edge",
+      [
+        9.78,
+        6.77,
+        9.38
+      ],
+      [
+        10.7,
+        8.24,
+        9.91
+      ],
+      22.5,
+      [
+        10.16,
+        7.5,
+        9.63
+      ]
+    ],
+    [
+      "Short silver blunt toe under limb",
+      "Short curved underwrist edge",
+      "edge",
+      [
+        9.67,
+        8,
+        9.41
+      ],
+      [
+        10.57,
+        8.64,
+        9.88
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Subtle lapped metal root band",
+      "Short curved underwrist edge",
+      "metal",
+      [
+        8.67,
+        4.74,
+        9.65
+      ],
+      [
+        9.4,
+        5.34,
+        10.01
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Concealed mounting pin",
+      "Short curved underwrist edge",
+      "rim",
+      [
+        8.91,
+        6.55,
+        9.68
+      ],
+      [
+        9.37,
+        6.99,
+        9.94
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Blue high wrist wrap woven corner",
+      "Open charcoal wrist seams",
+      "ice",
+      [
+        8.97,
+        5.9,
+        9.24
+      ],
+      [
+        9.63,
+        6.67,
+        9.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "leather": [
+      "#383542",
+      "#514c5b",
+      "#71697b",
+      "#94889a",
+      "#b5aab4"
+    ],
+    "wrap": [
+      "#3b3849",
+      "#5a5468",
+      "#7d7187",
+      "#9d90a0",
+      "#beb2b7"
+    ],
+    "ice": [
+      "#486e87",
+      "#6186a0",
+      "#80a5b9",
+      "#a3c4ca",
+      "#c4d9de"
+    ],
+    "metal": [
+      "#353d50",
+      "#535b72",
+      "#75809a",
+      "#9ca7b6",
+      "#c2cbd0"
+    ],
+    "edge": [
+      "#455e77",
+      "#6c8498",
+      "#9aadc0",
+      "#beccd6",
+      "#dbe1df"
+    ],
+    "rim": [
+      "#494956",
+      "#6a6879",
+      "#8f8695",
+      "#ad9ca4",
+      "#cab9b7"
+    ]
+  },
+  "atlasPatterns": {
+    "leather": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ice": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "metal": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        16,
+        15,
+        -22
+      ],
+      [
+        0,
+        0.44,
+        0
+      ],
+      1.16
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -35
+      ],
+      [
+        0,
+        2.09,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -7,
+        158,
+        8
+      ],
+      [
+        0,
+        0.31,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        20,
+        22,
+        -15
+      ],
+      [
+        0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "firstperson_lefthand": [
+      [
+        20,
+        -22,
+        15
+      ],
+      [
+        -0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "thirdperson_righthand": [
+      [
+        13,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        13,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F022",
+    "name": "Rimeclaw Wraps",
+    "rows": [
+      "................",
+      "................",
+      "....DDDDD.......",
+      "...DhnnhDD......",
+      "...DhnnhhDD.....",
+      "...DhnHHhGD.....",
+      "....DhHHhGdD....",
+      ".DD..DhhGgnGD...",
+      ".DHD.DhGggGDd...",
+      ".DHHDDGGggHDD...",
+      "..DHhHhGGgGDd...",
+      "...DDhggGbDd....",
+      ".....DDbDd......",
+      ".......ddd......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "363342",
+      "d": "292d39",
+      "h": "5e5b6e",
+      "n": "737488",
+      "H": "aea9ab",
+      "G": "8aa7b6",
+      "g": "546f8b",
+      "b": "675360"
+    }
+  }
+}

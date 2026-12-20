@@ -1,0 +1,637 @@
+{
+  "parts": [
+    [
+      "Plain shallow sieve floor base edge",
+      "Open ivory sieve pan",
+      "bone",
+      [
+        4.36,
+        5.12,
+        5.2
+      ],
+      [
+        10.63,
+        5.88,
+        10.35
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "West wall physically angled ivory section",
+      "Open ivory sieve pan",
+      "bone",
+      [
+        4.2,
+        5.65,
+        5.38
+      ],
+      [
+        5.03,
+        8.89,
+        10.18
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "East wall physically angled ivory section",
+      "Open ivory sieve pan",
+      "bone",
+      [
+        9.81,
+        5.66,
+        5.31
+      ],
+      [
+        10.71,
+        8.9,
+        10.21
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near low mesh pan frame",
+      "Open ivory sieve pan",
+      "bone",
+      [
+        4.36,
+        5.64,
+        9.65
+      ],
+      [
+        10.64,
+        8.87,
+        10.52
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Far low mesh pan frame",
+      "Open ivory sieve pan",
+      "bone",
+      [
+        4.36,
+        5.64,
+        5.05
+      ],
+      [
+        10.63,
+        8.88,
+        5.91
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left upper slightly pink abrasion line",
+      "Open ivory sieve pan",
+      "salt",
+      [
+        4.09,
+        8.48,
+        5.13
+      ],
+      [
+        5.08,
+        9.12,
+        10.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right upper slightly pink abrasion line",
+      "Open ivory sieve pan",
+      "salt",
+      [
+        9.82,
+        8.49,
+        5.13
+      ],
+      [
+        10.82,
+        9.13,
+        10.47
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near upper point worn red mineral marks",
+      "Open ivory sieve pan",
+      "salt",
+      [
+        4.4,
+        8.48,
+        9.6
+      ],
+      [
+        10.62,
+        9.11,
+        10.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Far upper mineral white edge",
+      "Open ivory sieve pan",
+      "salt",
+      [
+        4.35,
+        8.47,
+        4.96
+      ],
+      [
+        10.6,
+        9.1,
+        5.99
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh front strut",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        4.81,
+        8.05,
+        6.18
+      ],
+      [
+        10.06,
+        8.29,
+        6.42
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh middle strut",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        4.81,
+        8.05,
+        7.62
+      ],
+      [
+        10.06,
+        8.29,
+        7.86
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh rear strut",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        4.81,
+        8.06,
+        9.06
+      ],
+      [
+        10.06,
+        8.3,
+        9.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh left spanning rib",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        5.55,
+        8.08,
+        5.77
+      ],
+      [
+        5.83,
+        8.33,
+        9.86
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh middle spanning rib",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        7.27,
+        8.08,
+        5.76
+      ],
+      [
+        7.55,
+        8.32,
+        9.86
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cut sieve mesh right spanning rib",
+      "Raised mineral mesh",
+      "mesh",
+      [
+        8.94,
+        8.08,
+        5.78
+      ],
+      [
+        9.21,
+        8.32,
+        9.88
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared hand rail lower bronze fixture",
+      "Hand clearance and rope rail",
+      "rope",
+      [
+        10.35,
+        6.12,
+        6.1
+      ],
+      [
+        12.05,
+        6.68,
+        6.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Squared hand rail upper bronze fixture",
+      "Hand clearance and rope rail",
+      "rope",
+      [
+        10.33,
+        6.1,
+        8.82
+      ],
+      [
+        12.02,
+        6.72,
+        9.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Outboard hand grip bar rope",
+      "Hand clearance and rope rail",
+      "rope",
+      [
+        11.81,
+        6.04,
+        6.29
+      ],
+      [
+        12.47,
+        6.82,
+        9.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Nonreflective pink salt edge witness",
+      "Hand clearance and rope rail",
+      "pink",
+      [
+        4.4,
+        8.9,
+        9.75
+      ],
+      [
+        4.98,
+        9.24,
+        10.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Nonreflective pink salt rear witness",
+      "Hand clearance and rope rail",
+      "pink",
+      [
+        10.01,
+        8.88,
+        5.16
+      ],
+      [
+        10.59,
+        9.25,
+        5.8
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "bone": [
+      "#777780",
+      "#989998",
+      "#b5b7af",
+      "#d4d4c5",
+      "#e7e8d6"
+    ],
+    "salt": [
+      "#8d8591",
+      "#a8a0a4",
+      "#c5c0bd",
+      "#dcd9cd",
+      "#eae7db"
+    ],
+    "mesh": [
+      "#515e66",
+      "#677b7e",
+      "#879999",
+      "#adbfbb",
+      "#c8d9d1"
+    ],
+    "rope": [
+      "#776062",
+      "#987d75",
+      "#b89f8e",
+      "#d0baa4",
+      "#e4cfb5"
+    ],
+    "pink": [
+      "#806577",
+      "#a58796",
+      "#be9daf",
+      "#dab8bf",
+      "#ecd0d1"
+    ]
+  },
+  "atlasPatterns": {
+    "bone": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "salt": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "mesh": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rope": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pink": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        33,
+        18,
+        -13
+      ],
+      [
+        0,
+        0.45,
+        0
+      ],
+      1.16
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -35
+      ],
+      [
+        0,
+        2.09,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -7,
+        158,
+        8
+      ],
+      [
+        0,
+        0.31,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        30,
+        26,
+        -12
+      ],
+      [
+        0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "firstperson_lefthand": [
+      [
+        30,
+        -26,
+        12
+      ],
+      [
+        -0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "thirdperson_righthand": [
+      [
+        13,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        13,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F077",
+    "name": "Brine Sifter",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      ".......DDDD.....",
+      ".....DDLLLLDD...",
+      "...DDLgGLgLDdD..",
+      "..DLGLgLLGLdGd..",
+      "..DgLgGLGGLdhD..",
+      "..DLGGLGLLDdgD..",
+      "..DhLLLLLD.dhD..",
+      "...DGLGHD..dDd..",
+      "....DGGDD.dDd...",
+      ".....DDDDDDD....",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "44414b",
+      "d": "676273",
+      "L": "d5d3c8",
+      "g": "828989",
+      "G": "a3abaa",
+      "h": "c1a4a5",
+      "H": "e2d6c5"
+    }
+  }
+}

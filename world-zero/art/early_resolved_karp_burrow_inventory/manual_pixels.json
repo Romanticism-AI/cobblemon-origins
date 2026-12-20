@@ -1,0 +1,152 @@
+{
+  "carpscale_chestplate": {
+    "id": "F003",
+    "name": "Carpscale Chestplate",
+    "rows": [
+      "................",
+      "................",
+      "..dd.......dd...",
+      "..dHLd...dLHd...",
+      ".dHhrLdddLrhHd..",
+      ".dHlRhHRHhRlHd..",
+      "..dHhRLhlRHhd...",
+      "...dhhRhLhhd....",
+      "...dHLRhLhHd....",
+      "...dhhRRhHhd....",
+      "...dHLhHLhHd....",
+      "...dHhRRhHhd....",
+      "....dHHhHHd.....",
+      ".....ddddd......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "4f3543",
+      "H": "ca806d",
+      "h": "aa645a",
+      "L": "e0a58b",
+      "l": "b87572",
+      "R": "91505b",
+      "r": "79454f"
+    },
+    "pixels": 106,
+    "components": [
+      106
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      14
+    ],
+    "rgbaSha256": "c7409e4fb890bd389883b235ba289e80bac9d942c0d2a75fc298ab810e471c3d",
+    "species": "Magikarp",
+    "role": "Warrior",
+    "slot": "chest",
+    "archivePage": 14,
+    "sourceEvidence": "archival_slot",
+    "art": "Coral layered scale cuirass, lower collar and no living koi body."
+  },
+  "crown_of_the_karp": {
+    "id": "F003",
+    "name": "Crown of the Karp",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "................",
+      ".......DDD......",
+      "..DD..DYLd..DD..",
+      ".DHLd.DHGD.dLHD.",
+      ".DHhD.DHGd.DhHD.",
+      ".DHrDhDYGdDhRHD.",
+      ".DHHhhYHlYhhHHD.",
+      "..DHLYHlHGLYHD..",
+      "...DHhGGGGhHD...",
+      "....DDDDDDDD....",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "503644",
+      "d": "422f38",
+      "Y": "dfae73",
+      "L": "f1d7a2",
+      "H": "bc8b5f",
+      "G": "a16b55",
+      "l": "d2b489",
+      "R": "9c5c65",
+      "h": "a57458",
+      "r": "8a525a"
+    },
+    "pixels": 93,
+    "components": [
+      93
+    ],
+    "bbox": [
+      1,
+      4,
+      15,
+      13
+    ],
+    "rgbaSha256": "db947df573b19b2915eeacf5a631e91a40c0984eb4a79ab6c4a327347b3b52a8",
+    "species": "Magikarp",
+    "role": "Warrior",
+    "slot": "head",
+    "archivePage": 14,
+    "sourceEvidence": "archival_original_name",
+    "excludedAliases": [
+      "Crown of Defiance"
+    ],
+    "art": "Open ceremonial copper crown with three large rounded forks and dark coral polished punctuations. Name exactly Crown of the Karp and neither alias nor promotion."
+  },
+  "burrowers_boots": {
+    "id": "F006",
+    "name": "Burrower’s Boots",
+    "rows": [
+      "................",
+      "................",
+      "...DDDD.........",
+      "..DhHRD..DDD....",
+      "..DhbRD.DhHRD...",
+      "..DhRbD.DhbRD...",
+      "..DhRbD.DhRbD...",
+      "..DhRbD.DhRbD...",
+      ".DhbbRD.DhRbD...",
+      ".DHhbhD.DDhbbDd.",
+      ".DbbhDD.DHhbhbd.",
+      "..DDDD..DbbbhDd.",
+      ".........DDDDD..",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "483340",
+      "d": "302937",
+      "h": "8f5c5e",
+      "H": "c18d7a",
+      "R": "704d59",
+      "b": "634651"
+    },
+    "pixels": 105,
+    "components": [
+      54,
+      51
+    ],
+    "bbox": [
+      1,
+      2,
+      15,
+      13
+    ],
+    "rgbaSha256": "54d8a2a55e7e43ec17789a4cc9ac999f964fe492efe568361b94f646f60ffde8",
+    "species": "Rattata",
+    "role": "Rogue",
+    "slot": "feet",
+    "archivePage": 17,
+    "sourceEvidence": "archival_slot",
+    "art": "Twin separate burgundy sheltered leather boots, padded toe and dull stitched sides. No animal feets or gloves."
+  }
+}

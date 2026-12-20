@@ -1,0 +1,105 @@
+{
+  "riverbed_carapace": {
+    "id": "F061",
+    "name": "Riverbed Carapace",
+    "rows": [
+      "................",
+      "................",
+      "...DD.....DD....",
+      "..DHHD...DHHD...",
+      ".DHLhHDDDHLlHD..",
+      ".DHHhhlLhlHHhD..",
+      "..DHhggDLgHHBD..",
+      "..DHhlggLhGGBD..",
+      "..DHLHGgLHBbD...",
+      "..DHhhgLGhBBD...",
+      "...DhgglHhBD....",
+      "...DHlhHHbBD....",
+      "...DHlHhHbBD....",
+      "...DDDDDDDDd....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "49353e",
+      "H": "be886b",
+      "h": "996852",
+      "L": "d4a485",
+      "l": "b38870",
+      "g": "698575",
+      "G": "856352",
+      "B": "795247",
+      "b": "593e48",
+      "d": "3b303a"
+    },
+    "pixels": 120,
+    "components": [
+      120
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      14
+    ],
+    "rgbaSha256": "eae78f6871dd4f59dd29f06e281cd07d459f1a5e5aa8e3a969f8784ba5ff34a2",
+    "species": "Turtwig",
+    "realm": "Zapdos",
+    "role": "Guardian",
+    "slot": "Chest",
+    "ability": "Dry Seam",
+    "art": "Clay torso shell with squared waist and matte segmented tiles around a deep green seam. Clearly distinct from turtle drop icon and live shell/branch costume; at 1× can read as compact chestplate or shell guard. Inventory only."
+  },
+  "twinpit_brooch": {
+    "id": "F066",
+    "name": "Twinpit Brooch",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "........DDDD....",
+      "...DDD.DHPPhD...",
+      "..DPPhDDhRPPhD..",
+      "..DPRRhDHRRRPD..",
+      ".DHRRRPbbRPPhD..",
+      ".DhRRPbbCHhDD...",
+      "..DhCIbWWbD.....",
+      "...DbbDbbd......",
+      "....DDDBd.......",
+      "......dd........",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "523942",
+      "d": "3a2f3d",
+      "H": "b06f72",
+      "P": "d5978e",
+      "R": "9a5360",
+      "b": "8d6850",
+      "C": "f1cf98",
+      "I": "d5a16e",
+      "h": "966562",
+      "W": "b78662",
+      "B": "735146"
+    },
+    "pixels": 85,
+    "components": [
+      85
+    ],
+    "bbox": [
+      1,
+      3,
+      14,
+      13
+    ],
+    "rgbaSha256": "f9086b90f918948b7188714432d6eb65f2e6c43bd46abd33c1de02c45dcc0826",
+    "species": "Cherubi",
+    "realm": "Moltres",
+    "role": "Priest",
+    "slot": "Relic",
+    "ability": "Paired Seed Case",
+    "art": "Two asymmetry red glass fruit settings mounted on copper pin, crisp cream release dot. At 1× reads twin red stone or cranberry-shaped jewelry; cannot promise separation from every generic fruit at native. No unnecessary flower mesh."
+  }
+}

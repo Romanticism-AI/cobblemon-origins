@@ -21,6 +21,10 @@ on:
       - 'world-zero/wildlife/*cohort*'
       - 'world-zero/combat/guardian_*'
       - 'world-zero/combat/test_guardian_*'
+      - 'world-zero/combat/private_base_talent*.mjs'
+      - 'world-zero/combat/test_private_base_talent*.mjs'
+      - 'world-zero/combat/skill_tree_review.html'
+      - 'world-zero/combat/export_skill_tree_review.mjs'
       - 'world-zero/economy/skinning_pace.py'
       - 'world-zero/economy/test_skinning_pace.py'
       - 'world-zero/art/**'
@@ -53,6 +57,15 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$RUNNER_TEMP/stage.json"
           echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $RUNNER_TEMP/stage.json" | sha256sum -c -
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Base-class private nine-point tree review
+        run: |
+          node world-zero/combat/test_private_base_talent_proposals.mjs
+          node world-zero/combat/test_private_base_talent_v2.mjs
+          node world-zero/combat/export_skill_tree_review.mjs "$RUNNER_TEMP/Skill-Tree-Review.html"
+          node world-zero/combat/test_skill_tree_review.cjs "$RUNNER_TEMP/Skill-Tree-Review.html"
       - name: Root skills and primary habitat distribution
         run: |
           python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalog "$RUNNER_TEMP/stage.json"
@@ -110,7 +123,7 @@ jobs:
           python3 -B world-zero/art/rimeglass_nozzle_editable/test_rimeglass_nozzle_review.py
           python3 -B world-zero/art/gathering_state_guide/verify_guide.py world-zero/art/gathering_state_guide/manual_nodes.json
           python3 -B world-zero/art/root_skill_glyphs/export_glyphs.py world-zero/art/root_skill_glyphs/manual_pixels.json "$RUNNER_TEMP/root-glyphs"
-          for piece in forktail_knives spool_talons strata_ram reedseal_gauntlets bipolar_fork herbal_wind_fan cliffhook_bracers reed_loom_focus spore_mortar sentry_eye_torque floebraid_mantle hinged_spike_rail sparkwell_cap pulsebound_wraps cinder_cleats basalt_bellows kindle_greaves surveyors_jaw saffron_shutter pilgrim_spore_tin mantid_sickles hewjaw_cestus plumbhook hollowstone_focus falsegrain_clasp roundwood_harness sounding_fletch lode_slider seedline_crook spoolgrip_bracer smokeglass_globe floatleaf_ladle quarry_knuckles briar_crest canopy_recurve foldleaf_buckler forkflash_claws; do
+          for piece in forktail_knives spool_talons strata_ram reedseal_gauntlets bipolar_fork herbal_wind_fan cliffhook_bracers reed_loom_focus spore_mortar sentry_eye_torque floebraid_mantle hinged_spike_rail sparkwell_cap pulsebound_wraps cinder_cleats basalt_bellows kindle_greaves surveyors_jaw saffron_shutter pilgrim_spore_tin mantid_sickles hewjaw_cestus plumbhook hollowstone_focus falsegrain_clasp roundwood_harness sounding_fletch lode_slider seedline_crook spoolgrip_bracer smokeglass_globe floatleaf_ladle quarry_knuckles briar_crest canopy_recurve foldleaf_buckler forkflash_claws silt_gill_censer mitosis_lens scree_fletch_bow canopy_lancet hewn_shelter rimeclaw_wraps hearthreed_mouthpiece brine_sifter; do
             python3 -B "world-zero/art/$piece/export_review.py" "world-zero/art/$piece/manual_source.json" "$RUNNER_TEMP/$piece-review"
           done
           python3 -B world-zero/art/moltres_signature_wearables/export_review.py world-zero/art/moltres_signature_wearables/manual_pixels.json "$RUNNER_TEMP/moltres-wearables"
@@ -119,3 +132,5 @@ jobs:
           python3 -B world-zero/art/river_fault_signature_wearables/export_review.py world-zero/art/river_fault_signature_wearables/manual_pixels.json "$RUNNER_TEMP/river-fault"
           python3 -B world-zero/art/crag_crosswind_inventory/export_review.py world-zero/art/crag_crosswind_inventory/manual_pixels.json "$RUNNER_TEMP/crag-crosswind"
           python3 -B world-zero/art/audit_signature_sources.py . "$RUNNER_TEMP/stage.json" --out "$RUNNER_TEMP/signature-source-audit.json"
+          python3 -B world-zero/art/riverbed_twinpit_inventory/export_review.py world-zero/art/riverbed_twinpit_inventory/manual_pixels.json "$RUNNER_TEMP/riverbed-twinpit"
+          python3 -B world-zero/art/moltres_cloth_optics_inventory/export_review.py world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json "$RUNNER_TEMP/moltres-cloth-optics"

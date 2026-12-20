@@ -1,0 +1,639 @@
+{
+  "parts": [
+    [
+      "Long flattened terracotta chamber base",
+      "Low earthen ocarina chamber",
+      "terra",
+      [
+        4.71,
+        6.08,
+        6.74
+      ],
+      [
+        11.29,
+        8.77,
+        9.43
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Back rear terra shell slight dome",
+      "Low earthen ocarina chamber",
+      "terra",
+      [
+        5.34,
+        6.35,
+        6.23
+      ],
+      [
+        10.65,
+        8.55,
+        7.67
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left shoulder rounded shape",
+      "Low earthen ocarina chamber",
+      "terra",
+      [
+        4.22,
+        6.41,
+        6.95
+      ],
+      [
+        6.01,
+        8.71,
+        9.27
+      ],
+      -22.5,
+      [
+        5.39,
+        7.51,
+        8
+      ]
+    ],
+    [
+      "Right chamber rounded back heel",
+      "Low earthen ocarina chamber",
+      "rim",
+      [
+        10.56,
+        6.45,
+        6.99
+      ],
+      [
+        11.64,
+        8.59,
+        9.19
+      ],
+      22.5,
+      [
+        11.05,
+        7.42,
+        8
+      ]
+    ],
+    [
+      "Small top terracotta crown shell",
+      "Low earthen ocarina chamber",
+      "terra",
+      [
+        5.58,
+        8.33,
+        6.89
+      ],
+      [
+        10.38,
+        9.28,
+        9.47
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Apparent rear inner shoulder line",
+      "Low earthen ocarina chamber",
+      "rim",
+      [
+        6.79,
+        8.69,
+        6.71
+      ],
+      [
+        9.95,
+        9.29,
+        7.02
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Low throat compression block",
+      "Dark clipped reverberant mouthpiece",
+      "black",
+      [
+        3.27,
+        6.32,
+        7.12
+      ],
+      [
+        5.34,
+        7.55,
+        8.92
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper black slightly tapered mouthpiece",
+      "Dark clipped reverberant mouthpiece",
+      "black",
+      [
+        2.23,
+        6.52,
+        7.28
+      ],
+      [
+        3.89,
+        7.3,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Thin ivory front lip",
+      "Dark clipped reverberant mouthpiece",
+      "ivory",
+      [
+        2.07,
+        6.45,
+        7.37
+      ],
+      [
+        2.54,
+        7.28,
+        8.59
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Ivory flick near lip",
+      "Dark clipped reverberant mouthpiece",
+      "ivory",
+      [
+        2.26,
+        6.83,
+        8.54
+      ],
+      [
+        2.84,
+        7.31,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left tone aperture narrow bottom",
+      "Two matte hollow tone openings",
+      "dark",
+      [
+        6.34,
+        7.05,
+        9.24
+      ],
+      [
+        7.62,
+        7.25,
+        9.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left tone aperture narrow top",
+      "Two matte hollow tone openings",
+      "dark",
+      [
+        6.35,
+        7.93,
+        9.25
+      ],
+      [
+        7.62,
+        8.12,
+        9.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left tone aperture outer left slab",
+      "Two matte hollow tone openings",
+      "rim",
+      [
+        6.32,
+        7.19,
+        9.26
+      ],
+      [
+        6.58,
+        8.01,
+        9.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left tone aperture outer right slab",
+      "Two matte hollow tone openings",
+      "rim",
+      [
+        7.41,
+        7.18,
+        9.27
+      ],
+      [
+        7.66,
+        7.99,
+        9.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right tone aperture narrow bottom",
+      "Two matte hollow tone openings",
+      "dark",
+      [
+        8.29,
+        7.14,
+        9.24
+      ],
+      [
+        9.49,
+        7.32,
+        9.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right tone aperture narrow top",
+      "Two matte hollow tone openings",
+      "dark",
+      [
+        8.29,
+        7.94,
+        9.25
+      ],
+      [
+        9.52,
+        8.15,
+        9.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right tone aperture outer left slab",
+      "Two matte hollow tone openings",
+      "rim",
+      [
+        8.28,
+        7.29,
+        9.26
+      ],
+      [
+        8.53,
+        8.02,
+        9.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right tone aperture outer right slab",
+      "Two matte hollow tone openings",
+      "rim",
+      [
+        9.28,
+        7.27,
+        9.28
+      ],
+      [
+        9.55,
+        8.02,
+        9.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Narrow shallow front matte bead",
+      "Low earthen ocarina chamber",
+      "terra",
+      [
+        5.26,
+        6.01,
+        9.27
+      ],
+      [
+        6.46,
+        6.49,
+        9.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Under chamber burnt red kiln stripe",
+      "Low earthen ocarina chamber",
+      "dark",
+      [
+        8.02,
+        6.09,
+        9.23
+      ],
+      [
+        10.26,
+        6.48,
+        9.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "terra": [
+      "#673e48",
+      "#90554f",
+      "#b67662",
+      "#cc9074",
+      "#deb28e"
+    ],
+    "rim": [
+      "#70484e",
+      "#975c54",
+      "#b67662",
+      "#ce977e",
+      "#e5b697"
+    ],
+    "black": [
+      "#302b3a",
+      "#47384a",
+      "#655665",
+      "#81717c",
+      "#ad999d"
+    ],
+    "dark": [
+      "#432d3f",
+      "#614453",
+      "#80535c",
+      "#9a706d",
+      "#b59089"
+    ],
+    "ivory": [
+      "#8c766d",
+      "#ae9580",
+      "#c9b091",
+      "#e4c8a0",
+      "#f0ddbb"
+    ]
+  },
+  "atlasPatterns": {
+    "terra": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "black": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "dark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ivory": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        16,
+        15,
+        -22
+      ],
+      [
+        0,
+        0.44,
+        0
+      ],
+      1.16
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -35
+      ],
+      [
+        0,
+        2.09,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -7,
+        158,
+        8
+      ],
+      [
+        0,
+        0.31,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        20,
+        22,
+        -15
+      ],
+      [
+        0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "firstperson_lefthand": [
+      [
+        20,
+        -22,
+        15
+      ],
+      [
+        -0.61,
+        1.1,
+        0.12
+      ],
+      0.97
+    ],
+    "thirdperson_righthand": [
+      [
+        13,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        13,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F071",
+    "name": "Hearthreed Mouthpiece",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "........DDDD....",
+      "......DDHhGGDD..",
+      ".....DHrhHhGrD..",
+      "....DHrhDrGrrD..",
+      "...DHrhrrDrrsD..",
+      "..DDDrrhrrrsDD..",
+      ".DLldDhhssDD....",
+      "..DLdDDDDD......",
+      "...DD...........",
+      "................",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "40303b",
+      "d": "2c2a35",
+      "l": "6b5b62",
+      "L": "e6c89b",
+      "H": "d08c68",
+      "h": "b47d60",
+      "r": "985a50",
+      "G": "b06955",
+      "s": "754452"
+    }
+  }
+}

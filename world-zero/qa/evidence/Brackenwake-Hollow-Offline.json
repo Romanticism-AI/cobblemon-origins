@@ -1,0 +1,211 @@
+{
+  "actualHabitatDistances": {
+    "Fulgar Runworks": 1013,
+    "Reedglass Sluice": 1159,
+    "Stormlee Sanctuary": 3163
+  },
+  "actualSignedRoadFeet": [
+    2305,
+    95,
+    783
+  ],
+  "archive": "f49abd8264f41a5d0f6e20348f17cb49e0b44d90d709b2a270da0278f517d91c",
+  "bedFeet": [
+    2334,
+    95,
+    811
+  ],
+  "byteIdenticalRebuild": true,
+  "changedPackets": [
+    466,
+    496,
+    497,
+    498,
+    499,
+    528,
+    529,
+    530,
+    531,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    592,
+    593,
+    594,
+    595,
+    596,
+    624,
+    625,
+    626,
+    627,
+    628,
+    656,
+    657,
+    658,
+    659
+  ],
+  "codec": "26e2beac27dea1658b0579ca5e04061c07a51aeb4bd87208dd7d76673f1c3223",
+  "firstScreenedRetreatStep": 2,
+  "nativeChangedPackets": {
+    "chunks": 29,
+    "dryBlocks": 100481,
+    "sections": 73
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "0d71f213179542b5796bf287d027b74ce909b641ec0584030a12cf51f01a5579",
+  "newColumns": 4394,
+  "newDryBlocks": 93049,
+  "newLocalReachableStances": 4353,
+  "newPackets": 23,
+  "newSeamFeet": [
+    2306,
+    99,
+    792
+  ],
+  "oldLocalDistancesExact": 6092,
+  "oldNativeGroundContactColumns": 57,
+  "oldRegionSHA256": "dad87e5cde075606eb6dbd1dcc760a42d7ec5bddcfa576bbc0c7d65c0e44e356",
+  "oldRimFeet": [
+    2305,
+    99,
+    792
+  ],
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "proposal": "Brackenwake Hollow \u00b7 Shinx F056 L5",
+  "refugeFeet": [
+    2317,
+    97,
+    794
+  ],
+  "reunionFeet": [
+    2342,
+    99,
+    822
+  ],
+  "rootedWetlandPlants": 31,
+  "runtimeEnabled": false,
+  "screenedRetreatPath": [
+    [
+      2328,
+      96,
+      804
+    ],
+    [
+      2328,
+      96,
+      803
+    ],
+    [
+      2328,
+      96,
+      802
+    ],
+    [
+      2328,
+      96,
+      801
+    ],
+    [
+      2328,
+      96,
+      800
+    ],
+    [
+      2328,
+      96,
+      799
+    ],
+    [
+      2328,
+      96,
+      798
+    ],
+    [
+      2328,
+      96,
+      797
+    ],
+    [
+      2328,
+      96,
+      796
+    ],
+    [
+      2328,
+      95,
+      795
+    ],
+    [
+      2328,
+      95,
+      794
+    ],
+    [
+      2327,
+      95,
+      794
+    ],
+    [
+      2326,
+      95,
+      794
+    ],
+    [
+      2325,
+      96,
+      794
+    ],
+    [
+      2324,
+      96,
+      794
+    ],
+    [
+      2323,
+      96,
+      794
+    ],
+    [
+      2322,
+      96,
+      794
+    ],
+    [
+      2321,
+      97,
+      794
+    ],
+    [
+      2320,
+      97,
+      794
+    ],
+    [
+      2319,
+      97,
+      794
+    ],
+    [
+      2318,
+      97,
+      794
+    ],
+    [
+      2317,
+      97,
+      794
+    ]
+  ],
+  "signedDistancesPreserved": 42,
+  "stockRimAfterSha256": "76538948b875142997493ea310d5469221760ee6dbfb112a91d9934591d8cdd0",
+  "visualApproval": false,
+  "visualHold": "Rooted and visible fold, but stepped basin and hard moss patches are too generic; no native graphics approval.",
+  "watchFeet": [
+    2328,
+    96,
+    804
+  ]
+}

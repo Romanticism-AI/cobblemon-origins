@@ -1,0 +1,150 @@
+{
+  "stonehide_chestplate": {
+    "id": "F001",
+    "name": "Stonehide Chestplate",
+    "rows": [
+      "................",
+      "................",
+      "...DD.....DD....",
+      "..DGLD...DLGD...",
+      ".DGlGLDDDlGLGD..",
+      ".DGLGGlGLGGLGD..",
+      "..DGlGGhgLGGD...",
+      "..DGhGlghGLGD...",
+      "...DGlGbgGgD....",
+      "...DGLgGhggD....",
+      "...DGgGLGgGD....",
+      "...DGBGGGBGD....",
+      "....DGGGBDD.....",
+      ".....DDDD.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "383441",
+      "G": "77737f",
+      "L": "a6a0a2",
+      "l": "bdb3ac",
+      "h": "9f8775",
+      "g": "645c69",
+      "b": "876655",
+      "B": "59535e"
+    },
+    "pixels": 107,
+    "components": [
+      107
+    ],
+    "bbox": [
+      1,
+      2,
+      14,
+      14
+    ],
+    "rgbaSha256": "b9ff72d7f18222fb65b56231f757b6e0d16323cc7b0d4d7fcbc49e70d2b15753",
+    "species": "Geodude",
+    "role": "Guardian",
+    "slot": "chest",
+    "archivePage": 12,
+    "design": "Soft padded chest opening, gray plates divided by deliberate thin dark stripes and small sandy stitches. Sprite only, no current stone resolution claimed.",
+    "evidence": "archival_slot",
+    "status": "historical name-only art proposal; no individual named-current approval"
+  },
+  "quietmind_circlet": {
+    "id": "F005",
+    "name": "Quietmind Circlet",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      "................",
+      "...Dd.....dD....",
+      "..DGd.....dGD...",
+      ".DGlDDD.DDDlGD..",
+      ".DlGGDDDGGlGDd..",
+      "..DDGlGlGLgDD...",
+      "...dDDLGDDD.....",
+      "......Dd........",
+      "................",
+      "................",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "453740",
+      "d": "35323d",
+      "G": "a69a92",
+      "l": "d8c9ab",
+      "L": "8bafbd",
+      "g": "786e79"
+    },
+    "pixels": 56,
+    "components": [
+      56
+    ],
+    "bbox": [
+      1,
+      4,
+      14,
+      11
+    ],
+    "rgbaSha256": "2a7c3a6e90e967e4b54113d7cd63d384817e1130c7e9839cab71ce251e18d3f2",
+    "species": "Psyduck",
+    "role": "Guardian",
+    "slot": "head",
+    "archivePage": 16,
+    "design": "Small open forehead crescent with pale blue front glint and angular side returns. Not actual class or effect visuals, static flat jewelry.",
+    "evidence": "archival_slot",
+    "status": "historical name-only art proposal; no individual named-current approval"
+  },
+  "windward_mantle": {
+    "id": "F004",
+    "name": "Windward Mantle",
+    "rows": [
+      "................",
+      "................",
+      "..........DD....",
+      ".....DDDDDLD....",
+      "...DDHhGhHDd....",
+      "..DHhGhGgHHd....",
+      ".DHhGGgcGhHd....",
+      ".DGGgcHgGHhd....",
+      "..DGhHgGGHhd....",
+      "...DGGhGgHhd....",
+      "....DGGhGHhDd...",
+      ".....DGGhHGgd...",
+      "......DGGgGGd...",
+      ".......dddddd...",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "404450",
+      "d": "343b49",
+      "L": "ddcfac",
+      "G": "7e999f",
+      "g": "647e87",
+      "c": "a7ad9c",
+      "h": "87a5a7",
+      "H": "b9bbb1"
+    },
+    "pixels": 99,
+    "components": [
+      99
+    ],
+    "bbox": [
+      1,
+      2,
+      13,
+      14
+    ],
+    "rgbaSha256": "debec65bd93d2340f8d3b937c63dd99f9488bd21f916644eae9c0f095953aa2b",
+    "species": "Pidgey",
+    "role": "Hunter",
+    "slot": "chest",
+    "archivePage": 15,
+    "design": "Wind-sloped asymmetric desaturated sailcloth mantle, off-axis ash-bright shoulder pin, shaded body fold. Flat art only. A cape or drape first at native.",
+    "evidence": "archival_slot",
+    "status": "historical name-only art proposal; no individual named-current approval"
+  }
+}

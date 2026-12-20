@@ -4,6 +4,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -115,7 +116,9 @@ def hunter_staging(root,bonds,out,test_cp,java):
 
 
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
-           hunter_private_review_jar=None):
+           hunter_private_review_jar=None,retained_remap_review=None):
+    if retained_remap_review is not None and hunter_private_review_jar is not None:
+        raise ValueError("Retained compile-only reference cannot produce a staged transform jar")
     if hunter_private_review_jar is not None:
         if not include_root_bond or hunter_private_review_jar.name!=STAGED_HUNTER_FILENAME:
             raise ValueError('explicit --include-root-bond and labeled DO-NOT-INSTALL output required')
@@ -161,10 +164,18 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 fabric_modules.append(jar)
         (root/'RemapOnly.java').write_text(REMAPPER)
         classpath=os.pathsep.join(map(str,sorted(libs.glob('*.jar'))))
-        subprocess.run([java,'-Dfabric.runtimeMappingNamespace=intermediary','-cp',
-            os.pathsep.join((str(paths['loader']),str(paths['intermediary']),classpath)),'RemapOnly.java'],
-            cwd=root,check=True,timeout=90,stdout=sys.stderr)
-        runtime=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
+        if retained_remap_review is None:
+            subprocess.run([java,'-Dfabric.runtimeMappingNamespace=intermediary','-cp',
+                os.pathsep.join((str(paths['loader']),str(paths['intermediary']),classpath)),'RemapOnly.java'],
+                cwd=root,check=True,timeout=90,stdout=sys.stderr)
+            runtime=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
+        else:
+            runtime=Path(retained_remap_review).resolve(strict=True)
+            if sha(runtime.read_bytes())!='0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f':
+                raise ValueError("Unreviewed retained official remap; use fresh official derive")
+            # Read-only compile against exact previously derived reviewed jar.
+            # All official source/dependency checks above and bytecode checks stay mandatory.
+
         out=root/'compiled';out.mkdir()
         sources=list(HERE.glob('*.java'))
         sources+=list((HERE/'store').glob('*.java'))+list(HERE.parent.glob('Frostpine*.java'))
@@ -173,6 +184,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             wildlife=HERE.parents[2]/'wildlife'
             sources+=sorted((wildlife/'native'/'frostpine_defense').glob('*.java'))
             sources+=sorted((wildlife/'native'/'frostpine_chingling').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'frostpine_cleffa').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'hushstone_abra').glob('*.java'))
             sources+=sorted((wildlife/'native'/'rushwater_pursuit').glob('*.java'))
             sources+=sorted((wildlife/'native'/'ember_refuge').glob('*.java'))
             sources+=sorted((wildlife/'native'/'snowcap_snom').glob('*.java'))
@@ -487,7 +500,41 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 ('Event.register','onInitialize','sendToAllPlayers','sendToPlayers','method_5951:',
                  'method_18768:', 'method_5643:', 'method_6342:', 'startBattle','giveItem')):
                 raise ValueError('Unregistered one-recipient Chingling must never push, fight, spawn or broadcast')
-            signed_population={'typedFrostpineChinglingBellSha256':sha((out/'origins/frostpine/chingling/FrostpineNativeChinglingBell.class').read_bytes()),
+            cleffa=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.frostpine.cleffa.FrostpineNativeCleffaGlints'],text=True,timeout=20)
+            for token in ('CleffaMoonWatch.sample:','CleffaMoonWatch.stand:', 'PlayerLookup.tracking:',
+                          'class_3218.method_14166:', 'class_2398.field_11207','class_3218.method_8532:',
+                          'class_3218.method_8311:','class_3218.method_8419:','method_6057:',
+                          'HuntControlSlots.beginEffect:','getStoreCoordinates','isUncatchable'):
+                if token not in cleffa:raise ValueError('Incomplete clear natural night Cleffa proof: '+token)
+            if cleffa.count('class_3218.method_14166:')!=1 or any(t in cleffa for t in
+                ('Event.register','onInitialize','sendToPlayers','sendToAllPlayers','method_14199:',
+                 'method_5951:','method_18768:','method_5643:','method_6342:','startBattle','giveItem')):
+                raise ValueError('Unregistered Cleffa cue must be one-viewer and purely visual')
+            minecraft_particles=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(runtime),'net.minecraft.class_2398'],text=True,timeout=20)
+            if not re.search(r'String end_rod[^\n]*\n[^\n]*\n[^\n]*\n[^\n]*Field field_11207:',minecraft_particles):
+                raise ValueError('Stock end_rod particle no longer matches reviewed typed field')
+            abra_move=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.hushstone.abra.HushstoneNativeAbraWithdrawal'],text=True,timeout=20)
+            for token in ('AbraSpaceDecision.sample:','AbraSpaceDecision.away:','method_6334:','method_6340:',
+                          'method_6345:','class_7.field_12','method_6057:','method_24828:','method_5624:',
+                          'method_5715:','method_8333:','isUncatchable','getStoreCoordinates',
+                          'HuntControlSlots.beginEffect:','HuntControlSlots.endEffect:'):
+                if token not in abra_move:raise ValueError('Incomplete exact native Hushstone ground refusal: '+token)
+            if abra_move.count('method_6334:')!=1 or any(t in abra_move for t in
+                ('Event.register','onInitialize','PlayPosableAnimationPacket','method_18768:', 'method_5643:',
+                 'method_5951:', 'method_5859:', 'method_19538:', 'method_5969:', 'startBattle','giveItem','FileChannel')):
+                raise ValueError('Unregistered Abra may only request/cancel its own bounded native ground path')
+            signed_population={'typedHushstoneAbraWithdrawalSha256':sha((out/'origins/hushstone/abra/HushstoneNativeAbraWithdrawal.class').read_bytes()),
+                'hushstoneAbraNativeMovementObserved':False,
+                'hushstoneAbraWithdrawalTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.hushstone.abra.AbraSpaceDecisionTest'],cwd=root,text=True,timeout=20).strip(),
+                'typedFrostpineCleffaGlintsSha256':sha((out/'origins/frostpine/cleffa/FrostpineNativeCleffaGlints.class').read_bytes()),
+                'frostpineCleffaGlintsNativeEffectObserved':False,
+                'frostpineCleffaNightTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.cleffa.CleffaMoonWatchTest'],cwd=root,text=True,timeout=20).strip(),
+                'typedFrostpineChinglingBellSha256':sha((out/'origins/frostpine/chingling/FrostpineNativeChinglingBell.class').read_bytes()),
                 'frostpineChinglingBellNativeEffectObserved':False,
                 'frostpineChinglingSpacingTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.frostpine.chingling.ChinglingSpacingTest'],cwd=root,text=True,timeout=20).strip(),
@@ -585,7 +632,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
                             'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest',
                             'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest','HunterPrimaryDamageTest',
-                            'HunterGrantAuditStoreTest','NativeHunterGrantCaptureClosedTest'):
+                            'HunterGrantAuditStoreTest','NativeHunterGrantCaptureClosedTest','PrivateWarriorGuardIngressTest','PrivateWarriorBracedGuardWriterTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
             lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
@@ -661,7 +708,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'verifiedActiveAffinityProviderProvisioned':False,'nativeHunterDamagePermitIssued':False,
                     'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}
@@ -672,6 +719,7 @@ if __name__=='__main__':
     for k in (*PINS,'loader-libs'):
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--java',default='java')
+    p.add_argument('--retained-remap-review',type=Path,help='exact previously derived compile-only reference; no fresh-remap or staged jar claim')
     p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateways and Hunter damage ingress too')
     p.add_argument('--hunter-private-review-jar',type=Path,help='write only the fully verified, labeled private transform-review candidate; never mount it')
     print(json.dumps(verify(**vars(p.parse_args())),indent=2))

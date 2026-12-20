@@ -1,0 +1,98 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "typedHushstoneAbraWithdrawalSha256": "38213f67a4098c4aa111c882f18257619dbbd0adb908f97b9bf69aea38f2eb5f",
+  "hushstoneAbraNativeMovementObserved": false,
+  "hushstoneAbraWithdrawalTests": "58 Abra closed scope, calm approach, genuine closing steps and bounded retirement decisions passed.",
+  "sharedHuntControlTests": "57 exact shared hunt occupancy, concurrent reservations and teardown assertions passed",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "exactGeometry": {
+    "archiveSha256": "b5ca11c65c5619e6453b5968c8acf8c470a1f77755c9d03e5c8c9b059563718f",
+    "regionSha256": "3c4232c6556f35e41096f9fed4dac397efaa8cff067be8719dc7c179a52e2bd0",
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "realm": "Articuno",
+    "family": "F007",
+    "species": "Abra",
+    "levelProposal": 3,
+    "site": "Hushstone Fold",
+    "verifiedNativeLevelPath": [
+      {
+        "feet": [
+          -1956,
+          88,
+          -611
+        ],
+        "floor": "minecraft:calcite",
+        "clear": 3
+      },
+      {
+        "feet": [
+          -1956,
+          88,
+          -610
+        ],
+        "floor": "minecraft:calcite",
+        "clear": 3
+      },
+      {
+        "feet": [
+          -1957,
+          88,
+          -610
+        ],
+        "floor": "minecraft:calcite",
+        "clear": 3
+      },
+      {
+        "feet": [
+          -1957,
+          88,
+          -609
+        ],
+        "floor": "minecraft:andesite",
+        "clear": 3
+      }
+    ],
+    "dryGroundEdges": 3,
+    "approachWitnessesWithStaticClearSight": [
+      [
+        -1953,
+        90,
+        -618
+      ],
+      [
+        -1953,
+        90,
+        -617
+      ],
+      [
+        -1953,
+        90,
+        -616
+      ]
+    ],
+    "viewingStanceEyeDistance": 8.269,
+    "bodySource": {
+      "fixed": false,
+      "height": 1.2,
+      "width": 1
+    },
+    "bodySourceSha256": "d31f2a5ec495b1a5d1774bfe3d55a4934bc92c3cc8ab2f7b1c376e5e4a866500"
+  },
+  "nativeWalkableField": "class_7.field_12 = WALKABLE",
+  "movementRequestsPerSegment": 1,
+  "existingWorldApprovedForMount": false,
+  "privateNativeHostListenersOrActorAuthorizationProvisioned": false,
+  "playerForceFightDamageOrReward": false
+}

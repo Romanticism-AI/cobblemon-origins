@@ -1,0 +1,40 @@
+{
+  "addedDryVoxels": 93049,
+  "archive": "6e4b95e05a9128c94ae73047de48ccbcd64145808b2ade06f056a71788224eca",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 29,
+  "chunks": 16503,
+  "dryBlocks": 46894469,
+  "exactChangedRegionCodecInheritedFromIndependentBrackenwake": true,
+  "installed": false,
+  "local": "f49abd8264f41a5d0f6e20348f17cb49e0b44d90d709b2a270da0278f517d91c",
+  "newChunks": 23,
+  "parent": "c8ac6cbd83bf13f122790eb24455bedd9651be2757a428057105cdf989ddbe60",
+  "region": "region/r.4.1.mca",
+  "routeProof": {
+    "candidateHuntDistances": {
+      "articuno": {
+        "Iceglass Relay": 1311,
+        "Moraine Intake": 622,
+        "home": 2507
+      },
+      "moltres": {
+        "Blackglass Hoist": 2963,
+        "Cinderline Quarry": 946,
+        "home": 1225
+      },
+      "zapdos": {
+        "Fulgar Runworks": 1013,
+        "Reedglass Sluice": 1159,
+        "home": 3163
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6841
+  },
+  "runtimeVerified": false,
+  "unchangedRegions": 54,
+  "visualApproval": false
+}

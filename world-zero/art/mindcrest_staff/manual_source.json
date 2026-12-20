@@ -1,0 +1,654 @@
+{
+  "parts": [
+    [
+      "Continuous ash shaft subdued long",
+      "Long still ash staff",
+      "wood",
+      [
+        7.49,
+        0.89,
+        7.43
+      ],
+      [
+        8.51,
+        11.19,
+        8.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Soft lower handle segment",
+      "Long still ash staff",
+      "wrap",
+      [
+        7.26,
+        3.08,
+        7.31
+      ],
+      [
+        8.71,
+        6.83,
+        8.67
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Worn flat heel edge",
+      "Long still ash staff",
+      "rim",
+      [
+        7.19,
+        0.71,
+        7.24
+      ],
+      [
+        8.86,
+        1.46,
+        8.77
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower dark wrap collar",
+      "Long still ash staff",
+      "wood",
+      [
+        7.24,
+        2.96,
+        7.29
+      ],
+      [
+        8.73,
+        3.44,
+        8.72
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper sandy wrap collar",
+      "Long still ash staff",
+      "rim",
+      [
+        7.25,
+        6.55,
+        7.26
+      ],
+      [
+        8.75,
+        7.04,
+        8.74
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top ash wood band before crest",
+      "Long still ash staff",
+      "wood",
+      [
+        7.43,
+        8.81,
+        7.37
+      ],
+      [
+        8.57,
+        10.57,
+        8.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Small fixed bridge base",
+      "Offset architectural mindcrest",
+      "rim",
+      [
+        6.89,
+        10.5,
+        6.94
+      ],
+      [
+        9.12,
+        11.41,
+        9.17
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Staggered central curve holding ring",
+      "Offset architectural mindcrest",
+      "iron",
+      [
+        6.02,
+        10.88,
+        7.14
+      ],
+      [
+        7.69,
+        11.59,
+        8.83
+      ],
+      22.5,
+      [
+        7.43,
+        11.17,
+        8
+      ]
+    ],
+    [
+      "Left proper rib climb",
+      "Offset architectural mindcrest",
+      "iron",
+      [
+        5.71,
+        11.2,
+        7.13
+      ],
+      [
+        6.58,
+        13.5,
+        8.74
+      ],
+      -22.5,
+      [
+        6.19,
+        12.31,
+        8
+      ]
+    ],
+    [
+      "Left proper rib flatter pale shoulder",
+      "Offset architectural mindcrest",
+      "rim",
+      [
+        6.06,
+        13.23,
+        7.24
+      ],
+      [
+        7.2,
+        14.25,
+        8.76
+      ],
+      22.5,
+      [
+        6.6,
+        13.65,
+        8
+      ]
+    ],
+    [
+      "Top rolled crest cap",
+      "Offset architectural mindcrest",
+      "rim",
+      [
+        6.91,
+        13.73,
+        7.27
+      ],
+      [
+        9.28,
+        14.44,
+        8.8
+      ],
+      -22.5,
+      [
+        7.98,
+        14.05,
+        8
+      ]
+    ],
+    [
+      "Single outer hood tilted shoulder",
+      "Offset architectural mindcrest",
+      "iron",
+      [
+        8.93,
+        12.66,
+        7.29
+      ],
+      [
+        10.15,
+        14.09,
+        8.91
+      ],
+      22.5,
+      [
+        9.39,
+        13.29,
+        8
+      ]
+    ],
+    [
+      "Smaller inner slate jaw lower right",
+      "Offset architectural mindcrest",
+      "iron",
+      [
+        9.34,
+        11.63,
+        7.33
+      ],
+      [
+        10.31,
+        13.04,
+        8.91
+      ],
+      -22.5,
+      [
+        9.8,
+        12.38,
+        8
+      ]
+    ],
+    [
+      "Short talus lower right rail",
+      "Offset architectural mindcrest",
+      "rim",
+      [
+        8.69,
+        10.89,
+        7.26
+      ],
+      [
+        10.02,
+        11.96,
+        8.82
+      ],
+      22.5,
+      [
+        9.33,
+        11.47,
+        8
+      ]
+    ],
+    [
+      "Narrow brass axis center bore",
+      "Small cool orbital glass stop",
+      "rim",
+      [
+        7.66,
+        11.23,
+        7.59
+      ],
+      [
+        8.35,
+        13.61,
+        8.46
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Cold blue rectangular glass middle",
+      "Small cool orbital glass stop",
+      "glass",
+      [
+        7.39,
+        11.81,
+        7.39
+      ],
+      [
+        8.65,
+        12.99,
+        8.68
+      ],
+      22.5,
+      [
+        8,
+        12.4,
+        8
+      ]
+    ],
+    [
+      "Near centered muted glass face wedge",
+      "Small cool orbital glass stop",
+      "glass",
+      [
+        7.76,
+        12.09,
+        8.56
+      ],
+      [
+        8.28,
+        12.67,
+        8.85
+      ],
+      22.5,
+      [
+        8,
+        12.4,
+        8
+      ]
+    ],
+    [
+      "Top brass nib with dark shadow seam",
+      "Offset architectural mindcrest",
+      "iron",
+      [
+        7.26,
+        13.82,
+        8.61
+      ],
+      [
+        8.09,
+        14.14,
+        8.93
+      ],
+      -22.5,
+      [
+        7.98,
+        14.05,
+        8
+      ]
+    ],
+    [
+      "Near central small warm pin",
+      "Offset architectural mindcrest",
+      "pin",
+      [
+        6.97,
+        11.07,
+        8.67
+      ],
+      [
+        7.45,
+        11.47,
+        8.96
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near one squint ring lower ivory rest",
+      "Offset architectural mindcrest",
+      "rim",
+      [
+        8.54,
+        11.2,
+        8.66
+      ],
+      [
+        9.13,
+        11.59,
+        8.97
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#4e4146",
+      "#6c5350",
+      "#8f6f5f",
+      "#ad8d77",
+      "#c8ac92"
+    ],
+    "wrap": [
+      "#393543",
+      "#544656",
+      "#765c68",
+      "#98818a",
+      "#bfa5ac"
+    ],
+    "rim": [
+      "#66565b",
+      "#8e746a",
+      "#b49b81",
+      "#d0b591",
+      "#e3cbad"
+    ],
+    "iron": [
+      "#3e4758",
+      "#5c6d7d",
+      "#7c8f9d",
+      "#a1b0b5",
+      "#bfcacc"
+    ],
+    "glass": [
+      "#466779",
+      "#648b9a",
+      "#8eacb4",
+      "#b4c9ca",
+      "#d4e0d3"
+    ],
+    "pin": [
+      "#75575e",
+      "#9a776b",
+      "#bf9e8b",
+      "#d6b4a0",
+      "#ebcabb"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "glass": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pin": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        7,
+        14,
+        -31
+      ],
+      [
+        0.1,
+        0.09,
+        0
+      ],
+      1.07
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -49
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.55
+    ],
+    "fixed": [
+      [
+        -6,
+        160,
+        10
+      ],
+      [
+        0,
+        0.13,
+        0
+      ],
+      1.02
+    ],
+    "firstperson_righthand": [
+      [
+        14,
+        21,
+        -16
+      ],
+      [
+        0.64,
+        1.06,
+        0.12
+      ],
+      0.9
+    ],
+    "firstperson_lefthand": [
+      [
+        14,
+        -21,
+        16
+      ],
+      [
+        -0.64,
+        1.06,
+        0.12
+      ],
+      0.9
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.24,
+        1.61,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.24,
+        1.61,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F005",
+    "name": "Mindcrest Staff",
+    "rows": [
+      "................",
+      "........DDDD....",
+      ".......DGLhdd...",
+      "......DGLhggDd..",
+      "......DhgGGgDD..",
+      "......DgHhGdD...",
+      ".....DGGhGDD....",
+      ".....DgLHD......",
+      "....Dghd........",
+      "....Dhd.........",
+      "...Dhd..........",
+      "...Dhd..........",
+      "..Dhd...........",
+      "..dd............",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "423742",
+      "d": "302d3a",
+      "G": "a6b0ad",
+      "L": "d8d5b5",
+      "h": "a38b70",
+      "g": "6b8292",
+      "H": "b9a38a"
+    }
+  }
+}

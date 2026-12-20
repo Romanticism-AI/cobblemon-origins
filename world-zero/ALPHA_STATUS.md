@@ -117,6 +117,11 @@ verified atomic binary NBT and stock codecs only.
   [Updated atlas](qa/evidence/Progression-Habitat-Atlas-Offline.json)
   contains 55 native tiles, 44 selectable destinations, 3,645,449 columns.
   Both canvas sizes passed simulated DOM, not actual game rendering.
+  Later [Brackenwake Hollow](continental/BRACKENWAKE_HOLLOW.md) and
+  [Rimeveil Grotto](continental/RIMEVEIL_GROTTO.md) bring the four-site
+  optional combined terrain to 16,503 chunks and 46,909,801 dry blocks;
+  all 42 signed distances remain exact. Frozen primary alternative
+  levels and failed former sites are not silently promoted.
 - [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
   rejects reused entity or Pokémon UUIDs across four exact sites even after
   close or restart; 150 typed/storage assertions passed. Native activation
@@ -171,13 +176,33 @@ verified atomic binary NBT and stock codecs only.
   [Seven model previews](equipment/SIGNATURE_ART_PREVIEW.md) now resolve
   exact model IDs through the official native client selector, not an
   actual window/render or legal item issue. [Art source index](qa/evidence/Signature-Art-Source-Audit-Offline.json)
-  finds 74/106 candidate piece sources across 71/90 roots at this
+  finds 96/106 candidate piece sources across 87/90 roots
+  (all 77 v0.22 catalog equipment rows have candidate sources) at this
   exact scan; no native visual approval implied.
+  [Private nine-point tree](combat/PRIVATE_BASE_TALENT_REVIEW.md) adds
+  five extra prerequisite-linked tiers without replacing legacy choices.
+  All 50 extra branches and 30 prior gaps tested; UI is a separate
+  offline planner, no player profile write.
 - [Named talent and practice V7/V8](qa/INTEGRATED_TALENT_PRACTICE_REVIEW.md)
   preserves all point/choice writes; V8 has 23 OFF candidate packs.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
+- [Warrior native observation and writer](qa/evidence/Integrated-Warrior-Ecology-Retained-Compile-Only.json)
+  retain exact mob hit/role/guard identity and use a separately scoped
+  stock Resistance I 60t call for one reviewed Branch A effect. Retained
+  checked intermediary reference and closed tests passed; the accepted
+  cast producer and authenticated session are not yet supplied, no effect
+  executed in a live game.
+- Distinct closed Moraine and Ashen puzzle candidates, each independently
+  Mojang parsed. No wrapper mounted.
+- [Rushwater Siltbud Cook](economy/RUSHWATER_SILTBUD_COOK.md) and
+  [Ember Scrape Sootcap Cook](economy/EMBER_SCRAPE_SOOTCAP_COOK.md)
+  add separate proposed local harvest/food chains with finite paid Cook
+  progression, no repair-material spending. Exact complete parser passed
+  together, no current active issuer. [Blackglass cue fix](economy/BLACKGLASS_FRESH_BEATS.md)
+  improves per-owner timing feedback and rejects stale strikes without
+  changing prior loot/XP/wear/cooldown.
 - Exact 90-root catalog coverage: 89 have source-tested OFF effect
   candidates (86 main and three separate policy suites), and one remains
   without canonical numeric coverage. A separate F005 Psyduck Headache

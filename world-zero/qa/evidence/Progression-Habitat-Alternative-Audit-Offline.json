@@ -1,0 +1,175 @@
+{
+  "actualSpawns": 0,
+  "alternateLevelHolds": 2,
+  "candidateCountsByRealm": {
+    "Articuno": 2,
+    "Moltres": 3,
+    "Zapdos": 3
+  },
+  "candidatePhysicalBeds": 8,
+  "exactPrimaryPairs": 106,
+  "schema": "origins/physical-hunt-alternative-audit/1",
+  "sites": [
+    {
+      "bed": [
+        -2110,
+        103,
+        -1393
+      ],
+      "candidateLevel": 5,
+      "candidateName": "Tinefall Lee",
+      "designAuthority": "agent_reviewed",
+      "family": "F022",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Whiteout Roost",
+      "primaryLevel": 10,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Articuno",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "alternate_band_hold",
+      "species": "cobblemon:sneasel"
+    },
+    {
+      "bed": [
+        -959,
+        146,
+        -2450
+      ],
+      "candidateLevel": 9,
+      "candidateName": "Rimeveil Grotto",
+      "designAuthority": "agent_reviewed",
+      "family": "F015",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Whiteout Roost",
+      "primaryLevel": 9,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Articuno",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "primary_level_matches_not_approved",
+      "species": "cobblemon:misdreavus"
+    },
+    {
+      "bed": [
+        2330,
+        114,
+        -209
+      ],
+      "candidateLevel": 7,
+      "candidateName": "Fulgar Clay Lee",
+      "designAuthority": "agent_reviewed",
+      "family": "F039",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Thunderhead Divide",
+      "primaryLevel": 7,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Zapdos",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "primary_level_matches_not_approved",
+      "species": "cobblemon:croagunk"
+    },
+    {
+      "bed": [
+        2265,
+        145,
+        -588
+      ],
+      "candidateLevel": 7,
+      "candidateName": "Galespine Grazing Lee",
+      "designAuthority": "agent_reviewed",
+      "family": "F048",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Thunderhead Divide",
+      "primaryLevel": 7,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Zapdos",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "primary_level_matches_not_approved",
+      "species": "cobblemon:mareep"
+    },
+    {
+      "bed": [
+        2334,
+        95,
+        811
+      ],
+      "candidateLevel": 5,
+      "candidateName": "Brackenwake Hollow",
+      "designAuthority": "agent_reviewed",
+      "family": "F056",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Thunderhead Divide",
+      "primaryLevel": 7,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Zapdos",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "alternate_band_hold",
+      "species": "cobblemon:shinx"
+    },
+    {
+      "bed": [
+        -1648,
+        84,
+        880
+      ],
+      "candidateLevel": 3,
+      "candidateName": "Cinderthread Wash",
+      "designAuthority": "agent_reviewed",
+      "family": "F070",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Scoria Foothills",
+      "primaryLevel": 3,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "rejected_prior_site",
+      "realm": "Moltres",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "replacement_of_rejected_site_proposal_only",
+      "species": "cobblemon:ekans"
+    },
+    {
+      "bed": [
+        -774,
+        133,
+        2289
+      ],
+      "candidateLevel": 8,
+      "candidateName": "Slatejaw Gully",
+      "designAuthority": "agent_reviewed",
+      "family": "F072",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Kilnward Switchbacks",
+      "primaryLevel": 8,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Moltres",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "primary_level_matches_not_approved",
+      "species": "cobblemon:gible"
+    },
+    {
+      "bed": [
+        -1111,
+        137,
+        2327
+      ],
+      "candidateLevel": 7,
+      "candidateName": "Cindervein Scree",
+      "designAuthority": "agent_reviewed",
+      "family": "F076",
+      "nativeSpawnApproved": false,
+      "primaryDistrict": "Kilnward Switchbacks",
+      "primaryLevel": 7,
+      "primaryPlacementOverwritten": false,
+      "primaryStatus": "proposal",
+      "realm": "Moltres",
+      "requiresIndividualHabitatAndNativeApproval": true,
+      "reviewStatus": "primary_level_matches_not_approved",
+      "species": "cobblemon:larvitar"
+    }
+  ],
+  "world": "67f3544f3a513d20c4327003d46a7d7f1bc37ce93d986055897421634106a199"
+}

@@ -1,0 +1,1060 @@
+{
+  "parts": [
+    [
+      "Long opaque right incisor / Rough garnet-brown bark grip",
+      "Long opaque right incisor",
+      "wrap",
+      [
+        9.7335,
+        2.7287,
+        7.4947
+      ],
+      [
+        10.9283,
+        5.932,
+        8.5144
+      ],
+      0,
+      [
+        10.3309,
+        4.33035,
+        8.00455
+      ]
+    ],
+    [
+      "Long opaque right incisor / Dark shallow heel block",
+      "Long opaque right incisor",
+      "iron",
+      [
+        9.6305,
+        2.5124,
+        7.4123
+      ],
+      [
+        11.021,
+        3.1716,
+        8.6071
+      ],
+      0,
+      [
+        10.32575,
+        2.842,
+        8.0097
+      ]
+    ],
+    [
+      "Long opaque right incisor / Short triangular ferrule jaw",
+      "Long opaque right incisor",
+      "iron",
+      [
+        9.5687,
+        5.6127,
+        7.3814
+      ],
+      [
+        11.0622,
+        6.5294,
+        8.6483
+      ],
+      0,
+      [
+        10.31545,
+        6.07105,
+        8.01485
+      ]
+    ],
+    [
+      "Long opaque right incisor / Tiny copper collar inset dot",
+      "Long opaque right incisor",
+      "pin",
+      [
+        10.1146,
+        5.726,
+        8.5968
+      ],
+      [
+        10.5781,
+        6.1792,
+        8.8028
+      ],
+      0,
+      [
+        10.34635,
+        5.9526,
+        8.6998
+      ]
+    ],
+    [
+      "Long opaque right incisor / Clipped rigid bone root",
+      "Long opaque right incisor",
+      "bone",
+      [
+        9.6923,
+        6.2822,
+        7.5874
+      ],
+      [
+        10.9386,
+        7.9096,
+        8.5041
+      ],
+      0,
+      [
+        10.31545,
+        7.0959,
+        8.04575
+      ]
+    ],
+    [
+      "Long opaque right incisor / Thick inward taper first blade segment",
+      "Long opaque right incisor",
+      "bone",
+      [
+        9.68872,
+        7.58743,
+        7.5771
+      ],
+      [
+        10.80112,
+        9.38993,
+        8.5247
+      ],
+      22.5,
+      [
+        10.24492,
+        8.48868,
+        8.0509
+      ]
+    ],
+    [
+      "Long opaque right incisor / Dull red stained ivory bevel",
+      "Long opaque right incisor",
+      "edge",
+      [
+        9.78548,
+        7.68975,
+        8.432
+      ],
+      [
+        10.21808,
+        9.00815,
+        8.6998
+      ],
+      22.5,
+      [
+        10.00178,
+        8.34895,
+        8.5659
+      ]
+    ],
+    [
+      "Long opaque right incisor / Top convex narrows to point",
+      "Long opaque right incisor",
+      "bone",
+      [
+        9.47182,
+        9.05218,
+        7.6698
+      ],
+      [
+        10.31642,
+        10.80318,
+        8.3908
+      ],
+      22.5,
+      [
+        9.89412,
+        9.92768,
+        8.0303
+      ]
+    ],
+    [
+      "Long opaque right incisor / Final pale stub point",
+      "Long opaque right incisor",
+      "edge",
+      [
+        9.30082,
+        10.5566,
+        7.6595
+      ],
+      [
+        9.94972,
+        11.4527,
+        8.3496
+      ],
+      -22.5,
+      [
+        9.62527,
+        11.00465,
+        8.00455
+      ]
+    ],
+    [
+      "Long opaque right incisor / Faded ivory dark side attachment",
+      "Long opaque right incisor",
+      "pin",
+      [
+        9.8468,
+        6.9002,
+        8.4629
+      ],
+      [
+        10.5987,
+        7.3843,
+        8.7101
+      ],
+      0,
+      [
+        10.22275,
+        7.14225,
+        8.5865
+      ]
+    ],
+    [
+      "Short opaque left incisor / Rough garnet-brown bark grip",
+      "Short opaque left incisor",
+      "wrap",
+      [
+        5.0527,
+        3.7297,
+        7.4957
+      ],
+      [
+        6.1315,
+        6.622,
+        8.4164
+      ],
+      0,
+      [
+        5.5921,
+        5.17585,
+        7.95605
+      ]
+    ],
+    [
+      "Short opaque left incisor / Dark shallow heel block",
+      "Short opaque left incisor",
+      "iron",
+      [
+        4.969,
+        3.5344,
+        7.4213
+      ],
+      [
+        6.2245,
+        4.1296,
+        8.5001
+      ],
+      0,
+      [
+        5.59675,
+        3.832,
+        7.9607
+      ]
+    ],
+    [
+      "Short opaque left incisor / Short triangular ferrule jaw",
+      "Short opaque left incisor",
+      "iron",
+      [
+        4.9318,
+        6.3337,
+        7.3934
+      ],
+      [
+        6.2803,
+        7.1614,
+        8.5373
+      ],
+      0,
+      [
+        5.60605,
+        6.74755,
+        7.96535
+      ]
+    ],
+    [
+      "Short opaque left incisor / Tiny copper collar inset dot",
+      "Short opaque left incisor",
+      "pin",
+      [
+        5.3689,
+        6.436,
+        8.4908
+      ],
+      [
+        5.7874,
+        6.8452,
+        8.6768
+      ],
+      0,
+      [
+        5.57815,
+        6.6406,
+        8.5838
+      ]
+    ],
+    [
+      "Short opaque left incisor / Clipped rigid bone root",
+      "Short opaque left incisor",
+      "bone",
+      [
+        5.0434,
+        6.9382,
+        7.5794
+      ],
+      [
+        6.1687,
+        8.4076,
+        8.4071
+      ],
+      0,
+      [
+        5.60605,
+        7.6729,
+        7.99325
+      ]
+    ],
+    [
+      "Short opaque left incisor / Thick inward taper first blade segment",
+      "Short opaque left incisor",
+      "bone",
+      [
+        5.16753,
+        8.11671,
+        7.5701
+      ],
+      [
+        6.17193,
+        9.74421,
+        8.4257
+      ],
+      -22.5,
+      [
+        5.66973,
+        8.93046,
+        7.9979
+      ]
+    ],
+    [
+      "Short opaque left incisor / Dull red stained ivory bevel",
+      "Short opaque left incisor",
+      "edge",
+      [
+        5.69396,
+        8.20909,
+        8.342
+      ],
+      [
+        6.08456,
+        9.39949,
+        8.5838
+      ],
+      -22.5,
+      [
+        5.88926,
+        8.80429,
+        8.4629
+      ]
+    ],
+    [
+      "Short opaque left incisor / Top convex narrows to point",
+      "Short opaque left incisor",
+      "bone",
+      [
+        5.60517,
+        9.43925,
+        7.6538
+      ],
+      [
+        6.36777,
+        11.02025,
+        8.3048
+      ],
+      -22.5,
+      [
+        5.98647,
+        10.22975,
+        7.9793
+      ]
+    ],
+    [
+      "Short opaque left incisor / Final pale stub point",
+      "Short opaque left incisor",
+      "edge",
+      [
+        5.93627,
+        10.79761,
+        7.6445
+      ],
+      [
+        6.52217,
+        11.60671,
+        8.2676
+      ],
+      22.5,
+      [
+        6.22922,
+        11.20216,
+        7.95605
+      ]
+    ],
+    [
+      "Short opaque left incisor / Faded ivory dark side attachment",
+      "Short opaque left incisor",
+      "pin",
+      [
+        5.3503,
+        7.4962,
+        8.3699
+      ],
+      [
+        6.0292,
+        7.9333,
+        8.5931
+      ],
+      0,
+      [
+        5.68975,
+        7.71475,
+        8.4815
+      ]
+    ]
+  ],
+  "lhs": [
+    [
+      "Trim left held / Rough garnet-brown bark grip",
+      "Trim left held",
+      "wrap",
+      [
+        7.4327,
+        3.2897,
+        7.5257
+      ],
+      [
+        8.5115,
+        6.182,
+        8.4464
+      ],
+      0,
+      [
+        7.9721,
+        4.73585,
+        7.98605
+      ]
+    ],
+    [
+      "Trim left held / Dark shallow heel block",
+      "Trim left held",
+      "iron",
+      [
+        7.349,
+        3.0944,
+        7.4513
+      ],
+      [
+        8.6045,
+        3.6896,
+        8.5301
+      ],
+      0,
+      [
+        7.97675,
+        3.392,
+        7.9907
+      ]
+    ],
+    [
+      "Trim left held / Short triangular ferrule jaw",
+      "Trim left held",
+      "iron",
+      [
+        7.3118,
+        5.8937,
+        7.4234
+      ],
+      [
+        8.6603,
+        6.7214,
+        8.5673
+      ],
+      0,
+      [
+        7.98605,
+        6.30755,
+        7.99535
+      ]
+    ],
+    [
+      "Trim left held / Tiny copper collar inset dot",
+      "Trim left held",
+      "pin",
+      [
+        7.7489,
+        5.996,
+        8.5208
+      ],
+      [
+        8.1674,
+        6.4052,
+        8.7068
+      ],
+      0,
+      [
+        7.95815,
+        6.2006,
+        8.6138
+      ]
+    ],
+    [
+      "Trim left held / Clipped rigid bone root",
+      "Trim left held",
+      "bone",
+      [
+        7.4234,
+        6.4982,
+        7.6094
+      ],
+      [
+        8.5487,
+        7.9676,
+        8.4371
+      ],
+      0,
+      [
+        7.98605,
+        7.2329,
+        8.02325
+      ]
+    ],
+    [
+      "Trim left held / Thick inward taper first blade segment",
+      "Trim left held",
+      "bone",
+      [
+        7.54753,
+        7.67671,
+        7.6001
+      ],
+      [
+        8.55193,
+        9.30421,
+        8.4557
+      ],
+      -22.5,
+      [
+        8.04973,
+        8.49046,
+        8.0279
+      ]
+    ],
+    [
+      "Trim left held / Dull red stained ivory bevel",
+      "Trim left held",
+      "edge",
+      [
+        8.07396,
+        7.76909,
+        8.372
+      ],
+      [
+        8.46456,
+        8.95949,
+        8.6138
+      ],
+      -22.5,
+      [
+        8.26926,
+        8.36429,
+        8.4929
+      ]
+    ],
+    [
+      "Trim left held / Top convex narrows to point",
+      "Trim left held",
+      "bone",
+      [
+        7.98517,
+        8.99925,
+        7.6838
+      ],
+      [
+        8.74777,
+        10.58025,
+        8.3348
+      ],
+      -22.5,
+      [
+        8.36647,
+        9.78975,
+        8.0093
+      ]
+    ],
+    [
+      "Trim left held / Final pale stub point",
+      "Trim left held",
+      "edge",
+      [
+        8.31627,
+        10.35761,
+        7.6745
+      ],
+      [
+        8.90217,
+        11.16671,
+        8.2976
+      ],
+      22.5,
+      [
+        8.60922,
+        10.76216,
+        7.98605
+      ]
+    ],
+    [
+      "Trim left held / Faded ivory dark side attachment",
+      "Trim left held",
+      "pin",
+      [
+        7.7303,
+        7.0562,
+        8.3999
+      ],
+      [
+        8.4092,
+        7.4933,
+        8.6231
+      ],
+      0,
+      [
+        8.06975,
+        7.27475,
+        8.5115
+      ]
+    ]
+  ],
+  "rhs": [
+    [
+      "Long right held / Rough garnet-brown bark grip",
+      "Long right held",
+      "wrap",
+      [
+        7.4335,
+        3.0087,
+        7.4747
+      ],
+      [
+        8.6283,
+        6.212,
+        8.4944
+      ],
+      0,
+      [
+        8.0309,
+        4.61035,
+        7.98455
+      ]
+    ],
+    [
+      "Long right held / Dark shallow heel block",
+      "Long right held",
+      "iron",
+      [
+        7.3305,
+        2.7924,
+        7.3923
+      ],
+      [
+        8.721,
+        3.4516,
+        8.5871
+      ],
+      0,
+      [
+        8.02575,
+        3.122,
+        7.9897
+      ]
+    ],
+    [
+      "Long right held / Short triangular ferrule jaw",
+      "Long right held",
+      "iron",
+      [
+        7.2687,
+        5.8927,
+        7.3614
+      ],
+      [
+        8.7622,
+        6.8094,
+        8.6283
+      ],
+      0,
+      [
+        8.01545,
+        6.35105,
+        7.99485
+      ]
+    ],
+    [
+      "Long right held / Tiny copper collar inset dot",
+      "Long right held",
+      "pin",
+      [
+        7.8146,
+        6.006,
+        8.5768
+      ],
+      [
+        8.2781,
+        6.4592,
+        8.7828
+      ],
+      0,
+      [
+        8.04635,
+        6.2326,
+        8.6798
+      ]
+    ],
+    [
+      "Long right held / Clipped rigid bone root",
+      "Long right held",
+      "bone",
+      [
+        7.3923,
+        6.5622,
+        7.5674
+      ],
+      [
+        8.6386,
+        8.1896,
+        8.4841
+      ],
+      0,
+      [
+        8.01545,
+        7.3759,
+        8.02575
+      ]
+    ],
+    [
+      "Long right held / Thick inward taper first blade segment",
+      "Long right held",
+      "bone",
+      [
+        7.38872,
+        7.86743,
+        7.5571
+      ],
+      [
+        8.50112,
+        9.66993,
+        8.5047
+      ],
+      22.5,
+      [
+        7.94492,
+        8.76868,
+        8.0309
+      ]
+    ],
+    [
+      "Long right held / Dull red stained ivory bevel",
+      "Long right held",
+      "edge",
+      [
+        7.48548,
+        7.96975,
+        8.412
+      ],
+      [
+        7.91808,
+        9.28815,
+        8.6798
+      ],
+      22.5,
+      [
+        7.70178,
+        8.62895,
+        8.5459
+      ]
+    ],
+    [
+      "Long right held / Top convex narrows to point",
+      "Long right held",
+      "bone",
+      [
+        7.17182,
+        9.33218,
+        7.6498
+      ],
+      [
+        8.01642,
+        11.08318,
+        8.3708
+      ],
+      22.5,
+      [
+        7.59412,
+        10.20768,
+        8.0103
+      ]
+    ],
+    [
+      "Long right held / Final pale stub point",
+      "Long right held",
+      "edge",
+      [
+        7.00082,
+        10.8366,
+        7.6395
+      ],
+      [
+        7.64972,
+        11.7327,
+        8.3296
+      ],
+      -22.5,
+      [
+        7.32527,
+        11.28465,
+        7.98455
+      ]
+    ],
+    [
+      "Long right held / Faded ivory dark side attachment",
+      "Long right held",
+      "pin",
+      [
+        7.5468,
+        7.1802,
+        8.4429
+      ],
+      [
+        8.2987,
+        7.6643,
+        8.6901
+      ],
+      0,
+      [
+        7.92275,
+        7.42225,
+        8.5665
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wrap": [
+      "#533642",
+      "#734b51",
+      "#935c5e",
+      "#b17b77",
+      "#c8968e"
+    ],
+    "iron": [
+      "#353240",
+      "#4b4657",
+      "#6c6472",
+      "#8b8590",
+      "#b0a7af"
+    ],
+    "pin": [
+      "#70545b",
+      "#965e61",
+      "#b88673",
+      "#ce9f86",
+      "#e1be9e"
+    ],
+    "bone": [
+      "#786160",
+      "#a78978",
+      "#c4a592",
+      "#dec5aa",
+      "#f0d7bb"
+    ],
+    "edge": [
+      "#a08576",
+      "#bda28b",
+      "#d8bda1",
+      "#ecd7b8",
+      "#f7e7c8"
+    ]
+  },
+  "atlasPatterns": {
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pin": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bone": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        8,
+        13,
+        -19
+      ],
+      [
+        0,
+        0.54,
+        0
+      ],
+      1.21
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -49
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.55
+    ],
+    "fixed": [
+      [
+        -6,
+        160,
+        10
+      ],
+      [
+        0,
+        0.13,
+        0
+      ],
+      1.02
+    ],
+    "firstperson_righthand": [
+      [
+        14,
+        21,
+        -16
+      ],
+      [
+        0.64,
+        1.06,
+        0.12
+      ],
+      0.9
+    ],
+    "firstperson_lefthand": [
+      [
+        14,
+        -21,
+        16
+      ],
+      [
+        -0.64,
+        1.06,
+        0.12
+      ],
+      0.9
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.24,
+        1.61,
+        0
+      ],
+      0.8
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.24,
+        1.61,
+        0
+      ],
+      0.8
+    ]
+  },
+  "icon": {
+    "id": "F006",
+    "name": "Twin Incisors",
+    "rows": [
+      "................",
+      "................",
+      "..DD........D...",
+      "..Dhd......Dhd..",
+      "..DhLd....DhLd..",
+      "...DhLD...DhLD..",
+      "...DHLd..DHLd...",
+      "....DHLd.DHLd...",
+      "....DHDd.DHDd...",
+      "....Dbd..Dbd....",
+      "...Dbd..Dbd.....",
+      "...Dbd..Dbd.....",
+      "..Ddd..Ddd......",
+      "..dd............",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "4b3845",
+      "d": "302937",
+      "h": "b39180",
+      "H": "d4b393",
+      "L": "ecddbd",
+      "b": "79505a"
+    }
+  }
+}

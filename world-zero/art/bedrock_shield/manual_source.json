@@ -1,0 +1,673 @@
+{
+  "parts": [
+    [
+      "Central broad basalt backing plank",
+      "Historical loosely stratified bedrock shield face",
+      "stone",
+      [
+        4.49,
+        3.99,
+        7.07
+      ],
+      [
+        11.53,
+        11.76,
+        8.25
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left offset widest rough bedding return",
+      "Historical loosely stratified bedrock shield face",
+      "dark",
+      [
+        3.35,
+        6.95,
+        7.06
+      ],
+      [
+        5.11,
+        11.06,
+        8.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right high short edge slab",
+      "Historical loosely stratified bedrock shield face",
+      "dark",
+      [
+        10.98,
+        7.83,
+        7.08
+      ],
+      [
+        12.51,
+        10.91,
+        8.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower clipped central toe bedding",
+      "Historical loosely stratified bedrock shield face",
+      "stone",
+      [
+        5.39,
+        3.23,
+        7.11
+      ],
+      [
+        10.76,
+        5.15,
+        8.35
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left diagonally chipped lower cut",
+      "Historical loosely stratified bedrock shield face",
+      "dark",
+      [
+        3.94,
+        4.43,
+        7.13
+      ],
+      [
+        6.01,
+        7.2,
+        8.32
+      ],
+      22.5,
+      [
+        4.87,
+        5.72,
+        8
+      ]
+    ],
+    [
+      "Right diagonally chipped lower cut",
+      "Historical loosely stratified bedrock shield face",
+      "dark",
+      [
+        9.95,
+        4.35,
+        7.15
+      ],
+      [
+        12.07,
+        7.37,
+        8.36
+      ],
+      -22.5,
+      [
+        10.98,
+        5.88,
+        8
+      ]
+    ],
+    [
+      "Top battered dark stone band",
+      "Historical loosely stratified bedrock shield face",
+      "stone",
+      [
+        4.45,
+        10.69,
+        7.14
+      ],
+      [
+        11.66,
+        12.27,
+        8.35
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Raised broad light mineral diagonal",
+      "Historical loosely stratified bedrock shield face",
+      "slate",
+      [
+        4.73,
+        8.73,
+        8.17
+      ],
+      [
+        11.59,
+        10.14,
+        8.72
+      ],
+      22.5,
+      [
+        8.1,
+        9.38,
+        8
+      ]
+    ],
+    [
+      "Low differently angled dark seam",
+      "Historical loosely stratified bedrock shield face",
+      "dark",
+      [
+        4.84,
+        6.3,
+        8.2
+      ],
+      [
+        10.99,
+        7.49,
+        8.77
+      ],
+      -22.5,
+      [
+        7.89,
+        6.91,
+        8
+      ]
+    ],
+    [
+      "Flat broad central polished chip",
+      "Historical loosely stratified bedrock shield face",
+      "stone",
+      [
+        5.35,
+        6.75,
+        8.27
+      ],
+      [
+        10.35,
+        9.65,
+        8.69
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "A thin pale slab shoulder along right crown",
+      "Worn edge scrap and dry bindings",
+      "rim",
+      [
+        9.86,
+        10.27,
+        8.3
+      ],
+      [
+        11.27,
+        11.73,
+        8.81
+      ],
+      22.5,
+      [
+        10.59,
+        10.98,
+        8
+      ]
+    ],
+    [
+      "Dark left heel rim chip",
+      "Worn edge scrap and dry bindings",
+      "rim",
+      [
+        4.03,
+        6.93,
+        8.27
+      ],
+      [
+        4.64,
+        8.5,
+        8.55
+      ],
+      22.5,
+      [
+        4.35,
+        7.71,
+        8
+      ]
+    ],
+    [
+      "Gray trimmed lowest pointed landing",
+      "Worn edge scrap and dry bindings",
+      "slate",
+      [
+        6.12,
+        3.23,
+        8.26
+      ],
+      [
+        9.71,
+        4.06,
+        8.74
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Shallow lower left pewter face tack",
+      "Worn edge scrap and dry bindings",
+      "pin",
+      [
+        4.94,
+        6.39,
+        8.56
+      ],
+      [
+        5.56,
+        6.95,
+        8.86
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Shallow lower right pewter face tack",
+      "Worn edge scrap and dry bindings",
+      "pin",
+      [
+        10.13,
+        6.4,
+        8.56
+      ],
+      [
+        10.75,
+        6.96,
+        8.85
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear grip high standoff",
+      "Open rear grip",
+      "wrap",
+      [
+        7.19,
+        9.03,
+        6.23
+      ],
+      [
+        8.84,
+        10.16,
+        7.16
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear grip low standoff",
+      "Open rear grip",
+      "wrap",
+      [
+        7.19,
+        4.99,
+        6.24
+      ],
+      [
+        8.86,
+        6.71,
+        7.16
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear leather grip bowed bridge",
+      "Open rear grip",
+      "wrap",
+      [
+        7.37,
+        6.3,
+        5.68
+      ],
+      [
+        8.63,
+        9.3,
+        6.5
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear dry surface cloth binding",
+      "Open rear grip",
+      "cloth",
+      [
+        7.28,
+        7.28,
+        5.62
+      ],
+      [
+        8.75,
+        8.2,
+        6.06
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Rear sloping reinforcement strut",
+      "Open rear grip",
+      "stone",
+      [
+        4.85,
+        7.26,
+        6.89
+      ],
+      [
+        11.11,
+        8.19,
+        7.26
+      ],
+      -22.5,
+      [
+        7.96,
+        7.7,
+        7.1
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "stone": [
+      "#393846",
+      "#505467",
+      "#6c7589",
+      "#8f98a6",
+      "#b7bec9"
+    ],
+    "dark": [
+      "#30313e",
+      "#444856",
+      "#5e697d",
+      "#7e8694",
+      "#9eacb4"
+    ],
+    "slate": [
+      "#565b6c",
+      "#7c8797",
+      "#9ca7b1",
+      "#bcc2c4",
+      "#d4d8d1"
+    ],
+    "rim": [
+      "#555361",
+      "#777685",
+      "#9695a1",
+      "#b6b4b9",
+      "#d0d0c9"
+    ],
+    "pin": [
+      "#67535a",
+      "#8b7168",
+      "#b0967e",
+      "#c2ad92",
+      "#d7c4aa"
+    ],
+    "wrap": [
+      "#4d3843",
+      "#665050",
+      "#886c64",
+      "#ad8c78",
+      "#c4a996"
+    ],
+    "cloth": [
+      "#504b59",
+      "#6f6975",
+      "#938b8e",
+      "#b5aca9",
+      "#cecac0"
+    ]
+  },
+  "atlasPatterns": {
+    "stone": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "dark": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "slate": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pin": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "cloth": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        9,
+        16,
+        -11
+      ],
+      [
+        0,
+        0.2,
+        0
+      ],
+      1.1
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -32
+      ],
+      [
+        0,
+        2.15,
+        0
+      ],
+      0.57
+    ],
+    "fixed": [
+      [
+        -5,
+        156,
+        9
+      ],
+      [
+        0,
+        0.21,
+        0
+      ],
+      1.05
+    ],
+    "firstperson_righthand": [
+      [
+        15,
+        23,
+        -17
+      ],
+      [
+        0.65,
+        1.07,
+        0.12
+      ],
+      0.93
+    ],
+    "firstperson_lefthand": [
+      [
+        15,
+        -23,
+        17
+      ],
+      [
+        -0.65,
+        1.07,
+        0.12
+      ],
+      0.93
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.22,
+        1.65,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.22,
+        1.65,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F001",
+    "name": "Bedrock Shield",
+    "rows": [
+      "................",
+      "................",
+      "....DDDDDDD.....",
+      "...DGlglLLGD....",
+      "..DGLGgLgLLGD...",
+      "..DGGGgLggGGD...",
+      "..DGLgGLggGBD...",
+      "..DGGgGGgGGBD...",
+      "..DGGcbGGGGDd...",
+      "..DGBGgGgGBDd...",
+      "...DgGGGGBDd....",
+      "....DgGGBDd.....",
+      ".....DGBDD......",
+      "......DDD.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "33333f",
+      "d": "2a2935",
+      "G": "737784",
+      "L": "9c9ca2",
+      "l": "bac0c0",
+      "g": "595d6f",
+      "c": "ab8670",
+      "b": "745757",
+      "B": "53515d"
+    }
+  }
+}
