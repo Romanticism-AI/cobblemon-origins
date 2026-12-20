@@ -34,8 +34,9 @@ or attribute this projection as its own event.
 - The experimental instance binds one server thread, one admitted
   player/session and one controlled receiver. Host action identities must
   be unique, unforgeable and stable, with a strict monotonic sequence;
-  duplicate identities and older sequences are rejected. After 1,024
-  accepted projections, fail closed rather than evict. There is no
+  duplicate identities and older sequences are rejected. A valid hit rounded down to zero conversion still consumes its
+  action identity and sequence. After 1,024
+  adjudicated hits, fail closed rather than evict. There is no
   re-arm/reset on this instance; a future host must never open a second
   ledger for the same native session/encounter or reissue prior actions.
   Denial yields no projection, not a damage cancellation request.

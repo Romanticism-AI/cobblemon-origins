@@ -179,7 +179,67 @@ def add_craft_inspection(data,realms,files):
         files[dispatch]=files[dispatch].replace(reset,'\n'.join(rows)+'\n'+reset)
 
 
-def build(data,realms,*,moltres_reserve=False,craft_inspection=False):
+def bind_workshop_request_scope(files, realms):
+    fresh=files['request/fresh']
+    reject='run return run scoreboard players reset @s owrp_input'
+    files['request/fresh']='\n'.join((
+        f'execute unless score @s owrp_wrealm = @s owz_realm {reject}',
+        f'execute unless score @s owrp_leaves = @s owrp_wleaves {reject}',
+        fresh.rstrip('\n'),
+    ))+'\n'
+    for realm in realms:
+        k='player/'+realm
+        files[k]=('scoreboard players add @s owrp_leaves 0\n'+files[k]
+                  +'scoreboard players operation @s owrp_wrealm = @s owz_realm\n'
+                  +'scoreboard players operation @s owrp_wleaves = @s owrp_leaves\n')
+    files['load']+=('scoreboard objectives add owrp_leaves minecraft.custom:minecraft.leave_game\n'
+                    'scoreboard objectives add owrp_wrealm dummy\n'
+                    'scoreboard objectives add owrp_wleaves dummy\n'
+                    'scoreboard players reset * owrp_wrealm\n'
+                    'scoreboard players reset * owrp_wleaves\n')
+
+
+def add_moltres_fitting_regrade(data, realms, files):
+    """Exchange exactly one held, unusable fine fitting for its Q1 counterpart."""
+    if 'moltres' not in realms:
+        raise ValueError('Fitting regrade requires the Moltres court')
+    key='cistern_fitting'
+    result=recipes.result(data,key,1)
+    tool='minecraft:wooden_pickaxe[custom_model_data=423232,custom_data~{origins_realm_harvest:{realm:3,tier:1,tool:1b}}]'
+    x,y,z=realms['moltres']['anchor']
+    court=f'entity @s[x={x+.5},y={y},z={z+.5},distance=..3]'
+    dispatch='player/moltres'
+    menu='menu/moltres'
+    b='scoreboard players set @s owrp_input 0\n'
+    if files[dispatch].count(b)!=1:
+        raise ValueError('Fitting regrade requires the canonical dispatcher')
+    for q in (2,3):
+        code=110+q
+        if any(f'owrp_input matches {code} run ' in f for f in files.values()):
+            raise ValueError('Fitting regrade trigger already in use')
+        native=recipes.canonical_pred(data,key,q)
+        path=f'regrade/cistern_fitting/{q}'
+        files[path]='\n'.join((
+            f'execute unless function {recipes.N}:court/moltres run return 0',
+            f'execute unless {court} run return 0',
+            f'execute unless items entity @s weapon.mainhand {tool} run return 0',
+            'execute unless score @s owrh_uses3 matches 1 run return 0',
+            'scoreboard players set @s owrp_regrade 0',
+            f'execute store result score @s owrp_regrade if items entity @s weapon.offhand {native}',
+            'execute unless score @s owrp_regrade matches 1 run return run tellraw @s {"text":"Hold exactly one authentic fitting in your offhand."}',
+            f'execute store success score @s owrp_regrade run item replace entity @s weapon.offhand with {result} 1',
+            'execute unless score @s owrp_regrade matches 1 run return 0',
+            'tellraw @s {"text":"One fitting reduced to Q1. It can now restore your pick via Field Kit."}',
+        ))+'\n'
+        files[dispatch]=files[dispatch].replace(b,f'execute if {court} if score @s owrp_input matches {code} run function {recipes.N}:{path}\n'+b)
+        files[menu]+='tellraw @s '+json.dumps([
+            {'text':f'At one pick use, permanently regrade one held fitting from Q{q} to Q1. '},
+            {'text':f'[Regrade held Q{q}]','color':'gold','clickEvent':{'action':'run_command','value':f'/trigger owrp_input set {code}'}},
+        ])+'\n'
+    files['load']+='scoreboard objectives add owrp_regrade dummy\n'
+
+
+def build(data,realms,*,moltres_reserve=False,craft_inspection=False,scoped_requests=False,moltres_fitting_regrade=False):
     stations={realm:tuple(p['anchor']) for realm,p in realms.items()}
     files=recipes.build(data,stations,canonical_mastery=True)
     if "zapdos" in realms:
@@ -242,6 +302,10 @@ def build(data,realms,*,moltres_reserve=False,craft_inspection=False):
     files['bridge/skinning']='return 0\n'
     if craft_inspection:
         add_craft_inspection(data,realms,files)
+    if moltres_fitting_regrade:
+        add_moltres_fitting_regrade(data,realms,files)
+    if scoped_requests:
+        bind_workshop_request_scope(files,realms)
     return files
 
 
@@ -267,7 +331,9 @@ if __name__=='__main__':
     p.add_argument('--neutral',type=Path,required=True)
     p.add_argument('--moltres-repair-reserve',action='store_true',help='Exact private repair-reserve candidate; normal bundle unchanged')
     p.add_argument('--craft-inspection',action='store_true',help='Optional check-before-pay workshop menu; normal bundle unchanged')
+    p.add_argument('--scoped-private-requests',action='store_true',help='Bind clicks to prior realm and connection; normal bundle unchanged')
+    p.add_argument('--moltres-fitting-regrade',action='store_true',help='Optional exact Moltres fitting regrade; normal bundle unchanged')
     args=p.parse_args()
     realms,_=inputs(args.landmarks,args.neutral)
     write(args.output,realms,build(json.loads(recipes.BASE.read_text()),realms,moltres_reserve=args.moltres_repair_reserve,
-                                      craft_inspection=args.craft_inspection))
+                                      craft_inspection=args.craft_inspection,scoped_requests=args.scoped_private_requests,moltres_fitting_regrade=args.moltres_fitting_regrade))

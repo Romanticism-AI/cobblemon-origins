@@ -56,6 +56,50 @@ class CanonicalWorkshop(unittest.TestCase):
             self.assertIn('scoreboard players operation @s owrp_seen = #now owrp_seen',player[-1])
         self.assertIn('reset * owrp_seen',self.files['load'])
 
+    def test_scoped_workshop_voids_foreign_realm_and_changed_leave_count_before_dispatch(self):
+        files=workshop.build(json.loads(workshop.recipes.BASE.read_text()),self.courts,scoped_requests=True)
+        guard=files['request/fresh'].splitlines()
+        checks=('owrp_wrealm = @s owz_realm','owrp_leaves = @s owrp_wleaves')
+        for index,predicate in enumerate(checks):
+            self.assertIn(predicate,guard[index])
+            self.assertTrue(guard[index].endswith('run return run scoreboard players reset @s owrp_input'))
+        self.assertIn('minecraft.custom:minecraft.leave_game',files['load'])
+        self.assertEqual(guard[2:],self.files['request/fresh'].splitlines())
+        for realm in REALMS:
+            target=files['player/'+realm]
+            self.assertTrue(target.startswith('scoreboard players add @s owrp_leaves 0\n'))
+            self.assertLess(target.index('request/fresh'),target.index('owrp_wrealm = @s owz_realm'))
+            self.assertLess(target.index('request/fresh'),target.index('owrp_wleaves = @s owrp_leaves'))
+            self.assertEqual(target.splitlines()[1:-2],self.files['player/'+realm].splitlines())
+        self.assertEqual({name for name in files if files[name]!=self.files[name]},
+                         {'load','request/fresh',*(f'player/{realm}' for realm in REALMS)})
+        def dispatch(realm,prior_realm,leaves,prior_leaves):
+            scores={'owrp_wrealm':prior_realm,'owz_realm':realm,'owrp_leaves':leaves,'owrp_wleaves':prior_leaves}
+            return all(scores[x.split()[4]]==scores[x.split()[7]] for x in guard[:2])
+        self.assertTrue(dispatch(2,2,4,4))
+        self.assertFalse(dispatch(3,2,4,4))
+        self.assertFalse(dispatch(2,2,5,4))
+
+    def test_optional_fitting_can_recover_one_use_without_minting_or_practice(self):
+        data=json.loads(workshop.recipes.BASE.read_text())
+        files=workshop.build(data,self.courts,moltres_fitting_regrade=True,scoped_requests=True)
+        for q in (2,3):
+            action=f'regrade/cistern_fitting/{q}'
+            rows=files[action].splitlines()
+            self.assertIn('if score @s owrp_input matches '+str(110+q),files['player/moltres'])
+            self.assertNotIn(action,files['player/zapdos']+files['player/articuno'])
+            self.assertIn('function origins_professions:court/moltres',rows[0])
+            self.assertIn('custom_model_data=423232',rows[2])
+            self.assertIn('owrh_uses3 matches 1 run return 0',rows[3])
+            self.assertTrue(rows[5].endswith(workshop.recipes.canonical_pred(data,'cistern_fitting',q)))
+            self.assertIn('owrp_regrade matches 1',rows[6])
+            self.assertTrue(rows[7].endswith('with '+workshop.recipes.result(data,'cistern_fitting',1)+' 1'))
+            self.assertEqual(sum('item replace ' in line for line in rows),1)
+            self.assertNotRegex(' '.join(rows),r'\b(?:clear|give|loot|advancement|owrp_3_art)\b')
+            self.assertEqual(files[f'use/cistern_fitting/{q}'],self.files[f'use/cistern_fitting/{q}'])
+        self.assertNotIn('regrade/cistern_fitting/2',self.files)
+        self.assertEqual(files['use/cistern_fitting/1'],self.files['use/cistern_fitting/1'])
+
     def test_craft_dispatch_requires_live_body_before_any_workshop_action(self):
         rows=self.files['tick'].splitlines()
         for realm,info in self.courts.items():

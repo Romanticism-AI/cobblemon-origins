@@ -43,6 +43,15 @@ quarantined entitlements; confirmed paid claims no longer appear. Reading
 does not initiate redemption, query the native provider, apply items, or
 mark anything delivered. The view itself is not registered as a UI or command.
 
+The private `prepare(claim, owner)` method creates or recovers the stable
+pending intent and returns the exact canonical item rows in the same write
+transaction. The UI listing is not substituted for this snapshot. A wrong
+owner, inconsistent entitlement or quarantined claim fails closed, and a
+confirmed claim returns no new delivery. Repeated preparation while pending
+is deliberately identical, not a new grant; the eventual native host must
+serialize by intent and verify its atomic inventory/marker commit before
+reconciliation. No player-facing entry point is enabled.
+
 ## Exact stock 1.21.1 save boundary
 
 The [read-only vanilla bytecode audit](../qa/evidence/Vanilla-Player-Save-Boundary-Offline.json)

@@ -108,7 +108,7 @@ class Proof:
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, dungeon TEXT NOT NULL, world TEXT NOT NULL,
   stage INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'running', expires INTEGER NOT NULL, started INTEGER NOT NULL, observed INTEGER NOT NULL,
-  native_entity TEXT UNIQUE, native_bound_at INTEGER, victory_event TEXT UNIQUE, policy TEXT);
+  native_entity TEXT UNIQUE, native_bound_at INTEGER, return_opened_at INTEGER, victory_event TEXT UNIQUE, policy TEXT);
 CREATE TABLE IF NOT EXISTS roster(run TEXT, player TEXT, present INTEGER NOT NULL DEFAULT 1,
   qualified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(run,player));
 CREATE UNIQUE INDEX IF NOT EXISTS one_seat ON roster(player) WHERE present=1;
@@ -136,6 +136,8 @@ class Scheduler:
             if 'native_bound_at' not in run_columns:
                 # Do not infer old binding times from unrelated room actions.
                 self.db.execute('ALTER TABLE runs ADD COLUMN native_bound_at INTEGER')
+            if 'return_opened_at' not in run_columns:
+                self.db.execute('ALTER TABLE runs ADD COLUMN return_opened_at INTEGER')
             columns={row[1] for row in self.db.execute('PRAGMA table_info(outbox)')}
             if 'dispatch_order' not in columns:
                 self.db.execute('ALTER TABLE outbox ADD COLUMN dispatch_order INTEGER')
@@ -233,11 +235,11 @@ class Scheduler:
             if old:
                 if old[2]!=world:return 'rejected'
                 return 'repeat' if old[:2]==(p.encounter_id,digest) else 'conflict'
-            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
+            run=self.db.execute('SELECT dungeon,stage,world,status,native_entity,native_bound_at,return_opened_at,policy,started,observed FROM runs WHERE id=?',(p.encounter_id,)).fetchone()
             if not run or run[3]!='running' or run[2]!=world:
                 return 'rejected'
-            dungeon,stage,_,_,native,bound_at,policy,started,observed=run
-            if p.observed_at<started or p.observed_at<observed:return 'rejected'
+            dungeon,stage,_,_,native,bound_at,opened_at,policy,started,observed=run
+            if p.observed_at<started or (p.phase!='return' and p.observed_at<observed):return 'rejected'
             phases=(*PHASES[:-1],'egg','return') if self.entries[dungeon]['egg'] else PHASES
             sources=(*SOURCES[:-1],'server-ritual','server-spatial') if self.entries[dungeon]['egg'] else SOURCES
             roster={k for (k,) in self.db.execute('SELECT player FROM roster WHERE run=? AND present=1',(p.encounter_id,))}
@@ -264,6 +266,11 @@ class Scheduler:
                 self.db.executemany('INSERT INTO egg_witness VALUES(?,?)',
                                     ((p.encounter_id,player) for player in set(p.participants)))
             if p.phase=='return':
+                # Personal proofs can arrive in either order. Use the shared
+                # gate-opening event, not the last other member's return, as
+                # the minimum. A migrated run never guesses an earlier gate.
+                return_floor=observed if opened_at is None else opened_at
+                if p.observed_at<return_floor:return 'rejected'
                 qualified=self._return_roster(p.encounter_id,dungeon)
                 if p.actor not in qualified:return 'rejected'
                 # A personal return does not close the frozen run for the others.
@@ -271,12 +278,15 @@ class Scheduler:
                                          'ON CONFLICT(run,player) DO NOTHING',
                                          (p.encounter_id,p.actor,p.event_id,p.observed_at))
                 if inserted.rowcount!=1:return 'rejected'
-                self.db.execute('UPDATE runs SET observed=? WHERE id=?',(p.observed_at,p.encounter_id))
+                self.db.execute('UPDATE runs SET observed=max(observed,?),return_opened_at=coalesce(return_opened_at,?) '
+                                'WHERE id=?',(p.observed_at,return_floor,p.encounter_id))
                 self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
                 return ('complete' if self._settle_returns(p.encounter_id,dungeon,world,policy,p.observed_at)
                         else 'return-witnessed')
             else:
-                self.db.execute('UPDATE runs SET stage=stage+1, observed=? WHERE id=?',(p.observed_at,p.encounter_id))
+                next_open=p.observed_at if phases[stage+1]=='return' else None
+                self.db.execute('UPDATE runs SET stage=stage+1,observed=?,return_opened_at=? WHERE id=?',
+                                (p.observed_at,next_open,p.encounter_id))
             self.db.execute('INSERT INTO proofs VALUES(?,?,?)',(p.event_id,p.encounter_id,digest))
             return 'advanced'
 
@@ -325,16 +335,17 @@ class Scheduler:
         self._gate()
         with self.db:
             self._begin();self._expire(now)
-            state=self.db.execute("SELECT dungeon,world,policy,stage,observed FROM runs "
+            state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)) FROM runs "
                                   "WHERE id=? AND status='running'",(run,)).fetchone()
             if state:
                 dungeon,world,policy,stage,observed=state
+                if now<observed:return 'rejected'
                 removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
                 if removed.rowcount==1:
                     left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
                     if left<self.entries[dungeon]['admission']['partyMinimum']:
                         self._end(run,'abandoned')
-                    elif stage==(5 if self.entries[dungeon]['egg'] else 4) and now>=observed:
+                    elif stage==(5 if self.entries[dungeon]['egg'] else 4):
                         self._settle_returns(run,dungeon,world,policy,now)
         return 'unblocked'
 

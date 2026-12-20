@@ -38,6 +38,14 @@ def check(stock,preview):
             or optional.get('deferred_gathering_wear') != {
                 'providers':['Frostpine','Stormfern'],'historical_replay':False}):
         raise ValueError('Trial is not the separate current conservation mode')
+    if (standard.get('scoped_workshop_requests') is not None
+            or optional.get('scoped_workshop_requests') != {
+                'provider':'Canonical-Workshops','checks':['realm','leave_game','age'],'live_tested':False}):
+        raise ValueError('Trial must include the exact connection-scoped workshop provider')
+    if (standard.get('moltres_fitting_regrade') is not None
+            or optional.get('moltres_fitting_regrade') != {
+                'provider':'Canonical-Workshops','input_grades':[2,3],'output_grade':1,'singleton_offhand':True,'live_tested':False}):
+        raise ValueError('Trial must include the exact Moltres degraded fitting recovery')
     for report in (standard,optional):
         if (report['all_default_gates_unarmed'] is not True or report['live_server'] is not False
                 or report['live_client'] is not False):

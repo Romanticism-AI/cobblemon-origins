@@ -44,6 +44,7 @@ jobs:
           python3 -m unittest discover -s world-zero/tests -v
           python3 -B world-zero/encounters/test_encounters.py world-zero
           python3 -B world-zero/encounters/test_guardian_window.py
+          python3 -B world-zero/encounters/test_party_return_window.py
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
@@ -104,6 +105,10 @@ jobs:
             --output "$RUNNER_TEMP/stage-ii.json"
           python3 world-zero/build_world_lab.py --output-dir world-zero/build/articuno \
             --training-catalog "$RUNNER_TEMP/stage-ii.json" --java java --frostwake --full-zapdos --full-moltres
+      - name: Test Spirit adjudication with the exact rooted Bond catalog
+        run: |
+          python3 -B world-zero/wildlife/bond/root_policy/test_spirit_projection.py \
+            --catalog "$RUNNER_TEMP/stage-ii.json" --jdk "$JAVA_HOME/bin"
       - name: Audit proposal rarity without inventing missing rows or granting loot
         run: |
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
@@ -361,7 +366,7 @@ jobs:
             --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out "$RUNNER_TEMP/origins-optional-professions" --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip \
             --java java --evidence-root world-zero/build --region-proof world-zero/build/regions/Region-Preview-Verification.json \
-            --craft-inspection --deferred-gathering-wear
+            --craft-inspection --deferred-gathering-wear --scoped-workshop-requests --moltres-fitting-regrade
           python3 world-zero/qa/check_private_profession_combo.py world-zero/build/canonical-runtime "$RUNNER_TEMP/origins-optional-professions"
           python3 world-zero/audit_rift_ring_authority.py "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/ORIGINS-Canonical-Rift-Ring-OFF.zip

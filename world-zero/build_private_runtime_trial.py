@@ -23,9 +23,13 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False,deferred_gathering_wear=False):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False,deferred_gathering_wear=False,scoped_workshop_requests=False,moltres_fitting_regrade=False):
     if craft_inspection and not evidence_root:
         raise ValueError("Craft inspection requires physical workshop evidence")
+    if moltres_fitting_regrade and not (evidence_root and scoped_workshop_requests):
+        raise ValueError("Fitting regrade requires physical workshop evidence and scoped requests")
+    if scoped_workshop_requests and not evidence_root:
+        raise ValueError("Scoped workshop requests require physical workshop evidence")
     if deferred_gathering_wear and not evidence_root:
         raise ValueError("Deferred gathering wear requires physical harvest evidence")
     output.mkdir(parents=True,exist_ok=False)
@@ -67,7 +71,9 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
                                       'Canonical-Starter-Art-Proof.json')]
         workshop=output/'ORIGINS-Canonical-Workshops-OFF.zip'
         command(ROOT/'canonical_workshops.py',workshop,'--landmarks',landmarks,'--neutral',neutral,
-                *(['--craft-inspection'] if craft_inspection else []))
+                *(['--craft-inspection'] if craft_inspection else []),
+                *(['--scoped-private-requests'] if scoped_workshop_requests else []),
+                *(['--moltres-fitting-regrade'] if moltres_fitting_regrade else []))
         archives.append(workshop)
         timber=output/'ORIGINS-Canonical-Frostpine-OFF.zip'
         command(ROOT/'canonical_frostpine.py',timber,'--evidence-root',evidence_root)
@@ -131,6 +137,10 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             'pack_sha256':{path.name:sha256(path.read_bytes()).hexdigest() for path in archives},
             'region_sha256':json.loads(region_proof.read_text())['sha256'] if region_proof else None,
             'optional_client_assets':[path.name for path in client_assets]}
+    if moltres_fitting_regrade:
+        report['moltres_fitting_regrade']={'provider':'Canonical-Workshops','input_grades':[2,3],'output_grade':1,'singleton_offhand':True,'live_tested':False}
+    if scoped_workshop_requests:
+        report['scoped_workshop_requests']={'provider':'Canonical-Workshops','checks':['realm','leave_game','age'],'live_tested':False}
     if deferred_gathering_wear:
         report['deferred_gathering_wear']={'providers':['Frostpine','Stormfern'],'historical_replay':False}
     (output/'Trial-Verification.json').write_text(json.dumps(report,indent=2)+'\n')
@@ -166,9 +176,13 @@ if __name__=='__main__':
     p.add_argument('--evidence-root',type=Path)
     p.add_argument('--region-proof',type=Path)
     p.add_argument('--craft-inspection',action='store_true')
+    p.add_argument('--moltres-fitting-regrade',action='store_true',help='review-only recovery for a single fine Cistern Fitting')
+    p.add_argument('--scoped-workshop-requests',action='store_true',help='review-only guard for realm and connection scope')
     p.add_argument('--deferred-gathering-wear',action='store_true',
                    help='review-only: charge Frostpine and Stormfern wear only at delivery')
     a=p.parse_args()
     print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root,
                            a.region_proof,craft_inspection=a.craft_inspection,
-                           deferred_gathering_wear=a.deferred_gathering_wear),indent=2))
+                           deferred_gathering_wear=a.deferred_gathering_wear,
+                           scoped_workshop_requests=a.scoped_workshop_requests,
+                           moltres_fitting_regrade=a.moltres_fitting_regrade),indent=2))

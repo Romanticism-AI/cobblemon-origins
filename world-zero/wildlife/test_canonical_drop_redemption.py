@@ -68,6 +68,34 @@ class RedemptionTests(unittest.TestCase):
         self.redemption = _Redemptions(self.path, WORLD)
         self.addCleanup(self.redemption.close)
 
+    def test_prepare_exact_items_and_intent_survive_retry_but_not_confirmed_payment(self):
+        # The UI's pending listing is deliberately not a delivery authority.
+        # Future native hosts need an immutable matching item snapshot and
+        # durable intent from ONE transaction, not two unrelated reads.
+        self.assertEqual(self.redemption.db.execute(
+            'SELECT count(*) FROM drop_redemptions').fetchone(), (0,))
+        delivery = self.redemption.prepare(CLAIM, OWNER)
+        self.assertEqual(delivery.intent, self.redemption.begin(CLAIM, OWNER))
+        self.assertEqual(delivery.items, (('origins:internal_test_token', 1),))
+        self.assertEqual(self.redemption.pending(OWNER)[0].status, 'pending')
+        second = _Redemptions(self.path, WORLD)
+        try:
+            self.assertEqual(second.prepare(CLAIM, OWNER), delivery)
+            second.reconcile(CLAIM, OWNER, Witness(NativeCommit(delivery.intent, SAVE)))
+            self.assertIsNone(self.redemption.prepare(CLAIM, OWNER))
+            self.assertEqual(self.redemption.pending(OWNER), ())
+        finally:
+            second.close()
+
+    def test_prepare_refuses_foreign_or_corrupt_entitlement_before_intent(self):
+        with self.assertRaises(PermissionError):
+            self.redemption.prepare(CLAIM, OTHER)
+        self.redemption.db.execute('DELETE FROM drop_entitlements WHERE claim=?', (CLAIM,))
+        with self.assertRaises(Conflict):
+            self.redemption.prepare(CLAIM, OWNER)
+        self.assertEqual(self.redemption.db.execute(
+            'SELECT count(*) FROM drop_redemptions').fetchone(), (0,))
+
     def test_pending_view_is_owner_scoped_nonmutating_and_restart_safe(self):
         def grant(claim, owner, item):
             plan = Plan(claim, owner, 'c' * 64, ((item, 1),))

@@ -10,6 +10,7 @@ from canonical_drop_delivery import Result
 from canonical_drop_evidence_gate import End, Start
 from canonical_drop_mailbox import _Mailbox
 from canonical_drop_outbox import Conflict, Plan, _Outbox
+from canonical_drop_redemption import NativeCommit, _Redemptions
 from canonical_drop_pipeline import _drain_one, _Policy, _stage_bound_result, open_pipeline
 from canonical_drop_spawn_ledger import _SpawnLedger
 from canonical_drop_tables import Drop, Species, _roll, _claim_input
@@ -70,6 +71,34 @@ class PipelineTest(unittest.TestCase):
         self.assertIs(_drain_one(resumed,mail_reopened,4),Result.IDLE)
         self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_receipts').fetchone(),(1,))
         self.assertEqual(mail_reopened.db.execute('SELECT count(*) FROM drop_entitlements').fetchone(),(2,))
+
+    def test_managed_reward_to_exact_preparation_after_mailbox_restart(self):
+        ledger,mail,start,end = self.context()
+        self.assertEqual(_stage_bound_result(ledger,start,end,self.policy,self.salt(start),
+                                             won_in_current_instance=True),'pending')
+        self.assertIs(_drain_one(ledger,mail,0),Result.INSERTED_OR_ALREADY_PRESENT)
+        world=UUID(int=9991)
+        first=_Redemptions(self.mailbox_path,world)
+        try:
+            claim=first.pending(start.participant)[0].claim
+            delivery=first.prepare(claim,start.participant)
+            self.assertEqual(delivery.items,(('origins:test_common',1),('origins:test_rare',1)))
+            self.assertEqual(first.lookup(claim).digest,delivery.intent.entitlement_digest)
+        finally:
+            first.close()
+        second=_Redemptions(self.mailbox_path,world)
+        try:
+            self.assertEqual(second.prepare(claim,start.participant),delivery)
+            self.assertEqual(second.pending(UUID(int=9992)),())
+            class SyntheticReadback:
+                def lookup_committed(self,intent):
+                    return NativeCommit(intent,'7'*64)
+            second.reconcile(claim,start.participant,SyntheticReadback())
+            self.assertIsNone(second.prepare(claim,start.participant))
+            self.assertEqual(second.pending(start.participant),())
+            self.assertEqual(second.db.execute('SELECT count(*) FROM drop_entitlements').fetchone(),(2,))
+        finally:
+            second.close()
 
     def test_deferred_encounter_cannot_block_other_earners_across_restart(self):
         ledger,mail,first,end = self.context()

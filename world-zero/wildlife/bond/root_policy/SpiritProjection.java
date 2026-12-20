@@ -92,11 +92,12 @@ final class SpiritProjection {
         if(a.amount<1 || a.amount>MAX_AMOUNT) return deny(Result.INVALID_AMOUNT);
         if(a.sequence<=lastSequence || used.containsKey(a.identity)) return deny(Result.REPLAY);
         if(used.size()>=MAX_ACTIONS) return deny(Result.EXHAUSTED);
-        int elemental=(int)((long)a.amount*bps/10_000);
-        if(elemental==0) return deny(Result.NO_CONVERSION);
         used.put(a.identity,Boolean.TRUE);
         lastSequence=a.sequence;
         lastTick=currentTick;
+        // A valid hit is adjudicated even when integer rounding yields zero.
+        int elemental=(int)((long)a.amount*bps/10_000);
+        if(elemental==0) return deny(Result.NO_CONVERSION);
         return new Decision(Result.PROJECTED,new Split(a.amount-elemental,b.element,elemental));
     }
     private boolean linked(Read read) {

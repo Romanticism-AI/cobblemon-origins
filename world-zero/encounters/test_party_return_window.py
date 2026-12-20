@@ -1,0 +1,91 @@
+"""Offline durable proof delivery ordering for the dungeon return phase."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from scheduler import Participant, PHASES, Proof, Scheduler, SOURCES, catalog
+from test_encounters import prepare_fixture, visit_fixture
+
+
+class PartyReturnWindow(unittest.TestCase):
+    def test_out_of_order_returns_settle_each_player_and_never_open_gate_early(self):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'world.sqlite'
+            s=Scheduler(db,catalog(),fixture=True)
+            party=[Participant(p,6,'articuno') for p in ('a','b')]
+            run=s.open('moraine','w',party,10,110,approved_policy='fixture-policy')
+            for tick,(phase,source) in enumerate(zip(PHASES[:3],SOURCES[:3]),10):
+                gate=Proof(phase,run,'a',phase,source,tick)
+                self.assertEqual(s.record(gate,'w',tick),'advanced')
+            self.assertTrue(s.bind_native_entity(run,run+'-entity','w',13))
+            win=Proof('victory',run,'a','guardian','native-victory',14,run+'-entity',('a','b'))
+            self.assertEqual(s.record(win,'w',14),'advanced')
+            late=Proof('a-return',run,'a','return','server-spatial',22)
+            self.assertEqual(s.record(late,'w',30),'return-witnessed')
+            self.assertIsNone(s.claim(30,35))
+            s.close()
+            s=Scheduler(db,catalog(),fixture=True)
+            before=Proof('b-before-victory',run,'b','return','server-spatial',13)
+            self.assertEqual(s.record(before,'w',31),'rejected')
+            in_order=Proof('b-return',run,'b','return','server-spatial',19)
+            self.assertEqual(s.record(in_order,'w',31),'complete')
+            self.assertEqual(s.record(in_order,'w',31),'repeat')
+            self.assertEqual(s.record(late,'w',31),'repeat')
+            receipts=[s.claim(31,40),s.claim(31,40)]
+            self.assertEqual({r[2:] for r in receipts},{('a','fixture-policy'),('b','fixture-policy')})
+            self.assertNotEqual(receipts[0][0],receipts[1][0])
+            for receipt in receipts:
+                self.assertTrue(s.acknowledge(receipt[0],'fixture-reward-'+receipt[2]))
+            s.close()
+            s=Scheduler(db,catalog(),fixture=True)
+            self.assertIsNone(s.claim(41,50))
+            with self.assertRaises(PermissionError):
+                s.open('iceglass','w',party,21,45)
+            self.assertTrue(s.open('iceglass','w',party,22,45))
+            got=s.db.execute('SELECT player,completed_at FROM milestone_clears ORDER BY player').fetchall()
+            self.assertEqual(got,[('a',22),('b',19)])
+            s.close()
+
+    def test_undated_legacy_opening_uses_conservative_floor(self):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'world.sqlite'
+            s=Scheduler(db,catalog(),fixture=True)
+            party=[Participant(p,6,'articuno') for p in ('a','b','c')]
+            run=prepare_fixture(s,'moraine','w',party,10)
+            win=Proof('legacy-victory',run,'a','guardian','native-victory',14,run+'-entity',('a','b','c'))
+            self.assertEqual(s.record(win,'w',14),'advanced')
+            self.assertEqual(s.record(Proof('a-old',run,'a','return','server-spatial',22),'w',22),'return-witnessed')
+            with s.db:
+                s.db.execute('ALTER TABLE runs DROP COLUMN return_opened_at')
+            s.close()
+            s=Scheduler(db,catalog(),fixture=True)
+            self.assertEqual(s.record(Proof('b-old',run,'b','return','server-spatial',21),'w',30),'rejected')
+            self.assertEqual(s.record(Proof('b-reviewed',run,'b','return','server-spatial',25),'w',30),'return-witnessed')
+            self.assertEqual(s.record(Proof('c-reviewed',run,'c','return','server-spatial',23),'w',30),'complete')
+            s.close()
+
+
+    def test_alpha_uses_egg_tick_not_guardian_and_ignores_stale_leave(self):
+        with TemporaryDirectory() as tmp:
+            s=Scheduler(Path(tmp)/'world.sqlite',catalog(),fixture=True)
+            party=[Participant(p,10,'articuno') for p in ('a','b')]
+            visit_fixture(s,'moraine','w',party,10)
+            visit_fixture(s,'iceglass','w',party,20)
+            run=prepare_fixture(s,'whiteout','w',party,30)
+            win=Proof('alpha-victory',run,'a','guardian','native-victory',34,run+'-entity',('a','b'))
+            self.assertEqual(s.record(win,'w',34),'advanced')
+            egg=Proof('egg-touch',run,'b','egg','server-ritual',36,participants=('a','b'))
+            self.assertEqual(s.record(egg,'w',36),'advanced')
+            later=Proof('alpha-a-return',run,'a','return','server-spatial',42)
+            self.assertEqual(s.record(later,'w',42),'return-witnessed')
+            self.assertEqual(s.leave(run,'b',41),'rejected')
+            before_egg=Proof('b-before-egg',run,'b','return','server-spatial',35)
+            self.assertEqual(s.record(before_egg,'w',43),'rejected')
+            other=Proof('alpha-b-return',run,'b','return','server-spatial',38)
+            self.assertEqual(s.record(other,'w',43),'complete')
+            self.assertEqual(s.db.execute('SELECT sealed FROM egg_seals WHERE run=?',(run,)).fetchone(),(1,))
+            s.close()
+
+
+if __name__=='__main__':
+    unittest.main()

@@ -35,8 +35,28 @@ final class SpiritProjectionTest {
         need(split.physical()+split.elemental()==input && split.elemental()==elemental
             && split.element()==Element.ROCK,"lost, added or mistyped amount "+split);
     }
+    static void verifyZeroConversion(RootBondPolicy roots) {
+        var policy=SpiritProjection.candidateOnly(true,roots,SCOPE,2500);
+        var key=new Object();
+        var tiny=observe(attack(key,1,3));
+        denied(policy.assess(TICK,tiny,tiny),Result.NO_CONVERSION);
+        denied(policy.assess(TICK,tiny,tiny),Result.REPLAY);
+        var revised=observe(attack(key,2,4));
+        denied(policy.assess(TICK,revised,revised),Result.REPLAY);
+        var sameSequence=observe(attack(new Object(),1,4));
+        denied(policy.assess(TICK,sameSequence,sameSequence),Result.REPLAY);
+        var distinct=observe(attack(new Object(),2,4));
+        projected(policy.assess(TICK,distinct,distinct),4,1);
+        for(int i=3;i<=MAX_ACTIONS;i++) {
+            var small=observe(attack(new Object(),i,3));
+            denied(policy.assess(TICK,small,small),Result.NO_CONVERSION);
+        }
+        var overflow=observe(attack(new Object(),MAX_ACTIONS+1,4));
+        denied(policy.assess(TICK,overflow,overflow),Result.EXHAUSTED);
+    }
     public static void main(String[] args) throws Exception {
         var roots=RootBondPolicy.readExact(Path.of(args[0]));
+        verifyZeroConversion(roots);
         var policy=SpiritProjection.candidateOnly(true,roots,SCOPE,2500);
         denied(SpiritProjection.candidateOnly(false,null,null,Integer.MAX_VALUE).assess(-1,null,null),Result.OFF);
         for(int bps:new int[]{0,2501,Integer.MAX_VALUE}) {
@@ -99,8 +119,6 @@ final class SpiritProjectionTest {
         var other=Thread.ofPlatform().start(()->threadResult.set(policy.assess(TICK,read,read)));
         other.join();
         denied(threadResult.get(),Result.ADMISSION);
-        var tiny=observe(attack(new Object(),1,3));
-        denied(policy.assess(TICK,tiny,tiny),Result.NO_CONVERSION);
         projected(policy.assess(TICK,read,read),10_003,2500);
         denied(policy.assess(TICK,read,read),Result.REPLAY);
         var sameIdentity=observe(attack(a.identity(),2,10_003));
@@ -122,6 +140,6 @@ final class SpiritProjectionTest {
                 projected(candidate.assess(TICK,hit,hit),amount,(int)((long)amount*bps/10_000));
             }
         }
-        System.out.println("PASS: pinned RootBondPolicy, OFF/admission/ownership/instance/hit/binding/replay/refusal, 3,724 conserved projections and bounded capacity");
+        System.out.println("PASS: pinned RootBondPolicy, OFF/admission/ownership/instance/hit/binding/replay/refusal, 3,725 conserved projections plus zero-conversion adjudication and bounded capacity");
     }
 }

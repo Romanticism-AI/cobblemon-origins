@@ -30,6 +30,17 @@ class Intent:
 
 
 @dataclass(frozen=True)
+class PreparedDrop:
+    """Snapshot of a durable intent and its exact canonical item IDs.
+
+    Not a receipt, capability, or proof of native inventory delivery. A future
+    host must already authenticate this owner and serialize idempotent writes.
+    """
+    intent: Intent
+    items: tuple[tuple[str, int], ...]
+
+
+@dataclass(frozen=True)
 class NativeCommit:
     """Trusted future host read of the exact atomic player-save commit marker.
 
@@ -156,6 +167,30 @@ class _Redemptions(_Mailbox):
                 self.db.execute('INSERT INTO drop_redemptions(claim,intent,owner,entitlement_digest) VALUES(?,?,?,?)',
                                 (exact.claim, exact.key, exact.owner.hex, exact.entitlement_digest))
             return exact
+
+    def prepare(self, claim: str, owner: UUID) -> PreparedDrop | None:
+        """Create/recover the exact pending delivery snapshot atomically.
+
+        Unlike a mailbox listing it binds items to the persistent intent.
+        The same pending claim always returns the same snapshot; a confirmed
+        or quarantined claim cannot become a new prepared delivery. No item
+        insertion or native authority is supplied by this method.
+        """
+        with self._transaction(write=True):
+            exact = self._expected(claim, owner)
+            row = self._state(exact)
+            if row is None:
+                self.db.execute(
+                    'INSERT INTO drop_redemptions(claim,intent,owner,entitlement_digest) VALUES(?,?,?,?)',
+                    (exact.claim, exact.key, exact.owner.hex, exact.entitlement_digest))
+            elif row[3] is not None:
+                return None
+            # _expected has already reconstructed and verified these rows
+            # with the immutable receipt digest within this same transaction.
+            items = tuple(self.db.execute(
+                'SELECT item_id,units FROM drop_entitlements WHERE claim=? ORDER BY item_id',
+                (exact.claim,)))
+            return PreparedDrop(exact, items)
 
     def reconcile(self, claim: str, owner: UUID, provider: NativeWitness) -> NativeCommit | None:
         """Confirm only known durable native commit; otherwise keep the same intent pending.

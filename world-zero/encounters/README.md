@@ -61,8 +61,13 @@ victoria nueva: se debe salir y crear un intento con otro guardián.
 
 
 El retorno deja un evento espacial distinto por jugador que aportó en la
-batalla (y, en nivel 10, que también presenció el huevo). El primer retorno
-no da crédito a los otros ni cierra el intento. Se liquida una vez que
+batalla (y, en nivel 10, que también presenció el huevo). El momento en que se
+abrió la fase de retorno se conserva tras reiniciar. Dos observaciones
+personales pueden llegar en orden inverso: se exige que cada una sea
+posterior o igual a esa apertura, sin adelantar el desbloqueo respecto
+del último retorno observado. Una salida voluntaria con hora anterior
+al progreso ya observado no puede quitar el asiento inscrito. El primer
+retorno no da crédito a los otros ni cierra el intento. Se liquida una vez que
 todos los elegibles aún presentes registran su propio regreso. Una salida
 voluntaria sin regreso verificado no cobra; la liquidación del huevo aún
 exige dos regresos acreditados. Un registro antiguo que heredó el evento

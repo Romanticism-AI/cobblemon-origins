@@ -1,0 +1,44 @@
+{
+  "schema": "origins/development/combined-progression-offline/1",
+  "baseCommit": "ea5dedfdc7f3468dfc9a99cf7aeb16ae7f254803",
+  "scope": "source and deliberately unarmed optional providers",
+  "nativeServerStarted": false,
+  "authenticatedPlayerTested": false,
+  "publishedDefaultPackChanged": false,
+  "dropStorage": {
+    "cases": 64,
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "grantPreparedButNoInventoryWrite": true
+  },
+  "partyReturn": {
+    "focusedCases": 3,
+    "reorderedIndependentReturn": true,
+    "perContributorReceipt": true,
+    "staleLeaveRejected": true,
+    "syntheticTrustedEvidenceOnly": true
+  },
+  "spirit": {
+    "java": 21,
+    "conservedProjections": 3725,
+    "zeroConversionConsumesIdentity": true,
+    "boundedCapacity": 1024,
+    "rootManifestSha256": "26e2753f32a31ae05ff8518213011003e3421b20d816711996bc3ed4769af6b8"
+  },
+  "workshop": {
+    "stockSha256": "308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356",
+    "optionalSha256": "916183fa0150a9f3a17c909adeb114d275d9825a5388d34b7a354dcbd6824b6e",
+    "exactAuthoredCourtInputs": true,
+    "options": [
+      "craft-inspection",
+      "scoped-private-requests",
+      "moltres-fitting-regrade"
+    ],
+    "mojangServerJarSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "offlineParser": {
+      "functions": 77,
+      "lines": 1270,
+      "staticReferences": 85,
+      "rejects": 0
+    }
+  }
+}
