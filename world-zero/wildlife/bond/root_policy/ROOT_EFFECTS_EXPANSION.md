@@ -91,3 +91,51 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   healing, or unapproved skill identity. Wrong root/affinity/role,
   indirect/PvP, stale health, replay, cooldown, uncertain settlement
   deny. No native callback yet.
+
+- **F009 Buizel / Water Warrior pursuit:** exact native-independent
+  aquatic propulsion intent, requires a wading launch, same visible
+  controlled hostile and independently agreed loaded swept-body geometry
+  at each quarter-block segment. Stops short of the real target body;
+  refuses obstruction, dry discontinuity, occupied, unloaded or stale
+  path. Two traces and three actor reads before exact movement request,
+  no cooldown if a definite refusal. Private knobs only, no actual
+  move, damage, gear or statistics.
+- **F008 Bergmite / Glacial Recovery:** one bounded owner-only recovery
+  after recent verified settled hostile damage plus independent authorized
+  glacial-climate observations. The amount never exceeds either missing
+  native HP or actual hostile loss. Plain snow is insufficient; full/dead
+  actor, stale weather/hit/scope, replay and uncertain receipt refuse.
+  No invulnerability or resurrection, no final balance or native writer.
+
+- **F014 Litwick / Wicklight:** exact agent-reviewed Mage batch placement
+  with six-tick windup, 120-tick cooldown, single 180-tick virtual focus,
+  12-block placement and 14-block maintenance. Same active owned Fire or
+  Ghost Litwick, independently verified current line of sight and loaded
+  legal place. Replacement never detonates; lost Bond/LOS/life/range or
+  late completion revokes. No actual projectile, world block, damage,
+  focus display or proc. These are proposal values rather than user-approved
+  balance.
+
+- **F015 Misdreavus / Astonish:** first hostile contact within reviewed
+  3-block range, rear ±60° against independently sampled actual target
+  facing, 100-tick cooldown. Exact Ghost Rogue root, two agreeing
+  first-contact and target observations, no PvP/wall/second target,
+  no stale rotation or repeated action. Front remains normal.
+  Coefficients and native actual attack writer still absent.
+- **F016 Oshawott / Shell Guard & Riposte:** 16-tick ±55° guard,
+  280-tick own cooldown, one ordinary hostile front hit at 40%
+  post-other-mitigation candidate, one 40-tick Riposte token;
+  exact ±35°/3-block base-or-empowered tier/140-tick cooldown.
+  Exact active Water Warrior root, geometry and target identities
+  independently checked. Invalid rear, stale, replay, scripted or
+  periodic damage do not consume the guard. Buckler sidegrade remains
+  closed without equipment authority; no outgoing damage coefficient.
+
+- **F018 Ralts / Empathic Link + Synchronize Ward:** one consenting
+  living party ally (self only when truly solo), independent native
+  ownership/current scope/LOS. Reviewed Link 10 blocks, 160 ticks/240
+  cooldown; Ward six-tick windup, 280 cooldown, 80 duration, 6% target
+  max HP cap. Basis .70 H / .80 H linked / .455 H solo; independent
+  power/current shield read and max remaining wins without stacking or
+  refreshing a better/equal shield. No damage transfer, no native shield
+  writer, no Heal Pulse or equipment transfer claim.

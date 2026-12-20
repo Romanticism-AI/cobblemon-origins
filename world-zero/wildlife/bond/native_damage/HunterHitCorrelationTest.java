@@ -13,13 +13,13 @@ final class HunterHitCorrelationTest {
     private static void need(boolean yes,String reason){if(!yes)throw new AssertionError(reason);tests++;}
     private static Scope scope(int tick,long serial){
         return new Scope(new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),
-                         new Object(),new Object(),new Object(),POKEMON,Affinity.FLYING,HIT,tick,serial);
+                         new Object(),new Object(),new Object(),POKEMON,Affinity.FLYING,HIT,tick,serial,new Object());
     }
     private static Scope rewrite(Scope s,int pos,Object v){
         return new Scope(pos==0?v:s.world(),pos==1?v:s.actor(),pos==2?v:s.victim(),pos==3?v:s.source(),
             pos==4?v:s.session(),pos==5?v:s.connection(),pos==6?v:s.specimen(),pos==7?v:s.lease(),
             pos==8?v:s.encounter(),pos==9?v:s.activeBond(),pos==10?(UUID)v:s.pidgey(),pos==11?(Affinity)v:s.affinity(),
-            pos==12?(V)v:s.impact(),pos==13?(Integer)v:s.tick(),pos==14?(Long)v:s.serial());
+            pos==12?(V)v:s.impact(),pos==13?(Integer)v:s.tick(),pos==14?(Long)v:s.serial(),pos==15?v:s.primary());
     }
     private static HunterHitCorrelation seeded(Scope s){
         var c=new HunterHitCorrelation();
@@ -60,6 +60,9 @@ final class HunterHitCorrelationTest {
         altered(a,x->rewrite(x,12,new V(5,124,6)),"native hit point drift");
         altered(a,x->rewrite(x,13,126),"later native tick in scope");
         altered(a,x->rewrite(x,14,5500L),"different host operation");
+        altered(a,x->rewrite(x,15,new Object()),"other native invocation with same refs");
+        altered(a,x->rewrite(x,15,null),"after native primary returned");
+        need(!new HunterHitCorrelation().begin(rewrite(a,15,null),20,5),"same source but not actually Vanilla primary");
         altered(a,x->null,"no longer admitted");
         need(!new HunterHitCorrelation().begin(rewrite(a,11,Affinity.OTHER),20,5),"unapproved affinity");
         need(!new HunterHitCorrelation().begin(rewrite(a,10,new UUID(0,0)),20,5),"zero UUID");

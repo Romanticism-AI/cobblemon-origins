@@ -1,0 +1,68 @@
+{
+  "drop_f001_basalt_knuckle": {
+    "name": "Basalt Knuckle",
+    "id": "F001",
+    "size": 16,
+    "rows": [
+      "................",
+      "................",
+      ".......DDDD.....",
+      ".....DDgLmD.....",
+      ".....DLggmDDDD..",
+      "....dgmLggDhgD..",
+      "....dmmggDgmmD..",
+      "..DDcmsDgmggd...",
+      ".dggmscmggmsd...",
+      ".dgmsccgmsmsd...",
+      "..dmscmmssmd....",
+      "...dmsmscsd.....",
+      "....dssddd......",
+      ".....ddd........",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "312b33",
+      "d": "23222a",
+      "g": "73717a",
+      "L": "a39d9b",
+      "m": "55535f",
+      "h": "c3ae9b",
+      "s": "40404d",
+      "c": "995f49"
+    }
+  },
+  "drop_f005_psyduck_bill": {
+    "name": "Psyduck Bill",
+    "id": "F005",
+    "size": 16,
+    "rows": [
+      "................",
+      "................",
+      "..........DDD...",
+      "........DDHhbD..",
+      "......DDHhhqbD..",
+      "....DDHhhhNhcD..",
+      "...DHhhNhhcbbD..",
+      "..DHhhhcbbbcD...",
+      ".DHhhhbbcDDsD...",
+      ".DbbbccDD..sD...",
+      "..DDDD....ssD...",
+      "....DssssssD....",
+      ".....DDDDDD.....",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "46302d",
+      "H": "fff0be",
+      "h": "e9cf91",
+      "q": "c8a375",
+      "b": "cfaa70",
+      "N": "997154",
+      "c": "ac8158",
+      "s": "a56f5d"
+    }
+  }
+}

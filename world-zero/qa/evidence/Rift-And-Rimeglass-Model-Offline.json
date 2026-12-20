@@ -1,0 +1,20 @@
+{
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "integerSelectorComparisons": 212110,
+  "mounted": false,
+  "mutationRejections": 19,
+  "nativeClientLaunched": false,
+  "negativeAngleAndExtentRejected": true,
+  "nineDropArtReviewSHA256": "549a5e0ec7f0f6cdb6837f95b11a9995a53dd9b1efdb84cf2895a3381309a19d",
+  "officialCodec": {
+    "Rift Scepter": {
+      "cuboids": 30,
+      "modelSHA256": "a0843b8cf29abe00a5df69fc16451c4c36b6ff904123a39eb7ff855930b989ef"
+    },
+    "Rimeglass Nozzle": {
+      "cuboids": 20,
+      "modelSHA256": "e80fc3a088c3b780542686a85d416c8eeeb9d56a6211f19a17e4a4d875974549"
+    }
+  },
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+}

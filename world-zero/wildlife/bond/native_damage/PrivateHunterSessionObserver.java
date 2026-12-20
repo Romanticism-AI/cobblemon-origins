@@ -36,7 +36,8 @@ final class PrivateHunterSessionObserver implements PrivateHunterDamageHost.Inde
             if(!server.method_18854()||closed||checking)return null;
             checking=true;
             try{
-                if(scope.active()!=null)scope.current(resample());
+                var old=scope.active();
+                if(old!=null)scope.current(resample(old),old);
                 var first=sample(actor,target);
                 var second=sample(actor,target);
                 var chosen=scope.optIn(first,second,duration);
@@ -91,6 +92,11 @@ final class PrivateHunterSessionObserver implements PrivateHunterDamageHost.Inde
         if(active==null||active.seat().actor()!=actor||active.seat().target()!=target)return null;
         return currentExact(actor,target,tick);
     }
+    @Override public void retired(PrivateHunterDamageHost.Admitted lease){
+        if(lease==null||lease.server()!=server||lease.world()!=world||!deployment.equals(lease.deployment()))return;
+        scope.retireNative(server,world,lease.actor(),lease.connection(),lease.target(),lease.exactPokemon(),
+            lease.nativeSession(),deployment,lease.generation(),lease.authorization());
+    }
     /** For a separately trusted Hunter operation host: expose only the live native identity, not
      * authority to fabricate permits, scope approvals, skill ownership or damage evidence. */
     Object nativeSession(MinecraftServer s,class_3218 w,class_3222 actor,int tick){
@@ -103,17 +109,20 @@ final class PrivateHunterSessionObserver implements PrivateHunterDamageHost.Inde
     private PrivateHunterDamageHost.Admitted currentExact(class_3222 actor,PokemonEntity target,int tick){
         checking=true;
         try{
-            var verified=scope.current(sample(actor,target));
+            var old=scope.active();
+            if(old==null||old.seat().actor()!=actor||old.seat().target()!=target)return null;
+            var verified=scope.current(sample(actor,target),old);
             if(verified==null||server.method_3780()!=tick)return null;
             var seat=verified.seat();
+            if(scope.active()!=verified)return null;
             return new PrivateHunterDamageHost.Admitted(server,world,actor,(class_3244)seat.connection(),
                 target,(Pokemon)seat.specimen(),seat.signedSession(),verified.authorization(),deployment,
                 verified.generation(),tick);
         }catch(IllegalAccessException|RuntimeException|LinkageError denied){scope.invalidate();return null;}
         finally{checking=false;}
     }
-    private HunterSessionScope.Seat resample()throws IllegalAccessException {
-        var seat=scope.active().seat();
+    private HunterSessionScope.Seat resample(HunterSessionScope.Grant observed)throws IllegalAccessException {
+        var seat=observed.seat();
         return sample((class_3222)seat.actor(),(PokemonEntity)seat.target());
     }
     private HunterSessionScope.Seat sample(class_3222 actor,PokemonEntity target)throws IllegalAccessException {

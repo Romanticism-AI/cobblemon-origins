@@ -14,7 +14,9 @@ from arrows and other indirect damage.
 ALLOW always returns true; it only captures finite pre-hit HP. AFTER
 must refer to the exact native source, attacker, target, world, server
 tick, connected player, actual unowned native Pokémon and unchanged
-trusted Hunter operation. The callback must be unblocked and nonlethal,
+trusted Hunter operation. Both callbacks must also be inside the same
+[exact primary Vanilla damage invocation](HUNTER_PRIMARY_VANILLA_WITNESS.md).
+The callback must be unblocked and nonlethal,
 and native HP must have fallen by no more than the reported damage
 within float rounding. Armor, absorption, or cancelled swings are not
 converted into successful-hit authority.

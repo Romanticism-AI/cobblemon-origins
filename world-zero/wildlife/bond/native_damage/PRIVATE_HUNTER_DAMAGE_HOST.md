@@ -32,13 +32,21 @@ The wrappers never deny Minecraft damage.
 
 The exact matching network disconnect, target/player world unload
 or death, server stop and tick-observed expiry or authority loss all
-drop the active slot. Native-thread teardown revokes the underlying
+drop the active slot. They now also burn the exact observer opt-in by
+server/world, actor, handler, native signed session, entity/Pokémon,
+deployment, generation and opaque grant identity. Provider retirement is
+memory-only and is safe even for an off-thread disconnect. Native-thread
+teardown revokes the underlying
 ingress and clears its pending hit and local mark. Even a terminal
 callback on another thread can logically drop the slot without
 touching native gameplay state; no listener retains that old host.
 A rejoining account has no implicit authority. It needs an explicit
 fresh arm of a newly attested scope. A stale disconnect for the
-original handler or a stale close cannot revoke the new scope.
+original handler or a stale close cannot revoke the new scope. An
+unloaded target returning as the same native object still requires a
+fresh opt-in after the observed unload. Before first arm there is no
+registered lifecycle bank for the observer; pre-arm checks sample
+current native state rather than claiming to have watched all events.
 
 Run the existing official-reference compile recipe with
 `--include-root-bond`. It checks the typed callback bindings and
@@ -48,3 +56,7 @@ fresh explicit rejoin. The [compile-only evidence](../../../qa/evidence/Hunter-P
 does not represent an actual listener install, account login, native
 disconnect, hit, skill cast, gameplay state write, or an approved
 Fabric/Cobblemon server launch.
+
+The [terminal integration receipt](../../../qa/evidence/Hunter-Terminal-Opt-In-Retirement-Offline.json)
+checks these typed calls and negative cases without dispatching a native
+event or provisioning a real approved operation.

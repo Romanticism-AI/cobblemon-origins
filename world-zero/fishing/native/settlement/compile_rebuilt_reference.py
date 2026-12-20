@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 PINS={
     'mojang':'e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb',
@@ -54,7 +54,74 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False):
+STAGED_HUNTER_FILENAME='ORIGINS-Hunter-Primary-Private-Review-DO-NOT-INSTALL.jar'
+
+
+def hunter_staging(root,bonds,out,test_cp,java):
+    source=bonds/'native_damage'/'staging'
+    config='origins.hunter-primary.private.mixins.json'
+    resources={name:(source/name).read_bytes() for name in ('fabric.mod.json',config)}
+    descriptor=json.loads(resources['fabric.mod.json'])
+    if descriptor!={'schemaVersion':1,'id':'origins_hunter_primary_private_review','version':'0.1.0',
+        'name':'ORIGINS Private Hunter Primary Witness Review','environment':'server','mixins':[config],
+        'depends':{'minecraft':'=1.21.1','java':'>=21','fabricloader':'=0.20.1',
+        'fabric-api':'=0.116.19+1.21.1','cobblemon':'=1.8.4+1.21.1'}}:
+        raise ValueError('Hunter descriptor is not the exact entrypoint-free review manifest')
+    if json.loads(resources[config])!={'required':True,'minVersion':'0.8.7',
+        'package':'origins.partybond.root.mixin','compatibilityLevel':'JAVA_21',
+        'server':['HunterPrimaryDamageMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Hunter descriptor must apply only the exact required private server redirect')
+    classes=('HunterPrimaryDamage.class','HunterPrimaryDamage$Window.class','HunterVanillaPrimaryBridge.class',
+             'mixin/HunterPrimaryDamageMixin.class')
+    prefix='origins/partybond/root/'
+    archive={**resources,**{prefix+c:(out/(prefix+c)).read_bytes() for c in classes}}
+    def packaged():
+        result=BytesIO()
+        with ZipFile(result,'w',compression=ZIP_STORED) as z:
+            for name,data in sorted(archive.items()):
+                entry=ZipInfo(name,date_time=(1980,1,1,0,0,0))
+                entry.external_attr=0o100644<<16
+                z.writestr(entry,data)
+        return result.getvalue()
+    artifact=root/STAGED_HUNTER_FILENAME
+    payload=packaged()
+    if payload!=packaged():raise ValueError('Hunter staging JAR not reproducible')
+    artifact.write_bytes(payload)
+    with ZipFile(artifact) as z:
+        if z.namelist()!=sorted(archive) or any(z.read(n)!=b for n,b in archive.items()):
+            raise ValueError('Hunter staging files differ from exact reviewed allowlist')
+    # Put the staging JAR *before* the general compile output, and remove that output entirely
+    # for the transform lane. This exercises the staged artifact, not loose class substitutes.
+    cp=os.pathsep.join([str(artifact),*(v for v in test_cp.split(os.pathsep) if v!=str(out))])
+    harness=source/'HunterPrimaryTransformCheck.java'
+    harness_out=root/'transform-check';harness_out.mkdir()
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(harness_out),str(harness)],
+        cwd=root,check=True,timeout=45)
+    runs={}
+    for mode in ('exact','missing','duplicate'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(harness_out),cp)),
+            'HunterPrimaryTransformCheck',mode,str(root/(mode+'.class'))],cwd=root,text=True,timeout=40)
+        expected_prefix='exact offline redirect ' if mode=='exact' else 'required primary redirect rejected '
+        lines=[line for line in response.splitlines() if line.startswith(expected_prefix)]
+        if len(lines)!=1:raise ValueError('missing exact transform receipt '+mode)
+        runs[mode]=lines[0]
+    if any((root/(mode+'.class')).exists() for mode in ('missing','duplicate')) or not (root/'exact.class').is_file():
+        raise ValueError('Hunter offline transform did not fail closed')
+    return payload,{'hunterPrivateStagingSha256':sha(payload),'hunterPrivateStagingEntries':sorted(archive),
+        'hunterPrimaryOfflineTransformSha256':sha((root/'exact.class').read_bytes()),
+        'hunterPrimaryOfflineTransform':runs,'primaryMixinPackagedForPrivateReview':True,
+        'primaryMixinMounted':False,'primaryMixinTransformedLive':False}
+
+
+def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
+           hunter_private_review_jar=None):
+    if hunter_private_review_jar is not None:
+        if not include_root_bond or hunter_private_review_jar.name!=STAGED_HUNTER_FILENAME:
+            raise ValueError('explicit --include-root-bond and labeled DO-NOT-INSTALL output required')
+        if any(part.lower()=='mods' for p in (hunter_private_review_jar.absolute(),hunter_private_review_jar.resolve()) for part in p.parts):
+            raise ValueError('cannot write Hunter candidate to a mods directory')
+
     paths={k:Path(v).resolve() for k,v in locals().copy().items() if k in PINS}
     for k,path in paths.items():
         if sha(path.read_bytes())!=PINS[k]:
@@ -106,6 +173,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             bonds=HERE.parents[2]/'wildlife'/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
+            sources+=sorted((bonds/'native_damage'/'mixin').glob('*.java'))
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
             '-Xlint:all,-classfile','-source','21','-target','21','-cp',
             os.pathsep.join(map(str,(runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
@@ -144,13 +212,21 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                            'AllowDamage.allowDamage:(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;F)Z',
                            'AfterDamage.afterDamage:(Lnet/minecraft/class_1309;Lnet/minecraft/class_1282;FFZ)V'):
                 if symbol not in fabric_bytecode:raise ValueError('missing official Fabric damage boundary '+symbol)
+            pokemon_damage=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.entity.pokemon.PokemonEntity'],
+                text=True,timeout=20).split('public boolean method_5643(net.minecraft.class_1282, float);',1)[1].split('\n\n',1)[0]
+            inherited='net/minecraft/class_1471.method_5643:(Lnet/minecraft/class_1282;F)Z'
+            if pokemon_damage.count(inherited)!=1 or 'Pokemon.setCurrentHealth' not in pokemon_damage \
+                or pokemon_damage.index(inherited)>pokemon_damage.index('Pokemon.setCurrentHealth'):
+                raise ValueError('Cobblemon outer damage no longer wraps native inherited hit in the expected order')
             damage_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
                 '-p','-c','-classpath',str(out),'origins.partybond.root.NativeHunterDamageIngress'],
                 text=True,timeout=20)
             for symbol in ('ServerLivingEntityEvents$AllowDamage','ServerLivingEntityEvents$AfterDamage',
                            'class_8111.field_42320','class_1282.method_49708','method_6032:()F',
                            'class_1282.method_5526','class_1282.method_5529','method_43500',
-                           'HunterHitCorrelation.finish','NativePidgeyKeenEye.observe',
+                           'HunterHitCorrelation.finish','HunterPrimaryDamage.current','HunterPrimaryDamage.defer',
+                           'deliverAccepted','NativePidgeyKeenEye.observe',
                            'getOriginalTrainerType','getOwnerUUID','method_14602'):
                 if symbol not in damage_bytecode:raise ValueError('missing typed Hunter boundary '+symbol)
             if any(x in damage_bytecode for x in ('Event.register','onInitialize','method_5643','method_6033','setOwner','giveItem')):
@@ -159,7 +235,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             tested={}
             for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
                             'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest',
-                            'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest'):
+                            'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest','HunterPrimaryDamageTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
             lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
@@ -167,7 +243,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for symbol in ('ALLOW_DAMAGE','AFTER_DAMAGE','AFTER_DEATH','ENTITY_UNLOAD','DISCONNECT',
                            'SERVER_STOPPING','END_SERVER_TICK','HunterRegistrationGate.arm',
                            'HunterRegistrationGate.disconnect','HunterRegistrationGate.leaveWorld','HunterRegistrationGate.stop',
-                           'IndependentAdmission.current','method_14614','NativeHunterDamageIngress.revoke'):
+                           'IndependentAdmission.current','IndependentAdmission.retired','method_14614','NativeHunterDamageIngress.revoke'):
                 if symbol not in lifecycle_bytecode:raise ValueError('missing typed private Hunter lifecycle boundary '+symbol)
             if lifecycle_bytecode.count('Event.register:')!=7 or any(x in lifecycle_bytecode for x in
                 ('onInitialize','ServerPlayConnectionEvents.JOIN','registerGlobalReceiver','executeCommand','giveItem')):
@@ -178,17 +254,49 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for symbol in ('field_45013','class_2535.method_10758:()Z','class_2535.method_10771:()Z',
                            'class_2535.method_10756:()Z','InetAddress.isLoopbackAddress','class_3222.method_45163',
                            'class_7822.method_51466:()Z','ReviewedDeployment.current','method_14602','method_14587',
-                           'method_43500','HunterSessionScope.optIn','HunterSessionScope.current'):
+                           'method_43500','HunterSessionScope.optIn','HunterSessionScope.current','HunterSessionScope.retireNative'):
                 if symbol not in observer_bytecode:raise ValueError('missing native Hunter session witness '+symbol)
             if any(x in observer_bytecode for x in ('onInitialize','ServerPlayConnectionEvents','Event.register',
                 'registerGlobalReceiver','Field.set:','class_3222.method_46364','executeCommand')):
                 raise ValueError('Hunter observer must not register or write login/commands')
+            native_player=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(runtime),'net.minecraft.class_1657'],text=True,timeout=20)
+            attack_name='public void method_7324(net.minecraft.class_1297);'
+            if native_player.count(attack_name)!=1:raise ValueError('missing exact Vanilla attack method')
+            attack=native_player.split(attack_name,1)[1].split('\n\n',1)[0]
+            descriptor='.method_5643:(Lnet/minecraft/class_1282;F)Z'
+            primary='net/minecraft/class_1297'+descriptor
+            sweep='net/minecraft/class_1309'+descriptor
+            if attack.count(primary)!=1 or attack.count(sweep)!=1 or attack.index(primary)>attack.index(sweep):
+                raise ValueError('Vanilla primary damage site no longer unique before sweep')
+            mixin=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-v','-p','-classpath',str(out),'origins.partybond.root.mixin.HunterPrimaryDamageMixin'],
+                text=True,timeout=20)
+            for symbol in ('method_7324(Lnet/minecraft/class_1297;)V',
+                           'Lnet/minecraft/class_1297;method_5643(Lnet/minecraft/class_1282;F)Z',
+                           'require=1','expect=1','allow=1','HunterVanillaPrimaryBridge.originalDamage'):
+                if symbol not in mixin:raise ValueError('missing exact one-site redirect '+symbol)
+            bridge=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(out),'origins.partybond.root.HunterVanillaPrimaryBridge'],
+                text=True,timeout=20)
+            for symbol in ('StackWalker.walk','RETAIN_CLASS_REFERENCE','getDeclaringClass','getDescriptor',
+                           'HunterPrimaryDamage.call','method_18854',primary):
+                if symbol not in bridge:raise ValueError('missing exact native redirect guard '+symbol)
+            payload,staging=hunter_staging(root,bonds,out,test_cp,java)
+            if hunter_private_review_jar is not None:
+                with hunter_private_review_jar.open('xb') as file:file.write(payload)
             hunter={'typedHunterIngressClassSha256':sha((out/'origins/partybond/root/NativeHunterDamageIngress.class').read_bytes()),
                     'typedHunterFabricEventModuleSha256':sha(hunter_module.read_bytes()),
                     'typedHunterLifecycleClassSha256':sha((out/'origins/partybond/root/PrivateHunterDamageHost.class').read_bytes()),
                     'typedHunterDecisions':tested,'nativeDamageCallbackRegistered':False,'realAdmittedHunterHitObserved':False,
                     'typedHunterSessionObserverClassSha256':sha((out/'origins/partybond/root/PrivateHunterSessionObserver.class').read_bytes()),
                     'explicitPrivateLifecycleCompileOnly':True,'nativeAdmissionObserverCompileOnly':True,
+                    'typedHunterPrimaryMixinSha256':sha((out/'origins/partybond/root/mixin/HunterPrimaryDamageMixin.class').read_bytes()),
+                    'typedHunterPrimaryBridgeSha256':sha((out/'origins/partybond/root/HunterVanillaPrimaryBridge.class').read_bytes()),
+                    'vanillaPrimaryDamageInvokeCount':1,'vanillaSeparateSweepInvokeCount':1,
+                    'cobblemonInheritedDamageBeforeOuterPostHit':True,'keenEyeRequiresOuterDamageTrue':True,
+                    **staging,
+                    'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
@@ -202,4 +310,5 @@ if __name__=='__main__':
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--java',default='java')
     p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateways and Hunter damage ingress too')
+    p.add_argument('--hunter-private-review-jar',type=Path,help='write only the fully verified, labeled private transform-review candidate; never mount it')
     print(json.dumps(verify(**vars(p.parse_args())),indent=2))

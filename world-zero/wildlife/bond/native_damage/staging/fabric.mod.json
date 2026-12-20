@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_hunter_primary_private_review",
+  "version": "0.1.0",
+  "name": "ORIGINS Private Hunter Primary Witness Review",
+  "environment": "server",
+  "mixins": ["origins.hunter-primary.private.mixins.json"],
+  "depends": {
+    "minecraft": "=1.21.1",
+    "java": ">=21",
+    "fabricloader": "=0.20.1",
+    "fabric-api": "=0.116.19+1.21.1",
+    "cobblemon": "=1.8.4+1.21.1"
+  }
+}

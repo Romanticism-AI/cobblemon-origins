@@ -1,0 +1,29 @@
+{
+  "legalElementAngles": [
+    -22.5,
+    0
+  ],
+  "connectedCuboids": 20,
+  "groups": [
+    "Ceramic focus grip",
+    "Forged clamp and collar",
+    "Magical Rimeglass"
+  ],
+  "gameMechanicsVerified": false,
+  "schema": "origins/rimeglass-nozzle-java-review/1",
+  "mounted": false,
+  "gameIssued": false,
+  "nativeClientVerified": false,
+  "javaParserVerified": false,
+  "atlasRGB": "68c29b2f9f166c1c67a9503ac8a5858d6e9c7ba25ebbe259e409aa2fd14ed2a7",
+  "spriteRGBA": "b55cbbb7ba098ef3211fa40c8ae28ff6bfb89aa22464e219ef76705607fa4995",
+  "connectedSpritePixels": 96,
+  "spriteBox": [
+    1,
+    1,
+    15,
+    15
+  ],
+  "uvIdentity": "120 exact UVs, element rotation angle/pivot, and geometry after Java↔Blockbench JSON round-trip. Sprite literal independently authored 16×16 and enlarged nearest only for inspection.",
+  "nativeBlockbenchUi": false
+}

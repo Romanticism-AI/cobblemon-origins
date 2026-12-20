@@ -1,0 +1,59 @@
+{
+  "name": "Dewcup Brooch",
+  "id": "F035",
+  "size": 16,
+  "rows": [
+    "................",
+    "................",
+    "........bBBb....",
+    "......bbHhgBb...",
+    ".....bHhgmwgbb..",
+    "....bHhgwSWgbc..",
+    "...bBHhgSWgHbc..",
+    "..bBHhhggBHhc...",
+    "..bBhHhhBHhcc...",
+    "..bcbBHHhbc.c...",
+    "...cbbhhbccp....",
+    "....ccbbcpc.....",
+    "......cpcc......",
+    ".......c........",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "b": "5e482e",
+    "B": "ac8143",
+    "H": "e7c786",
+    "h": "ca9c54",
+    "g": "477761",
+    "m": "36544b",
+    "w": "aec9c6",
+    "S": "e3f1e8",
+    "W": "8dadab",
+    "c": "38302e",
+    "p": "8b8c87"
+  },
+  "slot": "Relic",
+  "source": "Canonical Stage II v0.22 F035; Tilted Bloom direction, no runtime",
+  "modelGate": "Flat inventory icon only. Three-dimensional held or worn asset is unnecessary until presentation is defined.",
+  "visualAssessment": "On both native slot backgrounds, reads as small gold-set verdigris brooch or ornament. At 2× the silvery inlay and lower exposed hinge become clearer. Exact botanical motif cannot be guaranteed at 16 px. No unmodified stock art included in the candidate sprite.",
+  "review": {
+    "slots": "Actual Mojang generic_54 crop (7,17,25,35); dark #383842 is diagnostic, not Minecraft UI.",
+    "privateBoardLabels": {
+      "J": "Mojang turtle_scute",
+      "K": "Dewcup Brooch new",
+      "L": "Mojang gold_nugget",
+      "M": "Mojang prismarine_shard"
+    },
+    "nativeClientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "connectedness": "One 4-connected opaque component; transparent full perimeter.",
+    "pixels": 94,
+    "bbox": [
+      2,
+      2,
+      14,
+      14
+    ],
+    "rgbaSha256": "66af3fafa0dfe15f53fa7e3d9f4f75e45b712d9621ec6419c9331877dfa24453"
+  }
+}

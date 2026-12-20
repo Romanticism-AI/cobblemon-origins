@@ -1,0 +1,63 @@
+{
+  "allCampaignRoutes": {
+    "candidate": "818b5666fc55277ea1354937716686c1fa0e6086285e9e00c9f4d15a78383f1f",
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21
+  },
+  "byteIdenticalSecondBuild": true,
+  "candidateSha256": "818b5666fc55277ea1354937716686c1fa0e6086285e9e00c9f4d15a78383f1f",
+  "capAndFaceReplacements": {
+    "cap:calcite": 6898,
+    "cap:moss_block": 21219,
+    "cap:snow_block": 9648,
+    "cap:stone": 4060,
+    "cap:tuff": 44349,
+    "exposedFace:calcite": 3061,
+    "exposedFace:stone": 1821
+  },
+  "changedNativePackets": 689,
+  "coniferForms": {
+    "flag": 44,
+    "fork": 131,
+    "tall": 241
+  },
+  "exactInheritedPackets": 150,
+  "freezeMechanicsCreated": false,
+  "freshColumnsSurveyed": 217048,
+  "hold": "The untouched separation appears as an open slot from the old ridge. Low woodland shows better composition but is not native-visual approval.",
+  "independentLocalPacketCheck": {
+    "allNonAirInChangedPackets": 2469271,
+    "candidate": "818b5666fc55277ea1354937716686c1fa0e6086285e9e00c9f4d15a78383f1f",
+    "changedExistingMaterials": 91056,
+    "nativeClient": false,
+    "nativePacketsChanged": 689,
+    "newCanopyCells": 33999,
+    "oldPacketsUnchanged": 150,
+    "unchangedRegions": 54
+  },
+  "label": "Whiteout Lee Ecotones",
+  "matchedEyeBoardSha256": "7d78058fbc256feb91e24ad0e1d947286f14c3180d02d5131f16339db4226c73",
+  "nativeClient": false,
+  "nativePlanSha256": "53b476ef0e8cc56c981fc0db6a43d971e71ea41605e20d6b1ff1b062faa8c15b",
+  "noPriorAuthoredVoxelChanged": true,
+  "officialMojangAnvilCodecEditedPacketsOnly": {
+    "chunks": 689,
+    "dryBlocks": 2469271,
+    "fixtureSha256": "387babb6e25a359d6b39b4223a16747b0e4c28d702e72aa19336ed1cddbadeee",
+    "sections": 1685
+  },
+  "parent": "a22a5e31abd3ba66beb77ebe8599490ccfb4de3c401cf4a65a57ecbb09891206",
+  "region": "region/r.-3.-5.mca",
+  "runtimeEnabled": false,
+  "schema": "origins/whiteout-lee-offline/1",
+  "substrate": "526e44589aa5dcd57e1a6c8298f16fb4e11599c556d6bf3efb57ef25c9801f3d",
+  "terrainSupportHeightsUnchanged": true,
+  "treeVoxelAdditions": 33999,
+  "unitSuites": {
+    "ecologyTests": 2,
+    "generatedRouteQueriesCrossChecked": 500,
+    "pooledGraphTests": 3
+  },
+  "visualApproval": false
+}

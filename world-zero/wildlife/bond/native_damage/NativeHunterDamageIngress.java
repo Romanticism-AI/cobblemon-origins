@@ -77,6 +77,8 @@ final class NativeHunterDamageIngress implements ServerLivingEntityEvents.AllowD
             ||!(actor.method_37908() instanceof class_3218 world)||!current(world,actor,tick)
             ||wild.method_37908()!=world||!wild.method_5805()||wild.method_31481()
             ||world.method_14190(wild.method_5667())!=wild||wild.isBattleClone()||wild.getBattleId()!=null)return null;
+        Object primary=HunterPrimaryDamage.current(actor,victim,source);
+        if(primary==null)return null;
         var nativePokemon=wild.getPokemon();
         if(nativePokemon==null||nativePokemon.getOwnerUUID()!=null||nativePokemon.isBattleClone()
             ||!"NONE".equals(nativePokemon.getOriginalTrainerType().name()))return null;
@@ -85,16 +87,18 @@ final class NativeHunterDamageIngress implements ServerLivingEntityEvents.AllowD
         if(before==null)return null;
         var p=host.currentHunterOperation(server,world,actor,wild,source,tick);
         if(p==null||p.session()!=before||host.current(server,world,actor,tick)!=before||!current(world,actor,tick)
-            ||network!=actor.field_13987||wild.getPokemon()!=nativePokemon||nativePokemon.getOwnerUUID()!=null)
+            ||network!=actor.field_13987||wild.getPokemon()!=nativePokemon||nativePokemon.getOwnerUUID()!=null
+            ||HunterPrimaryDamage.current(actor,victim,source)!=primary)
             return null;
         var scope=new HunterHitCorrelation.Scope(world,actor,wild,source,before,network,nativePokemon,p.lease(),p.encounter(),p.activeBond(),
-                                                 p.pidgey(),p.affinity(),p.impact(),tick,p.serial());
+                                                 p.pidgey(),p.affinity(),p.impact(),tick,p.serial(),primary);
         return scope.valid()?scope:null;
     }
 
     @Override public boolean allowDamage(class_1309 victim,class_1282 source,float amount) {
         if(revoked||!server.method_18854())return true;
         int tick=server.method_3780();
+        HunterPrimaryDamage.noticeAfterStage(victim,source);
         correlation.noticeAllow(tick,victim,source);
         if(inspecting||delivering!=null){interfere(tick);return true;}
         if(!(victim instanceof PokemonEntity)||source==null)return true;
@@ -112,6 +116,7 @@ final class NativeHunterDamageIngress implements ServerLivingEntityEvents.AllowD
         if(revoked||!server.method_18854())return;
         int tick=server.method_3780();
         if(inspecting||delivering!=null){interfere(tick);return;}
+        HunterPrimaryDamage.noticeAfterStage(victim,source);
         if(!correlation.matches(tick,victim,source))return;
         inspecting=true;
         try{
@@ -119,7 +124,21 @@ final class NativeHunterDamageIngress implements ServerLivingEntityEvents.AllowD
             var scope=read(victim,source,tick);
             var proof=correlation.finish(tick,victim,source,sameHealth(entry,victim.method_6032())?scope:null,
                                          entry,base,taken,blocked);
-            if(proof==null)return;
+            if(proof!=null)HunterPrimaryDamage.defer(scope.primary(),()->deliverAccepted(victim,source,proof));
+        }catch(RuntimeException|LinkageError unavailable){correlation.cancel(tick);keen.clearMark();}
+        finally{inspecting=false;}
+    }
+
+    // AFTER inside LivingEntity is not the outer PokemonEntity damage result.
+    // The exact primary frame calls this only once after its original call returned true.
+    private void deliverAccepted(class_1309 victim,class_1282 source,HunterHitCorrelation.Proven proof){
+        if(revoked||inspecting||delivering!=null||!server.method_18854())return;
+        int tick=server.method_3780();
+        inspecting=true;
+        try{
+            var scope=proof.scope();
+            if(!sameHealth(victim.method_6032(),proof.after())||!scope.same(read(victim,source,tick))
+                ||!sameHealth(victim.method_6032(),proof.after()))return;
             delivering=new Active(proof,new Object());
             keen.observe(scope.serial(),(class_3218)scope.world(),(class_3222)scope.actor(),victim,tick,
                          scope.pidgey(),delivering.token());

@@ -28,7 +28,7 @@ final class HunterSessionScope {
     private static long lastGeneration;
     private static synchronized long next(){return lastGeneration==Long.MAX_VALUE?0:++lastGeneration;}
     static boolean valid(UUID v){return v!=null&&!v.equals(new UUID(0,0));}
-    Grant optIn(Seat first,Seat second,int duration){
+    synchronized Grant optIn(Seat first,Seat second,int duration){
         if(grant!=null||first==null||second==null||!first.good()||!second.good()||!first.same(second)
             ||first.tick!=second.tick||first.tick<lastTick||duration<1||duration>MAX_TICKS||first.tick>Integer.MAX_VALUE-duration)
             return null;
@@ -37,8 +37,9 @@ final class HunterSessionScope {
         lastTick=first.tick;
         return grant=new Grant(second,new Object(),generation,first.tick+duration);
     }
-    Grant current(Seat sample){
-        if(grant==null)return null;
+    synchronized Grant current(Seat sample){return current(sample,grant);}
+    synchronized Grant current(Seat sample,Grant expected){
+        if(grant==null||grant!=expected)return null;
         if(sample==null||!sample.good()||!grant.seat.same(sample)||sample.tick<lastTick||sample.tick>=grant.until){
             invalidate();
             return null;
@@ -46,11 +47,22 @@ final class HunterSessionScope {
         lastTick=sample.tick;
         return grant;
     }
-    Grant active(){return grant;}
-    boolean revoke(Object tag){
+    synchronized Grant active(){return grant;}
+    synchronized boolean revoke(Object tag){
         if(grant==null||tag!=grant.authorization)return false;
         invalidate();
         return true;
     }
-    void invalidate(){grant=null;}
+    /** Fabric terminal callbacks can fire off tick. Compare exact void capability and
+     * immutable identity witnesses without reading any native object on that thread. */
+    synchronized boolean retireNative(Object server,Object world,Object actor,Object connection,Object target,
+                                       Object specimen,Object session,UUID deployment,long generation,Object tag){
+        if(grant==null||grant.generation!=generation||grant.authorization!=tag)return false;
+        var seat=grant.seat;
+        if(seat.server!=server||seat.world!=world||seat.actor!=actor||seat.connection!=connection||seat.target!=target
+            ||seat.specimen!=specimen||seat.signedSession!=session||!Objects.equals(seat.deployment,deployment))return false;
+        invalidate();
+        return true;
+    }
+    synchronized void invalidate(){grant=null;}
 }

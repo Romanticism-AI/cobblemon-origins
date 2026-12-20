@@ -39,7 +39,11 @@ The observer rechecks the scope on every host read. Logout/rejoin,
 connection or signed-session replacement, target replacement/capture,
 scope expiry, review change and loss of runtime eligibility are
 fail-closed. The host's own disconnect/death/unload/stop callbacks
-still retire an armed ingress unchanged. Closing the observer or
+retire an armed ingress and now also burn that exact observer grant.
+If the target unloads and the same entity object loads again, the old
+observed grant cannot be restored. Terminal cleanup may run off tick
+without querying Minecraft state and cannot revoke a different
+generation or connection. Closing the observer or
 revoking the exact operator grant also leaves no usable admission;
 a prior authorization token cannot revoke a later scope. A renewed
 grant must be separately opted in. No JOIN or API/command hook
@@ -58,3 +62,14 @@ private supervisor composition must supply the real independently
 approved deployment and operator path, plus the existing separate
 trusted Hunter operation authority. No credentials or account
 identifiers are included in the receipt.
+
+## Unavailable operation authority
+
+The existing native ownership reader can resolve an actual F004 Pidgey
+and its canonical Hunter role, but it does not authorize combat,
+affinity, or an encounter. The older reflective Pidgey practice pilot
+uses a separate tag-driven practice lease; it cannot issue the native
+Hunter primary permit or witness unique active Normal/Flying affinity.
+No data from that lease, tags, an approved catalog row, or an
+independently admitted login is promoted into operation authority by
+this change.

@@ -19,7 +19,7 @@ final class HunterSessionScopeTest {
             (UUID)p[8],(UUID)p[9],p[10],facts(badFact),tick);
     }
     private static HunterSessionScope.Seat good(int tick){return seat(tick,-1,-1,null);}
-    public static void main(String[] args){
+    public static void main(String[] args)throws InterruptedException{
         var gate=new HunterSessionScope();
         check(gate.current(good(10))==null); // Observation is never opt-in.
         check(gate.optIn(null,good(10),15)==null);
@@ -73,6 +73,43 @@ final class HunterSessionScopeTest {
         check(!reconnect.revoke(second.authorization()));
         check(reconnect.revoke(third.authorization())&&reconnect.current(newChannel)==null);
         check(!reconnect.revoke(third.authorization()));
-        System.out.println(tested+" Hunter session-scope decisions passed");
+        var lifetime=new HunterSessionScope();
+        var active=lifetime.optIn(good(10),good(10),30);
+        var original=active.seat();
+        Object[] exact={original.server(),original.world(),original.actor(),original.connection(),original.target(),
+            original.specimen(),original.signedSession(),original.deployment(),active.generation(),active.authorization()};
+        for(int j=0;j<exact.length;j++){
+            var wrong=exact.clone();
+            wrong[j]=j==7?new UUID(33,33):j==8?(Object)Long.valueOf(active.generation()+1):new Object();
+            check(!retire(lifetime,wrong)&&lifetime.current(good(10),active)==active);
+        }
+        var registered=new HunterRegistrationGate<Object>();
+        Object firstHost=new Object();
+        var firstLease=new HunterRegistrationGate.Lease(exact[0],exact[1],exact[2],exact[3],exact[4],
+            exact[6],exact[9],(Long)exact[8]);
+        check(registered.arm(firstLease,firstHost,()->lifetime.current(good(10))==active,()->{}));
+        var removed=new java.util.concurrent.atomic.AtomicBoolean();
+        var terminal=new Thread(()->{
+            Object old=registered.leaveWorld(original.world(),original.target());
+            removed.set(old==firstHost&&retire(lifetime,exact));
+        });
+        terminal.start();terminal.join();
+        check(removed.get()&&registered.owner()==null&&lifetime.current(good(10),active)==null);
+        check(!retire(lifetime,exact)&&lifetime.current(good(11))==null);
+        // Unload and reload may preserve native object identities; new explicit approval is still required.
+        var again=lifetime.optIn(good(12),good(12),20);
+        check(again!=null&&again.generation()>active.generation()&&again.authorization()!=active.authorization());
+        check(!retire(lifetime,exact)&&lifetime.current(good(12),again)==again);
+        check(lifetime.current(null,active)==null&&lifetime.current(good(12),again)==again);
+        for(int j:new int[]{3,4,5,6,7}){
+            check(lifetime.current(seat(13,-1,j,new Object()),again)==null);
+            check(lifetime.current(good(13))==null);
+            again=lifetime.optIn(good(13),good(13),20);
+            check(again!=null);
+        }
+        System.out.println(tested+" Hunter session/terminal-scope decisions passed");
+    }
+    private static boolean retire(HunterSessionScope gate,Object[] a){
+        return gate.retireNative(a[0],a[1],a[2],a[3],a[4],a[5],a[6],(UUID)a[7],(Long)a[8],a[9]);
     }
 }

@@ -8,18 +8,18 @@ import static origins.partybond.root.PidgeyKeenEye.V;
 /** Bounded server-thread decision state. Neither callback registration nor damage authority. */
 final class HunterHitCorrelation {
     record Scope(Object world,Object actor,Object victim,Object source,Object session,Object connection,Object specimen,
-                 Object lease,Object encounter,Object activeBond,UUID pidgey,Affinity affinity,V impact,int tick,long serial) {
+                 Object lease,Object encounter,Object activeBond,UUID pidgey,Affinity affinity,V impact,int tick,long serial,Object primary) {
         boolean valid(){
             return world!=null&&actor!=null&&victim!=null&&actor!=victim&&source!=null&&session!=null
                 &&connection!=null&&specimen!=null&&lease!=null&&encounter!=null&&activeBond!=null&&pidgey!=null&&!pidgey.equals(new UUID(0,0))
                 &&(affinity==Affinity.FLYING||affinity==Affinity.NORMAL)&&impact!=null&&impact.valid()
-                &&tick>=0&&serial>=0;
+                &&tick>=0&&serial>=0&&primary!=null;
         }
         boolean same(Scope s){
             return s!=null&&world==s.world&&actor==s.actor&&victim==s.victim&&source==s.source
                 &&session==s.session&&connection==s.connection&&specimen==s.specimen&&lease==s.lease&&encounter==s.encounter&&activeBond==s.activeBond
                 &&Objects.equals(pidgey,s.pidgey)&&affinity==s.affinity&&Objects.equals(impact,s.impact)
-                &&tick==s.tick&&serial==s.serial;
+                &&tick==s.tick&&serial==s.serial&&primary==s.primary;
         }
     }
     private record Before(Scope s,float health) {}

@@ -1,0 +1,479 @@
+{
+  "actualCampaignFirstHits": {
+    "cyan east return": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.18,
+        0.5
+      ],
+      [
+        0.5,
+        0.82,
+        0.5
+      ],
+      [
+        0.82,
+        0.82,
+        0.82
+      ],
+      [
+        0.18,
+        0.82,
+        0.18
+      ]
+    ],
+    "high relay ribs": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.18,
+        0.5
+      ],
+      [
+        0.5,
+        0.82,
+        0.5
+      ],
+      [
+        0.82,
+        0.82,
+        0.82
+      ],
+      [
+        0.18,
+        0.82,
+        0.18
+      ]
+    ],
+    "prism hood": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.18,
+        0.5
+      ],
+      [
+        0.5,
+        0.82,
+        0.5
+      ],
+      [
+        0.82,
+        0.82,
+        0.82
+      ],
+      [
+        0.18,
+        0.82,
+        0.18
+      ]
+    ],
+    "west lens bay": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ],
+      [
+        0.5,
+        0.18,
+        0.5
+      ],
+      [
+        0.5,
+        0.82,
+        0.5
+      ],
+      [
+        0.82,
+        0.82,
+        0.82
+      ],
+      [
+        0.18,
+        0.82,
+        0.18
+      ]
+    ]
+  },
+  "addedVoxels": 30,
+  "archiveSHA256": "46d60a359c0840353d57c26e8b5d86042eb59ae247931b3a470a80351f3b8200",
+  "candidateRegion": "53ea8c4937c30fd32aa0035e9c664e9bd81daa7679575d2000518a98227be37c",
+  "exactRebuild": true,
+  "frontLipCutIndependentReturn": {
+    "High Relay": 81,
+    "Prism Landing": 128,
+    "Split Lens Gallery": 109
+  },
+  "guardian": false,
+  "installed": false,
+  "liveFluids": false,
+  "nativeClient": false,
+  "newRelayFirstHits": {
+    "approach-from-west": [
+      -1430,
+      129,
+      -1872
+    ],
+    "east-return-turn": [
+      -1430,
+      129,
+      -1872
+    ],
+    "high-relay": [
+      -1430,
+      129,
+      -1872
+    ]
+  },
+  "officialNative": {
+    "chunks": 53,
+    "dryBlocks": 51079,
+    "sections": 118
+  },
+  "oldLampBlocks": 24,
+  "oldMoveGraphIdentical": true,
+  "oldStancesPreserved": 4696,
+  "optical12Rays": {
+    "east": [
+      [
+        -1443,
+        124,
+        -1890
+      ],
+      [
+        -1443,
+        124,
+        -1890
+      ],
+      [
+        -1443,
+        124,
+        -1890
+      ]
+    ],
+    "ground": [
+      [
+        -1447,
+        124,
+        -1902
+      ],
+      [
+        -1447,
+        124,
+        -1902
+      ],
+      [
+        -1447,
+        124,
+        -1902
+      ]
+    ],
+    "rail": [
+      [
+        -1431,
+        126,
+        -1869
+      ],
+      [
+        -1431,
+        126,
+        -1869
+      ],
+      [
+        -1431,
+        126,
+        -1869
+      ]
+    ],
+    "west": [
+      [
+        -1457,
+        124,
+        -1890
+      ],
+      [
+        -1457,
+        124,
+        -1890
+      ],
+      [
+        -1457,
+        124,
+        -1890
+      ]
+    ]
+  },
+  "opticalRuntime": false,
+  "priorRegion": "8fc166eeae5a08a8ba49d54b3ac2c482f64e5df73c52d5334723d94fd25a0f5d",
+  "protectedCells": 881,
+  "rewards": false,
+  "schema": "origins/iceglass-transfer-bank-offline/1",
+  "signedWalkSamples": [
+    19,
+    20,
+    20,
+    116
+  ],
+  "source": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "sourceJob": "bbc2ad11fd68b11dd99b5233a27e52d2f6cc13072c7e5b163acc426f5392f193",
+  "sourceProof": "0cb2908b10c2b3ed6546925ca53ad78fe22efce0a1f7d2807ba05ebf6c2af687",
+  "stockHighRelay": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "high-relay-after.png": {
+        "aim": [
+          -1430.5,
+          129.25,
+          -1871.5
+        ],
+        "eyes": [
+          -1430.5,
+          126.62,
+          -1871.5
+        ],
+        "feet": [
+          -1431,
+          125,
+          -1872
+        ],
+        "nativeFaces": 2797,
+        "sha256": "90b69c4d538915b572ffc1fb170ccf10977bbe0299fb2b8faba207f22cd8b08e",
+        "sourceLamps": [
+          [
+            -1440,
+            128,
+            -1871
+          ],
+          [
+            -1434,
+            128,
+            -1871
+          ],
+          [
+            -1427,
+            128,
+            -1871
+          ],
+          [
+            -1430,
+            129,
+            -1872
+          ],
+          [
+            -1423,
+            128,
+            -1871
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      },
+      "high-relay-before.png": {
+        "aim": [
+          -1430.5,
+          129.25,
+          -1871.5
+        ],
+        "eyes": [
+          -1430.5,
+          126.62,
+          -1871.5
+        ],
+        "feet": [
+          -1431,
+          125,
+          -1872
+        ],
+        "nativeFaces": 2691,
+        "sha256": "7b6897be708c2a579edd5b0b3ccb8921adbf7f04ea5943595b2a46318e13c1e6",
+        "sourceLamps": [
+          [
+            -1440,
+            128,
+            -1871
+          ],
+          [
+            -1434,
+            128,
+            -1871
+          ],
+          [
+            -1427,
+            128,
+            -1871
+          ],
+          [
+            -1423,
+            128,
+            -1871
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false,
+    "render": "stock texture studio with same pair of large fill lamps in both variants and proxies at actual native lights",
+    "seaLanternFrame": 0
+  },
+  "stockWest": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "approach-from-west-after.png": {
+        "aim": [
+          -1431.5,
+          129.0,
+          -1871.5
+        ],
+        "eyes": [
+          -1437.5,
+          126.62,
+          -1872.5
+        ],
+        "feet": [
+          -1438,
+          125,
+          -1873
+        ],
+        "nativeFaces": 2797,
+        "sha256": "ca83d94730a0c7e7a6840c1ada6d0676ba13c150ca4341cd8232478c498f0c19",
+        "sourceLamps": [
+          [
+            -1440,
+            128,
+            -1871
+          ],
+          [
+            -1434,
+            128,
+            -1871
+          ],
+          [
+            -1427,
+            128,
+            -1871
+          ],
+          [
+            -1430,
+            129,
+            -1872
+          ],
+          [
+            -1423,
+            128,
+            -1871
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      },
+      "approach-from-west-before.png": {
+        "aim": [
+          -1431.5,
+          129.0,
+          -1871.5
+        ],
+        "eyes": [
+          -1437.5,
+          126.62,
+          -1872.5
+        ],
+        "feet": [
+          -1438,
+          125,
+          -1873
+        ],
+        "nativeFaces": 2691,
+        "sha256": "b682699458105e2c09223a63fb04efad8b5ab861cac2569d0081149ee9dd597b",
+        "sourceLamps": [
+          [
+            -1440,
+            128,
+            -1871
+          ],
+          [
+            -1434,
+            128,
+            -1871
+          ],
+          [
+            -1427,
+            128,
+            -1871
+          ],
+          [
+            -1423,
+            128,
+            -1871
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false,
+    "render": "stock texture studio with same pair of large fill lamps in both variants and proxies at actual native lights",
+    "seaLanternFrame": 0
+  },
+  "throughBothDirections": 140,
+  "visualNotes": "The old free-standing ribs now connect visibly through pale dielectric bays and copper. Shadowed chamber extents and exact native lighting remain unapproved.",
+  "visualStatus": "review_only_visual_hold"
+}

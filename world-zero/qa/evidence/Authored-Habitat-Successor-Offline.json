@@ -1,0 +1,68 @@
+{
+  "archive": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "chunkedRouteTests": {
+    "negativeChunkAndVerticalControl": true,
+    "seededComparisons": 30
+  },
+  "chunks": 16376,
+  "dryBlocks": 45998338,
+  "edits": {
+    "region/r.-1.4.mca": {
+      "branch": "cinderwake",
+      "changedPackets": 19,
+      "deltaVoxels": 294,
+      "newRegion": "a88fd53b456230b9c223313e48c43ab847fa54bccb78835aa324275c2e1cacb8",
+      "oldRegion": "e4cb382e3776f5323f8916476229a0d89a8f84ae206833ac5cdac411969b4497"
+    },
+    "region/r.-2.4.mca": {
+      "branch": "cinderwake",
+      "changedPackets": 22,
+      "deltaVoxels": -2610,
+      "newRegion": "283ba655692c3b210a843c020458cb9117258d4dd1bcd91dc46bbf5639aaf596",
+      "oldRegion": "498473be348d1cc216266292ad678163f69f2576a36cb0c760517b9b4d48fbb7"
+    },
+    "region/r.-4.-5.mca": {
+      "branch": "rimeglass",
+      "changedPackets": 68,
+      "deltaVoxels": 19697,
+      "newRegion": "b5ff00a3ef40878e290a28cb75fe27e095fde5df2d74444171e1fe61fb250478",
+      "oldRegion": "0174bec97f063c3ec987f4b16298967aa2a0d8ac601fd89f5e7807749e169ccf"
+    },
+    "region/r.4.-2.mca": {
+      "branch": "windfold",
+      "changedPackets": 10,
+      "deltaVoxels": 151,
+      "newRegion": "42c282abbacc29f68a5c7feaf317b12e96ba896c9a475e06fb1be7103b09ffa0",
+      "oldRegion": "4a8b3e60ae603481c0cedc64a1124037f93121ed013206a73b4a6c7d74f6dd0c"
+    },
+    "region/r.4.-3.mca": {
+      "branch": "windfold",
+      "changedPackets": 11,
+      "deltaVoxels": -704,
+      "newRegion": "e3b5b92013830bfa9ff2a2bf475ab56503b10dbe6c2829d483facc40d932b9db",
+      "oldRegion": "d5ca39522f465b58aa5a09ab6b5f9e3b5045c4e05824a3f4479107d45356f40c"
+    },
+    "region/r.5.-2.mca": {
+      "branch": "windfold",
+      "changedPackets": 4,
+      "deltaVoxels": 34,
+      "newRegion": "15c5148b884f0ababa494daa4fcfe4ba6ec5963cb1edcb6f1a36e5ce5b9a40de",
+      "oldRegion": "2768221c55e71e2ae2bded08c290322f872bb526686997f509cd2f54a8b4ff5d"
+    }
+  },
+  "officialNative": {
+    "chunks": 16376,
+    "dryBlocks": 45998338,
+    "nativeClient": false,
+    "sections": 34181
+  },
+  "rebuildExact": true,
+  "regions": 55,
+  "routeProof": {
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21
+  },
+  "unchangedRegions": 49,
+  "visualApproval": false
+}

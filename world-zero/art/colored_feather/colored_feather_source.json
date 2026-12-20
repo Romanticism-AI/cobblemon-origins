@@ -1,0 +1,47 @@
+{
+  "name": "Colored Feather",
+  "id": "F004",
+  "size": 16,
+  "rows": [
+    "................",
+    "...........Ddd..",
+    ".........DbbbDd.",
+    "........Dcccbbd.",
+    "........Dcccbbd.",
+    ".......DrhLbbD..",
+    "......DrhoLDbbd.",
+    "....DrrhhoLDbdd.",
+    "....DrrhoLDcbd..",
+    ".....DrLDbbd....",
+    "...DrrLDbd......",
+    "....DLddd.......",
+    "...Ld...........",
+    "..LD............",
+    "..D.............",
+    "................"
+  ],
+  "palette": {
+    "D": "342933",
+    "d": "292a40",
+    "r": "a65146",
+    "h": "e6a265",
+    "o": "dfbb89",
+    "L": "f3d8a7",
+    "c": "7593a1",
+    "b": "495f87"
+  },
+  "oldSource": "world-zero/art/pixel_studio_drops.py:DROP_STUDIES (colored_feather, amber_plumage)",
+  "source": "Stage II approvedNotes F004 Pidgey: Colored Feather and Amber Plumage. Art study only.",
+  "notes": "Hand-keyed broad split vane in muted russet and slate blue, with ivory rachis and deliberate barb splits. Unbound, no selector or runtime changes. Reads feather/quill without copying the stock diagonal tooth pattern; broad clean lighting groups on both slot backgrounds. No close-up client capture.",
+  "proof": {
+    "pixels": 84,
+    "bbox": [
+      2,
+      1,
+      15,
+      15
+    ],
+    "rgbaSha256": "7363314166a1c0e19f739eed1d2566c837f5b76715af68ee0e35caa377e1cd10",
+    "isOne4Connected": true
+  }
+}

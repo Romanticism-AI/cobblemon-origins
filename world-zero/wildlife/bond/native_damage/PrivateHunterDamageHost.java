@@ -53,6 +53,9 @@ final class PrivateHunterDamageHost {
          * Server thread; memory-only/read-only. Return null when any witness is stale.
          */
         Admitted current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity target,int tick);
+        /** Exact terminal notice after the static slot has been removed; provider may
+         * revoke only that immutable grant, without native reads, even off thread. */
+        default void retired(Admitted exactFormerBinding){}
     }
 
     private final MinecraftServer server;
@@ -102,7 +105,7 @@ final class PrivateHunterDamageHost {
         }catch(RuntimeException|LinkageError denied){return null;}
         var result=new PrivateHunterDamageHost(lease,independent,trusted,rules,manifest,catalog);
         if(SLOT.arm(lease.lease(),result,result::stillExact,PrivateHunterDamageHost::registerOnce))return result;
-        result.ingress.revoke();
+        discard(result);
         return null;
     }
 
@@ -187,9 +190,14 @@ final class PrivateHunterDamageHost {
         if(server.method_18854())discard(SLOT.retire(this));
     }
     private static void discard(PrivateHunterDamageHost retired){
-        // Logical removal is already synchronized. If an exact Fabric disconnect is ever
-        // observed off tick, the slot is still cleared, and the unregistered object has no listeners.
-        if(retired!=null&&retired.server.method_18854())retired.ingress.revoke();
+        if(retired==null)return;
+        // Slot first, then exact grant burn; no native reads in the provider's terminal path.
+        // A delayed terminal notice must not invalidate a rejoined provider's later grant.
+        try { retired.independent.retired(retired.binding); }
+        catch(RuntimeException|LinkageError unavailable){/* Slot is already retired. */}
+        finally {
+            if(retired.server.method_18854())retired.ingress.revoke();
+        }
     }
 
     private static PrivateHunterDamageHost fromWorld(class_1309 victim){
