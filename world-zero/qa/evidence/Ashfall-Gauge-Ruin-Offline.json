@@ -1,0 +1,36 @@
+{
+  "activation": false,
+  "addedVoxels": 1157,
+  "basin_to_entry_steps": 36,
+  "candidateRegion": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96",
+  "entry": [
+    -1256,
+    97,
+    838
+  ],
+  "entry_to_exit_steps": 12,
+  "entry_to_hall_steps": 6,
+  "exit": [
+    -1256,
+    97,
+    850
+  ],
+  "newSurfaceColumns": 0,
+  "oldBlocksChanged": 0,
+  "physicalHall": true,
+  "priorRegion": "d45ce6e915134298a30cf16274eb4dd0167acd8a00ad68ee86f3b100e60d8b9d",
+  "region": "region/r.-3.1.mca",
+  "schema": "origins/ashfall-gauge-ruin/1",
+  "signedRetreatsChanged": 0,
+  "source": "f273ec87175a3fd75d5a17342a41aa0f03dee69c596a315b2b8d3ff4ef8479d1",
+  "visualApproval": false,
+  "archive": "ffdc05fe568df31dcb3193983b1cd26d583d404682630d51fbd92820a0af456d",
+  "nativeDecoder": {
+    "chunks": 537,
+    "sections": 973,
+    "dryBlocks": 944407,
+    "passed": true
+  },
+  "nativeVisualClient": false,
+  "visualReview": "HOLD: manual masonry and outdoor gauge read as an abandoned structure in stock offline eyes, but silhouette/decoration still too plain and actual client unverified"
+}

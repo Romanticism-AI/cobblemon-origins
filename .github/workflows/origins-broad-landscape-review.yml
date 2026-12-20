@@ -9,6 +9,8 @@ on:
       - 'world-zero/continental/lower_articuno_saddle.py'
       - 'world-zero/moltres/ashford_runout.py'
       - 'world-zero/moltres/scoria_runoff_basin.py'
+      - 'world-zero/moltres/ashfall_gauge_ruin.py'
+      - 'world-zero/moltres/test_ashfall_gauge_ruin.py'
       - 'world-zero/moltres/test_scoria_runoff_basin.py'
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
@@ -85,6 +87,9 @@ jobs:
           python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" "$M" --exact-scoria-review > "$B/release/Extended-Scoria-Footprint.json"
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Scoria-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Extended-Scoria-History-Preflight.json"
           python3 -B world-zero/moltres/scoria_runoff_basin.py --base "$G" --mask "$M" --ash-proof "$B/macro/emberwell-cinderline/ashford-corridor-proof.json" --scoria-proof "$B/fields/Scoria-Foothills-Proof.json" --out "$B/scoria-runoff-material-v2.zip" --material-v2
+          ORIGINS_SCORIA_MATERIAL_V2="$B/scoria-runoff-material-v2.zip" ORIGINS_CURRENT_GEOMETRY="$G" python3 -B world-zero/moltres/test_ashfall_gauge_ruin.py
+          python3 -B world-zero/moltres/ashfall_gauge_ruin.py --basin "$B/scoria-runoff-material-v2.zip" --base "$G" --out "$B/release/Ashfall-Gauge-Ruin-DO-NOT-INSTALL.zip" --codec-out "$B/ashfall-codec.zip" > "$B/release/Ashfall-Gauge-Review.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/ashfall-codec.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Ashfall-Gauge-Decode.txt"
           python3 -B world-zero/qa/extend_landscape_scoria.py --parent "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --scoria "$B/scoria-runoff-material-v2.zip" --out "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --material-v2 > "$B/release/Extended-Scoria-Material-V2-Composition.json"
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Extended-Scoria-Material-V2-Decode.txt"
           python3 -B world-zero/qa/compare_scoria_landscape_routes.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Combined-Route-Review.json" "$B/release/Extended-Scoria-Material-V2-Routes.json" --material-v2
