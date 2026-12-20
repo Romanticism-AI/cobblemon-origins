@@ -61,7 +61,7 @@ final class RiftRingBlink {
             &&"cobblemon:abra".equals(read.species())
             &&result.reason()==Reason.BASE_ELIGIBLE&&"F007".equals(result.family());
     }
-    private static Path forward(Witness w,Ground ground) {
+    static Path forward(Witness w,Ground ground) {
         var f=w.frame;
         // Minecraft forward is (-sin(yaw),0,cos(yaw)); the audited flat
         // 4-block back-vector at the opposite yaw is that exact heading.

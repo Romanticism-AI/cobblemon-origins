@@ -35,7 +35,7 @@ def overlap(p,q):
     return True
 
 def validate(parts):
-    if len(parts)!=20 or len({p[0] for p in parts})!=20:raise ValueError('unexpected unique parts')
+    if len(parts)!=22 or len({p[0] for p in parts})!=22:raise ValueError('unexpected unique parts')
     for name,group,mat,a,b,angle in parts:
         if mat not in MATS or angle not in (-45,-22.5,0,22.5,45) or not all(0<=x<y<=16 for x,y in zip(a,b)):
             raise ValueError('invalid item cuboid '+name)

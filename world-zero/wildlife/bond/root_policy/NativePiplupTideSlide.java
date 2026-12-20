@@ -92,7 +92,7 @@ final class NativePiplupTideSlide {
         return host!=null&&server.method_18854()&&server.method_3780()==tick&&state.recovering(tick);
     }
     void revoke(){state.revoke();}
-    private static Ground nativeGround(class_3218 world,class_3222 owner){
+    static Ground nativeGround(class_3218 world,class_3222 owner){
         return new Ground(){
             public boolean loaded(int x,int z){return world.method_14178().method_21730(x>>4,z>>4)!=null;}
             public boolean drySupport(int x,int y,int z){

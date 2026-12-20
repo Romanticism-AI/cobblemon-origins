@@ -1,0 +1,15 @@
+{
+  "rgbaSha256": "a1c0a3f4633bb55ff5230fe5bedb786e65283752deb955931b0675c325f0eb04",
+  "opaqueTexels": 337,
+  "minTransparentMargin": 2,
+  "previousTier2Sha256": "97236f472fa64fac008ba74c8584e9e2968b1831451f458796b6f6bc1489f08e",
+  "tier1Sha256": "fcdf9b2c6c52341df468b5260b3ee1a01be24b0bbe15621b1c7e45a2fee87346",
+  "exactStockSlot": true,
+  "clientTested": false,
+  "packMounted": false,
+  "selectorChanged": false,
+  "modelRevision": "tapered-tip-v2",
+  "connectedRotatedCuboids": 22,
+  "studioRenderedViews": 4,
+  "visualDecision": "HOLD: 16px dark crossed-tool ambiguity and stylized 3D blade profile need native review"
+}

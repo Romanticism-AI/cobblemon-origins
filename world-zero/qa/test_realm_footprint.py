@@ -30,6 +30,14 @@ class Footprint(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'exact canonical'):
                     foot.source_identity(fixture,True)
 
+    def test_current_profile_is_separate_from_twelve(self):
+        blob=b'other exact geometry'
+        with TemporaryDirectory() as tmp:
+            fixture=Path(tmp)/'current.zip';fixture.write_bytes(blob)
+            with patch.object(foot,'CURRENT_GEOMETRY',sha256(blob).hexdigest()):
+                self.assertEqual(foot.source_identity(fixture,False,True),(sha256(blob).hexdigest(),)*2)
+                with self.assertRaises(ValueError):foot.source_identity(fixture,True)
+                with self.assertRaises(ValueError):foot.source_identity(fixture,True,True)
     def test_two_same_column_layers_do_not_count_twice(self):
         air=foot.AIR
         found,ct=foot.chunk_measures({

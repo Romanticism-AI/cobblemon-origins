@@ -1,0 +1,371 @@
+{
+  "schema": "origins/terrain-sector-planning/1",
+  "geometrySHA256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "maskSHA256": "7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c",
+  "sectorSizeForAuthoringOnly": 128,
+  "nativeChunks": 4178,
+  "fields": [
+    {
+      "realm": "articuno",
+      "reservedColumns": 6974016,
+      "authoredColumns": 181993,
+      "fractionAuthored": 0.026095867861501896
+    },
+    {
+      "realm": "zapdos",
+      "reservedColumns": 6422752,
+      "authoredColumns": 210500,
+      "fractionAuthored": 0.0327741130281848
+    },
+    {
+      "realm": "moltres",
+      "reservedColumns": 7124544,
+      "authoredColumns": 231700,
+      "fractionAuthored": 0.03252137961390932
+    }
+  ],
+  "sectorPriority": [
+    {
+      "realm": "articuno",
+      "prioritySectors": [
+        {
+          "sector": [
+            -12,
+            -15
+          ],
+          "boundsXZ": [
+            -1536,
+            -1920,
+            -1409,
+            -1793
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 2025,
+          "unbuiltColumns": 14359,
+          "exposedAdjacentCells": 459,
+          "neighborAuthoredColumns": 8813,
+          "priority": 6590781
+        },
+        {
+          "sector": [
+            -6,
+            -19
+          ],
+          "boundsXZ": [
+            -768,
+            -2432,
+            -641,
+            -2305
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 2960,
+          "unbuiltColumns": 13424,
+          "exposedAdjacentCells": 490,
+          "neighborAuthoredColumns": 4338,
+          "priority": 6577760
+        },
+        {
+          "sector": [
+            -6,
+            -4
+          ],
+          "boundsXZ": [
+            -768,
+            -512,
+            -641,
+            -385
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 3748,
+          "unbuiltColumns": 12636,
+          "exposedAdjacentCells": 503,
+          "neighborAuthoredColumns": 3815,
+          "priority": 6355908
+        },
+        {
+          "sector": [
+            -5,
+            -18
+          ],
+          "boundsXZ": [
+            -640,
+            -2304,
+            -513,
+            -2177
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 1056,
+          "unbuiltColumns": 15328,
+          "exposedAdjacentCells": 393,
+          "neighborAuthoredColumns": 766,
+          "priority": 6023904
+        },
+        {
+          "sector": [
+            -12,
+            -16
+          ],
+          "boundsXZ": [
+            -1536,
+            -2048,
+            -1409,
+            -1921
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 4753,
+          "unbuiltColumns": 11631,
+          "exposedAdjacentCells": 509,
+          "neighborAuthoredColumns": 5309,
+          "priority": 5920179
+        },
+        {
+          "sector": [
+            -12,
+            -5
+          ],
+          "boundsXZ": [
+            -1536,
+            -640,
+            -1409,
+            -513
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 4578,
+          "unbuiltColumns": 11806,
+          "exposedAdjacentCells": 501,
+          "neighborAuthoredColumns": 6962,
+          "priority": 5914806
+        }
+      ]
+    },
+    {
+      "realm": "zapdos",
+      "prioritySectors": [
+        {
+          "sector": [
+            18,
+            5
+          ],
+          "boundsXZ": [
+            2304,
+            640,
+            2431,
+            767
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 6153,
+          "unbuiltColumns": 10231,
+          "exposedAdjacentCells": 603,
+          "neighborAuthoredColumns": 1686,
+          "priority": 6169293
+        },
+        {
+          "sector": [
+            2,
+            -1
+          ],
+          "boundsXZ": [
+            256,
+            -128,
+            383,
+            -1
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 3505,
+          "unbuiltColumns": 12879,
+          "exposedAdjacentCells": 475,
+          "neighborAuthoredColumns": 1536,
+          "priority": 6117525
+        },
+        {
+          "sector": [
+            12,
+            5
+          ],
+          "boundsXZ": [
+            1536,
+            640,
+            1663,
+            767
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 5156,
+          "unbuiltColumns": 11228,
+          "exposedAdjacentCells": 538,
+          "neighborAuthoredColumns": 5797,
+          "priority": 6040664
+        },
+        {
+          "sector": [
+            18,
+            1
+          ],
+          "boundsXZ": [
+            2304,
+            128,
+            2431,
+            255
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 6052,
+          "unbuiltColumns": 10332,
+          "exposedAdjacentCells": 579,
+          "neighborAuthoredColumns": 4373,
+          "priority": 5982228
+        },
+        {
+          "sector": [
+            5,
+            2
+          ],
+          "boundsXZ": [
+            640,
+            256,
+            767,
+            383
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 3639,
+          "unbuiltColumns": 12745,
+          "exposedAdjacentCells": 451,
+          "neighborAuthoredColumns": 5878,
+          "priority": 5747995
+        },
+        {
+          "sector": [
+            17,
+            6
+          ],
+          "boundsXZ": [
+            2176,
+            768,
+            2303,
+            895
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 4866,
+          "unbuiltColumns": 11518,
+          "exposedAdjacentCells": 497,
+          "neighborAuthoredColumns": 2082,
+          "priority": 5724446
+        }
+      ]
+    },
+    {
+      "realm": "moltres",
+      "prioritySectors": [
+        {
+          "sector": [
+            -14,
+            9
+          ],
+          "boundsXZ": [
+            -1792,
+            1152,
+            -1665,
+            1279
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 2198,
+          "unbuiltColumns": 14186,
+          "exposedAdjacentCells": 615,
+          "neighborAuthoredColumns": 4825,
+          "priority": 8724390
+        },
+        {
+          "sector": [
+            1,
+            16
+          ],
+          "boundsXZ": [
+            128,
+            2048,
+            255,
+            2175
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 2109,
+          "unbuiltColumns": 14275,
+          "exposedAdjacentCells": 502,
+          "neighborAuthoredColumns": 3671,
+          "priority": 7166050
+        },
+        {
+          "sector": [
+            -10,
+            15
+          ],
+          "boundsXZ": [
+            -1280,
+            1920,
+            -1153,
+            2047
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 1593,
+          "unbuiltColumns": 14791,
+          "exposedAdjacentCells": 482,
+          "neighborAuthoredColumns": 5509,
+          "priority": 7129262
+        },
+        {
+          "sector": [
+            -10,
+            16
+          ],
+          "boundsXZ": [
+            -1280,
+            2048,
+            -1153,
+            2175
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 5509,
+          "unbuiltColumns": 10875,
+          "exposedAdjacentCells": 631,
+          "neighborAuthoredColumns": 6534,
+          "priority": 6862125
+        },
+        {
+          "sector": [
+            -4,
+            3
+          ],
+          "boundsXZ": [
+            -512,
+            384,
+            -385,
+            511
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 3953,
+          "unbuiltColumns": 12431,
+          "exposedAdjacentCells": 517,
+          "neighborAuthoredColumns": 3781,
+          "priority": 6426827
+        },
+        {
+          "sector": [
+            -9,
+            18
+          ],
+          "boundsXZ": [
+            -1152,
+            2304,
+            -1025,
+            2431
+          ],
+          "reservedColumns": 16384,
+          "authoredColumns": 6176,
+          "unbuiltColumns": 10208,
+          "exposedAdjacentCells": 625,
+          "neighborAuthoredColumns": 27476,
+          "priority": 6380000
+        }
+      ]
+    }
+  ],
+  "selectionMeaning": "authoring batches, not square world borders or new gameplay zones",
+  "terrainCreated": false,
+  "clientVisualVerified": false
+}

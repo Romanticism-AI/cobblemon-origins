@@ -21,3 +21,18 @@ native movement, authentication, item issuance, or live gear was tested.
 ```sh
 python3 world-zero/wildlife/bond/root_policy/test_rift_ring_blink.py --catalog exact-catalog.json --jdk /path/to/jdk21/bin
 ```
+
+## Typed native reference (still unregistered)
+The separate NativeRiftRingBlink gateway compiles against independently
+reconstructed exact Mojang/Fabric/Cobblemon reference inputs. It reads
+the real equipped offhand identity, already trusted native rooted ownership,
+level/realm, current grounded Adventure pose and actual native swept
+terrain via the existing typed Tide Slide checker. ItemStack identity
+is only a consistency check after an independent server issuance, Psychic
+Bond and room/movement permit. A legacy model ID or diagnostic tag cannot
+issue a permit. Before requesting movement it repeats native state and
+path checks. The external compare-and-move implementation, real equipment
+ledger, active Bond ledger, signed room authority and restart-persistent
+cooldown remain absent. The closed factory test refuses without authority;
+no callbacks are registered or game launched. The same compile reference
+rebuilds the historical fishing classes without altering their class digests.

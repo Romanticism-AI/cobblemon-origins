@@ -16,7 +16,7 @@ class Review(unittest.TestCase):
         self.assertNotEqual(new.resize((16,16),Image.Resampling.NEAREST).tobytes(),old2.tobytes())
     def test_rotated_model_valid_and_no_selector(self):
         bb,game,tex=model.model()
-        self.assertEqual(len(bb['elements']),20);self.assertEqual(len(game['elements']),20)
+        self.assertEqual(len(bb['elements']),22);self.assertEqual(len(game['elements']),22)
         self.assertEqual(Image.open(BytesIO(tex)).size,(64,64))
         for b,g in zip(bb['elements'],game['elements'],strict=True):
             self.assertEqual(b['rotation'][2],g['rotation']['angle'])

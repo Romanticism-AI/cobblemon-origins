@@ -54,7 +54,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java):
+def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False):
     paths={k:Path(v).resolve() for k,v in locals().copy().items() if k in PINS}
     for k,path in paths.items():
         if sha(path.read_bytes())!=PINS[k]:
@@ -100,6 +100,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java):
         sources=list(HERE.glob('*.java'))
         sources+=list((HERE/'store').glob('*.java'))+list(HERE.parent.glob('Frostpine*.java'))
         sources+=[HERE.parent/'FabricFrostpineReel.java',*(HERE.parent/'psyduck').glob('*.java')]
+        if include_root_bond:
+            sources+=sorted((HERE.parents[2]/'wildlife'/'bond'/'root_policy').glob('*.java'))
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
             '-Xlint:all,-classfile','-source','21','-target','21','-cp',
             os.pathsep.join(map(str,(runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
@@ -118,7 +120,18 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java):
         fact=subprocess.check_output([java,'-ea','-cp',
             os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
             'origins.fishing.ClosedWorldClockFactoryTest'],cwd=root,text=True,timeout=15).strip()
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),
+        blink={}
+        if include_root_bond:
+            names=['origins.partybond.root.NativeRiftRingBlink','origins.partybond.root.NativeRiftRingBlink$1']
+            bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),*names],text=True,timeout=20)
+            for required in ('method_6079','NativeRootBondEligibility.observe','nativeGround','compareAndMove'):
+                if required not in bytecode:raise ValueError('missing typed Blink boundary '+required)
+            if any(x in bytecode for x in ('onInitialize','register','setOwnership')):raise ValueError('Blink automatically registers or grants')
+            fact_blink=subprocess.check_output([java,'-ea','-cp',
+                os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
+                'origins.partybond.root.NativeRiftRingBlinkClosedTest'],cwd=root,text=True,timeout=15).strip()
+            blink={'typedRootBond':True,'typedBlinkClassSha256':sha((out/'origins/partybond/root/NativeRiftRingBlink.class').read_bytes()),'closedBlinkFactoryTest':fact_blink,'nativeHostRegistered':False}
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}
@@ -129,4 +142,5 @@ if __name__=='__main__':
     for k in (*PINS,'loader-libs'):
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--java',default='java')
+    p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateway too')
     print(json.dumps(verify(**vars(p.parse_args())),indent=2))

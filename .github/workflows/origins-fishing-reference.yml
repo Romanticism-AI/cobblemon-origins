@@ -5,6 +5,7 @@ on:
     branches: [work/origins-world-zero]
     paths:
       - 'world-zero/fishing/native/**'
+      - 'world-zero/wildlife/bond/root_policy/**'
       - '.github/workflows/origins-fishing-reference.yml'
 permissions:
   contents: read
@@ -26,7 +27,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Compile closed V2 reference and exercise its refusal checks without a server
+      - name: Compile closed V2 fishing and typed Root Bond reference without a server
         run: |
           set -euo pipefail
           base="$RUNNER_TEMP/origins-fishing-inputs"
@@ -35,7 +36,7 @@ jobs:
           python3 -B "$scope/compile_rebuilt_reference.py" \
             --mojang "$base/mojang.jar" --loader "$base/loader.jar" \
             --intermediary "$base/intermediary.jar" --fabric "$base/fabric.jar" \
-            --cobblemon "$base/cobblemon.jar" --loader-libs "$base/loader-libs" \
+            --cobblemon "$base/cobblemon.jar" --loader-libs "$base/loader-libs" --include-root-bond \
             | tee "$RUNNER_TEMP/Meltwater-Fabric-Compile.json"
       - uses: actions/upload-artifact@v4
         with:
