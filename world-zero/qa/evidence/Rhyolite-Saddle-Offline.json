@@ -1,0 +1,486 @@
+{
+  "candidateRegion": "fee8af3dcd61442c16114fa095d85e31f2259b2f3627b123ba3ff93fef1da960",
+  "candidateZIP": "50c1570c8e064bcf18d9bd6272a3baa91e812661cba50d15ffcea7b6f21b1ac7",
+  "centerNew": [
+    -667,
+    145,
+    2253
+  ],
+  "centerOld": [
+    -667,
+    141,
+    2262
+  ],
+  "comparison": "26138fcd4b795c13fc9f1b1ba4c0520f87301289c43fca59289cd219c0857d3f",
+  "crossEdges": 40,
+  "fiveLaneTread": [
+    [
+      [
+        -669,
+        146,
+        2253
+      ],
+      [
+        -669,
+        145,
+        2254
+      ],
+      [
+        -669,
+        145,
+        2255
+      ],
+      [
+        -669,
+        144,
+        2256
+      ],
+      [
+        -669,
+        144,
+        2257
+      ],
+      [
+        -669,
+        143,
+        2258
+      ],
+      [
+        -669,
+        143,
+        2259
+      ],
+      [
+        -669,
+        142,
+        2260
+      ],
+      [
+        -669,
+        142,
+        2261
+      ],
+      [
+        -669,
+        141,
+        2262
+      ]
+    ],
+    [
+      [
+        -668,
+        146,
+        2253
+      ],
+      [
+        -668,
+        145,
+        2254
+      ],
+      [
+        -668,
+        145,
+        2255
+      ],
+      [
+        -668,
+        144,
+        2256
+      ],
+      [
+        -668,
+        144,
+        2257
+      ],
+      [
+        -668,
+        143,
+        2258
+      ],
+      [
+        -668,
+        143,
+        2259
+      ],
+      [
+        -668,
+        142,
+        2260
+      ],
+      [
+        -668,
+        142,
+        2261
+      ],
+      [
+        -668,
+        141,
+        2262
+      ]
+    ],
+    [
+      [
+        -667,
+        145,
+        2253
+      ],
+      [
+        -667,
+        145,
+        2254
+      ],
+      [
+        -667,
+        144,
+        2255
+      ],
+      [
+        -667,
+        144,
+        2256
+      ],
+      [
+        -667,
+        143,
+        2257
+      ],
+      [
+        -667,
+        143,
+        2258
+      ],
+      [
+        -667,
+        142,
+        2259
+      ],
+      [
+        -667,
+        142,
+        2260
+      ],
+      [
+        -667,
+        141,
+        2261
+      ],
+      [
+        -667,
+        141,
+        2262
+      ]
+    ],
+    [
+      [
+        -666,
+        145,
+        2253
+      ],
+      [
+        -666,
+        144,
+        2254
+      ],
+      [
+        -666,
+        144,
+        2255
+      ],
+      [
+        -666,
+        143,
+        2256
+      ],
+      [
+        -666,
+        143,
+        2257
+      ],
+      [
+        -666,
+        142,
+        2258
+      ],
+      [
+        -666,
+        142,
+        2259
+      ],
+      [
+        -666,
+        141,
+        2260
+      ],
+      [
+        -666,
+        141,
+        2261
+      ],
+      [
+        -666,
+        140,
+        2262
+      ]
+    ],
+    [
+      [
+        -665,
+        145,
+        2253
+      ],
+      [
+        -665,
+        144,
+        2254
+      ],
+      [
+        -665,
+        144,
+        2255
+      ],
+      [
+        -665,
+        143,
+        2256
+      ],
+      [
+        -665,
+        143,
+        2257
+      ],
+      [
+        -665,
+        142,
+        2258
+      ],
+      [
+        -665,
+        142,
+        2259
+      ],
+      [
+        -665,
+        141,
+        2260
+      ],
+      [
+        -665,
+        141,
+        2261
+      ],
+      [
+        -665,
+        140,
+        2262
+      ]
+    ]
+  ],
+  "globalRouteReview": {
+    "candidate": "26138fcd4b795c13fc9f1b1ba4c0520f87301289c43fca59289cd219c0857d3f",
+    "nativePlayer": false,
+    "progression": {
+      "articuno": {
+        "10": 5387,
+        "3": 1941,
+        "6": 3724
+      },
+      "moltres": {
+        "10": 6257,
+        "3": 2023,
+        "6": 4040
+      },
+      "zapdos": {
+        "10": 6247,
+        "3": 2076,
+        "6": 4080
+      }
+    },
+    "signedConnections": {
+      "blackglass_hoist": {
+        "oldBank": 1160,
+        "substrateBank": 1169
+      },
+      "clinker_lee": {
+        "oldBank": 778,
+        "substrateBank": 787
+      }
+    },
+    "twoDistancesEach": true,
+    "waypointsPreserved": 21
+  },
+  "host": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "installed": false,
+  "nativePacketsChanged": 2,
+  "nativePacketsPreserved": 585,
+  "nativePlayer": false,
+  "newBlocks": 677,
+  "newColumns": 52,
+  "offlineMojang": {
+    "chunks": 16309,
+    "dryBlocks": 45768095,
+    "regions": 55,
+    "sections": 33909
+  },
+  "originalVoxelMutations": 0,
+  "region": "region/r.-2.4.mca",
+  "schema": "origins/rhyolite-saddle-local-review/1",
+  "serverStarted": false,
+  "siblings": "526e44589aa5dcd57e1a6c8298f16fb4e11599c556d6bf3efb57ef25c9801f3d",
+  "sourceRegion": "c714025ac3873d4f5454e3eb479cd52533ebdb5894fbae13b3518fa5e77c59fb",
+  "sourceSeam": [
+    -42,
+    140,
+    "south",
+    -42,
+    141
+  ],
+  "stockEyeReview": {
+    "cropXZ": [
+      -680,
+      2241,
+      -654,
+      2276
+    ],
+    "images": {
+      "old-bank-north-after.png": {
+        "aim": [
+          -666.5,
+          144.3,
+          2255.5
+        ],
+        "eyes": [
+          -666.5,
+          142.62,
+          2262.5
+        ],
+        "feet": [
+          -667,
+          141,
+          2262
+        ],
+        "nativeFaces": 3476,
+        "sha256": "980d5dc44b4ca81c63055c8351550e69ef06334d962f01ffefadb32328067236",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "old-bank-north-before.png": {
+        "aim": [
+          -666.5,
+          144.3,
+          2255.5
+        ],
+        "eyes": [
+          -666.5,
+          142.62,
+          2262.5
+        ],
+        "feet": [
+          -667,
+          141,
+          2262
+        ],
+        "nativeFaces": 2988,
+        "sha256": "cc41bb0ec248c52da69c60c851dbc71f9caa67ee041c83743b3c56195abcd2d8",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "upper-bank-south-after.png": {
+        "aim": [
+          -666.5,
+          140,
+          2262.5
+        ],
+        "eyes": [
+          -666.5,
+          146.62,
+          2253.5
+        ],
+        "feet": [
+          -667,
+          145,
+          2253
+        ],
+        "nativeFaces": 3476,
+        "sha256": "f9ea577d2497d2739681fbc8cee1be9c0fd1d141561bd299dc61124b5ae250f7",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "upper-bank-south-before.png": {
+        "aim": [
+          -666.5,
+          140,
+          2262.5
+        ],
+        "eyes": [
+          -666.5,
+          146.62,
+          2253.5
+        ],
+        "feet": [
+          -667,
+          145,
+          2253
+        ],
+        "nativeFaces": 2988,
+        "sha256": "28fb3149c45c677c630d1da3e02139c5f92855973a17f765b830b3a626145bf5",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false,
+    "newRegion": "fee8af3dcd61442c16114fa095d85e31f2259b2f3627b123ba3ff93fef1da960",
+    "officialClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "oldRegion": "c714025ac3873d4f5454e3eb479cd52533ebdb5894fbae13b3518fa5e77c59fb",
+    "sameMatchedCamera": true
+  },
+  "substrate": "5bd3ecb106764be5ded388132850e2f3ecec9fbc11c4d2b8a39eedf440d5f32b",
+  "topSurface": {
+    "farNativePoint": [
+      -641,
+      129,
+      2224
+    ],
+    "farNativePointEdges": 64,
+    "newSideReachableLocalStances": 1392,
+    "oldBlackglassEdges": 1160,
+    "oldClinkerEdges": 778,
+    "reciprocalEdges": 9
+  },
+  "visualStatus": "review_only_visual_hold"
+}
