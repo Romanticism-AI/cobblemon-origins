@@ -130,3 +130,25 @@ and a distinct unapproved basin
 marker. It is generated from the exact V2 native terrain and verified
 footprint plus realm mask, not an artistic image. A separate Canvas/PNG
 test exercises its controls through a simulated DOM, not a real browser.
+
+## Three later fronts: one native comparison
+
+The current unmounted late-front comparison contains the separated
+Scoria V2 parent, Calving Basin (Articuno, 67,809 new columns), Thunderhead
+Lee Catchment (Zapdos, 88,385 new columns), and Ashfall Gauge (Moltres,
+1,157 structure voxels on previously authored columns). All three
+replacements originate from the same exact parent, modify disjoint
+region files and preserve every old voxel. Of 42 native regions, 39 are
+byte-identical to that parent. The exact full reader accepted 5,929
+chunks, 12,202 sections and 10,224,442 dry blocks.
+
+All 21 campaign waypoints are reachable. Only the two Zapdos routes
+to Thunderhead Array and Galespine Pasture become 20 edges shorter;
+all L3/L6 milestones and other realms' distances stay exact. The
+native top count is now 1,069,315: Articuno 360,275, Zapdos 359,698,
+Moltres 331,396 and neutral 17,946. Balance is closer (largest/smallest
+authored realm 1.0871), but the three reserved landmasses remain
+mostly unbuilt. Stock renders show recognizable glacial relief and
+continuity in what had been void, but repetitive faces and the
+architecture need further visual craft. All OFF/HOLD, never a
+replacement for the separately sealed historical world.

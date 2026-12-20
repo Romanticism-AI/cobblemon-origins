@@ -1,0 +1,112 @@
+{
+  "archive": "859b97c41372be29ab73f6408710dbeff1283d0bc967a8420c07406ad1a3caf7",
+  "authoredColumns": 88385,
+  "blocksAdded": 1295789,
+  "campaign": {
+    "changes": [
+      {
+        "name": "Thunderhead Array",
+        "new": 6247,
+        "old": 6267,
+        "realm": "zapdos"
+      },
+      {
+        "name": "Galespine Pasture",
+        "new": 5443,
+        "old": 5463,
+        "realm": "zapdos"
+      }
+    ],
+    "milestones": {
+      "articuno": {
+        "10": 5387,
+        "3": 1941,
+        "6": 3724
+      },
+      "moltres": {
+        "10": 6257,
+        "3": 2023,
+        "6": 4040
+      },
+      "zapdos": {
+        "10": 6247,
+        "3": 2076,
+        "6": 4080
+      }
+    },
+    "waypoints": 21
+  },
+  "catchmentOnlyStepsBetweenContacts": 204,
+  "changedRegion": "region/r.4.-1.mca",
+  "dampCoreColumns": 8645,
+  "deploymentAuthorized": false,
+  "feet": {
+    "leeClayReach": [
+      2331,
+      111,
+      -193
+    ],
+    "northRoad": [
+      2431,
+      120,
+      -328
+    ],
+    "southRoad": [
+      2468,
+      114,
+      -169
+    ],
+    "windbreakHighPoint": [
+      2229,
+      154,
+      -254
+    ]
+  },
+  "floorMaterials": {
+    "andesite": 14272,
+    "clay": 4894,
+    "moss_block": 52387,
+    "tuff": 16832
+  },
+  "fluids": false,
+  "historicalTwelveFieldsCompatible": false,
+  "legacyDeflectorAboveGroundBlocks": 224,
+  "literalUntouchedPackets": 109,
+  "newRegion": "7f1ada95635c9d3c964ea4ebf9bd201184a506ffd538b6e6eeee2ebb63d49484",
+  "newShortestStepsBetweenContacts": 196,
+  "officialOfflineReader": {
+    "chunks": 5636,
+    "dryBlocks": 8972917,
+    "sections": 11375,
+    "version": "Mojang Java 1.21.1"
+  },
+  "oldColumnChanges": 0,
+  "oldDryRoadStepsBetweenContacts": 212,
+  "oldRegion": "d70e7bf66621eed1e12b3a590981d69a451d2b9f4fecec4bc01060fb7786acfc",
+  "parent": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "pathStepsToClay": [
+    235,
+    161
+  ],
+  "population": false,
+  "reachableColumns": 87903,
+  "resourcePlacements": false,
+  "runtimeVerified": false,
+  "shelteredSpruceTrees": 41,
+  "stockRayReview": {
+    "clientScreenshot": false,
+    "imageSha256": "78822b4aa51106110ec6efbfed2ff14725e3b566f9076f89c83d6a2b08e141ab",
+    "northMouth": [
+      0.0255,
+      0.7897
+    ],
+    "protectedHistoricalInputRestored": false,
+    "southMouth": [
+      0.0,
+      0.8079
+    ],
+    "status": "HOLD: uniform clay wall and deflector not legible on normal approaches"
+  },
+  "unchangedRegions": 41,
+  "visualApproval": false
+}

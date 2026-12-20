@@ -5,6 +5,9 @@ on:
     branches: [work/origins-world-zero]
     paths:
       - 'world-zero/continental/rimecross_valley.py'
+      - 'world-zero/continental/calving_basin.py'
+      - 'world-zero/zapdos/thunderhead_lee_catchment.py'
+      - 'world-zero/zapdos/test_thunderhead_lee_catchment.py'
       - 'world-zero/continental/fulgar_floodplain_reach.py'
       - 'world-zero/continental/lower_articuno_saddle.py'
       - 'world-zero/moltres/ashford_runout.py'
@@ -16,6 +19,8 @@ on:
       - 'world-zero/qa/compose_landscape_review.py'
       - 'world-zero/qa/compare_landscape_routes.py'
       - 'world-zero/qa/compare_scoria_landscape_routes.py'
+      - 'world-zero/qa/compose_three_realm_fronts.py'
+      - 'world-zero/qa/compare_three_realm_fronts.py'
       - 'world-zero/qa/extend_landscape_scoria.py'
       - 'world-zero/qa/realm_footprint.py'
       - 'world-zero/qa/reconcile_landscape_history.py'
@@ -35,7 +40,7 @@ permissions:
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -95,6 +100,17 @@ jobs:
           python3 -B world-zero/qa/compare_scoria_landscape_routes.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Combined-Route-Review.json" "$B/release/Extended-Scoria-Material-V2-Routes.json" --material-v2
           python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$M" --exact-scoria-material-review > "$B/release/Extended-Scoria-Material-V2-Footprint.json"
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Extended-Scoria-Material-V2-History-Preflight.json"
+          LATE="$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip"
+          python3 -B world-zero/continental/calving_basin.py "$LATE" "$M" "$B/calving-basin.zip" --codec-zip "$B/calving-codec.zip"
+          echo "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d  $B/calving-basin.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/calving-codec.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Calving-Decode.txt"
+          python3 -B world-zero/zapdos/thunderhead_lee_catchment.py --geometry "$LATE" --mask-path "$M" --out "$B/thunderhead-lee.zip" --proof "$B/release/Thunderhead-Lee-Source.json"
+          python3 -B world-zero/zapdos/test_thunderhead_lee_catchment.py --geometry "$LATE" --mask "$M" --routes "$B/release/Extended-Scoria-Material-V2-Routes.json" --receipt world-zero/qa/evidence/Thunderhead-Lee-Catchment-Offline.json
+          python3 -B world-zero/qa/compose_three_realm_fronts.py --parent "$LATE" --calving "$B/calving-basin.zip" --thunderhead "$B/thunderhead-lee.zip" --gauge "$B/release/Ashfall-Gauge-Ruin-DO-NOT-INSTALL.zip" --out "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" > "$B/release/Late-Three-Realm-Composition.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Late-Three-Realm-Decode.txt"
+          python3 -B world-zero/qa/compare_three_realm_fronts.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$B/release/Extended-Scoria-Material-V2-Routes.json" "$B/release/Late-Three-Realm-Routes.json"
+          python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$M" --exact-late-fronts > "$B/release/Late-Three-Realm-Footprint.json"
+          python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Late-Three-Realm-History.json"
           python3 -B world-zero/qa/build_combined_exploration.py --regions "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --route-proof "$B/release/Combined-Route-Review.json" --landmarks "$B/landmarks/Canonical-Landmarks-Manifest.json" --server-jar "$B/pinned.jar" --out "$B/release/ORIGINS-Combined-Terrain-Inspection-Java-1.21.1.zip"
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"

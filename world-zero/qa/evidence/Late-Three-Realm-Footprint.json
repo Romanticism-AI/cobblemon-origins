@@ -1,0 +1,62 @@
+{
+  "schema": "origins/realm-native-footprint/1",
+  "archive_sha256": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "geometry_sha256": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "reserve_mask_sha256": "7c98557263b003b069171d5923f07ac39300d8725d710da63dd6f4cd78b2ea2c",
+  "native_chunks": 5929,
+  "realm_fields": {
+    "articuno": {
+      "reserved_cells": 6974016,
+      "authored_columns": 360275,
+      "exposed_full_cube_columns": 325647,
+      "unbuilt_reserved_cells": 6613741,
+      "fraction_of_realm_reserve_authored": 0.05166,
+      "authored_bbox_xz": [
+        -2135,
+        -2510,
+        -216,
+        -221
+      ],
+      "fill_of_authored_bbox": 0.08194
+    },
+    "zapdos": {
+      "reserved_cells": 6422752,
+      "authored_columns": 359698,
+      "exposed_full_cube_columns": 281785,
+      "unbuilt_reserved_cells": 6063054,
+      "fraction_of_realm_reserve_authored": 0.056004,
+      "authored_bbox_xz": [
+        224,
+        -1027,
+        2525,
+        955
+      ],
+      "fill_of_authored_bbox": 0.078797
+    },
+    "moltres": {
+      "reserved_cells": 7124544,
+      "authored_columns": 331396,
+      "exposed_full_cube_columns": 314562,
+      "unbuilt_reserved_cells": 6793148,
+      "fraction_of_realm_reserve_authored": 0.046515,
+      "authored_bbox_xz": [
+        -2101,
+        295,
+        210,
+        2578
+      ],
+      "fill_of_authored_bbox": 0.062757
+    }
+  },
+  "neutral_or_unreserved_columns": 17946,
+  "authored_largest_to_smallest": 1.08714,
+  "reserved_largest_to_smallest": 1.10927,
+  "footprint_only_not_playable_area": true,
+  "not_certified": [
+    "reachability",
+    "environmental quality",
+    "travel time",
+    "combat",
+    "client rendering"
+  ]
+}

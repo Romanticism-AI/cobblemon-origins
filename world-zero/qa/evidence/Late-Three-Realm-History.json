@@ -1,0 +1,41 @@
+{
+  "schema": "origins/landscape-history-preflight/1",
+  "base": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "candidate": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "history": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "broadChangedRegions": [
+    "region/r.-2.-1.mca",
+    "region/r.-2.1.mca",
+    "region/r.-3.1.mca",
+    "region/r.-4.-2.mca",
+    "region/r.-4.-4.mca",
+    "region/r.-4.1.mca",
+    "region/r.3.1.mca",
+    "region/r.4.-1.mca",
+    "region/r.4.1.mca"
+  ],
+  "sealedHistoricalChangedRegions": [
+    "region/r.-2.1.mca",
+    "region/r.-2.4.mca",
+    "region/r.-3.-2.mca",
+    "region/r.-3.4.mca",
+    "region/r.-4.-2.mca",
+    "region/r.-4.-3.mca",
+    "region/r.1.0.mca",
+    "region/r.1.1.mca",
+    "region/r.4.-1.mca",
+    "region/r.4.-2.mca"
+  ],
+  "definiteSharedRegion": [
+    "region/r.-2.1.mca",
+    "region/r.-4.-2.mca",
+    "region/r.4.-1.mca"
+  ],
+  "historicalBeforeHashDiffersFromBase": [
+    "region/r.-2.1.mca",
+    "region/r.4.-2.mca"
+  ],
+  "historicalArchiveRead": false,
+  "mergePermitted": false,
+  "runtimeVerified": false
+}

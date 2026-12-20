@@ -1,0 +1,137 @@
+{
+  "archiveSha256": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d",
+  "archiveSource": "46eb862fe1d49961944d3a7fad944d9139a51bd64da01fae2e6be5a9cddc6a95",
+  "byRidgeAndReturnLoopEdges": 360,
+  "cameras": {
+    "icewash-toward-headwall": {
+      "aim": [
+        -1882.5,
+        111,
+        -1859.5
+      ],
+      "eyes": [
+        -1867.5,
+        111.62,
+        -1840.5
+      ],
+      "feet": [
+        -1868,
+        110,
+        -1841
+      ],
+      "firstHit": [
+        -1876,
+        111,
+        -1851
+      ],
+      "material": "andesite"
+    },
+    "ridge-over-calving-basin": {
+      "aim": [
+        -1935.5,
+        121,
+        -1870.5
+      ],
+      "eyes": [
+        -1754.5,
+        139.62,
+        -1829.5
+      ],
+      "feet": [
+        -1755,
+        138,
+        -1830
+      ],
+      "firstHit": [
+        -1819,
+        132,
+        -1845
+      ],
+      "material": "stone"
+    },
+    "talus-above-ice": {
+      "aim": [
+        -1905.5,
+        117,
+        -1822.5
+      ],
+      "eyes": [
+        -1846.5,
+        144.62,
+        -1873.5
+      ],
+      "feet": [
+        -1847,
+        143,
+        -1874
+      ],
+      "firstHit": [
+        -1900,
+        119,
+        -1829
+      ],
+      "material": "cobblestone"
+    }
+  },
+  "candidateRegion": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+  "changedChunks": 300,
+  "crossings": [
+    [
+      [
+        -1755,
+        138,
+        -1830
+      ],
+      [
+        -1756,
+        138,
+        -1830
+      ]
+    ]
+  ],
+  "exactRebuild": true,
+  "groundHeight": [
+    107,
+    196
+  ],
+  "installed": false,
+  "nativeClient": false,
+  "newBlocks": 1250368,
+  "newColumns": 67809,
+  "notes": "Stock-texture studio images are not native client captures. No server, EULA, activation, production install, reward, harvest, or spawns.",
+  "officialReadback": {
+    "dryBlocks": 1501718,
+    "nativeChunks": 496,
+    "sections": 1262,
+    "serverLaunch": false
+  },
+  "oldRimFromApproachSteps": 259,
+  "preservedChunks": 196,
+  "priorStances": 32671,
+  "reachableDryGround": 67795,
+  "reviewStatus": "review_only_visual_hold",
+  "schema": "origins/calving-basin-offline/1",
+  "serverStarted": false,
+  "sourceRegion": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+  "stockEyeReview": {
+    "clientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "icewash-toward-headwall-after.png": "b023c974053979bda4c8276ff86aa5cf4f1e29bb391dbe1bd6ef7c73af661a93",
+      "ridge-over-calving-basin-after.png": "f23921c567fb7f1612e111a5a68cd1df15fa8bdf7e385e38287d24aadea5d7ea",
+      "ridge-over-calving-basin-before.png": "52e6f30d51a5607eeca11af2dd45097c6847538148430b516bf785c7a6ccc1d1",
+      "talus-above-ice-after.png": "39d658043dd5fcc157a3b84ef5c895036d961f141abb3ada0b6b168b03071af1"
+    }
+  },
+  "surfacePalette": {
+    "andesite": 5023,
+    "blue_ice": 472,
+    "calcite": 7458,
+    "cobblestone": 4327,
+    "moss_block": 6048,
+    "packed_ice": 925,
+    "snow_block": 12719,
+    "stone": 5491,
+    "tuff": 25346
+  },
+  "visualReview": "Broad silhouette, visibly separated crest and blue-ice drainage, readable low passage. The far face still shows repetitive voxel terraces, so this remains for review only."
+}
