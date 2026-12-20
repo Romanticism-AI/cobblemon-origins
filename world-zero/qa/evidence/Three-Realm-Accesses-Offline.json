@@ -1,0 +1,42 @@
+{
+  "chunks": 16309,
+  "combinedAuthoredColumns": 3608254,
+  "dryBlocks": 45769537,
+  "geometryOnly": true,
+  "newColumns": 155,
+  "newVoxels": 2119,
+  "officialOfflineMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 16,309 chunks, 33,911 sections and 45,769,537 dry blocks.",
+  "oldAuthoredColumns": 1069315,
+  "realms": {
+    "articuno": {
+      "newColumns": 70,
+      "newVoxels": 980,
+      "region": "region/r.-4.-4.mca",
+      "sha256": "5bbc6a33c5408a4d4bf99436436f5ab2b5bcdf099259ad3a74e8d5e23aa8aebb",
+      "source": "b52e5629fd9c324d354edeaa5705c6afa5979099db0d0710f9ab2bc0989d1359"
+    },
+    "moltres": {
+      "newColumns": 52,
+      "newVoxels": 677,
+      "region": "region/r.-2.4.mca",
+      "sha256": "fee8af3dcd61442c16114fa095d85e31f2259b2f3627b123ba3ff93fef1da960",
+      "source": "26138fcd4b795c13fc9f1b1ba4c0520f87301289c43fca59289cd219c0857d3f"
+    },
+    "zapdos": {
+      "newColumns": 33,
+      "newVoxels": 462,
+      "region": "region/r.4.-2.mca",
+      "sha256": "90b7cf24eec3df91a8ce662214d0e1a4f8204cbbb006311ddc80a83d58c0fd7e",
+      "source": "144e073490947cb3201c1aead6144bacbcf89ab35c53e789961aa91a576a0657"
+    }
+  },
+  "routeProof": {
+    "exactDistances": 42,
+    "nativePlayer": false,
+    "newColumns": 2538939,
+    "waypoints": 21
+  },
+  "sha256": "9c92ff138be8f53ef6c458b08ecd61a4ead00ec43067d2c323bfe422029fa5ee",
+  "unchangedRegions": 52,
+  "visualApproval": false
+}

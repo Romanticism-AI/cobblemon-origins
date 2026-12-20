@@ -1,0 +1,39 @@
+{
+  "schema": "origins/rhyolite-complete-substrate-top-components/1",
+  "substrate": "526e44589aa5dcd57e1a6c8298f16fb4e11599c556d6bf3efb57ef25c9801f3d",
+  "parent": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "saddle": "50c1570c8e064bcf18d9bd6272a3baa91e812661cba50d15ffcea7b6f21b1ac7",
+  "detachedColumns": 855477,
+  "componentCount": 1,
+  "largestComponents": [
+    {
+      "topColumns": 855477,
+      "boundsXZ": [
+        -1130,
+        1520,
+        289,
+        2459
+      ]
+    }
+  ],
+  "activatedComponents": [
+    {
+      "topColumns": 855477,
+      "boundsXZ": [
+        -1130,
+        1520,
+        289,
+        2459
+      ]
+    }
+  ],
+  "sampleContacts": [
+    [
+      -688,
+      2224
+    ]
+  ],
+  "reachableViaSaddle": 855477,
+  "includesLargest": true,
+  "nativePlayer": false
+}

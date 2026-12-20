@@ -34,6 +34,36 @@ All named optional gameplay probes remain explicitly OFF by default.
   Creative inspection save is deliberately devoid of MMO runtime.
   The overview still shows mostly unbuilt terrain between major routes.
 
+### Larger exact terrain substrate (separate review lineage)
+
+The matched dry native substrate increases the late three-realm comparison
+from 1,069,315 to 3,608,099 authored columns. Articuno 1,236,216;
+Zapdos 1,167,064; Moltres 1,186,873; neutral 17,946. These counts include
+unfinished and still-detached substrate, not playable-map coverage. The
+exact 55-region Mojang codec readback preserves 5,929 previous chunk
+packets; the separate graded connections add only previously empty cells.
+See [detached realm submissions](continental/DETACHED_REALM_SUBSTRATES.md),
+[Iceglass](continental/ICEGLASS_MORAINE_SILL.md) and
+[Rhyolite](continental/RHYOLITE_SADDLE.md). The root verified the
+Zapdos Galespine connection to 806,933 of its 807,366 newly added top
+columns; the Articuno Iceglass sill opens 656,837 of 875,941. The full
+[three-access union](continental/THREE_REALM_ACCESSES.md) preserved all 42 signed distances;
+Moltres Rhyolite connects all 855,477 new top columns.
+These dry-support graphs are not native client walks, nor is this land
+approved for play. Multiple stock eye studies reject uniform cut banks.
+
+The [Gustbreak repeatable population candidate](wildlife/native/gustbreak/GUSTBREAK_POPULATION.md)
+has actual durable crash-recovery tests for reservation, identity and
+retirement clocks for its two signed species. The policy remains closed and
+unregistered: an authorized native host and actual spawn, aggression, capture
+and recovery playtests are indispensable. The
+[manual cloth review](art/CLOTH_INVENTORY_REVIEW_V3.md) improves two
+32px inventory shapes without changing any resource-pack selectors. The [drop identity registry](wildlife/DROP_ITEM_REGISTRY.md)
+now has 153 native codec-roundtripped descriptors; 13 species remain
+proposal-only. [Three signature recipe plans](economy/OPTIONAL-SIGNATURE-RECIPES.md)
+use exact registry keys and offer common-only or rare substitution without
+gating progression. Settlement and actual equipment remain unimplemented.
+
 ### Current integration checks
 
 - The dormant encounter scheduler now rejects level 6 and level 10 entry

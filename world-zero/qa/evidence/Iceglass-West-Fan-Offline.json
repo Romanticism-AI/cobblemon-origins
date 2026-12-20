@@ -1,0 +1,134 @@
+{
+  "geometry": {
+    "archive": "5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6",
+    "changedRegion": "region/r.-4.-4.mca",
+    "deploymentAuthorized": false,
+    "dryBlocks": 45769027,
+    "firstSillPacketsPreserved": 2,
+    "laneEndpoints": [
+      [
+        [
+          -1614,
+          121,
+          -1903
+        ],
+        [
+          -1614,
+          123,
+          -1907
+        ]
+      ],
+      [
+        [
+          -1613,
+          121,
+          -1903
+        ],
+        [
+          -1613,
+          123,
+          -1907
+        ]
+      ],
+      [
+        [
+          -1612,
+          121,
+          -1902
+        ],
+        [
+          -1612,
+          123,
+          -1907
+        ]
+      ],
+      [
+        [
+          -1611,
+          121,
+          -1902
+        ],
+        [
+          -1611,
+          123,
+          -1907
+        ]
+      ],
+      [
+        [
+          -1610,
+          121,
+          -1902
+        ],
+        [
+          -1610,
+          123,
+          -1907
+        ]
+      ]
+    ],
+    "nativeChunks": 16309,
+    "newColumns": 51,
+    "newRegion": "8bf35a28b4229292ed97c78cd63369461afa424581a9ff2d4c586891dc27a06e",
+    "newVoxels": 629,
+    "oldOccupiedVoxelsChanged": 0,
+    "oldRegion": "5bbc6a33c5408a4d4bf99436436f5ab2b5bcdf099259ad3a74e8d5e23aa8aebb",
+    "parentFirstSill": "b52e5629fd9c324d354edeaa5705c6afa5979099db0d0710f9ab2bc0989d1359",
+    "preservedLateReview": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+    "runtimeVerified": false,
+    "shoulderColumns": 33,
+    "touchedChunks": 4,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "officialOfflineNative": {
+    "chunks": 16309,
+    "codec": "Mojang Java 1.21.1",
+    "dryBlocks": 45769027,
+    "regions": 55,
+    "sections": 33909
+  },
+  "replayTestsPassed": 3,
+  "routes": {
+    "archive": "5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6",
+    "auditedCampaignWaypoints": 21,
+    "changedCampaignWaypoints": [],
+    "firstComponentColumns": 656837,
+    "iceglassToFirstLandingEdges": 291,
+    "iceglassToFirstOldLipEdges": 276,
+    "iceglassToWestLandingEdges": 257,
+    "iceglassToWestOldLipEdges": 252,
+    "reachableArticunoSubstrateTopColumns": 868014,
+    "reachableSubstrateAndNewTieStances": 868135,
+    "remainingDetachedOrSteep": 7927,
+    "runtimeVerified": false,
+    "secondComponentColumns": 211177,
+    "substrateTopColumnTotal": 875941,
+    "topGraphOnly": true,
+    "visualApproval": false,
+    "westAddedStancesReachable": 51,
+    "westFarthestNewStanceEdges": 9,
+    "westLaneEdges": [
+      4,
+      4,
+      5,
+      5,
+      5
+    ]
+  },
+  "stockEyes": {
+    "beforeAfterGroundVisibleRays": {
+      "oldApproach": [
+        0.6112,
+        0.6324
+      ],
+      "substrateLanding": [
+        0.9924,
+        0.9924
+      ]
+    },
+    "clientScreenshot": false,
+    "sha256": "30bafb839fba9cfe8f5d7e1824648bde4060fb1d36602527a463b7b45302d8ad",
+    "visualHold": "chalk/tuff fan seats into retained approach but the far return remains visually understated under the substrate cut"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "activeEncounters": false,
+  "addedVoxels": 484,
+  "bed": [
+    -652,
+    135,
+    2231
+  ],
+  "candidateRegion": "2f4c33a73e9ffa5f408bb790d1e4e7b94bbbc5e9e3549a1438d88196d0229f55",
+  "candidateZIP": "fd91a550b7f833b32dcdf0c3ca5c2ff6c8648e80ff1c1d2b815b597b06695c02",
+  "classApproval": "agent_reviewed",
+  "eyeDistance": 6.882,
+  "eyeRay": [
+    [
+      -651,
+      138,
+      2237
+    ],
+    [
+      -651,
+      138,
+      2236
+    ],
+    [
+      -651,
+      137,
+      2236
+    ],
+    [
+      -651,
+      137,
+      2235
+    ],
+    [
+      -651,
+      137,
+      2234
+    ],
+    [
+      -652,
+      137,
+      2234
+    ],
+    [
+      -652,
+      136,
+      2234
+    ],
+    [
+      -652,
+      136,
+      2233
+    ],
+    [
+      -652,
+      136,
+      2232
+    ],
+    [
+      -652,
+      135,
+      2232
+    ],
+    [
+      -652,
+      135,
+      2231
+    ]
+  ],
+  "form": "base Fire, not Alola",
+  "fromSaddleDryEdges": 32,
+  "installed": false,
+  "level": 7,
+  "levelApproved": false,
+  "nativePlaytest": false,
+  "newBoss": false,
+  "newColumns": 103,
+  "newReward": false,
+  "officialReadback": {
+    "dryBlocks": 1693164,
+    "nativeChunks": 587,
+    "sections": 1246
+  },
+  "region": "region/r.-2.4.mca",
+  "retreat": [
+    [
+      -651,
+      137,
+      2237
+    ],
+    [
+      -650,
+      137,
+      2237
+    ],
+    [
+      -649,
+      137,
+      2237
+    ],
+    [
+      -648,
+      137,
+      2237
+    ],
+    [
+      -647,
+      136,
+      2237
+    ],
+    [
+      -647,
+      137,
+      2238
+    ],
+    [
+      -646,
+      137,
+      2238
+    ],
+    [
+      -645,
+      138,
+      2238
+    ],
+    [
+      -644,
+      138,
+      2238
+    ]
+  ],
+  "retreatCover": [
+    -645,
+    138,
+    2237
+  ],
+  "retreatEdges": 8,
+  "schema": "origins/embercrust-lee-habitat/1",
+  "sourceArchive": "50c1570c8e064bcf18d9bd6272a3baa91e812661cba50d15ffcea7b6f21b1ac7",
+  "sourceRegion": "fee8af3dcd61442c16114fa095d85e31f2259b2f3627b123ba3ff93fef1da960",
+  "species": "Vulpix",
+  "stand": [
+    -651,
+    137,
+    2237
+  ],
+  "stockEyeReview": {
+    "cropXZ": [
+      -675,
+      2224,
+      -641,
+      2251
+    ],
+    "images": {
+      "approach-look-after.png": {
+        "aim": [
+          -651.5,
+          135.9,
+          2231.5
+        ],
+        "eyes": [
+          -650.5,
+          138.62,
+          2237.5
+        ],
+        "feet": [
+          -651,
+          137,
+          2237
+        ],
+        "nativeFaces": 4093,
+        "sha256": "669e26243ecb30e25051dbdb581384c284099851d2e9f42b543ab255819a572c",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "approach-look-before.png": {
+        "aim": [
+          -651.5,
+          135.9,
+          2231.5
+        ],
+        "eyes": [
+          -650.5,
+          138.62,
+          2237.5
+        ],
+        "feet": [
+          -651,
+          137,
+          2237
+        ],
+        "nativeFaces": 3505,
+        "sha256": "b3509b56f18519cb551f3cf38878f6ea55ce709acf64e8d11565e45f59a3c117",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb"
+        }
+      },
+      "retreat-look-back-after.png": {
+        "aim": [
+          -651.5,
+          135.9,
+          2231.5
+        ],
+        "eyes": [
+          -643.5,
+          139.62,
+          2238.5
+        ],
+        "feet": [
+          -644,
+          138,
+          2238
+        ],
+        "nativeFaces": 4093,
+        "sha256": "18a36fb2feaddfbfa532b4d3f32f245e164515e863990eb02cb87510ba356d7a",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "retreat-look-back-before.png": {
+        "aim": [
+          -651.5,
+          135.9,
+          2231.5
+        ],
+        "eyes": [
+          -643.5,
+          139.62,
+          2238.5
+        ],
+        "feet": [
+          -644,
+          138,
+          2238
+        ],
+        "nativeFaces": 3505,
+        "sha256": "9776d37146c1261a2a4fc1a0349e66b862802e3e13c167971dcf67993120aafa",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb"
+        }
+      },
+      "scree-context-after.png": {
+        "aim": [
+          -651.5,
+          137.5,
+          2231.5
+        ],
+        "eyes": [
+          -656.5,
+          141.62,
+          2240.5
+        ],
+        "feet": [
+          -657,
+          140,
+          2240
+        ],
+        "nativeFaces": 4093,
+        "sha256": "b524d888eec95d81f52c8bd708dcd6e8472126f8384a3e2f83180cc8cd94f56e",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "scree-context-before.png": {
+        "aim": [
+          -651.5,
+          137.5,
+          2231.5
+        ],
+        "eyes": [
+          -656.5,
+          141.62,
+          2240.5
+        ],
+        "feet": [
+          -657,
+          140,
+          2240
+        ],
+        "nativeFaces": 3505,
+        "sha256": "90114e48049ae918f318f186635998170e62558aa7a0f3bf9b351738dda58c37",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb"
+        }
+      }
+    },
+    "nativeClient": false,
+    "newRegion": "2f4c33a73e9ffa5f408bb790d1e4e7b94bbbc5e9e3549a1438d88196d0229f55",
+    "officialClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "oldRegion": "fee8af3dcd61442c16114fa095d85e31f2259b2f3627b123ba3ff93fef1da960",
+    "sameMatchedCamera": true
+  },
+  "visualNotes": "Reads as a shallow volcanic den distinct from the unbuilt slope. Crown still has abrupt block transitions and the interior is dark at stock studio exposure.",
+  "visualStatus": "review_only_visual_hold"
+}

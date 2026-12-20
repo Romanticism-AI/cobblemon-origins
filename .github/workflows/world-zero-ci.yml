@@ -31,6 +31,19 @@ jobs:
           javac -Werror -Xlint:all -proc:none -source 21 -target 21 -d "$classes" \
             "$scope"/{RootBondPolicy,TideSlidePolicy,TideSlideExpiryTest}.java
           java -ea -cp "$classes" origins.partybond.root.TideSlideExpiryTest
+      - name: Verify crash-safe Gustbreak population intent and manual cloth art
+        run: |
+          scope=world-zero/wildlife/native/gustbreak
+          classes="$RUNNER_TEMP/origins-gustbreak-population"
+          mkdir -p "$classes"
+          javac -Werror -Xlint:all -proc:none -source 21 -target 21 -d "$classes" \
+            "$scope"/{GustbreakPopulation,GustbreakPopulationTest,GustbreakPopulationJournal,GustbreakPopulationJournalTest}.java
+          java -ea -cp "$classes" origins.gustbreak.GustbreakPopulationTest
+          java -ea -cp "$classes" origins.gustbreak.GustbreakPopulationJournalTest
+          python3 -B world-zero/art/test_cloth_inventory_review_v3.py
+          python3 -B world-zero/continental/test_compose_realm_accesses.py
+          python3 -B world-zero/qa/test_compact_realm_access_routes.py
+          python3 -B world-zero/wildlife/test_drop_item_registry.py
       - name: Parse optional workshop and conservation rules in Minecraft 1.21.1
         timeout-minutes: 4
         run: |
@@ -403,6 +416,11 @@ jobs:
             --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
             --evidence-root world-zero/build \
             --region-proof world-zero/build/regions/Region-Preview-Verification.json
+          runtime=world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
+          ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/wildlife/test_drop_item_registry.py
+          ORIGINS_STAGE_II="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/economy/test_signature_recipes.py -v
+          python3 -B world-zero/wildlife/drop_item_registry.py --catalog "$RUNNER_TEMP/stage-ii.json" --runtime "$runtime" --out "$RUNNER_TEMP/Drop-Item-Registry.json"
+          python3 -B world-zero/qa/verify_drop_item_codec.py "$RUNNER_TEMP/Drop-Item-Registry.json" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           node world-zero/combat/test_canonical_class.mjs "$RUNNER_TEMP/stage-ii.json" \
             world-zero/build/canonical-runtime/Canonical-Arrival-Proof.json
           ORIGINS_CANONICAL_ROOT=world-zero/build python3 -B world-zero/test_canonical_repair_kit.py
