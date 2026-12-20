@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
 WORLD=HERE.parents[1]
+SOURCES=tuple(HERE/name for name in ('NativeEquipmentEvidence.java','NativeEquipmentEvidenceTest.java','NativeGearGenesisEvidence.java'))
 sys.path.insert(0,str(WORLD/'fishing'/'native'/'settlement'))
 from compile_rebuilt_reference import REMAPPER,PINS
 
@@ -62,7 +63,7 @@ def official_fixture(root,out,official,intermediary,libraries,java):
         check(len(members[n])==1,'ambiguous official fixture mapping: '+n)
         return next(iter(members[n]))
     sources=[]
-    for raw in sorted(HERE.glob('*.java')):
+    for raw in SOURCES:
         text=re.sub(r'^(?:package origins\.equipment;|import net\.minecraft\.[^;]+;)\n','',
                     raw.read_text(),flags=re.M)
         mapped=re.sub(r'\bclass_\d+(?:\.class_\d+)?\b|\b(?:method|field|comp)_\d+\b',exact,text)
@@ -80,7 +81,7 @@ def official_fixture(root,out,official,intermediary,libraries,java):
         officialInnerSha256=sha(official),nativeCodecFixture=True,realClientObserved=False,
         inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,
         startedMinecraftServer=False,closedUnlessReviewed=True,
-        source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))})
+        source={p.name:sha(p) for p in SOURCES})
 
 
 def verify(inputs,rift,java,official_names=False):
@@ -120,7 +121,7 @@ def verify(inputs,rift,java,official_names=False):
         runtime=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile',
             '-source','21','-target','21','-cp',cp(runtime),'-d',str(out),
-            *map(str,sorted(HERE.glob('*.java')))],cwd=root,check=True,timeout=45)
+            *map(str,SOURCES)],cwd=root,check=True,timeout=45)
         view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
             'origins.equipment.NativeEquipmentEvidence'],cwd=root,text=True,timeout=40)
         for call in ('method_57824:', 'method_57461:', 'method_25926:',
@@ -133,7 +134,7 @@ def verify(inputs,rift,java,official_names=False):
             cwd=root,text=True,timeout=70)
         check('Pinned equipment ItemStack exact custody evidence controls passed' in result,'missing native codec test receipt')
         return dict(schema='origins/native-equipment-evidence/1',referenceSha256=sha(runtime),legacyRiftRingSha256=sha(rift),
-            source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
+            source={p.name:sha(p) for p in SOURCES},
             nativeCodecFixture=True,realClientObserved=False,inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 

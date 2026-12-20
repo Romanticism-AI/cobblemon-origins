@@ -1,0 +1,51 @@
+{
+  "id": "F020",
+  "name": "Floebraid Mantle",
+  "rows": [
+    "................",
+    "................",
+    ".......DDD......",
+    "......DGGGLd....",
+    "......DGssLd....",
+    "...DDDGLssLDD...",
+    "..DGGGLGcLGgLD..",
+    ".DGGLGccQGGLbbD.",
+    ".DGLggcQGGLbbbd.",
+    ".DGLccgQLbDDDD..",
+    "..DGGsgQbd......",
+    "..DgsQsLbd......",
+    "..DgGcGLbD......",
+    "...DGGbbbD......",
+    "....DDDDD.......",
+    "................"
+  ],
+  "palette": {
+    "D": "374452",
+    "d": "293740",
+    "G": "668a9b",
+    "L": "92b3bd",
+    "s": "3f5e72",
+    "c": "5c7786",
+    "b": "445a70",
+    "q": "b6af8d",
+    "Q": "c8c5aa",
+    "g": "557484"
+  },
+  "pixels": 114,
+  "components": [
+    114
+  ],
+  "bbox": [
+    1,
+    2,
+    15,
+    15
+  ],
+  "rgbaSha256": "88a9b4e590f42cc44bfb770bb24052387e9b229324b19fbaea1c4100843b20de",
+  "species": "Seel",
+  "role": "Priest",
+  "realm": "Articuno",
+  "slot": "Chest",
+  "ability": "Rescue Line",
+  "design": "Salt-blue sailcloth hood with dark internal opening, one short broad shoulder cape, shifted long folding apron, weighted off-white cord. At 1× can read cloak or folded clothing; don't imply 3D armor or fringing not shown."
+}

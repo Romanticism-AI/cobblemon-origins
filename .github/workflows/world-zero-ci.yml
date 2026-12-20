@@ -426,6 +426,7 @@ jobs:
           runtime=world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
           ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/wildlife/test_drop_item_registry.py
           ORIGINS_STAGE_II="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/economy/test_signature_recipes.py -v
+          ORIGINS_STAGE_II="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/economy/test_regional_signature_review.py -v
           python3 -B world-zero/wildlife/drop_item_registry.py --catalog "$RUNNER_TEMP/stage-ii.json" --runtime "$runtime" --out "$RUNNER_TEMP/Drop-Item-Registry.json"
           python3 -B world-zero/qa/verify_drop_item_codec.py "$RUNNER_TEMP/Drop-Item-Registry.json" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           python3 -B world-zero/qa/verify_synthetic_drop_persistence.py --catalog "$RUNNER_TEMP/stage-ii.json" --runtime "$runtime" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"

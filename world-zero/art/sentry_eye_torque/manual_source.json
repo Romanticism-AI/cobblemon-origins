@@ -1,0 +1,48 @@
+{
+  "id": "F041",
+  "name": "Sentry Eye Torque",
+  "rows": [
+    "................",
+    "................",
+    "................",
+    ".......d.dd.....",
+    "....DDLd.dLDD...",
+    "...DLG.....GLD..",
+    "..DLG.......GLD.",
+    "..DLG.......GLD.",
+    "..DGG.......GGD.",
+    "..DGGD.....DGGD.",
+    "...DGGDBBDGGD...",
+    "....DGLcbLGD....",
+    ".....LccbcL.....",
+    ".....DLccLD.....",
+    "......DDDD......",
+    "................"
+  ],
+  "palette": {
+    "D": "35313d",
+    "d": "4a4656",
+    "L": "c7c6bf",
+    "G": "727b86",
+    "c": "95939e",
+    "b": "433a4b",
+    "B": "5d5565"
+  },
+  "pixels": 77,
+  "components": [
+    77
+  ],
+  "bbox": [
+    2,
+    3,
+    15,
+    15
+  ],
+  "rgbaSha256": "6a673b1ce850b0c8d5d5b7f821d9e80ffab4092bb9a690ae314c18fafa0b073d",
+  "species": "Duskull",
+  "role": "Guardian",
+  "realm": "Zapdos",
+  "slot": "Necklace",
+  "ability": "Fixed Vow",
+  "art": "Matte cold iron torque with measured open collar ends and broad opaque slate stone in white metal border. The open ring stays visible in light and dark. Does not draw an iris, pupil, creature eye, or staged activation."
+}

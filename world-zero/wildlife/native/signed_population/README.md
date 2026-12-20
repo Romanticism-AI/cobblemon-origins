@@ -1,4 +1,4 @@
-# Signed native population one-shot: Rushwater Flats, Frostpine Hollow and Ember Scrape (OFF)
+# Signed native population one-shot: Rushwater Flats, Frostpine Hollow, Ember Scrape and Split-Ice Wash (OFF)
 
 The authored Zapdos bed is the existing **F059 Spearow, Lv2** private
 proposal at **(933, 70, 569)**. The exact reviewed native archive and
@@ -29,11 +29,22 @@ negative coexistence evidence, never an activation route. The
 [Ember offline receipt](../../../qa/evidence/Ember-Signed-Population-Offline.json)
 does not establish a native add, refuge response or live encounter.
 
+**Split-Ice Wash** is **F008 Bergmite, Lv6**, with the original level
+6–10 admitted-player boundary. Its pinned Calving Basin V3 archive,
+native region and included authoring proof identify the packed-ice
+bed **(-1870, 116, -1826)** and separate cobblestone stand
+**(-1864, 116, -1828)**. Before any add the provider rechecks the
+nine retreat treads, eight sight cells and original cover; it
+must not coexist with the dormant old `owcb_*` pilot. This is the
+user-approved root; Snowcap Terrace’s proposed F023 Snom still has
+no population provider. See [the offline receipt](../../../qa/evidence/Icewash-Signed-Population-Offline.json).
+
+
 
 This candidate uses a **separate signed-population v1 namespace**, not
 the Gustbreak journal. Its header pins deployment UUID, retained
-world UUID, site ID and exact archive, region, sparse terrain and
-catalog digests. It is explicitly provisioned only at a new
+world UUID, site ID and exact archive, region, authoring proof or
+sparse terrain, and catalog digests. It is explicitly provisioned only at a new
 owner-private local file. Exact locking, canonical checksummed rows,
 native-backed UUID pairing, and file/directory force acknowledgements
 preserve a single attempt across restart; a P or B is permanently
@@ -45,7 +56,7 @@ An independently admitted operator must provide the exact live
 private retained world and approved signed-site binding, a grounded
 issued Adventure participant in the exact site’s realm, on its original stand, a stable
 explicit opt-in on the actual encrypted native session, and the
-already-prepared original uncatchable Spearow, Level 3 Swinub or Level 2 Numel matching the selected site. Nothing here
+already-prepared original uncatchable Spearow, Level 3 Swinub, Level 2 Numel, or Level 6 Bergmite matching the selected site. Nothing here
 creates or finds a specimen. The native adapter validates the exact
 registered species/form and live unowned, unstored, nonbattle
 client-independent identity, full loaded site-specific material/air landing, absence
@@ -70,3 +81,24 @@ The [offline receipt](../../../qa/evidence/Rushwater-Signed-Population-Offline.j
 shows strict exact API compilation and physical archive checks,
 disk and restart tests, and closed refusal. No native insertion,
 registered event, player authentication or gameplay was observed.
+
+
+## Duplicate UUID and controller loss
+All four signed sites now require one independently attested
+owner-private directory and its fixed `origins-signed-identity-fence.v1`
+file for the same retained world and deployment. Provision only in an
+explicitly new, empty directory for a **fresh retained world**; do not
+point this adapter at an old deployment or try to rebuild a missing
+fence from a loaded-entity scan. Existing site V1 bytes are not migrated,
+changed or treated as evidence that the global scope was approved.
+
+The worker holds the exclusive identity fence lock and forces both
+UUIDs into it **before** site P, rejecting either UUID in either axis
+across all four sites. P/B status remains site-specific. The shared
+burn survives close, native entity unload, process restart and a crash
+between the burn and site P. There is no cleanup respawn or refund.
+Only an already queued exact native positive may finish B on close.
+No game-thread file access was added. The independent retained-world
+issuer must verify the exact same identity fence scope for all sites;
+this source does not supply that authority. Arbitrary other native
+spawners or forced outside file replacements are not covered.

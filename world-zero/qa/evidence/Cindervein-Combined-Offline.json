@@ -1,0 +1,30 @@
+{
+  "activeSpawn": false,
+  "actualEggPlaced": false,
+  "addedDryVoxels": 26482,
+  "archive": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 11,
+  "chunks": 16400,
+  "dryBlocks": 46220079,
+  "local": "f0d45d30351411f4fc07d7cab3261c2954eeb69ba343b80eca8bb48be0eaf66f",
+  "nativeChangedPacketsInheritedExactFromLocal": true,
+  "nativeClient": false,
+  "newChunks": 5,
+  "parent": "5c039fc6fd77101c0eea152ae5f4c1d81a2143090848a26832335ece18df70a1",
+  "region": "region/r.-3.4.mca",
+  "routeProof": {
+    "cinderveinWatch": {
+      "Ashen Crown": 1898,
+      "Blackglass Hoist": 457,
+      "home": 4419
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6727
+  },
+  "runtimeVerified": false,
+  "unchangedRegions": 54,
+  "visualApproval": false
+}

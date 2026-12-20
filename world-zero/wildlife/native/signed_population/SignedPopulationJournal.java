@@ -17,7 +17,7 @@ import static java.nio.file.StandardOpenOption.*;
 
 /** Single permanent attempt in a distinct namespace; no recovery, rewrite or Gustbreak V1 reader. */
 final class SignedPopulationJournal implements AutoCloseable {
-    private static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
+    static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
     private static final long MAX_BYTES=2048;
     enum Phase { EMPTY, PENDING, BOUND }
     record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site) {
@@ -82,6 +82,7 @@ final class SignedPopulationJournal implements AutoCloseable {
         }catch(IOException|RuntimeException denied){try{f.close();}catch(IOException close){denied.addSuppressed(close);}
             throw new IOException("signed population journal unavailable",denied);}
     }
+    void validateRetained()throws IOException{require(available(),"closed signed journal");stable();}
     boolean available(){return owner==Thread.currentThread()&&!failed&&file.isOpen()&&lock.isValid();}
     Phase phase(){return available()?phase:null;}
     Original original(){return available()?original:null;}
@@ -111,21 +112,21 @@ final class SignedPopulationJournal implements AutoCloseable {
     private static String checksum(String body){
         var crc=new CRC32C();crc.update(body.getBytes(StandardCharsets.US_ASCII));return Long.toHexString(crc.getValue());
     }
-    private static String unseal(String line)throws IOException{
+    static String unseal(String line)throws IOException{
         int index=line.lastIndexOf(' ');
         require(index>0,"missing checksum");
         var body=line.substring(0,index);
         require(checksum(body).equals(line.substring(index+1)),"signed population checksum mismatch");
         return body;
     }
-    private static void write(FileChannel f,String body)throws IOException{
+    static void write(FileChannel f,String body)throws IOException{
         var b=ByteBuffer.wrap((body+" "+checksum(body)+"\n").getBytes(StandardCharsets.US_ASCII));
         require(f.position()+b.remaining()<=MAX_BYTES,"signed population size limit");
         while(b.hasRemaining())require(f.write(b)>0,"population write stopped");
         f.force(true);
     }
-    private static PosixFileAttributes attrs(Path p)throws IOException{return Files.readAttributes(p,PosixFileAttributes.class,NOFOLLOW);}
-    private static Path location(Path p)throws IOException{
+    static PosixFileAttributes attrs(Path p)throws IOException{return Files.readAttributes(p,PosixFileAttributes.class,NOFOLLOW);}
+    static Path location(Path p)throws IOException{
         require(p!=null,"missing journal");
         var full=p.toAbsolutePath().normalize();var parent=full.getParent();
         require(parent!=null&&parent.toRealPath().equals(parent)&&attrs(parent).isDirectory()
@@ -133,6 +134,6 @@ final class SignedPopulationJournal implements AutoCloseable {
         return full;
     }
     static boolean real(UUID u){return u!=null&&!u.equals(new UUID(0,0));}
-    private static void require(boolean ok,String why)throws IOException{if(!ok)throw new IOException(why);}
+    static void require(boolean ok,String why)throws IOException{if(!ok)throw new IOException(why);}
     @Override public void close()throws IOException{file.close();}
 }

@@ -1,0 +1,638 @@
+{
+  "parts": [
+    [
+      "Hand-held timber handle",
+      "Small strapped fan heel",
+      "wood",
+      [
+        7.51,
+        1.46,
+        7.46
+      ],
+      [
+        8.56,
+        6.46,
+        8.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven pale straw at grip",
+      "Small strapped fan heel",
+      "linen",
+      [
+        7.37,
+        2.13,
+        7.3
+      ],
+      [
+        8.68,
+        5.43,
+        8.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Plain narrow dark heel",
+      "Small strapped fan heel",
+      "wood",
+      [
+        7.4,
+        1.36,
+        7.36
+      ],
+      [
+        8.67,
+        2.31,
+        8.66
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Upper fan hinge collar",
+      "Small strapped fan heel",
+      "wood",
+      [
+        7.2,
+        5.79,
+        7.26
+      ],
+      [
+        8.83,
+        6.94,
+        8.75
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Central notched wooden rivet",
+      "Small strapped fan heel",
+      "linen",
+      [
+        7.62,
+        6.24,
+        8.66
+      ],
+      [
+        8.42,
+        7.08,
+        9.04
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "First exposed left radial wood rib",
+      "Three wooden radial ribs",
+      "wood",
+      [
+        7.55,
+        6.17,
+        8.35
+      ],
+      [
+        8.05,
+        11.37,
+        8.66
+      ],
+      45,
+      [
+        7.93,
+        6.49,
+        8
+      ]
+    ],
+    [
+      "Second rising exposed center rib",
+      "Three wooden radial ribs",
+      "wood",
+      [
+        7.88,
+        6.18,
+        8.34
+      ],
+      [
+        8.37,
+        13.43,
+        8.67
+      ],
+      0,
+      [
+        8,
+        6.48,
+        8
+      ]
+    ],
+    [
+      "Third open right radial wood rib",
+      "Three wooden radial ribs",
+      "wood",
+      [
+        8.04,
+        6.17,
+        8.35
+      ],
+      [
+        8.55,
+        12.26,
+        8.66
+      ],
+      -45,
+      [
+        8.19,
+        6.47,
+        8
+      ]
+    ],
+    [
+      "Pressed leaf core narrow stem",
+      "Blunt pressed herbal leaf",
+      "leaf",
+      [
+        7.4,
+        6.67,
+        7.72
+      ],
+      [
+        8.77,
+        10.01,
+        8.46
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower leaf chevron base",
+      "Blunt pressed herbal leaf",
+      "leaf",
+      [
+        6.59,
+        7.61,
+        7.72
+      ],
+      [
+        9.62,
+        10.19,
+        8.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Broad matte left leaf field",
+      "Blunt pressed herbal leaf",
+      "leaf",
+      [
+        5.31,
+        9.21,
+        7.66
+      ],
+      [
+        8.18,
+        12.25,
+        8.48
+      ],
+      22.5,
+      [
+        6.9,
+        10.36,
+        8
+      ]
+    ],
+    [
+      "Broad dark right leaf field",
+      "Blunt pressed herbal leaf",
+      "jade",
+      [
+        8.35,
+        9.03,
+        7.69
+      ],
+      [
+        11.73,
+        12.03,
+        8.48
+      ],
+      -22.5,
+      [
+        10.4,
+        10.38,
+        8
+      ]
+    ],
+    [
+      "Central broad leaf main supple plane",
+      "Blunt pressed herbal leaf",
+      "leaf",
+      [
+        5.82,
+        10.57,
+        7.64
+      ],
+      [
+        10.38,
+        13.22,
+        8.52
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Slightly flat topped left leaf shoulder",
+      "Blunt pressed herbal leaf",
+      "jade",
+      [
+        4.34,
+        9.58,
+        7.64
+      ],
+      [
+        5.58,
+        11.45,
+        8.4
+      ],
+      -22.5,
+      [
+        5.2,
+        10.43,
+        8
+      ]
+    ],
+    [
+      "Blunted leafy crown left",
+      "Blunt pressed herbal leaf",
+      "rim",
+      [
+        5.14,
+        11.95,
+        7.7
+      ],
+      [
+        7.06,
+        13.21,
+        8.47
+      ],
+      -22.5,
+      [
+        6.1,
+        12.54,
+        8
+      ]
+    ],
+    [
+      "Blunted leafy crown center",
+      "Blunt pressed herbal leaf",
+      "rim",
+      [
+        6.74,
+        12.78,
+        7.67
+      ],
+      [
+        9.19,
+        13.76,
+        8.49
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Blunted leafy crown right",
+      "Blunt pressed herbal leaf",
+      "rim",
+      [
+        9.03,
+        12.12,
+        7.71
+      ],
+      [
+        10.79,
+        13.39,
+        8.47
+      ],
+      22.5,
+      [
+        9.81,
+        12.72,
+        8
+      ]
+    ],
+    [
+      "Wide right exterior leaf edge",
+      "Blunt pressed herbal leaf",
+      "jade",
+      [
+        10.81,
+        9.37,
+        7.72
+      ],
+      [
+        12.25,
+        11.58,
+        8.45
+      ],
+      22.5,
+      [
+        11.42,
+        10.5,
+        8
+      ]
+    ],
+    [
+      "Left radial wood rib gold tip",
+      "Three wooden radial ribs",
+      "linen",
+      [
+        7.52,
+        10.51,
+        8.44
+      ],
+      [
+        8,
+        11.38,
+        8.67
+      ],
+      45,
+      [
+        7.93,
+        6.49,
+        8
+      ]
+    ],
+    [
+      "Right radial wooden rib gold tip",
+      "Three wooden radial ribs",
+      "linen",
+      [
+        8.06,
+        11.41,
+        8.46
+      ],
+      [
+        8.56,
+        12.31,
+        8.69
+      ],
+      -45,
+      [
+        8.19,
+        6.47,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wood": [
+      "#513c3f",
+      "#705349",
+      "#8d6c54",
+      "#ad8966",
+      "#ccb18f"
+    ],
+    "linen": [
+      "#796456",
+      "#927c65",
+      "#b39b7a",
+      "#d1b590",
+      "#ebd1a6"
+    ],
+    "leaf": [
+      "#3e5049",
+      "#566b57",
+      "#748761",
+      "#93a076",
+      "#b6be8e"
+    ],
+    "jade": [
+      "#2c4845",
+      "#455f55",
+      "#607a66",
+      "#7b927d",
+      "#a0b39a"
+    ],
+    "rim": [
+      "#52635a",
+      "#687d67",
+      "#8e9e77",
+      "#aeb18a",
+      "#c8c9a2"
+    ]
+  },
+  "atlasPatterns": {
+    "wood": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "linen": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "leaf": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "jade": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rim": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        8,
+        15,
+        -30
+      ],
+      [
+        0,
+        0.21,
+        0
+      ],
+      1.04
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -59
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.55
+    ],
+    "fixed": [
+      [
+        -5,
+        162,
+        8
+      ],
+      [
+        0,
+        0.11,
+        0
+      ],
+      1.03
+    ],
+    "firstperson_righthand": [
+      [
+        13,
+        23,
+        -17
+      ],
+      [
+        0.62,
+        1.18,
+        0.1
+      ],
+      0.91
+    ],
+    "firstperson_lefthand": [
+      [
+        13,
+        -23,
+        17
+      ],
+      [
+        -0.62,
+        1.18,
+        0.1
+      ],
+      0.91
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.25,
+        1.76,
+        0
+      ],
+      0.78
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.25,
+        1.76,
+        0
+      ],
+      0.78
+    ]
+  },
+  "icon": {
+    "id": "F038",
+    "name": "Herbal Wind Fan",
+    "rows": [
+      "................",
+      "........ddddd...",
+      ".....dddgGGgd...",
+      "...ddhGgGgGGBd..",
+      "..dgGhgggggGBd..",
+      "..dgggHggGBBd...",
+      "...dgGhgGBBGd...",
+      "...dgggHGGBd....",
+      "....dgggHdd.....",
+      ".....dggZd......",
+      ".....dWZd.......",
+      "....dWZd........",
+      "...dWZd.........",
+      "...dZd..........",
+      "...dd...........",
+      "................"
+    ],
+    "palette": {
+      "d": "333a3b",
+      "g": "647e62",
+      "G": "8ea36d",
+      "B": "556c61",
+      "h": "b5b182",
+      "H": "9e986f",
+      "Z": "735a54",
+      "W": "b38c69"
+    }
+  }
+}

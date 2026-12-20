@@ -92,17 +92,35 @@ verified atomic binary NBT and stock codecs only.
   authority enabled. [Cindervein Scree](continental/CINDERVEIN_SCREE.md)
   has an independently verified Larvitar L7 mineral slope 469 steps from
   Blackglass, held for visual quality; no native spawn.
+- [Cindervein combined review](qa/evidence/Cindervein-Combined-Offline.json)
+  now preserves all 42 signed distances in the exact joint archive;
+  the revised Larvitar approach is 457 steps from Blackglass. Terrain
+  includes 16,400 chunks, unmounted and visually held.
+- [Fifteen regional signature recipes](economy/REGIONAL_SIGNATURE_REVIEW.md)
+  allow exact alternative common-only and rare-assisted paths, preserve
+  repair reserve and hold every expanded payment. Four new and ten
+  historical tests passed; no native issuance.
+- [L6 return observer](wildlife/native/l6_return/README.md) covers each
+  exact native exit for solo and duo; six typed modes passed without any
+  actual native victory or registered observation.
+- [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
+  rejects reused entity or Pokémon UUIDs across four exact sites even after
+  close or restart; 150 typed/storage assertions passed. Native activation
+  and approved retained fence provisioning are still absent.
 - [Signature equipment registry](equipment/SIGNATURE_EQUIPMENT_REGISTRY.md)
   covers 106 named pieces across all 90 families, with 102 codec-tested
   proposed identities and four unresolved. Generation-specific native
   equipment evidence and SQLite custody fencing remain unregistered.
+  [Seven model previews](equipment/SIGNATURE_ART_PREVIEW.md) now resolve
+  exact model IDs through the official native client selector, not an
+  actual window/render or legal item issue.
 - [Named talent and practice V7/V8](qa/INTEGRATED_TALENT_PRACTICE_REVIEW.md)
   preserves all point/choice writes; V8 has 23 OFF candidate packs.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
-- Exact 90-root catalog coverage: 52 have source-tested OFF effect
-  candidates (49 main and three separate policy suites), and 38 remain
+- Exact 90-root catalog coverage: 56 have source-tested OFF effect
+  candidates (53 main and three separate policy suites), and 34 remain
   without that candidate coverage. No active mapping or authenticated
   combat is established by these counts. Native owner, affinity,
   encounter, reward and actual client verification remain gatekeepers.

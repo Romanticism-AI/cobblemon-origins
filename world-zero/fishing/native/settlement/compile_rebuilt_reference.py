@@ -178,6 +178,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
             sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
@@ -388,7 +389,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for token in ('ENTITY_LOAD','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','class_3218.method_18768',
                           'class_3218.method_14190','class_3218.method_8510','getStoreCoordinates','isBattleClone',
                           'isUncatchable','method_45163','method_51466','method_12123','method_8320','method_8333',
-                          'SignedPopulationSite.legacyPresent','SignedPopulationSite.footing','SignedPopulationQueue.claim','SignedPopulationQueue.commit',
+                          'SignedPopulationSite.legacyPresent','SignedPopulationSite.footing','SignedPopulationSite.minParticipantLevel',
+                          'SignedPopulationSite.retreat','SignedPopulationSite.ray','SignedPopulationSite.cover','groundedEnvelope','SignedPopulationQueue.claim','SignedPopulationQueue.commit',
+                          'SignedPopulationQueue.identityScope','PrivateIssuer.retained',
                           'GustbreakInsertionCorrelation.begin','GustbreakInsertionCorrelation.finish'):
                 if token not in signed:raise ValueError('Missing separate signed population native boundary: '+token)
             if signed.count('Event.register:')!=4 or signed.count('class_3218.method_18768:')!=1 or any(x in signed for x in
@@ -400,9 +403,21 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for token in ('owhr_gate','owhr_spent','owhe_gate','owhe_spent','owhe_result','owhe_request',
                           'owzw_on','owzw_spawn','owzw_epoch','cobblemon:swinub','cobblemon:spearow',
                           'owhb_gate','owhb_spent','owhb_result','owhb_request','cobblemon:numel',
-                          'minecraft:basalt','minecraft:blackstone'):
+                          'minecraft:basalt','minecraft:blackstone','owcb_gate','owcb_spent','owcb_result','owcb_request',
+                          'cobblemon:bergmite','minecraft:packed_ice'):
                 if token not in signed_sites:raise ValueError('Missing site-specific legacy exclusion or species: '+token)
-            signed_population={'signedEmberSeparateSitePin':True,'signedEmberActualNativeAddObserved':False,
+            signed_queue=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.population.signed.SignedPopulationQueue'],text=True,timeout=20)
+            if not (0<=signed_queue.find('SignedPopulationIdentityFence.burn:')<signed_queue.find('SignedPopulationJournal.reserve:')):
+                raise ValueError('Deny unburned shared identity before a site P')
+            for token in ('SignedPopulationIdentityFence.open:', 'SignedPopulationJournal.validateRetained:',
+                          'SignedPopulationIdentityFence.stable:', 'persisted:'):
+                if token not in signed_queue:raise ValueError('Incomplete signed identity boundary: '+token)
+            signed_population={'signedNativeCrossSiteIdentityFence':True,
+                'typedSignedIdentityFenceSha256':sha((out/'origins/population/signed/SignedPopulationIdentityFence.class').read_bytes()),
+                'typedSignedPopulationQueueSha256':sha((out/'origins/population/signed/SignedPopulationQueue.class').read_bytes()),
+                'signedIcewashSeparateSitePin':True,'signedIcewashActualNativeAddObserved':False,
+                'signedEmberSeparateSitePin':True,'signedEmberActualNativeAddObserved':False,
                 'signedFrostpineSeparateSitePin':True,'signedFrostpineActualNativeAddObserved':False,
                 'typedSignedPopulationSitesSha256':sha((out/'origins/population/signed/SignedPopulationSite.class').read_bytes()),
                 'typedSignedRushwaterInsertionSha256':sha((out/'origins/population/signed/SignedPopulationNativeInsertion.class').read_bytes()),
@@ -411,6 +426,19 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
                     ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest')]}
+        l6_return={}
+        if include_root_bond:
+            native='origins.nativeproof.l6return.L6NativeReturn'
+            obs=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),native],text=True,timeout=20)
+            for token in ('method_8510','method_24828','currentNativeVictory','L6ReturnEvidence.observe','reviewedCandidateOnly'):
+                if token not in obs:raise ValueError('Missing typed L6 observer boundary: '+token)
+            if any(x in obs for x in ('onInitialize','Event.register','giveItem','executeCommand')):
+                raise ValueError('L6 return observer must not auto-register or write rewards')
+            l6_return={'typedL6ReturnSha256':sha((out/'origins/nativeproof/l6return/L6NativeReturn.class').read_bytes()),
+                'l6ReturnFixture':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                  'origins.nativeproof.l6return.L6ReturnEvidenceTest'],cwd=root,text=True,timeout=25).strip(),
+                'l6NativeVictoryObserved':False,'l6AuthenticatedReturnObserved':False}
         blink={}
         hunter={}
         if include_root_bond:
@@ -531,7 +559,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'verifiedActiveAffinityProviderProvisioned':False,'nativeHunterDamagePermitIssued':False,
                     'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}

@@ -1,0 +1,690 @@
+{
+  "parts": [
+    [
+      "Low flat darkened iron spine",
+      "Black iron spine and leather rest",
+      "iron",
+      [
+        6.52,
+        3.08,
+        7.24
+      ],
+      [
+        9.36,
+        12.11,
+        8.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower short soft grip",
+      "Black iron spine and leather rest",
+      "leather",
+      [
+        7.07,
+        1.99,
+        7.15
+      ],
+      [
+        8.87,
+        4.04,
+        8.23
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Flat grip heel stop",
+      "Black iron spine and leather rest",
+      "iron",
+      [
+        6.96,
+        1.8,
+        7.11
+      ],
+      [
+        8.96,
+        2.4,
+        8.27
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower oblique heel end",
+      "Black iron spine and leather rest",
+      "rail",
+      [
+        6.19,
+        3.03,
+        7.16
+      ],
+      [
+        9.6,
+        3.75,
+        8.28
+      ],
+      -22.5,
+      [
+        7.89,
+        3.41,
+        8
+      ]
+    ],
+    [
+      "Upper rail return stop",
+      "Black iron spine and leather rest",
+      "rail",
+      [
+        6.27,
+        11.49,
+        7.22
+      ],
+      [
+        9.63,
+        12.54,
+        8.35
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Side hinged rail top witness",
+      "Black iron spine and leather rest",
+      "rail",
+      [
+        6.33,
+        4.04,
+        7.78
+      ],
+      [
+        6.93,
+        11.8,
+        8.39
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Hidden rail far support",
+      "Black iron spine and leather rest",
+      "rail",
+      [
+        9.05,
+        4.07,
+        7.77
+      ],
+      [
+        9.61,
+        11.72,
+        8.41
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left outer shell cover lobe",
+      "Split hinged shell plates",
+      "plate",
+      [
+        5.74,
+        4.17,
+        7.31
+      ],
+      [
+        6.64,
+        11.6,
+        9.37
+      ],
+      -22.5,
+      [
+        6.83,
+        8.04,
+        8
+      ]
+    ],
+    [
+      "Right outer shell cover lobe",
+      "Split hinged shell plates",
+      "plate",
+      [
+        9.35,
+        4.11,
+        7.31
+      ],
+      [
+        10.24,
+        11.51,
+        9.44
+      ],
+      22.5,
+      [
+        9.21,
+        8.03,
+        8
+      ]
+    ],
+    [
+      "Left panel higher rolled top lip",
+      "Split hinged shell plates",
+      "rail",
+      [
+        5.6,
+        8.67,
+        9.19
+      ],
+      [
+        6.24,
+        10.84,
+        9.53
+      ],
+      -22.5,
+      [
+        6.83,
+        8.04,
+        8
+      ]
+    ],
+    [
+      "Right panel worn frost edge",
+      "Split hinged shell plates",
+      "rail",
+      [
+        9.95,
+        6.67,
+        9.29
+      ],
+      [
+        10.34,
+        9.63,
+        9.64
+      ],
+      22.5,
+      [
+        9.21,
+        8.03,
+        8
+      ]
+    ],
+    [
+      "Lower-left actual hinge axis housing",
+      "Split hinged shell plates",
+      "iron",
+      [
+        6.25,
+        4.28,
+        7.23
+      ],
+      [
+        7.23,
+        5.07,
+        8.45
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Higher-right actual hinge housing",
+      "Split hinged shell plates",
+      "iron",
+      [
+        8.75,
+        10.78,
+        7.22
+      ],
+      [
+        9.77,
+        11.57,
+        8.51
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Small flat linen spring flag low",
+      "Split hinged shell plates",
+      "flag",
+      [
+        5.94,
+        5.25,
+        8.99
+      ],
+      [
+        6.47,
+        6.53,
+        9.42
+      ],
+      -22.5,
+      [
+        6.83,
+        8.04,
+        8
+      ]
+    ],
+    [
+      "Small flat linen spring flag high",
+      "Split hinged shell plates",
+      "flag",
+      [
+        9.51,
+        9.17,
+        9.02
+      ],
+      [
+        10.16,
+        10.5,
+        9.49
+      ],
+      22.5,
+      [
+        9.21,
+        8.03,
+        8
+      ]
+    ],
+    [
+      "First specimen small quartz spine",
+      "Three opaque quartz specimens",
+      "quartz",
+      [
+        7.24,
+        5.21,
+        8.04
+      ],
+      [
+        8.7,
+        6.13,
+        9.18
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "First specimen cream bevel",
+      "Three opaque quartz specimens",
+      "frost",
+      [
+        7.49,
+        5.44,
+        9.05
+      ],
+      [
+        8.49,
+        5.94,
+        9.56
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Second clean quartz prism",
+      "Three opaque quartz specimens",
+      "quartz",
+      [
+        7.25,
+        7.1,
+        8.04
+      ],
+      [
+        8.79,
+        8.19,
+        9.44
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Second specimen raised end",
+      "Three opaque quartz specimens",
+      "frost",
+      [
+        7.55,
+        7.33,
+        9.27
+      ],
+      [
+        8.59,
+        7.97,
+        9.82
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Third large quartz prism",
+      "Three opaque quartz specimens",
+      "quartz",
+      [
+        7.29,
+        9.3,
+        8.06
+      ],
+      [
+        8.88,
+        10.54,
+        9.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Third quartz opaque squared raised face",
+      "Three opaque quartz specimens",
+      "frost",
+      [
+        7.64,
+        9.56,
+        9.56
+      ],
+      [
+        8.67,
+        10.31,
+        10.05
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "iron": [
+      "#262d3b",
+      "#3a4657",
+      "#54657a",
+      "#74889c",
+      "#a8b6bf"
+    ],
+    "rail": [
+      "#425366",
+      "#617286",
+      "#7c8da0",
+      "#a4b0b9",
+      "#cad2d3"
+    ],
+    "leather": [
+      "#443645",
+      "#624f57",
+      "#7f6970",
+      "#9f8382",
+      "#bd9d97"
+    ],
+    "plate": [
+      "#344658",
+      "#4b6277",
+      "#627f96",
+      "#8fa9b8",
+      "#adbec9"
+    ],
+    "flag": [
+      "#6d5e5f",
+      "#998684",
+      "#b8a697",
+      "#d1c3ab",
+      "#e4d9bd"
+    ],
+    "quartz": [
+      "#5f7a92",
+      "#7e9ead",
+      "#a2b9c4",
+      "#c8d3d5",
+      "#e0e5e2"
+    ],
+    "frost": [
+      "#a9bbc4",
+      "#bdcdd1",
+      "#d1dcdb",
+      "#e0e9e3",
+      "#eef2e8"
+    ]
+  },
+  "atlasPatterns": {
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rail": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "leather": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "plate": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "flag": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "quartz": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "frost": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        13,
+        14,
+        -44
+      ],
+      [
+        0,
+        0.25,
+        0
+      ],
+      1.08
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -68
+      ],
+      [
+        0,
+        2.1,
+        0
+      ],
+      0.57
+    ],
+    "fixed": [
+      [
+        -4,
+        156,
+        13
+      ],
+      [
+        0,
+        0.15,
+        0
+      ],
+      0.97
+    ],
+    "firstperson_righthand": [
+      [
+        18,
+        23,
+        -26
+      ],
+      [
+        0.63,
+        1.1,
+        0.1
+      ],
+      0.92
+    ],
+    "firstperson_lefthand": [
+      [
+        18,
+        -23,
+        26
+      ],
+      [
+        -0.63,
+        1.1,
+        0.1
+      ],
+      0.92
+    ],
+    "thirdperson_righthand": [
+      [
+        13,
+        14,
+        -13
+      ],
+      [
+        0.25,
+        1.65,
+        0
+      ],
+      0.79
+    ],
+    "thirdperson_lefthand": [
+      [
+        13,
+        -14,
+        13
+      ],
+      [
+        -0.25,
+        1.65,
+        0
+      ],
+      0.79
+    ]
+  },
+  "icon": {
+    "id": "F021",
+    "name": "Hinged Spike Rail",
+    "rows": [
+      "................",
+      "...........Dd...",
+      "........D..DLd..",
+      "......D.Dd.DLD..",
+      "......D.DLdDGd..",
+      ".....DLD.DGDgd..",
+      "...D.DLDGgDgdd..",
+      "...DLDDgDgdd....",
+      "..DLDgDgdd......",
+      ".DLDgDgdd.......",
+      ".DLGgddD........",
+      "..DGGd..........",
+      "...DD...........",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "303847",
+      "d": "424658",
+      "L": "cedbdc",
+      "G": "a3b7c2",
+      "g": "657c94"
+    }
+  }
+}

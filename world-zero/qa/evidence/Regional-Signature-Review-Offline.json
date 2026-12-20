@@ -1,0 +1,1001 @@
+{
+  "activated": false,
+  "drop_registry_source_runtime_sha256": "c3980ea5c25865dd9b3d270bcc2e180c6618a7a5ce9629038165f88af582d275",
+  "historicThreePilotRegressionPassed": 10,
+  "independentConditionalRollScenarioOnly": true,
+  "native_issuance": false,
+  "newRegressionTestsPassed": 4,
+  "payable": false,
+  "proposal_not_approval": true,
+  "recipes": [
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Glacial Shard ×5; Scentstone Nodule ×1; Leather Strap ×2 (provisional).",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Glacial Shard": 12
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Glacial Shard": "origins:drop_shared_glacial_shard",
+        "Scentstone Nodule": "origins:drop_f028_scentstone_nodule"
+      },
+      "exact_drop_policy_sha256": "c9dad4c85e390bbb1c32d6e216dc7fbf0d4961d66f9d11e411953e23880c5a12",
+      "expected_eligible_victories_common_only": 16.0,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": true,
+      "family": "F028",
+      "gold": 0,
+      "grade": 1,
+      "grants_practice": false,
+      "hunt": "Frostpine Hollow",
+      "hunt_level": 3,
+      "item": "Trackplate Greaves",
+      "materials": {
+        "frostiron_ingot": 1,
+        "frostpine_timber": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.052,
+        "expectedEligibleWinsCommonOnly": 16.0,
+        "hypotheticalSixWinsPerHourMeanMinutes": 120.52,
+        "hypotheticalSixWinsPerHourP90Minutes": 170,
+        "p90EligibleWinsAdaptive": 17,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f028/trackplate_greaves",
+      "paid_local_practice_sources": [
+        "frostiron_brace"
+      ],
+      "post_debit_repair_reserve": [
+        "frostpine_timber",
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Glacial Shard": 5,
+        "Scentstone Nodule": 1
+      },
+      "realm": "Articuno",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 0,
+      "role": "Hunter",
+      "slot": "feet",
+      "species": "cobblemon:swinub"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "no_local_paid_practice_source",
+        "pilot_equipment_role_reserved",
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Ironstone Chip ×4; Magnetite Scale ×1; componentes legado 4100×1 + 4170×2",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Ironstone Chip": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Ironstone Chip": "origins:drop_shared_ironstone_chip",
+        "Magnetite Scale": "origins:drop_f033_magnetite_scale"
+      },
+      "exact_drop_policy_sha256": "55e36cf9506a579321ea81f59fe8ac2840498c8d7a3eb62e80173beccffb4b91",
+      "expected_eligible_victories_common_only": 14.67,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F033",
+      "gold": 0,
+      "grade": 2,
+      "grants_practice": false,
+      "hunt": "Reedglass Fracture Lee",
+      "hunt_level": 4,
+      "item": "Riveted Oreguard",
+      "materials": {
+        "stormfern_fiber": 1,
+        "stormfern_wrap": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 11.096,
+        "expectedEligibleWinsCommonOnly": 14.667,
+        "hypotheticalSixWinsPerHourMeanMinutes": 110.96,
+        "hypotheticalSixWinsPerHourP90Minutes": 160,
+        "p90EligibleWinsAdaptive": 16,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f033/riveted_oreguard",
+      "paid_local_practice_sources": [],
+      "post_debit_repair_reserve": [
+        "stormfern_wrap",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "profession": "Blacksmith",
+      "rare_substitution": {
+        "Ironstone Chip": 4,
+        "Magnetite Scale": 1
+      },
+      "realm": "Zapdos",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 1,
+      "role": "Guardian",
+      "slot": "chest",
+      "species": "cobblemon:aron"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Dusk Soot ×4; Hollow Hornstone ×1; componentes legado 4110×1 + 4130×1 + 4150×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Dusk Soot": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Dusk Soot": "origins:drop_f075_dusk_soot",
+        "Hollow Hornstone": "origins:drop_f075_hollow_hornstone"
+      },
+      "exact_drop_policy_sha256": "72c879e920973e720e33aa1e45b498f7ccb9ff9e3779103ad6a86ce8ad0f39eb",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F075",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Kilnward Rim Lee",
+      "hunt_level": 7,
+      "item": "Pursuit Horn",
+      "materials": {
+        "blackglass_rivet": 1,
+        "cistern_fitting": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.308,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 123.08,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f075/pursuit_horn",
+      "paid_local_practice_sources": [
+        "cistern_fitting"
+      ],
+      "post_debit_repair_reserve": [
+        "cistern_fitting",
+        [
+          1
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Dusk Soot": 4,
+        "Hollow Hornstone": 1
+      },
+      "realm": "Moltres",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Hunter",
+      "slot": "relic",
+      "species": "cobblemon:houndour"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Shell Sliver ×5; Ribbed Scute ×1; componentes legado 4110×1 + 4130×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Shell Sliver": 12
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Ribbed Scute": "origins:drop_f016_ribbed_scute",
+        "Shell Sliver": "origins:drop_f016_shell_sliver"
+      },
+      "exact_drop_policy_sha256": "6a5acc4cee7292799bbeafadf78dc9864f80afd9a48b33a7fd2c1cc40362a138",
+      "expected_eligible_victories_common_only": 16.0,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": true,
+      "family": "F016",
+      "gold": 0,
+      "grade": 1,
+      "grants_practice": false,
+      "hunt": "Stable shallow glacial shore",
+      "hunt_level": 3,
+      "item": "Ribshell Buckler",
+      "materials": {
+        "frostiron_ingot": 2,
+        "frostpine_timber": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.052,
+        "expectedEligibleWinsCommonOnly": 16.0,
+        "hypotheticalSixWinsPerHourMeanMinutes": 120.52,
+        "hypotheticalSixWinsPerHourP90Minutes": 170,
+        "p90EligibleWinsAdaptive": 17,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f016/ribshell_buckler",
+      "paid_local_practice_sources": [],
+      "plannedDistrict": "Moraine Intake",
+      "post_debit_repair_reserve": [
+        "frostpine_timber",
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "profession": "Blacksmith",
+      "rare_substitution": {
+        "Ribbed Scute": 1,
+        "Shell Sliver": 5
+      },
+      "realm": "Articuno",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 0,
+      "role": "Warrior",
+      "siteStatus": "proposal",
+      "slot": "shield",
+      "species": "cobblemon:oshawott"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Frost Silk ×5; Frozen Spinneret ×1; Woven Cord ×1 (provisional).",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Frost Silk": 12
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Frost Silk": "origins:drop_f023_frost_silk",
+        "Frozen Spinneret": "origins:drop_f023_frozen_spinneret"
+      },
+      "exact_drop_policy_sha256": "0a1fd6c95a7492e0139404ad72ed96fdd1cc2da36ba58ba915df56876734f101",
+      "expected_eligible_victories_common_only": 17.14,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": true,
+      "family": "F023",
+      "gold": 0,
+      "grade": 2,
+      "grants_practice": false,
+      "hunt": "Snowcap Terrace",
+      "hunt_level": 5,
+      "item": "Reed Loom Focus",
+      "materials": {
+        "frostiron_brace": 1,
+        "frostpine_timber": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.682,
+        "expectedEligibleWinsCommonOnly": 17.143,
+        "hypotheticalSixWinsPerHourMeanMinutes": 126.82,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f023/reed_loom_focus",
+      "paid_local_practice_sources": [
+        "frostiron_brace"
+      ],
+      "plannedDistrict": "Iceglass Relay",
+      "post_debit_repair_reserve": [
+        "frostpine_timber",
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Frost Silk": 5,
+        "Frozen Spinneret": 1
+      },
+      "realm": "Articuno",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 1,
+      "role": "Mage",
+      "siteStatus": "survey",
+      "slot": "relic",
+      "species": "cobblemon:snom"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Wick Wax ×4; Emberglass Bead ×1; componentes legado 4100×1 + 4150×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Wick Wax": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Emberglass Bead": "origins:drop_f014_emberglass_bead",
+        "Wick Wax": "origins:drop_f014_wick_wax"
+      },
+      "exact_drop_policy_sha256": "56f84118e2e87b8ad8a093ae6c1bce38c3215ae5ff947ddcde9c3b9c6467ad11",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": true,
+      "family": "F014",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Abandoned sheltered lamp niches",
+      "hunt_level": 7,
+      "item": "Wickglass Lantern",
+      "materials": {
+        "frostiron_brace": 1,
+        "frostiron_ingot": 1,
+        "frostpine_timber": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.308,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 123.08,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f014/wickglass_lantern",
+      "paid_local_practice_sources": [
+        "frostiron_brace"
+      ],
+      "plannedDistrict": "Iceglass Relay",
+      "post_debit_repair_reserve": [
+        "frostpine_timber",
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Emberglass Bead": 1,
+        "Wick Wax": 4
+      },
+      "realm": "Articuno",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Mage",
+      "siteStatus": "proposal",
+      "slot": "relic",
+      "species": "cobblemon:litwick"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Coarse Flight Feather ×4; Ridge Quill ×1; Leather Strap ×2 (provisional).",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Coarse Flight Feather": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Coarse Flight Feather": "origins:drop_shared_coarse_flight_feather",
+        "Ridge Quill": "origins:drop_f019_ridge_quill"
+      },
+      "exact_drop_policy_sha256": "2fa0e4e0bf2092cb08665863125241141f38dc263f29abe3655c7363bebda09e",
+      "expected_eligible_victories_common_only": 14.67,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": true,
+      "family": "F019",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Windward ice-free crags",
+      "hunt_level": 7,
+      "item": "Cliffhook Bracers",
+      "materials": {
+        "frostiron_brace": 2,
+        "frostpine_timber": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 11.096,
+        "expectedEligibleWinsCommonOnly": 14.667,
+        "hypotheticalSixWinsPerHourMeanMinutes": 110.96,
+        "hypotheticalSixWinsPerHourP90Minutes": 160,
+        "p90EligibleWinsAdaptive": 16,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f019/cliffhook_bracers",
+      "paid_local_practice_sources": [
+        "frostiron_brace"
+      ],
+      "plannedDistrict": "Iceglass Relay",
+      "post_debit_repair_reserve": [
+        "frostpine_timber",
+        [
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Coarse Flight Feather": 4,
+        "Ridge Quill": 1
+      },
+      "realm": "Articuno",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Warrior",
+      "siteStatus": "proposal",
+      "slot": "relic",
+      "species": "cobblemon:rufflet"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Meadow Fiber ×4; Sunleaf Vein ×1; componentes legado 4110×1 + 4120×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Meadow Fiber": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Meadow Fiber": "origins:drop_shared_meadow_fiber",
+        "Sunleaf Vein": "origins:drop_f038_sunleaf_vein"
+      },
+      "exact_drop_policy_sha256": "1006e60e31d57d77650c7b78c41f0aab9fe10764edc5de7765fbd4164cf9841e",
+      "expected_eligible_victories_common_only": 14.67,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F038",
+      "gold": 0,
+      "grade": 1,
+      "grants_practice": false,
+      "hunt": "Verdant drained meadow",
+      "hunt_level": 2,
+      "item": "Herbal Wind Fan",
+      "materials": {
+        "stormfern_fiber": 3,
+        "stormfern_wrap": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 11.096,
+        "expectedEligibleWinsCommonOnly": 14.667,
+        "hypotheticalSixWinsPerHourMeanMinutes": 110.96,
+        "hypotheticalSixWinsPerHourP90Minutes": 160,
+        "p90EligibleWinsAdaptive": 16,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f038/herbal_wind_fan",
+      "paid_local_practice_sources": [
+        "stormfern_wrap"
+      ],
+      "plannedDistrict": "Rushwater Flats",
+      "post_debit_repair_reserve": [
+        "stormfern_wrap",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Meadow Fiber": 4,
+        "Sunleaf Vein": 1
+      },
+      "realm": "Zapdos",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 0,
+      "role": "Priest",
+      "siteStatus": "proposal",
+      "slot": "weapon",
+      "species": "cobblemon:chikorita"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Amber Plumage ×4; Cinnabar Quill ×1; componentes legado 4130×1 + 4120×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Amber Plumage": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Amber Plumage": "origins:drop_shared_amber_plumage",
+        "Cinnabar Quill": "origins:drop_f042_cinnabar_quill"
+      },
+      "exact_drop_policy_sha256": "69ac3a849563cba3b23fda1fa1d28e6a51b588463b655ba0e2286746e81a7b3c",
+      "expected_eligible_victories_common_only": 14.67,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F042",
+      "gold": 0,
+      "grade": 2,
+      "grants_practice": false,
+      "hunt": "Open hedge and reed edge",
+      "hunt_level": 5,
+      "item": "Crosswind Anklets",
+      "materials": {
+        "stormfern_fiber": 1,
+        "stormfern_wrap": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 11.096,
+        "expectedEligibleWinsCommonOnly": 14.667,
+        "hypotheticalSixWinsPerHourMeanMinutes": 110.96,
+        "hypotheticalSixWinsPerHourP90Minutes": 160,
+        "p90EligibleWinsAdaptive": 16,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f042/crosswind_anklets",
+      "paid_local_practice_sources": [
+        "stormfern_wrap"
+      ],
+      "plannedDistrict": "Fulgar Runworks",
+      "post_debit_repair_reserve": [
+        "stormfern_wrap",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Amber Plumage": 4,
+        "Cinnabar Quill": 1
+      },
+      "realm": "Zapdos",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 1,
+      "role": "Hunter",
+      "siteStatus": "proposal",
+      "slot": "feet",
+      "species": "cobblemon:fletchling"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "no_local_paid_practice_source",
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Flux Filament ×4; Polar Core ×1; Iron Ingot ×2; Copper Ingot ×2",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Flux Filament": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Flux Filament": "origins:drop_f047_flux_filament",
+        "Polar Core": "origins:drop_f047_polar_core"
+      },
+      "exact_drop_policy_sha256": "19bb6414e3989d07451bc521d22473b82eda6e30fb1f5fbe45507fb2a7fdef5e",
+      "expected_eligible_victories_common_only": 17.19,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F047",
+      "gold": 0,
+      "grade": 2,
+      "grants_practice": false,
+      "hunt": "Fulgar High Haul Brow",
+      "hunt_level": 6,
+      "item": "Bipolar Fork",
+      "materials": {
+        "stormfern_fiber": 2,
+        "stormfern_wrap": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.445,
+        "expectedEligibleWinsCommonOnly": 17.188,
+        "hypotheticalSixWinsPerHourMeanMinutes": 124.45,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f047/bipolar_fork",
+      "paid_local_practice_sources": [],
+      "plannedDistrict": "Fulgar Runworks",
+      "post_debit_repair_reserve": [
+        "stormfern_wrap",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "profession": "Blacksmith",
+      "rare_substitution": {
+        "Flux Filament": 4,
+        "Polar Core": 1
+      },
+      "realm": "Zapdos",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 1,
+      "role": "Mage",
+      "siteStatus": "survey",
+      "slot": "weapon",
+      "species": "cobblemon:magnemite"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Briar Down ×4; Lacquered Quill ×1; Leather ×2; Feather ×2",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Briar Down": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Briar Down": "origins:drop_f052_briar_down",
+        "Lacquered Quill": "origins:drop_f052_lacquered_quill"
+      },
+      "exact_drop_policy_sha256": "25eb62faefa71bf0938c92064ed13ade971862dfeb621892a161a592aef8aa23",
+      "expected_eligible_victories_common_only": 16.42,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F052",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Thunderhead Scree Perch",
+      "hunt_level": 9,
+      "item": "Briar Crest",
+      "materials": {
+        "stormfern_fiber": 3,
+        "stormfern_wrap": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.045,
+        "expectedEligibleWinsCommonOnly": 16.418,
+        "hypotheticalSixWinsPerHourMeanMinutes": 120.45,
+        "hypotheticalSixWinsPerHourP90Minutes": 180,
+        "p90EligibleWinsAdaptive": 18,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f052/briar_crest",
+      "paid_local_practice_sources": [
+        "stormfern_wrap"
+      ],
+      "plannedDistrict": "Thunderhead Divide",
+      "post_debit_repair_reserve": [
+        "stormfern_wrap",
+        [
+          1,
+          2,
+          3
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Briar Down": 4,
+        "Lacquered Quill": 1
+      },
+      "realm": "Zapdos",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Warrior",
+      "siteStatus": "survey",
+      "slot": "head",
+      "species": "cobblemon:rookidee"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Basalt Fleck ×4; Magma Nodule ×1; componentes legado 4110×1 + 4130×1 + 4150×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Basalt Fleck": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Basalt Fleck": "origins:drop_f078_basalt_fleck",
+        "Magma Nodule": "origins:drop_f078_magma_nodule"
+      },
+      "exact_drop_policy_sha256": "64fa6bd47f11a8209ba7e3d7a0d70202154717ff4258de399c77618d3ed78886",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 16.67,
+      "extra_tier2_forge_qualification": false,
+      "family": "F078",
+      "gold": 0,
+      "grade": 1,
+      "grants_practice": false,
+      "hunt": "Ember Scrape",
+      "hunt_level": 2,
+      "item": "Basalt Bellows",
+      "materials": {
+        "blackglass_copper": 2,
+        "cistern_fitting": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 11.664,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 116.64,
+        "hypotheticalSixWinsPerHourP90Minutes": 180,
+        "p90EligibleWinsAdaptive": 18,
+        "rareAloneMeanEligibleWins": 16.667
+      },
+      "output": "origins_signature:f078/basalt_bellows",
+      "paid_local_practice_sources": [
+        "cistern_fitting"
+      ],
+      "plannedDistrict": "Scoria Foothills",
+      "post_debit_repair_reserve": [
+        "cistern_fitting",
+        [
+          1
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Basalt Fleck": 4,
+        "Magma Nodule": 1
+      },
+      "realm": "Moltres",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 0,
+      "role": "Mage",
+      "siteStatus": "survey",
+      "slot": "relic",
+      "species": "cobblemon:numel"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Cinder Scale ×4; Heartspark Coal ×1; Fired Clay ×2; Copper Frame I ×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Cinder Scale": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Cinder Scale": "origins:drop_f065_cinder_scale",
+        "Heartspark Coal": "origins:drop_f065_heartspark_coal"
+      },
+      "exact_drop_policy_sha256": "14dd5e386d94a704e90cfc6344066e0d267174d8d2d8235523b3226be6bba187",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F065",
+      "gold": 0,
+      "grade": 2,
+      "grants_practice": false,
+      "hunt": "Sheltered warm stone ledges",
+      "hunt_level": 4,
+      "item": "Cinderrail Focus",
+      "materials": {
+        "blackglass_rivet": 2,
+        "cistern_fitting": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.308,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 123.08,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f065/cinderrail_focus",
+      "paid_local_practice_sources": [
+        "cistern_fitting"
+      ],
+      "plannedDistrict": "Redwash Quarry",
+      "post_debit_repair_reserve": [
+        "cistern_fitting",
+        [
+          1
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Cinder Scale": 4,
+        "Heartspark Coal": 1
+      },
+      "realm": "Moltres",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 1,
+      "role": "Mage",
+      "siteStatus": "proposal",
+      "slot": "weapon",
+      "species": "cobblemon:charmander"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Scree Meal ×4; Dense Strata ×1; componentes legado 4100×1 + 4110×1 + 4170×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Scree Meal": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Dense Strata": "origins:drop_f076_dense_strata",
+        "Scree Meal": "origins:drop_f076_scree_meal"
+      },
+      "exact_drop_policy_sha256": "7e831b466e06ee823e3ac6ce1343cdcda23227a6cd6d3172141f49eac41df9dd",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F076",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Exposed mineral scree",
+      "hunt_level": 7,
+      "item": "Strata Ram",
+      "materials": {
+        "blackglass_copper": 2,
+        "blackglass_rivet": 2,
+        "cistern_fitting": 1
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.308,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 123.08,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f076/strata_ram",
+      "paid_local_practice_sources": [
+        "blackglass_rivet"
+      ],
+      "plannedDistrict": "Kilnward Switchbacks",
+      "post_debit_repair_reserve": [
+        "cistern_fitting",
+        [
+          1
+        ],
+        1
+      ],
+      "profession": "Blacksmith",
+      "rare_substitution": {
+        "Dense Strata": 1,
+        "Scree Meal": 4
+      },
+      "realm": "Moltres",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Warrior",
+      "siteStatus": "proposal",
+      "slot": "weapon",
+      "species": "cobblemon:larvitar"
+    },
+    {
+      "actualSpawnOrNativeIssuanceVerified": false,
+      "availability_blockers": [
+        "regional_review_not_payable"
+      ],
+      "canonical_legacy_components": "Salt Grain ×4; Clear Halite ×1; componentes legado 4110×1 + 4140×1 + 4150×1",
+      "canonical_stage_ii_status": "agent_reviewed",
+      "common_only": {
+        "Salt Grain": 11
+      },
+      "eligible_for_quote": false,
+      "equips_item": false,
+      "exact_drop_item_identities": {
+        "Clear Halite": "origins:drop_f077_clear_halite",
+        "Salt Grain": "origins:drop_f077_salt_grain"
+      },
+      "exact_drop_policy_sha256": "824b39d431152e7f74a186f7d2168bdb81af032b9674da3e565b7bbc53db41a7",
+      "expected_eligible_victories_common_only": 16.92,
+      "expected_eligible_victories_for_rare_alone": 20.0,
+      "extra_tier2_forge_qualification": false,
+      "family": "F077",
+      "gold": 0,
+      "grade": 3,
+      "grants_practice": false,
+      "hunt": "Salt mineral seep",
+      "hunt_level": 7,
+      "item": "Brine Sifter",
+      "materials": {
+        "blackglass_rivet": 1,
+        "cistern_fitting": 2
+      },
+      "opportunityCurve": {
+        "excludesGatheringCraftingTravelAndSpawnAvailability": true,
+        "expectedEligibleWinsAdaptive": 12.308,
+        "expectedEligibleWinsCommonOnly": 16.923,
+        "hypotheticalSixWinsPerHourMeanMinutes": 123.08,
+        "hypotheticalSixWinsPerHourP90Minutes": 190,
+        "p90EligibleWinsAdaptive": 19,
+        "rareAloneMeanEligibleWins": 20.0
+      },
+      "output": "origins_signature:f077/brine_sifter",
+      "paid_local_practice_sources": [
+        "cistern_fitting"
+      ],
+      "plannedDistrict": "Kilnward Switchbacks",
+      "post_debit_repair_reserve": [
+        "cistern_fitting",
+        [
+          1
+        ],
+        1
+      ],
+      "profession": "Artisan",
+      "rare_substitution": {
+        "Clear Halite": 1,
+        "Salt Grain": 4
+      },
+      "realm": "Moltres",
+      "required_for_levels_or_dungeon": false,
+      "required_paid_local_practice": 3,
+      "role": "Priest",
+      "siteStatus": "proposal",
+      "slot": "relic",
+      "species": "cobblemon:nacli"
+    }
+  ],
+  "schema": "origins/regional-signature-review/1"
+}

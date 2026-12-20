@@ -1,0 +1,234 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "signedIcewashSeparateSitePin": true,
+  "typedSignedPopulationSitesSha256": "2f422ca6a458df31e7fe7c4d1a9b9ab1d0e65a3a0704b841352663f4b6060538",
+  "typedSignedRushwaterInsertionSha256": "38265018b50f079ba1c1d0f251690483bd8e30a411c75895c8e9cf8038b47f1a",
+  "signedIcewashActualNativeAddObserved": false,
+  "signedRushwaterCallbacksRegistered": false,
+  "signedRushwaterTests": [
+    "114 signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "geometry": {
+    "ambientSpawning": false,
+    "approachEdges": 386,
+    "bed": [
+      -1870,
+      116,
+      -1826
+    ],
+    "candidateRegion": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "catchable": false,
+    "cover": [
+      -1866,
+      113,
+      -1831,
+      "cobblestone"
+    ],
+    "defaultOff": true,
+    "ecology": "incised glacial ice bank",
+    "ecologyColumns": 60,
+    "eyeDistance": 6.441,
+    "family": "F008",
+    "level": 6,
+    "nativeRuntimeTested": false,
+    "nativeTypes": [
+      "ice"
+    ],
+    "payouts": false,
+    "pins": [
+      [
+        -1864,
+        116,
+        -1828,
+        "cobblestone"
+      ],
+      [
+        -1871,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1871,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1871,
+        116,
+        -1825,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1870,
+        116,
+        -1825,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1827,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1826,
+        "packed_ice"
+      ],
+      [
+        -1869,
+        116,
+        -1825,
+        "packed_ice"
+      ]
+    ],
+    "progression": false,
+    "protectMargin": 14,
+    "retreat": [
+      [
+        -1864,
+        115,
+        -1829,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        114,
+        -1830,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        113,
+        -1831,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        112,
+        -1832,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        111,
+        -1833,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        110,
+        -1834,
+        "cobblestone"
+      ],
+      [
+        -1864,
+        110,
+        -1835,
+        "andesite"
+      ],
+      [
+        -1864,
+        110,
+        -1836,
+        "andesite"
+      ],
+      [
+        -1863,
+        110,
+        -1836,
+        "andesite"
+      ]
+    ],
+    "retreatEdges": 9,
+    "role": "Guardian",
+    "scriptedAggression": false,
+    "sightRay": [
+      [
+        -1864,
+        117,
+        -1828
+      ],
+      [
+        -1865,
+        117,
+        -1828
+      ],
+      [
+        -1866,
+        117,
+        -1827
+      ],
+      [
+        -1867,
+        117,
+        -1827
+      ],
+      [
+        -1867,
+        116,
+        -1827
+      ],
+      [
+        -1868,
+        116,
+        -1827
+      ],
+      [
+        -1869,
+        116,
+        -1826
+      ],
+      [
+        -1870,
+        116,
+        -1826
+      ]
+    ],
+    "site": "Split-Ice Wash",
+    "sourceRegion": "c08a400948fe4c7d681d692874602c341bd351bedbc6a23d1487758de5979469",
+    "species": "Bergmite",
+    "stageII": "user_approved",
+    "stand": [
+      -1864,
+      116,
+      -1828
+    ],
+    "terrain": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d",
+    "exactArchiveDecoded": true,
+    "embeddedAuthoringProofSha256": "df171bdfe06bf1e7ed304ec0d05d05382f0c39a8d24d1d10ba93709f0c6a89be",
+    "verifiedNativeChunks": 1
+  },
+  "nativeAuthorityProvisioned": false,
+  "snowcapPopulationProvider": false,
+  "previousCalvingExactMutationRegression": "Calving habitats: exact pinned geography, fail-closed mutations, OFF provider and parser isolation PASS"
+}

@@ -82,6 +82,46 @@ final class NativeEquipmentEvidenceTest {
         var wrongWidth=ugly.method_57824(class_9334.field_49628).method_57461().method_10562("origins_equipment");
         wrongWidth.method_10569("custody_epoch",3);set(ugly,"origins_equipment",wrongWidth);
         check(NativeEquipmentEvidence.observeCustody(i->i==9?ugly:class_1799.field_8037,owner,serial,3,ugly,reg)==null);
+        var world=UUID.randomUUID();
+        var fingerprint=p1.evidence().identityEvidence();
+        var intent=new NativeGearGenesisEvidence.Intent(world,owner,serial,UUID.randomUUID(),UUID.randomUUID(),
+            18,"1".repeat(64),fingerprint,9);
+        var commit=new NativeGearGenesisEvidence.Commit(intent,19,"2".repeat(64),fingerprint,9,1);
+        class Host implements NativeGearGenesisEvidence.UnregisteredHost {
+            NativeGearGenesisEvidence.Intent paid=intent;
+            NativeGearGenesisEvidence.Commit primary=commit;
+            java.util.function.IntFunction<class_1799> saved=i->i==9?a1:class_1799.field_8037;
+            class_1799 issued=a1;
+            boolean changed=false;
+            int reads=0;
+            public NativeGearGenesisEvidence.Intent durablePaidIntent(UUID w,UUID serialId){return paid;}
+            public NativeGearGenesisEvidence.Commit durablePrimaryCommit(UUID w,UUID serialId){return changed&&++reads>1?null:primary;}
+            public java.util.function.IntFunction<class_1799> copyPrimarySlots(NativeGearGenesisEvidence.Commit c){return saved;}
+            public class_1799 copyTrustedIssuanceReference(NativeGearGenesisEvidence.Intent i){return issued;}
+        }
+        var h=new Host();
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)!=null);
+        check(NativeGearGenesisEvidence.inspect(h,UUID.randomUUID(),serial,reg)==null);
+        check(NativeGearGenesisEvidence.inspect(h,world,UUID.randomUUID(),reg)==null);
+        h.paid=null;
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.paid=intent; h.primary=null; // after dispatch with unknown or failed native save
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.primary=new NativeGearGenesisEvidence.Commit(intent,18,"1".repeat(64),fingerprint,9,1);
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.primary=new NativeGearGenesisEvidence.Commit(intent,19,"2".repeat(64),"3".repeat(64),9,1);
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.primary=new NativeGearGenesisEvidence.Commit(intent,19,"2".repeat(64),fingerprint,9,2);
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.primary=commit; h.saved=i->i==10?a1:class_1799.field_8037;
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.saved=i->(i==9||i==40)?a1:class_1799.field_8037;
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.saved=i->i==9?a1:class_1799.field_8037;
+        h.issued=expected; // legacy schema 1 is not an epoch-1 source
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
+        h.issued=a1; h.changed=true;
+        check(NativeGearGenesisEvidence.inspect(h,world,serial,reg)==null);
         check(held.method_7947()==1&&expected.method_7947()==1&&legacy.method_7947()==1);
         System.out.println("Pinned equipment ItemStack exact custody evidence controls passed");
     }

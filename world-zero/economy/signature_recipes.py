@@ -86,6 +86,10 @@ def slug(text):
 
 
 def compile_recipes(catalog: bytes, workshop: bytes, runtime: bytes, proposals=PROPOSALS):
+    return _compile_recipes(catalog,workshop,runtime,proposals,pilot_only=True)
+
+
+def _compile_recipes(catalog,workshop,runtime,proposals,*,pilot_only):
     registry=Registry(catalog,runtime)
     if sha256(workshop).hexdigest()!=WORKSHOP_SHA:
         raise ValueError('unreviewed workshop material graph')
@@ -96,7 +100,7 @@ def compile_recipes(catalog: bytes, workshop: bytes, runtime: bytes, proposals=P
     for family,r in batches.items():
         for item in r['equipment']:
             canonical_items.setdefault(slug(item['item']),set()).add((family,item['slot'].lower()))
-    if len(proposals)!=3 or {p.realm for p in proposals}!=set(REPAIR):
+    if (pilot_only and len(proposals)!=3) or {p.realm for p in proposals}!=set(REPAIR):
         raise ValueError('exactly one separate pilot per realm')
     result={}
     seen_families=set()

@@ -16,12 +16,14 @@ final class SignedPopulationQueue {
     }
     private record State(Ticket ticket,Phase phase,boolean closing){}
     final SignedPopulationJournal.Key key;
+    final SignedPopulationIdentityFence.Scope identityScope;
     private final Thread worker;
     private final AtomicReference<State> state=new AtomicReference<>();
     private final AtomicBoolean attached=new AtomicBoolean();
     private volatile boolean opened,unused,failed;
     private SignedPopulationQueue(Path retained,SignedPopulationJournal.Key key){
         this.key=key;
+        identityScope=SignedPopulationIdentityFence.scope(retained,key);
         worker=new Thread(()->drain(retained),"origins-private-signed-population-fsync");
         worker.setDaemon(true);
         worker.start();
@@ -77,22 +79,35 @@ final class SignedPopulationQueue {
         return s!=null&&s.ticket==t&&s.phase==old&&(!requireOpen||!s.closing)
             &&state.compareAndSet(s,new State(t,next,s.closing));
     }
+    private void persisted(Ticket t,Phase old,Phase next){
+        for(;;){
+            var s=state.get();
+            if(s==null||s.ticket!=t||s.phase!=old)return;
+            if(state.compareAndSet(s,new State(t,next,s.closing)))return;
+        }
+    }
     private void drain(Path file){
-        try(var j=SignedPopulationJournal.open(file,key,true)){
-            unused=j.phase()==SignedPopulationJournal.Phase.EMPTY;
+        try(var j=SignedPopulationJournal.open(file,key,true);
+            var identity=SignedPopulationIdentityFence.open(identityScope)){
+            // An older P/B may not be attached or copied into this new fleet namespace.
+            unused=j.phase()==SignedPopulationJournal.Phase.EMPTY&&!identity.denies(key.site());
             opened=true;
             for(;;){
                 var s=state.get();
                 // Drain an already committed outcome on close, but never prepare another insertion.
                 if(s!=null&&s.phase==Phase.COMMIT){
+                    identity.stable();
                     boolean recorded=j.bind(s.ticket.original);
-                    advance(s.ticket,Phase.COMMIT,recorded?Phase.BOUND:Phase.FENCED,false);
+                    persisted(s.ticket,Phase.COMMIT,recorded?Phase.BOUND:Phase.FENCED);
                     if(!recorded)failed=true;
                 }else if(s!=null&&s.closing){
                     return;
                 }else if(s!=null&&s.phase==Phase.PREPARE){
-                    boolean recorded=j.reserve(s.ticket.original);
-                    advance(s.ticket,Phase.PREPARE,recorded?Phase.READY:Phase.FENCED,false);
+                    // The fleet burn reaches disk first. A crash or failed site P is intentionally spent.
+                    j.validateRetained();
+                    boolean recorded=identity.burn(key.site(),s.ticket.original)&&j.reserve(s.ticket.original);
+                    identity.stable();
+                    persisted(s.ticket,Phase.PREPARE,recorded?Phase.READY:Phase.FENCED);
                     if(!recorded)failed=true;
                 }else LockSupport.park(this);
             }

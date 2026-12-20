@@ -41,7 +41,8 @@ final class SignedPopulationNativeInsertion {
     interface PrivateIssuer {
         // Both witnesses must be independently verified by the future private operator.
         // No legacy datapack, tag, score, request packet or static file can authorize this.
-        Object retained(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,long savedTick);
+        Object retained(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick);
         Demand current(class_3218 w,class_3222 actor,SignedPopulationSite h,long savedTick);
     }
     record Demand(UUID actualPlayer,class_7822 actualSession,Object optIn,int realm,int level,
@@ -73,7 +74,7 @@ final class SignedPopulationNativeInsertion {
             var f=class_8609.class.getDeclaredField("field_45013");
             if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
             long t=w.method_8510();
-            var verified=t<0?null:i.retained(s,w,j.key,t);
+            var verified=t<0?null:i.retained(s,w,j.key,j.identityScope,t);
             if(verified==null||w.method_8510()!=t||!j.attachOnce())return null;
             var instance=new SignedPopulationNativeInsertion(s,w,j,i,verified,f);
             boolean owns=false;
@@ -178,7 +179,7 @@ final class SignedPopulationNativeInsertion {
     }
     private boolean current(long now){
         return !revoked&&privateRuntime(server,world)&&queue.available()&&world.method_8510()==now
-            &&!legacyPresent(world,queue.key.site())&&issuer.retained(server,world,queue.key,now)==review;
+            &&!legacyPresent(world,queue.key.site())&&issuer.retained(server,world,queue.key,queue.identityScope,now)==review;
     }
     private Object seat(class_3222 a,class_3244 h,class_2535 c,class_7822 signed,SignedPopulationSite site,long tick)
             throws ReflectiveOperationException {
@@ -192,11 +193,12 @@ final class SignedPopulationNativeInsertion {
             ||!(addr instanceof InetSocketAddress ip)||ip.getAddress()==null||!ip.getAddress().isLoopbackAddress())
             return null;
         var stand=site.stand;
-        if(!a.method_24828()||!tread(stand)||!standingAt(a,stand))return null;
+        if(!a.method_24828()||!tread(stand)||!groundedEnvelope(site)||!standingAt(a,stand))return null;
         var d=issuer.current(world,a,site,tick);
         return d!=null&&a.method_5667().equals(d.actualPlayer())&&d.actualSession()==signed&&d.optIn()!=null
-            &&d.realm()==site.realm&&d.level()>=1&&d.level()<=10&&d.savedTick()==tick&&d.livingAdventure()&&!d.entrySafe()
-            &&a.field_13987==h&&a.method_45163()==signed&&standingAt(a,stand)?d.optIn():null;
+            &&d.realm()==site.realm&&d.level()>=site.minParticipantLevel()&&d.level()<=10&&d.savedTick()==tick&&d.livingAdventure()&&!d.entrySafe()
+            &&a.field_13987==h&&a.method_45163()==signed&&standingAt(a,stand)&&tread(stand)
+            &&groundedEnvelope(site)?d.optIn():null;
     }
     private static boolean standingAt(class_3222 a,SignedPopulationSite.Feet f){
         double x=a.method_23317()-f.x()-.5,y=a.method_23318()-f.y(),z=a.method_23321()-f.z()-.5;
@@ -221,11 +223,21 @@ final class SignedPopulationNativeInsertion {
         return Math.abs(e.method_23317()-(h.bed.x()+.5))<=.125&&Math.abs(e.method_23318()-h.bed.y())<=.125
             &&Math.abs(e.method_23321()-(h.bed.z()+.5))<=.125;
     }
-    private boolean tread(SignedPopulationSite.Feet f){
+    private boolean groundedEnvelope(SignedPopulationSite site){
+        for(var p:site.retreat())if(!tread(p.cell(),p.material()))return false;
+        for(var p:site.ray())if(!loaded(p)||!world.method_8320(new class_2338(p.x(),p.y(),p.z())).method_26215())return false;
+        var cover=site.cover();
+        return cover==null||(loaded(cover.cell())&&cover.material().equals(blockAt(cover.cell())));
+    }
+    private boolean loaded(SignedPopulationSite.Feet f){return world.method_8398().method_12123(f.x()>>4,f.z()>>4);}
+    private String blockAt(SignedPopulationSite.Feet f){
+        var b=world.method_8320(new class_2338(f.x(),f.y(),f.z())).method_26204();
+        return class_7923.field_41175.method_10221(b).toString();
+    }
+    private boolean tread(SignedPopulationSite.Feet f){return tread(f,queue.key.site().footing(f));}
+    private boolean tread(SignedPopulationSite.Feet f,String material){
         int x=f.x(),y=f.y(),z=f.z();
-        if(!world.method_8398().method_12123(x>>4,z>>4))return false;
-        var floor=world.method_8320(new class_2338(x,y-1,z)).method_26204();
-        if(!class_7923.field_41175.method_10221(floor).toString().equals(queue.key.site().footing(f)))return false;
+        if(material==null||!loaded(f)||!material.equals(blockAt(new SignedPopulationSite.Feet(x,y-1,z))))return false;
         for(int h=y;h<y+3;h++)if(!world.method_8320(new class_2338(x,h,z)).method_26215())return false;
         return true;
     }

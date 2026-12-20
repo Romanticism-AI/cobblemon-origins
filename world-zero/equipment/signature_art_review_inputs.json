@@ -1,0 +1,86 @@
+{
+  "Cinderrail Focus": {
+    "identity": "origins_signature:f065/cinderrail_focus",
+    "model": 664188,
+    "paths": {
+      "assets/origins_cinderrail_focus_review/models/item/cinderrail_focus.json": "d293d7a55360e06d2ed0eec05d8de4944becdeff80a6f489c9bb8f90a9362b63",
+      "assets/origins_cinderrail_focus_review/textures/item/cinderrail_focus_atlas.png": "51d5c1002f11d651aa28f2ff6f182bb6b45eaa1bfd72b2659b9c61d3f8bf087a",
+      "assets/origins_cinderrail_focus_review/textures/item/cinderrail_focus_inventory.png": "7f3b501615de875475c6b0e00405987ed60c96cad7d36c7426053bfa543f6efb"
+    },
+    "role": "Mage",
+    "slot": "weapon",
+    "species": "cobblemon:charmander"
+  },
+  "Drift Reed Bow": {
+    "identity": "origins_signature:f040/drift_reed_bow",
+    "model": 662588,
+    "paths": {
+      "assets/origins_drift_reed_bow_review/models/item/drift_reed_bow.json": "c4d34d053fb06510aa93e49d00a4107cb41e8f9d67fccf47d75ca9cfd946a79b",
+      "assets/origins_drift_reed_bow_review/textures/item/drift_reed_bow_atlas.png": "d264ee9d9be659da1825641abb5be441505381123a03865a6b93c6e63ad5316d",
+      "assets/origins_drift_reed_bow_review/textures/item/drift_reed_bow_inventory.png": "373b96a65d458ed0f4226758da29588a27f27c7fb5a3a96888e8b8dca33d2cff"
+    },
+    "role": "Hunter",
+    "slot": "weapon",
+    "species": "cobblemon:dreepy"
+  },
+  "Fortune Mosaic": {
+    "identity": "origins_signature:f029/fortune_mosaic",
+    "model": 661880,
+    "paths": {
+      "assets/origins_fortune_mosaic_review/models/item/fortune_mosaic.json": "16f1ccc50db2e993f2f9f59db4e7e48a56a034849b821a702fd4f88798e4f464",
+      "assets/origins_fortune_mosaic_review/textures/item/fortune_mosaic_atlas.png": "92763206375c618a7a23db305b830b17e59f3b59bbbed09b14cb83531eeff6ab",
+      "assets/origins_fortune_mosaic_review/textures/item/fortune_mosaic_inventory.png": "5d9d0b6cc75e9915678b31fe69c8492af92c5034b7e128314e2ca5a43f0e47b6"
+    },
+    "role": "Priest",
+    "slot": "relic",
+    "species": "cobblemon:togepi"
+  },
+  "Renewal Axe": {
+    "identity": "origins_signature:f063/renewal_axe",
+    "model": 664060,
+    "paths": {
+      "assets/origins_renewal_axe_review/models/item/renewal_axe.json": "b80a7fd3841039e0024d3a5b833b06b642b36643db2a30ecf64a018a84171f7e",
+      "assets/origins_renewal_axe_review/textures/item/renewal_axe_atlas.png": "b7c201bd43e4d8158630eddf01c5dab829dbb15be5287b4f67020c04a60795ce",
+      "assets/origins_renewal_axe_review/textures/item/renewal_axe_inventory.png": "45d8c404cc6418353cc5bad591637fa24fc6240b42388f44155c65bbe7150d79"
+    },
+    "role": "Warrior",
+    "slot": "weapon",
+    "species": "cobblemon:axew"
+  },
+  "Rift Scepter": {
+    "identity": "origins_signature:f007/rift_scepter",
+    "model": 660476,
+    "paths": {
+      "assets/origins_rift_scepter_review/models/item/rift_scepter.json": "a0843b8cf29abe00a5df69fc16451c4c36b6ff904123a39eb7ff855930b989ef",
+      "assets/origins_rift_scepter_review/textures/item/rift_scepter_atlas.png": "0e8c6b93896fe166750f059a978740a08b5f02d1b5a77c20ada5f3405f56b68e",
+      "assets/origins_rift_scepter_review/textures/item/rift_scepter_inventory.png": "652cfbaa4822b3c67e1f9e8fa8b6168f3007789394a6b1a33f3efb638fae9a50"
+    },
+    "role": "Mage",
+    "slot": "weapon",
+    "species": "cobblemon:abra"
+  },
+  "Rimeglass Nozzle": {
+    "identity": "origins_signature:f030/rimeglass_nozzle",
+    "model": 661948,
+    "paths": {
+      "assets/origins_rimeglass_nozzle_review/models/item/rimeglass_nozzle.json": "e80fc3a088c3b780542686a85d416c8eeeb9d56a6211f19a17e4a4d875974549",
+      "assets/origins_rimeglass_nozzle_review/textures/item/rimeglass_nozzle_atlas.png": "f79178ce45dc3004902e2d818cf4bb6269d704b6eb3eb2272162f34ca066c096",
+      "assets/origins_rimeglass_nozzle_review/textures/item/rimeglass_nozzle_inventory.png": "fdeb045d104fe3a9f209428ba7a47070b740186f2cb84367601e6de7f7009997"
+    },
+    "role": "Mage",
+    "slot": "weapon",
+    "species": "cobblemon:vanillite"
+  },
+  "Riverhull Shield": {
+    "identity": "origins_signature:f026/riverhull_shield",
+    "model": 661696,
+    "paths": {
+      "assets/origins_riverhull_shield_review/models/item/riverhull_shield.json": "34cb6c8922fa5a30ed5abd77c54d2c9182cc17f2b5524afd5e636fe31bd7894d",
+      "assets/origins_riverhull_shield_review/textures/item/riverhull_shield_atlas.png": "d8b1f83cc9f171b8006c73162cf376b4543c58af83691b1ebb64f55b73d0690b",
+      "assets/origins_riverhull_shield_review/textures/item/riverhull_shield_inventory.png": "c694d6c5bab3b1d4aa8861dec8b7bfd54650209776d2634302a197dd3370ee62"
+    },
+    "role": "Guardian",
+    "slot": "shield",
+    "species": "cobblemon:squirtle"
+  }
+}

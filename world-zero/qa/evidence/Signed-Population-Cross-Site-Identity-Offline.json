@@ -1,0 +1,33 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "signedNativeCrossSiteIdentityFence": true,
+  "typedSignedIdentityFenceSha256": "1b3cca881d3160acf46bf9c5b1dd16af50046d497f8b1c594325dfe727471a7a",
+  "typedSignedPopulationQueueSha256": "795b70f7d7ba4f075529db9af658a84a8d65f8346ed3cfdc19e58b4ae702561a",
+  "typedSignedRushwaterInsertionSha256": "c160e6d233e71c3606727381cdab1ead66b94c94ae0b3b474bb034c778a060a6",
+  "signedRushwaterTests": [
+    "150 signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "signedRushwaterActualNativeAddObserved": false,
+  "signedRushwaterCallbacksRegistered": false,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "oldQueueCrossSiteAfterClose": "Exception in thread \"main\" java.lang.AssertionError: same Pok\u00e9mon UUID after prior B/close admitted: READY",
+  "newQueueCrossSiteAfterClose": "same Pok\u00e9mon UUID after prior B/close is fenced before site P",
+  "permanentFenceForcedBeforeSiteP": true,
+  "legacySiteV1BytesChanged": false,
+  "existingWorldMigrationProvided": false,
+  "nativeAuthorityProvisioned": false,
+  "validatedScope": "New, independently attested owner-private identity fence shared by all four signed sites; not unmanaged spawners."
+}

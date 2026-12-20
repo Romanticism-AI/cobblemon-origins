@@ -16,9 +16,9 @@ ROOT_CANDIDATES={
 'F026':'SquirtleTorrent','F027':'StarlyFlockRhythm','F028':'SwinubScentMark','F029':'TogepiWish',
 'F030':'VanilliteIceBeam','F031':'ZoruaFalseTrail','F032':'ZubatSupersonic','F033':'AronIronBrace',
 'F034':'BeldumPolarity','F035':'BudewDewpatch','F036':'BulbasaurSeedHarvest','F037':'CaterpieThreadLine',
-'F038':'ChikoritaSootheWind','F039':'CroagunkPressureVent','F040':'DreepyDriftline','F042':'FletchlingGaleWings','F047':'MagnemitePolarTrace',
-'F048':'MareepGroundedRelay','F054':'ScytherCarveArc','F063':'AxewNotchedCleave','F064':'BagonRamline','F065':'CharmanderHeatVent','F068':'DeinoBlindjaw','F070':'EkansCoilvenom','F072':'GibleFissureLine',
-'F074':'HappinyPatchUp','F075':'HoundourDuskPen','F076':'LarvitarRockMaul',
+'F038':'ChikoritaSootheWind','F039':'CroagunkPressureVent','F040':'DreepyDriftline','F041':'DuskullWatchfulGaze','F042':'FletchlingGaleWings','F046':'MachopGuardbreaker','F047':'MagnemitePolarTrace',
+'F048':'MareepGroundedRelay','F049':'OddishNightPowder','F054':'ScytherCarveArc','F063':'AxewNotchedCleave','F064':'BagonRamline','F065':'CharmanderHeatVent','F068':'DeinoBlindjaw','F070':'EkansCoilvenom','F072':'GibleFissureLine',
+'F074':'HappinyPatchUp','F075':'HoundourDuskPen','F076':'LarvitarRockMaul','F077':'NacliBrineDraw',
 }
 # Separate historical decision suites are checked by test_other_root_candidates.
 # F017 also has a prior typed Tide Slide policy; only expiry/replay is rehearsed

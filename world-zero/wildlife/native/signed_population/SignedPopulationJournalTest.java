@@ -12,6 +12,7 @@ import java.util.function.BooleanSupplier;
 import static origins.population.signed.SignedPopulationSite.RUSHWATER_F059;
 import static origins.population.signed.SignedPopulationSite.FROSTPINE_F028;
 import static origins.population.signed.SignedPopulationSite.EMBER_F078;
+import static origins.population.signed.SignedPopulationSite.ICEWASH_F008;
 
 final class SignedPopulationJournalTest {
     private static int n;
@@ -33,6 +34,12 @@ final class SignedPopulationJournalTest {
     public static void main(String[] args)throws IOException,InterruptedException{
         if(args.length==3){
             var scope=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,SignedPopulationSite.valueOf(args[2]));
+            if(args[0].equals("FLEET")){
+                var q=SignedPopulationQueue.candidateOnly(true,Path.of(args[1]),scope,true);waitFor(q::available);
+                var t=q.submit(T+30,T+36,id(16),id(15));need(t!=null);
+                waitFor(()->q.status(t)==SignedPopulationQueue.Phase.FENCED);
+                q.requestClose();waitFor(q::workerStopped);return;
+            }
             try(var j=SignedPopulationJournal.open(Path.of(args[1]),scope,true)){
                 need(j.phase().name().equals(args[0])&&j.original().entity().equals(ENTITY));
                 need(!j.reserve(new SignedPopulationJournal.Original(T+8,ENTITY,POKEMON)));
@@ -42,13 +49,14 @@ final class SignedPopulationJournalTest {
         var temp=Files.createTempDirectory(Path.of("."),"signed-population-",
             PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------")));
         try{
-            var path=temp.resolve("pending");
-            var bound=temp.resolve("bound");
+            var path=scopeFile(temp,"pending","pending");
+            var bound=scopeFile(temp,"bound","bound");
             need(KEY.valid()&&RUSHWATER_F059.region.length()==64&&RUSHWATER_F059.bed.x()==933);
             need(SignedPopulationQueue.candidateOnly(false,null,null,false)==null);
             refuses(path,KEY);
             var q=SignedPopulationQueue.candidateOnly(true,path,KEY,true);
             need(q!=null);waitFor(q::workerStopped);need(!Files.exists(path));
+            SignedPopulationIdentityFence.provision(path,KEY,true);
             SignedPopulationJournal.provision(path,KEY,true);
             refuses(path,new SignedPopulationJournal.Key(DEPLOYMENT,id(5),RUSHWATER_F059));
             try{SignedPopulationJournal.provision(path,KEY,true);throw new AssertionError("overwrote signed journal");}
@@ -66,6 +74,7 @@ final class SignedPopulationJournalTest {
             var closed=SignedPopulationQueue.candidateOnly(true,path,KEY,true);
             Thread.sleep(20);need(!closed.available()&&closed.submit(T+9,T+18,ENTITY,POKEMON)==null);
             closed.requestClose();waitFor(closed::workerStopped);
+            SignedPopulationIdentityFence.provision(bound,KEY,true);
             SignedPopulationJournal.provision(bound,KEY,true);
             var b=SignedPopulationQueue.candidateOnly(true,bound,KEY,true);waitFor(b::available);
             var t=b.submit(T,T+10,ENTITY,POKEMON);need(t!=null);
@@ -93,7 +102,7 @@ final class SignedPopulationJournalTest {
             byte[] old=Files.readAllBytes(legacy);
             refuses(legacy,KEY);
             need(Arrays.equals(old,Files.readAllBytes(legacy)));
-            frostpine(temp,path);ember(temp);
+            frostpine(temp,path);ember(temp);icewash(temp);crossSite(temp);
             var swapped=temp.resolve("swap");
             SignedPopulationJournal.provision(swapped,KEY,true);
             try(var open=SignedPopulationJournal.open(swapped,KEY,true)){
@@ -105,7 +114,7 @@ final class SignedPopulationJournalTest {
         }finally{
             try(var walk=Files.walk(temp)){for(var f:walk.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(f);}
         }
-        System.out.println(n+" signed Rushwater, Frostpine and Ember one-shot namespace, expiry, fsync and restart assertions passed");
+        System.out.println(n+" signed Rushwater, Frostpine, Ember and Icewash one-shot namespace, expiry, fsync and restart assertions passed");
     }
     private static void frostpine(Path dir,Path rushPending)throws IOException,InterruptedException{
         need(FROST.valid()&&FROSTPINE_F028.level==3&&FROSTPINE_F028.realm==1);
@@ -119,7 +128,8 @@ final class SignedPopulationJournalTest {
         byte[] old=Files.readAllBytes(rushPending);
         refuses(rushPending,FROST);
         need(Arrays.equals(old,Files.readAllBytes(rushPending)));
-        var pending=dir.resolve("frostpine-pending");
+        var pending=scopeFile(dir,"frostpine-pending","frostpine-pending");
+        SignedPopulationIdentityFence.provision(pending,FROST,true);
         SignedPopulationJournal.provision(pending,FROST,true);
         var q=SignedPopulationQueue.candidateOnly(true,pending,FROST,true);waitFor(q::available);
         var t=q.submit(T,T+8,ENTITY,POKEMON);need(t!=null);
@@ -127,7 +137,7 @@ final class SignedPopulationJournalTest {
         need(!q.claim(t,T+9));q.requestClose();waitFor(q::workerStopped);
         need(restart(pending,"PENDING",FROST));
         refuses(pending,KEY);
-        var bound=dir.resolve("frostpine-bound");
+        var bound=scopeFile(dir,"frostpine-bound","frostpine-bound");
         SignedPopulationJournal.provision(bound,FROST,true);
         try(var j=SignedPopulationJournal.open(bound,FROST,true)){
             var o=new SignedPopulationJournal.Original(T+10,ENTITY,POKEMON);
@@ -149,14 +159,88 @@ final class SignedPopulationJournalTest {
             need(site.legacyPresent(n::equals)&&!FROSTPINE_F028.legacyPresent(n::equals)&&!RUSHWATER_F059.legacyPresent(n::equals));
         }
         need(!site.legacyPresent("owhe_gate"::equals)&&!site.legacyPresent("owhr_gate"::equals));
-        refuses(dir.resolve("frostpine-bound"),key);refuses(dir.resolve("pending"),key);
-        var bound=dir.resolve("ember-bound");
+        refuses(dir.resolve("frostpine-bound/frostpine-bound"),key);refuses(dir.resolve("pending/pending"),key);
+        var bound=scopeFile(dir,"ember-bound","ember-bound");
+        SignedPopulationIdentityFence.provision(bound,key,true);
         SignedPopulationJournal.provision(bound,key,true);
         refuses(bound,FROST);refuses(bound,KEY);
         var q=SignedPopulationQueue.candidateOnly(true,bound,key,true);waitFor(q::available);
         var t=q.submit(T,T+6,ENTITY,POKEMON);need(t!=null);waitFor(()->q.status(t)==SignedPopulationQueue.Phase.READY);
         need(q.claim(t,T+6)&&q.commit(t,T+6,ENTITY,POKEMON));q.requestClose();waitFor(q::workerStopped);
         need(restart(bound,"BOUND",key));
+    }
+    private static void icewash(Path dir)throws IOException,InterruptedException{
+        var site=ICEWASH_F008;
+        var key=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,site);
+        need(key.valid()&&site.level==6&&site.realm==1&&site.species.equals("cobblemon:bergmite"));
+        need(site.minParticipantLevel()==6&&FROSTPINE_F028.minParticipantLevel()==1);
+        need(site.footing(site.stand).equals("minecraft:cobblestone")&&site.footing(site.bed).equals("minecraft:packed_ice"));
+        need(site.retreat().size()==9&&site.ray().size()==8&&site.cover().material().equals("minecraft:cobblestone"));
+        need(FROSTPINE_F028.retreat().isEmpty()&&EMBER_F078.ray().isEmpty()&&RUSHWATER_F059.cover()==null);
+        for(var n:new String[]{"owcb_gate","owcb_spent","owcb_result","owcb_request"})
+            need(site.legacyPresent(n::equals)&&!FROSTPINE_F028.legacyPresent(n::equals));
+        need(!site.legacyPresent("owhe_gate"::equals)&&!site.legacyPresent("owhb_gate"::equals));
+        refuses(dir.resolve("frostpine-bound/frostpine-bound"),key);refuses(dir.resolve("ember-bound/ember-bound"),key);
+        var bound=scopeFile(dir,"icewash-bound","icewash-bound");
+        SignedPopulationIdentityFence.provision(bound,key,true);
+        SignedPopulationJournal.provision(bound,key,true);
+        refuses(bound,FROST);refuses(bound,KEY);
+        var q=SignedPopulationQueue.candidateOnly(true,bound,key,true);waitFor(q::available);
+        var t=q.submit(T,T+7,ENTITY,POKEMON);need(t!=null);waitFor(()->q.status(t)==SignedPopulationQueue.Phase.READY);
+        need(q.claim(t,T+7)&&q.commit(t,T+7,ENTITY,POKEMON));q.requestClose();waitFor(q::workerStopped);
+        need(restart(bound,"BOUND",key));
+    }
+    private static Path scopeFile(Path dir,String folder,String name)throws IOException{
+        return Files.createDirectory(dir.resolve(folder),
+            PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------"))).resolve(name);
+    }
+    private static void crossSite(Path dir)throws IOException,InterruptedException{
+        var rush=scopeFile(dir,"shared","rush");
+        var frost=rush.resolveSibling("frost");
+        var ember=rush.resolveSibling("ember");
+        var ice=rush.resolveSibling("ice");
+        var emberKey=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,EMBER_F078);
+        var iceKey=new SignedPopulationJournal.Key(DEPLOYMENT,WORLD,ICEWASH_F008);
+        SignedPopulationIdentityFence.provision(rush,KEY,true);
+        try{SignedPopulationIdentityFence.provision(frost,FROST,true);throw new AssertionError("recreated a fleet");}
+        catch(IOException expected){need(true);}
+        for(var e:java.util.Map.of(rush,KEY,frost,FROST,ember,emberKey,ice,iceKey).entrySet())
+            SignedPopulationJournal.provision(e.getKey(),e.getValue(),true);
+        var q=SignedPopulationQueue.candidateOnly(true,rush,KEY,true);waitFor(q::available);
+        var locked=SignedPopulationQueue.candidateOnly(true,frost,FROST,true);
+        waitFor(locked::workerStopped);need(!locked.available());
+        var t=q.submit(T,T+8,ENTITY,POKEMON);need(t!=null);waitFor(()->q.status(t)==SignedPopulationQueue.Phase.READY);
+        need(!q.claim(t,T+9));q.requestClose();waitFor(q::workerStopped);
+        need(restart(rush,"PENDING",KEY));
+        // No native object is needed to uphold this fence: simulate controller loss/unload/reopen.
+        for(var a:java.util.List.of(new UUID[]{ENTITY,id(10)},new UUID[]{id(11),POKEMON},new UUID[]{POKEMON,ENTITY})){
+            var v=SignedPopulationQueue.candidateOnly(true,frost,FROST,true);waitFor(v::available);
+            var duplicate=v.submit(T+10,T+18,a[0],a[1]);need(duplicate!=null);
+            waitFor(()->v.status(duplicate)==SignedPopulationQueue.Phase.FENCED);
+            v.requestClose();waitFor(v::workerStopped);
+            try(var j=SignedPopulationJournal.open(frost,FROST,true)){need(j.phase()==SignedPopulationJournal.Phase.EMPTY);}
+        }
+        var scope=SignedPopulationIdentityFence.scope(ember,emberKey);
+        // Crash between the durable identity burn and writing site P: scope is spent, P stays empty.
+        try(var durable=SignedPopulationIdentityFence.open(scope)){
+            need(durable.burn(EMBER_F078,new SignedPopulationJournal.Original(T+20,id(12),id(13))));
+        }
+        var burned=SignedPopulationQueue.candidateOnly(true,ember,emberKey,true);
+        Thread.sleep(20);need(!burned.available());burned.requestClose();waitFor(burned::workerStopped);
+        var fresh=SignedPopulationQueue.candidateOnly(true,ice,iceKey,true);waitFor(fresh::available);
+        var correct=fresh.submit(T+20,T+28,id(14),id(15));need(correct!=null);
+        waitFor(()->fresh.status(correct)==SignedPopulationQueue.Phase.READY);
+        need(fresh.claim(correct,T+28)&&fresh.commit(correct,T+28,id(14),id(15)));
+        fresh.requestClose();waitFor(fresh::workerStopped);need(fresh.status(correct)==SignedPopulationQueue.Phase.BOUND);
+        var collision=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
+            "-ea","-cp",System.getProperty("java.class.path"),SignedPopulationJournalTest.class.getName(),
+            "FLEET",frost.toString(),"FROSTPINE_F028").inheritIO().start();
+        if(!collision.waitFor(15,TimeUnit.SECONDS)){collision.destroyForcibly();throw new AssertionError("child stalled");}
+        need(collision.exitValue()==0);
+        try(var j=SignedPopulationJournal.open(frost,FROST,true)){need(j.phase()==SignedPopulationJournal.Phase.EMPTY);}
+        Files.writeString(scope.canonicalFile(),"torn",java.nio.file.StandardOpenOption.APPEND);
+        try(var torn=SignedPopulationIdentityFence.open(scope)){throw new AssertionError("accepted torn identity fence: "+torn);}
+        catch(IOException expected){need(true);}
     }
     private static boolean restart(Path path,String state,SignedPopulationJournal.Key scope)throws IOException,InterruptedException{
         var child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
