@@ -4,9 +4,10 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from native_gear_genesis_journal import IssuanceSlots, PaidIntent, validate_intent
-from native_title_handover import agree, canonical, digest, need, sane
+from native_title_handover import agree, canonical, need, sane
 from private_slots import PIN, _text, _uuid
 from signature_recipes import Context, compile_recipes, quote
+from signature_pilot_debit_wire import parse as parse_pilot_debit
 
 SOURCE='origins:signature_workshop/v1'
 
@@ -40,6 +41,7 @@ class OrderEvidence:
     context: Context
     materials: tuple
     drop_stacks: tuple
+    native_wire: bytes
 
 
 class WorkshopEntitlementSlots(IssuanceSlots):
@@ -57,6 +59,15 @@ class WorkshopEntitlementSlots(IssuanceSlots):
                     WHERE NOT EXISTS(SELECT 1 FROM signature_entitlement_v1 e
                       WHERE e.serial=g.serial AND e.payment=g.payment AND e.intent=g.plan) LIMIT 1''').fetchone() is None,
                      'existing genesis journal is not eligible for workshop escrow adoption')
+                need(self._db.execute("""SELECT 1 FROM signature_entitlement_v1
+                    WHERE receipt NOT GLOB 'native-wire/v1:*' OR length(receipt)<>79 LIMIT 1""").fetchone() is None,
+                     'existing workshop receipts lack sealed native wire; no implicit migration')
+                self._db.execute("""CREATE TRIGGER IF NOT EXISTS signature_escrow_genesis_wire_v1
+                    BEFORE INSERT ON gear_genesis_issuance_v1
+                    WHEN NOT EXISTS(SELECT 1 FROM signature_entitlement_v1
+                        WHERE serial=NEW.serial AND payment=NEW.payment AND intent=NEW.plan
+                          AND receipt GLOB 'native-wire/v1:*' AND length(receipt)=79)
+                    BEGIN SELECT RAISE(ABORT,'verified sealed signature workshop entitlement required');END""")
                 self._db.execute("""CREATE TRIGGER IF NOT EXISTS signature_escrow_genesis_v1
                     BEFORE INSERT ON gear_genesis_issuance_v1
                     WHEN NOT EXISTS(SELECT 1 FROM signature_entitlement_v1
@@ -91,6 +102,12 @@ class WorkshopEntitlementSlots(IssuanceSlots):
              and all(type(x) is tuple and len(x)==2 for x in evidence.materials), 'not exact material snapshot')
         mats=dict(evidence.materials)
         need(len(mats)==len(evidence.materials),'duplicate material snapshot row')
+        wire=parse_pilot_debit(evidence.native_wire)
+        need((wire.output,wire.path,wire.grade,wire.world,wire.owner,wire.session,wire.serial,wire.order,wire.payment,
+              wire.slot,wire.before,wire.before_sha,wire.next,wire.next_sha)==
+             (r.output,r.path,i.item.grade,i.world,i.item.owner,i.session,i.item.instance,r.order,i.payment,
+              i.slot,r.pre_payment_generation,r.pre_payment_digest,i.pre_record_generation,i.pre_record_digest),
+             'native sealed receipt scope differs from paid entitlement')
         planned=quote(self._book,r.output,r.path,evidence.context,mats,evidence.drop_stacks)
         need((planned.output,planned.family,planned.species,planned.slot,planned.grade,planned.gold)==
              (i.item.item_key,i.item.family,i.item.species,i.item.slot_kind,i.item.grade,0),
@@ -115,17 +132,19 @@ class WorkshopEntitlementSlots(IssuanceSlots):
         need(all(material_before[k]<=mats.get(k,0) for k in material_before)
              and actual==Counter({(key,grade):n for key,grade,n in planned.debits}),
              'not the exact charged recipe and repair reserve')
-        return r
+        need(tuple((d.slot,d.key,d.grade,d.before,d.after) for d in r.debit_slots)==wire.lines,
+             'native debit lines differ from entitlement')
+        return r,wire.digest
 
     @staticmethod
-    def _sealed(r):
+    def _sealed(r, wire_digest):
         return (_uuid(r.intent.item.instance),_uuid(r.intent.payment),_uuid(r.order),
-                r.pre_payment_digest,r.intent.pre_record_digest,digest(r),canonical(r.intent).decode())
+                r.pre_payment_digest,r.intent.pre_record_digest,'native-wire/v1:'+wire_digest,canonical(r.intent).decode())
 
     def seal_paid(self,serial):
         with self._txn():
-            r=self._verified(serial)
-            v=self._sealed(r)
+            r,wire_digest=self._verified(serial)
+            v=self._sealed(r,wire_digest)
             need(self._db.execute('''SELECT 1 FROM signature_entitlement_v1 WHERE
               serial=? OR payment=? OR order_id=? OR older_save IN (?,?) OR paid_save IN (?,?)''',
               (*v[:3],v[3],v[4],v[3],v[4])).fetchone() is None,'paid order or save already consumed')
@@ -137,7 +156,7 @@ class WorkshopEntitlementSlots(IssuanceSlots):
         return r.intent
 
     def _current(self,serial):
-        r=self._verified(serial)
+        r,wire_digest=self._verified(serial)
         row=self._db.execute('SELECT * FROM signature_entitlement_v1 WHERE serial=?',(_uuid(serial),)).fetchone()
-        need(row==self._sealed(r),'verified signature workshop entitlement missing or changed')
+        need(row==self._sealed(r,wire_digest),'verified signature workshop entitlement missing or changed')
         return r.intent

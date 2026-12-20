@@ -110,10 +110,12 @@ jobs:
           python3 -B world-zero/art/rimeglass_nozzle_editable/test_rimeglass_nozzle_review.py
           python3 -B world-zero/art/gathering_state_guide/verify_guide.py world-zero/art/gathering_state_guide/manual_nodes.json
           python3 -B world-zero/art/root_skill_glyphs/export_glyphs.py world-zero/art/root_skill_glyphs/manual_pixels.json "$RUNNER_TEMP/root-glyphs"
-          for piece in forktail_knives spool_talons strata_ram reedseal_gauntlets bipolar_fork herbal_wind_fan cliffhook_bracers reed_loom_focus spore_mortar sentry_eye_torque floebraid_mantle hinged_spike_rail sparkwell_cap pulsebound_wraps cinder_cleats basalt_bellows kindle_greaves surveyors_jaw saffron_shutter pilgrim_spore_tin; do
+          for piece in forktail_knives spool_talons strata_ram reedseal_gauntlets bipolar_fork herbal_wind_fan cliffhook_bracers reed_loom_focus spore_mortar sentry_eye_torque floebraid_mantle hinged_spike_rail sparkwell_cap pulsebound_wraps cinder_cleats basalt_bellows kindle_greaves surveyors_jaw saffron_shutter pilgrim_spore_tin mantid_sickles hewjaw_cestus plumbhook hollowstone_focus falsegrain_clasp; do
             python3 -B "world-zero/art/$piece/export_review.py" "world-zero/art/$piece/manual_source.json" "$RUNNER_TEMP/$piece-review"
           done
           python3 -B world-zero/art/moltres_signature_wearables/export_review.py world-zero/art/moltres_signature_wearables/manual_pixels.json "$RUNNER_TEMP/moltres-wearables"
           python3 -B world-zero/art/early_relic_silhouettes_v2/export_review.py world-zero/art/early_relic_silhouettes_v2/manual_pixels.json "$RUNNER_TEMP/relic-v2"
           python3 -B world-zero/art/herbal_fan_inventory_v2/export_review.py world-zero/art/herbal_fan_inventory_v2/manual_source.json "$RUNNER_TEMP/herbal-v2"
           python3 -B world-zero/art/river_fault_signature_wearables/export_review.py world-zero/art/river_fault_signature_wearables/manual_pixels.json "$RUNNER_TEMP/river-fault"
+          python3 -B world-zero/art/crag_crosswind_inventory/export_review.py world-zero/art/crag_crosswind_inventory/manual_pixels.json "$RUNNER_TEMP/crag-crosswind"
+          python3 -B world-zero/art/audit_signature_sources.py . "$RUNNER_TEMP/stage.json" --out "$RUNNER_TEMP/signature-source-audit.json"

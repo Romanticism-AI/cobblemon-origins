@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
@@ -29,13 +32,14 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     private final AtomicReference<State> state=new AtomicReference<>(State.RESERVED);
     private final Claim exact;
     private final Path canonicalFence;
+    private final String consumptionSerial;
     private final SignedPopulationJournal site;
     private final SignedPopulationIdentityFence fleet;
     private final Thread worker=Thread.currentThread();
 
-    private SignedPopulationBoundDefeat(Claim exact,Path fence,
+    private SignedPopulationBoundDefeat(Claim exact,Path fence,String consumptionSerial,
             SignedPopulationJournal site,SignedPopulationIdentityFence fleet){
-        this.exact=exact;canonicalFence=fence;this.site=site;this.fleet=fleet;
+        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;
     }
     /** Call on the retained proof worker after separate approval. Failure never falls back to ordinary drop. */
     public static SignedPopulationBoundDefeat consumePrivate(Path siteFile,Claim exact,
@@ -57,22 +61,28 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 &&o.entity().equals(exact.entity())&&o.pokemon().equals(exact.pokemon())&&f.matches(ICEWASH_F008,o),
                 "signed defeat requires exact bound site and fleet original");
             j.validateRetained();f.stable();
+            String body="ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 "+key.deployment()+" "+key.retainedWorld()
+                    +" "+key.site().id+" "+exact.entity()+" "+exact.pokemon()+" "+exact.boundSavedTick()
+                    +" "+exact.encounter()+" "+exact.participant()+" "+exact.battle();
             try(var file=FileChannel.open(spent,Set.of(CREATE_NEW,WRITE,NOFOLLOW),
                             PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
                 var parent=FileChannel.open(spent.getParent(),READ,NOFOLLOW)){
-                write(file,"ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 "+key.deployment()+" "+key.retainedWorld()
-                    +" "+key.site().id+" "+exact.entity()+" "+exact.pokemon()+" "+exact.boundSavedTick()
-                    +" "+exact.encounter()+" "+exact.participant()+" "+exact.battle());
+                write(file,body);
                 parent.force(true);
             }
             j.validateRetained();f.stable();
-            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),j,f);
+            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f);
             keep=true;
             return out;
         }finally{
             if(!keep)try{if(f!=null)f.close();}finally{if(j!=null)j.close();}
         }
     }
+    private static String consumptionSerial(String body)throws IOException{
+        try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(sealedRow(body)));}
+        catch(NoSuchAlgorithmException unavailable){throw new IOException("SHA-256 unavailable",unavailable);}
+    }
+    public String consumptionSerial(){return consumptionSerial;}
     public Claim claim(){return exact;}
     public boolean scopeIs(UUID deployment,UUID world,Path canonical){
         return state.get()!=State.CLOSED&&exact.deployment().equals(deployment)

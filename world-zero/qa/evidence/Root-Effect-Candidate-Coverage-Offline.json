@@ -3,20 +3,20 @@
   "authenticatedCombatVerified": false,
   "candidateRealmCounts": {
     "Articuno": 31,
-    "Moltres": 15,
+    "Moltres": 20,
     "Zapdos": 35
   },
   "candidateRoleCounts": {
-    "Guardian": 10,
-    "Hunter": 13,
-    "Mage": 13,
-    "Priest": 12,
-    "Rogue": 11,
+    "Guardian": 11,
+    "Hunter": 14,
+    "Mage": 14,
+    "Priest": 13,
+    "Rogue": 12,
     "Warrior": 12
   },
   "exactRoots": 90,
-  "mainSourceSuiteCandidates": 68,
-  "offlineCandidateRoots": 71,
+  "mainSourceSuiteCandidates": 73,
+  "offlineCandidateRoots": 76,
   "runtimeRegistrationVerified": false,
   "separatePurePolicyRoots": [
     "F006",
@@ -27,11 +27,6 @@
   "strictMainRootSuitePassed": true,
   "uncoveredRoots": [
     "F005",
-    "F066",
-    "F067",
-    "F069",
-    "F071",
-    "F073",
     "F078",
     "F079",
     "F080",

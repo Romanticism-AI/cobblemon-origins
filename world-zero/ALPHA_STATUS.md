@@ -109,7 +109,9 @@ verified atomic binary NBT and stock codecs only.
   exact changed native codecs; the visually uniform gray slope remains held. V4 adds a separate
   155-column dry catch apron and climb-back at the documented refuge gap;
   all 10,103 earlier local stance distances remain exact, no other falls
-  claimed fixed.
+  claimed fixed. V5 adds continuous exposure materials onto V4 (not V3),
+  preserving all occupancy and prior recovery; revised stock-eye geology
+  stays held for far landform quality.
 - [Shared native hunt identity fence](qa/evidence/Integrated-L6-Signed-Population-Compile-Only.json)
   rejects reused entity or Pokémon UUIDs across four exact sites even after
   close or restart; 150 typed/storage assertions passed. Native activation
@@ -122,7 +124,9 @@ verified atomic binary NBT and stock codecs only.
   storage/policy cases passed, with no native combat or payout. Separate
   [Bergmite-only binding](qa/evidence/Integrated-Bergmite-Bound-Proof-Compile-Only.json)
   verifies 218 persistent decisions, one signed and approved-root
-  observation at most, never a paid or native victory claim.
+  observation at most, never a paid or native victory claim. Its opaque recipient receipt
+  remains HOLD: F008 belongs to the 13 approved roots without a canonical
+  drop table; the other 77 are tabled but agent-reviewed only. No payout.
 - Dungeon L10 admission now verifies exact L6 victory/return provenance;
   a genuine re-clear can repair a broken historical index. Fixed party
   tickets close when either seat leaves. A group-bound guardian cannot
@@ -143,14 +147,16 @@ verified atomic binary NBT and stock codecs only.
   equipment evidence and SQLite custody fencing remain unregistered.
   [Seven model previews](equipment/SIGNATURE_ART_PREVIEW.md) now resolve
   exact model IDs through the official native client selector, not an
-  actual window/render or legal item issue.
+  actual window/render or legal item issue. [Art source index](qa/evidence/Signature-Art-Source-Audit-Offline.json)
+  finds 62/106 candidate piece sources across 59/90 roots at this
+  exact scan; no native visual approval implied.
 - [Named talent and practice V7/V8](qa/INTEGRATED_TALENT_PRACTICE_REVIEW.md)
   preserves all point/choice writes; V8 has 23 OFF candidate packs.
   All static references checked; official incremental changed-member
   parsing inherited only byte-identical earlier member evidence.
   Historical Vanilla practice is not new authenticated combat.
-- Exact 90-root catalog coverage: 71 have source-tested OFF effect
-  candidates (68 main and three separate policy suites), and 19 remain
+- Exact 90-root catalog coverage: 76 have source-tested OFF effect
+  candidates (73 main and three separate policy suites), and 14 remain
   without that candidate coverage. No active mapping or authenticated
   combat is established by these counts. Native owner, affinity,
   encounter, reward and actual client verification remain gatekeepers.

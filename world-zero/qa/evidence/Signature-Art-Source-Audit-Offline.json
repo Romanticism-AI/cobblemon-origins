@@ -1,0 +1,652 @@
+{
+  "candidateIsNotQualityApproval": true,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "familiesWithSourceCandidates": 59,
+  "familyCount": 90,
+  "namedPieces": 106,
+  "nativeClientApprovedCountClaimed": 0,
+  "pieces": [
+    {
+      "family": "F001",
+      "label": "Stonefist Gauntlets",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F001",
+      "label": "Bedrock Shield",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F001",
+      "label": "Boulder Mace",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F001",
+      "label": "Stonehide Chestplate",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F002",
+      "label": "Lullaby Microphone",
+      "sourceCandidates": 6,
+      "sourceNameStatus": "named_in_v022"
+    },
+    {
+      "family": "F002",
+      "label": "Decoy Balloon",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "offhand_kind_unresolved"
+    },
+    {
+      "family": "F002",
+      "label": "Topknot Pendant",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "named_in_v022"
+    },
+    {
+      "family": "F003",
+      "label": "Crownfin Sword",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "retrospective_name_unratified"
+    },
+    {
+      "family": "F003",
+      "label": "Carpscale Chestplate",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F003",
+      "label": "Crown of the Karp",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_original_name"
+    },
+    {
+      "family": "F004",
+      "label": "Windfeather Bow",
+      "sourceCandidates": 5,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F004",
+      "label": "Windward Mantle",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F005",
+      "label": "Mindcrest Staff",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F005",
+      "label": "Quietmind Circlet",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F006",
+      "label": "Twin Incisors",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F006",
+      "label": "Burrower’s Boots",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F007",
+      "label": "Rift Scepter",
+      "sourceCandidates": 5,
+      "sourceNameStatus": "named_in_v022"
+    },
+    {
+      "family": "F007",
+      "label": "Rift Ring",
+      "sourceCandidates": 4,
+      "sourceNameStatus": "named_in_v022"
+    },
+    {
+      "family": "F008",
+      "label": "Glacier Bulwark",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F009",
+      "label": "Twinfin Glaive",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F009",
+      "label": "Floatguard Vest",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F010",
+      "label": "Resonant Bell",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "slot_unresolved"
+    },
+    {
+      "family": "F010",
+      "label": "Harmony Ribbon",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "named_in_v022"
+    },
+    {
+      "family": "F011",
+      "label": "Starweaver Mace",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "slot_before_profile_revision"
+    },
+    {
+      "family": "F011",
+      "label": "Lunar Aegis",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "slot_before_profile_revision"
+    },
+    {
+      "family": "F012",
+      "label": "Abyssal Lash",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F012",
+      "label": "Wraithsilk Mantle",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "slot_unresolved"
+    },
+    {
+      "family": "F013",
+      "label": "Nightwatch Longbow",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "archival_named_bow"
+    },
+    {
+      "family": "F013",
+      "label": "Nightglass Visor",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "archival_slot"
+    },
+    {
+      "family": "F014",
+      "label": "Wickglass Lantern",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F015",
+      "label": "Hushbead Choker",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F016",
+      "label": "Ribshell Buckler",
+      "sourceCandidates": 4,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F017",
+      "label": "Breakwater Treads",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F018",
+      "label": "Concord Prism",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F019",
+      "label": "Cliffhook Bracers",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F020",
+      "label": "Floebraid Mantle",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F021",
+      "label": "Hinged Spike Rail",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F022",
+      "label": "Rimeclaw Wraps",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F023",
+      "label": "Reed Loom Focus",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F024",
+      "label": "Hollowstone Focus",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F025",
+      "label": "Roundwood Harness",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F026",
+      "label": "Riverhull Shield",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F027",
+      "label": "Flockfork Sight",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F028",
+      "label": "Trackplate Greaves",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F029",
+      "label": "Fortune Mosaic",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F030",
+      "label": "Rimeglass Nozzle",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F031",
+      "label": "Falsegrain Clasp",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F032",
+      "label": "Sounding Fletch",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F033",
+      "label": "Riveted Oreguard",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F034",
+      "label": "Lode Slider",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F035",
+      "label": "Dewcup Brooch",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F036",
+      "label": "Seedline Crook",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F037",
+      "label": "Spoolgrip Bracer",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F038",
+      "label": "Herbal Wind Fan",
+      "sourceCandidates": 3,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F039",
+      "label": "Reedseal Gauntlets",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F040",
+      "label": "Drift Reed Bow",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F041",
+      "label": "Sentry Eye Torque",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F042",
+      "label": "Crosswind Anklets",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F043",
+      "label": "Smokeglass Globe",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F044",
+      "label": "Spool Talons",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F045",
+      "label": "Floatleaf Ladle",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F046",
+      "label": "Quarry Knuckles",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F047",
+      "label": "Bipolar Fork",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F048",
+      "label": "Fleece Grounder",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F049",
+      "label": "Spore Mortar",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F050",
+      "label": "Sparkwell Cap",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F051",
+      "label": "Pulsebound Wraps",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F052",
+      "label": "Briar Crest",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F053",
+      "label": "Canopy Recurve",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F054",
+      "label": "Mantid Sickles",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F055",
+      "label": "Foldleaf Buckler",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F056",
+      "label": "Forkflash Claws",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F057",
+      "label": "Silt Gill Censer",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F058",
+      "label": "Mitosis Lens",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F059",
+      "label": "Scree Fletch Bow",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F060",
+      "label": "Forktail Knives",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F061",
+      "label": "Riverbed Carapace",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F062",
+      "label": "Canopy Lancet",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F063",
+      "label": "Renewal Axe",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F064",
+      "label": "Crag Crest Helm",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F065",
+      "label": "Cinderrail Focus",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F066",
+      "label": "Twinpit Brooch",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F067",
+      "label": "Smolder Weave",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F068",
+      "label": "Hewjaw Cestus",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F069",
+      "label": "Hewn Shelter",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F070",
+      "label": "Adderline Sash",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F071",
+      "label": "Hearthreed Mouthpiece",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F072",
+      "label": "Faultline Spurs",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F073",
+      "label": "Scentglass Visor",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F074",
+      "label": "Pebblekeeper Satchel",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F075",
+      "label": "Pursuit Horn",
+      "sourceCandidates": 4,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F076",
+      "label": "Strata Ram",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F077",
+      "label": "Brine Sifter",
+      "sourceCandidates": 0,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F078",
+      "label": "Basalt Bellows",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F079",
+      "label": "Sunleaf Cowl",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F080",
+      "label": "Cinder Cleats",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F081",
+      "label": "Quarry Gorget",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F082",
+      "label": "Duneglass Goggles",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F083",
+      "label": "Spinefold Cuirass",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F084",
+      "label": "Kindle Greaves",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F085",
+      "label": "Surveyor's Jaw",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F086",
+      "label": "Saffron Shutter",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F087",
+      "label": "Pilgrim Spore Tin",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F088",
+      "label": "Whorl-Knot Sash",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F089",
+      "label": "Faultline Chain",
+      "sourceCandidates": 1,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    },
+    {
+      "family": "F090",
+      "label": "Plumbhook",
+      "sourceCandidates": 2,
+      "sourceNameStatus": "stage_ii_v022_current_review_row"
+    }
+  ],
+  "piecesWithSourceCandidates": 62,
+  "registrySha256": "5a0f0d5565908d57171a95d22f85cfbab0f2c968ee2163d5aa60c059a16bb95a",
+  "runtimeBindingCountClaimed": 0,
+  "scannedHead": "cb27fbf8f9e7d94e10a7bf552a15e39d9229736b",
+  "schema": "origins/signature-art-source-audit/2",
+  "unmatchedPieces": 44
+}

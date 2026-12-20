@@ -1,0 +1,35 @@
+{
+  "addedPackets": 0,
+  "archive": "fb491bbdcb8cd9236bd8a78581ab270a2ec4ef8ddfbbccf5cbb4393062ba5f89",
+  "baseline": "4ddfe63d7f16e0bf3cca7bc167deb1ed640ec249777d3753fb7b7078898f9ab5",
+  "byteIdenticalRebuild": true,
+  "changedPackets": 43,
+  "codec": "c48365cf1670cb15df849d2c6a2a9f90528cf662600e0a9f73564b071e3408a6",
+  "columns": 1923,
+  "exactAllOccupancyAndPassabilityPreserved": true,
+  "inheritedAllReachableStances": 10258,
+  "materialTarget": "f614dfe4b6130f9cce06e9b7172dfc77f3a3118b44d59371c3cf0db1260f8278",
+  "materials": {
+    "minecraft:andesite": 524,
+    "minecraft:diorite": 87,
+    "minecraft:snow_block": 104,
+    "minecraft:stone": 765,
+    "minecraft:tuff": 780
+  },
+  "nativeChangedPackets": {
+    "chunks": 43,
+    "dryBlocks": 248720,
+    "sections": 138
+  },
+  "nativeMojangVerified": true,
+  "nativeRegionSHA256": "b846d89473326ea5439d9e572fba58b7520553f4f80c82dc85a18fab96fc28e8",
+  "parent": "519cd10ae5eaaa400d26c0735a4a6fce516c473246003b7963f6989a2b4fdfde",
+  "priorApronUnchanged": true,
+  "recolorCount": 2260,
+  "runtimeEnabled": false,
+  "stockRimAfterSha256": "6e7e150d94a3409c1cbc09a0d9986a6596e5e178366a73a151fc59f86bd78921",
+  "visualApproval": false,
+  "visualHold": "Continuous oblique exposed materials improve V3 blobs and preserve V4 apron; distant stepped quarry-like slope and residual void remain. Preferred material draft, not visual approval.",
+  "voxelsAdded": 0,
+  "voxelsRemoved": 0
+}

@@ -1,0 +1,659 @@
+{
+  "parts": [
+    [
+      "Dark gray broad low plinth",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        4.27,
+        3.69,
+        5.74
+      ],
+      [
+        11.74,
+        6.02,
+        10.26
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Second face chamfer footing",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        4.69,
+        3.28,
+        6.11
+      ],
+      [
+        11.39,
+        4.39,
+        9.94
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Narrow low center stone ridge",
+      "Carved Hollowstone body",
+      "edge",
+      [
+        5.83,
+        5.48,
+        6.13
+      ],
+      [
+        10.27,
+        7.29,
+        9.94
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Battered crest left slope main",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        5.15,
+        6.08,
+        6.04
+      ],
+      [
+        6.71,
+        11.52,
+        10.18
+      ],
+      22.5,
+      [
+        6.44,
+        7.97,
+        8
+      ]
+    ],
+    [
+      "Battered crest right slope main",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        9.25,
+        6.09,
+        5.94
+      ],
+      [
+        10.83,
+        11.54,
+        10.09
+      ],
+      -22.5,
+      [
+        9.52,
+        7.95,
+        8
+      ]
+    ],
+    [
+      "Outer flattened left ridge cap",
+      "Carved Hollowstone body",
+      "edge",
+      [
+        4.77,
+        10.38,
+        6.22
+      ],
+      [
+        6.08,
+        11.86,
+        9.95
+      ],
+      22.5,
+      [
+        6.44,
+        7.97,
+        8
+      ]
+    ],
+    [
+      "Outer flattened right ridge cap",
+      "Carved Hollowstone body",
+      "edge",
+      [
+        9.84,
+        10.28,
+        6.17
+      ],
+      [
+        11.19,
+        11.88,
+        9.94
+      ],
+      -22.5,
+      [
+        9.52,
+        7.95,
+        8
+      ]
+    ],
+    [
+      "Left low stone toe brace",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        4.21,
+        5.57,
+        6.13
+      ],
+      [
+        6.01,
+        8.99,
+        9.91
+      ],
+      22.5,
+      [
+        5.05,
+        6.8,
+        8
+      ]
+    ],
+    [
+      "Right low stone toe brace",
+      "Carved Hollowstone body",
+      "stone",
+      [
+        9.94,
+        5.6,
+        6.18
+      ],
+      [
+        11.75,
+        9.03,
+        9.95
+      ],
+      -22.5,
+      [
+        10.88,
+        6.84,
+        8
+      ]
+    ],
+    [
+      "Blue retention rail left",
+      "Retained snow and blue groove",
+      "ice",
+      [
+        6.45,
+        6.43,
+        6.24
+      ],
+      [
+        7.12,
+        8.11,
+        9.82
+      ],
+      22.5,
+      [
+        6.9,
+        7.22,
+        8
+      ]
+    ],
+    [
+      "Blue retention rail right",
+      "Retained snow and blue groove",
+      "ice",
+      [
+        8.9,
+        6.42,
+        6.18
+      ],
+      [
+        9.57,
+        8.08,
+        9.88
+      ],
+      -22.5,
+      [
+        9.08,
+        7.27,
+        8
+      ]
+    ],
+    [
+      "Flat opaque packed snow pad",
+      "Retained snow and blue groove",
+      "snow",
+      [
+        6.67,
+        6.48,
+        6.62
+      ],
+      [
+        9.34,
+        7.09,
+        9.6
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Snow grain taller broken focus patch",
+      "Retained snow and blue groove",
+      "snow",
+      [
+        7.05,
+        7,
+        6.92
+      ],
+      [
+        8.77,
+        7.44,
+        9.32
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Blue short front groove lower",
+      "Retained snow and blue groove",
+      "ice",
+      [
+        7.08,
+        6.11,
+        9.48
+      ],
+      [
+        8.78,
+        6.79,
+        10.21
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bronze face compression heel",
+      "Oxidized bronze collar",
+      "bronze",
+      [
+        4.56,
+        4.63,
+        10.16
+      ],
+      [
+        11.43,
+        5.89,
+        10.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bronze back compression heel",
+      "Oxidized bronze collar",
+      "bronze",
+      [
+        4.57,
+        4.65,
+        5.49
+      ],
+      [
+        11.41,
+        5.91,
+        5.91
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bronze left connecting strap return",
+      "Oxidized bronze collar",
+      "bronze",
+      [
+        4.32,
+        4.62,
+        5.66
+      ],
+      [
+        4.81,
+        5.89,
+        10.36
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bronze right connecting strap return",
+      "Oxidized bronze collar",
+      "bronze",
+      [
+        11.16,
+        4.63,
+        5.68
+      ],
+      [
+        11.67,
+        5.89,
+        10.37
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near copper band rivet left",
+      "Oxidized bronze collar",
+      "warm",
+      [
+        5.08,
+        4.86,
+        10.43
+      ],
+      [
+        5.72,
+        5.54,
+        10.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near copper band rivet right",
+      "Oxidized bronze collar",
+      "warm",
+      [
+        10.12,
+        4.89,
+        10.44
+      ],
+      [
+        10.77,
+        5.55,
+        10.71
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "stone": [
+      "#333947",
+      "#525d70",
+      "#6d7b8f",
+      "#8ea0ad",
+      "#bbc9cd"
+    ],
+    "edge": [
+      "#526074",
+      "#6d8094",
+      "#8c9ba8",
+      "#aab8c2",
+      "#c8d1d1"
+    ],
+    "ice": [
+      "#45677f",
+      "#60869e",
+      "#80a6b7",
+      "#a6cbd0",
+      "#c5e0e0"
+    ],
+    "snow": [
+      "#8ea8ba",
+      "#aabac2",
+      "#c2d3d5",
+      "#dee5e0",
+      "#eef1e4"
+    ],
+    "bronze": [
+      "#644954",
+      "#8c6c60",
+      "#ad8e76",
+      "#c6a58a",
+      "#e2c6a7"
+    ],
+    "warm": [
+      "#805b55",
+      "#a47b68",
+      "#c19479",
+      "#d8ad8b",
+      "#ebbea0"
+    ]
+  },
+  "atlasPatterns": {
+    "stone": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "ice": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "snow": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bronze": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "warm": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        14,
+        15,
+        -10
+      ],
+      [
+        0,
+        0.4,
+        0
+      ],
+      1.19
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -37
+      ],
+      [
+        0,
+        2.11,
+        0
+      ],
+      0.6
+    ],
+    "fixed": [
+      [
+        -5,
+        157,
+        7
+      ],
+      [
+        0,
+        0.38,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        16,
+        24,
+        -13
+      ],
+      [
+        0.65,
+        1.12,
+        0.1
+      ],
+      0.95
+    ],
+    "firstperson_lefthand": [
+      [
+        16,
+        -24,
+        13
+      ],
+      [
+        -0.65,
+        1.12,
+        0.1
+      ],
+      0.95
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.25,
+        1.64,
+        0
+      ],
+      0.79
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.25,
+        1.64,
+        0
+      ],
+      0.79
+    ]
+  },
+  "icon": {
+    "id": "F024",
+    "name": "Hollowstone Focus",
+    "rows": [
+      "................",
+      "................",
+      "...DD....DDD....",
+      "..DGLD..DGGGD...",
+      "..DGLDd.DHLGD...",
+      "..DGGhDdHGLGD...",
+      "..DGGGLhLLGGD...",
+      "..DGLgLHSgGGD...",
+      "..DGgghSkGGGD...",
+      "..DGBGgGGGBGD...",
+      "...DcbccGccDD...",
+      "....DcbcbcD.....",
+      ".....DDDDD......",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3b3642",
+      "d": "292e3f",
+      "G": "747d8a",
+      "L": "a2afb6",
+      "H": "c9dbe0",
+      "h": "759cac",
+      "g": "596e82",
+      "S": "edeee2",
+      "k": "9ebbc3",
+      "c": "a7795d",
+      "b": "735447",
+      "B": "59545e"
+    }
+  }
+}

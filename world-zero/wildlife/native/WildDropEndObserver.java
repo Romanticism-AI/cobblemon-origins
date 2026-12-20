@@ -30,11 +30,13 @@ public final class WildDropEndObserver {
     public static final class SignedObservation {
         private final String instance;
         private final SignedPopulationBoundDefeat.Claim consumedClaim;
-        private SignedObservation(Observation fields,SignedPopulationBoundDefeat.Claim claim){
-            instance=fields.instance();consumedClaim=claim;
+        private final String consumedSerial;
+        private SignedObservation(Observation fields,SignedPopulationBoundDefeat.Claim claim,String consumedSerial){
+            instance=fields.instance();consumedClaim=claim;this.consumedSerial=consumedSerial;
         }
         public String instance(){return instance;}
         public SignedPopulationBoundDefeat.Claim consumedClaim(){return consumedClaim;}
+        public String consumedSerial(){return consumedSerial;}
     }
 
     public interface Host {
@@ -166,7 +168,7 @@ public final class WildDropEndObserver {
         }
         if(bound==null)snapshot.ifPresent(host::observed);
         else if(snapshot.isPresent()&&bound.issueOnce())
-            host.observedSigned(new SignedObservation(snapshot.get(),bound.claim()));
+            host.observedSigned(new SignedObservation(snapshot.get(),bound.claim(),bound.consumptionSerial()));
     }
 
     private boolean populationNonmatch(UUID entity,UUID pokemon){

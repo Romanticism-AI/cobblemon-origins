@@ -41,6 +41,27 @@ class _SpawnLedger(_Outbox):
             outcome TEXT NOT NULL CHECK(outcome IN ('PLAYER_WITHDREW','PLAYER_DEFEATED'))
         )''')
 
+        self.db.execute('''CREATE TABLE IF NOT EXISTS signed_bergmite_held_entitlements(
+            specimen TEXT PRIMARY KEY REFERENCES drop_spawns(specimen),
+            entity TEXT NOT NULL UNIQUE,
+            encounter TEXT NOT NULL UNIQUE REFERENCES drop_spawns(encounter),
+            battle TEXT NOT NULL UNIQUE,
+            recipient TEXT NOT NULL,
+            deployment TEXT NOT NULL,
+            retained_world TEXT NOT NULL,
+            instance TEXT NOT NULL,
+            realm TEXT NOT NULL CHECK(realm='Articuno'),
+            bound_tick INTEGER NOT NULL CHECK(bound_tick>=0),
+            consumed_serial TEXT NOT NULL UNIQUE,
+            receipt_serial TEXT NOT NULL UNIQUE,
+            state TEXT NOT NULL CHECK(state='HELD_NO_APPROVED_BERGMITE_TABLE')
+        )''')
+
+    def _held_signed_bergmite(self, specimen: UUID) -> bool:
+        return self.db.execute(
+            'SELECT 1 FROM signed_bergmite_held_entitlements WHERE specimen=?',
+            (self._uuid(specimen),)).fetchone() is not None
+
     def stage(self, plan: Plan) -> str:
         # The generic offline outbox API cannot mint managed wild claims.
         raise Conflict('managed staging requires exact native reservation consumption')
@@ -133,6 +154,8 @@ class _SpawnLedger(_Outbox):
         battle, participant = self._uuid(start.battle), self._uuid(start.participant)
         with self._txn():
             current, held_battle, held_player, staged = self._read(start.binding.specimen)
+            if self._held_signed_bergmite(current.specimen):
+                raise Conflict("signed held entitlement is not a releasable ordinary battle")
             inspect_unpaid_end(start,end,current)
             expected=(current.encounter.hex,participant,end.outcome)
             previous=self.db.execute(
@@ -158,6 +181,8 @@ class _SpawnLedger(_Outbox):
         """Consume verified current native binding and stage exact host-approved plan together."""
         with self._txn():
             current, battle, participant, staged = self._read(start.binding.specimen)
+            if self._held_signed_bergmite(current.specimen):
+                raise Conflict("signed held entitlement is not an ordinary drop claim")
             inspect_pair(start,end,current,profile,won_in_current_instance)
             if ((battle,participant) != (start.battle.hex,start.participant.hex)
                     or plan.claim != claim_identity(start.battle,current.specimen)

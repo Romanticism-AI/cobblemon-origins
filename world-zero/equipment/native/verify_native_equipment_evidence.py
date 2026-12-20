@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 HERE=Path(__file__).resolve().parent
 WORLD=HERE.parents[1]
-SOURCES=tuple(HERE/name for name in ('NativeEquipmentEvidence.java','NativeEquipmentEvidenceTest.java','NativeGearGenesisEvidence.java','NativeSignatureDebitEvidence.java','NativePilotSignatureDebits.java'))
+SOURCES=tuple(HERE/name for name in ('NativeEquipmentEvidence.java','NativeEquipmentEvidenceTest.java','NativeGearGenesisEvidence.java','NativeSignatureDebitEvidence.java','NativePilotSignatureDebits.java','NativePilotDebitWire.java','NativePilotDebitWireTest.java'))
 sys.path.insert(0,str(WORLD/'fishing'/'native'/'settlement'))
 from compile_rebuilt_reference import REMAPPER,PINS
 
@@ -38,10 +38,19 @@ class ReviewedFixtureLauncher {
             var method=Class.forName("NativeEquipmentEvidenceTest",true,fixtures).getDeclaredMethod("main",String[].class);
             if(!method.trySetAccessible())throw new IllegalStateException("cannot access offline test fixture");
             method.invoke(null,(Object)new String[0]);
+            var wire=Class.forName("NativePilotDebitWireTest",true,fixtures).getDeclaredMethod("main",String[].class);
+            if(!wire.trySetAccessible())throw new IllegalStateException("cannot access offline wire fixture");
+            wire.invoke(null,(Object)new String[0]);
         }
     }
 }
 """
+
+
+def _wire_receipt(stdout):
+    expected='0401430e284a3a9ccd2ef056dbecf796f971e90e2cdcc2a231cdcbeff5ffcc71'
+    check('Exact native pilot debit wire SHA-256 '+expected in stdout,'missing native-to-escrow canonical fixture')
+    return expected
 
 
 def official_fixture(root,out,official,intermediary,libraries,java):
@@ -83,6 +92,7 @@ def official_fixture(root,out,official,intermediary,libraries,java):
         officialInnerSha256=sha(official),nativeCodecFixture=True,realClientObserved=False,
         inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,
         startedMinecraftServer=False,closedUnlessReviewed=True,
+        nativePilotWireFixtureSha256=_wire_receipt(result),
         source={p.name:sha(p) for p in SOURCES})
 
 
@@ -137,7 +147,10 @@ def verify(inputs,rift,java,official_names=False):
         check('Pinned equipment ItemStack exact custody evidence controls passed' in result
               and 'Exact offline F028 native debit-only snapshot evidence passed' in result
           and 'Exact offline signature pilots: F028 both; F075 both with Q1 reserve; F033 blocked' in result,'missing native codec test receipt')
+        wire=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2',
+            '-ea','-cp',cp(out,runtime),'origins.equipment.NativePilotDebitWireTest'],cwd=root,text=True,timeout=70)
         return dict(schema='origins/native-equipment-evidence/1',referenceSha256=sha(runtime),legacyRiftRingSha256=sha(rift),
+            nativePilotWireFixtureSha256=_wire_receipt(wire),
             source={p.name:sha(p) for p in SOURCES},
             nativeCodecFixture=True,realClientObserved=False,inventoryMutation=False,custodyMutation=False,legacyRiftRingAdmitted=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)

@@ -119,8 +119,9 @@ final class SignedPopulationJournal implements AutoCloseable {
         require(checksum(body).equals(line.substring(index+1)),"signed population checksum mismatch");
         return body;
     }
+    static byte[] sealedRow(String body){return (body+" "+checksum(body)+"\n").getBytes(StandardCharsets.US_ASCII);}
     static void write(FileChannel f,String body)throws IOException{
-        var b=ByteBuffer.wrap((body+" "+checksum(body)+"\n").getBytes(StandardCharsets.US_ASCII));
+        var b=ByteBuffer.wrap(sealedRow(body));
         require(f.position()+b.remaining()<=MAX_BYTES,"signed population size limit");
         while(b.hasRemaining())require(f.write(b)>0,"population write stopped");
         f.force(true);

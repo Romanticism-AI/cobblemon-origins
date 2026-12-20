@@ -1,0 +1,50 @@
+{
+  "id": "F031",
+  "name": "Falsegrain Clasp",
+  "rows": [
+    "................",
+    "................",
+    "................",
+    "..........DDD...",
+    ".......DDDBbDD..",
+    ".....DDhbbbWbD..",
+    "...DHhbhbbWbD...",
+    "..DHLbhRWDdbD...",
+    "..DHhbRRDbdbD...",
+    "..DbhbhhD.dbD...",
+    "...DbhhD.DbD....",
+    "....DDDbDbD.....",
+    "......DDD.......",
+    "................",
+    "................",
+    "................"
+  ],
+  "palette": {
+    "D": "3c303b",
+    "d": "332c36",
+    "B": "654b47",
+    "b": "8f684e",
+    "W": "bd986e",
+    "h": "ac805f",
+    "H": "cba67b",
+    "L": "e2be8d",
+    "R": "9d5f60"
+  },
+  "pixels": 79,
+  "components": [
+    79
+  ],
+  "bbox": [
+    2,
+    3,
+    14,
+    13
+  ],
+  "rgbaSha256": "4e23c1e44bf9e40ff03c89f78bdf327cb571d677c561976c7ceb777c589333a5",
+  "species": "Zorua",
+  "realm": "Articuno",
+  "role": "Rogue",
+  "slot": "Relic",
+  "ability": "Still Frame",
+  "art": "Two staggered plates of dark wood, a restrained red pin and genuine backside slit. At native 16 looks like stamped layered wooden brooch or chip, exact name is more specific than blind read. Flat study only, not a model substitution."
+}

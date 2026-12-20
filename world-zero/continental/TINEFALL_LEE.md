@@ -43,3 +43,9 @@ one-step exit. All 10,103 prior local stances/distances remain unchanged;
 10,258 are reachable. Official native decoder accepted 3 changed packets,
 8 sections and 9,818 dry blocks. This local safety correction does not
 assert that unrelated original terrain gaps have been eliminated.
+
+V5 is the distinct V4-from-V2 lineage with 2,260 material-only changes,
+not the rejected V3. Oblique rock bedding replaces oval material patches;
+no dry occupancy or apron cell changes. Exact official changed-packet
+readback: 43 chunks, 138 sections, 248,720 dry blocks. Preferred visual
+study but the far slope remains artificial and visual HOLD is retained.

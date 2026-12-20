@@ -1,0 +1,102 @@
+{
+  "crag_crest_helm": {
+    "id": "F064",
+    "name": "Crag Crest Helm",
+    "rows": [
+      "................",
+      "................",
+      "......DD..DD....",
+      "....DDLKDDKKDD..",
+      "....DKKPGGKLDD..",
+      "...DKLGGBBBBBd..",
+      "..DLGGGBGGBbbd..",
+      "..DLGGBDdDDbbd..",
+      "..DGGBBdddbvbd..",
+      "..DGGPBGGgvvbd..",
+      "..DGBBGgGggbbd..",
+      "...DGBGggGbbd...",
+      "....DDGbbDDD....",
+      "......DDD.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "363946",
+      "d": "272b35",
+      "L": "b4bbc0",
+      "K": "8c929c",
+      "P": "a2a9b4",
+      "G": "727d8e",
+      "B": "5e6e84",
+      "b": "4c5869",
+      "v": "c19767",
+      "g": "68717e"
+    },
+    "pixels": 116,
+    "components": [
+      116
+    ],
+    "bbox": [
+      2,
+      2,
+      14,
+      14
+    ],
+    "rgbaSha256": "f73914859cd851efc87d4237b139723cf42721173ee06ed60132187bc71d0fd6",
+    "species": "Bagon",
+    "realm": "Moltres",
+    "role": "Warrior",
+    "slot": "Head",
+    "ability": "Friction Ridge",
+    "art": "Closed blue gray metal helm in low profile with three uneven raised crest plate clusters, dark horizontal visor and tiny bronze face fasteners. No horns or creature head. At 1× it can read helmet or compact faceplate, with tiered crest clearest at 2×."
+  },
+  "crosswind_anklets": {
+    "id": "F042",
+    "name": "Crosswind Anklets",
+    "rows": [
+      "................",
+      "................",
+      "...ddd..........",
+      "..dFGGdd........",
+      ".dFGddGdd.ddd...",
+      ".dFhd.Ghd.HFdd..",
+      ".dGHRdGd.dHddGd.",
+      ".dGHRGd..dHddGd.",
+      "..dGGdd.dGERdGd.",
+      "...ddd..dHERRGd.",
+      ".........dHRGd..",
+      "..........ddd...",
+      "................",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "d": "332a38",
+      "F": "837274",
+      "G": "695357",
+      "h": "a17e78",
+      "H": "bf9280",
+      "R": "b05953",
+      "E": "8a6261"
+    },
+    "pixels": 86,
+    "components": [
+      45,
+      41
+    ],
+    "bbox": [
+      1,
+      2,
+      15,
+      12
+    ],
+    "rgbaSha256": "72097ce0e055558b8936389c84d60fc2ccfd432a3bc475f34e1a5a1bf9b364fa",
+    "species": "Fletchling",
+    "realm": "Zapdos",
+    "role": "Hunter",
+    "slot": "Feet",
+    "ability": "Short Run",
+    "art": "Two clearly independent dark leather straps, each with genuine opening and small red rivet pairs, visibly not full boots or generic circular gold jewelry. At 1× reads as two low cuffs; tells the wearer identity by name without implying actual custom equipment layer."
+  }
+}

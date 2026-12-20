@@ -1,0 +1,1144 @@
+{
+  "parts": [
+    [
+      "Right leading edge / Narrow driftwood handle",
+      "Right leading edge",
+      "wood",
+      [
+        9.75,
+        2.42,
+        7.58
+      ],
+      [
+        10.68,
+        6.74,
+        8.44
+      ],
+      0,
+      [
+        10.215,
+        4.58,
+        8.01
+      ]
+    ],
+    [
+      "Right leading edge / Single brown woven grip",
+      "Right leading edge",
+      "wrap",
+      [
+        9.65,
+        2.95,
+        7.5
+      ],
+      [
+        10.76,
+        6.21,
+        8.51
+      ],
+      0,
+      [
+        10.205,
+        4.58,
+        8.005
+      ]
+    ],
+    [
+      "Right leading edge / Simple quiet heel stopper",
+      "Right leading edge",
+      "green",
+      [
+        9.64,
+        2.26,
+        7.48
+      ],
+      [
+        10.76,
+        3.15,
+        8.53
+      ],
+      0,
+      [
+        10.2,
+        2.705,
+        8.005
+      ]
+    ],
+    [
+      "Right leading edge / Short square ferrule",
+      "Right leading edge",
+      "green",
+      [
+        9.54,
+        5.9,
+        7.42
+      ],
+      [
+        10.86,
+        6.79,
+        8.58
+      ],
+      0,
+      [
+        10.2,
+        6.345,
+        8
+      ]
+    ],
+    [
+      "Right leading edge / Main upright straight green iron leg",
+      "Right leading edge",
+      "green",
+      [
+        9.60372,
+        6.55267,
+        7.64
+      ],
+      [
+        10.67372,
+        11.27267,
+        8.44
+      ],
+      22.5,
+      [
+        10.13872,
+        8.91267,
+        8.04
+      ]
+    ],
+    [
+      "Right leading edge / Narrow visible matte bevel",
+      "Right leading edge",
+      "bevel",
+      [
+        10.14856,
+        6.93917,
+        8.33
+      ],
+      [
+        10.53856,
+        11.09917,
+        8.53
+      ],
+      22.5,
+      [
+        10.34356,
+        9.01917,
+        8.43
+      ]
+    ],
+    [
+      "Right leading edge / Shallow angular shoulder front",
+      "Right leading edge",
+      "green",
+      [
+        9.04,
+        10.61,
+        7.59
+      ],
+      [
+        9.99,
+        11.85,
+        8.42
+      ],
+      0,
+      [
+        9.515,
+        11.23,
+        8.005
+      ]
+    ],
+    [
+      "Right leading edge / Top rectangular limb",
+      "Right leading edge",
+      "green",
+      [
+        9.13,
+        11.19,
+        7.64
+      ],
+      [
+        11.22,
+        12.1,
+        8.4
+      ],
+      0,
+      [
+        10.175,
+        11.645,
+        8.02
+      ]
+    ],
+    [
+      "Right leading edge / Bright matte short hooked toe",
+      "Right leading edge",
+      "bevel",
+      [
+        10.72,
+        10.95,
+        7.68
+      ],
+      [
+        11.54,
+        12.01,
+        8.37
+      ],
+      0,
+      [
+        11.13,
+        11.48,
+        8.025
+      ]
+    ],
+    [
+      "Right leading edge / Squared bevel rebate",
+      "Right leading edge",
+      "bevel",
+      [
+        9.91,
+        11.21,
+        8.29
+      ],
+      [
+        11.3,
+        11.78,
+        8.51
+      ],
+      0,
+      [
+        10.605,
+        11.495,
+        8.4
+      ]
+    ],
+    [
+      "Right leading edge / Vine wedge weathered ferrule pin",
+      "Right leading edge",
+      "bronze",
+      [
+        10.18,
+        6.03,
+        8.49
+      ],
+      [
+        10.67,
+        6.5,
+        8.66
+      ],
+      0,
+      [
+        10.425,
+        6.265,
+        8.575
+      ]
+    ],
+    [
+      "Left trailing edge / Narrow driftwood handle",
+      "Left trailing edge",
+      "wood",
+      [
+        4.27068,
+        3.17477,
+        7.5601
+      ],
+      [
+        5.13558,
+        7.19237,
+        8.3599
+      ],
+      -22.5,
+      [
+        4.70313,
+        5.18357,
+        7.96
+      ]
+    ],
+    [
+      "Left trailing edge / Single brown woven grip",
+      "Left trailing edge",
+      "wrap",
+      [
+        4.19557,
+        3.66412,
+        7.4857
+      ],
+      [
+        5.22787,
+        6.69592,
+        8.425
+      ],
+      -22.5,
+      [
+        4.71172,
+        5.18002,
+        7.95535
+      ]
+    ],
+    [
+      "Left trailing edge / Simple quiet heel stopper",
+      "Left trailing edge",
+      "green",
+      [
+        3.52791,
+        3.15337,
+        7.4671
+      ],
+      [
+        4.56951,
+        3.98107,
+        8.4436
+      ],
+      -22.5,
+      [
+        4.04871,
+        3.56722,
+        7.95535
+      ]
+    ],
+    [
+      "Left trailing edge / Short square ferrule",
+      "Left trailing edge",
+      "green",
+      [
+        4.73037,
+        6.28089,
+        7.4113
+      ],
+      [
+        5.95797,
+        7.10859,
+        8.4901
+      ],
+      -22.5,
+      [
+        5.34417,
+        6.69474,
+        7.9507
+      ]
+    ],
+    [
+      "Left trailing edge / Main upright straight green iron leg",
+      "Left trailing edge",
+      "green",
+      [
+        5.8131,
+        6.68429,
+        7.6159
+      ],
+      [
+        6.8082,
+        11.07389,
+        8.3599
+      ],
+      -45,
+      [
+        6.31065,
+        8.87909,
+        7.9879
+      ]
+    ],
+    [
+      "Left trailing edge / Narrow visible matte bevel",
+      "Left trailing edge",
+      "bevel",
+      [
+        5.9912,
+        7.1091,
+        8.2576
+      ],
+      [
+        6.3539,
+        10.9779,
+        8.4436
+      ],
+      -45,
+      [
+        6.17255,
+        9.0435,
+        8.3506
+      ]
+    ],
+    [
+      "Left trailing edge / Shallow angular shoulder front",
+      "Left trailing edge",
+      "green",
+      [
+        7.22953,
+        10.07158,
+        7.5694
+      ],
+      [
+        8.11303,
+        11.22478,
+        8.3413
+      ],
+      -22.5,
+      [
+        7.67128,
+        10.64818,
+        7.95535
+      ]
+    ],
+    [
+      "Left trailing edge / Top rectangular limb",
+      "Left trailing edge",
+      "green",
+      [
+        6.28005,
+        10.81649,
+        7.6159
+      ],
+      [
+        8.22375,
+        11.66279,
+        8.3227
+      ],
+      -22.5,
+      [
+        7.2519,
+        11.23964,
+        7.9693
+      ]
+    ],
+    [
+      "Left trailing edge / Bright matte short hooked toe",
+      "Left trailing edge",
+      "bevel",
+      [
+        5.99133,
+        10.94485,
+        7.6531
+      ],
+      [
+        6.75393,
+        11.93065,
+        8.2948
+      ],
+      -22.5,
+      [
+        6.37263,
+        11.43775,
+        7.97395
+      ]
+    ],
+    [
+      "Left trailing edge / Squared bevel rebate",
+      "Left trailing edge",
+      "bevel",
+      [
+        6.1827,
+        10.99875,
+        8.2204
+      ],
+      [
+        7.4754,
+        11.52885,
+        8.425
+      ],
+      -22.5,
+      [
+        6.82905,
+        11.2638,
+        8.3227
+      ]
+    ],
+    [
+      "Left trailing edge / Vine wedge weathered ferrule pin",
+      "Left trailing edge",
+      "bronze",
+      [
+        4.89453,
+        6.48753,
+        8.4064
+      ],
+      [
+        5.35023,
+        6.92463,
+        8.5645
+      ],
+      -22.5,
+      [
+        5.12238,
+        6.70608,
+        8.48545
+      ]
+    ]
+  ],
+  "lhs": [
+    [
+      "Left hand sickle / Narrow driftwood handle",
+      "Left hand sickle",
+      "wood",
+      [
+        7.5815,
+        2.9149,
+        7.6001
+      ],
+      [
+        8.4464,
+        6.9325,
+        8.3999
+      ],
+      0,
+      [
+        8.01395,
+        4.9237,
+        8
+      ]
+    ],
+    [
+      "Left hand sickle / Single brown woven grip",
+      "Left hand sickle",
+      "wrap",
+      [
+        7.5071,
+        3.4078,
+        7.5257
+      ],
+      [
+        8.5394,
+        6.4396,
+        8.465
+      ],
+      0,
+      [
+        8.02325,
+        4.9237,
+        7.99535
+      ]
+    ],
+    [
+      "Left hand sickle / Simple quiet heel stopper",
+      "Left hand sickle",
+      "green",
+      [
+        7.5071,
+        2.7661,
+        7.5071
+      ],
+      [
+        8.5487,
+        3.5938,
+        8.4836
+      ],
+      0,
+      [
+        8.0279,
+        3.17995,
+        7.99535
+      ]
+    ],
+    [
+      "Left hand sickle / Short square ferrule",
+      "Left hand sickle",
+      "green",
+      [
+        7.4141,
+        6.1513,
+        7.4513
+      ],
+      [
+        8.6417,
+        6.979,
+        8.5301
+      ],
+      0,
+      [
+        8.0279,
+        6.56515,
+        7.9907
+      ]
+    ],
+    [
+      "Left hand sickle / Main upright straight green iron leg",
+      "Left hand sickle",
+      "green",
+      [
+        7.58734,
+        6.75829,
+        7.6559
+      ],
+      [
+        8.58244,
+        11.14789,
+        8.3999
+      ],
+      -22.5,
+      [
+        8.08489,
+        8.95309,
+        8.0279
+      ]
+    ],
+    [
+      "Left hand sickle / Narrow visible matte bevel",
+      "Left hand sickle",
+      "bevel",
+      [
+        7.71304,
+        7.11773,
+        8.2976
+      ],
+      [
+        8.07574,
+        10.98653,
+        8.4836
+      ],
+      -22.5,
+      [
+        7.89439,
+        9.05213,
+        8.3906
+      ]
+    ],
+    [
+      "Left hand sickle / Shallow angular shoulder front",
+      "Left hand sickle",
+      "green",
+      [
+        8.2232,
+        10.5316,
+        7.6094
+      ],
+      [
+        9.1067,
+        11.6848,
+        8.3813
+      ],
+      0,
+      [
+        8.66495,
+        11.1082,
+        7.99535
+      ]
+    ],
+    [
+      "Left hand sickle / Top rectangular limb",
+      "Left hand sickle",
+      "green",
+      [
+        7.0793,
+        11.071,
+        7.6559
+      ],
+      [
+        9.023,
+        11.9173,
+        8.3627
+      ],
+      0,
+      [
+        8.05115,
+        11.49415,
+        8.0093
+      ]
+    ],
+    [
+      "Left hand sickle / Bright matte short hooked toe",
+      "Left hand sickle",
+      "bevel",
+      [
+        6.7817,
+        10.8478,
+        7.6931
+      ],
+      [
+        7.5443,
+        11.8336,
+        8.3348
+      ],
+      0,
+      [
+        7.163,
+        11.3407,
+        8.01395
+      ]
+    ],
+    [
+      "Left hand sickle / Squared bevel rebate",
+      "Left hand sickle",
+      "bevel",
+      [
+        7.0049,
+        11.0896,
+        8.2604
+      ],
+      [
+        8.2976,
+        11.6197,
+        8.465
+      ],
+      0,
+      [
+        7.65125,
+        11.35465,
+        8.3627
+      ]
+    ],
+    [
+      "Left hand sickle / Vine wedge weathered ferrule pin",
+      "Left hand sickle",
+      "bronze",
+      [
+        7.5908,
+        6.2722,
+        8.4464
+      ],
+      [
+        8.0465,
+        6.7093,
+        8.6045
+      ],
+      0,
+      [
+        7.81865,
+        6.49075,
+        8.52545
+      ]
+    ]
+  ],
+  "rhs": [
+    [
+      "Right hand sickle / Narrow driftwood handle",
+      "Right hand sickle",
+      "wood",
+      [
+        7.52,
+        2.73,
+        7.57
+      ],
+      [
+        8.45,
+        7.05,
+        8.43
+      ],
+      0,
+      [
+        7.985,
+        4.89,
+        8
+      ]
+    ],
+    [
+      "Right hand sickle / Single brown woven grip",
+      "Right hand sickle",
+      "wrap",
+      [
+        7.42,
+        3.26,
+        7.49
+      ],
+      [
+        8.53,
+        6.52,
+        8.5
+      ],
+      0,
+      [
+        7.975,
+        4.89,
+        7.995
+      ]
+    ],
+    [
+      "Right hand sickle / Simple quiet heel stopper",
+      "Right hand sickle",
+      "green",
+      [
+        7.41,
+        2.57,
+        7.47
+      ],
+      [
+        8.53,
+        3.46,
+        8.52
+      ],
+      0,
+      [
+        7.97,
+        3.015,
+        7.995
+      ]
+    ],
+    [
+      "Right hand sickle / Short square ferrule",
+      "Right hand sickle",
+      "green",
+      [
+        7.31,
+        6.21,
+        7.41
+      ],
+      [
+        8.63,
+        7.1,
+        8.57
+      ],
+      0,
+      [
+        7.97,
+        6.655,
+        7.99
+      ]
+    ],
+    [
+      "Right hand sickle / Main upright straight green iron leg",
+      "Right hand sickle",
+      "green",
+      [
+        7.37372,
+        6.86267,
+        7.63
+      ],
+      [
+        8.44372,
+        11.58267,
+        8.43
+      ],
+      22.5,
+      [
+        7.90872,
+        9.22267,
+        8.03
+      ]
+    ],
+    [
+      "Right hand sickle / Narrow visible matte bevel",
+      "Right hand sickle",
+      "bevel",
+      [
+        7.91856,
+        7.24917,
+        8.32
+      ],
+      [
+        8.30856,
+        11.40917,
+        8.52
+      ],
+      22.5,
+      [
+        8.11356,
+        9.32917,
+        8.42
+      ]
+    ],
+    [
+      "Right hand sickle / Shallow angular shoulder front",
+      "Right hand sickle",
+      "green",
+      [
+        6.81,
+        10.92,
+        7.58
+      ],
+      [
+        7.76,
+        12.16,
+        8.41
+      ],
+      0,
+      [
+        7.285,
+        11.54,
+        7.995
+      ]
+    ],
+    [
+      "Right hand sickle / Top rectangular limb",
+      "Right hand sickle",
+      "green",
+      [
+        6.9,
+        11.5,
+        7.63
+      ],
+      [
+        8.99,
+        12.41,
+        8.39
+      ],
+      0,
+      [
+        7.945,
+        11.955,
+        8.01
+      ]
+    ],
+    [
+      "Right hand sickle / Bright matte short hooked toe",
+      "Right hand sickle",
+      "bevel",
+      [
+        8.49,
+        11.26,
+        7.67
+      ],
+      [
+        9.31,
+        12.32,
+        8.36
+      ],
+      0,
+      [
+        8.9,
+        11.79,
+        8.015
+      ]
+    ],
+    [
+      "Right hand sickle / Squared bevel rebate",
+      "Right hand sickle",
+      "bevel",
+      [
+        7.68,
+        11.52,
+        8.28
+      ],
+      [
+        9.07,
+        12.09,
+        8.5
+      ],
+      0,
+      [
+        8.375,
+        11.805,
+        8.39
+      ]
+    ],
+    [
+      "Right hand sickle / Vine wedge weathered ferrule pin",
+      "Right hand sickle",
+      "bronze",
+      [
+        7.95,
+        6.34,
+        8.48
+      ],
+      [
+        8.44,
+        6.81,
+        8.65
+      ],
+      0,
+      [
+        8.195,
+        6.575,
+        8.565
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wrap": [
+      "#3e3538",
+      "#554945",
+      "#756057",
+      "#998571",
+      "#bca68b"
+    ],
+    "wood": [
+      "#4e3e3e",
+      "#6c5245",
+      "#8d7060",
+      "#ae9177",
+      "#c5ac8a"
+    ],
+    "green": [
+      "#2b3e45",
+      "#425b54",
+      "#5e7a69",
+      "#839987",
+      "#adb5a0"
+    ],
+    "bevel": [
+      "#4f6b64",
+      "#6d8575",
+      "#92a795",
+      "#adbb9f",
+      "#cbd1b1"
+    ],
+    "bronze": [
+      "#624547",
+      "#835c49",
+      "#a98060",
+      "#c19b70",
+      "#d9b584"
+    ]
+  },
+  "atlasPatterns": {
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wood": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "green": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bevel": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bronze": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        4,
+        7,
+        -16
+      ],
+      [
+        0.14,
+        0.22,
+        0
+      ],
+      1.16
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -39
+      ],
+      [
+        0,
+        2.16,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -5,
+        168,
+        5
+      ],
+      [
+        0,
+        0.14,
+        0
+      ],
+      1.01
+    ],
+    "firstperson_righthand": [
+      [
+        13,
+        22,
+        -16
+      ],
+      [
+        0.68,
+        1,
+        0.12
+      ],
+      1
+    ],
+    "firstperson_lefthand": [
+      [
+        13,
+        -22,
+        16
+      ],
+      [
+        -0.68,
+        1,
+        0.12
+      ],
+      1
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        17,
+        -10
+      ],
+      [
+        0.25,
+        1.73,
+        0
+      ],
+      0.88
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -17,
+        10
+      ],
+      [
+        -0.25,
+        1.73,
+        0
+      ],
+      0.88
+    ]
+  },
+  "icon": {
+    "id": "F054",
+    "name": "Mantid Sickles",
+    "rows": [
+      "................",
+      "..DDDDD.........",
+      "..DeeeDD..DDDDD.",
+      "...DDegD..DgeeD.",
+      ".....DgD..DgeDD.",
+      ".....DgDd.DgDD..",
+      "....DegDd.DgD...",
+      "....DegD.DegD...",
+      "...DbOD..DegD...",
+      "...DbOD..DgD....",
+      "..DbOD..DbOD....",
+      "..DbOD..DbOD....",
+      "..DDD..DbOD.....",
+      ".......DbOD.....",
+      ".......DDD......",
+      "................"
+    ],
+    "palette": {
+      "D": "29353c",
+      "e": "9bac9a",
+      "g": "5f806d",
+      "b": "745f55",
+      "O": "a78e67",
+      "d": "45584c"
+    }
+  }
+}

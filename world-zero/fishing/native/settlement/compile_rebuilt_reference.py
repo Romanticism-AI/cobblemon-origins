@@ -180,7 +180,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
-                        'RetainedWildLossObservationTest.java')]
+                        'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
+                        'SignedBergmiteEntitlementReceiptTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -446,7 +447,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                           'SignedPopulationBoundDefeat.issueOnce:','Host.approvedSignedDefeat:','Host.observedSigned:',
                           'exactSignedSpecimen:','getLevel','isUncatchable'):
                 if token not in signed_win:raise ValueError('Incomplete private signed battle proof: '+token)
-            signed_population={'privateBergmiteBoundProofOnly':True,'signedBergmiteVictoryObserved':False,
+            held_signer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.nativeproof.SignedBergmiteEntitlementReceipt'],text=True,timeout=20)
+            for token in ('SignedObservation.consumedClaim:','SignedObservation.consumedSerial:',
+                          'Review.current:','HmacSHA256','Mac.doFinal:','ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V1'):
+                if token not in held_signer:raise ValueError('Incomplete opaque entitlement signer: '+token)
+            signed_population={'closedBergmiteReceiptSignerTest':subprocess.check_output([java,'-ea','-cp',str(out),
+                'origins.nativeproof.SignedBergmiteEntitlementReceiptTest'],cwd=root,text=True,timeout=20).strip(),
+                'bergmiteReceiptSignerSha256':sha((out/'origins/nativeproof/SignedBergmiteEntitlementReceipt.class').read_bytes()),
+                'privateBergmiteBoundProofOnly':True,'signedBergmiteVictoryObserved':False,
                 'typedSignedPopulationBoundDefeatSha256':sha((out/'origins/population/signed/SignedPopulationBoundDefeat.class').read_bytes()),
                 'signedDefeatProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.RetainedWildLossObservationTest'],cwd=root,text=True,timeout=20).strip(),
