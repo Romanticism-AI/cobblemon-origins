@@ -1,0 +1,64 @@
+{
+  "actualEggPlaced": false,
+  "archive": "5c039fc6fd77101c0eea152ae5f4c1d81a2143090848a26832335ece18df70a1",
+  "byteIdenticalRebuild": true,
+  "chunks": 16395,
+  "dryBlocks": 46193597,
+  "nativeChangedPacketsCodec": {
+    "chunks": 3,
+    "dryBlocks": 3942,
+    "fixtureSHA256": "d07841276463561b87e55f6d3ddd8502b8816196bf8f8ce8e3c5773e0b8ba133",
+    "sections": 6
+  },
+  "nativeClient": false,
+  "proposals": {
+    "thunderhead": {
+      "addedDryVoxels": 30,
+      "changedPackets": 2,
+      "eggAuthorityApproved": false,
+      "newRegion": "cd40dff1a6e5ec62fcc113590fc6c85cfe0f89a5d13a3a4a27b9150c4a18a2ed",
+      "preservedBasePackets": 513,
+      "priorChamberReview": "992b9dd4293240e02878f2da1148b1650fb3086d6eeab02832577ace41ad1002",
+      "proposal": "e8096677d259fa4ad00ec8251051e495268d264af2117fea1a49a83d8171d4e3",
+      "refacedExistingVoxels": 0,
+      "region": "region/r.3.-2.mca",
+      "roomPackets": {
+        "183": {
+          "additions": 12,
+          "refacedExisting": 0
+        },
+        "215": {
+          "additions": 18,
+          "refacedExisting": 0
+        }
+      }
+    },
+    "whiteout": {
+      "addedDryVoxels": 37,
+      "changedPackets": 1,
+      "eggAuthorityApproved": false,
+      "newRegion": "f79aa3817abaaa49bb18ee9784939cc1c46bb35143b281794b5f9be64da3c7c3",
+      "preservedBasePackets": 816,
+      "priorChamberReview": "b787ca91ab11a6fddb438ea71f7307d6879ca7fa832988df5cd0a0fdd6e1a6c0",
+      "proposal": "403f884d04f57f72059ce3c789b79e0ea56061857d794e78567a69951db35947",
+      "refacedExistingVoxels": 0,
+      "region": "region/r.-2.-5.mca",
+      "roomPackets": {
+        "633": {
+          "additions": 37,
+          "refacedExisting": 0
+        }
+      }
+    }
+  },
+  "regions": 55,
+  "runtimeVerified": false,
+  "signedRoutes": {
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6725
+  },
+  "unchangedRegions": 53,
+  "visualApproval": false
+}

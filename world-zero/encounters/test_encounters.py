@@ -212,6 +212,7 @@ def test_reward_dispatch_fairness():
             assert s.record(Proof(run+str(i),run,who,PHASES[i],SOURCES[i],at+i),w,at+i)=='advanced'
         assert s.bind_native_entity(run,run+'-entity',w,at+3)
         finish_fixture(s,run,w,[who],at+3)
+        return run
 
     with TemporaryDirectory() as d:
         db=Path(d)/'fair.sqlite'
@@ -254,20 +255,29 @@ def test_reward_dispatch_fairness():
 
     with TemporaryDirectory() as d:
         db=Path(d)/'previous-format.sqlite'
+        seed=Scheduler(db,catalog(),fixture=True)
+        a,b=earn(seed,'A',1),earn(seed,'B',2)
+        seed.close()
         with sqlite3.connect(db) as old:
+            old.execute('DROP TABLE outbox')
             old.execute('CREATE TABLE outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT, delivery TEXT, lease_until INTEGER)')
             old.executemany('INSERT INTO outbox VALUES(?,?,?,?,?,?)',[
-                ('old-A','A-run','A','fixture-policy',None,30),
-                ('old-B','B-run','B','fixture-policy',None,None),
+                ('old-A',a,'A','fixture-policy',None,30),
+                ('old-B',b,'B','fixture-policy',None,None),
+                ('old-Orphan','no-reviewed-run','C','fixture-policy',None,None),
                 ('old-Done','Done-run','D','fixture-policy','delivered',None),
             ])
         s=Scheduler(db,catalog(),fixture=True)
-        assert s.claim(10,15)==('old-B','B-run','B','fixture-policy')
+        assert not s.acknowledge('old-A','late-unattested-lease')
+        assert s.claim(10,15)==('old-B',b,'B','fixture-policy')
         assert s.acknowledge('old-B','delivered')
         assert s.claim(25,29) is None
-        assert s.claim(30,35)==('old-A','A-run','A','fixture-policy')
+        assert s.claim(30,35)==('old-A',a,'A','fixture-policy')
         assert s.acknowledge('old-Done','delivered')
         assert not s.acknowledge('old-Done','replaced')
+        assert s.claim(35,40) is not None  # pending real A is safely retryable
+        assert s.acknowledge('old-A','delivered')
+        assert s.claim(40,45) is None  # old orphan stays inert, never adopted
         s.close()
 
 

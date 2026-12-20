@@ -59,6 +59,16 @@ class SlotBinding:
 
 
 @dataclass(frozen=True)
+class EquipGeneration:
+    """Internal exact-generation handle for authenticated host use; not a client credential."""
+    owner: UUID
+    slot: str
+    instance: UUID
+    equipped_by: UUID
+    issued_evidence: str
+
+
+@dataclass(frozen=True)
 class ProfileSlot:
     slot: str
     status: Literal['empty', 'verified', 'unavailable']
@@ -110,6 +120,10 @@ class _EquipmentSlots:
                     id TEXT PRIMARY KEY NOT NULL, owner TEXT NOT NULL,
                     action TEXT NOT NULL CHECK(action IN ('equip','unequip')),
                     slot TEXT NOT NULL CHECK(slot IN ({slots})), instance TEXT NOT NULL)""")
+                self._db.execute("""CREATE TABLE IF NOT EXISTS equipment_removal_scope_v2(
+                    request TEXT PRIMARY KEY NOT NULL, equipped_by TEXT NOT NULL,
+                    issued_evidence TEXT NOT NULL,
+                    FOREIGN KEY(request) REFERENCES equipment_requests_v1(id))""")
         except BaseException:
             self._db.close()
             raise
@@ -158,11 +172,33 @@ class _EquipmentSlots:
     def equip(self, owner: UUID, slot: str, instance: UUID, request: UUID) -> str:
         return self._write(owner, slot, instance, request, 'equip')
 
-    def unequip(self, owner: UUID, slot: str, expected_instance: UUID, request: UUID) -> str:
-        # Compare-and-remove: a delayed removal cannot clear a replacement.
-        return self._write(owner, slot, expected_instance, request, 'unequip')
+    def _generation_row(self, own, slot):
+        return self._db.execute(
+            """SELECT s.instance,s.identity_evidence,h.id,h.action,h.instance FROM equipment_slots_v1 s
+               JOIN equipment_requests_v1 h ON h.owner=s.owner AND h.slot=s.slot
+               WHERE s.owner=? AND s.slot=? ORDER BY h.rowid DESC LIMIT 1""",(own,slot)).fetchone()
 
-    def _write(self, owner, slot, instance, request, action):
+    def equipped_generation(self, owner: UUID, slot: str) -> EquipGeneration | None:
+        """Fetch a scoped handle before a removal is queued; raw history stays private."""
+        if not isinstance(slot,str) or slot not in SLOTS:
+            raise Refused('unknown equipment slot')
+        row=self._generation_row(_uuid(owner),slot)
+        if row is None or row[3:]!=('equip',row[0]) or not _text(row[1],PIN):
+            return None
+        return EquipGeneration(owner,slot,UUID(hex=row[0]),UUID(hex=row[2]),row[1])
+
+    def unequip(self, owner: UUID, slot: str, expected_instance: UUID, request: UUID,
+                *, generation: EquipGeneration | None = None) -> str:
+        # Capture the generation when the removal is first requested. Looking it up
+        # later would turn a delayed click into permission for a replacement.
+        if (type(generation) is not EquipGeneration
+                or (generation.owner,generation.slot,generation.instance)!=(owner,slot,expected_instance)
+                or not _text(generation.issued_evidence,PIN)):
+            raise Refused('exact accepted equip generation required')
+        scope=(_uuid(generation.equipped_by),generation.issued_evidence)
+        return self._write(owner,slot,expected_instance,request,'unequip',scope)
+
+    def _write(self, owner, slot, instance, request, action, scope=None):
         if not isinstance(slot, str) or slot not in SLOTS:
             raise Refused('unknown equipment slot')
         own, iid, rid = _uuid(owner), _uuid(instance), _uuid(request)
@@ -173,6 +209,11 @@ class _EquipmentSlots:
             if old is not None:
                 if old != intent:
                     raise Refused('request identity already bound to a different operation')
+                if action=='unequip':
+                    prior=self._db.execute('SELECT equipped_by,issued_evidence FROM equipment_removal_scope_v2 WHERE request=?',
+                                           (rid,)).fetchone()
+                    if prior!=scope:
+                        raise Refused('legacy or different removal generation cannot replay')
                 return 'replay'  # Never restores or removes a slot, even if the original operation was undone.
             occupant = self._db.execute('SELECT instance FROM equipment_slots_v1 WHERE owner=? AND slot=?',
                                         (own, slot)).fetchone()
@@ -187,10 +228,13 @@ class _EquipmentSlots:
                                   item.identity_evidence, affinity))
             else:
                 # Removing the actor's existing binding is safe after ownership or affinity loss.
-                if occupant != (iid,):
-                    raise Refused('slot no longer holds the expected item instance')
+                if (occupant != (iid,) or scope is None
+                        or self._generation_row(own,slot)!=(iid,scope[1],scope[0],'equip',iid)):
+                    raise Refused('slot no longer holds the expected exact equip generation')
                 self._db.execute('DELETE FROM equipment_slots_v1 WHERE owner=? AND slot=?',(own,slot))
             self._db.execute('INSERT INTO equipment_requests_v1 VALUES(?,?,?,?,?)',(rid,*intent))
+            if action=='unequip':
+                self._db.execute('INSERT INTO equipment_removal_scope_v2 VALUES(?,?,?)',(rid,*scope))
         return 'applied'
 
     def reconcile_pilot_revocation(self, owner: UUID, slot: str, instance: UUID, equip_request: UUID) -> bool:
@@ -245,7 +289,7 @@ class _EquipmentSlots:
                        ROW_NUMBER() OVER (PARTITION BY slot ORDER BY rowid DESC) AS latest
                 FROM equipment_requests_v1 WHERE owner=:owner
             )
-            SELECT e.slot,s.instance,s.item_key,s.family,s.species,
+            SELECT e.slot,s.instance,s.item_key,s.family,s.species,s.identity_evidence,
                    COALESCE(h.revision,0),h.action,h.instance
             FROM expected e
             LEFT JOIN equipment_slots_v1 s ON s.owner=:owner AND s.slot=e.slot
@@ -254,19 +298,19 @@ class _EquipmentSlots:
         return {
             slot: (
                 None if iid is None else SlotBinding(slot,UUID(hex=iid),key,family,species),
-                revision,
+                revision, evidence,
                 # Older/foreign rows without an accepted matching equip are
                 # readable as raw intent only; they cannot verify the profile.
                 action in (None,'unequip') if iid is None else action=='equip' and last_iid==iid,
             )
-            for slot,iid,key,family,species,revision,action,last_iid in rows
+            for slot,iid,key,family,species,evidence,revision,action,last_iid in rows
         }
 
     def validated_profile(self, owner: UUID) -> tuple[ProfileSlot, ...]:
         """Describe all slots using live read-only authority. Not an equip or use permission."""
         old=self._view_revision(owner)
         valid={}
-        for slot,(binding,_,consistent) in old.items():
+        for slot,(binding,_,evidence,consistent) in old.items():
             if binding is None or not consistent:
                 continue
             try:
@@ -275,12 +319,15 @@ class _EquipmentSlots:
                 # Refusal, transport failure or malformed authority response affects this slot
                 # only. Do not expose stale item identifiers, proof contents or provider errors.
                 continue
-            if (item.item_key, item.family, item.species) == (binding.item_key,binding.family,binding.species):
+            # Same public definition or serial is not the same issued native stack.
+            # Affinity is checked independently now; the issuance fingerprint is immutable.
+            if ((item.item_key,item.family,item.species,item.identity_evidence)
+                    ==(binding.item_key,binding.family,binding.species,evidence)):
                 valid[slot] = binding
         now=self._view_revision(owner)
         rows=[]
         for slot in SLOTS:
-            binding,_,consistent=now[slot]
+            binding,_,_,consistent=now[slot]
             if old[slot]!=now[slot] or not consistent:
                 # Even remove→re-equip of an equal binding needs a new authority read.
                 rows.append(ProfileSlot(slot, 'unavailable'))

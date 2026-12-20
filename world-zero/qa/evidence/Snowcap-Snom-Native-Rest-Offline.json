@@ -1,0 +1,159 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "5fcab5f63b10f0bd0b89589eb66449fa279331bfea61a9904d1d6779e75ca6b6",
+  "typedRootBond": true,
+  "typedBlinkClassSha256": "a69cc682cff32c100faf4f9e05ad33a5fe8f083e8c0ea63ba4c88a9316e9c573",
+  "closedBlinkFactoryTest": "F007 typed Blink: dormant and missing authority rejected; no server launch",
+  "nativeHostRegistered": false,
+  "typedHunterIngressClassSha256": "b41b60d353e8b853bfe9a0324fa473b45fac80ba0a86884091072688b1e4a2bf",
+  "typedHunterFabricEventModuleSha256": "b024fe776d38c23517064dcfda1694737cac89ce710413f1f05a17aeff84370c",
+  "typedHunterLifecycleClassSha256": "c00e3309b80160c04b1cd9e77d681260a5b76986b42c62e21971087a3d2ac32d",
+  "typedHunterDecisions": {
+    "HunterHitCorrelationTest": "109 Hunter ingress decision assertions; no native event dispatched",
+    "NativeHunterDamageIngressClosedTest": "closed factory refused activation without exact native scope; no listeners registered",
+    "HunterRegistrationGateTest": "34 private Hunter registration/lifecycle assertions; no native event registered",
+    "PrivateHunterDamageHostClosedTest": "Hunter facade OFF and missing native admission declined; no Fabric callbacks registered",
+    "HunterSessionScopeTest": "163 Hunter session/terminal-scope decisions passed",
+    "PrivateHunterSessionObserverClosedTest": "typed Hunter observer OFF and missing native scope refused",
+    "HunterPrimaryDamageTest": "44 Hunter exact primary invocation/outer-result assertions passed"
+  },
+  "nativeDamageCallbackRegistered": false,
+  "realAdmittedHunterHitObserved": false,
+  "typedHunterSessionObserverClassSha256": "6b4a6a9481680daa859da402c8e7dde335ce274c0dc0d90e326c9396fe27a487",
+  "explicitPrivateLifecycleCompileOnly": true,
+  "nativeAdmissionObserverCompileOnly": true,
+  "typedHunterPrimaryMixinSha256": "07b9e939ad863c46d90041691becc33d3b76a15aaa921fa99607b6ffc84205ad",
+  "typedHunterPrimaryBridgeSha256": "327cb764cdef564a819498451065e11befe8fac48ac6be2184e3e3d20c5585fd",
+  "vanillaPrimaryDamageInvokeCount": 1,
+  "vanillaSeparateSweepInvokeCount": 1,
+  "cobblemonInheritedDamageBeforeOuterPostHit": true,
+  "keenEyeRequiresOuterDamageTrue": true,
+  "hunterPrivateStagingSha256": "483cb0ec53558aa5e33aef6399788027eb545516c2b40bcaae5ce47b5e1f01c1",
+  "hunterPrivateStagingEntries": [
+    "fabric.mod.json",
+    "origins.hunter-primary.private.mixins.json",
+    "origins/partybond/root/HunterPrimaryDamage$Window.class",
+    "origins/partybond/root/HunterPrimaryDamage.class",
+    "origins/partybond/root/HunterVanillaPrimaryBridge.class",
+    "origins/partybond/root/mixin/HunterPrimaryDamageMixin.class"
+  ],
+  "hunterPrimaryOfflineTransformSha256": "df37b48bad4f4f20639fd0d8739ce47670315cebb7481b7ef5775875261e7e44",
+  "hunterPrimaryOfflineTransform": {
+    "exact": "exact offline redirect redirect$zza000$origins$witnessPrimaryHunt before untouched sweep; before=375e7691940b1b0d39539caa0b6379f5493aeb347dcd803f3048433bd90047e1 after=df37b48bad4f4f20639fd0d8739ce47670315cebb7481b7ef5775875261e7e44",
+    "missing": "required primary redirect rejected missing Vanilla target",
+    "duplicate": "required primary redirect rejected duplicate Vanilla target"
+  },
+  "primaryMixinPackagedForPrivateReview": true,
+  "primaryMixinMounted": false,
+  "primaryMixinTransformedLive": false,
+  "exactObserverGrantRetirementWired": true,
+  "terminalEventsDispatchedLive": false,
+  "independentDeploymentAuthorityProvisioned": false,
+  "nativePrivateSessionObserved": false,
+  "frostpineDefenseOnlyCompile": true,
+  "frostpineCallbacksRegistered": false,
+  "frostpineExactReleaseAccess": "applied release Cobblemon accessor to 45 official native classes offline; no game boot",
+  "frostpineNativeWarningShown": false,
+  "frostpineWarningClassSha256": "3e3dba77c131678c8fff7a79f26a4cc3ceb9ae10eed90de80df9d7ec23816e0f",
+  "frostpineDefenseTests": [
+    "105 Frostpine exact damage and continuous disengagement assertions passed",
+    "Frostpine typed warning OFF/missing private scope refused; no events registered"
+  ],
+  "rushwaterPursuitClassSha256": "075f88edb2ca5dda8be0b97c76e8334229446ef59da8b8e435cac7bf98aed667",
+  "rushwaterPursuitCallbacksRegistered": false,
+  "rushwaterNativePursuitMoved": false,
+  "rushwaterPursuitTests": [
+    "124 Rushwater exact territorial acquisition/pursuit/disengagement assertions passed",
+    "Rushwater typed pursuit OFF/missing independent managed encounter refused"
+  ],
+  "emberRefugeClassSha256": "51c3c3dd6ab23c0e51159e162553b55054253af33384ef9c3c400dc5b8350add",
+  "emberRefugeCallbacksRegistered": false,
+  "emberRefugeNativeMovementObserved": false,
+  "emberRefugeTests": [
+    "120 Ember Numel native wound/brace/away/contact decisions passed",
+    "Ember native Numel OFF/missing private managed encounter refused"
+  ],
+  "snowcapNativeRestClassSha256": "b28de6e9281366fc961b4bf3867a6a568e1e10cc227a848defd50c8023c9df02",
+  "snowcapCallbacksRegistered": false,
+  "snowcapNativeWakeObserved": false,
+  "snowcapRestTests": [
+    "150 Snowcap passive rest, disruptive approach and exact-once decisions passed",
+    "Snowcap typed rest OFF/refuses absent exact native private encounter"
+  ],
+  "typedPublisherSha256": "5788d717b93d10532658a63d4b91d0995c6fd965c4edf0d28ea549e2550714b2",
+  "typedClosedHostSha256": "41919a457afe193e61e3510532a9cd7b66fc5049bdb7faf75dc93489f921a911",
+  "closedFactoryTest": "PASS closed V1/V2 OFF and V2 independent cutover required; no runtime",
+  "typedCompile": true,
+  "historicalRuntimePinChanged": false,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "snowcapExactNativeHabitat": {
+    "archiveSha256": "46be6395d64a6132d34fdeccf84e1fa6e85f25588a4e445d212242f3a411874d",
+    "regionSha256": "c7aa905efe15afdbac1759921267d60f5ec989719633031c4cba8d4926ef720e",
+    "family": "F023",
+    "species": "cobblemon:snom",
+    "level": 5,
+    "bed": [
+      -1847,
+      142,
+      -1882
+    ],
+    "signedStand": [
+      -1842,
+      144,
+      -1880
+    ],
+    "snowBedSupports": 9,
+    "snowBedAirCells": 27,
+    "approach": [
+      [
+        -1842,
+        144,
+        -1880
+      ],
+      [
+        -1843,
+        143,
+        -1880
+      ],
+      [
+        -1844,
+        143,
+        -1880
+      ],
+      [
+        -1845,
+        142,
+        -1880
+      ],
+      [
+        -1846,
+        142,
+        -1880
+      ],
+      [
+        -1847,
+        142,
+        -1880
+      ],
+      [
+        -1847,
+        142,
+        -1881
+      ],
+      [
+        -1847,
+        142,
+        -1882
+      ]
+    ],
+    "validatedReversibleApproachEdges": 7,
+    "existingDistinctSignedRetreatEdges": 9
+  }
+}

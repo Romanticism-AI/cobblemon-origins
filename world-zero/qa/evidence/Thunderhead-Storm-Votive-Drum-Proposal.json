@@ -1,0 +1,66 @@
+{
+  "artVoxels": 30,
+  "candidateRegion": "df9331b4899f22f957b8a982d92792e74d10c5eb470a47ee5994f30574fd45f7",
+  "canonicalArchive": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "canonicalRegion": "50310239213132bb100774c72d2263262e3a62bf3e2db87bea4f5b51e38cb3a0",
+  "eggEntity": false,
+  "geometryApproved": false,
+  "guardian": false,
+  "installed": false,
+  "markedInertTarget": [
+    1916,
+    139,
+    -927
+  ],
+  "markedMaterial": "copper_block",
+  "name": "Storm Votive Drum",
+  "nativePlay": false,
+  "newStances": 23,
+  "oldFirstHitViews": 38,
+  "oldStancesReplaced": 23,
+  "originalSolidReplacements": 0,
+  "ownerWitnesses": [
+    {
+      "actualFirstHitRays": 27,
+      "dryFeet": [
+        1915,
+        138,
+        -924
+      ],
+      "floor": "polished_andesite",
+      "fromGuardianAvoidingOtherSeat": 8,
+      "returnToOldRoadWithMainClosedAvoidingOtherSeat": 62,
+      "role": 1
+    },
+    {
+      "actualFirstHitRays": 27,
+      "dryFeet": [
+        1917,
+        138,
+        -924
+      ],
+      "floor": "polished_andesite",
+      "fromGuardianAvoidingOtherSeat": 10,
+      "returnToOldRoadWithMainClosedAvoidingOtherSeat": 60,
+      "role": 2
+    }
+  ],
+  "priorReachable": 4829,
+  "priorVisualArchive": "992b9dd4293240e02878f2da1148b1650fb3086d6eeab02832577ace41ad1002",
+  "priorVisualRegion": "b42a33b3335546020811185bc742ab8aeba3d43f31908ef469e53d31c076e230",
+  "protectedCells": 928,
+  "region": "region/r.3.-2.mca",
+  "resultingReachable": 4829,
+  "reward": false,
+  "schema": "origins/capstone-altar-geometry-proposal/1",
+  "site": "thunderhead",
+  "unchangedClosedFrontReturns": {
+    "guardian": 66,
+    "return": 66
+  },
+  "unchangedSignedPathSamples": [
+    62,
+    29,
+    82
+  ]
+}

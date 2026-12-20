@@ -1,0 +1,54 @@
+{
+  "addedMember": "ORIGINS-Private-Priest-Cleanse-OFF.zip",
+  "archive": "5553c8bf1638d31d331c620171a40fc1ad7bd13f0cea5060e322da5f666c9693",
+  "cleanseRegressionCount": 8,
+  "currentFullStaticSet": {
+    "functions": 5219,
+    "references": 23864,
+    "tags": 3
+  },
+  "defaultOff": true,
+  "geometry": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "members": {
+    "ORIGINS-Canonical-Arrival-OFF.zip": "4510bf2a5d101543931c0b05f16ae4d53d44eac7c14db9771cf0401657de8c09",
+    "ORIGINS-Canonical-Blackglass-Copper-OFF.zip": "24b05644caff36b1b63fe0e12a32f6ffa5c3bb887f541e2eeb89d653238c2a92",
+    "ORIGINS-Canonical-Class-OFF.zip": "561fc42ba3823d90b1029bff2954bd6a7d405e3344a1289e159bbccd8e5e6f14",
+    "ORIGINS-Canonical-Discovery-OFF.zip": "8df946d6661eb2c6c8c7a36e37a530488cc6bfbc80cc1cdb34d85589fac24404",
+    "ORIGINS-Canonical-Drills-OFF.zip": "4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d",
+    "ORIGINS-Canonical-Expedition-XP-OFF.zip": "cacb8b8685f56f5ededf7d76360d2c260f256aa5163c65eb1366344fff395f0b",
+    "ORIGINS-Canonical-Frostpine-OFF.zip": "9922e003d5a847130ab04adfdee10a37fb37e7b8f3b733f7ec709bc24a0efd76",
+    "ORIGINS-Canonical-Repair-Kit-OFF.zip": "59187fbabb8af8c7012d6f02ea6f8520b913428d2acc8daf83b46b595c3ff458",
+    "ORIGINS-Canonical-Rift-Ring-OFF.zip": "7c2e0c999ac147bf39033d5a4bbaab4db4a0e8c45793fc3a29b8bdc871ad440b",
+    "ORIGINS-Canonical-Room-Authority-OFF.zip": "f1698ec4fac30afa0b21f04e4ca247c7df3d33a9a0b21456f54bf7d5acc922f5",
+    "ORIGINS-Canonical-Solo-Admission-OFF.zip": "a43b08a441916f0a86a597d89ecad9d35167a73d8f1c15f01aac009aa15c4079",
+    "ORIGINS-Canonical-Starter-Service-OFF.zip": "2ad20a63f9260dd0392a03e91e9aae5b30f42a73c4d7f4bc279c6dfd540c1b0d",
+    "ORIGINS-Canonical-Stormfern-OFF.zip": "618fa4f0ad6f0752477deb6c3ce3f633c2123f6a1e69467d781c9779a312d454",
+    "ORIGINS-Canonical-Talents-OFF.zip": "df9e422c5ecd9ed0f5299d80e68bd53645f6d3d42a71e17d6c6cb7f9fc85f52f",
+    "ORIGINS-Canonical-Tools-OFF.zip": "795be15eb27267a04643477bc9e2ec7cc8a58947a6b1ab7de711dad9311d25d3",
+    "ORIGINS-Canonical-Workshops-OFF.zip": "d8c98902344fc6d11c5e9559dbb68693d01e659fe7cdd952381f9e5aa0ada2f5",
+    "ORIGINS-Field-Signs-OFF.zip": "96f9e2c407d6f2f16304f0325079f60a2a12f98e568cc5836694b35e5be87c6f",
+    "ORIGINS-Iceglass-Observation-Private.zip": "b07f62da3cf09fbaa5982db24a681472a9e6f89df0e8dad6250d2a80dfcb7072",
+    "ORIGINS-Lockbank-Clay-Shared-OFF.zip": "8ee0e71a4b02f4715d6872c22844693bea410a211b91a5e3e2da0c46c079603f",
+    "ORIGINS-Private-Priest-Aid-Talent-OFF.zip": "1cff9d9429a4c2bdc22cbc14c0d329ade17676d88410a5cff2f0138b05df08a8",
+    "ORIGINS-Private-Priest-Cleanse-OFF.zip": "ea6f7140b2cf468d305639a5a1b14f707327e6b75a05472b017e2c16d794f556",
+    "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip": "a7d9e634882b9a5e655f52fa568d1374c95bcff81d0a0b54c97f4e4178df5d2a",
+    "Shore-Field-Cook-Scoped-XP-OFF.zip": "4e0df693d65a17de2623333fb9c9745a0c73162e140597c4620f55b58931abae"
+  },
+  "nativeCombatVerified": false,
+  "notAPlayableRelease": true,
+  "officialChangedMemberOnlyParser": {
+    "functionFiles": 15,
+    "lines": 121,
+    "rejected": 0,
+    "unchangedPriorMembers": 22
+  },
+  "packCount": 23,
+  "predecessor": "10fc64e558fa1c1e0f01ba9a5022f1e7f2354dd63ac573b5c76f13a368ea0df9",
+  "schema": "origins/integrated-cleanse-review/1",
+  "staticCommands": {
+    "functionTags": 3,
+    "functions": 5219,
+    "references": 23864
+  },
+  "unchangedMembers": 22
+}

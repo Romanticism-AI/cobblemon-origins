@@ -76,6 +76,36 @@ physically sited. Actual drops remain closed; [synthetic save persistence](wildl
 verified atomic binary NBT and stock codecs only.
 
 ### Latest unified optional compatibility and terrain reviews
+- [Three sanctuary identities](qa/THREE_SANCTUARY_IDENTITY_REVIEW.md)
+  retains each original pad, facing, service, and signed route; 16,388
+  native chunks, 42 exact global distances and 24 changed packets
+  officially decoded. All three visual reviews remain unapproved.
+- [Progression habitat corrections](qa/PROGRESSION_HABITAT_REVIEW.md)
+  moves geometric hunt proposals nearer the intended game progression.
+  Mareep is 39 dry steps from Galespine, Croagunk 768 from Fulgar, and
+  Gible mouth 1,110 from Blackglass. Combined 16,395 native chunks,
+  all 42 signed distances exact, 21 changed packets officially read.
+  No moved or new spawn, live aggression or gameplay claim.
+- [Separate capstone altar proposals](qa/evidence/Capstone-Altar-Combined-Offline.json)
+  add 67 inert blocks across Whiteout and Thunderhead while preserving all 42
+  signed routes. Three changed native packets decoded; no egg, rewards or
+  authority enabled. [Cindervein Scree](continental/CINDERVEIN_SCREE.md)
+  has an independently verified Larvitar L7 mineral slope 469 steps from
+  Blackglass, held for visual quality; no native spawn.
+- [Signature equipment registry](equipment/SIGNATURE_EQUIPMENT_REGISTRY.md)
+  covers 106 named pieces across all 90 families, with 102 codec-tested
+  proposed identities and four unresolved. Generation-specific native
+  equipment evidence and SQLite custody fencing remain unregistered.
+- [Named talent and practice V7/V8](qa/INTEGRATED_TALENT_PRACTICE_REVIEW.md)
+  preserves all point/choice writes; V8 has 23 OFF candidate packs.
+  All static references checked; official incremental changed-member
+  parsing inherited only byte-identical earlier member evidence.
+  Historical Vanilla practice is not new authenticated combat.
+- Exact 90-root catalog coverage: 52 have source-tested OFF effect
+  candidates (49 main and three separate policy suites), and 38 remain
+  without that candidate coverage. No active mapping or authenticated
+  combat is established by these counts. Native owner, affinity,
+  encounter, reward and actual client verification remain gatekeepers.
 - [Regional ecology successor](qa/REGIONAL_ECOLOGY_REVIEW.md) adds
   two broad native dry-basin/volcanic treatments in Zapdos and Moltres
   without changing the 53 other region members. All 42 signed shortest

@@ -49,7 +49,11 @@ public final class GuardianEvidenceTest {
     expect(!identity.same(new BattleIdentity(battle,wild,new Object(),original)),"battle Pokémon replaced");
     expect(!identity.same(new BattleIdentity(battle,new Object(),mon,original)),"wild actor replaced");
     var matches=new HashMap<UUID,Active>();
+    expect(!registeredStart(matches,event,battle,null),"missing registry entry cannot seal start");
+    expect(!registeredStart(matches,event,battle,new Object()),"foreign battle cannot seal start");
+    expect(registeredStart(matches,event,battle,battle),"exact registered battle eligible to start");
     matches.put(event,new Active(r,Map.of(u(1),unchanged),identity));
+    expect(!registeredStart(matches,event,battle,battle),"duplicate start cannot replace original session");
     expect(takeTerminal(matches,event,new Object(),battle)==null && matches.containsKey(event),"foreign same UUID cannot consume");
     expect(takeTerminal(matches,event,battle,null)==null && matches.containsKey(event),"closed registry entry cannot consume");
     expect(takeTerminal(matches,event,battle,new Object())==null && matches.containsKey(event),"replaced registry entry cannot consume");

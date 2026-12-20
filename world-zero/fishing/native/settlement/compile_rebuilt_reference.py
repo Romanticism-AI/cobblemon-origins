@@ -174,6 +174,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'frostpine_defense').glob('*.java'))
             sources+=sorted((wildlife/'native'/'rushwater_pursuit').glob('*.java'))
             sources+=sorted((wildlife/'native'/'ember_refuge').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'snowcap_snom').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'hunt_control').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'gustbreak').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             bonds=wildlife/'bond'
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
@@ -229,13 +233,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             name='origins.rushwater.pursuit.RushwaterNativePursuit'
             native=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(out),name],text=True,timeout=20)
-            for token in ('END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING',
+            for token in ('END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING','SERVER_STOPPED',
                           'OmniPathNavigation.method_6334','OmniPathNavigation.method_6340',
                           'OmniPathNavigation.method_6345','method_6357','method_6355','class_7.field_12',
                           'method_12123','method_8320','method_8333','method_45163','method_51466','method_14587',
                           'getOwnerUUID','isUncatchable','getBattleId','method_6057','PrivateEncounter.current'):
                 if token not in native:raise ValueError('Missing Rushwater native pursuit boundary: '+token)
-            if native.count('Event.register:')!=5 or any(x in native for x in ('onInitialize',
+            if native.count('Event.register:')!=6 or any(x in native for x in ('onInitialize',
                 'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','method_5980','method_6335',
                 'method_6348','setTarget','setVelocity','teleport','createEntity','startBattle','giveItem')):
                 raise ValueError('Rushwater pursuit must not target, damage, teleport, force battle or grant loot')
@@ -250,13 +254,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             bite=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(out),name],text=True,timeout=20)
             for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD',
-                          'AFTER_DEATH','SERVER_STOPPING','class_8111.field_42320','method_5526','method_5529',
+                          'AFTER_DEATH','SERVER_STOPPING','SERVER_STOPPED','class_8111.field_42320','method_5526','method_5529',
                           'method_6032','method_5951','method_5968','OmniPathNavigation.method_6334',
                           'OmniPathNavigation.method_6340','OmniPathNavigation.method_6345','method_8320',
                           'method_12123','method_8333','method_45163','method_51466','PrivateEncounter.current',
                           'getOwnerUUID','isUncatchable','getBattleId','NumelRefugeDecision.goesAway'):
                 if token not in bite:raise ValueError('Missing Ember native defensive boundary: '+token)
-            if bite.count('Event.register:')!=7 or any(x in bite for x in ('onInitialize',
+            if bite.count('Event.register:')!=8 or any(x in bite for x in ('onInitialize',
                 'ServerPlayConnectionEvents.JOIN','executeCommand','method_5643','method_5980','method_6335',
                 'method_6348','setTarget','setVelocity','teleport','createEntity','startBattle','giveItem','PokemonEntity.cry')):
                 raise ValueError('Ember defensive refuge cannot alter damage, target, teleport, battle, spawn, or broadcast')
@@ -265,6 +269,148 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'emberRefugeTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.ember.refuge.'+fixture],cwd=root,text=True,timeout=15).strip()
                     for fixture in ('NumelRefugeDecisionTest','EmberNumelNativeRefugeClosedTest')]}
+        snowcap={}
+        if include_root_bond:
+            name='origins.snowcap.snom.SnowcapNativeSnomRest'
+            idle=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),name],text=True,timeout=20)
+            for token in ('END_SERVER_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING',
+                          'PoseType.SLEEP','Statuses.SLEEP','POKEMON_SLEEPING_ACTIVITY','POKEMON_SLEEPING',
+                          'WakeUpTask.create','method_18922','method_8510','getStoreCoordinates','getBattleId',
+                          'method_5624','method_5715','method_24828','method_6057','method_8320','method_12123',
+                          'method_45163','method_51466','PrivateEncounter.current'):
+                if token not in idle:raise ValueError('Missing Snowcap native passive rest boundary: '+token)
+            if idle.count('Event.register:')!=5 or any(x in idle for x in ('onInitialize','ServerPlayConnectionEvents.JOIN',
+                'executeCommand','method_5643','method_5980','setTarget','setVelocity','teleport',
+                'createEntity','startBattle','giveItem','setStatus','method_18878','method_24531','GoToSleepTask','PokemonEntity.cry')):
+                raise ValueError('Snowcap only calls existing native wake-up, not arbitrary status/AI writes')
+            wake=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(paths['cobblemon']),
+                'com.cobblemon.mod.common.entity.pokemon.ai.tasks.WakeUpTask'],text=True,timeout=20)
+            for token in ('Statuses.SLEEP','PartyStore','Pokemon.setStatus','POKEMON_SLEEPING',
+                          'method_18875','method_24536'):
+                if token not in wake:raise ValueError('Exact Cobblemon native wake task changed: '+token)
+            snowcap={'snowcapNativeRestClassSha256':sha((out/'origins/snowcap/snom/SnowcapNativeSnomRest.class').read_bytes()),
+                'snowcapCallbacksRegistered':False,'snowcapNativeWakeObserved':False,
+                'snowcapRestTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.snowcap.snom.'+fixture],cwd=root,text=True,timeout=15).strip()
+                    for fixture in ('SnowcapRestResponseTest','SnowcapNativeSnomRestClosedTest')]}
+        hunt_control={}
+        if include_root_bond:
+            for controller in ('origins.frostpine.defense.FrostpineNativeWarning',
+                               'origins.rushwater.pursuit.RushwaterNativePursuit',
+                               'origins.ember.refuge.EmberNumelNativeRefuge',
+                               'origins.snowcap.snom.SnowcapNativeSnomRest'):
+                binding=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                    '-classpath',str(out),controller],text=True,timeout=20)
+                for token in ('HuntControlSlots.reserve','HuntControlSlots.markClosing','HuntControlSlots.finishRelease',
+                              'HuntControlSlots.beginEffect','HuntControlSlots.endEffect','HuntControlSlots.current'):
+                    if token not in binding:raise ValueError('Missing shared native hunt occupancy '+controller+': '+token)
+            hunt_control={'typedSharedHuntControlSha256':sha((out/'origins/hunt/control/HuntControlSlots.class').read_bytes()),
+                'sharedHuntControlLiveCallbacksDispatched':False,
+                'sharedHuntControlTests':subprocess.check_output([java,'-ea','-cp',str(out),
+                    'origins.hunt.control.HuntControlSlotsTest'],cwd=root,text=True,timeout=15).strip()}
+        gustbreak={}
+        if include_root_bond:
+            names=('GustbreakNativeManagedLookup','GustbreakPopulationJournal')
+            join,journal=[subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.gustbreak.'+name],text=True,timeout=20) for name in names]
+            for token in ('RetainedWorld.current','GustbreakPopulationJournal.boundIdentity','GustbreakManagedJoin.matches',
+                          'method_8510','method_14190','method_12123','method_8320','PokemonSpecies.getByIdentifier',
+                          'getUuid','getOriginalTrainerType','getStoreCoordinates','getBattleId','method_43500'):
+                if token not in join:raise ValueError('Missing exact Gustbreak managed identity boundary: '+token)
+            for token in ('Event.register','onInitialize','NativeHunterDamageIngress','method_5643','createEntity',
+                          'startBattle','method_5980','giveItem','FileChannel','GustbreakPopulationJournal.pending:',
+                          'GustbreakPopulationJournal.bound:','GustbreakPopulationJournal.ended'):
+                if token in join:raise ValueError('Gustbreak managed identity join must be read only: '+token)
+            for token in ('queryPending','GustbreakPopulationJournal.pendingIdentity','GustbreakPendingJoin.matches',
+                          'GustbreakNativeInsertion$PositiveAdd.read'):
+                if token not in join:raise ValueError('Missing exact P quarantine diagnostic: '+token)
+            for name in ('boundIdentity','pendingIdentity'):
+                view=journal.split(' '+name+'(',1)[1].split('\n\n',1)[0]
+                if any(x in view for x in ('append','FileChannel','transition','record:')):
+                    raise ValueError('Gustbreak journal row views must not perform disk operations')
+            gustbreak={'gustbreakNativeManagedLinkSha256':sha((out/'origins/gustbreak/GustbreakNativeManagedLookup.class').read_bytes()),
+                'gustbreakLiveEntityJoinObserved':False,'gustbreakEncounterOwnerProvisioned':False,'gustbreakPendingRepairPerformed':False,
+                'gustbreakNativePendingMatchObserved':False,
+                'gustbreakManagedLinkTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.gustbreak.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
+                    ('GustbreakPopulationTest','GustbreakPopulationJournalTest','GustbreakManagedJoinTest',
+                     'GustbreakNativeManagedLookupClosedTest','GustbreakPendingJoinTest')]}
+        gustbreak_insert={}
+        if include_root_bond:
+            insert=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.gustbreak.GustbreakNativeInsertion'],text=True,timeout=20)
+            for token in ('ENTITY_LOAD','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','class_3218.method_18768',
+                          'class_3218.method_14190','class_3218.method_8510','getBattleId','isBattleClone',
+                          'getStoreCoordinates','isUncatchable','getOriginalTrainerType','method_10771','method_45163',
+                          'GustbreakQueuedBinding.claim','GustbreakQueuedBinding.queueBound',
+                          'GustbreakInsertionCorrelation.begin','GustbreakInsertionCorrelation.finish',
+                          'GustbreakNativeInsertion$PositiveAdd','observedAdd'):
+                if token not in insert:raise ValueError('Missing exact Gustbreak insertion boundary: '+token)
+            if insert.count('Event.register:')!=4 or insert.count('class_3218.method_18768:')!=1 or any(x in insert for x in
+                ('onInitialize','ServerPlayConnectionEvents.JOIN','END_SERVER_TICK','FileChannel','Thread.join',
+                 'GustbreakPopulationJournal','createEntity','executeCommand','startBattle','giveItem','method_5643')):
+                raise ValueError('Gustbreak one-shot insertion cannot auto-run, do disk I/O or create its own specimen')
+            order=insert.split(' Result attempt(',1)
+            # Fully qualified javap result descriptor; method bytecode tokens are validated in order.
+            if len(order)!=2:order=insert.split(' attempt(',1)
+            method=order[1].split('\n\n',1)[0]
+            steps=('GustbreakQueuedBinding.claim','GustbreakInsertionCorrelation.begin','class_3218.method_18768:',
+                   'GustbreakInsertionCorrelation.finish','GustbreakQueuedBinding.queueBound')
+            # Javac duplicates the fail-closed finally block at early returns. Follow
+            # the successful block in order, not the first emitted cleanup call.
+            cursor=0
+            for token in steps:
+                found=method.find(token,cursor)
+                if found<0:raise ValueError('Gustbreak add/identity/commit order changed: '+token)
+                cursor=found+len(token)
+            event_module=root/'fabric-lifecycle-events-v1.jar'
+            lifecycle=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-v',
+                '-classpath',str(event_module),'net.fabricmc.fabric.mixin.event.lifecycle.ServerWorldServerEntityHandlerMixin'],
+                text=True,timeout=20)
+            for token in ('startTracking(Lnet/minecraft/entity/Entity;)V','stopTracking(Lnet/minecraft/entity/Entity;)V',
+                          'value="TAIL"','value="HEAD"','ServerEntityEvents$Load.onLoad',
+                          'ServerEntityEvents$Unload.onUnload'):
+                if token not in lifecycle:raise ValueError('Exact official Fabric native LOAD/UNLOAD ABI changed: '+token)
+            gustbreak_insert={'typedGustbreakNativeInsertionSha256':sha((out/'origins/gustbreak/GustbreakNativeInsertion.class').read_bytes()),
+                'gustbreakFabricLifecycleModuleSha256':sha(event_module.read_bytes()),
+                'gustbreakNativeAddObserved':False,'gustbreakInsertionCallbacksRegistered':False,
+                'gustbreakDurableNativeBindingObserved':False,
+                'gustbreakQueuedInsertionTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.gustbreak.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
+                    ('GustbreakQueuedInsertionTest','GustbreakNativeInsertionClosedTest')]}
+        signed_population={}
+        if include_root_bond:
+            name='origins.population.signed.SignedPopulationNativeInsertion'
+            signed=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),name],text=True,timeout=20)
+            for token in ('ENTITY_LOAD','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','class_3218.method_18768',
+                          'class_3218.method_14190','class_3218.method_8510','getStoreCoordinates','isBattleClone',
+                          'isUncatchable','method_45163','method_51466','method_12123','method_8320','method_8333',
+                          'SignedPopulationSite.legacyPresent','SignedPopulationSite.footing','SignedPopulationQueue.claim','SignedPopulationQueue.commit',
+                          'GustbreakInsertionCorrelation.begin','GustbreakInsertionCorrelation.finish'):
+                if token not in signed:raise ValueError('Missing separate signed population native boundary: '+token)
+            if signed.count('Event.register:')!=4 or signed.count('class_3218.method_18768:')!=1 or any(x in signed for x in
+                ('onInitialize','ServerPlayConnectionEvents.JOIN','END_SERVER_TICK','FileChannel','Thread.join',
+                 'GustbreakPopulationJournal','createEntity','executeCommand','startBattle','giveItem','method_5643')):
+                raise ValueError('Signed population cohort must not auto-run, block on fsync or use Gustbreak journal')
+            signed_sites=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),'origins.population.signed.SignedPopulationSite'],text=True,timeout=20)
+            for token in ('owhr_gate','owhr_spent','owhe_gate','owhe_spent','owhe_result','owhe_request',
+                          'owzw_on','owzw_spawn','owzw_epoch','cobblemon:swinub','cobblemon:spearow',
+                          'owhb_gate','owhb_spent','owhb_result','owhb_request','cobblemon:numel',
+                          'minecraft:basalt','minecraft:blackstone'):
+                if token not in signed_sites:raise ValueError('Missing site-specific legacy exclusion or species: '+token)
+            signed_population={'signedEmberSeparateSitePin':True,'signedEmberActualNativeAddObserved':False,
+                'signedFrostpineSeparateSitePin':True,'signedFrostpineActualNativeAddObserved':False,
+                'typedSignedPopulationSitesSha256':sha((out/'origins/population/signed/SignedPopulationSite.class').read_bytes()),
+                'typedSignedRushwaterInsertionSha256':sha((out/'origins/population/signed/SignedPopulationNativeInsertion.class').read_bytes()),
+                'signedRushwaterActualNativeAddObserved':False,'signedRushwaterCallbacksRegistered':False,
+                'signedRushwaterSeparateJournal':True,
+                'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest')]}
         blink={}
         hunter={}
         if include_root_bond:
@@ -385,7 +531,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'verifiedActiveAffinityProviderProvisioned':False,'nativeHunterDamagePermitIssued':False,
                     'exactObserverGrantRetirementWired':True,'terminalEventsDispatchedLive':False,
                     'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}

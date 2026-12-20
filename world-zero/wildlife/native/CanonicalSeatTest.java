@@ -57,7 +57,9 @@ final class CanonicalSeatTest {
             catch (IllegalArgumentException expected) {}
         }
         UUID entity=c.binding().guardian(), creature=c.binding().pokemon();
-        boolean[] main={false}, physicallyValid={false}, seatsValid={true};
+        boolean[] main={false}, physicallyValid={false}, seatsValid={true}, authenticated={false};
+        Object nativeEntity=new Object(), nativeWorld=new Object();
+        var start=new GuardianEvidence.NativeStart(entity,creature,nativeEntity,nativeWorld,c.binding().enrolled());
         Instant[] current={now};
         int[] opens={0};
         var candidate=new ReceiptAuthority.ServerView() {
@@ -67,43 +69,75 @@ final class CanonicalSeatTest {
                 return now().isBefore(c.binding().expires()) && e.equals(entity) && p.equals(creature) && seatsValid[0]
                     ? Optional.of(c.binding()):Optional.empty();
             }
-            public boolean guardianAtStart(GuardianEvidence.Binding b){ return physicallyValid[0] && b.equals(c.binding()); }
+            public boolean matchStart(GuardianEvidence.Binding b,GuardianEvidence.NativeStart trial){
+                return physicallyValid[0] && b.equals(c.binding()) && trial.matches(nativeEntity,nativeWorld);
+            }
             public Optional<ReceiptAuthority.Seat> currentSeat(UUID id) { return Optional.empty(); }
         };
         var late=new FabricGuardianMod.LateView(()->current[0],()->main[0],i->{
             if(++opens[0]==1) throw new java.nio.file.NoSuchFileException("fixture");
             return candidate;
         });
-        require(late.active(entity,creature).isEmpty() && opens[0]==0);
+        var authority=ReceiptAuthority.privateCanonicalClear(late,(payload,mac)->true,new byte[32],
+            id -> authenticated[0],(binding,owner) -> {});
+        require(authority.lookupAtStart(start).isEmpty() && opens[0]==0);
         main[0]=true;
-        require(late.active(entity,creature).isEmpty() && opens[0]==1); // No binding yet.
-        require(late.active(entity,creature).isEmpty() && opens[0]==2); // Same IDs, wrong physical room.
+        require(authority.lookup(entity,creature).isEmpty() && opens[0]==0); // No IO before native start.
+        require(authority.lookupAtStart(start).isEmpty() && opens[0]==1); // File not present.
+        require(authority.lookupAtStart(start).isEmpty() && opens[0]==2); // Wrong physical room.
         physicallyValid[0]=true;
-        require(late.active(entity,UUID.randomUUID()).isEmpty() && opens[0]==3);
-        require(late.active(entity,creature).filter(c.binding()::equals).isPresent() && opens[0]==4);
-        require(late.guardianAtStart(c.binding()));
-        require(late.active(UUID.randomUUID(),creature).isEmpty() && opens[0]==4); // Can't replace a binding.
+        require(authority.lookupAtStart(start).isEmpty() && opens[0]==3); // Auth refused; not frozen.
+        authenticated[0]=true;
+        var extra=new java.util.HashSet<>(c.binding().enrolled());
+        extra.add(UUID.randomUUID());
+        require(authority.lookupAtStart(new GuardianEvidence.NativeStart(entity,creature,nativeEntity,nativeWorld,extra))
+            .isEmpty() && opens[0]==4); // Wrong actor list cannot freeze the authority.
+        require(authority.lookupAtStart(new GuardianEvidence.NativeStart(entity,creature,new Object(),nativeWorld,c.binding().enrolled()))
+            .isEmpty() && opens[0]==5); // Same UUID, replaced native object.
+        require(authority.lookupAtStart(new GuardianEvidence.NativeStart(entity,creature,nativeEntity,new Object(),c.binding().enrolled()))
+            .isEmpty() && opens[0]==6); // Same-named world, not the same native world.
+        require(authority.lookup(entity,creature).isEmpty() && opens[0]==6);
+        require(authority.lookupAtStart(start).filter(c.binding()::equals).isPresent() && opens[0]==7);
+        require(authority.lookup(entity,creature).filter(c.binding()::equals).isPresent() && opens[0]==7);
+        require(authority.lookup(UUID.randomUUID(),creature).isEmpty() && opens[0]==7);
         seatsValid[0]=false;
-        require(late.active(entity,creature).isEmpty() && opens[0]==4); // Revoked during encounter.
+        require(authority.lookup(entity,creature).isEmpty() && opens[0]==7); // Revoked seat.
         seatsValid[0]=true;
         current[0]=c.binding().expires();
-        require(late.active(entity,creature).isEmpty() && opens[0]==4); // Can't renew expired binding.
+        require(authority.lookup(entity,creature).isEmpty() && opens[0]==7); // Cannot extend exact lease.
         var debrief=new FabricGuardianMod.ReturnDebrief();
-        UUID own=c.first(), outsider=UUID.fromString(u(99));
-        require(!debrief.ready(own,true,true)); // Geometry and hand-written tags cannot queue it.
-        debrief.earned(own,false);
+        UUID own=c.first();
+        Object player=new Object(),listener=new Object(),channel=new Object(),world=new Object();
+        var seat=new FabricGuardianMod.ReturnSeat(own,player,listener,channel,world,22,27,0,150);
+        require(!debrief.ready(seat,now,100,true,true,22));
+        debrief.earned(c.binding(),seat,true,true,now); // Previous ordinary survey cannot turn into native return.
         require(debrief.pending()==null);
-        debrief.earned(own,true);
-        debrief.earned(outsider,true); // Cannot replace an existing solo return claim.
-        require(!debrief.ready(outsider,true,true) && !debrief.ready(own,false,true)
-            && !debrief.ready(own,true,false) && debrief.ready(own,true,true));
-        debrief.completed(outsider);
-        require(debrief.ready(own,true,true));
-        debrief.completed(own);
-        require(!debrief.ready(own,true,true));
+        debrief.earned(c.binding(),seat,false,false,now);
+        require(debrief.pending()==null);
+        debrief.earned(c.binding(),seat,true,false,now);
+        var marker=Objects.requireNonNull(debrief.pending());
+        debrief.earned(c.binding(),seat,true,false,now); // Cannot replace original claim.
+        require(marker==debrief.pending());
+        require(!debrief.ready(seat,now,100,false,true,22)); // Falling / gliding.
+        require(!debrief.ready(seat,now,100,true,false,22)); // Replaced or unloaded floor.
+        require(!debrief.ready(seat,now,100,true,true,23)); // Wrong native return stamp.
+        require(!debrief.ready(seat,now,150,true,true,22)); // Exact scoreboard expiry.
+        require(!debrief.ready(seat,c.binding().expires(),100,true,true,22)); // Exact owner wall-time expiry.
+        for(var changed:List.of(new FabricGuardianMod.ReturnSeat(own,new Object(),listener,channel,world,22,27,0,150),
+                new FabricGuardianMod.ReturnSeat(own,player,listener,new Object(),world,22,27,0,150),
+                new FabricGuardianMod.ReturnSeat(own,player,listener,channel,world,23,27,0,150),
+                new FabricGuardianMod.ReturnSeat(own,player,listener,channel,world,22,28,0,150),
+                new FabricGuardianMod.ReturnSeat(own,player,listener,channel,world,22,27,1,150))) {
+            require(!debrief.ready(changed,now,100,true,true,22));
+        }
+        require(debrief.ready(seat,now,100,true,true,22));
+        debrief.completed(marker);
+        require(!debrief.ready(seat,now,100,true,true,22));
         require(FabricGuardianMod.foot(1503.0,1503) && FabricGuardianMod.foot(1503.999,1503)
             && !FabricGuardianMod.foot(1504.0,1503) && !FabricGuardianMod.foot(Double.NaN,1503)
             && !FabricGuardianMod.foot(-1503.0,1503));
+        require(FabricGuardianMod.height(69.0,69) && !FabricGuardianMod.height(69.4,69)
+            && !FabricGuardianMod.height(Double.NaN,69));
         canonical.setProperty("secondPlayer",u(2));
         try { FabricGuardianMod.Config.parse(canonical,now); throw new AssertionError("no native canonical duo");}
         catch(IllegalArgumentException expected) { }

@@ -141,9 +141,9 @@ class PilotSignature(SlotFixture):
         self.assertEqual(db.equip(self.b,'feet',other.instance,uuid4()),'applied')
         # ABA in the new owner's same slot: old equip generation cannot revoke a replacement.
         older=uuid4()
-        db.unequip(self.b,'feet',other.instance,uuid4())
+        SlotFixture.remove_active(db,self.b,'feet',other.instance,uuid4())
         db.equip(self.b,'feet',other.instance,older)
-        db.unequip(self.b,'feet',other.instance,uuid4())
+        SlotFixture.remove_active(db,self.b,'feet',other.instance,uuid4())
         db.equip(self.b,'feet',other.instance,latest)
         self.actors[self.b]=replace(self.actors[self.b],eligible_families=frozenset())
         self.assertFalse(db.reconcile_pilot_revocation(self.b,'feet',other.instance,older))

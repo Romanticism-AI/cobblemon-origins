@@ -1,0 +1,296 @@
+{
+  "items": {
+    "flockfork_sight": {
+      "id": "F027",
+      "name": "Flockfork Sight",
+      "rows": [
+        "................",
+        "................",
+        "......Dd..Dd....",
+        ".....DgD.DgDD...",
+        ".....DLD.DLDdD..",
+        "....DgD.DbDObD..",
+        "....DLDDDdODD...",
+        ".dDGddbbDhDD....",
+        ".dDwGGbbhD......",
+        "..dGGbdDD.......",
+        "...dGdD.........",
+        "....ddD.........",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "D": "3c3944",
+        "d": "343240",
+        "b": "747c83",
+        "o": "a4a6a3",
+        "O": "bbc5bd",
+        "g": "565e69",
+        "G": "a3a6ae",
+        "L": "b6b2a5",
+        "w": "d1c7a9",
+        "h": "af915b"
+      },
+      "pixels": 71,
+      "components": [
+        71
+      ],
+      "bbox": [
+        1,
+        2,
+        14,
+        12
+      ],
+      "rgbaSha256": "dbb97c19b3a39258e802b61bf3e7d6caf19c7a34d93d00af56e454e2cb04c6be",
+      "species": "Starly",
+      "role": "Hunter",
+      "slot": "Relic",
+      "level2Direction": "Parallel Marks",
+      "review": "Twin rails with transparent split, stock tint gray wood, small natural feather on right, visible old gold rivet. Can read small double sight or fork at 16, feather detail clearer at 2×."
+    },
+    "quarry_gorget": {
+      "id": "F081",
+      "species": "Rhyhorn",
+      "role": "Guardian",
+      "slot": "Necklace",
+      "realm": "Moltres",
+      "ability": "Sloped Plate",
+      "design": "Broad season-worn wedge of sloping stacked throat plates suspended from visible tan leather straps. Open collar, matte ochre lips and lower outer plate taper distinguish neck armor from torso gear/cowl. No assumed playable wearable skin; icon only.",
+      "name": "Quarry Gorget",
+      "rows": [
+        "................",
+        "...DD.....DD....",
+        "..DcbD...DbcD...",
+        "..DcbD...DbcD...",
+        "..DcbD...DbcD...",
+        "..DhmD...DmhD...",
+        ".DDHhmDDDmhhDD..",
+        ".DHhhGHGHHmmhD..",
+        ".DhhGGhHhhmmmD..",
+        ".DmHHhhHhhmmmD..",
+        "..DmhhGhhmmbD...",
+        "...DmhHhmmDD....",
+        "....DmmmDDD.....",
+        ".....DDDD.......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "D": "463741",
+        "c": "846650",
+        "b": "634530",
+        "h": "c6a67c",
+        "m": "9c8171",
+        "H": "ead0a1",
+        "G": "ae9275"
+      },
+      "pixels": 119,
+      "components": [
+        119
+      ],
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "rgbaSha256": "73f9a6a1e3dc494bea0944b1cb4d76e89df05372e3e33dc157e324457fe6035a"
+    },
+    "faultline_spurs": {
+      "id": "F072",
+      "name": "Faultline Spurs",
+      "rows": [
+        "................",
+        "................",
+        "..DDD...........",
+        "..DgGD..........",
+        "..DgGD..DDDD....",
+        "..DggDD.DGGd....",
+        "..DggBB.DgGd....",
+        ".DggYhD.Dggbd...",
+        ".DgYbhD.DggGbd..",
+        ".DgGhDD.DggBhDd.",
+        "..DDDD.DgGYbdYD.",
+        "......DggYdYbdD.",
+        "......DgGhdbDDD.",
+        ".......DDDDD....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "D": "373039",
+        "d": "4b4049",
+        "g": "716e77",
+        "G": "929095",
+        "B": "7d6256",
+        "Y": "c19666",
+        "h": "e0b982",
+        "b": "a0755d"
+      },
+      "pixels": 104,
+      "components": [
+        61,
+        43
+      ],
+      "bbox": [
+        1,
+        2,
+        15,
+        14
+      ],
+      "rgbaSha256": "e4d207391608b0944e771ce606ae6f55c3ae3bdb6441664345fca55eb7674198",
+      "species": "Gible",
+      "realm": "Moltres",
+      "role": "Rogue",
+      "slot": "Feet",
+      "ability": "Edge Toe",
+      "review": "Two low ash work boots with asymmetric split matte-brass toes and blunt flat wedge heels. At native 16 gloss reused from neither stock; heel detail clearer at 2×. Two separate connected alpha components intentional. No wearable path inferred."
+    },
+    "pebblekeeper_satchel": {
+      "id": "F074",
+      "name": "Pebblekeeper Satchel",
+      "rows": [
+        "................",
+        "......DDDD......",
+        ".....DHD.DD.....",
+        "...DDDhdDDddd...",
+        "..DHhHHDwHhDhd..",
+        "..DHhhhHDhcbhdd.",
+        "..DhhHhhDhcbhdd.",
+        "..DbbcbDDdccbdd.",
+        ".DHhcpbDgGPgdd..",
+        ".DhhhcbDgGpgdd..",
+        ".DhhhbbDggbgdd..",
+        "..DbhbbDdbbDd...",
+        "..DbbbdDdbDD....",
+        "...ddddddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "D": "523d42",
+        "d": "372e37",
+        "H": "d5ad7d",
+        "h": "bb936c",
+        "w": "edca91",
+        "b": "9d745d",
+        "c": "795762",
+        "g": "76878b",
+        "G": "9baaae",
+        "P": "bdc9c4",
+        "p": "bf9878"
+      },
+      "species": "Happiny",
+      "role": "Priest",
+      "realm": "Moltres",
+      "slot": "Relic",
+      "ability": "Reserve Seal",
+      "status": "Canonical Stage II v0.22 agent-reviewed identity, no active model or matching prior sprite found by exact-name asset search.",
+      "art": "Upright sand-leather field satchel, real handle opening, squared travel flap and mint-gray pebble partially cradled in darker leather strap. At native scale shows small satchel first, pebble can read as clasp; 2× shows the creased curb and texture. Old exact related Stillwing Repair Kit is a different item; included only as a near-neighbor, not a before picture or candidate to replace.",
+      "proof": {
+        "opaquePixels": 137,
+        "bbox": [
+          1,
+          1,
+          15,
+          14
+        ],
+        "rawRGBA": "e736f226ab009b43452effcf13151d0e815115a3ca2363c46ed7331e4b095fae",
+        "componentCount": 1
+      },
+      "scope": "Art-only. No new 3D representation, selectors, recipe, texture routing or issuance; no worn accessory binding exists in scope."
+    },
+    "fleece_grounder": {
+      "name": "Fleece Grounder",
+      "id": "F048",
+      "role": "Priest",
+      "slot": "Chest",
+      "rows": [
+        "................",
+        "..dd........dd..",
+        ".dHLdd....ddLHd.",
+        ".dHLwdddddwwLHd.",
+        ".dHLLwddwdwLLHd.",
+        "..dHLLwcwLLLdd..",
+        "...dHLwcwLHd....",
+        "...dHLLcwLbd....",
+        "...dHLcwcpLd....",
+        "...dHLLcwLbd....",
+        "...dHLcpwcbd....",
+        "...dHLLcwLbd....",
+        "...dHbwcwbbd....",
+        "...ddddddddd....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "453544",
+        "H": "bb8c59",
+        "L": "dbb26f",
+        "w": "ecc18a",
+        "c": "955242",
+        "b": "ab7b58",
+        "p": "bd734e"
+      },
+      "pixels": 126,
+      "components": [
+        126
+      ],
+      "bbox": [
+        1,
+        1,
+        15,
+        14
+      ],
+      "rgbaSha256": "5713c163910c5cf901592641fbfa55c747da390e63244fd34b31c3c40d503523"
+    },
+    "sunleaf_cowl": {
+      "name": "Sunleaf Cowl",
+      "id": "F079",
+      "role": "Priest",
+      "slot": "Head",
+      "rows": [
+        "................",
+        "......dddd......",
+        "....ddGglgdd....",
+        "...dGLLglLBd....",
+        "..dGLLGlgllBBd..",
+        "..dLLGgLgBbbbD..",
+        "..dLGdDDDdBBbd..",
+        "..dGDDdddDbbBd..",
+        "..dGd.....dBbd..",
+        "..dGb....dBBbd..",
+        "..dGBd..dBBBbd..",
+        "...dGBddBBbbd...",
+        "..dLLGGBBbbd....",
+        "..dGGBBdddd.....",
+        "..dddddd........",
+        "................"
+      ],
+      "palette": {
+        "d": "303138",
+        "D": "414941",
+        "G": "7c8872",
+        "L": "a3a883",
+        "g": "647e5d",
+        "l": "9ba56b",
+        "b": "526b58",
+        "B": "616c5d"
+      },
+      "pixels": 129,
+      "components": [
+        129
+      ],
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "rgbaSha256": "6dec6e1e2e6a5479902561f485b4a79e20fc099c83047134688c47134184b43f"
+    }
+  },
+  "scope": "Original flat inventory visual studies only; no equipment, model selector or native gameplay."
+}

@@ -33,6 +33,7 @@ import net.minecraft.class_7822;
 import net.minecraft.class_7923;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
+import origins.hunt.control.HuntControlSlots;
 import static origins.rushwater.pursuit.RushwaterTerritory.*;
 
 /** One explicitly enrolled Rushwater F059: actual native ground pursuit, never battle or damage. */
@@ -67,7 +68,8 @@ final class RushwaterNativePursuit {
     private final Lease lease;
     private final RushwaterTerritory state=new RushwaterTerritory();
     private volatile boolean retireRequested;
-    private boolean checking;
+    private HuntControlSlots.Ticket control;
+    private boolean checking,writing,cleaning;
     private Flight flight;
 
     private RushwaterNativePursuit(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,Field f,
@@ -90,13 +92,21 @@ final class RushwaterNativePursuit {
             if(!valid(lease,tick)||lease.generation()<=generation)return null;
             var own=new RushwaterNativePursuit(s,w,a,b,field,socket,h,lease);
             if(!own.current(tick))return null;
-            generation=lease.generation();
-            if(installed==Installed.NEW){
-                installed=Installed.POISONED;
-                events();
-                installed=Installed.BANK;
-            }
-            return own.current(tick)&&ACTIVE.compareAndSet(null,own)?own:null;
+            own.control=HuntControlSlots.reserve(HuntControlSlots.Kind.RUSHWATER_PURSUIT,
+                new HuntControlSlots.Scope(s,w,a,own.handler,lease.session(),b,lease.nativeSpecimen(),lease.deployment(),
+                    a.method_5667(),b.method_5667(),lease.nativeSpecimen().getUuid()));
+            if(own.control==null)return null;
+            boolean committed=false;
+            try{
+                generation=lease.generation();
+                if(installed==Installed.NEW){
+                    installed=Installed.POISONED;
+                    events();
+                    installed=Installed.BANK;
+                }
+                committed=own.current(tick)&&HuntControlSlots.current(own.control)&&ACTIVE.compareAndSet(null,own);
+                return committed?own:null;
+            }finally{if(!committed)HuntControlSlots.finishRelease(own.control);}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
         finally{preparing=false;}
     }
@@ -116,23 +126,49 @@ final class RushwaterNativePursuit {
         ServerLifecycleEvents.SERVER_STOPPING.register(s->{
             var self=ACTIVE.get();if(self!=null&&self.server==s)self.close();
         });
+        ServerLifecycleEvents.SERVER_STOPPED.register(s->{
+            var self=ACTIVE.get();if(self!=null&&self.server==s&&ACTIVE.compareAndSet(self,null))
+                HuntControlSlots.finishRelease(self.control);
+        });
     }
     void close(){
-        // Off-tick callbacks only revoke intent. The static tick wrapper drains
-        // exact own navigation on the server thread before releasing its slot.
         retireRequested=true;
-        if(server.method_18854())retire();
+        HuntControlSlots.markClosing(control);
+        if(server.method_18854()&&!writing&&!cleaning)retire();
     }
     private void retire(){
-        try{releaseNavigation();}
-        catch(RuntimeException|LinkageError unavailable){flight=null;}
-        finally{ACTIVE.compareAndSet(this,null);}
+        // Keep the collision fence until our own navigator is conclusively disowned.
+        // The tick bank may retry a failed stop, or the exact SERVER_STOPPED releases it.
+        if(!releaseNavigation())return;
+        if(ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(control);
     }
-    private void releaseNavigation(){
-        var old=flight;flight=null;
-        if(old==null||!original(world,bird)||bird.getPokemon()!=lease.nativeSpecimen())return;
-        var nav=bird.getNavigation();
-        if(nav.method_6345()==old.path())nav.method_6340();
+    private boolean releaseNavigation(){
+        var old=flight;
+        if(old==null)return true;
+        if(cleaning)return false;
+        cleaning=true;
+        try{
+            if(!original(world,bird)||bird.getPokemon()!=lease.nativeSpecimen()){
+                flight=null; // scope now belongs to different native authority/handoff.
+                return true;
+            }
+            var nav=bird.getNavigation();
+            if(nav.method_6345()==old.path())nav.method_6340();
+            if(nav.method_6345()==old.path()&&!nav.method_6357())return false;
+            flight=null;
+            return true;
+        }catch(RuntimeException|LinkageError unavailable){return false;}
+        finally{cleaning=false;}
+    }
+    private boolean beginNative(){
+        if(retireRequested||ACTIVE.get()!=this||!HuntControlSlots.beginEffect(control))return false;
+        writing=true;
+        return true;
+    }
+    private void endNative(){
+        writing=false;
+        HuntControlSlots.endEffect(control);
+        if(retireRequested)retire();
     }
     private static boolean valid(Lease l,int tick){
         return l!=null&&id(l.deployment())&&id(l.encounter())&&l.optIn()!=null&&l.session()!=null&&l.nativeSpecimen()!=null
@@ -140,7 +176,7 @@ final class RushwaterNativePursuit {
     }
     private static boolean id(UUID x){return x!=null&&!x.equals(new UUID(0,0));}
     private boolean current(int tick){
-        if(checking||retireRequested)return false;
+        if(checking||retireRequested||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
         try{
             if(!runtime(server,world)||channel.get(handler)!=transport||!securePlayer(server,world,actor,handler,transport,lease.session())
@@ -233,7 +269,7 @@ final class RushwaterNativePursuit {
                 if(nav.method_6345()!=own.path()){flight=null;return;}
                 if(nav.method_6357()||mode==Mode.RELEASE||!contact(observed)||now-(long)own.startTick()>10
                     ||!safe(own.start(),own.end(),observed))
-                    releaseNavigation();
+                    if(!releaseNavigation())close();
                 return;
             }
             if(mode!=Mode.STALK||retireRequested||ACTIVE.get()!=this||!nav.method_6357()||nav.method_6345()!=null
@@ -243,10 +279,14 @@ final class RushwaterNativePursuit {
             var from=observed.specimen().feet();
             if(!safe(from,to,observed)||nav.method_6345()!=null||!nav.method_6357()||nav.method_6355()!=null)return;
             var path=new class_11(new ArrayList<>(List.of(node(from),node(to))),new class_2338(to.x(),Y,to.z()),true);
-            flight=new Flight(path,from,to,now);
-            boolean started=nav.method_6334(path,.65);
-            if(nav.method_6345()!=path)flight=null;
-            else if(!started||retireRequested)releaseNavigation();
+            if(!beginNative())return;
+            try{
+                if(!HuntControlSlots.current(control)||retireRequested)return;
+                flight=new Flight(path,from,to,now);
+                boolean started=nav.method_6334(path,.65);
+                if(nav.method_6345()!=path)flight=null;
+                else if(!started&&!releaseNavigation())close();
+            }finally{endNative();}
         }catch(RuntimeException|LinkageError unavailable){close();}
     }
 }

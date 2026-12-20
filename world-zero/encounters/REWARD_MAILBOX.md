@@ -42,3 +42,29 @@ the entire remaining eligible cohort has its independently accepted returns.
 The original minimum for capstone ownership stays two. This is tested against
 the isolated database, including restart and exact-once mailbox and
 ownership settlement; it is not native receipt delivery.
+
+### Shared worker reward fence (fixture only)
+
+Both the manual outbox lease and the transaction-only mailbox now read
+the same finished run, approved policy identity, recorded guardian
+victory, qualified owner, and exact settled personal return. A capstone
+entry also requires that person's witness of the same sealed ritual.
+The worker cannot lease a reward at a tick before the run's settled
+observation horizon. A pending naked queue row, missing or cross-run
+proof, or broken owner/egg provenance is not a grant.
+
+An acknowledgment requires a lease acquired against that verified
+horizon, not just a known receipt ID. An existing delivered receipt
+continues to return the same success for its original immutable
+acknowledgment. Older pending entries and lease deadlines are retained,
+but the migration cannot infer when an earlier worker acquired a lease.
+Those entries must be re-leased after the old deadline, under the same
+existing receipt ID and verified evidence. The mailbox does not use
+an external lease: its existing atomic deposit/acknowledgment path still
+confers exactly one symbolic fixture envelope.
+
+`python3 -B world-zero/encounters/test_reward_worker_fence.py` exercises
+the staged guardian inbox through the actual scheduler, sealed capstone
+and worker after restart. The native fixture receipt bytes and format do
+not change. There is no inventory delivery, world/authentication adapter,
+actual Cobblemon battle or faction reward effect in these tests.

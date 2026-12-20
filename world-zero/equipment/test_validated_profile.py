@@ -76,7 +76,7 @@ class ProfileViews(SlotFixture):
         original = self.auth.owned_item
         def owned(owner, instance):
             if instance == first.instance:
-                other.unequip(self.a,'ring_1',first.instance,uuid4())
+                self.remove_active(other,self.a,'ring_1',first.instance,uuid4())
             return original(owner,instance)
         changes = db._db.total_changes
         with patch.object(self.auth,'owned_item',side_effect=owned):

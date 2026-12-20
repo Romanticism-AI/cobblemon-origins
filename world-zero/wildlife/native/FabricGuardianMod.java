@@ -256,19 +256,22 @@ public final class FabricGuardianMod implements ModInitializer {
         @Override public Instant now(){ return clock.get(); }
         @Override public boolean onServerThread(){ return main.getAsBoolean(); }
         @Override public Optional<GuardianEvidence.Binding> active(UUID guardian,UUID pokemon) {
+            return onServerThread() && accepted!=null ? accepted.active(guardian,pokemon) : Optional.empty();
+        }
+        @Override public Optional<GuardianEvidence.Binding> activeAtStart(GuardianEvidence.NativeStart start,
+                java.util.function.Predicate<GuardianEvidence.Binding> policy) {
             if (!onServerThread()) return Optional.empty();
-            if (accepted!=null) return accepted.active(guardian,pokemon);
+            if (accepted!=null) return accepted.activeAtStart(start,policy);
             try {
                 var candidate=source.read(now());
-                var result=candidate.active(guardian,pokemon).filter(candidate::guardianAtStart);
+                // A rejected proof, wrong native object or unauthenticated
+                // owner never freezes the late private file's view.
+                var result=candidate.activeAtStart(start,policy);
                 if (result.isPresent()) accepted=candidate;
                 return result;
             } catch (IOException | ReflectiveOperationException | RuntimeException | LinkageError rejected) {
-                return Optional.empty(); // Absent, incomplete, or invalid binding never qualifies.
+                return Optional.empty();
             }
-        }
-        @Override public boolean guardianAtStart(GuardianEvidence.Binding b){
-            return onServerThread() && accepted!=null && accepted.guardianAtStart(b);
         }
         @Override public Optional<ReceiptAuthority.Seat> currentSeat(UUID id){
             return onServerThread() && accepted!=null ? accepted.currentSeat(id) : Optional.empty();
@@ -301,12 +304,12 @@ public final class FabricGuardianMod implements ModInitializer {
                 || (config.second!=null && currentSeat(config.second).isEmpty())) return Optional.empty();
             return Optional.of(b);
         }
-        @Override public boolean guardianAtStart(GuardianEvidence.Binding binding) {
+        @Override public boolean matchStart(GuardianEvidence.Binding binding,GuardianEvidence.NativeStart start) {
             if (!onServerThread() || !config.binding.equals(binding)) return false;
             try {
                 var w=call(server,"method_30002");
                 var e=w.getClass().getMethod("method_14190",UUID.class).invoke(w,binding.guardian());
-                return e!=null && Boolean.TRUE.equals(call(e,"method_5805"))
+                return e!=null && start.matches(e,w) && Boolean.TRUE.equals(call(e,"method_5805"))
                     && config.contains((double)call(e,"method_23317"),(double)call(e,"method_23318"),(double)call(e,"method_23321"));
             } catch (ReflectiveOperationException|RuntimeException|LinkageError fail) { return false; }
         }
@@ -386,14 +389,29 @@ public final class FabricGuardianMod implements ModInitializer {
     static final String REEDGLASS_DEBRIEF_TAG = "origins.reedglass_solo_debrief";
     private static final String DEBRIEF_MESSAGE="Reedglass Sluice: regresaste por la salida seca. "
         + "Expedition Brief registra tu regreso tras la victoria en solitario.";
-    static final class ReturnDebrief {
-        private UUID pending;
-        UUID pending(){return pending;}
-        void earned(UUID id,boolean canDebrief){if (canDebrief && pending==null) pending=id;}
-        boolean ready(UUID id,boolean authorized,boolean exactReturn){
-            return id!=null && id.equals(pending) && authorized && exactReturn;
+    record ReturnSeat(UUID player,Object entity,Object listener,Object channel,Object world,
+                      int ticket,int group,int death,int worldExpiry) {
+        boolean same(ReturnSeat other) {
+            return other!=null && player.equals(other.player) && entity==other.entity
+                && listener==other.listener && channel==other.channel && world==other.world
+                && ticket==other.ticket && group==other.group && death==other.death && worldExpiry==other.worldExpiry;
         }
-        void completed(UUID id){if (id.equals(pending)) pending=null;}
+    }
+    static final class ReturnDebrief {
+        record Pending(GuardianEvidence.Binding victory,ReturnSeat seat) {}
+        private Pending pending;
+        Pending pending(){return pending;}
+        void earned(GuardianEvidence.Binding victory,ReturnSeat seat,boolean canDebrief,boolean alreadyStamped,Instant now){
+            if (canDebrief && !alreadyStamped && pending==null && seat!=null
+                && victory.enrolled().equals(Set.of(seat.player)) && victory.expires().isAfter(now)) {
+                pending=new Pending(victory,seat);
+            }
+        }
+        boolean ready(ReturnSeat seat,Instant now,int tick,boolean grounded,boolean exactReturn,int stampedTicket){
+            return pending!=null && pending.seat.same(seat) && now.isBefore(pending.victory.expires())
+                && tick>=0 && tick<seat.worldExpiry && grounded && exactReturn && stampedTicket==seat.ticket;
+        }
+        void completed(Pending claim){if (pending==claim)pending=null;}
     }
 
     /** One fixed, idempotent vanilla player tag. No generic commands or rewards. */
@@ -404,7 +422,6 @@ public final class FabricGuardianMod implements ModInitializer {
         private final Object board;
         private final NativeBlocks blocks;
         private final ReturnDebrief debrief=new ReturnDebrief();
-        private int ticks;
         NativeFlag(Object server) throws ReflectiveOperationException {
             this.server=server;
             if (!Class.forName("net.minecraft.class_3176").isInstance(server)
@@ -433,11 +450,11 @@ public final class FabricGuardianMod implements ModInitializer {
             if (!View.serverThread(server) || !Boolean.TRUE.equals(View.call(server,"method_3828"))) return null;
             var players=View.call(server,"method_3760");
             var player=players.getClass().getMethod("method_14602",UUID.class).invoke(players,id);
-            if (player==null) return null;
+            if (player==null || !id.equals(View.call(player,"method_5667"))) return null;
             var mode=View.call(interactionManager.get(player),"method_14257");
             if (!Integer.valueOf(2).equals(View.call(mode,"method_8379"))) return null; // Adventure.
             var listener=handler.get(player);
-            if (listener==null) return null;
+            if (listener==null || View.call(listener,"method_32311")!=player) return null;
             var channel=connection.get(listener);
             return channel!=null && Boolean.FALSE.equals(local.invoke(channel)) && Boolean.TRUE.equals(open.invoke(channel))
                 ? player : null;
@@ -446,50 +463,84 @@ public final class FabricGuardianMod implements ModInitializer {
             try { return authenticatedPlayer(id)!=null; }
             catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { return false; }
         }
-        void mark(UUID id) {
+        void mark(GuardianEvidence.Binding victory,UUID id) {
             try {
                 var player=authenticatedPlayer(id);
                 if (player==null) return;
                 var tags=(Set<?>)View.call(player,"method_5752");
                 boolean clear=tags.contains(REEDGLASS_CLEAR_TAG)
                     || Boolean.TRUE.equals(addTag.invoke(player,REEDGLASS_CLEAR_TAG));
-                debrief.earned(id,clear && !tags.contains(REEDGLASS_DEBRIEF_TAG));
+                var seat=currentReturnSeat(id,player);
+                // An ordinary survey stamp acquired before the native
+                // victory cannot be relabeled as a post-battle return.
+                debrief.earned(victory,seat,clear && !tags.contains(REEDGLASS_DEBRIEF_TAG),
+                    seat!=null && scoreValue(player,"ocs_exit")==seat.ticket,Instant.now());
             } catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { fail(); }
         }
-        private boolean scoreIs(Object holder,String criterion,int expected) throws ReflectiveOperationException {
+        private int scoreValue(Object holder,String criterion) throws ReflectiveOperationException {
             var obj=objective.invoke(board,criterion);
-            if (obj==null) return false;
+            if (obj==null) return Integer.MIN_VALUE;
             var val=score.invoke(board,holder,obj);
-            return val!=null && Integer.valueOf(expected).equals(readScore.invoke(val));
+            return val==null?Integer.MIN_VALUE:(Integer)readScore.invoke(val);
+        }
+        private int flag(String holder,String criterion) throws ReflectiveOperationException {
+            return scoreValue(namedHolder.invoke(null,holder),criterion);
+        }
+        private ReturnSeat currentReturnSeat(UUID id,Object p) throws ReflectiveOperationException {
+            var world=View.call(server,"method_30002");
+            if (p==null || View.call(p,"method_37908")!=world ||
+                    !Boolean.TRUE.equals(View.call(p,"method_5805")))return null;
+            int ticket=scoreValue(p,"ocs_nonce"),group=scoreValue(p,"ocs_group");
+            int death=scoreValue(p,"ocs_deaths"),expiry=scoreValue(p,"ocs_exp");
+            int tick=flag("#now","ocs_clock");
+            if (ticket<1 || group<1 || death<0 || tick<0 || expiry<=tick
+                || scoreValue(p,"ocs_seen")!=ticket || scoreValue(p,"ocs_bg")!=group || scoreValue(p,"ocs_dm")!=death
+                || scoreValue(p,"ocs_role")!=1 || scoreValue(p,"ocs_br")!=1
+                || scoreValue(p,"ocs_size")!=1 || scoreValue(p,"ocs_bz")!=1
+                || scoreValue(p,"ocs_site")!=2 || scoreValue(p,"ocs_bs")!=2 || scoreValue(p,"ocs_stage")!=4
+                || scoreValue(p,"owz_realm")!=2 || scoreValue(p,"owpa_home")!=2 || scoreValue(p,"owpa_slot1")!=1
+                || scoreValue(p,"owz_entry_safe")!=0 || scoreValue(p,"owca_death")!=0
+                || scoreValue(p,"owzp_class")<1 || scoreValue(p,"owzp_class")>6
+                || scoreValue(p,"ocs_level")<3 || scoreValue(p,"ocs_level")>scoreValue(p,"owzp_lv")
+                || scoreValue(p,"owzp_lv")>10 || flag("#armed","owca_gate")!=1 || flag("#armed","owpa_gate")!=1 || flag("#armed","ocs_ctl")!=1
+                || flag("#geometry","ocs_ctl")!=1 || flag("#room_reedglass","ocs_ctl")!=1
+                || flag("#r"+ticket,"ocs_live")!=1) return null;
+            var listener=handler.get(p);
+            var channel=listener==null?null:connection.get(listener);
+            return channel==null?null:new ReturnSeat(id,p,listener,channel,world,ticket,group,death,expiry);
         }
         void visitReturn(Object eventServer) {
-            var id=debrief.pending();
-            if (eventServer!=server || id==null || ++ticks!=10) return;
-            ticks=0;
+            var claim=debrief.pending();
+            if (eventServer!=server || claim==null) return;
             try {
+                var now=Instant.now();
+                var id=claim.seat.player;
                 var player=authenticatedPlayer(id);
-                if (player==null || !Boolean.TRUE.equals(View.call(player,"method_5805"))) return;
+                var seat=currentReturnSeat(id,player);
+                if (seat==null || !claim.seat.same(seat) || !claim.victory.expires().isAfter(now)) {
+                    debrief.completed(claim);return;
+                }
+                // This event is every END_SERVER_TICK: the original
+                // signed command may stamp and release a seat on adjacent
+                // ticks. Do not rely on a later coarse periodic check.
+                if (scoreValue(player,"ocs_exit")!=seat.ticket || !Boolean.TRUE.equals(View.call(player,"method_24828")))
+                    return;
                 var p=REEDGLASS_RETURN;
-                if (!foot(View.call(player,"method_23317"),p.x) || !foot(View.call(player,"method_23318"),p.y)
+                if (!foot(View.call(player,"method_23317"),p.x) || !height(View.call(player,"method_23318"),p.y)
                     || !foot(View.call(player,"method_23321"),p.z)) return;
-                var world=View.call(server,"method_30002");
-                if (View.call(player,"method_37908")!=world) return;
-                var armed=namedHolder.invoke(null,"#armed");
                 var tags=(Set<?>)View.call(player,"method_5752");
-                if (!debrief.ready(id,tags.contains(REEDGLASS_CLEAR_TAG)
-                        && scoreIs(player,"owz_realm",2) && scoreIs(player,"owz_entry_safe",0)
-                        && scoreIs(armed,"owca_gate",1) && scoreIs(armed,"owpa_gate",1)
-                        && scoreIs(armed,"ocs_ctl",1)
-                        && scoreIs(namedHolder.invoke(null,"#geometry"),"ocs_ctl",1)
-                        && scoreIs(namedHolder.invoke(null,"#room_reedglass"),"ocs_ctl",1),
-                    exactPad((x,y,z)->blocks.at(world,x,y,z),p))) return;
+                if (!tags.contains(REEDGLASS_CLEAR_TAG) || !debrief.ready(seat,now,flag("#now","ocs_clock"),true,
+                    exactPad((x,y,z)->blocks.at(seat.world,x,y,z),p),seat.ticket)) return;
                 boolean hadDebrief=tags.contains(REEDGLASS_DEBRIEF_TAG);
                 if (hadDebrief || Boolean.TRUE.equals(addTag.invoke(player,REEDGLASS_DEBRIEF_TAG))) {
-                    debrief.completed(id);
+                    debrief.completed(claim);
                     if (!hadDebrief) chat.invoke(player,literal.invoke(null,DEBRIEF_MESSAGE),false);
                 }
             } catch (ReflectiveOperationException | RuntimeException | LinkageError rejected) { fail(); }
         }
+    }
+    static boolean height(Object coordinate,int block) {
+        return coordinate instanceof Double d && Double.isFinite(d) && Math.abs(d-block)<=.075;
     }
     static boolean foot(Object coordinate,int block) {
         return coordinate instanceof Double d && Double.isFinite(d) && d>=block && d<block+1;

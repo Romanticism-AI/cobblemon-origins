@@ -50,6 +50,11 @@ class SlotFixture(unittest.TestCase):
         return new
 
     @staticmethod
+    def remove_active(db,owner,slot,instance,request):
+        generation=db.equipped_generation(owner,slot)
+        return db.unequip(owner,slot,instance,request,generation=generation)
+
+    @staticmethod
     def proof(item):
         return SignatureEvidence(item.owner, item.instance, item.item_key,
                                  item.family, item.species, 'e'*64)
@@ -94,7 +99,7 @@ class Slots(SlotFixture):
         with self.assertRaisesRegex(Refused, 'instance already equipped'):
             db.equip(self.b,'ring_1',item.instance,uuid4())
         self.assertEqual(db.snapshot(self.b),())
-        self.assertEqual(db.unequip(self.a,'ring_1',item.instance,uuid4()),'applied')
+        self.assertEqual(self.remove_active(db,self.a,'ring_1',item.instance,uuid4()),'applied')
         self.assertEqual(db.equip(self.b,'ring_1',item.instance,uuid4()),'applied')
 
     def test_signature_requires_exact_person_piece_family_species_and_definition(self):
@@ -113,7 +118,7 @@ class Slots(SlotFixture):
         self.assertEqual(db.equip(self.a,'ring_1',item.instance,request),'applied')
         self.assertEqual(db.snapshot(self.a)[0].family,'F007')
         self.auth.proofs.clear()
-        self.assertEqual(db.unequip(self.a,'ring_1',item.instance,uuid4()),'applied')
+        self.assertEqual(self.remove_active(db,self.a,'ring_1',item.instance,uuid4()),'applied')
         with self.assertRaisesRegex(Refused, 'explicit signature'):
             db.equip(self.a,'ring_2',item.instance,uuid4())
 
@@ -122,17 +127,18 @@ class Slots(SlotFixture):
         first, second = self.item(), self.item()
         put, remove = uuid4(), uuid4()
         db.equip(self.a,'ring_1',first.instance,put)
-        db.unequip(self.a,'ring_1',first.instance,remove)
+        old_generation=db.equipped_generation(self.a,'ring_1')
+        db.unequip(self.a,'ring_1',first.instance,remove,generation=old_generation)
         fresh = self.ledger()
         self.assertEqual(fresh.equip(self.a,'ring_1',first.instance,put),'replay')
         self.assertEqual(fresh.snapshot(self.a),())
         fresh.equip(self.a,'ring_1',second.instance,uuid4())
-        self.assertEqual(fresh.unequip(self.a,'ring_1',first.instance,remove),'replay')
+        self.assertEqual(fresh.unequip(self.a,'ring_1',first.instance,remove,generation=old_generation),'replay')
         for mutate in (
-            lambda: fresh.unequip(self.a,'ring_1',first.instance,uuid4()),
+            lambda: fresh.unequip(self.a,'ring_1',first.instance,uuid4(),generation=old_generation),
             lambda: fresh.equip(self.a,'ring_1',first.instance,uuid4()),
             lambda: fresh.equip(self.a,'ring_2',first.instance,put),
-            lambda: fresh.unequip(self.b,'ring_1',first.instance,remove),
+            lambda: fresh.unequip(self.b,'ring_1',first.instance,remove,generation=old_generation),
             lambda: fresh.equip(UUID(int=0),'ring_2',first.instance,uuid4()),
         ):
             with self.assertRaises(Refused):

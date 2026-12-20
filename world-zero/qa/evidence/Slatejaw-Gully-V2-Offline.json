@@ -1,0 +1,498 @@
+{
+  "addedDryVoxels": 32252,
+  "addedTerrainColumns": 1856,
+  "byteIdenticalSecondBuild": true,
+  "carvedDryCavityCells": 539,
+  "changedNativePackets": 14,
+  "changedPacketMojangFixture": {
+    "chunks": 14,
+    "dryVoxels": 37645,
+    "sections": 38,
+    "sha256": "5223a30cf7c693cff58ac5ab7562dd1a07da77f4e4901b6fb71cc77d215d94e1"
+  },
+  "entranceShoulder": [
+    -732,
+    139,
+    2304
+  ],
+  "existingNativeVoxelsChanged": 0,
+  "exteriorSightStance": [
+    -766,
+    134,
+    2292
+  ],
+  "independentNativeAndCaveProof": {
+    "actualCoveredBurrowRock": [
+      -786,
+      137,
+      2287
+    ],
+    "candidate": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+    "chamberToOldRoad": 86,
+    "continuouslyScreenedSuffixEdges": 18,
+    "firstMouthSightBreakEdgesFromWatch": 9,
+    "firstShelteredRetreatFeet": [
+      -757,
+      137,
+      2292
+    ],
+    "nativeClient": false,
+    "newAndChangedPackets": 14,
+    "newDryVoxels": 32252,
+    "oldRoadToMouthOnly": 74,
+    "retreatVisualBlocker": [
+      -756,
+      137,
+      2300
+    ],
+    "roundTripDryPlanWaypointLegs": [
+      17,
+      19,
+      27,
+      11,
+      14
+    ],
+    "voxelsInFixture": 37645,
+    "wildAggrOrDropsActivated": false
+  },
+  "independentSignedProgressionReplay": {
+    "candidate": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+    "candidateProgressionTravel": {
+      "ashenCrownToMouth": 1299,
+      "blackglassToMouth": 1110,
+      "emberwellToChamber": 5086,
+      "emberwellToMouth": 5072,
+      "emberwellToRetreat": 5034,
+      "emberwellToRoad": 5002,
+      "emberwellToShoulder": 5017,
+      "emberwellToWatch": 5061
+    },
+    "nativeClient": false,
+    "oldCampaignSignedDistancesPreserved": 42,
+    "oldSignedDestinationsPreserved": 21,
+    "runtimeActivated": false
+  },
+  "innerBurrow": [
+    -786,
+    131,
+    2287
+  ],
+  "nativeClient": false,
+  "nativeDryLinks": {
+    "((-732, 139, 2304), (-750, 137, 2303))": 19,
+    "((-732, 150, 2317), (-732, 139, 2304))": 17,
+    "((-750, 137, 2303), (-766, 134, 2292))": 27,
+    "((-766, 134, 2292), (-774, 133, 2289))": 11,
+    "((-774, 133, 2289), (-786, 131, 2287))": 14,
+    "((-786, 131, 2287), (-732, 150, 2317))": 86
+  },
+  "nativePokemonBehavior": false,
+  "newNativePackets": 7,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "plannedFeet": [
+    [
+      -732,
+      139,
+      2304
+    ],
+    [
+      -733,
+      139,
+      2304
+    ],
+    [
+      -734,
+      139,
+      2304
+    ],
+    [
+      -735,
+      139,
+      2304
+    ],
+    [
+      -736,
+      139,
+      2304
+    ],
+    [
+      -737,
+      139,
+      2304
+    ],
+    [
+      -738,
+      139,
+      2304
+    ],
+    [
+      -739,
+      139,
+      2304
+    ],
+    [
+      -740,
+      139,
+      2304
+    ],
+    [
+      -740,
+      139,
+      2305
+    ],
+    [
+      -741,
+      138,
+      2305
+    ],
+    [
+      -742,
+      138,
+      2305
+    ],
+    [
+      -742,
+      138,
+      2306
+    ],
+    [
+      -743,
+      138,
+      2306
+    ],
+    [
+      -744,
+      138,
+      2306
+    ],
+    [
+      -745,
+      138,
+      2306
+    ],
+    [
+      -745,
+      138,
+      2305
+    ],
+    [
+      -746,
+      138,
+      2305
+    ],
+    [
+      -747,
+      138,
+      2305
+    ],
+    [
+      -747,
+      137,
+      2304
+    ],
+    [
+      -748,
+      137,
+      2304
+    ],
+    [
+      -749,
+      137,
+      2304
+    ],
+    [
+      -749,
+      137,
+      2303
+    ],
+    [
+      -750,
+      137,
+      2303
+    ],
+    [
+      -751,
+      137,
+      2303
+    ],
+    [
+      -751,
+      137,
+      2302
+    ],
+    [
+      -752,
+      137,
+      2302
+    ],
+    [
+      -752,
+      137,
+      2301
+    ],
+    [
+      -753,
+      137,
+      2301
+    ],
+    [
+      -754,
+      136,
+      2301
+    ],
+    [
+      -754,
+      136,
+      2300
+    ],
+    [
+      -755,
+      136,
+      2300
+    ],
+    [
+      -755,
+      136,
+      2299
+    ],
+    [
+      -756,
+      136,
+      2299
+    ],
+    [
+      -756,
+      136,
+      2298
+    ],
+    [
+      -757,
+      136,
+      2298
+    ],
+    [
+      -758,
+      136,
+      2298
+    ],
+    [
+      -759,
+      136,
+      2298
+    ],
+    [
+      -759,
+      136,
+      2297
+    ],
+    [
+      -760,
+      135,
+      2297
+    ],
+    [
+      -761,
+      135,
+      2297
+    ],
+    [
+      -762,
+      135,
+      2297
+    ],
+    [
+      -762,
+      135,
+      2296
+    ],
+    [
+      -763,
+      135,
+      2296
+    ],
+    [
+      -763,
+      135,
+      2295
+    ],
+    [
+      -764,
+      135,
+      2295
+    ],
+    [
+      -764,
+      134,
+      2294
+    ],
+    [
+      -765,
+      134,
+      2294
+    ],
+    [
+      -765,
+      134,
+      2293
+    ],
+    [
+      -766,
+      134,
+      2293
+    ],
+    [
+      -766,
+      134,
+      2292
+    ],
+    [
+      -767,
+      134,
+      2292
+    ],
+    [
+      -768,
+      134,
+      2292
+    ],
+    [
+      -769,
+      134,
+      2292
+    ],
+    [
+      -770,
+      134,
+      2292
+    ],
+    [
+      -771,
+      134,
+      2292
+    ],
+    [
+      -771,
+      134,
+      2291
+    ],
+    [
+      -772,
+      134,
+      2291
+    ],
+    [
+      -773,
+      134,
+      2291
+    ],
+    [
+      -773,
+      133,
+      2290
+    ],
+    [
+      -773,
+      133,
+      2289
+    ],
+    [
+      -774,
+      133,
+      2289
+    ],
+    [
+      -775,
+      133,
+      2289
+    ],
+    [
+      -776,
+      132,
+      2289
+    ],
+    [
+      -777,
+      132,
+      2289
+    ],
+    [
+      -778,
+      132,
+      2289
+    ],
+    [
+      -779,
+      132,
+      2289
+    ],
+    [
+      -779,
+      132,
+      2288
+    ],
+    [
+      -780,
+      131,
+      2288
+    ],
+    [
+      -780,
+      131,
+      2287
+    ],
+    [
+      -781,
+      131,
+      2287
+    ],
+    [
+      -782,
+      131,
+      2287
+    ],
+    [
+      -783,
+      131,
+      2287
+    ],
+    [
+      -784,
+      131,
+      2287
+    ],
+    [
+      -785,
+      131,
+      2287
+    ],
+    [
+      -786,
+      131,
+      2287
+    ]
+  ],
+  "proposal": "Slatejaw Gully \u00b7 Gible L8",
+  "proposedHabitatFeet": [
+    -774,
+    133,
+    2289
+  ],
+  "region": "region/r.-2.4.mca",
+  "retreatDecision": [
+    -750,
+    137,
+    2303
+  ],
+  "runtimeEnabled": false,
+  "schema": "origins/slatejaw-gully-v2-offline/1",
+  "sealedPriorRoadContact": [
+    -732,
+    150,
+    2317
+  ],
+  "sha256": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+  "stockEyeBoardSha256": "9f07b6fe1aa188725cda5bc8a36434ee00302ad7af036f777b8ac38def3d740c",
+  "twoShapeAndRayControlsPassed": true,
+  "visualApproval": false,
+  "visualHold": "The low-angle opening reads natural and selected retreat is screened; in upper road view the untouched surrounding ground and nearby empty skyline make the new crag look isolated."
+}

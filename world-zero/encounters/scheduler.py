@@ -121,8 +121,27 @@ CREATE TABLE IF NOT EXISTS milestone_clears(
   native_victory TEXT NOT NULL, return_event TEXT NOT NULL, completed_at INTEGER NOT NULL,
   PRIMARY KEY(world,dungeon,player));
 CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT,
-  delivery TEXT, lease_until INTEGER, dispatch_order INTEGER);
+  delivery TEXT, lease_until INTEGER, dispatch_order INTEGER, claimed_at INTEGER);
 """
+
+# Both symbolic dispatch paths must read the same durable chain. An
+# outbox row by itself is not an entitlement to a player grant.
+REWARD_JOINS=(
+    'FROM outbox o JOIN runs r ON r.id=o.run AND r.policy=o.policy '
+    'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
+    'JOIN roster k ON k.run=r.id AND k.player=o.player AND k.qualified=1 '
+    'JOIN return_witness w ON w.run=r.id AND w.player=o.player AND w.settled=1 '
+    'JOIN proofs p ON p.id=w.event AND p.run=w.run '
+    'LEFT JOIN egg_seals e ON e.run=r.id AND e.sealed=1 AND e.native_victory=r.victory_event '
+    'LEFT JOIN egg_witness h ON h.run=e.run AND h.player=o.player '
+)
+REWARD_CHAIN=(
+    "r.status='complete' AND w.observed BETWEEN r.started AND r.observed "
+    'AND (r.return_opened_at IS NULL OR w.observed>=r.return_opened_at) '
+    'AND ((a.egg=0 AND r.stage=4) OR (a.egg=1 AND r.stage=5 AND h.player IS NOT NULL '
+    'AND EXISTS(SELECT 1 FROM proofs q WHERE q.id=e.event AND q.run=r.id))) '
+)
+
 
 class Scheduler:
     def __init__(self, path, catalog, *, fixture=False):
@@ -143,6 +162,10 @@ class Scheduler:
                 self.db.execute('ALTER TABLE outbox ADD COLUMN dispatch_order INTEGER')
                 # Preserve exact pending receipts and any outstanding leases.
                 self.db.execute('UPDATE outbox SET dispatch_order=rowid WHERE delivery IS NULL')
+            if 'claimed_at' not in columns:
+                # Preserve old IDs, acknowledgments and lease deadlines,
+                # but never infer when a legacy attempt acquired a lease.
+                self.db.execute('ALTER TABLE outbox ADD COLUMN claimed_at INTEGER')
             self.db.execute('CREATE UNIQUE INDEX IF NOT EXISTS one_outbox_dispatch_order '
                             'ON outbox(dispatch_order) WHERE dispatch_order IS NOT NULL')
         self.fixture=fixture
@@ -383,18 +406,29 @@ class Scheduler:
             raise OverflowError('private dungeon dispatch queue exhausted')
         return current+1
 
+    def _checked_reward(self,selection,condition,args):
+        rows=tuple((d,int(cfg['egg'])) for d,cfg in sorted(self.entries.items()))
+        allowed=','.join('(?,?)' for _ in rows)
+        catalog_args=tuple(t for row in rows for t in row)
+        return self.db.execute(
+            f'WITH allowed(dungeon,egg) AS (VALUES {allowed}) SELECT {selection} '
+            f'{REWARD_JOINS} JOIN allowed a ON a.dungeon=r.dungeon '
+            f'WHERE {REWARD_CHAIN} AND {condition}',(*catalog_args,*args))
+
     def claim(self,now,lease):
         self._gate()
-        if lease<=now:raise ValueError('expected future lease end')
+        if type(now) is not int or type(lease) is not int or not 0<=now<lease<2**63:
+            raise ValueError('expected nonnegative worker time and future lease end')
         with self.db:
             self._begin()
-            row=self.db.execute('SELECT id,run,player,policy FROM outbox '
-                                'WHERE delivery IS NULL AND dispatch_order IS NOT NULL '
-                                'AND coalesce(lease_until,0)<=? ORDER BY dispatch_order LIMIT 1',(now,)).fetchone()
+            row=self._checked_reward('o.id,o.run,o.player,o.policy',
+                'r.observed<=? AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL '
+                'AND coalesce(o.lease_until,0)<=? ORDER BY o.dispatch_order LIMIT 1',(now,now)).fetchone()
             if row:
-                # Rotate once for each attempt, atomically with the lease.
-                self.db.execute('UPDATE outbox SET lease_until=?,dispatch_order=? WHERE id=?',
-                                (lease,self._next_dispatch(),row[0]))
+                # Rotate once for each checked attempt, atomically with its
+                # observation horizon and lease; the receipt ID stays stable.
+                self.db.execute('UPDATE outbox SET claimed_at=?,lease_until=?,dispatch_order=? WHERE id=?',
+                                (now,lease,self._next_dispatch(),row[0]))
             return row
 
     def acknowledge(self,receipt,delivery):
@@ -404,8 +438,15 @@ class Scheduler:
             self._begin()
             p=self.db.execute('SELECT delivery FROM outbox WHERE id=?',(receipt,)).fetchone()
             if not p:return False
+            # Historical delivery stays exactly idempotent; never rewrite
+            # it, including already closed receipts predating this fence.
             if p[0] is not None:return p[0]==delivery
-            self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL WHERE id=?',(delivery,receipt))
+            eligible=self._checked_reward('o.id',
+                'o.id=? AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL '
+                'AND o.claimed_at>=r.observed AND o.lease_until>o.claimed_at',(receipt,)).fetchone()
+            if not eligible:return False
+            self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL '
+                            'WHERE id=?',(delivery,receipt))
             return True
 
 def catalog():

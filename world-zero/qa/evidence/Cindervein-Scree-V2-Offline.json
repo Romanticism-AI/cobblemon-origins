@@ -1,0 +1,354 @@
+{
+  "addedDryVoxels": 26482,
+  "alignedExposedVeinColumns": 131,
+  "byteIdenticalSecondBuild": true,
+  "caveExcavated": false,
+  "existingRouteFeet": [
+    -1102,
+    133,
+    2358
+  ],
+  "existingSeamFeet": [
+    -1095,
+    139,
+    2352
+  ],
+  "habitatFeet": [
+    -1111,
+    137,
+    2327
+  ],
+  "independentNativeEyesAndDryFootproof": {
+    "candidate": "f0d45d30351411f4fc07d7cab3261c2954eeb69ba343b80eca8bb48be0eaf66f",
+    "continuouslyScreenedSuffixEdges": 2,
+    "exposedRooflessScree": true,
+    "firstHabitatSightBreakEdgesFromWatch": 20,
+    "firstShelteredRetreatFeet": [
+      -1093,
+      140,
+      2341
+    ],
+    "habitatFloor": "minecraft:granite",
+    "nativeClient": false,
+    "nearCoverNotAContinuouslyScreenedExit": true,
+    "nearRockCoverEdges": 5,
+    "nearRockCoverFeet": [
+      -1103,
+      138,
+      2336
+    ],
+    "newAndChangedPackets": 11,
+    "newDryVoxels": 26482,
+    "oldRoadToScreeViaWaypoints": 58,
+    "retreatVisualBlocker": [
+      -1098,
+      140,
+      2338
+    ],
+    "roundTripDryPlanWaypointLegs": [
+      13,
+      11,
+      22,
+      12
+    ],
+    "voxelsInFixture": 30136,
+    "wildSpecimenOrDropsActivated": false
+  },
+  "miningNodesAdded": false,
+  "mojangChangedPacketFixture": {
+    "chunks": 11,
+    "dryVoxels": 30136,
+    "sections": 29,
+    "sha256": "fd273b0278eea4c6cc583d006d5e61ba32f839bd79c11315bd782e9f1a40b38e"
+  },
+  "nativeClient": false,
+  "newNativeColumns": 1303,
+  "newPackets": 5,
+  "oldNativeVoxelsAltered": 0,
+  "oldSupportContacts": 27,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "plannedRouteFeet": [
+    [
+      -1095,
+      139,
+      2352
+    ],
+    [
+      -1095,
+      139,
+      2351
+    ],
+    [
+      -1095,
+      139,
+      2350
+    ],
+    [
+      -1095,
+      139,
+      2349
+    ],
+    [
+      -1095,
+      139,
+      2348
+    ],
+    [
+      -1095,
+      140,
+      2347
+    ],
+    [
+      -1094,
+      140,
+      2347
+    ],
+    [
+      -1094,
+      140,
+      2346
+    ],
+    [
+      -1094,
+      140,
+      2345
+    ],
+    [
+      -1094,
+      140,
+      2344
+    ],
+    [
+      -1093,
+      140,
+      2344
+    ],
+    [
+      -1093,
+      140,
+      2343
+    ],
+    [
+      -1093,
+      140,
+      2342
+    ],
+    [
+      -1094,
+      140,
+      2342
+    ],
+    [
+      -1095,
+      140,
+      2342
+    ],
+    [
+      -1095,
+      140,
+      2341
+    ],
+    [
+      -1096,
+      140,
+      2341
+    ],
+    [
+      -1096,
+      140,
+      2340
+    ],
+    [
+      -1097,
+      139,
+      2340
+    ],
+    [
+      -1097,
+      139,
+      2339
+    ],
+    [
+      -1098,
+      139,
+      2339
+    ],
+    [
+      -1099,
+      139,
+      2339
+    ],
+    [
+      -1099,
+      139,
+      2338
+    ],
+    [
+      -1100,
+      138,
+      2338
+    ],
+    [
+      -1101,
+      138,
+      2338
+    ],
+    [
+      -1101,
+      138,
+      2337
+    ],
+    [
+      -1102,
+      138,
+      2337
+    ],
+    [
+      -1103,
+      138,
+      2337
+    ],
+    [
+      -1103,
+      138,
+      2336
+    ],
+    [
+      -1104,
+      138,
+      2336
+    ],
+    [
+      -1104,
+      137,
+      2335
+    ],
+    [
+      -1105,
+      137,
+      2335
+    ],
+    [
+      -1105,
+      137,
+      2334
+    ],
+    [
+      -1106,
+      137,
+      2334
+    ],
+    [
+      -1106,
+      137,
+      2333
+    ],
+    [
+      -1107,
+      137,
+      2333
+    ],
+    [
+      -1107,
+      137,
+      2332
+    ],
+    [
+      -1108,
+      137,
+      2332
+    ],
+    [
+      -1108,
+      137,
+      2331
+    ],
+    [
+      -1108,
+      137,
+      2330
+    ],
+    [
+      -1109,
+      137,
+      2330
+    ],
+    [
+      -1109,
+      137,
+      2329
+    ],
+    [
+      -1110,
+      137,
+      2329
+    ],
+    [
+      -1110,
+      137,
+      2328
+    ],
+    [
+      -1111,
+      137,
+      2328
+    ],
+    [
+      -1111,
+      137,
+      2327
+    ]
+  ],
+  "pooledExactSignedProgression": {
+    "candidate": "f0d45d30351411f4fc07d7cab3261c2954eeb69ba343b80eca8bb48be0eaf66f",
+    "candidateProgressionTravel": {
+      "ashenCrownToScree": 1910,
+      "blackglassToScree": 469,
+      "emberwellToRetreat": 4405,
+      "emberwellToRoad": 4387,
+      "emberwellToScree": 4431,
+      "emberwellToShoulder": 4394,
+      "emberwellToWatch": 4419
+    },
+    "nativeClient": false,
+    "oldCampaignSignedDistancesPreserved": 42,
+    "oldSignedDestinationsPreserved": 21,
+    "runtimeActivated": false
+  },
+  "proposal": "Cindervein Scree \u00b7 Larvitar L7",
+  "region": "region/r.-3.4.mca",
+  "retouchedNativePackets": 11,
+  "retreatFeet": [
+    -1093,
+    140,
+    2343
+  ],
+  "runtimeEnabled": false,
+  "schema": "origins/cindervein-scree-v2-offline/1",
+  "sha256": "f0d45d30351411f4fc07d7cab3261c2954eeb69ba343b80eca8bb48be0eaf66f",
+  "shortestLegs": [
+    13,
+    11,
+    22,
+    12
+  ],
+  "stockEyeProofBoardSha256": "e2aa6c561e5e9a48c77e76af4b408b7781bc04e5c61bf699e7073de235c58e56",
+  "surfaceTypes": {
+    "andesite": 64,
+    "basalt": 332,
+    "blackstone": 186,
+    "calcite": 40,
+    "granite": 93,
+    "smooth_basalt": 275,
+    "tuff": 312,
+    "yellow_terracotta": 1
+  },
+  "twoLocalUnitChecksPassed": true,
+  "visualApproval": false,
+  "visualHold": "New mineral outcrop is legible and roofless; surrounding older plateau is still plain and some dark ribs read too angular.",
+  "watchFeet": [
+    -1106,
+    137,
+    2334
+  ]
+}

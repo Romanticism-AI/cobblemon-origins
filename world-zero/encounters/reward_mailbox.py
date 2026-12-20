@@ -4,9 +4,9 @@ import json
 import re
 
 if __package__:
-    from .scheduler import Scheduler
+    from .scheduler import REWARD_CHAIN,REWARD_JOINS,Scheduler
 else:
-    from scheduler import Scheduler
+    from scheduler import REWARD_CHAIN,REWARD_JOINS,Scheduler
 
 TOKEN=re.compile(r'fixture:[a-z0-9_.-]{1,48}\Z')
 SCHEMA="""
@@ -91,17 +91,9 @@ class Mailbox:
             rows=self.db.execute(
                 f'WITH allowed(world,dungeon,policy,egg) AS (VALUES {tuples}) '
                 'SELECT o.id,r.world,r.dungeon,o.player,r.id,o.policy,r.victory_event,w.event '
-                'FROM outbox o JOIN runs r ON r.id=o.run AND r.policy=o.policy '
-                'JOIN allowed a ON a.world=r.world AND a.dungeon=r.dungeon AND a.policy=o.policy '
-                'JOIN proofs v ON v.id=r.victory_event AND v.run=r.id '
-                'JOIN roster k ON k.run=r.id AND k.player=o.player AND k.qualified=1 '
-                'JOIN return_witness w ON w.run=r.id AND w.player=o.player AND w.settled=1 '
-                'JOIN proofs p ON p.id=w.event AND p.run=w.run '
-                'LEFT JOIN egg_seals e ON e.run=r.id AND e.sealed=1 AND e.native_victory=r.victory_event '
-                'LEFT JOIN egg_witness h ON h.run=e.run AND h.player=o.player '
-                "WHERE r.status='complete' AND w.observed<=r.observed AND r.observed<=? "
+                f'{REWARD_JOINS} JOIN allowed a ON a.world=r.world AND a.dungeon=r.dungeon AND a.policy=o.policy '
+                f'WHERE {REWARD_CHAIN} AND r.observed<=? '
                 'AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL AND coalesce(o.lease_until,0)<=? '
-                'AND (a.egg=0 OR (h.player IS NOT NULL AND EXISTS(SELECT 1 FROM proofs q WHERE q.id=e.event AND q.run=r.id))) '
                 'ORDER BY o.dispatch_order,o.id LIMIT ?',(*allowed,now,now,batch)
             ).fetchall()
             posted=[]
@@ -112,7 +104,7 @@ class Mailbox:
                                     '(receipt,world,dungeon,owner,run,policy,lines,delivery,posted_at,victory_event,return_event) '
                                     'VALUES(?,?,?,?,?,?,?,?,?,?,?)',
                                     (receipt,world,dungeon,owner,run,policy,lines,delivery,now,victory,witness))
-                update=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL '
+                update=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL '
                                        'WHERE id=? AND delivery IS NULL',(delivery,receipt))
                 if update.rowcount!=1:raise RuntimeError('fixture mailbox/outbox commit must be atomic')
                 posted.append(_mail((cur.lastrowid,receipt,world,dungeon,owner,run,policy,lines,

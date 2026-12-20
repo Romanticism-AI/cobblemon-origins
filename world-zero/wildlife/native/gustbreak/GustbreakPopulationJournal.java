@@ -93,6 +93,27 @@ final class GustbreakPopulationJournal implements AutoCloseable {
         channel.force(true);
     }
     boolean available(){return Thread.currentThread()==owner&&!failed&&channel.isOpen()&&lock.isValid();}
+    /** Existing v1 B row only, no actor/session, no authority, and no disk I/O. */
+    record BoundIdentity(UUID world,GustbreakPopulation.Habitat habitat,long boundTick,UUID entity,UUID pokemon) {
+        @Override public String toString(){return "[private Gustbreak bound population evidence]";}
+    }
+    BoundIdentity boundIdentity(GustbreakPopulation.Habitat habitat){
+        if(habitat==null||!available())return null;
+        var row=rows[habitat.ordinal()];
+        if(row.phase!='B'||row.entity==null||row.pokemon==null||row.tick<0
+            ||!entities.contains(row.entity)||!pokemon.contains(row.pokemon))return null;
+        return new BoundIdentity(world,habitat,row.tick,row.entity,row.pokemon);
+    }
+    /** v1 P intentionally has no native IDs. Absence of a witness cannot be repaired by lookup. */
+    record PendingIdentity(UUID world,GustbreakPopulation.Habitat habitat,long savedTick) {
+        @Override public String toString(){return "[private Gustbreak pending quarantine]";}
+    }
+    PendingIdentity pendingIdentity(GustbreakPopulation.Habitat habitat){
+        if(habitat==null||!available())return null;
+        var row=rows[habitat.ordinal()];
+        return row.phase=='P'&&row.tick>=0&&row.entity==null&&row.pokemon==null
+            ?new PendingIdentity(world,habitat,row.tick):null;
+    }
     boolean claim(){
         if(!available()||claimed)return false;
         claimed=true;return true;

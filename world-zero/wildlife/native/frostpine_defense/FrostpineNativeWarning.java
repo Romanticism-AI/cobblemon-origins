@@ -30,6 +30,7 @@ import net.minecraft.class_8111;
 import net.minecraft.class_8609;
 import net.minecraft.class_9015;
 import net.minecraft.server.MinecraftServer;
+import origins.hunt.control.HuntControlSlots;
 
 /** Explicitly closed native warning candidate for the exact continental Frostpine Hollow F028 seat. */
 final class FrostpineNativeWarning {
@@ -61,6 +62,7 @@ final class FrostpineNativeWarning {
     private final Seat entered;
     private final FrostpineDefenseState state=new FrostpineDefenseState();
     private boolean checking;
+    private HuntControlSlots.Ticket control;
 
     private FrostpineNativeWarning(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Field f,
                     class_2535 c,PrivateHost h,Seat bound){
@@ -85,13 +87,21 @@ final class FrostpineNativeWarning {
             if(!validSeat(lease,signed,p,s.method_3780())||lease.generation()<=lastGeneration)return null;
             var a=new FrostpineNativeWarning(s,w,actor,p,f,channel,host,lease);
             if(!a.exact())return null;
-            lastGeneration=lease.generation();
-            if(registration==Registration.NEW){
-                registration=Registration.POISONED;
-                register();
-                registration=Registration.INSTALLED;
-            }
-            return a.exact()&&ACTIVE.compareAndSet(null,a)?a:null;
+            a.control=HuntControlSlots.reserve(HuntControlSlots.Kind.FROSTPINE_WARNING,
+                new HuntControlSlots.Scope(s,w,actor,handler,signed,p,lease.exactPokemon(),lease.deployment(),
+                    actor.method_5667(),p.method_5667(),lease.exactPokemon().getUuid()));
+            if(a.control==null)return null;
+            boolean committed=false;
+            try{
+                lastGeneration=lease.generation();
+                if(registration==Registration.NEW){
+                    registration=Registration.POISONED;
+                    register();
+                    registration=Registration.INSTALLED;
+                }
+                committed=a.exact()&&HuntControlSlots.current(a.control)&&ACTIVE.compareAndSet(null,a);
+                return committed?a:null;
+            }finally{if(!committed)HuntControlSlots.finishRelease(a.control);}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
         finally{preparing=false;}
     }
@@ -115,7 +125,10 @@ final class FrostpineNativeWarning {
     private static void detachEntity(class_1309 entity){
         var a=ACTIVE.get();if(a!=null&&(a.target==entity||a.player==entity))a.retire();
     }
-    void retire(){ACTIVE.compareAndSet(this,null);} // memory only; no native state touched on an off-thread departure
+    void retire(){
+        HuntControlSlots.markClosing(control);
+        if(ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(control);
+    }
     private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,int tick){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&tick>=0&&x.until()>tick
@@ -152,7 +165,7 @@ final class FrostpineNativeWarning {
         return "cobblemon:swinub".equals(p.getSpecies().getResourceIdentifier().toString());
     }
     private boolean exact(){
-        if(checking)return false;
+        if(checking||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
         try{
             int tick=server.method_3780();
@@ -237,8 +250,12 @@ final class FrostpineNativeWarning {
         try{
             if(!exact()){if(!checking)retire();return;}
             if(state.hasContact()&&state.endTick(server.method_3780(),target,contact())&&ACTIVE.get()==this
-                &&exact()&&contact()&&ACTIVE.get()==this)
-                player.method_7353(class_2561.method_43470("Swinub is warning you. Step back to disengage."),true);
+                &&exact()&&contact()&&ACTIVE.get()==this&&HuntControlSlots.beginEffect(control)){
+                try{
+                    if(ACTIVE.get()==this&&HuntControlSlots.current(control))
+                        player.method_7353(class_2561.method_43470("Swinub is warning you. Step back to disengage."),true);
+                }finally{HuntControlSlots.endEffect(control);}
+            }
         }catch(RuntimeException|LinkageError unavailable){retire();}
     }
 }

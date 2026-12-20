@@ -15,8 +15,9 @@ reach it. Neither the Rift Ring profile nor its vanilla offhand test changes.
 
 Two rings may share an item definition but must carry different verified
 instance UUIDs. One instance can occupy at most one slot across the entire
-ledger. No automatic replacement: explicit compare-and-remove prevents a
-stale request from removing a newer piece. A successful request and its
+ledger. No automatic replacement: removal compares the exact accepted equip
+generation captured when the request is queued, including the persisted
+issuance fingerprint. It cannot remove a later re-equip of the same piece. A successful request and its
 slot mutation commit together. Reusing the same accepted request returns
 `replay` without changing current state (even after reconnect/reopen);
 reusing it with different inputs refuses. A denied attempt does not reserve
@@ -57,7 +58,8 @@ racing to equip one instance. They do not verify an item or slot in Minecraft.
 the requesting owner. The view consults the external identity/possession
 authority at read time for each occupied slot, and verifies signature
 eligibility again for that same instance. It reports a binding only when
-the current item definition, family and species match the recorded intent.
+the current item definition, family, species and immutable issued-native
+fingerprint match the recorded intent.
 The two reads compare each slot with its accepted-request revision from the
 same SQLite snapshot as that binding. Removing and re-equipping the exact
 same instance under new accepted requests invalidates that observation even
@@ -69,3 +71,5 @@ slots remain visible. This is deliberate per-slot isolation, not a promise
 of an atomic authority snapshot for a whole outfit. The view is an observation at the time of the read,
 not an authorization, cache or GUI. It performs no slot, request-log,
 inventory, progression or effect writes.
+
+See [generation-scoped removal and native read evidence](EQUIPMENT_GENERATION_AND_NATIVE_EVIDENCE.md).

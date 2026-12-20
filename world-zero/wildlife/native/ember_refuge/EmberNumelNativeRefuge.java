@@ -35,6 +35,7 @@ import net.minecraft.class_7923;
 import net.minecraft.class_8111;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
+import origins.hunt.control.HuntControlSlots;
 import static origins.ember.refuge.NumelRefugeDecision.*;
 
 /** One explicitly enrolled Ember Scrape F078: actual defensive retreat, no combat writer. */
@@ -69,7 +70,8 @@ final class EmberNumelNativeRefuge {
     private final Lease lease;
     private final NumelRefugeDecision state=new NumelRefugeDecision();
     private volatile boolean retireRequested;
-    private boolean checking;
+    private HuntControlSlots.Ticket control;
+    private boolean checking,writing,cleaning;
     private Flight flight;
     private int expectedIndex;
 
@@ -93,13 +95,21 @@ final class EmberNumelNativeRefuge {
             if(!valid(lease,tick)||lease.generation()<=generation)return null;
             var own=new EmberNumelNativeRefuge(s,w,a,b,field,socket,h,lease);
             if(!own.current(tick))return null;
-            generation=lease.generation();
-            if(installed==Installed.NEW){
-                installed=Installed.POISONED;
-                events();
-                installed=Installed.BANK;
-            }
-            return own.current(tick)&&ACTIVE.compareAndSet(null,own)?own:null;
+            own.control=HuntControlSlots.reserve(HuntControlSlots.Kind.EMBER_REFUGE,
+                new HuntControlSlots.Scope(s,w,a,own.handler,lease.session(),b,lease.nativeSpecimen(),lease.deployment(),
+                    a.method_5667(),b.method_5667(),lease.nativeSpecimen().getUuid()));
+            if(own.control==null)return null;
+            boolean committed=false;
+            try{
+                generation=lease.generation();
+                if(installed==Installed.NEW){
+                    installed=Installed.POISONED;
+                    events();
+                    installed=Installed.BANK;
+                }
+                committed=own.current(tick)&&HuntControlSlots.current(own.control)&&ACTIVE.compareAndSet(null,own);
+                return committed?own:null;
+            }finally{if(!committed)HuntControlSlots.finishRelease(own.control);}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
         finally{preparing=false;}
     }
@@ -121,23 +131,49 @@ final class EmberNumelNativeRefuge {
         ServerLifecycleEvents.SERVER_STOPPING.register(s->{
             var self=ACTIVE.get();if(self!=null&&self.server==s)self.close();
         });
+        ServerLifecycleEvents.SERVER_STOPPED.register(s->{
+            var self=ACTIVE.get();if(self!=null&&self.server==s&&ACTIVE.compareAndSet(self,null))
+                HuntControlSlots.finishRelease(self.control);
+        });
     }
     void close(){
-        // Off-tick callbacks only revoke intent. The static tick wrapper drains
-        // exact own navigation on the server thread before releasing its slot.
         retireRequested=true;
-        if(server.method_18854())retire();
+        HuntControlSlots.markClosing(control);
+        if(server.method_18854()&&!writing&&!cleaning)retire();
     }
     private void retire(){
-        try{releaseNavigation();}
-        catch(RuntimeException|LinkageError unavailable){flight=null;}
-        finally{ACTIVE.compareAndSet(this,null);}
+        // Keep the collision fence until our own navigator is conclusively disowned.
+        // The tick bank may retry a failed stop, or the exact SERVER_STOPPED releases it.
+        if(!releaseNavigation())return;
+        if(ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(control);
     }
-    private void releaseNavigation(){
-        var old=flight;flight=null;
-        if(old==null||!original(world,numel)||numel.getPokemon()!=lease.nativeSpecimen())return;
-        var nav=numel.getNavigation();
-        if(nav.method_6345()==old.path())nav.method_6340();
+    private boolean releaseNavigation(){
+        var old=flight;
+        if(old==null)return true;
+        if(cleaning)return false;
+        cleaning=true;
+        try{
+            if(!original(world,numel)||numel.getPokemon()!=lease.nativeSpecimen()){
+                flight=null; // scope now belongs to different native authority/handoff.
+                return true;
+            }
+            var nav=numel.getNavigation();
+            if(nav.method_6345()==old.path())nav.method_6340();
+            if(nav.method_6345()==old.path()&&!nav.method_6357())return false;
+            flight=null;
+            return true;
+        }catch(RuntimeException|LinkageError unavailable){return false;}
+        finally{cleaning=false;}
+    }
+    private boolean beginNative(){
+        if(retireRequested||ACTIVE.get()!=this||!HuntControlSlots.beginEffect(control))return false;
+        writing=true;
+        return true;
+    }
+    private void endNative(){
+        writing=false;
+        HuntControlSlots.endEffect(control);
+        if(retireRequested)retire();
     }
     private static boolean valid(Lease l,int tick){
         return l!=null&&id(l.deployment())&&id(l.encounter())&&l.optIn()!=null&&l.session()!=null&&l.nativeSpecimen()!=null
@@ -145,7 +181,7 @@ final class EmberNumelNativeRefuge {
     }
     private static boolean id(UUID x){return x!=null&&!x.equals(new UUID(0,0));}
     private boolean current(int tick){
-        if(checking||retireRequested)return false;
+        if(checking||retireRequested||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
         try{
             if(!runtime(server,world)||channel.get(handler)!=transport||!securePlayer(server,world,actor,handler,transport,lease.session())
@@ -281,14 +317,18 @@ final class EmberNumelNativeRefuge {
                 if(action==Action.RELEASE||!state.engaged()||!visible||now-(long)own.startTick()>11
                     ||!safe(own.start(),own.end(),pt(actor),pt(numel),false)){
                     state.stop(now);
-                    releaseNavigation();
+                    if(!releaseNavigation())close();
                 }
                 return;
             }
             if(retireRequested||ACTIVE.get()!=this)return;
             if(action==Action.BRACE_AWAY){
                 if(index(pt(numel))==0&&nav.method_6345()==null&&nav.method_6357()&&numel.method_5968()==null){
-                    numel.method_5951(actor,27f,12f); // look only; no attack target, effects or broadcast.
+                    if(!beginNative())return;
+                    try{
+                        if(HuntControlSlots.current(control)&&!retireRequested)
+                            numel.method_5951(actor,27f,12f); // look only; no broadcast.
+                    }finally{endNative();}
                 }else state.stop(now);
                 return;
             }
@@ -306,10 +346,14 @@ final class EmberNumelNativeRefuge {
             }
             if(nav.method_6345()!=null||!nav.method_6357()||nav.method_6355()!=null){state.stop(now);return;}
             var path=new class_11(new ArrayList<>(List.of(node(from),node(to))),new class_2338(to.x(),Y,to.z()),true);
-            flight=new Flight(path,from,to,now);
-            boolean requested=nav.method_6334(path,.58);
-            if(nav.method_6345()!=path){flight=null;state.stop(now);}
-            else if(!requested||retireRequested){state.stop(now);releaseNavigation();}
+            if(!beginNative())return;
+            try{
+                if(!HuntControlSlots.current(control)||retireRequested)return;
+                flight=new Flight(path,from,to,now);
+                boolean requested=nav.method_6334(path,.58);
+                if(nav.method_6345()!=path){flight=null;state.stop(now);}
+                else if(!requested){state.stop(now);if(!releaseNavigation())close();}
+            }finally{endNative();}
         }catch(RuntimeException|LinkageError unavailable){close();}
     }
 }

@@ -1,0 +1,641 @@
+{
+  "actualCandidateProgressionVisualHold": true,
+  "addedDryVoxels": 32252,
+  "archive": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021",
+  "changedNativePacketsOnlyCodec": {
+    "chunks": 21,
+    "dryBlocks": 48590,
+    "fixtureSHA256": "e377469f919cff2c205b514e28fdc8e80f4d194f8b82857ce1fc0d52eb63f518",
+    "sections": 52
+  },
+  "changedPackets": 14,
+  "chunks": 16395,
+  "dryBlocks": 46193530,
+  "earlierUnchangedNativePacketsAlreadyDecoded": true,
+  "galespineActualSites": [
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.0,
+      "bed": [
+        2265,
+        145,
+        -588
+      ],
+      "bedFloor": {
+        "moss_block": 9
+      },
+      "dryStepsFrom": {
+        "Fulgar Runworks": 1450,
+        "Galespine Pasture": 39,
+        "Thunderhead Array": 831
+      },
+      "family": "F048",
+      "firstVisibleApproach": [
+        2260,
+        145,
+        -588
+      ],
+      "geometryOnly": true,
+      "homeSteps": 5482,
+      "level": 7,
+      "localReachableStancesWithin10": 135,
+      "nativeClient": false,
+      "niche": "Galespine natural grazing shoulder, off polished road",
+      "realm": "Zapdos",
+      "retreat": [
+        2255,
+        149,
+        -601
+      ],
+      "retreatDistanceFromBed": 16.882,
+      "retreatFeet": [
+        [
+          2260,
+          145,
+          -588
+        ],
+        [
+          2259,
+          145,
+          -588
+        ],
+        [
+          2258,
+          145,
+          -588
+        ],
+        [
+          2257,
+          145,
+          -588
+        ],
+        [
+          2257,
+          145,
+          -589
+        ],
+        [
+          2256,
+          145,
+          -589
+        ],
+        [
+          2255,
+          145,
+          -589
+        ],
+        [
+          2255,
+          145,
+          -590
+        ],
+        [
+          2255,
+          146,
+          -591
+        ],
+        [
+          2255,
+          147,
+          -592
+        ],
+        [
+          2255,
+          147,
+          -593
+        ],
+        [
+          2255,
+          148,
+          -594
+        ],
+        [
+          2255,
+          149,
+          -595
+        ],
+        [
+          2255,
+          149,
+          -596
+        ],
+        [
+          2255,
+          149,
+          -597
+        ],
+        [
+          2255,
+          149,
+          -598
+        ],
+        [
+          2255,
+          149,
+          -599
+        ],
+        [
+          2255,
+          149,
+          -600
+        ],
+        [
+          2255,
+          149,
+          -601
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 18,
+      "species": "Mareep",
+      "temperament": "passive"
+    },
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.0,
+      "bed": [
+        2330,
+        114,
+        -209
+      ],
+      "bedFloor": {
+        "clay": 9
+      },
+      "dryStepsFrom": {
+        "Fulgar Runworks": 768,
+        "Galespine Pasture": 643,
+        "Thunderhead Array": 1447
+      },
+      "family": "F039",
+      "firstVisibleApproach": [
+        2333,
+        114,
+        -205
+      ],
+      "geometryOnly": true,
+      "homeSteps": 4800,
+      "level": 7,
+      "localReachableStancesWithin10": 221,
+      "nativeClient": false,
+      "niche": "Lower lee clay margin; moisture/actual native behavior unresolved",
+      "realm": "Zapdos",
+      "retreat": [
+        2349,
+        115,
+        -205
+      ],
+      "retreatDistanceFromBed": 19.442,
+      "retreatFeet": [
+        [
+          2333,
+          114,
+          -205
+        ],
+        [
+          2334,
+          114,
+          -205
+        ],
+        [
+          2335,
+          114,
+          -205
+        ],
+        [
+          2336,
+          114,
+          -205
+        ],
+        [
+          2337,
+          114,
+          -205
+        ],
+        [
+          2338,
+          114,
+          -205
+        ],
+        [
+          2339,
+          114,
+          -205
+        ],
+        [
+          2340,
+          115,
+          -205
+        ],
+        [
+          2341,
+          115,
+          -205
+        ],
+        [
+          2342,
+          115,
+          -205
+        ],
+        [
+          2343,
+          115,
+          -205
+        ],
+        [
+          2344,
+          115,
+          -205
+        ],
+        [
+          2345,
+          115,
+          -205
+        ],
+        [
+          2346,
+          115,
+          -205
+        ],
+        [
+          2347,
+          115,
+          -205
+        ],
+        [
+          2348,
+          115,
+          -205
+        ],
+        [
+          2349,
+          115,
+          -205
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 16,
+      "species": "Croagunk",
+      "temperament": "aggressive"
+    }
+  ],
+  "gibleSource": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+  "localRegion": "region/r.-2.4.mca",
+  "newChunks": 7,
+  "parent": "16dd9bdbaa58f43ae5da5558f3942b3206d494843eb75b7b7e02d55c776505b0",
+  "preservedCurrentRegionPackets": 580,
+  "signedRoutes": {
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "sites": [
+      {
+        "actualSpawnApproved": false,
+        "approachDistance": 5.0,
+        "bed": [
+          2265,
+          145,
+          -588
+        ],
+        "bedFloor": {
+          "moss_block": 9
+        },
+        "family": "F048",
+        "firstVisibleApproach": [
+          2260,
+          145,
+          -588
+        ],
+        "geometryOnly": true,
+        "homeSteps": 5482,
+        "level": 7,
+        "localReachableStancesWithin10": 135,
+        "nativeClient": false,
+        "niche": "Galespine natural grazing shoulder, off polished road",
+        "realm": "Zapdos",
+        "retreat": [
+          2255,
+          149,
+          -601
+        ],
+        "retreatDistanceFromBed": 16.882,
+        "retreatFeet": [
+          [
+            2260,
+            145,
+            -588
+          ],
+          [
+            2259,
+            145,
+            -588
+          ],
+          [
+            2258,
+            145,
+            -588
+          ],
+          [
+            2257,
+            145,
+            -588
+          ],
+          [
+            2257,
+            145,
+            -589
+          ],
+          [
+            2256,
+            145,
+            -589
+          ],
+          [
+            2255,
+            145,
+            -589
+          ],
+          [
+            2255,
+            145,
+            -590
+          ],
+          [
+            2255,
+            146,
+            -591
+          ],
+          [
+            2255,
+            147,
+            -592
+          ],
+          [
+            2255,
+            147,
+            -593
+          ],
+          [
+            2255,
+            148,
+            -594
+          ],
+          [
+            2255,
+            149,
+            -595
+          ],
+          [
+            2255,
+            149,
+            -596
+          ],
+          [
+            2255,
+            149,
+            -597
+          ],
+          [
+            2255,
+            149,
+            -598
+          ],
+          [
+            2255,
+            149,
+            -599
+          ],
+          [
+            2255,
+            149,
+            -600
+          ],
+          [
+            2255,
+            149,
+            -601
+          ]
+        ],
+        "retreatLineOfSightBroken": true,
+        "retreatSteps": 18,
+        "species": "Mareep",
+        "temperament": "passive"
+      },
+      {
+        "actualSpawnApproved": false,
+        "approachDistance": 5.0,
+        "bed": [
+          2330,
+          114,
+          -209
+        ],
+        "bedFloor": {
+          "clay": 9
+        },
+        "family": "F039",
+        "firstVisibleApproach": [
+          2333,
+          114,
+          -205
+        ],
+        "geometryOnly": true,
+        "homeSteps": 4800,
+        "level": 7,
+        "localReachableStancesWithin10": 221,
+        "nativeClient": false,
+        "niche": "Lower lee clay margin; moisture/actual native behavior unresolved",
+        "realm": "Zapdos",
+        "retreat": [
+          2349,
+          115,
+          -205
+        ],
+        "retreatDistanceFromBed": 19.442,
+        "retreatFeet": [
+          [
+            2333,
+            114,
+            -205
+          ],
+          [
+            2334,
+            114,
+            -205
+          ],
+          [
+            2335,
+            114,
+            -205
+          ],
+          [
+            2336,
+            114,
+            -205
+          ],
+          [
+            2337,
+            114,
+            -205
+          ],
+          [
+            2338,
+            114,
+            -205
+          ],
+          [
+            2339,
+            114,
+            -205
+          ],
+          [
+            2340,
+            115,
+            -205
+          ],
+          [
+            2341,
+            115,
+            -205
+          ],
+          [
+            2342,
+            115,
+            -205
+          ],
+          [
+            2343,
+            115,
+            -205
+          ],
+          [
+            2344,
+            115,
+            -205
+          ],
+          [
+            2345,
+            115,
+            -205
+          ],
+          [
+            2346,
+            115,
+            -205
+          ],
+          [
+            2347,
+            115,
+            -205
+          ],
+          [
+            2348,
+            115,
+            -205
+          ],
+          [
+            2349,
+            115,
+            -205
+          ]
+        ],
+        "retreatLineOfSightBroken": true,
+        "retreatSteps": 16,
+        "species": "Croagunk",
+        "temperament": "aggressive"
+      },
+      {
+        "actualSpawnApproved": false,
+        "burrowMouth": [
+          -774,
+          133,
+          2289
+        ],
+        "dryStepsFrom": {
+          "Ashen Crown": 1288,
+          "Blackglass Hoist": 1099
+        },
+        "family": "F072",
+        "firstVisibleApproach": [
+          -766,
+          134,
+          2292
+        ],
+        "homeSteps": 5061,
+        "innerBurrow": [
+          -786,
+          131,
+          2287
+        ],
+        "level": 8,
+        "realm": "Moltres",
+        "retreatDecision": [
+          -750,
+          137,
+          2303
+        ],
+        "species": "Gible"
+      }
+    ],
+    "uniqueMasks": 6716
+  },
+  "spawnApproved": false,
+  "unchangedRegions": 54,
+  "visualApproval": false,
+  "visualEyeProof": {
+    "geometry": "16dd9bdbaa58f43ae5da5558f3942b3206d494843eb75b7b7e02d55c776505b0",
+    "images": {
+      "Croagunk": {
+        "bed": [
+          2330,
+          114,
+          -209
+        ],
+        "feet": [
+          2333,
+          114,
+          -205
+        ],
+        "nativeFaces": 10083,
+        "noCreatureRendered": true,
+        "sha256": "51796c691b6c295079819ce2f392dadcf2e01ba6cf84e3b75fba2564d8a39e09",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "Mareep": {
+        "bed": [
+          2265,
+          145,
+          -588
+        ],
+        "feet": [
+          2260,
+          145,
+          -588
+        ],
+        "nativeFaces": 11594,
+        "noCreatureRendered": true,
+        "sha256": "64d6b20fe136eda266d6e1489942dab114006a2d2ddc244d3d03c76711ed64ec",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false
+  }
+}

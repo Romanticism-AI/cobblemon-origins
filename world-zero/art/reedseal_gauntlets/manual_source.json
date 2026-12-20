@@ -1,0 +1,744 @@
+{
+  "parts": [
+    [
+      "Wrist rear tall leather wall",
+      "Open leather wrist",
+      "leather",
+      [
+        6.25,
+        2.8,
+        6.55
+      ],
+      [
+        9.7,
+        6.48,
+        7.16
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist forward low leather wall",
+      "Open leather wrist",
+      "leather",
+      [
+        6.22,
+        2.8,
+        8.83
+      ],
+      [
+        9.73,
+        6.45,
+        9.44
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist outer roll",
+      "Open leather wrist",
+      "leather",
+      [
+        6.24,
+        2.82,
+        7.02
+      ],
+      [
+        6.86,
+        6.62,
+        8.96
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Wrist inner roll",
+      "Open leather wrist",
+      "leather",
+      [
+        9.08,
+        2.82,
+        7.02
+      ],
+      [
+        9.74,
+        6.45,
+        8.94
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Leather near cuff crescent",
+      "Open leather wrist",
+      "trim",
+      [
+        6.17,
+        2.71,
+        8.78
+      ],
+      [
+        9.75,
+        3.51,
+        9.57
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Strap forward narrow loop",
+      "Open leather wrist",
+      "trim",
+      [
+        6.16,
+        4.15,
+        9.32
+      ],
+      [
+        9.77,
+        5.04,
+        9.62
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Small non-metal strap knot",
+      "Open leather wrist",
+      "trim",
+      [
+        6.31,
+        4.1,
+        9.55
+      ],
+      [
+        7.14,
+        5.09,
+        9.82
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Dense central fisted palm",
+      "Flexed fingers and thumb",
+      "leather",
+      [
+        6.1,
+        6.19,
+        6.74
+      ],
+      [
+        9.73,
+        9.49,
+        9.31
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Thumb base tucked away",
+      "Flexed fingers and thumb",
+      "trim",
+      [
+        5.54,
+        6.64,
+        7.53
+      ],
+      [
+        6.71,
+        8.36,
+        9.19
+      ],
+      -22.5,
+      [
+        6,
+        7.67,
+        8
+      ]
+    ],
+    [
+      "Thumb tip pronounced rounded hook",
+      "Flexed fingers and thumb",
+      "leather",
+      [
+        5.32,
+        7.7,
+        7.81
+      ],
+      [
+        6.37,
+        9.05,
+        9.16
+      ],
+      -22.5,
+      [
+        5.96,
+        8.22,
+        8
+      ]
+    ],
+    [
+      "Little finger outer bend",
+      "Flexed fingers and thumb",
+      "leather",
+      [
+        6.12,
+        8.9,
+        6.81
+      ],
+      [
+        7.05,
+        10.5,
+        9.45
+      ],
+      22.5,
+      [
+        6.59,
+        9.48,
+        8
+      ]
+    ],
+    [
+      "Middle short knuckle rise",
+      "Flexed fingers and thumb",
+      "trim",
+      [
+        6.82,
+        9.17,
+        6.76
+      ],
+      [
+        8.11,
+        10.73,
+        9.51
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Tall second knuckle rise",
+      "Flexed fingers and thumb",
+      "leather",
+      [
+        8,
+        9.18,
+        6.74
+      ],
+      [
+        9.21,
+        10.98,
+        9.47
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left index worn glove cap",
+      "Flexed fingers and thumb",
+      "trim",
+      [
+        9.08,
+        8.89,
+        6.88
+      ],
+      [
+        9.79,
+        10.39,
+        9.4
+      ],
+      -22.5,
+      [
+        9.38,
+        9.43,
+        8
+      ]
+    ],
+    [
+      "Brown raised folded mitten edge",
+      "Flexed fingers and thumb",
+      "trim",
+      [
+        6.82,
+        9.81,
+        9.36
+      ],
+      [
+        9.19,
+        10.26,
+        9.71
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Purple folded membrane between sockets",
+      "Twin brass sockets",
+      "membrane",
+      [
+        6.65,
+        6.83,
+        9.14
+      ],
+      [
+        9.34,
+        9.73,
+        9.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Lower violet gasket tab",
+      "Twin brass sockets",
+      "membrane",
+      [
+        7.29,
+        6.26,
+        9.05
+      ],
+      [
+        8.36,
+        7.18,
+        9.53
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left thin brass flange bottom",
+      "Twin brass sockets",
+      "brass",
+      [
+        6.77,
+        7.86,
+        9.44
+      ],
+      [
+        7.91,
+        8.16,
+        9.84
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left thin brass flange top",
+      "Twin brass sockets",
+      "brass",
+      [
+        6.77,
+        8.73,
+        9.44
+      ],
+      [
+        7.91,
+        9.07,
+        9.84
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left thin brass flange outboard",
+      "Twin brass sockets",
+      "brass",
+      [
+        6.74,
+        8.11,
+        9.43
+      ],
+      [
+        7.07,
+        8.78,
+        9.84
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left thin brass flange inboard",
+      "Twin brass sockets",
+      "brass",
+      [
+        7.61,
+        8.1,
+        9.43
+      ],
+      [
+        7.94,
+        8.78,
+        9.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right thin brass flange bottom",
+      "Twin brass sockets",
+      "brass",
+      [
+        8.18,
+        7.69,
+        9.44
+      ],
+      [
+        9.38,
+        7.97,
+        9.82
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right thin brass flange top",
+      "Twin brass sockets",
+      "brass",
+      [
+        8.18,
+        8.6,
+        9.44
+      ],
+      [
+        9.37,
+        8.88,
+        9.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right thin brass flange inboard",
+      "Twin brass sockets",
+      "brass",
+      [
+        8.15,
+        7.92,
+        9.43
+      ],
+      [
+        8.46,
+        8.65,
+        9.82
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right thin brass flange outboard",
+      "Twin brass sockets",
+      "brass",
+      [
+        9.1,
+        7.92,
+        9.43
+      ],
+      [
+        9.41,
+        8.65,
+        9.83
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "leather": [
+      "#513943",
+      "#745145",
+      "#996a55",
+      "#b68362",
+      "#d4a27a"
+    ],
+    "trim": [
+      "#543d47",
+      "#735344",
+      "#a6755c",
+      "#c69271",
+      "#e0ae80"
+    ],
+    "iron": [
+      "#352c3a",
+      "#54404b",
+      "#74555b",
+      "#916d6a",
+      "#ab8580"
+    ],
+    "membrane": [
+      "#482e52",
+      "#623967",
+      "#84537c",
+      "#a67299",
+      "#c790ad"
+    ],
+    "brass": [
+      "#664146",
+      "#895f4a",
+      "#b98457",
+      "#cdab6f",
+      "#edd692"
+    ]
+  },
+  "atlasPatterns": {
+    "leather": [
+      "23322111",
+      "23333111",
+      "23422111",
+      "23222111",
+      "23323111",
+      "23232111",
+      "23322111",
+      "11222111"
+    ],
+    "trim": [
+      "22333211",
+      "23433211",
+      "23333211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "11222111"
+    ],
+    "iron": [
+      "22332211",
+      "34433211",
+      "33332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "23332211",
+      "11222211"
+    ],
+    "membrane": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "brass": [
+      "23333321",
+      "34433321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        10,
+        15,
+        -13
+      ],
+      [
+        0,
+        0.95,
+        0
+      ],
+      1.31
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -32
+      ],
+      [
+        0,
+        2.4,
+        0
+      ],
+      0.69
+    ],
+    "fixed": [
+      [
+        -6,
+        162,
+        14
+      ],
+      [
+        0,
+        0.95,
+        0
+      ],
+      1.19
+    ],
+    "firstperson_righthand": [
+      [
+        17,
+        27,
+        -19
+      ],
+      [
+        0.7,
+        1.13,
+        0.11
+      ],
+      1.13
+    ],
+    "firstperson_lefthand": [
+      [
+        17,
+        -27,
+        19
+      ],
+      [
+        -0.7,
+        1.13,
+        0.11
+      ],
+      1.13
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        19,
+        -12
+      ],
+      [
+        0.25,
+        1.78,
+        0
+      ],
+      0.87
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -19,
+        12
+      ],
+      [
+        -0.25,
+        1.78,
+        0
+      ],
+      0.87
+    ]
+  },
+  "icon": {
+    "id": "F039",
+    "name": "Reedseal Gauntlets",
+    "rows": [
+      "................",
+      "................",
+      "....DDD.DD......",
+      "...DHLHDLHDD....",
+      "...DHLhLHHhD....",
+      "...DHhYYpPLHd...",
+      "....DPYpYPHhd...",
+      ".DD..DhPPPHhd...",
+      ".DHD.DhpphHd....",
+      ".DHLDDhPPphD....",
+      "..DLhHHPhhbhDD..",
+      "...DDhhDDhbbbD..",
+      ".....DDDdbbDd...",
+      "........dddd....",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "4b3541",
+      "d": "382c37",
+      "H": "ae795a",
+      "L": "d0a073",
+      "h": "94685b",
+      "p": "925a80",
+      "P": "754970",
+      "Y": "d6995d",
+      "b": "715056"
+    }
+  }
+}

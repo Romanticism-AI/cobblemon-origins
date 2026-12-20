@@ -1,0 +1,61 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "derivedJarReusedFromIndependentPinnedRemap": true,
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "typedRootBond": true,
+  "signedFrostpineSeparateSitePin": true,
+  "typedSignedPopulationSitesSha256": "3f533dbaf4561e4acf9ed0805f72058f96a22f6b7dd1a7d30678f899b47185bd",
+  "typedSignedRushwaterInsertionSha256": "f59b0c44efdf406aec6fa5ca655ae57bf2b530fed6964ad8f0fe6c490433ae3e",
+  "signedFrostpineActualNativeAddObserved": false,
+  "signedRushwaterActualNativeAddObserved": false,
+  "signedRushwaterCallbacksRegistered": false,
+  "signedRushwaterSeparateJournal": true,
+  "signedRushwaterTests": [
+    "66 signed Rushwater and Frostpine one-shot namespace, expiry, fsync and restart assertions passed",
+    "Signed Rushwater typed insert OFF/refuses missing real world/issuer/one-shot"
+  ],
+  "gustbreakQueuedInsertionTests": [
+    "60 Gustbreak exact add correlation, queue tick, P quarantine and B persistence assertions passed",
+    "Gustbreak exact typed insertion OFF/refuses absent private issuer and retained queue"
+  ],
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "geometry": {
+    "archiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "regionMember": "region/r.-3.-1.mca",
+    "regionSha256": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+    "sparseSha256": "823274f6aa44502162a47d7daa4042bad57d4af3309884aa998cbb36fd9c1155",
+    "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+    "bed": [
+      -1295,
+      105,
+      -447
+    ],
+    "stand": [
+      -1294,
+      105,
+      -455
+    ],
+    "andesiteBedSupports": 9,
+    "clearBedCells": 27,
+    "andesiteStandSupports": 1,
+    "clearStandCells": 3,
+    "exactDecodedChunkCount": 2,
+    "nativeServerOrPlayerObserved": false
+  },
+  "legacySuiteTests": {
+    "wildlifeBridge": 14,
+    "canonicalFrostpinePilot": 8,
+    "canonicalRushwaterPilot": 2
+  },
+  "newAuthorityProvisioned": false,
+  "nativeWarningOrInsertionObserved": false
+}

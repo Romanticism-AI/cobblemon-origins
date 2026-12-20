@@ -1,0 +1,128 @@
+{
+  "actualServices": {
+    "(666, 79, 290)": 6,
+    "(672, 76, 320)": 30,
+    "(672, 78, 336)": 46,
+    "(677, 79, 289)": 6,
+    "(678, 79, 301)": 17
+  },
+  "authoredFamilies": {
+    "Zapdos wing inlay": 8,
+    "braced roof spring": 202,
+    "fixed wing relief backing": 19,
+    "real split runoff roof": 148,
+    "stepped wind screen": 775,
+    "storm-side natural bank": 6203,
+    "timber tie beam": 42,
+    "upper gutter edge": 16
+  },
+  "byteIdenticalSecondBuild": true,
+  "existingRootContacts": 457,
+  "headroomBlocks": 4,
+  "independentNativeAndStationProof": {
+    "candidate": "9eafb8c6e4a73593e2f8fb6739377f4fb5796d2d061954077be2a9d55925ae24",
+    "changedNativePackets": 6,
+    "nativeClient": false,
+    "newDryNativeVoxels": 7413,
+    "oldReachableStancesAndDistancesPreserved": 11158,
+    "otherNativeRegionBytesExact": 54,
+    "resultingFixtureVoxels": 9873,
+    "serviceFeetAndDistances": {
+      "(666, 79, 290)": 6,
+      "(672, 76, 320)": 30,
+      "(672, 78, 312)": 22,
+      "(672, 78, 336)": 46,
+      "(677, 79, 289)": 6,
+      "(678, 79, 301)": 17
+    },
+    "simulatedRain": false,
+    "standingEyes": {
+      "(666, 79, 290)": {
+        "firstHitMaterialCounts": {
+          "minecraft:blackstone": 4,
+          "minecraft:copper_block": 4,
+          "minecraft:dark_oak_planks": 1,
+          "minecraft:polished_diorite": 24,
+          "minecraft:polished_tuff": 12,
+          "minecraft:spruce_planks": 15,
+          "minecraft:tuff_bricks": 1,
+          "minecraft:yellow_terracotta": 3
+        },
+        "sameSignedEyePosition": [
+          666.5,
+          80.62,
+          290.5
+        ],
+        "visibleNewWeatherStructureFaceCenters": 64
+      },
+      "(672, 79, 290)": {
+        "firstHitMaterialCounts": {
+          "minecraft:blackstone": 2,
+          "minecraft:copper_block": 7,
+          "minecraft:dark_oak_planks": 2,
+          "minecraft:polished_diorite": 26,
+          "minecraft:polished_tuff": 18,
+          "minecraft:spruce_planks": 16,
+          "minecraft:tuff_bricks": 2,
+          "minecraft:yellow_terracotta": 3
+        },
+        "sameSignedEyePosition": [
+          672.5,
+          80.62,
+          290.5
+        ],
+        "visibleNewWeatherStructureFaceCenters": 76
+      },
+      "(677, 79, 289)": {
+        "firstHitMaterialCounts": {
+          "minecraft:copper_block": 2,
+          "minecraft:dark_oak_planks": 6,
+          "minecraft:polished_diorite": 5,
+          "minecraft:polished_tuff": 7,
+          "minecraft:spruce_planks": 5,
+          "minecraft:yellow_terracotta": 2
+        },
+        "sameSignedEyePosition": [
+          677.5,
+          80.62,
+          289.5
+        ],
+        "visibleNewWeatherStructureFaceCenters": 27
+      }
+    }
+  },
+  "nativeChangedPacketMojang": {
+    "chunks": 6,
+    "dryVoxels": 9873,
+    "sections": 11,
+    "sha256": "f1b04b3d272b91a9572cca5043cb05a3bfe8c547331030eafc3da3fd4d9523c5"
+  },
+  "nativeClient": false,
+  "nativePacketsChanged": 6,
+  "newPackets": 4,
+  "newRootedNativeVoxels": 7413,
+  "oldVoxelsRemoved": 0,
+  "originalPad": [
+    672,
+    79,
+    290
+  ],
+  "originalYawDegrees": 180,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "pooledExactSignedRoutes": {
+    "candidateSha256": "9eafb8c6e4a73593e2f8fb6739377f4fb5796d2d061954077be2a9d55925ae24",
+    "nativeClient": false,
+    "signedDistancesExact": 42,
+    "signedPositionsExact": 21
+  },
+  "region": "region/r.1.0.mca",
+  "runtimeEnabled": false,
+  "sameExistingReachableStances": 11158,
+  "schema": "origins/stormlee-raincrown-v2-offline/1",
+  "sha256": "9eafb8c6e4a73593e2f8fb6739377f4fb5796d2d061954077be2a9d55925ae24",
+  "sourceRegionSha256": "bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68",
+  "threeMatchedStockEyePairs": "0bd1835e4a46d22c373a85c8650ad0919664a18d569904722929a69719749379",
+  "twoFocusedUnitControlsPassed": true,
+  "visualApproval": false,
+  "visualHold": "The roof daylight slot and pale backing read. Dark original altar and small inlays do not yet produce a strong Zapdos silhouette."
+}

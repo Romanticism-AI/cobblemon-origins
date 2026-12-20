@@ -1,0 +1,52 @@
+{
+  "archive": "6b8bf520bcbcfc4f00de21cf991384bf358f2f73eb9f3398bc35fb046edc7661",
+  "changedPacketCodec": {
+    "chunks": 24,
+    "dryBlocks": 35121,
+    "fixtureSHA256": "1ecc0ad88555e11cbc85c80a2f461ddc1ddf3cb6068711b601baa7afccb02c94",
+    "sections": 50
+  },
+  "chunks": 16388,
+  "dryBlocks": 46161182,
+  "exactRebuild": true,
+  "fullNewWorldReaderCompleted": false,
+  "fullThreeRegionCodecAttemptKilledMemory": true,
+  "nativeClient": false,
+  "regions": 55,
+  "routeProof": {
+    "fullChunks": 16388,
+    "geometry": "6b8bf520bcbcfc4f00de21cf991384bf358f2f73eb9f3398bc35fb046edc7661",
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6679
+  },
+  "sanctuaries": {
+    "emberwell": {
+      "addedChunks": 6,
+      "archive": "89b6e9a4b8f1269ef3a7da8882e9e9d71bb57624c06d2129f147fd1efcc55a78",
+      "changedOldPackets": 2,
+      "deltaDryVoxels": 10726,
+      "newRegion": "f1d8d013a0f95612394db40b9cd7c6ca535a02636f01851f8e486c312209da80",
+      "region": "region/r.-2.1.mca"
+    },
+    "stillwing": {
+      "addedChunks": 2,
+      "archive": "5b24df9d15f2dfc98815f26eb8ee223570221df3861f6a2c38432c53f29233d1",
+      "changedOldPackets": 8,
+      "deltaDryVoxels": 4767,
+      "newRegion": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "region": "region/r.-3.-1.mca"
+    },
+    "stormlee": {
+      "addedChunks": 4,
+      "archive": "9eafb8c6e4a73593e2f8fb6739377f4fb5796d2d061954077be2a9d55925ae24",
+      "changedOldPackets": 2,
+      "deltaDryVoxels": 7413,
+      "newRegion": "4928e0b6f9a634801cab2c0c3ed9c6e614710404893bc575a7a812b16fa0a6a1",
+      "region": "region/r.1.0.mca"
+    }
+  },
+  "unchangedRegions": 52,
+  "visualApproval": false
+}

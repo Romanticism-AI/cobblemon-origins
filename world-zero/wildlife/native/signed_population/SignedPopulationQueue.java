@@ -1,0 +1,102 @@
+package origins.population.signed;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+
+/** One nonblocking signed load attempt. All retained journal activities run on this sole worker. */
+final class SignedPopulationQueue {
+    enum Phase { PREPARE, READY, ADDING, COMMIT, BOUND, FENCED }
+    static final class Ticket {
+        final SignedPopulationJournal.Original original;
+        private Ticket(SignedPopulationJournal.Original o){original=o;}
+    }
+    private record State(Ticket ticket,Phase phase,boolean closing){}
+    final SignedPopulationJournal.Key key;
+    private final Thread worker;
+    private final AtomicReference<State> state=new AtomicReference<>();
+    private final AtomicBoolean attached=new AtomicBoolean();
+    private volatile boolean opened,unused,failed;
+    private SignedPopulationQueue(Path retained,SignedPopulationJournal.Key key){
+        this.key=key;
+        worker=new Thread(()->drain(retained),"origins-private-signed-population-fsync");
+        worker.setDaemon(true);
+        worker.start();
+    }
+    static SignedPopulationQueue candidateOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested){
+        if(!requested||retained==null||key==null||!key.valid()||!durableLocalAttested)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    boolean available(){var s=state.get();return opened&&unused&&!failed&&(s==null||!s.closing);}
+    boolean attachOnce(){return available()&&attached.compareAndSet(false,true);}
+    boolean workerStopped(){return !worker.isAlive();}
+    Phase status(Ticket t){var s=state.get();return s!=null&&s.ticket==t?s.phase:null;}
+    Ticket submit(long now,long chosen,UUID entity,UUID pokemon){
+        if(!available()||now<0||now>Long.MAX_VALUE-100||chosen-now<6||chosen-now>24)return null;
+        var row=new SignedPopulationJournal.Original(chosen,entity,pokemon);
+        if(!row.valid())return null;
+        var ticket=new Ticket(row);
+        if(!state.compareAndSet(null,new State(ticket,Phase.PREPARE,false)))return null;
+        LockSupport.unpark(worker);
+        return ticket;
+    }
+    boolean claim(Ticket t,long savedNow){
+        if(t==null||!available())return false;
+        if(savedNow>t.original.savedTick()){fence(t);return false;}
+        return savedNow==t.original.savedTick()&&advance(t,Phase.READY,Phase.ADDING,true);
+    }
+    boolean commit(Ticket t,long savedNow,UUID entity,UUID pokemon){
+        if(t==null||!available()||savedNow!=t.original.savedTick()||!t.original.entity().equals(entity)
+            ||!t.original.pokemon().equals(pokemon)||!advance(t,Phase.ADDING,Phase.COMMIT,true))return false;
+        LockSupport.unpark(worker);
+        return true;
+    }
+    void fence(Ticket t){
+        if(t==null)return;
+        for(;;){
+            var s=state.get();
+            if(s==null||s.ticket!=t||(s.phase!=Phase.PREPARE&&s.phase!=Phase.READY&&s.phase!=Phase.ADDING))return;
+            if(state.compareAndSet(s,new State(t,Phase.FENCED,s.closing)))return;
+        }
+    }
+    void requestClose(){
+        for(;;){
+            var s=state.get();
+            if(s!=null&&s.closing)break;
+            var stop=s==null?new State(null,Phase.FENCED,true):new State(s.ticket,s.phase,true);
+            if(state.compareAndSet(s,stop))break;
+        }
+        LockSupport.unpark(worker);
+    }
+    private boolean advance(Ticket t,Phase old,Phase next,boolean requireOpen){
+        var s=state.get();
+        return s!=null&&s.ticket==t&&s.phase==old&&(!requireOpen||!s.closing)
+            &&state.compareAndSet(s,new State(t,next,s.closing));
+    }
+    private void drain(Path file){
+        try(var j=SignedPopulationJournal.open(file,key,true)){
+            unused=j.phase()==SignedPopulationJournal.Phase.EMPTY;
+            opened=true;
+            for(;;){
+                var s=state.get();
+                // Drain an already committed outcome on close, but never prepare another insertion.
+                if(s!=null&&s.phase==Phase.COMMIT){
+                    boolean recorded=j.bind(s.ticket.original);
+                    advance(s.ticket,Phase.COMMIT,recorded?Phase.BOUND:Phase.FENCED,false);
+                    if(!recorded)failed=true;
+                }else if(s!=null&&s.closing){
+                    return;
+                }else if(s!=null&&s.phase==Phase.PREPARE){
+                    boolean recorded=j.reserve(s.ticket.original);
+                    advance(s.ticket,Phase.PREPARE,recorded?Phase.READY:Phase.FENCED,false);
+                    if(!recorded)failed=true;
+                }else LockSupport.park(this);
+            }
+        }catch(IOException|RuntimeException unavailable){failed=true;}
+        finally{opened=false;}
+    }
+}

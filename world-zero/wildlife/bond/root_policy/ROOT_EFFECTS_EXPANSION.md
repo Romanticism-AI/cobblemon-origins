@@ -203,3 +203,121 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   and LOS within twelve, 340 cooldown. Proposed .85 H ally /
   .60 H self capped to missing HP. No resurrection, Favor, retarget,
   overheal, or native healing/Relic effect.
+
+- **F030 Vanillite / Ice Body & Ice Beam:** reviewed base cast 9t/15
+  blocks, exact separately attested Rimeglass Nozzle 6t/12 with 180t
+  cooldown, two independently validated equip reads plus final check.
+  Manual hit Casings max two (40t gain spacing, 120t each, no refresh
+  at cap). Consume both only on confirmed Beam hit; miss preserves
+  existing stack. No native item, damage writer or activation.
+- **F031 Zorua / False Trail & On the Wrong Side:** virtual single inert
+  decoy <=6, 6t cast/100t life/180 cooldown. Shift due 4t, up to 4
+  blocks with loaded swept support/collision and <=1 vertical change;
+  only confirmed legal movement consumes the decoy/260 cooldown.
+  No aggro coercion, invisibility, bypass, pressure or native writer.
+- **F032 Zubat / Supersonic & Echo Lock:** 4t cast/140 cooldown, <=13
+  first controlled hostile and exact visible return 13t after real hit
+  (authentic Fletch shortens initial <=11 and return 5t). Same live
+  target may gain personal 80t Echo; exact 8t/260/15-range Echo Lock
+  consumes only the same target's confirmed hit. No team/global mark,
+  silhouettes, damage or live activation.
+- **F034 Beldum / Polarity & Field Break:** separate 5t/100/12-range
+  polarity casts, 120t personal exact victim mark, opposite polarity
+  replaces. 11t/300 Field Break around independently verified visible
+  point <=10/radius3.5, includes all eligible marked/unmarked victims
+  with no artificial target cap; consumes only exact marked IDs
+  confirmed as actually hit. No pull/push, damage coefficient, threat or
+  live effect.
+
+- **F035 Budew / Dewpatch:** 7t placement within nine, radius2.5,
+  arm20/life140; exact authentic Dewcup Brooch only arm15/life120,
+  CD200. One consented recipient with true recent hostile loss and
+  validated voluntary continuous movement >=1 block, never knockback,
+  teleport or mount. .80H ally/.55H solo self capped missing HP.
+  No pulse loop, live heal or item issuance.
+- **F036 Bulbasaur / Seed Shot & Harvest:** 5t/100/12 true hit per
+  victim Seed mark for160, reapplication renews rather than stacks.
+  Harvest 11t/300, visible point within ten, radius3.5, complete
+  independently attested roster. Consumes only successful own marks;
+  Overgrow 300 ICD requires two marks consumed in the very same action.
+  No global harvest, unconfirmed damage or native trigger.
+- **F037 Caterpie / String Shot & Thread Reel:** 5/8t rounded casts,
+  cooldown120/300, Threaded100 on exact first target; normal slow22%/40t,
+  susceptible elite10%/20t, boss/immune Braced without slow. Reel
+  consumes one own eligible confirmed mark, normal Threaded35%/30t.
+  Authentic Spoolgrip alters reach11 and mark120 only. No native
+  movement/damage/slow or equipment writer.
+- **F038 Chikorita / Soothe Wind:** 7t windup, pulses due+0/+20,
+  cooldown200; base ±40°/7 blocks. Authentic Herbal Wind Fan only
+  changes to ±55°/5.5, healing unchanged. Two independent complete
+  current consented alive roster/geometry/health/power reads per pulse,
+  fresh orientation. .35H ally/.20H self capped missing. No native
+  healing, automatic Leaf Guard, gear grant or activation.
+
+- **F070 Ekans / Needle Fang & Venom Turn:** 4t/80/3 direct first
+  target, personal nonstacking native dose renew retains stronger
+  sampled basis; four 20t 15% basis plans, no missed catch-up/procs.
+  Venom Turn 5t/200/5 consumes only confirmed same dose, actual
+  settled pulse count determines reviewed tier, not scheduled count.
+- **F048 Mareep / Grounded Relay:** 7t/320, exact grounded 8×2 strip,
+  complete current consenting party allies on same valid surface;
+  .68H capped missing, 40t immunity to ordinary terrain slow only.
+  Shared recipient-wide 240t throttle needs exact independent atomic
+  store. No native effects or Fleece Grounder sidegrade.
+- **F063 Axew / Notched Cleave:** two expiring 200t Notches from
+  distinct actual Warrior Bond direct actions within 160t, cast-ID
+  dedup incl AoE, no practice/proc. 11t/300 front110°/3.6;
+  exact Renewal Axe changes only85°/4.1. No damage writer.
+- **F040 Dreepy / Driftline & Return Lane:** 7t casts, outbound
+  160 cooldown and12×1, exact verified bow prelocked angle ±12°/11×1.
+  60t inert guide, return220/width1.25, excludes only actual confirmed
+  outbound victim UUIDs, consumes guide once on success; fallback
+  first visible hostile within8. No native projectile or damage.
+- **F065 Charmander / Heat Vent:** real Fire Bond direct actions
+  earn Heat once/cast capped3, decay160t and combat leave clears.
+  Vent4t/180/70°/4, authentic exact Cinderrail lane5×1.6 only,
+  same consumption/timing; no invented damage boost or native writer.
+- **F047 Magnemite / Polar Pin & Magnet Pull:** 5t/80, at most two
+  individually expiring 240t inert pole points <=11, spacing2–8.
+  Both must be crossed by exact independently confirmed clear loaded
+  native directed spell path (140 ICD). No actual pull/item/movement.
+- **F074 Happiny / Prepared Pouch & Patch Up:** two distinct actual
+  effective direct heals <160t earn one reserve per280. Patch Up
+  7t/100/12 visible exact same consenting target; 1.00H base or 1.15H
+  on exact living ally strictly below40% with genuine consumed reserve,
+  capped missing HP; self never consumes reserve. No gear or native heal.
+
+- **F039 Croagunk / Anticipation & Pressure Vent:** actual distinct
+  controlled direct hits within120 build a 100t Pressure (200 ICD;
+  authentic Reedseal120). Only reviewed Poison Jab/Low Sweep/Drain
+  Punch, not damage-free, indirect or recursive actions. Vent ±45°/3.5,
+  300 cooldown, rounded9t base or11t with same exact gear. Consumes
+  once on a valid confirmed cast; no native damage/threat writer.
+- **F072 Gible / Fissure Line & Rough Skin:** exact Rogue class,
+  7t/180, visible inert anchored5×1 line/7 range/100 lifetime with
+  actual swept native body crossing. Warps/hidden/repeated excluded.
+  Private warning; reviewed15%B Ground reflection only same verified
+  hostile direct melee crossing and exact owner (180 ICD), never
+  recursive, PvP, status or original attack mutation. No live notice,
+  reflected damage, item or movement hook.
+
+- **F076 Larvitar / Dirt Brace, Grit & Rock Maul:** exact 13t
+  continuous voluntary-motion witness cancels >.5, .30 B barrier/60t
+  only confirmed private plan; one eligible Grit/140t. Maul11t/160
+  base70°/3.5, exact authentic Strata Ram and live Grit only100°/2.85
+  trade, extra four ticks only consumed Grit. No native barrier, damage,
+  resource change or item issuance.
+
+- **F068 Deino / Probe Bite & Headlong Clamp:** exact first genuine
+  direct victim hit at 200t fence earns personal 100t read; same visible
+  frontal victim next attack consumes for -3t (minimum4). Probe7t/80/2.8;
+  Clamp11t/160/3, normal30%/40t or susceptible elite15%/20t; boss no
+  control. Authentic Cestus extends3.5 only with two continuous
+  stationary prep witnesses; failure falls back to base if legal.
+  No native damage/slow or x-ray.
+- **F054 Scyther / Carve Arc:** distinct confirmed Cross/Counter cut
+  cast IDs from opposite side within80 earn one Edge max2, lifetime160
+  from first. Carve10t/280/4/front95°. Authentic Mantid Sickles and
+  both edges select pose-relative lateral80° only; same range,
+  charge count and coefficients. Complete independent target identities,
+  no automatic procs/native strike, Technician or equipment issuance.

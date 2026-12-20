@@ -49,7 +49,9 @@ final class ReceiptAuthorityTest {
             writes[0]++;
             if(revoke[0]) seat.set(null);
             return durable[0];
-        },key,p->authentic[0],marks::add);
+        },key,p->authentic[0],(victory,owner)->{
+            expect(victory.equals(solo));marks.add(owner);
+        });
         live.set(binding);
         clear.submit(binding,proof);
         expect(writes[0]==0); // Cannot mark a duo.

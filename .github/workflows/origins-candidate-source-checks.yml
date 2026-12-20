@@ -7,6 +7,15 @@ on:
       - 'world-zero/wildlife/bond/root_policy/**'
       - 'world-zero/wildlife/bond/native_damage/**'
       - 'world-zero/wildlife/native/gustbreak/**'
+      - 'world-zero/wildlife/native/frostpine_defense/**'
+      - 'world-zero/wildlife/native/rushwater_pursuit/**'
+      - 'world-zero/wildlife/native/ember_refuge/**'
+      - 'world-zero/wildlife/native/snowcap_snom/**'
+      - 'world-zero/wildlife/native/hunt_control/**'
+      - 'world-zero/encounters/scheduler.py'
+      - 'world-zero/encounters/test_earned_return_departure.py'
+      - 'world-zero/economy/shore_cook_recovery.py'
+      - 'world-zero/economy/test_shore_cook_recovery.py'
       - 'world-zero/wildlife/*cohort*'
       - 'world-zero/combat/guardian_*'
       - 'world-zero/combat/test_guardian_*'
@@ -14,6 +23,8 @@ on:
       - 'world-zero/economy/test_skinning_pace.py'
       - 'world-zero/art/**'
       - 'world-zero/qa/compact_realm_access_routes.py'
+      - 'world-zero/qa/chunked_realm_route_graph.py'
+      - 'world-zero/qa/pooled_native_route_graph.py'
       - '.github/workflows/origins-candidate-source-checks.yml'
 permissions:
   contents: read
@@ -43,9 +54,14 @@ jobs:
       - name: Root skills and primary habitat distribution
         run: |
           python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalog "$RUNNER_TEMP/stage.json"
+          python3 -B world-zero/wildlife/bond/root_policy/test_other_root_candidates.py --catalog "$RUNNER_TEMP/stage.json"
           ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_cohort_placement.py
           python3 -B world-zero/combat/test_guardian_cast_journal.py
           python3 -B world-zero/qa/test_compact_realm_access_routes.py
+          python3 -B world-zero/qa/test_chunked_realm_route_graph.py
+          python3 -B world-zero/qa/test_pooled_native_route_graph.py
+          python3 -B world-zero/encounters/test_earned_return_departure.py
+          python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py
       - name: Durable population and direct-hit correlation
         run: |
@@ -61,6 +77,26 @@ jobs:
           java -cp "$classes" origins.gustbreak.GustbreakPopulationJournalTest
           java -cp "$classes" origins.partybond.root.HunterHitCorrelationTest
           java -cp "$classes" origins.partybond.root.HunterRegistrationGateTest
+      - name: Current exact wildlife decision and durable proposal policies
+        run: |
+          classes="$RUNNER_TEMP/wildlife-checks"
+          mkdir "$classes"
+          h=world-zero/wildlife/bond/native_damage
+          f=world-zero/wildlife/native/frostpine_defense
+          w=world-zero/wildlife/native/rushwater_pursuit
+          e=world-zero/wildlife/native/ember_refuge
+          s=world-zero/wildlife/native/snowcap_snom
+          k=world-zero/wildlife/native/hunt_control
+          javac -Werror -Xlint:all -proc:none -source 21 -target 21 -d "$classes" \
+            "$h"/{HunterPrimaryDamage,HunterPrimaryDamageTest,HunterRegistrationGate,HunterSessionScope,HunterSessionScopeTest,HunterGrantAudit,HunterGrantAuditStore,HunterGrantAuditStoreTest}.java \
+            "$f"/{FrostpineDefenseState,FrostpineDefenseStateTest}.java \
+            "$w"/{RushwaterTerritory,RushwaterTerritoryTest}.java \
+            "$e"/{NumelRefugeDecision,NumelRefugeDecisionTest}.java \
+            "$s"/{SnowcapRestResponse,SnowcapRestResponseTest}.java \
+            "$k"/{HuntControlSlots,HuntControlSlotsTest}.java
+          for test in origins.partybond.root.HunterPrimaryDamageTest origins.partybond.root.HunterSessionScopeTest origins.partybond.root.HunterGrantAuditStoreTest origins.frostpine.defense.FrostpineDefenseStateTest origins.rushwater.pursuit.RushwaterTerritoryTest origins.ember.refuge.NumelRefugeDecisionTest origins.snowcap.snom.SnowcapRestResponseTest origins.hunt.control.HuntControlSlotsTest; do
+            java -ea -cp "$classes" "$test"
+          done
       - name: Editable art and manual grids
         run: |
           python3 -B world-zero/art/test_signature_common_inventory_review.py
@@ -68,3 +104,7 @@ jobs:
           python3 -B world-zero/art/pursuit_horn/test_pursuit_horn.py
           python3 -B world-zero/art/trackplate_greaves/test_trackplate_greaves.py
           python3 -B world-zero/art/riveted_oreguard/test_riveted_oreguard.py
+          python3 -B world-zero/art/rift_scepter_editable/test_rift_scepter_review.py
+          python3 -B world-zero/art/rimeglass_nozzle_editable/test_rimeglass_nozzle_review.py
+          python3 -B world-zero/art/gathering_state_guide/verify_guide.py world-zero/art/gathering_state_guide/manual_nodes.json
+          python3 -B world-zero/art/root_skill_glyphs/export_glyphs.py world-zero/art/root_skill_glyphs/manual_pixels.json "$RUNNER_TEMP/root-glyphs"

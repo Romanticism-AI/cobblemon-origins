@@ -1,0 +1,101 @@
+{
+  "affectedPackets": 8,
+  "authoredFamilies": {
+    "broken retaining wing": 175,
+    "outer weathered toe": 492,
+    "recessed altar backing": 312,
+    "settled ash and escarpment footing": 9440,
+    "votive altar plinth": 307
+  },
+  "byteIdenticalSecondBuild": true,
+  "headroom": 4,
+  "localIndependentProof": {
+    "candidateSha256": "89b6e9a4b8f1269ef3a7da8882e9e9d71bb57624c06d2129f147fd1efcc55a78",
+    "dryBlocksInCodec": 11228,
+    "nativeAdditions": 10726,
+    "nativeClient": false,
+    "newAndChangedPackets": 8,
+    "newReachableStances": 0,
+    "oldEyewitnesses": {
+      "(-883, 104, 665)": {
+        "eye": [
+          -882.5,
+          105.62,
+          665.5
+        ],
+        "forecastFirecrestHeadAndWingTips": 3
+      },
+      "(-896, 104, 673)": {
+        "eye": [
+          -895.5,
+          105.62,
+          673.5
+        ],
+        "forecastFirecrestHeadAndWingTips": 3
+      },
+      "(-896, 104, 678)": {
+        "eye": [
+          -895.5,
+          105.62,
+          678.5
+        ],
+        "forecastFirecrestHeadAndWingTips": 3
+      }
+    },
+    "oldReachableStancesAndDistances": 19354,
+    "oldServiceAndGateDistances": {
+      "(-879, 104, 673)": 17,
+      "(-883, 104, 665)": 21,
+      "(-896, 101, 640)": 33,
+      "(-896, 104, 690)": 17,
+      "(-905, 104, 682)": 18
+    },
+    "otherExactRegions": 54,
+    "standingEyeBeforeHit": null,
+    "standingEyeFirstHitAfter": [
+      -896,
+      105,
+      692
+    ]
+  },
+  "mojangEditedChunkFixture": {
+    "chunks": 8,
+    "nativeDryVoxels": 11228,
+    "sections": 18,
+    "sha256": "52c64838b28c0829f5e54cf7c2c0490eb6cd54284728213445e94acb1f364a71"
+  },
+  "nativeAdditions": 10726,
+  "nativeClient": false,
+  "newPackets": 6,
+  "oldMasonryContactVoxels": 87,
+  "oldServiceAndGateDistances": {
+    "(-883, 104, 665)": 21,
+    "(-896, 101, 640)": 33,
+    "(-896, 104, 690)": 17
+  },
+  "oldVoxelsAltered": 0,
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "pooledSignedRoutes": {
+    "candidateSha256": "89b6e9a4b8f1269ef3a7da8882e9e9d71bb57624c06d2129f147fd1efcc55a78",
+    "nativeClient": false,
+    "signedDistancesExact": 42,
+    "signedPositionsExact": 21
+  },
+  "region": "region/r.-2.1.mca",
+  "runtimeEnabled": false,
+  "sameExistingReachableStancesInRegion": 19354,
+  "schema": "origins/emberwell-firecourt-v2-offline/1",
+  "sha256": "89b6e9a4b8f1269ef3a7da8882e9e9d71bb57624c06d2129f147fd1efcc55a78",
+  "sourceRegion": "b9c32ae23f41e8f6c9a9d253a229f5dfe4eec22d38f23360680ec32c5abf62ef",
+  "spawn": [
+    -896,
+    104,
+    673
+  ],
+  "spawnYaw": 0,
+  "stockEyeBoardSha256": "4cf63fee67b91c54c63e67ae18ffad772017abba3134333835ff935ce61a8639",
+  "unitTestsPassed": 2,
+  "visualApproval": false,
+  "visualHold": "False apparent south entrance corrected in stock comparison. The old northern route is still visually sparse; no firsthand client or navigation approval.",
+  "waterOrFireAdded": false
+}

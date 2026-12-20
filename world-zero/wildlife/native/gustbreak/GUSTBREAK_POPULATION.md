@@ -78,3 +78,7 @@ compile-reference-only remap from official Minecraft server 1.21.1
 `77c4866b…` type-checked the read, with the separate pure suite exercised.
 Neither path proves a real Cobblemon entity sample, battle, callback or
 production insertion.
+
+The [managed native identity link](MANAGED_IDENTITY_LINK.md) reads a
+retained B row against the exact loaded original without binding a
+participant, encounter owner, behavior grant or reward.

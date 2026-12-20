@@ -1,0 +1,1432 @@
+{
+  "parts": [
+    [
+      "East talon / square reel / Small natural leather cuff",
+      "East talon / square reel",
+      "wrap",
+      [
+        10.21444,
+        4.83018,
+        7.27
+      ],
+      [
+        12.52444,
+        7.16018,
+        8.75
+      ],
+      22.5,
+      [
+        11.36944,
+        5.99518,
+        8.01
+      ]
+    ],
+    [
+      "East talon / square reel / Dark cuff wider base lining",
+      "East talon / square reel",
+      "iron",
+      [
+        10.34811,
+        5.04461,
+        7.2
+      ],
+      [
+        12.92811,
+        5.67461,
+        8.8
+      ],
+      22.5,
+      [
+        11.63811,
+        5.35961,
+        8
+      ]
+    ],
+    [
+      "East talon / square reel / Copper square reel frame",
+      "East talon / square reel",
+      "copper",
+      [
+        9.76709,
+        5.71506,
+        8.63
+      ],
+      [
+        12.34709,
+        7.70506,
+        9.51
+      ],
+      22.5,
+      [
+        11.05709,
+        6.71006,
+        9.07
+      ]
+    ],
+    [
+      "East talon / square reel / Lower square rim fold",
+      "East talon / square reel",
+      "trim",
+      [
+        10.22564,
+        5.80445,
+        9.41
+      ],
+      [
+        12.47564,
+        6.22445,
+        9.71
+      ],
+      22.5,
+      [
+        11.35064,
+        6.01445,
+        9.56
+      ]
+    ],
+    [
+      "East talon / square reel / Upper square rim fold",
+      "East talon / square reel",
+      "trim",
+      [
+        9.64707,
+        7.28334,
+        9.39
+      ],
+      [
+        11.90707,
+        7.59334,
+        9.72
+      ],
+      22.5,
+      [
+        10.77707,
+        7.43834,
+        9.555
+      ]
+    ],
+    [
+      "East talon / square reel / Reel inset drum shadow",
+      "East talon / square reel",
+      "shadow",
+      [
+        10.24715,
+        6.12502,
+        9.43
+      ],
+      [
+        11.90715,
+        7.35502,
+        9.62
+      ],
+      22.5,
+      [
+        11.07715,
+        6.74002,
+        9.525
+      ]
+    ],
+    [
+      "East talon / square reel / Fine single yellow serving",
+      "East talon / square reel",
+      "thread",
+      [
+        10.59145,
+        6.41179,
+        9.54
+      ],
+      [
+        11.71145,
+        6.76179,
+        9.68
+      ],
+      22.5,
+      [
+        11.15145,
+        6.58679,
+        9.61
+      ]
+    ],
+    [
+      "East talon / square reel / Black hook seat",
+      "East talon / square reel",
+      "iron",
+      [
+        9.96833,
+        6.97978,
+        7.55
+      ],
+      [
+        11.31833,
+        8.35978,
+        8.92
+      ],
+      22.5,
+      [
+        10.64333,
+        7.66978,
+        8.235
+      ]
+    ],
+    [
+      "East talon / square reel / Short heavy hook riser",
+      "East talon / square reel",
+      "iron",
+      [
+        9.63797,
+        7.95444,
+        7.63
+      ],
+      [
+        10.49797,
+        9.77444,
+        8.55
+      ],
+      0,
+      [
+        10.06797,
+        8.86444,
+        8.09
+      ]
+    ],
+    [
+      "East talon / square reel / Cold glint narrow outer spine",
+      "East talon / square reel",
+      "edge",
+      [
+        9.98797,
+        8.27444,
+        8.47
+      ],
+      [
+        10.35797,
+        9.59444,
+        8.68
+      ],
+      0,
+      [
+        10.17297,
+        8.93444,
+        8.575
+      ]
+    ],
+    [
+      "East talon / square reel / Black elbow caps return",
+      "East talon / square reel",
+      "iron",
+      [
+        9.73148,
+        9.53993,
+        7.59
+      ],
+      [
+        10.85148,
+        10.39993,
+        8.54
+      ],
+      45,
+      [
+        10.29148,
+        9.96993,
+        8.065
+      ]
+    ],
+    [
+      "East talon / square reel / Hook triangular profile step",
+      "East talon / square reel",
+      "iron",
+      [
+        10.35432,
+        9.5237,
+        7.7
+      ],
+      [
+        11.16432,
+        10.3837,
+        8.49
+      ],
+      0,
+      [
+        10.75932,
+        9.9537,
+        8.095
+      ]
+    ],
+    [
+      "East talon / square reel / Low inward hook nose",
+      "East talon / square reel",
+      "edge",
+      [
+        10.89376,
+        9.22299,
+        7.78
+      ],
+      [
+        11.42376,
+        10.15299,
+        8.43
+      ],
+      0,
+      [
+        11.15876,
+        9.68799,
+        8.105
+      ]
+    ],
+    [
+      "East talon / square reel / Copper keeper thorn stop",
+      "East talon / square reel",
+      "trim",
+      [
+        9.9259,
+        6.87845,
+        8.66
+      ],
+      [
+        10.4259,
+        7.60845,
+        8.95
+      ],
+      22.5,
+      [
+        10.1759,
+        7.24345,
+        8.805
+      ]
+    ],
+    [
+      "West talon / square reel / Small natural leather cuff",
+      "West talon / square reel",
+      "wrap",
+      [
+        3.8636,
+        4.72737,
+        7.0573
+      ],
+      [
+        6.1505,
+        7.03407,
+        8.5225
+      ],
+      -22.5,
+      [
+        5.00705,
+        5.88072,
+        7.7899
+      ]
+    ],
+    [
+      "West talon / square reel / Dark cuff wider base lining",
+      "West talon / square reel",
+      "iron",
+      [
+        3.46397,
+        4.93967,
+        6.988
+      ],
+      [
+        6.01817,
+        5.56337,
+        8.572
+      ],
+      -22.5,
+      [
+        4.74107,
+        5.25152,
+        7.78
+      ]
+    ],
+    [
+      "West talon / square reel / Copper square reel frame",
+      "West talon / square reel",
+      "copper",
+      [
+        4.03918,
+        5.60341,
+        8.4037
+      ],
+      [
+        6.59338,
+        7.57351,
+        9.2749
+      ],
+      -22.5,
+      [
+        5.31628,
+        6.58846,
+        8.8393
+      ]
+    ],
+    [
+      "West talon / square reel / Lower square rim fold",
+      "West talon / square reel",
+      "trim",
+      [
+        3.91192,
+        5.6919,
+        9.1759
+      ],
+      [
+        6.13942,
+        6.1077,
+        9.4729
+      ],
+      -22.5,
+      [
+        5.02567,
+        5.8998,
+        9.3244
+      ]
+    ],
+    [
+      "West talon / square reel / Upper square rim fold",
+      "West talon / square reel",
+      "trim",
+      [
+        4.4748,
+        7.15601,
+        9.1561
+      ],
+      [
+        6.7122,
+        7.46291,
+        9.4828
+      ],
+      -22.5,
+      [
+        5.5935,
+        7.30946,
+        9.31945
+      ]
+    ],
+    [
+      "West talon / square reel / Reel inset drum shadow",
+      "West talon / square reel",
+      "shadow",
+      [
+        4.47472,
+        6.00927,
+        9.1957
+      ],
+      [
+        6.11812,
+        7.22697,
+        9.3838
+      ],
+      -22.5,
+      [
+        5.29642,
+        6.61812,
+        9.28975
+      ]
+    ],
+    [
+      "West talon / square reel / Fine single yellow serving",
+      "West talon / square reel",
+      "thread",
+      [
+        4.66847,
+        6.29317,
+        9.3046
+      ],
+      [
+        5.77727,
+        6.63967,
+        9.4432
+      ],
+      -22.5,
+      [
+        5.22287,
+        6.46642,
+        9.3739
+      ]
+    ],
+    [
+      "West talon / square reel / Black hook seat",
+      "West talon / square reel",
+      "iron",
+      [
+        5.05766,
+        6.85548,
+        7.3345
+      ],
+      [
+        6.39416,
+        8.22168,
+        8.6908
+      ],
+      -22.5,
+      [
+        5.72591,
+        7.53858,
+        8.01265
+      ]
+    ],
+    [
+      "West talon / square reel / Short heavy hook riser",
+      "West talon / square reel",
+      "iron",
+      [
+        5.86981,
+        7.8204,
+        7.4137
+      ],
+      [
+        6.72121,
+        9.6222,
+        8.3245
+      ],
+      0,
+      [
+        6.29551,
+        8.7213,
+        7.8691
+      ]
+    ],
+    [
+      "West talon / square reel / Cold glint narrow outer spine",
+      "West talon / square reel",
+      "edge",
+      [
+        6.00841,
+        8.1372,
+        8.2453
+      ],
+      [
+        6.37471,
+        9.444,
+        8.4532
+      ],
+      0,
+      [
+        6.19156,
+        8.7906,
+        8.34925
+      ]
+    ],
+    [
+      "West talon / square reel / Black elbow caps return",
+      "West talon / square reel",
+      "iron",
+      [
+        5.51983,
+        9.39003,
+        7.3741
+      ],
+      [
+        6.62863,
+        10.24143,
+        8.3146
+      ],
+      -45,
+      [
+        6.07423,
+        9.81573,
+        7.84435
+      ]
+    ],
+    [
+      "West talon / square reel / Hook triangular profile step",
+      "West talon / square reel",
+      "iron",
+      [
+        5.21012,
+        9.37396,
+        7.483
+      ],
+      [
+        6.01202,
+        10.22536,
+        8.2651
+      ],
+      0,
+      [
+        5.61107,
+        9.79966,
+        7.87405
+      ]
+    ],
+    [
+      "West talon / square reel / Low inward hook nose",
+      "West talon / square reel",
+      "edge",
+      [
+        4.95328,
+        9.07626,
+        7.5622
+      ],
+      [
+        5.47798,
+        9.99696,
+        8.2057
+      ],
+      0,
+      [
+        5.21563,
+        9.53661,
+        7.88395
+      ]
+    ],
+    [
+      "West talon / square reel / Copper keeper thorn stop",
+      "West talon / square reel",
+      "trim",
+      [
+        5.94116,
+        6.75516,
+        8.4334
+      ],
+      [
+        6.43616,
+        7.47786,
+        8.7205
+      ],
+      -22.5,
+      [
+        6.18866,
+        7.11651,
+        8.57695
+      ]
+    ]
+  ],
+  "lhs": [
+    [
+      "West hand talon / Small natural leather cuff",
+      "West hand talon",
+      "wrap",
+      [
+        6.8516,
+        4.7785,
+        7.2773
+      ],
+      [
+        9.1385,
+        7.0852,
+        8.7425
+      ],
+      0,
+      [
+        7.99505,
+        5.93185,
+        8.0099
+      ]
+    ],
+    [
+      "West hand talon / Dark cuff wider base lining",
+      "West hand talon",
+      "iron",
+      [
+        6.713,
+        4.9369,
+        7.208
+      ],
+      [
+        9.2672,
+        5.5606,
+        8.792
+      ],
+      0,
+      [
+        7.9901,
+        5.24875,
+        8
+      ]
+    ],
+    [
+      "West hand talon / Copper square reel frame",
+      "West hand talon",
+      "copper",
+      [
+        6.7328,
+        5.719,
+        8.6237
+      ],
+      [
+        9.287,
+        7.6891,
+        9.4949
+      ],
+      0,
+      [
+        8.0099,
+        6.70405,
+        9.0593
+      ]
+    ],
+    [
+      "West hand talon / Lower square rim fold",
+      "West hand talon",
+      "trim",
+      [
+        6.8912,
+        5.7487,
+        9.3959
+      ],
+      [
+        9.1187,
+        6.1645,
+        9.6929
+      ],
+      0,
+      [
+        8.00495,
+        5.9566,
+        9.5444
+      ]
+    ],
+    [
+      "West hand talon / Upper square rim fold",
+      "West hand talon",
+      "trim",
+      [
+        6.8714,
+        7.3228,
+        9.3761
+      ],
+      [
+        9.1088,
+        7.6297,
+        9.7028
+      ],
+      0,
+      [
+        7.9901,
+        7.47625,
+        9.53945
+      ]
+    ],
+    [
+      "West hand talon / Reel inset drum shadow",
+      "West hand talon",
+      "shadow",
+      [
+        7.1585,
+        6.115,
+        9.4157
+      ],
+      [
+        8.8019,
+        7.3327,
+        9.6038
+      ],
+      0,
+      [
+        7.9802,
+        6.72385,
+        9.50975
+      ]
+    ],
+    [
+      "West hand talon / Fine single yellow serving",
+      "West hand talon",
+      "thread",
+      [
+        7.4159,
+        6.3823,
+        9.5246
+      ],
+      [
+        8.5247,
+        6.7288,
+        9.6632
+      ],
+      0,
+      [
+        7.9703,
+        6.55555,
+        9.5939
+      ]
+    ],
+    [
+      "West hand talon / Black hook seat",
+      "West hand talon",
+      "iron",
+      [
+        7.3565,
+        7.0555,
+        7.5545
+      ],
+      [
+        8.693,
+        8.4217,
+        8.9108
+      ],
+      0,
+      [
+        8.02475,
+        7.7386,
+        8.23265
+      ]
+    ],
+    [
+      "West hand talon / Short heavy hook riser",
+      "West hand talon",
+      "iron",
+      [
+        7.67269,
+        8.14837,
+        7.6337
+      ],
+      [
+        8.52409,
+        9.95017,
+        8.5445
+      ],
+      22.5,
+      [
+        8.09839,
+        9.04927,
+        8.0891
+      ]
+    ],
+    [
+      "West hand talon / Cold glint narrow outer spine",
+      "West hand talon",
+      "edge",
+      [
+        7.79268,
+        8.42012,
+        8.4653
+      ],
+      [
+        8.15898,
+        9.72692,
+        8.6732
+      ],
+      22.5,
+      [
+        7.97583,
+        9.07352,
+        8.56925
+      ]
+    ],
+    [
+      "West hand talon / Black elbow caps return",
+      "West hand talon",
+      "iron",
+      [
+        6.92073,
+        9.55001,
+        7.5941
+      ],
+      [
+        8.02953,
+        10.40141,
+        8.5346
+      ],
+      -22.5,
+      [
+        7.47513,
+        9.97571,
+        8.06435
+      ]
+    ],
+    [
+      "West hand talon / Hook triangular profile step",
+      "West hand talon",
+      "iron",
+      [
+        6.65243,
+        9.35792,
+        7.703
+      ],
+      [
+        7.45433,
+        10.20932,
+        8.4851
+      ],
+      22.5,
+      [
+        7.05338,
+        9.78362,
+        8.09405
+      ]
+    ],
+    [
+      "West hand talon / Low inward hook nose",
+      "West hand talon",
+      "edge",
+      [
+        6.52636,
+        8.92891,
+        7.7822
+      ],
+      [
+        7.05106,
+        9.84961,
+        8.4257
+      ],
+      22.5,
+      [
+        6.78871,
+        9.38926,
+        8.10395
+      ]
+    ],
+    [
+      "West hand talon / Copper keeper thorn stop",
+      "West hand talon",
+      "trim",
+      [
+        8.3663,
+        7.1644,
+        8.6534
+      ],
+      [
+        8.8613,
+        7.8871,
+        8.9405
+      ],
+      0,
+      [
+        8.6138,
+        7.52575,
+        8.79695
+      ]
+    ]
+  ],
+  "rhs": [
+    [
+      "East hand talon / Small natural leather cuff",
+      "East hand talon",
+      "wrap",
+      [
+        6.85,
+        4.75,
+        7.27
+      ],
+      [
+        9.16,
+        7.08,
+        8.75
+      ],
+      0,
+      [
+        8.005,
+        5.915,
+        8.01
+      ]
+    ],
+    [
+      "East hand talon / Dark cuff wider base lining",
+      "East hand talon",
+      "iron",
+      [
+        6.72,
+        4.91,
+        7.2
+      ],
+      [
+        9.3,
+        5.54,
+        8.8
+      ],
+      0,
+      [
+        8.01,
+        5.225,
+        8
+      ]
+    ],
+    [
+      "East hand talon / Copper square reel frame",
+      "East hand talon",
+      "copper",
+      [
+        6.7,
+        5.7,
+        8.63
+      ],
+      [
+        9.28,
+        7.69,
+        9.51
+      ],
+      0,
+      [
+        7.99,
+        6.695,
+        9.07
+      ]
+    ],
+    [
+      "East hand talon / Lower square rim fold",
+      "East hand talon",
+      "trim",
+      [
+        6.87,
+        5.73,
+        9.41
+      ],
+      [
+        9.12,
+        6.15,
+        9.71
+      ],
+      0,
+      [
+        7.995,
+        5.94,
+        9.56
+      ]
+    ],
+    [
+      "East hand talon / Upper square rim fold",
+      "East hand talon",
+      "trim",
+      [
+        6.88,
+        7.32,
+        9.39
+      ],
+      [
+        9.14,
+        7.63,
+        9.72
+      ],
+      0,
+      [
+        8.01,
+        7.475,
+        9.555
+      ]
+    ],
+    [
+      "East hand talon / Reel inset drum shadow",
+      "East hand talon",
+      "shadow",
+      [
+        7.19,
+        6.1,
+        9.43
+      ],
+      [
+        8.85,
+        7.33,
+        9.62
+      ],
+      0,
+      [
+        8.02,
+        6.715,
+        9.525
+      ]
+    ],
+    [
+      "East hand talon / Fine single yellow serving",
+      "East hand talon",
+      "thread",
+      [
+        7.47,
+        6.37,
+        9.54
+      ],
+      [
+        8.59,
+        6.72,
+        9.68
+      ],
+      0,
+      [
+        8.03,
+        6.545,
+        9.61
+      ]
+    ],
+    [
+      "East hand talon / Black hook seat",
+      "East hand talon",
+      "iron",
+      [
+        7.3,
+        7.05,
+        7.55
+      ],
+      [
+        8.65,
+        8.43,
+        8.92
+      ],
+      0,
+      [
+        7.975,
+        7.74,
+        8.235
+      ]
+    ],
+    [
+      "East hand talon / Short heavy hook riser",
+      "East hand talon",
+      "iron",
+      [
+        7.47061,
+        8.15391,
+        7.63
+      ],
+      [
+        8.33061,
+        9.97391,
+        8.55
+      ],
+      -22.5,
+      [
+        7.90061,
+        9.06391,
+        8.09
+      ]
+    ],
+    [
+      "East hand talon / Cold glint narrow outer spine",
+      "East hand talon",
+      "edge",
+      [
+        7.83941,
+        8.4284,
+        8.47
+      ],
+      [
+        8.20941,
+        9.7484,
+        8.68
+      ],
+      -22.5,
+      [
+        8.02441,
+        9.0884,
+        8.575
+      ]
+    ],
+    [
+      "East hand talon / Black elbow caps return",
+      "East hand talon",
+      "iron",
+      [
+        7.97017,
+        9.56971,
+        7.59
+      ],
+      [
+        9.09017,
+        10.42971,
+        8.54
+      ],
+      22.5,
+      [
+        8.53017,
+        9.99971,
+        8.065
+      ]
+    ],
+    [
+      "East hand talon / Hook triangular profile step",
+      "East hand talon",
+      "iron",
+      [
+        8.55118,
+        9.37568,
+        7.7
+      ],
+      [
+        9.36118,
+        10.23568,
+        8.49
+      ],
+      -22.5,
+      [
+        8.95618,
+        9.80568,
+        8.095
+      ]
+    ],
+    [
+      "East hand talon / Low inward hook nose",
+      "East hand talon",
+      "edge",
+      [
+        8.95853,
+        8.94234,
+        7.78
+      ],
+      [
+        9.48853,
+        9.87234,
+        8.43
+      ],
+      -22.5,
+      [
+        9.22353,
+        9.40734,
+        8.105
+      ]
+    ],
+    [
+      "East hand talon / Copper keeper thorn stop",
+      "East hand talon",
+      "trim",
+      [
+        7.13,
+        7.16,
+        8.66
+      ],
+      [
+        7.63,
+        7.89,
+        8.95
+      ],
+      0,
+      [
+        7.38,
+        7.525,
+        8.805
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "wrap": [
+      "#342936",
+      "#4e3e4c",
+      "#6c5260",
+      "#8c6b71",
+      "#ad8c88"
+    ],
+    "iron": [
+      "#202632",
+      "#343b4c",
+      "#4a5265",
+      "#666d83",
+      "#9195a9"
+    ],
+    "edge": [
+      "#3b4358",
+      "#596679",
+      "#758398",
+      "#9ca8b5",
+      "#b6c1cb"
+    ],
+    "copper": [
+      "#4f3948",
+      "#70515b",
+      "#a36955",
+      "#c18a66",
+      "#d5a67e"
+    ],
+    "trim": [
+      "#705060",
+      "#946157",
+      "#b58065",
+      "#d29d77",
+      "#e8ba8a"
+    ],
+    "shadow": [
+      "#332b38",
+      "#453546",
+      "#594357",
+      "#74515e",
+      "#947274"
+    ],
+    "thread": [
+      "#89704f",
+      "#ac9555",
+      "#d4b767",
+      "#f1d17c",
+      "#f5e29e"
+    ]
+  },
+  "atlasPatterns": {
+    "wrap": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "iron": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "copper": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "trim": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "shadow": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "thread": [
+      "23333321",
+      "34433321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        4,
+        7,
+        -3
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1.5
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -28
+      ],
+      [
+        0,
+        2.25,
+        0
+      ],
+      0.66
+    ],
+    "fixed": [
+      [
+        -5,
+        168,
+        5
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1.32
+    ],
+    "firstperson_righthand": [
+      [
+        13,
+        25,
+        -16
+      ],
+      [
+        0.7,
+        1,
+        0.12
+      ],
+      1.07
+    ],
+    "firstperson_lefthand": [
+      [
+        13,
+        -25,
+        16
+      ],
+      [
+        -0.7,
+        1,
+        0.12
+      ],
+      1.07
+    ],
+    "thirdperson_righthand": [
+      [
+        8,
+        17,
+        -10
+      ],
+      [
+        0.25,
+        1.78,
+        0
+      ],
+      0.87
+    ],
+    "thirdperson_lefthand": [
+      [
+        8,
+        -17,
+        10
+      ],
+      [
+        -0.25,
+        1.78,
+        0
+      ],
+      0.87
+    ]
+  },
+  "icon": {
+    "id": "F044",
+    "name": "Spool Talons",
+    "rows": [
+      "................",
+      "...DD......DD...",
+      "..DbD......DbD..",
+      "..DbbD....DbbD..",
+      "...DbD....DbD...",
+      "....DbD..DbD....",
+      "..DdDbD..DbDdD..",
+      "..DKgDD..DDgKD..",
+      ".DKLYvD..DvYLKD.",
+      ".DgYYvD..DvYYgD.",
+      ".DgKKdD..DdKKgD.",
+      "..DDDdd..ddDDD..",
+      "...DdD....DdD...",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3c4253",
+      "b": "727b90",
+      "d": "453845",
+      "K": "a36c55",
+      "L": "d2996b",
+      "g": "745360",
+      "Y": "edc477",
+      "v": "604652"
+    }
+  }
+}

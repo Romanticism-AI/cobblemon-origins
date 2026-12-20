@@ -1,0 +1,112 @@
+{
+  "artHold": "Grounded framing and warm timber structure read, actual east aisle and west descent intact. Old narrow pillars and low ambient gallery lighting remain visual issues.",
+  "byteIdenticalRepeat": true,
+  "canonicalSpawn": [
+    -1176,
+    116,
+    -502
+  ],
+  "groundedFamilies": {
+    "braced stone gallery foot": 135,
+    "framed ice rimevault": 259,
+    "frozen natural flanks": 3730,
+    "real two-pitch gallery roof": 223,
+    "sheltered timber fascia": 10,
+    "snow shelf gallery return": 333,
+    "southerly wind-packed snow": 18,
+    "structural roof beam": 59
+  },
+  "independentLocalNativeProof": {
+    "candidate": "5b24df9d15f2dfc98815f26eb8ee223570221df3861f6a2c38432c53f29233d1",
+    "changedNativePackets": 10,
+    "exactPriorRouteLengths": {
+      "(-1159, 116, -502)": 17,
+      "(-1161, 116, -502)": 15,
+      "(-1190, 116, -486)": 42,
+      "(-1190, 116, -491)": 37,
+      "(-1202, 115, -502)": 26,
+      "(-1236, 112, -502)": 60,
+      "(-1237, 112, -502)": 61
+    },
+    "existingFootPositionsAndShortestDistances": 23500,
+    "nativeClient": false,
+    "nativeStandingEyes": {
+      "(-1159, 116, -502)": {
+        "eyes": [
+          -1158.5,
+          117.62,
+          -501.5
+        ],
+        "visibleAddedVoxels": 182,
+        "visibleTimberVoxels": 45
+      },
+      "(-1176, 116, -502)": {
+        "eyes": [
+          -1175.5,
+          117.62,
+          -501.5
+        ],
+        "visibleAddedVoxels": 97,
+        "visibleTimberVoxels": 52
+      },
+      "(-1190, 116, -486)": {
+        "eyes": [
+          -1189.5,
+          117.62,
+          -485.5
+        ],
+        "visibleAddedVoxels": 194,
+        "visibleTimberVoxels": 160
+      },
+      "(-1190, 116, -491)": {
+        "eyes": [
+          -1189.5,
+          117.62,
+          -490.5
+        ],
+        "visibleAddedVoxels": 240,
+        "visibleTimberVoxels": 156
+      }
+    },
+    "newNativeVoxels": 4767,
+    "protectedSightRays": 6,
+    "unchangedRegions": 54,
+    "wholeFixtureDryVoxels": 14020
+  },
+  "independentSignedProof": {
+    "candidateSha256": "5b24df9d15f2dfc98815f26eb8ee223570221df3861f6a2c38432c53f29233d1",
+    "nativeClient": false,
+    "preservedCampaignDistances": 42,
+    "preservedSignedDestinations": 21
+  },
+  "matchedStockEyeBoardSha256": "37a80aebd113f248361df90d5c4da70293c63805d96daa872d8bfd9a29690967",
+  "nativeClient": false,
+  "nativeVoxelsAdded": 4767,
+  "newAndChangedNativeChunks": 10,
+  "newChunks": 2,
+  "oldDryRoutes": {
+    "(-1159, 116, -502)": 17,
+    "(-1161, 116, -502)": 15,
+    "(-1190, 116, -486)": 42,
+    "(-1202, 115, -502)": 26,
+    "(-1236, 112, -502)": 60,
+    "(-1237, 112, -502)": 61
+  },
+  "oldNativeRegion": "38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40",
+  "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "region": "region/r.-3.-1.mca",
+  "rootedContacts": 263,
+  "runtimeEnabled": false,
+  "sameOldReachableFeetAndDistances": 23500,
+  "schema": "origins/stillwing-rimevault-offline/1",
+  "sha256": "5b24df9d15f2dfc98815f26eb8ee223570221df3861f6a2c38432c53f29233d1",
+  "stockMojangChangedPacketFixture": {
+    "chunks": 10,
+    "nativeDryVoxels": 14020,
+    "sections": 21,
+    "sha256": "2fb1e65c18f9f68c6bbe11146bda3cdc48c4663f0466ba91847d04616e9f6d4b"
+  },
+  "twoFocusedShapeAndClearanceControls": true,
+  "visualApproval": false,
+  "yawDegrees": -90
+}

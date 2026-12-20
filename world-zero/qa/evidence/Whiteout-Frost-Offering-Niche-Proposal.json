@@ -1,0 +1,68 @@
+{
+  "artVoxels": 37,
+  "candidateRegion": "e4baa63086de93ab481fcce8b5bcaa60755229f57c6ba9ec67e4cd6d99caf311",
+  "canonicalArchive": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "canonicalRegion": "32001860b905d79e110b65f1815aa159920bb0128759546e129b70a3544307d5",
+  "eggEntity": false,
+  "geometryApproved": false,
+  "guardian": false,
+  "installed": false,
+  "markedInertTarget": [
+    -614,
+    163,
+    -2253
+  ],
+  "markedMaterial": "blue_ice",
+  "name": "Frost Offering Niche",
+  "nativePlay": false,
+  "newStances": 14,
+  "oldFirstHitViews": 2,
+  "oldStancesReplaced": 20,
+  "originalSolidReplacements": 0,
+  "ownerWitnesses": [
+    {
+      "actualFirstHitRays": 27,
+      "dryFeet": [
+        -611,
+        162,
+        -2254
+      ],
+      "floor": "polished_andesite",
+      "fromGuardianAvoidingOtherSeat": 7,
+      "returnToOldRoadWithMainClosedAvoidingOtherSeat": 199,
+      "role": 1
+    },
+    {
+      "actualFirstHitRays": 27,
+      "dryFeet": [
+        -611,
+        162,
+        -2252
+      ],
+      "floor": "polished_andesite",
+      "fromGuardianAvoidingOtherSeat": 7,
+      "returnToOldRoadWithMainClosedAvoidingOtherSeat": 201,
+      "role": 2
+    }
+  ],
+  "priorReachable": 11017,
+  "priorVisualArchive": "b787ca91ab11a6fddb438ea71f7307d6879ca7fa832988df5cd0a0fdd6e1a6c0",
+  "priorVisualRegion": "f6efcbb6b1f53da375c1259e1b094f356529a84c51b8805ccf5aabf2b5092817",
+  "protectedCells": 1664,
+  "region": "region/r.-2.-5.mca",
+  "resultingReachable": 11011,
+  "reward": false,
+  "schema": "origins/capstone-altar-geometry-proposal/1",
+  "site": "whiteout",
+  "unchangedClosedFrontReturns": {
+    "Crown Perch": 196,
+    "Glacier Register": 111,
+    "Lens Gallery": 148
+  },
+  "unchangedSignedPathSamples": [
+    139,
+    164,
+    30,
+    44
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "geometry": "6b8bf520bcbcfc4f00de21cf991384bf358f2f73eb9f3398bc35fb046edc7661",
+  "mapChanged": false,
+  "nativeSpawnEnabled": false,
+  "proposals": "8d4d00392705b6c5ec36a744bd6d5d3a67281cdde978bec44a9c4141ec31befe",
+  "signedRoutes": {
+    "fullChunks": 16388,
+    "geometry": "6b8bf520bcbcfc4f00de21cf991384bf358f2f73eb9f3398bc35fb046edc7661",
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6679
+  },
+  "sitedCandidates": [
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.099,
+      "bed": [
+        -147,
+        154,
+        1936
+      ],
+      "bedFloor": {
+        "basalt": 9
+      },
+      "dryStepsFromDungeon": {
+        "Ashen Crown": 2022,
+        "Blackglass Hoist": 2005
+      },
+      "dryStepsFromSanctuary": 5967,
+      "family": "F076",
+      "firstVisibleApproach": [
+        -144,
+        155,
+        1940
+      ],
+      "geometryOnly": true,
+      "level": 7,
+      "localReachableStancesWithin10": 220,
+      "nativeClient": false,
+      "niche": "Exposed mineral scree",
+      "progressionDecision": "HOLD: too late/off-route for proposed Lv7",
+      "realm": "Moltres",
+      "retreat": [
+        -144,
+        152,
+        1952
+      ],
+      "retreatDistanceFromBed": 16.401,
+      "retreatFeet": [
+        [
+          -144,
+          155,
+          1940
+        ],
+        [
+          -144,
+          155,
+          1941
+        ],
+        [
+          -144,
+          154,
+          1942
+        ],
+        [
+          -144,
+          154,
+          1943
+        ],
+        [
+          -144,
+          153,
+          1944
+        ],
+        [
+          -144,
+          153,
+          1945
+        ],
+        [
+          -144,
+          152,
+          1946
+        ],
+        [
+          -144,
+          152,
+          1947
+        ],
+        [
+          -144,
+          152,
+          1948
+        ],
+        [
+          -144,
+          153,
+          1949
+        ],
+        [
+          -144,
+          152,
+          1950
+        ],
+        [
+          -144,
+          152,
+          1951
+        ],
+        [
+          -144,
+          152,
+          1952
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 12,
+      "species": "Larvitar",
+      "temperament": "defensive",
+      "visualApproval": false
+    },
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.0,
+      "bed": [
+        -202,
+        133,
+        1929
+      ],
+      "bedFloor": {
+        "terracotta": 6,
+        "tuff": 3
+      },
+      "dryStepsFromDungeon": {
+        "Ashen Crown": 1976,
+        "Blackglass Hoist": 1959
+      },
+      "dryStepsFromSanctuary": 5921,
+      "family": "F072",
+      "firstVisibleApproach": [
+        -198,
+        133,
+        1932
+      ],
+      "geometryOnly": true,
+      "level": 8,
+      "localReachableStancesWithin10": 219,
+      "nativeClient": false,
+      "niche": "Dry eroded gully; burrow construction still absent",
+      "progressionDecision": "HOLD: too late/off-route for proposed Lv8",
+      "realm": "Moltres",
+      "retreat": [
+        -193,
+        135,
+        1940
+      ],
+      "retreatDistanceFromBed": 14.353,
+      "retreatFeet": [
+        [
+          -198,
+          133,
+          1932
+        ],
+        [
+          -197,
+          134,
+          1932
+        ],
+        [
+          -196,
+          134,
+          1932
+        ],
+        [
+          -195,
+          134,
+          1932
+        ],
+        [
+          -194,
+          134,
+          1932
+        ],
+        [
+          -193,
+          134,
+          1932
+        ],
+        [
+          -193,
+          134,
+          1933
+        ],
+        [
+          -193,
+          135,
+          1934
+        ],
+        [
+          -193,
+          135,
+          1935
+        ],
+        [
+          -193,
+          135,
+          1936
+        ],
+        [
+          -193,
+          135,
+          1937
+        ],
+        [
+          -193,
+          135,
+          1938
+        ],
+        [
+          -193,
+          135,
+          1939
+        ],
+        [
+          -193,
+          135,
+          1940
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 13,
+      "species": "Gible",
+      "temperament": "aggressive",
+      "visualApproval": false
+    },
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.099,
+      "bed": [
+        1943,
+        142,
+        -1301
+      ],
+      "bedFloor": {
+        "moss_block": 9
+      },
+      "dryStepsFromDungeon": {
+        "Fulgar Runworks": 2465,
+        "Thunderhead Array": 1884
+      },
+      "dryStepsFromSanctuary": 6497,
+      "family": "F048",
+      "firstVisibleApproach": [
+        1943,
+        143,
+        -1296
+      ],
+      "geometryOnly": true,
+      "level": 7,
+      "localReachableStancesWithin10": 204,
+      "nativeClient": false,
+      "niche": "Existing moss grazing bench",
+      "progressionDecision": "HOLD: too late/off-route for proposed Lv7",
+      "realm": "Zapdos",
+      "retreat": [
+        1944,
+        142,
+        -1285
+      ],
+      "retreatDistanceFromBed": 16.031,
+      "retreatFeet": [
+        [
+          1943,
+          143,
+          -1296
+        ],
+        [
+          1944,
+          143,
+          -1296
+        ],
+        [
+          1944,
+          143,
+          -1295
+        ],
+        [
+          1944,
+          143,
+          -1294
+        ],
+        [
+          1944,
+          143,
+          -1293
+        ],
+        [
+          1944,
+          143,
+          -1292
+        ],
+        [
+          1944,
+          143,
+          -1291
+        ],
+        [
+          1944,
+          144,
+          -1290
+        ],
+        [
+          1944,
+          143,
+          -1289
+        ],
+        [
+          1944,
+          143,
+          -1288
+        ],
+        [
+          1944,
+          142,
+          -1287
+        ],
+        [
+          1944,
+          142,
+          -1286
+        ],
+        [
+          1944,
+          142,
+          -1285
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 12,
+      "species": "Mareep",
+      "temperament": "passive",
+      "visualApproval": false
+    },
+    {
+      "actualSpawnApproved": false,
+      "approachDistance": 5.0,
+      "bed": [
+        1965,
+        149,
+        -1200
+      ],
+      "bedFloor": {
+        "clay": 9
+      },
+      "dryStepsFromDungeon": {
+        "Fulgar Runworks": 2386,
+        "Thunderhead Array": 1805
+      },
+      "dryStepsFromSanctuary": 6418,
+      "family": "F039",
+      "firstVisibleApproach": [
+        1965,
+        149,
+        -1195
+      ],
+      "geometryOnly": true,
+      "level": 7,
+      "localReachableStancesWithin10": 217,
+      "nativeClient": false,
+      "niche": "Clay margin; wetness/cover treatment and live siting still held",
+      "progressionDecision": "HOLD: too late/off-route for proposed Lv7",
+      "realm": "Zapdos",
+      "retreat": [
+        1966,
+        150,
+        -1184
+      ],
+      "retreatDistanceFromBed": 16.062,
+      "retreatFeet": [
+        [
+          1965,
+          149,
+          -1195
+        ],
+        [
+          1966,
+          149,
+          -1195
+        ],
+        [
+          1966,
+          149,
+          -1194
+        ],
+        [
+          1966,
+          149,
+          -1193
+        ],
+        [
+          1966,
+          150,
+          -1192
+        ],
+        [
+          1966,
+          151,
+          -1191
+        ],
+        [
+          1966,
+          151,
+          -1190
+        ],
+        [
+          1966,
+          151,
+          -1189
+        ],
+        [
+          1966,
+          151,
+          -1188
+        ],
+        [
+          1966,
+          151,
+          -1187
+        ],
+        [
+          1966,
+          150,
+          -1186
+        ],
+        [
+          1966,
+          150,
+          -1185
+        ],
+        [
+          1966,
+          150,
+          -1184
+        ]
+      ],
+      "retreatLineOfSightBroken": true,
+      "retreatSteps": 12,
+      "species": "Croagunk",
+      "temperament": "aggressive",
+      "visualApproval": false
+    }
+  ],
+  "visualSurvey": {
+    "boardSHA256": "4310d755be0a532b15a62e2960abd26f167809ccbd226191420727ddd822b6de",
+    "images": {
+      "Croagunk": {
+        "bed": [
+          1965,
+          149,
+          -1200
+        ],
+        "feet": [
+          1965,
+          149,
+          -1195
+        ],
+        "nativeFaces": 11135,
+        "noCreatureRendered": true,
+        "sha256": "d5a6554079581ef246a0753724c2958c8f45a945798056c7717014e384e77497",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "granite": "9bde1239e00c17b0d2842a941cda606c395039f59ec351ec8866a27e77ee7f8b",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "Gible": {
+        "bed": [
+          -202,
+          133,
+          1929
+        ],
+        "feet": [
+          -198,
+          133,
+          1932
+        ],
+        "nativeFaces": 9745,
+        "noCreatureRendered": true,
+        "sha256": "2e7c629e54b158d7cf9dd25168111848e6e26fda1582bedf0b2ebcf9a1a24bd3",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "deepslate": "b4c5e7f5538608a371fd4c1f6b398e4b76f723702d10144432636a85a1a61832",
+          "deepslate_top": "920bdd201cfe0caef83c9ed483b705998feeaab6ff9ee9260e08a3a86260ff81",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "Larvitar": {
+        "bed": [
+          -147,
+          154,
+          1936
+        ],
+        "feet": [
+          -144,
+          155,
+          1940
+        ],
+        "nativeFaces": 9748,
+        "noCreatureRendered": true,
+        "sha256": "8e99bb72704feba07375b8589901988da856286232f8e8c5278bdf5655f6c77d",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+          "deepslate": "b4c5e7f5538608a371fd4c1f6b398e4b76f723702d10144432636a85a1a61832",
+          "deepslate_top": "920bdd201cfe0caef83c9ed483b705998feeaab6ff9ee9260e08a3a86260ff81",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "Mareep": {
+        "bed": [
+          1943,
+          142,
+          -1301
+        ],
+        "feet": [
+          1943,
+          143,
+          -1296
+        ],
+        "nativeFaces": 10389,
+        "noCreatureRendered": true,
+        "sha256": "d59f93592c9a24134edde694f94c4ca8d99ebe6d1439a7a92e68337781110997",
+        "stockTextures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false
+  }
+}

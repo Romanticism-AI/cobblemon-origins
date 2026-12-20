@@ -1,0 +1,15 @@
+# Owned gear handover — standalone OFF source
+
+The ten-slot ledger prevents simultaneously binding one active serial, but releasing the old equipment slot did not persist who later owned that serial. In the predecessor a stale old-owner read after a transfer could become a fresh binding once the recipient's slot was again clear. This is a stale trusted-source test, not evidence that ordinary players can forge native custody. It must not be solved by allowing both owners to use the same item or by deriving ownership from a display name.
+
+The add-on opens the same SQLite ledger but remains unregistered. It tracks only serials with a separate exact durable native genesis receipt and no active equipment binding. It never adopts arbitrary pre-existing inventory, mints a serial, takes gear from a player, makes it equipable or pays anyone. Physical handover is a gift of exactly one already-issued item; market prices, Gold and the separate two-way gathering-goods barter are unchanged. Either account may belong to any canonical realm, but both have distinct authenticated sessions in the same checked world. Receiver class, Bond and affinity remain rules of their eventual equip, not of this transfer.
+
+- Both players consent to the same immutable transfer terms, same source serial/owner/current title epoch, exact source and independently vacant destination slot, and their own native inventory snapshot revision. Clear the sender's binding through existing generation-scoped unequip first; no auto-removal.
+- A SQLite transaction records one transfer, pins that serial and reserves both account inventory seats. A trigger blocks stale, wrong-owner or unsettled managed serials even if another connection uses the old ten-slot insert API. Only a not-yet-dispatched offer can expire and safely unpin; an unknown dispatched offer cannot be released or redelivered after restart.
+- A single independently durable **joint** native result must prove exact removal and destination insertion, both prior native slot maps and changed revisions, same serial/static item definition and an advanced custody epoch. A matching current native item still needs the correct full issuance fingerprint. Each historic proof is retained; transferring the exact serial back to a former owner must yield a **new** native fingerprint, not restore an older player save. The native host would need to encode a custody epoch (or other immutable transfer receipt identity) into the true admitted stack fingerprint. The current v1 prototype codec and live inventory do not implement that writer. Two independent player saves, ambiguous sessions, claimed empty slots, or an old proof cannot substitute.
+
+This is a domain/SQLite prototype, not a game claim or trade receipt authority. Fixtures use authenticated-shaped source doubles only to test the durable boundary; no client, native inventory writer, minting, inventory movement, stats, or atomic live game save is included.
+
+```sh
+python3 -B -m unittest discover -s world-zero/equipment -p test_native_title_handover.py -v
+```

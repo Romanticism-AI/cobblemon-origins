@@ -53,3 +53,63 @@ does not grant a reward: Level 10 still requires the separate egg ritual
 and each eligible participant needs a verified personal return. Tests use
 fixtures only; no callback activation or authenticated Cobblemon behavior
 has been validated by this path.
+
+## Exact registered start admission
+
+For the pinned release, the start handler stores the exact battle in
+Cobblemon's registry before emitting `BATTLE_STARTED_POST`. The relay now
+requires that registered object at the start as well as at the terminal
+event. A duplicate or absent registry entry cannot acquire a lease. The
+event carries the exact native wild creature and world into the private
+admission check, where they must be reference-identical to the server's
+current guardian and world. A matching UUID alone cannot authorize an old
+actor entity.
+
+The late private source is initialized only by this verified start, not a
+lookup or terminal retry. Its current canonical role/roster scope and
+online-authentication filter must pass before an accepted source can be
+frozen. Missing input, wrong realm, replaced native entity/world, foreign
+actor, or failed authentication leave it unbound. For this receipt
+authority, the starting actor roster must equal the original enrolled
+roster, which the existing signed receipt handoff already required on
+completion. No new authenticated issuer or group scoring path exists.
+
+`python3 -B verify_guardian_start_abi.py --cobblemon /path/to/pinned-cobblemon.jar`
+inspects class files using JDK 21 without opening the game. The fixture
+reproduced a bare lookup opening the binding source before any native
+start on the prior version. Regression tests also hold a late source
+unbound until all conditions pass. The receipt encoding, previous
+progression, mode flags, authored rooms, reward policies and V6 review
+artifact are unchanged. No native player or gameplay was launched.
+
+## Exact showdown victory confirmation after native close
+
+The terminal signal alone is insufficient. In the exact pinned release,
+the native `WinInstruction` selects the real winner/loser actors and calls
+`end()`. Cobblemon emits `BATTLE_ENDED` while the battle is registered, then
+closes the registry entry, then publishes the authoritative
+`BATTLE_VICTORY` instruction result from the same battle. No registry
+lookup is presumed to succeed after close.
+
+An independently qualified native **defeat candidate** from registered
+`BATTLE_ENDED` is held in memory for only the immediate subsequent
+`BATTLE_VICTORY`. It carries the exact battle and complete frozen actor
+roster, and the original proof time; it does not create a receipt.
+Only the first exact post-close event may consume it, before the short
+two-second admission window expires. At that point the real event and
+original battle must still show the identical winner and loser objects,
+not a smaller valid-looking subset. Native player/session, authority,
+wild PvW and noncapture conditions still apply. Same-UUID different
+objects or an event emitted before the registry closes cannot consume
+the valid candidate. A changed roster, revoked owner, expired state or
+capture consumes the exact candidate without progress. The pending-only
+stage introduces no durable reward, ticket, clear tag or egg claim.
+
+`verify_guardian_terminal_abi.py` reads the pinned Cobblemon class bytecode
+with JDK 21. `test_guardian_terminal_events.py` exercises the real private
+dispatch and reflection path with separate offline Java ABI fixtures.
+Prior source failed the assertion that the registered End cannot mint a
+receipt without the native showdown attestation. These tests do not
+load Minecraft, run an actual Cobblemon battle, or create an
+authenticated player's record. Legacy receipt fixture bytes are
+unchanged and no approved species, pack or V6 handoff changes.

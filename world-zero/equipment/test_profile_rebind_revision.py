@@ -3,7 +3,7 @@ from dataclasses import replace
 from uuid import uuid4
 from unittest.mock import patch
 
-from private_slots import ProfileSlot
+from private_slots import ProfileSlot, Refused
 from test_private_slots import SlotFixture
 
 
@@ -27,7 +27,7 @@ class RebindObservation(SlotFixture):
             flipped = True
             old = eligibility(item)
             self.assertEqual(old, proof_a)
-            self.assertEqual(writer.unequip(self.a,'ring_1',a.instance,uuid4()),'applied')
+            self.assertEqual(self.remove_active(writer,self.a,'ring_1',a.instance,uuid4()),'applied')
             self.auth.proofs[a.instance] = proof_b
             self.assertEqual(writer.equip(self.a,'ring_1',a.instance,uuid4()),'applied')
             self.auth.proofs.pop(a.instance)
@@ -61,7 +61,7 @@ class RebindObservation(SlotFixture):
             if instance==a.instance and not moved:
                 moved=True
                 writer.equip(self.a,'shield',shield.instance,uuid4())
-                writer.unequip(self.a,'shield',shield.instance,uuid4())
+                self.remove_active(writer,self.a,'shield',shield.instance,uuid4())
             return lookup(owner,instance)
         with patch.object(self.auth,'owned_item',side_effect=authority):
             rows={r.slot:r for r in reader.validated_profile(self.a)}
@@ -79,6 +79,11 @@ class RebindObservation(SlotFixture):
         self.assertEqual(reader.snapshot(self.a)[0].instance,a.instance)
         self.assertEqual(reader.validated_profile(self.a)[5],ProfileSlot('ring_1','unavailable'))
         self.assertEqual(reader.validated_profile(self.a)[6].binding.instance,b.instance)
-        reader.unequip(self.a,'ring_1',a.instance,uuid4())
-        reader.equip(self.a,'ring_1',a.instance,uuid4())
-        self.assertEqual(reader.validated_profile(self.a)[5].binding.instance,a.instance)
+        self.assertIsNone(reader.equipped_generation(self.a,'ring_1'))
+        with self.assertRaisesRegex(Refused,'generation'):
+            reader.unequip(self.a,'ring_1',a.instance,uuid4())
+        self.assertEqual(reader.validated_profile(self.a)[5].status,'unavailable')
+        # The distinct legitimately logged binding can be removed and re-equipped.
+        self.remove_active(reader,self.a,'ring_2',b.instance,uuid4())
+        reader.equip(self.a,'ring_2',b.instance,uuid4())
+        self.assertEqual(reader.validated_profile(self.a)[6].binding.instance,b.instance)
