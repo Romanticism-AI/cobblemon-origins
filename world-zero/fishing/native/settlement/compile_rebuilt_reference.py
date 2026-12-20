@@ -158,7 +158,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             test_cp=os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath)))
             tested={}
             for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
-                            'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest'):
+                            'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest',
+                            'HunterSessionScopeTest','PrivateHunterSessionObserverClosedTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
             lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
@@ -171,11 +172,24 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if lifecycle_bytecode.count('Event.register:')!=7 or any(x in lifecycle_bytecode for x in
                 ('onInitialize','ServerPlayConnectionEvents.JOIN','registerGlobalReceiver','executeCommand','giveItem')):
                 raise ValueError('unexpected implicit or externally accessible Hunter registration')
+            observer='origins.partybond.root.PrivateHunterSessionObserver'
+            observer_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(out),observer,observer+'$Operator'],text=True,timeout=20)
+            for symbol in ('field_45013','class_2535.method_10758:()Z','class_2535.method_10771:()Z',
+                           'class_2535.method_10756:()Z','InetAddress.isLoopbackAddress','class_3222.method_45163',
+                           'class_7822.method_51466:()Z','ReviewedDeployment.current','method_14602','method_14587',
+                           'method_43500','HunterSessionScope.optIn','HunterSessionScope.current'):
+                if symbol not in observer_bytecode:raise ValueError('missing native Hunter session witness '+symbol)
+            if any(x in observer_bytecode for x in ('onInitialize','ServerPlayConnectionEvents','Event.register',
+                'registerGlobalReceiver','Field.set:','class_3222.method_46364','executeCommand')):
+                raise ValueError('Hunter observer must not register or write login/commands')
             hunter={'typedHunterIngressClassSha256':sha((out/'origins/partybond/root/NativeHunterDamageIngress.class').read_bytes()),
                     'typedHunterFabricEventModuleSha256':sha(hunter_module.read_bytes()),
                     'typedHunterLifecycleClassSha256':sha((out/'origins/partybond/root/PrivateHunterDamageHost.class').read_bytes()),
                     'typedHunterDecisions':tested,'nativeDamageCallbackRegistered':False,'realAdmittedHunterHitObserved':False,
-                    'explicitPrivateLifecycleCompileOnly':True,'realPrivateAdmissionProviderPresent':False}
+                    'typedHunterSessionObserverClassSha256':sha((out/'origins/partybond/root/PrivateHunterSessionObserver.class').read_bytes()),
+                    'explicitPrivateLifecycleCompileOnly':True,'nativeAdmissionObserverCompileOnly':True,
+                    'independentDeploymentAuthorityProvisioned':False,'nativePrivateSessionObserved':False}
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

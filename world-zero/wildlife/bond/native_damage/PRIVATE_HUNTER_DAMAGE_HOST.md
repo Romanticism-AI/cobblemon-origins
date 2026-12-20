@@ -3,7 +3,8 @@
 This companion to the [raw Hunter ingress](HUNTER_DIRECT_INGRESS.md)
 supplies an explicit server-thread arm boundary, not an initializer,
 command, login hook, packet handler or automatic population loader.
-No independent native admission provider is installed by this source.
+The [native session observer](PRIVATE_HUNTER_SESSION_OBSERVER.md) can supply
+strict current admission, but it is not provisioned or installed.
 
 The supervisor must provide both an independent current admission
 observer and the existing trusted Hunter attack host. The admission

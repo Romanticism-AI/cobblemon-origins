@@ -75,3 +75,19 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   the caster's mitigation. Player, boss, ally, immune, blocked or stale
   targets refuse; no group protection, mind control or invented coefficient.
   Exact scope, target identity, cooldown, expiry and ambiguous sink tests passed.
+
+- **F001 Geodude / Sturdy:** pending exact ordinary hostile PvE lethal
+  loss, final post-mitigation native HP prediction and no already present
+  death protection. Save leaves precisely two native HP (one Minecraft
+  heart), not a revive, heal, broad cancellation, or invulnerability.
+  Exact encounter fence, provisional Guardian scope, independent
+  same-action observations and uncertain sink refusal tested. Cooldown
+  is an injected private candidate; no native final-loss writer.
+- **F003 Magikarp / Desperate Fighter:** exactly one scoped pending direct
+  Warrior PvE offense under active owned Water Magikarp, with true
+  current HP/max HP from two equal independent observations of the same
+  living incarnation. Low-life threshold and cooldown are injected
+  private parameters; no extra damage coefficient, equipment mutation,
+  healing, or unapproved skill identity. Wrong root/affinity/role,
+  indirect/PvP, stale health, replay, cooldown, uncertain settlement
+  deny. No native callback yet.

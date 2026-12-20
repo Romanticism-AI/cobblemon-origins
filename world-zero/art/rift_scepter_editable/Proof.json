@@ -1,0 +1,39 @@
+{
+  "legalElementAngles": [
+    -22.5,
+    0,
+    22.5,
+    45
+  ],
+  "componentCuboids": [
+    25,
+    5
+  ],
+  "nearApertureWitnessPoints": 27,
+  "rearApertureWitnessPoints": 27,
+  "crownOpeningWitnessPoints": 27,
+  "workingSpatialAnchorVerified": false,
+  "schema": "origins/rift-scepter-java-review/1",
+  "mounted": false,
+  "gameIssued": false,
+  "nativeClientVerified": false,
+  "javaParserVerified": false,
+  "atlasRGB": "b151ea454e586e8709fb32f90cf32de22ae216916cad94820f2b2529b4890d9e",
+  "spriteRGBA": "ce594c347e6f1ae9991fde8fe12e8450224442bd2018daba911b422aa28765b4",
+  "alphaComponent32": [
+    240,
+    26
+  ],
+  "alphaComponent16Nearest": [
+    59,
+    5
+  ],
+  "spriteBox": [
+    2,
+    2,
+    31,
+    31
+  ],
+  "uvIdentity": "180 UVs and exact element z rotations/pivot coordinates roundtripped Java↔Blockbench; Java UVs equal corresponding BB atlas UV/4.",
+  "nativeBlockbenchUi": false
+}
