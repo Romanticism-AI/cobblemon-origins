@@ -1,0 +1,45 @@
+name: ORIGINS fishing compile reference
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/fishing/native/**'
+      - '.github/workflows/origins-fishing-reference.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-fishing-reference-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  closed-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile closed V2 reference and exercise its refusal checks without a server
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/origins-fishing-inputs"
+          scope=world-zero/fishing/native/settlement
+          python3 -B "$scope/stage_rebuilt_reference.py" "$base"
+          python3 -B "$scope/compile_rebuilt_reference.py" \
+            --mojang "$base/mojang.jar" --loader "$base/loader.jar" \
+            --intermediary "$base/intermediary.jar" --fabric "$base/fabric.jar" \
+            --cobblemon "$base/cobblemon.jar" --loader-libs "$base/loader-libs" \
+            | tee "$RUNNER_TEMP/Meltwater-Fabric-Compile.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Meltwater-compile-receipt-no-runtime
+          path: ${{ runner.temp }}/Meltwater-Fabric-Compile.json
+          retention-days: 14
+          if-no-files-found: error

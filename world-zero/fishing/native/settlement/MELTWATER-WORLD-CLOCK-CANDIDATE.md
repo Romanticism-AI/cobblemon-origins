@@ -42,3 +42,9 @@ Use `compile_rebuilt_reference.py --help` to repeat the typed reference
 check from local copies of the release artifacts and Fabric Loader's
 checksum-pinned common dependencies. The tool remaps only in a temporary
 directory; it never invokes a server entry point or writes an EULA.
+
+
+The dedicated GitHub Actions compile check runs when the fishing native code
+changes, or by manual dispatch. It stages public dependencies by exact
+checksum, verifies the closed-refusal test, and uploads only its JSON receipt.
+It never installs the game server or sends a player into a world.
