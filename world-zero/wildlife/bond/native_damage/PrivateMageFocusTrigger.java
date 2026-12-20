@@ -122,7 +122,9 @@ public final class PrivateMageFocusTrigger {
         working=true;
         try{
             int t=s.method_3780();
-            if(!valid()||pending!=null)return;
+            if(!valid()||!SLOT.owns(this)||s.method_3780()!=t||pending!=null)return;
+            var ledger=PrivateMageFocusPracticeWriter.exactLedger(b);
+            if(ledger==null)return;
             var nativeRead=board.method_55430(p,trigger);
             boolean requestExists=nativeRead!=null&&nativeRead.method_1131()&&nativeRead.method_55397()==1;
             // Lock/reset existing row only. The Mixin is the receipt; a forged score or unobserved /trigger add cannot cast.
@@ -131,8 +133,9 @@ public final class PrivateMageFocusTrigger {
                 value,returned,nativeRead.method_1131(),true,true,t),cooldown(),true);
             if(ordinal<0)return;
             var input=board.method_1180(p,trigger);input.method_55418();input.method_55410(0);
-            if(cooldown()!=0||!valid()||!SLOT.owns(this))return;
-            pendingTick=t;pending=new Intent(new Object(),b.session(),b.audit(),ordinal,t,true,true);
+            if(cooldown()!=0||!valid()||!SLOT.owns(this)||s.method_3780()!=t
+               ||!ledger.equals(PrivateMageFocusPracticeWriter.exactLedger(b)))return;
+            pendingTick=t;pending=new Intent(new Object(),b.session(),b.audit(),ordinal,t,ledger,true,true);
         }catch(RuntimeException|LinkageError denied){retire(SLOT.retire(this));}
         finally{working=false;}
     }
@@ -143,7 +146,8 @@ public final class PrivateMageFocusTrigger {
             var c=owner;
             if(c==null||!SLOT.owns(c)||!c.binding.same(b)||!c.valid())return null;
             var cast=c.pending;
-            return cast!=null&&cast.tick()==t&&c.pendingTick==t&&c.cooldown()==0?cast:null;
+            return SLOT.owns(c)&&cast!=null&&cast.tick()==t&&c.pendingTick==t&&c.cooldown()==0
+                &&cast.matches(b.session(),b.audit(),t,PrivateMageFocusPracticeWriter.exactLedger(b))?cast:null;
         }
         @Override public void acknowledged(PrivateMageFocusPracticeWriter.Binding b,Intent former,Status result){
             var c=owner;
@@ -157,7 +161,7 @@ public final class PrivateMageFocusTrigger {
         var b=binding;var s=b.s();if(working||validating||!s.method_18854())return;
         working=true;
         try{
-            if(!valid()){retire(SLOT.retire(this));return;}
+            if(!valid()||!SLOT.owns(this)){retire(SLOT.retire(this));return;}
             int t=s.method_3780();
             if(pending!=null&&pending.tick()<t)pending=null;
             int old=cooldown();

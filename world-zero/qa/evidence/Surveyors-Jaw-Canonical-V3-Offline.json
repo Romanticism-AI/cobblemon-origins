@@ -1,0 +1,35 @@
+{
+  "scope": "Unbound exact F085 candidate. Preserve earlier crescent explicitly held (concept mismatch, no stake) and old original bytes. No slot or selector activation or native client claim.",
+  "baseSourcePath": "world-zero/art/surveyors_jaw/manual_source.json",
+  "baseSourceSHA256": "4930fefdf8e38e9742e684d316853f92c7bbb5d71b213179b8a10da4fa914fa0",
+  "observation": "Two distinct angled contact shoes physically grasp a square dark-gold stem. Side visibility checks and authored both hands. In 16px mock still can be mistaken for clamp or ornamental bolt. Original icon unchanged; alternative matching 32 source is a separate inventory study.",
+  "proof": {
+    "componentCuboids": [
+      24
+    ],
+    "squareStakeCrossSection": 1.79,
+    "independentContacts": 2,
+    "openSideWitnessPoints": 36,
+    "workingWideStakesVerified": false,
+    "schema": "origins/surveyors-jaw-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "93e50d372ac593eb545153ac424c591d4e5bdf82b2f551fb19d4d4f80f6f2ec2",
+    "spriteRGBA": "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6",
+    "uvFacesVerified": 144,
+    "modelJsonSha256": "b063874cb3901b8b882a52593ec619e9429a31a3d29d2d09f4cba70554ca03cc"
+  },
+  "reviewFiles": [
+    "world-zero/art/surveyors_jaw_held_v3/manual_source.json",
+    "world-zero/art/surveyors_jaw_held_v3/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": "b063874cb3901b8b882a52593ec619e9429a31a3d29d2d09f4cba70554ca03cc",
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened"
+  }
+}

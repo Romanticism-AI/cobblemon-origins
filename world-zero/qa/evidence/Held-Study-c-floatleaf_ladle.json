@@ -25,6 +25,9 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "floatleaf_ladle.json"
+    ]
   }
 }

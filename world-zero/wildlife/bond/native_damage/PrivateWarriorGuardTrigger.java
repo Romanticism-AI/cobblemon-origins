@@ -65,8 +65,8 @@ public final class PrivateWarriorGuardTrigger {
                 ||b.tick()!=t||!b.lease().valid()||b.deployment()==null||b.deployment().equals(new UUID(0,0))||c==null
                 ||c.method_1116()!=class_274.field_1468||board.method_1170(TRIGGER)!=null
                 ||!FrostpineGuardCourt.nativeCourt(w,p,anchor)||!a.approvesInstalledTrigger(b,t)
-                ||PrivateWarriorBracedGuardWriter.exactBranchALevel(s,p)==0)return null;
-            created=board.method_1168(TRIGGER,class_274.field_1462,class_2561.method_43470("Private Braced Guard"),
+                ||PrivateWarriorBracedGuardWriter.exactBranch(s,p)==null)return null;
+            created=board.method_1168(TRIGGER,class_274.field_1462,class_2561.method_43470("Private Front Guard"),
                                     class_274.class_275.field_1472,false,null);
             candidate=new PrivateWarriorGuardTrigger(a,b,board,created,c);
             candidate.writer=nativeWriter;staging.owner=candidate;
@@ -100,7 +100,7 @@ public final class PrivateWarriorGuardTrigger {
                 &&b.actor().field_13987==b.handler()&&b.actor().method_5805()&&!b.actor().method_31481()
                 &&s.method_3760().method_14602(b.actor().method_5667())==b.actor()
                 &&FrostpineGuardCourt.nativeCourt(b.world(),b.actor(),b.exactPracticeAnchor())
-                &&PrivateWarriorBracedGuardWriter.exactBranchALevel(s,b.actor())>0
+                &&PrivateWarriorBracedGuardWriter.exactBranch(s,b.actor())!=null
                 &&s.method_3780()==t&&board.method_1170(TRIGGER)==trigger&&board.method_1170(COOLDOWN)==cooldown;
         }catch(RuntimeException|LinkageError denied){return false;}
         finally{validating=false;}
@@ -123,21 +123,22 @@ public final class PrivateWarriorGuardTrigger {
         working=true;
         try{
             int t=s.method_3780();
-            if(!valid()||pending!=null)return;
-            int level=PrivateWarriorBracedGuardWriter.exactBranchALevel(s,p);
+            if(!valid()||!SLOT.owns(this)||pending!=null||s.method_3780()!=t)return;
+            var branch=PrivateWarriorBracedGuardWriter.exactBranch(s,p);
             var nativeRead=board.method_55430(p,trigger);
             boolean requestExists=nativeRead!=null&&nativeRead.method_1131()&&nativeRead.method_55397()==1;
             // Lock/reset existing row only. The Mixin is the receipt; a forged score or unobserved /trigger add cannot cast.
-            if(!requestExists||level<=0)return;
+            if(!requestExists||branch==null)return;
             long ordinal=window.accept(new WarriorGuardInputWindow.Request(board,trigger,context.method_9228(),p,b.world(),b.session(),
                 value,returned,nativeRead.method_1131(),true,true,t),cooldown(),true);
             if(ordinal<0)return;
             var input=board.method_1180(p,trigger);input.method_55418();input.method_55410(0);
-            // Durably retain the original canonical 180t countdown; old drill/talent writers are proved dormant.
+            // Retain the original canonical 180t countdown; old drill/talent writers are proved dormant.
+            if(!SLOT.owns(this)||board.method_1170(COOLDOWN)!=cooldown||cooldown()!=0)return;
             var cd=board.method_1180(p,cooldown);cd.method_55410(ORIGINAL_RECOVERY_TICKS);
-            if(cooldown()!=ORIGINAL_RECOVERY_TICKS||!valid()||!SLOT.owns(this))return;
+            if(cooldown()!=ORIGINAL_RECOVERY_TICKS||!valid()||!SLOT.owns(this)||!branch.equals(PrivateWarriorBracedGuardWriter.exactBranch(s,p)))return;
             pending=new Cast(b.world(),p,b.handler(),b.session(),b.authorization(),new Object(),ordinal,t,
-                             1,level,1,ORIGINAL_RECOVERY_TICKS,true,true);
+                             1,branch.level(),branch.choice(),ORIGINAL_RECOVERY_TICKS,true,true);
         }catch(RuntimeException|LinkageError denied){retire(SLOT.retire(this));}
         finally{working=false;}
     }
@@ -148,12 +149,30 @@ public final class PrivateWarriorGuardTrigger {
             var c=owner;
             if(c==null||!SLOT.owns(c)||!c.binding.same(b)||!c.valid())return null;
             var cast=c.pending;
-            return cast!=null&&cast.tick()==t&&c.cooldown()==ORIGINAL_RECOVERY_TICKS?cast:null;
+            return SLOT.owns(c)&&cast!=null&&cast.tick()==t&&c.cooldown()==ORIGINAL_RECOVERY_TICKS?cast:null;
         }
         @Override public void acknowledged(PrivateWarriorBracedGuardWriter.Binding b,Cast former,Result result){
             var c=owner;
-            if(c!=null&&c.binding.same(b)&&c.pending==former)c.pending=null;
+            if(c!=null&&c.binding.same(b))c.settleRecovery(former,result);
         }
+    }
+    private void settleRecovery(Cast former,Result result){
+        var b=binding;var s=b.server();
+        if(working||validating||closed||former==null||pending!=former||!s.method_18854()||!SLOT.owns(this))return;
+        working=true;
+        try{
+            // Clear before a second authority consultation, so an observer or stale result cannot shorten twice.
+            pending=null;
+            int next=after(former,result);
+            if(next==ORIGINAL_RECOVERY_TICKS)return;
+            if(former.tick()!=s.method_3780()||!valid()||!SLOT.owns(this)||cooldown()!=ORIGINAL_RECOVERY_TICKS
+               ||s.method_3780()!=former.tick())return;
+            var branch=PrivateWarriorBracedGuardWriter.exactBranch(s,b.actor());
+            if(branch==null||branch.level()!=former.level()||branch.choice()!=former.choice())return;
+            board.method_1180(b.actor(),cooldown).method_55410(next);
+            if(cooldown()!=next)retire(SLOT.retire(this));
+        }catch(RuntimeException|LinkageError denied){retire(SLOT.retire(this));}
+        finally{working=false;}
     }
     private static void end(MinecraftServer s){
         var c=SLOT.owner();if(c!=null&&c.binding.server()==s)c.tick();
@@ -162,7 +181,7 @@ public final class PrivateWarriorGuardTrigger {
         var b=binding;var s=b.server();if(working||validating||!s.method_18854())return;
         working=true;
         try{
-            if(!valid()){retire(SLOT.retire(this));return;}
+            if(!valid()||!SLOT.owns(this)){retire(SLOT.retire(this));return;}
             int t=s.method_3780();
             if(pending!=null&&pending.tick()<t)pending=null;
             int old=cooldown();

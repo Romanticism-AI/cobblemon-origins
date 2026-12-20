@@ -1,0 +1,36 @@
+{
+  "reviewOnly": true,
+  "nativeClientVerified": false,
+  "items": [
+    {
+      "id": "F034",
+      "name": "Lode Slider",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "a4293ff419fb93df4caddb1920215c60cf0031aa348673e6e76ee7e47f4ef12a",
+      "mounted": false
+    },
+    {
+      "id": "F021",
+      "name": "Hinged Spike Rail",
+      "size": [
+        16,
+        16
+      ],
+      "rgbaSha256": "eca8b73c2bcb995052756dc6af182ff87df40a0ec2d32ca59919a64ef851fc0c",
+      "mounted": false
+    },
+    {
+      "id": "F085",
+      "name": "Surveyor's Jaw",
+      "size": [
+        32,
+        32
+      ],
+      "rgbaSha256": "0c3405e73a5b4580e57aa80f767ad1423e4b4097c7141862c2113d63eecf79cc",
+      "mounted": false
+    }
+  ]
+}

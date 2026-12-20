@@ -1,0 +1,34 @@
+{
+  "scope": "Canonical shape clarification, unbound. Original inventory icons byte-identical; handcrafted alternate 16/32 art review is separate. No native client mount or proof.",
+  "baseSourcePath": "world-zero/art/silt_gill_censer/manual_source.json",
+  "baseSourceSHA256": "3d9fac05e43454b0885df6a023d5c6fd8af5875ec950e9c75f84e5d9ced4758e",
+  "observation": "Original already had four recesses on the near face, moss and one eye; no identity mismatch. The revised low body extends the four-discernible-slot motif to both faces, adds a stepped moss lip, and makes the short two-axis suspension eye readable. Exact narrow 16-pixel projections still cannot prove vent count.",
+  "proof": {
+    "componentCuboids": [
+      31
+    ],
+    "frontOpenGillPoints": 36,
+    "backOpenGillPoints": 36,
+    "shortChainEyeWitnessPoints": 27,
+    "workingSoftPlumeVerified": false,
+    "schema": "origins/silt-gill-censer-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "ab983bc37ee106550436760f4b4dc21756ad8bfc41837bd21a8bf21457249f8d",
+    "spriteRGBA": "be64783df2837c9b5ee02ad5b4d15a4f2dc3a03be5f47a09d12340e31ae280d0",
+    "uvFacesVerified": 186
+  },
+  "reviewFiles": [
+    "world-zero/art/silt_gill_censer_held_v2/manual_source.json",
+    "world-zero/art/silt_gill_censer_held_v2/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": "efcc7de65a2b5b12d380a4d7a427b1312e90607b66eb126c7c4023d4bc4ccddc",
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": "Official 1.21.1 client model parser: 31 elements, angle and extent negatives; no GPU or client opened"
+  }
+}

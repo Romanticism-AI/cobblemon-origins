@@ -72,7 +72,7 @@ class RewardMailbox(unittest.TestCase):
         self.assertEqual(self.exit(run,'A',15),'return-witnessed')
         self.assertEqual(self.exit(run,'B',16),'complete')
         lease=self.s.claim(16,20)
-        self.assertEqual(lease[2],'A')
+        self.assertEqual(lease.player,'A')
         unsigned=Mailbox(self.s,{},fixture=True)
         self.assertEqual(unsigned.dispatch(16),())
         inbox=Mailbox(self.s,STARTER,fixture=True)

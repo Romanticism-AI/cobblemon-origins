@@ -59,7 +59,7 @@ public final class NativeCaptureInspection implements AutoCloseable {
     private final Class<?> event,pokemon,party,pc,nativePlayer,nativeBall;
     private final PrivateCaptureScope scope;
     private final SignedPopulationCaptureExclusion exclusion;
-    private final Method getParty, getPC, unsubscribe;
+    private final Method getParty, getPC, unsubscribe, consumeDebit;
     private final Object storage, signal, token;
     private boolean closed, observed;
 
@@ -92,6 +92,11 @@ public final class NativeCaptureInspection implements AutoCloseable {
         getParty = manager.getMethod("getParty", nativePlayer);
         getPC = manager.getMethod("getPC", nativePlayer);
         if (subscribe) {
+            // Fail closed if the separate optional exact C2S launch/debit adapter isn't provisioned.
+            // Its bridge only consumes evidence from the real native captured publisher; no mock Host boolean is used.
+            consumeDebit=Class.forName("origins.nativeproof.capturethrow.CaptureThrowWitness",false,
+                NativeCaptureInspection.class.getClassLoader()).getMethod("consumeForNativeInspection",
+                    UUID.class,Object.class,Object.class);
             var events = nativeClass(loader, jar, "api.events.CobblemonEvents");
             signal = events.getField("POKEMON_CAPTURED").get(null);
             unsubscribe = signal.getClass().getMethod("unsubscribe",
@@ -101,6 +106,7 @@ public final class NativeCaptureInspection implements AutoCloseable {
         } else {
             signal = token = null;
             unsubscribe = null;
+            consumeDebit = null;
         }
     }
 
@@ -204,7 +210,8 @@ public final class NativeCaptureInspection implements AutoCloseable {
             if (!id(ballId) || !specimenMatches(mon, true) || !attempt.profile().equals(uuid(player, "method_5667"))
                 || !host.acceptsLive(attempt, player, ball)) return;
             var location = lookup(player, mon);
-            if (location.isEmpty()||!currentPopulationNonmatch()) return; // Native event/storage add alone is not evidence.
+            if (location.isEmpty()||!currentPopulationNonmatch()||!Boolean.TRUE.equals(
+                    consumeDebit.invoke(null,attempt.reservation(),player,ball))) return; // Neither event nor storage alone is authority.
             result = new Observation(attempt, boot, ballId, location.get());
         } catch (ReflectiveOperationException | RuntimeException incompatible) {
             return;

@@ -1,0 +1,132 @@
+{
+  "actualLowThroughRoadSample": [
+    -1854,
+    90,
+    1795
+  ],
+  "addedDryVoxels": 832462,
+  "archive": "519664886a81b8981f54f08bc3f0e3701846e9bab39a8719a3a7ca27f5345a8e",
+  "changedPackets": 114,
+  "codec": "2599b6526995a233b74361329a18749ccb579c41a16c10bc82b268ddb0f5065c",
+  "composition": {
+    "addedDryVoxels": 832462,
+    "archive": "89fe1507fb4d107a55329985e7b7c6ca72f92310b151e06970981a09607a39f5",
+    "changedPackets": 114,
+    "chunks": 16604,
+    "dryBlocks": 47775875,
+    "local": "519664886a81b8981f54f08bc3f0e3701846e9bab39a8719a3a7ca27f5345a8e",
+    "newColumns": 23027,
+    "newPackets": 101,
+    "oldMaterialChanges": 0,
+    "parent": "54cfb6834125548c5ce3dbebe56622b208dd87830b69e73d7e6e95eccd8088db",
+    "region": "region/r.-4.3.mca",
+    "runtimeVerified": false,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "exactDryLegs": [
+    12,
+    22,
+    47,
+    27,
+    44,
+    36
+  ],
+  "lowerFanFeet": [
+    -1850,
+    88,
+    1857
+  ],
+  "nativeCodec": {
+    "chunks": 114,
+    "dryBlocks": 845915,
+    "sections": 352,
+    "verified": true
+  },
+  "nativeGroundedContactColumns": 180,
+  "nativeRegionSHA256": "eeca005e66f6e4faa4bb9d5f420d8751be642c7852dc337c938bf84c7d2dbac6",
+  "newColumns": 23027,
+  "newPackets": 101,
+  "newReachableDryStances": 22912,
+  "newSeamFeet": [
+    -1857,
+    107,
+    1818
+  ],
+  "oldAuthoredUpperRoadFeet": [
+    -1855,
+    99,
+    1807
+  ],
+  "oldLocalDistancesExact": 10877,
+  "oldRegionSHA256": "1b568053526662505105c16072d03e0ae91d7f067c196aed263bab3a6c4e962f",
+  "oldRimFeet": [
+    -1857,
+    107,
+    1817
+  ],
+  "oppositeShoulderFeet": [
+    -1808,
+    104,
+    1900
+  ],
+  "outerValleyFeet": [
+    -1833,
+    91,
+    1911
+  ],
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "runoffFeet": [
+    -1845,
+    84,
+    1879
+  ],
+  "runtimeEnabled": false,
+  "signedRouteProof": {
+    "candidate": "89fe1507fb4d107a55329985e7b7c6ca72f92310b151e06970981a09607a39f5",
+    "chunks": 16604,
+    "haulDryApproaches": {
+      "Blackglass Hoist": {
+        "lowerFan": 1054,
+        "oldRim": 1007,
+        "oppositeShoulder": 1139,
+        "outerValley": 1125,
+        "runoff": 1081
+      },
+      "Cinderline Quarry": {
+        "lowerFan": 1151,
+        "oldRim": 1104,
+        "oppositeShoulder": 1236,
+        "outerValley": 1222,
+        "runoff": 1178
+      },
+      "home": {
+        "lowerFan": 3080,
+        "oldRim": 3033,
+        "oppositeShoulder": 3165,
+        "outerValley": 3151,
+        "runoff": 3107
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6926
+  },
+  "slopeViewFeet": [
+    -1854,
+    97,
+    1836
+  ],
+  "surfaceMaterials": {
+    "andesite": 9581,
+    "basalt": 4629,
+    "smooth_basalt": 48,
+    "stone": 54,
+    "terracotta": 2717,
+    "tuff": 5855,
+    "yellow_terracotta": 143
+  },
+  "visualApproval": false,
+  "visualDecision": "HOLD: independently inspected six actual matched stock-texture software views. Broad physical basin grounds former void; bare terracing and large flat gray/orange bands are not satisfactory. Root Blender full matched attempt resource-killed after before shot; no native visual approval."
+}

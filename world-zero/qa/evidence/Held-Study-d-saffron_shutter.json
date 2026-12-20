@@ -1,0 +1,38 @@
+{
+  "scope": "Unbound game art only; no selector, wearing transform or native claim.",
+  "baseSourcePath": "world-zero/art/saffron_shutter/manual_source.json",
+  "observation": "Retains the already memorable three-leaf silhouette. Results are material hierarchy only: more substantial brass rail, saturated thin glass behind recessed face, new pivot and lattice details. Does not solve a moving shutter or full pentagonal hole silhouette at 16px.",
+  "proof": {
+    "legalElementAngles": [
+      -22.5,
+      0,
+      22.5
+    ],
+    "componentCuboids": [
+      29
+    ],
+    "recessedGlassWitnessPoints": 27,
+    "workingCounterglowVerified": false,
+    "schema": "origins/saffron-shutter-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "ec15de5992c7cbd241c0ac4c84679e72a64a2872dca61b900224acdcb88dbf4a",
+    "spriteRGBA": "8d5669614645f455816b4ec5fcebc8fe57a45a9fe3df5f92ad64c4f213c3c0d3",
+    "uvFacesVerified": 174,
+    "modelJsonSha256": "e1ba47787ac216c6363549b1003fba713fbdb77990f81df6b5bc48cde5dadd92"
+  },
+  "baseSourceSHA256": "7dd31d719e1ecae02bd8caba29e3a8bac411ba86163d0873ba6a97973b7d8cb9",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "e1ba47787ac216c6363549b1003fba713fbdb77990f81df6b5bc48cde5dadd92"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "saffron_shutter.json"
+    ]
+  }
+}

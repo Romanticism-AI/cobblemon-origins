@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_hunter_aim_trigger_review",
+  "version": "0.0.1",
+  "name": "ORIGINS private Hunter aim trigger review",
+  "environment": "server",
+  "mixins": [
+    "origins.hunter-aim-trigger.private.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": "0.20.1",
+    "fabric-api": "0.116.19+1.21.1",
+    "cobblemon": "1.8.4+1.21.1"
+  },
+  "breaks": {
+    "origins_mage_focus_trigger_review": "*",
+    "origins_priest_aid_trigger_review": "*",
+    "origins_rogue_sidestep_trigger_review": "*",
+    "origins_warrior_guard_trigger_review": "*"
+  }
+}

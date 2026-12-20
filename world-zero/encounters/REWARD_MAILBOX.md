@@ -68,3 +68,22 @@ the staged guardian inbox through the actual scheduler, sealed capstone
 and worker after restart. The native fixture receipt bytes and format do
 not change. There is no inventory delivery, world/authentication adapter,
 actual Cobblemon battle or faction reward effect in these tests.
+
+### Exact raw-worker lease attempt
+
+The private raw worker probe now returns `WorkerLease`. Its `payload`
+is the stable receipt, run, player and policy; its distinct `token`
+belongs to that one dispatch attempt and is saved atomically with the
+lease. Use the full handle and the observed worker time for
+`acknowledge(lease, fixture_delivery, now=…)`. A bare receipt can only
+confirm existing delivered history. An expired handle, past/future
+clock outside its own lease window, wrong run/owner/policy or older
+token cannot acknowledge pending or newly re-leased work. Retained
+legacy lease deadlines are preserved, but active old handles without
+this token must expire and re-enter the queue normally.
+
+The fixture mailbox still posts and closes work in one transaction
+when no current lease blocks it. Its durable commits clear the token;
+historical receipts and delivery identifiers are unchanged. A future
+external sink must be idempotent on the stable receipt independently
+of this fixture commit fence. This adds no live grant or integration.

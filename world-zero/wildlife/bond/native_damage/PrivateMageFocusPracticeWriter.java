@@ -17,6 +17,8 @@ import net.minecraft.class_238;
 import net.minecraft.class_239;
 import net.minecraft.class_243;
 import net.minecraft.class_269;
+import net.minecraft.class_266;
+import net.minecraft.class_274;
 import net.minecraft.class_3176;
 import net.minecraft.class_3218;
 import net.minecraft.class_3222;
@@ -39,8 +41,12 @@ final class PrivateMageFocusPracticeWriter{
         boolean same(Binding b){return b!=null&&s==b.s&&world==b.world&&actor==b.actor&&connection==b.connection&&dummy==b.dummy
             &&session==b.session&&audit==b.audit&&Objects.equals(deployment,b.deployment)&&gen==b.gen;}
     }
-    record Intent(Object exactOperation,Object session,Object authorization,long ordinal,int tick,
-                  boolean currentMagePractice,boolean originalWriterSuppressed){}
+    record Intent(Object exactOperation,Object session,Object authorization,long ordinal,int tick,Ledger admitted,
+                  boolean currentMagePractice,boolean originalWriterSuppressed){
+        boolean matches(Object nativeSession,Object authority,int now,Ledger current){
+            return session==nativeSession&&authorization==authority&&tick==now&&admitted!=null&&admitted.equals(current);
+        }
+    }
     interface Independent{
         Binding fresh(MinecraftServer s,class_3218 w,class_3222 actor,class_1308 dummy,int t);
         default void retired(Binding b){}
@@ -50,11 +56,14 @@ final class PrivateMageFocusPracticeWriter{
         Intent exact(Binding b,int t);
         default void acknowledged(Binding b,Intent used,Status status){}
     }
-    private record Ledger(int level,int xp,int points,Variant branch){}
+    record Ledger(int level,int xp,int points,Variant branch,int tierBits){}
     private final Binding b;private final Independent independent;private final Practice input;
+    private final class_269 board;private final class_266 cooldownObjective;
     private final MageFocusPracticePermit permit=new MageFocusPracticePermit();
     private volatile boolean closed;private boolean busy,reading;private int last;
-    private PrivateMageFocusPracticeWriter(Binding b,Independent a,Practice p){this.b=b;independent=a;input=p;last=b.tick;}
+    private PrivateMageFocusPracticeWriter(Binding b,Independent a,Practice p,class_269 board,class_266 objective){
+        this.b=b;independent=a;input=p;this.board=board;cooldownObjective=objective;last=b.tick;
+    }
 
     static PrivateMageFocusPracticeWriter arm(boolean on,MinecraftServer s,class_3218 w,class_3222 m,class_1308 dummy,
                                              Independent independent,Practice p){
@@ -62,11 +71,13 @@ final class PrivateMageFocusPracticeWriter{
             ||(Object)independent==p||!SLOT.free())return null;
         try{
             int t=s.method_3780();var h=m.field_13987;
+            var board=s.method_3845();var objective=board.method_1170("owad_cool");
+            if(objective==null||objective.method_1116()!=class_274.field_1468)return null;
             if(!pinnedVersions()||!nativeScope(s,w,m,h,dummy)||ledger(s,m)==null)return null;
             var b=independent.fresh(s,w,m,dummy,t);
             if(b==null||b.s!=s||b.world!=w||b.actor!=m||b.connection!=h||b.dummy!=dummy||b.tick!=t||b.deployment==null
                 ||b.deployment.equals(new UUID(0,0))||!b.lease().valid())return null;
-            var c=new PrivateMageFocusPracticeWriter(b,independent,p);
+            var c=new PrivateMageFocusPracticeWriter(b,independent,p,board,objective);
             return SLOT.arm(b.lease(),c,c::current,PrivateMageFocusPracticeWriter::register)?c:null;
         }catch(RuntimeException|LinkageError denied){return null;}
     }
@@ -132,23 +143,26 @@ final class PrivateMageFocusPracticeWriter{
             ||score(board,p,"owpa_slot1")!=1||score(board,p,"owca_death")!=0||score(board,p,"owz_entry_safe")!=0)return null;
         int lv=score(board,p,"owzp_lv"),xp=score(board,p,"owzp_xp"),points=score(board,p,"owzp_pt");
         if(lv<2||lv>10||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1)||points<0||points>9)return null;
-        Variant kind=null;int spent=0;
+        Variant kind=null;int spent=0,tierBits=0;
         for(int tier:NODES){
             int chosen=score(board,p,"owzp_t"+tier);
             if(chosen<0||chosen>2||chosen>0&&lv<tier)return null;
             if(tier==2)kind=Variant.current(chosen);
+            tierBits=(tierBits<<2)|chosen;
             if(chosen!=0)spent++;
         }
-        return kind!=null&&points+spent==lv-1?new Ledger(lv,xp,points,kind):null;
+        return kind!=null&&points+spent==lv-1?new Ledger(lv,xp,points,kind,tierBits):null;
     }
     static boolean scopeForTrigger(Binding b){return b!=null&&b.s.method_18854()&&nativeScope(b.s,b.world,b.actor,b.connection,b.dummy)&&ledger(b.s,b.actor)!=null;}
+    static Ledger exactLedger(Binding b){return b!=null&&b.s.method_18854()?ledger(b.s,b.actor):null;}
+    private boolean ownsBoard(){return b.s.method_3845()==board&&board.method_1170("owad_cool")==cooldownObjective;}
     private boolean current(){
         if(closed||reading||!b.s.method_18854())return false;
         reading=true;
         try{
             int t=b.s.method_3780();
             var now=independent.fresh(b.s,b.world,b.actor,b.dummy,t);
-            return b.same(now)&&now.tick==t&&nativeScope(b.s,b.world,b.actor,b.connection,b.dummy)
+            return b.same(now)&&now.tick==t&&ownsBoard()&&nativeScope(b.s,b.world,b.actor,b.connection,b.dummy)
                 &&ledger(b.s,b.actor)!=null&&b.s.method_3780()==t;
         }catch(RuntimeException|LinkageError denied){return false;}
         finally{reading=false;}
@@ -164,17 +178,16 @@ final class PrivateMageFocusPracticeWriter{
     }
     private Ray ray(Variant kind){return aim(v(b.actor.method_33571()),v(b.actor.method_5828(1)),v(b.dummy.method_19538()),kind,this::segment);}
     private int cooldown(){
-        var board=b.s.method_3845();
-        int n=score(board,b.actor,"owad_cool");return n==MISSING&&board.method_1170("owad_cool")!=null?0:n;
+        if(!ownsBoard())return MISSING;
+        var r=board.method_55430(b.actor,cooldownObjective);return r==null?0:r.method_55397();
     }
     private boolean writeCooldown(int before,int after){
-        var board=b.s.method_3845();var c=board.method_1170("owad_cool");
-        if(c==null||c.method_1116()!=net.minecraft.class_274.field_1468||!SLOT.owns(this)||cooldown()!=before)return false;
-        board.method_1180(b.actor,c).method_55410(after);return cooldown()==after;
+        if(!ownsBoard()||!SLOT.owns(this)||cooldown()!=before)return false;
+        board.method_1180(b.actor,cooldownObjective).method_55410(after);return cooldown()==after;
     }
-    private Use operation(Intent p,Variant c,int tick){
-        if(p==null||p.session!=b.session||p.authorization!=b.audit||p.tick!=tick)return null;
-        return new Use(b.world,b.actor,b.dummy,b.connection,b.session,b.audit,p.exactOperation,p.ordinal,tick,c,p.currentMagePractice,
+    private Use operation(Intent p,Ledger l,int tick){
+        if(p==null||!p.matches(b.session,b.audit,tick,l))return null;
+        return new Use(b.world,b.actor,b.dummy,b.connection,b.session,b.audit,p.exactOperation,p.ordinal,tick,l.branch,p.currentMagePractice,
                        p.originalWriterSuppressed);
     }
     private void flush(){
@@ -186,12 +199,12 @@ final class PrivateMageFocusPracticeWriter{
             int cd=cooldown();if(cd<0||cd>COOLDOWN){retire(SLOT.retire(this));return;}
             if(cd>0){if(!writeCooldown(cd,cd-1))retire(SLOT.retire(this));return;}
             var l=ledger(b.s,b.actor);if(l==null)return;
-            var i=input.exact(b,t);var a=operation(i,l.branch,t);if(a==null||!a.valid())return;
+            var i=input.exact(b,t);var a=operation(i,l,t);if(a==null||!a.valid())return;
             var first=ray(l.branch);
             var i2=input.exact(b,t);
             if(!current()||!l.equals(ledger(b.s,b.actor))||b.s.method_3780()!=t||!SLOT.owns(this))return;
             var confirmed=ray(l.branch);
-            Status out=permit.cast(a,operation(i2,l.branch,t),first,confirmed,new Host(){
+            Status out=permit.cast(a,operation(i2,l,t),first,confirmed,new Host(){
                 @Override public boolean claimExactPracticeCooldown(){return writeCooldown(0,COOLDOWN);}
                 @Override public boolean damageOneExactPracticeDummy(Variant choice,Ray path){
                     if(!current()||!Objects.equals(path,ray(choice))||!l.equals(ledger(b.s,b.actor))||b.s.method_3780()!=t

@@ -1,0 +1,33 @@
+{
+  "scope": "Unbound static game art only. Original inventory icon bytes preserved; no selector or mounted claims.",
+  "baseSourcePath": "world-zero/art/brine_sifter/manual_source.json",
+  "observation": "Reinstates explicit cubical ivory bowl, recessed woven floor, four mineral pink studs and rope around an open handrail. Earlier octagonal shallow rake-like concept remains held, no source binding. Canon form is truer but still reads as small basket at 16px GUI; mesh and grip open under angle and source probes. No native or gameplay claim.",
+  "proof": {
+    "componentCuboids": [
+      23
+    ],
+    "openMeshWitnessPoints": 48,
+    "openHandrailWitnessPoints": 27,
+    "openBowlWitnessPoints": 36,
+    "workingGrainChoiceVerified": false,
+    "schema": "origins/brine-sifter-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "8549fd2db81e70d5cbf65d95bdac0aca71817059e5159e43eec7356719375478",
+    "spriteRGBA": "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61",
+    "uvFacesVerified": 138
+  },
+  "reviewFiles": [
+    "world-zero/art/brine_sifter_held_v3/manual_source.json",
+    "world-zero/art/brine_sifter_held_v3/export_review.py"
+  ],
+  "baseSourceSHA256": "1f496d4d6c36c0924213e3cd3646a4edec82d52448f613690489ccf432a6d07c",
+  "independentRebuild": {
+    "modelCanonicalSha256": "c3a201097b45e03cd1d01b262d611d5fd820dca87efda7e14acd120102a1bec4",
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

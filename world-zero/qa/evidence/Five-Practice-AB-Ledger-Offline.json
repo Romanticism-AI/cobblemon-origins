@@ -1,0 +1,69 @@
+{
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshOfficialRemapPerformed": false,
+  "hunterAimTriggerMixinLiveTransformed": false,
+  "hunterAimTriggerMixinMounted": false,
+  "hunterAimTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> 23a8bd69e7557ff808a1b9a458baf3da5acf9ebe18b489812cdde2f37f1f7922",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  },
+  "mageTriggerMixinLiveTransformed": false,
+  "mageTriggerMixinMounted": false,
+  "mageTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> ada45415119b5d9606b2536d37f7bb4c7ac0921663e164e9ef009e1002f81735",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  },
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "priestTriggerMixinLiveTransformed": false,
+  "priestTriggerMixinMounted": false,
+  "priestTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> e42dc48c15c3480e701fc98f8478858e9f256fb4bbc3fe0fc9735fadf89fe874",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  },
+  "privatePracticeMountExclusionLive": false,
+  "privatePracticeMountExclusionOffline": "PASS Fabric Loader 0.20.1 metadata/SAT: 5 permitted single mounts, 10 forbidden pairs, 10 permissive weakened controls",
+  "retainedCompileReferenceOnly": true,
+  "rogueTriggerMixinLiveTransformed": false,
+  "rogueTriggerMixinMounted": false,
+  "rogueTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> fd623f81b6719bf7a73d76113f356a69d6fc04722ee636904908cadae0eb4ae2",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  },
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "typedClosedTests": {
+    "PrivateHunterAimPracticeWriterTest": "PASS Hunter original min/max samples, A5/180 and B4/150 only after actual hit",
+    "PrivateHunterAimTriggerTest": "PASS exact Hunter native trigger factory and foreign/unsafe/cooldown/duplicate refusals",
+    "PrivateMageFocusPracticeWriterTest": "PASS exact Mage A/B ranges, sampled/continuous ray admission and sole reviewed nominal hit",
+    "PrivateMageFocusTriggerTest": "PASS exact Mage native trigger factory and foreign/unsafe/cooldown/duplicate refusals",
+    "PrivatePriestAidTriggerTest": "PASS Priest native trigger exact input and same-tick withdrawal first, even after cast cue",
+    "PrivatePriestShelterAftercareWriterTest": "PASS private Priest A/B exact heal, 200t/40t Aftercare vs 150t/no ward, foreign consent/overheal/zero/partial/same-tick refusal",
+    "PrivateWarriorBracedGuardWriterTest": "PASS six A/B policy checks: 60t/180t Braced, 40t/160t Ready only after success, no overwrite/replay or same-tick recast",
+    "PrivateWarriorGuardIngressTest": "PASS pinned Warrior ingress closed factory and exact sole positive frontal hit receipt",
+    "PrivateWarriorGuardTriggerTest": "PASS native trigger provenance, exact baked court, persistent cooldown and lock negatives",
+    "RogueSidestepPracticeTest": "Rogue: OFF closure + A/B both directions, 2882 yaw paths, swept obstruction, support, stale/reentrant and cooldown controls passed"
+  },
+  "typedCompile": true,
+  "warriorTriggerMixinLiveTransformed": false,
+  "warriorTriggerMixinMounted": false,
+  "warriorTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> ec33431c523debb35d955981c409e743ebef2cb811a93ba9a37a6b1ba7c5cb02",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  }
+}

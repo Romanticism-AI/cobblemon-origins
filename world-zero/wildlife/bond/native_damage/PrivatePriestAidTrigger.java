@@ -38,6 +38,8 @@ public final class PrivatePriestAidTrigger{
     private final IdentityHashMap<class_3222,Boolean> touched=new IdentityHashMap<>();
     private final PriestAidInputWindow.Seat casterSeat;
     private PrivatePriestShelterAftercareWriter writer;
+    private NativeChoice acceptedChoice;
+    private Object acceptedOperation;
     private volatile boolean closed;private boolean checking,busy;
     private PrivatePriestAidTrigger(Bind b,RosterAuthority a,class_269 board,class_266 objective,class_266 cooldown){
         this.b=b;authority=a;this.board=board;this.objective=objective;this.cooldown=cooldown;
@@ -125,13 +127,16 @@ public final class PrivatePriestAidTrigger{
             ||!Objects.equals(ctx.method_9222(),actor.method_19538())||!SLOT.owns(this)||!touched.containsKey(actor))return;
         busy=true;
         try{
-            int t=s.method_3780();var roster=roster(t);if(roster==null)return;
+            int t=s.method_3780();var roster=roster(t);if(roster==null||!SLOT.owns(this)||s.method_3780()!=t)return;
+            var choice=code==3?PrivatePriestShelterAftercareWriter.exactChoice(b):null;
+            if(code==3&&choice==null)return;
             var x=find(roster,actor);
             var seat=actor==b.caster()?casterSeat:x==null?null:x.toInput(false);
             var row=board.method_55430(actor,objective);
             if(seat==null||row==null||!row.method_1131()||row.method_55397()!=code)return;
             if(window.accept(new PriestAidInputWindow.Input(board,objective,seat,ctx.method_9228(),code,actual,
                   true,true,true,t),true,cooldown())){
+                if(code==3){var cast=window.pending(t);acceptedChoice=choice;acceptedOperation=cast==null?null:cast.operation();}
                 var command=board.method_1180(actor,objective);
                 command.method_55418();command.method_55410(0);
             }
@@ -144,7 +149,10 @@ public final class PrivatePriestAidTrigger{
             var c=owner;
             if(c==null||!SLOT.owns(c)||!c.b.exact(b)||c.roster(t)==null||c.cooldown()!=0)return null;
             var cast=c.window.pending(t);
-            return cast==null?null:new Accepted(cast.operation(),b.authority(),b.casterSession(),cast.serial(),t,true,true);
+            var choice=c.acceptedChoice;
+            return !SLOT.owns(c)||cast==null||choice==null||cast.operation()!=c.acceptedOperation
+                ||!choice.equals(PrivatePriestShelterAftercareWriter.exactChoice(b))?null:
+                new Accepted(cast.operation(),b.authority(),b.casterSession(),cast.serial(),t,choice.level(),choice.choice(),true,true);
         }
         @Override public Consent liveConsent(Bind b,class_3222 target,int t){
             var c=owner;
@@ -161,7 +169,9 @@ public final class PrivatePriestAidTrigger{
             return c!=null&&SLOT.owns(c)&&c.b.exact(b)&&c.roster(t)!=null;
         }
         @Override public void acknowledged(Bind b,Accepted a,PriestAidPermit.Outcome result){
-            var c=owner;if(c!=null&&c.b.exact(b))c.window.acknowledged(a.op());
+            var c=owner;if(c!=null&&c.b.exact(b)&&c.acceptedOperation==a.op()){
+                c.acceptedChoice=null;c.acceptedOperation=null;c.window.acknowledged(a.op());
+            }
         }
     }
     private static void end(MinecraftServer s){
@@ -172,7 +182,8 @@ public final class PrivatePriestAidTrigger{
         busy=true;
         try{
             int t=b.server().method_3780();var r=roster(t);
-            if(r==null||cooldown()<0||cooldown()>PriestAidPermit.RECOVERY_TICKS){retire(SLOT.retire(this));return;}
+            if(r==null||!SLOT.owns(this)||cooldown()<0||cooldown()>PriestAidPermit.RECOVERY_TICKS){retire(SLOT.retire(this));return;}
+            if(window.pending(t)==null){acceptedChoice=null;acceptedOperation=null;}
             for(var actor:List.copyOf(touched.keySet()))if(actor!=b.caster()&&find(r,actor)==null){
                 board.method_1155(actor,objective);touched.remove(actor);window.retireSeat(actor);
             }

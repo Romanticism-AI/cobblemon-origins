@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 import java.util.Optional;
 
@@ -33,15 +34,41 @@ public final class GuardianEvidenceTest {
     expect(GuardianEvidence.receipt(r,event,now.plusSeconds(60),pair,pair,pair,true,true).isEmpty(),"expired");
     expect(GuardianEvidence.receipt(r,event,now,pair,pair,Set.of(),true,true).isEmpty(),"no engagement");
     var actor=new Object(); var player=new Object(); var listener=new Object();
-    var connection=new Object(); var world=new Object();
-    var unchanged=new PlayerSession(actor,player,listener,connection,world);
-    expect(unchanged.same(new PlayerSession(actor,player,listener,connection,world)),"same native session");
-    expect(!unchanged.same(new PlayerSession(actor,new Object(),listener,connection,world)),"same UUID/new native player");
-    expect(!unchanged.same(new PlayerSession(actor,player,new Object(),connection,world)),"listener replaced");
-    expect(!unchanged.same(new PlayerSession(actor,player,listener,new Object(),world)),"connection replaced");
-    expect(!unchanged.same(new PlayerSession(actor,player,listener,connection,new Object())),"world changed");
-    expect(!unchanged.same(new PlayerSession(new Object(),player,listener,connection,world)),"winning actor substituted");
+    var connection=new Object(); var signed=new Object(); var world=new Object();
+    var unchanged=new PlayerSession(actor,player,listener,connection,signed,world);
+    expect(unchanged.same(new PlayerSession(actor,player,listener,connection,signed,world)),"same native session");
+    expect(!unchanged.same(new PlayerSession(actor,new Object(),listener,connection,signed,world)),"same UUID/new native player");
+    expect(!unchanged.same(new PlayerSession(actor,player,new Object(),connection,signed,world)),"listener replaced");
+    expect(!unchanged.same(new PlayerSession(actor,player,listener,new Object(),signed,world)),"connection replaced");
+    expect(!unchanged.same(new PlayerSession(actor,player,listener,connection,signed,new Object())),"world changed");
+    expect(!unchanged.same(new PlayerSession(new Object(),player,listener,connection,signed,world)),"winning actor substituted");
+    expect(!unchanged.same(new PlayerSession(actor,player,listener,connection,new Object(),world)),"session rotated on same channel");
     expect(!unchanged.same(null),"disconnected before receipt");
+    var pub=new Publishers(String.class,Long.class,Float.class,Double.class,Boolean.class,Integer.class);
+    var observable=new CallSite(String.class,"subscribe$lambda$0","(Ljava/util/function/Consumer;Ljava/lang/Object;)Lkotlin/Unit;",2);
+    var subscription=new CallSite(Long.class,"handle","(Ljava/lang/Object;)V",5);
+    var emitter=new CallSite(Float.class,"emit","([Ljava/lang/Object;)V",112);
+    var opening=new CallSite(Double.class,"startBattle",
+        "(Lcom/cobblemon/mod/common/battles/BattleFormat;Lcom/cobblemon/mod/common/battles/BattleSide;Lcom/cobblemon/mod/common/battles/BattleSide;Z)Lcom/cobblemon/mod/common/battles/BattleStartResult;",261);
+    var terminal=new CallSite(Boolean.class,"end","()V",2611);
+    var victory=new CallSite(Integer.class,"invoke$lambda$12",
+        "(Lcom/cobblemon/mod/common/api/battles/model/PokemonBattle;Ljava/util/List;Ljava/util/List;Z)Lkotlin/Unit;",57);
+    expect(pub.direct(Phase.VICTORY,List.of(observable,subscription,emitter,victory)),"exact native victory publisher");
+    expect(!pub.direct(Phase.VICTORY,List.of(observable,subscription,emitter,terminal)),"battle end is not victory provenance");
+    expect(!pub.direct(Phase.VICTORY,List.of(observable,subscription,emitter,
+        new CallSite(Integer.class,victory.method(),victory.descriptor(),11))),"win instruction before end is not victory dispatch");
+    var foreign=new CallSite(Object.class,"end","()V",2611);
+    expect(pub.direct(Phase.START,List.of(observable,subscription,emitter,opening)),"exact opening publisher");
+    expect(pub.direct(Phase.END,List.of(observable,subscription,emitter,terminal)),"exact terminal publisher");
+    expect(!pub.direct(Phase.START,List.of(observable,subscription,emitter,terminal)),"terminal cannot open");
+    expect(!pub.direct(Phase.END,List.of(observable,subscription,emitter,opening)),"opening cannot terminate");
+    expect(!pub.direct(Phase.END,List.of(observable,subscription,emitter,foreign,emitter,terminal)),"nested emission cannot borrow native frame");
+    expect(!pub.direct(Phase.END,List.of(observable,subscription,emitter,foreign,observable,subscription,emitter,terminal)),"foreign re-emission fails even within native callback");
+    expect(!pub.direct(Phase.END,List.of(observable,subscription,emitter,new CallSite(Boolean.class,"end","()V",2610))),"publisher instruction drift");
+    expect(!pub.direct(Phase.START,List.of(observable,subscription,emitter,new CallSite(Double.class,opening.method(),opening.descriptor(),140))),"PRE cannot substitute for POST");
+    expect(!pub.direct(Phase.END,List.of(subscription,emitter,terminal)),"missing Consumer boundary");
+    expect(!pub.direct(Phase.END,List.of(emitter,terminal)),"unregistered callback");
+
     var battle=new Object(); var wild=new Object(); var mon=new Object(); var original=new Object();
     var identity=new BattleIdentity(battle,wild,mon,original);
     expect(identity.same(new BattleIdentity(battle,wild,mon,original)),"exact native winner/loser identity");

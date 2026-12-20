@@ -11,6 +11,15 @@ public final class PrivateMageFocusPracticeWriterTest {
     public static void main(String[] args)throws Exception{
         check(PrivateMageFocusPracticeWriter.arm(false,null,null,null,null,null,null)==null);
         check(PrivateMageFocusPracticeWriter.arm(true,null,null,null,null,null,null)==null);
+        var a0=new PrivateMageFocusPracticeWriter.Ledger(7,21,3,Variant.LONG_FOCUS,0x58);
+        var b0=new PrivateMageFocusPracticeWriter.Ledger(7,21,3,Variant.CONDENSED_PULSE,0x98);
+        var again=new PrivateMageFocusPracticeWriter.Ledger(7,21,3,Variant.LONG_FOCUS,0x58);
+        var higherXp=new PrivateMageFocusPracticeWriter.Ledger(7,22,3,Variant.LONG_FOCUS,0x58);
+        var otherTier=new PrivateMageFocusPracticeWriter.Ledger(7,21,3,Variant.LONG_FOCUS,0x68);
+        var intent=new PrivateMageFocusPracticeWriter.Intent(O,S,A,10,20,a0,true,true);
+        check(intent.matches(S,A,20,a0)&&intent.matches(S,A,20,again));
+        check(!intent.matches(S,A,20,b0)&&!intent.matches(S,A,20,higherXp)&&!intent.matches(S,A,20,otherTier));
+        check(!intent.matches(S,A,21,a0)&&!intent.matches(new Object(),A,20,a0)&&!intent.matches(S,A,20,null));
         var feet=new V(-1294.5,105,-446.5);var far=new V(-1295.5,106.62,-456.5);var near=new V(-1295.5,106.62,-452.5);
         check(PrivateMageFocusPracticeWriter.scopedCastStance(new V(-1295.5,105,-456.5))
             &&!PrivateMageFocusPracticeWriter.scopedCastStance(new V(-1295.71,105,-456.5)));
@@ -33,6 +42,8 @@ public final class PrivateMageFocusPracticeWriterTest {
         check(a.cast(u,replaced,wanted,wanted,spy)==Status.INVALID);
         check(a.cast(u,u,wanted,wanted,spy)==Status.HIT&&spy.nominal==2&&spy.cooldowns==1);
         check(a.cast(u,u,wanted,wanted,spy)==Status.REPLAY&&spy.hits==1);
+        var duplicate=use(2,0,Variant.LONG_FOCUS);
+        check(a.cast(duplicate,duplicate,wanted,wanted,spy)==Status.REPLAY&&spy.hits==1);
         var miss=use(2,1,Variant.CONDENSED_PULSE);
         check(a.cast(miss,miss,null,null,spy)==Status.MISS&&spy.cooldowns==2&&spy.hits==1);
         spy.cool=false;var uncharged=use(3,2,Variant.LONG_FOCUS);

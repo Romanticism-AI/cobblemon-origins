@@ -1,0 +1,154 @@
+{
+  "modelVariants": 14,
+  "nativeClient": false,
+  "schema": "origins/held-studies-rebuild/1",
+  "selectedForGame": false,
+  "studies": [
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "a8003cc6490833c6189f250ff3318161145e188a4a2e3e001bcce25213b8f89b"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "ef14aa544e4d6a9fc15418146f1c9dc8325d807b6e503ebf430ac0d38bfd5506"
+      ],
+      "study": "Held-Study-b-mitosis_lens",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "c429843e56608958ebdc3a24b55df41acb8369d0a960f0b0db22d1068bf6d8cb"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f"
+      ],
+      "study": "Held-Study-b-quarry_knuckles",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "bc95f850b68ff005ac8cc3c6d781d9ae68bc5a3c5cd659325abe85f9acb860c8"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6"
+      ],
+      "study": "Held-Study-b-surveyors_jaw",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "a4e2b2f22d4b813a210736ab137cee4f69d956b5f015835fcde62e57cbbaacb0"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61"
+      ],
+      "study": "Held-Study-c-brine_sifter",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "807036b114a72683dd2d32a8922f29277311fdc292ec77d66feecb28696076cd"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "96b94e8903169af4412249d1ad597de992a301ca7567ca356f18535934b308cd"
+      ],
+      "study": "Held-Study-c-floatleaf_ladle",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "783fec31899e33613f0170d40c7e7508573a0e107c623e63b715ca7760789bb0"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611"
+      ],
+      "study": "Held-Study-c-smokeglass_globe",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 132,
+      "modelCanonicalSha256": [
+        "94dfb8fca821f701268e12ddd6eda762ac92aa4931b2f32bc10bfc955fd8ab5e"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "fc51322a0bb94e156c97d78d67df2f345a17673786b1d0fa0e2260d2856a80e8"
+      ],
+      "study": "Held-Study-d-cliffhook_bracers",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 174,
+      "modelCanonicalSha256": [
+        "e1ba47787ac216c6363549b1003fba713fbdb77990f81df6b5bc48cde5dadd92"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "8d5669614645f455816b4ec5fcebc8fe57a45a9fe3df5f92ad64c4f213c3c0d3"
+      ],
+      "study": "Held-Study-d-saffron_shutter",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 132,
+      "modelCanonicalSha256": [
+        "dad78369cfe1b4d3d1039f87c087af0063fabe7c45ab5ca8e7ed0f3af3d10b5a"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "d044b4935b1bc0e81db2478fbb63a2b165b1e1ed9f122f35e95894ec02ba7839"
+      ],
+      "study": "Held-Study-d-spoolgrip_bracer",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 288,
+      "modelCanonicalSha256": [
+        "79e7b27f95531fbf5eb4fc3318bd511f36ebfb6d99994c2cda6e4af67c2cff63",
+        "7aea9eca8fc9a6cd37107401db45a788d9fc4a6b4e51b6e741997c54a7f9a092",
+        "7cdf6bd3aa086d51132a7ff6cc71bb4f997c9c0c8bad8bc37f7f18dd68b36ed6"
+      ],
+      "modelVariants": 3,
+      "nativeIconRgba": [
+        "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad"
+      ],
+      "study": "Held-Study-forktail_knives",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 108,
+      "modelCanonicalSha256": [
+        "7d46eef078fc3b43064478389504dc4a129922783fc8f800ac4938dfce1e9008"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "5febb17b695d619f475b346c08f0c0ceb415dcde5186aca1e0bad63c36132f4f"
+      ],
+      "study": "Held-Study-hollowstone_focus",
+      "visualApproval": false
+    },
+    {
+      "faceCount": 120,
+      "modelCanonicalSha256": [
+        "a863bf01484ed19d262e6c97d6066fc14f9994b59f186bda85163c4050af6156"
+      ],
+      "modelVariants": 1,
+      "nativeIconRgba": [
+        "71890a88ab8bd5592308d7ad8c5d0968cfe2cf962f7d92b0802d44c543cffce3"
+      ],
+      "study": "Held-Study-scree_fletch_bow",
+      "visualApproval": false
+    }
+  ]
+}

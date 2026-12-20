@@ -26,6 +26,10 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
-  }
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "surveyors_jaw.json"
+    ]
+  },
+  "conceptDecision": "HOLD: generic crescent lacks the mandatory square stake, prefer separate V3 candidate for later review; neither mounted nor approved."
 }

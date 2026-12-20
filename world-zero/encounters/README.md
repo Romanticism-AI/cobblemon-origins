@@ -159,3 +159,13 @@ another guardian in a fresh solo challenge. Old in-flight bindings
 without the original headcount cannot be inferred to be solo. The
 signed fixture inbox does not stage a lone outcome for a group
 specimen. This does not alter signed receipt bytes or enable a host.
+
+### World-local expiry
+
+A fresh entrance sweeps expirations only in the authorized world's
+clock domain. Delayed movement, battle binding, return or disconnect
+callbacks can expire only their exact run. An unknown/nonmember
+departure cannot advance any lifetime. Global per-player seat locking
+still prevents an unrelated world from taking the place of a pending
+original return. Actual same-world expiry releases the seat and
+requires a fresh attempt; it never grants outstanding rewards.

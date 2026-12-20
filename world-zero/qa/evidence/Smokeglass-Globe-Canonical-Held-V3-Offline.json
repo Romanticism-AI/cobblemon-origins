@@ -1,0 +1,32 @@
+{
+  "scope": "Unbound static game art only. Original inventory icon bytes preserved; no selector or mounted claims.",
+  "baseSourcePath": "world-zero/art/smokeglass_globe/manual_source.json",
+  "observation": "Four distinct black supportive ribs explicitly return to the shape, wrapping pane edges from a low dark base. Each rib attaches to same base and upper segment; the ash-grey pane and small muted purple are intentionally opaque. Earlier exposed warm pedestal concept remains held, no source binding. At true 16px glass shading and silhouette are readable, exact rib count is not.",
+  "proof": {
+    "componentCuboids": [
+      21
+    ],
+    "independentDarkRibs": 4,
+    "crestWidthReduction": 3.69,
+    "workingEllipticApertureVerified": false,
+    "schema": "origins/smokeglass-globe-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "067d6310118d8a69e393f9f95dd597f4848e897edba6d7ad9ec3eb874157f7c3",
+    "spriteRGBA": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611",
+    "uvFacesVerified": 126
+  },
+  "reviewFiles": [
+    "world-zero/art/smokeglass_globe_held_v3/manual_source.json",
+    "world-zero/art/smokeglass_globe_held_v3/export_review.py"
+  ],
+  "baseSourceSHA256": "d0e5607ebf10636d0e67635999a81a7886f5a3ebe8257c35330b32f0b531f998",
+  "independentRebuild": {
+    "modelCanonicalSha256": "eec56d8f3ddab2ef6642cc5377b9cadcc173098797114bedddc339c80f4259f8",
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "origins/nine-room-challenge-review/1",
+  "status": "OFF_DO_NOT_INSTALL",
+  "runtimeAuthenticated": false,
+  "mountAuthorized": false,
+  "controller": {
+    "file": "Starter-Nine-Room-Authority-OFF.zip",
+    "sha256": "e0e39329c3290ca8c1d0e54907497a480967b4bf5c091b69c721b574a9dbc002"
+  },
+  "rooms": [
+    {
+      "room": "Moraine Intake",
+      "file": "Moraine-Clarifier-OFF.zip",
+      "sha256": "443994a70cc18f4432a2f6759c720bd69087db83fbe86c7d1387a84de71dfb03",
+      "gate": "omc_ctl"
+    },
+    {
+      "room": "Reedglass Sluice",
+      "file": "Reedglass-Load-OFF.zip",
+      "sha256": "ccccf61fd3cb85f58132175bddbc071be8c3e7f2ca822cc97cb8a4627867fddb",
+      "gate": "orl_ctl"
+    },
+    {
+      "room": "Cinderline Quarry",
+      "file": "Cinderline-Tram-OFF.zip",
+      "sha256": "6edb707f62cda80095580d33695302f617ad98a5ef454dfc946e4f8bb2215b3e",
+      "gate": "otr_ctl"
+    },
+    {
+      "room": "Iceglass Relay",
+      "file": "Iceglass-Cross-Lens-OFF.zip",
+      "sha256": "275fa0385f605e43da34fbef497c40f53559971d02ea7003fce58bddf595cd81",
+      "gate": "oir_ctl"
+    },
+    {
+      "room": "Fulgar Runworks",
+      "file": "Fulgar-Loop-OFF.zip",
+      "sha256": "654f5bbe2d59789b2340d585ad4dfcc8a051282be4b3facf4ebd49ae85401f1a",
+      "gate": "ofl_ctl"
+    },
+    {
+      "room": "Blackglass Hoist",
+      "file": "Blackglass-Shared-Lever-OFF.zip",
+      "sha256": "2f78786c4995591430a2269b2d34137b45bc4405808ebd8b5a3c709fb77796e5",
+      "gate": "obhb_gate"
+    },
+    {
+      "room": "Whiteout Roost",
+      "file": "Whiteout-Compass-OFF.zip",
+      "sha256": "832862f4f5b83f59ae0cfc3c5e58cf45a6c695b81cc3a9ea1420112e16414909",
+      "gate": "owq_ctl"
+    },
+    {
+      "room": "Thunderhead Array",
+      "file": "Thunderhead-Shunt-OFF.zip",
+      "sha256": "524e70ee28d7f1b45ba6646257163598319c3177f8c5ac83052a4cd96d0d7c2a",
+      "gate": "ots_ctl"
+    },
+    {
+      "room": "Ashen Crown",
+      "file": "Ashen-Vows-OFF.zip",
+      "sha256": "77195a08769ec3a87f8fa3b50c48ba5b6762244ed11a1c7ca06862c1ae2cb0a1",
+      "gate": "oav_ctl"
+    }
+  ],
+  "historicalDependencyIncluded": {
+    "room": "Reedglass Sluice",
+    "file": "Reedglass-Gangboard-OFF-v2.zip",
+    "sha256": "aa72090cb80c44a2397259f355454c2e58f8d9c64b1f6db215c0d41ab191b0ad",
+    "active": false,
+    "historicalParentSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6"
+  },
+  "staticGuards": {
+    "roomProviders": 9,
+    "starterControllers": 1,
+    "historicalDependencies": 1,
+    "soloAndPairedEntries": 18,
+    "independentPeerEntries": 9
+  },
+  "officialOfflineParser": {
+    "minecraft": "1.21.1",
+    "serverBundleSha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "functions": 4761,
+    "functionTags": 2,
+    "commandLines": 303103,
+    "references": 23167,
+    "rejected": 0,
+    "launched": false
+  }
+}

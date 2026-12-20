@@ -1,0 +1,38 @@
+{
+  "scope": "Unbound game art only; no selector, wearing transform or native claim.",
+  "baseSourcePath": "world-zero/art/cliffhook_bracers/manual_source.json",
+  "observation": "Rebalanced bulky leather cuff and low side-mounted rounded hook to match the canonical asymmetrical bracer. Brass seam and muted steel read separately in GUI/held. True open cuff; no wearer/overlay claim.",
+  "proof": {
+    "legalElementAngles": [
+      -22.5,
+      0,
+      22.5
+    ],
+    "componentCuboids": [
+      22
+    ],
+    "openCuffWitnessPoints": 27,
+    "workingLowSweepVerified": false,
+    "schema": "origins/cliffhook-bracers-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "f33b4b22f36653d967776c7c1c7914f75274a62e70f0697d4187c95c3d1e2d35",
+    "spriteRGBA": "fc51322a0bb94e156c97d78d67df2f345a17673786b1d0fa0e2260d2856a80e8",
+    "uvFacesVerified": 132,
+    "modelJsonSha256": "94dfb8fca821f701268e12ddd6eda762ac92aa4931b2f32bc10bfc955fd8ab5e"
+  },
+  "baseSourceSHA256": "5d233c0682523075f6b2308bf66e4d40bd38453f6177a8056a7f1b720780b900",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "94dfb8fca821f701268e12ddd6eda762ac92aa4931b2f32bc10bfc955fd8ab5e"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "cliffhook_bracers.json"
+    ]
+  }
+}

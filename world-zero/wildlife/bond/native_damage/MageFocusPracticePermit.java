@@ -59,7 +59,7 @@ final class MageFocusPracticePermit{
         if(Thread.currentThread()!=worker||doing||closed)return Status.OFF;
         if(a==null||!a.valid()||!a.same(after)||host==null||!java.util.Objects.equals(r,reread)
             ||r!=null&&(r.sample<1||r.sample>a.branch.steps||r.endpoint==null||!r.endpoint.valid()))return Status.INVALID;
-        if(a.ordinal<=serial||a.tick<tick)return Status.REPLAY;
+        if(a.ordinal<=serial||a.tick<=tick)return Status.REPLAY;
         serial=a.ordinal;tick=a.tick;doing=true;
         try{
             if(!host.claimExactPracticeCooldown())return Status.COOLDOWN_REFUSED;

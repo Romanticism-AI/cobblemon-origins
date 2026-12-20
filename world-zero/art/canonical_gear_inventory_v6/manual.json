@@ -1,0 +1,223 @@
+{
+  "scope": "Independent manual raster alternatives, never runtime-bound. The board uses actual stock 1.21.1 GUI textures and light/dark samples, each at 16-pixel projected and 32-pixel right block. The native 16 source is doubled only in its diagnostic preview. The 32px sources are manually authored, not scaled.",
+  "authority": "Stage II v0.22 exact reviewed row original visual concepts, F021 Hinged Spike Rail, F034 Lode Slider, and F085 Surveyor's Jaw.",
+  "choices": {
+    "F021": "Prefer new 16: descending tall silver spikes on the separate bronze/black rail read more reliably than the old miniature hardware at 1×; exact hinge still easier in 3D.",
+    "F034": "Prefer 32 for correct two slate movers in tin rail (one solid copper dot and split outline). Dark native read is still hardware, and exact pole meanings require tooltip or enlargement; not an approved install.",
+    "F085": "Canon fidelity correction: old proposed C-shaped jaw was more legible as generic caliper but omitted original two jaws holding a square stake. New 32 version has two broadened tool jaws around clearly extended metal-shaded stake; silhouette still can suggest an ornamental bolt at 16 projection. Keep optional; existing chamber Jaw 3D revision remains architecturally inconsistent with this restored square stake concept."
+  },
+  "sources": [
+    {
+      "manual": {
+        "id": "F034",
+        "name": "Lode Slider",
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          ".......dddddddd.................",
+          ".....ddhhhSSSdSdddd.............",
+          "....dhhSTbbbbBdTSSddd...........",
+          "...dShTbbCBBCCddwSTSSdd.........",
+          "...dSSBbCBpBBddwwCTTSTSSdd......",
+          "...dSTBbCBBBBdCwCwBCCdSTSSdd....",
+          "...dSTBBCCBCdCwwCwBBBdwCTSSSdd..",
+          "...dTSTBBBCBdwCCwBBBBwCTwTSSd...",
+          "....dSSBBBBddwCCwwBBBBwCAaSTd...",
+          ".....dSTBBdwtwCwBBwCBBwCAAATd...",
+          "......dSSdwtwBBBBBwwBwwCAaTSTd..",
+          ".......dSTdwCCBBBBCCBBBBwCAAATd.",
+          "........dSSdwCBBBBBBCCBBwCTaTTd.",
+          ".........dSTdwCCCCBBCCCwwCAAATd.",
+          "..........dSSddwwwwwwwwwCTATTd..",
+          "...........dSTSSTSTTTSSTTTASd...",
+          "............ddSTSTSSTSTSSTSTd...",
+          "..............dddddddddddddd....",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "312d3a",
+          "t": "575660",
+          "T": "7b8086",
+          "S": "a3aaa7",
+          "h": "c9cebc",
+          "b": "555367",
+          "B": "737286",
+          "C": "9591a4",
+          "w": "38384b",
+          "a": "9c704b",
+          "A": "cc9866",
+          "p": "d8b277"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 71,
+          "components": 1,
+          "bbox": [
+            2,
+            4,
+            14,
+            13
+          ],
+          "sha256": "6a2b56406ee7a0b378ae2addebc18289b58e7f9e686154cfa65ba629bc5d7cc0"
+        },
+        "after": {
+          "opaque": 371,
+          "components": 1,
+          "bbox": [
+            3,
+            5,
+            31,
+            23
+          ],
+          "sha256": "a4293ff419fb93df4caddb1920215c60cf0031aa348673e6e76ee7e47f4ef12a"
+        }
+      }
+    },
+    {
+      "manual": {
+        "id": "F021",
+        "name": "Hinged Spike Rail",
+        "rows": [
+          "................",
+          "...........dd...",
+          "..........dhqdd.",
+          ".......d..dhTdd.",
+          "......dhddqTTd..",
+          "......dhqdqTtd..",
+          "..d...dqTdhqtd..",
+          ".dhddhqtddqd....",
+          ".dhqdhTdhqtd....",
+          ".dqTdtTdtTdd....",
+          ".dtTddTddtcBd...",
+          "..daBcttcBBaTd..",
+          "...dBtcaBaaTTd..",
+          "....dddddddd....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "2f2c38",
+          "t": "525566",
+          "T": "7b889a",
+          "q": "a5bec2",
+          "h": "dae8e5",
+          "c": "a48367",
+          "B": "b18754",
+          "a": "6c493f"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 95,
+          "components": 1,
+          "bbox": [
+            1,
+            2,
+            13,
+            14
+          ],
+          "sha256": "d5919db7333ed960d3329639be512eb34103f19d3d824d9b661bfe82313b6df3"
+        },
+        "after": {
+          "opaque": 114,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            14
+          ],
+          "sha256": "eca8b73c2bcb995052756dc6af182ff87df40a0ec2d32ca59919a64ef851fc0c"
+        }
+      }
+    },
+    {
+      "manual": {
+        "id": "F085",
+        "name": "Surveyor's Jaw",
+        "rows": [
+          "................................",
+          "................................",
+          "..............dddd..............",
+          ".............dhCCdd.............",
+          ".............dCCcCd.............",
+          ".............dCCcCd.............",
+          ".....ddddd...dCccCd...ddddd.....",
+          "....dCcccdd.dCcCCd.ddCcccBd.....",
+          "...dCBBBcdddCcCCdddcbCCbBd......",
+          "...dCBBBcddmCcccCmddBBcCBd......",
+          "...dbCBCbddMScccCSddBBCbBd......",
+          "....dBBcBdddMScccCSdddBcBd......",
+          ".....dBBccd.MScCcCSM.dBcbBd.....",
+          "......dCBccdMMScCcCSMMdBbBd.....",
+          "......dCBBcBSdCcCcCdSBCBBd......",
+          "......dBcBBBSdCcCcCdSBBcBd......",
+          ".....dbBBBcBdCcCcCdBbCBBBd......",
+          ".....dBCCBBBdCcccCdBbBCBBd......",
+          "......ddcBBBddCcCcCddBBbBd......",
+          ".......ddBBBBd.dCcCcd.dBBd......",
+          "..........ddd.dCcCcd.ddd........",
+          ".............dCcCcd.............",
+          ".............dCccCd.............",
+          ".............dCccCd.............",
+          ".............dCcCd..............",
+          "..............dCcd..............",
+          "..............dcd...............",
+          "...............dd...............",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ],
+        "palette": {
+          "d": "362b36",
+          "b": "624537",
+          "B": "8f644b",
+          "c": "b68a5e",
+          "C": "d4a877",
+          "h": "ebc997",
+          "m": "505861",
+          "M": "707a83",
+          "S": "989c9a",
+          "l": "bbc2b4"
+        }
+      },
+      "proof": {
+        "before": {
+          "opaque": 314,
+          "components": 1,
+          "bbox": [
+            1,
+            4,
+            31,
+            28
+          ],
+          "sha256": "e88588de2b011b951cdf94e5ea3c90aa97e7921330d07020a5ca401ba75e92a4"
+        },
+        "after": {
+          "opaque": 354,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            27,
+            28
+          ],
+          "sha256": "0c3405e73a5b4580e57aa80f767ad1423e4b4097c7141862c2113d63eecf79cc"
+        }
+      }
+    }
+  ]
+}

@@ -66,16 +66,18 @@ class RewardWorkerFence(unittest.TestCase):
         self.assertIsNone(s.claim(49,60))
         self.assertEqual(s.db.execute('SELECT count(*) FROM outbox WHERE lease_until IS NOT NULL').fetchone(),(0,))
         for receipt,owner in expected:
-            self.assertEqual(s.claim(50,60),(receipt,run,owner,RULE))
-            self.assertTrue(s.acknowledge(receipt,'fixture-delivery-'+owner))
+            lease=s.claim(50,60)
+            self.assertEqual(lease.payload,(receipt,run,owner,RULE))
+            self.assertTrue(s.acknowledge(lease,'fixture-delivery-'+owner,now=50))
         self.assertIsNone(s.claim(60,70))
 
     def test_unleased_ack_cannot_erase_pending_earned_reward(self):
         run,[(row,owner),_]=self.capstone()
         s=self.opened()
         self.assertFalse(s.acknowledge(row,'fixture-spurious-ack'))
-        self.assertEqual(s.claim(50,60),(row,run,owner,RULE))
-        self.assertTrue(s.acknowledge(row,'fixture-intended-ack'))
+        lease=s.claim(50,60)
+        self.assertEqual(lease.payload,(row,run,owner,RULE))
+        self.assertTrue(s.acknowledge(lease,'fixture-intended-ack',now=50))
         s.close()
         s=self.opened()
         self.assertTrue(s.acknowledge(row,'fixture-intended-ack'))
@@ -90,7 +92,7 @@ class RewardWorkerFence(unittest.TestCase):
                          (run,UUIDS[2],RULE))
             s.db.execute('DELETE FROM egg_witness WHERE run=? AND player=?',(run,UUIDS[0]))
         receipt,owner=expected[1]
-        self.assertEqual(s.claim(50,60),(receipt,run,owner,RULE))
+        self.assertEqual(s.claim(50,60).payload,(receipt,run,owner,RULE))
         self.assertIsNone(s.claim(50,60))
         self.assertFalse(s.acknowledge('orphan','no'))
         self.assertFalse(s.acknowledge('unearned','no'))
@@ -101,9 +103,40 @@ class RewardWorkerFence(unittest.TestCase):
             db.execute('UPDATE outbox SET lease_until=60 WHERE id=?',(receipt,))
         s=self.opened()
         self.assertFalse(s.acknowledge(receipt,'old-unattested-lease'))
-        self.assertNotEqual(s.claim(55,59)[0],receipt)
-        self.assertEqual(s.claim(60,70),(receipt,run,owner,RULE))
-        self.assertTrue(s.acknowledge(receipt,'fresh-reviewed-lease'))
+        self.assertNotEqual(s.claim(55,59).receipt,receipt)
+        lease=s.claim(60,70)
+        self.assertEqual(lease.payload,(receipt,run,owner,RULE))
+        self.assertTrue(s.acknowledge(lease,'fresh-reviewed-lease',now=60))
+
+
+    def test_renewed_lease_rejects_stale_worker_across_two_restarts(self):
+        from dataclasses import replace
+        run,[(receipt,owner),other]=self.capstone()
+        a=self.opened()
+        old=a.claim(50,58)
+        self.assertEqual(old.payload,(receipt,run,owner,RULE))
+        # Leave the other owner behind a separate outstanding lease so
+        # the first receipt is the only eligible retry at 58.
+        self.assertEqual(a.claim(50,90).receipt,other[0])
+        self.assertFalse(a.acknowledge(old,'past-deadline',now=58))
+        self.assertFalse(a.acknowledge(old,'before-issued',now=49))
+        a.close()
+        b=self.opened()
+        fresh=b.claim(58,70)
+        self.assertEqual(fresh.payload,old.payload)
+        self.assertNotEqual(fresh.token,old.token)
+        b.close()
+        c=self.opened()
+        self.assertFalse(c.acknowledge(old,'stale-worker',now=59))
+        self.assertFalse(c.acknowledge(receipt,'unattested-worker',now=59))
+        self.assertFalse(c.acknowledge(replace(fresh,player=other[1]),'wrong-seat',now=59))
+        self.assertFalse(c.acknowledge(replace(fresh,run='other-attempt'),'wrong-run',now=59))
+        self.assertEqual(c.db.execute('SELECT delivery,lease_token FROM outbox WHERE id=?',(receipt,)).fetchone(),
+                         (None,fresh.token))
+        self.assertTrue(c.acknowledge(fresh,'fresh-worker',now=59))
+        self.assertTrue(c.acknowledge(receipt,'fresh-worker'))
+        self.assertFalse(c.acknowledge(old,'different-identity',now=60))
+        self.assertIsNone(c.claim(70,90))
 
 
 if __name__=='__main__':

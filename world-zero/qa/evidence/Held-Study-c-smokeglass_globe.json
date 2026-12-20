@@ -25,6 +25,10 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
-  }
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "smokeglass_globe.json"
+    ]
+  },
+  "conceptDecision": "HOLD: previous body diverges from exact visual language; separate V3 candidate restores it, neither mounted nor approved."
 }

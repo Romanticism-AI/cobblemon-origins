@@ -24,7 +24,7 @@ import net.minecraft.class_9015;
 import net.minecraft.server.MinecraftServer;
 import static origins.partybond.root.PriestAidPermit.*;
 
-/** OFF private canonical Priest Lv4-A aid. One reviewed native heal, one optional Aftercare, no default registration. */
+/** OFF private canonical Priest Lv4 A/B aid. One reviewed native heal, one optional Aftercare, no default registration. */
 final class PrivatePriestShelterAftercareWriter {
     private static final HunterRegistrationGate<PrivatePriestShelterAftercareWriter> SLOT=new HunterRegistrationGate<>();
     static final String COURT_WITNESS_SHA="022474c6e932ce58ccf0085c9b4e53b5ffcb6d0157eb9ddaa5c6131f6189768b";
@@ -40,7 +40,7 @@ final class PrivatePriestShelterAftercareWriter {
     }
     record Consent(class_3222 nativeTarget,class_3244 connection,Object session,Object token,int expires,int tick,
                    boolean positiveOptIn,boolean noQueuedWithdrawal){}
-    record Accepted(Object op,Object authority,Object casterSession,long seq,int tick,boolean actualPriestAidCast,
+    record Accepted(Object op,Object authority,Object casterSession,long seq,int tick,int level,int choice,boolean actualPriestAidCast,
                     boolean originalHealingAndWardSuppressed){}
     interface Independent{
         /** Exact externally verified private authentication/opt-in of both participants, and review-only admitted deployment. */
@@ -56,7 +56,12 @@ final class PrivatePriestShelterAftercareWriter {
         boolean priorWithdrawalsSettled(Bind b,int tick);
         default void acknowledged(Bind b,Accepted used,Outcome nativeOutcome){}
     }
-    private record Ledger(int level,int xp,int points){}
+    private record Ledger(int level,int xp,int points,int choice){}
+    record NativeChoice(int level,int choice){}
+    static NativeChoice exactChoice(Bind b){
+        if(b==null||!b.server.method_18854())return null;
+        var l=ledger(b.server,b.caster);return l==null?null:new NativeChoice(l.level,l.choice);
+    }
     private final Bind b;private final Independent authority;private final Practice practice;
     private final PriestAidPermit permit=new PriestAidPermit();
     private volatile boolean closed;
@@ -136,13 +141,14 @@ final class PrivatePriestShelterAftercareWriter {
             ||score(b,c,"owzp_class")!=5)return null;
         int lv=score(b,c,"owzp_lv"),xp=score(b,c,"owzp_xp"),pt=score(b,c,"owzp_pt");
         if(lv<4||lv>10||pt<0||pt>9||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1))return null;
-        int used=0;
+        int used=0,choice=0;
         for(int n:NODES){
             int mark=score(b,c,"owzp_t"+n);
-            if(mark<0||mark>2||mark!=0&&lv<n||n==4&&mark!=1)return null;
+            if(mark<0||mark>2||mark!=0&&lv<n)return null;
+            if(n==4)choice=mark;
             if(mark!=0)used++;
         }
-        return pt+used==lv-1?new Ledger(lv,xp,pt):null;
+        return pt+used==lv-1&&recovery(choice)>0?new Ledger(lv,xp,pt,choice):null;
     }
     private static boolean eligibleRoleAndNotUndead(MinecraftServer s,class_3222 e){
         int role=score(s.method_3845(),e,"owzp_class"),lv=score(s.method_3845(),e,"owzp_lv");
@@ -186,7 +192,7 @@ final class PrivatePriestShelterAftercareWriter {
     }
     private boolean cooldownWrite(int expected,int next){
         var board=b.server.method_3845();var o=board.method_1170("owpy_cool");
-        if(o==null||cooldown()!=expected||!SLOT.owns(this))return false;
+        if(o==null||o.method_1116()!=net.minecraft.class_274.field_1468||cooldown()!=expected||!SLOT.owns(this))return false;
         board.method_1180(b.caster,o).method_55410(next);
         return cooldown()==next;
     }
@@ -197,32 +203,33 @@ final class PrivatePriestShelterAftercareWriter {
         if(working||reading||!b.server.method_18854()||!SLOT.owns(this))return;
         working=true;
         try{
-            if(!valid()){retire(SLOT.retire(this));return;}
+            if(!valid()||!SLOT.owns(this)){retire(SLOT.retire(this));return;}
             int t=b.server.method_3780(), cd=cooldown();
             if(t<=last)return;last=t;
             if(cd<0||cd>RECOVERY_TICKS){retire(SLOT.retire(this));return;}
             if(cd>0){if(!cooldownWrite(cd,cd-1))retire(SLOT.retire(this));return;}
             var a=practice.cast(b,t);var consent=unique(t);var ledger=ledger(b.server,b.caster);
-            if(!accepted(a,t)||consent==null||ledger==null)return;
+            if(!accepted(a,t,ledger)||consent==null)return;
             float hp=b.target.method_6032(),max=b.target.method_6063();
             var a2=practice.cast(b,t);var c2=unique(t);
-            if(!accepted(a2,t)||!same(a,a2)||c2==null||consent.token!=c2.token||!valid()||!ledger.equals(ledger(b.server,b.caster))
+            if(!accepted(a2,t,ledger)||!same(a,a2)||c2==null||consent.token!=c2.token||!valid()||!ledger.equals(ledger(b.server,b.caster))
                 ||hp!=b.target.method_6032()||max!=b.target.method_6063()||cooldown()!=0||b.server.method_3780()!=t
                 ||!practice.priorWithdrawalsSettled(b,t)||!SLOT.owns(this))return;
             var op=new Aid(b.world,b.caster,b.target,b.casterHandler,b.targetHandler,consent.token,b.casterSession,b.targetSession,
-                           b.authority,a.op,a.seq,t,ledger.level,hp,max,true,true,true);
+                           b.authority,a.op,a.seq,t,ledger.level,ledger.choice,hp,max,true,true,true);
             var result=permit.attempt(op,op,new Native(){
                 @Override public float healInstantIAndMeasure(){
                     // Vanilla Instant Health strength 1.0, amplifier 0; NEVER enter the inverted-heal/damage branch.
                     if(b.target.method_5999()||b.target.method_6032()!=hp||b.target.method_6063()!=max
+                        ||!ledger.equals(ledger(b.server,b.caster))||b.server.method_3780()!=t||cooldown()!=0
                         ||!SLOT.owns(PrivatePriestShelterAftercareWriter.this))return hp;
                     class_1294.field_5915.comp_349().method_5564(b.caster,b.caster,b.target,0,1.0);
                     return b.target.method_6032();
                 }
-                @Override public boolean install200Recovery(){return cooldownWrite(0,RECOVERY_TICKS);}
+                @Override public boolean installRecovery(int ticks){return ticks==recovery(ledger.choice)&&cooldownWrite(0,ticks);}
                 @Override public boolean shouldAttemptAftercareNow(){
                     var newConsent=practice.liveConsent(b,b.target,t);
-                    return valid()&&practice.priorWithdrawalsSettled(b,t)&&newConsent!=null&&newConsent.nativeTarget==b.target
+                    return valid()&&practice.priorWithdrawalsSettled(b,t)&&ledger.equals(ledger(b.server,b.caster))&&newConsent!=null&&newConsent.nativeTarget==b.target
                         &&newConsent.connection==b.targetHandler&&newConsent.session==b.targetSession&&newConsent.token==consent.token
                         &&newConsent.tick==t&&newConsent.expires>t&&newConsent.noQueuedWithdrawal&&newConsent.positiveOptIn
                         &&!b.target.method_6059(class_1294.field_5907)&&SLOT.owns(PrivatePriestShelterAftercareWriter.this);
@@ -237,9 +244,9 @@ final class PrivatePriestShelterAftercareWriter {
         }catch(RuntimeException|LinkageError denied){retire(SLOT.retire(this));}
         finally{working=false;}
     }
-    private boolean accepted(Accepted a,int t){return a!=null&&a.op!=null&&a.authority==b.authority&&a.casterSession==b.casterSession
+    private boolean accepted(Accepted a,int t,Ledger l){return l!=null&&a!=null&&a.level==l.level&&a.choice==l.choice&&a.op!=null&&a.authority==b.authority&&a.casterSession==b.casterSession
         &&a.seq>0&&a.tick==t&&a.actualPriestAidCast&&a.originalHealingAndWardSuppressed;}
-    private static boolean same(Accepted a,Accepted d){return a.op==d.op&&a.seq==d.seq;}
+    private static boolean same(Accepted a,Accepted d){return a.op==d.op&&a.seq==d.seq&&a.level==d.level&&a.choice==d.choice;}
     private static void unload(class_1297 e,class_3218 w){retire(SLOT.leaveWorld(w,e));}
     private static void disconnect(class_3244 h,MinecraftServer s){
         var a=SLOT.owner();

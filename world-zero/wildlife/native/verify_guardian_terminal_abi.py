@@ -33,11 +33,14 @@ def verify(jar,java):
             'EventObservable.emit:','BattleRegistry.closeBattle:')
     registry=dump('battles.BattleRegistry')
     close=registry.split('public static final void closeBattle(',1)[1].split('PokemonBattle getBattle(',1)[0]
-    ordered(close,'Field battleMap:','PokemonBattle.getBattleId:','ConcurrentHashMap.remove:')
+    ordered(close,'PokemonBattle.getOnEndHandlers:','Function1.invoke:','Field battleMap:','PokemonBattle.getBattleId:','ConcurrentHashMap.remove:')
     victory=dump('api.events.battles.BattleVictoryEvent')
     for getter in ('getBattle();','getWinners();','getLosers();','boolean getWasWildCapture();'):
         if getter not in victory:raise ValueError('wrong VictoryEvent ABI: '+getter)
-    return 'Exact 1.8.4 WinInstruction: set sides → END while registered → close registry → VICTORY with native sides.'
+    opponent=dump('battles.pokemon.BattlePokemon')
+    for reader in ('getOriginalPokemon();','public final int getHealth();','java.lang.Integer getFaintedAt();'):
+        if reader not in opponent:raise ValueError('wrong exact opponent reader: '+reader)
+    return 'Exact 1.8.4: END while registered → original native on-end handlers → close registry → VICTORY; opponent identity/health/faint ABI verified.'
 
 
 if __name__=='__main__':

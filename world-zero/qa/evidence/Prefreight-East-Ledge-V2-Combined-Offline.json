@@ -1,0 +1,128 @@
+{
+  "addedNativeVoxels": 40341,
+  "alternativeDrySteps": 79,
+  "archive": "71866b72566089e4e890e3b63f3cbeeb0ea54ad8f7ba993329b2978c528e7d98",
+  "changedPackets": 19,
+  "codec": "9bb7cdc924c5ef50770b3a8a164e0122b3072a206f3c2250aa6e9f315807cc7a",
+  "composition": {
+    "addedDryVoxels": 40341,
+    "archive": "95fb53c17b516190e88ab98727678bc1ec9e731c4d435f77844bb781ff304bfd",
+    "changedPackets": 19,
+    "chunks": 16616,
+    "dryBlocks": 47816216,
+    "local": "71866b72566089e4e890e3b63f3cbeeb0ea54ad8f7ba993329b2978c528e7d98",
+    "newColumns": 2367,
+    "newPackets": 12,
+    "oldMaterialChanges": 0,
+    "parent": "89fe1507fb4d107a55329985e7b7c6ca72f92310b151e06970981a09607a39f5",
+    "region": "region/r.2.0.mca",
+    "runtimeVerified": false,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "finalRimToRimDrySteps": 67,
+  "materials": {
+    "minecraft:andesite": 3192,
+    "minecraft:basalt": 81,
+    "minecraft:clay": 24,
+    "minecraft:cyan_terracotta": 139,
+    "minecraft:fern": 9,
+    "minecraft:moss_block": 61,
+    "minecraft:short_grass": 43,
+    "minecraft:stone": 30114,
+    "minecraft:tuff": 6678
+  },
+  "nativeCodec": {
+    "chunks": 19,
+    "dryBlocks": 47712,
+    "sections": 43,
+    "verified": true
+  },
+  "nativeLinks": [
+    [
+      [
+        1217,
+        66,
+        394
+      ],
+      [
+        1216,
+        66,
+        394
+      ]
+    ],
+    [
+      [
+        1228,
+        63,
+        438
+      ],
+      [
+        1227,
+        63,
+        438
+      ]
+    ]
+  ],
+  "nativeRegionSHA256": "10f9820f04d20b55f9486e926d0cf0b218e388197af33fce29365808825b6d08",
+  "newColumns": 2367,
+  "newPackets": 12,
+  "newReachableDryStances": 2347,
+  "oldLocalDistancesExact": 4896,
+  "oldRimToRimDrySteps": 67,
+  "originalRegionSHA256": "1720f2ee1037248a58862fe2beb3f8ce3a7768ff23bb58d8d381942d9dafe8b6",
+  "parent": "d91bfa61150d6d390eda8f228207c7bc9e2f52163c6bc4ae28cb57081019e8af",
+  "rootColumns": 60,
+  "runtimeEnabled": false,
+  "scourFooting": [
+    1229,
+    53,
+    414
+  ],
+  "scourToSouthSeamDrySteps": 25,
+  "signedRouteProof": {
+    "candidate": "95fb53c17b516190e88ab98727678bc1ec9e731c4d435f77844bb781ff304bfd",
+    "chunks": 16616,
+    "eastShoulderDryApproaches": {
+      "Reedglass Sluice": {
+        "northRim": 918,
+        "scour": 983,
+        "southRim": 985
+      },
+      "home": {
+        "northRim": 1158,
+        "scour": 1151,
+        "southRim": 1125
+      }
+    },
+    "haulDryApproaches": {
+      "Blackglass Hoist": {
+        "lowerFan": 1054,
+        "oldRim": 1007,
+        "oppositeShoulder": 1139,
+        "outerValley": 1125,
+        "runoff": 1081
+      },
+      "Cinderline Quarry": {
+        "lowerFan": 1151,
+        "oldRim": 1104,
+        "oppositeShoulder": 1236,
+        "outerValley": 1222,
+        "runoff": 1178
+      },
+      "home": {
+        "lowerFan": 3080,
+        "oldRim": 3033,
+        "oppositeShoulder": 3165,
+        "outerValley": 3151,
+        "runoff": 3107
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 6941
+  },
+  "visualApproval": false,
+  "visualDecision": "HOLD: actual paired stock-texture software review observed continuous terrain and side connection in place of void, but raw angular walls, generic stony field, recovery view lacking depth and weak riparian identity. No native visual approval."
+}

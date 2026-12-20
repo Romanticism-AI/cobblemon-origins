@@ -35,6 +35,9 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "scree_fletch_bow.json"
+    ]
   }
 }

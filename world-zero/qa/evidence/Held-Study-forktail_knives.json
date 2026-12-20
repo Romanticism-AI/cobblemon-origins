@@ -77,6 +77,11 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "forktail_knives_left.json",
+      "forktail_knives_pair.json",
+      "forktail_knives_right.json"
+    ]
   }
 }

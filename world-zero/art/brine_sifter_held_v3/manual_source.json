@@ -1,0 +1,700 @@
+{
+  "parts": [
+    [
+      "West broad bone bowl side",
+      "Deep cubical ivory sieve bowl",
+      "bone",
+      [
+        3.22,
+        5.73,
+        5.13
+      ],
+      [
+        4.05,
+        10.41,
+        10.88
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "East broad bone bowl side",
+      "Deep cubical ivory sieve bowl",
+      "bone",
+      [
+        9.9,
+        5.73,
+        5.13
+      ],
+      [
+        10.76,
+        10.41,
+        10.88
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Back curved light square wall",
+      "Deep cubical ivory sieve bowl",
+      "bone",
+      [
+        3.83,
+        5.74,
+        4.98
+      ],
+      [
+        10.06,
+        10.41,
+        5.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Front curved light square wall",
+      "Deep cubical ivory sieve bowl",
+      "bone",
+      [
+        3.84,
+        5.74,
+        10.17
+      ],
+      [
+        10.1,
+        10.41,
+        11.02
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top pale western rim",
+      "Deep cubical ivory sieve bowl",
+      "salt",
+      [
+        3.02,
+        9.92,
+        4.92
+      ],
+      [
+        4.11,
+        10.72,
+        11.11
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top pale eastern rim",
+      "Deep cubical ivory sieve bowl",
+      "salt",
+      [
+        9.84,
+        9.92,
+        4.91
+      ],
+      [
+        10.98,
+        10.72,
+        11.11
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top pale back rim",
+      "Deep cubical ivory sieve bowl",
+      "salt",
+      [
+        3.87,
+        9.95,
+        4.81
+      ],
+      [
+        10.14,
+        10.72,
+        5.87
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Top pale front rim",
+      "Deep cubical ivory sieve bowl",
+      "salt",
+      [
+        3.87,
+        9.95,
+        10.07
+      ],
+      [
+        10.14,
+        10.72,
+        11.2
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven green horizontal floor aft 1",
+      "Open woven floor",
+      "mesh",
+      [
+        3.81,
+        5.9,
+        6.28
+      ],
+      [
+        10.09,
+        6.26,
+        6.7
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven green horizontal floor mid 2",
+      "Open woven floor",
+      "mesh",
+      [
+        3.81,
+        5.9,
+        7.83
+      ],
+      [
+        10.09,
+        6.26,
+        8.25
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven green horizontal floor fore 3",
+      "Open woven floor",
+      "mesh",
+      [
+        3.81,
+        5.9,
+        9.37
+      ],
+      [
+        10.09,
+        6.26,
+        9.79
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven rope vertical floor west 1",
+      "Open woven floor",
+      "rope",
+      [
+        4.7,
+        6.02,
+        5.6
+      ],
+      [
+        5.12,
+        6.41,
+        10.38
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven rope vertical floor middle 2",
+      "Open woven floor",
+      "rope",
+      [
+        6.76,
+        6.02,
+        5.6
+      ],
+      [
+        7.18,
+        6.41,
+        10.38
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Woven rope vertical floor east 3",
+      "Open woven floor",
+      "rope",
+      [
+        8.84,
+        6.02,
+        5.6
+      ],
+      [
+        9.26,
+        6.41,
+        10.38
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Side rail far near-root angular tenon",
+      "Short rope-guided open handrail",
+      "bone",
+      [
+        10.33,
+        7.03,
+        5.99
+      ],
+      [
+        13.38,
+        7.75,
+        6.73
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Side rail front near-root angular tenon",
+      "Short rope-guided open handrail",
+      "bone",
+      [
+        10.33,
+        7.03,
+        9.32
+      ],
+      [
+        13.38,
+        7.75,
+        10.08
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Short palm bar rope over solid frame",
+      "Short rope-guided open handrail",
+      "rope",
+      [
+        12.91,
+        6.93,
+        6.45
+      ],
+      [
+        13.71,
+        7.85,
+        9.55
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Bright rope guide down side near flange",
+      "Short rope-guided open handrail",
+      "rope",
+      [
+        10.75,
+        7.24,
+        9.29
+      ],
+      [
+        12.03,
+        7.64,
+        9.68
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Warm lower wrapped guide side cap",
+      "Short rope-guided open handrail",
+      "rope",
+      [
+        10.54,
+        6.72,
+        6.26
+      ],
+      [
+        11.19,
+        7.19,
+        7.06
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near left oval rose-calcite stud",
+      "Four mineral-capped corners",
+      "pink",
+      [
+        3.08,
+        10.49,
+        10.51
+      ],
+      [
+        3.63,
+        10.99,
+        11.06
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near right oval rose-calcite stud",
+      "Four mineral-capped corners",
+      "pink",
+      [
+        10.35,
+        10.49,
+        10.54
+      ],
+      [
+        10.91,
+        10.99,
+        11.1
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Far left oval rose-calcite stud",
+      "Four mineral-capped corners",
+      "pink",
+      [
+        3.1,
+        10.49,
+        4.89
+      ],
+      [
+        3.67,
+        10.99,
+        5.44
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Far right oval rose-calcite stud",
+      "Four mineral-capped corners",
+      "pink",
+      [
+        10.37,
+        10.49,
+        4.89
+      ],
+      [
+        10.93,
+        10.99,
+        5.44
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "bone": [
+      "#6f5d58",
+      "#918175",
+      "#b1a38c",
+      "#cbc0a5",
+      "#dfd4b8"
+    ],
+    "salt": [
+      "#958879",
+      "#afa08a",
+      "#cabba0",
+      "#e0d2b5",
+      "#f0e6ce"
+    ],
+    "mesh": [
+      "#424d55",
+      "#596e6b",
+      "#6b8580",
+      "#8a9e91",
+      "#adb6a2"
+    ],
+    "rope": [
+      "#776062",
+      "#987d75",
+      "#b89f8e",
+      "#d0baa4",
+      "#e4cfb5"
+    ],
+    "pink": [
+      "#795563",
+      "#996c7a",
+      "#b78894",
+      "#d0a4a8",
+      "#e1c0b9"
+    ]
+  },
+  "atlasPatterns": {
+    "bone": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "salt": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "mesh": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rope": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "pink": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        58,
+        24,
+        -14
+      ],
+      [
+        0,
+        0.06,
+        0
+      ],
+      1.16
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -35
+      ],
+      [
+        0,
+        2.09,
+        0
+      ],
+      0.61
+    ],
+    "fixed": [
+      [
+        -7,
+        158,
+        8
+      ],
+      [
+        0,
+        0.31,
+        0
+      ],
+      1.04
+    ],
+    "firstperson_righthand": [
+      [
+        54,
+        25,
+        -10
+      ],
+      [
+        0.37,
+        0.9,
+        0.13
+      ],
+      0.92
+    ],
+    "firstperson_lefthand": [
+      [
+        54,
+        -25,
+        10
+      ],
+      [
+        -0.37,
+        0.9,
+        0.13
+      ],
+      0.92
+    ],
+    "thirdperson_righthand": [
+      [
+        13,
+        15,
+        -10
+      ],
+      [
+        0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ],
+    "thirdperson_lefthand": [
+      [
+        13,
+        -15,
+        10
+      ],
+      [
+        -0.24,
+        1.64,
+        0
+      ],
+      0.81
+    ]
+  },
+  "icon": {
+    "id": "F077",
+    "name": "Brine Sifter",
+    "rows": [
+      "................",
+      "................",
+      "................",
+      ".......DDDD.....",
+      ".....DDLLLLDD...",
+      "...DDLgGLgLDdD..",
+      "..DLGLgLLGLdGd..",
+      "..DgLgGLGGLdhD..",
+      "..DLGGLGLLDdgD..",
+      "..DhLLLLLD.dhD..",
+      "...DGLGHD..dDd..",
+      "....DGGDD.dDd...",
+      ".....DDDDDDD....",
+      "................",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "44414b",
+      "d": "676273",
+      "L": "d5d3c8",
+      "g": "828989",
+      "G": "a3abaa",
+      "h": "c1a4a5",
+      "H": "e2d6c5"
+    }
+  }
+}

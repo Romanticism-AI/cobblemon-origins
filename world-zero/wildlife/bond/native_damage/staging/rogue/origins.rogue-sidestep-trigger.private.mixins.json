@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8.7","package":"origins.partybond.root.mixin","compatibilityLevel":"JAVA_21","server":["RogueSidestepTriggerMixin"],"injectors":{"defaultRequire":1}}

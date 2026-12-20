@@ -26,6 +26,9 @@
     ],
     "sourceHashConfirmed": true,
     "inventoryRGBAConfirmed": true,
-    "modelCodecConfirmed": false
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "mitosis_lens.json"
+    ]
   }
 }

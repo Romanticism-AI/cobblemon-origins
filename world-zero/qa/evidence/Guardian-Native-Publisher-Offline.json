@@ -1,0 +1,39 @@
+{
+  "schema": "origins-guardian-lifecycle-publisher-offline-v1",
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "independentlyRemappedMinecraft": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f"
+  },
+  "compiledClassSha256": {
+    "GuardianEvidence": "17477ad5f4748c191adbfba0efad1507f085d9f343344b2daf092f21403008c7",
+    "GuardianEvidence$Publishers": "23711392b48cd060d92ff517ac23e5096868e2eac4a93bc8c28e17316d85a438",
+    "GuardianEvidence$PlayerSession": "d3db5a8c8755b14133e99dba4432dd4f49d6bbeaa6d8b72e0186591e61c1a51a"
+  },
+  "nativePublisherBCI": {
+    "BattleRegistry.startBattle.AfterRegistrationPost": 261,
+    "PokemonBattle.end.BeforeRegistryClose": 2611,
+    "WinInstruction.invoke$lambda$12.AfterRegistryCloseVictory": 57
+  },
+  "actualReleasedReactiveAdaptersBCI": {
+    "Observable.Consumer": 2,
+    "ObservableSubscription.handle": 5,
+    "SimpleObservable.emit": 112
+  },
+  "independentlyCheckedABIMarkers": 50,
+  "realReactiveAdapterSmokePassed": true,
+  "unrelatedPublisherRejected": true,
+  "strictJavaSuites": [
+    "GuardianEvidenceTest",
+    "FabricGuardianModTest",
+    "ReceiptAuthorityTest",
+    "CanonicalSeatTest"
+  ],
+  "receiptFormatChanged": false,
+  "nativeVictoryObserved": false,
+  "nativeAuthenticatedClientObserved": false,
+  "serverLaunched": false,
+  "newProgressionMutationAdded": false,
+  "noNewPayout": true,
+  "sourceBase": "98dafe2",
+  "existingTwophaseVictoryObserverPreserved": true
+}

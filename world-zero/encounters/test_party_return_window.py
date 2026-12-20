@@ -4,6 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scheduler import Participant, PHASES, Proof, Scheduler, SOURCES, catalog
+from ownership_gate import OwnershipGate,OwnershipProof
+from reward_mailbox import Mailbox
 from test_encounters import prepare_fixture, visit_fixture
 
 
@@ -32,10 +34,10 @@ class PartyReturnWindow(unittest.TestCase):
             self.assertEqual(s.record(in_order,'w',31),'repeat')
             self.assertEqual(s.record(late,'w',31),'repeat')
             receipts=[s.claim(31,40),s.claim(31,40)]
-            self.assertEqual({r[2:] for r in receipts},{('a','fixture-policy'),('b','fixture-policy')})
-            self.assertNotEqual(receipts[0][0],receipts[1][0])
+            self.assertEqual({r.payload[2:] for r in receipts},{('a','fixture-policy'),('b','fixture-policy')})
+            self.assertNotEqual(receipts[0].receipt,receipts[1].receipt)
             for receipt in receipts:
-                self.assertTrue(s.acknowledge(receipt[0],'fixture-reward-'+receipt[2]))
+                self.assertTrue(s.acknowledge(receipt,'fixture-reward-'+receipt.player,now=31))
             s.close()
             s=Scheduler(db,catalog(),fixture=True)
             self.assertIsNone(s.claim(41,50))
@@ -123,6 +125,73 @@ class PartyReturnWindow(unittest.TestCase):
                     self.assertEqual(s.db.execute('SELECT DISTINCT run,native_victory FROM milestone_clears WHERE dungeon=?',
                                                   (mid,)).fetchone(),updated)
                 finally:s.close()
+
+
+    def test_other_world_clock_cannot_expire_pending_capstone_or_steal_seats(self):
+        with TemporaryDirectory() as tmp:
+            db=Path(tmp)/'split-worlds.sqlite'
+            world,other='origins:short-clock','origins:older-clock'
+            party=[Participant(p,10,'articuno') for p in ('a','b')]
+            rule='fixture:expedition'
+            s=Scheduler(db,catalog(),fixture=True)
+            visit_fixture(s,'moraine',world,party,10)
+            visit_fixture(s,'iceglass',world,party,20)
+            alpha=s.open('whiteout',world,party,30,60,approved_policy=rule)
+            for i,(phase,source) in enumerate(zip(PHASES[:3],SOURCES[:3])):
+                self.assertEqual(s.record(Proof(alpha+phase,alpha,'a',phase,source,30+i),world,30+i),'advanced')
+            self.assertTrue(s.bind_native_entity(alpha,alpha+'-entity',world,33))
+            self.assertEqual(s.record(Proof('world-win',alpha,'a','guardian','native-victory',34,
+                                            alpha+'-entity',('a','b')),world,34),'advanced')
+            self.assertEqual(s.record(Proof('world-egg',alpha,'a','egg','server-ritual',35,participants=('a','b')),
+                                      world,35),'advanced')
+            a=Proof('world-return-a',alpha,'a','return','server-spatial',36)
+            self.assertEqual(s.record(a,world,36),'return-witnessed')
+            other_run=s.open('moraine',other,[Participant('c',3,'articuno')],5000,5100)
+            self.assertEqual(s.record(Proof('foreign-control',other_run,'c','prepare','server-spatial',5001),other,5001),'advanced')
+            self.assertFalse(s.bind_native_entity(alpha,'wrong-world-entity',other,5002))
+            b=Proof('world-return-b',alpha,'b','return','server-spatial',37)
+            self.assertEqual(s.record(b,other,5003),'rejected')
+            self.assertEqual(s.leave('unknown-run','b',5004),'unblocked')
+            self.assertEqual(s.leave(alpha,'not-a-member',5004),'unblocked')
+            # Global one-seat locking still applies; a foreign world may
+            # not reuse the locked a while its own clock is ahead.
+            from sqlite3 import IntegrityError
+            with self.assertRaises(IntegrityError):s.open('moraine',other,[party[0]],5005,5100)
+            s.close()
+
+            s=Scheduler(db,catalog(),fixture=True)
+            try:
+                self.assertEqual(s.db.execute('SELECT status FROM runs WHERE id=?',(alpha,)).fetchone(),('running',))
+                self.assertEqual(s.record(a,world,37),'repeat')
+                self.assertEqual(s.record(b,world,37),'complete')
+                self.assertEqual(s.record(b,world,37),'repeat')
+                mail=Mailbox(s,{(world,'whiteout',rule):(('fixture:sealed-egg',1),)},fixture=True)
+                self.assertEqual({x.owner for x in mail.dispatch(37)},{'a','b'})
+                self.assertEqual(mail.dispatch(5005),())
+                own=OwnershipGate(s,{(world,'articuno',rule)})
+                grant=OwnershipProof('world-ownership',world,'articuno','fixture:team',alpha,'world-egg',rule)
+                self.assertEqual(own.claim(grant),'settled')
+                self.assertEqual(own.claim(grant),'repeat')
+                self.assertIsNone(own.entitlement(other,'articuno','fixture:team'))
+                self.assertIsNotNone(own.entitlement(world,'articuno','fixture:team'))
+            finally:s.close()
+
+    def test_true_expiry_does_not_cancel_another_attempt_and_permits_reentry(self):
+        with TemporaryDirectory() as tmp:
+            s=Scheduler(Path(tmp)/'expired.sqlite',catalog(),fixture=True)
+            try:
+                world='origins:one-clock'
+                a,b=(Participant(p,3,'articuno') for p in ('a','b'))
+                old=s.open('moraine',world,[a],10,30)
+                other=s.open('moraine',world,[b],10,30)
+                self.assertEqual(s.record(Proof('old-after-deadline',old,'a','prepare','server-spatial',30),
+                                          world,30),'rejected')
+                self.assertEqual(s.db.execute('SELECT status FROM runs WHERE id=?',(old,)).fetchone(),('expired',))
+                self.assertEqual(s.db.execute('SELECT status FROM runs WHERE id=?',(other,)).fetchone(),('running',))
+                fresh=s.open('moraine',world,[a],31,60)
+                self.assertNotEqual(fresh,old)
+                self.assertEqual(s.db.execute('SELECT status FROM runs WHERE id=?',(other,)).fetchone(),('expired',))
+            finally:s.close()
 
 
 if __name__=='__main__':

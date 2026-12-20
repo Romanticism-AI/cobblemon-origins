@@ -55,3 +55,43 @@ disable normal gameplay. Live captured evidence additionally requires
 the exact native projectile owner to be the same authenticated native
 player accepted by the host for this exact reservation, not merely a
 matching UUID. No production host or capture issuer is supplied here.
+
+### Exact ordinary Poké Ball launch and debit (separate OFF candidate)
+
+Cobblemon's released item code ignores the spawn result and independently
+calls the native stack-decrement method. Observing a later capture event
+alone cannot attest that the exact projectile was actually inserted or
+the actual player consumed one item. The optional source-only
+`capture_throw` Mixin witnesses both original calls without replacing
+their result, adding a spawn, canceling item use, or doing a second
+decrement. Missing or duplicated injection sites fail offline transform.
+
+The accepted ordinary path is the actual Minecraft C2S interact-item
+handler → player interaction manager → the original ItemStack → the
+released Cobblemon Poké Ball item. Exact instruction positions from
+the pinned runtime exclude direct scripted calls and block-interaction
+or synthetic item-use substitutes. The private host must independently
+provide an admitted non-creative authenticated actor, the current
+retained world and sealed attempt, and a bounded approval. The
+observation refuses ambiguous identical balls in both hands. It
+requires actual accepted native insertion, the live original projectile
+with that exact current actor as owner, then a one-item debit on the
+same native held stack and hand in that server tick. Failed insertion,
+skipped debit, hand replacement, different projectile/actor/session, and
+out-of-scope throws cannot issue the one-shot association.
+
+The private post-storage capture inspector now consumes this association
+only after its own unique native Party/PC ownership and retained-world
+exclusion checks, against the same exact actor and ball, at the released
+`EmptyPokeBallEntity` capture publisher rather than an unrelated
+re-emission. A failed/missing proof cannot enter the new live observation
+path. An older audit journal or restart observation is not retroactively
+evidence of a paid throw: the disk format is unchanged and restart
+verification still separately needs a clean-stop proof and stored
+native ownership. A native Showdown CAPTURE outcome also remains a
+separate requirement for an in-battle test.
+
+No runtime Mixin descriptor, mounted callback, boot, actual actor,
+inventory debit, capture, payout, or proof of persistence is supplied
+by these fixtures. Offline transformed class files and descriptors are
+temporary QA outputs only.

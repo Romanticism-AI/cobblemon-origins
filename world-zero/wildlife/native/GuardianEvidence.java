@@ -41,11 +41,11 @@ public final class GuardianEvidence {
         boolean serverThread();
         Instant now();
     }
-    record PlayerSession(Object actor, Object nativePlayer, Object listener, Object connection, Object world) {
+    record PlayerSession(Object actor, Object nativePlayer, Object listener, Object connection, Object signedSession, Object world) {
         boolean same(PlayerSession now) {
-            return now!=null && actor!=null && nativePlayer!=null && listener!=null && connection!=null && world!=null
+            return now!=null && actor!=null && nativePlayer!=null && listener!=null && connection!=null && signedSession!=null && world!=null
                 && actor==now.actor && nativePlayer==now.nativePlayer && listener==now.listener
-                && connection==now.connection && world==now.world;
+                && connection==now.connection && signedSession==now.signedSession && world==now.world;
         }
     }
     record BattleIdentity(Object battle, Object wildActor, Object battlePokemon, Object originalPokemon) {
@@ -88,7 +88,7 @@ public final class GuardianEvidence {
         Object world(){return world;}
         Map<UUID,PlayerSession> seats(){return seats;}
     }
-    record Terminal(Active active,Proof proof) {
+    record Terminal(Active active,Proof proof,int faintedAt) {
         boolean unexpired(Instant now) {
             return !now.isBefore(proof.observedAt()) && active.run.expires.isAfter(now)
                 && Duration.between(proof.observedAt(),now).compareTo(Duration.ofSeconds(2))<0;
@@ -106,6 +106,37 @@ public final class GuardianEvidence {
         return exactActors(winners,active.players.values().stream().map(PlayerSession::actor).toList())
             && exactActors(losers,List.of(active.identity.wildActor()));
     }
+    private static final StackWalker FRAMES=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    record CallSite(Class<?> owner,String method,String descriptor,int bci) {}
+    enum Phase { START, END, VICTORY }
+    record Publishers(Class<?> observable,Class<?> subscription,Class<?> emitter,Class<?> registry,
+                       Class<?> nativeBattle,Class<?> winInstruction) {
+        private static final String START="(Lcom/cobblemon/mod/common/battles/BattleFormat;Lcom/cobblemon/mod/common/battles/BattleSide;Lcom/cobblemon/mod/common/battles/BattleSide;Z)Lcom/cobblemon/mod/common/battles/BattleStartResult;";
+        boolean direct(Phase phase,List<CallSite> frames){
+            // The first adapter frame must lead directly to the matching real publisher;
+            // a foreign nested emission cannot borrow an outer native battle frame.
+            for(int i=0;i<frames.size();i++){
+                var frame=frames.get(i);
+                if(frame.owner()!=observable||!frame.method().equals("subscribe$lambda$0"))continue;
+                return i+3<frames.size()
+                    && frame.equals(new CallSite(observable,"subscribe$lambda$0","(Ljava/util/function/Consumer;Ljava/lang/Object;)Lkotlin/Unit;",2))
+                    && frames.get(i+1).equals(new CallSite(subscription,"handle","(Ljava/lang/Object;)V",5))
+                    && frames.get(i+2).equals(new CallSite(emitter,"emit","([Ljava/lang/Object;)V",112))
+                    && frames.get(i+3).equals(switch(phase){
+                         case START -> new CallSite(registry,"startBattle",START,261);
+                         case END -> new CallSite(nativeBattle,"end","()V",2611);
+                         case VICTORY -> new CallSite(winInstruction,"invoke$lambda$12",
+                             "(Lcom/cobblemon/mod/common/api/battles/model/PokemonBattle;Ljava/util/List;Ljava/util/List;Z)Lkotlin/Unit;",57);
+                       });
+            }
+            return false;
+        }
+        boolean current(Phase phase){
+            return FRAMES.walk(s->direct(phase,s.limit(14).map(f->new CallSite(
+                f.getDeclaringClass(),f.getMethodName(),f.getDescriptor(),f.getByteCodeIndex())).toList()));
+        }
+    }
+
     private final Map<UUID,Active> battle = new HashMap<>();
     private final Map<UUID,Terminal> terminal = new HashMap<>();
     private final Authority host;
@@ -113,6 +144,7 @@ public final class GuardianEvidence {
     private final Class<?> wildType, playerType, startEvent, endEvent, victoryEvent;
     private final Field playerListener, listenerConnection;
     private final Method registeredBattle;
+    private final Publishers publishers;
     private final List<Runnable> close = new ArrayList<>();
 
     private GuardianEvidence(Authority host, ClassLoader l,Consumer<NativeVictoryObservation> observer) throws ReflectiveOperationException {
@@ -122,8 +154,14 @@ public final class GuardianEvidence {
         startEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleStartedEvent$Post",false,l);
         endEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleEndedEvent",false,l);
         victoryEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleVictoryEvent",false,l);
-        registeredBattle=Class.forName("com.cobblemon.mod.common.battles.BattleRegistry",false,l)
-            .getMethod("getBattle",UUID.class);
+        var registry=Class.forName("com.cobblemon.mod.common.battles.BattleRegistry",false,l);
+        registeredBattle=registry.getMethod("getBattle",UUID.class);
+        publishers=new Publishers(
+            Class.forName("com.cobblemon.mod.common.api.reactive.Observable",false,l),
+            Class.forName("com.cobblemon.mod.common.api.reactive.ObservableSubscription",false,l),
+            Class.forName("com.cobblemon.mod.common.api.reactive.SimpleObservable",false,l),registry,
+            Class.forName("com.cobblemon.mod.common.api.battles.model.PokemonBattle",false,l),
+            Class.forName("com.cobblemon.mod.common.battles.interpreter.instructions.WinInstruction",false,l));
         playerListener=Class.forName("net.minecraft.class_3222",false,l).getField("field_13987");
         listenerConnection=Class.forName("net.minecraft.class_8609",false,l).getDeclaredField("field_45013");
         if(!listenerConnection.trySetAccessible()) throw new IllegalAccessException("native session evidence unavailable");
@@ -167,16 +205,22 @@ public final class GuardianEvidence {
         if(!valid(expected) || player==null || !expected.equals(id(player,"method_5667"))) return null;
         Object listener=playerListener.get(player), world=call(player,"method_37908");
         if(listener==null || world==null || call(listener,"method_32311")!=player) return null;
-        Object connection=listenerConnection.get(listener);
-        return connection!=null && Boolean.TRUE.equals(call(connection,"method_10758"))
-            ? new PlayerSession(actor,player,listener,connection,world) : null;
+        Object connection=listenerConnection.get(listener), signed=call(player,"method_45163");
+        if(connection==null||signed==null||!Boolean.FALSE.equals(call(signed,"method_51466"))
+            ||!valid(id(signed,"comp_1085"))||!Boolean.TRUE.equals(call(connection,"method_10758")))return null;
+        Object server=call(world,"method_8503");
+        if(server==null||!Boolean.TRUE.equals(call(server,"method_3860")))return null;
+        Object manager=call(server,"method_3760");
+        if(manager==null||manager.getClass().getMethod("method_14602",UUID.class).invoke(manager,expected)!=player)
+            return null;
+        return new PlayerSession(actor,player,listener,connection,signed,world);
     }
     private static boolean valid(UUID id){return id!=null&&(id.getLeastSignificantBits()!=0||id.getMostSignificantBits()!=0);}
     private static boolean yes(Object o,String name) throws ReflectiveOperationException {
         return Boolean.TRUE.equals(call(o,name));
     }
     private void start(Object event) {
-        if(closed || event==null || event.getClass()!=startEvent || !host.serverThread())return;
+        if(closed || event==null || event.getClass()!=startEvent || !publishers.current(Phase.START) || !host.serverThread())return;
         try {
             Object b=call(event,"getBattle");
             if(!yes(b,"isPvW") || !Boolean.FALSE.equals(call(b,"getEnded")))return;
@@ -196,12 +240,16 @@ public final class GuardianEvidence {
                     if (e == null || !Boolean.TRUE.equals(call(e, "isUncatchable"))
                         || !Boolean.FALSE.equals(call(e, "isBattleClone"))) return;
                     Object original = call(bp,"getOriginalPokemon");
-                    if (original==null || original!=call(e,"getPokemon") || call(original,"getOwnerUUID")!=null ||
+                    if (original==null || original!=call(e,"getPokemon") || call(original,"getOwnerUUID")!=null
+                        || !Boolean.FALSE.equals(call(original,"isBattleClone")) || call(original,"getOriginalTrainer")!=null
+                        || call(call(original,"getStoreCoordinates"),"get")!=null ||
                         !(call(original,"getOriginalTrainerType") instanceof Enum<?> trainer) || !"NONE".equals(trainer.name())) return;
                     guardian=id(e,"method_5667");
                     pokemon=id(original,"getUuid");
                     wildEntity=e;
                     wildWorld=call(e,"method_37908");
+                    if(wildWorld==null||!valid(guardian)||!valid(pokemon)
+                        ||wildWorld.getClass().getMethod("method_14190",UUID.class).invoke(wildWorld,guardian)!=e)return;
                     battlePokemon=bp;
                     originalPokemon=original;
                     wild=a;
@@ -223,8 +271,26 @@ public final class GuardianEvidence {
             battle.putIfAbsent(id,new Active(run,players,new BattleIdentity(b,wild,battlePokemon,originalPokemon)));
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) { /* Incompatible ABI: no proof. */ }
     }
+    // The native on-end handlers run between BATTLE_ENDED and
+    // BATTLE_VICTORY. Keep the exact defeated opponent and faint marker
+    // authoritative across that boundary, not just its actor/UUID.
+    private static Integer defeated(Active match,Object wildActor) throws ReflectiveOperationException {
+        Object mon=call(wildActor,"getPokemon");
+        if(mon==null)return null;
+        Object original=call(mon,"getOriginalPokemon");
+        if(original==null||!match.identity.same(new BattleIdentity(match.identity.battle(),wildActor,mon,original))
+                ||!match.run.pokemon.equals(id(original,"getUuid"))||call(original,"getOwnerUUID")!=null
+                || !Boolean.FALSE.equals(call(original,"isBattleClone")) || call(original,"getOriginalTrainer")!=null
+                || call(call(original,"getStoreCoordinates"),"get")!=null
+                ||!(call(original,"getOriginalTrainerType") instanceof Enum<?> kind)||!"NONE".equals(kind.name())
+                ||!Integer.valueOf(0).equals(call(mon,"getHealth")))return null;
+        return call(mon,"getFaintedAt") instanceof Integer tick&&tick>=0?tick:null;
+    }
+    static boolean sameDefeat(Terminal t,Object wildActor) throws ReflectiveOperationException {
+        return t!=null&&wildActor!=null&&Objects.equals(t.faintedAt,defeated(t.active,wildActor));
+    }
     private void finish(Object event) {
-        if(closed || event==null || event.getClass()!=endEvent || !host.serverThread())return;
+        if(closed || event==null || event.getClass()!=endEvent || !publishers.current(Phase.END) || !host.serverThread())return;
         try {
             Object b=call(event,"getBattle");
             UUID id=id(b,"getBattleId");
@@ -247,7 +313,10 @@ public final class GuardianEvidence {
             Object guardianPokemon=call(losers.getFirst(),"getPokemon");
             Object original=call(guardianPokemon,"getOriginalPokemon");
             if(!match.identity.same(new BattleIdentity(b,losers.getFirst(),guardianPokemon,original))
-                || !run.pokemon.equals(id(original,"getUuid")) || call(original,"getOwnerUUID")!=null) return;
+                || !run.pokemon.equals(id(original,"getUuid")) || call(original,"getOwnerUUID")!=null
+                || !Boolean.FALSE.equals(call(original,"isBattleClone")) || call(original,"getOriginalTrainer")!=null
+                || !(call(original,"getOriginalTrainerType") instanceof Enum<?> trainer) || !"NONE".equals(trainer.name())
+                || call(call(original,"getStoreCoordinates"),"get")!=null) return;
             var winners = new HashSet<UUID>();
             var eligible = new HashSet<UUID>();
             for (Object a : (List<?>) call(b,"getWinners")) {
@@ -268,17 +337,18 @@ public final class GuardianEvidence {
                 var prior=match.players.get(player);
                 if(prior==null || !prior.same(nativeSession(a,player))) return;
             }
-            Optional<Proof> proof = receipt(run, id, now, match.players.keySet(), winners, eligible,
-                run.pokemon.equals(id(original,"getUuid")),
-                ((Integer)call(guardianPokemon,"getHealth")) == 0 && call(guardianPokemon,"getFaintedAt") != null);
+            if (closed || registeredBattle.invoke(null,id)!=b) return;
+            Integer faintedAt=defeated(match,losers.getFirst());
+            if(faintedAt==null)return;
+            Optional<Proof> proof=receipt(run,id,host.now(),match.players.keySet(),winners,eligible,true,true);
             // End is not itself a native showdown-win attestation. The
             // registered candidate is held only for the immediate native
             // instruction callback (which follows closeBattle in 1.8.4).
-            proof.ifPresent(p -> terminal.putIfAbsent(id,new Terminal(match,p)));
+            proof.ifPresent(p -> terminal.putIfAbsent(id,new Terminal(match,p,faintedAt)));
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) { /* Never synthesize missing data. */ }
     }
     private void victory(Object event) {
-        if (closed || event==null || event.getClass()!=victoryEvent || !host.serverThread()) return;
+        if (closed || event==null || event.getClass()!=victoryEvent || !publishers.current(Phase.VICTORY) || !host.serverThread()) return;
         try {
             Object b=call(event,"getBattle");
             UUID id=id(b,"getBattleId");
@@ -289,15 +359,18 @@ public final class GuardianEvidence {
             // authentic candidate. The first exact post-close outcome can.
             terminal.remove(id);
             var run=match.active.run;
+            List<?> outcomeLosers=List.copyOf((List<?>)call(event,"getLosers"));
             if (!match.unexpired(host.now()) || !yes(b,"getEnded") || !yes(b,"isPvW")
                 || !Boolean.FALSE.equals(call(event,"getWasWildCapture"))
                 || !host.lookup(run.guardian,run.pokemon).filter(run::equals).isPresent()
-                || !exactSides(match.active,(List<?>)call(event,"getWinners"),(List<?>)call(event,"getLosers"))
+                || !exactSides(match.active,(List<?>)call(event,"getWinners"),outcomeLosers)
                 || !exactSides(match.active,(List<?>)call(b,"getWinners"),(List<?>)call(b,"getLosers"))) return;
             for (var seat:match.active.players.entrySet()) {
                 var frozen=seat.getValue();
                 if (!frozen.same(nativeSession(frozen.actor(),seat.getKey())) || !host.eligible(run,seat.getKey())) return;
             }
+            if(closed||registeredBattle.invoke(null,id)!=null||!match.unexpired(host.now())
+                    ||!sameDefeat(match,outcomeLosers.getFirst()))return;
             if(observer==null){host.submit(run,match.proof);return;}
             // A lab/enrolled roster alone is not a winner set. Every exact
             // winner must have faced the original guardian and remain eligible.

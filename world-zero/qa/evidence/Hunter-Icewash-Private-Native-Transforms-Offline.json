@@ -1,0 +1,43 @@
+{
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshOfficialRemapPerformed": false,
+  "hunterAimTransformDescriptorStubOnly": true,
+  "hunterAimTriggerMixinLiveTransformed": false,
+  "hunterAimTriggerMixinMounted": false,
+  "hunterAimTriggerPrivateOfflineTransforms": {
+    "duplicate": "PASS required Vanilla /trigger SET mutation rejected: duplicate",
+    "exact": "PASS real Mixin appends exactly one normal-return /trigger observer and registration witness: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5 -> e754be4d56a32f42ffa312a3cfec9d2031ed02d8b25b4f66cc08b8317b7df2a7",
+    "missing": "PASS required Vanilla /trigger SET mutation rejected: missing",
+    "unmounted": "PASS unmounted Vanilla SET byte-exact: d20f1535bb5442fcc8b736b93097d1f6cf127f38287b4d6725ab54934bed54a5"
+  },
+  "icewashBraceClosedTest": "37 Icewash body/retreat, one brace and irreversible contact retirement cases passed; no live callbacks.",
+  "icewashBraceNativeEventOrTurnObserved": false,
+  "icewashChallengeOfflineTransform": {
+    "duplicate": "required Icewash redirect rejected duplicate Cobblemon target",
+    "exact": "exact offline Cobblemon success redirect preserves builder and error paths; before=3b82f279c64f80c0456ed36d88690ef8d828b2a9612ffffff7ef316b483c6bf5 after=7cd2dd8988c95bae5fd5e16693fda0ee9eefb37dcd3c28ed05f767255b3f40d6",
+    "missing": "required Icewash redirect rejected missing Cobblemon target"
+  },
+  "icewashNativeChallengeMounted": false,
+  "icewashNativeChallengeObserved": false,
+  "icewashNaturalChallengeTests": "16 native challenge route/refusal/no-altered-callback assertions passed",
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "retainedCompileReferenceOnly": true,
+  "signedIcewashActualNativeAddObserved": false,
+  "signedIcewashSeparateSitePin": true,
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "typedClosedTests": {
+    "PrivateHunterAimPracticeWriterTest": "PASS Hunter original min/max samples, A5/180 and B4/150 only after actual hit",
+    "PrivateHunterAimTriggerTest": "PASS exact Hunter native trigger factory and foreign/unsafe/cooldown/duplicate refusals"
+  },
+  "typedCompile": true,
+  "typedIcewashBraceSha256": "54ee939a570ab98944b9973f12a157471638175b3d32026cb61c07100766c31a",
+  "typedIcewashChallengeSuccessMixinSha256": "289c103dd5a39ba243e30c750797ec400fe688f5d38de5ea64ec6a2c45931063",
+  "typedIcewashNaturalChallengeSha256": "18bb207f8bb7a79be8e61e6d1fd4df312a4de88f38a0c3fd1f696b6868dd7430"
+}

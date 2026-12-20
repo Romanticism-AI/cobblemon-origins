@@ -82,12 +82,13 @@ def test_durable():
         assert s.record(Proof('r',run,'B','return','server-spatial',22),'world',22)=='rejected'
         end=Proof('r',run,'A','return','server-spatial',22)
         assert s.record(end,'world',22)=='complete' and s.record(end,'world',22)=='repeat'
-        old=s.claim(23,28);assert old[2:] == ('A','fixture-token')
+        old=s.claim(23,28);assert old.payload[2:] == ('A','fixture-token')
         assert s.claim(24,29) is None
         s.close()
         t=Scheduler(db,cfg,fixture=True)
-        assert t.claim(29,34)==old and t.acknowledge(old[0],'sink-ok')
-        assert t.acknowledge(old[0],'sink-ok') and not t.acknowledge(old[0],'different-response')
+        new=t.claim(29,34)
+        assert new.payload==old.payload and t.acknowledge(new,'sink-ok',now=29)
+        assert t.acknowledge(old.receipt,'sink-ok') and not t.acknowledge(old.receipt,'different-response')
         assert t.claim(35,40) is None
         expired=t.open('moraine','world',[player('B')],20,30)
         assert t.leave(expired,'B',31)=='unblocked'
@@ -190,7 +191,7 @@ def test_independent_returns():
         assert s.record(Proof(run+'-return',run,'A','return','server-spatial',29),world,29)=='return-witnessed'
         assert s.claim(29,35) is None
         assert s.leave(run,'B',30)=='unblocked'
-        assert s.claim(30,35)[2:]==('A','fixture-token')
+        assert s.claim(30,35).payload[2:]==('A','fixture-token')
         assert s.claim(30,35) is None
         # Simulate older non-attributable fixture credit: a return-event pointer alone is insufficient.
         s.db.execute('INSERT INTO milestone_clears VALUES(?,?,?,?,?,?,?)',
@@ -221,19 +222,19 @@ def test_reward_dispatch_fairness():
         earn(s,'B',10)
         first=s.claim(16,20)
         second=s.claim(21,26)
-        assert first and first[2:] == ('A','fixture-policy')
-        assert second and second[2:] == ('B','fixture-policy')
-        assert s.acknowledge(second[0],'B-delivered')
+        assert first and first.payload[2:] == ('A','fixture-policy')
+        assert second and second.payload[2:] == ('B','fixture-policy')
+        assert s.acknowledge(second,'B-delivered',now=21)
         earn(s,'C',30)
         s.close()
         s=Scheduler(db,catalog(),fixture=True)
         retry=s.claim(40,45)
-        assert retry==first
-        assert s.acknowledge(retry[0],'A-delivered')
+        assert retry.payload==first.payload
+        assert s.acknowledge(retry,'A-delivered',now=40)
         third=s.claim(40,47)
-        assert third and third[2:] == ('C','fixture-policy')
-        assert s.acknowledge(third[0],'C-delivered')
-        assert not s.acknowledge(third[0],'second-different-delivery')
+        assert third and third.payload[2:] == ('C','fixture-policy')
+        assert s.acknowledge(third,'C-delivered',now=40)
+        assert not s.acknowledge(third.receipt,'second-different-delivery')
         assert s.claim(50,60) is None
         earn(s,'E',51)
         earn(s,'F',60)
@@ -251,7 +252,7 @@ def test_reward_dispatch_fairness():
                 worker.close()
         with ThreadPoolExecutor(2) as pool:
             results=[pool.submit(simultaneous_claim) for _ in range(2)]
-            assert {item.result(timeout=10)[2] for item in results}=={'E','F'}
+            assert {item.result(timeout=10).player for item in results}=={'E','F'}
 
     with TemporaryDirectory() as d:
         db=Path(d)/'previous-format.sqlite'
@@ -269,14 +270,15 @@ def test_reward_dispatch_fairness():
             ])
         s=Scheduler(db,catalog(),fixture=True)
         assert not s.acknowledge('old-A','late-unattested-lease')
-        assert s.claim(10,15)==('old-B',b,'B','fixture-policy')
-        assert s.acknowledge('old-B','delivered')
+        lease=s.claim(10,15)
+        assert lease.payload==('old-B',b,'B','fixture-policy')
+        assert s.acknowledge(lease,'delivered',now=10)
         assert s.claim(25,29) is None
-        assert s.claim(30,35)==('old-A',a,'A','fixture-policy')
+        assert s.claim(30,35).payload==('old-A',a,'A','fixture-policy')
         assert s.acknowledge('old-Done','delivered')
         assert not s.acknowledge('old-Done','replaced')
-        assert s.claim(35,40) is not None  # pending real A is safely retryable
-        assert s.acknowledge('old-A','delivered')
+        lease=s.claim(35,40)  # pending real A is safely retryable
+        assert lease is not None and s.acknowledge(lease,'delivered',now=35)
         assert s.claim(40,45) is None  # old orphan stays inert, never adopted
         s.close()
 

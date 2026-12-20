@@ -39,8 +39,8 @@ class GuardianWindow(unittest.TestCase):
             result=Proof('return',run,'A','return','server-spatial',22)
             self.assertEqual(s.record(result,'realm-a',22),'complete')
             receipt=s.claim(22,30)
-            self.assertEqual(receipt[2:],('A','fixture-bounty'))
-            self.assertTrue(s.acknowledge(receipt[0],'test-only'))
+            self.assertEqual(receipt.payload[2:],('A','fixture-bounty'))
+            self.assertTrue(s.acknowledge(receipt,'test-only',now=22))
             self.assertIsNone(s.claim(30,40))
             s.close()
 

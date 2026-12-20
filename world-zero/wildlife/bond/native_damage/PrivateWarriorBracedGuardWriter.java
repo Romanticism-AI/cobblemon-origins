@@ -22,7 +22,7 @@ import net.minecraft.class_9015;
 import net.minecraft.server.MinecraftServer;
 import static origins.partybond.root.WarriorBracedGuardPermit.*;
 
-/** OFF typed end-of-tick writer for review-only Warrior Lv2-A Braced Guard. No damage mods, registration entrypoint or XP writes. */
+/** OFF typed end-of-tick writer for review-only Warrior Lv2-A Braced Guard and Lv2-B Ready Guard. No damage mods, registration entrypoint or XP writes. */
 final class PrivateWarriorBracedGuardWriter {
     private static final HunterRegistrationGate<PrivateWarriorBracedGuardWriter> SLOT=new HunterRegistrationGate<>();
     private static final int[] XP={0,1,3,6,10,15,21,28,36,45};
@@ -120,9 +120,11 @@ final class PrivateWarriorBracedGuardWriter {
             if(tier==2)branch=select;
             if(select>0)used++;
         }
-        return pt+used==lv-1&&branch==1?new Ledger(lv,branch,xp,pt):null;
+        return pt+used==lv-1&&duration(branch)>0?new Ledger(lv,branch,xp,pt):null;
     }
-    static int exactBranchALevel(MinecraftServer server,class_3222 player){var admitted=ledger(server,player);return admitted==null?0:admitted.level;}
+    record NativeBranch(int level,int choice){}
+    static NativeBranch exactBranch(MinecraftServer server,class_3222 player){var admitted=ledger(server,player);
+        return admitted==null?null:new NativeBranch(admitted.level,admitted.branch);}
     private boolean liveFacts(){
         if(closed||checking||!binding.server.method_18854())return false;
         checking=true;
@@ -159,7 +161,13 @@ final class PrivateWarriorBracedGuardWriter {
             if(!scoped(checked,before,t)||!liveFacts()||!before.equals(ledger(s,b.actor))
                 ||s.method_3780()!=t||!SLOT.owns(this))return;
             Result result=permit.settle(proposed,checked,b.actor.method_6059(class_1294.field_5907),
-                 ()->b.actor.method_37222(new class_1293(class_1294.field_5907,DURATION_TICKS,AMPLIFIER,false,false),b.actor));
+                 ()->{
+                    int ticks=duration(checked.choice());
+                    if(!SLOT.owns(this)||b.actor.method_6059(class_1294.field_5907))return false;
+                    boolean accepted=b.actor.method_37222(new class_1293(class_1294.field_5907,ticks,AMPLIFIER,false,false),b.actor);
+                    var live=b.actor.method_6112(class_1294.field_5907);
+                    return accepted&&live!=null&&live.method_5578()==ticks&&live.method_5584()==AMPLIFIER;
+                 });
             if(result==Result.AMBIGUOUS_RETIRED)retire(SLOT.retire(this));
             if(result==Result.APPLIED||result==Result.NATIVE_REFUSED||result==Result.RESISTANCE_PRESENT||result==Result.AMBIGUOUS_RETIRED)
                 castSource.acknowledged(b,proposed,result);

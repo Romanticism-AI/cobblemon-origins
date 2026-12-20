@@ -1,0 +1,2797 @@
+{
+  "candidateIsNotQualityApproval": true,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "families": [
+    {
+      "id": "F001",
+      "pieces": [
+        {
+          "label": "Stonefist Gauntlets",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/stonefist_gauntlets.py",
+              "sourceSha256": "94a940544b86805c2eaccbd801e26d45d076c67ad2ea9e5dc0052ede22614589",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Bedrock Shield",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/bedrock_shield/export_review.py",
+              "sourceSha256": "ae31638114c5066e674a4c9070e4435a320eaf52ff19dc6d1f2a7fda047515dc",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/bedrock_shield/manual_source.json",
+              "sourceSha256": "3f8b3ddab78b7f355ba21eb678b4d9c835378526caee821b8c9bcad2056629cf",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Boulder Mace",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/boulder_mace.py",
+              "sourceSha256": "f8624f8b1c58989ec4fe0a9e30927f41e5903206183c76ec7cf98c025dce1c1c",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Stonehide Chestplate",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_armor_inventory/manual_pixels.json",
+              "sourceSha256": "c7c305a0acdb32b2937bf678a49efbf36b137e08eee736cb293faf186aefefd1",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Geodude"
+    },
+    {
+      "id": "F002",
+      "pieces": [
+        {
+          "label": "Lullaby Microphone",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/lullaby_microphone.py",
+              "sourceSha256": "f40869685b9e8534fabb3593800e345a4d9a1f2a8d471faf8a7dd21ba43915b2",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/lullaby_microphone_review_v2.py",
+              "sourceSha256": "ebf1c39215adf2b75734b9a732d2e54ac0d382cfa8c0c2da56209abb1c8a51e6",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/native32-inventory/pixels.json",
+              "sourceSha256": "ef67db2af1796ffae1f6d9b18d1d05b9bffcdf2f1b947efb909132f21d62f389",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/native32-inventory/sprites/lullaby_microphone.png",
+              "sourceSha256": "c4a1463a307521ca1775a371a4d0cfc16cbdb3e9af6b094f950e5b83709bd493",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_hero_32.py",
+              "sourceSha256": "0b52fc8f7f5fc52315bd24a4ed26ec4779d1322d757a60bcfd04b0b24ecd6336",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "named_in_v022"
+        },
+        {
+          "label": "Decoy Balloon",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": null,
+          "sourceCandidates": [],
+          "sourceNameStatus": "offhand_kind_unresolved"
+        },
+        {
+          "label": "Topknot Pendant",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/topknot_pendant.py",
+              "sourceSha256": "c5bae9ba5aeccc9cbff50bb3dbf51e2357a0d0fb9716c9013bb903314ad5e7bc",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "named_in_v022"
+        }
+      ],
+      "role": "Priest",
+      "species": "Igglybuff"
+    },
+    {
+      "id": "F003",
+      "pieces": [
+        {
+          "label": "Crownfin Sword",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": null,
+          "sourceCandidates": [],
+          "sourceNameStatus": "retrospective_name_unratified"
+        },
+        {
+          "label": "Carpscale Chestplate",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_karp_burrow_inventory/manual_pixels.json",
+              "sourceSha256": "f4a355c139b4ea583feb2b8a3b74a20862961a6bacd7c4a1bb68fc5517ffafeb",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Crown of the Karp",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_karp_burrow_inventory/manual_pixels.json",
+              "sourceSha256": "f4a355c139b4ea583feb2b8a3b74a20862961a6bacd7c4a1bb68fc5517ffafeb",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_original_name"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Magikarp"
+    },
+    {
+      "id": "F004",
+      "pieces": [
+        {
+          "label": "Windfeather Bow",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/windfeather-bow-review/atlas.json",
+              "sourceSha256": "8dda18936d6edce3a04bba9ab26cb16ffd9e7a6c131ee161e2c9dbfe852b98a6",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/windfeather-bow-review/export.py",
+              "sourceSha256": "4687adbac036a03af46dc2d06f62575ecf06e9e8efe64269837070e6b08d00dc",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/windfeather-bow-review/geometry.json",
+              "sourceSha256": "dbe233a354af087af48291018acc5721617794cb55653c09dc6394e6f6510a59",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/windfeather-bow-review/pixels.json",
+              "sourceSha256": "4a1ceacbe421468d5ac1878e5c56341a3f5db36c23c1fe48895edac636d8cee9",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/windfeather-bow-review/render.py",
+              "sourceSha256": "bde6e8bd14ac7be3acee851a242ca81da8c2b9c7b8db1d3075af4baf35773ec6",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Windward Mantle",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_armor_inventory/manual_pixels.json",
+              "sourceSha256": "c7c305a0acdb32b2937bf678a49efbf36b137e08eee736cb293faf186aefefd1",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Pidgey"
+    },
+    {
+      "id": "F005",
+      "pieces": [
+        {
+          "label": "Mindcrest Staff",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/mindcrest_staff/export_review.py",
+              "sourceSha256": "1139f471c31f9e36ad6d7aada315ffb4e4e0250a25ce24e43dd1b41a258d4a4d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/mindcrest_staff/manual_source.json",
+              "sourceSha256": "47bd50e424e273d1984a209cafdb6dd325c415b64f4736c4c8dd4b73cdecd4d2",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Quietmind Circlet",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_armor_inventory/manual_pixels.json",
+              "sourceSha256": "c7c305a0acdb32b2937bf678a49efbf36b137e08eee736cb293faf186aefefd1",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Psyduck"
+    },
+    {
+      "id": "F006",
+      "pieces": [
+        {
+          "label": "Twin Incisors",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/twin_incisors/export_review.py",
+              "sourceSha256": "b21b4420552e72c4f72ffd3b348b29dc6c6fd4d8e3e894e14f0ed495342ad580",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/twin_incisors/manual_source.json",
+              "sourceSha256": "1af10c32866e6aee4e108f0b8efbd9fc4c9f9f89177b7537326a06f17886cd21",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Burrower’s Boots",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_resolved_karp_burrow_inventory/manual_pixels.json",
+              "sourceSha256": "f4a355c139b4ea583feb2b8a3b74a20862961a6bacd7c4a1bb68fc5517ffafeb",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Rattata"
+    },
+    {
+      "id": "F007",
+      "pieces": [
+        {
+          "label": "Rift Scepter",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rift_scepter.py",
+              "sourceSha256": "436f54266758086ca2ec15b09a526e9877254a3c86b793f55c4526db4641b6fa",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rift_scepter_editable/Proof.json",
+              "sourceSha256": "589317dfc6b291aecd6e08cefeb8dce621f11a2b329310d653b4869d95fd5d8b",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rift_scepter_editable/export_rift_scepter_review.py",
+              "sourceSha256": "d20e8da1a691ca03fb8ca47b0687fa3c43c7699103f8d280fb87c8c8cf7397f3",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rift_scepter_editable/rift_scepter_source.json",
+              "sourceSha256": "b9d1f8537c0e9db5caf1c5edc364ee0a3bd292c234c113a0d1d4a69eb92203c0",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "named_in_v022"
+        },
+        {
+          "label": "Rift Ring",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "ring",
+          "sourceCandidates": [
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/native32-inventory/pixels.json",
+              "sourceSha256": "ef67db2af1796ffae1f6d9b18d1d05b9bffcdf2f1b947efb909132f21d62f389",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/native32-inventory/sprites/rift_ring.png",
+              "sourceSha256": "40aa9b48f158618f5dd3ff5a966ab9dfb7eaeb72a1d44168386205190e6e3389",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/regional/build_rift_ring_art.py",
+              "sourceSha256": "d1ff4b47ed7a4aab7888b910bfa903386eb572dd4aa9e654128f4cd31c0e8aa9",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "named_in_v022"
+        }
+      ],
+      "role": "Mage",
+      "species": "Abra"
+    },
+    {
+      "id": "F008",
+      "pieces": [
+        {
+          "label": "Glacier Bulwark",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/glacier_bulwark/export_review.py",
+              "sourceSha256": "7b237814995f6256936c1451fb38d480fc82410260883f80cb9e5eae7800ed0c",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/glacier_bulwark/manual_source.json",
+              "sourceSha256": "f8224b468377e4de38694efe37ee672453225c404633ca6d6864c14e1ce09705",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Bergmite"
+    },
+    {
+      "id": "F009",
+      "pieces": [
+        {
+          "label": "Twinfin Glaive",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/twinfin_glaive/export_review.py",
+              "sourceSha256": "8f3c28e28decb521738118bd9adeeb51568b881ba2305ab3832727508675d694",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/twinfin_glaive/manual_source.json",
+              "sourceSha256": "21160566dcf4e1fdcaffeaa0733df774f186cee37a18f0191dcc03bf39b401ab",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Floatguard Vest",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_final_inventory/manual_pixels.json",
+              "sourceSha256": "e5eeebb283d623b764a8d93719d87bb9414ca7b82d594b1140613bd88a569210",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Buizel"
+    },
+    {
+      "id": "F010",
+      "pieces": [
+        {
+          "label": "Resonant Bell",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": null,
+          "sourceCandidates": [],
+          "sourceNameStatus": "slot_unresolved"
+        },
+        {
+          "label": "Harmony Ribbon",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/harmony_ribbon.py",
+              "sourceSha256": "3bcabb7fb7691acc0405df57e5ba125141e4d780efe29806f260bf71a28664a9",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "named_in_v022"
+        }
+      ],
+      "role": "Priest",
+      "species": "Chingling"
+    },
+    {
+      "id": "F011",
+      "pieces": [
+        {
+          "label": "Starweaver Mace",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_final_inventory/manual_pixels.json",
+              "sourceSha256": "e5eeebb283d623b764a8d93719d87bb9414ca7b82d594b1140613bd88a569210",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "slot_before_profile_revision"
+        },
+        {
+          "label": "Lunar Aegis",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_final_inventory/manual_pixels.json",
+              "sourceSha256": "e5eeebb283d623b764a8d93719d87bb9414ca7b82d594b1140613bd88a569210",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "slot_before_profile_revision"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Cleffa"
+    },
+    {
+      "id": "F012",
+      "pieces": [
+        {
+          "label": "Abyssal Lash",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/abyssal_lash/export_review.py",
+              "sourceSha256": "9ca16db950461b21af9d78986cbdf94d6909d0efe02a3481b51e55d94f25d87d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/abyssal_lash/manual_source.json",
+              "sourceSha256": "02d5df70d6ea7b5e33b484331ab91b8f8e6faa31766c9751fd1bb2107be418a3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        },
+        {
+          "label": "Wraithsilk Mantle",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": null,
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/wraithsilk_mantle.py",
+              "sourceSha256": "b0fb6a2cce23d4b4c2b4b44d5f0bd7dce1cec2494f388006f69deb40b5ba525b",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "slot_unresolved"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Frillish"
+    },
+    {
+      "id": "F013",
+      "pieces": [
+        {
+          "label": "Nightwatch Longbow",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/nightwatch_longbow/export_review.py",
+              "sourceSha256": "2ddeb205b5a03d38ad9cb81ceeeaaab2a15d2d48ace5ebc3b23874065eac9819",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/nightwatch_longbow/manual_source.json",
+              "sourceSha256": "5b6ad9b5d42a5adee5c24937fcc1abb43c92a56d0576ea1c4d0d42283e69beda",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_named_bow"
+        },
+        {
+          "label": "Nightglass Visor",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/nightglass_visor.py",
+              "sourceSha256": "b96d83cd805e8bc10f59691a32c2f47f694c41dd653f6f3b83a95a1de66d8977",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "archival_slot"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Hoothoot"
+    },
+    {
+      "id": "F014",
+      "pieces": [
+        {
+          "label": "Wickglass Lantern",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_hero_32.py",
+              "sourceSha256": "0b52fc8f7f5fc52315bd24a4ed26ec4779d1322d757a60bcfd04b0b24ecd6336",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/wickglass_lantern.py",
+              "sourceSha256": "d1dfbc005d9c202393d88ba4ed2cfb8a5c0a11a383904e872a8542b2de0e1f9f",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Litwick"
+    },
+    {
+      "id": "F015",
+      "pieces": [
+        {
+          "label": "Hushbead Choker",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hushbead_choker.py",
+              "sourceSha256": "5c742707bfa0d2624949588f8fcf72dff40d6178452d113e1575aa35606bee24",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hushbead_choker_studio_sheet.py",
+              "sourceSha256": "d80330e52d9f6233a6c43a73ee5d66bf6dd97303d9c09ce19612bae9ab9c26cb",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Misdreavus"
+    },
+    {
+      "id": "F016",
+      "pieces": [
+        {
+          "label": "Ribshell Buckler",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Shield",
+          "sourceCandidates": [
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_hero_32.py",
+              "sourceSha256": "0b52fc8f7f5fc52315bd24a4ed26ec4779d1322d757a60bcfd04b0b24ecd6336",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/ribshell_buckler.py",
+              "sourceSha256": "df0d6f2467fee46f0d61e54f03d45b6c8cd6257524b783d6c0f8fd2a11bf2851",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/ribshell_buckler_studio_sheet.py",
+              "sourceSha256": "798b0035a86283dd6642f8a89dc2642d1f9738e4e439c9795a422408d8054d24",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Oshawott"
+    },
+    {
+      "id": "F017",
+      "pieces": [
+        {
+          "label": "Breakwater Treads",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/breakwater_treads.py",
+              "sourceSha256": "e95f6bd0e7d0a0aecd73243f35f1df3225743978438d7746b20e6bae8842f86a",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/breakwater_treads_studio_sheet.py",
+              "sourceSha256": "905dbd5f4fb9020a85bf6c4b9a099e27c4417e6956779c0b6cac2ad7057f24df",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Piplup"
+    },
+    {
+      "id": "F018",
+      "pieces": [
+        {
+          "label": "Concord Prism",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/concord_prism.py",
+              "sourceSha256": "72e174b9590d08b625f3df67bdbdf9688cfe81be507eb7368804e89f8151d588",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/concord_prism_studio_sheet.py",
+              "sourceSha256": "5fe30d38dfbd6462229cdf7d10ccb6602b9a20753a27b4547e6eaac1c6041cf8",
+              "tracked": true
+            },
+            {
+              "evidence": "named_pixel_reference",
+              "path": "world-zero/art/pixel_studio_equipment.py",
+              "sourceSha256": "b75fb89368782e52104d5a146410ea15e2dac2eca2088c3a462c0e1efcd73e7e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Ralts"
+    },
+    {
+      "id": "F019",
+      "pieces": [
+        {
+          "label": "Cliffhook Bracers",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/cliffhook_bracers/export_review.py",
+              "sourceSha256": "908989dd40b12ef9e7708ba8b0c19b05ccaaa621385f29f46c76673bc1ed4e9a",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/cliffhook_bracers/manual_source.json",
+              "sourceSha256": "5d233c0682523075f6b2308bf66e4d40bd38453f6177a8056a7f1b720780b900",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_relic_silhouettes_v2/manual_pixels.json",
+              "sourceSha256": "8bb843673cf0baf7c509323ae9f69128ecabccb182844df2e1379d5f5b59f9e2",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Rufflet"
+    },
+    {
+      "id": "F020",
+      "pieces": [
+        {
+          "label": "Floebraid Mantle",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/floebraid_mantle/export_review.py",
+              "sourceSha256": "997bce29c209191e897834a324636a06fd10c15240e58746a97f49e5577c7ef8",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/floebraid_mantle/manual_source.json",
+              "sourceSha256": "710f0f3cb24ed5555507bd6a3d4d3fe06847e5f486ba38f4befd71f4e242583d",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Seel"
+    },
+    {
+      "id": "F021",
+      "pieces": [
+        {
+          "label": "Hinged Spike Rail",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hinged_spike_rail/export_review.py",
+              "sourceSha256": "3d22a95e915933cd91329914e98c28f99fa3f040d163cefccb22c3db244ca9bc",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/hinged_spike_rail/manual_source.json",
+              "sourceSha256": "81d0e9d1de0d0a65318dad44e057177d2046a054d1652ecc6816eabac555001c",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Shellder"
+    },
+    {
+      "id": "F022",
+      "pieces": [
+        {
+          "label": "Rimeclaw Wraps",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rimeclaw_wraps/export_review.py",
+              "sourceSha256": "19a0dd0d4dfbfe90935d078193f0b840735c633d7ef0da55740cba5ce2af1e5f",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/rimeclaw_wraps/manual_source.json",
+              "sourceSha256": "56f5a85a937d75a2e544a0735974e59502da686835bb5ddb27a8b90ede5dd468",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Sneasel"
+    },
+    {
+      "id": "F023",
+      "pieces": [
+        {
+          "label": "Reed Loom Focus",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/early_relic_silhouettes_v2/manual_pixels.json",
+              "sourceSha256": "8bb843673cf0baf7c509323ae9f69128ecabccb182844df2e1379d5f5b59f9e2",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/reed_loom_focus/export_review.py",
+              "sourceSha256": "4e1a1aefc46b91ee81b7de188e570fdf3b6b90a54f9d9f92fafac65ce7682a67",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/reed_loom_focus/manual_source.json",
+              "sourceSha256": "89017bbf62650c1eed37d3cec9980a3dfef9584101e73d861c117e5ed0468afe",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Snom"
+    },
+    {
+      "id": "F024",
+      "pieces": [
+        {
+          "label": "Hollowstone Focus",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hollowstone_focus/export_review.py",
+              "sourceSha256": "32e0dc36d37a2e0ecd41a8729c46fcdb80eda985c014c3b29c0745ccbb4dad84",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/hollowstone_focus/manual_source.json",
+              "sourceSha256": "9426db3158355ed609aab0756afa222abd511775943d9767b764212699c26c36",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Snorunt"
+    },
+    {
+      "id": "F025",
+      "pieces": [
+        {
+          "label": "Roundwood Harness",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/roundwood_harness/export_review.py",
+              "sourceSha256": "021ba9f0508e0a215a1226e2506d27bae8ca76ac9aa4a5da8af2d9e29440cedd",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/roundwood_harness/manual_source.json",
+              "sourceSha256": "503ecb13514ac0399fbb904a3c1864925efed9dfc8def1d333b9fcb2c41be44b",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Spheal"
+    },
+    {
+      "id": "F026",
+      "pieces": [
+        {
+          "label": "Riverhull Shield",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/riverhull_shield/export_review.py",
+              "sourceSha256": "3d04cadb54e3e346ca6bcf10c533e82cc302ceb40b9648b4f68b3f16fe4ae518",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/riverhull_shield/manual_source.json",
+              "sourceSha256": "4fda66529894984c03ca54a05a24e9c556d5cc8d5b1c2d0e575bc5027476cd72",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Squirtle"
+    },
+    {
+      "id": "F027",
+      "pieces": [
+        {
+          "label": "Flockfork Sight",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Starly"
+    },
+    {
+      "id": "F028",
+      "pieces": [
+        {
+          "label": "Trackplate Greaves",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/trackplate_greaves/export_trackplate_greaves.py",
+              "sourceSha256": "392503f82428963951f71aa89fe1fb6febe29cc994580e22dbb6e7783a78c28e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/trackplate_greaves/trackplate_greaves_source.json",
+              "sourceSha256": "d8d977c7d99c6f83ddbd8b5f6df058f04325a37280ab655e487f318ff8a6780f",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Swinub"
+    },
+    {
+      "id": "F029",
+      "pieces": [
+        {
+          "label": "Fortune Mosaic",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/fortune_mosaic/export_review.py",
+              "sourceSha256": "e81416e4850463d0e44472dd790571a0a4c3790224a1914228a6f1c1354993d5",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/fortune_mosaic/manual_source.json",
+              "sourceSha256": "93a469c4a8e7b98b5e25268fdfedfca1971c86f82edf09fa410b3729744b25bc",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Togepi"
+    },
+    {
+      "id": "F030",
+      "pieces": [
+        {
+          "label": "Rimeglass Nozzle",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rimeglass_nozzle_editable/Proof.json",
+              "sourceSha256": "fb23a2a2df3bbcc78d4f9cdb17c1379f879526f62ed72bcc8673b47350bb7598",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rimeglass_nozzle_editable/export_rimeglass_nozzle.py",
+              "sourceSha256": "cd547e9bc94b8698266ad638f560f2138142d905830e40d6f76e6ff4f76a41b3",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/rimeglass_nozzle_editable/rimeglass_nozzle_source.json",
+              "sourceSha256": "5762aee35c1243b97d5f68f51a8db766f761e998a2156422b6367a810a97f0b0",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Vanillite"
+    },
+    {
+      "id": "F031",
+      "pieces": [
+        {
+          "label": "Falsegrain Clasp",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/falsegrain_clasp/export_review.py",
+              "sourceSha256": "7d1ca2cdd39cdd21ffa69258fd7fab37334180e863fc601d2e7a9f3a271e4c32",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/falsegrain_clasp/manual_source.json",
+              "sourceSha256": "4cc306c2692bf6c906669691dc173938cde71ee99062d4701f2d565b53a046d3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Zorua"
+    },
+    {
+      "id": "F032",
+      "pieces": [
+        {
+          "label": "Sounding Fletch",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/sounding_fletch/export_review.py",
+              "sourceSha256": "c6f81eef792fb054bb8e7efb521a0c32c062e3abb5e60c70b282b958e8466c07",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/sounding_fletch/manual_source.json",
+              "sourceSha256": "a7b753b1487baf3d9135d4ce6dd07c86c1f8fbd6ba199f3594a85970d6eb4380",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Zubat"
+    },
+    {
+      "id": "F033",
+      "pieces": [
+        {
+          "label": "Riveted Oreguard",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/riveted_oreguard/export_riveted_oreguard.py",
+              "sourceSha256": "ca6696830056fa9f94f93ee7ee97fa4a347df637be05937f244f9275c67dac98",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/riveted_oreguard/riveted_oreguard_source.json",
+              "sourceSha256": "cb253406f5caf937fdbda53eaec27ce6c4253c8ddd4ea4e9fafce7cc262f5a69",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Aron"
+    },
+    {
+      "id": "F034",
+      "pieces": [
+        {
+          "label": "Lode Slider",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/lode_slider/export_review.py",
+              "sourceSha256": "70e32264f5ff0c9388b14d52581311cd16ce83f169cab17275ea0d45e253dc8d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/lode_slider/manual_source.json",
+              "sourceSha256": "5038c990836af6c697e9e7b8651e292460a604b4a6848cb1eab0f176e458858e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Beldum"
+    },
+    {
+      "id": "F035",
+      "pieces": [
+        {
+          "label": "Dewcup Brooch",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/dewcup_brooch/dewcup_brooch_source.json",
+              "sourceSha256": "5ebeb2ff3f9072d775dcaa5c089996a1dc5b26ed3692a1dd64e0db94d35d12f3",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/dewcup_brooch/export_dewcup_brooch.py",
+              "sourceSha256": "f0cac0f1b77a353ca750adc5ac9dff1d8562ae2f9b1ac7c6d789c64cd7763072",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Budew"
+    },
+    {
+      "id": "F036",
+      "pieces": [
+        {
+          "label": "Seedline Crook",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/seedline_crook/export_review.py",
+              "sourceSha256": "17f040849f3fb4ac786f181441177cdd8ee5e0270020f22a7633a81012e84762",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/seedline_crook/manual_source.json",
+              "sourceSha256": "6faaff1ae9b2db6f344fe9b30de4c461d33e823688a9addd55b0cc103c5dee24",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Bulbasaur"
+    },
+    {
+      "id": "F037",
+      "pieces": [
+        {
+          "label": "Spoolgrip Bracer",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/spoolgrip_bracer/export_review.py",
+              "sourceSha256": "80e1597c3d766f35acafbbb97c6eb4e5b9c4c55a19782f5f299f31ea43c58411",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/spoolgrip_bracer/manual_source.json",
+              "sourceSha256": "a39d529308023e6f55c234f33fb1ef3a07a2274922cc74779734531c5570ac71",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Caterpie"
+    },
+    {
+      "id": "F038",
+      "pieces": [
+        {
+          "label": "Herbal Wind Fan",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/herbal_fan_inventory_v2/manual_source.json",
+              "sourceSha256": "06e6331023ce13a229eaceb279a35853591b7e6bc7cfc3db3757034378f4e11e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/herbal_wind_fan/export_review.py",
+              "sourceSha256": "b3631d5b533b604cf4125f5a10dfea58aa478863f7c8c43cc83d1e4ae69d4c20",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/herbal_wind_fan/manual_source.json",
+              "sourceSha256": "664f0db4bed619fb185f101cded9b3c68032107ee2fd54f2b8b8a0224cdda91f",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Chikorita"
+    },
+    {
+      "id": "F039",
+      "pieces": [
+        {
+          "label": "Reedseal Gauntlets",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/reedseal_gauntlets/export_review.py",
+              "sourceSha256": "f460e8fd75ed7532d047e718582f337fbf45a017fc933a60d574fc82e193b057",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/reedseal_gauntlets/manual_source.json",
+              "sourceSha256": "cb513cf5a0eedd5ec9de7c87accc9ef11f6332a87e148e63d20f22da45d40483",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Croagunk"
+    },
+    {
+      "id": "F040",
+      "pieces": [
+        {
+          "label": "Drift Reed Bow",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/drift_reed_bow/export_review.py",
+              "sourceSha256": "2f6029ece8cc2a009cb108317836974619d839f04070b8bc543e2f5f4321aaf0",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/drift_reed_bow/manual_source.json",
+              "sourceSha256": "17e5cd711ad4a8241eb62e58e78622b8a7e819fca7821f55ecf5387e3103a725",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Dreepy"
+    },
+    {
+      "id": "F041",
+      "pieces": [
+        {
+          "label": "Sentry Eye Torque",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/sentry_eye_torque/export_review.py",
+              "sourceSha256": "f21ce41fd861e66b81e5f7e6a6b5caefb88f244812db714ffaa0d0ba73343f85",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/sentry_eye_torque/manual_source.json",
+              "sourceSha256": "13f8e91ea5047b2e3928011256438fc9717f64ee19150c73a73c70fcf0416420",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Duskull"
+    },
+    {
+      "id": "F042",
+      "pieces": [
+        {
+          "label": "Crosswind Anklets",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/crag_crosswind_inventory/manual_pixels.json",
+              "sourceSha256": "893e530e151f89a30f514c054ec5a067ad6281449af805480b2ee5c31e967763",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Fletchling"
+    },
+    {
+      "id": "F043",
+      "pieces": [
+        {
+          "label": "Smokeglass Globe",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/smokeglass_globe/export_review.py",
+              "sourceSha256": "c2163f8adab30d03da70f2bc8031338457bfe0ae7f38e22b8e716b347d417d70",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/smokeglass_globe/manual_source.json",
+              "sourceSha256": "d0e5607ebf10636d0e67635999a81a7886f5a3ebe8257c35330b32f0b531f998",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Gastly"
+    },
+    {
+      "id": "F044",
+      "pieces": [
+        {
+          "label": "Spool Talons",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/spool_talons/export_review.py",
+              "sourceSha256": "fabf3b25eb2b0508867d979620bfd7139116a376a00014aa4eef0fce5679a89b",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/spool_talons/manual_source.json",
+              "sourceSha256": "34cb6900a706c466a17300ea087450dc955c0570e25fb46e75e437f8f3b9dc6d",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Joltik"
+    },
+    {
+      "id": "F045",
+      "pieces": [
+        {
+          "label": "Floatleaf Ladle",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/floatleaf_ladle/export_review.py",
+              "sourceSha256": "214a9686d0b6679415a7ef62ad22ab2e55e9915d2d0ab5cabc2d695c11f6efdb",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/floatleaf_ladle/manual_source.json",
+              "sourceSha256": "40e0e8e4c24760bc16390f5075b6f68d519c927ffb334b2dc7cd4edaf85379a4",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Lotad"
+    },
+    {
+      "id": "F046",
+      "pieces": [
+        {
+          "label": "Quarry Knuckles",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/quarry_knuckles/export_review.py",
+              "sourceSha256": "dde0a6f149585346a444d2a55e63bf5a3455bd5c15ed7950e69e39b79c4082f9",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/quarry_knuckles/manual_source.json",
+              "sourceSha256": "e09dc158ee82b7f86ff2399641696a78ab245924a2209c6f5de962bfedce78c5",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Machop"
+    },
+    {
+      "id": "F047",
+      "pieces": [
+        {
+          "label": "Bipolar Fork",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/bipolar_fork/export_review.py",
+              "sourceSha256": "1129c0684adaa45cc04530977e11814b0804290546867a464bd6ebcdec9d6b22",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/bipolar_fork/manual_source.json",
+              "sourceSha256": "74ad9217082ef9741fc3f82f266eade96f5a52d19bfc150c0ef9c4d9def4ba25",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Magnemite"
+    },
+    {
+      "id": "F048",
+      "pieces": [
+        {
+          "label": "Fleece Grounder",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Mareep"
+    },
+    {
+      "id": "F049",
+      "pieces": [
+        {
+          "label": "Spore Mortar",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/spore_mortar/export_review.py",
+              "sourceSha256": "31ffb9982c6077928e33ceb7d16ffbd5af33a92188d15a91a8d30856d8ac1b7d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/spore_mortar/manual_source.json",
+              "sourceSha256": "f8ccf3ca28da150be4d8187b802cc5306bd7be6c175921e2dc9f1ca841c5781a",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Oddish"
+    },
+    {
+      "id": "F050",
+      "pieces": [
+        {
+          "label": "Sparkwell Cap",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/sparkwell_cap/export_review.py",
+              "sourceSha256": "b909e4201dfb1762e984f34602c6b642bd3b0cb453c10a40d5ec5a41a865d474",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/sparkwell_cap/manual_source.json",
+              "sourceSha256": "e2866d2c7f4c7e0b5017bb54f861f64fe749ba73325e53f517211989169cdc1b",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Pichu"
+    },
+    {
+      "id": "F051",
+      "pieces": [
+        {
+          "label": "Pulsebound Wraps",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pulsebound_wraps/export_review.py",
+              "sourceSha256": "bdcca22b5c6dc33f0d67b3383f78acb55a801fdf36e7035c5cc6f4ddaa1922cb",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/pulsebound_wraps/manual_source.json",
+              "sourceSha256": "66269d4ac5f0bf11c889588fe2e8bf9f9e1326acc94d08242a84d9e6915970a3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Riolu"
+    },
+    {
+      "id": "F052",
+      "pieces": [
+        {
+          "label": "Briar Crest",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/briar_crest/export_review.py",
+              "sourceSha256": "e3175b7d2b009601ba1d78c4a481c29b34475b3db71986d49f7ed95e3386c376",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/briar_crest/manual_source.json",
+              "sourceSha256": "e1f61678246a2a7ed09c667612de0b5b8d04d3ac2f109fd4fb8d9b7b341ec0dc",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Rookidee"
+    },
+    {
+      "id": "F053",
+      "pieces": [
+        {
+          "label": "Canopy Recurve",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/canopy_recurve/export_review.py",
+              "sourceSha256": "f4ba4df2dba6481aff103337fb74f841b6d3aed7de2048ab032786dcb54d7c9e",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/canopy_recurve/manual_source.json",
+              "sourceSha256": "ad5fe81e0abe1ddc2c192c9bde2bc89f19c5f786e7cd5ea1867895bec1349fa0",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Rowlet"
+    },
+    {
+      "id": "F054",
+      "pieces": [
+        {
+          "label": "Mantid Sickles",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/mantid_sickles/export_review.py",
+              "sourceSha256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/mantid_sickles/manual_source.json",
+              "sourceSha256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Scyther"
+    },
+    {
+      "id": "F055",
+      "pieces": [
+        {
+          "label": "Foldleaf Buckler",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/foldleaf_buckler/export_review.py",
+              "sourceSha256": "43eed10835394ccf3f2ebe6faac1290aa7bd7af2064e4932264b4a3f2b471dfb",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/foldleaf_buckler/manual_source.json",
+              "sourceSha256": "12c0c6a69df94be9ec0b9c2a6feadcd0deec35b215757491857503735fdc4544",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Sewaddle"
+    },
+    {
+      "id": "F056",
+      "pieces": [
+        {
+          "label": "Forkflash Claws",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/forkflash_claws/export_review.py",
+              "sourceSha256": "d7c9a23893a2c27ce5db0c01c9fc0cdf3fe2d8ee38f951a04d1adbaa010eed8d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/forkflash_claws/manual_source.json",
+              "sourceSha256": "fcef8e8ddea6bc39632f3313cc85b7486edbad2378fa0c169d88aa5a636817be",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Shinx"
+    },
+    {
+      "id": "F057",
+      "pieces": [
+        {
+          "label": "Silt Gill Censer",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/silt_gill_censer/export_review.py",
+              "sourceSha256": "5bc2cf08adaf90de031eef0e1a4326065e0e230463e57cd4b240371d74b2e80c",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/silt_gill_censer/manual_source.json",
+              "sourceSha256": "3d9fac05e43454b0885df6a023d5c6fd8af5875ec950e9c75f84e5d9ced4758e",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Shroomish"
+    },
+    {
+      "id": "F058",
+      "pieces": [
+        {
+          "label": "Mitosis Lens",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/mitosis_lens/export_review.py",
+              "sourceSha256": "d02e548b06b7bcf0874a0fd86686852c251199668afc95c705fbd20a4def3b13",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/mitosis_lens/manual_source.json",
+              "sourceSha256": "0a38984023f099ab068cb68a6fcfa1a0fa2667e7ad29fb0cf6c7c5464438dd39",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Solosis"
+    },
+    {
+      "id": "F059",
+      "pieces": [
+        {
+          "label": "Scree Fletch Bow",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/scree_fletch_bow/export_review.py",
+              "sourceSha256": "c16996aabc4abfd2941d26b82f40d499711c3ffb5bf32599cb25f98ba364cb3a",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/scree_fletch_bow/manual_source.json",
+              "sourceSha256": "6cebc863b72b51d4ed04b9c3690f6f03e331dee2ae15f1932930d441684308e7",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Spearow"
+    },
+    {
+      "id": "F060",
+      "pieces": [
+        {
+          "label": "Forktail Knives",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/forktail_knives/export_review.py",
+              "sourceSha256": "cdade84bd16ec784f87bd2a616a4c56e8b51c3c2fe92157f9fddb0edb8a00711",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/forktail_knives/manual_source.json",
+              "sourceSha256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Taillow"
+    },
+    {
+      "id": "F061",
+      "pieces": [
+        {
+          "label": "Riverbed Carapace",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/riverbed_twinpit_inventory/manual_pixels.json",
+              "sourceSha256": "c3f405138539fcd4d4803cd20d3690712115ec6984c8253fd7e12ee38fd5f346",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Turtwig"
+    },
+    {
+      "id": "F062",
+      "pieces": [
+        {
+          "label": "Canopy Lancet",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/canopy_lancet/export_review.py",
+              "sourceSha256": "97df065c26d9a3254617022bf894b27fd5568094136134b657ba92a671f26ccd",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/canopy_lancet/manual_source.json",
+              "sourceSha256": "b175bc5ef2410a9fd0acb4aa0187951b04f9674ead8ed533f8c67d31089d42f9",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Weedle"
+    },
+    {
+      "id": "F063",
+      "pieces": [
+        {
+          "label": "Renewal Axe",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/renewal_axe/export_review.py",
+              "sourceSha256": "adb1c910480be51e09436ea44d09c59b81c49f53859704ec61e3e109e9501ee6",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/renewal_axe/manual_source.json",
+              "sourceSha256": "e7e51bd549f7228a09b8d1cefd3c3ac866454ed63e718489e00101dd31758821",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Axew"
+    },
+    {
+      "id": "F064",
+      "pieces": [
+        {
+          "label": "Crag Crest Helm",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/crag_crosswind_inventory/manual_pixels.json",
+              "sourceSha256": "893e530e151f89a30f514c054ec5a067ad6281449af805480b2ee5c31e967763",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Bagon"
+    },
+    {
+      "id": "F065",
+      "pieces": [
+        {
+          "label": "Cinderrail Focus",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/cinderrail_focus/export_review.py",
+              "sourceSha256": "a8ca106e8ed1f2248d3828aaa3583c146b7831fa3ce3afe0c46066295d08ac80",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/cinderrail_focus/manual_source.json",
+              "sourceSha256": "125b93bd8c2b17e7f53a6639a84dc839b2047bf69c25f8ca2553af108b8a5e83",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Charmander"
+    },
+    {
+      "id": "F066",
+      "pieces": [
+        {
+          "label": "Twinpit Brooch",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/riverbed_twinpit_inventory/manual_pixels.json",
+              "sourceSha256": "c3f405138539fcd4d4803cd20d3690712115ec6984c8253fd7e12ee38fd5f346",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Cherubi"
+    },
+    {
+      "id": "F067",
+      "pieces": [
+        {
+          "label": "Smolder Weave",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+              "sourceSha256": "208d79d195dff34c7eddc78a77b9455767e6d069ee2b24b8793b5bcddb79cea3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Cyndaquil"
+    },
+    {
+      "id": "F068",
+      "pieces": [
+        {
+          "label": "Hewjaw Cestus",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hewjaw_cestus/export_review.py",
+              "sourceSha256": "efe71bb4fe58000822fdd365f672a9921e1957a895939dc96b640d21cc953b6d",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/hewjaw_cestus/manual_source.json",
+              "sourceSha256": "19e9f469e1f912fb1cab3508233d3d5bd8cd6203545af7d5dc2e9d0386ae2d0d",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Deino"
+    },
+    {
+      "id": "F069",
+      "pieces": [
+        {
+          "label": "Hewn Shelter",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Shield",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hewn_shelter/export_review.py",
+              "sourceSha256": "2376cc4bccab52727b11c202b23052110bd4c0c2b4358887f8c9b9fdf80190e4",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/hewn_shelter/manual_source.json",
+              "sourceSha256": "b8b5b325fc790a8cedf86b5c1156bc7e6032d6987079b96fa53400fc4adeed47",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Dwebble"
+    },
+    {
+      "id": "F070",
+      "pieces": [
+        {
+          "label": "Adderline Sash",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Legs",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+              "sourceSha256": "208d79d195dff34c7eddc78a77b9455767e6d069ee2b24b8793b5bcddb79cea3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Ekans"
+    },
+    {
+      "id": "F071",
+      "pieces": [
+        {
+          "label": "Hearthreed Mouthpiece",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/hearthreed_mouthpiece/export_review.py",
+              "sourceSha256": "7c23408e49d402e050ef1f7a559cf611c4fdcb3f0370c9d5e0b5f666ee469a93",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/hearthreed_mouthpiece/manual_source.json",
+              "sourceSha256": "a4d85f06d537df83c98d54a93168f24906968f92063738994d15c904e7deb978",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Fuecoco"
+    },
+    {
+      "id": "F072",
+      "pieces": [
+        {
+          "label": "Faultline Spurs",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Gible"
+    },
+    {
+      "id": "F073",
+      "pieces": [
+        {
+          "label": "Scentglass Visor",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/moltres_cloth_optics_inventory/manual_pixels.json",
+              "sourceSha256": "208d79d195dff34c7eddc78a77b9455767e6d069ee2b24b8793b5bcddb79cea3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Growlithe"
+    },
+    {
+      "id": "F074",
+      "pieces": [
+        {
+          "label": "Pebblekeeper Satchel",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Happiny"
+    },
+    {
+      "id": "F075",
+      "pieces": [
+        {
+          "label": "Pursuit Horn",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pursuit_horn/export_pursuit_horn.py",
+              "sourceSha256": "b427f6a60140a4f9428aefde62061cf2d18b4c84fd3b0a1c5abdfaedff8c17bb",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pursuit_horn/export_pursuit_horn_java.py",
+              "sourceSha256": "fd67faaf0393a39a44acf04f3d09f60abb7c923e959acd6c62c594db38fd4b60",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pursuit_horn/pursuit_horn_java_source.json",
+              "sourceSha256": "82cfd9e9338c617c2127e0349a46d0b00989177b6b1b23a9f8218d3c7fe9cebc",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pursuit_horn/pursuit_horn_source.json",
+              "sourceSha256": "56afa5c50235618209aee71eb59fa05947cb4e35863ef0901494bd640aee8b22",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Houndour"
+    },
+    {
+      "id": "F076",
+      "pieces": [
+        {
+          "label": "Strata Ram",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/strata_ram/export_review.py",
+              "sourceSha256": "8ef5aa166e58b0bb7da55bddb0b1ea8166a67c6844ffeebf9a408240e55652ab",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/strata_ram/manual_source.json",
+              "sourceSha256": "365eee315be3f2c4614701b35e16b59b6a6985d6613163a590795096513f7109",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Larvitar"
+    },
+    {
+      "id": "F077",
+      "pieces": [
+        {
+          "label": "Brine Sifter",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/brine_sifter/export_review.py",
+              "sourceSha256": "ddbcfed3062ff62e6b7d95eebc814c7582b15bfdf169f54748a6b2fc53d3e19c",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/brine_sifter/manual_source.json",
+              "sourceSha256": "1f496d4d6c36c0924213e3cd3646a4edec82d52448f613690489ccf432a6d07c",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Nacli"
+    },
+    {
+      "id": "F078",
+      "pieces": [
+        {
+          "label": "Basalt Bellows",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/basalt_bellows/export_review.py",
+              "sourceSha256": "60c3dface7b192709ed12cf0f0b114d6af99d9d6627b355eef4599904f4cbb92",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/basalt_bellows/manual_source.json",
+              "sourceSha256": "7b5f0321268750dd09995b714b2737edc0d707977474d3700aba60789bd275b6",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Numel"
+    },
+    {
+      "id": "F079",
+      "pieces": [
+        {
+          "label": "Sunleaf Cowl",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Petilil"
+    },
+    {
+      "id": "F080",
+      "pieces": [
+        {
+          "label": "Cinder Cleats",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/cinder_cleats/export_review.py",
+              "sourceSha256": "cc7682c25cf6e93e9843ffc9dacd837caf2a902e0ecafd159b824dfe0baed548",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/cinder_cleats/manual_source.json",
+              "sourceSha256": "d6308122012aefa11255e7c68364425d39c96752592d02900b9c7cc1a5dddbb0",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Ponyta"
+    },
+    {
+      "id": "F081",
+      "pieces": [
+        {
+          "label": "Quarry Gorget",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/late_signature_inventory/manual_source.json",
+              "sourceSha256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Rhyhorn"
+    },
+    {
+      "id": "F082",
+      "pieces": [
+        {
+          "label": "Duneglass Goggles",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Head",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/moltres_signature_wearables/manual_pixels.json",
+              "sourceSha256": "1c824853266a0883af8efcf7128fce4fd109af6c69dbf505e798623e6339e448",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Sandile"
+    },
+    {
+      "id": "F083",
+      "pieces": [
+        {
+          "label": "Spinefold Cuirass",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Chest",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/moltres_signature_wearables/manual_pixels.json",
+              "sourceSha256": "1c824853266a0883af8efcf7128fce4fd109af6c69dbf505e798623e6339e448",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Sandshrew"
+    },
+    {
+      "id": "F084",
+      "pieces": [
+        {
+          "label": "Kindle Greaves",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Feet",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/kindle_greaves/export_review.py",
+              "sourceSha256": "566a56c94fc0f41ad6d06e708f06a91778d6e1fc5068a1075fc428a7616d96de",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/kindle_greaves/manual_source.json",
+              "sourceSha256": "b778388eabdd705b105067c4ea30b604c74cc83fdf17d4bac5eb0d572b4f4f14",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Torchic"
+    },
+    {
+      "id": "F085",
+      "pieces": [
+        {
+          "label": "Surveyor's Jaw",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/surveyors_jaw/export_review.py",
+              "sourceSha256": "f11716ca6b2516296335400d86b14f97448f5aa895f2f7fb1c89eaf3ea6ccc98",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/surveyors_jaw/manual_source.json",
+              "sourceSha256": "4930fefdf8e38e9742e684d316853f92c7bbb5d71b213179b8a10da4fa914fa0",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Hunter",
+      "species": "Trapinch"
+    },
+    {
+      "id": "F086",
+      "pieces": [
+        {
+          "label": "Saffron Shutter",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/saffron_shutter/export_review.py",
+              "sourceSha256": "d5afe2632089221a2d4bd51b24df72e2f70f77cd9bf93fa7a395bd186b7f255b",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/saffron_shutter/manual_source.json",
+              "sourceSha256": "7dd31d719e1ecae02bd8caba29e3a8bac411ba86163d0873ba6a97973b7d8cb9",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Mage",
+      "species": "Vulpix"
+    },
+    {
+      "id": "F087",
+      "pieces": [
+        {
+          "label": "Pilgrim Spore Tin",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/pilgrim_spore_tin/export_review.py",
+              "sourceSha256": "c1a023e7f988d52981f20ee6bfc9e87cf0f385bf0227aa6620183488a36b9542",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/pilgrim_spore_tin/manual_source.json",
+              "sourceSha256": "524c9ea1d0f3c66324fa84413e73262db73bb627b5dd26d4949756570f0a7573",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Priest",
+      "species": "Paras"
+    },
+    {
+      "id": "F088",
+      "pieces": [
+        {
+          "label": "Whorl-Knot Sash",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Relic",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/river_fault_signature_wearables/manual_pixels.json",
+              "sourceSha256": "f28192a34aa56873357b5b33216b8b21dcf04573cc9d7bca97fd5e17013e96f9",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Warrior",
+      "species": "Poliwag"
+    },
+    {
+      "id": "F089",
+      "pieces": [
+        {
+          "label": "Faultline Chain",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Necklace",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/river_fault_signature_wearables/manual_pixels.json",
+              "sourceSha256": "f28192a34aa56873357b5b33216b8b21dcf04573cc9d7bca97fd5e17013e96f9",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Guardian",
+      "species": "Onix"
+    },
+    {
+      "id": "F090",
+      "pieces": [
+        {
+          "label": "Plumbhook",
+          "nativeClientApproved": false,
+          "runtimeBindingVerified": false,
+          "slot": "Weapon",
+          "sourceCandidates": [
+            {
+              "evidence": "exact_named_path",
+              "path": "world-zero/art/plumbhook/export_review.py",
+              "sourceSha256": "e303a3615707b4e0f19bdfef41bf1181a157ed417b17fa5b5675c09d91f3b550",
+              "tracked": true
+            },
+            {
+              "evidence": "exact_family_and_label",
+              "path": "world-zero/art/plumbhook/manual_source.json",
+              "sourceSha256": "8295b7a6ce016d46cc7f71c4a2eef9241e079d416e52246d35970b16122bc4e8",
+              "tracked": true
+            }
+          ],
+          "sourceNameStatus": "exact_v022_agent_reviewed"
+        }
+      ],
+      "role": "Rogue",
+      "species": "Diglett"
+    }
+  ],
+  "familiesWithSourceCandidates": 90,
+  "familyCount": 90,
+  "namedPieces": 106,
+  "nativeClientApprovedCountClaimed": 0,
+  "piecesWithSourceCandidates": 103,
+  "registrySha256": "5a0f0d5565908d57171a95d22f85cfbab0f2c968ee2163d5aa60c059a16bb95a",
+  "runtimeBindingCountClaimed": 0,
+  "scannedHead": "98dafe256c72df5055963063d125bcf8ed79a7df",
+  "schema": "origins/signature-art-source-audit/3",
+  "unmatchedPieces": 3
+}

@@ -52,7 +52,7 @@ class Handoff(unittest.TestCase):
             self.assertEqual(s.record(Proof('b-return',run,b,'return','server-spatial',16),WORLD,16),'return-witnessed')
             self.assertIsNone(s.claim(16,22))
             self.assertEqual(s.record(Proof('a-return',run,a,'return','server-spatial',17),WORLD,17),'complete')
-            got={s.claim(17,22)[2],s.claim(17,22)[2]}
+            got={s.claim(17,22).player,s.claim(17,22).player}
             self.assertEqual(got,{a,b})
             self.assertIsNone(s.claim(17,22))
             self.assertEqual(inbox.apply_fixture(s,run,WORLD,18),'repeat')
@@ -98,7 +98,7 @@ class Handoff(unittest.TestCase):
             self.assertEqual(s.record(late,WORLD,50),'return-witnessed')
             self.assertIsNone(s.claim(50,60))
             self.assertEqual(s.record(earlier,WORLD,51),'complete')
-            self.assertEqual({s.claim(51,60)[2:],s.claim(51,60)[2:]},
+            self.assertEqual({s.claim(51,60).payload[2:],s.claim(51,60).payload[2:]},
                              {(a,'alpha-fixture-reward'),(b,'alpha-fixture-reward')})
             s.close()
 
@@ -147,7 +147,7 @@ class Handoff(unittest.TestCase):
             self.assertEqual(box.apply_fixture(s,solo,WORLD,25),'fixture-applied')
             self.assertIsNone(s.claim(25,28))
             self.assertEqual(s.record(Proof('solo-exit',solo,a,'return','server-spatial',26),WORLD,26),'complete')
-            self.assertEqual(s.claim(26,29)[2],a)
+            self.assertEqual(s.claim(26,29).player,a)
             self.assertIsNone(s.claim(26,29))
             s.close()
 

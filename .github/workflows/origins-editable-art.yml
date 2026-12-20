@@ -104,7 +104,7 @@ jobs:
           if-no-files-found: error
 
   bond-editable-source-check:
-    name: Verify exact F002/F014–F018 editable art sources (no client)
+    name: Verify exact editable signature source coverage (no client)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -123,6 +123,10 @@ jobs:
           export ORIGINS_WICKGLASS_CATALOG="$ORIGINS_STAGE_II_CATALOG"
           export PYTHONPATH=world-zero/art
           export ORIGINS_ART_CATALOG="$ORIGINS_STAGE_II_CATALOG"
+          python3 world-zero/art/verify_signature_sources.py "$ORIGINS_ART_CATALOG"
+          python3 -m unittest test_verify_signature_sources
+          python3 world-zero/art/verify_held_studies.py "$RUNNER_TEMP/ORIGINS-Held-Studies"
+          python3 world-zero/art/canonical_gear_inventory_v6/export_review.py world-zero/art/canonical_gear_inventory_v6/manual.json "$RUNNER_TEMP/ORIGINS-Canonical-Gear-Inventory-Review"
           python3 -m unittest test_lullaby_microphone_review_v2
           python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
@@ -147,5 +151,7 @@ jobs:
             ${{ runner.temp }}/ORIGINS-Native-Inventory-Studies.zip
             ${{ runner.temp }}/ORIGINS-Inventory-Silhouette-Review.json
             ${{ runner.temp }}/ORIGINS-Lullaby-Microphone-V2-Review.zip
+            ${{ runner.temp }}/ORIGINS-Held-Studies/Held-Studies-Rebuild.json
+            ${{ runner.temp }}/ORIGINS-Canonical-Gear-Inventory-Review/
           retention-days: 14
           if-no-files-found: error

@@ -1,0 +1,741 @@
+{
+  "parts": [
+    [
+      "Long square-stake center hardwood core",
+      "Square field stake",
+      "stake",
+      [
+        7.11,
+        2.19,
+        7.19
+      ],
+      [
+        8.9,
+        13.82,
+        8.98
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Square cap with chamfer shoulders",
+      "Square field stake",
+      "edge",
+      [
+        6.98,
+        13.14,
+        7.06
+      ],
+      [
+        9.03,
+        14.24,
+        9.11
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Narrow stake point layer 1",
+      "Square field stake",
+      "stake",
+      [
+        7.32,
+        1.79,
+        7.4
+      ],
+      [
+        8.67,
+        2.61,
+        8.75
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Narrow stake point layer 2",
+      "Square field stake",
+      "edge",
+      [
+        7.57,
+        1.52,
+        7.64
+      ],
+      [
+        8.44,
+        2.14,
+        8.5
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Stake near edge depth mark upper",
+      "Square field stake",
+      "rail",
+      [
+        7.28,
+        11.37,
+        8.92
+      ],
+      [
+        7.65,
+        12.39,
+        9.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Stake near edge depth mark lower",
+      "Square field stake",
+      "rail",
+      [
+        7.28,
+        4.78,
+        8.92
+      ],
+      [
+        7.65,
+        5.49,
+        9.14
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left asymmetric broad palm actuator",
+      "Left engraved jaw",
+      "bronze",
+      [
+        3.51,
+        7.16,
+        6.66
+      ],
+      [
+        5.31,
+        10.76,
+        9.37
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left raised upper trim",
+      "Left engraved jaw",
+      "bronze",
+      [
+        3.92,
+        10.03,
+        6.81
+      ],
+      [
+        5.94,
+        11.19,
+        9.37
+      ],
+      -22.5,
+      [
+        4.93,
+        10.61,
+        8
+      ]
+    ],
+    [
+      "Left lowered brace to hinge",
+      "Left engraved jaw",
+      "bronze",
+      [
+        4.14,
+        6.1,
+        6.91
+      ],
+      [
+        6.52,
+        7.76,
+        9.31
+      ],
+      22.5,
+      [
+        5.33,
+        6.93,
+        8
+      ]
+    ],
+    [
+      "Left diagonal taper inward",
+      "Left engraved jaw",
+      "iron",
+      [
+        4.77,
+        8.24,
+        6.75
+      ],
+      [
+        6.98,
+        9.33,
+        9.51
+      ],
+      -22.5,
+      [
+        5.83,
+        8.78,
+        8
+      ]
+    ],
+    [
+      "Left squared contact shoe touching stake",
+      "Left engraved jaw",
+      "edge",
+      [
+        6.64,
+        8.36,
+        7.07
+      ],
+      [
+        7.32,
+        9.23,
+        9.18
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Left shallow tread face",
+      "Left engraved jaw",
+      "rail",
+      [
+        3.92,
+        8,
+        9.22
+      ],
+      [
+        5.07,
+        9.94,
+        9.65
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right shorter angular jaw main",
+      "Right forged jaw",
+      "bronze",
+      [
+        10.76,
+        7.43,
+        6.68
+      ],
+      [
+        12.66,
+        10.16,
+        9.37
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right cap stepped corner tooth",
+      "Right forged jaw",
+      "bronze",
+      [
+        10.25,
+        9.78,
+        6.81
+      ],
+      [
+        12.17,
+        10.76,
+        9.38
+      ],
+      22.5,
+      [
+        11.22,
+        10.24,
+        8
+      ]
+    ],
+    [
+      "Right lower shaped connecting brace",
+      "Right forged jaw",
+      "bronze",
+      [
+        9.42,
+        6.3,
+        6.94
+      ],
+      [
+        11.94,
+        7.93,
+        9.25
+      ],
+      -22.5,
+      [
+        10.69,
+        7.08,
+        8
+      ]
+    ],
+    [
+      "Right diagonal lightly offset feeder",
+      "Right forged jaw",
+      "iron",
+      [
+        9.06,
+        8.41,
+        6.8
+      ],
+      [
+        11.02,
+        9.47,
+        9.51
+      ],
+      22.5,
+      [
+        10.03,
+        8.91,
+        8
+      ]
+    ],
+    [
+      "Right square contact shoe touching stake",
+      "Right forged jaw",
+      "edge",
+      [
+        8.69,
+        8.49,
+        7.05
+      ],
+      [
+        9.41,
+        9.35,
+        9.16
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Right recessed jaw plate gauge",
+      "Right forged jaw",
+      "rail",
+      [
+        11.22,
+        8.33,
+        9.16
+      ],
+      [
+        12.35,
+        9.57,
+        9.63
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Near grip offset yoke portion",
+      "Offset operator grip and scale",
+      "iron",
+      [
+        5.92,
+        6.33,
+        8.78
+      ],
+      [
+        10.24,
+        7.19,
+        9.44
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Far side collar preserving central emergence",
+      "Offset operator grip and scale",
+      "iron",
+      [
+        6.04,
+        6.48,
+        6.75
+      ],
+      [
+        10,
+        7.15,
+        7.34
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Braced side grip diagonal solid loop",
+      "Offset operator grip and scale",
+      "wrap",
+      [
+        10.5,
+        3.65,
+        7.21
+      ],
+      [
+        11.81,
+        7.12,
+        8.73
+      ],
+      22.5,
+      [
+        11.15,
+        5.39,
+        8
+      ]
+    ],
+    [
+      "Braced side grip stepped lower finger catch",
+      "Offset operator grip and scale",
+      "bronze",
+      [
+        10.94,
+        3.31,
+        7.13
+      ],
+      [
+        12.27,
+        4.08,
+        8.9
+      ],
+      22.5,
+      [
+        11.15,
+        5.39,
+        8
+      ]
+    ],
+    [
+      "Shallow near scale ridge left",
+      "Offset operator grip and scale",
+      "rail",
+      [
+        6.21,
+        6.77,
+        9.29
+      ],
+      [
+        7.23,
+        7.06,
+        9.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "Shallow near scale ridge right",
+      "Offset operator grip and scale",
+      "rail",
+      [
+        8.94,
+        6.74,
+        9.29
+      ],
+      [
+        9.94,
+        7.01,
+        9.61
+      ],
+      0,
+      [
+        8,
+        8,
+        8
+      ]
+    ]
+  ],
+  "atlasPalette": {
+    "iron": [
+      "#30313f",
+      "#4d5162",
+      "#697183",
+      "#87909a",
+      "#aab2b8"
+    ],
+    "rail": [
+      "#485161",
+      "#5f7080",
+      "#80959e",
+      "#9aadad",
+      "#bccecb"
+    ],
+    "edge": [
+      "#49505b",
+      "#606775",
+      "#7d8287",
+      "#a0a2a0",
+      "#ccccc0"
+    ],
+    "wrap": [
+      "#453646",
+      "#62494f",
+      "#7c6064",
+      "#9f7c7a",
+      "#b89b8a"
+    ],
+    "stake": [
+      "#6a4c40",
+      "#91614a",
+      "#b88657",
+      "#d3a978",
+      "#ead0a2"
+    ],
+    "bronze": [
+      "#4f393b",
+      "#765343",
+      "#a67653",
+      "#c49264",
+      "#e2b884"
+    ]
+  },
+  "atlasPatterns": {
+    "iron": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "rail": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "edge": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "wrap": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "stake": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ],
+    "bronze": [
+      "23333321",
+      "34333321",
+      "33433321",
+      "33333321",
+      "33323321",
+      "33333321",
+      "23333321",
+      "11222211"
+    ]
+  },
+  "display": {
+    "gui": [
+      [
+        10,
+        18,
+        11
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1.17
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        -32
+      ],
+      [
+        0,
+        2.01,
+        0
+      ],
+      0.56
+    ],
+    "fixed": [
+      [
+        -6,
+        162,
+        10
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1
+    ],
+    "firstperson_righthand": [
+      [
+        10,
+        24,
+        10
+      ],
+      [
+        0.55,
+        0.98,
+        0.14
+      ],
+      0.89
+    ],
+    "firstperson_lefthand": [
+      [
+        10,
+        -23,
+        -10
+      ],
+      [
+        -0.55,
+        0.98,
+        0.14
+      ],
+      0.89
+    ],
+    "thirdperson_righthand": [
+      [
+        9,
+        14,
+        -10
+      ],
+      [
+        0.24,
+        1.6,
+        0
+      ],
+      0.79
+    ],
+    "thirdperson_lefthand": [
+      [
+        9,
+        -14,
+        10
+      ],
+      [
+        -0.24,
+        1.6,
+        0
+      ],
+      0.79
+    ]
+  },
+  "icon": {
+    "id": "F085",
+    "name": "Surveyor's Jaw",
+    "rows": [
+      "................",
+      "................",
+      ".......dD.......",
+      "......dbbd......",
+      "......dWbd......",
+      "...DDDdWbdDDDD..",
+      "..DGLGDWbdGhHD..",
+      ".DGHGGDWbdGcdbd.",
+      ".DGLddDWbdGGdbd.",
+      ".DGhd.dWbdDGdd..",
+      ".DGGd.dWbd.Dd...",
+      "..DgDDdWbdDD....",
+      "...DDDbddd......",
+      "......ddd.......",
+      "................",
+      "................"
+    ],
+    "palette": {
+      "D": "3d3540",
+      "d": "332c39",
+      "G": "77848a",
+      "L": "a8b6b1",
+      "H": "9da29c",
+      "h": "776b63",
+      "b": "96715d",
+      "W": "c6a782",
+      "g": "5b686d",
+      "c": "b38c68"
+    }
+  }
+}

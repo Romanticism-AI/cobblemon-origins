@@ -1,0 +1,41 @@
+{
+  "sourceInputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978"
+  },
+  "derivedJarSha256": "0f3c3c3e480479030d330fb166f49516e7fd9957ab19e7ca090230abc666140f",
+  "freshRemapForThisReceipt": false,
+  "typedCompile": true,
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "typedPrivateCaptureThrowSha256": "c4be07ba9a81a806d656d8fbfda80e9ba0d70c6ffea4a8eba8da2559defcac75",
+  "typedPrivateCaptureThrowMixinSha256": "59ae2230e1452617fd13d297f476442a2531e03bd84898930bbe65b185a1df16",
+  "nativeCaptureThrowOff": true,
+  "nativeCaptureThrowObserved": false,
+  "captureThrowOfflineTransforms": {
+    "exact": "exact capture throw Mixin preserved original spawn and debit once before observation; before=22ac954cf31664be84ea4ae7c812d7d6d0be25d455ab4a128884ffd90838a0d8 after=769716b715f17d4e6c97dca66de971e12e40c1325b1798d90e9c3a5da2266ba3",
+    "missing-launch": "required capture throw Mixin refused missing-launch",
+    "missing-debit": "required capture throw Mixin refused missing-debit",
+    "duplicate-launch": "required capture throw Mixin refused duplicate-launch",
+    "duplicate-debit": "required capture throw Mixin refused duplicate-debit"
+  },
+  "captureThrowTests": "22 native capture throw/debit publisher and OFF refusal assertions passed",
+  "schema": "origins-private-native-capture-launch-debit-offline-v1",
+  "sourceBase": "98dafe2",
+  "upstreamBCI": {
+    "ServerPlayNetworkHandler.interactItem": 141,
+    "ServerPlayerInteractionManager.interactItem": 49,
+    "ItemStack.use": 7,
+    "EmptyPokeBallEntity.nativeCapturedPublisher": 263
+  },
+  "itemWritesIntroduced": false,
+  "approvedPrivateHostPresent": false,
+  "realDebitObserved": false,
+  "realCaptureObserved": false,
+  "legacyJournalPromoted": false,
+  "mounted": false,
+  "progressionOrRewardDelivery": false
+}

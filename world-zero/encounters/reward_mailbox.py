@@ -104,7 +104,7 @@ class Mailbox:
                                     '(receipt,world,dungeon,owner,run,policy,lines,delivery,posted_at,victory_event,return_event) '
                                     'VALUES(?,?,?,?,?,?,?,?,?,?,?)',
                                     (receipt,world,dungeon,owner,run,policy,lines,delivery,now,victory,witness))
-                update=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL '
+                update=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL,lease_token=NULL '
                                        'WHERE id=? AND delivery IS NULL',(delivery,receipt))
                 if update.rowcount!=1:raise RuntimeError('fixture mailbox/outbox commit must be atomic')
                 posted.append(_mail((cur.lastrowid,receipt,world,dungeon,owner,run,policy,lines,

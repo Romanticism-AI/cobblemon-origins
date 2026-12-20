@@ -105,6 +105,21 @@ class Proof:
     guardian_entity: str=''
     participants: tuple=()
 
+@dataclass(frozen=True)
+class WorkerLease:
+    """One private fixture dispatch attempt, distinct from its stable entitlement."""
+    receipt:str
+    run:str
+    player:str
+    policy:str
+    token:str
+
+    @property
+    def payload(self):
+        """Stable sink idempotency key and owner; token fences commits only."""
+        return (self.receipt,self.run,self.player,self.policy)
+
+
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, dungeon TEXT NOT NULL, world TEXT NOT NULL,
   stage INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'running', expires INTEGER NOT NULL, started INTEGER NOT NULL, observed INTEGER NOT NULL,
@@ -124,7 +139,7 @@ CREATE TABLE IF NOT EXISTS milestone_clears(
   native_victory TEXT NOT NULL, return_event TEXT NOT NULL, completed_at INTEGER NOT NULL,
   PRIMARY KEY(world,dungeon,player));
 CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY, run TEXT, player TEXT, policy TEXT,
-  delivery TEXT, lease_until INTEGER, dispatch_order INTEGER, claimed_at INTEGER);
+  delivery TEXT, lease_until INTEGER, dispatch_order INTEGER, claimed_at INTEGER, lease_token TEXT);
 """
 
 # Both symbolic dispatch paths must read the same durable chain. An
@@ -188,6 +203,10 @@ class Scheduler:
                 # Preserve old IDs, acknowledgments and lease deadlines,
                 # but never infer when a legacy attempt acquired a lease.
                 self.db.execute('ALTER TABLE outbox ADD COLUMN claimed_at INTEGER')
+            if 'lease_token' not in columns:
+                # A legacy in-flight attempt keeps its deadline but cannot
+                # be acknowledged by inventing a new token for that worker.
+                self.db.execute('ALTER TABLE outbox ADD COLUMN lease_token TEXT')
             self.db.execute('CREATE UNIQUE INDEX IF NOT EXISTS one_outbox_dispatch_order '
                             'ON outbox(dispatch_order) WHERE dispatch_order IS NOT NULL')
         self.fixture=fixture
@@ -213,14 +232,21 @@ class Scheduler:
         total,live=self.db.execute('SELECT count(*),coalesce(sum(present=1),0) FROM roster WHERE run=?',(run,)).fetchone()
         return total==live==row[0]
 
-    def _expire(self,now):
-        for (run,) in self.db.execute("SELECT id FROM runs WHERE status='running' AND expires<=?",(now,)).fetchall():
-            self._end(run,'expired')
+    def _expire(self,world,now,*,run=None):
+        # Independent saved clocks cannot sweep a different world.
+        # A particular callback also cannot expire another run in its world.
+        query="SELECT id FROM runs WHERE status='running' AND world=? AND expires<=?"
+        args=(world,now)
+        if run is not None:
+            query+=" AND id=?"
+            args+=(run,)
+        for (expired,) in self.db.execute(query,args).fetchall():
+            self._end(expired,'expired')
 
     def open(self,dungeon,world,party,now,expires,approved_policy=None):
         self._gate()
         with self.db:
-            self._begin();self._expire(now)
+            self._begin();self._expire(world,now)
             return self._open_locked(dungeon,world,party,now,expires,approved_policy)
 
     def _open_locked(self,dungeon,world,party,now,expires,approved_policy=None):
@@ -259,7 +285,7 @@ class Scheduler:
         self._gate()
         if not entity:raise ValueError('entity required')
         with self.db:
-            self._begin();self._expire(now)
+            self._begin();self._expire(world,now,run=run)
             if not self._strict_viable(run):return False
             cur=self.db.execute(
                 "UPDATE runs SET native_entity=?,native_bound_at=?,native_bound_size="
@@ -284,7 +310,7 @@ class Scheduler:
         if not p.event_id or p.observed_at>now:
             return 'rejected'
         digest=hashlib.sha256(repr(p).encode()).hexdigest()
-        self._expire(now)
+        self._expire(world,now,run=p.encounter_id)
         old=self.db.execute('SELECT p.run,p.digest,r.world FROM proofs p JOIN runs r ON r.id=p.run '
                             'WHERE p.id=?',(p.event_id,)).fetchone()
         if old:
@@ -404,7 +430,14 @@ class Scheduler:
     def leave(self,run,player,now):
         self._gate()
         with self.db:
-            self._begin();self._expire(now)
+            self._begin()
+            # Disconnect has no caller-selected world. Derive it from
+            # the exact currently enrolled seat, never an unrelated row.
+            scope=self.db.execute(
+                "SELECT r.world FROM runs r JOIN roster k ON k.run=r.id AND k.player=? AND k.present=1 "
+                "WHERE r.id=? AND r.status='running'",(player,run)).fetchone()
+            if scope is None:return 'unblocked'
+            self._expire(scope[0],now,run=run)
             state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)),native_entity,native_bound_size FROM runs "
                                   "WHERE id=? AND status='running'",(run,)).fetchone()
             if state:
@@ -462,30 +495,36 @@ class Scheduler:
             row=self._checked_reward('o.id,o.run,o.player,o.policy',
                 'r.observed<=? AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL '
                 'AND coalesce(o.lease_until,0)<=? ORDER BY o.dispatch_order LIMIT 1',(now,now)).fetchone()
-            if row:
-                # Rotate once for each checked attempt, atomically with its
-                # observation horizon and lease; the receipt ID stays stable.
-                self.db.execute('UPDATE outbox SET claimed_at=?,lease_until=?,dispatch_order=? WHERE id=?',
-                                (now,lease,self._next_dispatch(),row[0]))
-            return row
+            if row is None:return None
+            # Rotate the queue and give this particular worker its own
+            # durable attempt token. The reward receipt ID remains fixed.
+            token=uuid.uuid4().hex
+            self.db.execute('UPDATE outbox SET claimed_at=?,lease_until=?,dispatch_order=?,lease_token=? WHERE id=?',
+                            (now,lease,self._next_dispatch(),token,row[0]))
+            return WorkerLease(*row,token)
 
-    def acknowledge(self,receipt,delivery):
+    def acknowledge(self,claim,delivery,*,now=None):
         self._gate()
         if not delivery:raise ValueError('idempotent sink receipt required')
+        exact=isinstance(claim,WorkerLease)
+        receipt=claim.receipt if exact else claim
         with self.db:
             self._begin()
             p=self.db.execute('SELECT delivery FROM outbox WHERE id=?',(receipt,)).fetchone()
             if not p:return False
-            # Historical delivery stays exactly idempotent; never rewrite
-            # it, including already closed receipts predating this fence.
+            # Delivered historic IDs remain readable and never change,
+            # even if they predate lease fencing.
             if p[0] is not None:return p[0]==delivery
-            eligible=self._checked_reward('o.id',
-                'o.id=? AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL '
-                'AND o.claimed_at>=r.observed AND o.lease_until>o.claimed_at',(receipt,)).fetchone()
+            if not exact or type(now) is not int or not 0<=now<2**63:return False
+            eligible=self._checked_reward(
+                'o.id','o.id=? AND o.run=? AND o.player=? AND o.policy=? AND o.lease_token=? '
+                'AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL '
+                'AND o.claimed_at>=r.observed AND o.claimed_at<=? AND o.lease_until>? ',
+                (*claim.payload,claim.token,now,now)).fetchone()
             if not eligible:return False
-            self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL '
-                            'WHERE id=?',(delivery,receipt))
-            return True
+            changed=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL,lease_token=NULL '
+                                    'WHERE id=? AND lease_token=?',(delivery,receipt,claim.token))
+            return changed.rowcount==1
 
 def catalog():
     document=json.loads(Path(__file__).with_name('milestones.json').read_text(),object_pairs_hook=_unique_fields)

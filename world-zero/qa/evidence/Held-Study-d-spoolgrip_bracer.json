@@ -1,0 +1,37 @@
+{
+  "scope": "Unbound game art only; no selector, wearing transform or native claim.",
+  "baseSourcePath": "world-zero/art/spoolgrip_bracer/manual_source.json",
+  "observation": "Deeper cuff, shorter broader ivory flanges, brighter forest-green shuttle and diagonal output fiber. Preserves original spool/shuttle concept. Tiny view still reads carrier-plus attachments; held software previews better show the spool and sleeve.",
+  "proof": {
+    "legalElementAngles": [
+      -22.5,
+      0
+    ],
+    "componentCuboids": [
+      22
+    ],
+    "openCuffWitnessPoints": 27,
+    "workingBackwoundSpoolVerified": false,
+    "schema": "origins/spoolgrip-bracer-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "b9578099f08f3cc3ad302a1c7d6f1e1f4ef3e0a339d9a7a5dee794c2e8bc11e0",
+    "spriteRGBA": "d044b4935b1bc0e81db2478fbb63a2b165b1e1ed9f122f35e95894ec02ba7839",
+    "uvFacesVerified": 132,
+    "modelJsonSha256": "dad78369cfe1b4d3d1039f87c087af0063fabe7c45ab5ca8e7ed0f3af3d10b5a"
+  },
+  "baseSourceSHA256": "a39d529308023e6f55c234f33fb1ef3a07a2274922cc74779734531c5570ac71",
+  "independentRebuild": {
+    "canonicalSortedJsonSha256": [
+      "dad78369cfe1b4d3d1039f87c087af0063fabe7c45ab5ca8e7ed0f3af3d10b5a"
+    ],
+    "sourceHashConfirmed": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codecModelFiles": [
+      "spoolgrip_bracer.json"
+    ]
+  }
+}

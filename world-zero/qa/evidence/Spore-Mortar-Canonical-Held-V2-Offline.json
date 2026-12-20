@@ -1,0 +1,36 @@
+{
+  "scope": "Canonical shape clarification, unbound. Original inventory icons byte-identical; handcrafted alternate 16/32 art review is separate. No native client mount or proof.",
+  "baseSourcePath": "world-zero/art/spore_mortar/manual_source.json",
+  "baseSourceSHA256": "f8ccf3ca28da150be4d8187b802cc5306bd7be6c175921e2dc9f1ca841c5781a",
+  "observation": "Original already had all three canon anchors. The revision makes materially clearer taper base, bluewood faces, green actual mesh and visible violet vial; poses reveal the top instead of only a wooden face. Fine mesh and violet mount remain clearest above native 16 pixels. No pestle or new rule added.",
+  "proof": {
+    "legalElementAngles": [
+      0
+    ],
+    "componentCuboids": [
+      28
+    ],
+    "openSieveWitnessPoints": 48,
+    "mortarWellWitnessPoints": 27,
+    "workingMeteredSieveVerified": false,
+    "schema": "origins/spore-mortar-java-review/1",
+    "mounted": false,
+    "gameIssued": false,
+    "nativeClientVerified": false,
+    "javaParserVerified": false,
+    "atlasRGB": "36689dca832cb2b644aa03280b0c06364db0a12f5760388821437c993fa5b48d",
+    "spriteRGBA": "f86d9b905af461f7dc0847e9b6290b879a95fe5301637b0e4b9b0d000ecae911",
+    "uvFacesVerified": 168
+  },
+  "reviewFiles": [
+    "world-zero/art/spore_mortar_held_v2/manual_source.json",
+    "world-zero/art/spore_mortar_held_v2/export_review.py"
+  ],
+  "independentRebuild": {
+    "modelCanonicalSha256": "0b3c3ffe4c3f3a75c077a42ba0e22cd86cbe18b16be857a9ff21f361adb988cc",
+    "originalSourceVerified": true,
+    "inventoryRGBAConfirmed": true,
+    "modelCodecConfirmed": true,
+    "codec": "Official 1.21.1 client model parser: 28 elements, angle and extent negatives; no GPU or client opened"
+  }
+}
