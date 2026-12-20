@@ -1,0 +1,37 @@
+{
+  "schema": "origins/low-articuno-saddle-offline/1",
+  "source": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "oldRegion": "e4497c27c71574206676e0c2df93fcea48895ef152190c18c0c55b1ec9505ac0",
+  "region": "region/r.-2.-1.mca",
+  "candidateRegion": "d2fb49f78811dfd14a575585b460214148ec16b68e0524d37408216c3873f495",
+  "newColumns": 37814,
+  "walkableNewColumns": 36548,
+  "newVoxels": 496394,
+  "oldVoxelsChanged": 0,
+  "oldRouteStart": [
+    -926,
+    100,
+    -451
+  ],
+  "oldRouteEnd": [
+    -513,
+    84,
+    -318
+  ],
+  "oldRouteEdges": 558,
+  "newRouteEdges": 546,
+  "oldReachableStances": 13174,
+  "newRetainedOldStances": 13174,
+  "rootedSpruce": 39,
+  "touchedPackets": 211,
+  "geometryOnly": true,
+  "nativeClientVerified": false,
+  "mounted": false,
+  "waterActivated": false,
+  "visualStatus": "HOLD: void filled but repetitive rock slopes and stylized canopy require refinement",
+  "nativeCodec": {
+    "chunks": 235,
+    "sections": 560,
+    "dryBlocks": 589318
+  }
+}

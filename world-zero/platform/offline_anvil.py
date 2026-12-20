@@ -28,6 +28,7 @@ MAX_CELLS=8_000_000
 MAX_JOBS=256
 MAX_REGION_BYTES=(1024*64+2)*SECTOR
 AIR='minecraft:air'
+WETLAND_PLANTS={'minecraft:short_grass','minecraft:fern'}
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
 NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
 NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
@@ -84,17 +85,20 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False):
     sections=defaultdict(dict)
     height=[0]*256
     solid_height=[0]*256
+    blocking_height=[0]*256
     for (x,y,z),material in cells.items():
         if not 0<=x<16 or not 0<=z<16 or not MIN_Y<=y<=318:
             raise ValueError('Chunk cell outside dry build envelope')
         sections[y//16][x+(z<<4)+((y%16)<<8)]=material
         col=x+(z<<4);height[col]=max(height[col],y-MIN_Y+1)
-        if not (persistent_spruce and material=='minecraft:spruce_leaves'):
-            solid_height[col]=max(solid_height[col],y-MIN_Y+1)
+        if not (wetland_plants and material in WETLAND_PLANTS):
+            blocking_height[col]=max(blocking_height[col],y-MIN_Y+1)
+            if not (persistent_spruce and material=='minecraft:spruce_leaves'):
+                solid_height[col]=max(solid_height[col],y-MIN_Y+1)
     encoded=[]
     for sy,voxels in sorted(sections.items()):
         palette=([AIR] if len(voxels)!=4096 else [])+sorted(set(voxels.values()))
@@ -114,7 +118,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False):
         biome=compound([field(9,'palette',tag_list(8,[string('minecraft:plains')]))])
         encoded.append(compound([field(1,'Y',struct.pack('>b',sy)),field(10,'block_states',states),field(10,'biomes',biome)]))
     hm=tag_array(padded_words(height,9))
-    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce else hm
+    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce or wetland_plants else hm
+    blocking=tag_array(padded_words(blocking_height,9)) if wetland_plants else hm
     return root([
         field(3,'DataVersion',i32(VERSION)),field(3,'xPos',i32(cx)),field(3,'zPos',i32(cz)),
         field(3,'yPos',i32(-4)),field(8,'Status',string('minecraft:full')),
@@ -123,7 +128,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False):
         field(9,'block_entities',tag_list(10,[])),field(9,'block_ticks',tag_list(10,[])),
         field(9,'fluid_ticks',tag_list(10,[])),
         field(9,'PostProcessing',tag_list(9,[tag_list(2,[]) for _ in range(24)])),
-        field(10,'Heightmaps',compound([field(12,n,below_leaves if n=='MOTION_BLOCKING_NO_LEAVES' else hm) for n in HEIGHTS])),
+        field(10,'Heightmaps',compound([field(12,n,below_leaves if n=='MOTION_BLOCKING_NO_LEAVES' else hm if n=='WORLD_SURFACE' else blocking) for n in HEIGHTS])),
         field(10,'structures',compound([field(10,'starts',b'\0'),field(10,'References',b'\0')])),
     ])
 
@@ -136,13 +141,15 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False):
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)
     if not extra<={'moss_block'}:
         raise ValueError('Unreviewed opt-in full-cube palette')
     allowed=sparse.DRY|extra|({'spruce_leaves','spruce_log'} if persistent_spruce else set())
+    if wetland_plants:
+        allowed=allowed|{v.removeprefix('minecraft:') for v in WETLAND_PLANTS}
     stream=NBT(raw);c=stream.root()
     if stream.s.read(1) or (c.get('DataVersion'),c.get('xPos'),c.get('zPos'),c.get('yPos'),c.get('Status'))!=(VERSION,cx,cz,-4,'minecraft:full'):
         raise ValueError('Chunk identity/version mismatch')
@@ -173,14 +180,17 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False):
                 cells[x,y,z]=m
     heights=[0]*256
     solid_heights=[0]*256
+    blocking_heights=[0]*256
     for (x,y,z),m in cells.items():
         i=x+16*z;heights[i]=max(heights[i],y-MIN_Y+1)
-        if not (persistent_spruce and m=='minecraft:spruce_leaves'):
-            solid_heights[i]=max(solid_heights[i],y-MIN_Y+1)
+        if not (wetland_plants and m in WETLAND_PLANTS):
+            blocking_heights[i]=max(blocking_heights[i],y-MIN_Y+1)
+            if not (persistent_spruce and m=='minecraft:spruce_leaves'):
+                solid_heights[i]=max(solid_heights[i],y-MIN_Y+1)
     if set(c['Heightmaps'])!=set(HEIGHTS):
         raise ValueError('Incomplete heightmaps')
     for name,raw_height in c['Heightmaps'].items():
-        expected=solid_heights if name=='MOTION_BLOCKING_NO_LEAVES' else heights
+        expected=solid_heights if name=='MOTION_BLOCKING_NO_LEAVES' else heights if name=='WORLD_SURFACE' else blocking_heights
         if decode_words(raw_height,9,256)!=expected:raise ValueError('Heightmap differs from authored solids')
     return cells
 

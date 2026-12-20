@@ -1,0 +1,146 @@
+{
+  "cameras": {
+    "east-moraine-overlook": {
+      "aim": [
+        -1830.5,
+        115,
+        -797.5
+      ],
+      "eyes": [
+        -1767.5,
+        133.62,
+        -760.5
+      ],
+      "feet": [
+        -1768,
+        132,
+        -761
+      ],
+      "material": "stone",
+      "solidFirstHit": [
+        -1812,
+        120,
+        -787
+      ]
+    },
+    "low-outwash-upstream": {
+      "aim": [
+        -1807.5,
+        105,
+        -783.5
+      ],
+      "eyes": [
+        -1796.5,
+        92.62,
+        -714.5
+      ],
+      "feet": [
+        -1797,
+        91,
+        -715
+      ],
+      "material": "spruce_leaves",
+      "solidFirstHit": [
+        -1800,
+        96,
+        -735
+      ]
+    },
+    "old-rim-into-valley": {
+      "aim": [
+        -1779.5,
+        136,
+        -894.5
+      ],
+      "eyes": [
+        -1749.5,
+        101.62,
+        -645.5
+      ],
+      "feet": [
+        -1750,
+        100,
+        -646
+      ],
+      "material": "tuff",
+      "solidFirstHit": [
+        -1759,
+        111,
+        -720
+      ]
+    }
+  },
+  "candidateArchiveSha256": "a2b91c7e736ee4521632b46c70fdad4df86e7f9cdc89a0bcb73d5c68350fb119",
+  "candidateRegion": "c9e01edb61e79c5fa278859fc037afd2da78e38cdd8e474585e44cc70f94319d",
+  "changedNativeChunks": 327,
+  "crossings": [
+    [
+      [
+        -1750,
+        100,
+        -646
+      ],
+      [
+        -1750,
+        100,
+        -647
+      ]
+    ]
+  ],
+  "glacialErratics": 40,
+  "groundBounds": [
+    82,
+    173
+  ],
+  "installed": false,
+  "materials": {
+    "andesite": 2014,
+    "calcite": 504,
+    "clay": 1638,
+    "moss_block": 6898,
+    "packed_ice": 901,
+    "snow_block": 20816,
+    "stone": 15724,
+    "tuff": 24164
+  },
+  "nativeClient": false,
+  "newBlocks": 1333358,
+  "newColumns": 72659,
+  "newSpawns": false,
+  "newTrees": 42,
+  "oldRimApproachSteps": 18,
+  "outwashFromRoadSteps": 134,
+  "preservedReachableOldStances": 11991,
+  "reachableDryGround": 71818,
+  "schema": "origins/private-rimecross-valley/1",
+  "serverStarted": false,
+  "signedTrails": [
+    244,
+    164
+  ],
+  "source": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "sourceRegion": "558dcfab6027e298305cd11d326ae09658df7eccd8667d67b961dd20f0c58e35",
+  "stockStudy": {
+    "clientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "imageSha256": {
+      "east-moraine-overlook-after.png": "82ec451eecdc2d40334a08dabc2e15a269a1c53f652cfb066a869ad45b70e273",
+      "low-outwash-upstream-after.png": "9b9fc0ef4239d61c21a1357929356e313c99b97fc5bc113078f0699d62f4f4ec",
+      "old-rim-into-valley-after.png": "bc48dfebd0035a134c776b5aa387da15970a78af724857e3d4066d9a2e07a186",
+      "old-rim-into-valley-before.png": "599e11954cc6588ca3e050e1d4686f4d3ceea02792c5fadf659cf05e2d238b19"
+    },
+    "sameMatchedCamera": true,
+    "status": "review_only_visual_hold"
+  },
+  "unchangedNativeChunks": 102,
+  "wholeContinentalComparison": {
+    "changedRegions": [
+      "region/r.-4.-2.mca"
+    ],
+    "chunks": 4489,
+    "dryBlocks": 5918391,
+    "exactOtherRegionsUnchanged": 41,
+    "nativeOfflineMojang": "1.21.1",
+    "sections": 9116,
+    "sha256": "1ed30aa8d75020219834eba47cd0b4636f123aa3d33faedbf675ea213a44b808"
+  }
+}

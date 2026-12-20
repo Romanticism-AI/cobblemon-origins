@@ -297,6 +297,12 @@ jobs:
             "$RUNNER_TEMP/stage-ii.json" "$RUNNER_TEMP/Lower-Wash-DO-NOT-INSTALL.zip" --parser-fixture
           python3 -B world-zero/qa/verify_ashford_lower_wash.py "$RUNNER_TEMP/Lower-Wash-DO-NOT-INSTALL.zip" \
             --native-input "$RUNNER_TEMP/Lower-Wash-OFF.zip" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
+          ORIGINS_TERRAIN=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            python3 -B -m unittest discover -s world-zero/moltres -p test_ashford_wash_entrances.py
+          ORIGINS_TERRAIN=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+          ORIGINS_MASK=world-zero/build/continent/Continental-Masks.json.gz \
+          ORIGINS_MOJANG_JAR="$RUNNER_TEMP/origins-current-parser.jar" \
+            python3 -B -m unittest discover -s world-zero/moltres -p test_ashford_runout.py
           python3 world-zero/build_exploration_save.py --regions world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             --proof world-zero/build/regions/Region-Preview-Verification.json \
             --landmarks world-zero/build/landmarks/Canonical-Landmarks-Manifest.json \

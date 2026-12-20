@@ -1,0 +1,95 @@
+{
+  "accessibleNewColumns": 7020,
+  "archiveSHA256": "01eb694e7fc67590372ea063172aa2a32768a10ef536c290ba477bd841d21f9e",
+  "clientVerified": false,
+  "installed": false,
+  "localChunks": 60,
+  "localDryBlocks": 121200,
+  "nativeOfflineRead": true,
+  "nearThroatMaterialChanges": 181,
+  "nearThroatOffRouteRecesses": 2,
+  "nearThroatRootedBlocks": 67,
+  "nearThroatVisibleTreads": {
+    "north": 9,
+    "south": 6
+  },
+  "newColumnsReachNoCanonicalDungeon": true,
+  "newRunoutColumns": 7080,
+  "newRunoutDryBlocks": 92040,
+  "oldRouteMojangLocalSections": 126,
+  "oldSignedThroughAndRetreatStancesPreserved": true,
+  "retreat": [
+    29,
+    26
+  ],
+  "rootedOldVoxelContacts": 829,
+  "serverStarted": false,
+  "sourceSHA256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "stockReview": {
+    "candidateCoveragePercent": [
+      78.11,
+      71.14,
+      99.59
+    ],
+    "findings": "Actual west descent gains grounded low terrain; high road viewpoints still sparse and far ash material needs more relief. No native visual sign-off.",
+    "oldClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "oldCoveragePercent": [
+      64.8,
+      61.39,
+      68.46
+    ]
+  },
+  "traversalComparisons": {
+    "Numel to quarry": [
+      1857,
+      1857,
+      0
+    ],
+    "Numel to wash": [
+      822,
+      822,
+      0
+    ],
+    "across old wash road": [
+      31,
+      31,
+      0
+    ],
+    "wash to quarry": [
+      1053,
+      1035,
+      -18
+    ]
+  },
+  "variant": "combined low runout and separately tested near-throat",
+  "visibleRays": [
+    {
+      "feet": [
+        -1541,
+        104,
+        722
+      ],
+      "newFirstHits": 3,
+      "rays": 20
+    },
+    {
+      "feet": [
+        -1540,
+        101,
+        752
+      ],
+      "newFirstHits": 6,
+      "rays": 20
+    },
+    {
+      "feet": [
+        -1549,
+        92,
+        743
+      ],
+      "newFirstHits": 17,
+      "rays": 20
+    }
+  ],
+  "visualStatus": "HOLD; archive only"
+}

@@ -1,0 +1,17 @@
+{
+  "idleParts": 23,
+  "drawParts": 25,
+  "staticLimbs": true,
+  "iconRGBA": "01a9845c50ecdc04f105412b47da341d2fdc5ea25e5dbf340ee9d95287abeffa",
+  "previousRGBA": "e61d2b6491050e9d182977f910b977b9715be1e243ef1a93af714f8d4e8d8bfd",
+  "exactStockComparison": true,
+  "clientTested": false,
+  "selectorChanged": false,
+  "mounted": false,
+  "studioRenders": {
+    "idle": 4,
+    "staticFullDraw": 4,
+    "nativeClient": false
+  },
+  "visualStatus": "review candidate, readable recurve and distinct timber/horn/linen; no native draw flex or selector change"
+}

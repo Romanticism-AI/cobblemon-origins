@@ -1,0 +1,66 @@
+name: ORIGINS broad landscape comparison (offline)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/continental/rimecross_valley.py'
+      - 'world-zero/continental/fulgar_floodplain_reach.py'
+      - 'world-zero/continental/lower_articuno_saddle.py'
+      - 'world-zero/moltres/ashford_runout.py'
+      - 'world-zero/moltres/ashford_wash_entrances.py'
+      - 'world-zero/qa/compose_landscape_review.py'
+      - 'world-zero/qa/terrain_relief_scaffold.py'
+      - 'world-zero/platform/offline_anvil.py'
+      - '.github/workflows/origins-broad-landscape-review.yml'
+permissions:
+  contents: read
+jobs:
+  geometry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build exact baseline, review-only regional candidates, and combined native codec
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          mkdir -p "$B/release"
+          curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar --output "$B/pinned.jar"
+          echo "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb  $B/pinned.jar" | sha256sum -c -
+          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$B/catalog.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $B/catalog.json" | sha256sum -c -
+          python3 world-zero/build_continent_stage.py --output-dir "$B/continent"
+          python3 world-zero/build_macro_corridors.py --continent "$B/continent" --output-dir "$B/macro"
+          python3 world-zero/continental/threshold_archive.py --mask "$B/continent/Continental-Masks.json.gz" --out "$B/neutral"
+          python3 world-zero/build_canonical_landmarks.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --out "$B/landmarks"
+          python3 world-zero/build_hunt_terrain.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --out "$B/hunts"
+          python3 world-zero/build_dungeon_terrain.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --out "$B/dungeons"
+          python3 world-zero/build_wilderness_fields.py --continent "$B/continent" --macro "$B/macro" --landmarks "$B/landmarks" --hunts "$B/hunts" --dungeons "$B/dungeons" --neutral "$B/neutral" --out "$B/fields"
+          G="$B/ORIGINS-Continental-Geometry.zip"
+          M="$B/continent/Continental-Masks.json.gz"
+          python3 world-zero/build_region_preview.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --landmarks "$B/landmarks" --hunts "$B/hunts" --dungeons "$B/dungeons" --fields "$B/fields" --output "$G" --java java --server-jar "$B/pinned.jar"
+          python3 -B world-zero/continental/rimecross_valley.py "$G" "$M" "$B/rimecross.zip" --codec-zip "$B/rimecross-codec.zip"
+          python3 -B world-zero/continental/test_rimecross_valley.py --fixture "$G" "$M" "$B/rimecross.zip"
+          python3 -B world-zero/qa/terrain_relief_scaffold.py "$G" "$M" world-zero/continental/continental_layout.json "$B/relief.json.gz"
+          python3 -B world-zero/continental/lower_articuno_saddle.py --terrain "$G" --mask "$M" --guide-file "$B/relief.json.gz" --out "$B/saddle"
+          python3 -B world-zero/continental/fulgar_backwater.py --terrain "$G" --mask "$M" --macro "$B/macro/reedglass-fulgar/Reedglass-Fulgar-Approach-Proof.json" --catalog "$B/catalog.json" --out "$B/fulgar-dry.zip" --current-baseline
+          ORIGINS_FULGAR_FRESH_DRY="$B/fulgar-dry.zip" ORIGINS_EVIDENCE_ROOT="$B" python3 -B world-zero/continental/test_fulgar_floodplain_reach.py
+          python3 -B world-zero/continental/fulgar_floodplain_reach.py --base "$G" --fulgar-dry "$B/fulgar-dry.zip" --mask "$M" --out "$B/fulgar-reach.zip"
+          python3 -B world-zero/moltres/ashford_runout.py --terrain "$G" --mask "$M" --out "$B/ashford" --server-jar "$B/pinned.jar"
+          python3 -B world-zero/qa/test_compose_landscape_review.py
+          python3 -B world-zero/qa/compose_landscape_review.py --base "$G" --rimecross "$B/rimecross.zip" --lower-saddle "$B/saddle/Lower-Articuno-Saddle.zip" --fulgar "$B/fulgar-reach.zip" --ash-before "$B/ashford/before-window-job.json" --ash-after "$B/ashford/candidate-window-job.json" --out "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" | tee "$B/release/Combined-Comparison.json"
+          python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Offline-Native-Decode.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-broad-landscape-geometry-only
+          path: ${{ runner.temp }}/landscape/release
+          retention-days: 7
+          if-no-files-found: error

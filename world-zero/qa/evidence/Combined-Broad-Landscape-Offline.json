@@ -1,0 +1,64 @@
+{
+  "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "changedRegions": {
+    "region/r.-2.-1.mca": {
+      "candidate": "lower_saddle",
+      "addedVoxelCount": 496394,
+      "newColumns": 37814,
+      "oldVoxelsChanged": 0
+    },
+    "region/r.-4.-2.mca": {
+      "candidate": "rimecross",
+      "addedVoxelCount": 1333358,
+      "newColumns": 72659,
+      "oldVoxelsChanged": 0
+    },
+    "region/r.-4.1.mca": {
+      "oldWindowCells": 14861,
+      "newWindowCells": 106966,
+      "changedVoxelPositions": 92290,
+      "newColumns": 7080,
+      "unchangedOutsideWindow": true,
+      "candidate": "ashford-local-window"
+    },
+    "region/r.3.1.mca": {
+      "candidate": "fulgar",
+      "addedVoxelCount": 192317,
+      "newColumns": 27372,
+      "oldVoxelsChanged": 0
+    },
+    "region/r.4.1.mca": {
+      "candidate": "fulgar",
+      "addedVoxelCount": 236252,
+      "newColumns": 33441,
+      "oldVoxelsChanged": 0
+    }
+  },
+  "unchangedRegions": 37,
+  "unchangedCandidateTouches": [
+    "region/r.-3.1.mca"
+  ],
+  "notAPlayableSave": true,
+  "runtimePacks": false,
+  "waterActivated": false,
+  "visualApproval": false,
+  "sha256": "3a8b68781b664a692d84ca1c79215b6b025c4d0cabb797362fd740283f6d21dd",
+  "nativeChunks": 4901,
+  "dryBlocks": 6935459,
+  "officialNativeDecode": {
+    "version": "1.21.1",
+    "regions": 42,
+    "chunks": 4901,
+    "sections": 9902,
+    "dryBlocks": 6935459,
+    "serverStarted": false
+  },
+  "oldBaselineDryBlocks": 4585033,
+  "newNetDryBlocks": 2350426,
+  "newColumnsByRealm": {
+    "articuno": 110473,
+    "zapdos": 60813,
+    "moltres": 7080
+  },
+  "visualStatus": "HOLD: broad relief behind old strips improved; visible material and canopy variation still needs native review."
+}
