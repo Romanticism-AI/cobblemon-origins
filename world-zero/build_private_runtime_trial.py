@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from build_exploration_save import zip_item
 from canonical_arrival import inputs, pack, write
+from gathering_wear_candidate import use_fresh_stock
 
 
 ROOT=Path(__file__).resolve().parent
@@ -22,9 +23,11 @@ def command(*args):
     subprocess.run([sys.executable,*map(str,args)],check=True)
 
 
-def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False):
+def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_jar=None,evidence_root=None,region_proof=None,*,craft_inspection=False,deferred_gathering_wear=False):
     if craft_inspection and not evidence_root:
         raise ValueError("Craft inspection requires physical workshop evidence")
+    if deferred_gathering_wear and not evidence_root:
+        raise ValueError("Deferred gathering wear requires physical harvest evidence")
     output.mkdir(parents=True,exist_ok=False)
     realms,archive=inputs(landmarks,neutral)
     arrival=output/'ORIGINS-Canonical-Arrival-OFF.zip'
@@ -74,6 +77,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             regional=output/f'ORIGINS-Canonical-{name}-OFF.zip'
             command(ROOT/script,regional,'--evidence-root',evidence_root)
             archives.append(regional)
+        if deferred_gathering_wear:
+            use_fresh_stock(archives)
         service=output/'ORIGINS-Canonical-Starter-Service-OFF.zip'
         command(ROOT/'canonical_starter_contracts.py',service,'--evidence-root',evidence_root)
         archives.append(service)
@@ -126,6 +131,8 @@ def build(landmarks,neutral,dungeons,catalog,output,core=None,java=None,server_j
             'pack_sha256':{path.name:sha256(path.read_bytes()).hexdigest() for path in archives},
             'region_sha256':json.loads(region_proof.read_text())['sha256'] if region_proof else None,
             'optional_client_assets':[path.name for path in client_assets]}
+    if deferred_gathering_wear:
+        report['deferred_gathering_wear']={'providers':['Frostpine','Stormfern'],'historical_replay':False}
     (output/'Trial-Verification.json').write_text(json.dumps(report,indent=2)+'\n')
     # Preserve a single downloadable payload without exporting the old Lab
     # reference world, binaries, or duplicate packs.
@@ -159,6 +166,9 @@ if __name__=='__main__':
     p.add_argument('--evidence-root',type=Path)
     p.add_argument('--region-proof',type=Path)
     p.add_argument('--craft-inspection',action='store_true')
+    p.add_argument('--deferred-gathering-wear',action='store_true',
+                   help='review-only: charge Frostpine and Stormfern wear only at delivery')
     a=p.parse_args()
     print(json.dumps(build(a.landmarks,a.neutral,a.dungeons,a.catalog,a.out,a.core,a.java,a.server_jar,a.evidence_root,
-                           a.region_proof,craft_inspection=a.craft_inspection),indent=2))
+                           a.region_proof,craft_inspection=a.craft_inspection,
+                           deferred_gathering_wear=a.deferred_gathering_wear),indent=2))

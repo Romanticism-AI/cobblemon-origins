@@ -24,11 +24,12 @@ from moltres.scoria_survey_gantry import compose as scoria_survey
 from zapdos.stormlee_rainshoe import compose as stormlee_rainshoe
 from zapdos.rushwater_chalk_scar import compose as rushwater_chalk_scar
 from zapdos.rushwater_floodscar import compose as rushwater_floodscar
+from zapdos.siltbell_embankment import compose as siltbell_embankment
 from stormlee_first_hunt import PROOF as STORMLEE_TRAIL, prove as stormlee_trail
 from world_waypoints import attest, candidates, home_routes, REALM_SITE
 
 
-def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None,hoist_bearing=False,iceglass_shoulder=False,ashen_crown_collapse=False):
+def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_jar=None,dungeons=None,fields=None,hoist_bearing=False,iceglass_shoulder=False,ashen_crown_collapse=False,siltbell=False):
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output folder; no save roots')
     old=macro/'Macro-Corridor-Manifest.json'
@@ -160,14 +161,20 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
                              hunts/'Ashford-Ember-Scrape-Sparse-Job.json',dry)
         dry.update(unpack(survey[0]))
         field_positions.append(tuple(survey[1]['feet']))
+    embankment=None
+    if siltbell:
+        embankment=siltbell_embankment(continent/'Continental-Masks.json.gz',dry)
+        dry.update(unpack(embankment[0]))
     sites={'stillwing':tuple(new_proof['stillwing']['arrival']),
            'stormlee':tuple(new_proof['folded_slate']['court_spawn']),
            'emberwell':tuple(new_proof['emberwell']['arrival'])}
     milestones=[tuple(anchor) for route in old_proof['verified_emitted_dry_chain'].values()
                 for anchor in route['candidate_anchors'][1:]]
     waypoints=candidates(sites,hunts,dungeon_rows,field_waypoints)
+    embankment_points=[] if embankment is None else [tuple(embankment[1][k])
+              for k in ('west_contact','east_contact','landmark_feet')]
     main=independent_walk(dry,ARCHIVE,sites['stillwing'],
-                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms,*field_positions,
+                         [sites['stormlee'],sites['emberwell'],*milestones,*interior_rooms,*field_positions,*embankment_points,
                           *(tuple(w['feet']) for w in waypoints)])
     waypoints=attest(waypoints,dry,main['checked_decision_sites'])
     distances={'stillwing':main['shortest_four_neighbour_steps']}
@@ -180,6 +187,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
         if walk['shortest_four_neighbour_steps']!=distances[label]:
             raise ValueError(f'Dry connection is not reciprocal: {label}')
         by_home[realm]={tuple(v['feet']):v['approach_steps'] for v in walk['checked_decision_sites']}
+    if embankment:
+        from_stormlee=independent_walk(dry,sites['stormlee'],ARCHIVE,embankment_points)
+        embankment[1]['stormlee_dry_steps']={key: row['approach_steps'] for key,row in
+            zip(('west_contact','east_contact','landmark_feet'),from_stormlee['checked_decision_sites'])}
     progression=home_routes(waypoints,by_home)
     stormlee_route=stormlee_trail(dry) if hunts else None
     del dry
@@ -223,6 +234,10 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
             gantry=Path(tmp)/'Scoria-Survey-Gantry-Sparse-Job.json'
             gantry.write_text(json.dumps(survey[0],separators=(',',':'))+'\n')
             export_jobs.append(gantry)
+        if embankment:
+            silt=Path(tmp)/'Siltbell-Embankment-Sparse-Job.json'
+            silt.write_text(json.dumps(embankment[0],separators=(',',':'))+'\n')
+            export_jobs.append(silt)
         result=export(continent/'Continental-Masks.json.gz',export_jobs,output,neutral_pairs)
     if java:
         argv=[sys.executable,str(ROOT/'qa/verify_anvil_with_minecraft.py'),str(output),'--java',java]
@@ -249,6 +264,7 @@ def build(continent,macro,neutral,landmarks,output,java=None,hunts=None,server_j
     if rushwater:summary['rushwater_floodscar']=rushwater[1]
     if chalk:summary['rushwater_chalk_scar']=chalk[1]
     if survey:summary['scoria_survey_gantry']=survey[1]
+    if embankment:summary['siltbell_embankment']=embankment[1]
     (output.parent/'Region-Preview-Verification.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -268,5 +284,7 @@ if __name__=='__main__':
                    help='review-only Articuno landform at the preserved Iceglass entrance')
     p.add_argument('--ashen-crown-collapse',action='store_true',
                    help='review-only volcanic roof collapse at the preserved Ashen Crown L10 entrance')
+    p.add_argument('--siltbell-embankment',action='store_true',
+                   help='review-only optional Zapdos dry floodbank circuit')
     a=p.parse_args()
-    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields,a.hoist_bearing,a.iceglass_calving_shoulder,a.ashen_crown_collapse),indent=2))
+    print(json.dumps(build(a.continent,a.macro,a.neutral,a.landmarks,a.output,a.java,a.hunts,a.server_jar,a.dungeons,a.fields,a.hoist_bearing,a.iceglass_calving_shoulder,a.ashen_crown_collapse,a.siltbell_embankment),indent=2))

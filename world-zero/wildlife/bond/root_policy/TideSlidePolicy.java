@@ -79,7 +79,11 @@ final class TideSlidePolicy {
         if(tick<0||tick<lastTick||tick>Integer.MAX_VALUE-COOLDOWN-CAST)return Result.INVALID;
         lastTick=tick;
         if(id<=sequence||id<0)return Result.REPLAY;
-        if(pending!=null||committing)return Result.BUSY;
+        if(committing)return Result.BUSY;
+        // A lost host callback must not wedge the lease. At the exact due tick
+        // the old attempt still owns the slot; never land it on a later tick.
+        if(pending!=null&&tick>pending.due)pending=null;
+        if(pending!=null)return Result.BUSY;
         if(tick<nextTick)return Result.COOLDOWN_ACTIVE;
         if(direction==null||direction==Input.SHORE_BRAKE||origin==null||!origin.valid(tick))return Result.INVALID;
         pending=new Pending(id,tick+CAST,origin,direction);

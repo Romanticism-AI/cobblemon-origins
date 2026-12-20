@@ -23,6 +23,22 @@ jobs:
         with:
           node-version: "22"
       - run: python3 -m pip install Pillow==11.3.0 pytest
+      - name: Check private Piplup Tide Slide expiry without launching a server
+        run: |
+          scope=world-zero/wildlife/bond/root_policy
+          classes="$RUNNER_TEMP/origins-tide-slide"
+          mkdir -p "$classes"
+          javac -Werror -Xlint:all -proc:none -source 21 -target 21 -d "$classes" \
+            "$scope"/{RootBondPolicy,TideSlidePolicy,TideSlideExpiryTest}.java
+          java -ea -cp "$classes" origins.partybond.root.TideSlideExpiryTest
+      - name: Parse optional workshop and conservation rules in Minecraft 1.21.1
+        timeout-minutes: 4
+        run: |
+          export PYTHONPATH=world-zero:world-zero/qa
+          jar="$RUNNER_TEMP/origins-current-parser.jar"
+          python3 -B -c 'from pathlib import Path; from verify_with_minecraft import server; import sys; Path(sys.argv[1]).write_bytes(server())' "$jar"
+          python3 -B world-zero/qa/verify_workshop_inspection.py --server-jar "$jar"
+          python3 -B world-zero/qa/verify_deferred_gathering.py --server-jar "$jar"
       - name: Compiler, runtime contract, and authored geometry checks
         run: |
           python3 -m unittest discover -s world-zero/tests -v

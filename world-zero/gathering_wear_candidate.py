@@ -20,7 +20,7 @@ EXPECTED_TOOL = {
 COST = 3
 
 
-def replace(base, lane):
+def replace(base, lane, *, fresh=False):
     src = fenced(base)
     out = src.copy()
     ns = 'origins_canonical_' + lane.provider
@@ -66,14 +66,43 @@ def replace(base, lane):
         ]
         out[final] = ''.join(commit).encode()
     meta = 'origins-deferred-gathering-wear-candidate.json'
-    out[meta] = json.dumps({'private_only':True,'baseline_source':SOURCE,'baseline_pack':sha256(base).hexdigest(),
-                           'partial_cost':0,'paid_debit':COST,'profession':lane.profession,
-                           'default_harvest_gate_unchanged':True,'no_regear_or_new_output':True},sort_keys=True).encode()
+    if meta in src:
+        raise ValueError('Do not stack gathering variants')
+    stamp={'private_only':True,'baseline_pack':sha256(base).hexdigest(),
+           'partial_cost':0,'paid_debit':COST,'profession':lane.profession,
+           'default_harvest_gate_unchanged':True,'no_regear_or_new_output':True}
+    if fresh:
+        stamp['scope']='fresh_private_compiler_not_historical_native_replay'
+    else:
+        stamp['baseline_source']=SOURCE
+    out[meta] = json.dumps(stamp,sort_keys=True).encode()
     target = BytesIO()
     with ZipFile(target,'w') as z:
         for key,value in sorted(out.items()):
             z.writestr(ZipInfo(key,(2026,1,1,0,0,0)),value,ZIP_DEFLATED,compresslevel=9)
     return target.getvalue()
+
+
+def use_fresh_stock(archives):
+    """Replace both supported providers in a freshly generated trial, never add duplicates."""
+    expected={lane.filename:lane for lane in LANES[:2]}
+    present=[path for path in archives if path.name in expected]
+    if len(present)!=2 or {path.name for path in present}!=set(expected):
+        raise ValueError('Expected one fresh stock provider for both Frostpine and Stormfern')
+    replacements={}
+    for path in present:
+        raw=path.read_bytes()
+        src=fenced(raw)
+        lane=expected[path.name]
+        evidence={1:'origins-canonical-frostpine-evidence.json',
+                  2:'origins-canonical-stormfern-proof.json'}[lane.realm]
+        if evidence not in src or any(member.startswith(('origins-leegrass-', 'origins-deferred-', 'origins-gathering-'))
+                                      for member in src):
+            raise ValueError('Expected an unmodified physically bound stock provider')
+        replacements[path]=replace(raw,lane,fresh=True)
+    # Never touch a provider until both compilers passed their shape checks.
+    for path,payload in replacements.items():
+        path.write_bytes(payload)
 
 
 def export(rehearsal, output):

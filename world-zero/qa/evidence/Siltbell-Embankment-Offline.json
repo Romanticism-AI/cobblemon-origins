@@ -1,0 +1,63 @@
+{
+  "activated": false,
+  "east_contact": [
+    1050,
+    72,
+    687
+  ],
+  "east_to_landmark_dry_steps": 60,
+  "job_sha256": "34eb6bc370d40e9edc32286f83c9bd1e3f22bcb1261242560cb01c358dd9143b",
+  "landmark_feet": [
+    1017,
+    69,
+    714
+  ],
+  "minecraft": "1.21.1",
+  "mojang_anvil_read": true,
+  "name": "Siltbell Embankment",
+  "native_visual_verified": false,
+  "new_blocks": 22772,
+  "new_columns": 2840,
+  "no_server_run": true,
+  "offline_chunks": 67,
+  "offline_dry_blocks": 77856,
+  "offline_regions": 2,
+  "old_columns_modified": 0,
+  "preview_sha256": "08b16e05d83eac80bddc51723a8bc017b3132a39632c6c536119c9780cfd5a34",
+  "reachable_new_columns": 2818,
+  "source_sha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "trace_steps": 147,
+  "unchanged_freight_comparisons": 49,
+  "visible_landmark_witnesses": [
+    [
+      [
+        1010,
+        69,
+        713
+      ],
+      [
+        1018,
+        75,
+        718
+      ]
+    ],
+    [
+      [
+        1017,
+        69,
+        714
+      ],
+      [
+        1019,
+        74,
+        718
+      ]
+    ]
+  ],
+  "west_contact": [
+    990,
+    74,
+    662
+  ],
+  "west_to_landmark_dry_steps": 79
+}

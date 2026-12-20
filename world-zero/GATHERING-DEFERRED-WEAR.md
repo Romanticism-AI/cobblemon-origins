@@ -47,3 +47,19 @@ zero tool uses spent, and awarded only the next worker's completed resource.
 The run saved all dimensions and reported zero unexpected protocol reads.
 This was the standalone conservation pair, not the separate combined
 practice variant or a public economy test.
+
+## Fresh private build, separate from the historical replay
+
+`build_private_runtime_trial.py --deferred-gathering-wear` applies the same
+conservation rules to **one** newly compiled Frostpine provider and **one**
+newly compiled Stormfern provider, only when physical evidence is supplied.
+It does not add a second provider, alter Blackglass Copper, or arm either
+harvest. The current option may be tested alongside workshop inspection,
+but must not be stacked with practice, Leegrass, or old replacement ZIPs.
+No claim is made that the fresh output is the older native-tested archive.
+The version without this option still emits the unmodified providers.
+
+`PYTHONPATH=world-zero python3 -B world-zero/qa/verify_deferred_gathering.py`
+checks current emitted code and both replacements with the pinned Minecraft
+parser, using synthetic positions and deny-only stubs for unrelated gates.
+It does not open a save or exercise interaction, contention or live economy.
