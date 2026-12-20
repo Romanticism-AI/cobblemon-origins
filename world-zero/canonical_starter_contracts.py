@@ -167,7 +167,9 @@ def build(sites=None):
         for step,(old_level,new_level) in enumerate(BOOTSTRAP_LEVELS,1):
             stance=(1,2,0)[step-1]
             # A cancelled/restarted route does not reset the persistent ledger.
-            checks=[
+            expected_points=old_level-1  # No existing talent node unlocks before 2.
+            # The level-2 talent may already have been spent; preserve its point ledger.
+            common=[
                 f'execute unless score #onboard {BOOTSTRAP_GATE} matches 1 run return 0',
                 'execute unless score #armed owca_gate matches 1 run return 0',
                 'execute unless score #armed owpa_gate matches 1 run return 0',
@@ -176,19 +178,31 @@ def build(sites=None):
                 f'execute unless entity @s[type=minecraft:player,gamemode=adventure,nbt={{DeathTime:0s}},scores={{owz_realm={r},owz_entry_safe=..0}}] run return 0',
                 f'execute unless score @s owpa_home matches {r} run return 0',
                 'execute unless score @s owzp_class matches 1..6 run return 0',
-                f'execute unless score @s {state} matches {step+1} run return 0',
                 f'execute unless function {NS}:onboarding/footing/{realm}/{step} run return 0',
             ]
             put(f'onboarding/footing/{realm}/{step}',f'execute {near(stance)} run return 1','return 0')
-            expected_points=old_level-1  # No existing talent node unlocks before 2.
-            # The level-2 talent may already have been spent; preserve its point ledger.
+            # A newly bound profile may not yet have its first ledger score.
+            # Reject a negative or nonzero existing score without creating one.
+            ordinal=(f'execute if score @s {BOOTSTRAP_LEDGER} = @s {BOOTSTRAP_LEDGER} '
+                     f'unless score @s {BOOTSTRAP_LEDGER} matches 0 run return 0' if step==1 else
+                     f'execute unless score @s {BOOTSTRAP_LEDGER} matches {step-1} run return 0')
+            profile=(ordinal,
+                     f'execute unless score @s owzp_xp matches {step-1} run return 0',
+                     f'execute unless score @s owzp_lv matches {old_level} run return 0',
+                     f'execute unless score @s owzp_pt matches 0..{expected_points} run return 0')
+            put(f'onboarding/eligible/{realm}/{step}',*profile,'return 1')
+            # Preflight before advancing the route or spending a part. Rewinding
+            # an unpaid circuit does not make already-earned steps payable again.
+            replay=([f'execute if score @s {BOOTSTRAP_LEDGER} matches {step}..2 run return 1']
+                    if step<3 else [])
+            put(f'onboarding/ready/{realm}/{step}',
+                f'execute unless score #onboard {BOOTSTRAP_GATE} matches 1 run return 1',
+                *common,f'execute unless score @s {state} matches {step} run return 0',
+                *replay,f'return run function {NS}:onboarding/eligible/{realm}/{step}')
             paid=[f'execute unless score @s {DEBIT} matches 1 run return 0'] if step==3 else []
-            put(f'onboarding/{realm}/{step}',*checks,*paid,
-                f'scoreboard players add @s {BOOTSTRAP_LEDGER} 0',
-                f'execute unless score @s {BOOTSTRAP_LEDGER} matches {step-1} run return 0',
-                f'execute unless score @s owzp_xp matches {step-1} run return 0',
-                f'execute unless score @s owzp_lv matches {old_level} run return 0',
-                f'execute unless score @s owzp_pt matches 0..{expected_points} run return 0',
+            put(f'onboarding/{realm}/{step}',*common,
+                f'execute unless score @s {state} matches {step+1} run return 0',*paid,
+                f'execute unless function {NS}:onboarding/eligible/{realm}/{step} run return 0',
                 f'scoreboard players set @s {BOOTSTRAP_LEDGER} {step}',
                 f'scoreboard players set @s owzp_xp {step}',
                 *((f'scoreboard players set @s owzp_lv {new_level}',
@@ -214,12 +228,13 @@ def build(sites=None):
             f'execute if score @s {state} matches 3 {near(0)} run '+button('[Apply materials]',3),
             f'execute if score @s {state} matches 1..3 {near(0)} run '+button('[Cancel circuit]',9))
         put('start/'+realm,f'scoreboard players set @s {state} 1',say(f'Follow the road to {name}. Bring a workshop part back.'))
-        put('mouth/'+realm,f'scoreboard players set @s {state} 2',call('onboarding/'+realm+'/1'),say(f'{name} approach logged. Travel to the surveyed margin.'))
-        put('field/'+realm,f'scoreboard players set @s {state} 3',call('onboarding/'+realm+'/2'),say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
+        put('mouth/'+realm,f'execute unless function {NS}:onboarding/ready/{realm}/1 run return 0',f'scoreboard players set @s {state} 2',call('onboarding/'+realm+'/1'),say(f'{name} approach logged. Travel to the surveyed margin.'))
+        put('field/'+realm,f'execute unless function {NS}:onboarding/ready/{realm}/2 run return 0',f'scoreboard players set @s {state} 3',call('onboarding/'+realm+'/2'),say(f'{name} margin recorded. Return to {home}; no mobs need to be fought.'))
         put('cancel/'+realm,f'scoreboard players set @s {state} 0',say('Unfinished circuit canceled; no materials moved.'))
         # The paid milestone cannot award XP while sanctuary protection is live.
         # Deny before clearing a part or advancing the irreversible route state.
         guards=[need('score @s owz_entry_safe matches ..0','Wait for sanctuary protection to expire, then apply your repair part again. Nothing consumed.'),
+                need(f'function {NS}:onboarding/ready/{realm}/3','Your next onboarding milestone is not ready. Check the route and try again. Nothing consumed.'),
                 need(f'entity @s[tag={issued}]','Use your already-issued local tool.'),
                 need(f'items entity @s weapon.mainhand {tool}','Hold the matching local tool.'),
                 f'scoreboard players set @s {RESTORE} 0']

@@ -22,8 +22,13 @@ paying for and receiving the first service earns XP 3. Each transition checks
 the active bound realm/class, current route state and loaded physical footing.
 Credit is strictly ordered: a skip, alternate realm, repeat, death/arrival
 protection, stale or inconsistent progression, or unpaid service cannot
-advance the ledger. Trial participants should begin the circuit only after
-onboarding is armed; already completed work does not retroactively earn XP.
+advance the ledger. While onboarding is armed, an unavailable milestone leaves
+the route at its current step, and an unavailable final milestone does not
+consume a part or restore wear. Fix the missing checkpoint or profile state
+and retry. Rewalking a previously earned unpaid checkpoint after cancelling
+can restore route position, but cannot grant the same XP a second time.
+Begin the circuit with onboarding armed; independent completed service with
+onboarding off does not retroactively earn XP.
 Cancelling a circuit does not reset XP or permit a paid milestone to be
 claimed again. One talent point is granted at each level-up, preserving spent
 points. XP 3 stops the adapter: earned level 3 can unlock the first level-gated

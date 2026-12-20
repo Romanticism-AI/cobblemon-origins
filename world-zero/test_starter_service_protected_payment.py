@@ -30,6 +30,8 @@ class Court:
         k='finish/'+realm
         guard,old=self.functions[k].split('\n',1)
         assert guard.startswith(PRECHECK) and 'Wait for sanctuary protection to expire' in guard
+        pending,old=old.split('\n',1)
+        assert pending.startswith(f'execute unless function {NS}:onboarding/ready/{realm}/3 ')
         assert sha256(old.encode()).hexdigest()==OLD_FINISH[realm], 'unrelated payment commands changed'
         if unguarded_control:self.functions[k]=old
         r,*_,self.wear,self.gain=SCOPE[realm]; self.stage='owxw_r'+str(r)
@@ -62,9 +64,14 @@ class Court:
             return all(self.condition(part) for part in text.split(' if '))
         if m:=re.fullmatch(r'score (.+) matches ([-0-9.]+)',text):
             n=self.value(m[1]);return n is not None and applies(n,m[2])
+        if m:=re.fullmatch(r'score (@s \w+) = (@s \w+)',text):
+            a,b=map(self.value,m.groups())
+            return a is not None and a==b
         if text.startswith('function '+NS+':onboarding/footing/'):
             # The independent exact-court fixture passed loaded support and body air.
             return text==f'function {NS}:onboarding/footing/{self.realm}/{(3 if self.spot==0 else self.spot)}'
+        if text.startswith('function '+NS+':'):
+            return bool(self.execute(text.split(':',1)[1]))
         if text.startswith('items entity @s weapon.mainhand '):return text.endswith(' '+self.tool)
         if text.startswith('items entity @s weapon.offhand '):return self.stock>0 and text.endswith(' '+self.part)
         if text.startswith('entity @s[tag=ow'):
@@ -78,18 +85,25 @@ class Court:
     def execute(self,name):
         for ln in self.functions[name].splitlines():
             if ln.startswith(('return ','tellraw ')):
-                if ln.startswith('return '):return
+                if ln.startswith('return '):return self.return_command(ln)
             elif ln.startswith('execute store success score @s owxw_debit run item modify entity @s weapon.offhand '+NS+':consume_one'):
                 assert self.stock==1
                 self.stock-=1;self.scores['owxw_debit']=1
             elif m:=re.fullmatch(r'execute (if|unless) (.+?) run (.+)',ln):
                 if self.condition(m[2])==(m[1]=='if'):
-                    if m[3].startswith('return '):return
+                    if m[3].startswith('return '):return self.return_command(m[3])
                     if m[3].startswith('function '+NS+':'):self.execute(m[3].split(':',1)[1])
                     else:self.assignment(m[3])
             elif ln.startswith('function '+NS+':'):
                 self.execute(ln.split(':',1)[1])
             else:self.assignment(ln)
+    def return_command(self,ln):
+        if m:=re.fullmatch(r'return (0|1)',ln):
+            return int(m[1])
+        if ln.startswith('return run function '+NS+':'):
+            return self.execute(ln.split(':',1)[1])
+        if ln.startswith('return run tellraw '):return 1
+        raise AssertionError('unmodeled return: '+ln)
     def assignment(self,ln):
         if ln==f'scoreboard players enable @s {INPUT}':return
         if m:=re.fullmatch(r'scoreboard players (set|add) @s (\w+) (-?\d+)',ln):
@@ -149,6 +163,54 @@ class ProtectedPaymentReproduction(unittest.TestCase):
                     fix.apply_at_court()
                     self.assertEqual(fix.witness(),(0,fix.gain,4,3,3,3))
                     self.assertEqual(fix.scores[INPUT],0)
+
+    def test_armed_service_does_not_pay_or_close_before_credit_can_be_earned(self):
+        for realm in SCOPE:
+            with self.subTest(realm=realm):
+                trial=Court(realm,0)
+                trial.scores[BOOTSTRAP_LEDGER]=1
+                trial.apply_at_court()
+                self.assertEqual(trial.witness(),(1,0,3,1,2,2))
+                trial.scores[BOOTSTRAP_LEDGER]=2
+                trial.scores[INPUT]=3
+                trial.apply_at_court()
+                self.assertEqual(trial.witness(),(0,trial.gain,4,3,3,3))
+
+    def test_armed_route_does_not_skip_a_checkpoint_and_rewalk_does_not_grant_twice(self):
+        for realm in SCOPE:
+            for spot,stage,old_level,old_points in ((1,1,1,0),(2,2,2,1)):
+                with self.subTest(realm=realm,stage=stage):
+                    trial=Court(realm,0)
+                    trial.scores.update({trial.stage:stage,BOOTSTRAP_LEDGER:stage-1,
+                                         'owzp_xp':stage-1,'owzp_lv':old_level,
+                                         'owzp_pt':old_points,'owzp_class':0,INPUT:0})
+                    before=dict(trial.scores)
+                    trial.tick_at(spot)
+                    self.assertEqual(trial.scores,before)
+                    trial.scores['owzp_class']=1
+                    if stage==1:
+                        del trial.scores[BOOTSTRAP_LEDGER]  # untouched new profile
+                    trial.tick_at(spot)
+                    self.assertEqual(trial.scores[trial.stage],stage+1)
+                    self.assertEqual(trial.scores[BOOTSTRAP_LEDGER],stage)
+                    self.assertEqual(trial.scores['owzp_xp'],stage)
+                    self.assertEqual(trial.scores['owzp_pt'],1)
+                    # Same point after resetting an unfinished route (new pass).
+                    trial.scores[trial.stage]=stage
+                    trial.tick_at(spot)
+                    self.assertEqual(trial.scores[trial.stage],stage+1)
+                    self.assertEqual(trial.scores[BOOTSTRAP_LEDGER],stage)
+                    self.assertEqual(trial.scores['owzp_xp'],stage)
+                    self.assertEqual(trial.scores['owzp_pt'],1)
+
+    def test_standalone_service_keeps_no_xp_contract_when_adapter_is_off(self):
+        for realm in SCOPE:
+            with self.subTest(realm=realm):
+                trial=Court(realm,0)
+                trial.flags['#onboard owxw_xp_gate']=0
+                trial.scores[BOOTSTRAP_LEDGER]=1
+                trial.apply_at_court()
+                self.assertEqual(trial.witness(),(0,trial.gain,4,1,2,2))
 
     def test_same_tick_lethal_landing_does_not_mutate_route_or_pay(self):
         for realm in SCOPE:
