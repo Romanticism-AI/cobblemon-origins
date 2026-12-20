@@ -157,12 +157,25 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('Hunter ingress cannot register events or perform damage, effects, or grants')
             test_cp=os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath)))
             tested={}
-            for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest'):
+            for fixture in ('HunterHitCorrelationTest','NativeHunterDamageIngressClosedTest',
+                            'HunterRegistrationGateTest','PrivateHunterDamageHostClosedTest'):
                 tested[fixture]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+fixture],
                     cwd=root,text=True,timeout=15).strip()
+            lifecycle_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
+                '-p','-c','-classpath',str(out),'origins.partybond.root.PrivateHunterDamageHost'],text=True,timeout=20)
+            for symbol in ('ALLOW_DAMAGE','AFTER_DAMAGE','AFTER_DEATH','ENTITY_UNLOAD','DISCONNECT',
+                           'SERVER_STOPPING','END_SERVER_TICK','HunterRegistrationGate.arm',
+                           'HunterRegistrationGate.disconnect','HunterRegistrationGate.leaveWorld','HunterRegistrationGate.stop',
+                           'IndependentAdmission.current','method_14614','NativeHunterDamageIngress.revoke'):
+                if symbol not in lifecycle_bytecode:raise ValueError('missing typed private Hunter lifecycle boundary '+symbol)
+            if lifecycle_bytecode.count('Event.register:')!=7 or any(x in lifecycle_bytecode for x in
+                ('onInitialize','ServerPlayConnectionEvents.JOIN','registerGlobalReceiver','executeCommand','giveItem')):
+                raise ValueError('unexpected implicit or externally accessible Hunter registration')
             hunter={'typedHunterIngressClassSha256':sha((out/'origins/partybond/root/NativeHunterDamageIngress.class').read_bytes()),
                     'typedHunterFabricEventModuleSha256':sha(hunter_module.read_bytes()),
-                    'typedHunterDecisions':tested,'nativeDamageCallbackRegistered':False,'realAdmittedHunterHitObserved':False}
+                    'typedHunterLifecycleClassSha256':sha((out/'origins/partybond/root/PrivateHunterDamageHost.class').read_bytes()),
+                    'typedHunterDecisions':tested,'nativeDamageCallbackRegistered':False,'realAdmittedHunterHitObserved':False,
+                    'explicitPrivateLifecycleCompileOnly':True,'realPrivateAdmissionProviderPresent':False}
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),**blink,**hunter,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

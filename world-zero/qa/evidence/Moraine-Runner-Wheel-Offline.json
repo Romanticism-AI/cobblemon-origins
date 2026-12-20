@@ -1,0 +1,297 @@
+{
+  "approvedProof": "4fbfebe8fa75cf8df6319f8632ade6673d6f60bc6e4956090d04b5c26876029a",
+  "approvedReturn": "bc4313e59afcca39f144a9523f58fb0af18e209fa2cfa1e362b5390105cc7858",
+  "approvedRoom": "53ee2fb251c29a3e66b4646288777c667cecab1778e277ed32e1dda4101c205f",
+  "archiveSHA256": "c48dd19e5a3d596ce9b22bd80216deecc98ea71dbd06ac8e1eae10a3d3373e1c",
+  "candidateRegion": "fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3",
+  "exactRebuild": true,
+  "guardian": false,
+  "host": "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92",
+  "installed": false,
+  "newRunnerHubSightRays": {
+    "inspection-turn": [
+      -1768,
+      84,
+      -1052
+    ],
+    "runner-control": [
+      -1768,
+      84,
+      -1052
+    ],
+    "runner-entry": [
+      -1768,
+      84,
+      -1052
+    ],
+    "wide-inspection-deck": [
+      -1768,
+      84,
+      -1052
+    ]
+  },
+  "officialNative": {
+    "chunks": 175,
+    "dryBlocks": 190837,
+    "sections": 372
+  },
+  "oldRegion": "beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d",
+  "originalControlEyeRays": {
+    "runner-current-bearing": {
+      "firstHit": [
+        -1769,
+        89,
+        -1056
+      ],
+      "target": [
+        -1769,
+        89,
+        -1056
+      ],
+      "targetVisible": true
+    },
+    "screen-lever-bearing": {
+      "firstHit": [
+        -1793,
+        89,
+        -1091
+      ],
+      "target": [
+        -1793,
+        89,
+        -1091
+      ],
+      "targetVisible": true
+    },
+    "settling-gauge-bearing": {
+      "firstHit": [
+        -1786,
+        90,
+        -1080
+      ],
+      "target": [
+        -1786,
+        90,
+        -1080
+      ],
+      "targetVisible": true
+    }
+  },
+  "originalFixturesPreserved": 124,
+  "originalVisibleLampsByControl": {
+    "runner_hardware": 6,
+    "screen_gantries": 4,
+    "settling_gauges": 2
+  },
+  "physicalInteriorLoop": {
+    "new": 140,
+    "old": 140
+  },
+  "protectedCells": 872,
+  "reachableOriginalStances": 16126,
+  "recoloredVoxels": 51,
+  "reliefVoxels": 10,
+  "reward": false,
+  "runtime": false,
+  "schema": "origins/moraine-runner-wheel-offline/1",
+  "signedWalkSamples": 153,
+  "stockReview": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "images": {
+      "wide-inspection-deck-after.png": {
+        "aim": [
+          -1767.5,
+          84.2,
+          -1051.5
+        ],
+        "eyes": [
+          -1763.5,
+          82.62,
+          -1059.5
+        ],
+        "feet": [
+          -1764,
+          81,
+          -1060
+        ],
+        "nativeFaces": 2443,
+        "sha256": "2143eaf8c29158886d8267ffb06f9fe7b751a759f7aa3b60f8aeede2ef23c9b0",
+        "sourceLamps": [
+          [
+            -1781,
+            89,
+            -1058
+          ],
+          [
+            -1777,
+            89,
+            -1058
+          ],
+          [
+            -1763,
+            86,
+            -1062
+          ],
+          [
+            -1773,
+            89,
+            -1058
+          ],
+          [
+            -1769,
+            89,
+            -1058
+          ],
+          [
+            -1765,
+            89,
+            -1058
+          ],
+          [
+            -1781,
+            89,
+            -1056
+          ],
+          [
+            -1777,
+            89,
+            -1056
+          ],
+          [
+            -1772,
+            87,
+            -1052
+          ],
+          [
+            -1764,
+            87,
+            -1052
+          ],
+          [
+            -1773,
+            89,
+            -1056
+          ],
+          [
+            -1769,
+            89,
+            -1056
+          ],
+          [
+            -1765,
+            89,
+            -1056
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "wide-inspection-deck-before.png": {
+        "aim": [
+          -1767.5,
+          84.2,
+          -1051.5
+        ],
+        "eyes": [
+          -1763.5,
+          82.62,
+          -1059.5
+        ],
+        "feet": [
+          -1764,
+          81,
+          -1060
+        ],
+        "nativeFaces": 2423,
+        "sha256": "bfb9ca18b782e79c12121f385ad865103f9eb16cfa3a94cd6ab056e98ec825d2",
+        "sourceLamps": [
+          [
+            -1781,
+            89,
+            -1058
+          ],
+          [
+            -1777,
+            89,
+            -1058
+          ],
+          [
+            -1763,
+            86,
+            -1062
+          ],
+          [
+            -1773,
+            89,
+            -1058
+          ],
+          [
+            -1769,
+            89,
+            -1058
+          ],
+          [
+            -1765,
+            89,
+            -1058
+          ],
+          [
+            -1781,
+            89,
+            -1056
+          ],
+          [
+            -1777,
+            89,
+            -1056
+          ],
+          [
+            -1773,
+            89,
+            -1056
+          ],
+          [
+            -1769,
+            89,
+            -1056
+          ],
+          [
+            -1765,
+            89,
+            -1056
+          ]
+        ],
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "nativeClient": false,
+    "render": "stock texture studio, point light at each exact native lamp",
+    "seaLanternFrame": 0
+  },
+  "visualNote": "Pale collar makes the static intake recognizably distinct from the formerly blank wall; original bearings still mask the lower runner profile. The artwork is not approved in native client light.",
+  "visualStatus": "review_only_visual_hold",
+  "walkGraphIdentical": true,
+  "water": false
+}

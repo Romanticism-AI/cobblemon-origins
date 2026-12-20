@@ -1,0 +1,45 @@
+{
+  "automaticJoinArm": false,
+  "derivedJarSha256": "2d0e11aae2bda4d0c6504022933b06f03830a42bb2d9345c985f48a6fa12ccac",
+  "explicitPrivateLifecycleCompileOnly": true,
+  "historicalRuntimePinChanged": false,
+  "lifecycleSourcesSha256": {
+    "HunterRegistrationGate.java": "bf457f1568c5e51cf12a1bc144b7b093aec7892389738075a5f543300f31827b",
+    "HunterRegistrationGateTest.java": "00b166b78da2bfead30fcafc423dfb46cca8691b61c20d3335f87db9b3c9aa2f",
+    "PrivateHunterDamageHost.java": "95f957d52167581e535ec8d1f02d72601acbe35a40a3c24aa63524afff644f12",
+    "PrivateHunterDamageHostClosedTest.java": "806841191db52ef1474d0d3ada7a2e4cf5809dd9445418bca96ae4638d403f05"
+  },
+  "minecraftLaunched": false,
+  "modActivated": false,
+  "nativeDamageCallbackRegistered": false,
+  "nativeDisconnectOrTargetRemovalExercised": false,
+  "negativeClosuresAndRejoinSimulatedOnly": true,
+  "realAdmittedHunterHitObserved": false,
+  "realPrivateAdmissionProviderPresent": false,
+  "schema": "origins/private-hunter-lifecycle-compile-only/1",
+  "sourceInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "typedAttachBank": [
+    "ALLOW_DAMAGE",
+    "AFTER_DAMAGE",
+    "AFTER_DEATH",
+    "ENTITY_UNLOAD",
+    "DISCONNECT",
+    "END_SERVER_TICK",
+    "SERVER_STOPPING"
+  ],
+  "typedHunterDecisions": {
+    "HunterHitCorrelationTest": "102 Hunter ingress decision assertions; no native event dispatched",
+    "HunterRegistrationGateTest": "34 private Hunter registration/lifecycle assertions; no native event registered",
+    "NativeHunterDamageIngressClosedTest": "closed factory refused activation without exact native scope; no listeners registered",
+    "PrivateHunterDamageHostClosedTest": "Hunter facade OFF and missing native admission declined; no Fabric callbacks registered"
+  },
+  "typedHunterFabricEventModuleSha256": "b024fe776d38c23517064dcfda1694737cac89ce710413f1f05a17aeff84370c",
+  "typedHunterIngressClassSha256": "0878f11a2462e0eaa3d47ce4c1ddeb5e9b8303ee896ec2d7a07d677d6b1a795a",
+  "typedHunterLifecycleClassSha256": "c723455a4c318e79c827e7c2857dac2474e36a6d10f06dde2d5a8ba73835e06a"
+}

@@ -1,0 +1,70 @@
+name: ORIGINS candidate source checks (no server)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/wildlife/bond/root_policy/**'
+      - 'world-zero/wildlife/bond/native_damage/**'
+      - 'world-zero/wildlife/native/gustbreak/**'
+      - 'world-zero/wildlife/*cohort*'
+      - 'world-zero/combat/guardian_*'
+      - 'world-zero/combat/test_guardian_*'
+      - 'world-zero/economy/skinning_pace.py'
+      - 'world-zero/economy/test_skinning_pace.py'
+      - 'world-zero/art/**'
+      - 'world-zero/qa/compact_realm_access_routes.py'
+      - '.github/workflows/origins-candidate-source-checks.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-candidate-source-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Pillow==11.3.0
+      - name: Fetch pinned Stage II catalog
+        run: |
+          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$RUNNER_TEMP/stage.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $RUNNER_TEMP/stage.json" | sha256sum -c -
+      - name: Root skills and primary habitat distribution
+        run: |
+          python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalog "$RUNNER_TEMP/stage.json"
+          ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_cohort_placement.py
+          python3 -B world-zero/combat/test_guardian_cast_journal.py
+          python3 -B world-zero/qa/test_compact_realm_access_routes.py
+          python3 -B world-zero/economy/test_skinning_pace.py
+      - name: Durable population and direct-hit correlation
+        run: |
+          classes="$RUNNER_TEMP/source-checks"
+          mkdir "$classes"
+          g=world-zero/wildlife/native/gustbreak
+          h=world-zero/wildlife/bond/native_damage
+          r=world-zero/wildlife/bond/root_policy
+          javac -Werror -Xlint:all -proc:none -source 21 -target 21 -d "$classes" \
+            "$g"/{GustbreakPopulation,GustbreakPopulationTest,GustbreakPopulationJournal,GustbreakPopulationJournalTest}.java \
+            "$h"/{HunterHitCorrelation,HunterHitCorrelationTest,HunterRegistrationGate,HunterRegistrationGateTest}.java "$r"/{RootBondPolicy,PidgeyKeenEye}.java
+          java -cp "$classes" origins.gustbreak.GustbreakPopulationTest
+          java -cp "$classes" origins.gustbreak.GustbreakPopulationJournalTest
+          java -cp "$classes" origins.partybond.root.HunterHitCorrelationTest
+          java -cp "$classes" origins.partybond.root.HunterRegistrationGateTest
+      - name: Editable art and manual grids
+        run: |
+          python3 -B world-zero/art/test_signature_common_inventory_review.py
+          python3 -B world-zero/art/test_signature_rare_inventory_review.py
+          python3 -B world-zero/art/pursuit_horn/test_pursuit_horn.py
+          python3 -B world-zero/art/trackplate_greaves/test_trackplate_greaves.py
+          python3 -B world-zero/art/riveted_oreguard/test_riveted_oreguard.py

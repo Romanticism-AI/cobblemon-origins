@@ -31,7 +31,7 @@ root/Bond, two agreeing current observations and an authorized host.
   group Gather Voice callback. These are agent-reviewed candidate values,
   not a balance acceptance.
 
-Seven strict Java 21 rooted suites (including earlier F004 Keen Eye)
+Nine strict Java 21 rooted suites (including earlier F004 Keen Eye)
 passed all their exact source-level regressions. The virtual effects are
 not persisted/registered in a live session. No native combat, skill
 points, equipment grant or actual damage/healing claim.
@@ -58,3 +58,20 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   and actor scope. Provisional Guardian attestation remains closed. No final
   catalog damage coefficient inferred; incompatible or merely foreign poison
   and ambiguous settlement refuse. Strict Java regression passed.
+
+- **F010 Chingling, Priest / Helping Hand:** approved group-offensive direction,
+  exact root identity, Psychic affinity, voluntary party consent and two
+  agreeing complete authenticated roster observations. Forty distinct
+  eligible allies in a test, with no arbitrary recipient cap, self grant,
+  healing or PvP. One scoped offensive opportunity per ally per pulse;
+  exact recipient attack, session/consent/room and hit revalidated before
+  atomic sink, duplicate rejected. Radius/window/cooldown private fixture
+  only; no percentage multiplier or native grant inferred.
+
+- **F011 Cleffa / Cute Charm:** exact personal radial direction with 60
+  eligible unique hostile targets in test, no arbitrary target cap.
+  Separately attested provisional Fairy Guardian scope; ordinary direct
+  attack from an enrolled still eligible exact target can qualify only
+  the caster's mitigation. Player, boss, ally, immune, blocked or stale
+  targets refuse; no group protection, mind control or invented coefficient.
+  Exact scope, target identity, cooldown, expiry and ambiguous sink tests passed.

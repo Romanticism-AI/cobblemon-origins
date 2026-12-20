@@ -39,15 +39,14 @@ second accepted hit. The resulting private capability exists only
 during synchronous delivery to the existing `NativePidgeyKeenEye`
 host bridge. Root eligibility then rechecks actual Pidgey ownership and
 Hunter class; Keen Eye rechecks the loaded target and native collider
-ray before any in-memory decision. Neither projectiles, sweep
-secondary targets without their own exact trusted primary permit,
-Quick Attack nor damage-over-time are enabled by this adapter.
+ray before any in-memory decision. The adapter does not handle projectiles, sweep secondary targets,
+Quick Attack or damage-over-time.
 
 This source does not subscribe to Fabric events, install a mixin,
 establish a trusted private session, deal damage, add entity state, pay
-a reward, or launch a server. OFF returns no listener. If later wired
-by an approved fixture, that host must revoke on logout, world stop,
-room exit and binding loss. No real hit or authenticated cast was
+a reward, or launch a server. OFF returns no listener. The [private lifecycle facade](PRIVATE_HUNTER_DAMAGE_HOST.md) is itself
+only an explicit boundary. A separately authorized native provider
+still has to attest and arm it. No real hit or authenticated cast was
 demonstrated here.
 
 ## Tests

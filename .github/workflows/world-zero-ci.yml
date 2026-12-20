@@ -6,6 +6,9 @@ on:
     branches: [work/origins-world-zero]
 permissions:
   contents: read
+concurrency:
+  group: origins-world-zero-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   articuno:
     runs-on: ubuntu-latest
@@ -380,6 +383,7 @@ jobs:
           done
           python3 -B world-zero/qa/verify_with_minecraft.py world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip "${level_addons[@]}" --server-jar "$RUNNER_TEMP/origins-current-parser.jar"
           ORIGINS_ARCHIVE_JOB=world-zero/build/neutral/Threshold-Archive-Neutral-Job.json python3 -B world-zero/economy/test_private_barter.py
+          ORIGINS_ARCHIVE_JOB=world-zero/build/neutral/Threshold-Archive-Neutral-Job.json python3 -B -m unittest discover -s world-zero/economy -p test_private_barter_settlement.py
           python3 -B world-zero/canonical_emergency_maintenance.py world-zero/build "$RUNNER_TEMP/ORIGINS-Emergency-Maintenance-OFF.zip"
           maintenance_addons=()
           for pack in world-zero/build/canonical-runtime/ORIGINS-Canonical-*-OFF.zip; do maintenance_addons+=(--addon-pack "$pack"); done
