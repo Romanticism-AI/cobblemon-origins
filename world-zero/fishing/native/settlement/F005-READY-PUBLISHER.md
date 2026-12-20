@@ -48,3 +48,24 @@ default gameplay verification is claimed. A fast first reel may arrive
 before fsync; it cannot mint an encounter, spend stock or yield a fallback
 fish from the scoped positive READY click. A precommitted but now revoked
 opportunity may still occupy the durable site cooldown.
+
+
+## Known restart blocker for the unregistered journal
+
+The native publisher samples the server-process tick. The current store
+also persists that local number as a site deadline. A new process starts
+its count again, so an old high uptime can defer unrelated future floats
+far beyond the intended short site cooldown. Reproduce with the pure
+off-thread journal and two JVMs, no Minecraft launch:
+
+```sh
+bash world-zero/fishing/native/settlement/test_ready_lease.sh --diagnose-clock-restart
+```
+
+The diagnostic records a committed lease at tick 1,728,000, halts the
+writer JVM after fsync, and demonstrates that a distinct request at tick
+1,200 in the restarted process is still denied. Do not activate this
+candidate. Moving durability to a persisted world clock needs separate
+exact native ABI verification, a versioned journal and preservation of
+all spent float receipts. Never reinterpret old process ticks as world
+ticks or silently discard the original journal.

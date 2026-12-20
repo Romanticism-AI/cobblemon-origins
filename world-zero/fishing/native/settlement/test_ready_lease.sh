@@ -13,6 +13,11 @@ fi
   "$here/../FrostpineBiteState.java" \
   "$here"/{MeltwaterReadyWindow,MeltwaterReadyWindowTest,F005ManagedHandoff,F005ManagedHandoffTest,ReelSettlement,ReelSettlementTest}.java \
   "$here"/store/{PrivateMeltwaterLeaseService,PrivateMeltwaterLeaseServiceTest,PrivateReelBurnStore}.java
+if [[ $# -eq 1 && "$1" == --diagnose-clock-restart ]]; then
+  java -Djava.io.tmpdir="$stage" -cp "$stage" origins.fishing.PrivateMeltwaterLeaseServiceTest "$1"
+  exit
+fi
+if [[ $# -ne 0 ]]; then exit 64; fi
 for check in MeltwaterReadyWindowTest PrivateMeltwaterLeaseServiceTest ReelSettlementTest F005ManagedHandoffTest; do
   java -Djava.io.tmpdir="$stage" -cp "$stage" "origins.fishing.$check"
 done

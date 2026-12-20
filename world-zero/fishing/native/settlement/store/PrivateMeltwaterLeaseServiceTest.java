@@ -41,11 +41,49 @@ final class PrivateMeltwaterLeaseServiceTest {
         var service=PrivateMeltwaterLeaseService.open(file,deployment,world,trusted);
         service.close();
     }
+    private static final long OLD_UPTIME=1_728_000, NEW_UPTIME=1_200;
+
+    /** Diagnostics only: verify the old-format behavior without inventing a native clock. */
+    private static void diagnoseClockRestart() throws Exception {
+        Path parent=Files.createTempDirectory("meltwater-local-clock-",PosixFilePermissions.asFileAttribute(
+            PosixFilePermissions.fromString("rwx------")));
+        Path log=parent.resolve("meltwater.lease");
+        Process child=null;
+        try {
+            PrivateMeltwaterLeaseService.provision(log,DEPLOY,true);
+            child=new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
+                "-cp",System.getProperty("java.class.path"),PrivateMeltwaterLeaseServiceTest.class.getName(),
+                "--diagnostic-child",log.toString()).redirectErrorStream(true).start();
+            ok(child.waitFor(15,TimeUnit.SECONDS),"diagnostic child did not exit");
+            ok(child.exitValue()==71&&new String(child.getInputStream().readAllBytes(),StandardCharsets.US_ASCII)
+                .contains("DURABLE_NOT_TAKEN"),"previous JVM halted after fsync");
+            long oneCommit=Files.size(log);
+            ok(oneCommit>24,"real prior record exists");
+            try(var service=PrivateMeltwaterLeaseService.open(log,DEPLOY,WORLD,true)) {
+                var fresh=f(NEW_UPTIME,new UUID(70,71));
+                service.publish(fresh);
+                ok(service.request(fresh),"post-restart thread accepted a fresh distinct float request");
+                ok(!awaitBurn(service,fresh)&&Files.size(log)==oneCommit,"known restart defect no longer observed");
+            }
+            System.out.println("KNOWN BLOCKER: old JVM tick 1728000 blocks a fresh distinct float at "
+                +"new JVM tick 1200. No lease replay or native gameplay claimed.");
+        } finally {
+            if(child!=null&&child.isAlive())child.destroyForcibly().waitFor(5,TimeUnit.SECONDS);
+            Files.deleteIfExists(log);
+            Files.deleteIfExists(parent);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
-        if(args.length==1) {
+        if(args.length==1&&args[0].equals("--diagnose-clock-restart")) {
+            diagnoseClockRestart();
+            return;
+        }
+        boolean diagnosticChild=args.length==2&&args[0].equals("--diagnostic-child");
+        if(args.length==1||diagnosticChild) {
             // Actual independent JVM dies after observing its one durable claim, before take/offer/close.
-            var service=PrivateMeltwaterLeaseService.open(Path.of(args[0]),DEPLOY,WORLD,true);
-            var f=f(100,HOOK1);service.publish(f);
+            var service=PrivateMeltwaterLeaseService.open(Path.of(args[diagnosticChild?1:0]),DEPLOY,WORLD,true);
+            var f=f(diagnosticChild?OLD_UPTIME:100,HOOK1);service.publish(f);
             ok(service.request(f)&&awaitBurn(service,f),"child durable claim before abrupt stop");
             System.out.println("DURABLE_NOT_TAKEN");
             System.out.flush();
