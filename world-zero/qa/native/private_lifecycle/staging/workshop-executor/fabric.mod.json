@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"origins_workshop_plain_executor_private_review","version":"0.0.0","name":"ORIGINS 32 private native workshop executor review - DO NOT INSTALL","environment":"server","depends":{"minecraft":"1.21.1","fabricloader":"0.20.1","java":">=21"},"mixins":["origins.workshop-executor.private.mixins.json"]}

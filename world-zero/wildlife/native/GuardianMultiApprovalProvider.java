@@ -13,6 +13,8 @@ import net.minecraft.class_3222;
 final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.IndependentApproval {
     static final String DEPLOYMENT="ORIGINS-GUARDIAN-OPERATOR-DEPLOYMENT-1";
     static final String RUN="ORIGINS-GUARDIAN-OPERATOR-RUN-1";
+    static final String LATE_DEPLOYMENT="ORIGINS-GUARDIAN-OPERATOR-LATE-STAGE-DEPLOYMENT-1";
+    static final String LATE_RUN="ORIGINS-GUARDIAN-OPERATOR-LATE-STAGE-RUN-1";
     interface WorldTrust {
         /** Independent real installed world and source identity, not merely
          * matching eight regional block witnesses. */
@@ -21,7 +23,9 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
         boolean authenticated(class_3222 player,Object exactSession);
         String installationKeyPin();
     }
-    record Deployment(UUID id,GuardianMultiArena.Scope scope,Instant expires) {}
+    record Deployment(UUID id,GuardianMultiArena.Scope scope,Instant expires,GuardianMultiLateInstalledWorldTrust.Stage stage,String reviewKeyPin) {
+        Deployment(UUID id,GuardianMultiArena.Scope scope,Instant expires){this(id,scope,expires,null,null);}
+    }
     record Run(UUID deployment,String run,String site,GuardianMultiArena.Scope scope,UUID first,UUID second,
                UUID firstLead,UUID secondLead,UUID guardianEntity,UUID guardian,String guardianLoadout,
                UUID supportEntity,UUID support,String supportLoadout,Instant expires) {}
@@ -54,7 +58,7 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
     }
     static Optional<Deployment> verifyDeployment(byte[] key,byte[] raw,String mac,GuardianMultiArena.Scope scope,Instant now){
         try{
-            if(!auth(key,raw,mac)||scope==null||now==null)return Optional.empty();
+            if(!auth(key,raw,mac)||scope==null||now==null||scope.equals(GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope))return Optional.empty();
             var s=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
             if(s.length!=7||!s[0].equals(DEPLOYMENT)||!s[2].equals("minecraft:overworld")||!s[3].equals(scope.mapGeometry())
                 ||!s[4].equals(scope.manifest())||!s[6].equals("explicit-private-native-review"))return Optional.empty();
@@ -62,15 +66,31 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
             return d.expires().isAfter(now)?Optional.of(d):Optional.empty();
         }catch(RuntimeException|LinkageError denied){return Optional.empty();}
     }
+    static Optional<Deployment> verifyLateDeployment(byte[] key,byte[] raw,String mac,GuardianMultiArena.Scope scope,
+            GuardianMultiLateInstalledWorldTrust.Stage stage,Instant now){
+        try{
+            if(!auth(key,raw,mac)||!GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope.equals(scope)||stage==null||now==null)return Optional.empty();
+            var s=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
+            if(s.length!=11||!s[0].equals(LATE_DEPLOYMENT)||!s[2].equals("minecraft:overworld")||!s[3].equals(scope.mapGeometry())||
+                !s[4].equals(scope.manifest())||!s[5].equals(stage.code)||!s[6].equals(stage.archive)||!s[7].equals(stage.packset)||
+                !s[8].matches("[a-f0-9]{64}")||!s[10].equals("explicit-private-stage-packset-native-review"))return Optional.empty();
+            var d=new Deployment(id(s[1]),scope,expiry(s[9]),stage,s[8]);
+            return d.expires().isAfter(now)?Optional.of(d):Optional.empty();
+        }catch(RuntimeException|LinkageError denied){return Optional.empty();}
+    }
     static Optional<Run> verifyRun(byte[] key,byte[] raw,String mac,Deployment d,Instant now){
         try{
             if(!auth(key,raw,mac)||d==null||now==null||!d.expires().isAfter(now))return Optional.empty();
             var s=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
-            if(s.length!=18||!s[0].equals(RUN)||!s[1].equals(d.id().toString())||!s[2].matches("[a-f0-9]{32}")
+            boolean late=d.stage()!=null;
+            if(late&&(s.length!=21||!s[0].equals(LATE_RUN)||!s[17].equals("explicit-both-specimens-seats-exact-packset")||
+                      !s[18].equals(d.stage().code)||!s[19].equals(d.stage().archive)||!s[20].equals(d.stage().packset)))
+                return Optional.empty();
+            if(!late&&(s.length!=18||!s[0].equals(RUN)||!s[17].equals("explicit-both-specimens-and-seats")))return Optional.empty();
+            if(!s[1].equals(d.id().toString())||!s[2].matches("[a-f0-9]{32}")
                 ||!s[4].equals(d.scope().mapGeometry())||!s[5].equals(d.scope().manifest())
                 ||GuardianMultiEvidence.supportProfile(s[3])==null
-                ||!s[12].equals(loadout(s[3]))||!s[15].equals(loadout(GuardianMultiEvidence.supportProfile(s[3])))
-                ||!s[17].equals("explicit-both-specimens-and-seats"))return Optional.empty();
+                ||!s[12].equals(loadout(s[3]))||!s[15].equals(loadout(GuardianMultiEvidence.supportProfile(s[3]))))return Optional.empty();
             var r=new Run(d.id(),s[2],s[3],d.scope(),id(s[6]),id(s[7]),id(s[8]),id(s[9]),id(s[10]),id(s[11]),s[12],
                 id(s[13]),id(s[14]),s[15],expiry(s[16]));
             var identities=List.of(r.first(),r.second(),r.firstLead(),r.secondLead(),r.guardianEntity(),r.guardian(),r.supportEntity(),r.support());
@@ -80,13 +100,17 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
     }
     static Optional<GuardianMultiApprovalProvider> reviewedCandidateOnly(boolean explicit,class_3218 world,GuardianMultiArena arena,
         byte[] key,String independentKeyPin,byte[] signedDeployment,String mac,WorldTrust trust){
-        if(!explicit||world==null||arena==null||key==null||independentKeyPin==null||!(trust instanceof GuardianMultiInstalledWorldTrust)
-            ||trust.installationKeyPin().equals(independentKeyPin))return Optional.empty();
+        if(!explicit||world==null||arena==null||key==null||independentKeyPin==null||
+            (!(trust instanceof GuardianMultiInstalledWorldTrust)&&!(trust instanceof GuardianMultiLateInstalledWorldTrust))||
+            trust.installationKeyPin().equals(independentKeyPin))return Optional.empty();
         try{
             if(!world.method_8503().method_18854()||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentKeyPin))
                 return Optional.empty();
-            var d=verifyDeployment(key,signedDeployment,mac,arena.scope(),Instant.now()).orElse(null);
-            if(d==null||!trust.installed(world,d.id(),d.scope()))return Optional.empty();
+            var d=trust instanceof GuardianMultiLateInstalledWorldTrust late
+                ?verifyLateDeployment(key,signedDeployment,mac,arena.scope(),late.stage(),Instant.now()).orElse(null)
+                :verifyDeployment(key,signedDeployment,mac,arena.scope(),Instant.now()).orElse(null);
+            if(d==null||d.stage()!=null&&(d.reviewKeyPin().equals(independentKeyPin)||d.reviewKeyPin().equals(trust.installationKeyPin()))||
+                !trust.installed(world,d.id(),d.scope()))return Optional.empty();
             return Optional.of(new GuardianMultiApprovalProvider(world,d,key,independentKeyPin,trust));
         }catch(NoSuchAlgorithmException|RuntimeException|LinkageError denied){return Optional.empty();}
     }
@@ -113,6 +137,10 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
     boolean approvedDraft(GuardianMultiSignedDraft.Draft draft){
         return draft!=null&&scopeCurrent(world,draft.scope())&&matchesDraft(approved.get(draft.run()),draft)
             &&approved.get(draft.run()).expires().isAfter(Instant.now());
+    }
+    GuardianMultiLateInstalledWorldTrust.Stage stage(){return deployment.stage();}
+    boolean acceptsReviewKey(String exact){
+        return exact!=null&&(deployment.stage()==null||deployment.reviewKeyPin().equals(exact));
     }
     @Override public String approvalKeyPin(){return pin;}
     @Override public String installationKeyPin(){return trust.installationKeyPin();}

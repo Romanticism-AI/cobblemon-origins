@@ -24,6 +24,7 @@ final class FieldUseAdmission{
  static FieldUseAdmission explicitReview(boolean enabled,Host h)throws ReflectiveOperationException{
   if(!enabled)return new FieldUseAdmission(null,null);Objects.requireNonNull(h);var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())throw new IllegalStateException("native peer ABI absent");return new FieldUseAdmission(h,f);
  }
+ static boolean stormfernServiceNear(double x,double y,double z){return NativeGatherCallback.close(x-672.5,y-79,z-290.5,1.25);}
  static int code(String key,int q){if(q<1||q>3||key==null)return 0;return switch(key){case "frostiron_brace"->70+q;case "reedlock_poultice"->80+q;case "cistern_fitting"->90+q;default->0;};}
  private static int score(class_3218 w,class_9015 p,String n){var board=w.method_8503().method_3845();var o=board.method_1170(n);if(o==null)return Integer.MIN_VALUE;var s=board.method_55430(p,o);return s==null?Integer.MIN_VALUE:s.method_55397();}
  static boolean valid(Seat s){return s!=null&&WorkshopNativeProjection.uuid(s.owner)&&WorkshopNativeProjection.uuid(s.world)&&WorkshopNativeProjection.uuid(s.session)&&s.tick>=0&&s.tick<=Long.MAX_VALUE-100&&s.revision>=0&&s.leaves>=0&&s.realm==WorkshopAdmission.realm(s.key)&&code(s.key,s.grade)>0;}

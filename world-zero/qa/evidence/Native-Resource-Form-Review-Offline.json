@@ -1,0 +1,400 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "activeSelectorAssigned": false,
+  "collisionChanged": false,
+  "actualPlacementClaimed": false,
+  "actualOcclusionClaimed": false,
+  "sourceSHA256": "c2334c248f9281a85beebbd286125db84153452561f586ceac4055d548ae33cf",
+  "contextSHA256": "ac55858878864c3d0e3a1771e515ed1e9a419392c87ffc10edbfd1a2f0a223f6",
+  "items": [
+    {
+      "key": "stormfern",
+      "name": "Stormfern Fiber",
+      "host": "minecraft:fern",
+      "carrier": "minecraft:string",
+      "candidateCMD": 423231,
+      "recoveryTicks": 500,
+      "contract": {
+        "anchors": [
+          {
+            "label": "shelf",
+            "host": [
+              923,
+              70,
+              567
+            ],
+            "stand": [
+              923,
+              70,
+              568
+            ]
+          },
+          {
+            "label": "clay",
+            "host": [
+              929,
+              71,
+              580
+            ],
+            "stand": [
+              928,
+              71,
+              580
+            ]
+          },
+          {
+            "label": "bank",
+            "host": [
+              943,
+              71,
+              570
+            ],
+            "stand": [
+              944,
+              71,
+              570
+            ]
+          }
+        ],
+        "hostRooted": true
+      },
+      "contextHost": [
+        943,
+        71,
+        570
+      ],
+      "contextStand": [
+        944,
+        71,
+        570
+      ],
+      "states": [
+        {
+          "state": "available",
+          "cuboids": 74,
+          "physicalComponents": [
+            74
+          ],
+          "faces": 444,
+          "boundsXYZ": [
+            [
+              1.788127,
+              14.544764
+            ],
+            [
+              0.026,
+              11.309904
+            ],
+            [
+              1.84164,
+              14.35378
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.111758,
+              0.909048
+            ],
+            [
+              0.001625,
+              0.706869
+            ],
+            [
+              0.115102,
+              0.897111
+            ]
+          ],
+          "modelSHA256": "8755521789e9b77378cea3ced624fd58f181a8a5073c9df03b536fbcac05ebb0",
+          "atlasSHA256": "774883e549195f193e154131cfef90b7b38d538a3f10184ffb8465706ab34101"
+        },
+        {
+          "state": "recovering",
+          "cuboids": 11,
+          "physicalComponents": [
+            11
+          ],
+          "faces": 66,
+          "boundsXYZ": [
+            [
+              6.48687,
+              9.51313
+            ],
+            [
+              0.02,
+              4.04761
+            ],
+            [
+              6.48687,
+              9.51313
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.405429,
+              0.594571
+            ],
+            [
+              0.00125,
+              0.252976
+            ],
+            [
+              0.405429,
+              0.594571
+            ]
+          ],
+          "modelSHA256": "63d921a9c20cd91636fc390dc17c5a87ce2fd608a36f685cca2c9e61b90bb82a",
+          "atlasSHA256": "774883e549195f193e154131cfef90b7b38d538a3f10184ffb8465706ab34101"
+        }
+      ],
+      "placement": "conceptual replacement only; original rooted crossed fern stays native and no occlusion claimed"
+    },
+    {
+      "key": "sootcap",
+      "name": "Sootcap",
+      "host": "minecraft:brown_mushroom",
+      "carrier": "minecraft:nether_sprouts",
+      "candidateCMD": null,
+      "recoveryTicks": 840,
+      "contract": {
+        "anchors": [
+          {
+            "host": [
+              -1015,
+              87,
+              631
+            ],
+            "stand": [
+              -1014,
+              87,
+              631
+            ]
+          }
+        ],
+        "noCMD": true,
+        "candidateOnly": true,
+        "matureClusterRepresentsOneNode": true
+      },
+      "contextHost": [
+        -1015,
+        87,
+        631
+      ],
+      "contextStand": [
+        -1014,
+        87,
+        631
+      ],
+      "states": [
+        {
+          "state": "available",
+          "cuboids": 24,
+          "physicalComponents": [
+            8,
+            8,
+            8
+          ],
+          "faces": 144,
+          "boundsXYZ": [
+            [
+              2.7026,
+              12.762
+            ],
+            [
+              0.0176,
+              5.8344
+            ],
+            [
+              4.264,
+              12.3648
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.168912,
+              0.797625
+            ],
+            [
+              0.0011,
+              0.36465
+            ],
+            [
+              0.2665,
+              0.7728
+            ]
+          ],
+          "modelSHA256": "d89d1dbd30790daf2db83c9803041b522d6cd8741cd793ded1e7b2d273758f03",
+          "atlasSHA256": "44c5005a9b20c7759791885d706241b902055f4324ce2885143013ff32f1fd08"
+        },
+        {
+          "state": "recovering",
+          "cuboids": 6,
+          "physicalComponents": [
+            2,
+            2,
+            2
+          ],
+          "faces": 36,
+          "boundsXYZ": [
+            [
+              3.85,
+              11.35
+            ],
+            [
+              0.02,
+              1.56
+            ],
+            [
+              6.58,
+              11.22
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.240625,
+              0.709375
+            ],
+            [
+              0.00125,
+              0.0975
+            ],
+            [
+              0.41125,
+              0.70125
+            ]
+          ],
+          "modelSHA256": "fe1675392d9b76d4135f9a9613acfe129d41be602cde8e7abe98288db0f45887",
+          "atlasSHA256": "44c5005a9b20c7759791885d706241b902055f4324ce2885143013ff32f1fd08"
+        }
+      ],
+      "placement": "conceptual replacement only; native brown mushroom remains unchanged, one node not three issuances"
+    },
+    {
+      "key": "lockbank",
+      "name": "Lockbank Silt Clay",
+      "host": "minecraft:clay",
+      "carrier": "minecraft:clay_ball",
+      "candidateCMD": 423250,
+      "recoveryTicks": 650,
+      "contract": {
+        "anchors": [
+          {
+            "host": [
+              1397,
+              66,
+              318
+            ],
+            "stand": [
+              1398,
+              67,
+              318
+            ]
+          }
+        ],
+        "candidateSource": "lockbank_silt_clay",
+        "nativeCaptureAuthority": false
+      },
+      "contextHost": [
+        1397,
+        66,
+        318
+      ],
+      "contextStand": [
+        1398,
+        67,
+        318
+      ],
+      "states": [
+        {
+          "state": "available",
+          "cuboids": 5,
+          "physicalComponents": [
+            5
+          ],
+          "faces": 30,
+          "boundsXYZ": [
+            [
+              0.0,
+              16.0
+            ],
+            [
+              0.0,
+              15.7036
+            ],
+            [
+              0.0,
+              16.0
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.981475
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "modelSHA256": "a9b583218e12a1edd12e58469740e06fcc0107e865be7de3acfcbabec5d733d1",
+          "atlasSHA256": "9c9d72ae199af480f85787b0fb785dcf6edfff71f2b05fb3741d20df9dc626df"
+        },
+        {
+          "state": "recovering",
+          "cuboids": 4,
+          "physicalComponents": [
+            4
+          ],
+          "faces": 24,
+          "boundsXYZ": [
+            [
+              0.0,
+              16.0
+            ],
+            [
+              0.0,
+              15.7036
+            ],
+            [
+              0.0,
+              16.0
+            ]
+          ],
+          "nativeBlockUnits": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.981475
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "modelSHA256": "c48a734a5a6e382b72f0415ffaa1b6718a93e55f58486c8eb24edbd282fc17a9",
+          "atlasSHA256": "9c9d72ae199af480f85787b0fb785dcf6edfff71f2b05fb3741d20df9dc626df"
+        }
+      ],
+      "placement": "visual replacement shell only; native full clay block collision unchanged, nominal envelope never exceeded"
+    }
+  ],
+  "offlineActualReview": {
+    "stockFreeBoardSHA256": "4bd34b0db12eb4f9dc8c43326bf980258bf136e87378fd0025c3448d2750dd39",
+    "privateContextBoardSHA256": "c42435aea322493b9a90989d95eda388ce7ebe801a35397ab3c9d064a0322b20",
+    "scope": "actual Blender rendered original model against exact 5x5x4 native NBT context, camera at signed stance +1.62, private stock textures only",
+    "visualApproval": false,
+    "notes": [
+      "Stormfern stock crossed fern still more immediately botanical than available proposal; keep prior available, candidate hold. Clipped root clearly distinguishes depleted state but original host cannot be occluded without proof.",
+      "Sootcap candidate rounded layered mushroom caps and clipped stipes, three independent grounded cosmetic components in one harvest node. Native brown mushroom remains untouched.",
+      "Lockbank irregular wet clods lower relief with irregular dark scrape instead of rejected artificial tray; stock block retained until visual review and native placement proof. Nominal unit envelope not collision authority."
+    ]
+  }
+}

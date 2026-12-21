@@ -1,0 +1,12 @@
+{
+  "geometry": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+  "canonicalSignedRouteSource": "bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93",
+  "preservedSignedDistances": 42,
+  "exactPhysicalHostStates": 147,
+  "exactPhysicalSourceFunctions": 20,
+  "nativeChunks": 16799,
+  "oldCanonicalHostPredicateDifferences": 36,
+  "runtimeActivated": false,
+  "nativePlayed": false,
+  "visualApproval": false
+}

@@ -19,6 +19,8 @@ final class NativePlainExecutorWitnessTest{
         var late=FabricPrivateLifecycle.latePlainExecutorOnly(false,null,null,null,null,null);if(late.arm(true))throw new AssertionError();
         var noRegistration=LateNativeLifecycleRegistration.register(false,null,null,null,null,null,null,null,null,null,null);
         try{FabricPrivateLifecycle.latePlainExecutorOnly(true,null,noRegistration,null,null,null);throw new AssertionError();}catch(java.io.IOException expected){}
+        var workshop=FabricPrivateLifecycle.workshopPlainExecutorOnly(false,null,null,null,null,null);if(workshop.arm(true))throw new AssertionError();
+        try{FabricPrivateLifecycle.workshopPlainExecutorOnly(true,null,noRegistration,null,null,null);throw new AssertionError();}catch(java.io.IOException expected){}
         var combat=CurrentLifecycleCombatAdmissionBridge.lateCommercialCandidateOnly(false,null,null);
         if(combat.latePlainBound(null,null)||combat.latePlainSession(null,null,null,null,null,0)!=null)throw new AssertionError();
         var s=new Object();var w=new Object();var a=new Object();var h=new Object();var p=new Object();var session=new Object();

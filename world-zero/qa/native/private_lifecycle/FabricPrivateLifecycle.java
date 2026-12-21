@@ -220,6 +220,27 @@ final class FabricPrivateLifecycle {
         var profile=FabricArrivalClassSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission);
         return NativePlainExecutorWitness.candidateOnly(true,instance,registered,combat,profile,scopes,observer);
     }
+    /** Distinct 32-pack registered arrival/class scope. Existing 31 command scope remains byte-specific. */
+    static NativePlainExecutorWitness workshopPlainExecutorOnly(boolean armed,MinecraftServer instance,LateNativeLifecycleRegistration.Registered registered,
+            origins.partybond.root.CurrentLifecycleCombatAdmissionBridge combat,NativePlainExecutorWitness.ScopeAuthority scopes,NativePlainExecutorWitness.Observer observer)throws IOException{
+        if(!armed)return NativePlainExecutorWitness.workshopCandidateOnly(false,null,null,null,null,null,null);
+        var evidence=registered==null?null:registered.evidence();
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!LateWorkshopRehearsalAdmission.ARCHIVE.equals(proof.archive())||!proof.boundTo(instance)
+            ||!LateWorkshopRehearsalAdmission.GEOMETRY.equals(proof.geometry())||!LateWorkshopRehearsalAdmission.LEVEL.equals(proof.owner.levelName)
+            ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean()||!registered.current(instance,evidence,instance.method_3780())
+            ||combat==null||!combat.lateWorkshopPlainBound(instance,evidence)||scopes==null||observer==null)throw new IOException("unverified registered 32 plain executor lifecycle");
+        return NativePlainExecutorWitness.workshopCandidateOnly(true,instance,registered,combat,FabricArrivalClassSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission),scopes,observer);
+    }
+    static NativeWorkshopPlainWitness workshopInputExecutorOnly(boolean armed,MinecraftServer instance,LateNativeLifecycleRegistration.Registered registered,
+            origins.partybond.root.CurrentLifecycleCombatAdmissionBridge combat)throws IOException{
+        if(!armed)return NativeWorkshopPlainWitness.candidateOnly(false,null,null,null);
+        var evidence=registered==null?null:registered.evidence();
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!LateWorkshopRehearsalAdmission.ARCHIVE.equals(proof.archive())||!proof.boundTo(instance)
+            ||!LateWorkshopRehearsalAdmission.LEVEL.equals(proof.owner.levelName)||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean()
+            ||!registered.current(instance,evidence,instance.method_3780())||combat==null||!combat.lateWorkshopPlainBound(instance,evidence))
+            throw new IOException("unverified registered 32 workshop input scope");
+        return NativeWorkshopPlainWitness.candidateOnly(true,instance,registered,combat);
+    }
     static GuardianSelectionLease lateGuardianSelectionOnly(boolean armed,MinecraftServer instance,
             CombatLifecycleEvidence evidence,GuardianSelectionLease.Authority authority) throws IOException {
         if(!armed)return GuardianSelectionLease.lateCandidateOnly(false,null,null,null);

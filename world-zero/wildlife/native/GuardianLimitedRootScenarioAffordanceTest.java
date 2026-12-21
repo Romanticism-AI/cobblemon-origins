@@ -52,6 +52,22 @@ final class GuardianLimitedRootScenarioAffordanceTest {
             need(GuardianMagikarpScenarioAffordance.limitedShape(old,spent,1,r.status,r.move,r.pp,r.charges,true),"spent native clone PP allowed");
             need(!GuardianMagikarpScenarioAffordance.limitedShape(old,spent,1,r.status,r.move,r.pp,r.charges,false),"not fresh clone");
         }
+        for(var stage:GuardianMultiLateInstalledWorldTrust.Stage.values()){
+            var other=stage==GuardianMultiLateInstalledWorldTrust.Stage.COMMERCIAL31?GuardianMultiLateInstalledWorldTrust.Stage.WORKSHOP32:GuardianMultiLateInstalledWorldTrust.Stage.COMMERCIAL31;
+            for(var r:List.of(mag,abra))for(var site:r.sites){
+                var v=new String[]{GuardianLimitedRootScenarioAffordance.LATE_FORMAT,id(1),"0".repeat(32),site,
+                    GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope.mapGeometry(),GuardianLimitedRootScenarioAffordance.lateScope(site),
+                    GuardianLimitedRootScenarioAffordance.CATALOG,GuardianLimitedRootScenarioAffordance.AUDIT,id(2),id(3),r.root,r.move,Integer.toString(r.charges),
+                    "10020","explicit-finite-clone-only-exact-stage-no-native-xp-no-reward",stage.code,stage.archive,stage.packset};
+                var raw=raw(v);var mac=GuardianMultiReviewReceipt.mac(k,raw);
+                need(GuardianLimitedRootScenarioAffordance.verifyLate(k,raw,mac,stage,now)!=null,"explicit exact late scenario");
+                need(GuardianLimitedRootScenarioAffordance.verifyLate(k,raw,mac,other,now)==null,"same-map other stage refused");
+                need(GuardianLimitedRootScenarioAffordance.verify(k,raw,mac,now)==null,"late cannot use old permit");
+                need(GuardianLimitedRootScenarioAffordance.verifyLate(k,raw(permit(site,r)),GuardianMultiReviewReceipt.mac(k,raw(permit(site,r))),stage,now)==null,"old cannot transfer to late");
+                for(int i:new int[]{4,5,12,15,16,17}){var bad=v.clone();bad[i]="invalid";var bytes=raw(bad);
+                    need(GuardianLimitedRootScenarioAffordance.verifyLate(k,bytes,GuardianMultiReviewReceipt.mac(k,bytes),stage,now)==null,"wrong stage/PP/scope field");}
+            }
+        }
         var bad=permit("reedglass",abra);need(verify(k,bad,now)==null,"Abra cannot use another realm scope");
         need(GuardianLimitedRootScenarioAffordance.openReviewed(false,null,null,null,k,"",new byte[0],"").isEmpty(),"OFF default");
         System.out.println("All90 finite scenario restricted native source "+cases+" pure permit/allowlist/PP cases PASS; actual clone not invoked");

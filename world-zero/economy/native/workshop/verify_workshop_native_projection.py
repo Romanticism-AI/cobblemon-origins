@@ -79,9 +79,15 @@ def verify(inputs,java,review=None,physical_geometry=None):
         check('PASS: exact native same-file offhand/effect/wear/field marker, absent/mismatch/hardlink refusal, closed host' in fieldSave,'native field same-file fixture failed')
         fieldAdmission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseAdmissionTest'],cwd=root,text=True,timeout=40)
         check('PASS: distinct field request codes, all barrier omissions, tick/leave/refusal and closed native host' in fieldAdmission,'native current field admission failed')
+        gatherCallback=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.NativeGatherCallbackTest'],cwd=root,text=True,timeout=40)
+        check('PASS: native six-site marker/event/source contract, closed observer' in gatherCallback,'native gather callback contract failed')
+        gatherProjection=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.NativeGatherProjectionTest'],cwd=root,text=True,timeout=70)
+        check('PASS: all six native gather sites x3 grades, first empty/stack output, closed writer' in gatherProjection,'native gather projection failed')
+        gatherSave=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.NativeGatherFabricReceiptTest'],cwd=root,text=True,timeout=70)
+        check('PASS: native current gathering output + wear marker same-file, absent/foreign stage refusal, closed host' in gatherSave,'native gather same-file fixture failed')
         fieldComposite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseCoordinatorTest'],cwd=root,text=True,timeout=40)
         check('PASS: exact field STARTED lease/marker coordinator, no registration' in fieldComposite,'native field composite failed')
-        wireVerified=False;pipeVerified=False;coordinatorVerified=False;currentStageVerified=False
+        wireVerified=False;pipeVerified=False;coordinatorVerified=False;currentStageVerified=False;fieldWireVerified=False
         if review is not None:
             from workshop_native_cas import Book,read,REVIEW,plan
             from workshop_native_wire import encode_plan,decode_proof
@@ -105,6 +111,24 @@ def verify(inputs,java,review=None,physical_geometry=None):
                 currentComposite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopCoordinatorTest',str(currentWire)],cwd=root,text=True,timeout=40)
                 check('PASS: exact STARTED lease/tick/wire coordinator policy' in currentComposite,'current stage native composite failed')
                 currentStageVerified=True
+                from field_use_native_cas import Book as FieldBook,plan as field_plan
+                from field_use_native_wire import encode as field_encode,decode as field_decode
+                from field_use_local_ipc import PrivateFieldPipe
+                from test_field_use_native_cas import FieldUse
+                fixture=FieldUse();fixture.book=FieldBook(currentBook,peer['REVIEW_ONLY/ORIGINS-Canonical-Workshops-OFF.zip'])
+                request,st,elig=fixture.fixture('cistern_fitting',3,0);fieldPlan=field_plan(fixture.book,request,st,elig)
+                fw=root/'field-plan.json';fp=root/'field-proof.json';fw.write_bytes(field_encode(fieldPlan))
+                wireField=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseWireTest',str(fw),str(fp)],cwd=root,text=True,timeout=40)
+                check('PASS: exact current field Python-native canonical plan' in wireField and field_decode(fp.read_bytes(),fieldPlan).after==fieldPlan.after,'field native wire refused')
+                proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseLocalIpcTest'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);channel=PrivateFieldPipe(proc,proc.pid)
+                try:
+                    receipt=channel.exchange_once(fieldPlan);proc.wait(timeout=7);output=proc.stderr.read().decode()
+                    check(receipt.after==fieldPlan.after and proc.returncode==0 and 'PASS: current field native inherited private HMAC pipe once' in output,'field private pipe fixture refused')
+                    fieldWireVerified=True
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait()
+                    proc.stderr.close();channel.close()
+
             from workshop_local_ipc import PrivateWorkshopPipe
             proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopLocalIpcTest'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             channel=PrivateWorkshopPipe(proc,proc.pid)
@@ -115,7 +139,7 @@ def verify(inputs,java,review=None,physical_geometry=None):
             finally:
                 if proc.poll() is None:proc.kill();proc.wait()
                 proc.stderr.close();channel.close()
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,closedFieldAdmission=True,closedFieldComposite=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,closedFieldAdmission=True,closedFieldComposite=True,detachedFieldWireAndPipe=fieldWireVerified,closedNativeGatherCallback=True,detachedNativeGatherProjection=True,detachedNativeGatherSameFile=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);a=p.parse_args()

@@ -34,6 +34,7 @@ final class DreepyLaneContact{
         return Math.abs(dot(subtract(p,a),d)-t*n2)<=Math.max(1,n2)*1e-12?p:null;
     }
     static V contact(Lane lane,V minimum,V maximum){return contact(lane,minimum,maximum,.625);}
+    static V featherRushContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.85?contact(lane,minimum,maximum,.85):null;}
     static V fluxBridgeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.3?contact(lane,minimum,maximum,1.3):null;}
     private static V contact(Lane lane,V minimum,V maximum,double reviewedMax){
         if(lane==null||lane.from()==null||lane.to()==null||minimum==null||maximum==null||!lane.from().valid()||!lane.to().valid()

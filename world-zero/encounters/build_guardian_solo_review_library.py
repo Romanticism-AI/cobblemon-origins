@@ -3,12 +3,14 @@ from pathlib import Path
 import json,re
 from zipfile import ZipFile,ZIP_DEFLATED
 from build_guardian_multi_review_library import (
-    ROOT,CLASSES,GEOMETRY,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
+    ROOT,CLASSES,GEOMETRY,STAGE_PACKSET,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
 )
-EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch'}
+EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch','GuardianReedglassLimitedScenarioDispatch'}
 EXTRA_GEOMETRY={
     'reedglass-optional-pair-02c.json':'0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907',
     'reedglass-canonical-solo-02c.json':'9f0776ea64c6d14f9237a7126ff4c5a960b17e99d61cd0837b9c279d758542c8',
+    'reedglass-optional-pair-31db.json':'a135fc16d306d50a358bfb48384215357d5d4148de05c6d592d3d7817fa2fb78',
+    'reedglass-canonical-solo-31db.json':'7f328a93d56c186a7149e34cbd1acaa2f75dd57520d50f464c2bd23d2bd098f4',
 }
 HEADER=b'Manifest-Version: 1.0\r\nImplementation-Title: ORIGINS Guardian and Reedglass Solo Review Library (OFF)\r\n\r\n'
 def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None):
@@ -49,6 +51,7 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
         need({n.removeprefix(PACKAGE).split('$',1)[0].removesuffix('.class') for n in proof['classesSha256']}==CLASSES|EXTRA,'wrong class allowlist')
         need(all(n.startswith(PACKAGE) and n.endswith('.class') and not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in proof['classesSha256']),'test or entrypoint included')
         need(proof['auditSha256']=={audit_name:sha(audit)},'wrong exact root audit')
+        need(proof['stagePacksetSha256']=={'origins-review/stage-packset/'+k:v for k,v in STAGE_PACKSET.items()},'wrong late stage packset pins')
         need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in (GEOMETRY|EXTRA_GEOMETRY).items()},'wrong exact manifest allowlist')
         for n,raw in entries.items():need(z.read(n)==raw,'changed entry '+n)
         for k in ('nativeRegistered','mixinRegistered','defaultKeys','actualNativeBattle','actualClientAuthentication','productionApproval'):
@@ -56,7 +59,7 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
         need(all(i.date_time==(1980,1,1,0,0,0) and i.compress_type==ZIP_DEFLATED for i in z.infolist()),'nondeterministic ZIP metadata')
     receipt=dict(schema='origins/guardian-multi-and-reedglass-solo-dormant-library-build/1',jarSha256=sha(path.read_bytes()),
                  jarBytes=path.stat().st_size,embeddedProofSha256=sha(entries[PROOF]),entries=len(entries),
-                 productionClasses=len(proof['classesSha256']),geometryFiles=len(proof['geometrySha256']),
+                 productionClasses=len(proof['classesSha256']),geometryFiles=len(proof['geometrySha256']),stagePacksetFiles=len(proof['stagePacksetSha256']),
                  runtimeLoaded=False,activation=False,realApproval=False)
     if proof_path:
         with proof_path.open('xb') as f:f.write(canonical(receipt))

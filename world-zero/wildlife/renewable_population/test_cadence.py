@@ -94,8 +94,8 @@ class Cases(unittest.TestCase):
         self.assertEqual(self.x.snapshot(A)['engage'],'BATTLE')
     def test_battle_abort_releases_only_actual_alive(self):
         self.spawn();self.claim();self.battle()
-        with self.assertRaises(Refused):self.x.release_engagement(A,1,uid(10),uid(11),uid(20),uid(21),113,'NATIVE_BATTLE_ABORT_SURVIVED',False)
-        self.x.release_engagement(A,1,uid(10),uid(11),uid(20),uid(21),113,'NATIVE_BATTLE_ABORT_SURVIVED',True)
+        with self.assertRaises(Refused):self.x.release_engagement(A,1,uid(10),uid(11),uid(20),uid(21),113,'NATIVE_BATTLE_ABORT_SURVIVED',False,event_tick=112)
+        self.x.release_engagement(A,1,uid(10),uid(11),uid(20),uid(21),113,'NATIVE_BATTLE_ABORT_SURVIVED',True,event_tick=112)
         self.assertEqual(self.x.snapshot(A)['state'],'BOUND')
         self.claim(a=30,session=31,now=114)
     def test_idle_timeout_only_after_native_idle_readback(self):

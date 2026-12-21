@@ -116,6 +116,81 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler scytherCut(MinecraftServer s,class_3218 w,class_3222 a,NativeScytherCut c,NativeScytherCut.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F054 actual cut");
+        var skill=switch(ability){case CROSS->Skill.CROSS_CUT;case COUNTER->Skill.COUNTER_CUT;case CARVE->Skill.CARVE_ARC;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH||ability==NativeScytherCut.Skill.CROSS&&p!=Phase.START)return Effect.REFUSED;
+            var phase=ability==NativeScytherCut.Skill.CROSS?NativeScytherCut.Step.INSTANT:p==Phase.START?NativeScytherCut.Step.AIM:NativeScytherCut.Step.FINISH;
+            var r=c.cast(cue,t,phase,ability);
+            if(phase==NativeScytherCut.Step.AIM&&r.state()==NativeScytherCut.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(phase!=NativeScytherCut.Step.AIM&&r.state()==NativeScytherCut.State.HIT)return Effect.APPLIED;
+            if(phase!=NativeScytherCut.Step.AIM&&r.state()==NativeScytherCut.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeScytherCut.State.OFF||r.state()==NativeScytherCut.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler rowletQuill(MinecraftServer s,class_3218 w,class_3222 a,NativeRowletQuill c,NativeRowletQuill.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F053 actual quill");
+        var skill=switch(ability){case STAKE->Skill.FEATHER_STAKE;case DART->Skill.ROWLET_LEAF_DART;case FAN->Skill.FAN_OF_LEAVES;case RETURN->Skill.RETURN_QUILL;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var phase=p==Phase.START?NativeRowletQuill.Step.AIM:NativeRowletQuill.Step.FINISH;
+            var r=c.cast(cue,t,phase,ability);
+            if(phase==NativeRowletQuill.Step.AIM&&r.state()==NativeRowletQuill.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(phase==NativeRowletQuill.Step.FINISH&&r.state()==NativeRowletQuill.State.HIT)return Effect.APPLIED;
+            if(phase==NativeRowletQuill.Step.FINISH&&(r.state()==NativeRowletQuill.State.CONSUMED||r.state()==NativeRowletQuill.State.PLACED))return Effect.CONSUMED;
+            return r.state()==NativeRowletQuill.State.OFF||r.state()==NativeRowletQuill.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler rookideeStrike(MinecraftServer s,class_3218 w,class_3222 a,NativeRookideeStrike c,NativeRookideeStrike.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F052 actual strike");
+        var skill=switch(ability){case PECK->Skill.ROOKIDEE_PECK;case RUSH->Skill.FEATHER_RUSH;case TRIP->Skill.POWER_TRIP;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH||ability==NativeRookideeStrike.Skill.PECK&&p!=Phase.START)return Effect.REFUSED;
+            var phase=ability==NativeRookideeStrike.Skill.PECK?NativeRookideeStrike.Step.INSTANT:p==Phase.START?NativeRookideeStrike.Step.AIM:NativeRookideeStrike.Step.FINISH;
+            var r=c.cast(cue,t,phase,ability);
+            if(phase==NativeRookideeStrike.Step.AIM&&r.state()==NativeRookideeStrike.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(phase!=NativeRookideeStrike.Step.AIM&&r.state()==NativeRookideeStrike.State.HIT)return Effect.APPLIED;
+            if(phase!=NativeRookideeStrike.Step.AIM&&r.state()==NativeRookideeStrike.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeRookideeStrike.State.OFF||r.state()==NativeRookideeStrike.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler rioluStrike(MinecraftServer s,class_3218 w,class_3222 a,NativeRioluStrike c,NativeRioluStrike.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F051 actual strike");
+        var skill=switch(ability){case PALM->Skill.RIOLU_FORCE_PALM;case WAVE->Skill.VACUUM_WAVE;case HAMMER->Skill.AURA_HAMMER;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeRioluStrike.Step.AIM:NativeRioluStrike.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeRioluStrike.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeRioluStrike.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeRioluStrike.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeRioluStrike.State.OFF||r.state()==NativeRioluStrike.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler pichuStatic(MinecraftServer s,class_3218 w,class_3222 a,NativePichuStatic c,NativePichuStatic.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F050 actual static skill");
+        var skill=switch(ability){case SPARK->Skill.SPARK_SHOT;case NUZZLE->Skill.PICHU_NUZZLE;case SHORTOUT->Skill.SHORTOUT;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativePichuStatic.Step.AIM:NativePichuStatic.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativePichuStatic.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativePichuStatic.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativePichuStatic.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativePichuStatic.State.OFF||r.state()==NativePichuStatic.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler oddishPowder(MinecraftServer s,class_3218 w,class_3222 a,NativeOddishPowder c,NativeOddishPowder.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F049 actual powder skill");
+        var skill=switch(ability){case POWDER->Skill.NIGHT_POWDER;case ABSORB->Skill.ODDISH_ABSORB;case ACID->Skill.ACID_VEIL;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeOddishPowder.Step.AIM:NativeOddishPowder.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeOddishPowder.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeOddishPowder.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&(r.state()==NativeOddishPowder.State.ARMED||r.state()==NativeOddishPowder.State.CONSUMED))return Effect.CONSUMED;
+            return r.state()==NativeOddishPowder.State.OFF||r.state()==NativeOddishPowder.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler mareepCotton(MinecraftServer s,class_3218 w,class_3222 a,NativeMareepCottonSpore c){
         if(c==null)throw new IllegalArgumentException("missing F048 Cotton Spore");
         return bind(Skill.COTTON_SPORE,s,w,a,c::boundTo,(cue,p,t)->{

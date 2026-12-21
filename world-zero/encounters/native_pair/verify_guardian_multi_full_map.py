@@ -12,6 +12,7 @@ MAPS={
  'V3':'f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a',
  'V3-PHYSICAL':'9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b',
  'V3-PHYSICAL-STARTERS':'02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7',
+ 'V3-PHYSICAL-COMMERCIAL':'31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9',
 }
 REGIONS={
  'moraine':'fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3',
@@ -59,6 +60,11 @@ def full_review(manifest,archive,old_path,version):
     result.update(schema='origins/symmetric-guardian-full-map-arena-proposal/1',mapVersion=version,
         mapGeometrySha256=MAPS[version],priorRoomManifestSha256=ROOM,changedWitnesses=edits,
         explicitMapScopeRequired=True)
+    if version=='V3-PHYSICAL-COMMERCIAL':
+        result.update(priorFullMapManifestSha256='c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be',
+                      separateWitnessComparisonSha256='6843965103732e6bb01e979489cb5345a9fbd9d3bb176f8fc7a08577d81c2ee6',
+                      regionInventorySha256='77177fdfaa328f435cf3805b90e2fa963db4b556864ccdd44cb6750a746b41e2',
+                      operatorPacksetAuthority=False,explicitSeparatePacksetApprovalRequired=True)
     return result
 
 if __name__=='__main__':

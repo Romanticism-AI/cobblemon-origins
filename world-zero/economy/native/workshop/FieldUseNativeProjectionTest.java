@@ -31,6 +31,13 @@ final class FieldUseNativeProjectionTest{
   var p=new FieldUseNativeProjection.Plan(new UUID(0,1),new UUID(0,2),0,"cistern_fitting",3,2,12,true,0,WorkshopNativeProjection.read(slots,reg),WorkshopNativeProjection.read(after,reg),WorkshopNativeProjection.cell(slots[0],reg).digest());
   need(FieldUseNativeProjection.project(p,slots,reg,false)!=null);need(FieldUseNativeProjection.explicitReview(false,null).commit(null,null,p)==false);
   var wrong=slots.clone();wrong[0]=slots[40];need(FieldUseNativeProjection.project(p,wrong,reg,false)==null);
+  for(int q=1;q<=3;q++){
+   var shears=new class_1799[41];Arrays.fill(shears,class_1799.field_8037);
+   shears[0]=WorkshopNativeProjectionTest.stack("{components:{\"minecraft:custom_data\":{origins_realm_harvest:{realm:2,tier:1,tool:1b}},\"minecraft:custom_model_data\":423230},count:1,id:\"minecraft:shears\"}",reg);
+   shears[40]=WorkshopNativeProjectionTest.stack(WorkshopNativeProjection.outputText("stormfern_wrap",q),reg);var next=shears.clone();next[40]=class_1799.field_8037;
+   var st=new FieldUseNativeProjection.Plan(new UUID(0,1),new UUID(0,2),0,"stormfern_wrap",q,0,6+2*q,false,0,WorkshopNativeProjection.read(shears,reg),WorkshopNativeProjection.read(next,reg),WorkshopNativeProjection.cell(shears[0],reg).digest());
+   need(FieldUseNativeProjection.project(st,shears,reg,false)!=null);need(FieldUseAdmission.stormfernServiceNear(672.5,79,290.5)&&!FieldUseAdmission.stormfernServiceNear(673.751,79,290.5));
+  }
   System.out.println("PASS: exact native Speed I durations, active Speed refusal, exact repair tool and offhand decrement, closed host");
  }
 }

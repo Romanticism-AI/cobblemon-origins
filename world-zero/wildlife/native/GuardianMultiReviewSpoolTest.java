@@ -21,6 +21,18 @@ final class GuardianMultiReviewSpoolTest {
                 catch(java.security.NoSuchAlgorithmException e){throw new AssertionError(e);}});
             denied(()->{try{GuardianMultiReviewSpool.reviewedCandidateOnly(true,d,GuardianMultiArena.ROOM_ONLY,fixtureKey,"0".repeat(64));}
                 catch(java.security.NoSuchAlgorithmException e){throw new AssertionError(e);}});
+            var late=GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope;
+            String fixturePin=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(fixtureKey));
+            denied(()->{try{GuardianMultiReviewSpool.reviewedCandidateOnly(true,d,late,fixtureKey,fixturePin);}
+                catch(java.security.NoSuchAlgorithmException e){throw new AssertionError(e);}});
+            var s31=GuardianMultiLateInstalledWorldTrust.Stage.COMMERCIAL31;var s32=GuardianMultiLateInstalledWorldTrust.Stage.WORKSHOP32;
+            var l31=GuardianMultiReviewSpool.reviewedLateCandidateOnly(true,d,late,s31,fixtureKey,fixturePin);
+            var l32=GuardianMultiReviewSpool.reviewedLateCandidateOnly(true,d,late,s32,fixtureKey,fixturePin);
+            if(l31.stage()!=s31||l32.stage()!=s32)throw new AssertionError("explicit stage receipt transport");
+            var p31=GuardianMultiReviewSpool.latePayload("ORIGINS-GUARDIAN-MULTI-LATE-STAGE-REVIEW-1",s31,payload);
+            var p32=GuardianMultiReviewSpool.latePayload("ORIGINS-GUARDIAN-MULTI-LATE-STAGE-REVIEW-1",s32,payload);
+            if(Arrays.equals(p31,p32)||!new String(p31,StandardCharsets.US_ASCII).contains(s31.packset)||
+                !new String(p32,StandardCharsets.US_ASCII).contains(s32.packset))throw new AssertionError("same-map stage receipt domain");
             if(!GuardianMultiReviewSpool.claimExact(d,run,raw)||GuardianMultiReviewSpool.claimExact(d,run,raw)
                 ||GuardianMultiReviewSpool.claimExact(d,run,new byte[]{1}))
                 throw new AssertionError("durable dispatch claim may never replay");

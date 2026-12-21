@@ -84,3 +84,32 @@ protocol receipts. Run:
 No authenticated native server or client was started. Native callback
 production bridge, real save validation, reviewed rates and cross-mechanic
 host are still required before alpha gameplay can use this candidate.
+
+Native accepted-start/PvW terminal bridge: the exact released Cobblemon POST
+emitter follows actual battle registry registration and accepts only the
+nearest native event stack plus the stock ChallengeHandler/Fabric network
+stack. Native single-player vs unowned one-specimen PvW, same signed native
+actor/session, actual party lead and same original UUID/object/registry
+battle are verified against the exact durable renewable reservation. The
+bridge stores separate active starts by actual battle identity and rejects
+duplicate site/actor/session/aliases; it is not one global active specimen.
+Only the same actual battle object and native true victory terminal with
+fainted exact original and facing participant can produce the opaque terminal.
+Independent ledger start acknowledgement is required before terminal emission.
+The Java HMAC producer takes private-constructor proof tokens only. Python
+verifies exact domain, scope, event tick and canonical operation context;
+all other native evidence still delegates to an independently reviewed host
+(default refused). No native save-absence proof, direct death/capture or
+forfeit-survival release is inferred, and no live server was mounted.
+
+Renewable surviving-battle release: the exact released BattleEndedEvent emits
+before native BattleRegistry.closeBattle. A genuine captured or defeated
+original is never treated as surviving. Genuine stock forfeit/fled/stopped
+or a wild-side victory with original health remaining can nominate a bounded
+later observation. The same original must be loaded, alive and unowned,
+exact identity, actual battle registry absent, no battle ID or native battling,
+with durable accepted-start proof still valid, at a later 1–40 saved-tick
+sample. Disconnect does not itself release or delete the pending battle
+evidence. Only an opaque native surviving/idle token signs the exact event
+tick and later readback, freeing the engagement, not the creature generation.
+A failed/lost observation leaves the BATTLE held; no replacement.

@@ -35,7 +35,7 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
         GuardianReedglassSoloRoster.Prepared plan,Path root,byte[] reviewKey,String reviewPin){
         try{
             if(!explicit||roster==null||plan==null||reviewKey==null||reviewKey.length<32||reviewPin==null||
-                reviewPin.equals(roster.approvalKeyPin())||reviewPin.equals(roster.installationKeyPin())||
+                reviewPin.equals(roster.approvalKeyPin())||reviewPin.equals(roster.installationKeyPin())||!roster.acceptsReviewKey(reviewPin)||
                 !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(reviewKey)).equals(reviewPin)||
                 !privateRoot(root)||!roster.stillReady(plan))return Optional.empty();
             var d=new GuardianReedglassSoloDispatch(roster,plan,root,reviewKey);
@@ -45,16 +45,21 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
     }
     /** No-clobber, fsynced private one-way claim. A partial disk error
      * consumes this run rather than allowing a second native call. */
-    static boolean fresh(Path root,String run,String suffix,byte[] raw)throws IOException{
+    static boolean fresh(Path root,String run,String suffix,byte[] raw)throws IOException{return freshNamed(root,run,suffix,raw,"reedglass-solo-");}
+    static boolean freshScenarioReview(Path root,String run,byte[] raw)throws IOException{return freshNamed(root,run,".review",raw,"reedglass-solo-limited-scenario-");}
+    private static boolean freshNamed(Path root,String run,String suffix,byte[] raw,String prefix)throws IOException{
         if(!privateRoot(root)||run==null||!run.matches("[a-f0-9]{32}")||!Set.of(".dispatch",".review").contains(suffix)||
             raw==null||raw.length==0||raw.length>4096)throw new IOException("invalid private solo review");
-        var at=root.resolve("reedglass-solo-"+run+suffix);
+        var at=root.resolve(prefix+run+suffix);
         try(var fd=FileChannel.open(at,Set.of(StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS),PosixFilePermissions.asFileAttribute(FILE))){
             if(!FILE.equals(Files.getPosixFilePermissions(at,LinkOption.NOFOLLOW_LINKS)))throw new IOException("nonprivate solo claim");
             var buf=ByteBuffer.wrap(raw);while(buf.hasRemaining())fd.write(buf);fd.force(true);
         }catch(FileAlreadyExistsException repeat){return false;}
         try(var dir=FileChannel.open(root,StandardOpenOption.READ)){dir.force(true);}
         return true;
+    }
+    private static String stageSuffix(GuardianReedglassSoloRoster.Permit p){
+        return p.stage()==null?"":"\n"+String.join("|",p.stage().code,p.stage().archive,p.stage().packset);
     }
     private byte[] signed(String value){
         var raw=value.getBytes(StandardCharsets.US_ASCII);
@@ -66,8 +71,9 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
         boolean called=false;
         try{
             var k=p.permit();
-            var claim=signed(String.join("\n","ORIGINS-REEDGLASS-SOLO-DISPATCH-1",k.deployment().toString(),k.run(),
-                GuardianReedglassSoloRoster.MAP,GuardianReedglassSoloRoster.PIN,k.player().toString(),k.lead().toString(),
+            var domain=k.stage()==null?"ORIGINS-REEDGLASS-SOLO-DISPATCH-1":"ORIGINS-REEDGLASS-SOLO-LATE-STAGE-DISPATCH-1";
+            var claim=signed(String.join("\n",domain,k.deployment().toString(),k.run(),
+                k.map(),k.manifest()+stageSuffix(k),k.player().toString(),k.lead().toString(),
                 k.guardianEntity().toString(),k.guardian().toString(),Long.toString(k.expires().getEpochSecond())));
             if(!fresh(root,k.run(),".dispatch",claim)||!roster.stillReady(p))return Result.REFUSED;
             pending=true;called=true;
@@ -113,8 +119,9 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
             !v.proof().participants().equals(p.binding().enrolled()))return;
         var seat=v.seats().get(p.permit().player());
         if(seat==null||seat.nativePlayer()!=p.player()||seat.connection()!=p.session())return;
-        var data=signed(String.join("\n","ORIGINS-REEDGLASS-SOLO-REVIEW-1",p.permit().deployment().toString(),p.permit().run(),
-            GuardianReedglassSoloRoster.MAP,GuardianReedglassSoloRoster.PIN,battle.toString(),p.permit().player().toString(),
+        var k=p.permit();var domain=k.stage()==null?"ORIGINS-REEDGLASS-SOLO-REVIEW-1":"ORIGINS-REEDGLASS-SOLO-LATE-STAGE-REVIEW-1";
+        var data=signed(String.join("\n",domain,k.deployment().toString(),k.run(),
+            k.map(),k.manifest()+stageSuffix(k),battle.toString(),k.player().toString(),
             p.permit().lead().toString(),p.permit().guardianEntity().toString(),p.permit().guardian().toString(),
             Long.toString(v.worldTick()),Long.toString(v.proof().observedAt().getEpochSecond()),"review-only-no-reward"));
         try{fresh(root,p.permit().run(),".review",data);}

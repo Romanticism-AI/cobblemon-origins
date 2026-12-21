@@ -346,3 +346,129 @@ assertions and the original canonical spool no-clobber/privacy/
 symlink tests pass, with exact pinned native Java compilation. No
 real operator signature, actual native scenario, mixin registration,
 authenticated player, skill effect or progression was performed.
+
+### Exact later 31db witness comparison (not authorization)
+
+The explicit later commercial-shelf archive 31dbad4e… has the same
+1,038 exact original eight-pair, 225 optional Reedglass pair and 176
+canonical Reedglass solo block witnesses as the separate 02c map:
+1,439/1,439 exact, and all ten referenced arena region hashes match.
+The full 55-region inventory nevertheless has five changed raw regions
+outside those arenas, and the new inventory SHA is 77177fdf…
+`31db-existing-guardian-witness-comparison.json` and its independent
+raw comparison tool/tests record this, not a new arena scope or map
+approval. The comparison itself did not insert a scope or approval; identical local terrain is not
+automatically equivalent to an independently reviewed full map. The subsequent
+separate current-scope review below makes the distinction explicit.
+
+### Separate 31db current world and Stage31/Stage32 packset review
+
+The independently derived current full-world geometry scope is
+`V3-PHYSICAL-COMMERCIAL`, exact map 31dbad4e… and separate arena
+manifest b5152116… . The 02c manifest remains unchanged. The current
+55 raw-region inventory digest is 77177fdf…; full-map scope tests
+now reject crossed archives/manifests across all five exact reviewed
+geometry candidates. Two additional independent Reedglass manifests
+bind 31db rather than 02c: canonical solo 7f328a93… (176 exact cells)
+and optional pair a135fc16… (225 exact cells, still not approved).
+The paired scope has 1,038 exact cells; aggregate current comparison
+is 1,439/1,439.
+
+The current map is present in **two distinct OFF stage artifacts**.
+Stage31 archive 94816d5e… / packset 26edf36e… has 31 exact disabled
+pack ZIPs. Stage32 archive e2b46f3b… / packset 7fcafc0a… has 32,
+all prior 31 bytes exact plus Native Workshop Input, and separately
+pinned disabled level.dat. Both 55-region bytes match the exact
+31db geometry. Preflight manifests 37f12162… / b339064d… bind
+distinct stage/archive/packset/level.dat bytes and ordered disabled
+vanilla-only source metadata. The Python raw extraction verifier
+rejects wrong stage archive, crossed level.dat, extra/changed pack,
+changed region and unsafe world root. It does not install or start
+an actual world.
+
+The old geometry-only native installer/approval/spool signature
+formats explicitly refuse 31db; local witness equivalence does
+not grant operator authority. Separate
+`GuardianMultiLateInstalledWorldTrust` requires independently
+signed stage-bound exact source geometry/region inventory, stage
+archive, packset, level.dat, stage manifest, canonical installed
+world path/device/inode, time and actual dedicated online/nonlocal
+native session. It rereads exact physical datapack bytes before
+admission/review. Zero signatures/keys/real installations were created.
+
+A separate late guardian operator deployment and run signature
+contains the exact stage code, stage archive and packset, plus a
+stage-bound review-key pin. Old signed map-only run/draft authority
+cannot transfer automatically. The same-map alternate stage
+approval is refused, and native bridge stage must match the explicit
+late spool stage. The late dispatch and review signed payloads have
+distinct stage archive/packset record domains. They do not enter the
+old canonical review parser/promotion path. No boss/species/roster
+approval, enabled pack or native registration is introduced.
+
+Canonical Reedglass solo likewise has a separate explicit 31db
+stage-bound signed permit, review key, original actor/lead/guardian
+and exact stage installation trust. The old 02c solo permit refuses
+31db and vice versa. The optional Reedglass pair only gains separate
+geometry evidence, not admission or dispatch. Existing F003/F007
+finite scenario permits remain bound to their explicit old 02c
+scope; no automatic transfer to current map or alternate packset.
+
+Typed tests verify 10,420 full-map shape/refusal checks, 30
+crossed-manifest substitutions, actual five source archives,
+Stage31/32 29 exact physical packset/fixture signature refusal
+checks, distinct late spool domains, original old-scope regressions,
+and 28 exact separate Reedglass scope/stage permit refusals. Actual
+client, player battle, world installation, boss approval, packset
+mount, native runtime and progression all remain unverified.
+
+### Current stage-bound finite blocked-root scenario path (OFF)
+
+The two-root finite scenario proposal now has separate late signatures,
+not a repin of old 02c permits. Individual permit, clone-only pair
+rehearsal and operator dispatch can be considered against explicit
+31db current geometry **only after** independently signed Stage31 or
+Stage32 archive/packset-specific authority. The late individual
+permit binds exact late solo/pair geometry, same all90 audit, site,
+original actor/root, action and finite current PP, stage code,
+archive and packset. The late pair dispatch binds both original leads,
+two fresh clone UUIDs, exact wild original IDs and both scenario modes
+plus the same stage/archive/packset. A 02c permit or different stage's
+signature is refused; the existing ordinary native pair receipt path
+still must not consume scenario reviews.
+
+The shared canonical run-burn spool now checks explicit stage identity
+as well as scope for scenario claim/review operations. Late scenario
+receipts retain the separate scenario filename and an independent late
+stage domain. No automatic promotion, native XP, paid reward, installed
+authority, actual skill effect or player battle is created. 395
+all90/root permit/PP, 34 scope/actor and 51 durable/stage dispatch pure
+assertions pass against pinned native types. Canonical Reedglass
+late solo stock proposal remains separate; the optional clone scenario
+requires its own independently reviewed native path.
+
+The independent read-only late guardian stage review reader now parses the
+new Stage31/32 spool domain under an explicitly supplied exact review key
+pin. It checks the pinned stage manifest, raw HMAC-protected shared
+dispatch/review pair, exact original run/players/leads/guardian/support,
+geometry, timestamps and both contribution modes. Bare old review
+payload, same-map other packset stage, wrong key, malformed identity or
+expired-at-observation record is refused. Output is diagnostics only;
+it never calls ReviewInbox, a scheduler, progression or a reward.
+
+The F003-only finite Reedglass solo rehearsal now has its own dormant
+native singles roster and dispatcher. It requires the original stock
+solo permit, a separate limited-root scenario permit and a separate
+operator launch signature naming the original and copied Pokémon. Old
+02c, Commercial31 and Workshop32 are distinct signature scopes. The
+copy receives at most five Tackle uses, with no persisted move mutation
+or native XP. Exactly one native registry attempt consumes the same
+durable canonical solo run claim; the signed scenario review is written
+to its separate filename/domain and cannot become a canonical receipt.
+Eligibility still requires the connected original participant and exact
+stock native closure/victory observation. None of these sources contain
+real deployment keys or enable registration. This is not a proof that the
+current unapproved Poliwag L5 boss is accessible: the finite scenario
+engine study still failed that matchup at L3/L5; the separate Lotad L3
+proposal remains unapproved. No native launch, authenticated clear or
+reward has occurred.

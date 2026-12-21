@@ -1,0 +1,64 @@
+{
+  "byteIdenticalCandidateAndCodecRepeat": true,
+  "geometry": {
+    "authoredMaterialCounts": {
+      "andesite": 42,
+      "basalt": 420,
+      "blackstone": 104,
+      "terracotta": 64
+    },
+    "candidate": "ac0923d79a4c1f5af1019da5c9eaa17c25b360495bae960803ae9f9122048787",
+    "changedPackets": [
+      367,
+      398,
+      399
+    ],
+    "codec": "293c07d0044e97406e7e8667de6d5d77b438e11d3c5ec241b2c75081f7d5a51f",
+    "installed": false,
+    "missingEnvelopeChunk": [
+      -49,
+      44
+    ],
+    "nativeClient": false,
+    "newNativeBlocks": 630,
+    "newNativeColumns": 42,
+    "newPackets": 1,
+    "newStances": 0,
+    "oldFourBedGuardsAndRaysExact": true,
+    "oldFourRetreatPairsExact": true,
+    "oldStancesExact": 3615,
+    "region": "region/r.-2.1.mca",
+    "rootContacts": 117,
+    "source": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+    "visualApproval": false
+  },
+  "independentWildlifeAudit": {
+    "candidate": "ac0923d79a4c1f5af1019da5c9eaa17c25b360495bae960803ae9f9122048787",
+    "missingChunks": [],
+    "nativeInsertionEnvelopes": 26,
+    "protectedNativeCells": 8882
+  },
+  "nativeAndGlobalAudit": {
+    "candidate": "ac0923d79a4c1f5af1019da5c9eaa17c25b360495bae960803ae9f9122048787",
+    "exactPriorVoxelsInChangedPackets": 3124,
+    "nativePlayer": false,
+    "newNativeBlocks": 630,
+    "newStances": 0,
+    "oldStancesExact": 3615,
+    "parent": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+    "preservedCommercialCells": 7,
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionExact": true,
+    "restoredPacket": [
+      -49,
+      44
+    ],
+    "starterEnvelopePacketOccurrences": 48,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "nativeClient": false,
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 3 chunks, 6 sections and 3,754 dry blocks.",
+  "visualApproval": false
+}

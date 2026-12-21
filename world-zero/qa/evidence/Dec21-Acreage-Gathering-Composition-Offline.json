@@ -1,0 +1,55 @@
+{
+  "archive": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+  "nativeChunks": 16799,
+  "nativeBlocks": 48723778,
+  "commonParent": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "sanctuarySource": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+  "physicalResourceSource": "9d39fbb442129ec0829861d006e0329a11ac340e0e317cf54637848ee925569a",
+  "exactChangedRegions": [
+    "region/r.-2.1.mca",
+    "region/r.-3.-1.mca",
+    "region/r.-3.1.mca",
+    "region/r.1.0.mca",
+    "region/r.1.1.mca"
+  ],
+  "unchangedRegions": 50,
+  "sharedRegion": "region/r.-2.1.mca",
+  "sharedRegionPacketProof": {
+    "landmarkChangedPackets": [
+      300,
+      301,
+      302,
+      303,
+      327,
+      328,
+      332,
+      333,
+      334,
+      335,
+      336,
+      358,
+      359,
+      360,
+      361,
+      364,
+      365,
+      366,
+      367,
+      390,
+      391,
+      392,
+      393,
+      397,
+      398
+    ],
+    "resourceChangedPackets": [
+      323
+    ],
+    "overlap": [],
+    "unchangedPackets": 144
+  },
+  "intentionalPhysicalResourceHostDifferences": 9,
+  "oldCanonicalPredicateChangesExpected": 36,
+  "nativeRuntimeVerified": false,
+  "visualApproval": false
+}

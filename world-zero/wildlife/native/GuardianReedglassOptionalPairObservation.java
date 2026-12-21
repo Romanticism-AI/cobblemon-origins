@@ -18,6 +18,7 @@ import net.minecraft.class_7923;
 final class GuardianReedglassOptionalPairObservation {
     static final String MAP="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
     static final String PIN="0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907";
+    static final String LATE_PIN="a135fc16d306d50a358bfb48384215357d5d4148de05c6d592d3d7817fa2fb78";
     record Cell(int x,int y,int z) {}
     record Draft(Cell guardian,Cell support,Cell first,Cell second,Cell combine,Cell returnAnchor,Map<Cell,String> cells){}
     private final Draft draft;
@@ -25,12 +26,17 @@ final class GuardianReedglassOptionalPairObservation {
     private static Cell at(JsonObject o,String k){
         var a=o.getAsJsonArray(k);return new Cell(a.get(0).getAsInt(),a.get(1).getAsInt(),a.get(2).getAsInt());
     }
-    static Draft review(byte[] raw)throws NoSuchAlgorithmException,IOException{
-        if(raw==null||raw.length>65_536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(PIN))
+    static Draft review(byte[] raw)throws NoSuchAlgorithmException,IOException{return reviewScope(raw,PIN,MAP);}
+    /** Geometry only on separate current map; no optional pair dispatch. */
+    static Draft reviewLate(byte[] raw)throws NoSuchAlgorithmException,IOException{
+        return reviewScope(raw,LATE_PIN,GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope.mapGeometry());
+    }
+    private static Draft reviewScope(byte[] raw,String pin,String map)throws NoSuchAlgorithmException,IOException{
+        if(raw==null||raw.length>65_536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(pin))
             throw new IOException("exact optional Reedglass draft only");
         var o=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();
         if(!o.get("schema").getAsString().equals("origins/reedglass-optional-pair-geometry-draft/1")||
-           !o.get("mapSha256").getAsString().equals(MAP)||!o.get("canonicalSoloUnchanged").getAsBoolean()||
+           !o.get("mapSha256").getAsString().equals(map)||!o.get("canonicalSoloUnchanged").getAsBoolean()||
            o.get("canonicalPartyMinimum").getAsInt()!=1||o.get("draftPartyMinimum").getAsInt()!=2||
            o.get("activation").getAsBoolean()||o.get("approval").getAsBoolean())
             throw new IOException("noncanonical optional scope");

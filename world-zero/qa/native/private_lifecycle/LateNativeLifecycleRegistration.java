@@ -50,6 +50,9 @@ final class LateNativeLifecycleRegistration {
                 return active();
             }catch(RuntimeException|LinkageError denied){retire();return false;}
         }
+        UUID savedWorkshopWorld(MinecraftServer s,CombatLifecycleEvidence exact,int tick){
+            return workshop!=null&&exact!=null&&LateWorkshopRehearsalAdmission.ARCHIVE.equals(exact.archive())&&current(s,exact,tick)?world:null;
+        }
         boolean allows(MinecraftServer s,CombatLifecycleEvidence exact,UUID account,int tick){
             return account!=null&&roster.contains(account)&&current(s,exact,tick);
         }

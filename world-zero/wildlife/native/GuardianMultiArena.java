@@ -29,7 +29,10 @@ final class GuardianMultiArena {
                     "fec5506fe1bfe269ebc4457173fe262e05c3c69cc2bf8e14fca91ac976edd2cf"),
         V3_PHYSICAL_STARTERS("02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
                              "c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be",
-                             "b8c72c24ec14b3f2c4ee88271d45a59e98ce96d3849f0ddde14213d2ffb3d229");
+                             "b8c72c24ec14b3f2c4ee88271d45a59e98ce96d3849f0ddde14213d2ffb3d229"),
+        V3_PHYSICAL_COMMERCIAL("31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+                               "b515211652299da31559c42dbac8a1289426c5bf21406cc421f54c683a13df1b",
+                               "77177fdfaa328f435cf3805b90e2fa963db4b556864ccdd44cb6750a746b41e2");
         final Scope scope;final String regionInventory;
         FullMap(String map,String manifest,String regions){scope=new Scope(map,manifest);regionInventory=regions;}
     }
@@ -72,6 +75,10 @@ final class GuardianMultiArena {
                  ||!root.get("mapGeometrySha256").getAsString().equals(selected.mapGeometry())
                  ||!root.get("priorRoomManifestSha256").getAsString().equals(PIN)
                  ||!root.get("explicitMapScopeRequired").getAsBoolean())throw new IOException("incorrect full map scope");
+        if(selected.equals(FullMap.V3_PHYSICAL_COMMERCIAL.scope)&&
+            (!root.get("explicitSeparatePacksetApprovalRequired").getAsBoolean()||root.get("operatorPacksetAuthority").getAsBoolean()||
+            !root.get("regionInventorySha256").getAsString().equals(FullMap.V3_PHYSICAL_COMMERCIAL.regionInventory)))
+            throw new IOException("31db geometry alone cannot confer stage packset authority");
         Map<String,Row> rows=new HashMap<>();
         for(var v:root.getAsJsonArray("rows")){
             var o=v.getAsJsonObject();var site=o.get("site").getAsString();Map<Cell,String> exact=new HashMap<>();

@@ -1,0 +1,17 @@
+{
+  "schema": "origins/renewable-loot-90-candidate/1",
+  "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "tablePolicy": "1a12f4df7184addc9c548afe416db82bfe2f0c15fce3fee26dc2ac8dc3e515bf",
+  "families": 90,
+  "nativeIdentities": 153,
+  "rows": 180,
+  "tests": {
+    "passed": 24,
+    "skipped": 0
+  },
+  "immutableTerminalOwnerAndBattle": true,
+  "independentRareAndCommonRoll": true,
+  "actualRatesApproved": false,
+  "nativePayout": false,
+  "nativeHostRegistered": false
+}

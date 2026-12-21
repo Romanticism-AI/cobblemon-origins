@@ -310,6 +310,36 @@ public final class PrivateRogueSidestepTrigger {
     return {'rogueTriggerPrivateOfflineTransforms':results,'rogueTransformDescriptorStubOnly':True,
             'rogueTriggerMixinMounted':False,'rogueTriggerMixinLiveTransformed':False}
 
+def workshop_executor_transform_review(root,bonds,out,test_cp,java):
+    src=HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'staging'/'workshop-executor'
+    config='origins.workshop-executor.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('id')!='origins_workshop_plain_executor_private_review' or desc.get('environment')!='server' or desc.get('mixins')!=[config] or 'entrypoints' in desc:
+        raise ValueError('Unexpected 32 workshop executor staging metadata; no entrypoint or activation')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.qa.lifecycle.mixin','compatibilityLevel':'JAVA_21','server':['WorkshopPlainExecutorMixin','WorkshopTriggerReceiptMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected exact 32 workshop executor Mixin config')
+    stage=root/'workshop-executor-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    plain=stage/'NativePlainExecutorWitness.java';plain.write_text("""package origins.qa.lifecycle;
+import net.minecraft.class_3244;import net.minecraft.class_7472;
+public final class NativePlainExecutorWitness {public static void observe(class_3244 h,class_7472 p){}}
+""")
+    workshop=stage/'NativeWorkshopPlainWitness.java';workshop.write_text("""package origins.qa.lifecycle;
+import net.minecraft.class_3244;import net.minecraft.class_7472;import net.minecraft.class_2168;import net.minecraft.class_3222;import net.minecraft.class_266;
+public final class NativeWorkshopPlainWitness {public static void before(class_3244 h,class_7472 p){} public static void after(class_3244 h,class_7472 p){} public static void accepted(class_2168 s,class_3222 p,class_266 o,int q,int r){}}
+""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(plain),str(workshop),
+        str(bonds/'root_policy'/'mixin'/'WorkshopPlainExecutorMixin.java'),str(bonds/'root_policy'/'mixin'/'WorkshopTriggerReceiptMixin.java'),str(src/'WorkshopExecutorTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('play-exact','play-missing','play-duplicate','play-unmounted','trigger-exact','trigger-missing','trigger-duplicate','trigger-unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.qa.lifecycle.WorkshopExecutorTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing exact 32 workshop executor transform '+mode)
+        receipts[mode]=lines[0]
+    return {'workshopExecutor32PrivateOfflineTransforms':receipts,'workshopExecutor32DescriptorStubOnly':True,
+            'workshopExecutor32NativeCallbackObserved':False,'workshopExecutor32Mounted':False,'workshopExecutor32MutationAuthority':False}
+
 def plain_executor_transform_review(root,bonds,out,test_cp,java):
     src=HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'staging'/'plain-executor'
     config='origins.plain-executor.private.mixins.json'
@@ -458,6 +488,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'splitweir_rattata').glob('*.java'))
             sources+=sorted((wildlife/'native'/'quarry_charmander').glob('*.java'))
             sources+=sorted((wildlife/'native'/'commercial_habitats').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'renewable_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -1444,6 +1475,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['aronIronBraceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAronIronBraceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(plain_executor_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(workshop_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform['litwickWicklightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickWicklightTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['litwickNativeDisplayObserved']=False
             warrior_transform['raltsWardBankOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RaltsWardBankTest'],cwd=root,text=True,timeout=15).strip()
@@ -1493,6 +1525,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['privateAuthenticatedSessionLedgerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateAuthenticatedSessionLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateNativeAuthenticatedAdmissionClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeAuthenticatedAdmissionTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateNativeLifecycleMounted']=False
+            warrior_transform['nativeWorkshopPlainWitnessClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.NativeWorkshopPlainWitnessTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['nativePlainExecutorWitnessClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.NativePlainExecutorWitnessTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatBridgeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CurrentLifecycleCombatAdmissionBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
@@ -1516,6 +1549,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['lateNativeLifecycleRegistrationClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateNativeLifecycleRegistrationTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['lateWorkshopScopeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateWorkshopScopeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['renewableNativeBattleBridgeClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeBattleBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1657,6 +1691,55 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['scytherNativeCutClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeScytherCutTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['scytherCutCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ScytherCutCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['scytherCutWindowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ScytherCutWindowTest'],cwd=root,text=True,timeout=15).strip()
+            scyther_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeScytherCut'],text=True,timeout=15)
+            if scyther_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in scyther_writer or 'field_6283:' not in scyther_writer:
+                raise ValueError('F054 exact native one-hit, field boundary and torso snapshot drift')
+            warrior_transform['scytherCutMounted']=False
+            warrior_transform['scytherBiasAuthorityProven']=False
+            warrior_transform['rowletNativeQuillClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRowletQuillTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['rowletQuillCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RowletQuillCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            rowlet_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeRowletQuill'],text=True,timeout=15)
+            if rowlet_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in rowlet_writer or rowlet_writer.count('method_14166:')!=1:
+                raise ValueError('F053 exact native one-hit, field boundary and owner-only marker packet drift')
+            warrior_transform['rowletQuillMounted']=False
+            warrior_transform['rowletOvergrowOrRoostProven']=False
+            warrior_transform['rookideeNativeStrikeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRookideeStrikeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['rookideeStrikeCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RookideeStrikeCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            rookidee_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeRookideeStrike'],text=True,timeout=15)
+            if rookidee_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in rookidee_writer:
+                raise ValueError('F052 exact native one-hit and field boundary drift')
+            warrior_transform['rookideeStrikeMounted']=False
+            warrior_transform['rookideeUnnerveOrVaultProven']=False
+            warrior_transform['rioluNativeStrikeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRioluStrikeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['rioluStrikeCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RioluStrikeCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            riolu_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeRioluStrike'],text=True,timeout=15)
+            if riolu_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in riolu_writer:
+                raise ValueError('F051 exact native one-hit and field boundary drift')
+            warrior_transform['rioluStrikeMounted']=False
+            warrior_transform['rioluAuraOrMissBonusProven']=False
+            warrior_transform['pichuNativeStaticClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativePichuStaticTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['pichuStaticCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PichuStaticCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            pichu_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativePichuStatic'],text=True,timeout=15)
+            if pichu_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in pichu_writer:
+                raise ValueError('F050 exact native one-hit and field boundary drift')
+            warrior_transform['pichuStaticMounted']=False
+            warrior_transform['pichuThirdStrainProven']=False
+            warrior_transform['oddishNativePowderClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeOddishPowderTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['oddishPowderModeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.OddishPowderModeLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['oddishDirectCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.OddishDirectCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            oddish_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeOddishPowder'],text=True,timeout=15)
+            if oddish_writer.count('method_5643:')!=1 or oddish_writer.count('method_6025:')!=1 or 'NativeWildDamageEvidence.settle:' not in oddish_writer:
+                raise ValueError('F049 exact one native hit per target / one capped Absorb heal / field boundary drift')
+            warrior_transform['oddishPowderMounted']=False
             warrior_transform['mareepNativeCottonClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeMareepCottonSporeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['mareepNativeWoolClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeMareepWoolDressingTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['mareepCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.MareepCombatCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()

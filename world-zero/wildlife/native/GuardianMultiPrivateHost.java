@@ -52,7 +52,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
             var now=Instant.now();long t=reservation.world().method_8510();
             if(t<0||t>Integer.MAX_VALUE||!reservation.world().method_8503().method_18854())return Optional.empty();
             var draft=decode(arena,key,payload,mac,now,(int)t).orElse(null);
-            if(draft==null||!GuardianMultiSignedDraft.matches(draft,reservation)||!draft.scope().equals(arena.scope())||!operator.approvedDraft(draft)
+            if(draft==null||!GuardianMultiSignedDraft.matches(draft,reservation)||!draft.scope().equals(arena.scope())||!operator.approvedDraft(draft)||!operator.acceptsReviewKey(reviewKeyPin)
                 ||!approval.scopeCurrent(reservation.world(),arena.scope())
                 ||!approval.reviewed(Check.DEPLOYMENT,reservation,arena.scope()))return Optional.empty();
             return Optional.of(new GuardianMultiPrivateHost(arena,reservation,approval,key,payload,mac,reviewKeyPin,draft));
@@ -68,7 +68,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
             return t>=0&&t<=Integer.MAX_VALUE&&w.method_8503().method_18854()
                 &&approval.scopeCurrent(w,arena.scope())&&approval.reviewed(phase,reservation,arena.scope())
                 &&decode(arena,key,payload,mac,Instant.now(),(int)t).filter(pinned::equals).isPresent()
-                &&approval instanceof GuardianMultiApprovalProvider operator&&operator.approvedDraft(pinned)
+                &&approval instanceof GuardianMultiApprovalProvider operator&&operator.approvedDraft(pinned)&&operator.acceptsReviewKey(reviewKeyPin)
                 &&GuardianMultiSignedDraft.matches(pinned,reservation);
         }catch(RuntimeException|LinkageError denied){return false;}
     }
@@ -81,6 +81,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
             &&reviewKeyPin.equals(other.reviewKeyPin)&&approval==other.approval;
     }
     String run(){return reservation.run();}
+    GuardianMultiLateInstalledWorldTrust.Stage lateStage(){return approval instanceof GuardianMultiApprovalProvider operator?operator.stage():null;}
     @Override public class_3218 world(){return reservation.world();}
     @Override public GuardianMultiArena.Scope scope(){return arena.scope();}
     @Override public String reviewKeyPin(){return reviewKeyPin;}

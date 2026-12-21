@@ -1,0 +1,1741 @@
+{
+  "fixed": {
+    "actualCommandExecution": false,
+    "allFixedTruthPreserved": false,
+    "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "candidate": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+    "differences": [
+      {
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/basalt_shoulder.mcfunction:4"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/basalt_shoulder.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/calcite_rib.mcfunction:4"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/calcite_rib.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/dry_fan.mcfunction:4"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/dry_fan.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:37"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:dirt",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:38"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:38"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:fern",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:16"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:39"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:dirt",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:40"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:40"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:fern",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:26"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:41"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:dirt",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:42"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "if",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:42"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "if",
+        "expected": "minecraft:fern",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:36"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/basalt_shoulder.mcfunction:11"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/basalt_shoulder.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/calcite_rib.mcfunction:11"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/calcite_rib.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/dry_fan.mcfunction:11"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:copper_ore",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:copper_ore",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/dry_fan.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:14"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:dirt",
+        "occurrences": 3,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:14",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:16",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/shelf.mcfunction:9"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:15"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:fern",
+        "occurrences": 2,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:15",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/shelf.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:24"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:dirt",
+        "occurrences": 3,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:24",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:26",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/clay.mcfunction:9"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:25"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:fern",
+        "occurrences": 2,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:25",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/clay.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:34"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:dirt",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:dirt",
+        "occurrences": 3,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:34",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:36",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/bank.mcfunction:9"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": false,
+        "candidate": "minecraft:fern",
+        "candidateCondition": true,
+        "condition": "unless",
+        "expected": "minecraft:air",
+        "occurrences": 1,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:35"
+        ],
+        "status": "TRUTH_CHANGED"
+      },
+      {
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "baseline": "minecraft:air",
+        "baselineCondition": true,
+        "candidate": "minecraft:fern",
+        "candidateCondition": false,
+        "condition": "unless",
+        "expected": "minecraft:fern",
+        "occurrences": 2,
+        "sources": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:35",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/bank.mcfunction:10"
+        ],
+        "status": "TRUTH_CHANGED"
+      }
+    ],
+    "fixedOccurrences": 1735,
+    "fixedUnique": 1217,
+    "nativeClientObserved": false,
+    "relativeOccurrences": 18,
+    "revision": "acreage-gathering-combined",
+    "runtime": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+    "runtimeMountAuthorized": false,
+    "schema": "origins/expanded-runtime-fixed-block-audit/1",
+    "statuses": {
+      "EQUIVALENT_PREDICATE_MATERIAL_CHANGED": 0,
+      "EXACT": 1181,
+      "TRUTH_CHANGED": 36,
+      "UNLOADED_OR_UNAUTHORED": 0
+    },
+    "unresolvedRelativePredicates": [
+      {
+        "block": "minecraft:cyan_terracotta",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:1"
+      },
+      {
+        "block": "minecraft:copper_block",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:2"
+      },
+      {
+        "block": "minecraft:copper_block",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:3"
+      },
+      {
+        "block": "minecraft:copper_block",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:4"
+      },
+      {
+        "block": "#origins_iceglass_optics:passable",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:5"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:6"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:7"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~-1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:8"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+      },
+      {
+        "block": "minecraft:cave_air",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:2"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:3"
+      },
+      {
+        "block": "minecraft:air",
+        "coordinate": [
+          "~",
+          "~1.7",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:4"
+      },
+      {
+        "block": "#origins_canonical_rift_ring:landing",
+        "coordinate": [
+          "~",
+          "~-0.1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:1"
+      },
+      {
+        "block": "#origins_canonical_rift_ring:landing",
+        "coordinate": [
+          "~",
+          "~-0.1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:2"
+      },
+      {
+        "block": "#origins_canonical_rift_ring:landing",
+        "coordinate": [
+          "~",
+          "~-0.1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:3"
+      },
+      {
+        "block": "#origins_canonical_rift_ring:landing",
+        "coordinate": [
+          "~",
+          "~-0.1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:4"
+      },
+      {
+        "block": "#origins_canonical_rift_ring:landing",
+        "coordinate": [
+          "~",
+          "~-0.1",
+          "~"
+        ],
+        "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:5"
+      }
+    ]
+  },
+  "relative": {
+    "schema": "origins/relative-path-offline/1",
+    "candidate": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+    "runtime": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+    "riftRingGeometry": {
+      "origins": 197,
+      "headings": 24,
+      "outcomes": {
+        "UNLOADED": 0,
+        "PATH_BLOCKED": 0,
+        "LANDING_BLOCKED": 15,
+        "SAMPLED_CLEAR": 4713
+      },
+      "changed": [],
+      "sampledBlocks": {
+        "before": 734,
+        "after": 734
+      },
+      "allSampledOutcomesPreserved": true
+    },
+    "frostpineDrillAim": {
+      "original": {
+        "status": "SAMPLED_CLEAR",
+        "samples": [
+          [
+            [
+              -1294,
+              106,
+              -455
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -454
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -454
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -453
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -453
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -452
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              105,
+              -452
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              105,
+              -451
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -451
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -450
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -450
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -449
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -449
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -448
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -448
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -447
+            ],
+            "minecraft:air"
+          ]
+        ]
+      },
+      "candidate": {
+        "status": "SAMPLED_CLEAR",
+        "samples": [
+          [
+            [
+              -1294,
+              106,
+              -455
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -454
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -454
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -453
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -453
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              106,
+              -452
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              105,
+              -452
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1294,
+              105,
+              -451
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -451
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -450
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -450
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -449
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -449
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -448
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -448
+            ],
+            "minecraft:air"
+          ],
+          [
+            [
+              -1295,
+              105,
+              -447
+            ],
+            "minecraft:air"
+          ]
+        ]
+      },
+      "exactSampledRayPreserved": true
+    },
+    "runtimeMountAuthorized": false,
+    "actualCommandExecution": false,
+    "nativeClientObserved": false
+  },
+  "regional-guards": {
+    "schema": "origins/physical-starters-runtime-guard-compare/1",
+    "physicalSource": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+    "geometry": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc",
+    "optionalReview": "911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63",
+    "fixedOccurrences": 1983,
+    "fixedUnique": 1482,
+    "relativeOccurrences": 22,
+    "status": {
+      "exact": 1446,
+      "changed": 36
+    },
+    "changes": [
+      {
+        "source": "habitats",
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/basalt_shoulder.mcfunction:4"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/basalt_shoulder.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/calcite_rib.mcfunction:4"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/calcite_rib.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/place/dry_fan.mcfunction:4"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/dry_fan.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:37"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:38"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:38"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:16"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:39"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:40"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:40"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:26"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:41"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:42"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:42"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:36"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/basalt_shoulder.mcfunction:11"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1077,
+          99,
+          665
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/basalt_shoulder.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/calcite_rib.mcfunction:11"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -1031,
+          94,
+          713
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/calcite_rib.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/empty_or_existing/dry_fan.mcfunction:11"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          -967,
+          91,
+          675
+        ],
+        "expected": "minecraft:copper_ore",
+        "before": "minecraft:air",
+        "after": "minecraft:copper_ore",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Blackglass-Copper-OFF.zip:data/origins_canonical_blackglass/function/ore/dry_fan.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:14"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          69,
+          567
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:14",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:16",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/shelf.mcfunction:9"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:15"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          923,
+          70,
+          567
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:15",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/shelf.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:24"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          70,
+          580
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:24",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:26",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/clay.mcfunction:9"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:25"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          929,
+          71,
+          580
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:25",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/clay.mcfunction:10"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:34"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          70,
+          570
+        ],
+        "expected": "minecraft:dirt",
+        "before": "minecraft:air",
+        "after": "minecraft:dirt",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:34",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:36",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/bank.mcfunction:9"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "expected": "minecraft:air",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": false,
+        "afterTruth": true,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:35"
+        ]
+      },
+      {
+        "source": "habitats",
+        "at": [
+          943,
+          71,
+          570
+        ],
+        "expected": "minecraft:fern",
+        "before": "minecraft:air",
+        "after": "minecraft:fern",
+        "beforeTruth": true,
+        "afterTruth": false,
+        "refs": [
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/plant/overworld.mcfunction:35",
+          "ORIGINS-Canonical-Stormfern-OFF.zip:data/origins_canonical_stormfern/function/shape/bank.mcfunction:10"
+        ]
+      }
+    ],
+    "runtimeMounted": false,
+    "nativeGameplay": false,
+    "visualApproval": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "archive": "af8a87736df44a756bb6a442cc823286ef8d506f2b7052b1b255c4141bc3f044",
+  "nativeChunks": 16757,
+  "nativeBlocks": 48624434,
+  "commonParent": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "sanctuarySource": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+  "physicalResourceSource": "9d39fbb442129ec0829861d006e0329a11ac340e0e317cf54637848ee925569a",
+  "exactChangedRegions": [
+    "region/r.-2.1.mca",
+    "region/r.-3.-1.mca",
+    "region/r.-3.1.mca",
+    "region/r.1.0.mca",
+    "region/r.1.1.mca"
+  ],
+  "unchangedRegions": 50,
+  "sharedRegion": "region/r.-2.1.mca",
+  "sharedRegionPacketProof": {
+    "landmarkChangedPackets": [
+      327,
+      328,
+      358,
+      359,
+      360,
+      361,
+      390,
+      391,
+      392,
+      393
+    ],
+    "resourceChangedPackets": [
+      323
+    ],
+    "overlap": [],
+    "unchangedPackets": 146
+  },
+  "intentionalPhysicalResourceHostDifferences": 9,
+  "oldCanonicalPredicateChangesExpected": 36,
+  "nativeRuntimeVerified": false,
+  "visualApproval": false
+}

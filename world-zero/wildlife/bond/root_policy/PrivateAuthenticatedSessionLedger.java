@@ -13,9 +13,9 @@ final class PrivateAuthenticatedSessionLedger {
             &&account.equals(s.account)&&nativeProfile==s.nativeProfile;}
     }
     static final class Session{
-        private final Snapshot snapshot;private final Object login;private final Object life=new Object();
+        private final Snapshot snapshot;private final Object login;private final Object life=new Object();private final UUID receiptSession=UUID.randomUUID();
         private Session(Snapshot s,Object l){snapshot=s;login=l;}
-        Snapshot snapshot(){return snapshot;} Object login(){return login;} Object life(){return life;}
+        Snapshot snapshot(){return snapshot;} Object login(){return login;} Object life(){return life;} UUID receiptSession(){return receiptSession;}
     }
     private static final class Login{
         final Object login=new Object();Snapshot last;Session current;Object gate;boolean gateRetired;

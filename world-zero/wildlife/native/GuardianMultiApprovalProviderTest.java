@@ -3,6 +3,7 @@ package origins.nativeproof;
 import java.time.Instant;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
+import java.util.List;
 
 /** Synthetic HMAC examples only; never registered as actual approval or native host. */
 final class GuardianMultiApprovalProviderTest {
@@ -41,6 +42,31 @@ final class GuardianMultiApprovalProviderTest {
         if(GuardianMultiApprovalProvider.verifyRun(key,bytes(raw),"0".repeat(64),d,now).isPresent()
             ||GuardianMultiApprovalProvider.verifyRun(key,bytes(raw),GuardianMultiReviewReceipt.mac(key,bytes(raw)),d,Instant.ofEpochSecond(130)).isPresent())
             throw new AssertionError("wrong/expired operator approval");
+        var late=GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope;
+        String oldLate=String.join("\n",GuardianMultiApprovalProvider.DEPLOYMENT,u(90).toString(),"minecraft:overworld",
+            late.mapGeometry(),late.manifest(),"200","explicit-private-native-review");
+        if(GuardianMultiApprovalProvider.verifyDeployment(key,bytes(oldLate),GuardianMultiReviewReceipt.mac(key,bytes(oldLate)),late,now).isPresent())
+            throw new AssertionError("geometry-only deployment cannot approve stage31/32");
+        for(var stage:GuardianMultiLateInstalledWorldTrust.Stage.values()){
+            var other=stage==GuardianMultiLateInstalledWorldTrust.Stage.COMMERCIAL31?GuardianMultiLateInstalledWorldTrust.Stage.WORKSHOP32:GuardianMultiLateInstalledWorldTrust.Stage.COMMERCIAL31;
+            String lateApproval=String.join("\n",GuardianMultiApprovalProvider.LATE_DEPLOYMENT,u(90).toString(),"minecraft:overworld",
+                late.mapGeometry(),late.manifest(),stage.code,stage.archive,stage.packset,"f".repeat(64),"200","explicit-private-stage-packset-native-review");
+            var dLate=GuardianMultiApprovalProvider.verifyLateDeployment(key,bytes(lateApproval),GuardianMultiReviewReceipt.mac(key,bytes(lateApproval)),late,stage,now).orElseThrow();
+            if(GuardianMultiApprovalProvider.verifyLateDeployment(key,bytes(lateApproval),GuardianMultiReviewReceipt.mac(key,bytes(lateApproval)),late,other,now).isPresent())
+                throw new AssertionError("same-map other stage approval crossed");
+            var lateRaw=raw.replace(GuardianMultiApprovalProvider.RUN,GuardianMultiApprovalProvider.LATE_RUN)
+                .replace(map.mapGeometry(),late.mapGeometry()).replace(map.manifest(),late.manifest())
+                .replace("explicit-both-specimens-and-seats","explicit-both-specimens-seats-exact-packset")+"\n"+stage.code+"\n"+stage.archive+"\n"+stage.packset;
+            if(GuardianMultiApprovalProvider.verifyRun(key,bytes(lateRaw),GuardianMultiReviewReceipt.mac(key,bytes(lateRaw)),dLate,now).isEmpty())
+                throw new AssertionError("exact signed stage run missing");
+            var oldRun=raw.replace(map.mapGeometry(),late.mapGeometry()).replace(map.manifest(),late.manifest());
+            if(GuardianMultiApprovalProvider.verifyRun(key,bytes(oldRun),GuardianMultiReviewReceipt.mac(key,bytes(oldRun)),dLate,now).isPresent())
+                throw new AssertionError("geometry-only run reused for late stage");
+            for(String bad:List.of(lateRaw.replace(stage.packset,other.packset),lateRaw.replace(stage.archive,other.archive),lateRaw.replace(gl,sl))){
+                if(GuardianMultiApprovalProvider.verifyRun(key,bytes(bad),GuardianMultiReviewReceipt.mac(key,bytes(bad)),dLate,now).isPresent())
+                    throw new AssertionError("wrong packset/stage/specimen approval accepted");
+            }
+        }
         System.out.println("PASS: synthetic explicit operator deployment/run signatures, exact guardian/support profile, same map/draft/lead identities and expiry refusals");
     }
 }

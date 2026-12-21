@@ -1,0 +1,140 @@
+package origins.nativeproof;
+
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import java.util.*;
+import java.lang.StackWalker.StackFrame;
+import java.security.*;
+import java.nio.charset.StandardCharsets;
+import javax.crypto.*;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.class_1937;
+import net.minecraft.class_3176;
+import net.minecraft.class_3218;
+import net.minecraft.server.MinecraftServer;
+
+/** Passive exact native entity-flush boundary, not saved absence by itself.
+ * No save call, chunk load, entity remove, spawn, file I/O or payout. */
+public final class RenewableNativeSaveBoundary implements AutoCloseable {
+    static final String DOMAIN="ORIGINS-RENEWABLE-SAVE-FLUSH-V1";
+    private static final StackWalker WALK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    record Frame(Class<?> owner,String method,String descriptor){}
+    private static final Frame WORLD_SAVE=new Frame(class_3218.class,"method_14176","(Lnet/minecraft/class_3536;ZZ)V");
+    private static final Frame SERVER_SAVE=new Frame(MinecraftServer.class,"method_3723","(ZZZ)Z");
+    static boolean exactPath(List<Frame> stack){
+        for(int i=0;i<stack.size();i++){
+            var f=stack.get(i);
+            if(f.owner()==WORLD_SAVE.owner()&&f.method().equals(WORLD_SAVE.method()))
+                return f.equals(WORLD_SAVE)&&i+1<stack.size()&&stack.get(i+1).equals(SERVER_SAVE);
+            if(f.owner()==SERVER_SAVE.owner()&&f.method().equals(SERVER_SAVE.method()))return false;
+        }
+        return false;
+    }
+    private static boolean nativePath(){return WALK.walk(s->exactPath(s.limit(24).map(RenewableNativeSaveBoundary::frame).toList()));}
+    private static Frame frame(StackFrame f){return new Frame(f.getDeclaringClass(),f.getMethodName(),f.getDescriptor());}
+    private static final IdentityHashMap<MinecraftServer,RenewableNativeSaveBoundary> ACTIVE=new IdentityHashMap<>();
+    public record Pending(String slot,long generation,UUID entity,UUID pokemon,String terminalSerial,long terminalTick,String reason){
+        boolean exact(){
+            return RenewableCohort.exact(slot)!=null&&generation>0&&real(entity)&&real(pokemon)&&terminalSerial!=null
+                &&terminalSerial.matches("[0-9a-f]{64}")&&terminalTick>=0&&"NATIVE_PVW_DEFEAT".equals(reason);
+        }
+    }
+    public interface Host {
+        default RenewableNativeBattleBridge.Scope independentlyReviewedScope(MinecraftServer s,class_3218 w){return null;}
+        default UUID independentlyReviewedServerBoot(MinecraftServer s,class_3218 w){return null;}
+        /** Exact actual durable terminal generations from separately reviewed ledger. */
+        default List<Pending> pendingNativeTerminals(MinecraftServer s,class_3218 w,long savedTick){return List.of();}
+        /** Off-thread worker must read and verify complete immutable saved-world artifact, not only seal. */
+        default void observedFlush(FlushToken token){}
+    }
+    public static final class FlushToken {
+        private final RenewableNativeBattleBridge.Scope scope;private final UUID boot;private final Pending pending;private final long tick;
+        private byte[] sealed;
+        private FlushToken(RenewableNativeBattleBridge.Scope scope,UUID boot,Pending pending,long tick){this.scope=scope;this.boot=boot;this.pending=pending;this.tick=tick;}
+        public Map<String,Object> receiptScope(){return scope.fields();}
+        public Map<String,Object> receiptFields(){return Map.of("slot",pending.slot(),"generation",pending.generation(),
+            "entity",RenewableBattleReceiptSeal.hex(pending.entity()),"pokemon",RenewableBattleReceiptSeal.hex(pending.pokemon()),
+            "terminal_serial",pending.terminalSerial(),"terminal_tick",pending.terminalTick(),"reason",pending.reason(),
+            "saved_tick",tick,"boot",RenewableBattleReceiptSeal.hex(boot));}
+        public long tick(){return tick;}
+        private synchronized byte[] remember(byte[] v){
+            if(sealed==null)sealed=v.clone();else if(!MessageDigest.isEqual(sealed,v))throw new IllegalStateException("save boundary key/bytes changed");return sealed.clone();
+        }
+    }
+    public static byte[] seal(FlushToken token,SecretKey key)throws GeneralSecurityException{
+        if(token==null||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32)
+            throw new IllegalStateException("exact opaque native flush and separate key required");
+        String ctx=RenewableBattleReceiptSeal.context("NATIVE_SAVE_FLUSH",token.receiptScope(),token.receiptFields());
+        String serial=RenewableBattleReceiptSeal.sha(DOMAIN+"\u0000"+ctx);
+        String body=String.join("\t",DOMAIN,serial,ctx,Long.toString(token.tick()));
+        Mac mac=Mac.getInstance("HmacSHA256");mac.init(key);byte[] raw=body.getBytes(StandardCharsets.US_ASCII);
+        return token.remember((body+"\t"+HexFormat.of().formatHex(mac.doFinal(raw))+"\n").getBytes(StandardCharsets.US_ASCII));
+    }
+    private final MinecraftServer server;private final class_3218 world;private final Host host;
+    private final RenewableNativeBattleBridge.Scope scope;private final UUID boot;
+    private boolean closed,reading;
+    private RenewableNativeSaveBoundary(MinecraftServer s,class_3218 w,Host h,RenewableNativeBattleBridge.Scope scope,UUID boot){server=s;world=w;host=h;this.scope=scope;this.boot=boot;}
+    public static synchronized RenewableNativeSaveBoundary armPrivate(boolean requested,MinecraftServer s,class_3218 w,Host h){
+        if(!requested||s==null||w==null||h==null||!runtime(s,w)||!versions()||ACTIVE.containsKey(s))return null;
+        var scope=h.independentlyReviewedScope(s,w);var boot=h.independentlyReviewedServerBoot(s,w);
+        if(scope==null||!scope.exact()||!real(boot)||boot.equals(scope.deployment())||boot.equals(scope.world())||!scope.equals(h.independentlyReviewedScope(s,w))||!boot.equals(h.independentlyReviewedServerBoot(s,w)))return null;
+        var x=new RenewableNativeSaveBoundary(s,w,h,scope,boot);ACTIVE.put(s,x);return x;
+    }
+    private static synchronized RenewableNativeSaveBoundary active(MinecraftServer s){return ACTIVE.get(s);}
+    private static synchronized void forget(MinecraftServer s,RenewableNativeSaveBoundary x){if(ACTIVE.get(s)==x)ACTIVE.remove(s);}
+    @Override public void close(){if(!server.method_18854())throw new IllegalStateException("close on server thread");closed=true;forget(server,this);}
+    /** Called exclusively by candidate Mixin at real native ServerWorld.save RETURN. */
+    public static void onFlushed(class_3218 w,boolean flush,boolean disabled){
+        if(w==null||!flush||disabled||!nativePath())return;
+        var x=active(w.method_8503());if(x!=null&&x.world==w)x.observe();
+    }
+    private boolean scopeCurrent(){return !closed&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&boot.equals(host.independentlyReviewedServerBoot(server,world));}
+    private void observe(){
+        if(closed||reading||!server.method_18854())return;
+        reading=true;
+        try{
+            if(!scopeCurrent())return;
+            long tick=world.method_8510();var requests=List.copyOf(host.pendingNativeTerminals(server,world,tick));
+            if(requests.size()>RenewableCohort.SLOTS.size())return;
+            var seen=new HashSet<String>();var aliases=new HashSet<UUID>();
+            for(var p:requests)if(p==null||!p.exact()||p.terminalTick()>=tick||!seen.add(p.slot())||!aliases.add(p.entity())||(!p.pokemon().equals(p.entity())&&!aliases.add(p.pokemon())))return;
+            var first=nativeAliases();if(first==null)return;
+            if(!List.copyOf(host.pendingNativeTerminals(server,world,tick)).equals(requests)||!scopeCurrent()||world.method_8510()!=tick)return;
+            var second=nativeAliases();if(second==null||!first.equals(second))return;
+            var tokens=new ArrayList<FlushToken>();
+            for(var p:requests)if(!second.contains(p.entity())&&!second.contains(p.pokemon())&&loadedLookupsAbsent(p))
+                tokens.add(new FlushToken(scope,boot,p,tick));
+            if(!scopeCurrent()||world.method_8510()!=tick)return;
+            for(var token:tokens)host.observedFlush(token);
+        }catch(RuntimeException|LinkageError unavailable){/* no save boundary proof */}
+        finally{reading=false;}
+    }
+    private Set<UUID> nativeAliases(){
+        int examined=0;var seen=new HashSet<UUID>();
+        for(var dimension:server.method_3738()){
+            for(var e:dimension.method_27909()){
+                if(++examined>8192||!real(e.method_5667()))return null; // bounded, never loads disk or chunks
+                seen.add(e.method_5667());
+                if(e instanceof PokemonEntity pokemon){
+                    var original=pokemon.getPokemon();if(original==null||!real(original.getUuid()))return null;
+                    seen.add(original.getUuid());
+                }
+            }
+        }
+        return Set.copyOf(seen);
+    }
+    private boolean loadedLookupsAbsent(Pending p){
+        for(var w:server.method_3738())if(w.method_14190(p.entity())!=null||w.method_14190(p.pokemon())!=null)return false;
+        return true;
+    }
+    private static boolean real(UUID u){return u!=null&&!u.equals(new UUID(0,0));}
+    private static boolean versions(){return release("minecraft","1.21.1")&&release("fabricloader","0.20.1")&&release("fabric-api","0.116.19+1.21.1")&&release("cobblemon","1.8.4+1.21.1");}
+    private static boolean release(String id,String v){return FabricLoader.getInstance().getModContainer(id).map(m->v.equals(m.getMetadata().getVersion().getFriendlyString())).orElse(false);}
+    private static boolean runtime(MinecraftServer s,class_3218 w){
+        if(!s.method_18854()||!(s instanceof class_3176 d)||!s.method_3860()||!s.method_3828()||s.method_3724()
+            ||!s.method_43500()||s.method_30002()!=w||w.method_8503()!=s||!w.method_27983().equals(class_1937.field_25179))return false;
+        var p=d.method_16705();
+        return p.field_16813&&p.field_39018&&p.field_16805&&!p.field_16818&&!p.field_16819&&!p.field_16806
+            &&!p.field_44985&&"127.0.0.1".equals(p.field_16829)&&"127.0.0.1".equals(s.method_3819())
+            &&"ORIGINS-Private-Rehearsal".equals(p.field_16820)&&s.method_3760().method_14614();
+    }
+}

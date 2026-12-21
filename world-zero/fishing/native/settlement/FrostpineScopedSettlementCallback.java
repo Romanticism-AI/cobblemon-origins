@@ -135,7 +135,10 @@ final class FrostpineScopedSettlementCallback implements UseItemCallback {
                 if(encounterHost==null) prepared.consume(result.token());
                 else prepared.offer(result.token(),handoff,gateway(frame));
             }
-            return result.cancelVanilla()?class_1271.method_22431(stack):pass;
+            // A legally admitted managed READY float must never pay Vanilla fish merely because
+            // a prior native specimen is still present after restart or placement is refused.
+            // The historical provider retains its original behavior.
+            return result.cancelVanilla()||(spawn!=null&&spawn.pacedPolicy())?class_1271.method_22431(stack):pass;
         } finally { active=null; }
     }
 }

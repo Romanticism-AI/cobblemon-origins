@@ -89,16 +89,26 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
     PrivateAuthenticatedSessionLedger.Session verifiedWorldChange(class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object proof,int tick){
         return live(server,tick)?admission.changedWorld(player,oldWorld,newWorld,proof,tick):null;
     }
-    /** Same exact late commercial proof object plus previously joined native encrypted life. Read-only, not an input grant. */
-    public boolean latePlainBound(MinecraftServer s,CombatLifecycleEvidence proof){
-        return server!=null&&!retired&&s==server&&server.method_18854()&&proof!=null&&proof==evidence
-            &&"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9".equals(geometry)
+    private static final String ARCHIVE31="94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260";
+    private static final String ARCHIVE32="e2b46f3b9dc5d2e8dbeb7d29fe436f98dabca6c8b23387e917730ae298469913";
+    /** Read-only exact stage bound to same native evidence; 31 and 32 cannot substitute despite identical geometry. */
+    private boolean plainBound(MinecraftServer s,CombatLifecycleEvidence proof,String exactArchive){
+        return server!=null&&!retired&&s==server&&server.method_18854()&&proof!=null&&proof==evidence&&exactArchive.equals(archive)
+            &&exactArchive.equals(proof.archive())&&"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9".equals(geometry)
             &&proof.isCurrentFactory()&&proof.boundTo(server);
     }
-    public Object latePlainSession(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t){
-        if(!latePlainBound(s,proof)||!live(s,t)||w==null||p==null||h==null||p.field_13987!=h||h.method_32311()!=p
-            ||!proof.current(s,w,p,h,t))return null;
+    public boolean latePlainBound(MinecraftServer s,CombatLifecycleEvidence proof){return plainBound(s,proof,ARCHIVE31);}
+    public boolean lateWorkshopPlainBound(MinecraftServer s,CombatLifecycleEvidence proof){return plainBound(s,proof,ARCHIVE32);}
+    private Object plainSession(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t,String exactArchive){
+        if(!plainBound(s,proof,exactArchive)||!live(s,t)||w==null||p==null||h==null||p.field_13987!=h||h.method_32311()!=p||!proof.current(s,w,p,h,t))return null;
         return admission.current(s,w,p,t);
+    }
+    public Object latePlainSession(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t){return plainSession(s,proof,w,p,h,t,ARCHIVE31);}
+    public Object lateWorkshopPlainSession(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t){return plainSession(s,proof,w,p,h,t,ARCHIVE32);}
+    /** Non-secret per-real-admitted-life UUID, never minted from a packet/score or exposed outside exact 32 scope. */
+    public java.util.UUID lateWorkshopPlainSessionId(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t){
+        var current=lateWorkshopPlainSession(s,proof,w,p,h,t);
+        return current instanceof PrivateAuthenticatedSessionLedger.Session exact?exact.receiptSession():null;
     }
     NativeRootBondEligibility.PrivateAdmission admission(){return admission;}
     /** Native input gate uses the very same callback-backed admission; native party/root proof is reread inside the gate. */

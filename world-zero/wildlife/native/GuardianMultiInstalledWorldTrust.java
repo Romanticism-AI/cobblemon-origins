@@ -38,7 +38,7 @@ final class GuardianMultiInstalledWorldTrust implements GuardianMultiApprovalPro
                 ||scope==null||now==null||!MessageDigest.isEqual(mac.getBytes(StandardCharsets.US_ASCII),
                     GuardianMultiReviewReceipt.mac(key,raw).getBytes(StandardCharsets.US_ASCII)))return Optional.empty();
             var full=Arrays.stream(GuardianMultiArena.FullMap.values()).filter(v->v.scope.equals(scope)).findFirst().orElse(null);
-            if(full==null)return Optional.empty(); // room-only cannot assert complete installed-world provenance
+            if(full==null||full==GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL)return Optional.empty(); // room-only cannot assert complete installed-world provenance
             var f=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
             if(f.length!=12||!f[0].equals(FORMAT)||!f[2].equals("minecraft:overworld")||!f[3].equals(scope.mapGeometry())
                 ||!f[4].equals(scope.manifest())||!f[5].equals(full.regionInventory)||!f[6].matches("[a-f0-9]{64}")

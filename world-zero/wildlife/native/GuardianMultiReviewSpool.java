@@ -18,26 +18,40 @@ final class GuardianMultiReviewSpool {
     private final GuardianMultiArena.Scope scope;
     private final byte[] key;
     private final String keyPin;
-    private GuardianMultiReviewSpool(Path base,GuardianMultiArena.Scope scope,byte[] key,String keyPin){
-        this.base=base;this.scope=scope;this.key=key.clone();this.keyPin=keyPin;
+    private final GuardianMultiLateInstalledWorldTrust.Stage stage;
+    private GuardianMultiReviewSpool(Path base,GuardianMultiArena.Scope scope,byte[] key,String keyPin,GuardianMultiLateInstalledWorldTrust.Stage stage){
+        this.base=base;this.scope=scope;this.key=key.clone();this.keyPin=keyPin;this.stage=stage;
     }
     static GuardianMultiReviewSpool reviewedCandidateOnly(boolean explicitlyReviewed,Path base,
             GuardianMultiArena.Scope scope,byte[] key,String expectedIndependentKeyPin)throws IOException,NoSuchAlgorithmException{
-        if(!explicitlyReviewed||scope==null||(!scope.equals(GuardianMultiArena.ROOM_ONLY)&&Arrays.stream(GuardianMultiArena.FullMap.values()).noneMatch(m->m.scope.equals(scope)))
+        if(!explicitlyReviewed||scope==null||scope.equals(GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope)||(!scope.equals(GuardianMultiArena.ROOM_ONLY)&&Arrays.stream(GuardianMultiArena.FullMap.values()).noneMatch(m->m.scope.equals(scope)))
             ||key==null||key.length<32||expectedIndependentKeyPin==null
             ||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(expectedIndependentKeyPin))
             throw new IOException("independently reviewed scoped receipt key required");
         var d=attrs(base);
         if(!base.isAbsolute()||!base.equals(base.toRealPath())||!d.isDirectory()||d.fileKey()==null
             ||!d.permissions().equals(PosixFilePermissions.fromString("rwx------")))throw new IOException("canonical private directory required");
-        return new GuardianMultiReviewSpool(base,scope,key,expectedIndependentKeyPin);
+        return new GuardianMultiReviewSpool(base,scope,key,expectedIndependentKeyPin,null);
     }
+    static GuardianMultiReviewSpool reviewedLateCandidateOnly(boolean explicitlyReviewed,Path base,
+            GuardianMultiArena.Scope scope,GuardianMultiLateInstalledWorldTrust.Stage stage,byte[] key,String expectedIndependentKeyPin)throws IOException,NoSuchAlgorithmException{
+        if(!explicitlyReviewed||!GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope.equals(scope)||stage==null||
+            key==null||key.length<32||expectedIndependentKeyPin==null||
+            !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(expectedIndependentKeyPin))
+            throw new IOException("independent late stage review key and exact packset scope required");
+        var d=attrs(base);
+        if(!base.isAbsolute()||!base.equals(base.toRealPath())||!d.isDirectory()||d.fileKey()==null||
+            !d.permissions().equals(PosixFilePermissions.fromString("rwx------")))throw new IOException("canonical private directory required");
+        return new GuardianMultiReviewSpool(base,scope,key,expectedIndependentKeyPin,stage);
+    }
+    GuardianMultiLateInstalledWorldTrust.Stage stage(){return stage;}
     GuardianMultiArena.Scope scope(){return scope;}
     String keyPin(){return keyPin;}
     void publish(GuardianMultiEvidence.Review review)throws IOException{
         if(review==null||!scope.equals(review.scope()))throw new IOException("wrong review map scope");
         byte[] canonical=scope.equals(GuardianMultiArena.ROOM_ONLY)?GuardianMultiReviewReceipt.canonical(review)
             :GuardianMultiReviewReceipt.canonicalFull(review,scope);
+        if(stage!=null)canonical=latePayload("ORIGINS-GUARDIAN-MULTI-LATE-STAGE-REVIEW-1",stage,canonical);
         publishExact(base,review.run(),envelope(canonical,GuardianMultiReviewReceipt.mac(key,canonical)));
     }
     /** Durable one-way run claim before registry dispatch. A process restart,
@@ -53,7 +67,14 @@ final class GuardianMultiReviewSpool {
             r.support().entity().method_5667().toString(),r.support().pokemon().getUuid().toString(),
             Long.toString(r.expires().getEpochSecond()),Long.toString(java.time.Instant.now().getEpochSecond()),
             Long.toString(r.world().method_8510())).getBytes(StandardCharsets.US_ASCII);
+        if(stage!=null)data=latePayload("ORIGINS-GUARDIAN-MULTI-LATE-STAGE-DISPATCH-1",stage,data);
         return claimExact(base,r.run(),envelope(data,GuardianMultiReviewReceipt.mac(key,data)));
+    }
+    static byte[] latePayload(String header,GuardianMultiLateInstalledWorldTrust.Stage stage,byte[] data)throws IOException{
+        if(stage==null||data==null||data.length==0||!Set.of("ORIGINS-GUARDIAN-MULTI-LATE-STAGE-REVIEW-1",
+            "ORIGINS-GUARDIAN-MULTI-LATE-STAGE-DISPATCH-1").contains(header))throw new IOException("explicit stage domain");
+        var h=(String.join("\n",header,stage.code,stage.archive,stage.packset)+"\n").getBytes(StandardCharsets.US_ASCII);
+        var out=Arrays.copyOf(h,h.length+data.length);System.arraycopy(data,0,out,h.length,data.length);return out;
     }
     static byte[] envelope(byte[] canonical,String mac)throws IOException{
         if(canonical==null||canonical.length<1||canonical.length>4096||mac==null||!mac.matches("[a-f0-9]{64}"))
@@ -69,12 +90,14 @@ final class GuardianMultiReviewSpool {
     static boolean claimExact(Path base,String run,byte[] raw)throws IOException{return publishNamed(base,run,raw,false,"guardian-multi-");}
     /** Scenario and canonical share a single run-burn namespace, but
      * scenario review files never use the canonical inbox prefix. */
-    boolean claimScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{
-        if(!scope.equals(exact))throw new IOException("wrong original spool scope");
+    boolean claimScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{return claimScenario(exact,null,run,raw);}
+    boolean claimScenario(GuardianMultiArena.Scope exact,GuardianMultiLateInstalledWorldTrust.Stage expected,String run,byte[] raw)throws IOException{
+        if(!scope.equals(exact)||stage!=expected)throw new IOException("wrong original spool scope or stage packset");
         return claimExact(base,run,raw);
     }
-    void publishScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{
-        if(!scope.equals(exact))throw new IOException("wrong original spool scope");
+    void publishScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{publishScenario(exact,null,run,raw);}
+    void publishScenario(GuardianMultiArena.Scope exact,GuardianMultiLateInstalledWorldTrust.Stage expected,String run,byte[] raw)throws IOException{
+        if(!scope.equals(exact)||stage!=expected)throw new IOException("wrong original spool scope or stage packset");
         publishScenarioExact(base,run,raw);
     }
     static void publishScenarioExact(Path base,String run,byte[] raw)throws IOException{

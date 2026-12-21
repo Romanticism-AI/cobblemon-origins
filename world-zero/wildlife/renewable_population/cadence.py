@@ -13,7 +13,7 @@ import json,os,re,sqlite3,stat,threading
 
 POLICY_SHA='2cad6d3872ce3c7d3f661bef9149b0d6cd4a4bfa136c8615d71c1970d10de1d4'
 ARCHIVE='31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9'
-NAME='renewable-population-cadence.v1.sqlite'
+NAME='renewable-population-cadence.v2.sqlite'
 MAX_TICK=(1<<63)-100_000
 HELD=('PENDING','BOUND','TERMINAL','FENCED')
 class Refused(RuntimeError):pass
@@ -86,6 +86,8 @@ CREATE UNIQUE INDEX one_active_actor ON slots(actor) WHERE engage IS NOT NULL;
 CREATE UNIQUE INDEX one_active_session ON slots(session) WHERE engage IS NOT NULL;
 CREATE TABLE generations(slot TEXT NOT NULL REFERENCES slots(slot),generation INTEGER NOT NULL,entity TEXT NOT NULL,pokemon TEXT NOT NULL,
  planned_tick INTEGER NOT NULL,phase TEXT NOT NULL,insert_serial TEXT UNIQUE,terminal_serial TEXT UNIQUE,retire_serial TEXT UNIQUE,
+ terminal_kind TEXT,terminal_tick INTEGER,terminal_actor TEXT,terminal_session TEXT,terminal_battle TEXT,terminal_context TEXT,
+ retire_saved_tick INTEGER,retired_tick INTEGER,
  PRIMARY KEY(slot,generation));
 CREATE TABLE aliases(alias TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,
  FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
@@ -113,7 +115,7 @@ class RenewablePopulation:
             self.db.execute('PRAGMA foreign_keys=ON');self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=FULL')
             after=self.path.lstat();parent=self.base.stat()
             require((after.st_dev,after.st_ino)==(st.st_dev,st.st_ino) and (parent.st_dev,parent.st_ino)==(before.st_dev,before.st_ino),'namespace replaced')
-            expected={**self.scope_fields,'schema':'renewable-v1'}
+            expected={**self.scope_fields,'schema':'renewable-v2'}
             if fresh:
                 self.db.executescript(_SCHEMA)
                 with self._tx() as tx:
@@ -249,7 +251,7 @@ class RenewablePopulation:
             try:tx.execute('INSERT INTO battles VALUES(?,?,?,?,?)',(b,slot,generation,a,native_tick))
             except sqlite3.IntegrityError as e:raise Conflict('battle identity already used') from e
             tx.execute("UPDATE slots SET engage='BATTLE',battle=?,engage_until=NULL WHERE slot=?",(b,slot))
-    def release_engagement(self,slot,generation,entity,pokemon,actor,session,now,reason,opaque):
+    def release_engagement(self,slot,generation,entity,pokemon,actor,session,now,reason,opaque,*,event_tick=None):
         a,s=_uuid(actor),_uuid(session)
         require(reason in ('EXPIRED_IDLE','DISCONNECTED_IDLE','NATIVE_BATTLE_ABORT_SURVIVED','NATIVE_BATTLE_ENDED_SURVIVED'),'not a nonterminal native release')
         with self._tx() as tx:
@@ -257,8 +259,14 @@ class RenewablePopulation:
             require(r['state']=='BOUND' and r['actor']==a and r['session']==s,'wrong engagement owner')
             if reason in ('EXPIRED_IDLE','DISCONNECTED_IDLE'):
                 require(r['engage']=='RESERVED' and (reason!='EXPIRED_IDLE' or now>=r['engage_until']),'cannot treat live battle/disconnect as terminal')
-            else:require(r['engage']=='BATTLE','no actual native battle to close')
-            ack=self._receipt('NATIVE_ORIGINAL_STILL_ALIVE_IDLE',self._context(r,now,actor=a,session=s,battle=r['battle'],reason=reason),opaque)
+            else:
+                require(r['engage']=='BATTLE','no actual native battle to close')
+                _tick(event_tick)
+                begin=tx.execute('SELECT started_tick FROM battles WHERE battle=? AND slot=? AND generation=?',(r['battle'],slot,generation)).fetchone()
+                require(begin is not None and begin[0]<=event_tick<now<=event_tick+40,'actual native end and subsequent bounded alive/idle readback required')
+            fields=self._context(r,now,actor=a,session=s,battle=r['battle'],reason=reason)
+            if reason.startswith('NATIVE_BATTLE_'):fields['event_tick']=event_tick
+            ack=self._receipt('NATIVE_ORIGINAL_STILL_ALIVE_IDLE',fields,opaque)
             self._spend(tx,ack,'NATIVE_ORIGINAL_STILL_ALIVE_IDLE')
             tx.execute('UPDATE slots SET engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL WHERE slot=?',(slot,))
     def record_terminal(self,slot,generation,entity,pokemon,now,event_tick,reason,opaque,*,actor=None,session=None,battle=None):
@@ -277,9 +285,13 @@ class RenewablePopulation:
                     require(begin is not None and event_tick>=begin[0],'terminal predates exact native battle start')
                 elif reason=='NATIVE_DIRECT_DEFEAT':require(r['engage']=='RESERVED' and b is None and r['engage_until']-60<=event_tick<r['engage_until'],'wrong direct native terminal')
                 else:require(r['engage'] in ('RESERVED','BATTLE') and b==r['battle'] and (r['engage']=='BATTLE' or r['engage_until']-60<=event_tick<r['engage_until']),'wrong capture engagement')
-            ack=self._receipt('EXACT_NATIVE_TERMINAL',self._context(r,now,event_tick=event_tick,reason=reason,actor=a,session=s,battle=b),opaque)
+            fields=self._context(r,now,event_tick=event_tick,reason=reason,actor=a,session=s,battle=b)
+            ack=self._receipt('EXACT_NATIVE_TERMINAL',fields,opaque)
             self._spend(tx,ack,'EXACT_NATIVE_TERMINAL')
-            tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=? WHERE slot=? AND generation=?",(ack.serial,slot,generation))
+            # Immutable terminal owner/battle/payload survives later cooldown and next generation.
+            result=tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=?,terminal_kind=?,terminal_tick=?,terminal_actor=?,terminal_session=?,terminal_battle=?,terminal_context=? WHERE slot=? AND generation=? AND phase='BOUND' AND terminal_serial IS NULL",
+                (ack.serial,reason,event_tick,a,s,b,json.dumps(fields,sort_keys=True,separators=(',',':')),slot,generation))
+            require(result.rowcount==1,'terminal generation already recorded')
             tx.execute("UPDATE slots SET state='TERMINAL',terminal_kind=?,terminal_tick=?,terminal_serial=? WHERE slot=?",(reason,event_tick,ack.serial,slot))
     def confirm_saved_absence(self,slot,generation,entity,pokemon,now,saved_tick,opaque):
         _tick(saved_tick)
@@ -291,7 +303,7 @@ class RenewablePopulation:
             ack=self._receipt('NATIVE_TERMINAL_SAVE_ABSENCE',self._context(r,now,saved_tick=saved_tick,reason=r['terminal_kind'],terminal_serial=r['terminal_serial']),opaque)
             self._spend(tx,ack,'NATIVE_TERMINAL_SAVE_ABSENCE')
             due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
-            tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=? WHERE slot=? AND generation=?",(ack.serial,slot,generation))
+            tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation))
             tx.execute("""UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,
                 engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?""",(due,slot))
             return due

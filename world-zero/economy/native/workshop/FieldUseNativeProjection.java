@@ -28,6 +28,7 @@ final class FieldUseNativeProjection{
   if(p==null||!WorkshopNativeProjection.uuid(p.owner)||!WorkshopNativeProjection.uuid(p.nonce)||p.selected<0||p.selected>8||p.grade<1||p.grade>3||p.before.size()!=41||p.after.size()!=41||p.tick<0||p.tick>Long.MAX_VALUE-100||!WorkshopNativeProjection.hash(p.beforeSha)||!WorkshopNativeProjection.hash(p.afterSha))return false;
   return switch(p.key){
    case "frostiron_brace"->!p.residual&&p.effectTicks==0&&p.wearBefore>=0&&p.wearBefore<=12-(2+p.grade*2)&&p.wearAfter==p.wearBefore+2+p.grade*2&&WorkshopNativeProjection.hash(p.mainDigest);
+   case "stormfern_wrap"->!p.residual&&p.effectTicks==0&&p.wearBefore>=0&&p.wearBefore<=12-(6+p.grade*2)&&p.wearAfter==p.wearBefore+6+p.grade*2&&WorkshopNativeProjection.hash(p.mainDigest);
    case "cistern_fitting"->p.effectTicks==0&&WorkshopNativeProjection.hash(p.mainDigest)&&(p.residual?p.grade>=2&&p.wearBefore>=1&&p.wearBefore<=2&&p.wearAfter==12:p.wearBefore>=0&&p.wearBefore<=(p.grade==1?2:0)&&p.wearAfter==p.wearBefore+(p.grade==1?10:12));
    case "reedlock_poultice"->!p.residual&&p.wearBefore==-1&&p.wearAfter==-1&&p.mainDigest==null&&p.effectTicks==20*(2+p.grade);
    default->false;
@@ -40,6 +41,7 @@ final class FieldUseNativeProjection{
    if(!(tag instanceof class_2487 root))return false;
    var comp=root.method_10562("components");var custom=comp.method_10562("minecraft:custom_data");int model=comp.method_10550("minecraft:custom_model_data");String id=root.method_10558("id");
    if(key.equals("frostiron_brace")){var data=custom.method_10562("stillwing");return id.equals("minecraft:wooden_axe")&&model==423210&&data.method_10573("tool",1)&&data.method_10550("tool")==1;}
+   if(key.equals("stormfern_wrap")){var data=custom.method_10562("origins_realm_harvest");return id.equals("minecraft:shears")&&model==423230&&data.method_10573("tool",1)&&data.method_10550("tool")==1&&data.method_10573("realm",3)&&data.method_10550("realm")==2&&data.method_10573("tier",3)&&data.method_10550("tier")==1;}
    if(key.equals("cistern_fitting")){var data=custom.method_10562("origins_realm_harvest");return id.equals("minecraft:wooden_pickaxe")&&model==423232&&data.method_10573("tool",1)&&data.method_10550("tool")==1&&data.method_10573("realm",3)&&data.method_10550("realm")==3&&data.method_10573("tier",3)&&data.method_10550("tier")==1;}
    return false;
   }catch(RuntimeException|LinkageError refused){return false;}
@@ -55,7 +57,8 @@ final class FieldUseNativeProjection{
  boolean commit(class_3218 world,class_3222 player,Plan p){
   if(host==null||world==null||player==null||!valid(p))return false;boolean started=false;
   try{
-   var server=world.method_8503();if(p.residual&&(!WorkshopAdmission.exactCourt(world,WorkshopAdmission.Realm.MOLTRES)||!WorkshopAdmission.near(WorkshopAdmission.Realm.MOLTRES,player.method_23317(),player.method_23318(),player.method_23321())))return false;
+   var server=world.method_8503();if("stormfern_wrap".equals(p.key)&&(!WorkshopAdmission.exactCourt(world,WorkshopAdmission.Realm.ZAPDOS)||!FieldUseAdmission.stormfernServiceNear(player.method_23317(),player.method_23318(),player.method_23321())))return false;
+   if(p.residual&&(!WorkshopAdmission.exactCourt(world,WorkshopAdmission.Realm.MOLTRES)||!WorkshopAdmission.near(WorkshopAdmission.Realm.MOLTRES,player.method_23317(),player.method_23318(),player.method_23321())))return false;
    if(!server.method_18854()||player.method_37908()!=world||!p.owner.equals(player.method_5667())||server.method_3760().method_14602(p.owner)!=player||!host.sealedStarted(world,player,p))return false;
    var inv=player.method_31548();if(inv.field_7545!=p.selected)return false;var original=new class_1799[41];for(int i=0;i<41;i++)original[i]=inv.method_5438(i);
    var after=project(p,original,world.method_30349(),player.method_6059(class_1294.field_5904));if(after==null||!host.sealedStarted(world,player,p))return false;

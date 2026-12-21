@@ -1,0 +1,14 @@
+{
+  "intermediaryClassBytes": {
+    "net.minecraft.server.MinecraftServer": "b5aa6e85cebdfecdfcf658290d45b62491d78a487d4998c96fc183bc2f681815",
+    "net.minecraft.class_3218": "039a94e72b1b0b7276bef0643023244197b8fc9c6f648e4cf3a1d3bd49c88230",
+    "net.minecraft.class_5579": "64867b7231825ada45d89edea65ed491f0319546e470425dd33bbf3899a7419b",
+    "net.minecraft.class_5565": "8f7b7509bfda5f7c7f1e1cbbfbfb79488aea4ccff7ced3228e51b995b97b9e85",
+    "net.minecraft.class_9172": "9d3cb00a4ef483f09609a20f7e34609520c0c48b2af70006549861112f677162"
+  },
+  "passiveActualNativeFlush": true,
+  "ordinarySaveNotFlush": true,
+  "storageWriteFailureCanBeLogged": true,
+  "flushAloneIsNotAbsence": true,
+  "live": false
+}

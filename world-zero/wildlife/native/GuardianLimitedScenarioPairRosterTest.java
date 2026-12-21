@@ -20,6 +20,10 @@ final class GuardianLimitedScenarioPairRosterTest {
         need(!GuardianLimitedScenarioPairRoster.genuineSeparateScope(GuardianMultiArena.ROOM_ONLY),"historical room scope refused");
         need(!GuardianLimitedScenarioPairRoster.genuineSeparateScope(new GuardianMultiArena.Scope("31db"+"0".repeat(60),
             GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS.scope.manifest())),"late map not automatically approved");
+        for(var stage:GuardianMultiLateInstalledWorldTrust.Stage.values()){
+            need(GuardianLimitedScenarioPairRoster.scopeForStage(GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope,stage),"explicit late stage scope");
+            need(!GuardianLimitedScenarioPairRoster.scopeForStage(GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS.scope,stage),"late cannot reuse old world");
+        }
         var old=List.of(new GuardianMagikarpScenarioAffordance.Stamp(0,"tackle",30,35,0),new GuardianMagikarpScenarioAffordance.Stamp(2,"growl",40,40,0));
         need(GuardianMagikarpScenarioAffordance.stockShape(old,old,false),"ordinary partner exact natural stock");
         var spent=List.of(new GuardianMagikarpScenarioAffordance.Stamp(0,"tackle",20,35,0),old.get(1));

@@ -19,7 +19,7 @@ CLASSES={
  'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
  'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
- 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust',
+ 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust',
 }
 GEOMETRY={
  'guardian_multi_arenas.json':'12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a',
@@ -27,6 +27,11 @@ GEOMETRY={
  'guardian_multi_arenas-full-v3.json':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
  'guardian_multi_arenas-full-v3-physical.json':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e',
  'guardian_multi_arenas-full-v3-physical-starters.json':'c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be',
+ 'guardian_multi_arenas-full-v3-physical-commercial.json':'b515211652299da31559c42dbac8a1289426c5bf21406cc421f54c683a13df1b',
+}
+STAGE_PACKSET={
+ '31db-stage31-packset-preflight.json':'37f1216218834065caac7540c9370413df6ddbf91f6acbd0a1d9d487591016f3',
+ '31db-stage32-packset-preflight.json':'b339064d260ac8c82e20cc78676d0cd14c1e145114230ab2429959208abaa6d3',
 }
 def sha(b):return sha256(b).hexdigest()
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':')).encode()+b'\n'
@@ -56,13 +61,21 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     source_pins['encounters/build_guardian_multi_review_library.py']=sha(Path(__file__).read_bytes())
     source_pins['fishing/native/settlement/compile_rebuilt_reference.py']=sha((ROOT/'fishing/native/settlement/compile_rebuilt_reference.py').read_bytes())
     source_pins['generated:GuardianLoadoutSpec.java']=sha(generated.read_bytes())
+    source_pins['wildlife/native/late_guardian_stage_review_reader.py']=sha((ROOT/'wildlife/native/late_guardian_stage_review_reader.py').read_bytes())
+    for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py'):
+        source_pins['encounters/native_pair/'+name]=sha((ROOT/'encounters/native_pair'/name).read_bytes())
+
     geometry_pins={}
     for file,expected in sorted(GEOMETRY.items()):
         p=ROOT/'encounters/native_pair'/file;raw=p.read_bytes()
         need(sha(raw)==expected,'wrong independent geometry manifest '+file)
         name='origins-review/geometry/'+file;out[name]=raw;geometry_pins[name]=expected
+    stage_pins={}
+    for name,expected in sorted(STAGE_PACKSET.items()):
+        raw=(ROOT/'encounters/native_pair'/name).read_bytes();need(sha(raw)==expected,'wrong separate stage packset manifest')
+        member='origins-review/stage-packset/'+name;out[member]=raw;stage_pins[member]=expected
     proof=dict(schema='origins/guardian-multi-dormant-native-library/1',java=21,
-        sourceRoot='world-zero',sourceSha256=source_pins,classesSha256=class_pins,geometrySha256=geometry_pins,
+        sourceRoot='world-zero',sourceSha256=source_pins,classesSha256=class_pins,geometrySha256=geometry_pins,stagePacksetSha256=stage_pins,
         canonicalCatalogSha256=sha(catalog.read_bytes()),nativeInputsSha256={k:inputs[k] for k in ('mojang','cobblemon','loader','intermediary')},
         kotlinStdlibSha256=kotlin,compiledWith=dict(compiler=compiler,source=21,target=21,options=['-proc:none','-Werror','-Xlint:all,-classfile']),
         reviewLibraryOnly=True,nativeRegistered=False,mixinRegistered=False,defaultKeys=False,
@@ -87,14 +100,15 @@ def verify_archive(path):
         for flag in ('nativeRegistered','mixinRegistered','defaultKeys','actualNativeBattle','actualClientAuthentication','productionApproval'):
             need(proof[flag] is False,'non-dormant archive flag')
         need(proof['reviewLibraryOnly'] is True,'review-only scope')
-        class_names=set(proof['classesSha256']);geometry=set(proof['geometrySha256'])
-        need(set(names)==class_names|geometry|{PROOF,MANIFEST},'unlisted archive member')
+        class_names=set(proof['classesSha256']);geometry=set(proof['geometrySha256']);stages=set(proof['stagePacksetSha256'])
+        need(set(names)==class_names|geometry|stages|{PROOF,MANIFEST},'unlisted archive member')
         need({n.removeprefix(PACKAGE).split('$',1)[0].removesuffix('.class') for n in class_names}==CLASSES,
              'wrong production class allowlist')
         need(all(n.startswith(PACKAGE) and n.endswith('.class') and
                  not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in class_names),'test or entrypoint class included')
         need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in GEOMETRY.items()},'wrong map review pins')
-        for n,digest in {**proof['classesSha256'],**proof['geometrySha256']}.items():need(sha(z.read(n))==digest,'changed entry '+n)
+        need(proof['stagePacksetSha256']=={'origins-review/stage-packset/'+k:v for k,v in STAGE_PACKSET.items()},'wrong late stage packset pins')
+        for n,digest in {**proof['classesSha256'],**proof['geometrySha256'],**proof['stagePacksetSha256']}.items():need(sha(z.read(n))==digest,'changed entry '+n)
         need(all(info.date_time==(1980,1,1,0,0,0) and info.compress_type==ZIP_DEFLATED for info in z.infolist()),'nondeterministic archive metadata')
     return proof
 

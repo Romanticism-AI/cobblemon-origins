@@ -197,6 +197,8 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiFullMapArenaTest.java'),
                         str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
                         str(native/'GuardianReedglassSoloRoster.java'),str(native/'GuardianReedglassSoloDispatch.java'),str(native/'GuardianReedglassSoloRosterTest.java'),
+                        str(native/'GuardianReedglassLimitedScenarioDispatch.java'),str(native/'GuardianReedglassLimitedScenarioDispatchTest.java'),
+                        str(native/'GuardianReedglassLateScopeTest.java'),
                         str(native/'GuardianMagikarpScenarioAffordance.java'),str(native/'GuardianMagikarpScenarioAffordanceTest.java'),
                         str(native/'GuardianLimitedRootScenarioAffordance.java'),str(native/'GuardianLimitedRootScenarioAffordanceTest.java'),
                         str(native/'GuardianLimitedScenarioPairRoster.java'),str(native/'GuardianLimitedScenarioPairRosterTest.java'),
@@ -209,6 +211,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
                         str(native/'GuardianMultiApprovalProvider.java'),str(native/'GuardianMultiApprovalProviderTest.java'),
                         str(native/'GuardianMultiInstalledWorldTrust.java'),str(native/'GuardianMultiInstalledWorldTrustTest.java'),
+                        str(native/'GuardianMultiLateInstalledWorldTrust.java'),str(native/'GuardianMultiLateInstalledWorldTrustTest.java'),
                         *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
@@ -255,6 +258,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             'origins.nativeproof.GuardianReedglassSoloRosterTest',str(reedglass/'reedglass-canonical-solo-02c.json')],text=True,timeout=15)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassLimitedScenarioDispatchTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianEvidenceTest'],text=True,timeout=10)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
@@ -284,15 +290,41 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
 
 
         source=ROOT/'encounters/native_pair'
-        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
-            'origins.nativeproof.GuardianMultiFullMapArenaTest',str(source/'guardian_multi_arenas.json'),
+        full_args=[str(source/'guardian_multi_arenas.json'),
             str(source/'guardian_multi_arenas-full-v1.json'),str(source/'guardian_multi_arenas-full-v3.json'),
-            str(source/'guardian_multi_arenas-full-v3-physical.json'),
-            str(source/'guardian_multi_arenas-full-v3-physical-starters.json')],
-            text=True,timeout=10)
+            str(source/'guardian_multi_arenas-full-v3-physical.json'),str(source/'guardian_multi_arenas-full-v3-physical-starters.json'),
+            str(source/'guardian_multi_arenas-full-v3-physical-commercial.json')]
+        raw_maps=[os.getenv(k) for k in ('ORIGINS_SYMMETRIC_FULL_V1','ORIGINS_SYMMETRIC_FULL_V3','ORIGINS_SYMMETRIC_FULL_V3_PHYSICAL',
+                      'ORIGINS_SYMMETRIC_FULL_V3_STARTERS','ORIGINS_SYMMETRIC_FULL_31DB')]
+        if all(raw_maps):full_args+=raw_maps
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiFullMapArenaTest',*full_args],text=True,timeout=25)
         print(result.strip())
         subprocess.run([sys.executable,str(source/'test_guardian_multi_full_map.py')],check=True,timeout=10)
         subprocess.run([sys.executable,str(source/'test_guardian_world_installation.py')],check=True,timeout=90)
+        subprocess.run([sys.executable,str(source/'test_31db_existing_scenario_witnesses.py')],check=True,timeout=20)
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassLateScopeTest',str(source/'reedglass-canonical-solo-02c.json'),str(source/'reedglass-canonical-solo-31db.json'),
+            str(source/'reedglass-optional-pair-02c.json'),str(source/'reedglass-optional-pair-31db.json')],text=True,timeout=10)
+        print(result.strip())
+        map02=os.environ.get('ORIGINS_MAP02C_COMPARE');map31=os.environ.get('ORIGINS_MAP31DB_COMPARE')
+        if map02 and map31:
+            for mode,name in (('eight','guardian_multi_arenas-full-v3-physical-commercial.json'),('reedglass-solo','reedglass-canonical-solo-31db.json'),('reedglass-optional','reedglass-optional-pair-31db.json')):
+                checked=w/('late-'+name)
+                subprocess.run([sys.executable,str(source/'build_31db_separate_guardian_scope.py'),'--base',map02,'--later',map31,
+                    '--scope',mode,'--out',str(checked)],check=True,timeout=20)
+                if checked.read_bytes()!=(source/name).read_bytes():raise ValueError('changed separate current 31db scope '+name)
+
+        subprocess.run([sys.executable,str(source/'test_31db_stage_packset_installation.py')],check=True,timeout=40)
+        subprocess.run([sys.executable,str(native/'test_late_guardian_stage_review_reader.py')],check=True,timeout=15)
+        subprocess.run([sys.executable,str(native/'test_limited_solo_review_reader.py')],check=True,timeout=15)
+        late_args=[str(source/'31db-stage31-packset-preflight.json'),str(source/'31db-stage32-packset-preflight.json')]
+        archives=[os.getenv('ORIGINS_LATE_STAGE31'),os.getenv('ORIGINS_LATE_STAGE32')]
+        if all(archives):late_args+=archives
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiLateInstalledWorldTrustTest',*late_args],text=True,timeout=30)
+        print(result.strip())
+
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiSessionTest'],text=True,timeout=10)
         print(result.strip())

@@ -20,6 +20,10 @@ final class GuardianMultiInstalledWorldTrustTest {
                     scope.mapGeometry(),scope.manifest(),map.regionInventory,sha(b(root.toString())),
                     String.valueOf(Files.getAttribute(root,"unix:dev")),String.valueOf(Files.getAttribute(root,"unix:ino")),
                     "100","200","preflight-byte-exact-private-world");
+                if(map==GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL){
+                    if(GuardianMultiInstalledWorldTrust.verify(key,b(raw),GuardianMultiReviewReceipt.mac(key,b(raw)),scope,now).isPresent())throw new AssertionError("31db cannot use geometry-only v1 installation");
+                    continue;
+                }
                 var receipt=GuardianMultiInstalledWorldTrust.verify(key,b(raw),GuardianMultiReviewReceipt.mac(key,b(raw)),scope,now).orElseThrow();
                 if(!GuardianMultiInstalledWorldTrust.rootMatches(root,receipt)||GuardianMultiInstalledWorldTrust.rootMatches(other,receipt))
                     throw new AssertionError("exact root identity");

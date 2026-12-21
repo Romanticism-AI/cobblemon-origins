@@ -99,12 +99,16 @@ public final class PrivateCombatInputSchedulerTest{
             &&ventGate.dispatch(vcue,croa,vent,Phase.FINISH,309)==State.CONSUMED&&vh.cancel==0);
         for(var skill:new Skill[]{Skill.DRAIN_PUNCH,Skill.LOW_SWEEP,Skill.DRIFTLINE,Skill.RETURN_LANE,Skill.GALE_PECK,Skill.CLOSING_PASS,
                 Skill.FOG_LENS,Skill.GASTLY_NIGHT_SHADE,Skill.FOGFOLD,Skill.CLING_THREAD,Skill.VOLT_TAP,Skill.LILY_FLOAT,Skill.LEAF_RILL,
-                Skill.POND_RETURN,Skill.MACHOP_FOCUS,Skill.MACHOP_LOW_KICK,Skill.GUARDBREAKER,Skill.POLAR_PIN,Skill.MAGNEMITE_THUNDER_SHOCK,Skill.FLUX_BRIDGE,Skill.COTTON_SPORE,Skill.WOOL_DRESSING}){
+                Skill.POND_RETURN,Skill.MACHOP_FOCUS,Skill.MACHOP_LOW_KICK,Skill.GUARDBREAKER,Skill.POLAR_PIN,Skill.MAGNEMITE_THUNDER_SHOCK,Skill.FLUX_BRIDGE,Skill.COTTON_SPORE,Skill.WOOL_DRESSING,Skill.NIGHT_POWDER,Skill.ODDISH_ABSORB,Skill.ACID_VEIL,Skill.SPARK_SHOT,Skill.PICHU_NUZZLE,Skill.SHORTOUT,Skill.RIOLU_FORCE_PALM,Skill.VACUUM_WAVE,Skill.AURA_HAMMER,Skill.FEATHER_RUSH,Skill.POWER_TRIP,Skill.FEATHER_STAKE,Skill.ROWLET_LEAF_DART,Skill.FAN_OF_LEAVES,Skill.RETURN_QUILL,Skill.COUNTER_CUT,Skill.CARVE_ARC}){
             var gate=new PrivateCombatInputScheduler(true);var view=scope(skill);var request=req(skill);var handler=new Sink(skill);handler.last=Effect.CONSUMED;
             var cast=gate.stage(view,request,handler,400).cue();ok(gate.dispatch(cast,view,request,Phase.START,400)==State.STARTED
                 &&gate.dispatch(cast,view,request,Phase.FINISH,400+skill.windup)==State.CONSUMED&&handler.cancel==0);
             ok(gate.stage(view,req(skill),new Sink(skill),401+skill.windup).state()==State.STAGED);
         }
+        var rook=new PrivateCombatInputScheduler(true);var rookScope=scope(Skill.ROOKIDEE_PECK);var peck=req(Skill.ROOKIDEE_PECK);var peckHandler=new Sink(Skill.ROOKIDEE_PECK);peckHandler.first=Effect.CONSUMED;
+        var peckCue=rook.stage(rookScope,peck,peckHandler,480).cue();ok(rook.dispatch(peckCue,rookScope,peck,Phase.START,480)==State.CONSUMED&&peckHandler.cancel==0&&rook.dispatch(peckCue,rookScope,peck,Phase.START,480)==State.REPLAY);
+        var mantis=new PrivateCombatInputScheduler(true);var cutScope=scope(Skill.CROSS_CUT);var cut=req(Skill.CROSS_CUT);var cutHandler=new Sink(Skill.CROSS_CUT);cutHandler.first=Effect.CONSUMED;
+        var cutCue=mantis.stage(cutScope,cut,cutHandler,490).cue();ok(mantis.dispatch(cutCue,cutScope,cut,Phase.START,490)==State.CONSUMED&&cutHandler.cancel==0&&mantis.dispatch(cutCue,cutScope,cut,Phase.START,490)==State.REPLAY);
         for(var skill:new Skill[]{Skill.LEAF_RILL,Skill.GUARDBREAKER}){
             var gate=new PrivateCombatInputScheduler(true);var view=scope(skill);var request=req(skill);var handler=new Sink(skill);handler.last=Effect.CLOSED_POLICY;
             var cast=gate.stage(view,request,handler,500).cue();ok(gate.dispatch(cast,view,request,Phase.START,500)==State.STARTED

@@ -15,17 +15,24 @@ final class GuardianLimitedScenarioPairRoster {
     record Choice(GuardianLimitedRootScenarioAffordance host,GuardianLimitedRootScenarioAffordance.Prepared prepared){}
     record PlayerCopy(GuardianMultiRoster.Lead lead,Choice limited,GuardianMagikarpScenarioAffordance.StockCopy stock,PlayerBattleActor actor){}
     record ScenarioPlan(GuardianMultiEvidence.Reservation reservation,GuardianMultiArena.Scope scope,UUID deployment,
-                        BattleFormat format,BattleSide humans,BattleSide wilds,PlayerCopy first,PlayerCopy second){}
+                        GuardianMultiLateInstalledWorldTrust.Stage stage,BattleFormat format,BattleSide humans,BattleSide wilds,PlayerCopy first,PlayerCopy second){}
     private final GuardianMultiSeatAuthority authority;
     private final GuardianMultiArena arena;
-    private final GuardianMultiInstalledWorldTrust trust;
+    private final GuardianMultiApprovalProvider.WorldTrust trust;
+    private final GuardianMultiLateInstalledWorldTrust.Stage stage;
     private final UUID deployment;
     private boolean consumed;
     private ScenarioPlan plan;
     GuardianLimitedScenarioPairRoster(GuardianMultiSeatAuthority a,GuardianMultiArena arena,GuardianMultiInstalledWorldTrust trust,UUID deployment){
-        this.authority=Objects.requireNonNull(a);this.arena=Objects.requireNonNull(arena);this.trust=Objects.requireNonNull(trust);this.deployment=Objects.requireNonNull(deployment);
+        this.authority=Objects.requireNonNull(a);this.arena=Objects.requireNonNull(arena);this.trust=Objects.requireNonNull(trust);this.deployment=Objects.requireNonNull(deployment);this.stage=null;
+    }
+    GuardianLimitedScenarioPairRoster(GuardianMultiSeatAuthority a,GuardianMultiArena arena,GuardianMultiLateInstalledWorldTrust trust,UUID deployment){
+        this.authority=Objects.requireNonNull(a);this.arena=Objects.requireNonNull(arena);this.trust=Objects.requireNonNull(trust);this.deployment=Objects.requireNonNull(deployment);this.stage=trust.stage();
     }
     static boolean genuineSeparateScope(GuardianMultiArena.Scope s){return GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS.scope.equals(s);}
+    static boolean scopeForStage(GuardianMultiArena.Scope s,GuardianMultiLateInstalledWorldTrust.Stage t){
+        return t==null?genuineSeparateScope(s):GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope.equals(s);
+    }
     private boolean lead(GuardianMultiEvidence.Reservation r,GuardianMultiRoster.Lead l,GuardianMultiEvidence.Seat exact){
         try{
             if(l==null||l.seat()!=exact||l.mon()==null||l.store()==null||l.mon().getEntity()!=null||
@@ -46,7 +53,7 @@ final class GuardianLimitedScenarioPairRoster {
             if(r==null||r.world()==null||r.first()==null||r.second()==null||r.first().session()==null||r.second().session()==null||
                 r.first().player()==r.second().player()||r.first().session()==r.second().session()||
                 r.expires()==null||!r.expires().isAfter(Instant.now())||!r.run().matches("[a-f0-9]{32}")||
-                !genuineSeparateScope(arena.scope())||!trust.installed(r.world(),deployment,arena.scope())||
+                !scopeForStage(arena.scope(),stage)||!trust.installed(r.world(),deployment,arena.scope())||
                 !authority.current(r)||!arena.beforeBattle(r)||!lead(r,first,r.first())||!lead(r,second,r.second())||
                 (a==null&&b==null)||a!=null&&a==b)return false;
             var profile=GuardianMultiEvidence.supportProfile(r.site());
@@ -55,8 +62,8 @@ final class GuardianLimitedScenarioPairRoster {
                 !GuardianMultiEvidence.wild(r.support(),r.world(),profile)||r.guardian().entity().isBattling()||r.support().entity().isBattling()||
                 !GuardianMultiRoster.unique(List.of(first.mon().getUuid(),second.mon().getUuid(),r.guardian().pokemon().getUuid(),r.support().pokemon().getUuid()))||
                 !GuardianMultiRoster.unique(List.of(r.first().player().method_5667(),r.second().player().method_5667(),r.guardian().entity().method_5667(),r.support().entity().method_5667())))return false;
-            return (a==null||a.host()!=null&&a.host().matchesOriginal(a.prepared(),r,first,deployment,arena.scope(),true))&&
-                (b==null||b.host()!=null&&b.host().matchesOriginal(b.prepared(),r,second,deployment,arena.scope(),true));
+            return (a==null||a.host()!=null&&a.host().matchesOriginal(a.prepared(),r,first,deployment,arena.scope(),stage,true))&&
+                (b==null||b.host()!=null&&b.host().matchesOriginal(b.prepared(),r,second,deployment,arena.scope(),stage,true));
         }catch(RuntimeException|LinkageError denied){return false;}
     }
     private static Optional<PlayerCopy> player(GuardianMultiRoster.Lead lead,Choice choice){
@@ -90,12 +97,12 @@ final class GuardianLimitedScenarioPairRoster {
             var g=new PokemonBattleActor(r.guardian().pokemon().getUuid(),new BattlePokemon(r.guardian().pokemon(),r.guardian().pokemon(),new ArrayList<>(),new ArrayList<>()),distance,new RandomBattleAI());
             var s=new PokemonBattleActor(r.support().pokemon().getUuid(),new BattlePokemon(r.support().pokemon(),r.support().pokemon(),new ArrayList<>(),new ArrayList<>()),distance,new RandomBattleAI());
             if(g.getEntity()!=r.guardian().entity()||s.getEntity()!=r.support().entity()||!ready(r,first,second,a,b))return Optional.empty();
-            plan=new ScenarioPlan(r,arena.scope(),deployment,format,new BattleSide(x.actor(),y.actor()),new BattleSide(g,s),x,y);
+            plan=new ScenarioPlan(r,arena.scope(),deployment,stage,format,new BattleSide(x.actor(),y.actor()),new BattleSide(g,s),x,y);
             return stillIsolated(plan,false)?Optional.of(plan):Optional.empty();
         }catch(RuntimeException|LinkageError denied){return Optional.empty();}
     }
     private boolean copy(PlayerCopy p,ScenarioPlan v,boolean spent){
-        return p.limited()!=null?p.limited().host().matchesOriginal(p.limited().prepared(),v.reservation(),p.lead(),deployment,v.scope(),!spent):
+        return p.limited()!=null?p.limited().host().matchesOriginal(p.limited().prepared(),v.reservation(),p.lead(),deployment,v.scope(),stage,!spent):
             GuardianMagikarpScenarioAffordance.stockStillIsolated(p.stock(),spent);
     }
     boolean dispatchReady(ScenarioPlan v){
@@ -119,7 +126,7 @@ final class GuardianLimitedScenarioPairRoster {
     }
     boolean stillIsolated(ScenarioPlan v,boolean spent){
         try{
-            if(v==null||v!=plan||!genuineSeparateScope(v.scope())||!authority.current(v.reservation())||
+            if(v==null||v!=plan||!scopeForStage(v.scope(),stage)||v.stage()!=stage||!authority.current(v.reservation())||
                 !trust.installed(v.reservation().world(),deployment,v.scope())||
                 !trust.authenticated(v.first().lead().seat().player(),v.first().lead().seat().session())||
                 !trust.authenticated(v.second().lead().seat().player(),v.second().lead().seat().session()))return false;

@@ -85,7 +85,7 @@ final class GuardianMultiNativeBridge implements AutoCloseable {
     private boolean context(){
         var w=deployment.world();return !closed&&w!=null&&w==pinnedWorld&&w.method_8503().method_18854()&&deployment.deploymentCurrent()
             &&Objects.equals(deployment.scope(),pinnedScope)&&Objects.equals(pinnedScope,spool.scope())
-            &&Objects.equals(deployment.reviewKeyPin(),spool.keyPin());
+            &&Objects.equals(deployment.reviewKeyPin(),spool.keyPin())&&Objects.equals(deployment.lateStage(),spool.stage());
     }
     /** Additional independently reviewed original party in the identical
      * installed deployment. Native events remain one subscriber set. */

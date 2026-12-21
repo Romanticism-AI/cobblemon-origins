@@ -20,29 +20,44 @@ final class MeltwaterF005Spawn {
     private static final class_2960 ID=class_2960.method_60655("cobblemon","psyduck");
     private final PrivateMeltwaterLeaseService durable;
     private final class_3218 exactWorld;
+    private static final String WET_SCOPE="8946297f5d1d348ba708e866f9e6314e3ad6fc128cba5726bc8bdd486bbee994";
+    interface TerminalAuthority {
+        boolean independentlySettledTerminal(class_3218 world,PokemonEntity entity,UUID exact);
+        default boolean verifiedWetScope(class_3218 world,String digest){return false;}
+        // Memory-only, independently durable opportunity seal; after restart an unresolved
+        // old spawn attempt is never inferred finished from an unloaded/absent entity.
+        default boolean noUnsettledPriorAttempt(class_3218 world,String digest,long worldTick){return false;}
+    }
+    private final MeltwaterSpawnPace pace;
+    private final TerminalAuthority terminals;
     // One outstanding encounter per provider lifetime. Local query also rejects an existing
     // specimen from a prior runtime. No queue, callback, kill/drop, or respawn mechanism.
     private volatile UUID retained;
     private boolean inserting;
     private boolean burned;
-    private MeltwaterF005Spawn(PrivateMeltwaterLeaseService durable,class_3218 world) {
-        this.durable=durable; this.exactWorld=world;
+    private MeltwaterF005Spawn(PrivateMeltwaterLeaseService durable,class_3218 world,TerminalAuthority terminals) {
+        this.durable=durable; this.exactWorld=world;this.terminals=terminals;this.pace=terminals==null?null:new MeltwaterSpawnPace();
     }
     static MeltwaterF005Spawn candidateOnly(boolean enabled,PrivateMeltwaterLeaseService durable,class_3218 world) {
-        return enabled?new MeltwaterF005Spawn(Objects.requireNonNull(durable),Objects.requireNonNull(world)):null;
+        return enabled?new MeltwaterF005Spawn(Objects.requireNonNull(durable),Objects.requireNonNull(world),null):null;
+    }
+    static MeltwaterF005Spawn pacedCandidateOnly(boolean enabled,PrivateMeltwaterLeaseService durable,class_3218 world,TerminalAuthority terminals){
+        return enabled?new MeltwaterF005Spawn(Objects.requireNonNull(durable),Objects.requireNonNull(world),Objects.requireNonNull(terminals)):null;
     }
     boolean available(class_3218 world) {
-        return world==exactWorld&&world.method_8503().method_18854()&&!burned&&!inserting;
+        try { return world==exactWorld&&world.method_8503().method_18854()&&!inserting&&(pace==null?!burned:terminals.verifiedWetScope(world,WET_SCOPE)&&pace.available(world.method_8510())&&terminals.noUnsettledPriorAttempt(world,WET_SCOPE,world.method_8510())); }
+        catch(RuntimeException | LinkageError unavailable){return false;}
     }
     UUID retainedSpecimen() { return retained; }
+    boolean pacedPolicy(){return pace!=null;}
 
     void accept(F005ManagedHandoff.Offer offer) {
-        if(offer==null||!exactWorld.method_8503().method_18854()||inserting||burned) return;
+        if(offer==null||!exactWorld.method_8503().method_18854()||!available(exactWorld)) return;
         var k=offer.key();
         if(k.world()!=exactWorld||!(k.player() instanceof class_3222 owner)
             ||!(k.hook() instanceof class_1536 original)||!sameFrame(k,owner,original)) return;
         if(!offer.consume()||!durable.claimNativeSpawn(offer.lease(),k)) return;
-        burned=true;
+        if(pace!=null){if(!pace.begin(k.bobber(),exactWorld.method_8510()))return;}else burned=true;
         inserting=true;
         PokemonEntity specimen=null;
         boolean verified=false;
@@ -65,14 +80,26 @@ final class MeltwaterF005Spawn {
             if(exactWorld.method_14190(uuid)!=specimen||found.size()!=1||found.getFirst()!=specimen
                 ||!identity(specimen,species)||!contained(specimen.method_5829())) return;
             retained=uuid;
+            if(pace!=null)pace.spawned(uuid);
             verified=true;
         } catch(RuntimeException | LinkageError unavailable) {
             // Uncertain native join still burns the offer. Only this constructed entity may be discarded.
         } finally {
+            boolean exactEmpty=specimen==null;
             try {
-                if(specimen!=null&&!verified&&!specimen.method_31481()) specimen.method_31472();
-            } finally { inserting=false; }
+                if(specimen!=null&&!verified){if(!specimen.method_31481())specimen.method_31472();exactEmpty=specimen.method_31481()&&exactWorld.method_14190(specimen.method_5667())==null;}
+            } finally { inserting=false;if(pace!=null&&!verified)pace.finishEmpty(exactEmpty); }
         }
+    }
+
+    /** Requires independently observed terminal event, not entity absence/unload. */
+    boolean settledTerminal(PokemonEntity entity){
+        if(pace==null||terminals==null||entity==null||!exactWorld.method_8503().method_18854()||inserting||retained==null||!retained.equals(entity.method_5667())||entity.method_37908()!=exactWorld||!entity.method_31481())return false;
+        var reason=entity.method_35049();if(reason!=class_1297.class_5529.field_26998&&reason!=class_1297.class_5529.field_26999)return false;
+        Object lookup=exactWorld.method_14190(retained);if(lookup!=null&&lookup!=entity)return false;
+        try { if(!terminals.verifiedWetScope(exactWorld,WET_SCOPE)||!terminals.independentlySettledTerminal(exactWorld,entity,retained)||!pace.terminal(retained,exactWorld.method_8510(),true))return false; }
+        catch(RuntimeException | LinkageError unavailable){return false;}
+        retained=null;return true;
     }
 
     private boolean sameFrame(ReelSettlement.Key k,class_3222 owner,class_1536 original) {

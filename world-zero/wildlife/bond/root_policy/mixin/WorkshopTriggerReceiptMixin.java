@@ -1,0 +1,19 @@
+package origins.qa.lifecycle.mixin;
+import net.minecraft.class_2168;
+import net.minecraft.class_266;
+import net.minecraft.class_3153;
+import net.minecraft.class_3222;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import origins.qa.lifecycle.NativeWorkshopPlainWitness;
+/** Same original accepted TriggerCommand SET normal return. No score mutation or cancellation. */
+@Mixin(value=class_3153.class,remap=false)
+abstract class WorkshopTriggerReceiptMixin{
+    @Inject(method="method_13820(Lnet/minecraft/class_2168;Lnet/minecraft/class_3222;Lnet/minecraft/class_266;I)I",at=@At(value="RETURN",remap=false),
+        remap=false,require=1,expect=1,allow=1)
+    private static void origins$workshopSet32(class_2168 context,class_3222 player,class_266 objective,int requested,CallbackInfoReturnable<Integer> ci){
+        NativeWorkshopPlainWitness.accepted(context,player,objective,requested,ci.getReturnValueI());
+    }
+}

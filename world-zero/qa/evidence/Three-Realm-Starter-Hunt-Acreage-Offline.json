@@ -1,0 +1,2253 @@
+{
+  "byteIdenticalCandidateAndCodecRepeat": true,
+  "geometry": {
+    "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+    "codec": "76eb1f8f16e55b8207df3642a448ca72bbbdc107f67db6fd83d31962075a1218",
+    "installed": false,
+    "nativeClient": false,
+    "newBeds": 12,
+    "realms": {
+      "articuno": {
+        "actualFreeEdgeChecks": 18696,
+        "authoredFamilies": {
+          "asymmetric rooted wind crown": 206,
+          "closed natural erosion rim": 3178,
+          "continuous ecological hunt terrace": 32886,
+          "hand-sited bent trunk": 29,
+          "hand-sited bent trunk joint": 5,
+          "low sheltered glade stones": 3,
+          "rooted mineral face for Geodude": 19,
+          "rooted mineral face for Rattata": 18,
+          "weathered den root": 6,
+          "wind-swept branch": 15
+        },
+        "beds": [
+          {
+            "bed": [
+              -1195,
+              110,
+              -443
+            ],
+            "bedClearance": 3,
+            "bedSupport": "andesite",
+            "family": "F001",
+            "level": 1,
+            "observer": [
+              -1202,
+              110,
+              -443
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -1202,
+                110,
+                -443
+              ],
+              [
+                -1201,
+                110,
+                -443
+              ],
+              [
+                -1201,
+                110,
+                -444
+              ],
+              [
+                -1201,
+                109,
+                -445
+              ],
+              [
+                -1201,
+                110,
+                -446
+              ],
+              [
+                -1201,
+                110,
+                -447
+              ],
+              [
+                -1201,
+                110,
+                -448
+              ],
+              [
+                -1201,
+                110,
+                -449
+              ],
+              [
+                -1201,
+                110,
+                -450
+              ],
+              [
+                -1201,
+                110,
+                -451
+              ]
+            ],
+            "retreatB": [
+              [
+                -1202,
+                110,
+                -443
+              ],
+              [
+                -1203,
+                110,
+                -443
+              ],
+              [
+                -1204,
+                109,
+                -443
+              ],
+              [
+                -1205,
+                109,
+                -443
+              ],
+              [
+                -1206,
+                109,
+                -443
+              ],
+              [
+                -1207,
+                109,
+                -443
+              ],
+              [
+                -1207,
+                109,
+                -442
+              ],
+              [
+                -1207,
+                108,
+                -441
+              ],
+              [
+                -1207,
+                108,
+                -440
+              ],
+              [
+                -1207,
+                108,
+                -439
+              ]
+            ],
+            "species": "Geodude",
+            "tieToBed": 27,
+            "tieToObserver": 20
+          },
+          {
+            "bed": [
+              -1187,
+              111,
+              -420
+            ],
+            "bedClearance": 3,
+            "bedSupport": "snow_block",
+            "family": "F002",
+            "level": 1,
+            "observer": [
+              -1194,
+              111,
+              -420
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -1194,
+                111,
+                -420
+              ],
+              [
+                -1195,
+                111,
+                -420
+              ],
+              [
+                -1196,
+                111,
+                -420
+              ],
+              [
+                -1197,
+                111,
+                -420
+              ],
+              [
+                -1198,
+                111,
+                -420
+              ],
+              [
+                -1199,
+                111,
+                -420
+              ],
+              [
+                -1199,
+                111,
+                -421
+              ],
+              [
+                -1199,
+                111,
+                -422
+              ],
+              [
+                -1199,
+                111,
+                -423
+              ],
+              [
+                -1199,
+                111,
+                -424
+              ]
+            ],
+            "retreatB": [
+              [
+                -1194,
+                111,
+                -420
+              ],
+              [
+                -1194,
+                111,
+                -419
+              ],
+              [
+                -1195,
+                111,
+                -419
+              ],
+              [
+                -1196,
+                111,
+                -419
+              ],
+              [
+                -1197,
+                111,
+                -419
+              ],
+              [
+                -1198,
+                111,
+                -419
+              ],
+              [
+                -1199,
+                111,
+                -419
+              ],
+              [
+                -1199,
+                111,
+                -418
+              ],
+              [
+                -1199,
+                111,
+                -417
+              ],
+              [
+                -1199,
+                111,
+                -416
+              ]
+            ],
+            "species": "Igglybuff",
+            "tieToBed": 40,
+            "tieToObserver": 33
+          },
+          {
+            "bed": [
+              -1163,
+              110,
+              -444
+            ],
+            "bedClearance": 3,
+            "bedSupport": "snow_block",
+            "family": "F004",
+            "level": 2,
+            "observer": [
+              -1170,
+              110,
+              -444
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -1170,
+                110,
+                -444
+              ],
+              [
+                -1171,
+                110,
+                -444
+              ],
+              [
+                -1172,
+                111,
+                -444
+              ],
+              [
+                -1173,
+                111,
+                -444
+              ],
+              [
+                -1174,
+                111,
+                -444
+              ],
+              [
+                -1175,
+                111,
+                -444
+              ],
+              [
+                -1175,
+                111,
+                -445
+              ],
+              [
+                -1175,
+                111,
+                -446
+              ],
+              [
+                -1175,
+                111,
+                -447
+              ],
+              [
+                -1175,
+                111,
+                -448
+              ]
+            ],
+            "retreatB": [
+              [
+                -1170,
+                110,
+                -444
+              ],
+              [
+                -1170,
+                110,
+                -443
+              ],
+              [
+                -1171,
+                110,
+                -443
+              ],
+              [
+                -1172,
+                111,
+                -443
+              ],
+              [
+                -1173,
+                111,
+                -443
+              ],
+              [
+                -1174,
+                111,
+                -443
+              ],
+              [
+                -1175,
+                111,
+                -443
+              ],
+              [
+                -1175,
+                110,
+                -442
+              ],
+              [
+                -1175,
+                110,
+                -441
+              ],
+              [
+                -1175,
+                110,
+                -440
+              ]
+            ],
+            "species": "Pidgey",
+            "tieToBed": 60,
+            "tieToObserver": 53
+          },
+          {
+            "bed": [
+              -1167,
+              108,
+              -419
+            ],
+            "bedClearance": 3,
+            "bedSupport": "tuff",
+            "family": "F006",
+            "level": 2,
+            "observer": [
+              -1174,
+              108,
+              -419
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -1174,
+                108,
+                -419
+              ],
+              [
+                -1175,
+                108,
+                -419
+              ],
+              [
+                -1176,
+                109,
+                -419
+              ],
+              [
+                -1177,
+                109,
+                -419
+              ],
+              [
+                -1178,
+                109,
+                -419
+              ],
+              [
+                -1179,
+                109,
+                -419
+              ],
+              [
+                -1179,
+                109,
+                -420
+              ],
+              [
+                -1179,
+                109,
+                -421
+              ],
+              [
+                -1179,
+                109,
+                -422
+              ],
+              [
+                -1179,
+                109,
+                -423
+              ]
+            ],
+            "retreatB": [
+              [
+                -1174,
+                108,
+                -419
+              ],
+              [
+                -1174,
+                108,
+                -418
+              ],
+              [
+                -1175,
+                108,
+                -418
+              ],
+              [
+                -1176,
+                109,
+                -418
+              ],
+              [
+                -1177,
+                109,
+                -418
+              ],
+              [
+                -1178,
+                109,
+                -418
+              ],
+              [
+                -1179,
+                109,
+                -418
+              ],
+              [
+                -1179,
+                109,
+                -417
+              ],
+              [
+                -1179,
+                109,
+                -416
+              ],
+              [
+                -1179,
+                109,
+                -415
+              ]
+            ],
+            "species": "Rattata",
+            "tieToBed": 61,
+            "tieToObserver": 54
+          }
+        ],
+        "changedPackets": [
+          116,
+          117,
+          118,
+          119,
+          148,
+          149,
+          150,
+          151,
+          152,
+          180,
+          181,
+          182,
+          183,
+          184,
+          212,
+          213,
+          214,
+          215
+        ],
+        "installed": false,
+        "name": "Frostwillow Run",
+        "nativeClient": false,
+        "newNativeBlocks": 36365,
+        "newNativeColumns": 2576,
+        "newPackets": 15,
+        "newReachableColumns": 2337,
+        "oldAnchor": [
+          -1237,
+          106,
+          -448
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 3495,
+        "oldOriginToTie": 38,
+        "oldTie": [
+          -1213,
+          109,
+          -434
+        ],
+        "outerBermColumns": 227,
+        "region": "region/r.-3.-1.mca",
+        "rootContacts": 72,
+        "source": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false
+      },
+      "moltres": {
+        "actualFreeEdgeChecks": 16832,
+        "authoredFamilies": {
+          "closed natural erosion rim": 3192,
+          "continuous ecological hunt terrace": 29666,
+          "crooked dry branch": 10,
+          "dry emberthorn scrub trunk": 13,
+          "low sheltered glade stones": 3,
+          "rooted mineral face for Geodude": 18,
+          "rooted mineral face for Rattata": 11,
+          "sparse ash-sheltered leaf": 4,
+          "wind-exposed perch shoulder": 5
+        },
+        "beds": [
+          {
+            "bed": [
+              -813,
+              91,
+              676
+            ],
+            "bedClearance": 3,
+            "bedSupport": "blackstone",
+            "family": "F001",
+            "level": 1,
+            "observer": [
+              -820,
+              91,
+              676
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -820,
+                91,
+                676
+              ],
+              [
+                -821,
+                91,
+                676
+              ],
+              [
+                -822,
+                90,
+                676
+              ],
+              [
+                -823,
+                90,
+                676
+              ],
+              [
+                -824,
+                89,
+                676
+              ],
+              [
+                -825,
+                89,
+                676
+              ],
+              [
+                -825,
+                90,
+                675
+              ],
+              [
+                -825,
+                90,
+                674
+              ],
+              [
+                -825,
+                90,
+                673
+              ],
+              [
+                -825,
+                90,
+                672
+              ]
+            ],
+            "retreatB": [
+              [
+                -820,
+                91,
+                676
+              ],
+              [
+                -820,
+                91,
+                677
+              ],
+              [
+                -821,
+                91,
+                677
+              ],
+              [
+                -822,
+                90,
+                677
+              ],
+              [
+                -823,
+                89,
+                677
+              ],
+              [
+                -824,
+                89,
+                677
+              ],
+              [
+                -825,
+                89,
+                677
+              ],
+              [
+                -825,
+                89,
+                678
+              ],
+              [
+                -825,
+                89,
+                679
+              ],
+              [
+                -825,
+                89,
+                680
+              ]
+            ],
+            "species": "Geodude",
+            "tieToBed": 25,
+            "tieToObserver": 18
+          },
+          {
+            "bed": [
+              -805,
+              90,
+              698
+            ],
+            "bedClearance": 3,
+            "bedSupport": "tuff",
+            "family": "F002",
+            "level": 1,
+            "observer": [
+              -812,
+              90,
+              698
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -812,
+                90,
+                698
+              ],
+              [
+                -813,
+                90,
+                698
+              ],
+              [
+                -814,
+                90,
+                698
+              ],
+              [
+                -815,
+                90,
+                698
+              ],
+              [
+                -816,
+                90,
+                698
+              ],
+              [
+                -817,
+                90,
+                698
+              ],
+              [
+                -817,
+                90,
+                697
+              ],
+              [
+                -817,
+                90,
+                696
+              ],
+              [
+                -817,
+                90,
+                695
+              ],
+              [
+                -817,
+                90,
+                694
+              ]
+            ],
+            "retreatB": [
+              [
+                -812,
+                90,
+                698
+              ],
+              [
+                -811,
+                90,
+                698
+              ],
+              [
+                -810,
+                90,
+                698
+              ],
+              [
+                -809,
+                90,
+                698
+              ],
+              [
+                -808,
+                90,
+                698
+              ],
+              [
+                -807,
+                90,
+                698
+              ],
+              [
+                -807,
+                90,
+                699
+              ],
+              [
+                -807,
+                90,
+                700
+              ],
+              [
+                -806,
+                90,
+                700
+              ],
+              [
+                -805,
+                90,
+                700
+              ],
+              [
+                -804,
+                90,
+                700
+              ],
+              [
+                -804,
+                90,
+                701
+              ],
+              [
+                -804,
+                90,
+                702
+              ],
+              [
+                -804,
+                90,
+                703
+              ],
+              [
+                -804,
+                90,
+                704
+              ],
+              [
+                -804,
+                90,
+                705
+              ],
+              [
+                -804,
+                90,
+                706
+              ],
+              [
+                -804,
+                90,
+                707
+              ],
+              [
+                -804,
+                90,
+                708
+              ]
+            ],
+            "species": "Igglybuff",
+            "tieToBed": 37,
+            "tieToObserver": 30
+          },
+          {
+            "bed": [
+              -780,
+              92,
+              678
+            ],
+            "bedClearance": 3,
+            "bedSupport": "andesite",
+            "family": "F004",
+            "level": 2,
+            "observer": [
+              -787,
+              92,
+              678
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -787,
+                92,
+                678
+              ],
+              [
+                -788,
+                92,
+                678
+              ],
+              [
+                -789,
+                92,
+                678
+              ],
+              [
+                -790,
+                92,
+                678
+              ],
+              [
+                -791,
+                92,
+                678
+              ],
+              [
+                -792,
+                92,
+                678
+              ],
+              [
+                -792,
+                92,
+                677
+              ],
+              [
+                -792,
+                92,
+                676
+              ],
+              [
+                -792,
+                92,
+                675
+              ],
+              [
+                -792,
+                91,
+                674
+              ]
+            ],
+            "retreatB": [
+              [
+                -787,
+                92,
+                678
+              ],
+              [
+                -787,
+                92,
+                679
+              ],
+              [
+                -788,
+                92,
+                679
+              ],
+              [
+                -789,
+                92,
+                679
+              ],
+              [
+                -790,
+                92,
+                679
+              ],
+              [
+                -791,
+                92,
+                679
+              ],
+              [
+                -792,
+                92,
+                679
+              ],
+              [
+                -792,
+                91,
+                680
+              ],
+              [
+                -792,
+                91,
+                681
+              ],
+              [
+                -792,
+                91,
+                682
+              ]
+            ],
+            "species": "Pidgey",
+            "tieToBed": 56,
+            "tieToObserver": 49
+          },
+          {
+            "bed": [
+              -786,
+              90,
+              697
+            ],
+            "bedClearance": 3,
+            "bedSupport": "terracotta",
+            "family": "F006",
+            "level": 2,
+            "observer": [
+              -793,
+              90,
+              697
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                -793,
+                90,
+                697
+              ],
+              [
+                -794,
+                90,
+                697
+              ],
+              [
+                -795,
+                90,
+                697
+              ],
+              [
+                -796,
+                90,
+                697
+              ],
+              [
+                -797,
+                90,
+                697
+              ],
+              [
+                -798,
+                90,
+                697
+              ],
+              [
+                -798,
+                90,
+                696
+              ],
+              [
+                -798,
+                90,
+                695
+              ],
+              [
+                -798,
+                90,
+                694
+              ],
+              [
+                -798,
+                90,
+                693
+              ]
+            ],
+            "retreatB": [
+              [
+                -793,
+                90,
+                697
+              ],
+              [
+                -793,
+                90,
+                698
+              ],
+              [
+                -794,
+                90,
+                698
+              ],
+              [
+                -795,
+                90,
+                698
+              ],
+              [
+                -796,
+                90,
+                698
+              ],
+              [
+                -797,
+                90,
+                698
+              ],
+              [
+                -798,
+                90,
+                698
+              ],
+              [
+                -798,
+                90,
+                699
+              ],
+              [
+                -798,
+                90,
+                700
+              ],
+              [
+                -798,
+                90,
+                701
+              ]
+            ],
+            "species": "Rattata",
+            "tieToBed": 55,
+            "tieToObserver": 48
+          }
+        ],
+        "changedPackets": [
+          300,
+          301,
+          302,
+          303,
+          332,
+          333,
+          334,
+          335,
+          336,
+          364,
+          365,
+          366,
+          367,
+          397,
+          398
+        ],
+        "installed": false,
+        "name": "Emberthorn Wash",
+        "nativeClient": false,
+        "newNativeBlocks": 32922,
+        "newNativeColumns": 2347,
+        "newPackets": 13,
+        "newReachableColumns": 2104,
+        "oldAnchor": [
+          -837,
+          91,
+          687
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 1511,
+        "oldOriginToTie": 10,
+        "oldTie": [
+          -829,
+          90,
+          685
+        ],
+        "outerBermColumns": 228,
+        "region": "region/r.-2.1.mca",
+        "rootContacts": 146,
+        "source": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false
+      },
+      "zapdos": {
+        "actualFreeEdgeChecks": 15296,
+        "authoredFamilies": {
+          "asymmetric rooted wind crown": 197,
+          "closed natural erosion rim": 2940,
+          "continuous ecological hunt terrace": 26838,
+          "hand-sited bent trunk": 29,
+          "hand-sited bent trunk joint": 5,
+          "low sheltered glade stones": 3,
+          "rooted mineral face for Geodude": 19,
+          "rooted mineral face for Rattata": 6,
+          "wind-exposed perch shoulder": 5,
+          "wind-swept branch": 15
+        },
+        "beds": [
+          {
+            "bed": [
+              801,
+              74,
+              397
+            ],
+            "bedClearance": 3,
+            "bedSupport": "tuff",
+            "family": "F001",
+            "level": 1,
+            "observer": [
+              794,
+              74,
+              397
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                794,
+                74,
+                397
+              ],
+              [
+                795,
+                74,
+                397
+              ],
+              [
+                796,
+                74,
+                397
+              ],
+              [
+                797,
+                74,
+                397
+              ],
+              [
+                798,
+                74,
+                397
+              ],
+              [
+                799,
+                74,
+                397
+              ],
+              [
+                799,
+                74,
+                396
+              ],
+              [
+                799,
+                74,
+                395
+              ],
+              [
+                800,
+                74,
+                395
+              ],
+              [
+                801,
+                74,
+                395
+              ],
+              [
+                802,
+                74,
+                395
+              ],
+              [
+                803,
+                74,
+                395
+              ],
+              [
+                804,
+                75,
+                395
+              ],
+              [
+                804,
+                74,
+                394
+              ],
+              [
+                805,
+                74,
+                394
+              ],
+              [
+                806,
+                74,
+                394
+              ],
+              [
+                807,
+                74,
+                394
+              ],
+              [
+                808,
+                74,
+                394
+              ],
+              [
+                809,
+                74,
+                394
+              ],
+              [
+                809,
+                74,
+                393
+              ],
+              [
+                809,
+                74,
+                392
+              ],
+              [
+                809,
+                74,
+                391
+              ]
+            ],
+            "retreatB": [
+              [
+                794,
+                74,
+                397
+              ],
+              [
+                793,
+                74,
+                397
+              ],
+              [
+                792,
+                73,
+                397
+              ],
+              [
+                791,
+                73,
+                397
+              ],
+              [
+                790,
+                73,
+                397
+              ],
+              [
+                789,
+                73,
+                397
+              ],
+              [
+                789,
+                72,
+                398
+              ],
+              [
+                789,
+                72,
+                399
+              ],
+              [
+                789,
+                72,
+                400
+              ],
+              [
+                789,
+                73,
+                401
+              ]
+            ],
+            "species": "Geodude",
+            "tieToBed": 26,
+            "tieToObserver": 19
+          },
+          {
+            "bed": [
+              809,
+              74,
+              420
+            ],
+            "bedClearance": 3,
+            "bedSupport": "moss_block",
+            "family": "F002",
+            "level": 1,
+            "observer": [
+              802,
+              74,
+              420
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                802,
+                74,
+                420
+              ],
+              [
+                801,
+                74,
+                420
+              ],
+              [
+                800,
+                75,
+                420
+              ],
+              [
+                799,
+                75,
+                420
+              ],
+              [
+                798,
+                75,
+                420
+              ],
+              [
+                797,
+                75,
+                420
+              ],
+              [
+                797,
+                75,
+                419
+              ],
+              [
+                797,
+                75,
+                418
+              ],
+              [
+                797,
+                75,
+                417
+              ],
+              [
+                797,
+                75,
+                416
+              ]
+            ],
+            "retreatB": [
+              [
+                802,
+                74,
+                420
+              ],
+              [
+                802,
+                74,
+                421
+              ],
+              [
+                801,
+                74,
+                421
+              ],
+              [
+                800,
+                75,
+                421
+              ],
+              [
+                799,
+                75,
+                421
+              ],
+              [
+                798,
+                75,
+                421
+              ],
+              [
+                797,
+                75,
+                421
+              ],
+              [
+                797,
+                75,
+                422
+              ],
+              [
+                797,
+                75,
+                423
+              ],
+              [
+                797,
+                75,
+                424
+              ]
+            ],
+            "species": "Igglybuff",
+            "tieToBed": 41,
+            "tieToObserver": 34
+          },
+          {
+            "bed": [
+              832,
+              75,
+              404
+            ],
+            "bedClearance": 3,
+            "bedSupport": "andesite",
+            "family": "F004",
+            "level": 2,
+            "observer": [
+              825,
+              75,
+              404
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                825,
+                75,
+                404
+              ],
+              [
+                824,
+                75,
+                404
+              ],
+              [
+                823,
+                75,
+                404
+              ],
+              [
+                822,
+                75,
+                404
+              ],
+              [
+                821,
+                75,
+                404
+              ],
+              [
+                820,
+                75,
+                404
+              ],
+              [
+                820,
+                75,
+                403
+              ],
+              [
+                820,
+                75,
+                402
+              ],
+              [
+                820,
+                75,
+                401
+              ],
+              [
+                820,
+                75,
+                400
+              ]
+            ],
+            "retreatB": [
+              [
+                825,
+                75,
+                404
+              ],
+              [
+                825,
+                75,
+                405
+              ],
+              [
+                824,
+                75,
+                405
+              ],
+              [
+                823,
+                75,
+                405
+              ],
+              [
+                822,
+                75,
+                405
+              ],
+              [
+                821,
+                74,
+                405
+              ],
+              [
+                820,
+                74,
+                405
+              ],
+              [
+                820,
+                74,
+                406
+              ],
+              [
+                820,
+                74,
+                407
+              ],
+              [
+                820,
+                73,
+                408
+              ]
+            ],
+            "species": "Pidgey",
+            "tieToBed": 50,
+            "tieToObserver": 43
+          },
+          {
+            "bed": [
+              827,
+              74,
+              423
+            ],
+            "bedClearance": 3,
+            "bedSupport": "clay",
+            "family": "F006",
+            "level": 2,
+            "observer": [
+              820,
+              74,
+              423
+            ],
+            "rayDistance": 7.106,
+            "retreatA": [
+              [
+                820,
+                74,
+                423
+              ],
+              [
+                819,
+                74,
+                423
+              ],
+              [
+                818,
+                74,
+                423
+              ],
+              [
+                817,
+                74,
+                423
+              ],
+              [
+                816,
+                74,
+                423
+              ],
+              [
+                815,
+                74,
+                423
+              ],
+              [
+                815,
+                74,
+                422
+              ],
+              [
+                815,
+                74,
+                421
+              ],
+              [
+                815,
+                74,
+                420
+              ],
+              [
+                815,
+                74,
+                419
+              ]
+            ],
+            "retreatB": [
+              [
+                820,
+                74,
+                423
+              ],
+              [
+                820,
+                74,
+                424
+              ],
+              [
+                819,
+                74,
+                424
+              ],
+              [
+                818,
+                74,
+                424
+              ],
+              [
+                817,
+                74,
+                424
+              ],
+              [
+                816,
+                74,
+                424
+              ],
+              [
+                815,
+                74,
+                424
+              ],
+              [
+                815,
+                74,
+                425
+              ],
+              [
+                815,
+                74,
+                426
+              ],
+              [
+                815,
+                74,
+                427
+              ]
+            ],
+            "species": "Rattata",
+            "tieToBed": 62,
+            "tieToObserver": 55
+          }
+        ],
+        "changedPackets": [
+          785,
+          786,
+          787,
+          788,
+          816,
+          817,
+          818,
+          819,
+          820,
+          849,
+          850,
+          851,
+          852,
+          881,
+          882,
+          883
+        ],
+        "installed": false,
+        "name": "Reedwind Meadows",
+        "nativeClient": false,
+        "newNativeBlocks": 30057,
+        "newNativeColumns": 2127,
+        "newPackets": 14,
+        "newReachableColumns": 1912,
+        "oldAnchor": [
+          755,
+          72,
+          405
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 3373,
+        "oldOriginToTie": 28,
+        "oldTie": [
+          783,
+          74,
+          405
+        ],
+        "outerBermColumns": 210,
+        "region": "region/r.1.0.mca",
+        "rootContacts": 49,
+        "source": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false
+      }
+    },
+    "source": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+    "visualApproval": false
+  },
+  "independentGuardEvidence": {
+    "fixed": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "sha256": "032ad3d611aad01d55aa5838f744dfbf1c3aeaabbcc8599f3590b9073f3f898a"
+    },
+    "regional-guards": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "sha256": "c15e70e32b95d52cfd5a2b3d934904a43eaa45b743d572f50a8e29b25ac012fe"
+    },
+    "relative": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "sha256": "24e81c9caf4ed0f43d2f57427dd4428133658ee63c731c1f90902108a7887520"
+    }
+  },
+  "nativeAndGlobalAudit": {
+    "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+    "nativePlayer": false,
+    "newBeds": 12,
+    "parent": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+    "preservedCommercialCells": 7,
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "realms": {
+      "articuno": {
+        "actualEdgeProbes": 18696,
+        "beds": 4,
+        "exactPriorVoxelsInChangedPackets": 1064,
+        "homeToBeds": {
+          "F001": 234,
+          "F002": 249,
+          "F004": 267,
+          "F006": 270
+        },
+        "homeToObservers": {
+          "F001": 227,
+          "F002": 242,
+          "F004": 260,
+          "F006": 263
+        },
+        "homeToTie": 209,
+        "nativeAddedBlocks": 36365,
+        "newNativeColumns": 2576
+      },
+      "moltres": {
+        "actualEdgeProbes": 16832,
+        "beds": 4,
+        "exactPriorVoxelsInChangedPackets": 624,
+        "homeToBeds": {
+          "F001": 102,
+          "F002": 116,
+          "F004": 133,
+          "F006": 134
+        },
+        "homeToObservers": {
+          "F001": 95,
+          "F002": 109,
+          "F004": 126,
+          "F006": 127
+        },
+        "homeToTie": 79,
+        "nativeAddedBlocks": 32922,
+        "newNativeColumns": 2347
+      },
+      "zapdos": {
+        "actualEdgeProbes": 15296,
+        "beds": 4,
+        "exactPriorVoxelsInChangedPackets": 1487,
+        "homeToBeds": {
+          "F001": 250,
+          "F002": 267,
+          "F004": 274,
+          "F006": 288
+        },
+        "homeToObservers": {
+          "F001": 243,
+          "F002": 260,
+          "F004": 267,
+          "F006": 281
+        },
+        "homeToTie": 226,
+        "nativeAddedBlocks": 30057,
+        "newNativeColumns": 2127
+      }
+    },
+    "unchangedRegions": 52,
+    "visualApproval": false
+  },
+  "nativeClient": false,
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 49 chunks, 109 sections and 102,519 dry blocks.",
+  "visualApproval": false,
+  "visualDisposition": "HOLD: true continuous ground and twelve independent dry beds, but generic flat terraces, simple trees and uniform swaths remain. Full-context Articuno crop corrects an old unrelated clipped bird fragment. No native client.",
+  "visualEvidence": {
+    "articuno-geodude-observer-full-context": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "articuno-geodude-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1230,
+            -512,
+            -1125,
+            -402
+          ],
+          "eyes": [
+            -1201.5,
+            111.62,
+            -442.5
+          ],
+          "feet": [
+            -1202,
+            110,
+            -443
+          ],
+          "lookAt": [
+            -1195.5,
+            110.5,
+            -443.5
+          ],
+          "nativeFaces": 29618,
+          "realm": "articuno",
+          "sha256": "3f9c0798e7c86c10b40c81c4a4728e9a7db6dc97e2611bb28525efce82dd379d"
+        }
+      }
+    },
+    "articuno-old-tie-full-context": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "articuno-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1230,
+            -512,
+            -1125,
+            -402
+          ],
+          "eyes": [
+            -1212.5,
+            110.62,
+            -433.5
+          ],
+          "feet": [
+            -1213,
+            109,
+            -434
+          ],
+          "lookAt": [
+            -1180.5,
+            110.0,
+            -432.5
+          ],
+          "nativeFaces": 29618,
+          "realm": "articuno",
+          "sha256": "24279c78fa53eb37b443b0befdd622edf2e2a14897a911e94de19565befb8106"
+        },
+        "articuno-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1230,
+            -512,
+            -1125,
+            -402
+          ],
+          "eyes": [
+            -1212.5,
+            110.62,
+            -433.5
+          ],
+          "feet": [
+            -1213,
+            109,
+            -434
+          ],
+          "lookAt": [
+            -1180.5,
+            110.0,
+            -432.5
+          ],
+          "nativeFaces": 18842,
+          "realm": "articuno",
+          "sha256": "95bb4094627621b096b05529b28b6d730d8f3823f38cce4abd6e87935b3bca72"
+        }
+      }
+    },
+    "articuno-pidgey-cross-meadow-full-context": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "articuno-pidgey-cross-meadow-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1230,
+            -512,
+            -1125,
+            -402
+          ],
+          "eyes": [
+            -1169.5,
+            111.62,
+            -443.5
+          ],
+          "feet": [
+            -1170,
+            110,
+            -444
+          ],
+          "lookAt": [
+            -1188.5,
+            110.5,
+            -424.5
+          ],
+          "nativeFaces": 29618,
+          "realm": "articuno",
+          "sha256": "94099e32e1ba0b2db160739f7ab5c92fb9aca2dfcc905c20048688935a295707"
+        }
+      }
+    },
+    "moltres-geodude-observer": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "moltres-geodude-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -841,
+            655,
+            -758,
+            716
+          ],
+          "eyes": [
+            -819.5,
+            92.62,
+            676.5
+          ],
+          "feet": [
+            -820,
+            91,
+            676
+          ],
+          "lookAt": [
+            -813.5,
+            91.5,
+            676.5
+          ],
+          "nativeFaces": 10882,
+          "realm": "moltres",
+          "sha256": "7dc948467cc46cfad8fe33cf90eb588bda869c8453a2a25aeb6b1af1122a0fb5"
+        }
+      }
+    },
+    "moltres-old-tie": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "moltres-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -841,
+            655,
+            -758,
+            716
+          ],
+          "eyes": [
+            -828.5,
+            91.62,
+            685.5
+          ],
+          "feet": [
+            -829,
+            90,
+            685
+          ],
+          "lookAt": [
+            -795.5,
+            91.0,
+            685.5
+          ],
+          "nativeFaces": 10882,
+          "realm": "moltres",
+          "sha256": "526ad45c7ae22093f9cb56f0dd11f748daaa3b106bb7db83c427e5100d1fa302"
+        },
+        "moltres-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -841,
+            655,
+            -758,
+            716
+          ],
+          "eyes": [
+            -828.5,
+            91.62,
+            685.5
+          ],
+          "feet": [
+            -829,
+            90,
+            685
+          ],
+          "lookAt": [
+            -795.5,
+            91.0,
+            685.5
+          ],
+          "nativeFaces": 1472,
+          "realm": "moltres",
+          "sha256": "4ff98b8d01d1ca0fe2cb090ddf098e143bb3dda6c57c01ce4f35cc25ff6ac89c"
+        }
+      }
+    },
+    "moltres-pidgey-cross-wash": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "moltres-pidgey-cross-wash-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -841,
+            655,
+            -758,
+            716
+          ],
+          "eyes": [
+            -786.5,
+            93.62,
+            678.5
+          ],
+          "feet": [
+            -787,
+            92,
+            678
+          ],
+          "lookAt": [
+            -805.5,
+            91.0,
+            698.5
+          ],
+          "nativeFaces": 10882,
+          "realm": "moltres",
+          "sha256": "ab03f512d4f6f82578544721a23b4d8284982421849fe0ce36f66698122e3fd7"
+        }
+      }
+    },
+    "zapdos-geodude-observer": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "zapdos-geodude-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            772,
+            384,
+            852,
+            440
+          ],
+          "eyes": [
+            794.5,
+            75.62,
+            397.5
+          ],
+          "feet": [
+            794,
+            74,
+            397
+          ],
+          "lookAt": [
+            801.5,
+            74.5,
+            397.5
+          ],
+          "nativeFaces": 10361,
+          "realm": "zapdos",
+          "sha256": "22c173f358b84812e710b32223470d7ab591cbdfa15b8945ee2e0c6a82807d93"
+        }
+      }
+    },
+    "zapdos-old-tie": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "zapdos-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            772,
+            384,
+            852,
+            440
+          ],
+          "eyes": [
+            783.5,
+            75.62,
+            405.5
+          ],
+          "feet": [
+            783,
+            74,
+            405
+          ],
+          "lookAt": [
+            815.5,
+            75.0,
+            408.5
+          ],
+          "nativeFaces": 10361,
+          "realm": "zapdos",
+          "sha256": "af6a496eff916cab27a355b73ab6fed8dbabb3e581b8c530685abdd5171bb298"
+        },
+        "zapdos-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            772,
+            384,
+            852,
+            440
+          ],
+          "eyes": [
+            783.5,
+            75.62,
+            405.5
+          ],
+          "feet": [
+            783,
+            74,
+            405
+          ],
+          "lookAt": [
+            815.5,
+            75.0,
+            408.5
+          ],
+          "nativeFaces": 1015,
+          "realm": "zapdos",
+          "sha256": "af0d52f42c8ec42145d21b3764ca5d59bb08fe058522691131ae9102398cdd05"
+        }
+      }
+    },
+    "zapdos-pidgey-cross-meadow": {
+      "candidate": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "images": {
+        "zapdos-pidgey-cross-meadow-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            772,
+            384,
+            852,
+            440
+          ],
+          "eyes": [
+            825.5,
+            76.62,
+            404.5
+          ],
+          "feet": [
+            825,
+            75,
+            404
+          ],
+          "lookAt": [
+            809.5,
+            74.5,
+            420.5
+          ],
+          "nativeFaces": 10361,
+          "realm": "zapdos",
+          "sha256": "1c81554b22ddf5e0d7e253803b8b8af5b3b4f2201d3bf88afd8455f8d6ecb977"
+        }
+      }
+    }
+  }
+}

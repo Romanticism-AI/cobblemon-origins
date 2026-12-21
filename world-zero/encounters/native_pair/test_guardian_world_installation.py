@@ -11,6 +11,7 @@ INPUTS={
  'V3':os.environ.get('ORIGINS_SYMMETRIC_FULL_V3'),
  'V3-PHYSICAL':os.environ.get('ORIGINS_SYMMETRIC_FULL_V3_PHYSICAL'),
  'V3-PHYSICAL-STARTERS':os.environ.get('ORIGINS_SYMMETRIC_FULL_V3_STARTERS'),
+ 'V3-PHYSICAL-COMMERCIAL':os.environ.get('ORIGINS_SYMMETRIC_FULL_31DB'),
 }
 class InstallTests(unittest.TestCase):
     def test_exact_raw_map_install_preflight(self):
@@ -29,5 +30,5 @@ class InstallTests(unittest.TestCase):
                 changed=next((root/'region').iterdir());changed.write_bytes(b'corrupt')
                 with self.assertRaises(ValueError):audit(version,archive,manifest,root)
     def test_explicit_scope_inventory_pins_unique(self):
-        self.assertEqual(len(set(ARENAS.values())),4);self.assertEqual(len(set(REGION_SET.values())),4)
+        self.assertEqual(len(set(ARENAS.values())),5);self.assertEqual(len(set(REGION_SET.values())),5)
 if __name__=='__main__':unittest.main()
