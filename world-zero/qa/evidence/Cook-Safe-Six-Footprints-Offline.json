@@ -1,0 +1,351 @@
+{
+  "addedDryBlocks": 12,
+  "allSevenRuntimeArmGeometrySatisfied": false,
+  "archive": "3d61e2778228e37bfd2e14a4e039383a4159c890277bbf55037029d1035ce0e6",
+  "base": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "blockedSites": [
+    "cinder_road"
+  ],
+  "dryBlocks": 48550978,
+  "localRoutes": {
+    "2": {
+      "distancePairs": 81,
+      "matchesPriorQualifiedPlantProjection": true,
+      "priorWetPreviewProofTransfersByExactLocalPackets": true,
+      "protectedDistancePairsUnchanged": 49,
+      "protectedPoints": [
+        [
+          919,
+          69,
+          614
+        ],
+        [
+          923,
+          70,
+          568
+        ],
+        [
+          928,
+          71,
+          580
+        ],
+        [
+          934,
+          70,
+          573
+        ],
+        [
+          944,
+          71,
+          570
+        ],
+        [
+          946,
+          69,
+          596
+        ],
+        [
+          959,
+          67,
+          612
+        ]
+      ],
+      "totalMeasuredPairsExactlyUnchanged": 71
+    },
+    "3": {
+      "distancePairs": 121,
+      "matchesPriorQualifiedPlantProjection": false,
+      "priorWetPreviewProofTransfersByExactLocalPackets": false,
+      "protectedDistancePairsUnchanged": 64,
+      "protectedPoints": [
+        [
+          -1040,
+          94,
+          661
+        ],
+        [
+          -1024,
+          86,
+          600
+        ],
+        [
+          -1017,
+          86,
+          627
+        ],
+        [
+          -1014,
+          87,
+          631
+        ],
+        [
+          -1012,
+          86,
+          623
+        ],
+        [
+          -1009,
+          87,
+          614
+        ],
+        [
+          -1004,
+          87,
+          619
+        ],
+        [
+          -991,
+          90,
+          598
+        ]
+      ],
+      "totalMeasuredPairsExactlyUnchanged": 121
+    }
+  },
+  "mountAuthorized": false,
+  "nativePlayed": false,
+  "oldOccupiedBlocksChanged": 0,
+  "regionsChanged": [
+    "region/r.-2.1.mca",
+    "region/r.-3.1.mca",
+    "region/r.1.1.mca"
+  ],
+  "runtimeActivated": false,
+  "schema": "origins/regional-cook-footprints-off/1",
+  "sites": [
+    {
+      "footprint": [
+        [
+          [
+            945,
+            68,
+            596
+          ],
+          "moss_block"
+        ],
+        [
+          [
+            945,
+            69,
+            596
+          ],
+          "fern"
+        ]
+      ],
+      "label": "Rushwater Siltbud",
+      "originalAirOnly": true,
+      "site": "rushwater_original",
+      "stance": [
+        946,
+        69,
+        596
+      ]
+    },
+    {
+      "footprint": [
+        [
+          [
+            928,
+            69,
+            607
+          ],
+          "moss_block"
+        ],
+        [
+          [
+            928,
+            70,
+            607
+          ],
+          "fern"
+        ]
+      ],
+      "label": "Reedbank Siltbud",
+      "originalAirOnly": true,
+      "site": "reedbank",
+      "stance": [
+        927,
+        70,
+        607
+      ]
+    },
+    {
+      "footprint": [
+        [
+          [
+            941,
+            66,
+            613
+          ],
+          "moss_block"
+        ],
+        [
+          [
+            941,
+            67,
+            613
+          ],
+          "fern"
+        ]
+      ],
+      "label": "South Shelf Siltbud",
+      "originalAirOnly": true,
+      "site": "southern_shelf",
+      "stance": [
+        940,
+        67,
+        613
+      ]
+    },
+    {
+      "footprint": [
+        [
+          [
+            -1015,
+            86,
+            631
+          ],
+          "podzol"
+        ],
+        [
+          [
+            -1015,
+            87,
+            631
+          ],
+          "brown_mushroom"
+        ]
+      ],
+      "label": "Ember Scrape Sootcap",
+      "originalAirOnly": true,
+      "site": "ember_original",
+      "stance": [
+        -1014,
+        87,
+        631
+      ]
+    },
+    {
+      "footprint": [
+        [
+          [
+            -1029,
+            89,
+            624
+          ],
+          "podzol"
+        ],
+        [
+          [
+            -1029,
+            90,
+            624
+          ],
+          "brown_mushroom"
+        ]
+      ],
+      "label": "Ashfold Sootcap",
+      "originalAirOnly": true,
+      "site": "ashfold",
+      "stance": [
+        -1028,
+        90,
+        624
+      ]
+    },
+    {
+      "footprint": [
+        [
+          [
+            -1027,
+            92,
+            590
+          ],
+          "podzol"
+        ],
+        [
+          [
+            -1027,
+            93,
+            590
+          ],
+          "brown_mushroom"
+        ]
+      ],
+      "label": "Basalt Runoff Sootcap",
+      "originalAirOnly": true,
+      "site": "basalt_runoff",
+      "stance": [
+        -1027,
+        93,
+        589
+      ]
+    }
+  ],
+  "sourceReview": "def6adb9c6c41e7c9e140634b2f1d3ed16f85b102e5f2d9e5025f3d2812f8967",
+  "terrainChunks": 16723,
+  "touchedChunks": [
+    {
+      "chunk": [
+        58,
+        37
+      ],
+      "newCells": 2,
+      "newNbt": "e3ad35734586c569d439c7041740e36ceb7f4520ee86a4e7efd15792fba1a522",
+      "oldNbt": "5485cb86c9942dae3989e39c946dd3a983a1df2869030e77462312fdc0a7d84c",
+      "unchangedOldCells": 1624
+    },
+    {
+      "chunk": [
+        58,
+        38
+      ],
+      "newCells": 2,
+      "newNbt": "f42e073066cc1ddc439f524d55d1659bc25b27d5e9a95b7cd27a99dfe6b43ce6",
+      "oldNbt": "ff41783969631070a2c685f3322eddd14d0af52526a4cfcb25c748549909fc5a",
+      "unchangedOldCells": 1505
+    },
+    {
+      "chunk": [
+        59,
+        37
+      ],
+      "newCells": 2,
+      "newNbt": "59a4aba953f0d1e1384baa230264f0e64ddeb0106a87db38a947a6f7b4d04a82",
+      "oldNbt": "463640c9d2a33f67439f710a3277d0f7e0ae55bd976681f1e4e4ff731731c9e7",
+      "unchangedOldCells": 1412
+    },
+    {
+      "chunk": [
+        -64,
+        39
+      ],
+      "newCells": 2,
+      "newNbt": "0bc4151b15c5fae0981db6833aed6e78a477b1b817483a0646cfb6495798b301",
+      "oldNbt": "babad18012d065ae2f93806f15ef64528e5baf630acfe5ce14fb4d0e5f3c968d",
+      "unchangedOldCells": 1576
+    },
+    {
+      "chunk": [
+        -65,
+        36
+      ],
+      "newCells": 2,
+      "newNbt": "66c887f6fb36a86c9bcbf7544ced82e941872f400b449b78ceae8f9f445c2457",
+      "oldNbt": "89504180bbdee8185e8088bf9235c28f391787d0e0779c7a5d6dfedcbf9989f8",
+      "unchangedOldCells": 1792
+    },
+    {
+      "chunk": [
+        -65,
+        39
+      ],
+      "newCells": 2,
+      "newNbt": "8ec28d724a7fe659245dc0e3cfbd102987fe843f93a41ac91dc2ffd6aa059b79",
+      "oldNbt": "cf51416e2972a2d7be0e391d5f7ad9c6639c1e88c0c258a1dbd315b1c6b084b5",
+      "unchangedOldCells": 1722
+    }
+  ],
+  "unchangedRegions": 52,
+  "visualApproval": false
+}

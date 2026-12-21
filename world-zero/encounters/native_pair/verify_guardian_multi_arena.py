@@ -42,15 +42,15 @@ RESERVED={'iceglass':{(-1424,125,-1873)},'whiteout':{(-599,162,-2249),(-596,162,
 def need(ok,label):
     if not ok:raise ValueError(label)
 def sha(raw):return sha256(raw).hexdigest()
-def proof(manifest,region_root):
+def proof(manifest,region_root,*,layout=LAYOUT,read_region=None):
     need(sha(manifest.read_bytes())==MANIFEST,'wrong exact canonical starter manifest')
     doc=json.loads(manifest.read_bytes())
     # Manifest file is the compiled full union of reviewed room placements.
     rooms=doc['rooms']
     rows=[]
-    for name,(guard,support,first,second,combine,digest) in LAYOUT.items():
+    for name,(guard,support,first,second,combine,digest) in layout.items():
         x,y,z=guard;rc=(x//512,z//512);filename=f'r.{rc[0]}.{rc[1]}.mca'
-        raw=(region_root/filename).read_bytes()
+        raw=(region_root/filename).read_bytes() if read_region is None else read_region(filename)
         need(sha(raw)==digest,'wrong exact native arena region: '+name)
         need(tuple(rooms[name]['anchors']['combine'])==combine,'changed canonical combine '+name)
         chunks=records(raw)

@@ -428,7 +428,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
-            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','NativeOwnedStorageWitness.java','NativeOwnedStorageWitnessTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
+            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','NativeOwnedStorageWitness.java','NativeOwnedStorageWitnessTest.java','NativeCaptureArtifactFixture.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','NativeBattleEndIngress.java','NativeBattleEndIngressTest.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
                         'SignedBergmiteEntitlementReceiptTest.java','SignedBergmiteReceiptSpool.java','SignedBergmiteReceiptSpoolTest.java')]
@@ -1146,6 +1146,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'origins.nativeproof.NativeOwnedStorageWitnessTest'],cwd=root,text=True,timeout=25).strip(),
                 'nativeOwnedCaptureStorageABI':json.loads(subprocess.check_output([sys.executable,str(wildlife/'native'/'verify_capture_storage_abi.py'),
                     '--jar',str(cobblemon.resolve()),'--compiled',str(out)],cwd=root,text=True,timeout=150)),
+                'nativeCaptureSaveArtifactABI':json.loads(subprocess.check_output([sys.executable,str(wildlife/'native'/'verify_capture_save_abi.py'),
+                    '--cobblemon',str(paths['cobblemon']),'--minecraft',str(runtime),'--official',str(paths['mojang']),
+                    '--loader',str(paths['loader']),'--intermediary',str(paths['intermediary']),
+                    '--remapper-source',str(root/'RemapOnly.java')],cwd=root,text=True,timeout=180)),
+                'nativeCaptureSaveArtifactTests':subprocess.check_output([sys.executable,str(wildlife/'native'/'test_capture_save_artifact.py')],
+                    cwd=root,text=True,stderr=subprocess.STDOUT,timeout=90,env={**os.environ,'ORIGINS_CAPTURE_ARTIFACT_FIXTURE_CP':frostpine_cp}).strip(),
                 'paidCaptureV2Tests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.nativeproof.PrivatePaidCaptureJournalTest'],cwd=root,text=True,timeout=25).strip(),
                 'paidCaptureV2JournalSha256':sha((out/'origins/nativeproof/PrivatePaidCaptureJournal.class').read_bytes()),
@@ -1486,6 +1492,14 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['wishNativeSingleHealCall']=True
             warrior_transform['wishNativeDelayMounted']=False
             warrior_transform['wishNativeFavorObserved']=False
+            warrior_transform['vanilliteNativeIceBeamClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeVanilliteIceBeamTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['f030NativeWeaponCustodyOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeF030WeaponCustodyTest'],cwd=root,text=True,timeout=20).strip()
+            ice_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeVanilliteIceBeam$HostImpl'],text=True,timeout=15)
+            if ice_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in ice_writer or 'NativeVanilliteIceBeam.receipt:' not in ice_writer:
+                raise ValueError('F030 one native field hit + receipt boundary drift')
+            warrior_transform['iceBeamNativeSingleHitCall']=True
+            warrior_transform['iceBeamNativeMounted']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

@@ -1,0 +1,248 @@
+{
+  "allSignedDistancesPreserved": true,
+  "brownMushroomPassable": true,
+  "destinations": [
+    {
+      "feet": [
+        -1176,
+        116,
+        -502
+      ],
+      "fromArchive": 1497,
+      "fromSanctuary": 0,
+      "name": "Stillwing Sanctuary",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -1285,
+        108,
+        -472
+      ],
+      "fromArchive": 1636,
+      "fromSanctuary": 139,
+      "name": "Frostpine Hollow",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -1791,
+        84,
+        -1092
+      ],
+      "fromArchive": 3438,
+      "fromSanctuary": 1941,
+      "name": "Moraine Intake",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -645,
+        158,
+        -2298
+      ],
+      "fromArchive": 6884,
+      "fromSanctuary": 5387,
+      "name": "Whiteout Roost",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -1450,
+        123,
+        -1902
+      ],
+      "fromArchive": 5221,
+      "fromSanctuary": 3724,
+      "name": "Iceglass Relay",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -1265,
+        103,
+        -423
+      ],
+      "fromArchive": 1665,
+      "fromSanctuary": 168,
+      "name": "Frostpine Woodland",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        -1731,
+        111,
+        -1603
+      ],
+      "fromArchive": 4537,
+      "fromSanctuary": 3040,
+      "name": "Hangingwater Cirque",
+      "realm": "articuno"
+    },
+    {
+      "feet": [
+        672,
+        79,
+        290
+      ],
+      "fromArchive": 1299,
+      "fromSanctuary": 0,
+      "name": "Stormlee Sanctuary",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        919,
+        69,
+        614
+      ],
+      "fromArchive": 1798,
+      "fromSanctuary": 585,
+      "name": "Rushwater Flats",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        1534,
+        69,
+        672
+      ],
+      "fromArchive": 3289,
+      "fromSanctuary": 2076,
+      "name": "Reedglass Sluice",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        2381,
+        113,
+        227
+      ],
+      "fromArchive": 5293,
+      "fromSanctuary": 4080,
+      "name": "Fulgar Runworks",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        1945,
+        137,
+        -918
+      ],
+      "fromArchive": 7460,
+      "fromSanctuary": 6247,
+      "name": "Thunderhead Array",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        828,
+        72,
+        524
+      ],
+      "fromArchive": 1881,
+      "fromSanctuary": 668,
+      "name": "Rushwater Washlands",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        2228,
+        143,
+        -581
+      ],
+      "fromArchive": 6656,
+      "fromSanctuary": 5443,
+      "name": "Galespine Pasture",
+      "realm": "zapdos"
+    },
+    {
+      "feet": [
+        -896,
+        104,
+        673
+      ],
+      "fromArchive": 1580,
+      "fromSanctuary": 0,
+      "name": "Emberwell Sanctuary",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        -1009,
+        87,
+        614
+      ],
+      "fromArchive": 1664,
+      "fromSanctuary": 224,
+      "name": "Ember Scrape",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        -1755,
+        96,
+        1249
+      ],
+      "fromArchive": 3463,
+      "fromSanctuary": 2023,
+      "name": "Cinderline Quarry",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        -1208,
+        101,
+        2053
+      ],
+      "fromArchive": 5480,
+      "fromSanctuary": 4040,
+      "name": "Blackglass Hoist",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        132,
+        162,
+        2128
+      ],
+      "fromArchive": 7697,
+      "fromSanctuary": 6257,
+      "name": "Ashen Crown",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        -1040,
+        94,
+        661
+      ],
+      "fromArchive": 1742,
+      "fromSanctuary": 302,
+      "name": "Scoria Foothills",
+      "realm": "moltres"
+    },
+    {
+      "feet": [
+        -1179,
+        125,
+        2422
+      ],
+      "fromArchive": 5890,
+      "fromSanctuary": 4450,
+      "name": "Clinker Lee",
+      "realm": "moltres"
+    }
+  ],
+  "differences": [],
+  "geometry": "da082914d2df388e4997d63293037c849df42f477a9ed57218cf052b1850acc7",
+  "nativeChunks": 16723,
+  "nativePlayed": false,
+  "podzolSolid": true,
+  "preservedSignedDistances": 42,
+  "runtimeActivated": false,
+  "schema": "origins/regional-cook-footprints-global-routes/1",
+  "signedDestinations": 21,
+  "signedSource": "bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93",
+  "uniqueColumnMasks": 7391
+}

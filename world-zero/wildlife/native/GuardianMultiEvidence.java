@@ -37,7 +37,7 @@ final class GuardianMultiEvidence {
     }
     record Review(String site,String run,UUID battle,UUID first,UUID second,UUID guardianEntity,UUID guardian,
                   UUID supportEntity,UUID support,int guardianFaint,int supportFaint,Instant observed,
-                  String firstMode,String secondMode) {}
+                  String firstMode,String secondMode,GuardianMultiArena.Scope scope) {}
     static boolean exactMembers(List<?> actual,Object first,Object second) {
         return first!=null&&second!=null&&first!=second&&actual!=null&&actual.size()==2
             &&((actual.get(0)==first&&actual.get(1)==second)||(actual.get(0)==second&&actual.get(1)==first));
@@ -77,6 +77,7 @@ final class GuardianMultiEvidence {
         }
     }
     private final Authority host;
+    private final GuardianMultiArena.Scope scope;
     private Reservation reserve;
     private GuardianMultiRoster.Prepared prepared;
     private PokemonBattle battle;
@@ -93,7 +94,7 @@ final class GuardianMultiEvidence {
     private boolean incoming;
     private Integer guardianFaint,supportFaint;
     private boolean retired;
-    GuardianMultiEvidence(Authority host){this.host=Objects.requireNonNull(host);}
+    GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
     private boolean current(){
         return reserve!=null&&reserve.expires().isAfter(Instant.now())&&reserve.world().method_8503().method_18854()
             &&reserve.world().method_8503().method_3860()&&reserve.world().method_8503().method_3828()
@@ -234,6 +235,10 @@ final class GuardianMultiEvidence {
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
         finally{pendingHeal=null;pendingHealSet=null;target=null;attacker=null;}
     }
+    boolean activeForChoice(PokemonBattle expected,PokemonBattleActor actor,boolean helper){
+        try{return expected==battle&&actor==(helper?support:guardian)&&active();}
+        catch(RuntimeException|LinkageError denied){return false;}
+    }
     boolean attachedTo(PokemonBattle expected){return battle!=null&&battle==expected&&!retired&&current();}
     void retire(){retired=true;}
     void otherHpWrite(Pokemon observed){
@@ -269,7 +274,7 @@ final class GuardianMultiEvidence {
             return Optional.of(new Review(reserve.site(),reserve.run(),battle.getBattleId(),first.getUuid(),second.getUuid(),
                 reserve.guardian().entity().method_5667(),reserve.guardian().pokemon().getUuid(),
                 reserve.support().entity().method_5667(),reserve.support().pokemon().getUuid(),guardianFaint,supportFaint,
-                Instant.now(),contributions.firstMode(),contributions.secondMode()));
+                Instant.now(),contributions.firstMode(),contributions.secondMode(),scope));
         }catch(RuntimeException|LinkageError denied){retired=true;return Optional.empty();}
     }
 }

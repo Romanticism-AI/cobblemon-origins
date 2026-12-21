@@ -16,14 +16,14 @@ import static origins.partybond.root.TogepiWish.*;
 
 /** OFF F029 delayed exact recipient native healing. No revive, retarget, free reset, Favor, or registration. */
 final class NativeTogepiWish {
-    record Scope(Object casterSession,Object casterLife,Object profile,Object bond,UUID togepi,Object room,Object party,boolean knownParty,
-                 boolean fairy,class_3222 recipient,Object recipientSession,Object recipientLife,Object recipientParty,Object consent,
+    record Scope(Object casterSession,Object casterLife,Object profile,Object bond,UUID togepi,Object room,Object party,Object partyRevision,boolean knownParty,
+                 boolean fairy,class_3222 recipient,Object recipientSession,Object recipientLife,Object recipientParty,Object recipientPartyRevision,Object consent,
                  boolean independentlyConsenting,boolean exclusiveHeal,boolean noFavorRouting){
         boolean valid(){return casterSession!=null&&casterLife!=null&&profile!=null&&bond!=null&&togepi!=null&&!togepi.equals(new UUID(0,0))
-            &&room!=null&&knownParty&&fairy&&recipient!=null&&recipientSession!=null&&recipientLife!=null&&exclusiveHeal&&noFavorRouting;}
+            &&room!=null&&partyRevision!=null&&recipientPartyRevision!=null&&knownParty&&fairy&&recipient!=null&&recipientSession!=null&&recipientLife!=null&&exclusiveHeal&&noFavorRouting;}
         boolean same(Scope s){return s!=null&&valid()&&s.valid()&&casterSession==s.casterSession&&casterLife==s.casterLife&&profile==s.profile
-            &&bond==s.bond&&togepi.equals(s.togepi)&&room==s.room&&party==s.party&&recipient==s.recipient&&recipientSession==s.recipientSession
-            &&recipientLife==s.recipientLife&&recipientParty==s.recipientParty&&consent==s.consent&&independentlyConsenting==s.independentlyConsenting;}
+            &&bond==s.bond&&togepi.equals(s.togepi)&&room==s.room&&party==s.party&&partyRevision==s.partyRevision&&recipient==s.recipient&&recipientSession==s.recipientSession
+            &&recipientLife==s.recipientLife&&recipientParty==s.recipientParty&&recipientPartyRevision==s.recipientPartyRevision&&consent==s.consent&&independentlyConsenting==s.independentlyConsenting;}
     }
     record Power(Object evaluator,int milliH){}
     record Cooldown(Object independentLedger,Object cue,UUID owner,UUID togepi,int accepted,int until){
@@ -47,11 +47,11 @@ final class NativeTogepiWish {
         /** Independent exact native writer/readback route. Favor never receives any grant from this heal. */
         Receipt settled(Scope scope,Object cue,int tick,float before,float after,float max,float grant);
     }
-    private record Pending(Object cue,Scope scope,int due,Cooldown cooldown){}
+    private record Pending(Object cue,Scope scope,int due,Cooldown cooldown,Object casterConnection,Object recipientConnection){}
     private final MinecraftServer server;private final class_3218 world;private final class_3222 priest;
     private final NativeRootBondEligibility.PrivateAdmission admission;private final NativeRootBondEligibility eligibility;
     private final Authority authority;private final TogepiWish policy;private final Object rayIdentity=new Object();
-    private Pending windup,delivery;private Object cue;private Scope view;private Step phase;private long serial;private boolean busy,retired;
+    private Pending windup,delivery;private Object cue,phaseCasterConnection,phaseRecipientConnection;private Scope view;private Step phase;private long serial;private boolean busy,retired;
     private NativeTogepiWish(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility.PrivateAdmission admitted,NativeRootBondEligibility e,
         Authority a,RootBondPolicy roots,Path catalog)throws IOException{
         server=s;world=w;priest=p;admission=admitted;eligibility=e;authority=a;
@@ -76,34 +76,37 @@ final class NativeTogepiWish {
         var expected=step==Step.FINISH?windup:delivery;
         if(step!=Step.AIM&&(expected==null||input!=expected.cue||t!=expected.due))return no(State.NOT_READY);
         if(step==Step.AIM&&(windup!=null||delivery!=null))return no(State.NOT_READY);
-        busy=true;cue=input;phase=step;
+        busy=true;cue=input;phase=step;phaseCasterConnection=priest.field_13987;phaseRecipientConnection=null;
         try{
             var r=policy.wish(++serial,t,step);
             if(step==Step.FINISH)windup=null;
             if(step==Step.RESOLVE)delivery=null;
-            if(r.state()==State.WINDUP)windup=new Pending(cue,view,r.due(),null);
+            if(r.state()==State.WINDUP)windup=new Pending(cue,view,r.due(),null,phaseCasterConnection,phaseRecipientConnection);
             if(r.state()==State.PENDING){
                 var s=view;var cooldown=authority.reserveCooldown(s,cue,t,t+COOLDOWN);
                 if(cooldown==null||!cooldown.valid(cue,priest.method_5667(),s.togepi,t)||!authority.retainedCooldown(cooldown,t)||!current(s,t)){
                     revoke();return no(State.UNKNOWN);
                 }
-                delivery=new Pending(cue,s,r.due(),cooldown);
+                delivery=new Pending(cue,s,r.due(),cooldown,phaseCasterConnection,phaseRecipientConnection);
             }
             if(r.state()==State.UNKNOWN||r.state()==State.OFF)revoke();
             return r;
         }catch(RuntimeException|LinkageError uncertain){revoke();return no(State.UNKNOWN);}
-        finally{busy=false;cue=null;view=null;phase=null;}
+        finally{busy=false;cue=null;view=null;phase=null;phaseCasterConnection=null;phaseRecipientConnection=null;}
     }
     private boolean current(Scope s,int t){
         if(!live(t)||!busy||s==null||!s.valid()||!present(s.recipient)||!s.same(authority.current(server,world,priest,t))
             ||admission.current(server,world,priest,t)!=s.casterSession||admission.current(server,world,s.recipient,t)!=s.recipientSession
             ||!authority.accepted(s,cue,phase,t))return false;
+        if(priest.field_13987!=phaseCasterConnection)return false;
+        if(phaseRecipientConnection==null)phaseRecipientConnection=s.recipient.field_13987;
+        if(phaseRecipientConnection!=s.recipient.field_13987)return false;
         var expected=phase==Step.FINISH?windup:phase==Step.RESOLVE?delivery:null;
-        if(expected!=null&&!expected.scope.same(s))return false;
+        if(expected!=null&&(!expected.scope.same(s)||expected.casterConnection!=phaseCasterConnection||expected.recipientConnection!=phaseRecipientConnection))return false;
         if(phase==Step.AIM&&!authority.cooldownReady(s,t)||phase==Step.RESOLVE&&(delivery==null||delivery.cooldown==null
             ||!authority.retainedCooldown(delivery.cooldown,t)))return false;
-        return s.recipient==priest?s.casterSession==s.recipientSession&&s.casterLife==s.recipientLife&&s.party==s.recipientParty
-            :s.party!=null&&s.party==s.recipientParty&&s.consent!=null&&s.independentlyConsenting;
+        return s.recipient==priest?s.casterSession==s.recipientSession&&s.casterLife==s.recipientLife&&s.party==s.recipientParty&&s.partyRevision==s.recipientPartyRevision
+            :s.party!=null&&s.party==s.recipientParty&&s.partyRevision==s.recipientPartyRevision&&s.consent!=null&&s.independentlyConsenting;
     }
     private Ray ray(Frame f,Scope s,int t){
         if(f==null||!current(s,t)||f.exactRecipient().actor()!=s.recipient)return null;

@@ -1,0 +1,124 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "dispatchChanged": false,
+  "limbDeformationClaimed": false,
+  "drawSourceSHA256": "ff7491192edff9b2cea2c536fc81a94262487be54ac52162b2b16fce515b89ad",
+  "items": [
+    {
+      "family": "F053",
+      "name": "Canopy Recurve",
+      "sourcePins": {
+        "export_review.py": "f4ba4df2dba6481aff103337fb74f841b6d3aed7de2048ab032786dcb54d7c9e",
+        "manual_source.json": "ad5fe81e0abe1ddc2c192c9bde2bc89f19c5f786e7cd5ea1867895bec1349fa0"
+      },
+      "oldGeometryCount": 20,
+      "unchangedCuboids": 18,
+      "newCordParts": 3,
+      "connectedCuboids": 21,
+      "priorOpenApertureWitnesses": 36,
+      "oldDrawX": 6.09,
+      "newDrawX": 4.537,
+      "atlasByteIdentical": true,
+      "displayUnchanged": true,
+      "nativeClientObserved": false,
+      "javaModel": "assets/origins_canopy_recurve_draw_review/models/item/bow_draw.json",
+      "javaModelSHA256": "90204e429bd0b0da2d6a1ae57fff46a193cb1724beac3a8b1601a0a3a0f8facd",
+      "atlasSHA256": "5a0855d5d6c0ffc4938032a970a9b0e92f3df35c78ad27ba67a2bcecc858e622",
+      "cuboids": 21,
+      "faces": 126
+    },
+    {
+      "family": "F059",
+      "name": "Scree Fletch Bow",
+      "sourcePins": {
+        "export_review.py": "e19b96b47dde63bf8e04a14907d6a70808dd742c91381401a7c4258c083f06b8",
+        "manual_source.json": "af11780a3c195531b9ea199ff3ca4cd28d47705624a00660e100394d85222b28"
+      },
+      "oldGeometryCount": 28,
+      "unchangedCuboids": 26,
+      "newCordParts": 3,
+      "connectedCuboids": 29,
+      "priorOpenApertureWitnesses": 36,
+      "oldDrawX": 6.07,
+      "newDrawX": 4.206,
+      "atlasByteIdentical": true,
+      "displayUnchanged": true,
+      "nativeClientObserved": false,
+      "javaModel": "assets/origins_scree_fletch_bow_held_v3_draw_review/models/item/bow_draw.json",
+      "javaModelSHA256": "2601cadca94fe46c6c1815fece3b1e6ed78fe192abed9df727f0eabe1eeb8f97",
+      "atlasSHA256": "9f188c3de14d0dd1ec0c83f6b2e605eb9f8d8e35b0766f5ee9238f88868faf63",
+      "cuboids": 29,
+      "faces": 174
+    }
+  ],
+  "offlineBlenderActualViews": {
+    "canopy_recurve_idle-front.png": "cac9d8a15fb6334c8e937b5a4730bb96e4b0c9cd899b3947da6c59cf2a79fade",
+    "canopy_recurve_idle-rear.png": "94deb731c1e91fc00788bb0972787b7902fa5e2a04335870983b79cc4ddd080f",
+    "canopy_recurve_draw-front.png": "190a9821ec592d9a8db25dd68c616fe18f90ddada400721b8a12056a3f02554f",
+    "canopy_recurve_draw-rear.png": "2c0cdff98e26f7eb712d82b726fa6308b42ee8c9c0df9451af1476bbb2d2a3cd",
+    "scree_fletch_bow_held_v3_idle-front.png": "c2f680af4401a1362b1bd698679a55221cc81f33767162bd76e28bd5f1963032",
+    "scree_fletch_bow_held_v3_idle-rear.png": "f31cf07d609596e37d5dda7330388e76c28e90e3341b8452ecf8349d89eadc59",
+    "scree_fletch_bow_held_v3_draw-front.png": "4ad0ce678ff341b52c2e406a87210561d5b117b4bdc915345625f1eed0a97391",
+    "scree_fletch_bow_held_v3_draw-rear.png": "7621ae3c2c47b10eb6cf1ee42cf603a173d0652bb53f5ff7ffb1153ee09c5a05"
+  },
+  "offlineBlenderComparisonSHA256": "4377315fc95c46364906e17b61274860eced144c1627bb1e95c87bfa4d8399b6",
+  "iconReview": {
+    "reviewOnly": true,
+    "mountAuthorized": false,
+    "nativeClientObserved": false,
+    "priorPreviewReplaced": false,
+    "bowAlphaJaccard": {
+      "prior16": 0.8209,
+      "newNearest16": 0.3113,
+      "metricNotApproval": true
+    },
+    "items": [
+      {
+        "family": "F053",
+        "name": "Canopy Recurve",
+        "priorNative16RGBA": "eb656ec69f583d4a67897449976609b045a82943db6d7ef7ef82bf0e5e3b8425",
+        "newHand32RGBA": "ef5d9d998e72e5b2ce037336897a87b4c453bcaecef6cc7afb77329046e1f9ed",
+        "newNearest16RGBA": "94552e45d37938564c80b43cf3e53e5b8c2b9c24a5ccf04f0ef5c76e18aa49b9",
+        "priorBounds": [
+          2,
+          2,
+          13,
+          14
+        ],
+        "newNearest16Bounds": [
+          2,
+          1,
+          15,
+          14
+        ],
+        "reason": "Short red-canopy ash recurve, distinct reverse diagonal orientation, thick ivory central perch grip and tiny green collars, narrow hooked nocks and continuous contrast cord.",
+        "visualHold": true
+      },
+      {
+        "family": "F059",
+        "name": "Scree Fletch Bow",
+        "priorNative16RGBA": "71890a88ab8bd5592308d7ad8c5d0968cfe2cf962f7d92b0802d44c543cffce3",
+        "newHand32RGBA": "293ac79f8f64547653027eb0b49e75ebe4112dd88be3f93b697b29e2eb647283",
+        "newNearest16RGBA": "3a797250a8b756fdd7f396dfd82dc476d413aca30c3ee62a717bb5aa9287802d",
+        "priorBounds": [
+          2,
+          2,
+          13,
+          13
+        ],
+        "newNearest16Bounds": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "reason": "Robust grounded upright shortbow, squared ash wing steps with pale directional V marks, thick cream leather grip between dark bands, continuous vertical cord.",
+        "visualHold": true
+      }
+    ],
+    "stockFreeReviewSHA256": "8ae8392d91f2397d72399beff5250d8b071c263c81e319000f242cd641bbfdd7",
+    "privateStockReviewSHA256": "3ac66ad01a5d530b20c3495ff081f49b2499f1d0016e5351688b6f8a71d43524"
+  }
+}

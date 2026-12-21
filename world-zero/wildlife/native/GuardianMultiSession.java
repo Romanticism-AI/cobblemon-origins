@@ -3,6 +3,7 @@ package origins.nativeproof;
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.api.events.battles.*;
 import com.cobblemon.mod.common.battles.BattleRegistry;
+import com.cobblemon.mod.common.battles.actor.PokemonBattleActor;
 import java.util.*;
 
 /** Closed explicit coordinator: no event subscription, native battle start,
@@ -51,7 +52,15 @@ final class GuardianMultiSession {
         this.upstream=Objects.requireNonNull(upstream);
     }
     private long tick(){return reservation.world().method_8510();}
+    static boolean scopeMatches(GuardianMultiArena.Scope exact,Optional<GuardianMultiArena.Scope> independent){
+        return exact!=null&&independent!=null&&independent.filter(exact::equals).isPresent();
+    }
+    private boolean scopeMatches(){
+        try{return scopeMatches(arena.scope(),upstream.geometryScope(reservation));}
+        catch(RuntimeException|LinkageError denied){return false;}
+    }
     private boolean geometry(){
+        if(!scopeMatches())return false;
         return switch(lifecycle.phase()){
             case NEW,PREPARED -> arena.beforeBattle(reservation);
             case STARTING,ACTIVE,ENDED -> arena.duringBattle(reservation);
@@ -59,7 +68,12 @@ final class GuardianMultiSession {
         };
     }
     Optional<GuardianMultiRoster.Prepared> prepare(boolean explicitlyReviewed,GuardianMultiRoster.Lead first,GuardianMultiRoster.Lead second){
+        return prepare(explicitlyReviewed,first,second,null);
+    }
+    Optional<GuardianMultiRoster.Prepared> prepare(boolean explicitlyReviewed,GuardianMultiRoster.Lead first,GuardianMultiRoster.Lead second,
+                                                    GuardianMultiChoiceAI.CueSink optionalCues){
         if(!explicitlyReviewed||lifecycle.phase()!=Phase.NEW)return Optional.empty();
+        if(!scopeMatches())return Optional.empty();
         try{
             var guarded=new GuardianMultiSeatAuthority.Upstream(){
                 @Override public Optional<GuardianMultiSeatAuthority.Ticket> current(GuardianMultiEvidence.Reservation r){
@@ -75,7 +89,7 @@ final class GuardianMultiSession {
             authority=GuardianMultiSeatAuthority.reviewedCandidateOnly(true,guarded,reservation).orElse(null);
             if(authority==null)return Optional.empty();
             roster=new GuardianMultiRoster(authority);
-            var plan=roster.prepare(reservation,first,second).orElse(null);
+            var plan=roster.prepare(reservation,first,second,optionalCues).orElse(null);
             if(plan==null||!lifecycle.prepare(plan)){close();return Optional.empty();}
             prepared=plan;return Optional.of(plan);
         }catch(RuntimeException|LinkageError denied){close();return Optional.empty();}
@@ -96,8 +110,12 @@ final class GuardianMultiSession {
             // Other concurrent battles do not consume the prepared attempt.
             if(b==null||b.getFormat()!=prepared.format()||b.getSide1()!=prepared.humans()||b.getSide2()!=prepared.wilds())return false;
             if(!lifecycle.start(prepared,b,tick())){close();return false;}
-            battle=b;evidence=new GuardianMultiEvidence(authority);
+            battle=b;evidence=new GuardianMultiEvidence(authority,arena.scope());
             if(!evidence.bind(event,prepared)||!GuardianMultiHpBoundary.attach(b,evidence)){close();return false;}
+            for(var raw:prepared.wilds().getActors()){
+                if(raw instanceof PokemonBattleActor a&&a.getBattleAI() instanceof GuardianMultiChoiceAI ai
+                    &&!ai.bind(evidence,reservation,b,a)){close();return false;}
+            }
             return true;
         }catch(RuntimeException|LinkageError denied){close();return false;}
     }
@@ -124,5 +142,7 @@ final class GuardianMultiSession {
     void close(){
         lifecycle.close();
         if(evidence!=null)evidence.retire();if(battle!=null)GuardianMultiHpBoundary.detach(battle);
+        if(prepared!=null)for(var raw:prepared.wilds().getActors())
+            if(raw instanceof PokemonBattleActor a&&a.getBattleAI() instanceof GuardianMultiChoiceAI ai)ai.retire();
     }
 }

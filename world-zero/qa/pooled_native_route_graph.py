@@ -35,7 +35,7 @@ class PooledNativeRouteGraph:
                         ids.append(v)
                     self.chunks[cx,cz]=ids
 
-    def distances(self,start,targets):
+    def distances(self,start,targets,*,allow_missing=False):
         chunks,feet,masks=self.chunks,self.feet,self.masks
         x,y,z=start
         c=chunks.get((x//16,z//16));at=(x%16)+16*(z%16);bit=1<<(y+OFF)
@@ -66,7 +66,8 @@ class PooledNativeRouteGraph:
                         p=a,n.bit_length()-OFF-1,b
                         q.append(p)
                         if p in remain:remain.remove(p);found[p]=step
-        require(not remain,'unreachable verified waypoint '+str(sorted(remain)))
+        if not allow_missing:
+            require(not remain,'unreachable verified waypoint '+str(sorted(remain)))
         return found
 
     @staticmethod

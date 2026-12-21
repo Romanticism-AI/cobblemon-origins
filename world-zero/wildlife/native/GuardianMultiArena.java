@@ -16,20 +16,54 @@ import net.minecraft.class_7923;
 /** Exact pre-existing four-seat arena proposal, read-only, not an installed provider. */
 final class GuardianMultiArena {
     static final String PIN="12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a";
+    static final Scope ROOM_ONLY=new Scope("room-only",PIN);
+    enum FullMap {
+        V1("860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+           "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003"),
+        V3("f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+           "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416");
+        final Scope scope;
+        FullMap(String map,String manifest){scope=new Scope(map,manifest);}
+    }
+    record Scope(String mapGeometry,String manifest) {}
     record Cell(int x,int y,int z) {}
     record Row(String site,Cell guardian,Cell support,Cell first,Cell second,Cell combine,Map<Cell,String> witnesses) {}
     private final Map<String,Row> rows;
-    private GuardianMultiArena(Map<String,Row> rows){this.rows=Map.copyOf(rows);}
+    private final Scope scope;
+    private GuardianMultiArena(Map<String,Row> rows,Scope scope){this.rows=Map.copyOf(rows);this.scope=scope;}
+    Scope scope(){return scope;}
     private static Cell cell(JsonObject o,String key){
         var a=o.getAsJsonArray(key);return new Cell(a.get(0).getAsInt(),a.get(1).getAsInt(),a.get(2).getAsInt());
     }
     static GuardianMultiArena read(Path path)throws IOException,NoSuchAlgorithmException{
-        if(!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>65536)
+        return new GuardianMultiArena(reviewRows(path,ROOM_ONLY),ROOM_ONLY);
+    }
+    /** No generic fallback or repin. Both full archive and full manifest must
+     * match the explicitly chosen map, even V1/V3 with identical arena regions. */
+    static GuardianMultiArena readFull(Path path,Path archive,FullMap exact)throws IOException,NoSuchAlgorithmException{
+        if(exact==null||!Files.isRegularFile(archive,LinkOption.NOFOLLOW_LINKS)||Files.size(archive)>64*1024*1024)
+            throw new IOException("exact full map archive required");
+        var sha=MessageDigest.getInstance("SHA-256");
+        try(var in=new DigestInputStream(Files.newInputStream(archive),sha)){in.transferTo(java.io.OutputStream.nullOutputStream());}
+        if(!HexFormat.of().formatHex(sha.digest()).equals(exact.scope.mapGeometry()))throw new IOException("wrong explicit full map archive");
+        return new GuardianMultiArena(reviewRows(path,exact.scope),exact.scope);
+    }
+    // Offline row review only; never creates the live-facing arena object.
+    static Map<String,Row> reviewRows(Path path,Scope selected)throws IOException,NoSuchAlgorithmException{
+        if(selected==null||(!selected.equals(ROOM_ONLY)&&Arrays.stream(FullMap.values()).noneMatch(m->m.scope.equals(selected)))
+            ||!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>65536)
             throw new IOException("exact symmetric proposal geometry required");
         var raw=Files.readAllBytes(path);
-        if(raw.length>65536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(PIN))
+        if(raw.length>65536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(selected.manifest()))
             throw new IOException("incorrect symmetric arena manifest");
         var root=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();
+        if(selected.equals(ROOM_ONLY)){
+            if(!root.get("schema").getAsString().equals("origins/symmetric-guardian-arena-proposal/1")||root.has("mapGeometrySha256"))
+                throw new IOException("not historical room scope");
+        }else if(!root.get("schema").getAsString().equals("origins/symmetric-guardian-full-map-arena-proposal/1")
+                 ||!root.get("mapGeometrySha256").getAsString().equals(selected.mapGeometry())
+                 ||!root.get("priorRoomManifestSha256").getAsString().equals(PIN)
+                 ||!root.get("explicitMapScopeRequired").getAsBoolean())throw new IOException("incorrect full map scope");
         Map<String,Row> rows=new HashMap<>();
         for(var v:root.getAsJsonArray("rows")){
             var o=v.getAsJsonObject();var site=o.get("site").getAsString();Map<Cell,String> exact=new HashMap<>();
@@ -42,7 +76,7 @@ final class GuardianMultiArena {
                     cell(o,"combine"),Map.copyOf(exact)))!=null)throw new IOException("duplicate site");
         }
         if(rows.size()!=8)throw new IOException("missing native arena proposal");
-        return new GuardianMultiArena(rows);
+        return Map.copyOf(rows);
     }
     Row row(String site){return rows.get(site);}
     static boolean witnesses(Row row,Function<Cell,String> nativeRead){

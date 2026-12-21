@@ -12,8 +12,10 @@ sys.path.insert(0,str(WORLD/'qa'))
 import audit_expanded_runtime_block_contracts as native
 
 REVIEW='def6adb9c6c41e7c9e140634b2f1d3ed16f85b102e5f2d9e5025f3d2812f8967'
+NOOK_REVIEW='911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63'
 SOURCES={'canonical':native.BASE,'habitats':native.CANDIDATES['authored-habitats'],'progression':native.CANDIDATES['progression']}
-TARGETS={native.CANDIDATES[k] for k in ('ashford-cave-final-v1','ashford-cave-final-v2')}
+V3='f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a'
+TARGETS={native.CANDIDATES[k] for k in ('ashford-cave-final-v1','ashford-cave-final-v2')}|{V3}
 WATER='minecraft:water[level=0]'
 
 def truth(kind,block,actual):
@@ -25,8 +27,9 @@ def truth(kind,block,actual):
         return None if actual is None else kind=='unless'
     return native.truth(kind,block,actual)
 
-def extract(review):
-    outer=read(review,REVIEW);proof=json.loads(outer['Compatibility-Proof.json']);members=composition.c.manifest(outer)
+def extract(review,*,relocated=False):
+    need(type(relocated) is bool,'explicit reviewed relocation mode required')
+    outer=read(review,NOOK_REVIEW if relocated else REVIEW);proof=json.loads(outer['Compatibility-Proof.json']);members=composition.c.manifest(outer)
     need(len(members)==29 and proof['members']==members and proof['defaultOff'] is True,'unexpected review membership')
     keep=set(proof['currentCanonicalExactRetained']);fixed=defaultdict(list);relative=[];groups=Counter();tag=None
     for pack,pin in sorted(members.items()):
@@ -48,11 +51,11 @@ def extract(review):
     need(tag is not None,'missing current exact passable tag')
     return fixed,relative,groups
 
-def audit(review,canonical,habitats,progression,target):
-    target_pin=native.digest(target);need(target_pin in TARGETS,'exact reviewed V1/V2 geometry required')
+def audit(review,canonical,habitats,progression,target,*,relocated=False):
+    target_pin=native.digest(target);need(target_pin in TARGETS,'exact reviewed V1/V2/V3 geometry required')
     inputs={'canonical':canonical,'habitats':habitats,'progression':progression}
     need({k:native.digest(p) for k,p in inputs.items()}==SOURCES,'exact source geometry lineage required')
-    fixed,relative,groups=extract(review.read_bytes());differences=[];counts=Counter();classes=Counter();water=[];sourceCounts=Counter()
+    fixed,relative,groups=extract(review.read_bytes(),relocated=relocated);differences=[];counts=Counter();classes=Counter();water=[];sourceCounts=Counter()
     with ZipFile(canonical) as b,ZipFile(habitats) as h,ZipFile(progression) as s,ZipFile(target) as t:
         before={source:native.reader(z) for source,z in [('canonical',b),('habitats',h),('progression',s)]};after=native.reader(t)
         for (source,kind,pos,block),refs in sorted(fixed.items()):
@@ -62,7 +65,7 @@ def audit(review,canonical,habitats,progression,target):
             row={'baseline':source,'condition':kind,'at':pos,'expected':block,'sourceActual':a,'targetActual':z,'sourceTruth':u,'targetTruth':v,'sources':refs,'status':status}
             if status!='EXACT':differences.append(row)
             if block==WATER:water.append(row)
-    return {'schema':'origins/current-regional-cook-exact-geometry-audit/1','sourceReview':REVIEW,'sourceGeometry':SOURCES,'targetGeometry':target_pin,
+    return {'schema':'origins/current-regional-cook-exact-geometry-audit/1','sourceReview':NOOK_REVIEW if relocated else REVIEW,'sourceGeometry':SOURCES,'targetGeometry':target_pin,
        'packCount':29,'fixedUniqueBySource':len(fixed),'fixedOccurrences':sum(map(len,fixed.values())),'status':dict(counts),'sourceTruthClasses':dict(classes),
        'packPredicateOccurrences':dict(groups),'sourcePredicateOccurrences':dict(sourceCounts),'differences':differences,'relativeOccurrences':len(relative),
        'unresolvedRelativePredicates':relative,'dryWaterStateWitnesses':water,'allFixedTruthPreserved':counts['UNLOADED']==counts['TRUTH_CHANGED']==0,
@@ -71,6 +74,6 @@ def audit(review,canonical,habitats,progression,target):
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for k in ('review','canonical','habitats','progression','target','out'):p.add_argument(k,type=Path)
-    a=p.parse_args();proof=audit(a.review,a.canonical,a.habitats,a.progression,a.target)
+    p.add_argument('--relocated',action='store_true');a=p.parse_args();proof=audit(a.review,a.canonical,a.habitats,a.progression,a.target,relocated=a.relocated)
     with a.out.open('x') as fp:json.dump(proof,fp,indent=2,sort_keys=True);fp.write('\n')
     print(json.dumps({k:v for k,v in proof.items() if k not in ('unresolvedRelativePredicates','differences','dryWaterStateWitnesses')},sort_keys=True))

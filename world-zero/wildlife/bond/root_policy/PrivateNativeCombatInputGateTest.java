@@ -20,6 +20,14 @@ public final class PrivateNativeCombatInputGateTest{
         if(Skill.SHADOW_OUT.windup!=4||Skill.SHADOW_OUT.role!=Role.ROGUE)throw new AssertionError();
         try{PrivateNativeCombatInputGate.spikeVolley(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SPIKE_VOLLEY.windup!=7||Skill.SPIKE_VOLLEY.role!=Role.HUNTER)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.silkLine(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeCombatInputGate.snowHollow(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeCombatInputGate.wish(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.SILK_LINE.windup!=7||Skill.SILK_LINE.role!=Role.MAGE||Skill.SNOW_HOLLOW.windup!=8||Skill.SNOW_HOLLOW.role!=Role.MAGE
+            ||Skill.WISH.windup!=8||Skill.WISH.role!=Role.PRIEST||c.dispatch(null,Phase.DELIVERY,0)!=State.OFF
+            ||c.dispatchWitness(new Object(),Skill.WISH,Phase.DELIVERY,0))throw new AssertionError();
+        try{PrivateNativeCombatInputGate.iceBeam(null,null,null,null,VanilliteIceBeam.Variant.BASE);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.ICE_BEAM.windup!=9||Skill.ICE_BEAM_NOZZLE.windup!=6||Skill.ICE_BEAM.role!=Role.MAGE||Skill.ICE_BEAM_NOZZLE.role!=Role.MAGE)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }
 }

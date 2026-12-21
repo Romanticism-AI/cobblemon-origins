@@ -1,0 +1,710 @@
+{
+  "changedOccurrences": 56,
+  "changedTruths": {
+    "False->True": 14,
+    "True->False": 28
+  },
+  "changes": [
+    {
+      "at": [
+        -1015,
+        86,
+        631
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:27"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1015,
+        87,
+        631
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:28"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        945,
+        68,
+        596
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:23"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        945,
+        69,
+        596
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:24"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1015,
+        86,
+        631
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:23"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:podzol",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1015,
+        86,
+        631
+      ],
+      "expected": "minecraft:podzol",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:23",
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/shape.mcfunction:18"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1015,
+        87,
+        631
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:24"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1015,
+        87,
+        631
+      ],
+      "expected": "minecraft:brown_mushroom",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/operator/plant.mcfunction:24",
+        "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip:data/origins_private_ember_scrape_cook/function/shape.mcfunction:19"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        945,
+        68,
+        596
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:19"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:moss_block",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        945,
+        68,
+        596
+      ],
+      "expected": "minecraft:moss_block",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:19",
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/shape.mcfunction:14"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        945,
+        69,
+        596
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:20"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:fern",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        945,
+        69,
+        596
+      ],
+      "expected": "minecraft:fern",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/operator/plant.mcfunction:20",
+        "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip:data/origins_private_rushwater_cook/function/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1029,
+        89,
+        624
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/plant.mcfunction:2"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1029,
+        90,
+        624
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/plant.mcfunction:3"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1027,
+        92,
+        590
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/plant.mcfunction:2"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1027,
+        93,
+        590
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/plant.mcfunction:3"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -963,
+        98,
+        592
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/plant.mcfunction:2"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -963,
+        99,
+        592
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/plant.mcfunction:3"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        928,
+        69,
+        607
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/plant.mcfunction:2"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        928,
+        70,
+        607
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/plant.mcfunction:3"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        941,
+        66,
+        613
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/plant.mcfunction:2"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        941,
+        67,
+        613
+      ],
+      "expected": "minecraft:air",
+      "kind": "if",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/plant.mcfunction:3"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1029,
+        89,
+        624
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/preplant.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:podzol",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1029,
+        89,
+        624
+      ],
+      "expected": "minecraft:podzol",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/preplant.mcfunction:15",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1029,
+        90,
+        624
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/preplant.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1029,
+        90,
+        624
+      ],
+      "expected": "minecraft:brown_mushroom",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/preplant.mcfunction:16",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/ashfold/shape.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1027,
+        92,
+        590
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/preplant.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:podzol",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1027,
+        92,
+        590
+      ],
+      "expected": "minecraft:podzol",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/preplant.mcfunction:15",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -1027,
+        93,
+        590
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/preplant.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1027,
+        93,
+        590
+      ],
+      "expected": "minecraft:brown_mushroom",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/preplant.mcfunction:16",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/basalt_runoff/shape.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -963,
+        98,
+        592
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/preplant.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:podzol",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -963,
+        98,
+        592
+      ],
+      "expected": "minecraft:podzol",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/preplant.mcfunction:15",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:podzol",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        -963,
+        99,
+        592
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/preplant.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -963,
+        99,
+        592
+      ],
+      "expected": "minecraft:brown_mushroom",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/preplant.mcfunction:16",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/cinder_road/shape.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:brown_mushroom",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        928,
+        69,
+        607
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/preplant.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:moss_block",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        928,
+        69,
+        607
+      ],
+      "expected": "minecraft:moss_block",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/preplant.mcfunction:15",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        928,
+        70,
+        607
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/preplant.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:fern",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        928,
+        70,
+        607
+      ],
+      "expected": "minecraft:fern",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/preplant.mcfunction:16",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/reedbank/shape.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        941,
+        66,
+        613
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/preplant.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:moss_block",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        941,
+        66,
+        613
+      ],
+      "expected": "minecraft:moss_block",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/preplant.mcfunction:15",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/shape.mcfunction:15"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:moss_block",
+      "targetTruth": false
+    },
+    {
+      "at": [
+        941,
+        67,
+        613
+      ],
+      "expected": "minecraft:air",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/preplant.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": false,
+      "target": "minecraft:fern",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        941,
+        67,
+        613
+      ],
+      "expected": "minecraft:fern",
+      "kind": "unless",
+      "refs": [
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/preplant.mcfunction:16",
+        "ORIGINS-Regional-Cook-Expansion-OFF.zip:data/origins_cook_supply_expansion/function/southern_shelf/shape.mcfunction:16"
+      ],
+      "source": "minecraft:air",
+      "sourceTruth": true,
+      "target": "minecraft:fern",
+      "targetTruth": false
+    }
+  ],
+  "fixedOccurrences": 1983,
+  "mountAuthorized": false,
+  "nativePlayersObserved": false,
+  "residentResourceCells": 14,
+  "runtimeActivated": false,
+  "schema": "origins/regional-cook-footprint-intended-guard-delta/1",
+  "source": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "sourceReview": "911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63",
+  "status": {
+    "exact": 1440,
+    "intentional": 42
+  },
+  "target": "da082914d2df388e4997d63293037c849df42f477a9ed57218cf052b1850acc7",
+  "unchangedRelativeUnverified": 22,
+  "unrelatedConditionsAltered": 0
+}

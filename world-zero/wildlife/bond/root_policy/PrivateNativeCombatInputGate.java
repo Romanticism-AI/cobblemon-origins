@@ -116,6 +116,22 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler iceBeam(MinecraftServer s,class_3218 w,class_3222 a,NativeVanilliteIceBeam c,VanilliteIceBeam.Variant variant){
+        if(c==null||variant==null)throw new IllegalArgumentException("missing Ice Beam controller/variant");
+        var skill=variant==VanilliteIceBeam.Variant.BASE?Skill.ICE_BEAM:Skill.ICE_BEAM_NOZZLE;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            if(c.previewVariant(t)!=variant)return Effect.REFUSED;
+            var r=c.action(cue,t,p==Phase.START?VanilliteIceBeam.Step.AIM:VanilliteIceBeam.Step.FIRE);
+            if(p==Phase.START&&r.state()==VanilliteIceBeam.State.AIMING){
+                if(r.variant()!=variant||c.due(cue)!=cue.due()){c.revoke();return Effect.UNKNOWN;}
+                return Effect.STARTED;
+            }
+            if(p==Phase.FINISH&&r.state()==VanilliteIceBeam.State.FIRED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==VanilliteIceBeam.State.MISS)return Effect.NO_CHANGE;
+            return r.state()==VanilliteIceBeam.State.OFF||r.state()==VanilliteIceBeam.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler wish(MinecraftServer s,class_3218 w,class_3222 a,NativeTogepiWish c){
         if(c==null)throw new IllegalArgumentException("missing Wish");
         return bind(Skill.WISH,s,w,a,c::boundTo,(cue,p,t)->{

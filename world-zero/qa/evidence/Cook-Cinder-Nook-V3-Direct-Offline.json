@@ -1,0 +1,112 @@
+{
+  "archive": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "baseV1": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "baseV3": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+  "directCookRegionsByteEqualV1Proof": [
+    "region/r.-2.1.mca",
+    "region/r.-3.1.mca",
+    "region/r.1.1.mca"
+  ],
+  "dryBlocks": 48551054,
+  "localProof": {
+    "2": {
+      "exactLocalDistancePairs": 81,
+      "newFootprintCells": 6,
+      "sourceNativeCellsExact": 47613,
+      "sourceRawLocalPacketsExact": true
+    },
+    "3": {
+      "exactLocalDistancePairs": 121,
+      "newFootprintCells": 8,
+      "sourceNativeCellsExact": 93850,
+      "sourceRawLocalPacketsExact": true
+    }
+  },
+  "mountAuthorized": false,
+  "nativeCellsAdded": 14,
+  "nativePlayed": false,
+  "oldOccupiedCellsChanged": 0,
+  "provedV1NookGeometry": "da082914d2df388e4997d63293037c849df42f477a9ed57218cf052b1850acc7",
+  "runtimeActivated": false,
+  "schema": "origins/ashford-v3-cinder-nook-direct-geometry-off/1",
+  "sourceCookRegionsDisjointFromV3Cave": true,
+  "sourceReview": "911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63",
+  "terrainChunks": 16723,
+  "touchedChunks": [
+    {
+      "chunk": [
+        58,
+        37
+      ],
+      "newCells": 2,
+      "newNbt": "e3ad35734586c569d439c7041740e36ceb7f4520ee86a4e7efd15792fba1a522",
+      "oldNbt": "5485cb86c9942dae3989e39c946dd3a983a1df2869030e77462312fdc0a7d84c",
+      "unchangedOldCells": 1624
+    },
+    {
+      "chunk": [
+        58,
+        38
+      ],
+      "newCells": 2,
+      "newNbt": "f42e073066cc1ddc439f524d55d1659bc25b27d5e9a95b7cd27a99dfe6b43ce6",
+      "oldNbt": "ff41783969631070a2c685f3322eddd14d0af52526a4cfcb25c748549909fc5a",
+      "unchangedOldCells": 1505
+    },
+    {
+      "chunk": [
+        59,
+        37
+      ],
+      "newCells": 2,
+      "newNbt": "59a4aba953f0d1e1384baa230264f0e64ddeb0106a87db38a947a6f7b4d04a82",
+      "oldNbt": "463640c9d2a33f67439f710a3277d0f7e0ae55bd976681f1e4e4ff731731c9e7",
+      "unchangedOldCells": 1412
+    },
+    {
+      "chunk": [
+        -64,
+        39
+      ],
+      "newCells": 2,
+      "newNbt": "0bc4151b15c5fae0981db6833aed6e78a477b1b817483a0646cfb6495798b301",
+      "oldNbt": "babad18012d065ae2f93806f15ef64528e5baf630acfe5ce14fb4d0e5f3c968d",
+      "unchangedOldCells": 1576
+    },
+    {
+      "chunk": [
+        -61,
+        37
+      ],
+      "newCells": 2,
+      "newNbt": "129cabc8d8d6edf2cade3b7315dd3ca93ca20d38cb6194d23e0e3a77f6abda6a",
+      "oldNbt": "39c14ac2b6488a73216998a9c29a654e6d02cbbe3f58fd4630f4d357f0e05bd6",
+      "unchangedOldCells": 728
+    },
+    {
+      "chunk": [
+        -65,
+        36
+      ],
+      "newCells": 2,
+      "newNbt": "66c887f6fb36a86c9bcbf7544ced82e941872f400b449b78ceae8f9f445c2457",
+      "oldNbt": "89504180bbdee8185e8088bf9235c28f391787d0e0779c7a5d6dfedcbf9989f8",
+      "unchangedOldCells": 1792
+    },
+    {
+      "chunk": [
+        -65,
+        39
+      ],
+      "newCells": 2,
+      "newNbt": "8ec28d724a7fe659245dc0e3cfbd102987fe843f93a41ac91dc2ffd6aa059b79",
+      "oldNbt": "cf51416e2972a2d7be0e391d5f7ad9c6639c1e88c0c258a1dbd315b1c6b084b5",
+      "unchangedOldCells": 1722
+    }
+  ],
+  "unchangedV3Regions": 52,
+  "v1GlobalProof": "fc01cf81d8c1bf8a61af516cd1edc91d2b8667d6e683329d6bf733385e2c6c6a",
+  "v3CaveRegionSha256Unchanged": "d12d85daa896c69cc2b6bb0fc608b30500ba5f50ce58446099d88e951eee8569",
+  "v3ChangedRegionPreserved": "region/r.-4.1.mca",
+  "visualApproval": false
+}

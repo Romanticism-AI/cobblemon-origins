@@ -1,0 +1,15 @@
+{
+  "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "minecraftRemapped": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "defaultNBT": true,
+  "realCallbackTargetDiscardBeforeAddAndEmit": true,
+  "captureTargetReferenceGetterRetained": true,
+  "dirtySetClearedBeforeAsyncSave": true,
+  "nativeShutdownIgnores30SecondDrainResult": true,
+  "nativeFileWriteCopiesTempAndOld": true,
+  "vanillaStopSavesThenClosesWorld": true,
+  "vanillaLevelTempAndReplacementFailureLogged": true,
+  "captureEventDurabilityProven": false,
+  "cleanStopAuthority": false,
+  "nativeRestartObserved": false
+}

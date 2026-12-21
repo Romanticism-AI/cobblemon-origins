@@ -2,6 +2,7 @@ package origins.nativeproof;
 
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.storage.party.PlayerPartyStore;
+import com.cobblemon.mod.common.api.battles.model.ai.BattleAI;
 import com.cobblemon.mod.common.battles.*;
 import com.cobblemon.mod.common.battles.actor.*;
 import com.cobblemon.mod.common.battles.ai.RandomBattleAI;
@@ -67,16 +68,19 @@ final class GuardianMultiRoster {
             &&unique(List.of(r.first().player().method_5667(),r.second().player().method_5667(),
                 r.guardian().pokemon().getUuid(),r.support().pokemon().getUuid()));
     }
-    private static PokemonBattleActor wild(GuardianMultiEvidence.Specimen s,float distance){
+    private static PokemonBattleActor wild(GuardianMultiEvidence.Specimen s,float distance,BattleAI ai){
         // Same unowned original/effected object and default stock AI as pinned BattleBuilder.pve.
         return new PokemonBattleActor(s.pokemon().getUuid(),new BattlePokemon(s.pokemon(),s.pokemon(),
-            new ArrayList<>(),new ArrayList<>()),distance,new RandomBattleAI());
+            new ArrayList<>(),new ArrayList<>()),distance,ai);
     }
     boolean stillReady(Prepared prepared){
         try{return spent&&prepared!=null&&ready(prepared.reservation(),prepared.first(),prepared.second());}
         catch(RuntimeException|LinkageError denied){return false;}
     }
     Optional<Prepared> prepare(GuardianMultiEvidence.Reservation r,Lead first,Lead second){
+        return prepare(r,first,second,null);
+    }
+    Optional<Prepared> prepare(GuardianMultiEvidence.Reservation r,Lead first,Lead second,GuardianMultiChoiceAI.CueSink optional){
         if(spent)return Optional.empty();
         try{
             if(!ready(r,first,second))return Optional.empty();
@@ -88,7 +92,12 @@ final class GuardianMultiRoster {
             var b=new PlayerBattleActor(second.seat().player().method_5667(),List.of(BattlePokemon.Companion.playerOwned(second.mon())));
             float distance=Cobblemon.INSTANCE.getConfig().getDefaultFleeDistance();
             if(!Float.isFinite(distance)||distance<=0)return Optional.empty();
-            var g=wild(r.guardian(),distance);var s=wild(r.support(),distance);
+            BattleAI guardAI=new RandomBattleAI(),supportAI=new RandomBattleAI();
+            if(optional!=null){
+                guardAI=new GuardianMultiChoiceAI(r.site(),false,guardAI,optional);
+                supportAI=new GuardianMultiChoiceAI(r.site(),true,supportAI,optional);
+            }
+            var g=wild(r.guardian(),distance,guardAI);var s=wild(r.support(),distance,supportAI);
             if(a.getEntity()!=r.first().player()||b.getEntity()!=r.second().player()
                 ||g.getEntity()!=r.guardian().entity()||s.getEntity()!=r.support().entity()
                 ||!unique(List.of(a.getUuid(),b.getUuid(),g.getUuid(),s.getUuid()))

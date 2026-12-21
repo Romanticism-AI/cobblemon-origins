@@ -29,6 +29,18 @@ final class GuardianMultiSignedDraftTest {
             ||GuardianMultiSignedDraft.verify(key,bytes,mac,Instant.ofEpochSecond(34),3000).isPresent()
             ||GuardianMultiSignedDraft.verify(key,bytes,"0".repeat(64),Instant.ofEpochSecond(34),2004).isPresent())
             throw new AssertionError("stale/changed HMAC");
+        var v1=GuardianMultiArena.FullMap.V1;
+        var v3=GuardianMultiArena.FullMap.V3;
+        String fullRaw=raw.replace(GuardianMultiSignedDraft.FORMAT,GuardianMultiSignedDraft.FULL_FORMAT)
+            .replace(GuardianMultiArena.PIN,v1.scope.mapGeometry()+"\n"+v1.scope.manifest());
+        byte[] full=fullRaw.getBytes(StandardCharsets.US_ASCII);String fullMac=GuardianMultiReviewReceipt.mac(key,full);
+        if(!fullMac.equals("ffc8d092615324cf4923126d0f1d498f3c28e29adfe6adaf21032eedfb655d06"))
+            throw new AssertionError("full scope cross-language HMAC");
+        var fd=GuardianMultiSignedDraft.reviewFullPacket(key,full,fullMac,Instant.ofEpochSecond(34),2004,v1).orElseThrow();
+        if(!fd.scope().equals(v1.scope)||GuardianMultiSignedDraft.reviewFullPacket(key,full,fullMac,Instant.ofEpochSecond(34),2004,v3).isPresent()
+            ||GuardianMultiSignedDraft.verify(key,full,fullMac,Instant.ofEpochSecond(34),2004).isPresent()
+            ||GuardianMultiSignedDraft.reviewFullPacket(key,bytes,mac,Instant.ofEpochSecond(34),2004,v1).isPresent())
+            throw new AssertionError("crossed signed map draft");
         System.out.println("PASS: native typed reservation draft cross-language HMAC/identity/clock refusals");
     }
 }

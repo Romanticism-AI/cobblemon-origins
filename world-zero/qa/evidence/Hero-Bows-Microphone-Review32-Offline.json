@@ -1,0 +1,97 @@
+{
+  "bowSilhouetteAlphaJaccard": {
+    "prior16": 0.9756,
+    "newNearest16": 0.4731,
+    "metricNotApproval": true
+  },
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "priorPreviewReplaced": false,
+  "items": [
+    {
+      "family": "F004",
+      "name": "Windfeather Bow",
+      "priorNativeSize": [
+        32,
+        32
+      ],
+      "priorOriginalRGBA": "01a9845c50ecdc04f105412b47da341d2fdc5ea25e5dbf340ee9d95287abeffa",
+      "previousNative16RGBA": "48463953e4fb19d79632e1f89a9f804ff25021a52af81cb84a48db7dda34bc28",
+      "newHand32RGBA": "cf2d690adac57e306ba6101bd4ccd7bda68d85073e51d9a00b1a46f5303aa1f6",
+      "newNearest16RGBA": "c18f0fab8d70d01ac7f50ba1bb0e4f878a4ea988e8aa0c34ea38b0df7e59682c",
+      "old16Bounds": [
+        2,
+        1,
+        12,
+        15
+      ],
+      "newNearest16Bounds": [
+        1,
+        1,
+        14,
+        15
+      ],
+      "native32Opaque": 291,
+      "reason": "Warm avian recurve: tapered long ivory feather upper limb with cut barb notches, shorter hooked lower feather, plum leather grip, continuous neutral taut string.",
+      "visualHold": true
+    },
+    {
+      "family": "F040",
+      "name": "Drift Reed Bow",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorOriginalRGBA": "e5de7a17e8148ff789f56b7da51a4efbe61bcf4cfbc006028bad10ac11a735ad",
+      "previousNative16RGBA": "39960a50ed011874d0c248070cb891c9d7db3875272925673f775a1030e43814",
+      "newHand32RGBA": "89ae6faa1d70a4234a03fe31e1187ca342dbb9026ca1df51054adefbf43cb85f",
+      "newNearest16RGBA": "741858fed1930f8e3f2642d03af5d9f9fa149f59fca94435d87c1a81559c4520",
+      "old16Bounds": [
+        2,
+        1,
+        12,
+        15
+      ],
+      "newNearest16Bounds": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "native32Opaque": 275,
+      "reason": "Tall angular river-reed stave: pale cane segments tied at upper/lower nodes, asymmetrical long upper taper and shorter lower elbow, oxidized grip, taut almost-vertical string.",
+      "visualHold": true
+    },
+    {
+      "family": "F002",
+      "name": "Lullaby Microphone",
+      "priorNativeSize": [
+        32,
+        32
+      ],
+      "priorOriginalRGBA": "3c9a54dfd2b7f4074904bbaed936b9b099c1e6cd4cab29184eec53676d411d78",
+      "previousNative16RGBA": "af3f6adc441f22b0bb4a171fc38f2c87661e96f079fc372bcfc7d2e730d2e271",
+      "newHand32RGBA": "7d2c2fe6ca645cbb6711459de4867c46ddf15cfbf4e613a5448a08ce21393614",
+      "newNearest16RGBA": "74f1e8997ba2d9c8a80f182518b32896fdc17fcef923db9f4eecc00ba4f8720b",
+      "old16Bounds": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "newNearest16Bounds": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "native32Opaque": 275,
+      "reason": "Long-handled vintage microphone, pearl capsule with woven grille and a physically separate rose yoke opening on both sides, a deep plum shaft with bronze transition.",
+      "visualHold": true
+    }
+  ],
+  "stockFreeReviewSHA256": "471ab7e85491887821a02792b1f864ee6cf175d5155f7b5371289d28b5dc91a7",
+  "privateStockComparisonSHA256": "d0831e5980e5ddac19b47809c80ea666252b48c0f7b817f126cf81bcbc5ea072"
+}

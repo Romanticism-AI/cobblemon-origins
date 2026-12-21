@@ -33,6 +33,8 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
         Optional<Ticket> current(GuardianMultiEvidence.Reservation reservation);
         boolean arena(GuardianMultiEvidence.Reservation reservation,Ticket exact);
         boolean linkedRoot(GuardianMultiEvidence.Reservation reservation,GuardianMultiRoster.Lead exact);
+        /** Independent installed-world selection; missing scope fails closed in session. */
+        default Optional<GuardianMultiArena.Scope> geometryScope(GuardianMultiEvidence.Reservation reservation){return Optional.empty();}
     }
     private static final int MISSING=Integer.MIN_VALUE;
     private final Upstream upstream;

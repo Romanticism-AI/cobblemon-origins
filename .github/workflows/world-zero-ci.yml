@@ -80,6 +80,8 @@ jobs:
           python3 -B world-zero/encounters/test_canonical_party_admission.py -q
           python3 -B world-zero/encounters/native_pair/test_entrance_contract.py -q
           python3 -B world-zero/encounters/native_pair/test_guardian_multi_arena.py -q
+          python3 -B world-zero/encounters/native_pair/test_guardian_multi_full_map.py -q
+          python3 -B world-zero/wildlife/native/test_capture_save_artifact.py -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_milestone_recovery.py' -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_duo_ticket_lineage.py' -q
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'

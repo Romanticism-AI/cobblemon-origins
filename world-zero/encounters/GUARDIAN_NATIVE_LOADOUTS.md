@@ -357,3 +357,143 @@ implement an installed upstream or authorize actual bosses.
 Actual signed canonical admission fixture -> control proofs ->
 native binding -> frozen draft was exercised with no outbox or
 stage progression; deterministic Java/Python HMAC vector matches.
+
+The fixture review reader now requires the independently signed
+frozen reservation draft and its four identity burns at both
+reservation binding and receipt verification, including on repeat.
+The exact original canonical ticket digest, ordered levels, arena
+hash, wild IDs and independent draft HMAC must match; the review
+signing key must differ from the draft issuer key. A lost draft
+burn or damaged MAC rejects an otherwise intact review. The
+end-to-end fixture exercises actual signed canonical entry,
+control proofs, native Guardian binding, signed draft and then
+review staging; the durable scheduler still remains at stage 3
+with zero reward outbox entries. None of these fixture operations
+establishes live authorization.
+
+### Independently reviewed full-map V1 and V3 (separate OFF scopes)
+
+The historical room manifest remains unchanged (12b625dd…).
+All eight region archives differ on the preferred assembled full
+map; the old native exact checker correctly refuses Cinderline's
+three changed support cells. Full V1 archive
+860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06
+was separately read and regenerated. Its exact arena manifest is
+203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003.
+The optional V3 archive
+f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a
+has the same eight arena region bytes but a different complete
+archive, and therefore receives its separate arena manifest
+e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416.
+
+Both independent native region reads reproduce all 1,038 witness
+positions, all four per-site static eye rays, and both local
+retreat paths per site exactly. At Cinderline only three supports
+changed: (-1694,94,1242), (-1694,94,1243), (-1694,94,1244) from
+blackstone to tuff bricks / polished tuff / tuff bricks.
+These are still exact solid dry supports; no altered headroom,
+ray, retreat, or placement. Every new region hash is pinned
+separately from the old room bytes. No terrain edits or visual
+approval were performed.
+
+The historical native reader accepts only the old room manifest.
+An explicit full-map reader requires the independently selected
+V1/V3 enum, matching full source archive bytes, and its matching
+manifest; crossed archives/manifests fail even with identical
+regional bytes. The session additionally requires independent
+installed-world scope from the upstream provider, exactly matching
+both map and manifest pin; a missing scope or old room scope
+cannot authorize either full map. Old signed reservation drafts
+remain room-only and cannot confer full-map authority. No full-map
+signed provider or activation is installed. 4,168 exact full-map
+witness/refusal cases and six crossed scope refusals are automated,
+with real archive verification separately executed offline.
+
+Optional symmetric tactical choices are now a separate closed
+adapter. The Guardian retains the existing proposed rotation and
+opening/low-HP rules; the support's **custom override** only uses
+its existing basic single-target attack and never adds spread,
+utility spam or a second low-HP phase. Both choose among exact
+original living human actors from the native legal move targets;
+their alternating offsets target opposite humans when two remain
+eligible. If one human remains, native legal targets determine
+the remaining choice. No allied target or friendly-fire spread
+override is selected. The exact native ordinary turn callback
+stack, one request/turn fence, legal response validation and
+immediate cue consent are mandatory. If any check, custom basic,
+PP, or cue acceptance is unavailable, the existing stock AI
+dispatch remains responsible; stock legal fallback is not
+claimed to obey the custom rotation. A future presentation host
+may accept ordinary strike cues without broadcasting spam.
+
+The roster/session can opt into these two wrapper instances only
+with an explicit reviewed cue sink and then bind each after the
+exact prepared native start; default roster remains stock AI.
+Cleanup retires both wrappers. No direct native response writes,
+published AI registration, live combat, or balancing claim.
+318 pure policy cases across eight pair sites cover the support
+basic envelope, refusal and opposite target offsets. Full
+native typed compile verifies the actual action-selection ABI.
+
+### Explicit full-map signed drafts and durable review separation (fixture only)
+
+V1 and V3 each require a separately selected exact source archive
+and corresponding full geometry manifest at both draft issuance
+and review construction. The historical room-only draft and
+review formats remain distinct unchanged. New forms
+`ORIGINS-GUARDIAN-MULTI-FULL-MAP-DRAFT-1` and
+`ORIGINS-GUARDIAN-MULTI-FULL-MAP-REVIEW-1` include both full
+source map SHA and exact selected arena manifest SHA. Their Java
+typed parsers/canonicalizers reject historical/full or V1/V3
+substitution even with a recomputed valid HMAC. A native session
+freezes the accepted arena scope in its terminal Review; the
+writer cannot reinterpret it as another map.
+
+SQLite fixture scope tables require different stable draft/review
+keys for each map, and reject keys reused across either another
+map or the other role. One run can freeze only one exact draft;
+same original run cannot be relabeled into another geometry
+scope even if the regional bytes match. Review binding and
+ingest validate the exact independent full draft, keys, original
+canonical ticket digest, ordered roles, exact specimen and burn
+state. Origin scope survives review replay and cannot be adopted
+by historical or other full-map readers. The actual V1/V3 source
+archives were independently used in two signed canonical entry
+fixture flows through control proofs, native entity binding,
+separate draft, distinct review, crossed archive/manifest/key/
+payload refusals and exact repeat. Neither flow advances
+the durable stage or creates an outbox reward. CI tests cross-
+language exact vectors and source manifest pins; the archive-
+dependent fixture runs when the two explicit source inputs are
+provided. No installed native provider, production key, actual
+battle start, progression or activation is supplied.
+
+### Separate offline scheduler promotion exercise
+
+Staging any review still leaves stage 3 unchanged. A distinct
+`FixturePromotion` bridge is explicitly gated on the same
+fixture Scheduler/ReviewInbox database connection. It verifies
+the exact stored review HMAC/payload digest, selected map scope,
+independent signed frozen draft, both specimen burn ledgers,
+original ordered strict present pair and actual scheduler
+native binding. It refuses old single-wild inbox rows, unrelated
+preexisting scheduler proofs, missing original seats, conflicting
+replay, and any faction/reward policy. Only an explicit fixture
+promotion invokes the existing fixture scheduler's Guardian
+proof transition. Its atomic marker retains the full review
+digest, exact scope, battle/guardian proof digest and run; an
+exact repeat after restart requires the same scheduler proof
+and victory history and cannot create another clear or reward.
+
+Actual signed canonical fixture sequences were exercised for
+historical-room Whiteout, full V1 Moraine and full V3 Whiteout.
+Guardian promotion reaches return/egg gate, capstone early
+return and single-person egg are refused, both-person synthetic
+egg opens return, both independent synthetic returns complete
+the fixture milestone, and restart between returns retains the
+proof. Repeated promotion produces exactly two original
+fixture milestone clears; no policy means zero reward outbox
+entries. The existing separate signed faction authority is not
+substituted or granted by this bridge. All observations here
+are fixture inputs, not native player battle, egg, exit, field
+reward or live clear evidence. No production consumer exists.

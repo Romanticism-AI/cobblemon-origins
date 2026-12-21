@@ -1,0 +1,489 @@
+{
+  "schema": "origins/assembled-hunt-pacing-offline/1",
+  "geometry": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+  "actualWorldRouteMeasurement": true,
+  "projectionNotDirectRoute": true,
+  "nativeSpawningVerified": false,
+  "actualLevelingOrXPVerified": false,
+  "realms": {
+    "articuno": {
+      "signedMilestones": [
+        0,
+        1941,
+        3724,
+        5387
+      ],
+      "bands": [
+        {
+          "band": "starter",
+          "homeDistanceInterval": [
+            0,
+            1941
+          ],
+          "knownSites": [
+            {
+              "name": "East Hollow Calcite Bench",
+              "feet": [
+                -1243,
+                105,
+                -448
+              ],
+              "level": 1,
+              "status": "previous_field_candidate",
+              "homeDryEdges": 165
+            },
+            {
+              "name": "Frostpine Swinub",
+              "feet": [
+                -1294,
+                105,
+                -455
+              ],
+              "level": 3,
+              "status": "signed_observation",
+              "homeDryEdges": 165
+            },
+            {
+              "name": "Frostpine Echo Ledge",
+              "feet": [
+                -1352,
+                110,
+                -384
+              ],
+              "level": 2,
+              "status": "previous_field_candidate",
+              "homeDryEdges": 294
+            },
+            {
+              "name": "Moraine Shelf Glacial Lee",
+              "feet": [
+                -1572,
+                105,
+                -547
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 673
+            },
+            {
+              "name": "Hushstone Fold",
+              "feet": [
+                -1953,
+                90,
+                -618
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 979
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 979,
+            "toHomeDryEdges": 1941,
+            "projectedGap": 962
+          }
+        },
+        {
+          "band": "middle",
+          "homeDistanceInterval": [
+            1941,
+            3724
+          ],
+          "knownSites": [
+            {
+              "name": "Tinefall Lee",
+              "feet": [
+                -2110,
+                103,
+                -1393
+              ],
+              "level": 5,
+              "status": "candidate",
+              "homeDryEdges": 2507
+            },
+            {
+              "name": "Hangingwater Hoothoot receiver",
+              "feet": [
+                -1669,
+                100,
+                -1624
+              ],
+              "level": 4,
+              "status": "current_signed_candidate",
+              "homeDryEdges": 3123
+            },
+            {
+              "name": "Split Icewash Bergmite observation",
+              "feet": [
+                -1864,
+                116,
+                -1828
+              ],
+              "level": 6,
+              "status": "current_signed_candidate",
+              "homeDryEdges": 3416
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 2507,
+            "toHomeDryEdges": 3123,
+            "projectedGap": 616
+          }
+        },
+        {
+          "band": "late",
+          "homeDistanceInterval": [
+            3724,
+            5387
+          ],
+          "knownSites": [
+            {
+              "name": "Needlewind Crag",
+              "feet": [
+                -1458,
+                136,
+                -1985
+              ],
+              "level": 7,
+              "status": "candidate",
+              "homeDryEdges": 3779
+            },
+            {
+              "name": "Rimeveil Grotto",
+              "feet": [
+                -959,
+                146,
+                -2450
+              ],
+              "level": 9,
+              "status": "candidate",
+              "homeDryEdges": 4911
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 3779,
+            "toHomeDryEdges": 4911,
+            "projectedGap": 1132
+          }
+        }
+      ],
+      "unreachableOrSupersededCandidateStands": [
+        {
+          "name": "Hoothoot",
+          "feet": [
+            -1945,
+            114,
+            -1407
+          ],
+          "level": 4,
+          "status": "previous_field_candidate"
+        },
+        {
+          "name": "Bergmite",
+          "feet": [
+            -1897,
+            126,
+            -1375
+          ],
+          "level": 6,
+          "status": "previous_field_candidate"
+        }
+      ],
+      "candidateStandsBeyondLastMilestone": []
+    },
+    "zapdos": {
+      "signedMilestones": [
+        0,
+        2076,
+        4080,
+        6247
+      ],
+      "bands": [
+        {
+          "band": "starter",
+          "homeDistanceInterval": [
+            0,
+            2076
+          ],
+          "knownSites": [
+            {
+              "name": "Rushwater Open Bank",
+              "feet": [
+                925,
+                70,
+                571
+              ],
+              "level": 2,
+              "status": "previous_field_candidate",
+              "homeDryEdges": 634
+            },
+            {
+              "name": "Reedlock Fen Floodgate Bank",
+              "feet": [
+                1241,
+                64,
+                474
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 1103
+            },
+            {
+              "name": "Sedge Backswale",
+              "feet": [
+                1305,
+                65,
+                337
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 1376
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 1376,
+            "toHomeDryEdges": 2076,
+            "projectedGap": 700
+          }
+        },
+        {
+          "band": "middle",
+          "homeDistanceInterval": [
+            2076,
+            4080
+          ],
+          "knownSites": [
+            {
+              "name": "Brackenwake Hollow",
+              "feet": [
+                2334,
+                95,
+                811
+              ],
+              "level": 5,
+              "status": "candidate",
+              "homeDryEdges": 3163
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 2076,
+            "toHomeDryEdges": 3163,
+            "projectedGap": 1087
+          }
+        },
+        {
+          "band": "late",
+          "homeDistanceInterval": [
+            4080,
+            6247
+          ],
+          "knownSites": [
+            {
+              "name": "Fulgar Clay Lee",
+              "feet": [
+                2333,
+                114,
+                -205
+              ],
+              "level": 7,
+              "status": "candidate",
+              "homeDryEdges": 4800
+            },
+            {
+              "name": "Galespine Grazing Lee",
+              "feet": [
+                2260,
+                145,
+                -588
+              ],
+              "level": 7,
+              "status": "candidate",
+              "homeDryEdges": 5482
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 5482,
+            "toHomeDryEdges": 6247,
+            "projectedGap": 765
+          }
+        }
+      ],
+      "unreachableOrSupersededCandidateStands": [
+        {
+          "name": "Leegrass Moss Seam",
+          "feet": [
+            761,
+            71,
+            405
+          ],
+          "level": 2,
+          "status": "previous_field_candidate"
+        }
+      ],
+      "candidateStandsBeyondLastMilestone": []
+    },
+    "moltres": {
+      "signedMilestones": [
+        0,
+        2023,
+        4040,
+        6257
+      ],
+      "bands": [
+        {
+          "band": "starter",
+          "homeDistanceInterval": [
+            0,
+            2023
+          ],
+          "knownSites": [
+            {
+              "name": "Ember Scrape Numel",
+              "feet": [
+                -1012,
+                86,
+                623
+              ],
+              "level": 2,
+              "status": "signed_observation",
+              "homeDryEdges": 236
+            },
+            {
+              "name": "Ashford Channel Ash Cave",
+              "feet": [
+                -1654,
+                90,
+                748
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 1093
+            },
+            {
+              "name": "Splitbasalt Run",
+              "feet": [
+                -1586,
+                87,
+                828
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 1105
+            },
+            {
+              "name": "Cinderthread Wash",
+              "feet": [
+                -1648,
+                84,
+                880
+              ],
+              "level": 3,
+              "status": "candidate",
+              "homeDryEdges": 1225
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 236,
+            "toHomeDryEdges": 1093,
+            "projectedGap": 857
+          }
+        },
+        {
+          "band": "middle",
+          "homeDistanceInterval": [
+            2023,
+            4040
+          ],
+          "knownSites": [
+            {
+              "name": "Haul Basin Cyndaquil",
+              "feet": [
+                -1646,
+                89,
+                1886
+              ],
+              "level": 5,
+              "status": "previous_field_candidate",
+              "homeDryEdges": 3319
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 2023,
+            "toHomeDryEdges": 3319,
+            "projectedGap": 1296
+          }
+        },
+        {
+          "band": "late",
+          "homeDistanceInterval": [
+            4040,
+            6257
+          ],
+          "knownSites": [
+            {
+              "name": "Cindervein Scree",
+              "feet": [
+                -1106,
+                137,
+                2334
+              ],
+              "level": 7,
+              "status": "candidate",
+              "homeDryEdges": 4419
+            },
+            {
+              "name": "Slatejaw Gully",
+              "feet": [
+                -766,
+                134,
+                2292
+              ],
+              "level": 8,
+              "status": "candidate",
+              "homeDryEdges": 5061
+            },
+            {
+              "name": "Embercrust Lee",
+              "feet": [
+                -651,
+                137,
+                2237
+              ],
+              "level": 7,
+              "status": "candidate",
+              "homeDryEdges": 5163
+            }
+          ],
+          "largestProjectionGap": {
+            "fromHomeDryEdges": 5163,
+            "toHomeDryEdges": 6257,
+            "projectedGap": 1094
+          }
+        }
+      ],
+      "unreachableOrSupersededCandidateStands": [
+        {
+          "name": "Split Weir Silt Verge",
+          "feet": [
+            -846,
+            89,
+            734
+          ],
+          "level": 1,
+          "status": "previous_field_candidate"
+        },
+        {
+          "name": "Outwash Basalt Shoulder",
+          "feet": [
+            -807,
+            105,
+            782
+          ],
+          "level": 3,
+          "status": "previous_field_candidate"
+        }
+      ],
+      "candidateStandsBeyondLastMilestone": []
+    }
+  }
+}

@@ -30,6 +30,13 @@ class RouteComparison(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unreachable'):
             g.distances((-1,81,0),{(0,82,0)})
 
+    def test_explicit_partial_measurement_does_not_weaken_default(self):
+        _,g=graph({(0,0):(80,),(1,0):(80,),(8,0):(80,)})
+        targets={(1,81,0),(8,81,0)}
+        with self.assertRaisesRegex(ValueError,'unreachable'):g.distances((0,81,0),targets)
+        self.assertEqual(g.distances((0,81,0),targets,allow_missing=True),{(1,81,0):1})
+        with self.assertRaisesRegex(ValueError,'unreachable'):g.distances((0,81,0),targets)
+
     def test_generated_fixtures_match_reference_distances_and_unreachable(self):
         rand=random.Random(5711)
         count=0

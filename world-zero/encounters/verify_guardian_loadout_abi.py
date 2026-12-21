@@ -139,8 +139,10 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianMultiReviewReceipt.java'),str(native/'GuardianMultiReviewReceiptTest.java'),
                         str(native/'GuardianMultiSeatAuthority.java'),str(native/'GuardianMultiSeatAuthorityTest.java'),
                         str(native/'GuardianMultiArena.java'),str(native/'GuardianMultiArenaTest.java'),
+                        str(native/'GuardianMultiFullMapArenaTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
                         str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
+                        str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
                         *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
@@ -174,13 +176,29 @@ def verify(catalog, artifacts, java):
             text=True,timeout=10)
         print(result.strip())
         subprocess.run([sys.executable,str(ROOT/'encounters/native_pair/test_guardian_multi_arena.py')],check=True,timeout=10)
+        source=ROOT/'encounters/native_pair'
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiFullMapArenaTest',str(source/'guardian_multi_arenas.json'),
+            str(source/'guardian_multi_arenas-full-v1.json'),str(source/'guardian_multi_arenas-full-v3.json')],
+            text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(source/'test_guardian_multi_full_map.py')],check=True,timeout=10)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiSessionTest'],text=True,timeout=10)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiSignedDraftTest'],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiChoiceAITest'],text=True,timeout=10)
+        print(result.strip())
+        choice=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(out),'origins.nativeproof.GuardianMultiChoiceAI'],text=True,timeout=20)
+        for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
+            if token in choice:raise ValueError('Symmetric tactical choice must leave dispatch to stock actor: '+token)
         subprocess.run([sys.executable,str(native/'test_symmetric_guardian_reservation.py')],check=True,timeout=10)
+        subprocess.run([sys.executable,str(native/'test_symmetric_guardian_full_map.py')],check=True,timeout=30)
+        subprocess.run([sys.executable,str(native/'test_symmetric_guardian_fixture_promotion.py')],check=True,timeout=30)
         subprocess.run([sys.executable,str(native/'test_symmetric_guardian_review.py')],check=True,timeout=10)
         roster=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
             '-classpath',str(out),'origins.nativeproof.GuardianMultiRoster'],text=True,timeout=20)
@@ -199,7 +217,7 @@ def verify(catalog, artifacts, java):
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiChoiceOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

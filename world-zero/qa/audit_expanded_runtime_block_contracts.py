@@ -27,6 +27,9 @@ CANDIDATES={
  'broad-landforms':'b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc',
  'iceglass-exterior':'bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
  'reedlock-final-v2':'24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9',
+ 'ashford-v3-cinder-nook-physical':'9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b',
+ 'stillwing-perch-v1':'97e30cb05e2407b2fa658300e1dac951315cef37d29e9110fa9e3c0866899bbc',
+ 'stormlee-landmark-v5':'c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543',
  'stormlee-landmark-v4':'e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced',
  'stormlee-landmark-v3':'bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5',
  'stormlee-landmark-v2':'3861fcda6c47d6698d7c4a59afc8fcd690ba8920c57140a304e156be46137900',
@@ -74,7 +77,7 @@ def extract(runtime):
     need(packs==18 and tag==PASSABLE,'expected exact current eighteen packs and passable tag')
     return fixed,relative
 
-def reader(z):
+def reader(z,*,cook_plants=False):
     names=set(z.namelist())
     @lru_cache(maxsize=4)
     def region(name):
@@ -84,7 +87,7 @@ def reader(z):
         r=region(f'region/r.{cx//32}.{cz//32}.mca')
         if r is None:return None
         packet=r.get(cx%32+32*(cz%32))
-        return parse_chunk(payload(packet),cx,cz,extra_dry={'moss_block'},persistent_spruce=True,wetland_plants=True) if packet is not None else None
+        return parse_chunk(payload(packet),cx,cz,extra_dry={'moss_block'},persistent_spruce=True,wetland_plants=True,cook_plants=cook_plants) if packet is not None else None
     def get(point):
         x,y,t=point;c=chunk(x//16,t//16)
         return None if c is None else c.get((x%16,y,t%16),'minecraft:air')
@@ -101,7 +104,7 @@ def audit(runtime,base,candidate,revision):
     predicates,relative=extract(runtime)
     result=[];changed=[]
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        before,after=reader(old),reader(new)
+        before,after=reader(old),reader(new,cook_plants=revision=='ashford-v3-cinder-nook-physical')
         for (kind,p,block),refs in sorted(predicates.items()):
             a,b=before(p),after(p);x,y=truth(kind,block,a),truth(kind,block,b)
             row={'condition':kind,'at':p,'expected':block,'baseline':a,'candidate':b,

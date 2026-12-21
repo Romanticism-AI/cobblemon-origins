@@ -1,0 +1,20 @@
+{
+  "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "minecraftRemapped": "81cfab171fdfc0ea3999dc14d85b95303433f41982bd276fe03875dfe144be6c",
+  "remapIdentityMode": "fresh-official-inputs-exact-class-content",
+  "reviewedClassContentSha256": "adbb205e26b11a7e954b5e7fbc752c389ca4fcd435a8c692a5b5501bb0306788",
+  "defaultNBT": true,
+  "realCallbackTargetDiscardBeforeAddAndEmit": true,
+  "captureTargetReferenceGetterRetained": true,
+  "dirtySetClearedBeforeAsyncSave": true,
+  "nativeShutdownIgnores30SecondDrainResult": true,
+  "nativeFileWriteCopiesTempAndOld": true,
+  "vanillaStopSavesThenClosesWorld": true,
+  "vanillaLevelTempAndReplacementFailureLogged": true,
+  "captureEventDurabilityProven": false,
+  "cleanStopAuthority": false,
+  "nativeRestartObserved": false,
+  "repackedHistoricalClassesOnly": true,
+  "freshRemapActuallyPerformed": false,
+  "unreviewedRepackRejected": true
+}

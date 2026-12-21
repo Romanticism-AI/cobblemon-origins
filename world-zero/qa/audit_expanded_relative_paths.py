@@ -69,7 +69,7 @@ def audit(runtime,base,candidate,revision,catalog):
     statuses={key:0 for key in ('UNLOADED','PATH_BLOCKED','LANDING_BLOCKED','SAMPLED_CLEAR')}
     different=[];sampled_blocks={}
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        original,updated=reader(old),reader(new)
+        original,updated=reader(old),reader(new,cook_plants=revision=='ashford-v3-cinder-nook-physical')
         @lru_cache(None)
         def before(p): return original(p)
         @lru_cache(None)

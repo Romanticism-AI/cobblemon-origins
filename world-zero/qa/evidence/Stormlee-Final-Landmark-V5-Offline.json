@@ -1,0 +1,561 @@
+{
+  "V4Comparison": {
+    "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+    "reason": "open central roof and tall arch, but exposed existing timber posts lost architectural function",
+    "signedRoutes": {
+      "addedNativeBlocks": 271,
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "materialReplacements": 30,
+      "nativePlayer": false,
+      "parent": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "removedNativeBlocks": 203,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "allLocalRoofBlocksRootedToOriginalCourt": true,
+  "allSixOldEastPostsNowCoverAnchors": true,
+  "gateSightline": {
+    "beak": true,
+    "crown": true,
+    "eastWing": false,
+    "eye": true,
+    "reason": "existing post occlusion",
+    "westWing": true
+  },
+  "geometry": {
+    "birdWitnesses": {
+      "longApproach": {
+        "beak": true,
+        "crown": true,
+        "eastWing": true,
+        "eye": true,
+        "westWing": true
+      },
+      "spawn": {
+        "beak": true,
+        "crown": true,
+        "eastWing": true,
+        "eye": true,
+        "westWing": true
+      }
+    },
+    "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+    "changedFamilies": {
+      "central open sky court": 55,
+      "dressed altar pedestal": 15,
+      "east gallery roof and gutter": 52,
+      "east gallery tie beam": 49,
+      "feather foot support": 6,
+      "hand-laid crown eye beak": 13,
+      "high open wind arch": 104,
+      "laid copper and ochre wing": 40,
+      "open central processional sky": 122,
+      "raised side pier": 44,
+      "remove detached prior decorative tint": 8,
+      "retained canopy beam": 7,
+      "stepped crown backing": 10,
+      "storm tablet backing": 64
+    },
+    "changedPackets": [
+      553,
+      554,
+      585,
+      586
+    ],
+    "codec": "445802282f46fab3930a481799600d980c634e248491ec991e25fe7e9409ba08",
+    "installed": false,
+    "materialReplacements": 47,
+    "nativeClient": false,
+    "newNativeBlocks": 357,
+    "oldStances": 11158,
+    "originalPadProtected": true,
+    "region": "region/r.1.0.mca",
+    "removedNativeBlocks": 185,
+    "rootContacts": 60,
+    "serviceDistances": {
+      "(666, 79, 290)": 6,
+      "(672, 76, 320)": 30,
+      "(672, 78, 336)": 46,
+      "(677, 79, 289)": 6,
+      "(678, 79, 301)": 17
+    },
+    "signedAltarRays": 4,
+    "signedExitRays": 2,
+    "source": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+    "ungroundedRoofBlocks": 0,
+    "visualApproval": false
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 4 chunks, 8 sections and 8,425 dry blocks.",
+  "rebuildByteIdentical": true,
+  "removedCellsWithinOldReachableTwoBlockEnvelope": 0,
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedRoutes": {
+    "addedNativeBlocks": 357,
+    "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+    "materialReplacements": 47,
+    "nativePlayer": false,
+    "parent": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "removedNativeBlocks": 185,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v3-after-01": {
+      "candidate": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
+      "images": {
+        "01-canonical-spawn-yaw-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            80.62,
+            256.5
+          ],
+          "nativeFaces": 8984,
+          "sha256": "0dec812af848ec5423fcce9cc5e1365481e7c8d72a3333abaa469ed62ee7c6ea"
+        }
+      }
+    },
+    "v3-after-02": {
+      "candidate": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
+      "images": {
+        "02-rain-gauge-service-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            666.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            666,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            84.3,
+            270.5
+          ],
+          "nativeFaces": 8204,
+          "sha256": "f4bfb28c1b28964677bc926f67ed5e7908acfd41ed7bdf8774a430a706836a52"
+        }
+      }
+    },
+    "v3-after-03": {
+      "candidate": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
+      "images": {
+        "03-south-desk-real-route-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            79.8,
+            324.5
+          ],
+          "nativeFaces": 8885,
+          "sha256": "59911052fa313b52bc37c1e1ca050ac66909a33342b6aa4e3fc2702b3f62718d"
+        }
+      }
+    },
+    "v3-after-04": {
+      "candidate": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
+      "images": {
+        "04-stormkeeper-bench-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            677.5,
+            80.62,
+            289.5
+          ],
+          "feet": [
+            677,
+            79,
+            289
+          ],
+          "lookAt": [
+            671.5,
+            84.3,
+            271.5
+          ],
+          "nativeFaces": 9144,
+          "sha256": "207d920dbc8aeadc97038f3d5cab1153878a925703653328f38166baf9017303"
+        }
+      }
+    },
+    "v3-long": {
+      "candidate": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
+      "images": {
+        "05-long-native-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            304.5
+          ],
+          "feet": [
+            672,
+            79,
+            304
+          ],
+          "lookAt": [
+            672.5,
+            84.8,
+            276.5
+          ],
+          "nativeFaces": 9077,
+          "sha256": "5afd918e2b4c108a67d4550e666e0bc1ca1b5951ffb2639bd6ff19e6c70c8319"
+        },
+        "05-long-native-approach-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            304.5
+          ],
+          "feet": [
+            672,
+            79,
+            304
+          ],
+          "lookAt": [
+            672.5,
+            84.8,
+            276.5
+          ],
+          "nativeFaces": 9041,
+          "sha256": "d1bd8e88528d4ffe86e961e19313cccb35e51ac71f5f7888748c072b7b98e713"
+        }
+      }
+    },
+    "v4-after-01": {
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "images": {
+        "01-canonical-spawn-yaw-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            80.62,
+            256.5
+          ],
+          "nativeFaces": 8886,
+          "sha256": "6a3082bf905d30107ac10b62a2000a033a851b68d48e300e3bb85d28afed184b"
+        }
+      }
+    },
+    "v4-after-02": {
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "images": {
+        "02-rain-gauge-service-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            666.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            666,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            84.3,
+            270.5
+          ],
+          "nativeFaces": 8106,
+          "sha256": "f866c9efcfa2872d8abaa0fc2d946c6c2dcae7ae04012a29c65554a13f10525e"
+        }
+      }
+    },
+    "v4-after-03": {
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "images": {
+        "03-south-desk-real-route-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            79.8,
+            324.5
+          ],
+          "nativeFaces": 8787,
+          "sha256": "b168812c8dbe148f5a6cf3d13545080d2940118c9ca2a3caa6794827a8a91822"
+        }
+      }
+    },
+    "v4-after-04": {
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "images": {
+        "04-stormkeeper-bench-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            677.5,
+            80.62,
+            289.5
+          ],
+          "feet": [
+            677,
+            79,
+            289
+          ],
+          "lookAt": [
+            671.5,
+            84.3,
+            271.5
+          ],
+          "nativeFaces": 9046,
+          "sha256": "d88b356edeef51e9b251533dc6656b76907f1f950e54741c045a3818980dc07b"
+        }
+      }
+    },
+    "v4-after-05": {
+      "candidate": "e2c6360b7a343a2c1726d08b8fb45eaedab25645ac23c9c40de17c006e905ced",
+      "images": {
+        "05-long-native-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            304.5
+          ],
+          "feet": [
+            672,
+            79,
+            304
+          ],
+          "lookAt": [
+            672.5,
+            84.8,
+            276.5
+          ],
+          "nativeFaces": 8979,
+          "sha256": "3e3503842284908bfdd40cff16304d1088d69fe526d3e37575267bbf6cde2e63"
+        }
+      }
+    },
+    "v5-after-01": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "01-canonical-spawn-yaw-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            80.62,
+            256.5
+          ],
+          "nativeFaces": 9054,
+          "sha256": "6e2d03de7de087154d66aa780f33892bcfcad83dedae1d3fe4371abb2b9cb670"
+        }
+      }
+    },
+    "v5-after-02": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "02-rain-gauge-service-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            666.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            666,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            84.3,
+            270.5
+          ],
+          "nativeFaces": 8274,
+          "sha256": "3c4fdebf7e1965184d4eaf1fc53a2dc7635b0c858ae3aca7e03d0720bad3365d"
+        }
+      }
+    },
+    "v5-after-03": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "03-south-desk-real-route-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            290.5
+          ],
+          "feet": [
+            672,
+            79,
+            290
+          ],
+          "lookAt": [
+            672.5,
+            79.8,
+            324.5
+          ],
+          "nativeFaces": 8955,
+          "sha256": "4bf3d95521f948e1738342d7b7a0d7cd466cd600c8e4a21b9469069a8124cc23"
+        }
+      }
+    },
+    "v5-after-04": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "04-stormkeeper-bench-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            677.5,
+            80.62,
+            289.5
+          ],
+          "feet": [
+            677,
+            79,
+            289
+          ],
+          "lookAt": [
+            671.5,
+            84.3,
+            271.5
+          ],
+          "nativeFaces": 9214,
+          "sha256": "0def69bb9e32b6c63567323b9712a6a91ce6d7d01811477989f35e389fe4d554"
+        }
+      }
+    },
+    "v5-after-05": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "05-long-native-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            80.62,
+            304.5
+          ],
+          "feet": [
+            672,
+            79,
+            304
+          ],
+          "lookAt": [
+            672.5,
+            84.8,
+            276.5
+          ],
+          "nativeFaces": 9147,
+          "sha256": "69ee1bd3f93e041e820342864dc34dfda03a7e3c36a0175f5c987e3de7ecab68"
+        }
+      }
+    },
+    "v5-gate": {
+      "candidate": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+      "images": {
+        "06-gate-sightline-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            77.62,
+            320.5
+          ],
+          "feet": [
+            672,
+            76,
+            320
+          ],
+          "lookAt": [
+            672.5,
+            86.0,
+            283.5
+          ],
+          "nativeFaces": 12959,
+          "sha256": "971ecb33f64ff89c78342a62e6e938c3a1e52af71fe6ebb8889250626c739c47"
+        },
+        "06-gate-sightline-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            672.5,
+            77.62,
+            320.5
+          ],
+          "feet": [
+            672,
+            76,
+            320
+          ],
+          "lookAt": [
+            672.5,
+            86.0,
+            283.5
+          ],
+          "nativeFaces": 12853,
+          "sha256": "559ee345ee3bb82f9a310c7e656576968d392dc3ff11f07b7146f062e2a8397a"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: V5 improves sky aperture/shelter coherence and crest sightlines but proportions and plain grey processional floor remain generic; high arch partly obscured by older outer roof. No native client."
+}

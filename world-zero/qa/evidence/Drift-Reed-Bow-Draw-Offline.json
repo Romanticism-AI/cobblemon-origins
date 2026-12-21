@@ -1,0 +1,41 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "dispatchChanged": false,
+  "family": "F040",
+  "name": "Drift Reed Bow",
+  "sourcePins": {
+    "manual_source.json": "17e5cd711ad4a8241eb62e58e78622b8a7e819fca7821f55ecf5387e3103a725",
+    "export_review.py": "2f6029ece8cc2a009cb108317836974619d839f04070b8bc543e2f5f4321aaf0"
+  },
+  "drawSourceSHA256": "5153fc3e8972782f4738293206a9caf43d6c2714f9bdfcd703560a033ae4aff2",
+  "unchangedNonCentralCordCuboids": 19,
+  "oldCordPartsRemoved": 2,
+  "newCordParts": 3,
+  "connectedCuboids": 22,
+  "oldApertureWitnessesPreserved": 54,
+  "attachment": [
+    "lower bight",
+    "upper bight",
+    "draw apex both segments"
+  ],
+  "oldDrawX": 6.03,
+  "newDrawX": 3.43,
+  "limbDeformationClaimed": false,
+  "atlasByteIdentical": true,
+  "displayUnchanged": true,
+  "javaModel": "assets/origins_drift_reed_draw_review/models/item/drift_reed_bow_draw.json",
+  "javaModelSHA256": "b66d9a9eab5af86b8c55f76f9890b51684c39504cfaaab562224d50e4d9c78ba",
+  "atlasSHA256": "d264ee9d9be659da1825641abb5be441505381123a03865a6b93c6e63ad5316d",
+  "cuboids": 22,
+  "faces": 132,
+  "offlineBlenderActualViews": {
+    "drift_idle-front.png": "a01262e9bc48352d1bc742dc8d8202fe141818fe053b7f1248cd6d545db0aa53",
+    "drift_idle-rear.png": "d9bc12053ec91446f3691a24370c848b3c96456e0f3bf903e58daaaa41cb9a3a",
+    "drift_draw-front.png": "107cd9a80b1ed2c30a23698dee4029134bbd38b5515611dfab4d410b0b082ae0",
+    "drift_draw-rear.png": "2d4fa295d7fa87dffbea007fbdd7fc3d52a458887b4ff4421e7a8306eab04377"
+  },
+  "offlineBlenderReviewSHA256": "fd7fbc9878cb58de520953970485ac86d40a07095cd44d1eb3a3397edc2f9120",
+  "nativeFramebufferClaimed": false
+}

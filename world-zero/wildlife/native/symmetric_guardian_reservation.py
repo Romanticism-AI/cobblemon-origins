@@ -6,14 +6,16 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'encounters'))
 from canonical_party_admission import CanonicalPartyAdmission,u,score,tick,stable
-from symmetric_guardian_review import SITES
+from symmetric_guardian_review import SITES,FULL_MAPS,full_scope
 
 FORMAT='ORIGINS-GUARDIAN-MULTI-RESERVATION-DRAFT-1'
+FULL_FORMAT='ORIGINS-GUARDIAN-MULTI-FULL-MAP-DRAFT-1'
 ARENA='12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a'
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS symmetric_guardian_reservation_draft(
  run TEXT PRIMARY KEY,digest TEXT NOT NULL UNIQUE,payload BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS symmetric_guardian_draft_identity(identity TEXT PRIMARY KEY,run TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS symmetric_guardian_draft_key_scope(scope TEXT PRIMARY KEY,key_pin TEXT NOT NULL UNIQUE);
 """
 
 class DraftIssuer:
@@ -25,6 +27,21 @@ class DraftIssuer:
         self.a,self.key=admission,draft_key
         if admission.db.in_transaction:raise RuntimeError("idle scheduler connection required")
         admission.db.executescript(SCHEMA)
+        scope=self._key_scope();pin=hashlib.sha256(draft_key).hexdigest()
+        with admission.db:
+            admission.db.execute('BEGIN IMMEDIATE')
+            existing=admission.db.execute('SELECT key_pin FROM symmetric_guardian_draft_key_scope WHERE scope=?',(scope,)).fetchone()
+            other=admission.db.execute('SELECT scope FROM symmetric_guardian_draft_key_scope WHERE key_pin=?',(pin,)).fetchone()
+            review_table=admission.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='symmetric_guardian_review_key_scope'").fetchone()
+            if review_table and admission.db.execute('SELECT scope FROM symmetric_guardian_review_key_scope WHERE key_pin=?',(pin,)).fetchone():
+                raise ValueError('draft key already reserved for review')
+            if existing is not None and existing!=(pin,) or other is not None and other!=(scope,):
+                raise ValueError('draft key belongs to another explicit scope')
+            if existing is None:admission.db.execute('INSERT INTO symmetric_guardian_draft_key_scope VALUES(?,?)',(scope,pin))
+
+    def _key_scope(self):return 'room-only'
+    def _payload(self,fields,parent):
+        return '\n'.join(map(str,(FORMAT,*fields,ARENA,parent))).encode()
 
     def draft(self,run,first_lead,second_lead,guardian,guardian_mon,support,support_mon,now_epoch,now_tick):
         # Explicit separate IDs are proposals, not proofs of native ownership or boss authorization.
@@ -35,6 +52,8 @@ class DraftIssuer:
         if db.in_transaction:raise RuntimeError('idle scheduler connection required')
         with db:
             db.execute('BEGIN IMMEDIATE')
+            if db.execute('SELECT key_pin FROM symmetric_guardian_draft_key_scope WHERE scope=?',(self._key_scope(),)).fetchone()!=(hashlib.sha256(self.key).hexdigest(),):
+                return None
             ticket=db.execute('SELECT world,nonce,request,upstream,revision,issued_epoch,expires_epoch,issued_tick,expires_tick,'
                               'site,faction,policy,payload,mac FROM canonical_pair_ticket WHERE run=?',(run,)).fetchone()
             if not ticket:return None
@@ -58,8 +77,8 @@ class DraftIssuer:
                     or state[9]!=2 or state[10] is not None or max(state[6],state[8])>now_epoch):return None
             if db.execute('SELECT expected_size FROM strict_party_attempts WHERE run=?',(run,)).fetchone()!=(2,):return None
             if sorted(db.execute('SELECT player,present,qualified FROM roster WHERE run=?',(run,)).fetchall())!=sorted([(first,1,0),(second,1,0)]):return None
-            payload='\n'.join(map(str,(FORMAT,run,world,site,nonce,it,et,issued,expiry,first,fl,second,sl,
-                       first_lead,second_lead,guardian,guardian_mon,support,support_mon,ARENA,hashlib.sha256(raw).hexdigest()))).encode()
+            payload=self._payload((run,world,site,nonce,it,et,issued,expiry,first,fl,second,sl,
+                       first_lead,second_lead,guardian,guardian_mon,support,support_mon),hashlib.sha256(raw).hexdigest())
             signature=hmac.digest(self.key,payload,'sha256').hex();digest=hashlib.sha256(payload).hexdigest()
             expected=(run,digest,payload,signature)
             old=db.execute('SELECT * FROM symmetric_guardian_reservation_draft WHERE run=?',(run,)).fetchone()
@@ -70,3 +89,16 @@ class DraftIssuer:
             db.execute('INSERT INTO symmetric_guardian_reservation_draft VALUES(?,?,?,?)',expected)
             db.executemany('INSERT INTO symmetric_guardian_draft_identity VALUES(?,?)',[(identity,run) for identity in wilds])
             return payload,signature
+
+class FullMapDraftIssuer(DraftIssuer):
+    """Explicit full-map source draft only. No fallback to historical room
+    scope, no automatic V1/V3 equivalence, no native review or clear."""
+    def __init__(self,admission,draft_key,version,archive,manifest,*,fixture=False):
+        if fixture is not True or version not in FULL_MAPS:
+            raise PermissionError('explicit full-map fixture review required')
+        self.scope=full_scope(version,archive,manifest)
+        super().__init__(admission,draft_key,fixture=True)
+
+    def _key_scope(self):return self.scope[0]
+    def _payload(self,fields,parent):
+        return '\n'.join(map(str,(FULL_FORMAT,*fields,*self.scope,parent))).encode()

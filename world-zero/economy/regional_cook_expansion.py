@@ -35,6 +35,9 @@ SITES=(
  Site('ashfold',3,'Ashfold Sootcap',(-1029,90,624),(-1028,90,624),'basalt','tuff'),
  Site('basalt_runoff',3,'Basalt Runoff Sootcap',(-1027,93,590),(-1027,93,589),'smooth_basalt','smooth_basalt'),
  Site('cinder_road',3,'Cinder Road Sootcap',(-967,98,590),(-967,98,589),'smooth_basalt','smooth_basalt'))
+# Distinct reviewed successor preserves durable site key and claim identity.
+RELOCATED_SITES=tuple(s if s.key!='cinder_road' else Site(s.key,3,'Cinder Nook Sootcap',(-963,99,592),(-963,99,591),'smooth_basalt','smooth_basalt') for s in SITES)
+RELOCATION={'key':'cinder_road','retainedPriorHost':[-967,98,590],'retainedPriorStand':[-967,98,589],'newHost':[-963,99,592],'newStand':[-963,99,591],'reason':'Cinder Road physical placement lengthened signed global routes; preserve dead-end adjacency at new site'}
 AREAS={2:(900,980,550,630),3:(-1080,-950,565,680)}
 BASES={2:rush,3:ember};PINS={2:SILT,3:SOOT}
 def h(raw):return sha256(raw).hexdigest()
@@ -70,7 +73,8 @@ def dry_pairs(realm,vox,points):
                 out.append((a,b,len(q)-1))
     return out
 
-def bind(root,dc8,progression):
+def bind(root,dc8,progression,*,relocated=False):
+    need(type(relocated) is bool,'explicit reviewed relocation mode required');site_catalog=RELOCATED_SITES if relocated else SITES
     need((h(dc8),h(progression))==(DC8,PROGRESSION),'exact later review terrain lineage required')
     # Re-run original signed source geometry assessments; no archive is repinned.
     originals={2:rush.bind(root,dc8),3:ember.bind(root,dc8)}
@@ -83,7 +87,7 @@ def bind(root,dc8,progression):
     result={}
     for realm,area in AREAS.items():
         old,oldregions=native_area(dc8,area);native,regions=native_area(progression,area)
-        sites=(ORIGINALS[realm],*(s for s in SITES if s.realm==realm))
+        sites=(ORIGINALS[realm],*(s for s in site_catalog if s.realm==realm))
         proof=proofs[realm]; additions={}
         if realm==2:
             points=[tuple(proof[k]) for k in ('entry','retreat','habitat_center')]+[a[2] for a in rush.ANCHORS]
@@ -135,8 +139,10 @@ def bind(root,dc8,progression):
             'newDryStanceDetours':dry_changes,'newWetStanceDetours':wet_changes,
             'originalGeometryRevalidated':True,'addedPlants':len(sites)-1,'allPlantVoxelsNewAir':True,
             'nativeGlobalRouteAudit':False}
-    return {'schema':'origins/regional-cook-later-sites/1','archive':PROGRESSION,'source':DC8,
+    proof={'schema':'origins/regional-cook-later-sites/1','archive':PROGRESSION,'source':DC8,
         'active':False,'visualApproval':False,'nativePlayed':False,'routeSourceSha256':ROUTE_PIN,'realms':result}
+    if relocated:proof['relocation']=RELOCATION
+    return proof
 
 def guard(s):return 'execute unless '+s+' run return 0'
 def call(s):return f'function {NS}:{s}'
@@ -145,7 +151,9 @@ def score(who,obj,range_):return f'score {who} {obj} matches {range_}'
 def sv(who,obj,n):return f'scoreboard players set {who} {obj} {n}'
 def op(a,x,oper,b,y):return f'scoreboard players operation {a} {x} {oper} {b} {y}'
 
-def compile_expansion(evidence):
+def compile_expansion(evidence,*,relocated=False):
+    need(type(relocated) is bool and (evidence.get('relocation')==RELOCATION if relocated else 'relocation' not in evidence),'exact explicit relocation evidence required')
+    site_catalog=RELOCATED_SITES if relocated else SITES
     need(evidence['schema']=='origins/regional-cook-later-sites/1' and evidence['archive']==PROGRESSION and evidence['source']==DC8 and evidence['routeSourceSha256']==ROUTE_PIN
          and evidence['active'] is False and evidence['nativePlayed'] is False and set(evidence['realms'])=={'2','3'},'wrong site evidence')
     f={};P=f'data/{NS}/function/'
@@ -165,7 +173,7 @@ def compile_expansion(evidence):
         # Link handshake must be exposed by the exact base peer transformer.
         arm.extend((guard(score('#armed',b.G,'1')),guard(f'function {b.NS}:expansion_link'),guard(f'function {b.NS}:shape')))
         plant.append(guard(f'function {b.NS}:expansion_link'))
-        others=[s for s in SITES if s.realm==realm]
+        others=[s for s in site_catalog if s.realm==realm]
         need([row['key'] for row in evidence['realms'][str(realm)]['sites']]==[ORIGINALS[realm].key,*[s.key for s in others]],'exact site roster changed')
         put(f'lease/{realm}/original',*(f'execute if score {site_id(s)} {OWNER} = @s owze_id if score {site_id(s)} {DUE} > #clock {NOW} run return 0' for s in others),'return 1')
         for s in others:
@@ -230,7 +238,7 @@ def compile_expansion(evidence):
                 op(n,DELTA,'=','#clock',NOW),op(n,DELTA,'-=',n,LAST),
                 f'execute if score {n} {OWNER} matches 1.. if score {n} {DELTA} matches {window} run particle minecraft:crit ~ ~0.4 ~ .07 .08 .07 0 1 normal @a[distance=..7]',
                 f'execute as {sel} run '+call(k+'/read'))
-    plant.extend(call(s.key+'/plant') for s in SITES);plant.extend(guard(call(s.key+'/shape')) for s in SITES);plant.append('return 1')
+    plant.extend(call(s.key+'/plant') for s in site_catalog);plant.extend(guard(call(s.key+'/shape')) for s in site_catalog);plant.append('return 1')
     arm.extend((sv('#armed',G,1),'return 1'))
     put('operator/plant',*plant);put('operator/arm',*arm);put('operator/disarm',*disarm,'return 1')
     put('load',*load);put('tick',*tick)
@@ -264,7 +272,8 @@ def link_base(raw,realm):
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for key in ('root','dc8','progression','out','proof'):p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args();proof=bind(a.root,a.dc8.read_bytes(),a.progression.read_bytes());raw=compile_expansion(proof)
+    p.add_argument('--relocated',action='store_true',help='Generate separate Cinder Nook successor; old archive remains immutable.')
+    a=p.parse_args();proof=bind(a.root,a.dc8.read_bytes(),a.progression.read_bytes(),relocated=a.relocated);raw=compile_expansion(proof,relocated=a.relocated)
     with a.proof.open('x') as f:json.dump(proof,f,indent=2)
     with a.out.open('xb') as f:f.write(raw)
     print(h(raw))

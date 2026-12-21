@@ -1,0 +1,11 @@
+{
+  "schema": "origins/drift-reed-bow-draw-review/1",
+  "unbound": true,
+  "family": "F040",
+  "name": "Drift Reed Bow",
+  "parts": [
+    ["Lower drawn cord segment", "Draw cord", "cord", [4.65, 1.46, 7.9], [4.80, 8.465, 8.08], 22.5, [4.725, 4.9625, 8]],
+    ["Upper drawn cord segment", "Draw cord", "cord", [4.65, 7.685, 7.9], [4.80, 14.69, 8.08], -22.5, [4.725, 11.1875, 8]],
+    ["Draw apex serving", "Draw cord", "wrap", [3.29, 7.86, 7.83], [3.57, 8.28, 8.15], 0, [8,8,8]]
+  ]
+}

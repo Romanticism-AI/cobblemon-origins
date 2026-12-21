@@ -1,0 +1,55 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "hostBlockChanged": false,
+  "actualParticleStateInferred": false,
+  "mountAuthorized": false,
+  "priorGuideReplaced": false,
+  "semanticsUnchanged": {
+    "available": {
+      "label": "Disponible",
+      "condition": "A valid, loaded, armed node has exactly known due=0 and owner=0. Server emits happy_villager when sampled."
+    },
+    "recovering": {
+      "label": "En recuperaci\u00f3n",
+      "condition": "A valid, loaded, armed node has server-validated positive due after successful harvest, not a guess from visual particles. Server emits smoke when sampled."
+    },
+    "leased": {
+      "label": "Reservado",
+      "condition": "Current legitimate claim. Do not show either glyph; existing crit only during its precision window."
+    },
+    "unknown": {
+      "label": "Sin datos",
+      "condition": "Unknown/off/unloaded/stale/unverified. Do not show either glyph. Never infer state from absence of particles."
+    }
+  },
+  "items": [
+    {
+      "key": "frostpine_timber",
+      "name": "Frostpine Timber",
+      "state": "recovering",
+      "hostBlock": "minecraft:stripped_spruce_log",
+      "priorReadyRGBA": "89f210499a54494a78db02b92d824d3a8799f9a6288588f09b6dc4856fbc0c57",
+      "priorRecoverRGBA": "bff4a95a161a63b00a131b63fa3f868c756191dd2c8e8ca5a8e727496aea64a3",
+      "candidateRecoverRGBA": "84fa6749cabc12bebb6e5c1b3d55507a0b623a9a8d3a744a93d4f823047af1c0",
+      "reason": "Wide neutral pale-edged recessed scar instead of gold harvest strip; tree remains standing; illustration only.",
+      "visualHold": true
+    },
+    {
+      "key": "blackglass_copper",
+      "name": "Blackglass Copper",
+      "state": "recovering",
+      "hostBlock": "minecraft:copper_ore",
+      "priorReadyRGBA": "61c07474c3c59891f47f4bb72251c743110ef521017082e6fe1201534d353b05",
+      "priorRecoverRGBA": "9224585955054c1b1416760c703537411ed80a2ec3eaa5416862051e646d8c8f",
+      "candidateRecoverRGBA": "325d7ca9e65e10364dfb217e31f38e411e9909499d78de1ba4e774c7e94c9bd2",
+      "reason": "Two hollow extraction gouges with light chipped mineral rim and shaded recessed center; no actual block removal claim.",
+      "visualHold": true
+    }
+  ],
+  "retainedStormfern": {
+    "available": "b64bcf955f171b0ec10fe7bc96e0b6ff873f2a0c1f88a2a2baf55e28937e4828",
+    "recovering": "234f86f64ac0c8f9ad4d91b6772370c76cc8e3560669daca477f9c2cb3d470f2"
+  },
+  "stockFreeReviewSHA256": "58e9d4b3b822631c1a8ba8011518215fad9e46fafe8e50e65e11ca0454c2cca0"
+}

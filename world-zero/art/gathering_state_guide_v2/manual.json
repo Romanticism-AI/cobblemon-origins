@@ -1,0 +1,107 @@
+{
+  "schema": "origins/gathering-state-guide-v2/1",
+  "unbound": true,
+  "studies": [
+    {
+      "key": "frostpine_timber",
+      "state": "recovering",
+      "palette": {
+        "D": "483c3a",
+        "B": "795a4c",
+        "L": "d0a47c",
+        "O": "a57761",
+        "H": "e0be8d",
+        "W": "f4d9a6",
+        "b": "62494c",
+        "d": "38434d",
+        "s": "695c5b",
+        "I": "d3e5e1",
+        "g": "8ba4a7",
+        "c": "a99b8a",
+        "e": "c3b394",
+        "X": "493631"
+      },
+      "rows": [
+        "................",
+        ".....DDDD.......",
+        "....DBLLBD......",
+        "....DBLOBD......",
+        "....DBLOBDD.....",
+        "....DBLOODbD....",
+        "....DBceODDD....",
+        "....DceXXD......",
+        "....DeXXDD......",
+        "....DeXXD.......",
+        "....DBcOD.......",
+        "...dDBLOBdD.....",
+        "..dIsDggDId.....",
+        "..dggsIDDgd.....",
+        "...ddddddd......",
+        "................"
+      ],
+      "proof": {
+        "bbox": [
+          2,
+          1,
+          12,
+          15
+        ],
+        "rgbaSHA256": "84fa6749cabc12bebb6e5c1b3d55507a0b623a9a8d3a744a93d4f823047af1c0",
+        "opaque": 94
+      },
+      "reason": "Wide neutral pale-edged recessed scar instead of gold harvest strip; tree remains standing; illustration only."
+    },
+    {
+      "key": "blackglass_copper",
+      "state": "recovering",
+      "palette": {
+        "D": "30292f",
+        "g": "776974",
+        "l": "99838b",
+        "v": "62958a",
+        "T": "cb854f",
+        "t": "aa5f46",
+        "k": "594b5b",
+        "P": "edb57e",
+        "s": "56515d",
+        "m": "694751",
+        "S": "453d4a",
+        "b": "3b383f",
+        "B": "292a33",
+        "R": "a89ca5",
+        "E": "7e7885",
+        "X": "272833",
+        "Y": "363542"
+      },
+      "rows": [
+        "................",
+        "..........DD....",
+        ".....DD...gD....",
+        "...DDglD.DgDDD..",
+        "..DgRREEkggssD..",
+        ".DgRXXXEkgsssDD.",
+        ".DlEXXXYEgsmmSD.",
+        ".DkREXXYEmmmSSD.",
+        ".DsgREEEkssSSSD.",
+        ".DssgsmssREbSSD.",
+        "..DssmSSbYXEkD..",
+        "...DssSSkYSSD...",
+        "....DssSSSSD....",
+        ".....DDSSDD.....",
+        ".......DD.......",
+        "................"
+      ],
+      "proof": {
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "rgbaSHA256": "325d7ca9e65e10364dfb217e31f38e411e9909499d78de1ba4e774c7e94c9bd2",
+        "opaque": 136
+      },
+      "reason": "Two hollow extraction gouges with light chipped mineral rim and shaded recessed center; no actual block removal claim."
+    }
+  ]
+}

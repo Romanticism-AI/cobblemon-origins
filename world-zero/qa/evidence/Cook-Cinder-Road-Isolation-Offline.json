@@ -1,0 +1,34 @@
+{
+  "distances": {
+    "all": {
+      "fromArchive": 1666,
+      "fromSanctuary": 226
+    },
+    "without_ashfold": {
+      "fromArchive": 1666,
+      "fromSanctuary": 226
+    },
+    "without_basalt_runoff": {
+      "fromArchive": 1666,
+      "fromSanctuary": 226
+    },
+    "without_cinder_road": {
+      "fromArchive": 1664,
+      "fromSanctuary": 224
+    },
+    "without_ember_original": {
+      "fromArchive": 1666,
+      "fromSanctuary": 226
+    },
+    "zap_only": {
+      "fromArchive": 1664,
+      "fromSanctuary": 224
+    }
+  },
+  "isolatedSite": "cinder_road",
+  "modeledNativeColumnMaskOnly": true,
+  "nativePlayed": false,
+  "notTerrainWrite": true,
+  "schema": "origins/regional-cook-cinder-road-isolation/1",
+  "source": "0d98a590eec578920664beffaa300d1d235543798d0e03049906bd5aac58d3ea"
+}

@@ -16,6 +16,12 @@ final class WishCooldownLedgerTest {
             ok(!reopened.ready(who,now-1)&&!reopened.ready(who,now+339)&&reopened.retains(r,now+40));
             ok(reopened.reserve(who,other,now+339)==null&&reopened.ready(who,now+340));
             var newer=reopened.reserve(who,other,now+340);ok(newer!=null&&!reopened.retains(r,now+340)&&reopened.retains(newer,now+380));
+            var concurrentAccount=UUID.randomUUID();var start=new java.util.concurrent.CountDownLatch(1);
+            var got=new java.util.concurrent.atomic.AtomicInteger();var finished=new java.util.concurrent.atomic.AtomicInteger();
+            Runnable claim=()->{try{start.await();if(WishCooldownLedger.open(file,world,false).reserve(concurrentAccount,mon,now+400)!=null)got.incrementAndGet();}
+                catch(java.io.IOException|InterruptedException denied){}finally{finished.incrementAndGet();}};
+            var a=Thread.ofPlatform().start(claim);var b=Thread.ofPlatform().start(claim);start.countDown();a.join();b.join();
+            ok(finished.get()==2&&got.get()==1&&!reopened.ready(concurrentAccount,now+400));
             try{WishCooldownLedger.open(file,world,true);throw new AssertionError();}catch(java.io.IOException expected){}
             try{WishCooldownLedger.open(file,UUID.randomUUID(),false);throw new AssertionError();}catch(java.io.IOException expected){}
             Files.delete(file);

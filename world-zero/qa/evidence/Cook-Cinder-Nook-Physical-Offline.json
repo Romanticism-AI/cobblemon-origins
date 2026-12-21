@@ -1,0 +1,112 @@
+{
+  "addedDryBlocks": 2,
+  "archive": "da082914d2df388e4997d63293037c849df42f477a9ed57218cf052b1850acc7",
+  "baseOriginalV1": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "baseSafeSix": "3d61e2778228e37bfd2e14a4e039383a4159c890277bbf55037029d1035ce0e6",
+  "changedRegion": "region/r.-2.1.mca",
+  "dryBlocks": 48550980,
+  "localRoutes": {
+    "2": {
+      "exactLocalDistancePairs": 81,
+      "matchesQualifiedRelocationProof": true
+    },
+    "3": {
+      "exactLocalDistancePairs": 121,
+      "matchesQualifiedRelocationProof": true
+    }
+  },
+  "mountAuthorized": false,
+  "nativeGraphIsomorphism": {
+    "allOtherVerticesAndAdjacencyPreserved": true,
+    "nativeIncidentEdgesNew": [
+      [
+        [
+          -963,
+          99,
+          592
+        ],
+        [
+          -963,
+          99,
+          591
+        ]
+      ]
+    ],
+    "nativeIncidentEdgesOld": [
+      [
+        [
+          -963,
+          98,
+          592
+        ],
+        [
+          -963,
+          99,
+          591
+        ]
+      ]
+    ],
+    "newHostFoot": [
+      -963,
+      99,
+      592
+    ],
+    "oldHostFoot": [
+      -963,
+      98,
+      592
+    ],
+    "oneMappedVertex": true
+  },
+  "nativePlayed": false,
+  "newSite": {
+    "footprint": [
+      [
+        [
+          -963,
+          98,
+          592
+        ],
+        "podzol"
+      ],
+      [
+        [
+          -963,
+          99,
+          592
+        ],
+        "brown_mushroom"
+      ]
+    ],
+    "host": [
+      -963,
+      99,
+      592
+    ],
+    "stand": [
+      -963,
+      99,
+      591
+    ]
+  },
+  "oldCinderRoadRemainsAir": true,
+  "oldOccupiedBlocksChanged": 0,
+  "runtimeActivated": false,
+  "schema": "origins/regional-cook-cinder-nook-physical-off/1",
+  "sourceReview": "911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63",
+  "terrainChunks": 16723,
+  "totalCookPhysicalCells": 14,
+  "totalCookSites": 7,
+  "touchedChunk": {
+    "chunk": [
+      -61,
+      37
+    ],
+    "newCells": 2,
+    "newNbt": "129cabc8d8d6edf2cade3b7315dd3ca93ca20d38cb6194d23e0e3a77f6abda6a",
+    "oldNbt": "39c14ac2b6488a73216998a9c29a654e6d02cbbe3f58fd4630f4d357f0e05bd6",
+    "unchangedOldCells": 728
+  },
+  "unchangedRegions": 54,
+  "visualApproval": false
+}

@@ -14,6 +14,7 @@ final class NativeWildDamageEvidence {
     }
     record Snapshot(PokemonEntity entity,Object pokemon,class_3218 world,UUID entityId,UUID pokemonId,int tick,
         float worldHealth,float worldAbsorption,int pokemonHealth,int pokemonMax){}
+    record FieldKey(PokemonEntity entity,class_3218 world,int tick,float hp,float abs,float postHp,float postAbs){}
     static final class Evidence{
         private final Snapshot before,after;
         private Evidence(Snapshot b,Snapshot a){before=b;after=a;}
@@ -27,6 +28,12 @@ final class NativeWildDamageEvidence {
         int pokemonHealthAfter(){return after.pokemonHealth;}
         // Explicit labels for future UI: never conflate these two independent units.
         String displayLabel(){return domain().displayLabel();}
+        FieldKey fieldKey(){return new FieldKey(before.entity,before.world,before.tick,before.worldHealth,before.worldAbsorption,after.worldHealth,after.worldAbsorption);}
+        float worldAbsorptionAfter(){return after.worldAbsorption;}
+        boolean confirmedTarget(class_3218 world,PokemonEntity target,int tick){
+            return before.world==world&&before.entity==target&&before.tick==tick
+                &&(double)before.worldHealth-after.worldHealth+(double)before.worldAbsorption-after.worldAbsorption>0;
+        }
         boolean sameField(PokemonEntity victim,int tick,float hp,float abs,float post,float postAbs){
             return before.entity==victim&&before.tick==tick&&before.worldHealth==hp&&before.worldAbsorption==abs
                 &&after.worldHealth==post&&after.worldAbsorption==postAbs;
