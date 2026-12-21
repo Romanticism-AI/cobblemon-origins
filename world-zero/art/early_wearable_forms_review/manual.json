@@ -1,0 +1,3811 @@
+{
+  "schema": "origins/early-wearable-forms/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "family": "F020",
+      "slug": "floebraid_mantle",
+      "name": "Floebraid Mantle",
+      "parts": [
+        [
+          "Rear continuous woven mantle",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            4.72,
+            3.67,
+            9.92
+          ],
+          [
+            11.3,
+            11.64,
+            10.52
+          ],
+          0,
+          [
+            8.01,
+            7.655,
+            10.219999999999999
+          ]
+        ],
+        [
+          "Left draped lower cape",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            3.36,
+            4.08,
+            9.54
+          ],
+          [
+            5.31,
+            11.31,
+            10.42
+          ],
+          22.5,
+          [
+            4.52,
+            8.22,
+            10
+          ]
+        ],
+        [
+          "Right draped lower cape",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            10.72,
+            4.42,
+            9.52
+          ],
+          [
+            12.42,
+            11.35,
+            10.41
+          ],
+          -22.5,
+          [
+            11.45,
+            8.2,
+            10
+          ]
+        ],
+        [
+          "Left side deep folded sweep",
+          "Salt-blue canvas drape",
+          "dark",
+          [
+            3.85,
+            5.51,
+            6.23
+          ],
+          [
+            4.53,
+            10.83,
+            10.16
+          ],
+          0,
+          [
+            4.19,
+            8.17,
+            8.195
+          ]
+        ],
+        [
+          "Right side shallow drape",
+          "Salt-blue canvas drape",
+          "dark",
+          [
+            11.47,
+            5.98,
+            6.33
+          ],
+          [
+            12.15,
+            10.83,
+            10.16
+          ],
+          0,
+          [
+            11.81,
+            8.405000000000001,
+            8.245000000000001
+          ]
+        ],
+        [
+          "Left short forepanel drape",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            3.9,
+            4.88,
+            5.42
+          ],
+          [
+            7.93,
+            10.87,
+            5.84
+          ],
+          22.5,
+          [
+            5.75,
+            7.86,
+            5.64
+          ]
+        ],
+        [
+          "Right long forepanel drape",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            8.1,
+            3.47,
+            5.35
+          ],
+          [
+            11.72,
+            10.83,
+            5.77
+          ],
+          -22.5,
+          [
+            10.18,
+            7.14,
+            5.55
+          ]
+        ],
+        [
+          "Left light outer fold",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            3.98,
+            5.36,
+            5.14
+          ],
+          [
+            4.55,
+            10.44,
+            5.47
+          ],
+          22.5,
+          [
+            5.75,
+            7.86,
+            5.64
+          ]
+        ],
+        [
+          "Right light outer fold",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            11.13,
+            3.88,
+            5.13
+          ],
+          [
+            11.64,
+            10.39,
+            5.46
+          ],
+          -22.5,
+          [
+            10.18,
+            7.14,
+            5.55
+          ]
+        ],
+        [
+          "Rear long saltwater hem",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            4.81,
+            3.55,
+            10.31
+          ],
+          [
+            11.21,
+            4.09,
+            10.72
+          ],
+          0,
+          [
+            8.01,
+            3.82,
+            10.515
+          ]
+        ],
+        [
+          "Left shoulder yoke cloth",
+          "Folded hood and shoulder cape",
+          "cloth",
+          [
+            3.52,
+            10.56,
+            5.74
+          ],
+          [
+            6.61,
+            11.72,
+            10.19
+          ],
+          0,
+          [
+            5.065,
+            11.14,
+            7.965
+          ]
+        ],
+        [
+          "Right shoulder yoke cloth",
+          "Folded hood and shoulder cape",
+          "cloth",
+          [
+            9.38,
+            10.56,
+            5.71
+          ],
+          [
+            12.41,
+            11.72,
+            10.15
+          ],
+          0,
+          [
+            10.895,
+            11.14,
+            7.93
+          ]
+        ],
+        [
+          "Left wider rescue shoulder fall",
+          "Folded hood and shoulder cape",
+          "fold",
+          [
+            2.8,
+            9.39,
+            5.59
+          ],
+          [
+            5.7,
+            11.34,
+            10.23
+          ],
+          22.5,
+          [
+            4.47,
+            10.36,
+            8
+          ]
+        ],
+        [
+          "Right smaller shoulder fall",
+          "Folded hood and shoulder cape",
+          "dark",
+          [
+            10.56,
+            9.88,
+            5.61
+          ],
+          [
+            13.02,
+            11.33,
+            10.18
+          ],
+          -22.5,
+          [
+            11.55,
+            10.58,
+            8
+          ]
+        ],
+        [
+          "Folded back hood main roll",
+          "Folded hood and shoulder cape",
+          "dark",
+          [
+            5.18,
+            11.1,
+            9.49
+          ],
+          [
+            10.82,
+            13.04,
+            11.45
+          ],
+          0,
+          [
+            8.0,
+            12.07,
+            10.469999999999999
+          ]
+        ],
+        [
+          "Folded hood pale facing",
+          "Folded hood and shoulder cape",
+          "fold",
+          [
+            5.66,
+            11.76,
+            9.17
+          ],
+          [
+            10.34,
+            12.71,
+            9.77
+          ],
+          0,
+          [
+            8.0,
+            12.235,
+            9.469999999999999
+          ]
+        ],
+        [
+          "Folded hood top folded lip",
+          "Folded hood and shoulder cape",
+          "cloth",
+          [
+            5.48,
+            12.82,
+            9.53
+          ],
+          [
+            10.52,
+            13.44,
+            11.29
+          ],
+          0,
+          [
+            8.0,
+            13.129999999999999,
+            10.41
+          ]
+        ],
+        [
+          "Left neck facing seam",
+          "Folded hood and shoulder cape",
+          "fold",
+          [
+            6.13,
+            10.93,
+            6.02
+          ],
+          [
+            6.68,
+            11.99,
+            9.61
+          ],
+          0,
+          [
+            6.404999999999999,
+            11.46,
+            7.8149999999999995
+          ]
+        ],
+        [
+          "Right neck facing seam",
+          "Folded hood and shoulder cape",
+          "fold",
+          [
+            9.32,
+            10.93,
+            6.02
+          ],
+          [
+            9.87,
+            11.99,
+            9.61
+          ],
+          0,
+          [
+            9.594999999999999,
+            11.46,
+            7.8149999999999995
+          ]
+        ],
+        [
+          "Front padded knot seat",
+          "Tied weighted rescue cords",
+          "dark",
+          [
+            7.14,
+            9.55,
+            5.09
+          ],
+          [
+            8.86,
+            10.9,
+            6.06
+          ],
+          0,
+          [
+            8.0,
+            10.225000000000001,
+            5.574999999999999
+          ]
+        ],
+        [
+          "Tied visible linen knot",
+          "Tied weighted rescue cords",
+          "linen",
+          [
+            7.48,
+            9.82,
+            4.82
+          ],
+          [
+            8.53,
+            10.57,
+            5.29
+          ],
+          0,
+          [
+            8.004999999999999,
+            10.195,
+            5.055
+          ]
+        ],
+        [
+          "Left tied cord falling",
+          "Tied weighted rescue cords",
+          "linen",
+          [
+            7.15,
+            7.167943764658405,
+            4.91
+          ],
+          [
+            7.43,
+            10.242056235341595,
+            5.48
+          ],
+          -22.5,
+          [
+            7.29,
+            8.705,
+            5.195
+          ]
+        ],
+        [
+          "Right tied cord falling",
+          "Tied weighted rescue cords",
+          "linen",
+          [
+            8.635,
+            6.251202580929206,
+            4.89
+          ],
+          [
+            8.905,
+            10.208797419070795,
+            5.47
+          ],
+          22.5,
+          [
+            8.77,
+            8.23,
+            5.18
+          ]
+        ],
+        [
+          "Left gray stone cord weight",
+          "Tied weighted rescue cords",
+          "stone",
+          [
+            6.5,
+            7.02,
+            4.87
+          ],
+          [
+            7.11,
+            7.63,
+            5.59
+          ],
+          22.5,
+          [
+            6.8,
+            7.3,
+            5.24
+          ]
+        ],
+        [
+          "Right gray stone cord weight",
+          "Tied weighted rescue cords",
+          "stone",
+          [
+            8.91,
+            6.04,
+            4.85
+          ],
+          [
+            9.55,
+            6.69,
+            5.62
+          ],
+          -22.5,
+          [
+            9.23,
+            6.37,
+            5.25
+          ]
+        ],
+        [
+          "Left narrow inner hanging canvas fold",
+          "Salt-blue canvas drape",
+          "cloth",
+          [
+            6.11,
+            5.12,
+            5.24
+          ],
+          [
+            7.31,
+            9.37,
+            5.72
+          ],
+          22.5,
+          [
+            6.7,
+            7.24,
+            5.48
+          ]
+        ],
+        [
+          "Right narrow inner hanging canvas fold",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            8.9,
+            4.28,
+            5.19
+          ],
+          [
+            9.41,
+            8.86,
+            5.62
+          ],
+          -22.5,
+          [
+            9.17,
+            6.56,
+            5.4
+          ]
+        ],
+        [
+          "Left curved lower hem salt seam",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            4.1,
+            4.81,
+            5.25
+          ],
+          [
+            6.81,
+            5.31,
+            5.75
+          ],
+          22.5,
+          [
+            5.75,
+            7.86,
+            5.64
+          ]
+        ],
+        [
+          "Right curved lower hem salt seam",
+          "Salt-blue canvas drape",
+          "fold",
+          [
+            8.78,
+            3.38,
+            5.23
+          ],
+          [
+            11.41,
+            3.87,
+            5.73
+          ],
+          -22.5,
+          [
+            10.18,
+            7.14,
+            5.55
+          ]
+        ]
+      ],
+      "reason": "Thin salt-blue cloth mantle with unequal shoulder drape, folded-back hood and tied visible linen cords carrying two stone weights, not a literal animal or generic chestplate.",
+      "priorSourceSHA256": "710f0f3cb24ed5555507bd6a3d4d3fe06847e5f486ba38f4befd71f4e242583d",
+      "priorGrid": [
+        16,
+        16
+      ],
+      "prior3DSource": false,
+      "palette": {
+        "cloth": [
+          "#30475d",
+          "#48677c",
+          "#62889b",
+          "#8ba9b3",
+          "#b9d0d2"
+        ],
+        "dark": [
+          "#263b50",
+          "#3c5368",
+          "#5b7685",
+          "#79949e",
+          "#aabec1"
+        ],
+        "fold": [
+          "#527185",
+          "#789bab",
+          "#a1c0c7",
+          "#c7dadd",
+          "#e5eded"
+        ],
+        "linen": [
+          "#766952",
+          "#a49475",
+          "#ccb98f",
+          "#e6d4ad",
+          "#f6e8c9"
+        ],
+        "stone": [
+          "#3c4955",
+          "#5e707b",
+          "#84939a",
+          "#a8b4b6",
+          "#d1d5d0"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          11.8,
+          7.7
+        ],
+        [
+          8,
+          12.3,
+          8
+        ],
+        [
+          7.4,
+          7,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          9.1,
+          7.5,
+          8
+        ],
+        [
+          7,
+          6.5,
+          6.8
+        ],
+        [
+          7,
+          6.5,
+          8
+        ],
+        [
+          7,
+          6.5,
+          9.1
+        ],
+        [
+          7,
+          8,
+          6.8
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        [
+          7,
+          8,
+          9.1
+        ],
+        [
+          7,
+          9.5,
+          6.8
+        ],
+        [
+          7,
+          9.5,
+          8
+        ],
+        [
+          7,
+          9.5,
+          9.1
+        ],
+        [
+          8,
+          6.5,
+          6.8
+        ],
+        [
+          8,
+          6.5,
+          8
+        ],
+        [
+          8,
+          6.5,
+          9.1
+        ],
+        [
+          8,
+          8,
+          6.8
+        ],
+        [
+          8,
+          8,
+          9.1
+        ],
+        [
+          8,
+          9.5,
+          6.8
+        ],
+        [
+          8,
+          9.5,
+          8
+        ],
+        [
+          8,
+          9.5,
+          9.1
+        ],
+        [
+          9,
+          6.5,
+          6.8
+        ],
+        [
+          9,
+          6.5,
+          8
+        ],
+        [
+          9,
+          6.5,
+          9.1
+        ],
+        [
+          9,
+          8,
+          6.8
+        ],
+        [
+          9,
+          8,
+          8
+        ],
+        [
+          9,
+          8,
+          9.1
+        ],
+        [
+          9,
+          9.5,
+          6.8
+        ],
+        [
+          9,
+          9.5,
+          8
+        ],
+        [
+          9,
+          9.5,
+          9.1
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            12,
+            159,
+            -9
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.96,
+            0.96,
+            0.96
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#2f303c",
+          "k": "#3d4b5f",
+          "s": "#5c778b",
+          "a": "#829fae",
+          "i": "#bfd3d7",
+          "f": "#e1e8e3",
+          "u": "#37627b",
+          "v": "#518eaa",
+          "m": "#90b9c6",
+          "d": "#43342f",
+          "w": "#735337",
+          "h": "#a37449",
+          "b": "#c69a64",
+          "l": "#e9c590",
+          "j": "#9a8160",
+          "g": "#c9b58f",
+          "e": "#f3e2be",
+          "t": "#4f5964",
+          "p": "#7c8b91",
+          "q": "#425778",
+          "r": "#5f86b4",
+          "z": "#9cbace",
+          "n": "#322b34"
+        },
+        "rows": [
+          "................................",
+          "..................o.............",
+          "...........oooooookoo...........",
+          "...........okkkiiikkooo.........",
+          "..........okaiiaaaiiako.........",
+          "..........kkaaaaaaaaakoo........",
+          "......ooookkakkkkkkkakko........",
+          ".....okkkkkskkkkkkkkkkskoo......",
+          "....okksssssskkkkkkksssskkoo....",
+          "...ooksaiiaaiiskkkiissassskoo...",
+          "..ooksiiaaiissikiissiiaisssko...",
+          "..oksaaaaaasskkkgkgsssaaiissoo..",
+          "..oksaaaaassskgjeggsssaaaassko..",
+          "..oksaaaaassskjjjkgkssaaaaassko.",
+          ".oksaaaaasssskjjkkgssssaaasskko.",
+          ".oksaaaasssssjjjkgggssssasssko..",
+          ".okssssssssskjjkksggssssssskko..",
+          ".oookkkssssskjjkksgggsaaskkkoo..",
+          "..ooooksaasstjkksssggsaaskkko...",
+          "....ooksaatpttkkssssgsaasoooo...",
+          ".....oksaatttttksssstgaako......",
+          ".....oksaastttkksstpttasko......",
+          ".....oksaastttkksstttttsko......",
+          ".....oksaaskkkkksssttttsko......",
+          ".....oksaaakkkkssssttttsko......",
+          ".....okkkaaakkksssssaaskko......",
+          ".....okkkkakkkkssssaaakkko......",
+          ".....ooooookkkksssssaskkoo......",
+          "...........ookkkkkkkskoo........",
+          "............ooooooookoo.........",
+          "....................o...........",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F025",
+      "slug": "roundwood_harness",
+      "name": "Roundwood Harness",
+      "parts": [
+        [
+          "Thin front stave curved support",
+          "Protective curved stave shell",
+          "dark",
+          [
+            4.38,
+            4.42,
+            5.78
+          ],
+          [
+            11.62,
+            11.2,
+            6.31
+          ],
+          0,
+          [
+            8.0,
+            7.81,
+            6.045
+          ]
+        ],
+        [
+          "Rear inner stave support",
+          "Protective curved stave shell",
+          "dark",
+          [
+            4.5,
+            4.43,
+            9.69
+          ],
+          [
+            11.53,
+            11.22,
+            10.23
+          ],
+          0,
+          [
+            8.015,
+            7.825,
+            9.96
+          ]
+        ],
+        [
+          "Left curved side stave brace",
+          "Protective curved stave shell",
+          "dark",
+          [
+            3.92,
+            5.21,
+            6.17
+          ],
+          [
+            4.51,
+            10.66,
+            9.86
+          ],
+          0,
+          [
+            4.215,
+            7.9350000000000005,
+            8.015
+          ]
+        ],
+        [
+          "Right curved side stave brace",
+          "Protective curved stave shell",
+          "dark",
+          [
+            11.49,
+            5.2,
+            6.18
+          ],
+          [
+            12.08,
+            10.67,
+            9.87
+          ],
+          0,
+          [
+            11.785,
+            7.9350000000000005,
+            8.024999999999999
+          ]
+        ],
+        [
+          "Front rounded stave 1",
+          "Protective curved stave shell",
+          "wood",
+          [
+            4.4799999999999995,
+            5.22,
+            5.29
+          ],
+          [
+            5.38,
+            10.54,
+            5.96
+          ],
+          0,
+          [
+            4.93,
+            7.879999999999999,
+            5.625
+          ]
+        ],
+        [
+          "Front rounded stave 2",
+          "Protective curved stave shell",
+          "wood",
+          [
+            5.534999999999999,
+            4.8,
+            5.29
+          ],
+          [
+            6.585,
+            11.02,
+            5.96
+          ],
+          0,
+          [
+            6.06,
+            7.91,
+            5.625
+          ]
+        ],
+        [
+          "Front rounded stave 3",
+          "Protective curved stave shell",
+          "wood",
+          [
+            6.765000000000001,
+            4.43,
+            5.29
+          ],
+          [
+            7.875,
+            11.36,
+            5.96
+          ],
+          0,
+          [
+            7.32,
+            7.895,
+            5.625
+          ]
+        ],
+        [
+          "Front rounded stave 4",
+          "Protective curved stave shell",
+          "wood",
+          [
+            8.125,
+            4.45,
+            5.29
+          ],
+          [
+            9.235,
+            11.34,
+            5.96
+          ],
+          0,
+          [
+            8.68,
+            7.895,
+            5.625
+          ]
+        ],
+        [
+          "Front rounded stave 5",
+          "Protective curved stave shell",
+          "wood",
+          [
+            9.415,
+            4.82,
+            5.29
+          ],
+          [
+            10.465,
+            11.01,
+            5.96
+          ],
+          0,
+          [
+            9.94,
+            7.915,
+            5.625
+          ]
+        ],
+        [
+          "Front rounded stave 6",
+          "Protective curved stave shell",
+          "wood",
+          [
+            10.620000000000001,
+            5.24,
+            5.29
+          ],
+          [
+            11.52,
+            10.56,
+            5.96
+          ],
+          0,
+          [
+            11.07,
+            7.9,
+            5.625
+          ]
+        ],
+        [
+          "Rear rounded stave 1",
+          "Protective curved stave shell",
+          "wood",
+          [
+            4.4799999999999995,
+            5.22,
+            10.04
+          ],
+          [
+            5.38,
+            10.54,
+            10.71
+          ],
+          0,
+          [
+            4.93,
+            7.879999999999999,
+            10.375
+          ]
+        ],
+        [
+          "Rear rounded stave 2",
+          "Protective curved stave shell",
+          "wood",
+          [
+            5.534999999999999,
+            4.8,
+            10.04
+          ],
+          [
+            6.585,
+            11.02,
+            10.71
+          ],
+          0,
+          [
+            6.06,
+            7.91,
+            10.375
+          ]
+        ],
+        [
+          "Rear rounded stave 3",
+          "Protective curved stave shell",
+          "wood",
+          [
+            6.765000000000001,
+            4.43,
+            10.04
+          ],
+          [
+            7.875,
+            11.36,
+            10.71
+          ],
+          0,
+          [
+            7.32,
+            7.895,
+            10.375
+          ]
+        ],
+        [
+          "Rear rounded stave 4",
+          "Protective curved stave shell",
+          "wood",
+          [
+            8.125,
+            4.45,
+            10.04
+          ],
+          [
+            9.235,
+            11.34,
+            10.71
+          ],
+          0,
+          [
+            8.68,
+            7.895,
+            10.375
+          ]
+        ],
+        [
+          "Rear rounded stave 5",
+          "Protective curved stave shell",
+          "wood",
+          [
+            9.415,
+            4.82,
+            10.04
+          ],
+          [
+            10.465,
+            11.01,
+            10.71
+          ],
+          0,
+          [
+            9.94,
+            7.915,
+            10.375
+          ]
+        ],
+        [
+          "Rear rounded stave 6",
+          "Protective curved stave shell",
+          "wood",
+          [
+            10.620000000000001,
+            5.24,
+            10.04
+          ],
+          [
+            11.52,
+            10.56,
+            10.71
+          ],
+          0,
+          [
+            11.07,
+            7.9,
+            10.375
+          ]
+        ],
+        [
+          "Left sloped side stave",
+          "Protective curved stave shell",
+          "wood",
+          [
+            3.78,
+            5.38,
+            6.29
+          ],
+          [
+            4.45,
+            10.45,
+            8.11
+          ],
+          0,
+          [
+            4.115,
+            7.914999999999999,
+            7.199999999999999
+          ]
+        ],
+        [
+          "Left back curved side stave",
+          "Protective curved stave shell",
+          "wood",
+          [
+            3.78,
+            5.39,
+            8.1
+          ],
+          [
+            4.45,
+            10.46,
+            9.82
+          ],
+          0,
+          [
+            4.115,
+            7.925000000000001,
+            8.96
+          ]
+        ],
+        [
+          "Right sloped side stave",
+          "Protective curved stave shell",
+          "wood",
+          [
+            11.56,
+            5.38,
+            6.29
+          ],
+          [
+            12.23,
+            10.45,
+            8.11
+          ],
+          0,
+          [
+            11.895,
+            7.914999999999999,
+            7.199999999999999
+          ]
+        ],
+        [
+          "Right back curved side stave",
+          "Protective curved stave shell",
+          "wood",
+          [
+            11.56,
+            5.39,
+            8.1
+          ],
+          [
+            12.23,
+            10.46,
+            9.82
+          ],
+          0,
+          [
+            11.895,
+            7.925000000000001,
+            8.96
+          ]
+        ],
+        [
+          "Blue binding 1 front",
+          "Two blue load bindings",
+          "blue",
+          [
+            4.23,
+            6.0,
+            5.08
+          ],
+          [
+            11.77,
+            6.84,
+            5.86
+          ],
+          0,
+          [
+            8.0,
+            6.42,
+            5.470000000000001
+          ]
+        ],
+        [
+          "Blue binding 1 back",
+          "Two blue load bindings",
+          "blue",
+          [
+            4.24,
+            6.01,
+            10.18
+          ],
+          [
+            11.76,
+            6.85,
+            10.97
+          ],
+          0,
+          [
+            8.0,
+            6.43,
+            10.575
+          ]
+        ],
+        [
+          "Blue binding 1 left curved wrap",
+          "Two blue load bindings",
+          "blue",
+          [
+            3.58,
+            6.015,
+            5.72
+          ],
+          [
+            4.35,
+            6.82,
+            10.28
+          ],
+          0,
+          [
+            3.965,
+            6.4175,
+            8.0
+          ]
+        ],
+        [
+          "Blue binding 1 right curved wrap",
+          "Two blue load bindings",
+          "blue",
+          [
+            11.66,
+            6.02,
+            5.72
+          ],
+          [
+            12.42,
+            6.83,
+            10.28
+          ],
+          0,
+          [
+            12.04,
+            6.425,
+            8.0
+          ]
+        ],
+        [
+          "Blue binding 1 front copper clasp",
+          "Two blue load bindings",
+          "copper",
+          [
+            7.54,
+            6.08,
+            4.95
+          ],
+          [
+            8.46,
+            6.75,
+            5.36
+          ],
+          0,
+          [
+            8.0,
+            6.415,
+            5.155
+          ]
+        ],
+        [
+          "Blue binding 2 front",
+          "Two blue load bindings",
+          "blue",
+          [
+            4.23,
+            9.1,
+            5.08
+          ],
+          [
+            11.77,
+            9.94,
+            5.86
+          ],
+          0,
+          [
+            8.0,
+            9.52,
+            5.470000000000001
+          ]
+        ],
+        [
+          "Blue binding 2 back",
+          "Two blue load bindings",
+          "blue",
+          [
+            4.24,
+            9.11,
+            10.18
+          ],
+          [
+            11.76,
+            9.95,
+            10.97
+          ],
+          0,
+          [
+            8.0,
+            9.53,
+            10.575
+          ]
+        ],
+        [
+          "Blue binding 2 left curved wrap",
+          "Two blue load bindings",
+          "blue",
+          [
+            3.58,
+            9.115,
+            5.72
+          ],
+          [
+            4.35,
+            9.92,
+            10.28
+          ],
+          0,
+          [
+            3.965,
+            9.5175,
+            8.0
+          ]
+        ],
+        [
+          "Blue binding 2 right curved wrap",
+          "Two blue load bindings",
+          "blue",
+          [
+            11.66,
+            9.12,
+            5.72
+          ],
+          [
+            12.42,
+            9.93,
+            10.28
+          ],
+          0,
+          [
+            12.04,
+            9.524999999999999,
+            8.0
+          ]
+        ],
+        [
+          "Blue binding 2 front copper clasp",
+          "Two blue load bindings",
+          "copper",
+          [
+            7.54,
+            9.18,
+            4.95
+          ],
+          [
+            8.46,
+            9.85,
+            5.36
+          ],
+          0,
+          [
+            8.0,
+            9.515,
+            5.155
+          ]
+        ],
+        [
+          "Left front leather hanger",
+          "Shoulder suspension",
+          "strap",
+          [
+            5.03,
+            8.84,
+            4.99
+          ],
+          [
+            6.36,
+            12.32,
+            5.83
+          ],
+          0,
+          [
+            5.695,
+            11.370000000000001,
+            5.4350000000000005
+          ]
+        ],
+        [
+          "Right front leather hanger",
+          "Shoulder suspension",
+          "strap",
+          [
+            9.64,
+            8.84,
+            4.99
+          ],
+          [
+            10.97,
+            12.33,
+            5.83
+          ],
+          0,
+          [
+            10.305,
+            11.379999999999999,
+            5.4350000000000005
+          ]
+        ],
+        [
+          "Left broad suspension strap over shoulder",
+          "Shoulder suspension",
+          "strap",
+          [
+            5.04,
+            11.94,
+            5.32
+          ],
+          [
+            6.37,
+            12.49,
+            10.56
+          ],
+          0,
+          [
+            5.705,
+            12.4,
+            7.94
+          ]
+        ],
+        [
+          "Right broad suspension strap over shoulder",
+          "Shoulder suspension",
+          "strap",
+          [
+            9.63,
+            11.94,
+            5.33
+          ],
+          [
+            10.96,
+            12.49,
+            10.57
+          ],
+          0,
+          [
+            10.295000000000002,
+            12.41,
+            7.95
+          ]
+        ],
+        [
+          "Left rear strap drop",
+          "Shoulder suspension",
+          "strap",
+          [
+            5.04,
+            10.46,
+            10.07
+          ],
+          [
+            6.37,
+            12.35,
+            10.84
+          ],
+          0,
+          [
+            5.705,
+            11.405000000000001,
+            10.455
+          ]
+        ],
+        [
+          "Right rear strap drop",
+          "Shoulder suspension",
+          "strap",
+          [
+            9.63,
+            10.47,
+            10.08
+          ],
+          [
+            10.96,
+            12.36,
+            10.85
+          ],
+          0,
+          [
+            10.295000000000002,
+            11.415,
+            10.465
+          ]
+        ],
+        [
+          "Left exposed shoulder buckle",
+          "Shoulder suspension",
+          "copper",
+          [
+            5.14,
+            11.15,
+            4.91
+          ],
+          [
+            6.2,
+            11.91,
+            5.24
+          ],
+          0,
+          [
+            5.67,
+            11.530000000000001,
+            5.075
+          ]
+        ],
+        [
+          "Right exposed shoulder buckle",
+          "Shoulder suspension",
+          "copper",
+          [
+            9.8,
+            11.16,
+            4.91
+          ],
+          [
+            10.86,
+            11.92,
+            5.24
+          ],
+          0,
+          [
+            10.33,
+            11.54,
+            5.075
+          ]
+        ],
+        [
+          "Left lower exposed shoulder strap end",
+          "Shoulder suspension",
+          "strap",
+          [
+            5.05,
+            8.58,
+            4.92
+          ],
+          [
+            6.24,
+            9.31,
+            5.39
+          ],
+          0,
+          [
+            5.645,
+            8.945,
+            5.154999999999999
+          ]
+        ],
+        [
+          "Right lower exposed shoulder strap end",
+          "Shoulder suspension",
+          "strap",
+          [
+            9.76,
+            8.59,
+            4.92
+          ],
+          [
+            10.95,
+            9.32,
+            5.39
+          ],
+          0,
+          [
+            10.355,
+            8.955,
+            5.154999999999999
+          ]
+        ],
+        [
+          "Left small chest strap copper pin",
+          "Shoulder suspension",
+          "copper",
+          [
+            5.4,
+            10.27,
+            4.85
+          ],
+          [
+            5.85,
+            10.66,
+            5.15
+          ],
+          0,
+          [
+            5.625,
+            10.465,
+            5.0
+          ]
+        ],
+        [
+          "Right small chest strap copper pin",
+          "Shoulder suspension",
+          "copper",
+          [
+            10.15,
+            10.28,
+            4.85
+          ],
+          [
+            10.6,
+            10.67,
+            5.15
+          ],
+          0,
+          [
+            10.375,
+            10.475,
+            5.0
+          ]
+        ]
+      ],
+      "reason": "Rounded open protective stave shell, two continuous blue bindings and distinct over-shoulder suspension straps; actual hollow torso, no bucket or animal disguise.",
+      "priorSourceSHA256": "503ecb13514ac0399fbb904a3c1864925efed9dfc8def1d333b9fcb2c41be44b",
+      "priorGrid": [
+        16,
+        16
+      ],
+      "prior3DSource": false,
+      "palette": {
+        "wood": [
+          "#51402f",
+          "#78583a",
+          "#a5794d",
+          "#c69564",
+          "#dfb78a"
+        ],
+        "dark": [
+          "#423431",
+          "#604938",
+          "#836345",
+          "#a5835c",
+          "#c2a478"
+        ],
+        "blue": [
+          "#284f68",
+          "#3b6e8e",
+          "#5d99b1",
+          "#89b9c6",
+          "#c0d8d6"
+        ],
+        "strap": [
+          "#3d3032",
+          "#604638",
+          "#846047",
+          "#ab8157",
+          "#d5aa7a"
+        ],
+        "copper": [
+          "#664537",
+          "#946747",
+          "#c1905e",
+          "#dfb581",
+          "#f1d09a"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          12.2,
+          7.5
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          6.8,
+          7.7,
+          8
+        ],
+        [
+          9.1,
+          7.7,
+          8
+        ],
+        [
+          8,
+          5.4,
+          8
+        ],
+        [
+          5.5,
+          5.5,
+          6.7
+        ],
+        [
+          5.5,
+          5.5,
+          8
+        ],
+        [
+          5.5,
+          5.5,
+          9.3
+        ],
+        [
+          5.5,
+          8,
+          6.7
+        ],
+        [
+          5.5,
+          8,
+          8
+        ],
+        [
+          5.5,
+          8,
+          9.3
+        ],
+        [
+          5.5,
+          10.5,
+          6.7
+        ],
+        [
+          5.5,
+          10.5,
+          8
+        ],
+        [
+          5.5,
+          10.5,
+          9.3
+        ],
+        [
+          8,
+          5.5,
+          6.7
+        ],
+        [
+          8,
+          5.5,
+          8
+        ],
+        [
+          8,
+          5.5,
+          9.3
+        ],
+        [
+          8,
+          8,
+          6.7
+        ],
+        [
+          8,
+          8,
+          9.3
+        ],
+        [
+          8,
+          10.5,
+          6.7
+        ],
+        [
+          8,
+          10.5,
+          8
+        ],
+        [
+          8,
+          10.5,
+          9.3
+        ],
+        [
+          10.5,
+          5.5,
+          6.7
+        ],
+        [
+          10.5,
+          5.5,
+          8
+        ],
+        [
+          10.5,
+          5.5,
+          9.3
+        ],
+        [
+          10.5,
+          8,
+          6.7
+        ],
+        [
+          10.5,
+          8,
+          8
+        ],
+        [
+          10.5,
+          8,
+          9.3
+        ],
+        [
+          10.5,
+          10.5,
+          6.7
+        ],
+        [
+          10.5,
+          10.5,
+          8
+        ],
+        [
+          10.5,
+          10.5,
+          9.3
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            12,
+            159,
+            -9
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.96,
+            0.96,
+            0.96
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#2f303c",
+          "k": "#3d4b5f",
+          "s": "#5c778b",
+          "a": "#829fae",
+          "i": "#bfd3d7",
+          "f": "#e1e8e3",
+          "u": "#37627b",
+          "v": "#518eaa",
+          "m": "#90b9c6",
+          "d": "#43342f",
+          "w": "#735337",
+          "h": "#a37449",
+          "b": "#c69a64",
+          "l": "#e9c590",
+          "j": "#9a8160",
+          "g": "#c9b58f",
+          "e": "#f3e2be",
+          "t": "#4f5964",
+          "p": "#7c8b91",
+          "q": "#425778",
+          "r": "#5f86b4",
+          "z": "#9cbace",
+          "n": "#322b34"
+        },
+        "rows": [
+          "................................",
+          ".........o.............o........",
+          ".......oowo...........owoo......",
+          ".....oowllwoo.......oowllooo....",
+          ".....wllwwlwo.......owwwwllo....",
+          "....owwwwwlwo.......owwwwwlo....",
+          "....owwwwwwwo.......owwwwwlo....",
+          "....wwwwwwwwooooooooowwwwwlwo...",
+          "...owwwwdwwwooooooooowwwdwlwo...",
+          "...owwddhddddddddddddddhbddwo...",
+          "...odddhbhhhhbbbbhhhhbbbbhddd...",
+          "..oodbbbbhhhhbbbbhbhhblbbhhhdo..",
+          "..oddblbdhbhdblbdhbhdblbdhhhdo..",
+          "..ouhblbdhbhdblbdhbhdblbdhhhud..",
+          ".odummmuuhbhdblbdhbhdblbuummudo.",
+          ".oduuuummmmmuuggggguuummmmuuuuo.",
+          ".oduuuuuuuuummgegggmmmuuuuuuuuo.",
+          ".odhhblbuuuuuuggggguuuuuuhhhdo..",
+          ".oddhblbdhbhdugggggudblbdhhhdo..",
+          "..odhblbdhbhdblbdhbhdblbdhhhdo..",
+          "..ouhblbdhbhdblbdhbhdblbdhhudo..",
+          "..odummuuhbhdblbdhbhdblbummuo...",
+          "..oduuummmmmuuggggguuummmuudo...",
+          "...oduuuuuuummgegggmmmuuuuuoo...",
+          "....oddhuuuuuuggggguuuuuddoo....",
+          "....ooddhhhhhuggggghhbbhddo.....",
+          ".....ooddhhhhbbbbhhhhbhddoo.....",
+          "......oooddhhbbbbhhhhdddoo......",
+          "........ooddhhhhbhhddoooo.......",
+          "..........oodddddddooo..........",
+          "............ooooooo.............",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F050",
+      "slug": "sparkwell_cap",
+      "name": "Sparkwell Cap",
+      "parts": [
+        [
+          "Front low leather crown wall",
+          "Low waxed leather cap",
+          "leather",
+          [
+            4.84,
+            7.75,
+            4.95
+          ],
+          [
+            11.16,
+            10.85,
+            5.72
+          ],
+          0,
+          [
+            8.0,
+            9.3,
+            5.335
+          ]
+        ],
+        [
+          "Rear low leather crown wall",
+          "Low waxed leather cap",
+          "leather",
+          [
+            4.84,
+            7.77,
+            10.28
+          ],
+          [
+            11.16,
+            10.86,
+            11.05
+          ],
+          0,
+          [
+            8.0,
+            9.315,
+            10.665
+          ]
+        ],
+        [
+          "Left curved leather crown wall",
+          "Low waxed leather cap",
+          "leather",
+          [
+            3.78,
+            7.82,
+            6.05
+          ],
+          [
+            4.63,
+            10.88,
+            9.95
+          ],
+          0,
+          [
+            4.205,
+            9.350000000000001,
+            8.01
+          ]
+        ],
+        [
+          "Right curved leather crown wall",
+          "Low waxed leather cap",
+          "leather",
+          [
+            11.37,
+            7.83,
+            6.05
+          ],
+          [
+            12.22,
+            10.89,
+            9.95
+          ],
+          0,
+          [
+            11.795,
+            9.36,
+            8.02
+          ]
+        ],
+        [
+          "Broad lower crown roof",
+          "Low waxed leather cap",
+          "leather",
+          [
+            4.34,
+            10.55,
+            5.5
+          ],
+          [
+            11.66,
+            11.48,
+            10.52
+          ],
+          0,
+          [
+            8.0,
+            11.015,
+            8.004999999999999
+          ]
+        ],
+        [
+          "Rounded upper cap crown",
+          "Low waxed leather cap",
+          "leather",
+          [
+            5.21,
+            11.28,
+            6.17
+          ],
+          [
+            10.79,
+            12.05,
+            9.84
+          ],
+          0,
+          [
+            8.0,
+            11.665,
+            8.0
+          ]
+        ],
+        [
+          "Waxed upper central seam",
+          "Low waxed leather cap",
+          "wax",
+          [
+            5.89,
+            11.83,
+            6.06
+          ],
+          [
+            6.31,
+            12.19,
+            10.01
+          ],
+          0,
+          [
+            6.1,
+            12.01,
+            8.035
+          ]
+        ],
+        [
+          "Upper rear short rounded seam",
+          "Low waxed leather cap",
+          "wax",
+          [
+            9.66,
+            11.82,
+            6.07
+          ],
+          [
+            10.08,
+            12.17,
+            10.02
+          ],
+          0,
+          [
+            9.870000000000001,
+            11.995000000000001,
+            8.045
+          ]
+        ],
+        [
+          "Left rounded lower leather hem",
+          "Low waxed leather cap",
+          "edge",
+          [
+            3.58,
+            7.59,
+            5.45
+          ],
+          [
+            4.65,
+            8.36,
+            10.58
+          ],
+          0,
+          [
+            4.115,
+            7.975,
+            8.015
+          ]
+        ],
+        [
+          "Right rounded lower leather hem",
+          "Low waxed leather cap",
+          "edge",
+          [
+            11.35,
+            7.6,
+            5.46
+          ],
+          [
+            12.42,
+            8.37,
+            10.59
+          ],
+          0,
+          [
+            11.885,
+            7.984999999999999,
+            8.025
+          ]
+        ],
+        [
+          "Front lower rolled leather edge",
+          "Low waxed leather cap",
+          "edge",
+          [
+            4.02,
+            7.5,
+            4.78
+          ],
+          [
+            11.98,
+            8.25,
+            5.8
+          ],
+          0,
+          [
+            8.0,
+            7.875,
+            5.29
+          ]
+        ],
+        [
+          "Back rolled leather edge",
+          "Low waxed leather cap",
+          "edge",
+          [
+            4.02,
+            7.51,
+            10.2
+          ],
+          [
+            11.98,
+            8.26,
+            11.2
+          ],
+          0,
+          [
+            8.0,
+            7.885,
+            10.7
+          ]
+        ],
+        [
+          "Short soft visor leather peak",
+          "Short front leather brim",
+          "dark",
+          [
+            4.32,
+            7.26,
+            2.91
+          ],
+          [
+            11.69,
+            7.83,
+            5.55
+          ],
+          0,
+          [
+            8.004999999999999,
+            7.545,
+            4.39
+          ]
+        ],
+        [
+          "Front rolled curved visor edge",
+          "Short front leather brim",
+          "edge",
+          [
+            5.26,
+            7.14,
+            2.46
+          ],
+          [
+            10.74,
+            7.58,
+            3.31
+          ],
+          0,
+          [
+            8.0,
+            7.359999999999999,
+            3.2800000000000002
+          ]
+        ],
+        [
+          "Left cream ceramic pad lower seat",
+          "Ceramic pressure pads",
+          "cream",
+          [
+            5.08,
+            8.73,
+            4.49
+          ],
+          [
+            6.71,
+            10.33,
+            5.12
+          ],
+          0,
+          [
+            5.895,
+            9.530000000000001,
+            4.805
+          ]
+        ],
+        [
+          "Right cream ceramic pad lower seat",
+          "Ceramic pressure pads",
+          "cream",
+          [
+            9.29,
+            8.74,
+            4.49
+          ],
+          [
+            10.92,
+            10.34,
+            5.13
+          ],
+          0,
+          [
+            10.105,
+            9.54,
+            4.8100000000000005
+          ]
+        ],
+        [
+          "Left pad polished cream face",
+          "Ceramic pressure pads",
+          "light",
+          [
+            5.24,
+            8.91,
+            4.31
+          ],
+          [
+            6.55,
+            10.15,
+            4.66
+          ],
+          0,
+          [
+            5.895,
+            9.530000000000001,
+            4.484999999999999
+          ]
+        ],
+        [
+          "Right pad polished cream face",
+          "Ceramic pressure pads",
+          "light",
+          [
+            9.45,
+            8.92,
+            4.31
+          ],
+          [
+            10.75,
+            10.16,
+            4.66
+          ],
+          0,
+          [
+            10.1,
+            9.54,
+            4.484999999999999
+          ]
+        ],
+        [
+          "Black link thread left to center",
+          "Ceramic pressure pads",
+          "dark",
+          [
+            6.431795326342535,
+            9.255,
+            4.59
+          ],
+          [
+            8.178204673657465,
+            9.445000000000002,
+            4.99
+          ],
+          -22.5,
+          [
+            7.305,
+            9.350000000000001,
+            4.79
+          ]
+        ],
+        [
+          "Black link thread center to right",
+          "Ceramic pressure pads",
+          "dark",
+          [
+            7.821795326342535,
+            9.255,
+            4.6
+          ],
+          [
+            9.568204673657466,
+            9.445000000000002,
+            5.0
+          ],
+          22.5,
+          [
+            8.695,
+            9.350000000000001,
+            4.8
+          ]
+        ],
+        [
+          "Rear waxed small leather buckle",
+          "Low waxed leather cap",
+          "edge",
+          [
+            7.49,
+            7.78,
+            10.99
+          ],
+          [
+            8.51,
+            8.4,
+            11.34
+          ],
+          0,
+          [
+            8.0,
+            8.09,
+            11.165
+          ]
+        ],
+        [
+          "Front left chamfer lower crown",
+          "Low waxed leather cap",
+          "leather",
+          [
+            4.16,
+            7.81,
+            5.32
+          ],
+          [
+            5.12,
+            10.62,
+            6.44
+          ],
+          0,
+          [
+            4.640000000000001,
+            9.215,
+            5.880000000000001
+          ]
+        ],
+        [
+          "Front right chamfer lower crown",
+          "Low waxed leather cap",
+          "leather",
+          [
+            10.88,
+            7.82,
+            5.32
+          ],
+          [
+            11.84,
+            10.63,
+            6.45
+          ],
+          0,
+          [
+            11.36,
+            9.225000000000001,
+            5.885
+          ]
+        ],
+        [
+          "Rear left chamfer lower crown",
+          "Low waxed leather cap",
+          "leather",
+          [
+            4.16,
+            7.81,
+            9.57
+          ],
+          [
+            5.12,
+            10.64,
+            10.69
+          ],
+          0,
+          [
+            4.640000000000001,
+            9.225,
+            10.129999999999999
+          ]
+        ],
+        [
+          "Rear right chamfer lower crown",
+          "Low waxed leather cap",
+          "leather",
+          [
+            10.88,
+            7.82,
+            9.57
+          ],
+          [
+            11.84,
+            10.65,
+            10.7
+          ],
+          0,
+          [
+            11.36,
+            9.235,
+            10.135
+          ]
+        ],
+        [
+          "Curved left visor peak flank",
+          "Short front leather brim",
+          "dark",
+          [
+            3.95,
+            7.29,
+            3.54
+          ],
+          [
+            5.02,
+            7.83,
+            5.09
+          ],
+          0,
+          [
+            4.484999999999999,
+            7.5600000000000005,
+            4.3149999999999995
+          ]
+        ],
+        [
+          "Curved right visor peak flank",
+          "Short front leather brim",
+          "dark",
+          [
+            10.98,
+            7.3,
+            3.55
+          ],
+          [
+            12.05,
+            7.84,
+            5.1
+          ],
+          0,
+          [
+            11.515,
+            7.57,
+            4.324999999999999
+          ]
+        ]
+      ],
+      "reason": "Low waxed brown cap with short soft leather visor, two genuine raised cream ceramic pads visibly connected by black thread; hollow head opening, no literal Pichu ears.",
+      "priorSourceSHA256": "e2866d2c7f4c7e0b5017bb54f861f64fe749ba73325e53f517211989169cdc1b",
+      "priorGrid": [
+        16,
+        16
+      ],
+      "prior3DSource": false,
+      "palette": {
+        "leather": [
+          "#5a4331",
+          "#815b3b",
+          "#a47c50",
+          "#c99c65",
+          "#e1bb88"
+        ],
+        "wax": [
+          "#7b5d41",
+          "#a47c50",
+          "#c69d68",
+          "#dec18b",
+          "#f1dba5"
+        ],
+        "edge": [
+          "#4b352c",
+          "#6c4b34",
+          "#98724a",
+          "#bc9161",
+          "#d7b083"
+        ],
+        "dark": [
+          "#2d2931",
+          "#4d413d",
+          "#6b5242",
+          "#99775a",
+          "#b89a76"
+        ],
+        "cream": [
+          "#887a5f",
+          "#b6a382",
+          "#d3c2a2",
+          "#e8dbbc",
+          "#fff2d4"
+        ],
+        "light": [
+          "#b09e7b",
+          "#d5c3a0",
+          "#e7dabb",
+          "#f5ebd1",
+          "#fff9e7"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          8.7,
+          8
+        ],
+        [
+          6,
+          8.9,
+          8
+        ],
+        [
+          10,
+          8.9,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          6.1
+        ],
+        [
+          5.4,
+          8.6,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          9.9
+        ],
+        [
+          5.4,
+          9.3,
+          6.1
+        ],
+        [
+          5.4,
+          9.3,
+          8
+        ],
+        [
+          5.4,
+          9.3,
+          9.9
+        ],
+        [
+          5.4,
+          10.0,
+          6.1
+        ],
+        [
+          5.4,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          10.0,
+          9.9
+        ],
+        [
+          8,
+          8.6,
+          6.1
+        ],
+        [
+          8,
+          8.6,
+          8
+        ],
+        [
+          8,
+          8.6,
+          9.9
+        ],
+        [
+          8,
+          9.3,
+          6.1
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          8,
+          9.3,
+          9.9
+        ],
+        [
+          8,
+          10.0,
+          6.1
+        ],
+        [
+          8,
+          10.0,
+          9.9
+        ],
+        [
+          10.6,
+          8.6,
+          6.1
+        ],
+        [
+          10.6,
+          8.6,
+          8
+        ],
+        [
+          10.6,
+          8.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.3,
+          6.1
+        ],
+        [
+          10.6,
+          9.3,
+          8
+        ],
+        [
+          10.6,
+          9.3,
+          9.9
+        ],
+        [
+          10.6,
+          10.0,
+          6.1
+        ],
+        [
+          10.6,
+          10.0,
+          8
+        ],
+        [
+          10.6,
+          10.0,
+          9.9
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            13,
+            157,
+            -8
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.02,
+            1.02,
+            1.02
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#2f303c",
+          "k": "#3d4b5f",
+          "s": "#5c778b",
+          "a": "#829fae",
+          "i": "#bfd3d7",
+          "f": "#e1e8e3",
+          "u": "#37627b",
+          "v": "#518eaa",
+          "m": "#90b9c6",
+          "d": "#43342f",
+          "w": "#735337",
+          "h": "#a37449",
+          "b": "#c69a64",
+          "l": "#e9c590",
+          "j": "#9a8160",
+          "g": "#c9b58f",
+          "e": "#f3e2be",
+          "t": "#4f5964",
+          "p": "#7c8b91",
+          "q": "#425778",
+          "r": "#5f86b4",
+          "z": "#9cbace",
+          "n": "#322b34"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "..................o.............",
+          "..............oooodooo..........",
+          "..........ooooodddhdddooo.......",
+          ".........ooddddhhlllhddddo......",
+          ".......oooddhllllbbbllhhddo.....",
+          "......ooddhllbbbbbbbbbbbhdoo....",
+          ".....oodhhbbbbbbbbbbbbbbbhdoo...",
+          ".....odbbbbbbbbbbbbbbbbbbhhdo...",
+          "....oohhhhhbhhhhhhbbbbnbbbhhoo..",
+          "....odhhhhhnhhhhhhhnnnenhhhhdo..",
+          "...odhhhngeennnhhhhngegennhhdo..",
+          "...ohhhhneggegnhhhhnggggenhhhdo.",
+          "...ohhhnggggggnhhnnngggggnhhhdo.",
+          "..oddhhnggggggnnnhhngggggnhhddo.",
+          "..oddhhhhngnnnnhhhhhngnnnnhhddo.",
+          "..oddddhhhnhhhhhwhhhhnhhhhhddo..",
+          "..owwwwwwwwwwwwwwwwwwwhhhhhddo..",
+          "..owwwwwwwwwwwllllwwwwwwdddddo..",
+          ".odwwwwwwwwwllwwwwllllwwwwwdoo..",
+          ".owwllllllllwwwwwwwwwwwwwddoo...",
+          ".owwwwwwwwwwwwwwwwwwwwwwodoo....",
+          "..oowwwwwwwwwww...........o.....",
+          "...oowwwwwwww...................",
+          "....ooooooo.....................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F052",
+      "slug": "briar_crest",
+      "name": "Briar Crest",
+      "parts": [
+        [
+          "Low slate front protective forehead band",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            4.72,
+            8.1,
+            4.9
+          ],
+          [
+            11.28,
+            10.61,
+            5.74
+          ],
+          0,
+          [
+            8.0,
+            9.355,
+            5.32
+          ]
+        ],
+        [
+          "Rear curved slate cap panel",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            4.8,
+            7.69,
+            10.24
+          ],
+          [
+            11.2,
+            10.66,
+            11.13
+          ],
+          0,
+          [
+            7.994999999999999,
+            9.175,
+            10.685
+          ]
+        ],
+        [
+          "Left short low protective leather side",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            3.7,
+            7.55,
+            5.95
+          ],
+          [
+            4.64,
+            10.65,
+            10.09
+          ],
+          0,
+          [
+            4.17,
+            9.1,
+            8.025
+          ]
+        ],
+        [
+          "Right short low protective leather side",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            11.36,
+            7.56,
+            5.95
+          ],
+          [
+            12.3,
+            10.66,
+            10.09
+          ],
+          0,
+          [
+            11.83,
+            9.11,
+            8.035
+          ]
+        ],
+        [
+          "Low slate crown curved roof",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            4.37,
+            10.36,
+            5.53
+          ],
+          [
+            11.63,
+            11.22,
+            10.55
+          ],
+          0,
+          [
+            8.0,
+            10.79,
+            8.05
+          ]
+        ],
+        [
+          "Slightly raised rear rounded crown",
+          "Low slate leather brow protector",
+          "edge",
+          [
+            5.2,
+            11.0,
+            6.54
+          ],
+          [
+            10.8,
+            11.83,
+            9.86
+          ],
+          0,
+          [
+            8.0,
+            11.415,
+            8.35
+          ]
+        ],
+        [
+          "Narrow pale front view strip center",
+          "White brow viewing rim",
+          "white",
+          [
+            5.34,
+            7.93,
+            4.64
+          ],
+          [
+            10.66,
+            8.45,
+            5.18
+          ],
+          0,
+          [
+            8.0,
+            8.19,
+            4.91
+          ]
+        ],
+        [
+          "White cheek brow left slope",
+          "White brow viewing rim",
+          "white",
+          [
+            3.7152711286209215,
+            8.39,
+            4.68
+          ],
+          [
+            5.674728871379079,
+            8.84,
+            5.23
+          ],
+          -22.5,
+          [
+            4.695,
+            8.615,
+            4.955
+          ]
+        ],
+        [
+          "White cheek brow right slope",
+          "White brow viewing rim",
+          "white",
+          [
+            10.325271128620921,
+            8.39,
+            4.69
+          ],
+          [
+            12.284728871379079,
+            8.84,
+            5.24
+          ],
+          22.5,
+          [
+            11.305,
+            8.615,
+            4.965
+          ]
+        ],
+        [
+          "Left small slate lower side seam",
+          "Low slate leather brow protector",
+          "edge",
+          [
+            3.62,
+            7.48,
+            5.7
+          ],
+          [
+            4.68,
+            8.16,
+            10.42
+          ],
+          0,
+          [
+            4.15,
+            7.82,
+            8.06
+          ]
+        ],
+        [
+          "Right small slate lower side seam",
+          "Low slate leather brow protector",
+          "edge",
+          [
+            11.33,
+            7.49,
+            5.71
+          ],
+          [
+            12.39,
+            8.17,
+            10.43
+          ],
+          0,
+          [
+            11.86,
+            7.83,
+            8.07
+          ]
+        ],
+        [
+          "Rear brow keeper",
+          "Low slate leather brow protector",
+          "edge",
+          [
+            7.16,
+            7.68,
+            10.97
+          ],
+          [
+            8.84,
+            8.32,
+            11.31
+          ],
+          0,
+          [
+            8.0,
+            8.0,
+            11.14
+          ]
+        ],
+        [
+          "Side feather slate anchor",
+          "Single squared blue side feather",
+          "slate",
+          [
+            11.82,
+            9.1,
+            7.28
+          ],
+          [
+            12.65,
+            10.51,
+            8.51
+          ],
+          0,
+          [
+            12.235,
+            9.805,
+            7.895
+          ]
+        ],
+        [
+          "Blue feather low rectangular root",
+          "Single squared blue side feather",
+          "blue",
+          [
+            12.18,
+            9.97,
+            7.48
+          ],
+          [
+            13.01,
+            11.17,
+            8.29
+          ],
+          -22.5,
+          [
+            12.6,
+            10.57,
+            7.88
+          ]
+        ],
+        [
+          "Wide squared side feather vane",
+          "Single squared blue side feather",
+          "blue",
+          [
+            12.08,
+            10.95,
+            7.28
+          ],
+          [
+            13.78,
+            13.09,
+            8.22
+          ],
+          -22.5,
+          [
+            12.93,
+            12.0,
+            7.75
+          ]
+        ],
+        [
+          "Upper square pale blue feather cap",
+          "Single squared blue side feather",
+          "pale",
+          [
+            12.36,
+            12.71,
+            7.37
+          ],
+          [
+            13.7,
+            13.62,
+            8.14
+          ],
+          -22.5,
+          [
+            12.93,
+            12.0,
+            7.75
+          ]
+        ],
+        [
+          "Feather thin dark central shaft",
+          "Single squared blue side feather",
+          "edge",
+          [
+            12.61,
+            10.92,
+            7.18
+          ],
+          [
+            12.87,
+            13.02,
+            7.42
+          ],
+          -22.5,
+          [
+            12.93,
+            12.0,
+            7.75
+          ]
+        ],
+        [
+          "Small feather anchor rivet",
+          "Single squared blue side feather",
+          "white",
+          [
+            12.47,
+            9.49,
+            7.53
+          ],
+          [
+            12.81,
+            9.91,
+            8.19
+          ],
+          0,
+          [
+            12.64,
+            9.7,
+            7.859999999999999
+          ]
+        ],
+        [
+          "Left chamfered frontal leather corner",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            4.13,
+            8.24,
+            5.21
+          ],
+          [
+            5.03,
+            10.6,
+            6.25
+          ],
+          0,
+          [
+            4.58,
+            9.42,
+            5.73
+          ]
+        ],
+        [
+          "Right chamfered frontal leather corner",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            10.97,
+            8.25,
+            5.22
+          ],
+          [
+            11.87,
+            10.61,
+            6.26
+          ],
+          0,
+          [
+            11.42,
+            9.43,
+            5.74
+          ]
+        ],
+        [
+          "Left chamfered rear leather corner",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            4.13,
+            7.78,
+            9.76
+          ],
+          [
+            5.03,
+            10.58,
+            10.94
+          ],
+          0,
+          [
+            4.58,
+            9.18,
+            10.35
+          ]
+        ],
+        [
+          "Right chamfered rear leather corner",
+          "Low slate leather brow protector",
+          "slate",
+          [
+            10.97,
+            7.79,
+            9.77
+          ],
+          [
+            11.87,
+            10.59,
+            10.95
+          ],
+          0,
+          [
+            11.42,
+            9.19,
+            10.36
+          ]
+        ]
+      ],
+      "reason": "Low slate leather brow protector with clear face opening, white viewing rim and one square blue side feather; no hat bill or literal bird disguise, distinct from Sparkwell cap.",
+      "priorSourceSHA256": "e1f61678246a2a7ed09c667612de0b5b8d04d3ac2f109fd4fb8d9b7b341ec0dc",
+      "priorGrid": [
+        16,
+        16
+      ],
+      "prior3DSource": false,
+      "palette": {
+        "slate": [
+          "#2e3c52",
+          "#40546e",
+          "#58738d",
+          "#7e96ad",
+          "#b2c0cc"
+        ],
+        "edge": [
+          "#283241",
+          "#435467",
+          "#647e98",
+          "#8dabc2",
+          "#c0d3dd"
+        ],
+        "white": [
+          "#8e9da8",
+          "#b0bdc4",
+          "#d4dee0",
+          "#e9eeee",
+          "#fff9e7"
+        ],
+        "blue": [
+          "#2d4d71",
+          "#426e99",
+          "#618bb8",
+          "#98adc9",
+          "#c1d0e2"
+        ],
+        "pale": [
+          "#688ba8",
+          "#8eaec5",
+          "#b1c9dc",
+          "#cfdeeb",
+          "#f1f2e9"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          8.75,
+          8
+        ],
+        [
+          6.5,
+          9.3,
+          8
+        ],
+        [
+          9.5,
+          9.3,
+          8
+        ],
+        [
+          8,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          6.1
+        ],
+        [
+          5.4,
+          8.6,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          9.9
+        ],
+        [
+          5.4,
+          9.3,
+          6.1
+        ],
+        [
+          5.4,
+          9.3,
+          8
+        ],
+        [
+          5.4,
+          9.3,
+          9.9
+        ],
+        [
+          5.4,
+          10.0,
+          6.1
+        ],
+        [
+          5.4,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          10.0,
+          9.9
+        ],
+        [
+          8,
+          8.6,
+          6.1
+        ],
+        [
+          8,
+          8.6,
+          8
+        ],
+        [
+          8,
+          8.6,
+          9.9
+        ],
+        [
+          8,
+          9.3,
+          6.1
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          8,
+          9.3,
+          9.9
+        ],
+        [
+          8,
+          10.0,
+          6.1
+        ],
+        [
+          8,
+          10.0,
+          9.9
+        ],
+        [
+          10.6,
+          8.6,
+          6.1
+        ],
+        [
+          10.6,
+          8.6,
+          8
+        ],
+        [
+          10.6,
+          8.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.3,
+          6.1
+        ],
+        [
+          10.6,
+          9.3,
+          8
+        ],
+        [
+          10.6,
+          9.3,
+          9.9
+        ],
+        [
+          10.6,
+          10.0,
+          6.1
+        ],
+        [
+          10.6,
+          10.0,
+          8
+        ],
+        [
+          10.6,
+          10.0,
+          9.9
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            13,
+            157,
+            -8
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.03,
+            1.03,
+            1.03
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#2f303c",
+          "k": "#3d4b5f",
+          "s": "#5c778b",
+          "a": "#829fae",
+          "i": "#bfd3d7",
+          "f": "#e1e8e3",
+          "u": "#37627b",
+          "v": "#518eaa",
+          "m": "#90b9c6",
+          "d": "#43342f",
+          "w": "#735337",
+          "h": "#a37449",
+          "b": "#c69a64",
+          "l": "#e9c590",
+          "j": "#9a8160",
+          "g": "#c9b58f",
+          "e": "#f3e2be",
+          "t": "#4f5964",
+          "p": "#7c8b91",
+          "q": "#425778",
+          "r": "#5f86b4",
+          "z": "#9cbace",
+          "n": "#322b34"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "...........................o....",
+          "..........................oqooo.",
+          "................o.........ozzzo.",
+          ".............oookooo.....oqzzzo.",
+          "..........ooookkskkkooo..oqzzzo.",
+          "........oookkssssasskkkooqrzrqo.",
+          ".......ookssssiiiiaaaaskoqrrrqo.",
+          ".....oooksssiiaaaaiiiaaoqqkrrqo.",
+          ".....okkssaaaaaaaaaaaaaoqqkrrqo.",
+          "....okkssaaaaaaaaaaaaaaoqkrrqo..",
+          "....oksaaaaaaaaaaaaaassoqkrrqo..",
+          "...oksssssssssssssassssoqkrrqo..",
+          "...okssssssssssssssssssoqkrqq...",
+          "..okkssssssssssssssssssoqkrqo...",
+          "..okksssssssssssssssssssqfqqo...",
+          "..okkssssfffffffssssssssqoooo...",
+          "..okfffiiiiiiiiiifssssssofffo...",
+          "..okfiiffffffffffiifffiiifffo...",
+          "..okkffffffffffffffiiiffffffo...",
+          "...oofkkkkkkkkkkkkffffffffkko...",
+          "....ookkkkkkkkkkkkkkfffkfkko....",
+          ".....oooookkkkkkkkkkkkkkkko.....",
+          "..........oookkkkkkkkkkkkko.....",
+          "............oookkkkkkkkkko......",
+          "..............ooookkkkkoo.......",
+          ".................oookoo.........",
+          "....................o...........",
+          "................................",
+          "................................",
+          "................................"
+        ]
+      }
+    }
+  ]
+}

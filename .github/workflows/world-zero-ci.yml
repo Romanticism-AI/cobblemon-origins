@@ -78,6 +78,7 @@ jobs:
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B world-zero/encounters/test_canonical_party_admission.py -q
+          python3 -B world-zero/encounters/test_native_stage33_scheduler.py -q
           python3 -B world-zero/encounters/native_pair/test_entrance_contract.py -q
           python3 -B world-zero/encounters/native_pair/test_guardian_multi_arena.py -q
           python3 -B world-zero/encounters/native_pair/test_guardian_multi_full_map.py -q

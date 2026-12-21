@@ -1,0 +1,535 @@
+{
+  "byteRepeatExact": true,
+  "geometry": {
+    "added": 197,
+    "addedUnsupportedEdges": 0,
+    "authoredFamilies": {
+      "inherited-mineral-context": 2752,
+      "rooted-angular-talus": 197,
+      "weathered-foreground-seam": 56
+    },
+    "candidate": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+    "codec": "23bdfecfd6d6453e24e4aeb879f6552e3aa27ff62ac78e64000cc212c9defe48",
+    "installed": false,
+    "localCrossings": [
+      {
+        "(-430, 143, 2170)": 114,
+        "(-500, 136, 2195)": 69,
+        "(-500, 137, 2135)": 73,
+        "(-541, 132, 2167)": 0
+      },
+      {
+        "(-430, 143, 2170)": 0,
+        "(-500, 136, 2195)": 95,
+        "(-500, 137, 2135)": 105,
+        "(-541, 132, 2167)": 114
+      },
+      {
+        "(-430, 143, 2170)": 105,
+        "(-500, 136, 2195)": 62,
+        "(-500, 137, 2135)": 0,
+        "(-541, 132, 2167)": 73
+      },
+      {
+        "(-430, 143, 2170)": 95,
+        "(-500, 136, 2195)": 0,
+        "(-500, 137, 2135)": 62,
+        "(-541, 132, 2167)": 69
+      }
+    ],
+    "newLocalSafetyProbes": 28936,
+    "newReachableStances": 20206,
+    "newUnsupportedEdges": 0,
+    "oldLocalSafetyProbes": 28936,
+    "oldReachableStances": 20206,
+    "oldUnsupportedEdges": 0,
+    "recolored": 2808,
+    "regions": {
+      "region/r.-1.4.mca": {
+        "added": 67,
+        "changedPackets": [
+          192,
+          193,
+          194,
+          195,
+          196,
+          224,
+          225,
+          226,
+          227,
+          228,
+          256,
+          257,
+          258,
+          259,
+          260
+        ],
+        "newVoxels": 59735,
+        "oldVoxels": 59668,
+        "recolored": 2412,
+        "removed": 0,
+        "sourceRegion": "654acae750098f838d2be074cc46ebd09d8772fe4b302d6437211b4dac925b08"
+      },
+      "region/r.-2.4.mca": {
+        "added": 130,
+        "changedPackets": [
+          221,
+          222,
+          223,
+          253,
+          254,
+          255,
+          286,
+          287
+        ],
+        "newVoxels": 29959,
+        "oldVoxels": 29829,
+        "recolored": 396,
+        "removed": 0,
+        "sourceRegion": "8b4d0dbf9b433bc18e1a26d48d36f0a1a11cbdfab513ca450edb097fb2033f29"
+      }
+    },
+    "rejectedV2Decoration": true,
+    "removed": 0,
+    "source": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861",
+    "visualApproval": false
+  },
+  "global": {
+    "candidate": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+    "local": {
+      "added": 197,
+      "addedUnsupportedEdges": 0,
+      "authoredFamilies": {
+        "inherited-mineral-context": 2752,
+        "rooted-angular-talus": 197,
+        "weathered-foreground-seam": 56
+      },
+      "localCrossings": [
+        {
+          "(-430, 143, 2170)": 114,
+          "(-500, 136, 2195)": 69,
+          "(-500, 137, 2135)": 73,
+          "(-541, 132, 2167)": 0
+        },
+        {
+          "(-430, 143, 2170)": 0,
+          "(-500, 136, 2195)": 95,
+          "(-500, 137, 2135)": 105,
+          "(-541, 132, 2167)": 114
+        },
+        {
+          "(-430, 143, 2170)": 105,
+          "(-500, 136, 2195)": 62,
+          "(-500, 137, 2135)": 0,
+          "(-541, 132, 2167)": 73
+        },
+        {
+          "(-430, 143, 2170)": 95,
+          "(-500, 136, 2195)": 0,
+          "(-500, 137, 2135)": 62,
+          "(-541, 132, 2167)": 69
+        }
+      ],
+      "newLocalSafetyProbes": 28936,
+      "newReachableStances": 20206,
+      "newUnsupportedEdges": 0,
+      "oldLocalSafetyProbes": 28936,
+      "oldReachableStances": 20206,
+      "oldUnsupportedEdges": 0,
+      "recolored": 2808,
+      "rejectedV2Decoration": true,
+      "removed": 0
+    },
+    "nativePlayer": false,
+    "parent": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861",
+    "preservedCommercial": 7,
+    "preservedCook": 14,
+    "preservedSignedDistances": 42,
+    "regions": {
+      "region/r.-1.4.mca": {
+        "added": 67,
+        "newVoxels": 59735,
+        "oldVoxels": 59668,
+        "recolored": 2412,
+        "removed": 0
+      },
+      "region/r.-2.4.mca": {
+        "added": 130,
+        "newVoxels": 29959,
+        "oldVoxels": 29829,
+        "recolored": 396,
+        "removed": 0
+      }
+    },
+    "unchangedRegions": 53,
+    "visualApproval": false
+  },
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 23 chunks, 53 sections and 89,694 dry blocks.",
+  "stockEyeReports": {
+    "v3-center-track": {
+      "candidateSha256": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+      "images": {
+        "center-track-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -499.5,
+            137.62,
+            2168.5
+          ],
+          "feet": [
+            -500,
+            136,
+            2168
+          ],
+          "lookAt": [
+            -475.0,
+            143.0,
+            2155.0
+          ],
+          "nativeFaces": 35179,
+          "realm": "moltres",
+          "sha256": "0088ea3236dad2b24fe99c441920a3da2fbbefb9fc46f0cccc9337462f5a990f",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "center-track-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -499.5,
+            137.62,
+            2168.5
+          ],
+          "feet": [
+            -500,
+            136,
+            2168
+          ],
+          "lookAt": [
+            -475.0,
+            143.0,
+            2155.0
+          ],
+          "nativeFaces": 35035,
+          "realm": "moltres",
+          "sha256": "a474bfd6232f26440ff1417e0cff65a8ec9bebb5eadbf978ad3acc395771fdc0",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861"
+    },
+    "v3-east-saddle": {
+      "candidateSha256": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+      "images": {
+        "east-saddle-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -429.5,
+            144.62,
+            2170.5
+          ],
+          "feet": [
+            -430,
+            143,
+            2170
+          ],
+          "lookAt": [
+            -477.0,
+            147.0,
+            2158.0
+          ],
+          "nativeFaces": 35179,
+          "realm": "moltres",
+          "sha256": "d2b54d8d2e685704c414bd8c8915d11ca03fcc3a1c4ff0629370ed0d93e9c2a5",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "east-saddle-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -429.5,
+            144.62,
+            2170.5
+          ],
+          "feet": [
+            -430,
+            143,
+            2170
+          ],
+          "lookAt": [
+            -477.0,
+            147.0,
+            2158.0
+          ],
+          "nativeFaces": 35035,
+          "realm": "moltres",
+          "sha256": "30ee15afbdda132018472b98cf03d891c1902971e19d98cbb08f9f6adc69e6d8",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861"
+    },
+    "v3-north-notch": {
+      "candidateSha256": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+      "images": {
+        "north-notch-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -499.5,
+            138.62,
+            2135.5
+          ],
+          "feet": [
+            -500,
+            137,
+            2135
+          ],
+          "lookAt": [
+            -480.0,
+            145.0,
+            2150.0
+          ],
+          "nativeFaces": 35179,
+          "realm": "moltres",
+          "sha256": "bcc72df1b8e6ff6422fa7901152e47cdbe54587f7dd363600f035cf800b8f3a7",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "north-notch-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -499.5,
+            138.62,
+            2135.5
+          ],
+          "feet": [
+            -500,
+            137,
+            2135
+          ],
+          "lookAt": [
+            -480.0,
+            145.0,
+            2150.0
+          ],
+          "nativeFaces": 35035,
+          "realm": "moltres",
+          "sha256": "dd4efdb744df736aa733635fc5130325bde33b94d6878ce9b511f628c32f8534",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861"
+    },
+    "v3-west-saddle": {
+      "candidateSha256": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0",
+      "images": {
+        "west-saddle-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -540.5,
+            133.62,
+            2167.5
+          ],
+          "feet": [
+            -541,
+            132,
+            2167
+          ],
+          "lookAt": [
+            -492.0,
+            140.0,
+            2157.0
+          ],
+          "nativeFaces": 35179,
+          "realm": "moltres",
+          "sha256": "8c27d2cf004518ecdded55d8207f9a5b1a5011d4350698fc1333edc41943d40a",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "west-saddle-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -565,
+            2118,
+            -410,
+            2205
+          ],
+          "eyes": [
+            -540.5,
+            133.62,
+            2167.5
+          ],
+          "feet": [
+            -541,
+            132,
+            2167
+          ],
+          "lookAt": [
+            -492.0,
+            140.0,
+            2157.0
+          ],
+          "nativeFaces": 35035,
+          "realm": "moltres",
+          "sha256": "31c9a187d2a14e9da5bdbb3fb51ddfb259122e9a99d64236ddc3a7aa557cd42a",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861"
+    }
+  },
+  "visualApproval": false
+}

@@ -116,6 +116,30 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler spearowRead(MinecraftServer s,class_3218 w,class_3222 a,NativeSpearowRead c,NativeSpearowRead.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F059 actual Read");
+        var skill=switch(ability){case PECK->Skill.SCREE_PECK;case WAKE->Skill.FEATHER_WAKE;case TALON->Skill.TALON_HALT;case SWEEP->Skill.TERRITORY_SWEEP;case RECLAIM->Skill.RECLAIM_SHOT;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeSpearowRead.Step.AIM:NativeSpearowRead.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeSpearowRead.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeSpearowRead.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&(r.state()==NativeSpearowRead.State.CONSUMED||r.state()==NativeSpearowRead.State.ARMED))return Effect.CONSUMED;
+            return r.state()==NativeSpearowRead.State.OFF||r.state()==NativeSpearowRead.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler solosisPressure(MinecraftServer s,class_3218 w,class_3222 a,NativeSolosisPressure c,NativeSolosisPressure.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F058 actual Pressure");
+        var skill=switch(ability){case PSYSHOCK->Skill.PSYSHOCK;case SPLIT->Skill.CELL_SPLIT;case VISCOUS->Skill.VISCOUS_LENS;case COLLAPSE->Skill.PRESSURE_COLLAPSE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeSolosisPressure.Step.AIM:NativeSolosisPressure.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeSolosisPressure.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeSolosisPressure.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeSolosisPressure.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeSolosisPressure.State.OFF||r.state()==NativeSolosisPressure.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler shroomishBed(MinecraftServer s,class_3218 w,class_3222 a,NativeShroomishSporeBed c){
         if(c==null)throw new IllegalArgumentException("missing F057 actual Spore Bed");
         return bind(Skill.SPORE_BED,s,w,a,c::boundTo,(cue,p,t)->{

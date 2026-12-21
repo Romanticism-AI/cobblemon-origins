@@ -1,0 +1,32 @@
+{
+  "schema": "origins/hunt-xp-native-detached-save/1",
+  "inputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d"
+  },
+  "nativeDerived": "21ce6258839beefae514d0b04d0706007fd19b2a7c8d2251ef9b8bb2235a4529",
+  "source": {
+    "FiftyHuntXpNativeTest.java": "e3e981fee6055e8d7af3f10c7dd3ae35d9f87d5c84a8c00c34afbe5d3ef371eb",
+    "FiftyHuntXpCommitWire.java": "ade4618c2b264037e9d009ecc0e77decd70d3c5d12dee8c0d6bfe53f81bd3ec5",
+    "FiftyHuntXpScoreMirror.java": "536a257998674103b9af1045acff0db1f1f386d36bd11909c0f151e8a2ea2a35",
+    "FiftyHuntXpNativeSave.java": "0cc402fa835a4e0cd35ad1be49bbe43e27a676faced99e4839547d6e0e2ea2ce",
+    "FiftyHuntXpPersistentProfile.java": "596c0ea534899e28295d22a4d3b98a39d0eca3f856e5688926b7e51f942bf37b",
+    "HuntXpCommitWireTest.java": "578335522cb3100517f68ef5ebd007f4b7882c448c456545e33128a622176d28",
+    "HuntXpCommitWire.java": "bd933d75291a117327ace24f4341d4bf7562a8d5cbfee84d338df808a0564795",
+    "HuntXpScoreMirrorTest.java": "e98db3de7199d62b32a74d54642f7f211d9cf5c95d892bb8dfd74abc99c68822",
+    "HuntXpScoreMirror.java": "88936db75edf7b283f3392cb81955b4263f6fddf7cdd37137a2d700c5d45533f",
+    "HuntXpNativeSave.java": "8e6bc71b7e1365fcad1836d99dd578105c2b5c8f1c3e6f6be00bc6e6b2a8086b",
+    "HuntXpNativeSaveTest.java": "418708489cd255531285e7f7e1fe8d4736d1994736bd99352fb545e7f78f1aba",
+    "HuntXpPersistentProfile.java": "d0ad6be33ded040d10aff6b7448ad35286191929ff54f6ccbb01dae707ea53b4"
+  },
+  "test": "[14:06:12] [main/INFO]: [STDOUT]: PASS 17 exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save",
+  "mirrorTest": "PASS 12 native absolute XP mirror and partial-write repeat without extra point/XP; no live scoreboard write",
+  "wireTest": "PASS 3 exact native HMAC wire/opaque mirror/default-key cases",
+  "fiftyTest": "[14:06:17] [main/INFO]: [STDOUT]: PASS 21 native stage33 separate attachment, exact site progression, save readback, wire and old scope refusal; no live save",
+  "nativeEffect": false,
+  "serverStarted": false,
+  "hostRegistered": false,
+  "nativeXpAwarded": false
+}

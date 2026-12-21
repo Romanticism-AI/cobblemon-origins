@@ -14,7 +14,7 @@ from verify_with_minecraft import server, SERVER_SHA256, JAR_PATH
 REGION=re.compile(r'region/r[.](-?\d+)[.](-?\d+)[.]mca\Z')
 
 def audit(artifact,java,pinned=None):
-    if hashlib.sha256(artifact.read_bytes()).hexdigest()not in {"8946297f5d1d348ba708e866f9e6314e3ad6fc128cba5726bc8bdd486bbee994","ff1045fb959a24defacbd2a8f0eecdb484b4aef0d8f0f9dc5e8ac326edb124a4","e5058df14d43bfac22fe8a80359e12ae334547c23943db8b54af2d1c97027364","cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e"}:raise ValueError("Exact wet candidate required")
+    if hashlib.sha256(artifact.read_bytes()).hexdigest()not in {"8946297f5d1d348ba708e866f9e6314e3ad6fc128cba5726bc8bdd486bbee994","ff1045fb959a24defacbd2a8f0eecdb484b4aef0d8f0f9dc5e8ac326edb124a4","e5058df14d43bfac22fe8a80359e12ae334547c23943db8b54af2d1c97027364","cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e","050782df22c3d157785c9c7565f1fea55e44c08cdedfcc57039760c89f26cb0a"}:raise ValueError("Exact wet candidate required")
     # The stock reader runs from a fresh directory. A caller's chosen
     # relative launcher path is relative to the caller, not that directory.
     java=os.fspath(java)

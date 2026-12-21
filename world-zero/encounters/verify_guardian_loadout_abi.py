@@ -327,6 +327,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(native/'test_late_guardian_stage_review_reader.py')],check=True,timeout=15)
         subprocess.run([sys.executable,str(native/'test_limited_solo_review_reader.py')],check=True,timeout=15)
         subprocess.run([sys.executable,str(native/'test_reedglass_solo_fixture_promotion.py')],check=True,timeout=15)
+        subprocess.run([sys.executable,str(reedglass/'test_level36_solo_fallback_scope.py')],check=True,timeout=30)
         late_args=[str(source/'31db-stage31-packset-preflight.json'),str(source/'31db-stage32-packset-preflight.json')]
         archives=[os.getenv('ORIGINS_LATE_STAGE31'),os.getenv('ORIGINS_LATE_STAGE32')]
         if all(archives):late_args+=archives

@@ -1,0 +1,123 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "02092fb4ede05835df646a4ae8871fe2178934098f34c5edcdcb7b52cec32b41",
+  "items": [
+    {
+      "family": "F001",
+      "name": "Boulder Mace",
+      "legacyPreProfileRevision": false,
+      "sourceNameStatus": "archival_slot",
+      "beforeGuiMargin": -1.62091,
+      "priorNative32Or16SHA256": "0a9f0277c3ea35b4a3cdd4efd479ba4006f7471166a0597416734a398eb7d248",
+      "reason": "One-hand compact asymmetrical quarry boulder with dark worked impact plane, pale mineral fracture and offset iron strap. Bounded model replaces old projected oversized, clipped silhouette.",
+      "physicalComponents": [
+        25
+      ],
+      "apertures": [],
+      "inventoryRGBA": "34a1ed612490a58a79eb55b494c0ca4c809f01f521f3e427ba23c8a2e7331bfd",
+      "priorSourceSHA256": "f8624f8b1c58989ec4fe0a9e30927f41e5903206183c76ec7cf98c025dce1c1c",
+      "catalogRootApprovalDoesNotActivateArt": true,
+      "guiMargin": 0.7275,
+      "guiScale": 0.85,
+      "javaModel": "assets/origins_early_guardian_form_boulder_mace/models/item/form.json",
+      "javaModelSHA256": "d03da92491dc1fe2f8d4a6e2872fc58aff42a7dc7ba16e68a0dcf5131a54cd36",
+      "atlasSHA256": "ec19cf34fe5eb929e8c64811d23a9fdaad920c153169fcf6d0f9c05a1a30926d",
+      "cuboids": 25,
+      "faces": 150
+    },
+    {
+      "family": "F001",
+      "name": "Stonefist Gauntlets",
+      "legacyPreProfileRevision": false,
+      "sourceNameStatus": "archival_slot",
+      "beforeGuiMargin": -0.07482,
+      "priorNative32Or16SHA256": "d8f0e396b65f9a6ede60bb035e8e1b66eb5b4e63760fb593e07a69fae6a62fe5",
+      "reason": "Compact clenched quarry fist with integrated opposing thumb, four clearly staggered mineral knuckles, worn wrapped wrist and reduced stacked-slab seams; preserve archived single held semantics.",
+      "physicalComponents": [
+        28
+      ],
+      "apertures": [],
+      "inventoryRGBA": "04da9951cc16ec1afae89c1c6b20445d4dfa9a19272bf1c0ff77245250962f22",
+      "priorSourceSHA256": "94a940544b86805c2eaccbd801e26d45d076c67ad2ea9e5dc0052ede22614589",
+      "catalogRootApprovalDoesNotActivateArt": true,
+      "guiMargin": 0.73139,
+      "guiScale": 0.93,
+      "javaModel": "assets/origins_early_guardian_form_stonefist_gauntlets/models/item/form.json",
+      "javaModelSHA256": "f85624b08085d2f652d6dfefedd4f441af4602515d05cc168233506629b46674",
+      "atlasSHA256": "7c9756b432663531ef43901bbed6e8b6f7e7ae905a2f835ea6d5abcbea4c301c",
+      "cuboids": 28,
+      "faces": 168
+    },
+    {
+      "family": "F011",
+      "name": "Starweaver Mace",
+      "legacyPreProfileRevision": true,
+      "sourceNameStatus": "slot_before_profile_revision",
+      "beforeGuiMargin": null,
+      "priorNative32Or16SHA256": "257112842d6e9dc3b65b9a0b5ea5aff412219d4ff326b3a9d402e340acaa5549",
+      "reason": "Legacy proposal: five distinct connected pale celestial star rays around violet faceted center, thin wrapped haft, strongly distinct from heavy stone Boulder mace. No current slot inference.",
+      "physicalComponents": [
+        18
+      ],
+      "apertures": [],
+      "inventoryRGBA": "20d5798832100d35b496ceaf7f90c8b9fb95ecfe25952f21a1af1e086a1c2f74",
+      "priorSourceSHA256": "e5eeebb283d623b764a8d93719d87bb9414ca7b82d594b1140613bd88a569210",
+      "catalogRootApprovalDoesNotActivateArt": true,
+      "guiMargin": 1.52333,
+      "guiScale": 0.91,
+      "javaModel": "assets/origins_early_guardian_form_starweaver_mace/models/item/form.json",
+      "javaModelSHA256": "5f365387bca4aed4e52e33eeb49fad4ef9e39624848714532db93c2400acab6f",
+      "atlasSHA256": "5c1bae1d262ef89bc227d96a5ddfba9038ac987f020165f371d4cc1709a2c6da",
+      "cuboids": 18,
+      "faces": 108
+    },
+    {
+      "family": "F011",
+      "name": "Lunar Aegis",
+      "legacyPreProfileRevision": true,
+      "sourceNameStatus": "slot_before_profile_revision",
+      "beforeGuiMargin": null,
+      "priorNative32Or16SHA256": "5bac6c7b636805d4ae557248fa0b6435c9a79720b0aaa52e867c3fdbb2f12002",
+      "reason": "Legacy proposal: restrained octagonal lilac shield with pale asymmetric crescent and two tiny star inlays, actual rear strap geometry. No current slot inference.",
+      "physicalComponents": [
+        28
+      ],
+      "apertures": [
+        [
+          5.95,
+          8.5,
+          8.77
+        ],
+        [
+          9.98,
+          8.5,
+          8.77
+        ]
+      ],
+      "inventoryRGBA": "1d4239e026aac45c05f8ac8a3f7e4553ed64a358e33a1e0a27eec5c4e545c2a2",
+      "priorSourceSHA256": "e5eeebb283d623b764a8d93719d87bb9414ca7b82d594b1140613bd88a569210",
+      "catalogRootApprovalDoesNotActivateArt": true,
+      "guiMargin": 2.4097,
+      "guiScale": 0.93,
+      "javaModel": "assets/origins_early_guardian_form_lunar_aegis/models/item/form.json",
+      "javaModelSHA256": "e22f954d8c57819a8142c123892071974acbfd73794c9014e173961a09399748",
+      "atlasSHA256": "6ed46b4c8255cab2ed491a93fd635603180ea60df1c38c818108b99626513071",
+      "cuboids": 28,
+      "faces": 168
+    }
+  ],
+  "actualReview": {
+    "stockFreeBoardSHA256": "9ffd09f2aa2cc590a20d11ef3f8617f2cba648a00ca56d90f9dcf62ebe486ca0",
+    "privateStockScaleSHA256": "eefd32bd12ccddaf23321bc2733e783c38c85a08a2a8c0d4d9444d96a78cb02e",
+    "nativeClientObserved": false,
+    "visualApproval": false,
+    "notes": [
+      "Actual earlier Boulder GUI clips in declared projection, conservative margin -1.62091. Compact new model fits but old sculpted quarry shape stronger; prefer separate exact GUI-fit review preserving original geometry/icon/held poses. New alternative is HOLD.",
+      "Stonefist prior 32 art and stacked coarse stone feel strong; new cross-palm facets not unquestionably superior; keep old, exact GUI shift separately resolves conservative margin.",
+      "F011 Starweaver and Lunar Aegis prior only archived exact 16px visual source, both exact label pre-profile revision. New connected star-headed mace and crescent shield have review-only GUI/ground/fixed poses, no current slot or held actor proof."
+    ]
+  }
+}

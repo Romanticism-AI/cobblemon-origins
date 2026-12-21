@@ -489,6 +489,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'quarry_charmander').glob('*.java'))
             sources+=sorted((wildlife/'native'/'commercial_habitats').glob('*.java'))
             sources+=sorted((wildlife/'native'/'renewable_population').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'renewable_population'/'mixin').glob('*.java'))
+            physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
+            sources += [physical_workshops/n for n in ('FinalPhysicalStageScope.java','FinalPhysicalStageScopeTest.java','FinalPhysicalWitnessBook.java','NativeFinalPhysicalStageScope.java','NativeFinalPhysicalWitness.java')]
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -1551,6 +1554,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeBattleBridgeClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeBattleBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
+            for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest')):
+                warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,klass],cwd=root,text=True,timeout=20).strip()
             warrior_transform['meltwaterNativePaceClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterSpawnPaceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterOutstandingClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterOutstandingFenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterPacedWorkerClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterPacedWorkerTest'],cwd=root,text=True,timeout=15).strip()
@@ -1695,6 +1700,25 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['spearowNativeReadClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSpearowReadTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['spearowReadCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SpearowReadCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['spearowReadBookOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SpearowReadBookTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['spearowStillnessOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SpearowStillnessTest'],cwd=root,text=True,timeout=15).strip()
+            spearow_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeSpearowRead'],text=True,timeout=15)
+            if spearow_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in spearow_writer or 'SpearowStillness.exact:' not in spearow_writer:
+                raise ValueError('F059 exact native one-hit, field boundary and stationary cast proof drift')
+            warrior_transform['spearowReadMounted']=False
+            warrior_transform['spearowGroundedDrawMounted']=False
+            warrior_transform['solosisNativePressureClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSolosisPressureTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['solosisPressureCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SolosisPressureCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['solosisPressureBookOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SolosisPressureBookTest'],cwd=root,text=True,timeout=15).strip()
+            solosis_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeSolosisPressure'],text=True,timeout=15)
+            if solosis_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in solosis_writer or solosis_writer.find('SolosisPressureBook.consume:')>solosis_writer.find('method_5643:') or 'SolosisPressureBook.consume:' not in solosis_writer:
+                raise ValueError('F058 exact native one-hit, field boundary and Pressure preconsume drift')
+            warrior_transform['solosisPressureMounted']=False
+            warrior_transform['solosisGelBoundaryMounted']=False
             warrior_transform['shroomishNativeBedClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeShroomishSporeBedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['shroomishPulseBoardOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ShroomishBedPulseBoardTest'],cwd=root,text=True,timeout=15).strip()
             spore_bed_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

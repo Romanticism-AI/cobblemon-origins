@@ -298,7 +298,7 @@ class Scheduler:
             self._begin();self._expire(world,now)
             return self._open_locked(dungeon,world,party,now,expires,approved_policy)
 
-    def _open_locked(self,dungeon,world,party,now,expires,approved_policy=None):
+    def _open_locked(self,dungeon,world,party,now,expires,approved_policy=None,*,run_id=None):
         self._gate()
         if not self.db.in_transaction:raise RuntimeError('require owning transaction')
         d=self.entries[dungeon];m=d['admission']
@@ -325,7 +325,9 @@ class Scheduler:
                     raise PermissionError('all enrolled players require the previous milestone clear')
         # A policy token is only representable in fixture tests. Do not
         # dispatch live without an approved policy registry + native evidence.
-        encounter_id=uuid.uuid4().hex
+        encounter_id=uuid.uuid4().hex if run_id is None else run_id
+        if not isinstance(encounter_id,str) or len(encounter_id)!=32 or uuid.UUID(hex=encounter_id).hex!=encounter_id:
+            raise ValueError("noncanonical encounter id")
         self.db.execute('INSERT INTO runs(id,dungeon,world,expires,policy,started,observed) VALUES(?,?,?,?,?,?,?)',
                         (encounter_id,dungeon,world,expires,approved_policy,now,now))
         self.db.executemany('INSERT INTO roster(run,player) VALUES(?,?)',

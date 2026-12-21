@@ -49,6 +49,8 @@ final class NativeF023SlowLeaseBankTest {
         ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F049_GREEN_POWDER,15,20)
             &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F049_GREEN_POWDER,15,40)
             &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F049_GREEN_POWDER,10,20));
+        ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F059_FEATHER_WAKE,20,40)&&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F059_FEATHER_WAKE,10,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F059_FEATHER_WAKE,20,20)&&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F059_TERRITORY_SWEEP,15,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F059_TERRITORY_SWEEP,15,40));
+        ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F058_VISCOUS_LENS,25,40)&&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F058_VISCOUS_LENS,10,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F058_VISCOUS_LENS,25,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F058_VISCOUS_LENS,10,40));
         ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F057_STUN_SPORE,30,40)&&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F057_STUN_SPORE,15,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F057_STUN_SPORE,30,20)&&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F057_STUN_SPORE,15,40));
         ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F050_NUZZLE,24,40)
             &&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F050_NUZZLE,12,20)

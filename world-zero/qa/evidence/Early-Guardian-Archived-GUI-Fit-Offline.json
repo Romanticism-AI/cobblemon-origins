@@ -1,0 +1,102 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "items": [
+    {
+      "name": "Boulder Mace",
+      "oldGuiMargin": -1.62091,
+      "correctedGuiMargin": 0.87228,
+      "oldGui": {
+        "rotation": [
+          17,
+          146,
+          -21
+        ],
+        "translation": [
+          0,
+          -1,
+          0
+        ],
+        "scale": [
+          0.69,
+          0.69,
+          0.69
+        ]
+      },
+      "correctedGui": {
+        "rotation": [
+          17,
+          146,
+          -21
+        ],
+        "translation": [
+          0,
+          -1.8,
+          0
+        ],
+        "scale": [
+          0.58,
+          0.58,
+          0.58
+        ]
+      },
+      "nativeRasterSHA256": "0a9f0277c3ea35b4a3cdd4efd479ba4006f7471166a0597416734a398eb7d248",
+      "oldGeometryAndFaceUVExact": true,
+      "heldPosesExact": true,
+      "javaModel": "assets/origins_gui_fit_review_boulder_mace/models/item/form.json",
+      "javaModelSHA256": "2e938569e84890a8d100c4109537251a9ef231d810cd101da005d21604711141",
+      "atlasSHA256": "bc5865c97bafdadbf002f7c3c56ae9b16bf13311ed32755f74a3baf5ed7c5072",
+      "cuboids": 30,
+      "faces": 180
+    },
+    {
+      "name": "Stonefist Gauntlets",
+      "oldGuiMargin": -0.07482,
+      "correctedGuiMargin": 0.72518,
+      "oldGui": {
+        "rotation": [
+          16,
+          143,
+          12
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.97,
+          0.97,
+          0.97
+        ]
+      },
+      "correctedGui": {
+        "rotation": [
+          16,
+          143,
+          12
+        ],
+        "translation": [
+          0,
+          -0.8,
+          0
+        ],
+        "scale": [
+          0.97,
+          0.97,
+          0.97
+        ]
+      },
+      "nativeRasterSHA256": "d8f0e396b65f9a6ede60bb035e8e1b66eb5b4e63760fb593e07a69fae6a62fe5",
+      "oldGeometryAndFaceUVExact": true,
+      "heldPosesExact": true,
+      "javaModel": "assets/origins_gui_fit_review_stonefist_gauntlets/models/item/form.json",
+      "javaModelSHA256": "e9d1bb4f1bd2cfa475b6b9f8eb020000edf27c036c3c015b96b5827aea78f85c",
+      "atlasSHA256": "65c72c88da4d5a775f005e09c1382441858957e6cf61fa2829cfd4fb5b26f0f0",
+      "cuboids": 27,
+      "faces": 162
+    }
+  ]
+}

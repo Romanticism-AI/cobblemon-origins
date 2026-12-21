@@ -1,0 +1,1811 @@
+{
+  "archive": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "criticalCapacityBeds": [
+    {
+      "characterLevel": 7,
+      "eightPlayerMinutesModeled": 56.53,
+      "eligibleAllDayBeds": 2,
+      "eligibleSharedBeds": 2,
+      "lower45SecondWinsPerHourShared": 59.44,
+      "realm": "Zapdos",
+      "slots": [
+        "gale-reed-commons-riolu/bed-01",
+        "galespine-high-pasture-shinx/bed-01"
+      ]
+    },
+    {
+      "characterLevel": 4,
+      "eightPlayerMinutesModeled": 28.9,
+      "eligibleAllDayBeds": 2,
+      "eligibleSharedBeds": 2,
+      "lower45SecondWinsPerHourShared": 66.43,
+      "realm": "Moltres",
+      "slots": [
+        "quarry-warm-lee/bed-01",
+        "blackglass-cinderwood-ekans/bed-01"
+      ]
+    },
+    {
+      "characterLevel": 9,
+      "eightPlayerMinutesModeled": 56.6,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "lower45SecondWinsPerHourShared": 76.32,
+      "realm": "Moltres",
+      "slots": [
+        "kilnward-rise/bed-01",
+        "ashen-crown-shoulders-rhyhorn/bed-01",
+        "embercrust-ravines-larvitar/bed-01"
+      ]
+    },
+    {
+      "characterLevel": 9,
+      "eightPlayerMinutesModeled": 55.27,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "lower45SecondWinsPerHourShared": 78.16,
+      "realm": "Zapdos",
+      "slots": [
+        "galespine-high-pasture-scyther/bed-01",
+        "galespine-high-pasture-croagunk/bed-01",
+        "thunderhead-scree-rookidee/bed-01"
+      ]
+    },
+    {
+      "characterLevel": 8,
+      "eightPlayerMinutesModeled": 46.75,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "lower45SecondWinsPerHourShared": 82.13,
+      "realm": "Zapdos",
+      "slots": [
+        "galespine-high-pasture-shinx/bed-01",
+        "galespine-high-pasture-scyther/bed-01",
+        "galespine-high-pasture-croagunk/bed-01"
+      ]
+    },
+    {
+      "characterLevel": 8,
+      "eightPlayerMinutesModeled": 45.57,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "lower45SecondWinsPerHourShared": 84.27,
+      "realm": "Moltres",
+      "slots": [
+        "embercrust-ravines-gible/bed-01",
+        "embercrust-ravines-houndour/bed-01",
+        "embercrust-ravines-larvitar/bed-01"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "characterLevel": 3,
+      "eligibleAllDayBeds": 4,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 282.91,
+          "lowWinsPerHourShared": 214.81,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 0.84,
+            "16": 13.41,
+            "4": 3.35,
+            "8": 6.7
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 189.43,
+          "lowWinsPerHourShared": 156.25,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.15,
+            "16": 18.43,
+            "4": 4.61,
+            "8": 9.22
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 118.9,
+          "lowWinsPerHourShared": 104.9,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.72,
+            "16": 27.45,
+            "4": 6.86,
+            "8": 13.73
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 3,
+      "slots": [
+        "frostpine-hollow/bed-01",
+        "frostpine-echo-ledge/bed-01",
+        "frostwillow-run-pidgey/bed-01",
+        "frostwillow-run-rattata/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 0
+    },
+    {
+      "characterLevel": 4,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 223.86,
+          "lowWinsPerHourShared": 159.24,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.51,
+            "16": 24.12,
+            "4": 6.03,
+            "8": 12.06
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 154.41,
+          "lowWinsPerHourShared": 120.59,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.99,
+            "16": 31.84,
+            "4": 7.96,
+            "8": 15.92
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 99.09,
+          "lowWinsPerHourShared": 83.95,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.86,
+            "16": 45.74,
+            "4": 11.43,
+            "8": 22.87
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 4,
+      "slots": [
+        "frostpine-hollow/bed-01",
+        "hangingwater-dry-receiver/bed-01",
+        "hangingwater-rimewood-abra/bed-01",
+        "hangingwater-rimewood-togepi/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 5,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 218.41,
+          "lowWinsPerHourShared": 153.59,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.95,
+            "16": 31.25,
+            "4": 7.81,
+            "8": 15.63
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 151.76,
+          "lowWinsPerHourShared": 117.32,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.56,
+            "16": 40.91,
+            "4": 10.23,
+            "8": 20.46
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 97.98,
+          "lowWinsPerHourShared": 82.35,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.64,
+            "16": 58.29,
+            "4": 14.57,
+            "8": 29.14
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 5,
+      "slots": [
+        "hangingwater-dry-receiver/bed-01",
+        "hangingwater-rimewood-abra/bed-01",
+        "hangingwater-rimewood-togepi/bed-01",
+        "hangingwater-rimewood-snom/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 6,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 160.38,
+          "lowWinsPerHourShared": 114.0,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.16,
+            "16": 50.53,
+            "4": 12.63,
+            "8": 25.26
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 116.64,
+          "lowWinsPerHourShared": 90.03,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.0,
+            "16": 63.98,
+            "4": 15.99,
+            "8": 31.99
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 78.36,
+          "lowWinsPerHourShared": 65.38,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.51,
+            "16": 88.1,
+            "4": 22.03,
+            "8": 44.05
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 6,
+      "slots": [
+        "split-ice-wash/bed-01",
+        "hangingwater-rimewood-snom/bed-01",
+        "hangingwater-rimewood-rufflet/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 7,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 151.81,
+          "lowWinsPerHourShared": 107.65,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.9,
+            "16": 62.43,
+            "4": 15.61,
+            "8": 31.21
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 112.18,
+          "lowWinsPerHourShared": 86.1,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.88,
+            "16": 78.04,
+            "4": 19.51,
+            "8": 39.02
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 76.38,
+          "lowWinsPerHourShared": 63.33,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 6.63,
+            "16": 106.11,
+            "4": 26.53,
+            "8": 53.06
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 7,
+      "slots": [
+        "split-ice-wash/bed-01",
+        "hangingwater-rimewood-rufflet/bed-01",
+        "needlewind-tarns-sneasel/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 8,
+      "eligibleAllDayBeds": 4,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 192.33,
+          "lowWinsPerHourShared": 137.45,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.49,
+            "16": 55.87,
+            "4": 13.97,
+            "8": 27.94
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 144.14,
+          "lowWinsPerHourShared": 110.93,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.33,
+            "16": 69.23,
+            "4": 17.31,
+            "8": 34.62
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 99.36,
+          "lowWinsPerHourShared": 82.35,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.83,
+            "16": 93.26,
+            "4": 23.31,
+            "8": 46.63
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 8,
+      "slots": [
+        "whiteout-frozen-seep/bed-01",
+        "calcite-breach-ralts/bed-01",
+        "needlewind-tarns-sneasel/bed-01",
+        "needlewind-tarns-zorua/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 9,
+      "eligibleAllDayBeds": 4,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 183.26,
+          "lowWinsPerHourShared": 131.45,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.11,
+            "16": 65.73,
+            "4": 16.43,
+            "8": 32.86
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 138.97,
+          "lowWinsPerHourShared": 106.96,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.05,
+            "16": 80.78,
+            "4": 20.19,
+            "8": 40.39
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 96.87,
+          "lowWinsPerHourShared": 80.12,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 6.74,
+            "16": 107.83,
+            "4": 26.96,
+            "8": 53.92
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "requiredSuccessfulWinsForLevel": 9,
+      "slots": [
+        "whiteout-frozen-seep/bed-01",
+        "calcite-breach-snorunt/bed-01",
+        "calcite-breach-ralts/bed-01",
+        "needlewind-tarns-zorua/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 3,
+      "eligibleAllDayBeds": 5,
+      "eligibleSharedBeds": 5,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 359.79,
+          "lowWinsPerHourShared": 273.37,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 0.66,
+            "16": 10.54,
+            "4": 2.63,
+            "8": 5.27
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 239.44,
+          "lowWinsPerHourShared": 197.78,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 0.91,
+            "16": 14.56,
+            "4": 3.64,
+            "8": 7.28
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 149.63,
+          "lowWinsPerHourShared": 132.2,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.36,
+            "16": 21.79,
+            "4": 5.45,
+            "8": 10.89
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 3,
+      "slots": [
+        "rushwater-flats/bed-01",
+        "reedlock-fen-floodgate/bed-01",
+        "leegrass-moss-seam/bed-01",
+        "reedwind-meadows-pidgey/bed-01",
+        "reedwind-meadows-rattata/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 0
+    },
+    {
+      "characterLevel": 4,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 206.7,
+          "lowWinsPerHourShared": 150.5,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.59,
+            "16": 25.51,
+            "4": 6.38,
+            "8": 12.76
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 139.66,
+          "lowWinsPerHourShared": 111.39,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.15,
+            "16": 34.47,
+            "4": 8.62,
+            "8": 17.24
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 88.24,
+          "lowWinsPerHourShared": 75.98,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.16,
+            "16": 50.54,
+            "4": 12.63,
+            "8": 25.27
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 4,
+      "slots": [
+        "reedlock-fen-floodgate/bed-01",
+        "gale-reed-commons-budew/bed-01",
+        "gale-reed-commons-oddish/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 5,
+      "eligibleAllDayBeds": 4,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 246.29,
+          "lowWinsPerHourShared": 177.61,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.69,
+            "16": 27.03,
+            "4": 6.76,
+            "8": 13.51
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 172.35,
+          "lowWinsPerHourShared": 135.7,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.21,
+            "16": 35.37,
+            "4": 8.84,
+            "8": 17.69
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 111.96,
+          "lowWinsPerHourShared": 95.27,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.15,
+            "16": 50.39,
+            "4": 12.6,
+            "8": 25.19
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 5,
+      "slots": [
+        "fulgar-training-terrace/bed-01",
+        "gale-reed-commons-budew/bed-01",
+        "gale-reed-commons-oddish/bed-01",
+        "gale-reed-commons-mareep/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 6,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 170.77,
+          "lowWinsPerHourShared": 123.62,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.91,
+            "16": 46.59,
+            "4": 11.65,
+            "8": 23.3
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 122.35,
+          "lowWinsPerHourShared": 96.09,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.75,
+            "16": 59.94,
+            "4": 14.99,
+            "8": 29.97
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 81.03,
+          "lowWinsPerHourShared": 68.61,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.25,
+            "16": 83.96,
+            "4": 20.99,
+            "8": 41.98
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 6,
+      "slots": [
+        "fulgar-training-terrace/bed-01",
+        "gale-reed-commons-mareep/bed-01",
+        "gale-reed-commons-riolu/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 7,
+      "eligibleAllDayBeds": 2,
+      "eligibleSharedBeds": 2,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 106.81,
+          "lowWinsPerHourShared": 74.92,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.61,
+            "16": 89.7,
+            "4": 22.42,
+            "8": 44.85
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 77.89,
+          "lowWinsPerHourShared": 59.44,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 7.07,
+            "16": 113.06,
+            "4": 28.26,
+            "8": 56.53
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 52.38,
+          "lowWinsPerHourShared": 43.33,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 9.69,
+            "16": 155.09,
+            "4": 38.77,
+            "8": 77.54
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 7,
+      "slots": [
+        "gale-reed-commons-riolu/bed-01",
+        "galespine-high-pasture-shinx/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 8,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 144.33,
+          "lowWinsPerHourShared": 101.45,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.73,
+            "16": 75.7,
+            "4": 18.92,
+            "8": 37.85
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 108.14,
+          "lowWinsPerHourShared": 82.13,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.84,
+            "16": 93.51,
+            "4": 23.38,
+            "8": 46.75
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 74.53,
+          "lowWinsPerHourShared": 61.18,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 7.85,
+            "16": 125.54,
+            "4": 31.38,
+            "8": 62.77
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 8,
+      "slots": [
+        "galespine-high-pasture-shinx/bed-01",
+        "galespine-high-pasture-scyther/bed-01",
+        "galespine-high-pasture-croagunk/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 9,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 135.26,
+          "lowWinsPerHourShared": 95.45,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.66,
+            "16": 90.51,
+            "4": 22.63,
+            "8": 45.26
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 102.97,
+          "lowWinsPerHourShared": 78.16,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 6.91,
+            "16": 110.54,
+            "4": 27.64,
+            "8": 55.27
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 72.04,
+          "lowWinsPerHourShared": 58.95,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 9.16,
+            "16": 146.57,
+            "4": 36.64,
+            "8": 73.29
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "requiredSuccessfulWinsForLevel": 9,
+      "slots": [
+        "galespine-high-pasture-scyther/bed-01",
+        "galespine-high-pasture-croagunk/bed-01",
+        "thunderhead-scree-rookidee/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 3,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 220.57,
+          "lowWinsPerHourShared": 166.81,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.08,
+            "16": 17.26,
+            "4": 4.32,
+            "8": 8.63
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 145.88,
+          "lowWinsPerHourShared": 120.25,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.5,
+            "16": 23.95,
+            "4": 5.99,
+            "8": 11.98
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 90.69,
+          "lowWinsPerHourShared": 80.07,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.25,
+            "16": 35.97,
+            "4": 8.99,
+            "8": 17.98
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 3,
+      "slots": [
+        "ember-scrape/bed-01",
+        "emberthorn-wash-pidgey/bed-01",
+        "emberthorn-wash-rattata/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 0
+    },
+    {
+      "characterLevel": 4,
+      "eligibleAllDayBeds": 2,
+      "eligibleSharedBeds": 2,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 120.84,
+          "lowWinsPerHourShared": 86.45,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.78,
+            "16": 44.42,
+            "4": 11.1,
+            "8": 22.21
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 85.0,
+          "lowWinsPerHourShared": 66.43,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.61,
+            "16": 57.81,
+            "4": 14.45,
+            "8": 28.9
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 55.47,
+          "lowWinsPerHourShared": 46.91,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.12,
+            "16": 81.86,
+            "4": 20.47,
+            "8": 40.93
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 4,
+      "slots": [
+        "quarry-warm-lee/bed-01",
+        "blackglass-cinderwood-ekans/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 5,
+      "eligibleAllDayBeds": 4,
+      "eligibleSharedBeds": 4,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 240.84,
+          "lowWinsPerHourShared": 171.16,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 1.75,
+            "16": 28.04,
+            "4": 7.01,
+            "8": 14.02
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 169.71,
+          "lowWinsPerHourShared": 131.88,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.27,
+            "16": 36.4,
+            "4": 9.1,
+            "8": 18.2
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 110.85,
+          "lowWinsPerHourShared": 93.36,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.21,
+            "16": 51.41,
+            "4": 12.85,
+            "8": 25.71
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 5,
+      "slots": [
+        "quarry-warm-lee/bed-01",
+        "blackglass-cinderwood-ekans/bed-01",
+        "blackglass-cinderwood-cyndaquil/bed-01",
+        "blackglass-cinderwood-nacli/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 6,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 175.38,
+          "lowWinsPerHourShared": 123.62,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 2.91,
+            "16": 46.59,
+            "4": 11.65,
+            "8": 23.3
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 124.71,
+          "lowWinsPerHourShared": 96.09,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.75,
+            "16": 59.94,
+            "4": 14.99,
+            "8": 29.97
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 82.05,
+          "lowWinsPerHourShared": 68.61,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.25,
+            "16": 83.96,
+            "4": 20.99,
+            "8": 41.98
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 6,
+      "slots": [
+        "blackglass-cinderwood-cyndaquil/bed-01",
+        "blackglass-cinderwood-nacli/bed-01",
+        "blackglass-cinderwood-growlithe/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 3
+    },
+    {
+      "characterLevel": 7,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 158.24,
+          "lowWinsPerHourShared": 110.92,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 3.79,
+            "16": 60.58,
+            "4": 15.15,
+            "8": 30.29
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 115.79,
+          "lowWinsPerHourShared": 88.24,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.76,
+            "16": 76.16,
+            "4": 19.04,
+            "8": 38.08
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 78.1,
+          "lowWinsPerHourShared": 64.51,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 6.51,
+            "16": 104.18,
+            "4": 26.04,
+            "8": 52.09
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 7,
+      "slots": [
+        "blackglass-cinderwood-growlithe/bed-01",
+        "embercrust-ravines-gible/bed-01",
+        "embercrust-ravines-houndour/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 8,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 149.31,
+          "lowWinsPerHourShared": 104.73,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 4.58,
+            "16": 73.33,
+            "4": 18.33,
+            "8": 36.67
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 110.91,
+          "lowWinsPerHourShared": 84.27,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.7,
+            "16": 91.14,
+            "4": 22.78,
+            "8": 45.57
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 75.84,
+          "lowWinsPerHourShared": 62.35,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 7.7,
+            "16": 123.17,
+            "4": 30.79,
+            "8": 61.58
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 8,
+      "slots": [
+        "embercrust-ravines-gible/bed-01",
+        "embercrust-ravines-houndour/bed-01",
+        "embercrust-ravines-larvitar/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    },
+    {
+      "characterLevel": 9,
+      "eligibleAllDayBeds": 3,
+      "eligibleSharedBeds": 3,
+      "models": [
+        {
+          "assumedFightPlusDurableRetirementSeconds": 20,
+          "highWinsPerHourShared": 128.8,
+          "lowWinsPerHourShared": 92.73,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 5.82,
+            "16": 93.18,
+            "4": 23.29,
+            "8": 46.59
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 45,
+          "highWinsPerHourShared": 99.15,
+          "lowWinsPerHourShared": 76.32,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 7.08,
+            "16": 113.2,
+            "4": 28.3,
+            "8": 56.6
+          }
+        },
+        {
+          "assumedFightPlusDurableRetirementSeconds": 90,
+          "highWinsPerHourShared": 70.13,
+          "lowWinsPerHourShared": 57.89,
+          "perPlayerMinutesAtLowerCapacity": {
+            "1": 9.33,
+            "16": 149.24,
+            "4": 37.31,
+            "8": 74.62
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "requiredSuccessfulWinsForLevel": 9,
+      "slots": [
+        "kilnward-rise/bed-01",
+        "ashen-crown-shoulders-rhyhorn/bed-01",
+        "embercrust-ravines-larvitar/bed-01"
+      ],
+      "tierMilestoneBeforeLevel": 6
+    }
+  ],
+  "lootPolicy": "1a12f4df7184addc9c548afe416db82bfe2f0c15fce3fee26dc2ac8dc3e515bf",
+  "nativeObserved": false,
+  "policy": "1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296",
+  "rare": [
+    {
+      "family": "F028",
+      "level": 3,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 75.0,
+      "modeledSoloMinutesMeanFullCycle": 33.33,
+      "proposedPercent": 5,
+      "proposedRare": "Scentstone Nodule",
+      "realm": "Articuno",
+      "slot": "frostpine-hollow/bed-01",
+      "species": "cobblemon:swinub",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F008",
+      "level": 6,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Permafrost Core",
+      "realm": "Articuno",
+      "slot": "split-ice-wash/bed-01",
+      "species": "cobblemon:bergmite",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F011",
+      "level": 1,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 190.0,
+      "modeledSoloMinutesMeanFullCycle": 83.33,
+      "proposedPercent": 6,
+      "proposedRare": "Fallen Star",
+      "realm": "Articuno",
+      "slot": "east-hollow-calcite/bed-01",
+      "species": "cobblemon:cleffa",
+      "window": "night",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F010",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 60.17,
+      "modeledSoloMinutesMeanFullCycle": 26.39,
+      "proposedPercent": 6,
+      "proposedRare": "Resonant Orb",
+      "realm": "Articuno",
+      "slot": "frostpine-echo-ledge/bed-01",
+      "species": "cobblemon:chingling",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F013",
+      "level": 4,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 158.91,
+      "modeledSoloMinutesMeanFullCycle": 69.7,
+      "proposedPercent": 6,
+      "proposedRare": "Nocturne Lens",
+      "realm": "Articuno",
+      "slot": "hangingwater-dry-receiver/bed-01",
+      "species": "cobblemon:hoothoot",
+      "window": "dusk-night",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F030",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 93.75,
+      "modeledSoloMinutesMeanFullCycle": 41.67,
+      "proposedPercent": 5,
+      "proposedRare": "Cloudglass Needle",
+      "realm": "Articuno",
+      "slot": "whiteout-frozen-seep/bed-01",
+      "species": "cobblemon:vanillite",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F001",
+      "level": 1,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 65.62,
+      "modeledSoloMinutesMeanFullCycle": 29.17,
+      "proposedPercent": 5,
+      "proposedRare": "Basalt Knuckle",
+      "realm": "Articuno",
+      "slot": "frostwillow-run-geodude/bed-01",
+      "species": "cobblemon:geodude",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F002",
+      "level": 1,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 60.17,
+      "modeledSoloMinutesMeanFullCycle": 26.39,
+      "proposedPercent": 6,
+      "proposedRare": "Harmonic Filament",
+      "realm": "Articuno",
+      "slot": "frostwillow-run-igglybuff/bed-01",
+      "species": "cobblemon:igglybuff",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F004",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 57.0,
+      "modeledSoloMinutesMeanFullCycle": 25.0,
+      "proposedPercent": 6,
+      "proposedRare": "Colored Feather",
+      "realm": "Articuno",
+      "slot": "frostwillow-run-pidgey/bed-01",
+      "species": "cobblemon:pidgey",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F006",
+      "level": 2,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 63.75,
+      "modeledSoloMinutesMeanFullCycle": 28.33,
+      "proposedPercent": 5,
+      "proposedRare": "Escape Fang",
+      "realm": "Articuno",
+      "slot": "frostwillow-run-rattata/bed-01",
+      "species": "cobblemon:rattata",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F007",
+      "level": 4,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 64.92,
+      "modeledSoloMinutesMeanFullCycle": 28.47,
+      "proposedPercent": 6,
+      "proposedRare": "Rift Splinter",
+      "realm": "Articuno",
+      "slot": "hangingwater-rimewood-abra/bed-01",
+      "species": "cobblemon:abra",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F029",
+      "level": 4,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 76.88,
+      "modeledSoloMinutesMeanFullCycle": 34.17,
+      "proposedPercent": 5,
+      "proposedRare": "Cheerstone Tessera",
+      "realm": "Articuno",
+      "slot": "hangingwater-rimewood-togepi/bed-01",
+      "species": "cobblemon:togepi",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F023",
+      "level": 5,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 82.5,
+      "modeledSoloMinutesMeanFullCycle": 36.67,
+      "proposedPercent": 5,
+      "proposedRare": "Frozen Spinneret",
+      "realm": "Articuno",
+      "slot": "hangingwater-rimewood-snom/bed-01",
+      "species": "cobblemon:snom",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F019",
+      "level": 6,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 88.12,
+      "modeledSoloMinutesMeanFullCycle": 39.17,
+      "proposedPercent": 5,
+      "proposedRare": "Ridge Quill",
+      "realm": "Articuno",
+      "slot": "hangingwater-rimewood-rufflet/bed-01",
+      "species": "cobblemon:rufflet",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F024",
+      "level": 9,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 108.75,
+      "modeledSoloMinutesMeanFullCycle": 48.33,
+      "proposedPercent": 5,
+      "proposedRare": "Hollowice Knot",
+      "realm": "Articuno",
+      "slot": "calcite-breach-snorunt/bed-01",
+      "species": "cobblemon:snorunt",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F018",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Resonant Prism Shard",
+      "realm": "Articuno",
+      "slot": "calcite-breach-ralts/bed-01",
+      "species": "cobblemon:ralts",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F022",
+      "level": 7,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 93.75,
+      "modeledSoloMinutesMeanFullCycle": 41.67,
+      "proposedPercent": 5,
+      "proposedRare": "Rimeclaw Plate",
+      "realm": "Articuno",
+      "slot": "needlewind-tarns-sneasel/bed-01",
+      "species": "cobblemon:sneasel",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F031",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Falsegrain Knot",
+      "realm": "Articuno",
+      "slot": "needlewind-tarns-zorua/bed-01",
+      "species": "cobblemon:zorua",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F059",
+      "level": 2,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 78.75,
+      "modeledSoloMinutesMeanFullCycle": 35.0,
+      "proposedPercent": 5,
+      "proposedRare": "Serrate Barb",
+      "realm": "Zapdos",
+      "slot": "rushwater-flats/bed-01",
+      "species": "cobblemon:spearow",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F062",
+      "level": 3,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 65.62,
+      "modeledSoloMinutesMeanFullCycle": 29.17,
+      "proposedPercent": 5,
+      "proposedRare": "Amber Stinger",
+      "realm": "Zapdos",
+      "slot": "reedlock-fen-floodgate/bed-01",
+      "species": "cobblemon:weedle",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F004",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 57.0,
+      "modeledSoloMinutesMeanFullCycle": 25.0,
+      "proposedPercent": 6,
+      "proposedRare": "Colored Feather",
+      "realm": "Zapdos",
+      "slot": "leegrass-moss-seam/bed-01",
+      "species": "cobblemon:pidgey",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F046",
+      "level": 5,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 82.5,
+      "modeledSoloMinutesMeanFullCycle": 36.67,
+      "proposedPercent": 5,
+      "proposedRare": "Dense Sinew",
+      "realm": "Zapdos",
+      "slot": "fulgar-training-terrace/bed-01",
+      "species": "cobblemon:machop",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F001",
+      "level": 1,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 65.62,
+      "modeledSoloMinutesMeanFullCycle": 29.17,
+      "proposedPercent": 5,
+      "proposedRare": "Basalt Knuckle",
+      "realm": "Zapdos",
+      "slot": "reedwind-meadows-geodude/bed-01",
+      "species": "cobblemon:geodude",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F002",
+      "level": 1,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 60.17,
+      "modeledSoloMinutesMeanFullCycle": 26.39,
+      "proposedPercent": 6,
+      "proposedRare": "Harmonic Filament",
+      "realm": "Zapdos",
+      "slot": "reedwind-meadows-igglybuff/bed-01",
+      "species": "cobblemon:igglybuff",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F004",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 57.0,
+      "modeledSoloMinutesMeanFullCycle": 25.0,
+      "proposedPercent": 6,
+      "proposedRare": "Colored Feather",
+      "realm": "Zapdos",
+      "slot": "reedwind-meadows-pidgey/bed-01",
+      "species": "cobblemon:pidgey",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F006",
+      "level": 2,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 63.75,
+      "modeledSoloMinutesMeanFullCycle": 28.33,
+      "proposedPercent": 5,
+      "proposedRare": "Escape Fang",
+      "realm": "Zapdos",
+      "slot": "reedwind-meadows-rattata/bed-01",
+      "species": "cobblemon:rattata",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F035",
+      "level": 4,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 76.88,
+      "modeledSoloMinutesMeanFullCycle": 34.17,
+      "proposedPercent": 5,
+      "proposedRare": "Closed Dew Pearl",
+      "realm": "Zapdos",
+      "slot": "gale-reed-commons-budew/bed-01",
+      "species": "cobblemon:budew",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F049",
+      "level": 4,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 76.88,
+      "modeledSoloMinutesMeanFullCycle": 34.17,
+      "proposedPercent": 5,
+      "proposedRare": "Silken Anther",
+      "realm": "Zapdos",
+      "slot": "gale-reed-commons-oddish/bed-01",
+      "species": "cobblemon:oddish",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F048",
+      "level": 5,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 82.5,
+      "modeledSoloMinutesMeanFullCycle": 36.67,
+      "proposedPercent": 5,
+      "proposedRare": "Electret Staple",
+      "realm": "Zapdos",
+      "slot": "gale-reed-commons-mareep/bed-01",
+      "species": "cobblemon:mareep",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F051",
+      "level": 6,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 88.12,
+      "modeledSoloMinutesMeanFullCycle": 39.17,
+      "proposedPercent": 5,
+      "proposedRare": "Aura Resonator",
+      "realm": "Zapdos",
+      "slot": "gale-reed-commons-riolu/bed-01",
+      "species": "cobblemon:riolu",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F056",
+      "level": 7,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 93.75,
+      "modeledSoloMinutesMeanFullCycle": 41.67,
+      "proposedPercent": 5,
+      "proposedRare": "Static Prism",
+      "realm": "Zapdos",
+      "slot": "galespine-high-pasture-shinx/bed-01",
+      "species": "cobblemon:shinx",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F054",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Shear Serration",
+      "realm": "Zapdos",
+      "slot": "galespine-high-pasture-scyther/bed-01",
+      "species": "cobblemon:scyther",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F039",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Venom Seal",
+      "realm": "Zapdos",
+      "slot": "galespine-high-pasture-croagunk/bed-01",
+      "species": "cobblemon:croagunk",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F052",
+      "level": 9,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 108.75,
+      "modeledSoloMinutesMeanFullCycle": 48.33,
+      "proposedPercent": 5,
+      "proposedRare": "Lacquered Quill",
+      "realm": "Zapdos",
+      "slot": "thunderhead-scree-rookidee/bed-01",
+      "species": "cobblemon:rookidee",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F078",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 60.17,
+      "modeledSoloMinutesMeanFullCycle": 26.39,
+      "proposedPercent": 6,
+      "proposedRare": "Magma Nodule",
+      "realm": "Moltres",
+      "slot": "ember-scrape/bed-01",
+      "species": "cobblemon:numel",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F006",
+      "level": 1,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 63.75,
+      "modeledSoloMinutesMeanFullCycle": 28.33,
+      "proposedPercent": 5,
+      "proposedRare": "Escape Fang",
+      "realm": "Moltres",
+      "slot": "splitweir-silt-verge/bed-01",
+      "species": "cobblemon:rattata",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F065",
+      "level": 4,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 86.25,
+      "modeledSoloMinutesMeanFullCycle": 38.33,
+      "proposedPercent": 5,
+      "proposedRare": "Heartspark Coal",
+      "realm": "Moltres",
+      "slot": "quarry-warm-lee/bed-01",
+      "species": "cobblemon:charmander",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F064",
+      "level": 9,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 108.75,
+      "modeledSoloMinutesMeanFullCycle": 48.33,
+      "proposedPercent": 5,
+      "proposedRare": "Ridge Plate",
+      "realm": "Moltres",
+      "slot": "kilnward-rise/bed-01",
+      "species": "cobblemon:bagon",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F001",
+      "level": 1,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 65.62,
+      "modeledSoloMinutesMeanFullCycle": 29.17,
+      "proposedPercent": 5,
+      "proposedRare": "Basalt Knuckle",
+      "realm": "Moltres",
+      "slot": "emberthorn-wash-geodude/bed-01",
+      "species": "cobblemon:geodude",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F002",
+      "level": 1,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 60.17,
+      "modeledSoloMinutesMeanFullCycle": 26.39,
+      "proposedPercent": 6,
+      "proposedRare": "Harmonic Filament",
+      "realm": "Moltres",
+      "slot": "emberthorn-wash-igglybuff/bed-01",
+      "species": "cobblemon:igglybuff",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F004",
+      "level": 2,
+      "meanWins": 16.67,
+      "modeledSoloMinutes90PercentFullCycle": 57.0,
+      "modeledSoloMinutesMeanFullCycle": 25.0,
+      "proposedPercent": 6,
+      "proposedRare": "Colored Feather",
+      "realm": "Moltres",
+      "slot": "emberthorn-wash-pidgey/bed-01",
+      "species": "cobblemon:pidgey",
+      "window": "any",
+      "winsFor90Percent": 38
+    },
+    {
+      "family": "F006",
+      "level": 2,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 63.75,
+      "modeledSoloMinutesMeanFullCycle": 28.33,
+      "proposedPercent": 5,
+      "proposedRare": "Escape Fang",
+      "realm": "Moltres",
+      "slot": "emberthorn-wash-rattata/bed-01",
+      "species": "cobblemon:rattata",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F070",
+      "level": 4,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 76.88,
+      "modeledSoloMinutesMeanFullCycle": 34.17,
+      "proposedPercent": 5,
+      "proposedRare": "Venom Amber",
+      "realm": "Moltres",
+      "slot": "blackglass-cinderwood-ekans/bed-01",
+      "species": "cobblemon:ekans",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F067",
+      "level": 5,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 82.5,
+      "modeledSoloMinutesMeanFullCycle": 36.67,
+      "proposedPercent": 5,
+      "proposedRare": "Smolder Yarn",
+      "realm": "Moltres",
+      "slot": "blackglass-cinderwood-cyndaquil/bed-01",
+      "species": "cobblemon:cyndaquil",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F077",
+      "level": 5,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 82.5,
+      "modeledSoloMinutesMeanFullCycle": 36.67,
+      "proposedPercent": 5,
+      "proposedRare": "Clear Halite",
+      "realm": "Moltres",
+      "slot": "blackglass-cinderwood-nacli/bed-01",
+      "species": "cobblemon:nacli",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F073",
+      "level": 6,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 88.12,
+      "modeledSoloMinutesMeanFullCycle": 39.17,
+      "proposedPercent": 5,
+      "proposedRare": "Scentglass Lens",
+      "realm": "Moltres",
+      "slot": "blackglass-cinderwood-growlithe/bed-01",
+      "species": "cobblemon:growlithe",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F081",
+      "level": 9,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 108.75,
+      "modeledSoloMinutesMeanFullCycle": 48.33,
+      "proposedPercent": 5,
+      "proposedRare": "Loadbearing Wedge",
+      "realm": "Moltres",
+      "slot": "ashen-crown-shoulders-rhyhorn/bed-01",
+      "species": "cobblemon:rhyhorn",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F072",
+      "level": 7,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 93.75,
+      "modeledSoloMinutesMeanFullCycle": 41.67,
+      "proposedPercent": 5,
+      "proposedRare": "Fault Tooth",
+      "realm": "Moltres",
+      "slot": "embercrust-ravines-gible/bed-01",
+      "species": "cobblemon:gible",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F075",
+      "level": 7,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 93.75,
+      "modeledSoloMinutesMeanFullCycle": 41.67,
+      "proposedPercent": 5,
+      "proposedRare": "Hollow Hornstone",
+      "realm": "Moltres",
+      "slot": "embercrust-ravines-houndour/bed-01",
+      "species": "cobblemon:houndour",
+      "window": "any",
+      "winsFor90Percent": 45
+    },
+    {
+      "family": "F076",
+      "level": 8,
+      "meanWins": 20.0,
+      "modeledSoloMinutes90PercentFullCycle": 101.25,
+      "modeledSoloMinutesMeanFullCycle": 45.0,
+      "proposedPercent": 5,
+      "proposedRare": "Dense Strata",
+      "realm": "Moltres",
+      "slot": "embercrust-ravines-larvitar/bed-01",
+      "species": "cobblemon:larvitar",
+      "window": "any",
+      "winsFor90Percent": 45
+    }
+  ],
+  "rareMedianProposedPercent": 5.0,
+  "ratesApproved": false,
+  "recommendedNext": "Build separately reviewed multiple safe native beds in same ecological hunt area, prioritizing the smallest eligible pool; do not lower rarity or bypass saved native absence to hide supply bottlenecks.",
+  "runtimeActivated": false,
+  "schema": "origins/fifty-hunt-capacity-off/1",
+  "scope": "proposed, shared single bed per slot, fight plus save duration hypotheticals, duty-window approximation only, excludes travel and all latency beyond assumed duration",
+  "stage": "591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a"
+}

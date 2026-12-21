@@ -15,6 +15,7 @@ from canonical_drop_tables import compile_tables,Drop,Victory,_plan,_validate_dr
 from propose_early_drop_tables import proposal
 from drop_item_registry import _descriptor
 from cadence import RenewablePopulation,Refused,Conflict,_digest,require
+from fifty_scope import FiftyPopulation
 
 DOMAIN='ORIGINS/renewable-wild-loot-candidate/1'
 def digest(raw):return sha256(raw).hexdigest()
@@ -57,7 +58,7 @@ def public_open(*args,**kwargs):
 
 class _RewardOutbox:
     def __init__(self,ledger,raw,key,authority):
-        require(type(ledger) is RenewablePopulation and isinstance(authority,LootAuthority),'exact renewable ledger and independent loot review')
+        require(type(ledger) in (RenewablePopulation,FiftyPopulation) and isinstance(authority,LootAuthority),'exact renewable ledger and independent loot review')
         require(type(key) is bytes and 32<=len(key)<=128 and any(key),'separate nondefault loot key')
         self.ledger=ledger;self.policy,self.tables,self.rows=source_book(raw);self.authority=authority
         # Independent scope/policy-bound roll domain; hashes never reveal key.

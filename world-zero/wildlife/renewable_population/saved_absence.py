@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 import hmac,json,os,re,stat,struct,zlib,sys
-from cadence import NativeAuthority,Receipt,_digest
+from cadence import NativeAuthority,Receipt,Scope,_digest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'native'))
 from capture_save_artifact import _NBT,exact,field,decode,need,Refused,_finger
 DOMAIN='ORIGINS-RENEWABLE-SAVE-FLUSH-V1'
@@ -87,25 +87,29 @@ def region_scan(raw,name,aliases):
         chunks+=1;count+=len(rows)
     return chunks,count
 class SavedAbsenceAuthority(NativeAuthority):
+    _scope_type=Scope
+    _domain=DOMAIN
+    _manifest=MANIFEST
     def __init__(self,flush_key,snapshot_key,*,delegate=None):
         if any(type(k) is not bytes or len(k)!=32 for k in (flush_key,snapshot_key)) or flush_key==snapshot_key:raise ValueError('two independent save authority keys required')
         if delegate is not None and not isinstance(delegate,NativeAuthority):raise ValueError('wrong delegate')
         self._flush=flush_key;self._snapshot=snapshot_key;self._delegate=delegate
     def review(self,kind,scope,expected,opaque):
         if kind!=KIND:return self._delegate.review(kind,scope,expected,opaque) if self._delegate else None
+        if type(scope) is not self._scope_type:return None
         try:return self._verify(scope,expected,opaque)
         except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError,zlib.error,struct.error):return None
     def _verify(self,scope,e,x):
         need(type(x) is SnapshotInput and e['reason']=='NATIVE_PVW_DEFEAT','wrong opaque save or terminal type')
         need(type(x.manifest) is bytes and 0<len(x.manifest)<2_000_000 and type(x.tag) is bytes and hmac.compare_digest(hmac.digest(self._snapshot,x.manifest,'sha256'),x.tag),'wrong independent snapshot seal')
         m=json.loads(x.manifest);need(canonical(m)==x.manifest and set(m)=={'schema','scope','flush','fields','levelSha256','entityRegions'},'wrong snapshot manifest')
-        need(m['schema']==MANIFEST and m['scope']==scope.fields() and hex64(m['levelSha256']),'wrong exact export scope')
+        need(m['schema']==self._manifest and m['scope']==scope.fields() and hex64(m['levelSha256']),'wrong exact export scope')
         f=m['fields'];need(set(f)=={'slot','generation','entity','pokemon','terminal_serial','terminal_tick','reason','saved_tick','boot'},'wrong flush fields')
         for name in ('slot','generation','entity','pokemon','terminal_serial','reason','saved_tick'):need(f[name]==e[name],'wrong terminal/flush identity')
         need(all(hex32(f[n]) for n in ('entity','pokemon','boot')) and hex64(f['terminal_serial']) and type(f['terminal_tick']) is int and type(f['saved_tick']) is int and 0<=f['terminal_tick']<f['saved_tick']<=e['now'],'wrong flush clock')
         need(f['boot'] not in (m['scope']['deployment'],m['scope']['world']),'invalid boot alias')
-        ctx=_digest(['NATIVE_SAVE_FLUSH',scope.fields(),f]);serial=sha256((DOMAIN+'\x00'+ctx).encode()).hexdigest()
-        body='\t'.join((DOMAIN,serial,ctx,str(f['saved_tick']))).encode()
+        ctx=_digest(['NATIVE_SAVE_FLUSH',scope.fields(),f]);serial=sha256((self._domain+'\x00'+ctx).encode()).hexdigest()
+        body='\t'.join((self._domain,serial,ctx,str(f['saved_tick']))).encode()
         need(type(x.flush) is bytes and hmac.compare_digest(body+b'\t'+hmac.digest(self._flush,body,'sha256').hex().encode()+b'\n',x.flush) and m['flush']==serial,'wrong actual native flush receipt')
         root=x.root;need(type(root) is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'wrong canonical snapshot root')
         before=root.stat();need(stat.S_ISDIR(before.st_mode) and stat.S_IMODE(before.st_mode)==0o700 and before.st_uid==os.geteuid(),'private snapshot root required')
@@ -120,4 +124,4 @@ class SavedAbsenceAuthority(NativeAuthority):
         need(total>0 and roster(root)==files and _finger(before)==_finger(root.stat()),'empty or changed export')
         # One immutable receipt per independently sealed snapshot/actual flush/context.
         context=_digest([KIND,scope.fields(),dict(e)])
-        return Receipt(sha256((MANIFEST+'\x00'+serial+'\x00'+sha256(x.manifest).hexdigest()+'\x00'+context).encode()).hexdigest(),context)
+        return Receipt(sha256((self._manifest+'\x00'+serial+'\x00'+sha256(x.manifest).hexdigest()+'\x00'+context).encode()).hexdigest(),context)

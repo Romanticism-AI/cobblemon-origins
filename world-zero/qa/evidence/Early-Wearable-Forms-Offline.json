@@ -1,0 +1,728 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "325ad71ec579f57674230e07674700ef9b4527f1ffbd95e8ef2c358329f238ba",
+  "items": [
+    {
+      "family": "F020",
+      "name": "Floebraid Mantle",
+      "reason": "Thin salt-blue cloth mantle with unequal shoulder drape, folded-back hood and tied visible linen cords carrying two stone weights, not a literal animal or generic chestplate.",
+      "physicalComponents": [
+        29
+      ],
+      "apertures": [
+        [
+          8,
+          11.8,
+          7.7
+        ],
+        [
+          8,
+          12.3,
+          8
+        ],
+        [
+          7.4,
+          7,
+          8
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          9.1,
+          7.5,
+          8
+        ],
+        [
+          7,
+          6.5,
+          6.8
+        ],
+        [
+          7,
+          6.5,
+          8
+        ],
+        [
+          7,
+          6.5,
+          9.1
+        ],
+        [
+          7,
+          8,
+          6.8
+        ],
+        [
+          7,
+          8,
+          8
+        ],
+        [
+          7,
+          8,
+          9.1
+        ],
+        [
+          7,
+          9.5,
+          6.8
+        ],
+        [
+          7,
+          9.5,
+          8
+        ],
+        [
+          7,
+          9.5,
+          9.1
+        ],
+        [
+          8,
+          6.5,
+          6.8
+        ],
+        [
+          8,
+          6.5,
+          8
+        ],
+        [
+          8,
+          6.5,
+          9.1
+        ],
+        [
+          8,
+          8,
+          6.8
+        ],
+        [
+          8,
+          8,
+          9.1
+        ],
+        [
+          8,
+          9.5,
+          6.8
+        ],
+        [
+          8,
+          9.5,
+          8
+        ],
+        [
+          8,
+          9.5,
+          9.1
+        ],
+        [
+          9,
+          6.5,
+          6.8
+        ],
+        [
+          9,
+          6.5,
+          8
+        ],
+        [
+          9,
+          6.5,
+          9.1
+        ],
+        [
+          9,
+          8,
+          6.8
+        ],
+        [
+          9,
+          8,
+          8
+        ],
+        [
+          9,
+          8,
+          9.1
+        ],
+        [
+          9,
+          9.5,
+          6.8
+        ],
+        [
+          9,
+          9.5,
+          8
+        ],
+        [
+          9,
+          9.5,
+          9.1
+        ]
+      ],
+      "inventoryRGBA": "1345da0f2669f7dd852c372c511034a4eb9c8663cea8e01efee5bc81da698809",
+      "priorSourceSHA256": "710f0f3cb24ed5555507bd6a3d4d3fe06847e5f486ba38f4befd71f4e242583d",
+      "catalogSlotWitness": "Chest",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "88a9b4e590f42cc44bfb770bb24052387e9b229324b19fbaea1c4100843b20de",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 1.62297,
+      "guiScale": 0.96,
+      "javaModel": "assets/origins_early_wearable_form_floebraid_mantle/models/item/form.json",
+      "javaModelSHA256": "7df43421091ee9fb458e18f8c47884ff336f061797da050c9d843700d4517407",
+      "atlasSHA256": "bc21fdc88b5b480fbd2d71e6b7ee1ea5ef6f1779ef5e21e7b2a6e3794ca5b2f9",
+      "cuboids": 29,
+      "faces": 174
+    },
+    {
+      "family": "F025",
+      "name": "Roundwood Harness",
+      "reason": "Rounded open protective stave shell, two continuous blue bindings and distinct over-shoulder suspension straps; actual hollow torso, no bucket or animal disguise.",
+      "physicalComponents": [
+        42
+      ],
+      "apertures": [
+        [
+          8,
+          12.2,
+          7.5
+        ],
+        [
+          8,
+          8,
+          8
+        ],
+        [
+          6.8,
+          7.7,
+          8
+        ],
+        [
+          9.1,
+          7.7,
+          8
+        ],
+        [
+          8,
+          5.4,
+          8
+        ],
+        [
+          5.5,
+          5.5,
+          6.7
+        ],
+        [
+          5.5,
+          5.5,
+          8
+        ],
+        [
+          5.5,
+          5.5,
+          9.3
+        ],
+        [
+          5.5,
+          8,
+          6.7
+        ],
+        [
+          5.5,
+          8,
+          8
+        ],
+        [
+          5.5,
+          8,
+          9.3
+        ],
+        [
+          5.5,
+          10.5,
+          6.7
+        ],
+        [
+          5.5,
+          10.5,
+          8
+        ],
+        [
+          5.5,
+          10.5,
+          9.3
+        ],
+        [
+          8,
+          5.5,
+          6.7
+        ],
+        [
+          8,
+          5.5,
+          8
+        ],
+        [
+          8,
+          5.5,
+          9.3
+        ],
+        [
+          8,
+          8,
+          6.7
+        ],
+        [
+          8,
+          8,
+          9.3
+        ],
+        [
+          8,
+          10.5,
+          6.7
+        ],
+        [
+          8,
+          10.5,
+          8
+        ],
+        [
+          8,
+          10.5,
+          9.3
+        ],
+        [
+          10.5,
+          5.5,
+          6.7
+        ],
+        [
+          10.5,
+          5.5,
+          8
+        ],
+        [
+          10.5,
+          5.5,
+          9.3
+        ],
+        [
+          10.5,
+          8,
+          6.7
+        ],
+        [
+          10.5,
+          8,
+          8
+        ],
+        [
+          10.5,
+          8,
+          9.3
+        ],
+        [
+          10.5,
+          10.5,
+          6.7
+        ],
+        [
+          10.5,
+          10.5,
+          8
+        ],
+        [
+          10.5,
+          10.5,
+          9.3
+        ]
+      ],
+      "inventoryRGBA": "5dc8e0c75bae1cedecff0547cc5273e841a78505e8cb685842f719199ca9820c",
+      "priorSourceSHA256": "503ecb13514ac0399fbb904a3c1864925efed9dfc8def1d333b9fcb2c41be44b",
+      "catalogSlotWitness": "Chest",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "55ae1b708a2fd5734a4619e8f860e97741fac214b1524ea9a8ea6abfa84e7a84",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 2.80403,
+      "guiScale": 0.96,
+      "javaModel": "assets/origins_early_wearable_form_roundwood_harness/models/item/form.json",
+      "javaModelSHA256": "373dbc8551a9bdfb89025fa6ace93e4ccabefb07af294c46271a55799348633d",
+      "atlasSHA256": "b003b852a7b5154421b6cd91865134cd52c6eaf4759052c0fa4438a28c03c5df",
+      "cuboids": 42,
+      "faces": 252
+    },
+    {
+      "family": "F050",
+      "name": "Sparkwell Cap",
+      "reason": "Low waxed brown cap with short soft leather visor, two genuine raised cream ceramic pads visibly connected by black thread; hollow head opening, no literal Pichu ears.",
+      "physicalComponents": [
+        27
+      ],
+      "apertures": [
+        [
+          8,
+          8.7,
+          8
+        ],
+        [
+          6,
+          8.9,
+          8
+        ],
+        [
+          10,
+          8.9,
+          8
+        ],
+        [
+          8,
+          10,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          6.1
+        ],
+        [
+          5.4,
+          8.6,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          9.9
+        ],
+        [
+          5.4,
+          9.3,
+          6.1
+        ],
+        [
+          5.4,
+          9.3,
+          8
+        ],
+        [
+          5.4,
+          9.3,
+          9.9
+        ],
+        [
+          5.4,
+          10.0,
+          6.1
+        ],
+        [
+          5.4,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          10.0,
+          9.9
+        ],
+        [
+          8,
+          8.6,
+          6.1
+        ],
+        [
+          8,
+          8.6,
+          8
+        ],
+        [
+          8,
+          8.6,
+          9.9
+        ],
+        [
+          8,
+          9.3,
+          6.1
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          8,
+          9.3,
+          9.9
+        ],
+        [
+          8,
+          10.0,
+          6.1
+        ],
+        [
+          8,
+          10.0,
+          9.9
+        ],
+        [
+          10.6,
+          8.6,
+          6.1
+        ],
+        [
+          10.6,
+          8.6,
+          8
+        ],
+        [
+          10.6,
+          8.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.3,
+          6.1
+        ],
+        [
+          10.6,
+          9.3,
+          8
+        ],
+        [
+          10.6,
+          9.3,
+          9.9
+        ],
+        [
+          10.6,
+          10.0,
+          6.1
+        ],
+        [
+          10.6,
+          10.0,
+          8
+        ],
+        [
+          10.6,
+          10.0,
+          9.9
+        ]
+      ],
+      "inventoryRGBA": "69a65e776d278d3af75639b4f20cf61ab84af091070166ead49284b96da87982",
+      "priorSourceSHA256": "e2866d2c7f4c7e0b5017bb54f861f64fe749ba73325e53f517211989169cdc1b",
+      "catalogSlotWitness": "Head",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "3c8e455dae97d6ea3e78d9bf94176535f73709e61b8b48f66db7f1fc983bfbf6",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 2.30104,
+      "guiScale": 1.02,
+      "javaModel": "assets/origins_early_wearable_form_sparkwell_cap/models/item/form.json",
+      "javaModelSHA256": "cbbb89fb31abadc571f11cde5ef1ba929b56f82f96da0e3e96941638ad354602",
+      "atlasSHA256": "c1d9b5ad0dd29cb5763a27da3734c505ba1b16602b7722b6d1fb88f0d1b1c7a3",
+      "cuboids": 27,
+      "faces": 162
+    },
+    {
+      "family": "F052",
+      "name": "Briar Crest",
+      "reason": "Low slate leather brow protector with clear face opening, white viewing rim and one square blue side feather; no hat bill or literal bird disguise, distinct from Sparkwell cap.",
+      "physicalComponents": [
+        22
+      ],
+      "apertures": [
+        [
+          8,
+          8.75,
+          8
+        ],
+        [
+          6.5,
+          9.3,
+          8
+        ],
+        [
+          9.5,
+          9.3,
+          8
+        ],
+        [
+          8,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          6.1
+        ],
+        [
+          5.4,
+          8.6,
+          8
+        ],
+        [
+          5.4,
+          8.6,
+          9.9
+        ],
+        [
+          5.4,
+          9.3,
+          6.1
+        ],
+        [
+          5.4,
+          9.3,
+          8
+        ],
+        [
+          5.4,
+          9.3,
+          9.9
+        ],
+        [
+          5.4,
+          10.0,
+          6.1
+        ],
+        [
+          5.4,
+          10.0,
+          8
+        ],
+        [
+          5.4,
+          10.0,
+          9.9
+        ],
+        [
+          8,
+          8.6,
+          6.1
+        ],
+        [
+          8,
+          8.6,
+          8
+        ],
+        [
+          8,
+          8.6,
+          9.9
+        ],
+        [
+          8,
+          9.3,
+          6.1
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          8,
+          9.3,
+          9.9
+        ],
+        [
+          8,
+          10.0,
+          6.1
+        ],
+        [
+          8,
+          10.0,
+          9.9
+        ],
+        [
+          10.6,
+          8.6,
+          6.1
+        ],
+        [
+          10.6,
+          8.6,
+          8
+        ],
+        [
+          10.6,
+          8.6,
+          9.9
+        ],
+        [
+          10.6,
+          9.3,
+          6.1
+        ],
+        [
+          10.6,
+          9.3,
+          8
+        ],
+        [
+          10.6,
+          9.3,
+          9.9
+        ],
+        [
+          10.6,
+          10.0,
+          6.1
+        ],
+        [
+          10.6,
+          10.0,
+          8
+        ],
+        [
+          10.6,
+          10.0,
+          9.9
+        ]
+      ],
+      "inventoryRGBA": "188639ac876a3a438c36aa4a672ae1ad6186554d63add1c8d9781bd02ba441e5",
+      "priorSourceSHA256": "e1f61678246a2a7ed09c667612de0b5b8d04d3ac2f109fd4fb8d9b7b341ec0dc",
+      "catalogSlotWitness": "Head",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "2729ab9c9e7310abe1b384b226a212df50b24ab2dea2eeb70052b3b27ac188d4",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 1.18131,
+      "guiScale": 1.03,
+      "javaModel": "assets/origins_early_wearable_form_briar_crest/models/item/form.json",
+      "javaModelSHA256": "6ed99dc7f0625b4755d11870e648d67c0fb50e5ac8b0b9a3d7ce43d6d7d6a26b",
+      "atlasSHA256": "8bb0e9821a9353988c040105e57ab317ba9774d5dbf21887c8ec65d6b3cfd852",
+      "cuboids": 22,
+      "faces": 132
+    }
+  ],
+  "actualRenderReview": {
+    "stockFreeBoardSHA256": "18fb2779abd77def25a3e579e7ca85aac44589c3a842fbcdf60223e5dc1cb914",
+    "privateStockScaleSHA256": "3effe6f31037e53a5086e1c22a30a372ce5e571fb48a3b9c5bbf65d51e75e567",
+    "scope": "Actual Blender Cycles front/rear/declared GUI model display. Native worn armor was not rendered or verified. Private stock item sprite references separate.",
+    "visualApproval": false,
+    "notes": [
+      "Floebraid Mantle old tiny oblique blue sprite; new native32 full mantle silhouette, folded hood/uneven drapes/cords and stone weights. Cloth still visibly cuboid in model, visual hold.",
+      "Roundwood Harness prior basket-like sprite; new stave harness shows two continuous blue bindings and front/rear suspension straps with hollow torso.",
+      "Sparkwell Cap distinct low waxed bronze leather cap, two cream ceramic pads connected by dark cord, short curved brim. No ears.",
+      "Briar Crest slate protective brow and clear white strip, one square blue side feather and hollow head aperture, no beak/animal silhouette.",
+      "F017 F028 F033 prior actual existing 3D pair renders inspected and retained, not falsely counting new models as upgrades."
+    ]
+  }
+}

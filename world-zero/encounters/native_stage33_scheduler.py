@@ -1,0 +1,281 @@
+"""Explicit stage-33 non-fixture canonical scheduler ingress, no native host or signing keys.
+
+Only independently signed deployment and native event envelopes can invoke the
+existing durable canonical reducer. The normal Scheduler public fixture methods
+remain unavailable, and this database cannot adopt a historical/fixture run.
+"""
+from contextlib import contextmanager
+from hashlib import sha256
+import hmac,json,re,sqlite3,uuid,stat
+from pathlib import Path
+from scheduler import Scheduler,Participant,Proof,PHASES,SOURCES,milestone_links
+
+STAGE='591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a'
+GEOMETRY='cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e'
+PACKSET='8b2f669ed24847a8bbca32e5d37cd5e191d4d395d93bd3f30924416450839873'
+WORLD='minecraft:overworld'
+POLICY='1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296'
+CATALOG='6b4f6395a400cf650397dd26dbed25a3bc9ea84b00364ddb4da9d8b54461cf34'
+DEPLOYMENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-DEPLOYMENT-V1'
+EVENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1'
+MILESTONE_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-MILESTONE-V1'
+PURPOSE={'admit':'admission','prepare':'survey','test':'survey','combine':'survey','bind':'binding','guardian':'guardian','egg':'egg','return':'return'}
+FAMILY={'admission','survey','binding','guardian','egg','return'}
+REALMS={'articuno':'Articuno','zapdos':'Zapdos','moltres':'Moltres'}
+SCHEMA="""
+CREATE TABLE IF NOT EXISTS native33_scope(singleton INTEGER PRIMARY KEY CHECK(singleton=1),scope BLOB NOT NULL,approval BLOB NOT NULL,mac TEXT NOT NULL,key_pin TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS native33_approvals(digest TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,key_pin TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS native33_runs(run TEXT PRIMARY KEY,admission_event TEXT NOT NULL UNIQUE,scope_digest TEXT NOT NULL,roster BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS native33_binding(run TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE,guardian_entity TEXT NOT NULL UNIQUE,guardian_pokemon TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_proof_burn(proof_sha TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_events(event TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL,proof_id TEXT UNIQUE,purpose TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,approval_digest TEXT NOT NULL);
+"""
+def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
+def digest(v):return sha256(v).hexdigest()
+def need(ok,why):
+    if not ok:raise ValueError(why)
+def hexid(v):
+    need(isinstance(v,str) and re.fullmatch('[0-9a-f]{32}',v) is not None and int(v,16)>0,'canonical nonzero UUID hex required')
+    return v
+def native_id(v):return str(uuid.UUID(hex=hexid(v)))
+def hashid(v):
+    need(isinstance(v,str) and re.fullmatch('[0-9a-f]{64}',v) is not None,'canonical SHA256 required')
+    return v
+def ticks(v):
+    need(type(v) is int and 0<=v<=2**31-1,'canonical saved time range required');return v
+def signed(raw,mac,key,domain):
+    need(isinstance(raw,bytes) and 0<len(raw)<=32768 and isinstance(key,bytes) and len(key)>=32 and isinstance(mac,str) and re.fullmatch('[0-9a-f]{64}',mac) is not None and hmac.compare_digest(hmac.digest(key,raw,'sha256').hex(),mac),'invalid independent authority signature')
+    v=json.loads(raw)
+    need(isinstance(v,list) and len(v)==2 and v[0]==domain and isinstance(v[1],dict) and canonical(v)==raw,'noncanonical signed envelope')
+    return v[1]
+def scope_checked(s):
+    need(isinstance(s,dict) and set(s)=={'deployment','world','archive','policy','stage','packset'},'exact deployment namespace required')
+    hexid(s['deployment']);hexid(s['world']);need(s['deployment']!=s['world'],'deployment/world alias')
+    need(s['archive']==GEOMETRY and s['stage']==STAGE and s['packset']==PACKSET,'wrong Stage33 geometry/packset')
+    need(s['policy']==POLICY,'wrong exact regional policy');return s
+def profile(v):
+    need(isinstance(v,dict) and set(v)=={'actor','session','realm','level','profileProofSha'} and v['realm'] in REALMS and type(v['level']) is int and 1<=v['level']<=10,'exact native profile required')
+    hexid(v['actor']);hexid(v['session']);hashid(v['profileProofSha']);need(v['actor']!=v['session'],'actor/session alias');return v
+
+class NativeStage33Scheduler(Scheduler):
+    def __init__(self,path,catalog,approval,mac,deployment_key,independent_pin,event_keys,now,*,explicit=False):
+        need(explicit is True,'explicit independent native ingress required')
+        ticks(now);hashid(independent_pin)
+        need(isinstance(deployment_key,bytes) and len(deployment_key)>=32 and digest(deployment_key)==independent_pin,'exact deployment key pin')
+        a=signed(approval,mac,deployment_key,DEPLOYMENT_DOMAIN)
+        need(set(a)=={'scope','keys','issued','expires','review','catalogSha','installationProofSha','nativeHostProofSha'} and a['review']=='explicit-native-stage33-canonical-scheduler-no-reward','exact explicit deployment approval required')
+        s=scope_checked(a['scope']);need(a['catalogSha']==CATALOG==digest(canonical(catalog)),'exact canonical catalog mismatch')
+        hashid(a['installationProofSha']);hashid(a['nativeHostProofSha']);need(a['installationProofSha']!=a['nativeHostProofSha'],'independent installed-world/native-host provenance required')
+        need(ticks(a['issued'])<=now<ticks(a['expires']) and a['expires']-a['issued']<=1440000,'deployment expired or excessive')
+        need(isinstance(event_keys,dict) and set(event_keys)==FAMILY and isinstance(a['keys'],dict) and set(a['keys'])==FAMILY,'exact disjoint native authority purposes')
+        for k,v in event_keys.items():need(isinstance(v,bytes) and len(v)>=32 and digest(v)==hashid(a['keys'][k]),'wrong event key pin')
+        need(len(set(a['keys'].values())|{independent_pin})==len(FAMILY)+1,'cross-purpose authority key alias')
+        path=Path(path).absolute();previous=None
+        need(path.parent==path.parent.resolve(strict=True) and stat.S_IMODE(path.parent.stat().st_mode)==0o700,'canonical private native database directory required')
+        # Refuse any existing historical/fixture content before Scheduler can
+        # initialize or migrate it. A separate path/metadata domain is mandatory.
+        if path.exists():
+            need(path.is_file() and path==path.resolve(strict=True),'canonical separate native database')
+            db=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)
+            try:
+                tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                if tables:
+                    need({'native33_scope','native33_approvals','native33_events','native33_runs','native33_binding','native33_proof_burn'}<=tables,'refusing historical or fixture database')
+                    row=db.execute('SELECT scope,approval,mac,key_pin FROM native33_scope WHERE singleton=1').fetchone()
+                    need(row is not None and row[0]==canonical(s) and row[3]==independent_pin,'different native deployment scope')
+                    if row[1:3]!=(approval,mac):
+                        old=signed(row[1],row[2],deployment_key,DEPLOYMENT_DOMAIN)
+                        need(old['scope']==s and old['keys']==a['keys'] and old['issued']<a['issued'] and old['expires']<a['expires'],'native deployment renewal must be same scope/keys and monotonic')
+                        previous=row
+            finally:db.close()
+        self._inside_ingress=False
+        self.scope=dict(s);self.approval=approval;self.approval_mac=mac;self.deployment_key=bytes(deployment_key);self.pin=independent_pin
+        self.event_keys={k:bytes(v) for k,v in event_keys.items()};self.approved=a
+        super().__init__(path,catalog,fixture=False)
+        self.db.executescript(SCHEMA)
+        with self.db:
+            self._begin()
+            current=(canonical(s),approval,mac,independent_pin)
+            if previous is not None:
+                need(self.db.execute('SELECT scope,approval,mac,key_pin FROM native33_scope WHERE singleton=1').fetchone()==previous,'native deployment changed during renewal')
+                need(self.db.execute('SELECT raw,mac,key_pin FROM native33_approvals WHERE digest=?',(digest(previous[1]),)).fetchone()==previous[1:],'lost prior native deployment receipt')
+                self.db.execute('UPDATE native33_scope SET approval=?,mac=? WHERE singleton=1',(approval,mac))
+            else:self.db.execute('INSERT OR IGNORE INTO native33_scope VALUES(1,?,?,?,?)',current)
+            self.db.execute('INSERT OR IGNORE INTO native33_approvals VALUES(?,?,?,?)',(digest(approval),approval,mac,independent_pin))
+            need(self.db.execute('SELECT raw,mac,key_pin FROM native33_approvals WHERE digest=?',(digest(approval),)).fetchone()==current[1:],'native deployment receipt conflict')
+            need(self.db.execute('SELECT scope,approval,mac,key_pin FROM native33_scope WHERE singleton=1').fetchone()==(canonical(s),approval,mac,independent_pin),'wrong native deployment database')
+            need(not self.db.execute('SELECT 1 FROM runs r LEFT JOIN native33_runs n ON n.run=r.id WHERE n.run IS NULL LIMIT 1').fetchone(),'historical run refused')
+    def _gate(self):
+        if not self._inside_ingress:raise PermissionError('only verified native stage33 ingress may invoke canonical reducer')
+    @contextmanager
+    def _verified_transaction(self):
+        need(not self._inside_ingress and not self.db.in_transaction,'exclusive native ingress transaction')
+        with self.db:
+            self._begin();self._inside_ingress=True
+            try:yield
+            finally:self._inside_ingress=False
+    def _deployment(self,now):
+        a=signed(self.approval,self.approval_mac,self.deployment_key,DEPLOYMENT_DOMAIN)
+        return a==self.approved and a['issued']<=ticks(now)<a['expires'] and self.db.execute('SELECT scope,approval,mac,key_pin FROM native33_scope WHERE singleton=1').fetchone()==(canonical(self.scope),self.approval,self.approval_mac,self.pin) and self._approved_at(digest(self.approval),now)
+    def _approved_at(self,approval_digest,t):
+        try:
+            r=self.db.execute('SELECT raw,mac,key_pin FROM native33_approvals WHERE digest=?',(approval_digest,)).fetchone()
+            if not r or r[2]!=self.pin or digest(r[0])!=approval_digest:return False
+            a=signed(r[0],r[1],self.deployment_key,DEPLOYMENT_DOMAIN)
+            return a['scope']==self.scope and a['keys']==self.approved['keys'] and a['catalogSha']==CATALOG and a['review']=='explicit-native-stage33-canonical-scheduler-no-reward' and hashid(a['installationProofSha'])!=hashid(a['nativeHostProofSha']) and a['issued']<=t<a['expires']
+        except (ValueError,KeyError,TypeError):return False
+    def _parse(self,raw,mac,purpose,now,*,historical=False,approval_digest=None):
+        need(purpose in FAMILY,'unknown native authority purpose')
+        v=signed(raw,mac,self.event_keys[purpose],EVENT_DOMAIN)
+        need(set(v)=={'scope','kind','run','event','actor','session','observed','payload','nativeProofSha'} and v['scope']==self.scope and PURPOSE.get(v['kind'])==purpose,'wrong signed native event scope')
+        for k in ('run','event','actor','session'):hexid(v[k])
+        need(len({v[k] for k in ('run','event','actor','session')})==4,'native authority identity alias')
+        hashid(v['nativeProofSha']);t=ticks(v['observed'])
+        need(t<=ticks(now)<self.approved['expires'],'future or expired native event')
+        if historical:
+            if approval_digest is not None:need(self._approved_at(approval_digest,t),'missing original deployment approval')
+        else:need(self.approved['issued']<=t and now-t<=40,'late or stale new native event')
+        need(isinstance(v['payload'],dict),'exact native event payload required')
+        return v
+    def _roster(self,run,now):
+        row=self.db.execute('SELECT roster,scope_digest,admission_event FROM native33_runs WHERE run=?',(run,)).fetchone()
+        if not row or row[1]!=digest(canonical(self.scope)):return None
+        retained=self.db.execute("SELECT raw,mac,digest,approval_digest FROM native33_events WHERE event=? AND run=? AND kind='admit' AND purpose='admission'",(row[2],run)).fetchone()
+        if retained is None or digest(retained[0])!=retained[2]:return None
+        try:
+            a=self._parse(retained[0],retained[1],'admission',now,historical=True,approval_digest=retained[3])
+            v=json.loads(row[0])
+            return v if isinstance(v,list) and canonical(v)==row[0] and a['payload']['roster']==v and a['run']==run and a['event']==row[2] else None
+        except (ValueError,KeyError,TypeError):return None
+    def _participant(self,v,roster):
+        p=next((p for p in roster if p['actor']==v['actor']),None)
+        return p is not None and p['session']==v['session']
+    def _proof_from_event(self,v,roster):
+        kind=v['kind'];actor=native_id(v['actor']);run=v['run'];t=v['observed'];p=v['payload'];members=tuple(native_id(x['actor']) for x in roster)
+        if kind in ('prepare','test','combine'):
+            return Proof('native33:'+v['event'],run,actor,kind,SOURCES[PHASES.index(kind)],t)
+        if kind=='guardian':
+            return Proof('cobblemon:'+native_id(p['battle']),run,actor,'guardian','native-victory',t,native_id(p['guardianEntity']),members)
+        if kind=='egg':return Proof('native33:'+v['event'],run,actor,'egg','server-ritual',t,participants=members)
+        if kind=='return':return Proof('native33:'+v['event'],run,actor,'return','server-spatial',t)
+        raise ValueError('not a reducer proof event')
+    def _record_event(self,v,raw,mac,purpose,proof_id,result):
+        self.db.execute('INSERT INTO native33_proof_burn VALUES(?,?)',(v['nativeProofSha'],v['event']))
+        self.db.execute('INSERT INTO native33_events VALUES(?,?,?,?,?,?,?,?,?,?)',(v['event'],v['run'],v['kind'],proof_id,purpose,raw,mac,digest(raw),result,digest(self.approval)))
+    def ingest(self,raw,mac,purpose,now):
+        try:
+            with self._verified_transaction():
+                need(self._deployment(now),'expired or changed deployment approval')
+                v=self._parse(raw,mac,purpose,now,historical=True);run=v['run'];payload=v['payload'];kind=v['kind'];t=v['observed']
+                existing=self.db.execute('SELECT run,kind,purpose,raw,mac,digest,result,proof_id,approval_digest FROM native33_events WHERE event=?',(v['event'],)).fetchone()
+                if existing:
+                    need(existing[:6]==(run,kind,purpose,raw,mac,digest(raw)) and self._approved_at(existing[8],t) and self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone()==(v['event'],),'native event or approval conflict')
+                    if existing[7] is not None:
+                        roster=self._roster(run,now);need(roster is not None,'lost original native roster')
+                        proof=self._proof_from_event(v,roster)
+                        need(proof.event_id==existing[7] and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(existing[7],)).fetchone()==(run,digest(repr(proof).encode())),'lost or changed native scheduler proof')
+                    elif kind=='admit':need(self._roster(run,now) is not None,'lost original native admission')
+                    elif kind=='bind':need(self.db.execute('SELECT event,guardian_entity,guardian_pokemon FROM native33_binding WHERE run=?',(run,)).fetchone()==(v['event'],native_id(payload['guardianEntity']),native_id(payload['guardianPokemon'])),'lost original native binding')
+                    return 'repeat'
+                need(self.approved['issued']<=t and now-t<=40,'expired new native event')
+                need(not self.db.execute('SELECT 1 FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone(),'native proof already consumed')
+                self._expire(WORLD,now,run=run)
+                if kind=='admit':
+                    need(set(payload)=={'dungeon','roster','expires'} and isinstance(payload['roster'],list) and len(payload['roster']) in (1,2),'exact original roster/admission required')
+                    roster=[profile(x) for x in payload['roster']];members=[x['actor'] for x in roster]
+                    all_seats=members+[x['session'] for x in roster]
+                    need(len({x['profileProofSha'] for x in roster})==len(roster),'aliased native profile provenance')
+                    need(len(set(all_seats+[run,v['event'],self.scope['world'],self.scope['deployment']]))==len(all_seats)+4 and self._participant(v,roster),'duplicate original seat or session mismatch')
+                    need(t<ticks(payload['expires'])<=min(t+12000,self.approved['expires']),'bad canonical run expiry')
+                    dungeon=payload['dungeon'];need(dungeon in self.entries,'unknown canonical milestone')
+                    if self.entries[dungeon]['level']==10:need(len(roster)==2,'capstones require both original actors')
+                    previous=self.entries[dungeon]['admission']['previousMilestone']
+                    if previous is not None:
+                        for p in roster:need(self._lineage(p['actor'],previous,now) is not None,'missing independently native prerequisite')
+                    self._expire(WORLD,now)
+                    self._open_locked(dungeon,WORLD,[Participant(native_id(x['actor']),x['level'],x['realm']) for x in roster],t,payload['expires'],run_id=run)
+                    if len(roster)==2:self.db.execute('INSERT INTO strict_party_attempts VALUES(?,2)',(run,))
+                    self.db.execute('INSERT INTO native33_runs VALUES(?,?,?,?)',(run,v['event'],digest(canonical(self.scope)),canonical(roster)))
+                    self._record_event(v,raw,mac,purpose,None,'native-admitted');return 'native-admitted'
+                roster=self._roster(run,now);need(roster is not None and self._participant(v,roster),'original actor/session not retained')
+                state=self.db.execute('SELECT dungeon,stage,status,world,native_entity,started,observed,expires,native_bound_at,native_bound_size FROM runs WHERE id=?',(run,)).fetchone()
+                need(state is not None and state[2]=='running' and state[3]==WORLD and state[5]<=t<=now<state[7] and self._strict_viable(run),'canonical run not current')
+                need(t>=state[6] or kind=='return','nonmonotonic native phase')
+                original=[x['actor'] for x in roster];actor=native_id(v['actor']);members=tuple(native_id(x) for x in original)
+                if kind=='bind':
+                    need(set(payload)=={'guardianEntity','guardianPokemon'} and state[1]==3 and state[4] is None,'wrong original guardian binding phase')
+                    ge,gp=(native_id(payload[k]) for k in ('guardianEntity','guardianPokemon'))
+                    need(ge!=gp and not {ge,gp}&{native_id(x) for x in original+[p['session'] for p in roster]+[run,v['event'],self.scope['deployment'],self.scope['world']]},'aliased native guardian specimen')
+                    need(self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()==(len(members),),'original roster no longer present')
+                    self.db.execute('INSERT INTO native33_binding VALUES(?,?,?,?)',(run,v['event'],ge,gp))
+                    self.db.execute('UPDATE runs SET native_entity=?,native_bound_at=?,native_bound_size=? WHERE id=?',(ge,t,len(members),run))
+                    self._record_event(v,raw,mac,purpose,None,'native-bound');return 'native-bound'
+                if kind in ('prepare','test','combine'):
+                    need(set(payload)=={'participants'} and payload['participants']==original,'native survey original witnesses required')
+                    event='native33:'+v['event'];proof=Proof(event,run,actor,kind,SOURCES[PHASES.index(kind)],t)
+                elif kind=='guardian':
+                    need(set(payload)=={'guardianEntity','guardianPokemon','battle','participants','directContributionProofSha'} and payload['participants']==original,'exact original native guardian participants required')
+                    hashid(payload['directContributionProofSha'])
+                    ge,gp=(native_id(payload[k]) for k in ('guardianEntity','guardianPokemon'))
+                    need(self.db.execute('SELECT guardian_entity,guardian_pokemon FROM native33_binding WHERE run=?',(run,)).fetchone()==(ge,gp) and state[4]==ge and state[8] is not None and state[8]<=t and state[9]==len(members),'wrong exact native guardian binding')
+                    battle=native_id(payload['battle']);need(battle not in {ge,gp,*members,*[native_id(x['session']) for x in roster],native_id(run),native_id(v['event']),native_id(self.scope['deployment']),native_id(self.scope['world'])},'aliased battle')
+                    event='cobblemon:'+battle;proof=Proof(event,run,actor,'guardian','native-victory',t,ge,members)
+                elif kind=='egg':
+                    need(set(payload)=={'participants'} and payload['participants']==original and len(members)==2 and self.entries[state[0]]['egg'],'capstone original ritual required')
+                    event='native33:'+v['event'];proof=Proof(event,run,actor,'egg','server-ritual',t,participants=members)
+                elif kind=='return':
+                    need(set(payload)=={'participant'} and payload['participant']==v['actor'],'independent original return only')
+                    event='native33:'+v['event'];proof=Proof(event,run,actor,'return','server-spatial',t)
+                else:raise ValueError('unknown canonical phase')
+                result=self._record_locked(proof,WORLD,now)
+                need(result in ('advanced','return-witnessed','complete'),'canonical reducer rejected or conflicting event')
+                self._record_event(v,raw,mac,purpose,event,result);return result
+        except (ValueError,KeyError,TypeError,PermissionError,sqlite3.IntegrityError,sqlite3.OperationalError):return 'rejected'
+    def _lineage(self,actor,dungeon,now):
+        """Verified retained native event digest + canonical committed milestone."""
+        player=native_id(actor);e=self.entries.get(dungeon)
+        if not e:return None
+        row=self.db.execute('SELECT c.run,c.native_victory,c.return_event,c.completed_at FROM milestone_clears c WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? AND EXISTS(SELECT 1 '+milestone_links(e['egg'])+')',(WORLD,dungeon,player,now)).fetchone()
+        if not row:return None
+        run,victory,returned,completed=row;roster=self._roster(run,now)
+        if not roster or actor not in {p['actor'] for p in roster}:return None
+        events=self.db.execute('SELECT event,kind,proof_id,purpose,raw,mac,digest,result,approval_digest FROM native33_events WHERE run=? ORDER BY rowid',(run,)).fetchall()
+        seen={};hashes=[]
+        try:
+            for identifier,kind,proof_id,purpose,raw,mac,stored,result,approval_digest in events:
+                v=self._parse(raw,mac,purpose,now,historical=True,approval_digest=approval_digest)
+                need(v['run']==run and v['event']==identifier and v['kind']==kind and digest(raw)==stored and self._participant(v,roster) and self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone()==(identifier,),'damaged native event provenance')
+                if proof_id:
+                    proofrow=self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(proof_id,)).fetchone()
+                    proof=self._proof_from_event(v,roster)
+                    need(proof.event_id==proof_id and proofrow==(run,digest(repr(proof).encode())),'missing or changed canonical reducer proof')
+                    hashes.append((identifier,kind,stored,approval_digest,proof_id,proofrow[1]))
+                else:hashes.append((identifier,kind,stored,approval_digest))
+                seen.setdefault(kind,[]).append((proof_id,v))
+            need(all(len(seen.get(k,[]))==1 for k in ('admit','prepare','test','combine','bind','guardian')),'missing original event chain')
+            need(seen['guardian'][0][0]==victory and any(pid==returned and v['actor']==actor and v['observed']==completed for pid,v in seen.get('return',[])),'wrong native victory/return lineage')
+            need(seen['admit'][0][1]['payload']['roster']==roster and {v['actor'] for _,v in seen.get('return',[])}=={p['actor'] for p in roster} and len(seen.get('return',[]))==len(roster),'changed signed original roster or incomplete returns')
+            b=seen['bind'][0][1];g=seen['guardian'][0][1]
+            need(b['observed']<=g['observed'] and all(b['payload'][k]==g['payload'][k] for k in ('guardianEntity','guardianPokemon')),'changed native binding')
+            return dict(run=run,dungeon=dungeon,completed=completed,events=hashes)
+        except (ValueError,KeyError,TypeError):return None
+    def milestone(self,actor,realm,now):
+        """Read-only snapshot. No character level, profile authority, or regional grant."""
+        if self.db.in_transaction:return None
+        try:
+            self.db.execute('BEGIN')
+            hexid(actor);need(realm in REALMS and self._deployment(now),'wrong milestone scope')
+            sites={e['level']:e['id'] for e in self.entries.values() if e['realm']==realm}
+            first=self._lineage(actor,sites[3],now);second=self._lineage(actor,sites[6],now) if first else None
+            existing={r[0] for r in self.db.execute('SELECT dungeon FROM milestone_clears WHERE world=? AND player=? AND dungeon IN (?,?)',(WORLD,native_id(actor),sites[3],sites[6]))}
+            completed={r[0] for r in self.db.execute("SELECT DISTINCT r.dungeon FROM runs r JOIN roster k ON k.run=r.id WHERE r.world=? AND r.status='complete' AND k.player=? AND k.qualified=1 AND r.dungeon IN (?,?)",(WORLD,native_id(actor),sites[3],sites[6]))}
+            need(completed<=existing and (first is not None)==(sites[3] in existing) and (second is not None)==(sites[6] in existing),'damaged native milestone chain')
+            if second:need(second['completed']>=first['completed'],'nonmonotonic native milestones')
+            level=6 if second else 3 if first else 0
+            lineage=[r for r in (first,second) if r]
+            payload=[MILESTONE_DOMAIN,self.scope,actor,REALMS[realm],level,lineage]
+            return dict(scope=dict(self.scope),actor=actor,realm=REALMS[realm],regionalMilestoneLevel=level,observed=now,
+                        schedulerMilestoneProofSha=digest(canonical(payload)),nativeLineage=lineage)
+        except (ValueError,KeyError,TypeError,sqlite3.Error):return None
+        finally:
+            if self.db.in_transaction:self.db.rollback()

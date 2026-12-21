@@ -1,0 +1,155 @@
+{
+  "schema": "origins/capacity-sibling-analytical-review/1",
+  "geometry": "050782df22c3d157785c9c7565f1fea55e44c08cdedfcc57039760c89f26cb0a",
+  "oldIndependentSlots": 50,
+  "newBeds": [
+    {
+      "slot": "warmlee-charmander-2",
+      "species": "Charmander",
+      "realm": "Moltres",
+      "level": 4,
+      "geometryGroup": "Cinderline Warm Lee Upper Burrows",
+      "modeledCooldownMaxTicks": 1400,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "warmlee-ekans-2",
+      "species": "Ekans",
+      "realm": "Moltres",
+      "level": 4,
+      "geometryGroup": "Cinderline Warm Lee Upper Burrows",
+      "modeledCooldownMaxTicks": 1400,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "warmlee-numel-2",
+      "species": "Numel",
+      "realm": "Moltres",
+      "level": 3,
+      "geometryGroup": "Cinderline Warm Lee Upper Burrows",
+      "modeledCooldownMaxTicks": 1100,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "warmlee-charmander-3",
+      "species": "Charmander",
+      "realm": "Moltres",
+      "level": 4,
+      "geometryGroup": "Cinderline Warm Lee Upper Burrows",
+      "modeledCooldownMaxTicks": 1400,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "fulgar-riolu-2",
+      "species": "Riolu",
+      "realm": "Zapdos",
+      "level": 6,
+      "geometryGroup": "Fulgar Leeward Training Ground",
+      "modeledCooldownMaxTicks": 1450,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "galespine-croagunk-2",
+      "species": "Croagunk",
+      "realm": "Zapdos",
+      "level": 7,
+      "geometryGroup": "Galespine High and Low Pasture",
+      "modeledCooldownMaxTicks": 1600,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "galespine-shinx-2",
+      "species": "Shinx",
+      "realm": "Zapdos",
+      "level": 7,
+      "geometryGroup": "Galespine High and Low Pasture",
+      "modeledCooldownMaxTicks": 1600,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    },
+    {
+      "slot": "galespine-shinx-3",
+      "species": "Shinx",
+      "realm": "Zapdos",
+      "level": 7,
+      "geometryGroup": "Galespine High and Low Pasture",
+      "modeledCooldownMaxTicks": 1600,
+      "proposedAvailabilityWindow": "any",
+      "geometryOnly": true
+    }
+  ],
+  "geometryPotentialSlots": 58,
+  "affected": [
+    {
+      "realm": "Zapdos",
+      "level": 6,
+      "oldEligibleSharedBeds": 3,
+      "newGeometryPotentialBeds": 4,
+      "beforeSharedWinsPerHourModeled": 96.09,
+      "afterSharedWinsPerHourModeled": 126.73,
+      "eightPlayersMinutesBeforeModeled": 29.97,
+      "eightPlayersMinutesAfterModeled": 22.73
+    },
+    {
+      "realm": "Zapdos",
+      "level": 7,
+      "oldEligibleSharedBeds": 2,
+      "newGeometryPotentialBeds": 6,
+      "beforeSharedWinsPerHourModeled": 59.44,
+      "afterSharedWinsPerHourModeled": 176.48,
+      "eightPlayersMinutesBeforeModeled": 56.53,
+      "eightPlayersMinutesAfterModeled": 19.04
+    },
+    {
+      "realm": "Zapdos",
+      "level": 8,
+      "oldEligibleSharedBeds": 3,
+      "newGeometryPotentialBeds": 6,
+      "beforeSharedWinsPerHourModeled": 82.13,
+      "afterSharedWinsPerHourModeled": 168.53,
+      "eightPlayersMinutesBeforeModeled": 46.75,
+      "eightPlayersMinutesAfterModeled": 22.79
+    },
+    {
+      "realm": "Moltres",
+      "level": 3,
+      "oldEligibleSharedBeds": 3,
+      "newGeometryPotentialBeds": 4,
+      "beforeSharedWinsPerHourModeled": 120.25,
+      "afterSharedWinsPerHourModeled": 156.25,
+      "eightPlayersMinutesBeforeModeled": 11.98,
+      "eightPlayersMinutesAfterModeled": 9.22
+    },
+    {
+      "realm": "Moltres",
+      "level": 4,
+      "oldEligibleSharedBeds": 2,
+      "newGeometryPotentialBeds": 6,
+      "beforeSharedWinsPerHourModeled": 66.43,
+      "afterSharedWinsPerHourModeled": 196.34,
+      "eightPlayersMinutesBeforeModeled": 28.9,
+      "eightPlayersMinutesAfterModeled": 9.78
+    },
+    {
+      "realm": "Moltres",
+      "level": 5,
+      "oldEligibleSharedBeds": 4,
+      "newGeometryPotentialBeds": 7,
+      "beforeSharedWinsPerHourModeled": 131.88,
+      "afterSharedWinsPerHourModeled": 225.79,
+      "eightPlayersMinutesBeforeModeled": 18.2,
+      "eightPlayersMinutesAfterModeled": 10.63
+    }
+  ],
+  "modeledOnly": true,
+  "stage33ScopeRepinned": false,
+  "runtimeActivated": false,
+  "nativeObserved": false,
+  "assumptions": "all-day proposed windows, 45 seconds battle and durable retirement (not measured), conservative same-tier max cooldown, no travel, queue or failed battles"
+}

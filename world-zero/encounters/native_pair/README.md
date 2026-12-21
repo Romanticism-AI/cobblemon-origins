@@ -502,3 +502,16 @@ refuses the finite-copy domain, other stage or packset, changed cohort,
 late binding, prior competing proof and any reward policy. The fixture
 can open return, but only independent return proof completes the
 milestone; replay/reopen never repeats progression or creates a reward.
+
+Five more canonically solo-eligible L3/L6 rooms now have a separately
+reviewed stock-solo geometry draft on the exact 31db physical map:
+Moraine, Cinderline, Iceglass, Fulgar and Blackglass. It independently
+reads native Anvil cells, validates a single player/guardian LOS, full
+body and exact dry ±1-step routes to both the combine and actual
+canonical return anchors. The full return paths measure 80, 120, 77,
+17 and 119 edges respectively, with 2,015 total witnesses; Blackglass
+crosses two region files and the authored Iceglass return uses cyan
+terracotta. The native boss proposal and installed Stage31/32 scope
+are **not** approved by this geometry. Iceglass's guardian anchor is
+still a proposal from the previous pair layout, not a canonical
+placement. None of the L10 capstones are admitted as solo.

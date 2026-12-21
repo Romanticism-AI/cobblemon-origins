@@ -96,14 +96,21 @@ CREATE TABLE battles(battle TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEG
  FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
 """
 class RenewablePopulation:
+    # Legacy 14-slot contract remains the default; explicitly reviewed
+    # isolated subclasses select distinct scope, policy and namespace.
+    _scope_type=Scope
+    _policy_reader=staticmethod(candidate_policy)
+    _policy_digest=POLICY_SHA
+    _namespace=NAME
+    _schema_version='renewable-v2'
     def __init__(self,directory,scope,policy_path,authority,*,fresh=False,review=None):
-        require(type(fresh) is bool and isinstance(scope,Scope) and isinstance(authority,NativeAuthority),'bounded trusted scope')
-        self.scope=scope;self.scope_fields=scope.fields();self.policy=candidate_policy(policy_path);self.authority=authority
+        require(type(fresh) is bool and type(scope) is self._scope_type and isinstance(authority,NativeAuthority),'bounded trusted scope')
+        self.scope=scope;self.scope_fields=scope.fields();self.policy=self._policy_reader(policy_path);self.authority=authority
         self.base=Path(directory);require(self.base.is_absolute() and self.base.resolve(strict=True)==self.base,'canonical private namespace')
         before=self.base.stat();require(stat.S_ISDIR(before.st_mode) and stat.S_IMODE(before.st_mode)==0o700 and before.st_uid==os.geteuid(),'owner-only namespace')
-        self.path=self.base/NAME
+        self.path=self.base/self._namespace
         action='FRESH_NAMESPACE' if fresh else 'REATTACH_NAMESPACE'
-        ack=self._receipt(action,dict(slots=sorted(self.policy),candidateRates=POLICY_SHA,namespace=NAME),review)
+        ack=self._receipt(action,dict(slots=sorted(self.policy),candidateRates=self._policy_digest,namespace=self._namespace),review)
         if fresh:
             require(not any(self.base.iterdir()),'fresh namespace must not share pilot or old files')
             fd=os.open(self.path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600);os.close(fd)
@@ -115,7 +122,7 @@ class RenewablePopulation:
             self.db.execute('PRAGMA foreign_keys=ON');self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=FULL')
             after=self.path.lstat();parent=self.base.stat()
             require((after.st_dev,after.st_ino)==(st.st_dev,st.st_ino) and (parent.st_dev,parent.st_ino)==(before.st_dev,before.st_ino),'namespace replaced')
-            expected={**self.scope_fields,'schema':'renewable-v2'}
+            expected={**self.scope_fields,'schema':self._schema_version}
             if fresh:
                 self.db.executescript(_SCHEMA)
                 with self._tx() as tx:

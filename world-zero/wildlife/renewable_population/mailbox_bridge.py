@@ -3,7 +3,7 @@ from hashlib import sha256
 from uuid import UUID
 from dataclasses import dataclass
 from cadence import require,Refused
-from reward_outbox import _RewardOutbox
+from reward_outbox import _RewardOutbox,encoded
 from canonical_drop_outbox import Plan,Receipt
 from canonical_drop_redemption import _Redemptions
 
@@ -19,6 +19,14 @@ class _Bridge:
         require(type(outbox) is _RewardOutbox and isinstance(mailbox,_Redemptions) and isinstance(authority,MailboxAuthority),'exact held loot and world mailbox required')
         self.outbox=outbox;self.ledger=outbox.ledger;self.mailbox=mailbox;self.authority=authority
         require(mailbox.world==self.ledger.scope.world,'mailbox belongs to another world')
+        self._scope=encoded(self.ledger.scope_fields)
+        with mailbox._transaction(write=True):
+            mailbox.db.execute('CREATE TABLE IF NOT EXISTS renewable_mailbox_namespace(id INTEGER PRIMARY KEY CHECK(id=1),scope TEXT NOT NULL)')
+            row=mailbox.db.execute('SELECT scope FROM renewable_mailbox_namespace WHERE id=1').fetchone()
+            if row is None:
+                require(mailbox.db.execute('SELECT count(*) FROM drop_receipts').fetchone()[0]==0,'nonempty legacy mailbox cannot be claimed by a renewable scope')
+                mailbox.db.execute('INSERT INTO renewable_mailbox_namespace VALUES(1,?)',(self._scope,))
+            else:require(row==(self._scope,),'mailbox belongs to another deployment or stage')
         with self.ledger._tx() as tx:
             tx.execute('''CREATE TABLE IF NOT EXISTS renewable_mailbox_delivery(
                 claim TEXT PRIMARY KEY REFERENCES renewable_loot_outbox(claim),payload BLOB NOT NULL,
@@ -28,6 +36,8 @@ class _Bridge:
         except Exception as exc:raise Refused('mailbox entitlement approval unavailable') from exc
         require(ok is True,'separate exact mailbox entitlement approval required')
     def stage(self,slot,generation):
+        require(self.mailbox.db.execute("SELECT scope FROM renewable_mailbox_namespace WHERE id=1").fetchone()==(self._scope,),
+                "mailbox scope missing or changed")
         held=self.outbox.stage(slot,generation)
         plan=Plan(held.claim,UUID(hex=held.recipient),held.policy,tuple((x[0],x[4]) for x in held.items))
         payload=plan.payload();digest=sha256(payload).hexdigest();self._approved(plan,digest)
