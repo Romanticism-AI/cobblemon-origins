@@ -50,8 +50,14 @@ class Test(unittest.TestCase):
       k='EXACT_NATIVE_TERMINAL';c.update(now=113,event_tick=113,reason='NATIVE_PVW_DEFEAT');x.record_terminal(s.slot,1,uid(10),uid(11),113,113,c['reason'],fixture(k,self.s,c),actor=uid(20),session=uid(21),battle=uid(22))
       serial=x.db.execute('SELECT terminal_serial FROM generations WHERE slot=?',(s.slot,)).fetchone()[0]
       self.f['terminal_serial']=serial
-      with self.assertRaises(Refused):x.confirm_saved_absence(s.slot,1,uid(10),uid(11),121,120,self.make([pokemon(uid(99),uid(11))]))
-      due=x.confirm_saved_absence(s.slot,1,uid(10),uid(11),121,120,self.make([ordinary(uid(99))]))
-      self.assertGreater(due,121);self.assertEqual(x.snapshot(s.slot)['state'],'COOLDOWN')
+      from fifty_renewal_batch import pending,readiness,apply,BatchItem
+      self.assertEqual(readiness(x)['status'],'WAIT_REAL_NATIVE_FLUSH_AND_SEALED_STOPPED_EXPORT')
+      self.assertEqual(len(pending(x)),1);terminal=pending(x)[0]
+      with self.assertRaises(Refused):x.confirm_saved_absence(s.slot,1,uid(10),uid(11),999,120,self.make([ordinary(uid(99))]))
+      with self.assertRaises(Refused):apply(x,(BatchItem(terminal,120,self.make([pokemon(uid(99),uid(11))])),))
+      due=apply(x,(BatchItem(terminal,120,self.make([ordinary(uid(99))])),))[0][2]
+      self.assertGreater(due,120);self.assertEqual(x.snapshot(s.slot)['state'],'COOLDOWN')
+      self.assertEqual(readiness(x)['status'],'NO_ELIGIBLE_TERMINAL')
+      with self.assertRaises(Refused):apply(x,(BatchItem(terminal,120,self.make([ordinary(uid(99))])),))
     finally:x.close()
 if __name__=='__main__':unittest.main()

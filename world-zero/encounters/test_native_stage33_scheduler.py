@@ -1,7 +1,8 @@
-import hashlib,hmac,sqlite3,tempfile,unittest
+import hashlib,hmac,sqlite3,tempfile,unittest,os
 from pathlib import Path
 from native_stage33_scheduler import *
 from scheduler import catalog,Scheduler
+from native_stage33_event_spool import HEADER,ingest_exact
 
 def uid(i):return f'{i:032x}'
 def key(i):return bytes([i])*32
@@ -133,4 +134,23 @@ class Native(unittest.TestCase):
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM realm_ownership').fetchone(),(0,))
         self.assertEqual(self.s.milestone(self.actor,'zapdos',159)['regionalMilestoneLevel'],6)
+    def test_exact_private_event_spool(self):
+        raw,mac,purpose=self.pkt('admit',uid(210),110,dict(dungeon='reedglass',roster=self.roster,expires=200))
+        event=json.loads(raw)[1]['event'];root=self.root/'spool';root.mkdir(mode=0o700)
+        p=root/f'native33-event-{event}.review'
+        def write(data):
+            p.write_bytes(data);p.chmod(0o600)
+        exact=b'\n'.join((HEADER,purpose.encode(),str(len(raw)).encode(),mac.encode(),raw))
+        write(exact);self.assertEqual(ingest_exact(self.s,root,event,110),'native-admitted')
+        self.assertEqual(ingest_exact(self.s,root,event,110),'repeat')
+        p.chmod(0o644);self.assertEqual(ingest_exact(self.s,root,event,110),'rejected')
+        write(exact.replace(b'\nadmission\n',b'\nguardian\n',1));self.assertEqual(ingest_exact(self.s,root,event,110),'rejected')
+        write(exact);p.unlink();p.symlink_to(self.path)
+        self.assertEqual(ingest_exact(self.s,root,event,110),'rejected')
+    @unittest.skipUnless(os.getenv('ORIGINS_NATIVE33_SPOOL_FIXTURE'),'exact compiled Java synthetic transport not supplied')
+    def test_compiled_java_cross_language_event(self):
+        root=Path(os.environ['ORIGINS_NATIVE33_SPOOL_FIXTURE']).resolve()
+        self.assertEqual(ingest_exact(self.s,root,uid(1001),110),'native-admitted')
+        self.assertEqual(ingest_exact(self.s,root,uid(1001),110),'repeat')
+        self.assertEqual(self.s.db.execute('SELECT stage,native_entity FROM runs WHERE id=?',(uid(210),)).fetchone(),(0,None))
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_taillow_incoming_review",
+  "version": "0.0.1",
+  "name": "ORIGINS private Taillow incoming witness review",
+  "environment": "server",
+  "mixins": [
+    "origins.taillow-incoming.private.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": "0.20.1",
+    "fabric-api": "0.116.19+1.21.1",
+    "cobblemon": "1.8.4+1.21.1"
+  },
+  "breaks": {
+    "origins_hunter_aim_trigger_review": "*",
+    "origins_hunter_primary_private_review": "*",
+    "origins_mage_focus_trigger_review": "*",
+    "origins_priest_aid_trigger_review": "*",
+    "origins_rogue_sidestep_trigger_review": "*",
+    "origins_warrior_guard_trigger_review": "*",
+    "origins_aron_iron_brace_review": "*"
+  }
+}

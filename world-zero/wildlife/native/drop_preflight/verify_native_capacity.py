@@ -22,7 +22,7 @@ def check(ok,msg):
 def sha(path):return sha256(path.read_bytes()).hexdigest()
 
 
-def verify(inputs,policy,java):
+def verify(inputs,policy,java,fifty=None):
     mojang,loader,intermediary=[(inputs/(n+'.jar')).resolve() for n in ('mojang','loader','intermediary')]
     for n,p in zip(('mojang','loader','intermediary'),(mojang,loader,intermediary),strict=True):
         check(sha(p)==PINS[n],f'exact {n} required')
@@ -78,13 +78,17 @@ def verify(inputs,policy,java):
         check('24 exact native deposit codec/debit/fingerprint/refusal cases passed' in debit_result,'missing exact deposit codec fixture')
         check(sha(wire)=='ad148b1cfb1df9b2477f22795de52907b7a169fc46b794c87e8f99c382127238','native deposit wire drift')
 
+        final=None
+        if fifty is not None:
+            final=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime),'origins.wilddrops.FiftyDropCapacityReadTest',str(fifty.resolve())],cwd=root,text=True,timeout=70)
+            check('independent stage33 native 153 stack codecs' in final,'missing final native descriptor fixture')
         return dict(schema='origins/native-drop-capacity-read/1',referenceSha256=sha(runtime),policySha256=sha(policy),
             source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
-            nativeCodecFixture=True,depositNativeCodecFixture=True,depositFixtureWireSha256=sha(wire),
+            nativeCodecFixture=True,fiftyNativeCodecFixture=final.strip() if final else None,depositNativeCodecFixture=True,depositFixtureWireSha256=sha(wire),
             realClientObserved=False,inventoryMutation=False,receiptMutation=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('policy',type=Path);p.add_argument('--java',default='java')
-    a=p.parse_args();print(json.dumps(verify(a.inputs,a.policy,a.java),sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('policy',type=Path);p.add_argument('--java',default='java');p.add_argument('--fifty',type=Path)
+    a=p.parse_args();print(json.dumps(verify(a.inputs,a.policy,a.java,a.fifty),sort_keys=True))

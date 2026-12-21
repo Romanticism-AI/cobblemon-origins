@@ -43,6 +43,7 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.TWIN_TAIL_CUT.windup!=7||Skill.TWIN_TAIL_CUT.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.SCREE_PECK.windup!=4||Skill.FEATHER_WAKE.windup!=5||Skill.TALON_HALT.windup!=2||Skill.TERRITORY_SWEEP.windup!=8||Skill.RECLAIM_SHOT.windup!=9||Skill.SCREE_PECK.role!=Role.HUNTER||Skill.FEATHER_WAKE.role!=Role.HUNTER||Skill.TALON_HALT.role!=Role.HUNTER||Skill.TERRITORY_SWEEP.role!=Role.HUNTER||Skill.RECLAIM_SHOT.role!=Role.HUNTER)throw new AssertionError();
         if(Skill.PSYSHOCK.windup!=5||Skill.CELL_SPLIT.windup!=6||Skill.VISCOUS_LENS.windup!=4||Skill.PRESSURE_COLLAPSE.windup!=9||Skill.PSYSHOCK.role!=Role.MAGE||Skill.CELL_SPLIT.role!=Role.MAGE||Skill.VISCOUS_LENS.role!=Role.MAGE||Skill.PRESSURE_COLLAPSE.role!=Role.MAGE)throw new AssertionError();
         if(Skill.STUN_SPORE.windup!=5||Skill.STUN_SPORE.role!=Role.PRIEST||Skill.SPORE_BED.windup!=6||Skill.SPORE_BED.role!=Role.PRIEST)throw new AssertionError();

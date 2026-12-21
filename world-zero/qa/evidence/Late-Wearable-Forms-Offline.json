@@ -1,0 +1,837 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "f43af37f3dbf9f5c55559844ab8b16a50141576854cff82154e566251b3a49ee",
+  "items": [
+    {
+      "family": "F048",
+      "name": "Fleece Grounder",
+      "reason": "Square amber padded fleece vest split into four front and rear wool panels by restrained matte copper dividers, no active glow, actual open neck/torso.",
+      "physicalComponents": [
+        30
+      ],
+      "apertures": [
+        [
+          5.1,
+          5.1,
+          6.8
+        ],
+        [
+          5.1,
+          5.1,
+          8
+        ],
+        [
+          5.1,
+          5.1,
+          9.2
+        ],
+        [
+          5.1,
+          7.6,
+          6.8
+        ],
+        [
+          5.1,
+          7.6,
+          8
+        ],
+        [
+          5.1,
+          7.6,
+          9.2
+        ],
+        [
+          5.1,
+          9.9,
+          6.8
+        ],
+        [
+          5.1,
+          9.9,
+          8
+        ],
+        [
+          5.1,
+          9.9,
+          9.2
+        ],
+        [
+          8,
+          5.1,
+          6.8
+        ],
+        [
+          8,
+          5.1,
+          8
+        ],
+        [
+          8,
+          5.1,
+          9.2
+        ],
+        [
+          8,
+          7.6,
+          6.8
+        ],
+        [
+          8,
+          7.6,
+          8
+        ],
+        [
+          8,
+          7.6,
+          9.2
+        ],
+        [
+          8,
+          9.9,
+          6.8
+        ],
+        [
+          8,
+          9.9,
+          8
+        ],
+        [
+          8,
+          9.9,
+          9.2
+        ],
+        [
+          10.9,
+          5.1,
+          6.8
+        ],
+        [
+          10.9,
+          5.1,
+          8
+        ],
+        [
+          10.9,
+          5.1,
+          9.2
+        ],
+        [
+          10.9,
+          7.6,
+          6.8
+        ],
+        [
+          10.9,
+          7.6,
+          8
+        ],
+        [
+          10.9,
+          7.6,
+          9.2
+        ],
+        [
+          10.9,
+          9.9,
+          6.8
+        ],
+        [
+          10.9,
+          9.9,
+          8
+        ],
+        [
+          10.9,
+          9.9,
+          9.2
+        ]
+      ],
+      "inventoryRGBA": "7bb38e776a07698690d3b755d318e3715723c95622d212ec111a6ee60cad324c",
+      "priorSourceSHA256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+      "catalogSlotWitness": "Chest",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "5713c163910c5cf901592641fbfa55c747da390e63244fd34b31c3c40d503523",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 1.79966,
+      "guiScale": 0.96,
+      "javaModel": "assets/origins_late_wearable_form_fleece_grounder/models/item/form.json",
+      "javaModelSHA256": "c8b75b6cbd72682f2774288517f14336d1c7efd8bee1e6a1c4de94fa95d5f261",
+      "atlasSHA256": "167d981a002f8284ecab72580894c0caf63681ba83cb0a94088091d8c0a2d94d",
+      "cuboids": 30,
+      "faces": 180
+    },
+    {
+      "family": "F064",
+      "name": "Crag Crest Helm",
+      "reason": "Closed blue-gray helmet with actual narrow viewing slit and three low separate stone crest plates, subtle brass rivets, no literal dragon head.",
+      "physicalComponents": [
+        29
+      ],
+      "apertures": [
+        [
+          5.7,
+          6.4,
+          6.6
+        ],
+        [
+          5.7,
+          6.4,
+          8
+        ],
+        [
+          5.7,
+          6.4,
+          9.6
+        ],
+        [
+          5.7,
+          7.6,
+          6.6
+        ],
+        [
+          5.7,
+          7.6,
+          8
+        ],
+        [
+          5.7,
+          7.6,
+          9.6
+        ],
+        [
+          5.7,
+          9.6,
+          6.6
+        ],
+        [
+          5.7,
+          9.6,
+          8
+        ],
+        [
+          5.7,
+          9.6,
+          9.6
+        ],
+        [
+          8,
+          6.4,
+          6.6
+        ],
+        [
+          8,
+          6.4,
+          8
+        ],
+        [
+          8,
+          6.4,
+          9.6
+        ],
+        [
+          8,
+          7.6,
+          6.6
+        ],
+        [
+          8,
+          7.6,
+          8
+        ],
+        [
+          8,
+          7.6,
+          9.6
+        ],
+        [
+          8,
+          9.6,
+          6.6
+        ],
+        [
+          8,
+          9.6,
+          8
+        ],
+        [
+          8,
+          9.6,
+          9.6
+        ],
+        [
+          10.3,
+          6.4,
+          6.6
+        ],
+        [
+          10.3,
+          6.4,
+          8
+        ],
+        [
+          10.3,
+          6.4,
+          9.6
+        ],
+        [
+          10.3,
+          7.6,
+          6.6
+        ],
+        [
+          10.3,
+          7.6,
+          8
+        ],
+        [
+          10.3,
+          7.6,
+          9.6
+        ],
+        [
+          10.3,
+          9.6,
+          6.6
+        ],
+        [
+          10.3,
+          9.6,
+          8
+        ],
+        [
+          10.3,
+          9.6,
+          9.6
+        ],
+        [
+          6,
+          8.55,
+          4.75
+        ],
+        [
+          6,
+          8.55,
+          5.15
+        ],
+        [
+          6,
+          8.77,
+          4.75
+        ],
+        [
+          6,
+          8.77,
+          5.15
+        ],
+        [
+          6,
+          9.0,
+          4.75
+        ],
+        [
+          6,
+          9.0,
+          5.15
+        ],
+        [
+          8,
+          8.55,
+          4.75
+        ],
+        [
+          8,
+          8.55,
+          5.15
+        ],
+        [
+          8,
+          8.77,
+          4.75
+        ],
+        [
+          8,
+          8.77,
+          5.15
+        ],
+        [
+          8,
+          9.0,
+          4.75
+        ],
+        [
+          8,
+          9.0,
+          5.15
+        ],
+        [
+          10,
+          8.55,
+          4.75
+        ],
+        [
+          10,
+          8.55,
+          5.15
+        ],
+        [
+          10,
+          8.77,
+          4.75
+        ],
+        [
+          10,
+          8.77,
+          5.15
+        ],
+        [
+          10,
+          9.0,
+          4.75
+        ],
+        [
+          10,
+          9.0,
+          5.15
+        ]
+      ],
+      "inventoryRGBA": "de5fd58643cdc2dec2cb06bd618424c3983c23a456bc54c766f336fec2b88d11",
+      "priorSourceSHA256": "893e530e151f89a30f514c054ec5a067ad6281449af805480b2ee5c31e967763",
+      "catalogSlotWitness": "Head",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "f73914859cd851efc87d4237b139723cf42721173ee06ed60132187bc71d0fd6",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 2.48667,
+      "guiScale": 1.0,
+      "javaModel": "assets/origins_late_wearable_form_crag_crest_helm/models/item/form.json",
+      "javaModelSHA256": "d83f681cfb9c23ac70dcbfe485498fa27e3d1f4a2a8a527837026d7e1cec5c9f",
+      "atlasSHA256": "038fdbbea0803d2b3717389763a7c200e94474d5da89ca1fa1dc6d506af43487",
+      "cuboids": 29,
+      "faces": 174
+    },
+    {
+      "family": "F070",
+      "name": "Adderline Sash",
+      "reason": "Hollow waist sash with two diagonally crossed matte leather bands, olive asymmetrical lower fabric and narrow attached three-chevron brass plaque, no animal skin or disguise.",
+      "physicalComponents": [
+        26
+      ],
+      "apertures": [
+        [
+          5.1,
+          6.25,
+          6.8
+        ],
+        [
+          5.1,
+          6.25,
+          8
+        ],
+        [
+          5.1,
+          6.25,
+          9.2
+        ],
+        [
+          5.1,
+          7.5,
+          6.8
+        ],
+        [
+          5.1,
+          7.5,
+          8
+        ],
+        [
+          5.1,
+          7.5,
+          9.2
+        ],
+        [
+          5.1,
+          8.85,
+          6.8
+        ],
+        [
+          5.1,
+          8.85,
+          8
+        ],
+        [
+          5.1,
+          8.85,
+          9.2
+        ],
+        [
+          8,
+          6.25,
+          6.8
+        ],
+        [
+          8,
+          6.25,
+          8
+        ],
+        [
+          8,
+          6.25,
+          9.2
+        ],
+        [
+          8,
+          7.5,
+          6.8
+        ],
+        [
+          8,
+          7.5,
+          8
+        ],
+        [
+          8,
+          7.5,
+          9.2
+        ],
+        [
+          8,
+          8.85,
+          6.8
+        ],
+        [
+          8,
+          8.85,
+          8
+        ],
+        [
+          8,
+          8.85,
+          9.2
+        ],
+        [
+          10.9,
+          6.25,
+          6.8
+        ],
+        [
+          10.9,
+          6.25,
+          8
+        ],
+        [
+          10.9,
+          6.25,
+          9.2
+        ],
+        [
+          10.9,
+          7.5,
+          6.8
+        ],
+        [
+          10.9,
+          7.5,
+          8
+        ],
+        [
+          10.9,
+          7.5,
+          9.2
+        ],
+        [
+          10.9,
+          8.85,
+          6.8
+        ],
+        [
+          10.9,
+          8.85,
+          8
+        ],
+        [
+          10.9,
+          8.85,
+          9.2
+        ]
+      ],
+      "inventoryRGBA": "046a66b4b1169f2dfc42f2c50d94b820055a82b89300b6a974dcbb2472f5f224",
+      "priorSourceSHA256": "208d79d195dff34c7eddc78a77b9455767e6d069ee2b24b8793b5bcddb79cea3",
+      "catalogSlotWitness": "Legs",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "3bc8200464923b0e6f42ff53f0780caf59e134b7a4f3eded21b3c48d7ce24208",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 1.08829,
+      "guiScale": 1.08,
+      "javaModel": "assets/origins_late_wearable_form_adderline_sash/models/item/form.json",
+      "javaModelSHA256": "6665d161466f8eebf07d61704ecdbcd8f74b73e847d150c24bde196ad866d026",
+      "atlasSHA256": "4fbb20b7b4bc545514231e0b90a7f9ea4c7fdf5e8e5d91d7865a565f6e8c1de5",
+      "cuboids": 26,
+      "faces": 156
+    },
+    {
+      "family": "F079",
+      "name": "Sunleaf Cowl",
+      "reason": "Squared herbalist canopy cowl with tall open face, green draped canvas, exactly three small oiled leaf shutters on brow; no literal Petilil ears/head shape.",
+      "physicalComponents": [
+        26
+      ],
+      "apertures": [
+        [
+          5.6,
+          6.6,
+          6.6
+        ],
+        [
+          5.6,
+          6.6,
+          8
+        ],
+        [
+          5.6,
+          6.6,
+          9.3
+        ],
+        [
+          5.6,
+          8.8,
+          6.6
+        ],
+        [
+          5.6,
+          8.8,
+          8
+        ],
+        [
+          5.6,
+          8.8,
+          9.3
+        ],
+        [
+          5.6,
+          10.5,
+          6.6
+        ],
+        [
+          5.6,
+          10.5,
+          8
+        ],
+        [
+          5.6,
+          10.5,
+          9.3
+        ],
+        [
+          8,
+          6.6,
+          6.6
+        ],
+        [
+          8,
+          6.6,
+          8
+        ],
+        [
+          8,
+          6.6,
+          9.3
+        ],
+        [
+          8,
+          8.8,
+          6.6
+        ],
+        [
+          8,
+          8.8,
+          8
+        ],
+        [
+          8,
+          8.8,
+          9.3
+        ],
+        [
+          8,
+          10.5,
+          6.6
+        ],
+        [
+          8,
+          10.5,
+          8
+        ],
+        [
+          8,
+          10.5,
+          9.3
+        ],
+        [
+          10.4,
+          6.6,
+          6.6
+        ],
+        [
+          10.4,
+          6.6,
+          8
+        ],
+        [
+          10.4,
+          6.6,
+          9.3
+        ],
+        [
+          10.4,
+          8.8,
+          6.6
+        ],
+        [
+          10.4,
+          8.8,
+          8
+        ],
+        [
+          10.4,
+          8.8,
+          9.3
+        ],
+        [
+          10.4,
+          10.5,
+          6.6
+        ],
+        [
+          10.4,
+          10.5,
+          8
+        ],
+        [
+          10.4,
+          10.5,
+          9.3
+        ],
+        [
+          6,
+          7.7,
+          4.98
+        ],
+        [
+          6,
+          7.7,
+          5.45
+        ],
+        [
+          6,
+          9.3,
+          4.98
+        ],
+        [
+          6,
+          9.3,
+          5.45
+        ],
+        [
+          6,
+          10.3,
+          4.98
+        ],
+        [
+          6,
+          10.3,
+          5.45
+        ],
+        [
+          8,
+          7.7,
+          4.98
+        ],
+        [
+          8,
+          7.7,
+          5.45
+        ],
+        [
+          8,
+          9.3,
+          4.98
+        ],
+        [
+          8,
+          9.3,
+          5.45
+        ],
+        [
+          8,
+          10.3,
+          4.98
+        ],
+        [
+          8,
+          10.3,
+          5.45
+        ],
+        [
+          10,
+          7.7,
+          4.98
+        ],
+        [
+          10,
+          7.7,
+          5.45
+        ],
+        [
+          10,
+          9.3,
+          4.98
+        ],
+        [
+          10,
+          9.3,
+          5.45
+        ],
+        [
+          10,
+          10.3,
+          4.98
+        ],
+        [
+          10,
+          10.3,
+          5.45
+        ]
+      ],
+      "inventoryRGBA": "473c0d62ae2cab0d0c8700a3cd6c806f6d1af7e07b25394924c15e621dad4e3f",
+      "priorSourceSHA256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+      "catalogSlotWitness": "Head",
+      "catalogApprovalState": "agent_reviewed",
+      "prior3DSource": false,
+      "priorNative16RawSHA256": "6dec6e1e2e6a5479902561f485b4a79e20fc099c83047134688c47134184b43f",
+      "wearableArmorGeometryProved": false,
+      "guiMargin": 2.10055,
+      "guiScale": 0.98,
+      "javaModel": "assets/origins_late_wearable_form_sunleaf_cowl/models/item/form.json",
+      "javaModelSHA256": "50c2c49273d4410212d37950b24207da27fbb528d3e98e390d8e9e34c2d95124",
+      "atlasSHA256": "a553e176ab1bcec00c47c5828079eed35e317dafe95cafd50cdeb19090448d36",
+      "cuboids": 26,
+      "faces": 156
+    }
+  ],
+  "actualRenderReview": {
+    "stockFreeBoardSHA256": "fb2e307fd69e873c62b85a88d73d7c631c98f58e94c26272c223e898c52bc11c",
+    "privateStockScaleSHA256": "7d4016edf904d7eaa9505283aefdd3da96224dd9d46187e23d034637fe0322df",
+    "scope": "Actual Blender Cycles front/rear/declared GUI item display. No native worn geometry proof; private official 16px stock reference separate.",
+    "visualApproval": false,
+    "notes": [
+      "F048 amber matte wool panel chest with square four padded panels front/rear, copper dividers and thinner shoulder pads, old generic Y icon replaced with recognisable vest review.",
+      "F064 closed blue-gray stone helmet with actual clear slit and three low crest plates, brass rivets; original 16 round blob retained but new32 closed helmet more legible.",
+      "F070 olive double diagonal sash with narrow plaque and exactly three brass chevrons, asymmetric dangling fabric. Strong silhouette improvement over prior diagonal dagger-like icon.",
+      "F079 open squared green cowl with folded sides and three distinct leaf shutters, no animal head; old16 ring shape retained, new32 hood aperture readable."
+    ]
+  }
+}

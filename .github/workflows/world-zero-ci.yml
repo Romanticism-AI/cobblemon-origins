@@ -57,6 +57,7 @@ jobs:
           jar="$RUNNER_TEMP/origins-current-parser.jar"
           python3 -B -c 'from pathlib import Path; from verify_with_minecraft import server; import sys; Path(sys.argv[1]).write_bytes(server())' "$jar"
           python3 -B world-zero/qa/verify_workshop_inspection.py --server-jar "$jar"
+          python3 -B world-zero/qa/verify_stage33_talent_menu.py --server-jar "$jar"
           python3 -B world-zero/qa/verify_deferred_gathering.py --server-jar "$jar"
       - name: Compiler, runtime contract, and authored geometry checks
         run: |

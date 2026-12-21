@@ -398,6 +398,34 @@ public final class PrivateAronDamageHook {
         receipts[mode]=lines[0]
     return {'aronPrivateDamageOfflineTransforms':receipts,'aronDescriptorStubOnly':True,'aronNativeDamageObserved':False,'aronMounted':False}
 
+def taillow_incoming_transform_review(root,bonds,out,test_cp,java):
+    src=bonds/'root_policy'/'staging'/'taillow';config='origins.taillow-incoming.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server' or len(desc.get('breaks',{}))!=7:
+        raise ValueError('Unexpected Taillow staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin','compatibilityLevel':'JAVA_21','server':['TaillowIncomingMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected exact Taillow Mixin config')
+    stage=root/'taillow-incoming-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    stub=stage/'PrivateTaillowIncomingHook.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.class_1282;
+import net.minecraft.class_1657;
+public final class PrivateTaillowIncomingHook {
+ public static void head(class_1657 p,class_1282 source,float received){}
+ public static void finish(class_1657 p,class_1282 source){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(bonds/'root_policy'/'mixin'/'TaillowIncomingMixin.java'),str(src/'TaillowIncomingTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('exact','missing','extra-return','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.partybond.root.TaillowIncomingTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing Taillow transform '+mode)
+        receipts[mode]=lines[0]
+    return {'taillowIncomingOfflineTransforms':receipts,'taillowIncomingDescriptorStubOnly':True,'taillowIncomingNativeDamageObserved':False,'taillowIncomingMounted':False}
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -1477,6 +1505,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['aronReservedGuardianChestOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.NativeReservedGuardianChestTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['aronIronBraceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAronIronBraceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(taillow_incoming_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform['taillowIncomingThresholdOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateTaillowIncomingHookTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(plain_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(workshop_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform['litwickWicklightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickWicklightTest'],cwd=root,text=True,timeout=15).strip()
@@ -1554,7 +1584,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeBattleBridgeClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeBattleBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
-            for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest')):
+            for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest'),('fiftyNativeBattleClosed','origins.nativeproof.FiftyNativeBattleBridgeTest'),('fiftyManagedSpawnClosed','origins.nativeproof.FiftyManagedSpawnHostTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,klass],cwd=root,text=True,timeout=20).strip()
             warrior_transform['meltwaterNativePaceClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterSpawnPaceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterOutstandingClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterOutstandingFenceTest'],cwd=root,text=True,timeout=15).strip()
@@ -1700,6 +1730,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['taillowNativeTwinClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTaillowTwinCutTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['taillowTwinCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TaillowTwinCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['taillowTwinMaskOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TaillowTwinMaskTest'],cwd=root,text=True,timeout=15).strip()
+            taillow_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeTaillowTwinCut'],text=True,timeout=15)
+            if taillow_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in taillow_writer or 'TaillowTwinMask.settle:' not in taillow_writer:
+                raise ValueError('F060 exact native one-hit/pulse, field boundary and duplicate mask drift')
+            warrior_transform['taillowTwinMounted']=False
+            warrior_transform['taillowGutsOrRelicProven']=False
             warrior_transform['spearowNativeReadClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSpearowReadTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['spearowReadCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SpearowReadCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['spearowReadBookOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SpearowReadBookTest'],cwd=root,text=True,timeout=15).strip()

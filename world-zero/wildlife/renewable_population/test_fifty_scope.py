@@ -28,8 +28,13 @@ class Test(unittest.TestCase):
     for change in (dict(regionalMilestoneLevel=3),dict(realm='Moltres'),dict(characterLevel=1),dict(expires=99),dict(actor=uid(10).hex)):
         with self.assertRaises(Refused):self.reserve(self.gate('SAFE_NATIVE_SPAWN_PREPARE',self.e,**change))
     with self.assertRaises(Refused):self.reserve(None)
-    self.assertEqual(self.reserve(self.gate('SAFE_NATIVE_SPAWN_PREPARE',self.e)),1)
+    k='SAFE_NATIVE_SPAWN_PREPARE';g=self.gate(k,self.e);signed=fixture(k,self.s,self.e,g);ack=self.a.review(k,self.s,self.e,signed)
+    self.assertIsNone(self.x.pending_spawn_witness(self.e,signed,ack.serial,now=100))
+    self.assertEqual(self.reserve(g),1)
     self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'PENDING')
+    self.assertEqual(self.x.pending_spawn_witness(self.e,signed,ack.serial,now=110)['prepareSerial'],ack.serial)
+    self.assertIsNone(self.x.pending_spawn_witness(self.e,signed,ack.serial,now=111))
+    self.assertIsNone(self.x.pending_spawn_witness(self.e,signed,'a'*64,now=110))
  def test_cross_stage_and_legacy_scope_refused(self):
     with self.assertRaises(Refused):FiftyScope(uid(1),uid(2),stage='f'*64).fields()
     with tempfile.TemporaryDirectory() as d:

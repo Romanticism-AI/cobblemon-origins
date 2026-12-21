@@ -19,7 +19,7 @@ CLASSES={
  'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
  'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
- 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust',
+ 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool',
 }
 GEOMETRY={
  'guardian_multi_arenas.json':'12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a',
@@ -62,6 +62,8 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     source_pins['fishing/native/settlement/compile_rebuilt_reference.py']=sha((ROOT/'fishing/native/settlement/compile_rebuilt_reference.py').read_bytes())
     source_pins['generated:GuardianLoadoutSpec.java']=sha(generated.read_bytes())
     source_pins['wildlife/native/late_guardian_stage_review_reader.py']=sha((ROOT/'wildlife/native/late_guardian_stage_review_reader.py').read_bytes())
+    for script in ('native_stage33_scheduler.py','native_stage33_event_spool.py'):
+        source_pins['encounters/'+script]=sha((ROOT/'encounters'/script).read_bytes())
     for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py'):
         source_pins['encounters/native_pair/'+name]=sha((ROOT/'encounters/native_pair'/name).read_bytes())
 

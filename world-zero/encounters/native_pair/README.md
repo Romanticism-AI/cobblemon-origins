@@ -515,3 +515,15 @@ terracotta. The native boss proposal and installed Stage31/32 scope
 are **not** approved by this geometry. Iceglass's guardian anchor is
 still a proposal from the previous pair layout, not a canonical
 placement. None of the L10 capstones are admitted as solo.
+
+Stage33 is a separate exact disabled-world scope, not an extension of
+the old 31db guardian approval. Raw Anvil comparison preserves all
+3,454 exact guardian-body/LOS/retreat/return witnesses (8 paired, one
+optional Reedglass pair, canonical Reedglass solo and 5 L3/L6 solo
+fallbacks). Four arena regions have changed their byte hash elsewhere;
+14 of all 55 region files have changed. Stage33 comparison binds all
+55 region hashes, 33 actual nested datapack hashes, exact level.dat,
+archive and staged proof. Independent stage-specific geometry
+manifests are emitted without transferring a single authority or
+mounting a host. No native player, visual client or actual boss was
+tested; old 31/32 scopes retain their original bytes and keys.

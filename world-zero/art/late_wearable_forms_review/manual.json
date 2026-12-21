@@ -1,0 +1,3740 @@
+{
+  "schema": "origins/late-wearable-forms/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "family": "F048",
+      "slug": "fleece_grounder",
+      "name": "Fleece Grounder",
+      "priorSource": "late_signature_inventory/manual_source.json",
+      "priorSourceSHA256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+      "prior3DSource": false,
+      "priorGrid": [
+        16,
+        16
+      ],
+      "parts": [
+        [
+          "Front dark backing continuous",
+          "Amber fleece panel shell",
+          "lining",
+          [
+            3.82,
+            4.15,
+            5.78
+          ],
+          [
+            12.18,
+            10.94,
+            6.28
+          ],
+          0,
+          [
+            8.0,
+            7.545,
+            6.03
+          ]
+        ],
+        [
+          "Rear dark backing continuous",
+          "Amber fleece panel shell",
+          "lining",
+          [
+            3.88,
+            4.16,
+            9.78
+          ],
+          [
+            12.12,
+            10.95,
+            10.28
+          ],
+          0,
+          [
+            8.0,
+            7.555,
+            10.03
+          ]
+        ],
+        [
+          "Left side padded fleece band",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            3.58,
+            4.42,
+            6.14
+          ],
+          [
+            4.36,
+            10.6,
+            9.96
+          ],
+          0,
+          [
+            3.97,
+            7.51,
+            8.05
+          ]
+        ],
+        [
+          "Right side padded fleece band",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            11.64,
+            4.43,
+            6.15
+          ],
+          [
+            12.42,
+            10.61,
+            9.97
+          ],
+          0,
+          [
+            12.030000000000001,
+            7.52,
+            8.06
+          ]
+        ],
+        [
+          "Front left upper wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            3.81,
+            7.54,
+            5.02
+          ],
+          [
+            7.74,
+            10.92,
+            5.98
+          ],
+          0,
+          [
+            5.775,
+            9.23,
+            5.5
+          ]
+        ],
+        [
+          "Front right upper wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            8.26,
+            7.55,
+            5.03
+          ],
+          [
+            12.17,
+            10.94,
+            5.98
+          ],
+          0,
+          [
+            10.215,
+            9.245,
+            5.505000000000001
+          ]
+        ],
+        [
+          "Front left lower wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            3.83,
+            4.09,
+            5.04
+          ],
+          [
+            7.74,
+            7.31,
+            5.99
+          ],
+          0,
+          [
+            5.785,
+            5.699999999999999,
+            5.515000000000001
+          ]
+        ],
+        [
+          "Front right lower wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            8.26,
+            4.1,
+            5.05
+          ],
+          [
+            12.17,
+            7.32,
+            5.99
+          ],
+          0,
+          [
+            10.215,
+            5.71,
+            5.52
+          ]
+        ],
+        [
+          "Rear left upper wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            3.88,
+            7.55,
+            10.01
+          ],
+          [
+            7.74,
+            10.94,
+            10.94
+          ],
+          0,
+          [
+            5.8100000000000005,
+            9.245,
+            10.475
+          ]
+        ],
+        [
+          "Rear right upper wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            8.26,
+            7.56,
+            10.02
+          ],
+          [
+            12.12,
+            10.95,
+            10.95
+          ],
+          0,
+          [
+            10.19,
+            9.254999999999999,
+            10.485
+          ]
+        ],
+        [
+          "Rear left lower wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            3.88,
+            4.12,
+            10.03
+          ],
+          [
+            7.74,
+            7.32,
+            10.96
+          ],
+          0,
+          [
+            5.8100000000000005,
+            5.720000000000001,
+            10.495000000000001
+          ]
+        ],
+        [
+          "Rear right lower wool padded square",
+          "Amber fleece panel shell",
+          "wool",
+          [
+            8.26,
+            4.13,
+            10.04
+          ],
+          [
+            12.12,
+            7.33,
+            10.97
+          ],
+          0,
+          [
+            10.19,
+            5.73,
+            10.504999999999999
+          ]
+        ],
+        [
+          "Front central matte copper divider",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            7.67,
+            4.07,
+            4.82
+          ],
+          [
+            8.33,
+            10.94,
+            5.43
+          ],
+          0,
+          [
+            8.0,
+            7.505,
+            5.125
+          ]
+        ],
+        [
+          "Rear central matte copper divider",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            7.67,
+            4.08,
+            10.67
+          ],
+          [
+            8.33,
+            10.95,
+            11.16
+          ],
+          0,
+          [
+            8.0,
+            7.515,
+            10.915
+          ]
+        ],
+        [
+          "Front horizontal wool separation seam",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            3.79,
+            7.22,
+            4.86
+          ],
+          [
+            12.2,
+            7.66,
+            5.47
+          ],
+          0,
+          [
+            7.994999999999999,
+            7.4399999999999995,
+            5.165
+          ]
+        ],
+        [
+          "Rear horizontal wool separation seam",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            3.85,
+            7.23,
+            10.68
+          ],
+          [
+            12.15,
+            7.67,
+            11.17
+          ],
+          0,
+          [
+            8.0,
+            7.45,
+            10.925
+          ]
+        ],
+        [
+          "Left continuing copper side band",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            3.4,
+            7.22,
+            5.97
+          ],
+          [
+            4.01,
+            7.66,
+            10.1
+          ],
+          0,
+          [
+            3.705,
+            7.4399999999999995,
+            8.035
+          ]
+        ],
+        [
+          "Right continuing copper side band",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            11.99,
+            7.23,
+            5.98
+          ],
+          [
+            12.6,
+            7.67,
+            10.11
+          ],
+          0,
+          [
+            12.295,
+            7.45,
+            8.045
+          ]
+        ],
+        [
+          "Front lower matte amber edging",
+          "Amber fleece panel shell",
+          "edge",
+          [
+            3.68,
+            3.83,
+            4.84
+          ],
+          [
+            12.32,
+            4.28,
+            5.94
+          ],
+          0,
+          [
+            8.0,
+            4.055,
+            5.390000000000001
+          ]
+        ],
+        [
+          "Rear lower matte amber edging",
+          "Amber fleece panel shell",
+          "edge",
+          [
+            3.71,
+            3.84,
+            10.11
+          ],
+          [
+            12.29,
+            4.29,
+            11.1
+          ],
+          0,
+          [
+            8.0,
+            4.0649999999999995,
+            10.605
+          ]
+        ],
+        [
+          "Left woven shoulder pad",
+          "Wool shoulder yoke",
+          "wool",
+          [
+            4.17,
+            10.53,
+            5.34
+          ],
+          [
+            6.65,
+            12.15,
+            10.64
+          ],
+          0,
+          [
+            5.41,
+            11.34,
+            7.99
+          ]
+        ],
+        [
+          "Right woven shoulder pad",
+          "Wool shoulder yoke",
+          "wool",
+          [
+            9.35,
+            10.54,
+            5.35
+          ],
+          [
+            11.83,
+            12.16,
+            10.65
+          ],
+          0,
+          [
+            10.59,
+            11.35,
+            8.0
+          ]
+        ],
+        [
+          "Left square shoulder inner lining",
+          "Wool shoulder yoke",
+          "edge",
+          [
+            6.27,
+            10.77,
+            5.43
+          ],
+          [
+            6.78,
+            12.01,
+            10.58
+          ],
+          0,
+          [
+            6.525,
+            11.39,
+            8.004999999999999
+          ]
+        ],
+        [
+          "Right square shoulder inner lining",
+          "Wool shoulder yoke",
+          "edge",
+          [
+            9.22,
+            10.78,
+            5.44
+          ],
+          [
+            9.73,
+            12.02,
+            10.59
+          ],
+          0,
+          [
+            9.475000000000001,
+            11.399999999999999,
+            8.015
+          ]
+        ],
+        [
+          "Front upper left copper strap seat",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            5.22,
+            9.88,
+            4.88
+          ],
+          [
+            6.08,
+            10.66,
+            5.24
+          ],
+          0,
+          [
+            5.65,
+            10.27,
+            5.0600000000000005
+          ]
+        ],
+        [
+          "Front upper right copper strap seat",
+          "Copper ground-divider trim",
+          "copper",
+          [
+            9.92,
+            9.89,
+            4.88
+          ],
+          [
+            10.78,
+            10.67,
+            5.24
+          ],
+          0,
+          [
+            10.35,
+            10.280000000000001,
+            5.0600000000000005
+          ]
+        ],
+        [
+          "Left broad soft square shoulder overhang",
+          "Wool shoulder yoke",
+          "wool",
+          [
+            2.59,
+            10.7,
+            5.92
+          ],
+          [
+            5.510000000000001,
+            11.8,
+            10.02
+          ],
+          22.5,
+          [
+            4.03,
+            11.2,
+            8
+          ]
+        ],
+        [
+          "Right broad soft square shoulder overhang",
+          "Wool shoulder yoke",
+          "wool",
+          [
+            10.49,
+            10.709999999999999,
+            5.930000000000001
+          ],
+          [
+            13.41,
+            11.81,
+            10.03
+          ],
+          -22.5,
+          [
+            11.969999999999999,
+            11.209999999999999,
+            8
+          ]
+        ],
+        [
+          "Left shoulder lower stitched edging",
+          "Wool shoulder yoke",
+          "edge",
+          [
+            2.79,
+            10.36,
+            5.930000000000001
+          ],
+          [
+            5.16,
+            10.909999999999998,
+            9.969999999999999
+          ],
+          22.5,
+          [
+            4.03,
+            11.559999999999999,
+            8
+          ]
+        ],
+        [
+          "Right shoulder lower stitched edging",
+          "Wool shoulder yoke",
+          "edge",
+          [
+            10.84,
+            10.37,
+            5.94
+          ],
+          [
+            13.209999999999999,
+            10.92,
+            9.98
+          ],
+          -22.5,
+          [
+            11.969999999999999,
+            11.569999999999999,
+            8
+          ]
+        ]
+      ],
+      "reason": "Square amber padded fleece vest split into four front and rear wool panels by restrained matte copper dividers, no active glow, actual open neck/torso.",
+      "palette": {
+        "wool": [
+          "#947c54",
+          "#b29a6d",
+          "#c8b184",
+          "#d8c397",
+          "#e7d4ad"
+        ],
+        "lining": [
+          "#544333",
+          "#775b3d",
+          "#9f8053",
+          "#c3a775",
+          "#dcc695"
+        ],
+        "edge": [
+          "#9b7746",
+          "#b89660",
+          "#d2b87d",
+          "#ebd1a1",
+          "#f1dfb9"
+        ],
+        "copper": [
+          "#684632",
+          "#8b5a3b",
+          "#ae7853",
+          "#ca956b",
+          "#e6bc8d"
+        ]
+      },
+      "apertures": [
+        [
+          5.1,
+          5.1,
+          6.8
+        ],
+        [
+          5.1,
+          5.1,
+          8
+        ],
+        [
+          5.1,
+          5.1,
+          9.2
+        ],
+        [
+          5.1,
+          7.6,
+          6.8
+        ],
+        [
+          5.1,
+          7.6,
+          8
+        ],
+        [
+          5.1,
+          7.6,
+          9.2
+        ],
+        [
+          5.1,
+          9.9,
+          6.8
+        ],
+        [
+          5.1,
+          9.9,
+          8
+        ],
+        [
+          5.1,
+          9.9,
+          9.2
+        ],
+        [
+          8,
+          5.1,
+          6.8
+        ],
+        [
+          8,
+          5.1,
+          8
+        ],
+        [
+          8,
+          5.1,
+          9.2
+        ],
+        [
+          8,
+          7.6,
+          6.8
+        ],
+        [
+          8,
+          7.6,
+          8
+        ],
+        [
+          8,
+          7.6,
+          9.2
+        ],
+        [
+          8,
+          9.9,
+          6.8
+        ],
+        [
+          8,
+          9.9,
+          8
+        ],
+        [
+          8,
+          9.9,
+          9.2
+        ],
+        [
+          10.9,
+          5.1,
+          6.8
+        ],
+        [
+          10.9,
+          5.1,
+          8
+        ],
+        [
+          10.9,
+          5.1,
+          9.2
+        ],
+        [
+          10.9,
+          7.6,
+          6.8
+        ],
+        [
+          10.9,
+          7.6,
+          8
+        ],
+        [
+          10.9,
+          7.6,
+          9.2
+        ],
+        [
+          10.9,
+          9.9,
+          6.8
+        ],
+        [
+          10.9,
+          9.9,
+          8
+        ],
+        [
+          10.9,
+          9.9,
+          9.2
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            12,
+            159,
+            -9
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.96,
+            0.96,
+            0.96
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#302d36",
+          "d": "#524139",
+          "w": "#806042",
+          "h": "#aa844e",
+          "b": "#caa66f",
+          "l": "#e6cd99",
+          "i": "#f5dfb1",
+          "r": "#8e623f",
+          "g": "#bc895c",
+          "q": "#d7a778",
+          "k": "#3d4c5e",
+          "s": "#657a8b",
+          "a": "#93a7b1",
+          "f": "#c9d4d7",
+          "n": "#26313c",
+          "t": "#455949",
+          "m": "#6f8256",
+          "v": "#95aa76",
+          "e": "#b8c78c",
+          "z": "#e0e5b0",
+          "u": "#6f7047",
+          "j": "#a09b62",
+          "p": "#cab67b",
+          "x": "#ebd596"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          ".........o.............o........",
+          ".......oowooo.......ooowoo......",
+          "....ooowwbwwo.......owwbwwooo...",
+          "....owwbbllbo.......oblllbwwo...",
+          "...owblllllboo.....oobllllbboo..",
+          "...owblbbbllwooooooowbbbblllwo..",
+          "..owbbbbbbbbwooooooowbbbbblbwoo.",
+          "..owbbbbbbbbbwwwwwwwbbbbbbbbbwo.",
+          ".owbbbbbbbbbbwwrrrwwbbbbbbbbbwo.",
+          ".owwbbbbbbbbbbbrgrbbbbbbbbbwww..",
+          ".owwwbbblllllllrgrlllllllbwwwo..",
+          "..owwwwblllllllrgrlllllllbwwwo..",
+          "..owwwwblbibbbbrgrlbibbbbbwwwo..",
+          "..owwwwblbbbibbrgrlbbbibbbwwo...",
+          "..owwwwblbbibbbrgrlbbibbbbwwo...",
+          "...oowwblhhhhhhrgrlhhhhhhbwo....",
+          ".....orrrrrrrrrrrrrrrrrrrrro....",
+          "......rgggggggggggggggggggr.....",
+          "......rrrrrrrrrrrrrrrrrrrrr.....",
+          "......oblllllllrgrlllllllbo.....",
+          "......oblllllllrgrlllllllbo.....",
+          "......wblbibbbbrgrlbibbbbbw.....",
+          ".....owblbbbibbrgrlbbbibbbwo....",
+          ".....owblbbibbbrgrlbbibbbbwo....",
+          ".....owblhhhhhhrgrlhhhhhhbwo....",
+          ".....owbbbbbbbbrrrbbbbbbbbwo....",
+          "......olllllllllllllllllloo.....",
+          "........owwwwwwwwwwwwwwwo.......",
+          ".........ooooooooooooooo........",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F064",
+      "slug": "crag_crest_helm",
+      "name": "Crag Crest Helm",
+      "priorSource": "crag_crosswind_inventory/manual_pixels.json",
+      "priorSourceSHA256": "893e530e151f89a30f514c054ec5a067ad6281449af805480b2ee5c31e967763",
+      "prior3DSource": false,
+      "priorGrid": [
+        16,
+        16
+      ],
+      "parts": [
+        [
+          "Rear lower and upper slate helmet body",
+          "Closed slate helmet",
+          "slate",
+          [
+            4.23,
+            5.75,
+            10.32
+          ],
+          [
+            11.77,
+            11.22,
+            11.12
+          ],
+          0,
+          [
+            8.0,
+            8.485,
+            10.719999999999999
+          ]
+        ],
+        [
+          "Left side full cheek guard",
+          "Closed slate helmet",
+          "slate",
+          [
+            3.82,
+            5.85,
+            5.43
+          ],
+          [
+            4.72,
+            11.19,
+            10.62
+          ],
+          0,
+          [
+            4.27,
+            8.52,
+            8.024999999999999
+          ]
+        ],
+        [
+          "Right side full cheek guard",
+          "Closed slate helmet",
+          "slate",
+          [
+            11.28,
+            5.86,
+            5.44
+          ],
+          [
+            12.18,
+            11.2,
+            10.63
+          ],
+          0,
+          [
+            11.73,
+            8.53,
+            8.035
+          ]
+        ],
+        [
+          "Front lower closed jaw guard",
+          "Closed slate helmet",
+          "slate",
+          [
+            5.1,
+            5.42,
+            4.72
+          ],
+          [
+            10.9,
+            8.06,
+            5.66
+          ],
+          0,
+          [
+            8.0,
+            6.775,
+            5.1899999999999995
+          ]
+        ],
+        [
+          "Front upper brow protective shell",
+          "Closed slate helmet",
+          "slate",
+          [
+            4.85,
+            9.27,
+            4.73
+          ],
+          [
+            11.15,
+            11.11,
+            5.67
+          ],
+          0,
+          [
+            8.0,
+            10.19,
+            5.2
+          ]
+        ],
+        [
+          "Front left chamfer temple column",
+          "Closed slate helmet",
+          "edge",
+          [
+            4.05,
+            7.75,
+            4.94
+          ],
+          [
+            5.18,
+            9.56,
+            6.02
+          ],
+          0,
+          [
+            4.615,
+            8.655000000000001,
+            5.48
+          ]
+        ],
+        [
+          "Front right chamfer temple column",
+          "Closed slate helmet",
+          "edge",
+          [
+            10.82,
+            7.76,
+            4.95
+          ],
+          [
+            11.95,
+            9.57,
+            6.03
+          ],
+          0,
+          [
+            11.385,
+            8.665,
+            5.49
+          ]
+        ],
+        [
+          "Left lower stepped chin lobe",
+          "Closed slate helmet",
+          "edge",
+          [
+            4.21,
+            5.43,
+            5.1
+          ],
+          [
+            6.01,
+            6.23,
+            6.14
+          ],
+          22.5,
+          [
+            5.11,
+            5.83,
+            5.62
+          ]
+        ],
+        [
+          "Right lower stepped chin lobe",
+          "Closed slate helmet",
+          "edge",
+          [
+            9.99,
+            5.44,
+            5.11
+          ],
+          [
+            11.79,
+            6.24,
+            6.15
+          ],
+          -22.5,
+          [
+            10.88,
+            5.84,
+            5.63
+          ]
+        ],
+        [
+          "Closed crown lower roof",
+          "Closed slate helmet",
+          "slate",
+          [
+            4.25,
+            10.86,
+            5.35
+          ],
+          [
+            11.75,
+            11.79,
+            10.68
+          ],
+          0,
+          [
+            8.0,
+            11.325,
+            8.015
+          ]
+        ],
+        [
+          "Closed crown upper chamfer",
+          "Closed slate helmet",
+          "edge",
+          [
+            4.93,
+            11.56,
+            6.03
+          ],
+          [
+            11.07,
+            12.23,
+            10.0
+          ],
+          0,
+          [
+            8.0,
+            11.895,
+            8.015
+          ]
+        ],
+        [
+          "Front pale lower slit trim",
+          "Closed slate helmet",
+          "edge",
+          [
+            5.05,
+            7.9,
+            4.52
+          ],
+          [
+            10.95,
+            8.38,
+            5.02
+          ],
+          0,
+          [
+            8.0,
+            8.14,
+            4.77
+          ]
+        ],
+        [
+          "Front upper dark brow rim",
+          "Closed slate helmet",
+          "dark",
+          [
+            4.81,
+            9.11,
+            4.42
+          ],
+          [
+            11.19,
+            9.65,
+            5.07
+          ],
+          0,
+          [
+            8.0,
+            9.379999999999999,
+            4.745
+          ]
+        ],
+        [
+          "Rear lower narrow helmet hem",
+          "Closed slate helmet",
+          "edge",
+          [
+            4.28,
+            5.51,
+            10.37
+          ],
+          [
+            11.72,
+            6.12,
+            11.31
+          ],
+          0,
+          [
+            8.0,
+            5.8149999999999995,
+            10.84
+          ]
+        ],
+        [
+          "Stone crest front plate",
+          "Three low stone crest plates",
+          "stone",
+          [
+            6.83,
+            11.87,
+            5.83
+          ],
+          [
+            9.17,
+            12.92,
+            7.29
+          ],
+          0,
+          [
+            8.0,
+            12.395,
+            6.5600000000000005
+          ]
+        ],
+        [
+          "Stone crest central plate",
+          "Three low stone crest plates",
+          "stone",
+          [
+            6.64,
+            12.0,
+            7.12
+          ],
+          [
+            9.36,
+            13.24,
+            8.84
+          ],
+          0,
+          [
+            8.0,
+            12.620000000000001,
+            7.98
+          ]
+        ],
+        [
+          "Stone crest rear plate",
+          "Three low stone crest plates",
+          "stone",
+          [
+            6.89,
+            11.92,
+            8.68
+          ],
+          [
+            9.11,
+            12.97,
+            10.15
+          ],
+          0,
+          [
+            8.0,
+            12.445,
+            9.415
+          ]
+        ],
+        [
+          "Front crest pale vein edge",
+          "Three low stone crest plates",
+          "light",
+          [
+            7.05,
+            12.58,
+            5.91
+          ],
+          [
+            8.95,
+            13.03,
+            6.42
+          ],
+          0,
+          [
+            8.0,
+            12.805,
+            6.165
+          ]
+        ],
+        [
+          "Central pale crest chipped corner",
+          "Three low stone crest plates",
+          "light",
+          [
+            7.18,
+            13.02,
+            7.34
+          ],
+          [
+            8.82,
+            13.36,
+            8.11
+          ],
+          0,
+          [
+            8.0,
+            13.19,
+            7.725
+          ]
+        ],
+        [
+          "Left brass lower visor rivet",
+          "Brass fastening",
+          "brass",
+          [
+            4.82,
+            6.34,
+            4.47
+          ],
+          [
+            5.33,
+            6.88,
+            4.92
+          ],
+          0,
+          [
+            5.075,
+            6.609999999999999,
+            4.695
+          ]
+        ],
+        [
+          "Right brass lower visor rivet",
+          "Brass fastening",
+          "brass",
+          [
+            10.67,
+            6.35,
+            4.48
+          ],
+          [
+            11.18,
+            6.89,
+            4.93
+          ],
+          0,
+          [
+            10.925,
+            6.619999999999999,
+            4.705
+          ]
+        ],
+        [
+          "Left upper visor brass rivet",
+          "Brass fastening",
+          "brass",
+          [
+            4.66,
+            10.11,
+            4.48
+          ],
+          [
+            5.18,
+            10.66,
+            4.93
+          ],
+          0,
+          [
+            4.92,
+            10.385,
+            4.705
+          ]
+        ],
+        [
+          "Right upper visor brass rivet",
+          "Brass fastening",
+          "brass",
+          [
+            10.82,
+            10.12,
+            4.49
+          ],
+          [
+            11.34,
+            10.67,
+            4.94
+          ],
+          0,
+          [
+            11.08,
+            10.395,
+            4.715
+          ]
+        ],
+        [
+          "Left angled outer jaw cheek plate",
+          "Closed slate helmet",
+          "edge",
+          [
+            4.31,
+            5.64,
+            4.74
+          ],
+          [
+            5.89,
+            8.03,
+            5.68
+          ],
+          22.5,
+          [
+            5.1,
+            6.84,
+            5.21
+          ]
+        ],
+        [
+          "Right angled outer jaw cheek plate",
+          "Closed slate helmet",
+          "edge",
+          [
+            10.11,
+            5.65,
+            4.75
+          ],
+          [
+            11.69,
+            8.04,
+            5.69
+          ],
+          -22.5,
+          [
+            10.9,
+            6.85,
+            5.22
+          ]
+        ],
+        [
+          "Left upper temple angled shield",
+          "Closed slate helmet",
+          "slate",
+          [
+            4.18,
+            9.44,
+            4.84
+          ],
+          [
+            5.71,
+            11.05,
+            5.73
+          ],
+          -22.5,
+          [
+            4.95,
+            10.25,
+            5.28
+          ]
+        ],
+        [
+          "Right upper temple angled shield",
+          "Closed slate helmet",
+          "slate",
+          [
+            10.29,
+            9.45,
+            4.85
+          ],
+          [
+            11.82,
+            11.06,
+            5.74
+          ],
+          22.5,
+          [
+            11.05,
+            10.26,
+            5.29
+          ]
+        ],
+        [
+          "Short dark left jaw seam",
+          "Closed slate helmet",
+          "dark",
+          [
+            4.6,
+            5.89,
+            4.57
+          ],
+          [
+            5.12,
+            7.48,
+            4.88
+          ],
+          22.5,
+          [
+            4.85,
+            6.68,
+            4.73
+          ]
+        ],
+        [
+          "Short dark right jaw seam",
+          "Closed slate helmet",
+          "dark",
+          [
+            10.88,
+            5.9,
+            4.58
+          ],
+          [
+            11.4,
+            7.49,
+            4.89
+          ],
+          -22.5,
+          [
+            11.15,
+            6.69,
+            4.74
+          ]
+        ]
+      ],
+      "reason": "Closed blue-gray helmet with actual narrow viewing slit and three low separate stone crest plates, subtle brass rivets, no literal dragon head.",
+      "palette": {
+        "slate": [
+          "#3c4653",
+          "#596a78",
+          "#788b98",
+          "#9aabb2",
+          "#c4ced0"
+        ],
+        "edge": [
+          "#4b5967",
+          "#677b89",
+          "#8a9da9",
+          "#afbdc6",
+          "#dae0e0"
+        ],
+        "dark": [
+          "#2b3442",
+          "#455565",
+          "#617382",
+          "#8294a1",
+          "#a9b6bd"
+        ],
+        "stone": [
+          "#535c65",
+          "#717e88",
+          "#92a0aa",
+          "#b8c2c8",
+          "#dbdfdd"
+        ],
+        "light": [
+          "#88929a",
+          "#acb7ba",
+          "#c6d0d1",
+          "#e3e5df",
+          "#f3f3e9"
+        ],
+        "brass": [
+          "#72523a",
+          "#a17d50",
+          "#c79a64",
+          "#e2b67e",
+          "#f4d9a5"
+        ]
+      },
+      "apertures": [
+        [
+          5.7,
+          6.4,
+          6.6
+        ],
+        [
+          5.7,
+          6.4,
+          8
+        ],
+        [
+          5.7,
+          6.4,
+          9.6
+        ],
+        [
+          5.7,
+          7.6,
+          6.6
+        ],
+        [
+          5.7,
+          7.6,
+          8
+        ],
+        [
+          5.7,
+          7.6,
+          9.6
+        ],
+        [
+          5.7,
+          9.6,
+          6.6
+        ],
+        [
+          5.7,
+          9.6,
+          8
+        ],
+        [
+          5.7,
+          9.6,
+          9.6
+        ],
+        [
+          8,
+          6.4,
+          6.6
+        ],
+        [
+          8,
+          6.4,
+          8
+        ],
+        [
+          8,
+          6.4,
+          9.6
+        ],
+        [
+          8,
+          7.6,
+          6.6
+        ],
+        [
+          8,
+          7.6,
+          8
+        ],
+        [
+          8,
+          7.6,
+          9.6
+        ],
+        [
+          8,
+          9.6,
+          6.6
+        ],
+        [
+          8,
+          9.6,
+          8
+        ],
+        [
+          8,
+          9.6,
+          9.6
+        ],
+        [
+          10.3,
+          6.4,
+          6.6
+        ],
+        [
+          10.3,
+          6.4,
+          8
+        ],
+        [
+          10.3,
+          6.4,
+          9.6
+        ],
+        [
+          10.3,
+          7.6,
+          6.6
+        ],
+        [
+          10.3,
+          7.6,
+          8
+        ],
+        [
+          10.3,
+          7.6,
+          9.6
+        ],
+        [
+          10.3,
+          9.6,
+          6.6
+        ],
+        [
+          10.3,
+          9.6,
+          8
+        ],
+        [
+          10.3,
+          9.6,
+          9.6
+        ],
+        [
+          6,
+          8.55,
+          4.75
+        ],
+        [
+          6,
+          8.55,
+          5.15
+        ],
+        [
+          6,
+          8.77,
+          4.75
+        ],
+        [
+          6,
+          8.77,
+          5.15
+        ],
+        [
+          6,
+          9.0,
+          4.75
+        ],
+        [
+          6,
+          9.0,
+          5.15
+        ],
+        [
+          8,
+          8.55,
+          4.75
+        ],
+        [
+          8,
+          8.55,
+          5.15
+        ],
+        [
+          8,
+          8.77,
+          4.75
+        ],
+        [
+          8,
+          8.77,
+          5.15
+        ],
+        [
+          8,
+          9.0,
+          4.75
+        ],
+        [
+          8,
+          9.0,
+          5.15
+        ],
+        [
+          10,
+          8.55,
+          4.75
+        ],
+        [
+          10,
+          8.55,
+          5.15
+        ],
+        [
+          10,
+          8.77,
+          4.75
+        ],
+        [
+          10,
+          8.77,
+          5.15
+        ],
+        [
+          10,
+          9.0,
+          4.75
+        ],
+        [
+          10,
+          9.0,
+          5.15
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            14,
+            159,
+            -12
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#302d36",
+          "d": "#524139",
+          "w": "#806042",
+          "h": "#aa844e",
+          "b": "#caa66f",
+          "l": "#e6cd99",
+          "i": "#f5dfb1",
+          "r": "#8e623f",
+          "g": "#bc895c",
+          "q": "#d7a778",
+          "k": "#3d4c5e",
+          "s": "#657a8b",
+          "a": "#93a7b1",
+          "f": "#c9d4d7",
+          "n": "#26313c",
+          "t": "#455949",
+          "m": "#6f8256",
+          "v": "#95aa76",
+          "e": "#b8c78c",
+          "z": "#e0e5b0",
+          "u": "#6f7047",
+          "j": "#a09b62",
+          "p": "#cab67b",
+          "x": "#ebd596"
+        },
+        "rows": [
+          "................................",
+          ".................o..............",
+          ".............ooooso.............",
+          "............oossfffoo...........",
+          "...........oakssssssaoooo.......",
+          ".......ooaaaaassssssaaaako......",
+          "......ookaaaaaasssssaaaaako.....",
+          ".....ookssaaaaasssssaaaaaaoo....",
+          "....ookssaaaaaasssssaaaaaako....",
+          "...ookkaaaaaaaaaaaaaaaaaakkoo...",
+          "...okksgsaaaaaaaaaaaaaaaaskko...",
+          "..ooksssssaaaaaaaaaaaaaagakkoo..",
+          "..okksssnnnnnnnnnnnnnnnnnsskko..",
+          "..oksnaaaaaaaaaaaaaaaaaaaaskko..",
+          ".ooksnnnnnnnnnnnnnnnnnnnnnnnkoo.",
+          ".okknnnnnnnnnnnnnnnnnnnnnnnnkko.",
+          ".okknnnnnnnnnnnnnnnnnnnnnnnkkko.",
+          ".okkknnnnnnnnnnnnnnnnnnnnnnkkko.",
+          "..oksssssnnnnnnnnnnnnnnnnnskko..",
+          "..oksssafffffffffffffffassskko..",
+          "..oksssxaaaasssssssssaaaxsssko..",
+          "..oosssagaaaaaaaaaaaaaagassso...",
+          "...osssaaaaaaaaaaaaaaaaaaasso...",
+          "...osssaaaaaaaaaaaaaaaaaassoo...",
+          "....osskaaaaaaaaaaaaaaaaasso....",
+          "....oskkkkaaaaaaaaaaaaaaskoo....",
+          ".....osskkkaaaaaaaaaasskkko.....",
+          ".....oooskkkkkkkkkkkkkkkooo.....",
+          "........ooskkkkkkkkkkksoo.......",
+          "..........ooooooooooooo.........",
+          "................................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F070",
+      "slug": "adderline_sash",
+      "name": "Adderline Sash",
+      "priorSource": "moltres_cloth_optics_inventory/manual_pixels.json",
+      "priorSourceSHA256": "208d79d195dff34c7eddc78a77b9455767e6d069ee2b24b8793b5bcddb79cea3",
+      "prior3DSource": false,
+      "priorGrid": [
+        16,
+        16
+      ],
+      "parts": [
+        [
+          "Front olive fabric ring panel",
+          "Hollow olive fabric waist sash",
+          "olive",
+          [
+            4.22,
+            5.48,
+            5.67
+          ],
+          [
+            11.78,
+            9.71,
+            6.28
+          ],
+          0,
+          [
+            8.0,
+            7.595000000000001,
+            5.975
+          ]
+        ],
+        [
+          "Back olive fabric ring panel",
+          "Hollow olive fabric waist sash",
+          "olive",
+          [
+            4.27,
+            5.49,
+            9.72
+          ],
+          [
+            11.73,
+            9.72,
+            10.33
+          ],
+          0,
+          [
+            8.0,
+            7.605,
+            10.025
+          ]
+        ],
+        [
+          "Left olive fabric curved ring side",
+          "Hollow olive fabric waist sash",
+          "olive",
+          [
+            3.91,
+            5.6,
+            6.08
+          ],
+          [
+            4.54,
+            9.58,
+            9.91
+          ],
+          0,
+          [
+            4.225,
+            7.59,
+            7.995
+          ]
+        ],
+        [
+          "Right olive fabric curved ring side",
+          "Hollow olive fabric waist sash",
+          "olive",
+          [
+            11.46,
+            5.61,
+            6.09
+          ],
+          [
+            12.09,
+            9.59,
+            9.92
+          ],
+          0,
+          [
+            11.775,
+            7.6,
+            8.004999999999999
+          ]
+        ],
+        [
+          "Lower front olive hem",
+          "Hollow olive fabric waist sash",
+          "cloth",
+          [
+            4.17,
+            5.35,
+            5.48
+          ],
+          [
+            11.83,
+            5.93,
+            6.18
+          ],
+          0,
+          [
+            8.0,
+            5.64,
+            5.83
+          ]
+        ],
+        [
+          "Rear lower olive hem",
+          "Hollow olive fabric waist sash",
+          "cloth",
+          [
+            4.18,
+            5.36,
+            9.95
+          ],
+          [
+            11.82,
+            5.94,
+            10.54
+          ],
+          0,
+          [
+            8.0,
+            5.65,
+            10.245
+          ]
+        ],
+        [
+          "Asymmetric lower draped olive flap",
+          "Hollow olive fabric waist sash",
+          "cloth",
+          [
+            4.48,
+            2.88,
+            5.47
+          ],
+          [
+            7.26,
+            5.69,
+            6.09
+          ],
+          22.5,
+          [
+            5.8,
+            4.3,
+            5.78
+          ]
+        ],
+        [
+          "Short lower folded olive hem",
+          "Hollow olive fabric waist sash",
+          "olive",
+          [
+            4.69,
+            2.71,
+            5.27
+          ],
+          [
+            6.94,
+            3.29,
+            5.86
+          ],
+          22.5,
+          [
+            5.8,
+            4.3,
+            5.78
+          ]
+        ],
+        [
+          "Front first diagonal leather belt",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            4.162306082955517,
+            7.0,
+            5.05
+          ],
+          [
+            11.867693917044484,
+            8.07,
+            5.89
+          ],
+          -22.5,
+          [
+            8.015,
+            7.535,
+            5.47
+          ]
+        ],
+        [
+          "Front second diagonal leather belt",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            4.122691990189167,
+            7.06,
+            5.07
+          ],
+          [
+            11.837308009810833,
+            8.129999999999999,
+            5.91
+          ],
+          22.5,
+          [
+            7.98,
+            7.595,
+            5.49
+          ]
+        ],
+        [
+          "Rear first diagonal leather belt",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            4.162306082955517,
+            7.02,
+            10.12
+          ],
+          [
+            11.867693917044484,
+            8.09,
+            10.92
+          ],
+          -22.5,
+          [
+            8.015,
+            7.555,
+            10.52
+          ]
+        ],
+        [
+          "Rear second diagonal leather belt",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            4.122691990189166,
+            7.08,
+            10.14
+          ],
+          [
+            11.837308009810835,
+            8.15,
+            10.94
+          ],
+          22.5,
+          [
+            7.98,
+            7.615,
+            10.54
+          ]
+        ],
+        [
+          "Left leather side band upper",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            3.67,
+            8.36,
+            5.92
+          ],
+          [
+            4.37,
+            9.21,
+            10.1
+          ],
+          0,
+          [
+            4.02,
+            8.785,
+            8.01
+          ]
+        ],
+        [
+          "Right leather side band upper",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            11.63,
+            8.37,
+            5.93
+          ],
+          [
+            12.33,
+            9.22,
+            10.11
+          ],
+          0,
+          [
+            11.98,
+            8.795,
+            8.02
+          ]
+        ],
+        [
+          "Left leather side band lower",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            3.67,
+            5.86,
+            5.92
+          ],
+          [
+            4.37,
+            6.71,
+            10.1
+          ],
+          0,
+          [
+            4.02,
+            6.285,
+            8.01
+          ]
+        ],
+        [
+          "Right leather side band lower",
+          "Double diagonal leather bands",
+          "leather",
+          [
+            11.63,
+            5.87,
+            5.93
+          ],
+          [
+            12.33,
+            6.72,
+            10.11
+          ],
+          0,
+          [
+            11.98,
+            6.295,
+            8.02
+          ]
+        ],
+        [
+          "Front narrow dark backing plaque",
+          "Three brass chevrons",
+          "dark",
+          [
+            7.02,
+            5.54,
+            4.88
+          ],
+          [
+            8.98,
+            9.71,
+            5.73
+          ],
+          0,
+          [
+            8.0,
+            7.625,
+            5.305
+          ]
+        ],
+        [
+          "Plaque narrow aged brass frame",
+          "Three brass chevrons",
+          "brass",
+          [
+            7.16,
+            5.68,
+            4.66
+          ],
+          [
+            8.84,
+            9.57,
+            5.19
+          ],
+          0,
+          [
+            8.0,
+            7.625,
+            4.925000000000001
+          ]
+        ],
+        [
+          "Plaque recessed olive inset",
+          "Three brass chevrons",
+          "olive",
+          [
+            7.32,
+            5.87,
+            4.5
+          ],
+          [
+            8.68,
+            9.38,
+            4.88
+          ],
+          0,
+          [
+            8.0,
+            7.625,
+            4.6899999999999995
+          ]
+        ],
+        [
+          "Chevron upper left",
+          "Three brass chevrons",
+          "gold",
+          [
+            7.58,
+            8.035735931288071,
+            4.33
+          ],
+          [
+            7.82,
+            9.144264068711928,
+            4.62
+          ],
+          45.0,
+          [
+            7.7,
+            8.59,
+            4.475
+          ]
+        ],
+        [
+          "Chevron upper right",
+          "Three brass chevrons",
+          "gold",
+          [
+            8.180000000000001,
+            8.035735931288071,
+            4.34
+          ],
+          [
+            8.42,
+            9.144264068711928,
+            4.63
+          ],
+          -45.0,
+          [
+            8.3,
+            8.59,
+            4.484999999999999
+          ]
+        ],
+        [
+          "Chevron middle left",
+          "Three brass chevrons",
+          "gold",
+          [
+            7.58,
+            7.055735931288071,
+            4.35
+          ],
+          [
+            7.82,
+            8.164264068711928,
+            4.64
+          ],
+          45.0,
+          [
+            7.7,
+            7.609999999999999,
+            4.494999999999999
+          ]
+        ],
+        [
+          "Chevron middle right",
+          "Three brass chevrons",
+          "gold",
+          [
+            8.180000000000001,
+            7.055735931288071,
+            4.36
+          ],
+          [
+            8.42,
+            8.164264068711928,
+            4.65
+          ],
+          -45.0,
+          [
+            8.3,
+            7.609999999999999,
+            4.505000000000001
+          ]
+        ],
+        [
+          "Chevron lower left",
+          "Three brass chevrons",
+          "gold",
+          [
+            7.58,
+            6.075735931288071,
+            4.37
+          ],
+          [
+            7.82,
+            7.184264068711928,
+            4.66
+          ],
+          45.0,
+          [
+            7.7,
+            6.63,
+            4.515000000000001
+          ]
+        ],
+        [
+          "Chevron lower right",
+          "Three brass chevrons",
+          "gold",
+          [
+            8.180000000000001,
+            6.075735931288071,
+            4.38
+          ],
+          [
+            8.42,
+            7.184264068711928,
+            4.67
+          ],
+          -45.0,
+          [
+            8.3,
+            6.63,
+            4.525
+          ]
+        ],
+        [
+          "Rear short leather keeper",
+          "Double diagonal leather bands",
+          "dark",
+          [
+            7.39,
+            7.05,
+            10.81
+          ],
+          [
+            8.61,
+            8.18,
+            11.31
+          ],
+          0,
+          [
+            8.0,
+            7.615,
+            11.06
+          ]
+        ]
+      ],
+      "reason": "Hollow waist sash with two diagonally crossed matte leather bands, olive asymmetrical lower fabric and narrow attached three-chevron brass plaque, no animal skin or disguise.",
+      "palette": {
+        "olive": [
+          "#4d523b",
+          "#727750",
+          "#919063",
+          "#b1ad7e",
+          "#cbc69d"
+        ],
+        "cloth": [
+          "#525640",
+          "#7b805a",
+          "#9d9e72",
+          "#bbb78b",
+          "#d6cca5"
+        ],
+        "leather": [
+          "#513a32",
+          "#76533d",
+          "#996e4a",
+          "#bb8d65",
+          "#d7b083"
+        ],
+        "dark": [
+          "#39322f",
+          "#58463a",
+          "#7b6248",
+          "#a07f58",
+          "#c3a47a"
+        ],
+        "brass": [
+          "#6a5835",
+          "#92794a",
+          "#bda064",
+          "#d7b97c",
+          "#edd1a0"
+        ],
+        "gold": [
+          "#93733d",
+          "#b89c57",
+          "#d7b979",
+          "#e7d39c",
+          "#f6e9c5"
+        ]
+      },
+      "apertures": [
+        [
+          5.1,
+          6.25,
+          6.8
+        ],
+        [
+          5.1,
+          6.25,
+          8
+        ],
+        [
+          5.1,
+          6.25,
+          9.2
+        ],
+        [
+          5.1,
+          7.5,
+          6.8
+        ],
+        [
+          5.1,
+          7.5,
+          8
+        ],
+        [
+          5.1,
+          7.5,
+          9.2
+        ],
+        [
+          5.1,
+          8.85,
+          6.8
+        ],
+        [
+          5.1,
+          8.85,
+          8
+        ],
+        [
+          5.1,
+          8.85,
+          9.2
+        ],
+        [
+          8,
+          6.25,
+          6.8
+        ],
+        [
+          8,
+          6.25,
+          8
+        ],
+        [
+          8,
+          6.25,
+          9.2
+        ],
+        [
+          8,
+          7.5,
+          6.8
+        ],
+        [
+          8,
+          7.5,
+          8
+        ],
+        [
+          8,
+          7.5,
+          9.2
+        ],
+        [
+          8,
+          8.85,
+          6.8
+        ],
+        [
+          8,
+          8.85,
+          8
+        ],
+        [
+          8,
+          8.85,
+          9.2
+        ],
+        [
+          10.9,
+          6.25,
+          6.8
+        ],
+        [
+          10.9,
+          6.25,
+          8
+        ],
+        [
+          10.9,
+          6.25,
+          9.2
+        ],
+        [
+          10.9,
+          7.5,
+          6.8
+        ],
+        [
+          10.9,
+          7.5,
+          8
+        ],
+        [
+          10.9,
+          7.5,
+          9.2
+        ],
+        [
+          10.9,
+          8.85,
+          6.8
+        ],
+        [
+          10.9,
+          8.85,
+          8
+        ],
+        [
+          10.9,
+          8.85,
+          9.2
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            13,
+            159,
+            -10
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1.08,
+            1.08,
+            1.08
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#302d36",
+          "d": "#524139",
+          "w": "#806042",
+          "h": "#aa844e",
+          "b": "#caa66f",
+          "l": "#e6cd99",
+          "i": "#f5dfb1",
+          "r": "#8e623f",
+          "g": "#bc895c",
+          "q": "#d7a778",
+          "k": "#3d4c5e",
+          "s": "#657a8b",
+          "a": "#93a7b1",
+          "f": "#c9d4d7",
+          "n": "#26313c",
+          "t": "#455949",
+          "m": "#6f8256",
+          "v": "#95aa76",
+          "e": "#b8c78c",
+          "z": "#e0e5b0",
+          "u": "#6f7047",
+          "j": "#a09b62",
+          "p": "#cab67b",
+          "x": "#ebd596"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "...........oooooooooo...........",
+          "........ooouuuuuuuuuuoo.........",
+          ".....oooobbbbbbbbbbbbuuoo.......",
+          "....oobbbmmmmmmmmmmmmbbuuoo.....",
+          "....ouummmmmmmmmmmmmmmmbbduo....",
+          "...oumdmmmmmoooooooommmddbbuo...",
+          "..ouuddddmmmoxxxxxxomddddddhdo..",
+          "..oddhdddddoojuuuujoodddhhhhduo.",
+          "..oddhhhdddojjpuupjjohhhddddddo.",
+          "..oddddhhhhojppxpppjodddddddddo.",
+          ".oudddddddhojupppuujoddddddmmuo.",
+          ".ouummdddddojuppupujodddmmmmuuo.",
+          ".ouummmdddhojppxpppjodmmmmmmuuo.",
+          ".ouumdddhhhojupppuujoddddmmmuuo.",
+          "..oddhhhhddojuppupujohhddddmuuo.",
+          "..oudhdddddojppxpppjodhhhhdddo..",
+          "..oudddddmmojupppuujoddddhhho...",
+          "...ouduvmmmojuupuuujouuddddho...",
+          "...ouuuvvvvoojuuuuujouoooooo....",
+          "....ouuvvvvvojjujjoooo..........",
+          "....oummeevvoooojoooo...........",
+          "....oummvveeevvmuoo.............",
+          "....ouumvvvvmmmuuo..............",
+          "....ouumvmmmuuuuo...............",
+          ".....ooumuuuuuuo................",
+          ".......ouoooooo.................",
+          "........o.......................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F079",
+      "slug": "sunleaf_cowl",
+      "name": "Sunleaf Cowl",
+      "priorSource": "late_signature_inventory/manual_source.json",
+      "priorSourceSHA256": "1dc79a0620472143951d5c1ba9cb5052127752db8b55818fd9144c4310103ad3",
+      "prior3DSource": false,
+      "priorGrid": [
+        16,
+        16
+      ],
+      "parts": [
+        [
+          "Rear tall green cloth cowl panel",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            4.54,
+            3.56,
+            9.95
+          ],
+          [
+            11.46,
+            12.08,
+            10.64
+          ],
+          0,
+          [
+            8.0,
+            7.82,
+            10.295
+          ]
+        ],
+        [
+          "Left tall cloth hood wall",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            3.95,
+            4.02,
+            5.67
+          ],
+          [
+            4.68,
+            12.05,
+            10.28
+          ],
+          0,
+          [
+            4.3149999999999995,
+            8.035,
+            7.975
+          ]
+        ],
+        [
+          "Right tall cloth hood wall",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            11.32,
+            4.03,
+            5.68
+          ],
+          [
+            12.05,
+            12.06,
+            10.29
+          ],
+          0,
+          [
+            11.685,
+            8.045,
+            7.984999999999999
+          ]
+        ],
+        [
+          "Squared broad top hood roof",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            4.18,
+            11.76,
+            5.06
+          ],
+          [
+            11.82,
+            12.62,
+            10.55
+          ],
+          0,
+          [
+            8.0,
+            12.19,
+            7.805
+          ]
+        ],
+        [
+          "Slightly raised folded cloth roof",
+          "Herbarium green canvas hood",
+          "fold",
+          [
+            4.73,
+            12.4,
+            5.67
+          ],
+          [
+            11.27,
+            13.08,
+            10.04
+          ],
+          0,
+          [
+            8.0,
+            12.74,
+            7.8549999999999995
+          ]
+        ],
+        [
+          "Left hanging asymmetrical neckline flap",
+          "Herbarium green canvas hood",
+          "dark",
+          [
+            3.4,
+            3.08,
+            5.51
+          ],
+          [
+            5.09,
+            8.33,
+            6.19
+          ],
+          22.5,
+          [
+            4.22,
+            5.7,
+            5.86
+          ]
+        ],
+        [
+          "Right short hanging neckline flap",
+          "Herbarium green canvas hood",
+          "dark",
+          [
+            10.88,
+            3.81,
+            5.52
+          ],
+          [
+            12.42,
+            8.45,
+            6.2
+          ],
+          -22.5,
+          [
+            11.63,
+            6.13,
+            5.86
+          ]
+        ],
+        [
+          "Left visible folded face rim",
+          "Reinforced soft rim",
+          "fold",
+          [
+            4.12,
+            6.14,
+            4.98
+          ],
+          [
+            4.77,
+            11.79,
+            5.75
+          ],
+          0,
+          [
+            4.445,
+            8.965,
+            5.365
+          ]
+        ],
+        [
+          "Right visible folded face rim",
+          "Reinforced soft rim",
+          "fold",
+          [
+            11.23,
+            6.15,
+            4.99
+          ],
+          [
+            11.88,
+            11.8,
+            5.76
+          ],
+          0,
+          [
+            11.555,
+            8.975000000000001,
+            5.375
+          ]
+        ],
+        [
+          "Soft lower rear stitched hem",
+          "Reinforced soft rim",
+          "fold",
+          [
+            4.56,
+            3.38,
+            10.43
+          ],
+          [
+            11.44,
+            4.02,
+            10.87
+          ],
+          0,
+          [
+            8.0,
+            3.6999999999999997,
+            10.649999999999999
+          ]
+        ],
+        [
+          "Top soft green brow lintel",
+          "Reinforced soft rim",
+          "fold",
+          [
+            4.57,
+            11.27,
+            4.78
+          ],
+          [
+            11.43,
+            12.12,
+            5.43
+          ],
+          0,
+          [
+            8.0,
+            11.695,
+            5.105
+          ]
+        ],
+        [
+          "Left upper angled cloth corner",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            3.94,
+            10.91,
+            4.96
+          ],
+          [
+            5.22,
+            12.22,
+            6.13
+          ],
+          22.5,
+          [
+            4.58,
+            11.58,
+            5.56
+          ]
+        ],
+        [
+          "Right upper angled cloth corner",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            10.78,
+            10.93,
+            4.97
+          ],
+          [
+            12.06,
+            12.24,
+            6.14
+          ],
+          -22.5,
+          [
+            11.42,
+            11.59,
+            5.57
+          ]
+        ],
+        [
+          "Left oiled leaf shade shutter",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            4.72,
+            10.98,
+            4.35
+          ],
+          [
+            6.66,
+            12.03,
+            4.98
+          ],
+          22.5,
+          [
+            5.68,
+            11.5,
+            4.7
+          ]
+        ],
+        [
+          "Center oiled leaf shade shutter",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            7.03,
+            11.21,
+            4.22
+          ],
+          [
+            8.97,
+            12.38,
+            4.97
+          ],
+          0,
+          [
+            8.0,
+            11.795000000000002,
+            4.595
+          ]
+        ],
+        [
+          "Right oiled leaf shade shutter",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            9.34,
+            10.98,
+            4.36
+          ],
+          [
+            11.28,
+            12.03,
+            4.99
+          ],
+          -22.5,
+          [
+            10.32,
+            11.5,
+            4.7
+          ]
+        ],
+        [
+          "Left shutter central fine vein",
+          "Three oiled leaf shutters",
+          "vein",
+          [
+            5.32,
+            11.11,
+            4.18
+          ],
+          [
+            5.58,
+            11.86,
+            4.49
+          ],
+          22.5,
+          [
+            5.68,
+            11.5,
+            4.7
+          ]
+        ],
+        [
+          "Center shutter central fine vein",
+          "Three oiled leaf shutters",
+          "vein",
+          [
+            7.87,
+            11.32,
+            4.06
+          ],
+          [
+            8.13,
+            12.18,
+            4.4
+          ],
+          0,
+          [
+            8.0,
+            11.75,
+            4.23
+          ]
+        ],
+        [
+          "Right shutter central fine vein",
+          "Three oiled leaf shutters",
+          "vein",
+          [
+            10.41,
+            11.11,
+            4.19
+          ],
+          [
+            10.67,
+            11.86,
+            4.5
+          ],
+          -22.5,
+          [
+            10.32,
+            11.5,
+            4.7
+          ]
+        ],
+        [
+          "Small left face-rim shade tab",
+          "Reinforced soft rim",
+          "dark",
+          [
+            4.25,
+            5.92,
+            4.85
+          ],
+          [
+            4.88,
+            6.65,
+            5.38
+          ],
+          0,
+          [
+            4.5649999999999995,
+            6.285,
+            5.115
+          ]
+        ],
+        [
+          "Small right face-rim shade tab",
+          "Reinforced soft rim",
+          "dark",
+          [
+            11.12,
+            5.93,
+            4.86
+          ],
+          [
+            11.75,
+            6.66,
+            5.39
+          ],
+          0,
+          [
+            11.434999999999999,
+            6.295,
+            5.125
+          ]
+        ],
+        [
+          "Left narrow loose folded face cloth",
+          "Herbarium green canvas hood",
+          "fold",
+          [
+            3.89,
+            4.52,
+            5.07
+          ],
+          [
+            4.61,
+            8.62,
+            5.58
+          ],
+          22.5,
+          [
+            4.27,
+            6.58,
+            5.34
+          ]
+        ],
+        [
+          "Right narrow loose folded face cloth",
+          "Herbarium green canvas hood",
+          "cloth",
+          [
+            11.36,
+            5.24,
+            5.08
+          ],
+          [
+            12.0,
+            8.83,
+            5.62
+          ],
+          -22.5,
+          [
+            11.68,
+            7.04,
+            5.35
+          ]
+        ],
+        [
+          "Left leaf shade short pale taper",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            5.12,
+            10.62,
+            4.33
+          ],
+          [
+            6.14,
+            11.19,
+            4.82
+          ],
+          22.5,
+          [
+            5.68,
+            11.5,
+            4.7
+          ]
+        ],
+        [
+          "Center leaf shade short pale taper",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            7.48,
+            10.78,
+            4.2
+          ],
+          [
+            8.52,
+            11.38,
+            4.79
+          ],
+          0,
+          [
+            8.0,
+            11.08,
+            4.495
+          ]
+        ],
+        [
+          "Right leaf shade short pale taper",
+          "Three oiled leaf shutters",
+          "leaf",
+          [
+            9.86,
+            10.63,
+            4.34
+          ],
+          [
+            10.88,
+            11.2,
+            4.83
+          ],
+          -22.5,
+          [
+            10.32,
+            11.5,
+            4.7
+          ]
+        ]
+      ],
+      "reason": "Squared herbalist canopy cowl with tall open face, green draped canvas, exactly three small oiled leaf shutters on brow; no literal Petilil ears/head shape.",
+      "palette": {
+        "cloth": [
+          "#3e5742",
+          "#5d7855",
+          "#82996b",
+          "#a2b680",
+          "#c2cf9a"
+        ],
+        "dark": [
+          "#31493a",
+          "#49664a",
+          "#69865b",
+          "#8ba071",
+          "#aebe8e"
+        ],
+        "fold": [
+          "#648459",
+          "#86a26f",
+          "#abc08b",
+          "#c9d5a7",
+          "#e1e6bf"
+        ],
+        "leaf": [
+          "#456d3e",
+          "#649153",
+          "#87b36a",
+          "#a8ce85",
+          "#c8dfa1"
+        ],
+        "vein": [
+          "#7da05f",
+          "#a7bc77",
+          "#c8d198",
+          "#dce0b1",
+          "#f0e8c5"
+        ]
+      },
+      "apertures": [
+        [
+          5.6,
+          6.6,
+          6.6
+        ],
+        [
+          5.6,
+          6.6,
+          8
+        ],
+        [
+          5.6,
+          6.6,
+          9.3
+        ],
+        [
+          5.6,
+          8.8,
+          6.6
+        ],
+        [
+          5.6,
+          8.8,
+          8
+        ],
+        [
+          5.6,
+          8.8,
+          9.3
+        ],
+        [
+          5.6,
+          10.5,
+          6.6
+        ],
+        [
+          5.6,
+          10.5,
+          8
+        ],
+        [
+          5.6,
+          10.5,
+          9.3
+        ],
+        [
+          8,
+          6.6,
+          6.6
+        ],
+        [
+          8,
+          6.6,
+          8
+        ],
+        [
+          8,
+          6.6,
+          9.3
+        ],
+        [
+          8,
+          8.8,
+          6.6
+        ],
+        [
+          8,
+          8.8,
+          8
+        ],
+        [
+          8,
+          8.8,
+          9.3
+        ],
+        [
+          8,
+          10.5,
+          6.6
+        ],
+        [
+          8,
+          10.5,
+          8
+        ],
+        [
+          8,
+          10.5,
+          9.3
+        ],
+        [
+          10.4,
+          6.6,
+          6.6
+        ],
+        [
+          10.4,
+          6.6,
+          8
+        ],
+        [
+          10.4,
+          6.6,
+          9.3
+        ],
+        [
+          10.4,
+          8.8,
+          6.6
+        ],
+        [
+          10.4,
+          8.8,
+          8
+        ],
+        [
+          10.4,
+          8.8,
+          9.3
+        ],
+        [
+          10.4,
+          10.5,
+          6.6
+        ],
+        [
+          10.4,
+          10.5,
+          8
+        ],
+        [
+          10.4,
+          10.5,
+          9.3
+        ],
+        [
+          6,
+          7.7,
+          4.98
+        ],
+        [
+          6,
+          7.7,
+          5.45
+        ],
+        [
+          6,
+          9.3,
+          4.98
+        ],
+        [
+          6,
+          9.3,
+          5.45
+        ],
+        [
+          6,
+          10.3,
+          4.98
+        ],
+        [
+          6,
+          10.3,
+          5.45
+        ],
+        [
+          8,
+          7.7,
+          4.98
+        ],
+        [
+          8,
+          7.7,
+          5.45
+        ],
+        [
+          8,
+          9.3,
+          4.98
+        ],
+        [
+          8,
+          9.3,
+          5.45
+        ],
+        [
+          8,
+          10.3,
+          4.98
+        ],
+        [
+          8,
+          10.3,
+          5.45
+        ],
+        [
+          10,
+          7.7,
+          4.98
+        ],
+        [
+          10,
+          7.7,
+          5.45
+        ],
+        [
+          10,
+          9.3,
+          4.98
+        ],
+        [
+          10,
+          9.3,
+          5.45
+        ],
+        [
+          10,
+          10.3,
+          4.98
+        ],
+        [
+          10,
+          10.3,
+          5.45
+        ]
+      ],
+      "display": {
+        "gui": {
+          "rotation": [
+            13,
+            160,
+            -9
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.98,
+            0.98,
+            0.98
+          ]
+        },
+        "ground": {
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "translation": [
+            0,
+            2,
+            0
+          ],
+          "scale": [
+            0.55,
+            0.55,
+            0.55
+          ]
+        },
+        "fixed": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      },
+      "icon32": {
+        "palette": {
+          "o": "#302d36",
+          "d": "#524139",
+          "w": "#806042",
+          "h": "#aa844e",
+          "b": "#caa66f",
+          "l": "#e6cd99",
+          "i": "#f5dfb1",
+          "r": "#8e623f",
+          "g": "#bc895c",
+          "q": "#d7a778",
+          "k": "#3d4c5e",
+          "s": "#657a8b",
+          "a": "#93a7b1",
+          "f": "#c9d4d7",
+          "n": "#26313c",
+          "t": "#455949",
+          "m": "#6f8256",
+          "v": "#95aa76",
+          "e": "#b8c78c",
+          "z": "#e0e5b0",
+          "u": "#6f7047",
+          "j": "#a09b62",
+          "p": "#cab67b",
+          "x": "#ebd596"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "..........oooooooooooooo........",
+          "........ootttttttttttttto.......",
+          ".....ooottttttttttttttmttoo.....",
+          "....oottmmvvvvvvvvvvvvvmttoo....",
+          "....ottmveeeeeeeeeeeeeevmtto....",
+          "...ottvvvvvvvvvvvvvvvvvvvmtto...",
+          "..ottmvvttttvvvttttvvvttttmto...",
+          "..ottmmtvevtvvtvevtvvtvevtmtto..",
+          "..ottmtvvzvtttvvzvtttvvzvttmto..",
+          "..ottmttvevvtttvevvtttvevvtmto..",
+          "..ottmetvevttttvevttttvevtvmto..",
+          "..ottmetttvttttttvttttttvtvmto..",
+          "..ottmeetttttttttttttttttvvmto..",
+          "..ottmeett.............ttvvmto..",
+          "..ottmeett.............ttvvmto..",
+          "..ottmeett.............tttvmto..",
+          "..ottmeett.............tttvvto..",
+          "..ottmeett.............tttvvto..",
+          "..ottmeett.............tttvvto..",
+          "..ottmeett.............tttvvto..",
+          "..ottveett.............ttvvvo...",
+          "..ottmveetttm.......mtttvvvto...",
+          "..oottvvvttmm.......mmtvvvvo....",
+          "...oottvvvmmm.......tmvvvvto....",
+          "....ottvvvvvto.....otvvvvto.....",
+          "....oottevvtto.....oottvto......",
+          ".....oootevooo......otooo.......",
+          ".......ootoo.........o..........",
+          ".........o......................",
+          "................................"
+        ]
+      }
+    }
+  ]
+}

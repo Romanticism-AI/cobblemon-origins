@@ -122,3 +122,40 @@ class FiftyPopulation(RenewablePopulation):
                     return dict(slot=e['slot'],generation=e['generation'],actor=e['actor'],session=e['session'],engagementSerial=serial,observed=e['now'],state=r['engage'])
                 finally:self.db.execute('ROLLBACK')
         except (ValueError,TypeError,KeyError,RuntimeError):return None
+
+    def pending_spawn_witness(self,expected,opaque,serial,*,now):
+        """Read-only durable P identity before a single native insertion.
+        Cannot reserve, bind or retire. The native host must also revalidate
+        loaded footprint, exact actor/session and actual current regional gate."""
+        try:
+            e=dict(expected);_tick(now)
+            if set(e)!={'slot','generation','entity','pokemon','now','day','planned','species','realm','level','region','witness'}:return None
+            if not e['now']<=now<=e['planned']:return None
+            ack=self.authority.review('SAFE_NATIVE_SPAWN_PREPARE',self.scope,e,opaque)
+            if ack is None or ack.serial!=serial:return None
+            with self._lock:
+                self._stable();self.db.execute('BEGIN')
+                try:
+                    r=self._slot(self.db,e['slot']);self._exact(r,e['generation'],UUID(hex=e['entity']),UUID(hex=e['pokemon']))
+                    if r['state']!='PENDING' or r['spawn_tick']!=e['planned']:return None
+                    p=self.policy[e['slot']]
+                    if (p.species,p.realm,p.level,p.region,p.witness)!=(e['species'],e['realm'],e['level'],e['region'],e['witness']):return None
+                    g=self.db.execute('SELECT entity,pokemon,planned_tick,phase FROM generations WHERE slot=? AND generation=?',(e['slot'],e['generation'])).fetchone()
+                    if g is None or tuple(g)!=(e['entity'],e['pokemon'],e['planned'],'PENDING'):return None
+                    aliases={r[0] for r in self.db.execute('SELECT alias FROM aliases WHERE slot=? AND generation=?',(e['slot'],e['generation']))}
+                    if aliases!={e['entity'],e['pokemon']}:return None
+                    prior=self.db.execute('SELECT kind,context FROM proofs WHERE serial=?',(serial,)).fetchone()
+                    if prior is None or tuple(prior)!=('SAFE_NATIVE_SPAWN_PREPARE',ack.context):return None
+                    return dict(slot=e['slot'],generation=e['generation'],entity=e['entity'],pokemon=e['pokemon'],planned=e['planned'],prepareSerial=serial)
+                finally:self.db.execute('ROLLBACK')
+        except (ValueError,TypeError,KeyError,RuntimeError):return None
+
+    def confirm_saved_absence(self,slot,generation,entity,pokemon,now,saved_tick,opaque):
+        # An authentic export proves saved_tick, not a caller-selected future
+        # processing clock. Other already durable slot operations may advance
+        # the global watermark; no arbitrary advance from an old export.
+        _tick(now);_tick(saved_tick)
+        with self._lock:
+            self._stable();current=self.db.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0]
+            require(now==max(current,saved_tick),'save ack processing must equal authenticated watermark')
+            return super().confirm_saved_absence(slot,generation,entity,pokemon,now,saved_tick,opaque)

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "origins.partybond.root.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "server": [
+    "TaillowIncomingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

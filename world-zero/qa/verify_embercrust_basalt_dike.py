@@ -12,12 +12,12 @@ from verify_stormlee_stormbird_monument import COOK,QUAL,block,PROOF
 from compare_landscape_routes import CENTRAL
 CANDIDATE='613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861'
 def dig(p):return sha256(p.read_bytes()).hexdigest()
-def verify(base,review,proof,*,parent_pin=PARENT,candidate_pin=CANDIDATE,designer=design,receipt_key="embercrustBasaltDike"):
+def verify(base,review,proof,*,parent_pin=PARENT,candidate_pin=CANDIDATE,designer=design,receipt_key="embercrustBasaltDike",bounds=BOUNDS):
  need(tuple(map(dig,(base,review,proof)))==(parent_pin,candidate_pin,PROOF),'wrong exact inputs')
  with ZipFile(base) as a,ZipFile(review) as b:
   old=json.loads(a.read('geometry-receipt.json'));new=json.loads(b.read('geometry-receipt.json'));inherited=dict(new['composition']);e=inherited.pop(receipt_key)
   need(inherited==old['composition'] and old['regions'].keys()==new['regions'].keys(),'prior lineage drift')
-  o,w=[read_world(z,{'bounds':BOUNDS}) for z in (a,b)];delta,removed,r=designer(o)
+  o,w=[read_world(z,{'bounds':bounds}) for z in (a,b)];delta,removed,r=designer(o)
   need(w==({p:m for p,m in o.items() if p not in removed}|delta),'actual sculpt does not reproduce')
   need(all(e[k]==v for k,v in json.loads(json.dumps(r)).items()),'native sculpt receipt differs')
   for n in old['regions']:

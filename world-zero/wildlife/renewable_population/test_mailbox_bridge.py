@@ -1,5 +1,6 @@
 import unittest
-from test_reward_outbox import LootCases,Approval,KEY,A,uid
+import test_reward_outbox as fixtures
+from test_reward_outbox import Approval,KEY,A,uid
 from reward_outbox import _RewardOutbox
 from mailbox_bridge import _Bridge,MailboxAuthority,open_bridge,Refused
 from canonical_drop_redemption import _Redemptions
@@ -13,7 +14,11 @@ class LostAck(_Redemptions):
 class BadReply(_Redemptions):
     def insert_once(self,plan,digest):return Receipt(plan.claim,digest,uid(999))
 
-class BridgeCases(LootCases):
+class BridgeCases(unittest.TestCase):
+    setUpClass=classmethod(fixtures.LootCases.setUpClass.__func__)
+    setUp=fixtures.LootCases.setUp
+    reopen=fixtures.LootCases.reopen
+    terminal=fixtures.LootCases.terminal
     def new_out(self):return _RewardOutbox(self.x,self.raw,KEY,Approval())
     def mailbox(self,cls=_Redemptions,world=2):return cls(self.base/'mb.sqlite',uid(world))
     def nonempty(self):

@@ -69,7 +69,7 @@ def audit(runtime,base,candidate,revision,catalog):
     statuses={key:0 for key in ('UNLOADED','PATH_BLOCKED','LANDING_BLOCKED','SAMPLED_CLEAR')}
     different=[];sampled_blocks={}
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        original,updated=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS,commercial_shelf=revision in COMMERCIAL_REVISIONS,blackglass_hosts=revision in ("physical-blackglass-hosts-v1","physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined","wet-capacity-combined"),stormfern_hosts=revision in ("physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined","wet-capacity-combined"),meltwater=revision in ("wet-late-combined","wet-capacity-combined"))
+        original,updated=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS,commercial_shelf=revision in COMMERCIAL_REVISIONS,blackglass_hosts=revision in ("physical-blackglass-hosts-v1","physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined","wet-capacity-combined","wet-hunt-fans-combined","wet-sorting-arch-combined"),stormfern_hosts=revision in ("physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined","wet-capacity-combined","wet-hunt-fans-combined","wet-sorting-arch-combined"),meltwater=revision in ("wet-late-combined","wet-capacity-combined","wet-hunt-fans-combined","wet-sorting-arch-combined"))
         @lru_cache(None)
         def before(p): return original(p)
         @lru_cache(None)

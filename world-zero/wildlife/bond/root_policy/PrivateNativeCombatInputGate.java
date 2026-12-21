@@ -116,6 +116,19 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler taillowTwin(MinecraftServer s,class_3218 w,class_3222 a,NativeTaillowTwinCut c){
+        if(c==null)throw new IllegalArgumentException("missing F060 actual Twin Tail");
+        return bind(Skill.TWIN_TAIL_CUT,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH&&p!=Phase.PULSE)return Effect.REFUSED;
+            var phase=p==Phase.START?NativeTaillowTwinCut.Step.AIM:p==Phase.FINISH?NativeTaillowTwinCut.Step.FIRST:NativeTaillowTwinCut.Step.SECOND;
+            var r=c.cast(cue,t,phase);
+            if(p==Phase.START&&r.state()==NativeTaillowTwinCut.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeTaillowTwinCut.State.FIRST&&c.due(cue)==t+5)return Effect.MORE_PULSES;
+            if(p==Phase.PULSE&&r.state()==NativeTaillowTwinCut.State.HIT)return Effect.APPLIED;
+            if(p==Phase.PULSE&&r.state()==NativeTaillowTwinCut.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeTaillowTwinCut.State.OFF||r.state()==NativeTaillowTwinCut.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler spearowRead(MinecraftServer s,class_3218 w,class_3222 a,NativeSpearowRead c,NativeSpearowRead.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F059 actual Read");
         var skill=switch(ability){case PECK->Skill.SCREE_PECK;case WAKE->Skill.FEATHER_WAKE;case TALON->Skill.TALON_HALT;case SWEEP->Skill.TERRITORY_SWEEP;case RECLAIM->Skill.RECLAIM_SHOT;};

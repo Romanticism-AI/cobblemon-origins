@@ -196,11 +196,13 @@ class RenewablePopulation:
             self._stable();require(now>=self.db.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0],'saved world clock regressed')
             return tuple(r['slot'] for r in self.db.execute("SELECT slot,due FROM slots WHERE state IN ('EMPTY','COOLDOWN') ORDER BY slot")
                 if r['due']<=now and self.policy[r['slot']].allowed(day))
-    def reserve_spawn(self,slot,entity,pokemon,now,day,planned,opaque):
+    def reserve_spawn(self,slot,entity,pokemon,now,day,planned,opaque,*,processing_now=None):
         e,p=_uuid(entity),_uuid(pokemon);_tick(now);_tick(planned)
         require(6<=planned-now<=24,'exact short native add preparation window')
+        processing=self._receipt_processing(now,processing_now,eligible=True)
+        require(processing<planned,'native prepare receipt arrived after selected add window')
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);spec=self.policy[slot]
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);spec=self.policy[slot]
             require(r['state'] in ('EMPTY','COOLDOWN') and now>=r['due'] and spec.allowed(day),'slot occupied, cooling or outside ecological time')
             generation=r['generation']+1;require(generation<MAX_TICK,'generation exhausted')
             fields=dict(slot=slot,generation=generation,entity=e,pokemon=p,now=now,day=day,planned=planned,
@@ -214,10 +216,11 @@ class RenewablePopulation:
             except sqlite3.IntegrityError as ex:raise Conflict('native UUID already used in any habitat/generation') from ex
             tx.execute("UPDATE slots SET generation=?,state='PENDING',entity=?,pokemon=?,spawn_tick=? WHERE slot=?",(generation,e,p,planned,slot))
             return generation
-    def bind_spawn(self,slot,generation,entity,pokemon,now,native_tick,opaque):
+    def bind_spawn(self,slot,generation,entity,pokemon,now,native_tick,opaque,*,processing_now=None):
         _tick(native_tick)
+        processing=self._receipt_processing(now,processing_now,eligible=now==native_tick)
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='PENDING' and native_tick==r['spawn_tick'] and native_tick<=now,'not exact selected native add')
             ack=self._receipt('EXACT_NATIVE_ADD_AND_LOAD',self._context(r,now,event_tick=native_tick),opaque)
             self._spend(tx,ack,'EXACT_NATIVE_ADD_AND_LOAD')

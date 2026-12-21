@@ -3,7 +3,8 @@ No native callback, no client, no live payment."""
 import os,unittest
 from pathlib import Path
 from dataclasses import replace
-from test_fifty_scope import Test as ScopeCases,fixture,uid
+import test_fifty_scope as fixtures
+from test_fifty_scope import fixture,uid
 from fifty_scope import ARCHIVE,STAGE
 from cadence import Refused,Conflict
 from fifty_hunt_xp import _XP,ProfileAuthority,Profile,open_live
@@ -18,7 +19,11 @@ class AcceptLoot(LootAuthority):
     def review(self,scope,policy,rows):return getattr(scope,'stage',None)==STAGE and len(rows)==90
 class AcceptMailbox(MailboxAuthority):
     def review(self,scope,claim,policy,recipient,digest):return getattr(scope,'stage',None)==STAGE and recipient==uid(20)
-class Cases(ScopeCases):
+class Cases(unittest.TestCase):
+    setUp=fixtures.Test.setUp
+    tearDown=fixtures.Test.tearDown
+    gate=fixtures.Test.gate
+    reserve=fixtures.Test.reserve
     def terminal(self):
         k='SAFE_NATIVE_SPAWN_PREPARE';self.reserve(self.gate(k,self.e))
         ctx={k:self.e[k] for k in ('slot','generation','entity','pokemon','species','realm','level','region','witness')};ctx.update(now=110,family=self.slot.family,event_tick=110)

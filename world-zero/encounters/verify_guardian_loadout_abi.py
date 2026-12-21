@@ -210,6 +210,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
                         str(native/'GuardianMultiNativeBridge.java'),str(native/'GuardianMultiNativeBridgeTest.java'),
                         str(native/'GuardianMultiReviewSpool.java'),str(native/'GuardianMultiReviewSpoolTest.java'),
+                        str(native/'Stage33NativeEventSpool.java'),str(native/'Stage33NativeEventSpoolTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
                         str(native/'GuardianMultiApprovalProvider.java'),str(native/'GuardianMultiApprovalProviderTest.java'),
                         str(native/'GuardianMultiInstalledWorldTrust.java'),str(native/'GuardianMultiInstalledWorldTrustTest.java'),
@@ -328,6 +329,13 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(native/'test_limited_solo_review_reader.py')],check=True,timeout=15)
         subprocess.run([sys.executable,str(native/'test_reedglass_solo_fixture_promotion.py')],check=True,timeout=15)
         subprocess.run([sys.executable,str(reedglass/'test_level36_solo_fallback_scope.py')],check=True,timeout=30)
+        subprocess.run([sys.executable,str(reedglass/'test_stage33_guardian_witnesses.py')],check=True,timeout=30)
+        stage33spool=w/'native33-spool-fixture'
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33NativeEventSpoolTest',str(stage33spool)],text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(ROOT/'encounters/test_native_stage33_scheduler.py')],check=True,timeout=30,
+            env=dict(os.environ,ORIGINS_NATIVE33_SPOOL_FIXTURE=str(stage33spool)))
         late_args=[str(source/'31db-stage31-packset-preflight.json'),str(source/'31db-stage32-packset-preflight.json')]
         archives=[os.getenv('ORIGINS_LATE_STAGE31'),os.getenv('ORIGINS_LATE_STAGE32')]
         if all(archives):late_args+=archives

@@ -94,10 +94,10 @@ def design(old):
  need(all(p in b for p in saddle),'old dry central saddle interrupted')
  need(all(p in a for p in starts),'old reference missing')
  return delta,removed,{'localCrossings':D,'oldApproach':starts[0],'oldExit':starts[1],'supportColumnsReshaped':len(changedcols),'heightDelta':dict(sorted(Counter(relief).items())),'oldSaddleStancesPreserved':len(saddle),'oldLocalSafetyProbes':oldprobes,'newLocalSafetyProbes':newprobes,'oldUnsupportedEdges':len(oldbad),'newUnsupportedEdges':len(newbad),'addedUnsupportedEdges':len(newbad-oldbad),'oldReachableStances':len(a),'newReachableStances':len(b),'added':sum(p not in old for p in delta),'removed':len(removed),'recolored':sum(p in old and old[p]!=v for p,v in delta.items())}
-def export(parent,out,codec,*,parent_pin=PARENT,designer=design,receipt_key="embercrustBasaltDike",readme=b"OFF Embercrust Basalt Dike geometry.\n"):
+def export(parent,out,codec,*,parent_pin=PARENT,designer=design,receipt_key="embercrustBasaltDike",bounds=BOUNDS,readme=b"OFF Embercrust Basalt Dike geometry.\n"):
  need(dig(parent.read_bytes())==parent_pin,'wrong exact predecessor')
  with ZipFile(parent) as a:
-  old=read_world(a,{'bounds':BOUNDS});delta,removed,review=designer(old);receipt=json.loads(a.read('geometry-receipt.json'));bins={}
+  old=read_world(a,{'bounds':bounds});delta,removed,review=designer(old);receipt=json.loads(a.read('geometry-receipt.json'));bins={}
   for p in delta.keys()|removed:
    x,y,z=p;n=region_id(x,z);i=x//16%32+32*(z//16%32);bins.setdefault(n,{}).setdefault(i,{})[x%16,y,z%16]=None if p in removed else 'minecraft:'+delta[p]
   regions={};cr={};cm={};meta={}

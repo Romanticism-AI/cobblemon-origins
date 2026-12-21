@@ -85,7 +85,8 @@ def design(realm,site,old,mask,registry):
  outer={p for p in foot if any((p[0]+dx,p[1]+dz) not in foot and (p[0]+dx,p[1]+dz) not in T for dx,dz in D8)}
  closed={p for p in foot if any((p[0]+dx,p[1]+dz) in T for dx,dz in D8)}
  outer=(outer|closed)-gates;inner=foot-outer
- H={p:natural_height(realm,*p,tie) for p in foot}
+ height_fn=site.get('heightFunction',natural_height);soil_fn=site.get('soilFunction',soil)
+ H={p:height_fn(realm,*p,tie) for p in foot}
  # Dry graded entrance and coherent shaped bed clearings.
  flat={p:oy-1 for p in gates};beds=[]
  for id,name,lv,x,z,k,feature in site['beds']:
@@ -114,7 +115,7 @@ def design(realm,site,old,mask,registry):
   near += [T[X,Z] for X,Z in ((x+dx,z+dz) for dx,dz in D8) if (X,Z) in T]
   root_floor=min([h-16]+[v-12 for v in near])
   for y in range(root_floor,h+1):
-   k=soil(realm,x,z,y,h,(x,z) in outer,site)
+   k=soil_fn(realm,x,z,y,h,(x,z) in outer,site)
    if y==h:
     for id,n,lv,bed,obs,m,clear,feature in beds:
      if abs(x-bed[0])<=2 and abs(z-bed[2])<=2:k=m
@@ -226,7 +227,7 @@ def design(realm,site,old,mask,registry):
    if any((X,y+i,Z) in newc for i in (0,1)):continue
    if not any((X,h-1,Z) in newc for h in range(y-3,y+1)):hazards.append(((x,y,z),(X,Z)))
  need(not hazards,'new unsupported fall '+realm+str(hazards[:16]))
- review=[]
+ review=[];reserved_retreats=set()
  for id,n,lv,bed,obs,k,clear,feature in beds:
   x,y,z=bed
   need(bed in d and obs in d,'bed/observer unreachable '+realm+n)
@@ -236,7 +237,8 @@ def design(realm,site,old,mask,registry):
   eye=(obs[0]+.5,obs[1]+1.62,obs[2]+.5);tar=(x+.5,y+.4,z+.5)
   need(first_hit(new,eye,tar) is None,'bed sightline blocked '+realm+n)
   # Find two independent safe outward routes from the observer.
-  excluded={b[3] for b in beds}|{(X,y,Z) for X in range(x-2,x+3) for Z in range(z-2,z+3)}
+  excluded={b[3] for b in beds}|{(X,y,Z) for X in range(x-2,x+3) for Z in range(z-2,z+3)}|reserved_retreats
+  if site.get('independentRetreats'):excluded|={b[4] for b in beds if b[4]!=obs};excluded.discard(obs)
   p,a=walk(newc,g1,obs,exclude=excluded)
   choices=sorted((p0 for p0,v in a.items() if 12<=v<=32 and p0[::2] in inner and p0[2]<=z-4 and hypot(p0[0]-x,p0[2]-z)>=13),key=lambda p0:(a[p0],p0))
   need(bool(choices),'no first dry retreat '+realm+n);aa=reconstruct(p,choices[0])
@@ -244,8 +246,10 @@ def design(realm,site,old,mask,registry):
   choices=sorted((p0 for p0,v in b.items() if 12<=v<=32 and p0[::2] in inner and p0[2]>=z+4 and hypot(p0[0]-x,p0[2]-z)>=13),key=lambda p0:(b[p0],p0))
   need(bool(choices),'no second independent dry retreat '+realm+n);bb=reconstruct(p,choices[0])
   need(set(aa[1:]).isdisjoint(bb[1:]),'retreat paths alias')
+  if site.get('independentRetreats'):
+   need(not (set(aa)|set(bb))&reserved_retreats,'capacity retreats cross prior slot');reserved_retreats.update(aa);reserved_retreats.update(bb)
   review.append({'family':id,'species':n,'level':lv,'bed':bed,'observer':obs,'bedSupport':k,'bedClearance':4,'rayDistance':round(dist(eye,tar),3),'tieToBed':d[bed],'tieToObserver':d[obs],'retreatA':aa,'retreatB':bb})
- need(all(dist(a['bed'],b['bed'])>=20 for i,a in enumerate(review) for b in review[i+1:]),'species beds too close')
+ need(all(dist(a['bed'],b['bed'])>=site.get('minBedSpacing',20) for i,a in enumerate(review) for b in review[i+1:]),'species beds too close')
  return add,{'name':site['name'],'oldAnchor':origin,'oldTie':tie,'oldOriginToTie':before[origin][tie],'oldLocalStances':len(before[origin]),'oldDistancesFromFourOriginsExact':True,'newNativeColumns':len(foot),'newReachableColumns':len({p[::2] for p in d if p[::2] in foot}),'newNativeBlocks':len(add),'rootContacts':len(roots),'outerBermColumns':len(outer),'actualFreeEdgeChecks':checked,'unsupportedDropsOverThree':0,'beds':review,'authoredFamilies':dict(Counter(tags.values())),'installed':False,'nativeClient':False,'visualApproval':False}
 
 def world_to_local(site,p):
@@ -292,20 +296,20 @@ def to_world_review(site,r):
   for k in ('bed','observer'):b[k]=local_to_world(site,b[k])
   for k in ('retreatA','retreatB'):b[k]=[local_to_world(site,p) for p in b[k]]
  return r
-def export(parent,mask,catalog,out,codec):
- need(dig(parent.read_bytes())==PARENT and dig(mask.read_bytes())==MASK and dig(catalog.read_bytes())==CAT,'wrong exact inputs')
+def export(parent,mask,catalog,out,codec,*,sites=SITES,parent_pin=PARENT,receipt_key='threeRealmMidHuntLandforms',readme=b'OFF three realm mid hunt landforms.\n'):
+ need(dig(parent.read_bytes())==parent_pin and dig(mask.read_bytes())==MASK and dig(catalog.read_bytes())==CAT,'wrong exact inputs')
  masks=parse_masks(json.loads(decompress(mask.read_bytes())));reg={r['id']:r for r in json.loads(catalog.read_text())['registry']}
  results={};allbins={}
  with ZipFile(parent) as base:
   receipt=json.loads(base.read('geometry-receipt.json'))
-  for realm,site in SITES.items():
+  for realm,site in sites.items():
    old=read_world(base,site);local,m,cfg=frame(site,masks[realm],old)
    add,review=design(realm,cfg,local,m,reg);worldadd={local_to_world(site,p):k for p,k in add.items()}
    for (x,y,z),k in worldadd.items():
     n=region_id(x,z);need(n in receipt['regions'],'new acreage outside existing native region inventory '+n)
     i=x//16%32+32*(z//16%32);bins=allbins.setdefault(n,{});p=(x%16,y,z%16)
     need(p not in bins.setdefault(i,{}),'cluster overlap');bins[i][p]='minecraft:'+k
-   r=to_world_review(site,review);r['source']=PARENT;r['direction']=site['direction'];r['worldBounds']=site['bounds']
+   r=to_world_review(site,review);r['source']=parent_pin;r['direction']=site['direction'];r['worldBounds']=site['bounds']
    results[realm]=r;print(realm,r['newNativeColumns'],r['newReachableColumns'],file=sys.stderr,flush=True)
   regions={};codec_regions={};codec_meta={};regions_proof={}
   for n,bins in sorted(allbins.items()):
@@ -333,11 +337,11 @@ def export(parent,mask,catalog,out,codec):
       p=records(regions[n] if n in regions else base.read(n));need(cx%32+32*(cz%32) in p,'missing actual native +/-8 envelope chunk '+str(bed['bed'])+str((cx,cz)))
       needed.append((cx,cz));envelopes+=1
     bed['nativeEnvelopeChunks']=needed
-  review={'realms':results,'regions':regions_proof,'source':PARENT,'newBeds':12,'nativeEnvelopeChunkOccurrences':envelopes,'installed':False,'visualApproval':False,'nativeClient':False}
-  receipt['composition']['threeRealmMidHuntLandforms']=review
+  review={'realms':results,'regions':regions_proof,'source':parent_pin,'newBeds':sum(len(v['beds']) for v in results.values()),'nativeEnvelopeChunkOccurrences':envelopes,'installed':False,'visualApproval':False,'nativeClient':False}
+  receipt['composition'][receipt_key]=review
   with ZipFile(out,'x') as z:
    for n in sorted(receipt['regions']):zip_item(z,n,regions[n] if n in regions else base.read(n))
-   zip_item(z,'geometry-receipt.json',json.dumps(receipt,sort_keys=True).encode()+b'\n');zip_item(z,'README.txt',b'OFF three realm mid hunt landforms.\n')
+   zip_item(z,'geometry-receipt.json',json.dumps(receipt,sort_keys=True).encode()+b'\n');zip_item(z,'README.txt',readme)
   rr={'schema':'origins.world-zero.offline-anvil-receipt.v1','terrain_chunks':sum(v['chunks'] for v in codec_meta.values()),'dry_blocks':sum(v['dry_blocks'] for v in codec_meta.values()),'regions':codec_meta}
   with ZipFile(codec,'x') as z:
    for n in sorted(codec_regions):zip_item(z,n,codec_regions[n])

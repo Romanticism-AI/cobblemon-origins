@@ -94,6 +94,9 @@ public final class PrivateCombatInputSchedulerTest{
         var wc2=breeze.stage(ch,wind,sw,200).cue();ok(breeze.dispatch(wc2,ch,wind,Phase.START,200)==State.STARTED&&breeze.dispatch(wc2,ch,wind,Phase.FINISH,207)==State.PULSING);
         ok(breeze.expectedTick(wc2,Phase.PULSE)==227&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,226)==State.WAIT);
         sw.last=Effect.APPLIED;ok(breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.APPLIED&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.REPLAY);
+        var twin=new PrivateCombatInputScheduler(true);var twinScope=scope(Skill.TWIN_TAIL_CUT);var twinReq=req(Skill.TWIN_TAIL_CUT);var twinHandler=new Sink(Skill.TWIN_TAIL_CUT);twinHandler.last=Effect.MORE_PULSES;
+        var twinCue=twin.stage(twinScope,twinReq,twinHandler,250).cue();ok(twin.dispatch(twinCue,twinScope,twinReq,Phase.START,250)==State.STARTED&&twin.dispatch(twinCue,twinScope,twinReq,Phase.FINISH,257)==State.PULSING&&twin.expectedTick(twinCue,Phase.PULSE)==262&&twin.dispatch(twinCue,twinScope,twinReq,Phase.PULSE,261)==State.WAIT);
+        twinHandler.last=Effect.CONSUMED;ok(twin.dispatch(twinCue,twinScope,twinReq,Phase.PULSE,262)==State.CONSUMED&&twinHandler.cancel==0&&twin.dispatch(twinCue,twinScope,twinReq,Phase.PULSE,262)==State.REPLAY);
         var ventGate=new PrivateCombatInputScheduler(true);var croa=scope(Skill.PRESSURE_VENT);var vent=req(Skill.PRESSURE_VENT);var vh=new Sink(Skill.PRESSURE_VENT);vh.last=Effect.CONSUMED;
         var vcue=ventGate.stage(croa,vent,vh,300).cue();ok(ventGate.dispatch(vcue,croa,vent,Phase.START,300)==State.STARTED
             &&ventGate.dispatch(vcue,croa,vent,Phase.FINISH,309)==State.CONSUMED&&vh.cancel==0);

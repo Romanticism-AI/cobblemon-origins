@@ -1,0 +1,24 @@
+{
+  "closedUnlessReviewed": true,
+  "depositFixtureWireSha256": "ad148b1cfb1df9b2477f22795de52907b7a169fc46b794c87e8f99c382127238",
+  "depositNativeCodecFixture": true,
+  "fiftyNativeCodecFixture": "[14:22:01] [main/INFO]: [STDOUT]: PASS 164 independent stage33 native 153 stack codecs, exact 50 habitat scope, cross-family and full inventory refusal; no live deposit\n[14:22:01] [main/INFO]: [STDOUT]: claimGolden=c58bc2a284c0ff59d985a9fe569efc9deecce0662241624d580c07af90ac7fd5",
+  "inventoryMutation": false,
+  "nativeCodecFixture": true,
+  "policySha256": "15eaa3deaddef866535056cbfb053cef0416150b18f74338d1296044289aa52f",
+  "realClientObserved": false,
+  "receiptMutation": false,
+  "referenceSha256": "1abac11904f6151e1bdd0ca320f4db84dc617563549eee8a29ff81b369094a27",
+  "schema": "origins/native-drop-capacity-read/1",
+  "source": {
+    "FiftyDropCapacityRead.java": "3e31be563131c647a80babf98923d9519b5a161497e943c5913034b69c578372",
+    "FiftyDropCapacityReadTest.java": "fe425b2cc5c4b1c1447efe55e7c9083e54a1662973df7dff91383aca82462d1f",
+    "NativeDropCapacityRead.java": "44d6f448e955ef8b0f618d5fe9551322356ae4dcec1ee8bc92b2c639ad7f1d3f",
+    "NativeDropCapacityReadTest.java": "75999a4d696c178a57d80af299fe06de2263c74d987ae85e56ac427e91fbfe0d",
+    "NativeDropDepositEvidence.java": "0e0360a525d803205e3222988ce22ee603318778110dcf5ffd6cf52bcc266e55",
+    "NativeDropDepositEvidenceTest.java": "70bab4549fd76aa1022d78ebecde90c6c28716d86241e7a368ce0cc93a6247aa",
+    "NativeDropDepositPreflight.java": "7a527c516e9bc8a075779029b9bd174462f2a59750b5e636a7b315820770159c"
+  },
+  "startedMinecraftServer": false,
+  "fiftyIndexSha256": "8efbd27786c9f0100bb41f5ef56f0d82a4db04ca7287cacc556658b1ea5acc30"
+}

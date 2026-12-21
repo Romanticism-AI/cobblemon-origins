@@ -28,6 +28,8 @@ on:
       - 'world-zero/combat/test_private_base_talent*.mjs'
       - 'world-zero/combat/skill_tree_review.html'
       - 'world-zero/combat/export_skill_tree_review.mjs'
+      - 'world-zero/combat/*stage33*'
+      - 'world-zero/wildlife/native/drop_preflight/*fifty*'
       - 'world-zero/economy/skinning_pace.py'
       - 'world-zero/economy/test_skinning_pace.py'
       - 'world-zero/art/**'
@@ -78,6 +80,7 @@ jobs:
           python3 -B world-zero/wildlife/bond/root_policy/test_other_root_candidates.py --catalog "$RUNNER_TEMP/stage.json"
           ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_cohort_placement.py
           python3 -B world-zero/combat/test_guardian_cast_journal.py
+          python3 -B world-zero/combat/test_stage33_talent_menu.py
           python3 -B world-zero/qa/test_compact_realm_access_routes.py
           python3 -B world-zero/qa/test_chunked_realm_route_graph.py
           python3 -B world-zero/qa/test_pooled_native_route_graph.py
@@ -86,6 +89,7 @@ jobs:
           python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_progression.py
       - name: Durable population and direct-hit correlation
         run: |

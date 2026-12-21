@@ -16,10 +16,12 @@ from compare_landscape_routes import CENTRAL
 CANDIDATE='e5058df14d43bfac22fe8a80359e12ae334547c23943db8b54af2d1c97027364'
 LATE='cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e'
 CAPACITY='050782df22c3d157785c9c7565f1fea55e44c08cdedfcc57039760c89f26cb0a'
+FANS='68cd2e4596de86fe3f2771a898f971aa4be11f64450424f68a9cbb364b4b636a'
+ARCH='299b147cc79ccc688ad8a3191629c80b9e25c311483c7774561cff343fccd402'
 STAGE='94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260'
 class Graph(WetGraph):
     def __init__(self,archive):
-        need(h(archive.read_bytes()) in (CANDIDATE,LATE,CAPACITY),'wrong exact composed review')
+        need(h(archive.read_bytes()) in (CANDIDATE,LATE,CAPACITY,FANS,ARCH),'wrong exact composed review')
         self.masks=[0];self.feet=[0];self.chunks={};unique={(0,0):0};flora=PASSABLE|{'minecraft:brown_mushroom'};self.water=set()
         with ZipFile(archive) as z:
             for name in z.namelist():
@@ -43,7 +45,7 @@ class Graph(WetGraph):
                     self.chunks[cx,cz]=ids
         need(self.water==BOWL,'wrong native water roster')
 def audit(geometry,signed,stage):
-    selected=h(geometry.read_bytes());need(selected in (CANDIDATE,LATE,CAPACITY) and (h(signed.read_bytes()),h(stage.read_bytes()))==(SIGNED,STAGE),'wrong exact inputs')
+    selected=h(geometry.read_bytes());need(selected in (CANDIDATE,LATE,CAPACITY,FANS,ARCH) and (h(signed.read_bytes()),h(stage.read_bytes()))==(SIGNED,STAGE),'wrong exact inputs')
     with TemporaryDirectory(prefix='origins-wet-mid-hosts-') as td,ZipFile(stage) as z:
         root=Path(td)
         for n in z.namelist():
@@ -57,7 +59,7 @@ def audit(geometry,signed,stage):
             p=tuple(r['feet']);need((center[p],d[p])==(r['steps_from_archive'],r['steps_from_sanctuary']),'changed signed route '+r['name']);count+=2
     for x,y,z in g.water:
         c=g.chunks[x//16,z//16];need(not(g.feet[c[x%16+16*(z%16)]]&(1<<(y+1+OFF))),'water became a dry support')
-    need(count==42 and len(g.chunks)==16856 and all(p in center for p in STANCES),'wrong graph census or wet bank unreachable')
+    need(count==42 and len(g.chunks)==(16898 if selected in (FANS,ARCH) else 16856) and all(p in center for p in STANCES),'wrong graph census or wet bank unreachable')
     return {'geometry':selected,'canonicalSignedRouteSource':SIGNED,'preservedSignedDistances':count,'exactPhysicalHostStates':147,'exactPhysicalSourceFunctions':20,'nativeChunks':len(g.chunks),'waterSources':len(g.water),'waterDryFeetForbidden':5,'bankRoutes':[[p,center[p]] for p in sorted(STANCES)],'runtimeActivated':False,'nativePlayed':False,'visualApproval':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)

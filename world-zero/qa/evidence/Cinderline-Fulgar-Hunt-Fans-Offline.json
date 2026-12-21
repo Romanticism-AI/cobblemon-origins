@@ -1,0 +1,1980 @@
+{
+  "byteRepeatExact": true,
+  "geometry": {
+    "candidate": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+    "codec": "881219556fb3a0d89f2cd34f3d2b488b2101884416d6cac6f067df02b3d5f938",
+    "installed": false,
+    "nativeClient": false,
+    "nativeEnvelopeChunkOccurrences": 32,
+    "newBeds": 8,
+    "realms": {
+      "moltres": {
+        "actualFreeEdgeChecks": 30344,
+        "authoredFamilies": {
+          "closed natural erosion rim": 4812,
+          "continuous ecological hunt terrace": 64481,
+          "low sheltered glade stones": 3,
+          "rooted mineral face for Charmander": 19,
+          "rooted mineral face for Ekans": 19,
+          "rooted mineral face for Numel": 18
+        },
+        "beds": [
+          {
+            "bed": [
+              -1848,
+              88,
+              1205
+            ],
+            "bedClearance": 4,
+            "bedSupport": "terracotta",
+            "family": "F078",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -116,
+                74
+              ],
+              [
+                -116,
+                75
+              ],
+              [
+                -115,
+                74
+              ],
+              [
+                -115,
+                75
+              ]
+            ],
+            "observer": [
+              -1840,
+              88,
+              1205
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1840,
+                88,
+                1205
+              ],
+              [
+                -1839,
+                88,
+                1205
+              ],
+              [
+                -1838,
+                87,
+                1205
+              ],
+              [
+                -1837,
+                86,
+                1205
+              ],
+              [
+                -1836,
+                86,
+                1205
+              ],
+              [
+                -1835,
+                86,
+                1205
+              ],
+              [
+                -1834,
+                86,
+                1205
+              ],
+              [
+                -1833,
+                86,
+                1205
+              ],
+              [
+                -1832,
+                85,
+                1205
+              ],
+              [
+                -1832,
+                86,
+                1204
+              ],
+              [
+                -1832,
+                86,
+                1203
+              ],
+              [
+                -1832,
+                86,
+                1202
+              ],
+              [
+                -1832,
+                86,
+                1201
+              ]
+            ],
+            "retreatB": [
+              [
+                -1840,
+                88,
+                1205
+              ],
+              [
+                -1840,
+                88,
+                1206
+              ],
+              [
+                -1839,
+                88,
+                1206
+              ],
+              [
+                -1838,
+                87,
+                1206
+              ],
+              [
+                -1837,
+                86,
+                1206
+              ],
+              [
+                -1836,
+                86,
+                1206
+              ],
+              [
+                -1835,
+                86,
+                1206
+              ],
+              [
+                -1834,
+                86,
+                1206
+              ],
+              [
+                -1833,
+                85,
+                1206
+              ],
+              [
+                -1832,
+                85,
+                1206
+              ],
+              [
+                -1832,
+                85,
+                1207
+              ],
+              [
+                -1832,
+                85,
+                1208
+              ],
+              [
+                -1832,
+                85,
+                1209
+              ]
+            ],
+            "species": "Numel",
+            "tieToBed": 39,
+            "tieToObserver": 31
+          },
+          {
+            "bed": [
+              -1852,
+              86,
+              1238
+            ],
+            "bedClearance": 4,
+            "bedSupport": "blackstone",
+            "family": "F070",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -117,
+                76
+              ],
+              [
+                -117,
+                77
+              ],
+              [
+                -116,
+                76
+              ],
+              [
+                -116,
+                77
+              ]
+            ],
+            "observer": [
+              -1844,
+              86,
+              1238
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1844,
+                86,
+                1238
+              ],
+              [
+                -1843,
+                86,
+                1238
+              ],
+              [
+                -1842,
+                87,
+                1238
+              ],
+              [
+                -1841,
+                87,
+                1238
+              ],
+              [
+                -1840,
+                86,
+                1238
+              ],
+              [
+                -1839,
+                86,
+                1238
+              ],
+              [
+                -1838,
+                86,
+                1238
+              ],
+              [
+                -1837,
+                86,
+                1238
+              ],
+              [
+                -1836,
+                86,
+                1238
+              ],
+              [
+                -1836,
+                86,
+                1237
+              ],
+              [
+                -1836,
+                86,
+                1236
+              ],
+              [
+                -1836,
+                86,
+                1235
+              ],
+              [
+                -1836,
+                86,
+                1234
+              ]
+            ],
+            "retreatB": [
+              [
+                -1844,
+                86,
+                1238
+              ],
+              [
+                -1844,
+                86,
+                1239
+              ],
+              [
+                -1843,
+                86,
+                1239
+              ],
+              [
+                -1842,
+                87,
+                1239
+              ],
+              [
+                -1841,
+                87,
+                1239
+              ],
+              [
+                -1840,
+                86,
+                1239
+              ],
+              [
+                -1839,
+                86,
+                1239
+              ],
+              [
+                -1838,
+                86,
+                1239
+              ],
+              [
+                -1837,
+                86,
+                1239
+              ],
+              [
+                -1836,
+                86,
+                1239
+              ],
+              [
+                -1836,
+                86,
+                1240
+              ],
+              [
+                -1836,
+                86,
+                1241
+              ],
+              [
+                -1836,
+                86,
+                1242
+              ]
+            ],
+            "species": "Ekans",
+            "tieToBed": 44,
+            "tieToObserver": 36
+          },
+          {
+            "bed": [
+              -1884,
+              88,
+              1206
+            ],
+            "bedClearance": 4,
+            "bedSupport": "smooth_basalt",
+            "family": "F065",
+            "level": 4,
+            "nativeEnvelopeChunks": [
+              [
+                -119,
+                74
+              ],
+              [
+                -119,
+                75
+              ],
+              [
+                -118,
+                74
+              ],
+              [
+                -118,
+                75
+              ]
+            ],
+            "observer": [
+              -1876,
+              88,
+              1206
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1876,
+                88,
+                1206
+              ],
+              [
+                -1875,
+                88,
+                1206
+              ],
+              [
+                -1874,
+                89,
+                1206
+              ],
+              [
+                -1873,
+                90,
+                1206
+              ],
+              [
+                -1872,
+                91,
+                1206
+              ],
+              [
+                -1871,
+                91,
+                1206
+              ],
+              [
+                -1870,
+                91,
+                1206
+              ],
+              [
+                -1869,
+                91,
+                1206
+              ],
+              [
+                -1868,
+                91,
+                1206
+              ],
+              [
+                -1868,
+                92,
+                1205
+              ],
+              [
+                -1868,
+                92,
+                1204
+              ],
+              [
+                -1868,
+                93,
+                1203
+              ],
+              [
+                -1868,
+                93,
+                1202
+              ]
+            ],
+            "retreatB": [
+              [
+                -1876,
+                88,
+                1206
+              ],
+              [
+                -1876,
+                88,
+                1207
+              ],
+              [
+                -1875,
+                88,
+                1207
+              ],
+              [
+                -1874,
+                89,
+                1207
+              ],
+              [
+                -1873,
+                90,
+                1207
+              ],
+              [
+                -1872,
+                90,
+                1207
+              ],
+              [
+                -1871,
+                90,
+                1207
+              ],
+              [
+                -1870,
+                90,
+                1207
+              ],
+              [
+                -1869,
+                90,
+                1207
+              ],
+              [
+                -1868,
+                90,
+                1207
+              ],
+              [
+                -1868,
+                90,
+                1208
+              ],
+              [
+                -1868,
+                89,
+                1209
+              ],
+              [
+                -1868,
+                89,
+                1210
+              ]
+            ],
+            "species": "Charmander",
+            "tieToBed": 74,
+            "tieToObserver": 66
+          },
+          {
+            "bed": [
+              -1885,
+              90,
+              1237
+            ],
+            "bedClearance": 4,
+            "bedSupport": "andesite",
+            "family": "F084",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -119,
+                76
+              ],
+              [
+                -119,
+                77
+              ],
+              [
+                -118,
+                76
+              ],
+              [
+                -118,
+                77
+              ]
+            ],
+            "observer": [
+              -1877,
+              90,
+              1237
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1877,
+                90,
+                1237
+              ],
+              [
+                -1876,
+                90,
+                1237
+              ],
+              [
+                -1875,
+                89,
+                1237
+              ],
+              [
+                -1874,
+                88,
+                1237
+              ],
+              [
+                -1873,
+                88,
+                1237
+              ],
+              [
+                -1872,
+                88,
+                1237
+              ],
+              [
+                -1871,
+                88,
+                1237
+              ],
+              [
+                -1870,
+                87,
+                1237
+              ],
+              [
+                -1869,
+                87,
+                1237
+              ],
+              [
+                -1869,
+                87,
+                1236
+              ],
+              [
+                -1869,
+                87,
+                1235
+              ],
+              [
+                -1869,
+                86,
+                1234
+              ],
+              [
+                -1869,
+                86,
+                1233
+              ]
+            ],
+            "retreatB": [
+              [
+                -1877,
+                90,
+                1237
+              ],
+              [
+                -1877,
+                90,
+                1238
+              ],
+              [
+                -1876,
+                90,
+                1238
+              ],
+              [
+                -1875,
+                89,
+                1238
+              ],
+              [
+                -1874,
+                88,
+                1238
+              ],
+              [
+                -1873,
+                88,
+                1238
+              ],
+              [
+                -1872,
+                88,
+                1238
+              ],
+              [
+                -1871,
+                88,
+                1238
+              ],
+              [
+                -1870,
+                88,
+                1238
+              ],
+              [
+                -1869,
+                87,
+                1238
+              ],
+              [
+                -1869,
+                87,
+                1239
+              ],
+              [
+                -1869,
+                87,
+                1240
+              ],
+              [
+                -1869,
+                88,
+                1241
+              ]
+            ],
+            "species": "Torchic",
+            "tieToBed": 76,
+            "tieToObserver": 68
+          }
+        ],
+        "direction": [
+          -1,
+          0
+        ],
+        "installed": false,
+        "name": "Cinderline West Ash Fan",
+        "nativeClient": false,
+        "newNativeBlocks": 69352,
+        "newNativeColumns": 4071,
+        "newReachableColumns": 3793,
+        "oldAnchor": [
+          -1755,
+          96,
+          1249
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 11362,
+        "oldOriginToTie": 100,
+        "oldTie": [
+          -1825,
+          85,
+          1221
+        ],
+        "outerBermColumns": 278,
+        "rootContacts": 247,
+        "source": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false,
+        "worldBounds": [
+          -1955,
+          -1680,
+          1090,
+          1345
+        ]
+      },
+      "zapdos": {
+        "actualFreeEdgeChecks": 31880,
+        "authoredFamilies": {
+          "asymmetric rooted wind crown": 735,
+          "closed natural erosion rim": 4842,
+          "continuous ecological hunt terrace": 68391,
+          "hand-sited bent trunk": 47,
+          "hand-sited bent trunk joint": 11,
+          "low sheltered glade stones": 7,
+          "rooted mineral face for Riolu": 18,
+          "sheltered native plant patch": 74,
+          "wind-exposed perch shoulder": 12,
+          "wind-swept branch": 18
+        },
+        "beds": [
+          {
+            "bed": [
+              2300,
+              99,
+              237
+            ],
+            "bedClearance": 4,
+            "bedSupport": "andesite",
+            "family": "F051",
+            "level": 6,
+            "nativeEnvelopeChunks": [
+              [
+                143,
+                14
+              ],
+              [
+                143,
+                15
+              ],
+              [
+                144,
+                14
+              ],
+              [
+                144,
+                15
+              ]
+            ],
+            "observer": [
+              2308,
+              99,
+              237
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                2308,
+                99,
+                237
+              ],
+              [
+                2309,
+                99,
+                237
+              ],
+              [
+                2310,
+                98,
+                237
+              ],
+              [
+                2311,
+                97,
+                237
+              ],
+              [
+                2312,
+                97,
+                237
+              ],
+              [
+                2313,
+                97,
+                237
+              ],
+              [
+                2314,
+                97,
+                237
+              ],
+              [
+                2315,
+                97,
+                237
+              ],
+              [
+                2316,
+                97,
+                237
+              ],
+              [
+                2316,
+                97,
+                236
+              ],
+              [
+                2316,
+                97,
+                235
+              ],
+              [
+                2316,
+                97,
+                234
+              ],
+              [
+                2316,
+                97,
+                233
+              ]
+            ],
+            "retreatB": [
+              [
+                2308,
+                99,
+                237
+              ],
+              [
+                2308,
+                99,
+                238
+              ],
+              [
+                2309,
+                99,
+                238
+              ],
+              [
+                2310,
+                98,
+                238
+              ],
+              [
+                2311,
+                97,
+                238
+              ],
+              [
+                2312,
+                97,
+                238
+              ],
+              [
+                2313,
+                97,
+                238
+              ],
+              [
+                2314,
+                97,
+                238
+              ],
+              [
+                2315,
+                97,
+                238
+              ],
+              [
+                2316,
+                97,
+                238
+              ],
+              [
+                2316,
+                97,
+                239
+              ],
+              [
+                2316,
+                97,
+                240
+              ],
+              [
+                2316,
+                97,
+                241
+              ]
+            ],
+            "species": "Riolu",
+            "tieToBed": 38,
+            "tieToObserver": 30
+          },
+          {
+            "bed": [
+              2295,
+              99,
+              269
+            ],
+            "bedClearance": 4,
+            "bedSupport": "clay",
+            "family": "F039",
+            "level": 7,
+            "nativeEnvelopeChunks": [
+              [
+                142,
+                16
+              ],
+              [
+                142,
+                17
+              ],
+              [
+                143,
+                16
+              ],
+              [
+                143,
+                17
+              ]
+            ],
+            "observer": [
+              2303,
+              99,
+              269
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                2303,
+                99,
+                269
+              ],
+              [
+                2304,
+                99,
+                269
+              ],
+              [
+                2305,
+                99,
+                269
+              ],
+              [
+                2306,
+                99,
+                269
+              ],
+              [
+                2307,
+                99,
+                269
+              ],
+              [
+                2308,
+                99,
+                269
+              ],
+              [
+                2309,
+                99,
+                269
+              ],
+              [
+                2310,
+                99,
+                269
+              ],
+              [
+                2311,
+                99,
+                269
+              ],
+              [
+                2311,
+                99,
+                268
+              ],
+              [
+                2311,
+                99,
+                267
+              ],
+              [
+                2311,
+                99,
+                266
+              ],
+              [
+                2311,
+                99,
+                265
+              ]
+            ],
+            "retreatB": [
+              [
+                2303,
+                99,
+                269
+              ],
+              [
+                2303,
+                99,
+                270
+              ],
+              [
+                2304,
+                99,
+                270
+              ],
+              [
+                2305,
+                99,
+                270
+              ],
+              [
+                2306,
+                99,
+                270
+              ],
+              [
+                2307,
+                99,
+                270
+              ],
+              [
+                2308,
+                99,
+                270
+              ],
+              [
+                2309,
+                99,
+                270
+              ],
+              [
+                2310,
+                99,
+                270
+              ],
+              [
+                2311,
+                99,
+                270
+              ],
+              [
+                2311,
+                99,
+                271
+              ],
+              [
+                2311,
+                98,
+                272
+              ],
+              [
+                2311,
+                98,
+                273
+              ]
+            ],
+            "species": "Croagunk",
+            "tieToBed": 45,
+            "tieToObserver": 37
+          },
+          {
+            "bed": [
+              2263,
+              102,
+              237
+            ],
+            "bedClearance": 4,
+            "bedSupport": "moss_block",
+            "family": "F056",
+            "level": 7,
+            "nativeEnvelopeChunks": [
+              [
+                140,
+                14
+              ],
+              [
+                140,
+                15
+              ],
+              [
+                141,
+                14
+              ],
+              [
+                141,
+                15
+              ]
+            ],
+            "observer": [
+              2271,
+              102,
+              237
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                2271,
+                102,
+                237
+              ],
+              [
+                2272,
+                102,
+                237
+              ],
+              [
+                2273,
+                103,
+                237
+              ],
+              [
+                2274,
+                103,
+                237
+              ],
+              [
+                2275,
+                103,
+                237
+              ],
+              [
+                2276,
+                103,
+                237
+              ],
+              [
+                2277,
+                103,
+                237
+              ],
+              [
+                2278,
+                103,
+                237
+              ],
+              [
+                2279,
+                103,
+                237
+              ],
+              [
+                2279,
+                103,
+                236
+              ],
+              [
+                2279,
+                104,
+                235
+              ],
+              [
+                2279,
+                104,
+                234
+              ],
+              [
+                2279,
+                104,
+                233
+              ]
+            ],
+            "retreatB": [
+              [
+                2271,
+                102,
+                237
+              ],
+              [
+                2271,
+                102,
+                238
+              ],
+              [
+                2272,
+                102,
+                238
+              ],
+              [
+                2273,
+                103,
+                238
+              ],
+              [
+                2274,
+                103,
+                238
+              ],
+              [
+                2275,
+                103,
+                238
+              ],
+              [
+                2276,
+                103,
+                238
+              ],
+              [
+                2277,
+                103,
+                238
+              ],
+              [
+                2278,
+                103,
+                238
+              ],
+              [
+                2279,
+                103,
+                238
+              ],
+              [
+                2279,
+                102,
+                239
+              ],
+              [
+                2279,
+                102,
+                240
+              ],
+              [
+                2279,
+                101,
+                241
+              ]
+            ],
+            "species": "Shinx",
+            "tieToBed": 75,
+            "tieToObserver": 67
+          },
+          {
+            "bed": [
+              2263,
+              103,
+              268
+            ],
+            "bedClearance": 4,
+            "bedSupport": "moss_block",
+            "family": "F048",
+            "level": 6,
+            "nativeEnvelopeChunks": [
+              [
+                140,
+                16
+              ],
+              [
+                140,
+                17
+              ],
+              [
+                141,
+                16
+              ],
+              [
+                141,
+                17
+              ]
+            ],
+            "observer": [
+              2271,
+              103,
+              268
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                2271,
+                103,
+                268
+              ],
+              [
+                2272,
+                103,
+                268
+              ],
+              [
+                2273,
+                102,
+                268
+              ],
+              [
+                2274,
+                101,
+                268
+              ],
+              [
+                2275,
+                101,
+                268
+              ],
+              [
+                2276,
+                100,
+                268
+              ],
+              [
+                2277,
+                100,
+                268
+              ],
+              [
+                2278,
+                100,
+                268
+              ],
+              [
+                2279,
+                100,
+                268
+              ],
+              [
+                2279,
+                100,
+                267
+              ],
+              [
+                2279,
+                99,
+                266
+              ],
+              [
+                2279,
+                99,
+                265
+              ],
+              [
+                2279,
+                99,
+                264
+              ]
+            ],
+            "retreatB": [
+              [
+                2271,
+                103,
+                268
+              ],
+              [
+                2271,
+                103,
+                269
+              ],
+              [
+                2272,
+                103,
+                269
+              ],
+              [
+                2273,
+                102,
+                269
+              ],
+              [
+                2274,
+                101,
+                269
+              ],
+              [
+                2275,
+                101,
+                269
+              ],
+              [
+                2276,
+                101,
+                269
+              ],
+              [
+                2277,
+                100,
+                269
+              ],
+              [
+                2278,
+                100,
+                269
+              ],
+              [
+                2279,
+                100,
+                269
+              ],
+              [
+                2279,
+                100,
+                270
+              ],
+              [
+                2279,
+                100,
+                271
+              ],
+              [
+                2279,
+                100,
+                272
+              ]
+            ],
+            "species": "Mareep",
+            "tieToBed": 76,
+            "tieToObserver": 68
+          }
+        ],
+        "direction": [
+          -1,
+          0
+        ],
+        "installed": false,
+        "name": "Fulgar Leeward Basin",
+        "nativeClient": false,
+        "newNativeBlocks": 74155,
+        "newNativeColumns": 4306,
+        "newReachableColumns": 3985,
+        "oldAnchor": [
+          2381,
+          113,
+          227
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 9023,
+        "oldOriginToTie": 83,
+        "oldTie": [
+          2323,
+          97,
+          252
+        ],
+        "outerBermColumns": 283,
+        "rootContacts": 56,
+        "source": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false,
+        "worldBounds": [
+          2200,
+          2450,
+          120,
+          375
+        ]
+      }
+    },
+    "regions": {
+      "region/r.-4.2.mca": {
+        "added": 69352,
+        "changedPackets": [
+          329,
+          330,
+          331,
+          332,
+          333,
+          361,
+          362,
+          363,
+          364,
+          365,
+          393,
+          394,
+          395,
+          396,
+          397,
+          425,
+          426,
+          427,
+          428,
+          429,
+          458,
+          459,
+          460,
+          461
+        ],
+        "newPackets": 20,
+        "oldVoxelsInChangedPackets": 1960,
+        "sourceRegion": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644"
+      },
+      "region/r.4.0.mca": {
+        "added": 74155,
+        "changedPackets": [
+          430,
+          431,
+          432,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          492,
+          493,
+          494,
+          495,
+          496,
+          497,
+          524,
+          525,
+          526,
+          527,
+          528,
+          529,
+          556,
+          557,
+          558,
+          559,
+          560
+        ],
+        "newPackets": 22,
+        "oldVoxelsInChangedPackets": 3400,
+        "sourceRegion": "7e251ff26974d1fbdaca5de69421c10343b7cdb2d57e162fbc8adcea4d17c771"
+      }
+    },
+    "source": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d",
+    "visualApproval": false
+  },
+  "global": {
+    "candidate": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+    "nativePlayer": false,
+    "newBeds": 8,
+    "parent": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d",
+    "preservedCommercialCells": 7,
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionExact": true,
+    "realms": {
+      "moltres": {
+        "actualEdgeProbes": 30344,
+        "bedCount": 4,
+        "homeToBeds": {
+          "F065": 1995,
+          "F070": 1967,
+          "F078": 1960,
+          "F084": 1999
+        },
+        "homeToObservers": {
+          "F065": 1987,
+          "F070": 1959,
+          "F078": 1952,
+          "F084": 1991
+        },
+        "homeToTie": 1923,
+        "nativeEnvelopeOccurrences": 16,
+        "newColumns": 4071,
+        "oldLocalRouteExact": true
+      },
+      "zapdos": {
+        "actualEdgeProbes": 31880,
+        "bedCount": 4,
+        "homeToBeds": {
+          "F039": 4054,
+          "F048": 4085,
+          "F051": 4049,
+          "F056": 4086
+        },
+        "homeToObservers": {
+          "F039": 4046,
+          "F048": 4077,
+          "F051": 4041,
+          "F056": 4078
+        },
+        "homeToTie": 4011,
+        "nativeEnvelopeOccurrences": 16,
+        "newColumns": 4306,
+        "oldLocalRouteExact": true
+      }
+    },
+    "regions": {
+      "region/r.-4.2.mca": {
+        "added": 69352,
+        "oldVoxels": 1960
+      },
+      "region/r.4.0.mca": {
+        "added": 74155,
+        "oldVoxels": 3400
+      }
+    },
+    "unchangedRegions": 53,
+    "visualApproval": false
+  },
+  "midOriginalRegressionByteExact": true,
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 50 chunks, 107 sections and 148,867 dry blocks.",
+  "stockEyeReports": {
+    "cinderline-cross-fan": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "cinderline-cross-fan-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1920,
+            1170,
+            -1790,
+            1275
+          ],
+          "eyes": [
+            -1875.5,
+            89.62,
+            1206.5
+          ],
+          "feet": [
+            -1876,
+            88,
+            1206
+          ],
+          "lookAt": [
+            -1884.5,
+            90.0,
+            1237.5
+          ],
+          "nativeFaces": 30476,
+          "realm": "moltres",
+          "sha256": "743c53f5686aad961ef6a3f5d6dab1c073d16364d879d326c4538018eb1f2d2c",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    "cinderline-numel": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "cinderline-numel-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1920,
+            1170,
+            -1790,
+            1275
+          ],
+          "eyes": [
+            -1839.5,
+            89.62,
+            1205.5
+          ],
+          "feet": [
+            -1840,
+            88,
+            1205
+          ],
+          "lookAt": [
+            -1847.5,
+            88.0,
+            1205.5
+          ],
+          "nativeFaces": 30476,
+          "realm": "moltres",
+          "sha256": "34eebfae4e40c035712322bc8340f6ab547a23153f31773502792939fec83afe",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    "cinderline-old-tie": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "cinderline-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1920,
+            1170,
+            -1790,
+            1275
+          ],
+          "eyes": [
+            -1824.5,
+            86.62,
+            1221.5
+          ],
+          "feet": [
+            -1825,
+            85,
+            1221
+          ],
+          "lookAt": [
+            -1864.0,
+            87.0,
+            1221.0
+          ],
+          "nativeFaces": 30476,
+          "realm": "moltres",
+          "sha256": "7bf616c751669059552b8b537d72f9a59988478946f2ad06562e7b4c399244a9",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "cinderline-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1920,
+            1170,
+            -1790,
+            1275
+          ],
+          "eyes": [
+            -1824.5,
+            86.62,
+            1221.5
+          ],
+          "feet": [
+            -1825,
+            85,
+            1221
+          ],
+          "lookAt": [
+            -1864.0,
+            87.0,
+            1221.0
+          ],
+          "nativeFaces": 13370,
+          "realm": "moltres",
+          "sha256": "282502280bb6bcce88c6884280752b00b361a82b2ee3545028b7d6d2a0398c83",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+            "blackstone_top": "804caaa08dbf54590712ebb85286ab2af47903e256700d933022503d1b1a1c65",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    "fulgar-cross-fan": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "fulgar-cross-fan-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            2230,
+            205,
+            2360,
+            294
+          ],
+          "eyes": [
+            2271.5,
+            103.62,
+            237.5
+          ],
+          "feet": [
+            2271,
+            102,
+            237
+          ],
+          "lookAt": [
+            2263.5,
+            103.0,
+            268.5
+          ],
+          "nativeFaces": 30688,
+          "realm": "zapdos",
+          "sha256": "9e3f517bd5b7cc046cc2c8a908da5d00514ea6e0f525249a2f6866116c47b75a",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    "fulgar-old-tie": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "fulgar-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            2230,
+            205,
+            2360,
+            294
+          ],
+          "eyes": [
+            2323.5,
+            98.62,
+            252.5
+          ],
+          "feet": [
+            2323,
+            97,
+            252
+          ],
+          "lookAt": [
+            2283.0,
+            100.0,
+            252.0
+          ],
+          "nativeFaces": 30688,
+          "realm": "zapdos",
+          "sha256": "91d1f585bfa64524008c35a34dc2f6b9c2b5c44a4f7bb65547e3856f13608030",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "fulgar-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            2230,
+            205,
+            2360,
+            294
+          ],
+          "eyes": [
+            2323.5,
+            98.62,
+            252.5
+          ],
+          "feet": [
+            2323,
+            97,
+            252
+          ],
+          "lookAt": [
+            2283.0,
+            100.0,
+            252.0
+          ],
+          "nativeFaces": 11218,
+          "realm": "zapdos",
+          "sha256": "0328ccd48b82754a0e4ca377b2277906e2ef5a832fa16729a610aaea88e9c572",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    "fulgar-riolu": {
+      "candidateSha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a",
+      "images": {
+        "fulgar-riolu-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            2230,
+            205,
+            2360,
+            294
+          ],
+          "eyes": [
+            2308.5,
+            100.62,
+            237.5
+          ],
+          "feet": [
+            2308,
+            99,
+            237
+          ],
+          "lookAt": [
+            2300.5,
+            99.0,
+            237.5
+          ],
+          "nativeFaces": 30688,
+          "realm": "zapdos",
+          "sha256": "91f5b40cfda84d73fae1d5b6406d8fcf563c3a63e85fca2095fc210e2506994d",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+            "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+            "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+            "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    }
+  },
+  "visualApproval": false
+}

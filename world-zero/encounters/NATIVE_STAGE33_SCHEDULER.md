@@ -44,3 +44,15 @@ combined projection remain a separate native host contract.
 test_native_stage33_scheduler.py exercises only synthetic signed
 envelopes and actual SQLite canonical reducer paths, not authenticated
 native player behavior. No fixture result qualifies as a native clear.
+
+The native transport is separate from the signer: Stage33NativeEventSpool
+requires an externally signed exact canonical payload, purpose-specific key
+and independent key pin before it publishes a no-clobber owner-private
+event file native33-event-ID.review. It does not mint a proof or sign an
+event. Python ingest_exact reads only that named private file, with
+stable directory/file identity and no symlink following, then invokes
+the ordinary independent signed scheduler ingress. A changed duplicate,
+cross-purpose signature, symlink, public mode or mismatched event ID
+cannot advance progression. The cross-language fixture writes Java
+bytes using a synthetic key, then exercises the actual Python reducer;
+it is not a game event or authority approval.

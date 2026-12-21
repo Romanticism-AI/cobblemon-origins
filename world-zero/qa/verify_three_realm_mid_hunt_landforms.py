@@ -16,13 +16,13 @@ from verify_stormlee_stormbird_monument import COOK,QUAL,block,PROOF
 from compare_landscape_routes import CENTRAL
 CANDIDATE='6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44'
 def digest(p):return sha256(p.read_bytes()).hexdigest()
-def verify(base,review,proof,mask,catalog):
-    need(tuple(map(digest,(base,review,proof,mask,catalog)))==(PARENT,CANDIDATE,PROOF,MASK,CAT),'wrong exact inputs')
+def verify(base,review,proof,mask,catalog,*,sites=SITES,parent_pin=PARENT,candidate_pin=CANDIDATE,receipt_key="threeRealmMidHuntLandforms"):
+    need(tuple(map(digest,(base,review,proof,mask,catalog)))==(parent_pin,candidate_pin,PROOF,MASK,CAT),'wrong exact inputs')
     masks=parse_masks(json.loads(decompress(mask.read_bytes())));reg={r['id']:r for r in json.loads(catalog.read_text())['registry']}
     local={};packetmeta={}
     with ZipFile(base) as a,ZipFile(review) as b:
         old=json.loads(a.read('geometry-receipt.json'));new=json.loads(b.read('geometry-receipt.json'))
-        inherited=dict(new['composition']);e=inherited.pop('threeRealmMidHuntLandforms')
+        inherited=dict(new['composition']);e=inherited.pop(receipt_key)
         need(inherited==old['composition'] and old['regions'].keys()==new['regions'].keys(),'earlier exact composition changed')
         for n in old['regions']:
             if n not in e['regions']:need(old['regions'][n]==new['regions'][n] and a.read(n)==b.read(n),'unrelated region changed')
@@ -37,7 +37,7 @@ def verify(base,review,proof,mask,catalog):
                 prior+=len(u);added+=len(v)-len(u)
             need(prior==s['oldVoxelsInChangedPackets'] and added==s['added'],'native delta census mismatch')
             packetmeta[n]={'oldVoxels':prior,'added':added}
-        for realm,site in SITES.items():
+        for realm,site in sites.items():
             o,w=read_world(a,site),read_world(b,site);lo,m,cfg=frame(site,masks[realm],o)
             add,r=design(realm,cfg,lo,m,reg);expected={local_to_world(site,p):k for p,k in add.items()}
             rr=e['realms'][realm];r=to_world_review(site,r)
@@ -76,15 +76,17 @@ def verify(base,review,proof,mask,catalog):
             local[realm]={'newColumns':len(cols),'actualEdgeProbes':checked,'bedCount':4,'nativeEnvelopeOccurrences':envelopes,'oldLocalRouteExact':True}
         need(all(block(a,p)==block(b,p)=='minecraft:'+v for p,v in (COOK|QUAL).items()),'physical Cook/commercial guard changed')
     rows=json.loads(proof.read_bytes())['candidateWaypoints'];need(len(rows)==21,'wrong signed waypoint inventory')
-    g=GatheringSuccessorGraph(review,CANDIDATE);central=g.distances(CENTRAL,{tuple(w['feet']) for w in rows})
+    g=GatheringSuccessorGraph(review,candidate_pin);central=g.distances(CENTRAL,{tuple(w['feet']) for w in rows})
     for realm in ('articuno','zapdos','moltres'):
-        r=[w for w in rows if w['realm']==realm];home=next(tuple(w['feet']) for w in r if w['category']=='sanctuary');rr=e['realms'][realm]
-        targets={tuple(w['feet']) for w in r}|{tuple(rr['oldTie'])}|{tuple(b['bed']) for b in rr['beds']}|{tuple(b['observer']) for b in rr['beds']}
+        r=[w for w in rows if w['realm']==realm];home=next(tuple(w['feet']) for w in r if w['category']=='sanctuary');rr=e['realms'].get(realm)
+        targets={tuple(w['feet']) for w in r}
+        if rr:targets|={tuple(rr['oldTie'])}|{tuple(b['bed']) for b in rr['beds']}|{tuple(b['observer']) for b in rr['beds']}
         d=g.distances(home,targets)
         for w in r:
             f=tuple(w['feet']);need((central[f],d[f])==(w['steps_from_archive'],w['steps_from_sanctuary']),'changed campaign route '+w['name'])
-        local[realm]['homeToTie']=d[tuple(rr['oldTie'])];local[realm]['homeToBeds']={b['family']:d[tuple(b['bed'])] for b in rr['beds']};local[realm]['homeToObservers']={b['family']:d[tuple(b['observer'])] for b in rr['beds']}
-    return {'candidate':CANDIDATE,'parent':PARENT,'priorCompositionExact':True,'unchangedRegions':len(old['regions'])-len(packetmeta),'regions':packetmeta,'preservedSignedDistances':42,'preservedPhysicalCookCells':14,'preservedCommercialCells':7,'newBeds':12,'realms':local,'nativePlayer':False,'visualApproval':False}
+        if rr:
+            local[realm]['homeToTie']=d[tuple(rr['oldTie'])];local[realm]['homeToBeds']={b['family']:d[tuple(b['bed'])] for b in rr['beds']};local[realm]['homeToObservers']={b['family']:d[tuple(b['observer'])] for b in rr['beds']}
+    return {'candidate':candidate_pin,'parent':parent_pin,'priorCompositionExact':True,'unchangedRegions':len(old['regions'])-len(packetmeta),'regions':packetmeta,'preservedSignedDistances':42,'preservedPhysicalCookCells':14,'preservedCommercialCells':7,'newBeds':sum(len(v['beds']) for v in e['realms'].values()),'realms':local,'nativePlayer':False,'visualApproval':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for n in ('base','review','proof','mask','catalog'):p.add_argument(n,type=Path)
