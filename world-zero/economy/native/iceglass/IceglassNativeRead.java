@@ -22,10 +22,14 @@ import net.minecraft.class_3222;
 final class IceglassNativeRead {
     record Pick(UUID owner,UUID serial,int uses,String hand){}
     record Cell(String unitDigest,int count,Integer material,Pick pick){}
-    record Seat(UUID owner,UUID session,UUID world,long tick,long revision){}
+    record Seat(UUID owner,UUID session,UUID world,long tick,long revision,String geometry){
+        Seat(UUID owner,UUID session,UUID world,long tick,long revision){this(owner,session,world,tick,revision,IceglassAdmission.GEOMETRY);}
+    }
     record Slots(Seat seat,int selected,List<Cell> cells){}
     record Saved(UUID nonce,UUID owner,UUID session,UUID world,long revision,
-                 String beforeSha,String afterSha,int selected,List<Cell> cells){}
+                 String beforeSha,String afterSha,int selected,List<Cell> cells,String geometry){
+        Saved(UUID nonce,UUID owner,UUID session,UUID world,long revision,String beforeSha,String afterSha,int selected,List<Cell> cells){this(nonce,owner,session,world,revision,beforeSha,afterSha,selected,cells,IceglassAdmission.GEOMETRY);}
+    }
     interface Host {
         /** Independently authenticated current world/session and durable revision, not scoreboard spoof. */
         Seat seat(class_3218 world,class_3222 player);
@@ -134,14 +138,16 @@ final class IceglassNativeRead {
         if(root==null||receipt==null||registry==null||!root.method_25928("UUID")
                 ||!root.method_10573("Inventory",9)||!root.method_10573("SelectedItemSlot",3))return null;
         try{
-            if(!receipt.method_10541().equals(Set.of("schema","nonce","owner","session","world","revision","before","after"))
+            boolean scoped=receipt.method_10573("geometry",8);
+            if(!(scoped?receipt.method_10541().equals(Set.of("schema","nonce","owner","session","world","revision","before","after","geometry")):receipt.method_10541().equals(Set.of("schema","nonce","owner","session","world","revision","before","after")))
                     ||!receipt.method_10573("schema",3)||receipt.method_10550("schema")!=1
                     ||!receipt.method_25928("nonce")||!receipt.method_25928("owner")||!receipt.method_25928("session")
                     ||!receipt.method_25928("world")||!receipt.method_10573("revision",4)
                     ||!receipt.method_10573("before",8)||!receipt.method_10573("after",8))return null;
             var owner=receipt.method_25926("owner");var nonce=receipt.method_25926("nonce");
             var world=receipt.method_25926("world");var session=receipt.method_25926("session");
-            long revision=receipt.method_10537("revision");String before=receipt.method_10558("before"),after=receipt.method_10558("after");
+            long revision=receipt.method_10537("revision");String before=receipt.method_10558("before"),after=receipt.method_10558("after");String geometry=scoped?receipt.method_10558("geometry"):IceglassAdmission.GEOMETRY;
+            if(!geometry.equals(IceglassAdmission.GEOMETRY)&&!geometry.equals(IceglassAdmission.CURRENT_GEOMETRY))return null;
             if(!root.method_25926("UUID").equals(owner)||!uuid(owner)||!uuid(nonce)||!uuid(world)||!uuid(session)
                     ||revision<1||!hash(before)||!hash(after))return null;
             int selected=root.method_10550("SelectedItemSlot");
@@ -156,7 +162,7 @@ final class IceglassNativeRead {
                 if(slots[i].method_7960())return null;
             }
             var cells=read(i->slots[i],selected,registry);
-            return cells==null?null:new Saved(nonce,owner,session,world,revision,before,after,selected,cells);
+            return cells==null?null:new Saved(nonce,owner,session,world,revision,before,after,selected,cells,geometry);
         }catch(RuntimeException|LinkageError refused){return null;}
     }
 }

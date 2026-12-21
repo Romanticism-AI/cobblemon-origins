@@ -45,6 +45,7 @@ import origins.hunt.control.HuntControlReturnWindow;
 /** F065 private thermal warning and separately approved dormant hostile proposal. */
 final class QuarryNativeCharmanderHeat {
     private static final String ARCHIVE="9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc";
+    private static final String COMMERCIAL_ARCHIVE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
     private static final String REGION="21957604daba490af02eaea63c271bb9684c59eabd483db002ad73eb0c91c99f";
     private static final AtomicReference<QuarryNativeCharmanderHeat> ACTIVE=new AtomicReference<>();
     private static final HuntControlReturnWindow RECOVERY=new HuntControlReturnWindow();
@@ -60,30 +61,41 @@ final class QuarryNativeCharmanderHeat {
         /** Independently approved retained F065 candidate, exact map/realm/owner/session.
          * Agent-reviewed species design is not permission. No installed host exists. */
         Lease current(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,int tick);
+        default boolean approvedCommercialWarmLee(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int tick){return false;}
+        default boolean approvedCommercialHostileHeat(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int tick){return false;}
         default boolean approvedWarmLee(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int tick){return false;}
         default boolean approvedHostileHeat(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int tick){return false;}
     }
     record HeatReceipt(UUID deployment,UUID world,UUID encounter,UUID actor,UUID entity,UUID pokemon,int tick,int before,int after){
         boolean exact(){return before<=0&&after==20;}
     }
+    record CommercialHeatReceipt(HeatReceipt effect,String archive,String region){
+        boolean exact(){return effect!=null&&effect.exact()&&mapPins(true,archive,region);}
+    }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
     private final PokemonEntity charm;private final class_3244 handler;private final class_2535 transport;private final Field channel;
-    private final PrivateHost host;private final Lease lease;private final boolean hostile;
+    private final PrivateHost host;private final Lease lease;private final boolean hostile,commercial;
     private final HuntControlSlots.Ticket slot;private final UUID account,body,pokemon;
     private final CharmanderHeatWindow window=new CharmanderHeatWindow();
-    private boolean checking,writing;private volatile boolean closed;private volatile HeatReceipt receipt;
+    private boolean checking,writing;private volatile boolean closed;private volatile HeatReceipt receipt;private volatile CommercialHeatReceipt commercialReceipt;
     private QuarryNativeCharmanderHeat(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Field f,class_2535 c,
-            PrivateHost h,Lease l,HuntControlSlots.Ticket control,boolean hostile){
-        server=s;world=w;actor=a;charm=g;channel=f;transport=c;host=h;lease=l;slot=control;this.hostile=hostile;
+            PrivateHost h,Lease l,HuntControlSlots.Ticket control,boolean hostile,boolean commercial){
+        server=s;world=w;actor=a;charm=g;channel=f;transport=c;host=h;lease=l;slot=control;this.hostile=hostile;this.commercial=commercial;
         handler=a.field_13987;account=a.method_5667();body=g.method_5667();pokemon=l.original().getUuid();
     }
     static synchronized QuarryNativeCharmanderHeat armWarning(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
-        return arm(requested,s,w,a,g,h,false);
+        return arm(requested,s,w,a,g,h,false,false);
     }
     static synchronized QuarryNativeCharmanderHeat armHostileProposal(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
-        return arm(requested,s,w,a,g,h,true);
+        return arm(requested,s,w,a,g,h,true,false);
     }
-    private static QuarryNativeCharmanderHeat arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,boolean hostile){
+    static synchronized QuarryNativeCharmanderHeat armCommercialWarning(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
+        return arm(requested,s,w,a,g,h,false,true);
+    }
+    static synchronized QuarryNativeCharmanderHeat armCommercialHostileProposal(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
+        return arm(requested,s,w,a,g,h,true,true);
+    }
+    private static QuarryNativeCharmanderHeat arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,boolean hostile,boolean commercial){
         if(!requested||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
@@ -93,13 +105,13 @@ final class QuarryNativeCharmanderHeat {
             var c=(class_2535)f.get(a.field_13987);
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();var l=h.current(s,w,a,g,now);
-            if(!valid(l,now)||!h.approvedWarmLee(s,w,a,g,l,now)||hostile&&!h.approvedHostileHeat(s,w,a,g,l,now)
+            if(!valid(l,now,commercial)||!mapApproval(commercial,h,s,w,a,g,l,now)||hostile&&!hostileApproval(commercial,h,s,w,a,g,l,now)
                 ||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon()
                 ||!RECOVERY.available(l.retainedWorld(),g.method_5667(),l.original().getUuid(),w.method_8510()))return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.QUARRY_CHARMANDER,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,l.session(),g,l.original(),l.deployment(),a.method_5667(),g.method_5667(),l.original().getUuid()));
             if(control==null)return null;
-            var self=new QuarryNativeCharmanderHeat(s,w,a,g,f,c,h,l,control,hostile);boolean committed=false;
+            var self=new QuarryNativeCharmanderHeat(s,w,a,g,f,c,h,l,control,hostile,commercial);boolean committed=false;
             try{
                 if(!self.current(now))return null;
                 if(hooks==Hooks.NEW){hooks=Hooks.POISONED;register();hooks=Hooks.BANK;}
@@ -119,21 +131,29 @@ final class QuarryNativeCharmanderHeat {
     }
     void close(){closed=true;HuntControlSlots.markClosing(slot);ACTIVE.compareAndSet(this,null);HuntControlSlots.finishRelease(slot);}
     HeatReceipt receipt(){return receipt;}
+    CommercialHeatReceipt commercialReceipt(){return commercialReceipt;}
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
     static boolean mapPins(String archive,String region){return ARCHIVE.equals(archive)&&REGION.equals(region);}
-    private static boolean valid(Lease l,int t){return l!=null&&id(l.deployment())&&id(l.retainedWorld())&&id(l.encounter())&&l.independentlyApprovedOptIn()!=null
-        &&l.session()!=null&&l.original()!=null&&mapPins(l.archive(),l.region())&&l.realm()==3&&l.level()>=4&&l.level()<=10
+    static boolean mapPins(boolean commercial,String archive,String region){return (commercial?COMMERCIAL_ARCHIVE:ARCHIVE).equals(archive)&&REGION.equals(region);}
+    private static boolean mapApproval(boolean commercial,PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
+        return commercial?h.approvedCommercialWarmLee(s,w,a,g,l,t):h.approvedWarmLee(s,w,a,g,l,t);
+    }
+    private static boolean hostileApproval(boolean commercial,PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
+        return commercial?h.approvedCommercialHostileHeat(s,w,a,g,l,t):h.approvedHostileHeat(s,w,a,g,l,t);
+    }
+    private static boolean valid(Lease l,int t,boolean commercial){return l!=null&&id(l.deployment())&&id(l.retainedWorld())&&id(l.encounter())&&l.independentlyApprovedOptIn()!=null
+        &&l.session()!=null&&l.original()!=null&&mapPins(commercial,l.archive(),l.region())&&l.realm()==3&&l.level()>=4&&l.level()<=10
         &&l.serial()>0&&t>=0&&l.until()>t&&l.until()-(long)t<=240;}
     private boolean nativeBinding(int t)throws ReflectiveOperationException{
         return !closed&&HuntControlSlots.current(slot)&&server.method_3780()==t&&runtime(server,world)
             &&channel.get(handler)==transport&&securePlayer(server,world,actor,handler,transport,lease.session())
             &&account.equals(actor.method_5667())&&original(world,charm)&&lease.original()==charm.getPokemon()
-            &&body.equals(charm.method_5667())&&pokemon.equals(charm.getPokemon().getUuid())&&valid(lease,t)&&terrain(world);
+            &&body.equals(charm.method_5667())&&pokemon.equals(charm.getPokemon().getUuid())&&valid(lease,t,commercial)&&terrain(world);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(closed||checking)return false;checking=true;
-        try{return nativeBinding(t)&&lease.same(host.current(server,world,actor,charm,t))&&host.approvedWarmLee(server,world,actor,charm,lease,t)
-            &&(!hostile||host.approvedHostileHeat(server,world,actor,charm,lease,t))&&nativeBinding(t);}
+        try{return nativeBinding(t)&&lease.same(host.current(server,world,actor,charm,t))&&mapApproval(commercial,host,server,world,actor,charm,lease,t)
+            &&(!hostile||hostileApproval(commercial,host,server,world,actor,charm,lease,t))&&nativeBinding(t);}
         finally{checking=false;}
     }
     private static boolean runtime(MinecraftServer s,class_3218 w){
@@ -267,11 +287,13 @@ final class QuarryNativeCharmanderHeat {
                 // Warning-only arm is structurally excluded from this write.
                 // One absolute fire-timer write, no existing fire extension,
                 // no block ignition or direct entity damage call, no retries.
-                if(!hostile||actor.method_31549().field_7480||actor.method_20802()>0||!host.approvedHostileHeat(server,world,actor,charm,lease,now)
+                if(!hostile||actor.method_31549().field_7480||actor.method_20802()>0||!hostileApproval(commercial,host,server,world,actor,charm,lease,now)
                     ||!nativeBinding(now)||!exposed()){close();return;}
                 int before=actor.method_20802();if(actor.method_31549().field_7480||before>0){close();return;}
                 actor.method_20803(20);
-                receipt=new HeatReceipt(lease.deployment(),lease.retainedWorld(),lease.encounter(),account,body,pokemon,now,before,actor.method_20802());
+                var delivered=new HeatReceipt(lease.deployment(),lease.retainedWorld(),lease.encounter(),account,body,pokemon,now,before,actor.method_20802());
+                if(commercial)commercialReceipt=new CommercialHeatReceipt(delivered,lease.archive(),lease.region());
+                else receipt=delivered;
                 close();
             }finally{writing=false;HuntControlSlots.endEffect(slot);}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){close();}

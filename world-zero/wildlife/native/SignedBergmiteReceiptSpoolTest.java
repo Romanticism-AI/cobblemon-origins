@@ -30,6 +30,8 @@ public final class SignedBergmiteReceiptSpoolTest {
             catch(IllegalStateException expected){checks++;}
             try{SignedBergmiteReceiptSpool.publishPrivate(root,null,null,null,true);throw new AssertionError("manufactured proof");}
             catch(IllegalStateException expected){checks++;}
+            try{SignedBergmiteReceiptSpool.publishCommercialMapPrivate(root,null,null,null,true);throw new AssertionError("manufactured V5 proof");}
+            catch(IllegalStateException expected){checks++;}
             var finalPath=root.resolve(SignedBergmiteReceiptSpool.NAME);
             need(!Files.exists(finalPath));
             refuse(root,new byte[0]);refuse(root,new byte[1001]);

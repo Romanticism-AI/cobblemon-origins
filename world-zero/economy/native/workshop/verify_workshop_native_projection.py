@@ -70,6 +70,13 @@ def verify(inputs,java,review=None,physical_geometry=None):
         check('progress_zero='+progress_sha(Progress((0,)*3,(0,)*9,(0,)*3,())) in samefile,'native progress digest differs')
         admission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopAdmissionTest'],cwd=root,text=True,timeout=40)
         check('PASS: three courts, fifteen barrier omissions, expiry/session/leave refusal, unresolved release fence' in admission,'native admission contract failed')
+        field=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseNativeProjectionTest'],cwd=root,text=True,timeout=70)
+        check('PASS: exact native Speed I durations, active Speed refusal, exact repair tool and offhand decrement, closed host' in field,'native field-use fixture failed')
+        from field_gather_wear import material_digest
+        gathered={(k,int(q)):digest for k,q,digest in re.findall(r'gather_([a-z_]+),([123]),([0-9a-f]{64})',field)}
+        check(gathered=={(k,q):material_digest(k,q) for k in ('frostpine_timber','blackglass_copper') for q in (1,2,3)},'native gathering commodity fingerprints differ')
+        fieldSave=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseFabricReceiptTest'],cwd=root,text=True,timeout=70)
+        check('PASS: exact native same-file offhand/effect/wear/field marker, absent/mismatch/hardlink refusal, closed host' in fieldSave,'native field same-file fixture failed')
         wireVerified=False;pipeVerified=False;coordinatorVerified=False;currentStageVerified=False
         if review is not None:
             from workshop_native_cas import Book,read,REVIEW,plan
@@ -104,7 +111,7 @@ def verify(inputs,java,review=None,physical_geometry=None):
             finally:
                 if proc.poll() is None:proc.kill();proc.wait()
                 proc.stderr.close();channel.close()
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);a=p.parse_args()

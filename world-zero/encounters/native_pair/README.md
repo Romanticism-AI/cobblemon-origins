@@ -154,3 +154,81 @@ exact Reedglass manifests. It contains no entrypoint, Fabric metadata,
 runtime Mixin configuration, production key, test class or real
 deployment. The canonical solo and optional pair scopes are distinct;
 nothing in the combined JAR grants either permission.
+
+### Canonical solo stock counterplay and F003 battle-only affordance (OFF)
+
+Further counterplay screening compared native level-up moves, default
+abilities, neutral IV15/EV0 and only ordinary stock moves. Eleven initial
+variants × 26 native-player root/level rows ×32 fixed seeds = 9,152
+actual bundled engine battles; seven followup variants add 5,824.
+Independent 33–64 holdout enlarged to 20 unique roots across all six
+roles and levels 3/5. A later neutral-stock-attack comparison used
+seeds 65–96 without modifying the previous results.
+
+Bubble is actually 40 power and marked Past in the pinned engine, not
+a weaker Water Gun. Pound is 40 power but Poliwag naturally learns it
+only at level 6. Water Gun plus Pound, or Pound alone/with Bubble,
+still leave multiple native-player Level-3 types hard-blocked. No
+variant is a new canonical approval. The proposed original solo
+Poliwag and all exact admission/geometry pins remain unchanged.
+
+The strongest approachable **separate stock design candidate** is
+F045 Lotad native level 3 (already a Reedglass habitat candidate),
+natural Astonish 30 + Absorb 20. Its simple scenario AI prefers
+Astonish except against a Ghost-immune target or when that attack
+would be super-effective; it falls back to the naturally learned
+Absorb. This is an actual stock choice policy, not a custom damage
+modifier. On independent seeds 65–96, native-player L3 wins were
+533/640 (19/20 roots above two wins), median duration across roots
+3–8 turns. Weak non-Magikarp roots Rattata/Igglybuff won 8/32 and
+6/32; at native player L5, all non-Magikarp roots won 32/32, too easy
+for a final encounter at that level. The native Lv4 Lotad variant
+leaves more early hard-blocks. These are synthetic accessibility
+diagnostics, not claims about class skill balance or real players.
+
+The residual root F003 Magikarp exposes a systemic native-level
+problem: exact stock natural learnset is Splash at Level 1, Tackle
+at Level 15, Flail at Level 25. At Alpha's native cap 10, a stock
+Magikarp has no damaging naturally learned move. **Do not require
+switching a player's species or persist an invented learned move.**
+
+The separately signed `GuardianMagikarpScenarioAffordance` is a
+dormant proposed scenario-only stock Tackle action. It uses Cobblemon's
+supported `BattlePokemon.Companion.safeCopyOf` (also used by the
+native PartyStore copy=true branch). Exact pinned bytecode proves that
+it serializes/deep-clones the Pokémon, assigns a fresh UUID, sets
+battleClone + uncatchable, and exposes the effected clone's MoveSet.
+Actual BattleRegistry.packTeam serializes the effected Pokémon's
+UUID, moves and PP, not the original; PlayerBattleActor grants native
+XP only when original and effected are the same. This candidate
+therefore has no native XP, no saved move addition and no reward
+authority. It requires a recalled original actual party record, exact
+owned F003 identity, independent approved scenario permit, exact native
+online session, stock Tackle properties, isolated clone without a
+store coordinate, and snapshots/identity checks for both original and
+effected moves. Only a free slot on the clone is written. The actual
+native packTeam string is checked for the fresh clone UUID and
+exact Splash + Tackle set before a prepared object can be returned;
+no native battle dispatch is included in this class. The actual clone
+was **not invoked**: it needs an actual authorized server registry.
+
+In the independent actual bundled simulator only, a hypothetical
+temporary Tackle on Magikarp level 3 or 5 yields 32/32 wins against
+the separate Lotad Level-3 candidate in median five turns, but 0/32
+against original Poliwag. Pure Splash remains 0/32 against both.
+Flail's actual dynamic stock base-power callback is evaluated from the
+bundled engine (not a static base-power-zero mistake); it remains 0/32
+for native L3 Magikarp against original Poliwag, 23/32 at L5, and
+32/32 for L3/L5 against the Lotad candidate. Flail is comparison only;
+the typed scenario candidate permits exact stock Tackle only. Both
+Tackle and Flail are explicitly unavailable to natural Alpha F003
+learnsets, and neither is a live class skill or approved class move.
+
+This provides a concrete non-persistent native scenario path to review,
+not a class battle adapter already mounted. 59 strict pure permit,
+exact slot/UUID/pack-shape/PP regression tests and pinned stock native
+copy/pack/no-XP bytecode checks pass. The combined inert review JAR
+adds the separate F003 candidate class, not an entrypoint or any
+authorization. Real native client rendering of clone and selection,
+durable owner inventory unchanged across battle and native class
+effects still require a separately authorized real runtime test.

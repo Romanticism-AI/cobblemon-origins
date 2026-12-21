@@ -11,6 +11,8 @@ from galespine_lee_spall import records,payload
 from offline_anvil import parse_chunk
 from outwash_starter_habitats import sense
 ARCHIVE='9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc'
+COMMERCIAL='31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9'
+STAGED='94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260'
 PARENT='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
 REGION='region/r.-4.3.mca';PIN='21957604daba490af02eaea63c271bb9684c59eabd483db002ad73eb0c91c99f'
 BED=(-2004,77,1609);OBSERVER=(-2009,78,1605)
@@ -45,6 +47,14 @@ def verify(archive,parent,mod,catalog):
   need(stock['name']=='Charmander' and stock['implemented'] and stock['hitbox']['width']==.8 and stock['hitbox']['height']==1.3 and stock['baseScale']==.625,'wrong stock species')
   cry='assets/cobblemon/sounds/pokemon/charmander/charmander_cry.ogg';cry_sha=digest(z.read(cry))
  return dict(archive=ARCHIVE,parent=PARENT,region=PIN,root='F065',approval='agent_reviewed_not_authority',species='Charmander',nativeLevel=4,bed=BED,observer=OBSERVER,contact=CONTACT,oneCardinalExit=EXIT,exactTreads=treads,rayCells=rays,stockHitbox=stock['hitbox'],stockScale=stock['baseScale'],stockCry=cry,stockCrySha256=cry_sha,live=False,installed=False,visualApproval=False)
+def verify_commercial(archive,parent,mod,catalog,commercial,staged):
+ proof=verify(archive,parent,mod,catalog)
+ need(digest(commercial.read_bytes())==COMMERCIAL and digest(staged.read_bytes())==STAGED,'wrong exact commercial successor or package')
+ with ZipFile(archive) as source,ZipFile(commercial) as final,ZipFile(staged) as package:
+  native=source.read(REGION)
+  need(native==final.read(REGION)==package.read('ORIGINS-Staged-Late-Commercial-OFF/'+REGION),'F065 exact native region changed')
+  changed=[n for n in source.namelist() if n.endswith('.mca') and source.read(n)!=final.read(n)]
+ return dict(proof,archive=COMMERCIAL,exactSource=ARCHIVE,staged=STAGED,wholeNativeRegionByteExact=True,otherChangedRegions=changed)
 if __name__=='__main__':
  p=ArgumentParser(description=__doc__)
  for n in ('archive','parent','mod','catalog'):p.add_argument(n,type=Path)

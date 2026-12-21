@@ -83,6 +83,17 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
     PrivateAuthenticatedSessionLedger.Session verifiedWorldChange(class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object proof,int tick){
         return live(server,tick)?admission.changedWorld(player,oldWorld,newWorld,proof,tick):null;
     }
+    /** Same exact late commercial proof object plus previously joined native encrypted life. Read-only, not an input grant. */
+    public boolean latePlainBound(MinecraftServer s,CombatLifecycleEvidence proof){
+        return server!=null&&!retired&&s==server&&server.method_18854()&&proof!=null&&proof==evidence
+            &&"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9".equals(geometry)
+            &&proof.isCurrentFactory()&&proof.boundTo(server);
+    }
+    public Object latePlainSession(MinecraftServer s,CombatLifecycleEvidence proof,class_3218 w,class_3222 p,class_3244 h,int t){
+        if(!latePlainBound(s,proof)||!live(s,t)||w==null||p==null||h==null||p.field_13987!=h||h.method_32311()!=p
+            ||!proof.current(s,w,p,h,t))return null;
+        return admission.current(s,w,p,t);
+    }
     NativeRootBondEligibility.PrivateAdmission admission(){return admission;}
     /** Native input gate uses the very same callback-backed admission; native party/root proof is reread inside the gate. */
     PrivateNativeCombatInputGate inputGate(boolean on,class_3218 w,class_3222 p,PrivateNativeCombatInputGate.Authority authority,Path roots)throws IOException{

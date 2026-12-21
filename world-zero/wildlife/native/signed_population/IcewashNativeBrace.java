@@ -39,7 +39,7 @@ final class IcewashNativeBrace {
     private static Registration registration=Registration.NEW;
     private static long lastGeneration;
     private static boolean preparing;
-    enum Scope { HISTORICAL,LATER,CURRENT }
+    enum Scope { HISTORICAL,LATER,CURRENT,COMMERCIAL }
     private static final SignedPopulationSite SITE=SignedPopulationSite.ICEWASH_F008;
     record Seat(UUID deployment,UUID retainedWorld,Object approval,class_7822 signed,Pokemon exactPokemon,
                 IcewashBoundSpecimen bound,long generation,int until,int realm,int playerLevel) {
@@ -54,6 +54,7 @@ final class IcewashNativeBrace {
          * level 6–10, explicit opt-in and exact retained B from the proof worker. No I/O on this thread. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
         default boolean approvedLaterMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
         default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
     }
     private final MinecraftServer server;
@@ -87,6 +88,9 @@ final class IcewashNativeBrace {
     }
     static synchronized IcewashNativeBrace armReviewedCurrentMap(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host){
         return arm(requested,s,w,actor,p,host,Scope.CURRENT);
+    }
+    static synchronized IcewashNativeBrace armReviewedCommercialMap(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host){
+        return arm(requested,s,w,actor,p,host,Scope.COMMERCIAL);
     }
     private static IcewashNativeBrace arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host,Scope scope){
         if(!requested||s==null||w==null||actor==null||p==null||host==null||!s.method_18854()
@@ -149,18 +153,22 @@ final class IcewashNativeBrace {
     private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,Scope scope){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&real(x.retainedWorld())
-            &&x.realm()==1&&x.playerLevel()>=6&&x.playerLevel()<=10&&x.bound()!=null&&scopeMatches(scope,x.bound().laterMap(),x.bound().currentMap())
+            &&x.realm()==1&&x.playerLevel()>=6&&x.playerLevel()<=10&&x.bound()!=null&&scopeMatches(scope,x.bound().laterMap(),x.bound().currentMap(),x.bound().commercialMap())
             &&x.bound().matches(x.deployment(),x.retainedWorld(),p.method_5667(),x.exactPokemon().getUuid(),w.method_8510())
             &&tick>=0&&x.until()>tick
             &&x.until()-(long)tick<=240;
     }
     static boolean scopeMatches(Scope scope,boolean later,boolean current){
-        return scope!=null&&switch(scope){case HISTORICAL -> !later&&!current;case LATER -> later&&!current;case CURRENT -> current&&!later;};
+        return scopeMatches(scope,later,current,false);
+    }
+    static boolean scopeMatches(Scope scope,boolean later,boolean current,boolean commercial){
+        return scope!=null&&switch(scope){case HISTORICAL -> !later&&!current&&!commercial;case LATER -> later&&!current&&!commercial;case CURRENT -> current&&!later&&!commercial;case COMMERCIAL -> commercial&&!later&&!current;};
     }
     private boolean mapApproved(int tick){
         if(scope==Scope.HISTORICAL)return true;
         long saved=world.method_8510();
-        boolean approved=scope==Scope.CURRENT?host.approvedCurrentMap(server,world,player,target,entered,SignedPopulationCurrentMap.ARCHIVE,SignedPopulationCurrentMap.localPin(SITE),tick)
+        boolean approved=scope==Scope.COMMERCIAL?host.approvedCommercialMap(server,world,player,target,entered,SignedPopulationCommercialMap.ARCHIVE,SignedPopulationCommercialMap.localPin(SITE),tick)
+            :scope==Scope.CURRENT?host.approvedCurrentMap(server,world,player,target,entered,SignedPopulationCurrentMap.ARCHIVE,SignedPopulationCurrentMap.localPin(SITE),tick)
             :host.approvedLaterMap(server,world,player,target,entered,SignedPopulationLateMap.ARCHIVE,SignedPopulationLateMap.localPin(SITE),tick);
         return approved&&world.method_8510()==saved&&server.method_3780()==tick&&validSeat(entered,entered.signed(),target,world,tick,scope);
     }

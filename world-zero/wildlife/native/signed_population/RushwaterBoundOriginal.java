@@ -18,15 +18,20 @@ public final class RushwaterBoundOriginal implements AutoCloseable {
     }
     public static RushwaterBoundOriginal openPrivate(Path path,UUID deployment,UUID world,
                  boolean requested,boolean independentlyAttested)throws IOException{
-        return open(path,deployment,world,requested,independentlyAttested,false);
+        return open(path,deployment,world,requested,independentlyAttested,false,false);
     }
     public static RushwaterBoundOriginal openReviewedCurrentMap(Path path,UUID deployment,UUID world,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
         if(!independentMapApproval||!independentSiteApproval)throw new IOException("exact independent current map/site review required");
-        return open(path,deployment,world,requested,independentlyAttested,true);
+        return open(path,deployment,world,requested,independentlyAttested,true,false);
     }
-    private static RushwaterBoundOriginal open(Path path,UUID deployment,UUID world,boolean requested,boolean independentlyAttested,boolean currentMap)throws IOException{
-        var key=new SignedPopulationJournal.Key(deployment,world,SignedPopulationSite.RUSHWATER_F059,false,false,currentMap);
+    public static RushwaterBoundOriginal openReviewedCommercialMap(Path path,UUID deployment,UUID world,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        if(!independentMapApproval||!independentSiteApproval)throw new IOException("exact independent commercial map/site review required");
+        return open(path,deployment,world,requested,independentlyAttested,false,true);
+    }
+    private static RushwaterBoundOriginal open(Path path,UUID deployment,UUID world,boolean requested,boolean independentlyAttested,boolean currentMap,boolean commercialMap)throws IOException{
+        var key=new SignedPopulationJournal.Key(deployment,world,SignedPopulationSite.RUSHWATER_F059,false,false,currentMap,commercialMap);
         if(!requested||!independentlyAttested||!key.valid())throw new IOException("exact independent Rushwater review required");
         SignedPopulationJournal j=null;
         SignedPopulationIdentityFence f=null;
@@ -46,7 +51,13 @@ public final class RushwaterBoundOriginal implements AutoCloseable {
         }
     }
     public boolean matches(UUID deployment,UUID retainedWorld,UUID entity,UUID pokemon,long boundSavedTick,long currentSavedTick){
-        return !key.currentMap()&&identity(deployment,retainedWorld,entity,pokemon,boundSavedTick,currentSavedTick);
+        return !key.currentMap()&&!key.commercialMap()&&identity(deployment,retainedWorld,entity,pokemon,boundSavedTick,currentSavedTick);
+    }
+    public boolean commercialMap(){return key.commercialMap();}
+    public boolean matchesCommercial(UUID deployment,UUID retainedWorld,UUID entity,UUID pokemon,long boundSavedTick,long currentSavedTick,String archive,String region){
+        return key.commercialMap()&&SignedPopulationCommercialMap.ARCHIVE.equals(archive)
+            &&SignedPopulationCommercialMap.localPin(key.site()).split(" ",-1)[0].equals(region)
+            &&identity(deployment,retainedWorld,entity,pokemon,boundSavedTick,currentSavedTick);
     }
     public boolean currentMap(){return key.currentMap();}
     public boolean matchesCurrent(UUID deployment,UUID retainedWorld,UUID entity,UUID pokemon,long boundSavedTick,long currentSavedTick,String archive,String region){

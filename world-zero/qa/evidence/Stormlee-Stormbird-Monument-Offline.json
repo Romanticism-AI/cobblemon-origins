@@ -1,0 +1,1281 @@
+{
+  "installed": false,
+  "nativeClient": false,
+  "variants": {
+    "v1": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "bent talon and ankle": 10,
+          "central open sky procession": 177,
+          "collector conductor": 10,
+          "continuous shoulder spar": 22,
+          "hooked forward beak": 8,
+          "inset dark eye": 2,
+          "jagged three-point storm crown": 13,
+          "prior detached relief removal": 8,
+          "rain gallery cover and gutter": 52,
+          "rain gallery timber tie": 51,
+          "rooted faceted rain collector": 2017,
+          "sculpted deep breast and shoulders": 314,
+          "sculpted neck and head": 105,
+          "short face-connected sculpted feather joint": 23,
+          "split trailing tail": 35,
+          "stone gutter edge": 8,
+          "swept angular eastern primaries": 259,
+          "swept angular western primaries": 231,
+          "three talon claw tips": 12
+        },
+        "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+        "changedPackets": [
+          489,
+          490,
+          520,
+          521,
+          522,
+          523,
+          553,
+          554,
+          585,
+          586
+        ],
+        "codec": "d371e53f7d512526848c5b3d75b6abbabd3625fbf9a177709685445a054a2704",
+        "installed": false,
+        "materialReplacements": 17,
+        "nativeClient": false,
+        "newNativeBlocks": 3155,
+        "newPackets": 3,
+        "newStances": 0,
+        "observations": {
+          "approach": {
+            "beak": {
+              "at": [
+                672,
+                98,
+                271
+              ],
+              "visible": true
+            },
+            "crown": {
+              "at": [
+                672,
+                106,
+                263
+              ],
+              "visible": false
+            },
+            "eastWing": {
+              "at": [
+                687,
+                100,
+                263
+              ],
+              "visible": false
+            },
+            "eye": {
+              "at": [
+                670,
+                100,
+                267
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                657,
+                100,
+                263
+              ],
+              "visible": true
+            }
+          },
+          "spawn": {
+            "beak": {
+              "at": [
+                672,
+                98,
+                271
+              ],
+              "visible": true
+            },
+            "crown": {
+              "at": [
+                672,
+                106,
+                263
+              ],
+              "visible": false
+            },
+            "eastWing": {
+              "at": [
+                687,
+                100,
+                263
+              ],
+              "visible": false
+            },
+            "eye": {
+              "at": [
+                670,
+                100,
+                267
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                657,
+                100,
+                263
+              ],
+              "visible": true
+            }
+          }
+        },
+        "oldStances": 12078,
+        "protectedSpawn": true,
+        "region": "region/r.1.0.mca",
+        "removedNativeBlocks": 185,
+        "rootContacts": 306,
+        "serviceDistances": {
+          "(666, 79, 290)": 6,
+          "(672, 76, 320)": 30,
+          "(672, 78, 336)": 46,
+          "(677, 79, 289)": 6,
+          "(678, 79, 301)": 17
+        },
+        "signedAltarRays": 4,
+        "signedExitRays": 2,
+        "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "ungroundedRoofBlocks": 0,
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "sha256": "5a329b4bfeffa3a0aa9356e36542054e226a8d89ca92f1eb5e1125e1075d26da"
+        },
+        "regional-guards": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "sha256": "d51a447cfcd438220c858e0c2576497c86f661f1b0c7a2140a21b48d783e48f6"
+        },
+        "relative": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "sha256": "573c5cc5132ffd4cc843c5052f06fd4c8f889764503ad454dcd6486a6f92f275"
+        }
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 21 sections and 15,100 dry blocks.",
+      "visualEvidence": {
+        "v1-01-canonical-spawn-yaw": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                80.62,
+                256.5
+              ],
+              "nativeFaces": 11663,
+              "sha256": "23be577bd26b1ab3c346844204bc4979225b1710301ca0cd23fa790e4f2081a2"
+            },
+            "01-canonical-spawn-yaw-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                80.62,
+                256.5
+              ],
+              "nativeFaces": 10019,
+              "sha256": "b95bfd0331955e37dfd573036251a188ed2e2536eb129535c0462113bb45eee7"
+            }
+          }
+        },
+        "v1-02-spawn-upward-reveal": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "images": {
+            "02-spawn-upward-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                93.5,
+                262.5
+              ],
+              "nativeFaces": 11663,
+              "sha256": "e86d7f89f5cfc11925325badda6bd95f2c3c7ad77e143bac87c7ae8fe81b7937"
+            },
+            "02-spawn-upward-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                93.5,
+                262.5
+              ],
+              "nativeFaces": 10019,
+              "sha256": "38739902c362b55b52b0001fd3b5141e85eb98189e37b8990a9cdea44aebef75"
+            }
+          }
+        },
+        "v1-03-long-native-approach": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "images": {
+            "03-long-native-approach-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                304.5
+              ],
+              "feet": [
+                672,
+                79,
+                304
+              ],
+              "lookAt": [
+                672.5,
+                91.5,
+                262.5
+              ],
+              "nativeFaces": 13521,
+              "sha256": "74e74c013ce062141e61f7f92f98a10f231ea41aa180ac5d94d578202ad7c23d"
+            },
+            "03-long-native-approach-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                304.5
+              ],
+              "feet": [
+                672,
+                79,
+                304
+              ],
+              "lookAt": [
+                672.5,
+                91.5,
+                262.5
+              ],
+              "nativeFaces": 11877,
+              "sha256": "2585e648f6ce74c98b0c9aade36004549ff65895eecd0bdbe15bab1da21eef9b"
+            }
+          }
+        },
+        "v1-04-rain-gauge-stance": {
+          "candidate": "2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a",
+          "images": {
+            "04-rain-gauge-stance-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                666.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                666,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                94.0,
+                262.5
+              ],
+              "nativeFaces": 11663,
+              "sha256": "51be7e4673f2f12918c15a4a8d11469957eab0916f624d81d5bbbd341fada866"
+            },
+            "04-rain-gauge-stance-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                666.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                666,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                94.0,
+                262.5
+              ],
+              "nativeFaces": 10019,
+              "sha256": "7d0beef0d9dcb66db66945a834eb8e4c25d37acbfb40ba5d36f8db6c72c4c1c4"
+            }
+          }
+        }
+      }
+    },
+    "v2": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "angular turned raptor head": 112,
+          "bent talon and ankle": 9,
+          "central open sky procession": 177,
+          "collector conductor": 10,
+          "continuous shoulder spar": 22,
+          "cut-stone frame on old altar retaining face": 4,
+          "dark downward bill tip": 3,
+          "deep lateral eye stripe": 2,
+          "long angular upper bill": 10,
+          "prior detached relief removal": 8,
+          "rain gallery cover and gutter": 52,
+          "rain gallery timber tie": 51,
+          "rear swept jagged crown": 14,
+          "retracted old cantilevered inner roof edge": 61,
+          "rooted faceted rain collector": 2017,
+          "sculpted deep breast and shoulders": 318,
+          "short face-connected sculpted feather joint": 25,
+          "split trailing tail": 35,
+          "stone gutter edge": 8,
+          "strong upper raptor brow": 3,
+          "swept angular eastern primaries": 288,
+          "swept angular western primaries": 259,
+          "tapered hooked bill": 8,
+          "three talon claw tips": 12
+        },
+        "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+        "changedPackets": [
+          489,
+          490,
+          520,
+          521,
+          522,
+          523,
+          553,
+          554,
+          585,
+          586
+        ],
+        "codec": "2e7a6cfcabcf58d0f1cd305769aca281efd0785d18fbf86b9c1065dc2ab0c730",
+        "installed": false,
+        "materialReplacements": 21,
+        "nativeClient": false,
+        "newNativeBlocks": 3241,
+        "newPackets": 3,
+        "newStances": 0,
+        "observations": {
+          "approach": {
+            "beak": {
+              "at": [
+                683,
+                98,
+                267
+              ],
+              "visible": false
+            },
+            "crown": {
+              "at": [
+                669,
+                107,
+                265
+              ],
+              "visible": true
+            },
+            "eastWing": {
+              "at": [
+                687,
+                100,
+                264
+              ],
+              "visible": false
+            },
+            "eye": {
+              "at": [
+                675,
+                99,
+                268
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                657,
+                100,
+                263
+              ],
+              "visible": true
+            }
+          },
+          "spawn": {
+            "beak": {
+              "at": [
+                683,
+                98,
+                267
+              ],
+              "visible": true
+            },
+            "crown": {
+              "at": [
+                669,
+                107,
+                265
+              ],
+              "visible": false
+            },
+            "eastWing": {
+              "at": [
+                687,
+                100,
+                264
+              ],
+              "visible": true
+            },
+            "eye": {
+              "at": [
+                675,
+                99,
+                268
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                657,
+                100,
+                263
+              ],
+              "visible": true
+            }
+          }
+        },
+        "oldStances": 12078,
+        "protectedSpawn": true,
+        "region": "region/r.1.0.mca",
+        "removedNativeBlocks": 246,
+        "rootContacts": 306,
+        "serviceDistances": {
+          "(666, 79, 290)": 6,
+          "(672, 76, 320)": 30,
+          "(672, 78, 336)": 46,
+          "(677, 79, 289)": 6,
+          "(678, 79, 301)": 17
+        },
+        "signedAltarRays": 4,
+        "signedExitRays": 2,
+        "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "ungroundedRoofBlocks": 0,
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "sha256": "05140ffadd08eba81dc5dfb140be6c0f619e1ca4df1a648b42ee494f683ab724"
+        },
+        "regional-guards": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "sha256": "29d521f9f712086e842e7a56d15c025531308b7ee5b152acd8a132ef95782039"
+        },
+        "relative": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "sha256": "c7ce471fdad1b8869633892ebac18e37a72a7d02eba3ea3e272c2f1f0195cbc5"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualArrivalReveal": [
+          {
+            "feet": [
+              671,
+              79,
+              292
+            ],
+            "homeDryEdges": 3,
+            "upwardAngleDegrees": 27.13,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              670,
+              79,
+              296
+            ],
+            "homeDryEdges": 8,
+            "upwardAngleDegrees": 24.3,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              666,
+              82,
+              351
+            ],
+            "homeDryEdges": 67,
+            "upwardAngleDegrees": 7.9,
+            "visibleFoci": 5
+          }
+        ],
+        "addedNativeBlocks": 3241,
+        "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+        "materialReplacements": 21,
+        "nativePlayer": false,
+        "oldLocalStances": 12078,
+        "parent": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "removedNativeBlocks": 246,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 21 sections and 15,125 dry blocks.",
+      "visualEvidence": {
+        "v2-01-canonical-spawn-yaw": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                80.62,
+                256.5
+              ],
+              "nativeFaces": 11591,
+              "sha256": "c4c2f3875cddd0a2040991c661af4eb5bc5e95aa02bcc0efd30c94646edb142d"
+            }
+          }
+        },
+        "v2-02-spawn-upward-reveal": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "02-spawn-upward-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                93.5,
+                262.5
+              ],
+              "nativeFaces": 11591,
+              "sha256": "ed43c16d4e2dbd7a9e31a7a2817dd6ea2192fa7986f994816e9301b47f432cb7"
+            }
+          }
+        },
+        "v2-03-long-native-approach": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "03-long-native-approach-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                304.5
+              ],
+              "feet": [
+                672,
+                79,
+                304
+              ],
+              "lookAt": [
+                672.5,
+                91.5,
+                262.5
+              ],
+              "nativeFaces": 13449,
+              "sha256": "68f2b32fb454f1b94a367c58550a2787bb237a4e2fbc67a5fb353644e99e972d"
+            }
+          }
+        },
+        "v2-04-rain-gauge-stance": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "04-rain-gauge-stance-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                666.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                666,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                94.0,
+                262.5
+              ],
+              "nativeFaces": 11591,
+              "sha256": "b59cb3796a4663e9ef964697ca9efcfd40175e89f32bd944bda89c157ebdb948"
+            }
+          }
+        },
+        "v2-05-three-step-arrival-reveal": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "05-three-step-arrival-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                671.5,
+                80.62,
+                292.5
+              ],
+              "feet": [
+                671,
+                79,
+                292
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 11591,
+              "sha256": "33c381700a8ba5e6ce000c57b33ffe7caf2cdf0e41bb7c6b754e2e9c476510ca"
+            },
+            "05-three-step-arrival-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                671.5,
+                80.62,
+                292.5
+              ],
+              "feet": [
+                671,
+                79,
+                292
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 10019,
+              "sha256": "947cc2fb50ba872d9278ba339922d04a1c1d19cc8bcddd2ad123672783a65930"
+            }
+          }
+        },
+        "v2-06-eight-step-arrival-reveal": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "06-eight-step-arrival-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                670.5,
+                80.62,
+                296.5
+              ],
+              "feet": [
+                670,
+                79,
+                296
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 13449,
+              "sha256": "6965d78c62ee8420689d7e197f5dd0aebc57820d0c819b99aaeeb58e35a99496"
+            },
+            "06-eight-step-arrival-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                670.5,
+                80.62,
+                296.5
+              ],
+              "feet": [
+                670,
+                79,
+                296
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 11877,
+              "sha256": "b968b0f58f4fb46a1d40ad7a94265eb7863afbfe2ded1d398c86463b2e3fe84d"
+            }
+          }
+        },
+        "v2-07-exterior-return-look": {
+          "candidate": "c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9",
+          "images": {
+            "07-exterior-return-look-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                358
+              ],
+              "eyes": [
+                666.5,
+                83.62,
+                351.5
+              ],
+              "feet": [
+                666,
+                82,
+                351
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 18643,
+              "sha256": "9d9695adf67d5bd5d69cc29fc57297392192a81b328e5e8c3d0b7c61a1a2b16e"
+            },
+            "07-exterior-return-look-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                358
+              ],
+              "eyes": [
+                666.5,
+                83.62,
+                351.5
+              ],
+              "feet": [
+                666,
+                82,
+                351
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 17071,
+              "sha256": "05da6bce88c5f77391091e4d9bb94312c10328a1eed054e702cd03d7ad74fb53"
+            }
+          }
+        }
+      }
+    },
+    "v3": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "angular turned raptor head": 108,
+          "bent talon and ankle": 6,
+          "central open sky procession": 177,
+          "collector conductor": 10,
+          "continuous shoulder spar": 22,
+          "continuous west weather ledge": 19,
+          "crown primary 1": 4,
+          "crown primary 2": 4,
+          "crown primary 3": 4,
+          "crown primary 4": 4,
+          "crown primary 5": 4,
+          "dark crown root": 10,
+          "deep lateral eye stripe": 2,
+          "deep obsidian-dark shoulder web": 339,
+          "east carved primary 1": 163,
+          "east carved primary 2": 186,
+          "east carved primary 3": 155,
+          "east carved primary 4": 63,
+          "east carved primary 5": 78,
+          "east raised primary vane 1": 10,
+          "east raised primary vane 2": 10,
+          "east raised primary vane 3": 6,
+          "old altar retaining cut-stone surround": 5,
+          "prior detached relief removal": 8,
+          "rain gallery cover and gutter": 52,
+          "rain gallery timber tie": 51,
+          "retracted old cantilevered inner roof edge": 61,
+          "rooted faceted rain collector": 2017,
+          "sculpted deep breast and shoulders": 261,
+          "sharp single point bill": 1,
+          "sharp tapered upper bill": 8,
+          "short face-connected sculpted feather joint": 26,
+          "short strong bill root": 4,
+          "split trailing tail": 35,
+          "stone gutter edge": 8,
+          "strong upper raptor brow": 3,
+          "three talon claw tips": 12,
+          "west carved primary 1": 181,
+          "west carved primary 2": 151,
+          "west carved primary 3": 145,
+          "west carved primary 4": 64,
+          "west carved primary 5": 73,
+          "west cut weather ashlar": 56,
+          "west raised primary vane 1": 11,
+          "west raised primary vane 2": 9,
+          "west raised primary vane 3": 6,
+          "west wall dark plinth": 24,
+          "west wall engaged ashlar pier": 21
+        },
+        "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+        "changedPackets": [
+          489,
+          490,
+          520,
+          521,
+          522,
+          523,
+          553,
+          554,
+          585,
+          586
+        ],
+        "codec": "ddc9ce21e31d8cf3cdcad0d3d148008c02e04349eb4bbbbbf219e7c3e20af909",
+        "installed": false,
+        "materialReplacements": 142,
+        "nativeClient": false,
+        "newNativeBlocks": 4289,
+        "newPackets": 3,
+        "newStances": 0,
+        "observations": {
+          "approach": {
+            "beak": {
+              "at": [
+                681,
+                100,
+                267
+              ],
+              "visible": false
+            },
+            "crown": {
+              "at": [
+                671,
+                108,
+                263
+              ],
+              "visible": true
+            },
+            "eastWing": {
+              "at": [
+                692,
+                104,
+                261
+              ],
+              "visible": false
+            },
+            "eye": {
+              "at": [
+                675,
+                99,
+                268
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                652,
+                104,
+                262
+              ],
+              "visible": false
+            }
+          },
+          "spawn": {
+            "beak": {
+              "at": [
+                681,
+                100,
+                267
+              ],
+              "visible": true
+            },
+            "crown": {
+              "at": [
+                671,
+                108,
+                263
+              ],
+              "visible": false
+            },
+            "eastWing": {
+              "at": [
+                692,
+                104,
+                261
+              ],
+              "visible": false
+            },
+            "eye": {
+              "at": [
+                675,
+                99,
+                268
+              ],
+              "visible": true
+            },
+            "westWing": {
+              "at": [
+                652,
+                104,
+                262
+              ],
+              "visible": false
+            }
+          }
+        },
+        "oldStances": 12078,
+        "protectedSpawn": true,
+        "region": "region/r.1.0.mca",
+        "removedNativeBlocks": 246,
+        "rootContacts": 306,
+        "serviceDistances": {
+          "(666, 79, 290)": 6,
+          "(672, 76, 320)": 30,
+          "(672, 78, 336)": 46,
+          "(677, 79, 289)": 6,
+          "(678, 79, 301)": 17
+        },
+        "signedAltarRays": 4,
+        "signedExitRays": 2,
+        "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "ungroundedRoofBlocks": 0,
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "sha256": "c7a6954736a9e514bb50018e4d24855a1b47d11a7f817c89d096e2eb1be22417"
+        },
+        "regional-guards": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "sha256": "73d3a27be68e86d13b3eeb3f77b11bf94380737d2f1f300b62c5081dbf61c03a"
+        },
+        "relative": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "sha256": "1307e699a36cae1b81190fafd494fd4b0686e04a3fa2c5bf7d8d8c77322c47d5"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualArrivalReveal": [
+          {
+            "feet": [
+              671,
+              79,
+              292
+            ],
+            "homeDryEdges": 3,
+            "upwardAngleDegrees": 27.13,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              670,
+              79,
+              296
+            ],
+            "homeDryEdges": 8,
+            "upwardAngleDegrees": 24.3,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              666,
+              82,
+              351
+            ],
+            "homeDryEdges": 67,
+            "upwardAngleDegrees": 7.9,
+            "visibleFoci": 5
+          }
+        ],
+        "addedNativeBlocks": 4289,
+        "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+        "materialReplacements": 142,
+        "nativePlayer": false,
+        "oldLocalStances": 12078,
+        "parent": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "removedNativeBlocks": 246,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 21 sections and 16,173 dry blocks.",
+      "visualEvidence": {
+        "v3-01-canonical-spawn-yaw": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                672.5,
+                80.62,
+                290.5
+              ],
+              "feet": [
+                672,
+                79,
+                290
+              ],
+              "lookAt": [
+                672.5,
+                80.62,
+                256.5
+              ],
+              "nativeFaces": 12465,
+              "sha256": "fd7610b77d4072f6a8c062a5d31d2dca8bafe56d3114e13789d01e37c6159431"
+            }
+          }
+        },
+        "v3-05-three-step-arrival-reveal": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "images": {
+            "05-three-step-arrival-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                320
+              ],
+              "eyes": [
+                671.5,
+                80.62,
+                292.5
+              ],
+              "feet": [
+                671,
+                79,
+                292
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 12465,
+              "sha256": "5a292d957625b61a32b8a78f95288f5a75a32d33fbe6e5efac26b28af714f124"
+            }
+          }
+        },
+        "v3-06-eight-step-arrival-reveal": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "images": {
+            "06-eight-step-arrival-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                330
+              ],
+              "eyes": [
+                670.5,
+                80.62,
+                296.5
+              ],
+              "feet": [
+                670,
+                79,
+                296
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 14323,
+              "sha256": "258b6d6eab13a2a7a1641494d8a63f18b97c11289aab5599b738e386f5f3cc24"
+            }
+          }
+        },
+        "v3-07-exterior-return-look": {
+          "candidate": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+          "images": {
+            "07-exterior-return-look-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                638,
+                245,
+                708,
+                358
+              ],
+              "eyes": [
+                666.5,
+                83.62,
+                351.5
+              ],
+              "feet": [
+                666,
+                82,
+                351
+              ],
+              "lookAt": [
+                672.5,
+                96.0,
+                262.5
+              ],
+              "nativeFaces": 19517,
+              "sha256": "2afdc3ba49e3ff3e80ca18e2a91c394fd5cbadba83ba0ce85d0d98bdde71fbc9"
+            }
+          }
+        }
+      }
+    }
+  },
+  "visualApproval": false,
+  "visualDisposition": "HOLD: V1 chick-like; V2 angular side head; V3 carved primary blades, distinct dark tips and stepped skyline improve identity and visible west ashlar, but old low gallery and generic gray foreground and clipped horizontal spawn persist. No native client."
+}

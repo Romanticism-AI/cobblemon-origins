@@ -41,12 +41,12 @@ final class IceglassNativeMutation {
     }
     static boolean sameFrozenSeat(IceglassNativeRead.Seat original,IceglassNativeRead.Seat now){
         return original!=null&&now!=null&&original.owner().equals(now.owner())&&original.session().equals(now.session())
-            &&original.world().equals(now.world())&&original.revision()==now.revision()&&now.tick()>=original.tick()&&now.tick()-original.tick()<=40;
+            &&original.world().equals(now.world())&&original.geometry().equals(now.geometry())&&original.revision()==now.revision()&&now.tick()>=original.tick()&&now.tick()-original.tick()<=40;
     }
     static boolean valid(Plan p){
         return p!=null&&IceglassNativeRead.uuid(p.nonce())&&p.beforeSeat()!=null
             &&IceglassNativeRead.uuid(p.beforeSeat().owner())&&IceglassNativeRead.uuid(p.beforeSeat().session())&&IceglassNativeRead.uuid(p.beforeSeat().world())
-            &&p.beforeSeat().revision()>=0&&p.beforeSeat().revision()<Long.MAX_VALUE&&p.selected()>=0&&p.selected()<9
+            &&(IceglassAdmission.GEOMETRY.equals(p.beforeSeat().geometry())||IceglassAdmission.CURRENT_GEOMETRY.equals(p.beforeSeat().geometry()))&&p.beforeSeat().revision()>=0&&p.beforeSeat().revision()<Long.MAX_VALUE&&p.selected()>=0&&p.selected()<9
             &&IceglassNativeRead.hash(p.beforeSha())&&IceglassNativeRead.hash(p.afterSha())&&p.before().size()==41&&p.after().size()==41
             &&!p.before().equals(p.after());
     }
@@ -114,6 +114,6 @@ final class IceglassNativeMutation {
         var r=v.record();var seat=p.beforeSeat();
         return p.nonce().equals(r.nonce())&&seat.owner().equals(r.owner())&&seat.session().equals(r.session())&&seat.world().equals(r.world())
             &&r.revision()==seat.revision()+1&&p.beforeSha().equals(r.beforeSha())&&p.afterSha().equals(r.afterSha())
-            &&p.selected()==r.selected()&&p.after().equals(r.cells());
+            &&seat.geometry().equals(r.geometry())&&p.selected()==r.selected()&&p.after().equals(r.cells());
     }
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "origins/late-stage-pristine-installation-review/1",
+  "stage": "94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260",
+  "geometry": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "packset": "26edf36ef479fcb516d81ae44f7254cb4aa05ce7cddc681fe93b3952ba4b2b9c",
+  "levelDatSha256": "a908407577e33a5f82cc916bd3ff15a01f88704a08abf4dfdf5583a2e0d08eed",
+  "exactFiles": 87,
+  "regions": 55,
+  "disabledPacks": 31,
+  "fileInventorySha256": "10c165dcd2f9df51d21cdad40b05c8ba14a272b38a784c67e1c7dfbb7910f69e",
+  "pristinePrelaunch": true,
+  "allExactBytes": true,
+  "signed": false,
+  "runtimeApproval": false,
+  "nativePackRegistryObserved": false,
+  "serverStarted": false,
+  "temporaryDetachedExtraction": true,
+  "tests": {
+    "passed": 2,
+    "skipped": 0
+  }
+}

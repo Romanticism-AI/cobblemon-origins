@@ -10,11 +10,11 @@ function set(b,s,i){
     moves:s.moves,movesInfo:s.moves.map(id=>({pp:b.dex.moves.get(id).pp,maxPp:b.dex.moves.get(id).pp})),
     nature:'Serious',evs:{hp:0,atk:0,def:0,spa:0,spd:0,spe:0},ivs:{hp:15,atk:15,def:15,spa:15,spd:15,spe:15}};
 }
-function run(player,seed){
+function run(player,seed,guardian){
   const b=new Battle({format,seed:[seed,2,3,4],send:()=>{}});
   need(b.sides.length===2&&b.format.gameType==='singles','wrong pinned singles format');
   b.setPlayer('p1',{name:ids[0],team:[set(b,player,0)]});need(!b.started,'one side started');
-  b.setPlayer('p2',{name:ids[1],team:[set(b,input.guardian,1)]});need(b.started,'two native slots did not start');
+  b.setPlayer('p2',{name:ids[1],team:[set(b,guardian,1)]});need(b.started,'two native slots did not start');
   for(let iter=0;!b.ended&&iter<60;iter++){
     for(const side of b.sides){
       if(b.ended)break;
@@ -25,8 +25,23 @@ function run(player,seed){
       for(const m of choices){
         const md=b.dex.moves.get(m.id);
         const eff=md.type==='Water'&&foe.ability==='waterabsorb'?0:(b.dex.getImmunity(md.type,foe)?Math.pow(2,b.dex.getEffectiveness(md.type,foe)):0);
-        const score=md.basePower*eff*(own.types.includes(md.type)?1.5:1);
+        const power=m.id==='flail'&&typeof md.basePowerCallback==='function'?md.basePowerCallback.call(b,own,foe,md):md.basePower;
+        const score=power*eff*(own.types.includes(md.type)?1.5:1);
         if(score>best){best=score;choice=m;}
+      }
+      // Explicitly proposed stock AI cadence only; no damage/HP mutation.
+      // A weak normal/ghost/poison primer is preferred when it can hit;
+      // fallback handles type immunity rather than hard-locking the root.
+      if(side.id==='p2'&&guardian.primary){
+        const primaryType=b.dex.moves.get(guardian.primary).type;
+        const avoid=guardian.avoidSuperEffective&&b.dex.getEffectiveness(primaryType,foe)>0;
+        const preferred=(guardian.primaryAgainstGhost&&foe.types.includes('Ghost'))||avoid?guardian.primaryAgainstGhost:guardian.primary;
+        const primary=choices.find(m=>m.id===preferred);
+        if(primary){
+          const md=b.dex.moves.get(primary.id);
+          const immune=!b.dex.getImmunity(md.type,foe)||(md.type==='Water'&&foe.ability==='waterabsorb');
+          if(!immune)choice=primary;
+        }
       }
       need(b.choose(side.id,choice?'move '+choice.index:'default'),'invalid native choice');
     }
@@ -42,10 +57,19 @@ function run(player,seed){
   need(b.sides[win?1:0].active[0].hp===0,'winner before opposing specimen fainted');
   return {outcome:win?'human':'wild',turns:b.turn};
 }
-const results=input.players.map(player=>{
+function summarize(guardian){return input.players.map(player=>{
   let outcomes={human:0,wild:0,tie:0,censored:0},turns=[];
-  for(let seed=1;seed<=input.seeds;seed++){let r=run(player,seed);outcomes[r.outcome]++;turns.push(r.turns)}
+  for(let seed=input.seedStart||1;seed<(input.seedStart||1)+input.seeds;seed++){let r=run(player,seed,guardian);outcomes[r.outcome]++;turns.push(r.turns)}
   turns.sort((a,b)=>a-b);
   return {player,...outcomes,minTurns:turns[0],medianTurns:turns[Math.floor(turns.length/2)],maxTurns:turns[turns.length-1]};
-});
-console.log(JSON.stringify({format,results,seeds:input.seeds,nodeVersion:process.version,actualNativeBattle:false}));
+});}
+if(input.guardians){
+  const meta=new Battle({format,seed:[1,2,3,4],send:()=>{}});
+  const variants=input.guardians.map(guardian=>({guardian,
+    moveMetadata:guardian.moves.map(id=>{const move=meta.dex.moves.get(id);need(move.exists,'missing native move');
+      return {id,type:move.type,basePower:move.basePower,isNonstandard:move.isNonstandard||null};}),
+    results:summarize(guardian)}));
+  console.log(JSON.stringify({format,variants,seeds:input.seeds,seedStart:input.seedStart||1,nodeVersion:process.version,actualNativeBattle:false}));
+}else{
+  console.log(JSON.stringify({format,results:summarize(input.guardian),seeds:input.seeds,nodeVersion:process.version,actualNativeBattle:false}));
+}

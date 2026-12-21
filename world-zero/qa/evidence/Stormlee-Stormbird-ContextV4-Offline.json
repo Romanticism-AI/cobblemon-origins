@@ -1,0 +1,393 @@
+{
+  "byteIdenticalCandidateAndCodecRepeat": true,
+  "geometry": {
+    "authoredFamilies": {
+      "connected leeward moss soil": 244,
+      "dry exposed runoff seam": 17,
+      "exposed dark mineral band": 31,
+      "irregular raised native windbreak rooting shoulder": 992,
+      "lower lee windbreak asymmetric branch": 5,
+      "lower lee windbreak asymmetric rain-swept crown": 78,
+      "lower lee windbreak bent trunk": 7,
+      "lower lee windbreak visible root flare": 3,
+      "rain-cut mineral shoulder": 53,
+      "western tall windbreak asymmetric branch": 15,
+      "western tall windbreak asymmetric rain-swept crown": 132,
+      "western tall windbreak bent trunk": 9,
+      "western tall windbreak visible root flare": 4
+    },
+    "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+    "changedPackets": [
+      647,
+      648,
+      649,
+      679,
+      680,
+      681
+    ],
+    "codec": "a98714634e34f707bcf52b8b69171804624423dafb52a653b254b7e3b159cd09",
+    "installed": false,
+    "materialReplacements": 345,
+    "nativeClient": false,
+    "newNativeBlocks": 1245,
+    "newPackets": 0,
+    "newRootColumns": 62,
+    "newStances": 0,
+    "oldCollisionVolumesExact": true,
+    "oldServiceDistances": {
+      "(666, 79, 290)": 6,
+      "(672, 76, 320)": 30,
+      "(672, 78, 336)": 46,
+      "(677, 79, 289)": 6,
+      "(678, 79, 301)": 17
+    },
+    "oldStances": 12078,
+    "preservedStormbirdRays": 15,
+    "region": "region/r.1.0.mca",
+    "rootContacts": 162,
+    "signedAltarRays": 4,
+    "signedExitRays": 2,
+    "source": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+    "treeCrownHeightAboveFooting": [
+      9,
+      7
+    ],
+    "treeFootingY": [
+      91,
+      90
+    ],
+    "treeRoots": [
+      [
+        647,
+        91,
+        345
+      ],
+      [
+        635,
+        90,
+        339
+      ]
+    ],
+    "visualApproval": false
+  },
+  "independentGuardEvidence": {
+    "fixed": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "sha256": "53101af87ed4d4de0afa4b584511e1c35dbbb920c4d0db41a96c3cc3808f1bf8"
+    },
+    "regional-guards": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "sha256": "403fad9fb3a41525ab9a0e78aedb920252458aa29e59ff36f551b3e4d06f350e"
+    },
+    "relative": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "sha256": "f2f7523d0f81486c1396c6c69a92198c643a833434e1545a3ec075b1c0b46d52"
+    }
+  },
+  "nativeAndGlobalAudit": {
+    "addedNativeBlocks": 1245,
+    "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+    "materialReplacements": 345,
+    "nativePlayer": false,
+    "oldLocalStances": 12078,
+    "parent": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c",
+    "preservedCommercialCells": 7,
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "preservedStormbirdRays": 15,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "nativeClient": false,
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 6 chunks, 14 sections and 7,253 dry blocks.",
+  "visualApproval": false,
+  "visualDisposition": "HOLD: return moss improves stark gray foreground but trees outside frame; close old crest view shows bent trunk and crown from below; remaining old cliff/terrain severe generic visual deficiency.",
+  "visualEvidence": {
+    "v4-01-three-step-arrival-reveal": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "images": {
+        "01-three-step-arrival-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            245,
+            708,
+            358
+          ],
+          "eyes": [
+            671.5,
+            80.62,
+            292.5
+          ],
+          "feet": [
+            671,
+            79,
+            292
+          ],
+          "lookAt": [
+            672.5,
+            96.0,
+            262.5
+          ],
+          "nativeFaces": 22698,
+          "sha256": "b20a8a118d6e4f38fd4ed22f8023e44b21bbd6762b4dc4a6fcadcd816ba757df"
+        },
+        "01-three-step-arrival-reveal-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            245,
+            708,
+            358
+          ],
+          "eyes": [
+            671.5,
+            80.62,
+            292.5
+          ],
+          "feet": [
+            671,
+            79,
+            292
+          ],
+          "lookAt": [
+            672.5,
+            96.0,
+            262.5
+          ],
+          "nativeFaces": 21192,
+          "sha256": "dc2cf308b401b700a1fb0a44dbac21ca07ae386e584a1ffbbc52dd79de8d7de2"
+        }
+      }
+    },
+    "v4-02-exterior-return-look": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "images": {
+        "02-exterior-return-look-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            245,
+            708,
+            360
+          ],
+          "eyes": [
+            666.5,
+            83.62,
+            351.5
+          ],
+          "feet": [
+            666,
+            82,
+            351
+          ],
+          "lookAt": [
+            672.5,
+            96.0,
+            262.5
+          ],
+          "nativeFaces": 22922,
+          "sha256": "70e87797e0223de51ce9501a74e9e8afb105c091646be7e1d6e0a459e354d0a4"
+        },
+        "02-exterior-return-look-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            245,
+            708,
+            360
+          ],
+          "eyes": [
+            666.5,
+            83.62,
+            351.5
+          ],
+          "feet": [
+            666,
+            82,
+            351
+          ],
+          "lookAt": [
+            672.5,
+            96.0,
+            262.5
+          ],
+          "nativeFaces": 21416,
+          "sha256": "b24d2ed2e41a91304b4c61f84b04af5398f0057d936d1870170f6dbbeaccd33b"
+        }
+      }
+    },
+    "v4-03-exterior-windbreak-side-look": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "images": {
+        "03-exterior-windbreak-side-look-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            310,
+            700,
+            360
+          ],
+          "eyes": [
+            666.5,
+            83.62,
+            351.5
+          ],
+          "feet": [
+            666,
+            82,
+            351
+          ],
+          "lookAt": [
+            647.5,
+            93.0,
+            344.5
+          ],
+          "nativeFaces": 10517,
+          "sha256": "eecd25c66dae64abbe9bde07bb635807f3da5d449f1e6c703aa1701bca25dbb5"
+        },
+        "03-exterior-windbreak-side-look-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            310,
+            700,
+            360
+          ],
+          "eyes": [
+            666.5,
+            83.62,
+            351.5
+          ],
+          "feet": [
+            666,
+            82,
+            351
+          ],
+          "lookAt": [
+            647.5,
+            93.0,
+            344.5
+          ],
+          "nativeFaces": 9011,
+          "sha256": "c31f1b7c2dc0729c0e35d6752e367a2da8a1bdea5f5899d69ef7d9ce2e8ca6d9"
+        }
+      }
+    },
+    "v4-04-south-gate-landscape-look": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "images": {
+        "04-south-gate-landscape-look-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            312,
+            708,
+            363
+          ],
+          "eyes": [
+            672.5,
+            77.62,
+            320.5
+          ],
+          "feet": [
+            672,
+            76,
+            320
+          ],
+          "lookAt": [
+            648.5,
+            87.0,
+            342.5
+          ],
+          "nativeFaces": 10901,
+          "sha256": "015906b8290d0e23be2de0a8e7a7e62725ad0db6623bf57e859a0f2d875c8d25"
+        },
+        "04-south-gate-landscape-look-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            312,
+            708,
+            363
+          ],
+          "eyes": [
+            672.5,
+            77.62,
+            320.5
+          ],
+          "feet": [
+            672,
+            76,
+            320
+          ],
+          "lookAt": [
+            648.5,
+            87.0,
+            342.5
+          ],
+          "nativeFaces": 9395,
+          "sha256": "8490360cc4a2f30aefb1de38518bde60a5aea3231b968f9065a4e0ceca2e3df2"
+        }
+      }
+    },
+    "v4-05-existing-high-crest-windbreak": {
+      "candidate": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+      "images": {
+        "05-existing-high-crest-windbreak-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            315,
+            690,
+            360
+          ],
+          "eyes": [
+            654.5,
+            88.62,
+            342.5
+          ],
+          "feet": [
+            654,
+            87,
+            342
+          ],
+          "lookAt": [
+            650.5,
+            96.5,
+            346.5
+          ],
+          "nativeFaces": 8903,
+          "sha256": "a6ff514d7d2f3c425396beb8a086730dc06723036b05c3e82ec168c2acbdcb53"
+        },
+        "05-existing-high-crest-windbreak-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            628,
+            315,
+            690,
+            360
+          ],
+          "eyes": [
+            654.5,
+            88.62,
+            342.5
+          ],
+          "feet": [
+            654,
+            87,
+            342
+          ],
+          "lookAt": [
+            650.5,
+            96.5,
+            346.5
+          ],
+          "nativeFaces": 7397,
+          "sha256": "b04b703c725e36953fcada7c9f152b25212fd8edb417056c38068ecb27422f3f"
+        }
+      }
+    }
+  }
+}

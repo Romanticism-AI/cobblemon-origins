@@ -39,6 +39,12 @@ public final class SignedBergmiteReceiptSpool {
         if(!explicitlyReviewed)throw new IllegalStateException("current map receipt spool not independently reviewed");
         publishExact(independentlyReviewedDirectory,SignedBergmiteEntitlementReceipt.sealCurrentMapPrivate(event,independent,key));
     }
+    public static void publishCommercialMapPrivate(Path independentlyReviewedDirectory,
+            WildDropEndObserver.SignedObservation event,SignedBergmiteEntitlementReceipt.Review independent,
+            SecretKey key,boolean explicitlyReviewed)throws IOException,GeneralSecurityException{
+        if(!explicitlyReviewed)throw new IllegalStateException("commercial map receipt spool not independently reviewed");
+        publishExact(independentlyReviewedDirectory,SignedBergmiteEntitlementReceipt.sealCommercialMapPrivate(event,independent,key));
+    }
     // Byte publication, not authority. The Python reader independently authenticates the
     // event and consumed marker. This private transport primitive is exercised with
     // inert test bytes, never with manufactured observations or signatures.

@@ -32,6 +32,7 @@ import net.minecraft.class_9015;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
 import origins.population.signed.CurrentBoundSpecimen;
+import origins.population.signed.CommercialBoundSpecimen;
 
 /** Explicitly closed native warning candidate for the exact continental Frostpine Hollow F028 seat. */
 final class FrostpineNativeWarning {
@@ -47,12 +48,14 @@ final class FrostpineNativeWarning {
         }
     }
     record CurrentBinding(UUID retainedWorld,UUID encounter,CurrentBoundSpecimen held,String archive,String region,int realm,int level){}
+    record CommercialBinding(UUID retainedWorld,UUID encounter,CommercialBoundSpecimen held,String archive,String region,int realm,int level){}
     @FunctionalInterface interface PrivateHost {
         /** Exact independently verified approved deployment, authenticated roster opt-in and issued
          * original managed F028. Review continental Frostpine footprint and forbid concurrently
          * armed scripted warning. Current server thread only; no writes/callbacks/I/O. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
         default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,CurrentBinding binding,int tick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,CommercialBinding binding,int tick){return false;}
     }
     private final MinecraftServer server;
     private final class_3218 world;
@@ -64,26 +67,31 @@ final class FrostpineNativeWarning {
     private final PrivateHost host;
     private final Seat entered;
     private final CurrentBinding currentBinding;
+    private final CommercialBinding commercialBinding;
     private final FrostpineDefenseState state=new FrostpineDefenseState();
     private boolean checking;
     private HuntControlSlots.Ticket control;
 
     private FrostpineNativeWarning(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Field f,
-                    class_2535 c,PrivateHost h,Seat bound,CurrentBinding currentBinding){
-        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;this.currentBinding=currentBinding;
+                    class_2535 c,PrivateHost h,Seat bound,CurrentBinding currentBinding,CommercialBinding commercialBinding){
+        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;this.currentBinding=currentBinding;this.commercialBinding=commercialBinding;
     }
 
     /** Explicit private supervisor boundary, no initializer or auto JOIN. One armed observation. */
     static synchronized FrostpineNativeWarning arm(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host){
-        return arm(requested,s,w,actor,p,host,null);
+        return arm(requested,s,w,actor,p,host,null,null);
     }
     static synchronized FrostpineNativeWarning armCurrent(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host,CurrentBinding binding){
         if(binding==null)return null;
-        return arm(requested,s,w,actor,p,host,binding);
+        return arm(requested,s,w,actor,p,host,binding,null);
     }
-    private static FrostpineNativeWarning arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host,CurrentBinding binding){
+    static synchronized FrostpineNativeWarning armCommercial(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host,CommercialBinding binding){
+        if(binding==null)return null;
+        return arm(requested,s,w,actor,p,host,null,binding);
+    }
+    private static FrostpineNativeWarning arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host,CurrentBinding binding,CommercialBinding commercial){
         if(!requested||s==null||w==null||actor==null||p==null||host==null||!s.method_18854()
             ||ACTIVE.get()!=null||preparing||registration==Registration.POISONED)return null;
         preparing=true;
@@ -97,7 +105,7 @@ final class FrostpineNativeWarning {
             if(!validTransport(s,w,actor,handler,channel,signed)||!original(w,p))return null;
             var lease=host.current(s,w,actor,p,s.method_3780());
             if(!validSeat(lease,signed,p,s.method_3780())||lease.generation()<=lastGeneration)return null;
-            var a=new FrostpineNativeWarning(s,w,actor,p,f,channel,host,lease,binding);
+            var a=new FrostpineNativeWarning(s,w,actor,p,f,channel,host,lease,binding,commercial);
             if(!a.exact())return null;
             a.control=HuntControlSlots.reserve(HuntControlSlots.Kind.FROSTPINE_WARNING,
                 new HuntControlSlots.Scope(s,w,actor,handler,signed,p,lease.exactPokemon(),lease.deployment(),
@@ -190,6 +198,19 @@ final class FrostpineNativeWarning {
             &&original(world,target)&&target.getPokemon()==p&&validTransport(server,world,player,handler,channel,entered.signed())
             &&held.matches(entered.deployment(),b.retainedWorld(),"F028",target.method_5667(),p.getUuid(),b.archive(),b.region(),saved);
     }
+    private boolean boundCommercial(int tick){
+        if(commercialBinding==null)return true;
+        var b=commercialBinding;var held=b.held();var p=target.getPokemon();long saved=world.method_8510();
+        if(held==null||!profile(b.realm(),b.level())||b.retainedWorld()==null||b.retainedWorld().equals(new UUID(0,0))
+            ||b.encounter()==null||b.encounter().equals(new UUID(0,0))
+            ||!"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9".equals(b.archive())
+            ||!"3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f".equals(b.region())
+            ||p!=entered.exactPokemon()||p.getCurrentHealth()<=0||p.getStoreCoordinates().get()!=null)return false;
+        return held.matches(entered.deployment(),b.retainedWorld(),"F028",target.method_5667(),p.getUuid(),b.archive(),b.region(),saved)
+            &&host.approvedCommercialMap(server,world,player,target,entered,b,tick)&&world.method_8510()==saved&&server.method_3780()==tick
+            &&original(world,target)&&target.getPokemon()==p&&validTransport(server,world,player,handler,channel,entered.signed())
+            &&held.matches(entered.deployment(),b.retainedWorld(),"F028",target.method_5667(),p.getUuid(),b.archive(),b.region(),saved);
+    }
     private boolean exact(){
         if(checking||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
@@ -199,7 +220,7 @@ final class FrostpineNativeWarning {
                 ||legacyWarningActive(world)||!validTransport(server,world,player,handler,channel,entered.signed())||!original(world,target))return false;
             var now=host.current(server,world,player,target,tick);
             return entered.same(now)&&validSeat(now,entered.signed(),target,tick)&&server.method_3780()==tick
-                &&player.field_13987==handler&&playChannel.get(handler)==channel&&boundCurrent(tick);
+                &&player.field_13987==handler&&playChannel.get(handler)==channel&&boundCurrent(tick)&&boundCommercial(tick);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
         finally{checking=false;}
     }

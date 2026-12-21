@@ -12,6 +12,9 @@ on:
       - 'world-zero/fishing/native/**'
       - 'world-zero/economy/native/iceglass/**'
       - 'world-zero/economy/native/workshop/**'
+      - 'world-zero/wildlife/native/hunt_progression/**'
+      - 'world-zero/wildlife/hunt_progression.py'
+      - 'world-zero/wildlife/test_hunt_progression.py'
       - 'world-zero/economy/workshop_native_*.py'
       - 'world-zero/profession_chains.json'
       - 'world-zero/wildlife/native/quarry_charmander/**'
@@ -43,6 +46,7 @@ on:
       - 'world-zero/wildlife/native/GuardianMulti*.java'
       - 'world-zero/wildlife/native/GuardianReedglassOptionalPair*.java'
       - 'world-zero/wildlife/native/GuardianReedglassSolo*.java'
+      - 'world-zero/wildlife/native/GuardianMagikarpScenarioAffordance*.java'
       - 'world-zero/wildlife/native/symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/test_symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/GuardianEvidence.java'
@@ -134,10 +138,13 @@ jobs:
           base="$RUNNER_TEMP/origins-workshop-inputs"
           python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$base"
           python3 -B world-zero/economy/native/workshop/verify_workshop_native_projection.py "$base" | tee "$RUNNER_TEMP/Workshop-Native-Projection.json"
+          python3 -B world-zero/wildlife/native/hunt_progression/verify_native_hunt_xp.py "$base" | tee "$RUNNER_TEMP/Hunt-XP-Native-Projection.json"
       - uses: actions/upload-artifact@v4
         with:
           name: Workshop-native-detached-custody-no-runtime
-          path: ${{ runner.temp }}/Workshop-Native-Projection.json
+          path: |
+            ${{ runner.temp }}/Workshop-Native-Projection.json
+            ${{ runner.temp }}/Hunt-XP-Native-Projection.json
           retention-days: 14
           if-no-files-found: error
 

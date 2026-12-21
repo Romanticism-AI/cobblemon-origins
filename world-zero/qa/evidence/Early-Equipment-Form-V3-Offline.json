@@ -1,0 +1,129 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "b80984746e61759f97438d56d3f6e8e2d18e2c07c690a1397a26b24909543002",
+  "previousSourceSHA256": "25bfdda684a941a587891234268c869e35f320a7b5c2ae871eeccc6533e03662",
+  "items": [
+    {
+      "family": "F007",
+      "name": "Rift Scepter",
+      "reason": "Unilateral curved brass gate forms an arc around a long floating amethyst slit, small lower counterweight, darker grip; unlike paired Mindcrest wings.",
+      "physicalComponents": [
+        16,
+        4
+      ],
+      "apertures": [
+        [
+          6.35,
+          12.35,
+          8
+        ],
+        [
+          6.55,
+          13.72,
+          8
+        ],
+        [
+          9.47,
+          12.87,
+          8
+        ]
+      ],
+      "inventoryRGBA": "9f4e98cf6fdbba006912b6d676354760973abaf8d9cb884085ebe5dddbfec269",
+      "oldGuiPosePreservedExceptExplicitVisorReview": true,
+      "guiMargin": 1.50154,
+      "guiScale": 0.85,
+      "javaModel": "assets/origins_early_equipment_v3_rift_scepter/models/item/form.json",
+      "javaModelSHA256": "925a9b662cb1c71aa81b3e408c39781a6e71d9a59b5ed4f40686ed4c009e368d",
+      "atlasSHA256": "d3c450b936cf5ab40b76c2efc54a7b30d04e62f1e8c78260a7bb062bd77c1de1",
+      "cuboids": 20,
+      "faces": 120
+    },
+    {
+      "family": "F010",
+      "name": "Harmony Ribbon",
+      "reason": "Thin folded asymmetric silk wings with actual return fold, narrow clasp, longer split tail and unequal shorter tail; reduced bulk rather than rigid bow blocks.",
+      "physicalComponents": [
+        27
+      ],
+      "apertures": [
+        [
+          8,
+          13.2,
+          8
+        ],
+        [
+          5.0,
+          4.0,
+          7.45
+        ],
+        [
+          11.77,
+          5.04,
+          8.4
+        ]
+      ],
+      "inventoryRGBA": "6f0c063f4380df88ab254a4a4affe5cd1310947b8f4b8dd43912c5ab23f61e16",
+      "oldGuiPosePreservedExceptExplicitVisorReview": true,
+      "guiMargin": 1.96175,
+      "guiScale": 0.85,
+      "javaModel": "assets/origins_early_equipment_v3_harmony_ribbon/models/item/form.json",
+      "javaModelSHA256": "c6752b3f2dc584671b0921b15de5458c39fc607cd245305419ff7c2b4ca9ebd9",
+      "atlasSHA256": "e1e58aa3902a6558898f72448edaa8bf4883f0ea58a1700d44649a071f816884",
+      "cuboids": 27,
+      "faces": 162
+    },
+    {
+      "family": "F013",
+      "name": "Nightglass Visor",
+      "reason": "Individual faceted owl-eye lenses, swept brow and small beak bridge, genuine clear nose and rear band opening; distinct from rectangular goggles.",
+      "physicalComponents": [
+        36
+      ],
+      "apertures": [
+        [
+          8,
+          8.4,
+          4.1
+        ],
+        [
+          8,
+          9.6,
+          9
+        ],
+        [
+          5,
+          9.6,
+          9
+        ],
+        [
+          11,
+          9.6,
+          9
+        ]
+      ],
+      "inventoryRGBA": "e11b6f4e15a1a09b72f8518e764272cd39b060711b0f2e133fa1f7eac7dd2290",
+      "oldGuiPosePreservedExceptExplicitVisorReview": false,
+      "guiMargin": 1.61263,
+      "guiScale": 0.9,
+      "javaModel": "assets/origins_early_equipment_v3_nightglass_visor/models/item/form.json",
+      "javaModelSHA256": "2659abe9d1d2c3269d77ad74d1d34a6315842ed1df6e57525a22c5f810571b80",
+      "atlasSHA256": "ab12e8258bb76651fd3a50c287fafc94104c2a608eeadce147fdfa49969be8aa",
+      "cuboids": 36,
+      "faces": 216
+    }
+  ],
+  "actualOfflineRender": {
+    "engine": "Blender Cycles CPU 8 samples, closest atlas interpolation",
+    "reviewBoardSHA256": "c680cf64aa88eb012007f0687462064b5b5f9aff98a85fb55bd51364c4845baa",
+    "nativeClientObserved": false,
+    "visualApproval": false,
+    "reviewNotes": [
+      "Rift Scepter arc and elongated violet slit replace crude U fork, visually distinct from Mindcrest two wings.",
+      "Harmony Ribbon physical folded thin silk, uneven split tails, first V3 black seam and too heavily mottled cloth pattern visibly corrected.",
+      "Nightglass Visor now individual faceted glass frames and gold sweeping owl eyebrow/beak; previous declared GUI presented strap rear, isolated candidate GUI rotation corrected to show both lenses and strap. No native client or equip claim."
+    ]
+  }
+}

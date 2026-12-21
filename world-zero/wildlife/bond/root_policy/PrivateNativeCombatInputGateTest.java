@@ -43,6 +43,9 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.MACHOP_FOCUS.windup!=5||Skill.MACHOP_LOW_KICK.windup!=5||Skill.GUARDBREAKER.windup!=7||Skill.MACHOP_FOCUS.role!=Role.WARRIOR||Skill.MACHOP_LOW_KICK.role!=Role.WARRIOR||Skill.GUARDBREAKER.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.LILY_FLOAT.windup!=7||Skill.LEAF_RILL.windup!=6||Skill.POND_RETURN.windup!=8||Skill.LILY_FLOAT.role!=Role.PRIEST||Skill.LEAF_RILL.role!=Role.PRIEST||Skill.POND_RETURN.role!=Role.PRIEST)throw new AssertionError();
+        if(Skill.CLING_THREAD.windup!=4||Skill.VOLT_TAP.windup!=6||Skill.CLING_THREAD.role!=Role.ROGUE||Skill.VOLT_TAP.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.FOG_LENS.windup!=8||Skill.GASTLY_NIGHT_SHADE.windup!=6||Skill.FOGFOLD.windup!=11||Skill.FOG_LENS.role!=Role.MAGE||Skill.GASTLY_NIGHT_SHADE.role!=Role.MAGE||Skill.FOGFOLD.role!=Role.MAGE)throw new AssertionError();
         if(Skill.GALE_PECK.windup!=4||Skill.CLOSING_PASS.windup!=8||Skill.GALE_PECK.role!=Role.HUNTER||Skill.CLOSING_PASS.role!=Role.HUNTER)throw new AssertionError();
         if(Skill.RALLY_CHIRP.windup!=4||Skill.RALLY_CHIRP.role!=Role.HUNTER)throw new AssertionError();

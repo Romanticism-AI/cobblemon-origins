@@ -32,6 +32,7 @@ final class FrostpineNativeCleffaGlints {
     private static long lastGeneration;
     private enum Hooks { NEW, INSTALLED, POISONED }
     private static Hooks managedHooks=Hooks.NEW;
+    static final String COMMERCIAL_ARCHIVE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
     static final String CURRENT_ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
     static final String FINAL_ARCHIVE="860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06";
     static final String COMPOSED_ARCHIVE="e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0";
@@ -53,6 +54,8 @@ final class FrostpineNativeCleffaGlints {
          * encounter and issued current Articuno participant, explicitly opted in. No I/O; no tag derives authority. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
         default boolean approvedComposedCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
+                PokemonEntity specimen,Seat exact,CleffaBoundSpecimen retained,int tick){return false;}
+        default boolean approvedCommercialCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
                 PokemonEntity specimen,Seat exact,CleffaBoundSpecimen retained,int tick){return false;}
         default boolean approvedCurrentCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
                 PokemonEntity specimen,Seat exact,CleffaBoundSpecimen retained,int tick){return false;}
@@ -88,17 +91,22 @@ final class FrostpineNativeCleffaGlints {
     }
     static synchronized FrostpineNativeCleffaGlints armManaged(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
-        if(retained==null||retained.finalMap()||retained.currentMap()||managedHooks==Hooks.POISONED)return null;
+        if(retained==null||retained.finalMap()||retained.currentMap()||retained.commercialMap()||managedHooks==Hooks.POISONED)return null;
         return arm(requested,s,w,actor,p,host,retained);
     }
     static synchronized FrostpineNativeCleffaGlints armManagedFinal(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
-        if(retained==null||!retained.finalMap()||retained.currentMap()||managedHooks==Hooks.POISONED)return null;
+        if(retained==null||!retained.finalMap()||retained.currentMap()||retained.commercialMap()||managedHooks==Hooks.POISONED)return null;
         return arm(requested,s,w,actor,p,host,retained);
     }
     static synchronized FrostpineNativeCleffaGlints armManagedCurrent(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
-        if(retained==null||!retained.currentMap()||retained.finalMap()||managedHooks==Hooks.POISONED)return null;
+        if(retained==null||!retained.currentMap()||retained.finalMap()||retained.commercialMap()||managedHooks==Hooks.POISONED)return null;
+        return arm(requested,s,w,actor,p,host,retained);
+    }
+    static synchronized FrostpineNativeCleffaGlints armManagedCommercial(boolean requested,MinecraftServer s,class_3218 w,
+                    class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
+        if(retained==null||!retained.commercialMap()||managedHooks==Hooks.POISONED)return null;
         return arm(requested,s,w,actor,p,host,retained);
     }
     private static FrostpineNativeCleffaGlints arm(boolean requested,MinecraftServer s,class_3218 w,
@@ -115,7 +123,7 @@ final class FrostpineNativeCleffaGlints {
             var signed=actor.method_45163();
             if(!validTransport(s,w,actor,handler,channel,signed)||!original(w,p))return null;
             var lease=host.current(s,w,actor,p,s.method_3780());
-            if(!validSeat(lease,signed,p,w,s.method_3780(),retained!=null,retained!=null&&retained.finalMap(),retained!=null&&retained.currentMap())||lease.generation()<=lastGeneration
+            if(!validSeat(lease,signed,p,w,s.method_3780(),retained!=null,retained!=null&&retained.finalMap(),retained!=null&&retained.currentMap(),retained!=null&&retained.commercialMap())||lease.generation()<=lastGeneration
                 ||retained!=null&&!managedApproved(host,s,w,actor,p,lease,retained,s.method_3780()))return null;
             var a=new FrostpineNativeCleffaGlints(s,w,actor,p,f,channel,host,lease,retained);
             if(!a.exact())return null;
@@ -140,10 +148,10 @@ final class FrostpineNativeCleffaGlints {
         ACTIVE.compareAndSet(this,null);
         HuntControlSlots.finishRelease(control);
     }
-    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,boolean managed,boolean finalMap,boolean currentMap){
+    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,boolean managed,boolean finalMap,boolean currentMap,boolean commercialMap){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&real(x.retainedWorld())
-            &&real(x.encounter())&&mapPins(managed,finalMap,currentMap,x.archive(),x.region())
+            &&real(x.encounter())&&mapPins(managed,finalMap,currentMap,commercialMap,x.archive(),x.region())
             &&x.realm()==1&&x.playerLevel()>=1&&x.playerLevel()<=10&&w.method_8510()>=0&&tick>=0&&x.until()>tick
             &&x.until()-(long)tick<=240;
     }
@@ -154,6 +162,10 @@ final class FrostpineNativeCleffaGlints {
         return mapPins(managed,finalMap,false,archive,region);
     }
     static boolean mapPins(boolean managed,boolean finalMap,boolean currentMap,String archive,String region){
+        return mapPins(managed,finalMap,currentMap,false,archive,region);
+    }
+    static boolean mapPins(boolean managed,boolean finalMap,boolean currentMap,boolean commercialMap,String archive,String region){
+        if(commercialMap)return managed&&!finalMap&&!currentMap&&COMMERCIAL_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region);
         if(currentMap)return managed&&!finalMap&&CURRENT_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region);
         if(finalMap)return managed&&FINAL_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region);
         return managed?COMPOSED_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region):ARCHIVE.equals(archive)&&REGION.equals(region);
@@ -164,7 +176,7 @@ final class FrostpineNativeCleffaGlints {
         long saved=w.method_8510();
         return held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
                 exact.archive(),exact.region(),saved)
-            &&(held.currentMap()?host.approvedCurrentCleffa(s,w,a,e,exact,held,tick):held.finalMap()?host.approvedFinalCleffa(s,w,a,e,exact,held,tick):host.approvedComposedCleffa(s,w,a,e,exact,held,tick))&&w.method_8510()==saved&&s.method_3780()==tick
+            &&(held.commercialMap()?host.approvedCommercialCleffa(s,w,a,e,exact,held,tick):held.currentMap()?host.approvedCurrentCleffa(s,w,a,e,exact,held,tick):held.finalMap()?host.approvedFinalCleffa(s,w,a,e,exact,held,tick):host.approvedComposedCleffa(s,w,a,e,exact,held,tick))&&w.method_8510()==saved&&s.method_3780()==tick
             &&held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
                 exact.archive(),exact.region(),saved);
     }
@@ -219,7 +231,7 @@ final class FrostpineNativeCleffaGlints {
             if(!privateWorld(server,world)||playChannel.get(handler)!=channel||!exactLoadedBed(world)
                 ||!validTransport(server,world,player,handler,channel,entered.signed())||!original(world,target))return false;
             var now=host.current(server,world,player,target,tick);
-            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,retained!=null,retained!=null&&retained.finalMap(),retained!=null&&retained.currentMap())
+            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,retained!=null,retained!=null&&retained.finalMap(),retained!=null&&retained.currentMap(),retained!=null&&retained.commercialMap())
                 &&(retained==null||managedApproved(host,server,world,player,target,now,retained,tick))&&server.method_3780()==tick
                 &&player.field_13987==handler&&playChannel.get(handler)==channel&&actorId.equals(player.method_5667())
                 &&entityId.equals(target.method_5667())&&pokemonId.equals(target.getPokemon().getUuid())

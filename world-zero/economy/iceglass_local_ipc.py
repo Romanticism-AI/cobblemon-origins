@@ -8,7 +8,7 @@ import stat
 import struct
 import time
 
-from iceglass_commercial_miner import need,Refused
+from iceglass_commercial_miner import need,Refused,SHELF_GEOMETRY
 from iceglass_native_commit import decode
 from iceglass_native_wire import MAX_BYTES,encode_plan,decode_proof
 
@@ -65,7 +65,7 @@ class PrivatePlanPipe:
     def close(self):
         # Closing our channel does not kill or restart the approved native host.
         self.process.stdin.close();self.process.stdout.close()
-    def _exchange_fixture_or_started(self,plan,seconds=5.0):
+    def _exchange_fixture_or_started(self,plan,seconds=5.0,geometry=None):
         need(not self.used and self.process.poll() is None and type(seconds) is float and 0<seconds<=5,'one-attempt exact private IPC required')
         self.used=True;end=time.monotonic()+seconds
         key=secrets.token_bytes(32);challenge=secrets.token_bytes(32)
@@ -74,9 +74,9 @@ class PrivatePlanPipe:
             # never command arguments/logs. HMAC is an integrity fence, not a
             # substitute for the independent trusted native host.
             _write(self.output,key+challenge,end)
-            _send_frame(self.output,key,b'P',challenge,encode_plan(plan),end)
+            _send_frame(self.output,key,b'P',challenge,encode_plan(plan,geometry),end)
             response=_recv_frame(self.input,key,b'R',challenge,end)
-            return decode_proof(response,plan)
+            return decode_proof(response,plan,geometry)
         except OSError as e:raise Refused('private IPC interrupted; STARTED remains held') from e
         finally:self.close()
     def exchange_started(self,journal,owner,seconds=5.0):
@@ -85,4 +85,4 @@ class PrivatePlanPipe:
             row=journal.db.execute('SELECT payload,started FROM native_plans WHERE nonce=?',(order.nonce,)).fetchone()
             need(row is not None and row[1]==1,'private IPC plan lacks durable STARTED')
             plan=decode(row[0],order)
-        return self._exchange_fixture_or_started(plan,seconds)
+        return self._exchange_fixture_or_started(plan,seconds,journal.geometry if journal.geometry==SHELF_GEOMETRY else None)

@@ -31,7 +31,7 @@ import net.minecraft.class_7225;
 final class IceglassFabricReceipt {
     static final String ID="origins:iceglass_commercial_receipt";
     static final int LIMIT=8*1024*1024;
-    record Mark(int schema,UUID nonce,UUID owner,UUID session,UUID world,long revision,String before,String after){}
+    record Mark(int schema,UUID nonce,UUID owner,UUID session,UUID world,long revision,String before,String after,String geometry){}
     private static final Codec<UUID> UUID_CODEC=Codec.STRING.comapFlatMap(raw->{
         try{var u=UUID.fromString(raw);return IceglassNativeRead.uuid(u)&&u.toString().equals(raw)?DataResult.success(u):DataResult.error(()->"invalid UUID");}
         catch(IllegalArgumentException e){return DataResult.error(()->"invalid UUID");}
@@ -40,7 +40,7 @@ final class IceglassFabricReceipt {
         Codec.INT.fieldOf("schema").forGetter(Mark::schema),UUID_CODEC.fieldOf("nonce").forGetter(Mark::nonce),
         UUID_CODEC.fieldOf("owner").forGetter(Mark::owner),UUID_CODEC.fieldOf("session").forGetter(Mark::session),
         UUID_CODEC.fieldOf("world").forGetter(Mark::world),Codec.LONG.fieldOf("revision").forGetter(Mark::revision),
-        Codec.STRING.fieldOf("before").forGetter(Mark::before),Codec.STRING.fieldOf("after").forGetter(Mark::after)
+        Codec.STRING.fieldOf("before").forGetter(Mark::before),Codec.STRING.fieldOf("after").forGetter(Mark::after),Codec.STRING.fieldOf("geometry").forGetter(Mark::geometry)
     ).apply(x,Mark::new)).validate(m->valid(m)?DataResult.success(m):DataResult.error(()->"invalid Iceglass receipt"));
     record SaveTicket(IceglassNativeMutation.Plan plan,Path directory,class_7225.class_7874 registry,Thread serverThread){}
     interface Host {
@@ -65,18 +65,18 @@ final class IceglassFabricReceipt {
     static boolean valid(Mark m){
         return m!=null&&m.schema()==1&&IceglassNativeRead.uuid(m.owner())&&IceglassNativeRead.uuid(m.nonce())
             &&IceglassNativeRead.uuid(m.world())&&IceglassNativeRead.uuid(m.session())&&m.revision()>0
-            &&IceglassNativeRead.hash(m.before())&&IceglassNativeRead.hash(m.after());
+            &&IceglassNativeRead.hash(m.before())&&IceglassNativeRead.hash(m.after())&&(IceglassAdmission.GEOMETRY.equals(m.geometry())||IceglassAdmission.CURRENT_GEOMETRY.equals(m.geometry()));
     }
     static boolean descriptor(AttachmentType<Mark> t){
         return t!=null&&t.identifier().toString().equals(ID)&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==CODEC;
     }
     static Mark mark(IceglassNativeMutation.Plan p){
-        var s=p.beforeSeat();return new Mark(1,p.nonce(),s.owner(),s.session(),s.world(),s.revision()+1,p.beforeSha(),p.afterSha());
+        var s=p.beforeSeat();return new Mark(1,p.nonce(),s.owner(),s.session(),s.world(),s.revision()+1,p.beforeSha(),p.afterSha(),s.geometry());
     }
     static class_2487 raw(Mark m){
         var c=new class_2487();c.method_10569("schema",m.schema());c.method_25927("nonce",m.nonce());c.method_25927("owner",m.owner());
         c.method_25927("session",m.session());c.method_25927("world",m.world());c.method_10544("revision",m.revision());
-        c.method_10582("before",m.before());c.method_10582("after",m.after());return c;
+        c.method_10582("before",m.before());c.method_10582("after",m.after());c.method_10582("geometry",m.geometry());return c;
     }
     static Mark extract(class_2487 root,AttachmentType<Mark> type,class_7225.class_7874 reg){
         if(root==null||!descriptor(type)||reg==null||!root.method_10573("fabric:attachments",10))return null;
@@ -140,7 +140,7 @@ final class IceglassFabricReceipt {
             var inv=player.method_31548();
             if(inv.field_7545!=plan.selected()||!plan.after().equals(IceglassNativeRead.read(i->inv.method_5438(i),plan.selected(),world.method_30349())))return null;
             var next=mark(plan);var prior=target.getAttached(type);
-            if(prior!=null&&(!valid(prior)||!prior.owner().equals(next.owner())||!prior.world().equals(next.world())
+            if(prior!=null&&(!valid(prior)||!prior.owner().equals(next.owner())||!prior.world().equals(next.world())||!prior.geometry().equals(next.geometry())
                     ||prior.revision()>=next.revision()||prior.nonce().equals(next.nonce())))return null;
             Path directory=host.playerDataDirectory(world);
             if(directory==null||!directory.isAbsolute()||!directory.equals(directory.normalize())||directory.getFileName()==null

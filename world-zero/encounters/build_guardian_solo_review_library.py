@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from build_guardian_multi_review_library import (
     ROOT,CLASSES,GEOMETRY,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
 )
-EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch'}
+EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance'}
 EXTRA_GEOMETRY={
     'reedglass-optional-pair-02c.json':'0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907',
     'reedglass-canonical-solo-02c.json':'9f0776ea64c6d14f9237a7126ff4c5a960b17e99d61cd0837b9c279d758542c8',
@@ -22,7 +22,8 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
         relative='wildlife/native/'+name+'.java';proof['sourceSha256'][relative]=sha((ROOT/relative).read_bytes())
     for file in ('encounters/native_pair/verify_reedglass_optional_pair.py','encounters/native_pair/build_reedglass_solo_scope.py',
                  'encounters/build_guardian_solo_review_library.py','encounters/native_pair/simulate_reedglass_optional_pair.py',
-                 'encounters/native_pair/simulate_reedglass_canonical_solo.py','encounters/native_pair/simulate_reedglass_canonical_solo.cjs'):
+                 'encounters/native_pair/simulate_reedglass_canonical_solo.py','encounters/native_pair/simulate_reedglass_canonical_solo.cjs',
+                 'encounters/native_pair/study_reedglass_solo_stock_counterplay.py','encounters/native_pair/simulate_magikarp_scenario_affordance.py'):
         proof['sourceSha256'][file]=sha((ROOT/file).read_bytes())
     for name,digest in EXTRA_GEOMETRY.items():
         raw=(ROOT/'encounters/native_pair'/name).read_bytes();need(sha(raw)==digest,'wrong separate Reedglass manifest')
@@ -32,7 +33,7 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
         for ref in set(re.findall(rb'origins/nativeproof/[A-Za-z0-9_$]+',raw)):
             need(ref.decode()+'.class' in entries,name+' missing internal '+ref.decode())
     proof.update(schema='origins/guardian-multi-and-reedglass-solo-dormant-library/1',
-                 canonicalReedglassSoloSeparate=True,optionalReedglassPairUnapproved=True)
+                 canonicalReedglassSoloSeparate=True,optionalReedglassPairUnapproved=True,magikarpScenarioAdapterUnapproved=True)
     entries[MANIFEST]=HEADER;entries[PROOF]=canonical(proof)
     encode(entries,path)
     with ZipFile(path) as z:

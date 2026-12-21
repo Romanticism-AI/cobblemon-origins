@@ -96,6 +96,14 @@ def verify(inputs,java):
             'origins.iceglass.IceglassNativeWireTest',str(wire),str(proof)],cwd=root,text=True,timeout=40)
         check('Iceglass Python-native canonical private IPC roundtrip passed' in cross,'missing native wire result')
         check(decode_proof(proof.read_bytes(),plan).after==plan.after,'native roundtrip slot image mismatch')
+        from iceglass_commercial_miner import SHELF_GEOMETRY
+        current_wire=root/'current-plan.tsv';current_proof=root/'current-proof.tsv';current_wire.write_bytes(encode_plan(plan,SHELF_GEOMETRY))
+        current=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.iceglass.IceglassNativeWireTest',str(current_wire),str(current_proof)],cwd=root,text=True,timeout=40)
+        check('Iceglass Python-native canonical private IPC roundtrip passed' in current and decode_proof(current_proof.read_bytes(),plan,SHELF_GEOMETRY).geometry==SHELF_GEOMETRY,'current scoped native wire refused')
+        composite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.iceglass.IceglassCurrentCoordinatorTest',str(current_wire)],cwd=root,text=True,timeout=40)
+        check('PASS: current commercial exact STARTED stage coordinator policy, closed host' in composite,'current commercial native composite refused')
+
+
         from iceglass_local_ipc import PrivatePlanPipe
         proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.iceglass.IceglassLocalIpcTest'],
              cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -108,9 +116,18 @@ def verify(inputs,java):
         finally:
             if proc.poll() is None:proc.kill();proc.wait()
             proc.stderr.close();pipe.close()
+        proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.iceglass.IceglassLocalIpcTest'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        pipe=PrivatePlanPipe(proc,proc.pid)
+        try:
+            native_proof=pipe._exchange_fixture_or_started(plan,5.0,SHELF_GEOMETRY)
+            proc.wait(timeout=7);output=proc.stderr.read().decode()
+            check(proc.returncode==0 and 'Iceglass bounded Python-Java private inherited IPC passed' in output and native_proof.geometry==SHELF_GEOMETRY,'current scoped private pipe refused')
+        finally:
+            if proc.poll() is None:proc.kill();proc.wait()
+            proc.stderr.close();pipe.close()
         return dict(schema='origins/iceglass-native-read/1',referenceSha256=sha(runtime),
             source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
-            nativeCodecFixture=True,nativeMutationSourceCompiled=True,nativeMutationPreflightFixture=True,nativeSameFileFixture=True,authenticatedAdmissionContract=True,privateWireRoundtrip=True,privateInheritedPipeFixture=True,realClientObserved=False,inventoryMutation=False,stageMutation=False,
+            nativeCodecFixture=True,nativeMutationSourceCompiled=True,nativeMutationPreflightFixture=True,nativeSameFileFixture=True,authenticatedAdmissionContract=True,privateWireRoundtrip=True,privateInheritedPipeFixture=True,currentScopedWireAndPipe=True,currentSameFileGeometryScope=True,currentNativeComposite=True,realClientObserved=False,inventoryMutation=False,stageMutation=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 
 

@@ -93,6 +93,26 @@ def verify_native_multi_abi(jar,java):
             text=True,timeout=20)
         if any(token not in view for token in tokens):raise ValueError('Changed native engine instruction '+name)
 
+def verify_native_scenario_clone_abi(jar,java):
+    # Exact supported stock battle-copy path and actual team serialization.
+    # No registry startup, clone allocation or saved Pokémon mutation here.
+    prefix='com.cobblemon.mod.common.'
+    expected={
+        'battles.pokemon.BattlePokemon$Companion':[(38,'Pokemon.clone$default'),(45,'isBattleClone'),(55,'uncatchable'),(67,'aload_2')],
+        'pokemon.Pokemon':[(63,'Codec.encodeStart'),(87,'Codec.decode'),(123,'UUID.randomUUID'),(22,'iconst_1')],
+        'battles.pokemon.BattlePokemon':[(1,'effectedPokemon'),(4,'Pokemon.getMoveSet')],
+        'api.storage.party.PartyStore':[(95,'safeCopyOf'),(142,'playerOwned')],
+        'battles.BattleRegistry':[(46,'getEffectedPokemon'),(288,'Pokemon.getMoveSet'),(490,'packTeam')],
+        'battles.actor.PlayerBattleActor':[(52,'getEffectedPokemon'),(56,'getOriginalPokemon'),(59,'Intrinsics.areEqual'),(62,'ifeq')],
+    }
+    for clazz,sites in expected.items():
+        raw=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(jar),prefix+clazz],text=True,timeout=20)
+        for bci,token in sites:
+            if not any(line.strip().startswith(str(bci)+':') and token in line for line in raw.splitlines()):
+                raise ValueError('Changed stock clone/pack/XP ABI '+clazz+' '+str(bci)+' '+token)
+    print('PASS exact stock safeCopyOf, new UUID, effected MoveSet, native packTeam and no-clone-XP call sites')
+
 def verify_native_online_abi(remapped,java):
     # Pin the dedicated online-mode login path and non-local open channel
     # read methods; test bytecode only, no client or auth request.
@@ -119,6 +139,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
     report=compile_loadouts(catalog,files['cobblemon'],ROOT/'encounters/milestones.json')
     verify_native_choice_abi(files['cobblemon'],java)
     verify_native_multi_abi(files['cobblemon'],java)
+    verify_native_scenario_clone_abi(files['cobblemon'],java)
     with TemporaryDirectory(prefix='origins-guardian-loadout-abi-') as tmp:
         w=Path(tmp);libs=w/'libs';libs.mkdir()
         subprocess.run([sys.executable,str(ROOT/'encounters/simulate_guardian_multi.py'),
@@ -175,6 +196,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiFullMapArenaTest.java'),
                         str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
                         str(native/'GuardianReedglassSoloRoster.java'),str(native/'GuardianReedglassSoloDispatch.java'),str(native/'GuardianReedglassSoloRosterTest.java'),
+                        str(native/'GuardianMagikarpScenarioAffordance.java'),str(native/'GuardianMagikarpScenarioAffordanceTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
                         str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
                         str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
@@ -231,7 +253,12 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianEvidenceTest'],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMagikarpScenarioAffordanceTest'],text=True,timeout=10)
+        print(result.strip())
         if optional_map:
+            subprocess.run([sys.executable,str(reedglass/'simulate_magikarp_scenario_affordance.py'),'--archive',optional_map,
+                '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--out',str(w/'F003-Ephemeral-Engine-Study.json')],check=True,timeout=120)
             solo=w/'Reedglass-Solo-Geometry-Check.json'
             subprocess.run([sys.executable,str(reedglass/'build_reedglass_solo_scope.py'),'--archive',optional_map,
                 '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--out',str(solo)],check=True,timeout=20)
@@ -317,7 +344,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             solo_package=build_solo_candidate_library(out,table,catalog,PINS,KOTLIN,compiler,solo_candidate_out,solo_proof_out)
             print(json.dumps(solo_package,indent=2))
 
-        print(json.dumps({'candidateLibrary':package,'combinedSoloReviewLibrary':solo_package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianBundledEngineSimulation':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
+        print(json.dumps({'candidateLibrary':package,'combinedSoloReviewLibrary':solo_package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMagikarpScenarioCloneAbiOffline':True,'guardianBundledEngineSimulation':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

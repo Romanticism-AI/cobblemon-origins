@@ -1,0 +1,20 @@
+{
+  "schema": "origins/hunt-xp-native-detached-save/1",
+  "inputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d"
+  },
+  "nativeDerived": "f0e952b841ee5295cf59014739dca94ac51e92079a161e883671b24594180329",
+  "source": {
+    "HuntXpNativeSave.java": "9a20435397d2b04fc46eb66fc47287399bc9fd74d2fb19c74df44d9f3ed3f2e0",
+    "HuntXpNativeSaveTest.java": "49643ebd3823ed35ecae07f0608f04730cd97311850c217684f7d68a9a29f145",
+    "HuntXpPersistentProfile.java": "5d1011a5719f421014df52d805f539ea8c3683586f4b90715800061491c36b63"
+  },
+  "test": "[13:12:26] [main/INFO]: [STDOUT]: PASS 17 exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save",
+  "nativeEffect": false,
+  "serverStarted": false,
+  "hostRegistered": false,
+  "nativeXpAwarded": false
+}

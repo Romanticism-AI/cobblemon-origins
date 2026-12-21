@@ -1,0 +1,38 @@
+"""Pinned official detached Fabric XP profile codec, never a server."""
+from argparse import ArgumentParser
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+import json,os,subprocess,sys
+HERE=Path(__file__).resolve().parent;WORLD=HERE.parents[2]
+sys.path.insert(0,str(WORLD/'fishing/native/settlement'))
+from compile_rebuilt_reference import REMAPPER,PINS
+def h(p):return sha256(p.read_bytes()).hexdigest()
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def verify(base,java):
+    pins={n:base/(n+'.jar') for n in ('mojang','loader','intermediary','fabric')}
+    for n,p in pins.items():need(h(p)==PINS[n],'wrong pinned '+n)
+    with TemporaryDirectory(prefix='origins-hunt-xp-native-') as t:
+        root=Path(t);libs=root/'libs';libs.mkdir();out=root/'classes';out.mkdir()
+        with ZipFile(pins['loader']) as z:
+            for r in json.loads(z.read('fabric-installer.json'))['libraries']['common']:
+                _,a,v=r['name'].split(':');p=base/'loader-libs'/f'{a}-{v}.jar';need(h(p)==r['sha256'],'wrong loader dep');(libs/p.name).write_bytes(p.read_bytes())
+        with ZipFile(pins['mojang']) as z:
+            (root/'official-inner.jar').write_bytes(z.read('META-INF/versions/1.21.1/server-1.21.1.jar'))
+            for n in z.namelist():
+                if n.startswith('META-INF/libraries/') and n.endswith('.jar'):
+                    p=libs/Path(n).name;need(not p.exists(),'duplicate library');p.write_bytes(z.read(n))
+        with ZipFile(pins['fabric']) as z:(root/'attachments.jar').write_bytes(z.read('META-INF/jars/fabric-data-attachment-api-v1-0.116.19.jar'))
+        need(h(root/'attachments.jar')=='be82f39308c882c8ba66944d20d55aac94807552a88e7d6794bb226b2c40d0f2','attachment pin')
+        (root/'RemapOnly.java').write_text(REMAPPER)
+        def cp(*a):return os.pathsep.join(map(str,(*a,*sorted(libs.glob('*.jar')))))
+        subprocess.run([java,'-Xmx600m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfabric.runtimeMappingNamespace=intermediary','-cp',cp(pins['loader'],pins['intermediary']),str(root/'RemapOnly.java')],cwd=root,check=True,stdout=sys.stderr,timeout=100)
+        native=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
+        subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(native,root/'attachments.jar'),'-d',str(out),*map(str,sorted(HERE.glob('*.java')))],cwd=root,check=True,timeout=70)
+        result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpNativeSaveTest'],cwd=root,text=True,timeout=70)
+        need('exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save' in result,'missing exact native fixture')
+        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in HERE.glob('*.java')},'test':result.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');a=p.parse_args();print(json.dumps(verify(a.inputs.resolve(),a.java),indent=2))

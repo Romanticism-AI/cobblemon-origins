@@ -396,6 +396,10 @@ class Journal:
     def current_receipt(self,nonce):
         need(self.schema==CURRENT_SCHEMA and uid(nonce),'exact current receipt store required')
         with self.tx():
-            row=self.db.execute('SELECT r.payload FROM current_native_receipts r JOIN orders o ON r.nonce=o.nonce WHERE r.nonce=? AND o.settled=1',(nonce,)).fetchone()
-            need(row is not None,'current commercial durable receipt absent')
+            row=self.db.execute('SELECT r.payload,o.payload,n.payload,n.started FROM current_native_receipts r JOIN orders o ON r.nonce=o.nonce JOIN native_plans n ON n.nonce=o.nonce WHERE r.nonce=? AND o.settled=1',(nonce,)).fetchone()
+            need(row is not None and row[3]==1,'current commercial durable receipt absent')
+            from iceglass_native_commit import decode as decode_plan,decode_saved
+            from iceglass_slot_plan import verify_observed,hv
+            order=decode(row[1]);plan=decode_plan(row[2],order);proof=decode_saved(row[0],order)
+            need(proof.geometry==self.geometry and proof.native_same_file_receipt is True and proof.durable_readback is True and hv(proof.player_save_sha256) and proof.before_sha256==plan.before_sha256 and proof.after_sha256==plan.after_sha256 and verify_observed(plan,proof.after),'stored current commercial native proof changed')
             return row[0]

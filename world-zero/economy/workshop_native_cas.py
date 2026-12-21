@@ -82,6 +82,7 @@ class Request:
 class CommercialCredit:
     issuer:Receipt;smelt:Receipt;earned:Profile;native_custody_sha:str;native_same_file_verified:bool
     geometry:str|None=None;region:str|None=None;qualification_pack:str|None=None;commercial_pack:str|None=None
+    issuer_native_payload:str|None=None;smelt_native_payload:str|None=None
 
 @dataclass(frozen=True)
 class Eligibility:
@@ -111,12 +112,35 @@ def check_snapshot(book,s,request):
         identity=(cell.key,cell.grade,cell.selector_sha);need(identities.get(cell.native_unit_sha,identity)==identity,'ambiguous native fingerprint classification');identities[cell.native_unit_sha]=identity
     p=s.progress;need(type(p) is Progress and type(p.rank) is tuple and len(p.rank)==3 and all(integer(v,0,2**31-2) for v in p.rank) and type(p.practice) is tuple and len(p.practice)==9 and all(integer(v,0,2**31-2) for v in p.practice) and type(p.xp) is tuple and len(p.xp)==3 and all(integer(v,0,576) for v in p.xp) and type(p.first_paid) is tuple and tuple(sorted(set(p.first_paid)))==p.first_paid and all(type(q) is int and q in (10,20,30,40,50) for q in p.first_paid),'invalid native profession progression')
 
+def custody_digest(i,s):
+    return h(b'origins/current-commercial-custody/1\n'+i.encode()+b'\n'+s.encode())
+
+def current_credit_from_journal(journal,issuer_nonce,smelt_nonce,earned):
+    # Exact readback from the current durable ledger; no legacy receipt adapter.
+    from iceglass_commercial_miner import CURRENT_SCHEMA,decode
+    from iceglass_native_commit import decode_saved
+    need(journal.schema==CURRENT_SCHEMA and journal.geometry==SHELF_GEOMETRY,'current native commercial ledger required')
+    i,s=journal.current_receipt(issuer_nonce),journal.current_receipt(smelt_nonce)
+    def reconstruct(raw):
+        order=decode(json.dumps(json.loads(raw)['order'],sort_keys=True,separators=(',',':')))
+        p=decode_saved(raw,order);pick=next(c.commercial_tool for c in p.after.cells if c is not None and c.commercial_tool is not None)
+        return Receipt(order,p.after.revision,order.after,pick,order.slot,True)
+    return CommercialCredit(reconstruct(i),reconstruct(s),earned,custody_digest(i,s),True,SHELF_GEOMETRY,SHELF_REGION,CURRENT_QUALIFICATION,CURRENT_COMMERCIAL,i,s)
+
 def credit_check(credit,request,grade,stage):
     need(type(credit) is CommercialCredit and credit.native_same_file_verified is True and hv(credit.native_custody_sha),'commercial Frostiron custody receipt absent')
     if stage==SHELF_GEOMETRY:
         need((credit.geometry,credit.region,credit.qualification_pack,credit.commercial_pack)==(SHELF_GEOMETRY,SHELF_REGION,CURRENT_QUALIFICATION,CURRENT_COMMERCIAL),'commercial custody must be issued and smelted by exact current physical shelf authority')
+        from iceglass_native_commit import decode_saved
+        from iceglass_slot_plan import check_slots,snapshot_sha
+        raws=(credit.issuer_native_payload,credit.smelt_native_payload)
+        need(all(type(v) is str and 0<len(v)<=131072 for v in raws) and custody_digest(*raws)==credit.native_custody_sha,'exact current durable native issue/smelt payloads required')
+        for raw,r in zip(raws,(credit.issuer,credit.smelt),strict=True):
+            need(type(r) is Receipt,'commercial receipt missing')
+            proof=decode_saved(raw,r.order);picks=check_slots(proof.after,r.order,before=False)
+            need(proof.geometry==SHELF_GEOMETRY and proof.native_same_file_receipt is True and proof.durable_readback is True and hv(proof.player_save_sha256) and hv(proof.before_sha256) and proof.after_sha256==snapshot_sha(proof.after) and proof.after.revision==r.revision and len(picks)==1 and picks[0][1]==r.tool,'stored current native custody proof differs')
     else:
-        need(stage==LEGACY_STAGE and all(v is None for v in (credit.geometry,credit.region,credit.qualification_pack,credit.commercial_pack)),'historical closed review must not alias current authority')
+        need(stage==LEGACY_STAGE and all(v is None for v in (credit.geometry,credit.region,credit.qualification_pack,credit.commercial_pack,credit.issuer_native_payload,credit.smelt_native_payload)),'historical closed review must not alias current authority')
     p=credit.earned
     class Historical:
         def profile(self,owner):return p

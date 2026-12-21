@@ -48,6 +48,19 @@ public final class CharmanderHeatWindowTest{
         need(new QuarryNativeCharmanderHeat.HeatReceipt(u,u,u,u,u,u,1,-20,20).exact());
         need(!new QuarryNativeCharmanderHeat.HeatReceipt(u,u,u,u,u,u,1,1,20).exact());
         need(!new QuarryNativeCharmanderHeat.HeatReceipt(u,u,u,u,u,u,1,0,19).exact());
+        String commercial="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
+        String region="21957604daba490af02eaea63c271bb9684c59eabd483db002ad73eb0c91c99f";
+        need(QuarryNativeCharmanderHeat.mapPins(true,commercial,region));
+        need(!QuarryNativeCharmanderHeat.mapPins(false,commercial,region));
+        need(!QuarryNativeCharmanderHeat.mapPins(true,commercial,"wrong"));
+        need(!host.approvedCommercialWarmLee(null,null,null,null,null,0));
+        need(!host.approvedCommercialHostileHeat(null,null,null,null,null,0));
+        need(QuarryNativeCharmanderHeat.armCommercialWarning(true,null,null,null,null,null)==null);
+        need(QuarryNativeCharmanderHeat.armCommercialHostileProposal(true,null,null,null,null,null)==null);
+        var effect=new QuarryNativeCharmanderHeat.HeatReceipt(u,u,u,u,u,u,1,0,20);
+        need(new QuarryNativeCharmanderHeat.CommercialHeatReceipt(effect,commercial,region).exact());
+        need(!new QuarryNativeCharmanderHeat.CommercialHeatReceipt(effect,"9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",region).exact());
+        need(!new QuarryNativeCharmanderHeat.CommercialHeatReceipt(null,commercial,region).exact());
         System.out.println(n+" exact thermal warning, voluntary exit, delivery/replay and separate hostile refusal cases passed");
     }
 }

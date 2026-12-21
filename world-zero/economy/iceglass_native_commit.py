@@ -41,6 +41,16 @@ def decode(raw,order):
     except (KeyError,TypeError,ValueError,AttributeError) as e:
         raise Refused('unreadable persisted native plan') from e
 
+def decode_saved(raw,order):
+    try:
+        d=json.loads(raw);o=d['order'];decoded=Order(**{**o,'before':tuple(o['before']),'after':tuple(o['after'])})
+        s=d['after'];cells=tuple(None if c is None else Cell(c['unit_digest'],c['count'],c['material'],None if c['commercial_tool'] is None else Tool(**c['commercial_tool'])) for c in s['cells'])
+        after=InventorySlots(s['owner'],s['session'],s['world'],s['revision'],s['selected'],cells)
+        proof=SavedCommit(decoded,d['before_sha256'],d['after_sha256'],after,d['player_save_sha256'],d['native_same_file_receipt'],d['durable_readback'],d.get('geometry'))
+        need(proof.order==order and json.dumps(asdict(proof),sort_keys=True,separators=(',',':'))==raw,'stored native proof payload altered')
+        return proof
+    except (KeyError,TypeError,ValueError,AttributeError) as exc:raise Refused('unreadable current native receipt') from exc
+
 def prepare(journal:Journal,host:CommitHost,owner:str)->Plan:
     with journal.tx():
         order=journal.pending(owner)

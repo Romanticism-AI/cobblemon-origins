@@ -31,15 +31,16 @@ public final class WildDropEndObserver {
         private final String instance;
         private final SignedPopulationBoundDefeat.Claim consumedClaim;
         private final String consumedSerial,composedArchive,composedLocalPin;
-        private final boolean laterMap,currentMap;
+        private final boolean laterMap,currentMap,commercialMap;
         private SignedObservation(Observation fields,SignedPopulationBoundDefeat bound){
             instance=fields.instance();consumedClaim=bound.claim();this.consumedSerial=bound.consumptionSerial();
             composedArchive=bound.composedArchive();composedLocalPin=bound.composedLocalPin();
-            laterMap=bound.laterMap();currentMap=bound.currentMap();
+            laterMap=bound.laterMap();currentMap=bound.currentMap();commercialMap=bound.commercialMap();
         }
         public String instance(){return instance;}
         public SignedPopulationBoundDefeat.Claim consumedClaim(){return consumedClaim;}
         public boolean laterMap(){return laterMap;}
+        public boolean commercialMap(){return commercialMap;}
         public boolean currentMap(){return currentMap;}
         public String composedArchive(){return composedArchive;}
         public String composedLocalPin(){return composedLocalPin;}
@@ -54,6 +55,7 @@ public final class WildDropEndObserver {
         default boolean approvedSignedDefeat(SignedPopulationBoundDefeat.Claim claim,Object exactNativePlayer,
                 Object exactWildEntity,Object exactNativeBattle){return false;}
         default boolean approvedComposedMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
+        default boolean approvedCommercialMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
         default boolean approvedCurrentMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
         /** No payout or ordinary observer fallthrough; the production consumer is deliberately absent. */
         default void observedSigned(SignedObservation proof){}
@@ -106,18 +108,25 @@ public final class WildDropEndObserver {
     public static AutoCloseable openSignedPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
         if(consumed==null)throw new IllegalStateException("consumed signed defeat proof is required");
-        if(consumed.laterMap()||consumed.currentMap())throw new IllegalStateException("composed map requires separate approval");
+        if(consumed.laterMap()||consumed.currentMap()||consumed.commercialMap())throw new IllegalStateException("composed map requires separate approval");
         return open(host,loader,null,consumed,true);
     }
     public static AutoCloseable openSignedLaterMapPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
-        if(consumed==null||!consumed.laterMap())throw new IllegalStateException("exact composed map proof required");
+        if(consumed==null||!consumed.laterMap()||consumed.commercialMap())throw new IllegalStateException("exact composed map proof required");
         return open(host,loader,null,consumed,true);
     }
 
     public static AutoCloseable openSignedCurrentMapPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
-        if(consumed==null||!consumed.currentMap()||consumed.laterMap()||!consumed.nativeStartBound())throw new IllegalStateException("exact current map proof required");
+        if(consumed==null||!consumed.currentMap()||consumed.laterMap()||consumed.commercialMap()||!consumed.nativeStartBound())throw new IllegalStateException("exact current map proof required");
+        return open(host,loader,null,consumed,true);
+    }
+
+    public static AutoCloseable openSignedCommercialMapPrivate(Host host,ClassLoader loader,
+            SignedPopulationBoundDefeat consumed)throws Exception{
+        if(consumed==null||!consumed.commercialMap()||consumed.laterMap()||consumed.currentMap()||!consumed.nativeStartBound())
+            throw new IllegalStateException("exact commercial native-start proof required");
         return open(host,loader,null,consumed,true);
     }
 
@@ -218,16 +227,19 @@ public final class WildDropEndObserver {
     }
     private static boolean mapApproved(Host host,SignedPopulationBoundDefeat bound){
         return (!bound.laterMap()||host.approvedComposedMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()))
-            &&(!bound.currentMap()||bound.nativeStartBound()&&host.approvedCurrentMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()));
+            &&(!bound.currentMap()||bound.nativeStartBound()&&host.approvedCurrentMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()))
+            &&(!bound.commercialMap()||bound.nativeStartBound()&&host.approvedCommercialMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()));
     }
     private boolean signedMatch(UUID entity,UUID pokemon,UUID participant,UUID battleId,String species,
             Object player,Object wild,Object battle,Object original){
         if(bound==null||scope==null)return false;
         var exact=bound.claim();
-        return bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
+        return (!bound.commercialMap()||bound.commercialNativeBattleMatches(battle))
+            &&bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
             &&scope.equals(host.approvedDefeatScope())&&mapApproved(host,bound)&&host.approvedSignedDefeat(exact,player,wild,battle)
             &&!closed&&scope.equals(host.approvedDefeatScope())&&mapApproved(host,bound)
+            &&(!bound.commercialMap()||bound.commercialNativeBattleMatches(battle))
             &&bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&currentOriginal(wild,original,entity,pokemon)&&exactSignedSpecimen(original);
     }

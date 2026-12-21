@@ -1,0 +1,143 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "fb5b7f6e1cb8a149374f22ee77ba3a12a8afac57e015a2724a54e3fc40db89ad",
+  "items": [
+    {
+      "family": "F014",
+      "name": "Wickglass Lantern",
+      "reason": "Compact low tapered dark iron candle chamber, smaller square carry ring per exact concept, bright curved violet soul flame and unobstructed side apertures; generic square housing reduced.",
+      "physicalComponents": [
+        30
+      ],
+      "apertures": [
+        [
+          8.0,
+          12.1485,
+          8.0
+        ],
+        [
+          6.13,
+          5.633,
+          4.59
+        ],
+        [
+          9.87,
+          5.633,
+          4.59
+        ],
+        [
+          4.678,
+          6.214,
+          8.0
+        ],
+        [
+          11.322,
+          6.214,
+          8.0
+        ]
+      ],
+      "inventoryRGBA": "65658b658973254c2f3349b8ef4d34daf55c690c38fb433174198aa545c591ff",
+      "priorSourceSHA256": "d1dfbc005d9c202393d88ba4ed2cfb8a5c0a11a383904e872a8542b2de0e1f9f",
+      "catalogSlotWitness": "Relic",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 0.79314,
+      "guiScale": 0.86,
+      "javaModel": "assets/origins_stage2_early_relic_form_wickglass_lantern/models/item/form.json",
+      "javaModelSHA256": "9d8a36adfec592c5311b0732eb314d458d3aaf8c358e94b9bbc017db74a1cf3f",
+      "atlasSHA256": "ca50ee2bf9841e75a0be868a513f266a32d03bc7660c0378679b6e124154da22",
+      "cuboids": 30,
+      "faces": 180
+    },
+    {
+      "family": "F016",
+      "name": "Ribshell Buckler",
+      "reason": "Continuous pearlescent asymmetric shell surface with three radial raised ribs per signed art concept; generic horizontal blocks replaced by fan shell; all exact rear wood/strap geometry preserved.",
+      "physicalComponents": [
+        36
+      ],
+      "apertures": [
+        [
+          6.25,
+          9.1,
+          9.01
+        ],
+        [
+          10.0,
+          9.1,
+          9.16
+        ],
+        [
+          6.25,
+          8.8,
+          9.1
+        ],
+        [
+          10.0,
+          8.8,
+          9.18
+        ]
+      ],
+      "inventoryRGBA": "e50a3c157d738ea997751360c1190947e5b3fcb265d3849ff6dea82f47ff0976",
+      "priorSourceSHA256": "df0d6f2467fee46f0d61e54f03d45b6c8cd6257524b783d6c0f8fd2a11bf2851",
+      "catalogSlotWitness": "Shield",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 0.74947,
+      "guiScale": 1.04,
+      "javaModel": "assets/origins_stage2_early_relic_form_ribshell_buckler/models/item/form.json",
+      "javaModelSHA256": "dc79809ecf61b126ec6d5e0f06f2ced5ec5dcdc3689d0b75ced1b0bd8a11d35b",
+      "atlasSHA256": "176e4d30ff602d4228c80bd62e1b8a9ec3f3209ec05da19afa89336135fdfa75",
+      "cuboids": 36,
+      "faces": 216
+    },
+    {
+      "family": "F018",
+      "name": "Concord Prism",
+      "reason": "Two unequal long crystalline jade facets splay apart from restrained low metal cradle, inward rose resonance strips, remove stacked cactus-like columns.",
+      "physicalComponents": [
+        22
+      ],
+      "apertures": [
+        [
+          8,
+          7.2,
+          8
+        ],
+        [
+          8,
+          10.2,
+          8
+        ],
+        [
+          8,
+          12.7,
+          8
+        ]
+      ],
+      "inventoryRGBA": "12ba8d87ace0bf657bf2a729a49eca5d3b321dfc9a03035e5fa2971dfbaf35e4",
+      "priorSourceSHA256": "72e174b9590d08b625f3df67bdbdf9688cfe81be507eb7368804e89f8151d588",
+      "catalogSlotWitness": "Relic",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 0.77538,
+      "guiScale": 1.07,
+      "javaModel": "assets/origins_stage2_early_relic_form_concord_prism/models/item/form.json",
+      "javaModelSHA256": "bc15abce27994c31db1dc6d3ebf0654177d9bb248e57f7e66bb488d79a9c0814",
+      "atlasSHA256": "b01ccb641a249ad3be2a13392aa11602079159ad31e0178c71df5c7c77025e6b",
+      "cuboids": 22,
+      "faces": 132
+    }
+  ],
+  "actualOfflineRender": {
+    "engine": "Blender Cycles CPU 8 samples, closest atlas interpolation",
+    "reviewBoardSHA256": "f14b70972ffecee980eee3121ff323ee2d18d3e97da6d6c8acbc74643ef381db",
+    "nativeClientObserved": false,
+    "visualApproval": false,
+    "reviewNotes": [
+      "F014 low compressed taper and square handle per signed art, brighter visible soul flame.",
+      "F016 three diagonal raised shell ribs per signed art, continuous fan shape, exact 15 archived reverse cuboid geometries retained; initial right shoulder black coplanar artifact removed by 0.05 front-face recess.",
+      "F018 two angled dissimilar jade facets from symmetrical cradle, rose inward strips, terminal diamond facets added in final version; open core remains."
+    ]
+  }
+}

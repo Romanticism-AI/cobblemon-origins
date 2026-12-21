@@ -52,12 +52,14 @@ final class RushwaterNativePursuit {
         }
     }
     record CurrentBinding(UUID retainedWorld,RushwaterBoundOriginal held,long boundSavedTick,String archive,String region,int realm,int level){}
+    record CommercialBinding(UUID retainedWorld,RushwaterBoundOriginal held,long boundSavedTick,String archive,String region,int realm,int level){}
     @FunctionalInterface interface PrivateEncounter {
         /** Independently reviewed native deployment, explicit current territorial opt-in and exact
          * spawned F059 encounter/instance. No tag, score, packet, proximity or spawn selector is proof.
          * Must refuse other active behavior controller assignments on this specimen; memory-only. */
         Lease current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
         default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Lease exact,CurrentBinding binding,int tick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Lease exact,CommercialBinding binding,int tick){return false;}
     }
     private record Flight(class_11 path,Cell start,Cell end,int startTick){}
     private final MinecraftServer server;
@@ -70,6 +72,7 @@ final class RushwaterNativePursuit {
     private final PrivateEncounter authority;
     private final Lease lease;
     private final CurrentBinding currentBinding;
+    private final CommercialBinding commercialBinding;
     private final RushwaterTerritory state=new RushwaterTerritory();
     private volatile boolean retireRequested;
     private HuntControlSlots.Ticket control;
@@ -77,20 +80,24 @@ final class RushwaterNativePursuit {
     private Flight flight;
 
     private RushwaterNativePursuit(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,Field f,
-                    class_2535 c,PrivateEncounter h,Lease l,CurrentBinding currentBinding){
-        server=s;world=w;actor=a;handler=a.field_13987;transport=c;bird=b;channel=f;authority=h;lease=l;this.currentBinding=currentBinding;
+                    class_2535 c,PrivateEncounter h,Lease l,CurrentBinding currentBinding,CommercialBinding commercialBinding){
+        server=s;world=w;actor=a;handler=a.field_13987;transport=c;bird=b;channel=f;authority=h;lease=l;this.currentBinding=currentBinding;this.commercialBinding=commercialBinding;
     }
     static synchronized RushwaterNativePursuit arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
                     PokemonEntity b,PrivateEncounter h){
-        return arm(requested,s,w,a,b,h,null);
+        return arm(requested,s,w,a,b,h,null,null);
     }
     static synchronized RushwaterNativePursuit armCurrent(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
                     PokemonEntity b,PrivateEncounter h,CurrentBinding binding){
         if(binding==null)return null;
-        return arm(requested,s,w,a,b,h,binding);
+        return arm(requested,s,w,a,b,h,binding,null);
+    }
+    static synchronized RushwaterNativePursuit armCommercial(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,PrivateEncounter h,CommercialBinding binding){
+        if(binding==null)return null;
+        return arm(requested,s,w,a,b,h,null,binding);
     }
     private static RushwaterNativePursuit arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
-                    PokemonEntity b,PrivateEncounter h,CurrentBinding binding){
+                    PokemonEntity b,PrivateEncounter h,CurrentBinding binding,CommercialBinding commercial){
         if(!requested||s==null||w==null||a==null||b==null||h==null||!s.method_18854()||ACTIVE.get()!=null
             ||installed==Installed.POISONED||preparing)return null;
         preparing=true;
@@ -103,7 +110,7 @@ final class RushwaterNativePursuit {
             if(!securePlayer(s,w,a,a.field_13987,socket,a.method_45163()))return null;
             var lease=h.current(s,w,a,b,tick);
             if(!valid(lease,tick)||lease.generation()<=generation)return null;
-            var own=new RushwaterNativePursuit(s,w,a,b,field,socket,h,lease,binding);
+            var own=new RushwaterNativePursuit(s,w,a,b,field,socket,h,lease,binding,commercial);
             if(!own.current(tick))return null;
             own.control=HuntControlSlots.reserve(HuntControlSlots.Kind.RUSHWATER_PURSUIT,
                 new HuntControlSlots.Scope(s,w,a,own.handler,lease.session(),b,lease.nativeSpecimen(),lease.deployment(),
@@ -204,6 +211,17 @@ final class RushwaterNativePursuit {
             &&securePlayer(server,world,actor,handler,transport,lease.session())
             &&held.matchesCurrent(lease.deployment(),b.retainedWorld(),bird.method_5667(),lease.nativeSpecimen().getUuid(),b.boundSavedTick(),saved,b.archive(),b.region());
     }
+    private boolean boundCommercial(int tick){
+        if(commercialBinding==null)return true;
+        var b=commercialBinding;var held=b.held();long saved=world.method_8510();
+        return held!=null&&held.commercialMap()&&id(b.retainedWorld())&&profile(b.realm(),b.level())&&RushwaterNativeMelee.mapPins(false,true,b.archive(),b.region())
+            &&held.matchesCommercial(lease.deployment(),b.retainedWorld(),bird.method_5667(),lease.nativeSpecimen().getUuid(),b.boundSavedTick(),saved,b.archive(),b.region())
+            &&exactBankLoaded(world)&&authority.approvedCommercialMap(server,world,actor,bird,lease,b,tick)
+            &&world.method_8510()==saved&&server.method_3780()==tick
+            &&original(world,bird)&&bird.getPokemon()==lease.nativeSpecimen()
+            &&securePlayer(server,world,actor,handler,transport,lease.session())
+            &&held.matchesCommercial(lease.deployment(),b.retainedWorld(),bird.method_5667(),lease.nativeSpecimen().getUuid(),b.boundSavedTick(),saved,b.archive(),b.region());
+    }
     private boolean current(int tick){
         if(checking||retireRequested||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
@@ -211,7 +229,7 @@ final class RushwaterNativePursuit {
             if(!runtime(server,world)||channel.get(handler)!=transport||!securePlayer(server,world,actor,handler,transport,lease.session())
                 ||!original(world,bird)||bird.getPokemon()!=lease.nativeSpecimen()||!valid(lease,tick))return false;
             var audit=authority.current(server,world,actor,bird,tick);
-            return lease.same(audit)&&server.method_3780()==tick&&!retireRequested&&boundCurrent(tick);
+            return lease.same(audit)&&server.method_3780()==tick&&!retireRequested&&boundCurrent(tick)&&boundCommercial(tick);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
         finally{checking=false;}
     }

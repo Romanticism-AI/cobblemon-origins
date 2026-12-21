@@ -88,6 +88,45 @@ public final class SignedPopulationCommercialMapTest {
                     need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,107));
                 }
                 need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,108));
+                if(site==SignedPopulationSite.ICEWASH_F008){
+                    try(var wrong=IcewashBoundSpecimen.openReviewedCurrentMap(p,deployment,world,true,true,true,true)){
+                        throw new AssertionError("V5 Icewash misread by V4 "+wrong);
+                    }catch(IOException expected){n++;}
+                    try(var wrong=IcewashBoundSpecimen.openReviewedCommercialMap(p,deployment,world,true,true,true,false)){
+                        throw new AssertionError("missing V5 site review "+wrong);
+                    }catch(IOException expected){n++;}
+                    try(var ice=IcewashBoundSpecimen.openReviewedCommercialMap(p,deployment,world,true,true,true,true)){
+                        need(ice.commercialMap()&&!ice.currentMap()&&!ice.laterMap());
+                        need(ice.matches(deployment,world,t.original.entity(),t.original.pokemon(),108));
+                        need(!ice.matches(deployment,world,t.original.entity(),t.original.pokemon(),107));
+                    }
+                }
+                if(site==SignedPopulationSite.FROSTPINE_CHINGLING_F010)try(var exactHolder=ChinglingBoundSpecimen.openReviewedCommercial(p,deployment,world,true,true,true,true)){
+                    need(exactHolder.commercialMap()&&!exactHolder.currentMap());
+                    need(exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,108));
+                    need(!exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                }
+                if(site==SignedPopulationSite.EAST_HOLLOW_CLEFFA_F011)try(var exactHolder=CleffaBoundSpecimen.openReviewedCommercial(p,deployment,world,true,true,true,true)){
+                    need(exactHolder.commercialMap()&&!exactHolder.currentMap());
+                    need(exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,108));
+                    need(!exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                }
+                if(site==SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013)try(var exactHolder=HoothootBoundSpecimen.openReviewedCommercial(p,deployment,world,true,true,true,true)){
+                    need(exactHolder.commercialMap()&&!exactHolder.currentMap());
+                    need(exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,108));
+                    need(!exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                }
+                if(site==SignedPopulationSite.REEDLOCK_WEEDLE_F062)try(var exactHolder=WeedleFinalBoundSpecimen.openReviewedCommercial(p,deployment,world,true,true,true,true)){
+                    need(exactHolder.commercialMap()&&!exactHolder.currentMap());
+                    need(exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCommercialMap.ARCHIVE,region,108));
+                    need(!exactHolder.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                }
+                if(site==SignedPopulationSite.RUSHWATER_F059)try(var rush=RushwaterBoundOriginal.openReviewedCommercialMap(p,deployment,world,true,true,true,true)){
+                    need(rush.commercialMap()&&!rush.currentMap());
+                    need(rush.matchesCommercial(deployment,world,t.original.entity(),t.original.pokemon(),108,108,SignedPopulationCommercialMap.ARCHIVE,region));
+                    need(!rush.matches(deployment,world,t.original.entity(),t.original.pokemon(),108,108));
+                    need(!rush.matchesCurrent(deployment,world,t.original.entity(),t.original.pokemon(),108,108,SignedPopulationCurrentMap.ARCHIVE,region));
+                }
                 var previousV4=new SignedPopulationJournal.Key(deployment,world,site,false,false,true);
                 need(!new SignedPopulationJournal.Key(deployment,world,site,false,false,true,true).valid());
                 need(SignedPopulationQueue.reviewedCurrentMapOnly(true,p,exact,true,true,true)==null);

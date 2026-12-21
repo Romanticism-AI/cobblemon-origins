@@ -1,11 +1,13 @@
 """Bounded canonical private native-plan wire; local IPC transport is not mounted."""
-from iceglass_commercial_miner import need,Refused
+from iceglass_commercial_miner import need,Refused,SHELF_GEOMETRY
 from iceglass_native_commit import SavedCommit,decode
 from iceglass_slot_plan import Plan,Cell,InventorySlots,Tool,build,hv
 
 MAX_BYTES=32768
 PLAN='origins/iceglass-native-plan/1'
 PROOF='origins/iceglass-native-save-proof/1'
+CURRENT_PLAN='origins/iceglass-native-plan/2/current-shelf'
+CURRENT_PROOF='origins/iceglass-native-save-proof/2/current-shelf'
 
 def cell_line(prefix,i,c):
     if c is None:return '\t'.join((prefix,str(i),'-'))
@@ -18,10 +20,13 @@ def canonical(lines):
     need(len(raw)<=MAX_BYTES,'native IPC wire too large')
     return raw
 
-def encode_plan(p):
+def encode_plan(p,geometry=None):
     need(type(p) is Plan and p==build(p.order,p.before),'exact sealed slot plan required')
+    need(geometry is None or geometry==SHELF_GEOMETRY,'unreviewed commercial wire geometry')
     o=p.order;b=p.before
-    return canonical(['\t'.join((PLAN,o.nonce,o.owner,o.session,o.world,str(o.tick),str(b.revision),str(b.selected),p.before_sha256,p.after_sha256)),
+    fields=((CURRENT_PLAN if geometry else PLAN),o.nonce,o.owner,o.session,o.world,str(o.tick),str(b.revision),str(b.selected),p.before_sha256,p.after_sha256)
+    if geometry:fields+= (geometry,)
+    return canonical(['\t'.join(fields),
         *[cell_line('B',i,c) for i,c in enumerate(b.cells)],*[cell_line('A',i,c) for i,c in enumerate(p.after.cells)]])
 
 def export_started(journal,owner):
@@ -29,9 +34,9 @@ def export_started(journal,owner):
         o=journal.pending(owner);need(o is not None,'no pending order')
         row=journal.db.execute('SELECT payload,started FROM native_plans WHERE nonce=?',(o.nonce,)).fetchone()
         need(row is not None and row[1]==1,'native IPC plan lacks durable STARTED')
-        return encode_plan(decode(row[0],o))
+        return encode_plan(decode(row[0],o),journal.geometry if journal.geometry==SHELF_GEOMETRY else None)
 
-def decode_proof(raw,p):
+def decode_proof(raw,p,geometry=None):
     """Only the authenticated private native host may supply raw proof bytes."""
     need(type(raw) is bytes and 0<len(raw)<=MAX_BYTES,'invalid bounded proof wire')
     try:lines=raw.decode('ascii').split('\n')
@@ -39,10 +44,11 @@ def decode_proof(raw,p):
     need(len(lines)==43 and lines[-1]=='','wrong native proof line count')
     o=p.order;after=p.after
     header=lines[0].split('\t')
-    need(len(header)==11 and header[:10]==[PROOF,o.nonce,o.owner,o.session,o.world,str(after.revision),str(after.selected),
-             p.before_sha256,p.after_sha256,'same-file-forced'] and hv(header[-1]),'native proof scope mismatch')
+    need(geometry is None or geometry==SHELF_GEOMETRY,'unreviewed proof geometry')
+    expected=[CURRENT_PROOF if geometry else PROOF,o.nonce,o.owner,o.session,o.world,str(after.revision),str(after.selected),p.before_sha256,p.after_sha256,'same-file-forced']
+    need(header[:10]==expected and (len(header)==12 and header[11]==geometry if geometry else len(header)==11) and hv(header[10]),'native proof scope mismatch')
     need(lines[1:-1]==[cell_line('A',i,c) for i,c in enumerate(after.cells)],'complete native proof slot image mismatch')
-    return SavedCommit(o,p.before_sha256,p.after_sha256,after,header[-1],True,True)
+    return SavedCommit(o,p.before_sha256,p.after_sha256,after,header[10],True,True,geometry)
 
 def wire_fixture():
     """Deterministic detached fixture for the strict native cross-language parser."""

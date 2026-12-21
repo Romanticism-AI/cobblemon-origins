@@ -38,46 +38,62 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     private final Claim exact;
     private final Path canonicalFence;
     private final String consumptionSerial;
-    private final boolean laterMap,currentMap,nativeStartBound;
+    private final boolean laterMap,currentMap,commercialMap,nativeStartBound;
+    private final IcewashNaturalChallenge.Started commercialStart;
     private final SignedPopulationJournal site;
     private final SignedPopulationIdentityFence fleet;
     private final Thread worker=Thread.currentThread();
 
     private SignedPopulationBoundDefeat(Claim exact,Path fence,String consumptionSerial,
-            SignedPopulationJournal site,SignedPopulationIdentityFence fleet,boolean laterMap,boolean currentMap,boolean nativeStartBound){
-        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;this.laterMap=laterMap;this.currentMap=currentMap;this.nativeStartBound=nativeStartBound;
+            SignedPopulationJournal site,SignedPopulationIdentityFence fleet,boolean laterMap,boolean currentMap,boolean commercialMap,boolean nativeStartBound,IcewashNaturalChallenge.Started commercialStart){
+        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;this.laterMap=laterMap;this.currentMap=currentMap;this.commercialMap=commercialMap;this.nativeStartBound=nativeStartBound;this.commercialStart=commercialStart;
     }
     /** Call on the retained proof worker after separate approval. Failure never falls back to ordinary drop. */
     public static SignedPopulationBoundDefeat consumePrivate(Path siteFile,Claim exact,
             boolean privateProofRequested,boolean independentlyAttested)throws IOException{
-        return consume(siteFile,exact,privateProofRequested,independentlyAttested,false,false,false);
+        return consume(siteFile,exact,privateProofRequested,independentlyAttested,false,false,false,false,null);
     }
     public static SignedPopulationBoundDefeat consumeReviewedLaterMap(Path siteFile,Claim exact,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval)throws IOException{
         require(independentMapApproval,"independent composed map review required");
-        return consume(siteFile,exact,requested,independentlyAttested,true,false,false);
+        return consume(siteFile,exact,requested,independentlyAttested,true,false,false,false,null);
     }
     public static SignedPopulationBoundDefeat consumeReviewedCurrentMap(Path siteFile,Claim exact,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
         require(independentMapApproval&&independentSiteApproval,"independent current map and site review required");
-        return consume(siteFile,exact,requested,independentlyAttested,false,true,false);
+        return consume(siteFile,exact,requested,independentlyAttested,false,true,false,false,null);
     }
     /** Real accepted stock native challenge handoff, never a caller-supplied Claim.
      * Call on the retained worker after the challenge's B/fleet holder releases.
      * No terminal victory or entitlement inferred from a start. */
     static SignedPopulationBoundDefeat consumeReviewedCurrentMapFromStart(Path siteFile,IcewashNaturalChallenge.Started start,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
-        require(independentMapApproval&&independentSiteApproval&&start!=null&&start.currentMap(),
+        require(independentMapApproval&&independentSiteApproval&&start!=null&&start.currentMap()&&!start.commercialMap(),
             "exact current map and real native start review required");
         Claim claim=start.currentDefeatClaim();
         require(claim!=null,"current native start was not actually delivered");
-        return consume(siteFile,claim,requested,independentlyAttested,false,true,true);
+        return consume(siteFile,claim,requested,independentlyAttested,false,true,false,true,null);
+    }
+    /** Scratch marker only; native V5 observer refuses this deliberately unbound path. */
+    static SignedPopulationBoundDefeat consumeReviewedCommercialMapScratch(Path siteFile,Claim exact,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        require(independentMapApproval&&independentSiteApproval,"independent commercial map and site review required");
+        return consume(siteFile,exact,requested,independentlyAttested,false,false,true,false,null);
+    }
+    /** Genuine delivered V5 accepted native start and the very same native battle object. */
+    static SignedPopulationBoundDefeat consumeReviewedCommercialMapFromStart(Path siteFile,IcewashNaturalChallenge.Started start,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        require(independentMapApproval&&independentSiteApproval&&start!=null&&start.commercialMap()&&!start.currentMap()&&!start.laterMap(),
+            "exact commercial map and real native start review required");
+        Claim claim=start.commercialDefeatClaim();
+        require(claim!=null,"commercial native start was not actually delivered");
+        return consume(siteFile,claim,requested,independentlyAttested,false,false,true,true,start);
     }
     private static SignedPopulationBoundDefeat consume(Path siteFile,Claim exact,boolean privateProofRequested,
-            boolean independentlyAttested,boolean laterMap,boolean currentMap,boolean nativeStartBound)throws IOException{
+            boolean independentlyAttested,boolean laterMap,boolean currentMap,boolean commercialMap,boolean nativeStartBound,IcewashNaturalChallenge.Started commercialStart)throws IOException{
         require(privateProofRequested&&independentlyAttested&&exact!=null&&exact.valid(),"exact signed defeat review required");
         var path=location(siteFile);
-        var key=new Key(exact.deployment(),exact.retainedWorld(),ICEWASH_F008,laterMap,false,currentMap);
+        var key=new Key(exact.deployment(),exact.retainedWorld(),ICEWASH_F008,laterMap,false,currentMap,commercialMap);
         var scope=SignedPopulationIdentityFence.scope(path,key);
         var spent=path.resolveSibling(CONSUMPTION);
         require(!path.equals(spent),"not the signed population journal");
@@ -92,10 +108,11 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 &&o.entity().equals(exact.entity())&&o.pokemon().equals(exact.pokemon())&&f.matches(ICEWASH_F008,o),
                 "signed defeat requires exact bound site and fleet original");
             j.validateRetained();f.stable();
-            String body=(currentMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V4 ":laterMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V2 ":"ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 ")+key.deployment()+" "+key.retainedWorld()
+            String body=(commercialMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V5 ":currentMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V4 ":laterMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V2 ":"ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 ")+key.deployment()+" "+key.retainedWorld()
                     +" "+key.site().id+" "+exact.entity()+" "+exact.pokemon()+" "+exact.boundSavedTick()
                     +" "+exact.encounter()+" "+exact.participant()+" "+exact.battle();
             if(laterMap)body+=" "+SignedPopulationLateMap.ARCHIVE+" "+SignedPopulationLateMap.localPin(ICEWASH_F008);
+            if(commercialMap)body+=" "+SignedPopulationCommercialMap.ARCHIVE+" "+SignedPopulationCommercialMap.localPin(ICEWASH_F008);
             if(currentMap)body+=" "+SignedPopulationCurrentMap.ARCHIVE+" "+SignedPopulationCurrentMap.localPin(ICEWASH_F008);
             try(var file=FileChannel.open(spent,Set.of(CREATE_NEW,WRITE,NOFOLLOW),
                             PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
@@ -104,7 +121,7 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 parent.force(true);
             }
             j.validateRetained();f.stable();
-            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f,laterMap,currentMap,nativeStartBound);
+            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f,laterMap,currentMap,commercialMap,nativeStartBound,commercialStart);
             keep=true;
             return out;
         }finally{
@@ -117,10 +134,12 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     }
     public String consumptionSerial(){return consumptionSerial;}
     public boolean laterMap(){return laterMap;}
+    public boolean commercialMap(){return commercialMap;}
+    public boolean commercialNativeBattleMatches(Object battle){return commercialMap&&nativeStartBound&&commercialStart!=null&&commercialStart.sameCommercialNativeBattle(battle);}
     public boolean currentMap(){return currentMap;}
     public boolean nativeStartBound(){return nativeStartBound;}
-    public String composedArchive(){return currentMap?SignedPopulationCurrentMap.ARCHIVE:laterMap?SignedPopulationLateMap.ARCHIVE:null;}
-    public String composedLocalPin(){return currentMap?SignedPopulationCurrentMap.localPin(ICEWASH_F008):laterMap?SignedPopulationLateMap.localPin(ICEWASH_F008):null;}
+    public String composedArchive(){return commercialMap?SignedPopulationCommercialMap.ARCHIVE:currentMap?SignedPopulationCurrentMap.ARCHIVE:laterMap?SignedPopulationLateMap.ARCHIVE:null;}
+    public String composedLocalPin(){return commercialMap?SignedPopulationCommercialMap.localPin(ICEWASH_F008):currentMap?SignedPopulationCurrentMap.localPin(ICEWASH_F008):laterMap?SignedPopulationLateMap.localPin(ICEWASH_F008):null;}
     public Claim claim(){return exact;}
     public boolean scopeIs(UUID deployment,UUID world,Path canonical){
         return state.get()!=State.CLOSED&&exact.deployment().equals(deployment)

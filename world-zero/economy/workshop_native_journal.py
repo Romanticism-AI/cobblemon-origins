@@ -37,7 +37,7 @@ def receipt_doc(d):
 def credit_doc(d):
     if d is None:return None
     p=d['earned'];profile=Profile(**{**p,'position':tuple(p['position']),'work_receipts':tuple(p['work_receipts'])})
-    return w.CommercialCredit(receipt_doc(d['issuer']),receipt_doc(d['smelt']),profile,d['native_custody_sha'],d['native_same_file_verified'],d.get('geometry'),d.get('region'),d.get('qualification_pack'),d.get('commercial_pack'))
+    return w.CommercialCredit(receipt_doc(d['issuer']),receipt_doc(d['smelt']),profile,d['native_custody_sha'],d['native_same_file_verified'],d.get('geometry'),d.get('region'),d.get('qualification_pack'),d.get('commercial_pack'),d.get('issuer_native_payload'),d.get('smelt_native_payload'))
 def eligibility_doc(d,request):return w.Eligibility(**{**d,'request':request,'credit':credit_doc(d['credit'])})
 def stable_payload(p,e):return json.dumps({'plan':asdict(p),'eligibility':asdict(e)},sort_keys=True,separators=(',',':'))
 def decode_plan(book,raw):

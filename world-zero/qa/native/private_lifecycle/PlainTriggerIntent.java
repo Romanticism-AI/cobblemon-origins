@@ -43,19 +43,20 @@ final class PlainTriggerIntent {
     /** Native instance identities, not exported by the literal input witness. */
     static final class Lineage {
         private final Dispatch dispatch;
-        private boolean claimed;
+        private boolean claimed,retired;
         private Lineage(Dispatch dispatch) { this.dispatch=dispatch; }
-        boolean context(Object server,Object world,Object actor,Object handler) {
-            return dispatch.server==server && dispatch.world==world && dispatch.actor==actor && dispatch.handler==handler;
+        synchronized boolean context(Object server,Object world,Object actor,Object handler) {
+            return !retired&&dispatch.server==server && dispatch.world==world && dispatch.actor==actor && dispatch.handler==handler;
         }
-        boolean frame(Object executor,Object packet,long worldTime) {
-            return dispatch.executor==executor && dispatch.packet==packet && dispatch.worldTime==worldTime;
+        synchronized boolean frame(Object executor,Object packet,long worldTime) {
+            return !retired&&dispatch.executor==executor && dispatch.packet==packet && dispatch.worldTime==worldTime;
         }
         synchronized boolean claimOnce() {
-            if(claimed) return false;
+            if(claimed||retired) return false;
             claimed=true;
             return true;
         }
+        synchronized void retire(){retired=true;}
         @Override public String toString() { return "[private command lineage]"; }
     }
     record Intent(Session session,int elapsedTick,Scope scope,Action action,Lineage lineage) {

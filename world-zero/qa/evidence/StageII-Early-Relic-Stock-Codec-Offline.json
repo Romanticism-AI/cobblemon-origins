@@ -1,0 +1,32 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "serverStarted": false,
+  "clientStarted": false,
+  "mountAuthorized": false,
+  "visualOrSlotApprovalClaimed": false,
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "verifiedReusableLibraries": 30,
+  "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+  "parsedModels": 3,
+  "parsedElements": 88,
+  "invalidAngleAndExtentRefusals": 6,
+  "items": [
+    {
+      "modelSHA256": "9d8a36adfec592c5311b0732eb314d458d3aaf8c358e94b9bbc017db74a1cf3f",
+      "parsedElements": 30,
+      "receipt": "Official 1.21.1 client model parser: 30 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "dc79809ecf61b126ec6d5e0f06f2ced5ec5dcdc3689d0b75ced1b0bd8a11d35b",
+      "parsedElements": 36,
+      "receipt": "Official 1.21.1 client model parser: 36 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "bc15abce27994c31db1dc6d3ebf0654177d9bb248e57f7e66bb488d79a9c0814",
+      "parsedElements": 22,
+      "receipt": "Official 1.21.1 client model parser: 22 elements, angle and extent negatives; no GPU or client opened"
+    }
+  ]
+}

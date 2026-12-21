@@ -114,7 +114,7 @@ final class IceglassAdmission {
         }else if(!near(p,-1676.5,117,-1653.5)||!(geometry.equals(CURRENT_GEOMETRY)?currentShelf(w):block(w,-1677,117,-1655,"blast_furnace")))return null;
         var seat=host.authenticatedSeat(w,p,geometry,region,pack,site);
         if(seat==null||!p.method_5667().equals(seat.owner())||!IceglassNativeRead.uuid(seat.session())||!IceglassNativeRead.uuid(seat.world())
-                ||seat.tick()!=w.method_8510()||seat.tick()<0||seat.tick()>Long.MAX_VALUE-40||seat.revision()<0||!host.siteVerified(w,p,seat,site))return null;
+                ||!geometry.equals(seat.geometry())||seat.tick()!=w.method_8510()||seat.tick()<0||seat.tick()>Long.MAX_VALUE-40||seat.revision()<0||!host.siteVerified(w,p,seat,site))return null;
         if(geometry.equals(CURRENT_GEOMETRY)&&!host.qualificationVerified(w,p,seat,CURRENT_QUALIFICATION))return null;
         return seat;
     }

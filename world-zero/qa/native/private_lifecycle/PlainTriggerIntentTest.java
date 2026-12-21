@@ -61,6 +61,13 @@ final class PlainTriggerIntentTest {
         need(p.accept(Action.ARRIVAL_MENU,TICK,a,a).isEmpty(),"older tick replay allowed");
         need(FabricPlainTriggerIntent.candidateOnly(false,null,null,null).inspect(null,null,TICK,ARCHIVE).isEmpty(),
             "default OFF read any prerequisites");
+        var bounded=p.accept(Action.CLASS_MAGE,TICK+2,frame(new Object(),COURT,TICK+2),frame(new Object(),COURT,TICK+2));
+        need(bounded.isEmpty(),"different callback packets accepted");
+        var fresh=frame(new Object(),COURT,TICK+2);
+        var intent=p.accept(Action.CLASS_MAGE,TICK+2,fresh,fresh).orElseThrow();
+        need(intent.lineage().context(SERVER,WORLD,ACTOR,HANDLER)&&intent.lineage().frame(EXEC,fresh.packet(),TIME),"fresh lineage unavailable");
+        intent.lineage().retire();
+        need(!intent.lineage().claimOnce()&&!intent.lineage().context(SERVER,WORLD,ACTOR,HANDLER)&&!intent.lineage().frame(EXEC,fresh.packet(),TIME),"original callback lineage escaped");
         System.out.println("PASS: exact 11 commands, crafted/extraneous text refused, private native frame and 11 binding mutations, scope, duplicate, capacity and stale tick controls; no command or result");
     }
 }

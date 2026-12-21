@@ -40,6 +40,15 @@ final class RushwaterContactWindowTest {
         need(RushwaterNativeMelee.mapPins(true,"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7","276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318"));
         need(!RushwaterNativeMelee.mapPins(false,"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7","276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318"));
         need(!RushwaterNativeMelee.mapPins(true,"7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95","e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"));
+        String commercial="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
+        String current="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
+        String region="276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318";
+        need(RushwaterNativeMelee.mapPins(false,true,commercial,region));
+        need(!RushwaterNativeMelee.mapPins(true,true,commercial,region));
+        need(!RushwaterNativeMelee.mapPins(false,true,current,region));
+        need(!RushwaterNativeMelee.mapPins(true,false,commercial,region));
+        need(RushwaterNativeMelee.armCommercial(true,null,null,null,null,null)==null);
+        need(!((RushwaterNativeMelee.PrivateHost)(a,b,c,d,e)->null).approvedCommercialMap(null,null,null,null,null,0));
         System.out.println(passed+" contact bounds, interrupted or replayed tick, cooldown, ceiling and typed refusal assertions passed");
     }
 }

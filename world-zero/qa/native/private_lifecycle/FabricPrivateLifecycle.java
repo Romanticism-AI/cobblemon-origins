@@ -190,11 +190,29 @@ final class FabricPrivateLifecycle {
             ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
             ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1"))
             throw new IOException("unverified late commercial private combat deployment");
-        BooleanSupplier custody=()->LateCommercialRehearsalAdmission.verified(custodyAuthority,instance,run,savedWorld,instance.method_3780());
+        if(!(custodyAuthority instanceof LateCommercialOperatorAuthority operator)||!operator.matches(testRoster,run,savedWorld))
+            throw new IOException("separately provisioned exact signed operator/roster custody required");
+        BooleanSupplier custody=()->LateCommercialRehearsalAdmission.verifiedLive(custodyAuthority,instance,run,savedWorld,instance.method_3780());
         if(!custody.getAsBoolean())throw new IOException("late commercial independent deployment custody missing");
         var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,
             LateCommercialRehearsalAdmission.LEVEL,LateCommercialRehearsalAdmission.GEOMETRY);
         return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
+    }
+    /** Exact late commercial native plain-command witness, no registration or command cancellation; same combat lifecycle proof. */
+    static NativePlainExecutorWitness latePlainExecutorOnly(boolean armed,MinecraftServer instance,
+            LateNativeLifecycleRegistration.Registered registered,origins.partybond.root.CurrentLifecycleCombatAdmissionBridge combat,
+            NativePlainExecutorWitness.ScopeAuthority scopes,NativePlainExecutorWitness.Observer observer) throws IOException {
+        if(!armed)return NativePlainExecutorWitness.candidateOnly(false,null,null,null,null,null,null);
+        var evidence=registered==null?null:registered.evidence();
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!proof.boundTo(instance)
+            ||!LateCommercialRehearsalAdmission.GEOMETRY.equals(proof.owner.geometry)
+            ||!LateCommercialRehearsalAdmission.LEVEL.equals(proof.owner.levelName)
+            ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean()
+            ||registered==null||!registered.current(instance,evidence,instance.method_3780())
+            ||combat==null||!combat.latePlainBound(instance,evidence)||scopes==null||observer==null)
+            throw new IOException("unverified registered late commercial plain executor lifecycle");
+        var profile=FabricArrivalClassSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission);
+        return NativePlainExecutorWitness.candidateOnly(true,instance,registered,combat,profile,scopes,observer);
     }
     static GuardianSelectionLease lateGuardianSelectionOnly(boolean armed,MinecraftServer instance,
             CombatLifecycleEvidence evidence,GuardianSelectionLease.Authority authority) throws IOException {

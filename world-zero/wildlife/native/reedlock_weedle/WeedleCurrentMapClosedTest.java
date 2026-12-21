@@ -9,6 +9,12 @@ public final class WeedleCurrentMapClosedTest{
             ||WeedleThreadHabitat.finalPins(WeedleThreadHabitat.CURRENT_ARCHIVE,WeedleThreadHabitat.REGION)
             ||WeedleThreadHabitat.pins(WeedleThreadHabitat.CURRENT_ARCHIVE,WeedleThreadHabitat.REGION))
             throw new AssertionError("current map not separately isolated");
-        System.out.println("Weedle V4 managed map and independent current host default deny verified; OFF");
+        if(ReedlockNativeWeedleThread.armCommercial(true,null,null,null,null,null,null)!=null
+            ||host.approvedCommercialWeedle(null,null,null,null,null,null,0)
+            ||!WeedleThreadHabitat.commercialPins(WeedleThreadHabitat.COMMERCIAL_ARCHIVE,WeedleThreadHabitat.REGION)
+            ||WeedleThreadHabitat.commercialPins(WeedleThreadHabitat.CURRENT_ARCHIVE,WeedleThreadHabitat.REGION)
+            ||WeedleThreadHabitat.currentPins(WeedleThreadHabitat.COMMERCIAL_ARCHIVE,WeedleThreadHabitat.REGION))
+            throw new AssertionError("commercial map not separately isolated");
+        System.out.println("Weedle V4/V5 managed maps and independent current host default deny verified; OFF");
     }
 }

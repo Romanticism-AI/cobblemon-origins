@@ -64,6 +64,14 @@ final class IceglassFabricReceiptTest {
             var verified=new java.util.concurrent.atomic.AtomicReference<IceglassNativeMutation.DurableProof>();
             var worker=new Thread(()->verified.set(resolved.verifyOffThread(ticket)));worker.start();worker.join();
             need(IceglassNativeMutation.matches(plan,verified.get()));
+            var currentSeat=new IceglassNativeRead.Seat(seat.owner(),seat.session(),seat.world(),seat.tick(),seat.revision(),IceglassAdmission.CURRENT_GEOMETRY);
+            var currentPlan=new IceglassNativeMutation.Plan(plan.nonce(),currentSeat,plan.selected(),plan.beforeSha(),plan.afterSha(),plan.before(),plan.after());
+            need(IceglassFabricReceipt.readback(dir,currentPlan,type,reg)==null); // exact historical marker cannot settle current scope
+            var currentSealed=IceglassFabricReceipt.fixtureRoot(root,IceglassFabricReceipt.mark(currentPlan),type,reg);
+            try(var out=Files.newOutputStream(file)){class_2507.method_10634(currentSealed,out);}
+            need(IceglassNativeMutation.matches(currentPlan,IceglassFabricReceipt.readback(dir,currentPlan,type,reg)));
+            need(IceglassFabricReceipt.readback(dir,plan,type,reg)==null); // current marker cannot masquerade as historical
+
         }finally{Files.deleteIfExists(file);Files.deleteIfExists(dir);Files.deleteIfExists(tmp);}
         System.out.println("Iceglass Fabric receipt and exact native player-file forced readback passed");
     }

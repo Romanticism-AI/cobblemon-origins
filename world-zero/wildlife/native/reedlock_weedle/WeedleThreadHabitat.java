@@ -4,6 +4,7 @@ import java.util.List;
 /** Exact composed southern floodgate bank. This is geometry, not admission. */
 final class WeedleThreadHabitat {
     static final String ARCHIVE="24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9";
+    static final String COMMERCIAL_ARCHIVE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
     static final String CURRENT_ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
     static final String FINAL_ARCHIVE="860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06";
     static final String REGION="082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf";
@@ -49,6 +50,7 @@ final class WeedleThreadHabitat {
         new Cell(1247,64,478));
     private WeedleThreadHabitat(){}
     static boolean pins(String archive,String region){return ARCHIVE.equals(archive)&&REGION.equals(region);}
+    static boolean commercialPins(String archive,String region){return COMMERCIAL_ARCHIVE.equals(archive)&&REGION.equals(region);}
     static boolean currentPins(String archive,String region){return CURRENT_ARCHIVE.equals(archive)&&REGION.equals(region);}
     static boolean finalPins(String archive,String region){return FINAL_ARCHIVE.equals(archive)&&REGION.equals(region);}
     static boolean standing(double x,double y,double z,int a,int b,int c){

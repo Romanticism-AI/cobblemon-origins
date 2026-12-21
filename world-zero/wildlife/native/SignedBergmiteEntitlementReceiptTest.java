@@ -14,6 +14,10 @@ public final class SignedBergmiteEntitlementReceiptTest {
         }catch(IllegalStateException expected){
             if(!expected.getMessage().startsWith("Missing real native entitlement proof"))throw expected;
         }
+        try{
+            SignedBergmiteEntitlementReceipt.sealCommercialMapPrivate(null,event->null,key);
+            throw new AssertionError("V5 missing native start/terminal proof");
+        }catch(IllegalStateException expected){/* default deny */}
         System.out.println("Opaque native Bergmite signer refused caller data without an actual receipt; no event or item.");
     }
 }

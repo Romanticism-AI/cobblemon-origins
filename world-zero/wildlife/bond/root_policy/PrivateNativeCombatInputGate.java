@@ -116,6 +116,44 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler machopCombat(MinecraftServer s,class_3218 w,class_3222 a,NativeMachopFocusKick c,NativeMachopFocusKick.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F046 direct Focus/Kick/Breaker");
+        var skill=switch(ability){case FOCUS->Skill.MACHOP_FOCUS;case KICK->Skill.MACHOP_LOW_KICK;case BREAKER->Skill.GUARDBREAKER;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeMachopFocusKick.Step.AIM:NativeMachopFocusKick.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeMachopFocusKick.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeMachopFocusKick.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeMachopFocusKick.State.CLOSED_POLICY&&ability==NativeMachopFocusKick.Skill.BREAKER)return Effect.CLOSED_POLICY;
+            if(p==Phase.FINISH&&(r.state()==NativeMachopFocusKick.State.FOCUSED||r.state()==NativeMachopFocusKick.State.MISS))return Effect.CONSUMED;
+            return r.state()==NativeMachopFocusKick.State.OFF||r.state()==NativeMachopFocusKick.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler lotadLily(MinecraftServer s,class_3218 w,class_3222 a,NativeLotadLilyReturn c,NativeLotadLilyReturn.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F045 direct Lily/Rill/Return");
+        var skill=switch(ability){case LILY->Skill.LILY_FLOAT;case RILL->Skill.LEAF_RILL;case RETURN->Skill.POND_RETURN;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeLotadLilyReturn.Step.AIM:NativeLotadLilyReturn.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeLotadLilyReturn.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeLotadLilyReturn.State.HEALED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeLotadLilyReturn.State.CLOSED_POLICY&&ability==NativeLotadLilyReturn.Skill.RILL)return Effect.CLOSED_POLICY;
+            if(p==Phase.FINISH&&(r.state()==NativeLotadLilyReturn.State.ARMED||r.state()==NativeLotadLilyReturn.State.EMPTY))return Effect.CONSUMED;
+            return r.state()==NativeLotadLilyReturn.State.OFF||r.state()==NativeLotadLilyReturn.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler joltikThread(MinecraftServer s,class_3218 w,class_3222 a,NativeJoltikClingThread c,NativeJoltikClingThread.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F044 actual thread");
+        var skill=ability==NativeJoltikClingThread.Skill.THREAD?Skill.CLING_THREAD:Skill.VOLT_TAP;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeJoltikClingThread.Step.AIM:NativeJoltikClingThread.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeJoltikClingThread.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeJoltikClingThread.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&(r.state()==NativeJoltikClingThread.State.ANCHORED||r.state()==NativeJoltikClingThread.State.MISS))return Effect.CONSUMED;
+            return r.state()==NativeJoltikClingThread.State.OFF||r.state()==NativeJoltikClingThread.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler gastlyFog(MinecraftServer s,class_3218 w,class_3222 a,NativeGastlyFogLens c,NativeGastlyFogLens.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F043 actual Fog Lens path");
         var skill=switch(ability){case LENS->Skill.FOG_LENS;case SHADE->Skill.GASTLY_NIGHT_SHADE;case FOLD->Skill.FOGFOLD;};

@@ -30,6 +30,9 @@ CANDIDATES={
  'split-weir-final-v1':'3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4',
  'leegrass-detail-v1':'b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2',
  'moltres-bagon-rise-v1':'0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b',
+ 'emberwell-flamebird-v1':'28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0',
+ 'stormbird-monument-v4':'57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e',
+ 'stormbird-monument-v3':'bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c',
  'stormbird-monument-v2':'c7c68739ad4b70f6a79351fd90c34db25945f5cdcfe34ede4e1cd555325afde9',
  'stormbird-monument-v1':'2d46b4490162bc4ec8d78fc9c58d42f4fc3673a9764edf89d9c9351282881c6a',
  'commercial-shelf-v1':'31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9',
@@ -59,8 +62,8 @@ CANDIDATES={
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }
-COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3','articuno-frozen-seep-v1','articuno-frozen-seep-v2','zapdos-training-terrace-v1','commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2'))
-COMMERCIAL_REVISIONS=frozenset(('commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2'))
+COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3','articuno-frozen-seep-v1','articuno-frozen-seep-v2','zapdos-training-terrace-v1','commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1'))
+COMMERCIAL_REVISIONS=frozenset(('commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1'))
 PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
 LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
 INTEGER=re.compile(r'-?\d+\Z')

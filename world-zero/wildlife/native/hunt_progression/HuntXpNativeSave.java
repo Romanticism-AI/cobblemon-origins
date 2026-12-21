@@ -1,0 +1,145 @@
+package origins.huntxp;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.IdentityHashMap;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.impl.attachment.AttachmentSerializingImpl;
+import net.minecraft.class_2487;
+import net.minecraft.class_2505;
+import net.minecraft.class_2507;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
+import net.minecraft.class_3324;
+import net.minecraft.class_7225;
+
+/** Persistent same-player XP marker and real native save boundary. No
+ * registered authority, activation, scoreboard mirror or native victory. */
+final class HuntXpNativeSave {
+    static final String ID="origins:hunt_xp_profile";
+    static final int LIMIT=8*1024*1024;
+    record Ticket(HuntXpPersistentProfile mark,Path playerdata,class_7225.class_7874 registry,Thread gameThread,class_2487 inventoryWitness){
+        Ticket{inventoryWitness=inventoryWitness.method_10553();}
+        @Override public class_2487 inventoryWitness(){return inventoryWitness.method_10553();}
+    }
+    record DurableProof(HuntXpPersistentProfile mark,String playerFileSha){}
+    // Inventory witness must come from independently captured exact native NBT.
+    // Use a typed actor parameter, never a client-supplied inventory.
+    interface NativeHost{
+        boolean exactNativeVictoryAndFrozenProfile(class_3218 world,class_3222 player,HuntXpPersistentProfile before,HuntXpPersistentProfile after);
+        boolean freshFirstServiceEnrollment(class_3218 world,class_3222 player,HuntXpPersistentProfile after);
+        Path playerdata(class_3218 world);
+        class_2487 exactNativeInventoryWitness(class_3218 world,class_3222 player);
+        boolean stillFrozen(Ticket ticket);
+    }
+    private final NativeHost host;
+    private final AttachmentType<HuntXpPersistentProfile> type;
+    private final Method save;
+    private HuntXpNativeSave(NativeHost h,AttachmentType<HuntXpPersistentProfile> t,Method s){host=h;type=t;save=s;}
+    static boolean descriptor(AttachmentType<HuntXpPersistentProfile> t){
+        return t!=null&&t.identifier().toString().equals(ID)&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==HuntXpPersistentProfile.CODEC;
+    }
+    static HuntXpNativeSave candidateOnly(boolean enabled,NativeHost h,AttachmentType<HuntXpPersistentProfile> t)throws ReflectiveOperationException{
+        if(!enabled)return new HuntXpNativeSave(null,null,null);
+        if(h==null||!descriptor(t))throw new IllegalArgumentException("exact independent native receipt authority required");
+        var method=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);
+        if(method.getReturnType()!=Void.TYPE||!method.trySetAccessible())throw new IllegalStateException("native player save ABI drift");
+        return new HuntXpNativeSave(h,t,method);
+    }
+    static HuntXpPersistentProfile extract(class_2487 root,AttachmentType<HuntXpPersistentProfile> t,class_7225.class_7874 reg){
+        if(root==null||!descriptor(t)||reg==null||!root.method_10573("fabric:attachments",10))return null;
+        var holder=root.method_10562("fabric:attachments");if(!holder.method_10573(ID,10))return null;
+        var only=new class_2487();only.method_10566(ID,holder.method_10580(ID));var isolated=new class_2487();isolated.method_10566("fabric:attachments",only);
+        var decoded=AttachmentSerializingImpl.deserializeAttachmentData(isolated,reg);
+        Object value=decoded==null?null:decoded.get(t);
+        return value instanceof HuntXpPersistentProfile p&&p.valid()?p:null;
+    }
+    static class_2487 fixtureRoot(class_2487 root,HuntXpPersistentProfile mark,AttachmentType<HuntXpPersistentProfile> t,class_7225.class_7874 reg){
+        if(!descriptor(t)||mark==null||!mark.valid())throw new IllegalArgumentException("fixture mark");
+        var map=new IdentityHashMap<AttachmentType<?>,Object>();map.put(t,mark);
+        var encoded=new class_2487();AttachmentSerializingImpl.serializeAttachmentData(encoded,reg,map);
+        var holder=encoded.method_10562("fabric:attachments");if(!holder.method_10573(ID,10))throw new IllegalArgumentException("serializer skipped profile");
+        var copy=root.method_10553();var retained=copy.method_10562("fabric:attachments");
+        retained.method_10566(ID,holder.method_10580(ID));copy.method_10566("fabric:attachments",retained);
+        if(!mark.equals(extract(copy,t,reg)))throw new IllegalArgumentException("profile roundtrip");
+        return copy;
+    }
+    static boolean ownAndInventory(class_2487 root,HuntXpPersistentProfile mark,class_2487 witness){
+        return root!=null&&witness!=null&&root.method_10573("DataVersion",3)&&root.method_10550("DataVersion")==3955
+            &&root.method_25928("UUID")&&root.method_25926("UUID").equals(mark.owner())
+            &&root.method_10573("Inventory",9)&&witness.method_10573("Inventory",9)
+            &&root.method_10580("Inventory").equals(witness.method_10580("Inventory"))
+            &&root.method_10573("SelectedItemSlot",3)&&witness.method_10573("SelectedItemSlot",3)
+            &&root.method_10550("SelectedItemSlot")==witness.method_10550("SelectedItemSlot");
+    }
+    static boolean next(HuntXpPersistentProfile before,HuntXpPersistentProfile after){
+        if(after==null||!after.valid())return false;
+        if(before==null)return after.revision()==1&&after.previousXp()==3&&after.previousLevel()==3;
+        return before.valid()&&before.owner().equals(after.owner())&&before.world().equals(after.world())
+            &&before.realm()==after.realm()&&before.role()==after.role()&&before.revision()+1==after.revision()
+            &&before.xp()==after.previousXp()&&before.level()==after.previousLevel()
+            &&after.previousPoints()<=before.points()&&after.milestones()>=before.milestones()
+            &&!before.nonce().equals(after.nonce())&&!before.battle().equals(after.battle())&&!before.specimen().equals(after.specimen());
+    }
+    private static boolean safe(Path p)throws IOException{
+        return p!=null&&p.isAbsolute()&&p.equals(p.normalize())&&p.getFileName().toString().equals("playerdata")
+            &&p.toRealPath().equals(p)&&Files.isDirectory(p,LinkOption.NOFOLLOW_LINKS);
+    }
+    static DurableProof readback(Path directory,HuntXpPersistentProfile expected,class_2487 witness,
+            AttachmentType<HuntXpPersistentProfile> t,class_7225.class_7874 reg)throws Exception{
+        if(!safe(directory)||expected==null||!expected.valid()||!descriptor(t))return null;
+        Path p=directory.resolve(expected.owner()+".dat");
+        if(!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)||!p.toRealPath().equals(p)
+                ||!Integer.valueOf(1).equals(Files.getAttribute(p,"unix:nlink",LinkOption.NOFOLLOW_LINKS)))return null;
+        var pre=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+        if(pre.fileKey()==null||pre.size()<1||pre.size()>LIMIT)return null;
+        byte[] raw;
+        try(var ch=FileChannel.open(p,StandardOpenOption.READ,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){
+            ch.force(true);if(ch.size()!=pre.size())return null;var b=ByteBuffer.allocate((int)pre.size());
+            while(b.hasRemaining())if(ch.read(b)<0)return null;
+            if(ch.size()!=pre.size())return null;raw=b.array();
+        }
+        try(var dir=FileChannel.open(directory,StandardOpenOption.READ)){dir.force(true);}
+        var post=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+        if(!pre.fileKey().equals(post.fileKey())||pre.size()!=post.size()||!pre.lastModifiedTime().equals(post.lastModifiedTime())
+            ||!java.util.Arrays.equals(raw,Files.readAllBytes(p)))return null;
+        var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(LIMIT));
+        if(!ownAndInventory(root,expected,witness)||!expected.equals(extract(root,t,reg)))return null;
+        return new DurableProof(expected,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)));
+    }
+    /** Native write only under independently frozen and authenticated profile,
+     * no XP scoreboard change, no automatic retry of uncertain outcomes. */
+    Ticket beginNativeSave(class_3218 world,class_3222 player,HuntXpPersistentProfile expected)throws Exception{
+        if(host==null||world==null||player==null||expected==null||!player.method_5667().equals(expected.owner()))return null;
+        var server=world.method_8503();
+        if(!server.method_18854()||!server.method_3828()||!server.method_43500()||server.method_3724()||player.method_37908()!=world
+            ||server.method_3760().method_14602(player.method_5667())!=player||!player.method_5805())return null;
+        var actor=(AttachmentTarget)player;var before=actor.getAttached(type);
+        if(!next(before,expected)||before==null&&!host.freshFirstServiceEnrollment(world,player,expected)
+            ||!host.exactNativeVictoryAndFrozenProfile(world,player,before,expected))return null;
+        Path dir=host.playerdata(world);var witness=host.exactNativeInventoryWitness(world,player);
+        if(!safe(dir)||witness==null||!witness.method_10573("Inventory",9)||!witness.method_10573("SelectedItemSlot",3))return null;
+        var ticket=new Ticket(expected,dir,world.method_30349(),Thread.currentThread(),witness.method_10553());
+        if(!host.stillFrozen(ticket))return null;
+        actor.setAttached(type,expected);
+        if(!expected.equals(actor.getAttached(type))||!host.stillFrozen(ticket))throw new IllegalStateException("uncertain XP attachment write; keep held");
+        save.invoke(server.method_3760(),player);
+        return ticket;
+    }
+    DurableProof verifyOffThread(Ticket ticket)throws Exception{
+        if(host==null||ticket==null||Thread.currentThread()==ticket.gameThread||!host.stillFrozen(ticket))return null;
+        var p=readback(ticket.playerdata,ticket.mark,ticket.inventoryWitness,type,ticket.registry);
+        return host.stillFrozen(ticket)?p:null;
+    }
+}

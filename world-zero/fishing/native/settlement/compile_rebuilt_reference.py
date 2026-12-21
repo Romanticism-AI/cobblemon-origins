@@ -310,6 +310,35 @@ public final class PrivateRogueSidestepTrigger {
     return {'rogueTriggerPrivateOfflineTransforms':results,'rogueTransformDescriptorStubOnly':True,
             'rogueTriggerMixinMounted':False,'rogueTriggerMixinLiveTransformed':False}
 
+def plain_executor_transform_review(root,bonds,out,test_cp,java):
+    src=HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'staging'/'plain-executor'
+    config='origins.plain-executor.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('id')!='origins_plain_executor_private_review' or desc.get('environment')!='server' or desc.get('mixins')!=[config] or 'entrypoints' in desc:
+        raise ValueError('Unexpected plain executor staging metadata; no entrypoint or activation')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.qa.lifecycle.mixin','compatibilityLevel':'JAVA_21','server':['PlainExecutorWitnessMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected exact plain executor Mixin config')
+    stage=root/'plain-executor-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    stub=stage/'NativePlainExecutorWitness.java'
+    stub.write_text("""package origins.qa.lifecycle;
+import net.minecraft.class_3244;
+import net.minecraft.class_7472;
+public final class NativePlainExecutorWitness { public static void observe(class_3244 h,class_7472 p){} }
+""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),
+        str(bonds/'root_policy'/'mixin'/'PlainExecutorWitnessMixin.java'),str(src/'PlainExecutorTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('exact','missing','duplicate','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.qa.lifecycle.PlainExecutorTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing exact plain executor transform '+mode)
+        receipts[mode]=lines[0]
+    return {'plainExecutorPrivateOfflineTransforms':receipts,'plainExecutorDescriptorStubOnly':True,
+            'plainExecutorNativeCallbackObserved':False,'plainExecutorMixinMounted':False}
+
 def aron_transform_review(root,bonds,out,test_cp,java):
     src=bonds/'root_policy'/'staging'/'aron';config='origins.aron-iron-brace.private.mixins.json'
     desc=json.loads((src/'fabric.mod.json').read_text())
@@ -428,6 +457,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'leegrass_pidgey').glob('*.java'))
             sources+=sorted((wildlife/'native'/'splitweir_rattata').glob('*.java'))
             sources+=sorted((wildlife/'native'/'quarry_charmander').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'commercial_habitats').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -1190,7 +1220,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest','SignedPopulationCurrentMapTest','SignedCurrentMapDefeatTest','SignedPopulationCommercialMapTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest','SignedPopulationCurrentMapTest','SignedCurrentMapDefeatTest','SignedPopulationCommercialMapTest','SignedCommercialMapDefeatTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1384,6 +1414,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['aronReservedGuardianChestOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.NativeReservedGuardianChestTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['aronIronBraceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAronIronBraceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(plain_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform['litwickWicklightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickWicklightTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['litwickNativeDisplayObserved']=False
             warrior_transform['raltsWardBankOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RaltsWardBankTest'],cwd=root,text=True,timeout=15).strip()
@@ -1433,6 +1464,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['privateAuthenticatedSessionLedgerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateAuthenticatedSessionLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateNativeAuthenticatedAdmissionClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeAuthenticatedAdmissionTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateNativeLifecycleMounted']=False
+            warrior_transform['nativePlainExecutorWitnessClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.NativePlainExecutorWitnessTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatBridgeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CurrentLifecycleCombatAdmissionBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
@@ -1450,6 +1482,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['regionalCombatAndGuardianClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricRegionalCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['regionalHuntProgressionSnapshotClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricHuntProgressionSnapshotTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['lateCommercialAdmissionClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateCommercialRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['lateNativePackInventoryClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateNativePackInventoryTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['lateOperatorAuthorityClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateCommercialOperatorAuthorityTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['lateNativeLifecycleRegistrationClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateNativeLifecycleRegistrationTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1591,6 +1627,29 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['machopNativeFocusKickClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeMachopFocusKickTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['machopCombatCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.MachopCombatCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            machop_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeMachopFocusKick'],text=True,timeout=15)
+            if machop_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in machop_writer:
+                raise ValueError('F046 exact single native damage / field receipt drift')
+            warrior_transform['machopGuardMutationProven']=False
+            warrior_transform['machopNativeCombatMounted']=False
+            warrior_transform['lotadNativeLilyClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLotadLilyReturnTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['lotadLilyCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.LotadLilyCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            lotad_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeLotadLilyReturn'],text=True,timeout=15)
+            if lotad_writer.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in lotad_writer:
+                raise ValueError('F045 exact capped native heal / receipt boundary drift')
+            warrior_transform['lotadLilyMounted']=False
+            warrior_transform['lotadAtomicSplitProven']=False
+            warrior_transform['joltikThreadNativeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeJoltikClingThreadTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['joltikThreadCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.JoltikThreadCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            joltik_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeJoltikClingThread'],text=True,timeout=15)
+            if joltik_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in joltik_writer or 'method_18799:' in joltik_writer:
+                raise ValueError('F044 exact single native field hit / no-force boundary drift')
+            warrior_transform['joltikThreadMounted']=False
             warrior_transform['gastlyNativeFogClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGastlyFogLensTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['gastlyCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.GastlyFogCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             gastly_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
