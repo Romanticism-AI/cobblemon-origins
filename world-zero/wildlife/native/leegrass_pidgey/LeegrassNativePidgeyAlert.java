@@ -41,6 +41,7 @@ import net.minecraft.class_7923;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
+import origins.population.signed.PidgeyBoundSpecimen;
 import static origins.leegrass.pidgey.PidgeyAlertWindow.*;
 
 /** Optional directional running-approach private alert / bounded ground retreat review, not flight, spawn or attack authority. */
@@ -69,8 +70,9 @@ final class LeegrassNativePidgeyAlert {
         Lease current(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,int tick);
         default boolean approvedPhysicalMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
         default boolean approvedCombinedMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
+        default boolean approvedRefugeRecovery(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
     }
-    private record Flight(class_11 path,int tick){}
+    private record Flight(class_11 path,int tick,boolean home){}
     private final MinecraftServer server;
     private final class_3218 world;
     private final class_3222 player;
@@ -81,29 +83,49 @@ final class LeegrassNativePidgeyAlert {
     private final PrivateCandidateHost host;
     private final Lease lease;
     private final MapScope mapScope;
+    private final PidgeyBoundSpecimen bound;
+    private final boolean recoveryOnly;
+    private boolean recoveryStarted;
     private final UUID account,body,pokemon;
     private final HuntControlSlots.Ticket slot;
     private final PidgeyAlertWindow window=new PidgeyAlertWindow();
+    private final PidgeyQuietReturn quietReturn=new PidgeyQuietReturn();
     private boolean checking,writing,cleaning;
     private volatile boolean closing;
     private Flight flight;
     private int lastMovementCheck=-1;
     private LeegrassNativePidgeyAlert(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Field f,
-            class_2535 c,PrivateCandidateHost h,Lease l,HuntControlSlots.Ticket control,MapScope mapScope){
-        server=s;world=w;player=a;pidgey=g;channel=f;transport=c;host=h;lease=l;slot=control;this.mapScope=mapScope;handler=a.field_13987;
+            class_2535 c,PrivateCandidateHost h,Lease l,HuntControlSlots.Ticket control,MapScope mapScope,PidgeyBoundSpecimen bound,boolean recoveryOnly){
+        server=s;world=w;player=a;pidgey=g;channel=f;transport=c;host=h;lease=l;slot=control;this.mapScope=mapScope;this.bound=bound;this.recoveryOnly=recoveryOnly;handler=a.field_13987;
         account=a.method_5667();body=g.method_5667();pokemon=l.original().getUuid();
     }
     static synchronized LeegrassNativePidgeyAlert arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
-        return arm(requested,s,w,a,g,h,MapScope.BASE);
+        return arm(requested,s,w,a,g,h,MapScope.BASE,null,false);
     }
     static synchronized LeegrassNativePidgeyAlert armPhysical(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
-        return arm(requested,s,w,a,g,h,MapScope.PHYSICAL);
+        return arm(requested,s,w,a,g,h,MapScope.PHYSICAL,null,false);
     }
     static synchronized LeegrassNativePidgeyAlert armCombined(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
-        return arm(requested,s,w,a,g,h,MapScope.COMBINED);
+        // Former proof-only entry cannot bypass the new durable combined holder.
+        return null;
+    }
+    static synchronized LeegrassNativePidgeyAlert armCombinedBound(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,PidgeyBoundSpecimen bound){
+        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,false);
+    }
+    /** Separate recovery-only admission after independently verified interruption.
+     * It cannot issue an alert, outbound path or new specimen. */
+    static synchronized LeegrassNativePidgeyAlert armCombinedRecovery(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,PidgeyBoundSpecimen bound){
+        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,true);
+    }
+    private static boolean custody(MapScope scope,PidgeyBoundSpecimen bound,class_3218 w,PokemonEntity g,Lease l){
+        if(scope!=MapScope.COMBINED)return bound==null;
+        return bound!=null&&bound.matches(l.deployment(),l.retainedWorld(),g.method_5667(),l.original().getUuid(),
+            l.archive(),l.region(),w.method_8510());
     }
     private static boolean mapApproval(MapScope scope,PrivateCandidateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
         return switch(scope){
@@ -113,25 +135,25 @@ final class LeegrassNativePidgeyAlert {
         };
     }
     private static LeegrassNativePidgeyAlert arm(boolean requested,MinecraftServer s,class_3218 w,
-            class_3222 a,PokemonEntity g,PrivateCandidateHost h,MapScope mapScope){
-        if(!requested||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,MapScope mapScope,PidgeyBoundSpecimen bound,boolean recoveryOnly){
+        if(!requested||mapScope==MapScope.COMBINED&&bound==null||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
-            if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,g)||!at(g,BED)||!terrain(w))return null;
+            if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,g)||!at(g,recoveryOnly?REFUGE:BED)||!terrain(w))return null;
             var f=class_8609.class.getDeclaredField("field_45013");
             if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
             var c=(class_2535)f.get(a.field_13987);
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();
             var l=h.current(s,w,a,g,now);
-            if(!valid(l,now,mapScope)||!mapApproval(mapScope,h,s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon())return null;
+            if(!valid(l,now,mapScope)||!custody(mapScope,bound,w,g,l)||!mapApproval(mapScope,h,s,w,a,g,l,now)||recoveryOnly&&!h.approvedRefugeRecovery(s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon())return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.LEEGRASS_PIDGEY,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,l.session(),g,l.original(),l.deployment(),a.method_5667(),g.method_5667(),l.original().getUuid()));
             if(control==null)return null;
-            var self=new LeegrassNativePidgeyAlert(s,w,a,g,f,c,h,l,control,mapScope);
+            var self=new LeegrassNativePidgeyAlert(s,w,a,g,f,c,h,l,control,mapScope,bound,recoveryOnly);
             boolean committed=false;
             try{
-                if(!self.current(now))return null;
+                if(!self.current(now)||recoveryOnly&&(!self.safe()||!self.farForReturn()||!self.idleAtRefuge()))return null;
                 if(hooks==Hooks.NEW){hooks=Hooks.POISONED;register();hooks=Hooks.BANK;}
                 committed=self.current(now)&&ACTIVE.compareAndSet(null,self);
                 if(committed)generation=l.serial();
@@ -160,13 +182,14 @@ final class LeegrassNativePidgeyAlert {
         return !closing&&server.method_3780()==t&&HuntControlSlots.current(slot)&&runtime(server,world)
             &&channel.get(handler)==transport&&securePlayer(server,world,player,handler,transport,lease.session())
             &&account.equals(player.method_5667())&&original(world,pidgey)&&lease.original()==pidgey.getPokemon()
-            &&body.equals(pidgey.method_5667())&&pokemon.equals(pidgey.getPokemon().getUuid())&&valid(lease,t,mapScope)&&terrain(world);
+            &&body.equals(pidgey.method_5667())&&pokemon.equals(pidgey.getPokemon().getUuid())&&valid(lease,t,mapScope)&&custody(mapScope,bound,world,pidgey,lease)&&terrain(world);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(checking||closing)return false;
         checking=true;
         try{return nativeBinding(t)&&lease.same(host.current(server,world,player,pidgey,t))
-            &&mapApproval(mapScope,host,server,world,player,pidgey,lease,t)&&nativeBinding(t);}
+            &&mapApproval(mapScope,host,server,world,player,pidgey,lease,t)
+            &&(!recoveryOnly||host.approvedRefugeRecovery(server,world,player,pidgey,lease,t))&&nativeBinding(t);}
         finally{checking=false;}
     }
     private static boolean runtime(MinecraftServer s,class_3218 w){
@@ -283,6 +306,17 @@ final class LeegrassNativePidgeyAlert {
         }
         return true;
     }
+    private boolean idleAtRefuge(){
+        var nav=pidgey.getNavigation();
+        return at(pidgey,REFUGE)&&nav.method_6357()&&nav.method_6345()==null&&nav.method_6355()==null&&pidgey.method_5968()==null;
+    }
+    private boolean farForReturn(){
+        for(var p:world.method_18456()){
+            if(p.method_5805()&&Math.abs(p.method_23318()-Y)<4
+                &&Math.hypot(p.method_23317()-755.5,p.method_23321()-405.5)<4.5)return false;
+        }
+        return true;
+    }
     private static class_9 node(Cell p){
         var n=new class_9(p.x(),Y,p.z());
         n.field_41=class_7.field_12;
@@ -307,6 +341,15 @@ final class LeegrassNativePidgeyAlert {
         HuntControlSlots.markClosing(slot);
         if(server.method_18854()&&!writing&&!cleaning&&stop()&&ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(slot);
     }
+    private void launch(net.minecraft.class_1408 nav,boolean home,int now){
+        var end=home?BED:REFUGE;
+        var route=home?List.of(node(REFUGE),node(MIDDLE),node(BED)):List.of(node(BED),node(MIDDLE),node(REFUGE));
+        var path=new class_11(new ArrayList<>(route),new class_2338(end.x(),Y,end.z()),true);
+        flight=new Flight(path,now,home);lastMovementCheck=now;
+        boolean launched=nav.method_6334(path,.65);
+        if(nav.method_6345()!=path){flight=null;close();}
+        else if(!launched)close();
+    }
     /** Explicit future approved callback; no auto initializer or new spawn. */
     void beforeWorldMovement(class_3218 actualWorld){
         if(actualWorld!=world||!server.method_18854())return;
@@ -322,7 +365,7 @@ final class LeegrassNativePidgeyAlert {
                 // Stop only our exact path, not a replaced stock path.
                 close();return;
             }
-            if(!contiguous||t-(long)own.tick()>20||!safe()||!contact()||!player.method_5624()){close();}
+            if(!contiguous||t-(long)own.tick()>20||!safe()||own.home()&&!farForReturn()){close();}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){close();}
     }
     void endWorldTick(class_3218 actualWorld){
@@ -333,11 +376,45 @@ final class LeegrassNativePidgeyAlert {
             if(!current(now)){close();return;}
             if(flight!=null){
                 var nav=pidgey.getNavigation();
-                if(at(pidgey,REFUGE)||nav.method_6345()!=flight.path()||nav.method_6357())close();
+                var own=flight;
+                if(at(pidgey,own.home()?BED:REFUGE)){
+                    if(own.home()){close();return;}
+                    // A foreign path is never taken over, even if the bird
+                    // happened to reach the refuge. A normal completed/idle
+                    // owned path may begin the quiet window.
+                    if(nav.method_6345()!=own.path()&&(nav.method_6345()!=null||!nav.method_6357()||nav.method_6355()!=null)){
+                        close();return;
+                    }
+                    if(!safe()||!stop()||!quietReturn.begin(now)){close();return;}
+                    return;
+                }
+                if(nav.method_6345()!=own.path()||nav.method_6357())close();
                 return;
             }
             var nav=pidgey.getNavigation();
             if(!nav.method_6357()||nav.method_6345()!=null||nav.method_6355()!=null||pidgey.method_5968()!=null){close();return;}
+            if(recoveryOnly&&!recoveryStarted){
+                recoveryStarted=true;
+                if(!idleAtRefuge()||!safe()||!farForReturn()||!quietReturn.begin(now))close();
+                return;
+            }
+            if(quietReturn.pending()){
+                var d=quietReturn.tick(now,at(pidgey,REFUGE),safe(),farForReturn());
+                if(d==PidgeyQuietReturn.Decision.ABORT){close();return;}
+                if(d==PidgeyQuietReturn.Decision.WAIT)return;
+                if(!current(now)||!safe()||!farForReturn()||!HuntControlSlots.beginEffect(slot)){close();return;}
+                writing=true;
+                try{
+                    if(!nativeBinding(now)||!safe()||!farForReturn()||!at(pidgey,REFUGE)||nav.method_6345()!=null||!nav.method_6357()){
+                        close();return;
+                    }
+                    launch(nav,true,now);
+                }finally{
+                    writing=false;HuntControlSlots.endEffect(slot);if(closing)close();
+                }
+                return;
+            }
+            if(recoveryOnly){close();return;} // no alert or outbound path ever
             var move=window.tick(now,contact(),player.method_5624(),at(pidgey,BED),player.method_23317());
             if(move==Decision.NONE){if(window.finished())close();return;}
             if(!current(now)||!safe()||!HuntControlSlots.beginEffect(slot)){close();return;}
@@ -351,12 +428,7 @@ final class LeegrassNativePidgeyAlert {
                         pidgey.method_23317(),pidgey.method_23318()+.45,pidgey.method_23321(),.6f,1f,0L));
                     return;
                 }
-                var path=new class_11(new ArrayList<>(List.of(node(BED),node(MIDDLE),node(REFUGE))),
-                    new class_2338(REFUGE.x(),Y,REFUGE.z()),true);
-                flight=new Flight(path,now);lastMovementCheck=now;
-                boolean launched=nav.method_6334(path,.65);
-                if(nav.method_6345()!=path){flight=null;close();}
-                else if(!launched)close();
+                launch(nav,false,now);
             }finally{
                 writing=false;
                 HuntControlSlots.endEffect(slot);

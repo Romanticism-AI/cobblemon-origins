@@ -37,7 +37,7 @@ final class SignedPopulationQueue {
      * callers are denied, not implicitly opted in by an enum extension. */
     static SignedPopulationQueue reviewedProposalOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested,boolean independentSpeciesAndSiteApproval){
-        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().proposalOnly()||key.site().weedleProposal()||key.site().cleffaProposal()||key.site().chinglingProposal()||key.site().hoothootProposal()
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().proposalOnly()||key.site().weedleProposal()||key.site().cleffaProposal()||key.site().chinglingProposal()||key.site().hoothootProposal()||key.site().pidgeyProposal()||key.site().rattataProposal()
                 ||!durableLocalAttested||!independentSpeciesAndSiteApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
@@ -63,6 +63,18 @@ final class SignedPopulationQueue {
                                                 boolean durableLocalAttested,boolean independentHoothootApproval){
         if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().hoothootProposal()
                 ||!durableLocalAttested||!independentHoothootApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedPidgeyOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentPidgeyApproval){
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||key.laterMap()||!key.site().pidgeyProposal()
+                ||!durableLocalAttested||!independentPidgeyApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedRattataOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentRattataApproval){
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||key.laterMap()||!key.site().rattataProposal()
+                ||!durableLocalAttested||!independentRattataApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
     /** Separate exact later-map approval; the shared fleet still burns each site only once. */

@@ -1,0 +1,111 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "placementProved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "hostBlockChanged": false,
+  "sourceSHA256": "24f5fbd839cd3af58935ba14bd6e9c4fc6aa9dd16af573166dc251ca47f69bba",
+  "priorGeometrySourceSHA256": "b6094d5f551c0e5626486ca0f2fba2d1d88cec21e4f68fac9e4a8d41acf7f559",
+  "canonicalHostContract": {
+    "anchors": [
+      {
+        "label": "Upper Tree Bank",
+        "host": [
+          -1252,
+          107,
+          -434
+        ],
+        "feet": [
+          -1253,
+          107,
+          -434
+        ],
+        "workFace": "west",
+        "trunkHeight": 8
+      },
+      {
+        "label": "Kettle Rim",
+        "host": [
+          -1294,
+          102,
+          -420
+        ],
+        "feet": [
+          -1294,
+          102,
+          -421
+        ],
+        "workFace": "north",
+        "trunkHeight": 9
+      },
+      {
+        "label": "Outwash Shoulder",
+        "host": [
+          -1250,
+          101,
+          -377
+        ],
+        "feet": [
+          -1251,
+          101,
+          -377
+        ],
+        "workFace": "west",
+        "trunkHeight": 9
+      }
+    ],
+    "recoveryTicks": 600
+  },
+  "items": [
+    {
+      "state": "available",
+      "priorAtlasSHA256": "28ce3482ae80da7c57a3551dcdde330432ef9313588be25214ff6668fb364973",
+      "newAtlasSHA256": "776d543ae91f6512eccc124374e616021bc3ef5bfaae015dc2eef179e4536d98",
+      "onlyAtlasAndSeparateNamespaceChanged": true,
+      "allGeometryUVDisplayUnchanged": true,
+      "javaModel": "assets/origins_frostpine_timber_node_shell_available_context_v2/models/item/shell.json",
+      "javaModelSHA256": "4d9b38343a211fdab4b930076ccbc1b537496fd7050437cf8c464aeffc924966",
+      "atlasSHA256": "776d543ae91f6512eccc124374e616021bc3ef5bfaae015dc2eef179e4536d98",
+      "cuboids": 3,
+      "faces": 18
+    },
+    {
+      "state": "recovering",
+      "priorAtlasSHA256": "f43fc38dd8e6361fe2179ee21617ab8925cc83e367563a8674a1a8f021d40de9",
+      "newAtlasSHA256": "42e266fee18ae617dc830666c48213fddc52aafaa3a6fd4ca44e0cc497ece2ab",
+      "onlyAtlasAndSeparateNamespaceChanged": true,
+      "allGeometryUVDisplayUnchanged": true,
+      "javaModel": "assets/origins_frostpine_timber_node_shell_recovering_context_v2/models/item/shell.json",
+      "javaModelSHA256": "46dac1ab6a02069b1372f6d43852b9b1042f0fbdcdadb0ac1dce55a22d55a210",
+      "atlasSHA256": "42e266fee18ae617dc830666c48213fddc52aafaa3a6fd4ca44e0cc497ece2ab",
+      "cuboids": 2,
+      "faces": 12
+    }
+  ],
+  "privateStockReferenceJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "privateReferenceMeanRGB": {
+    "stock": [
+      115.65,
+      89.96,
+      52.44
+    ],
+    "priorOriginal": [
+      145.46,
+      110.58,
+      79.11
+    ],
+    "newOriginal": [
+      112.44,
+      90.06,
+      55.21
+    ],
+    "priorMeanRGBDistance": 45.001,
+    "newMeanRGBDistance": 4.241,
+    "metricNotVisualApproval": true,
+    "stockPixelsNotInOutput": true
+  },
+  "privateContextBoardSHA256": "587e5df91716e46a976250d33e8802551bfa565ee1929a5a22816942fe42f4a8",
+  "stockFreeActualBoardSHA256": "572b9d0ae69b6d2a32911e12890ef92b98137a72187226d099dc1e0a248bf9bc",
+  "actualOfflineContextFinding": "Muting original hand-keyed grain toward existing host palette visibly reduces discontinuity at the boundary with surrounding native-log visual reference; exact state reliefs remain clear. This is offline Blender context, not real terrain installation."
+}

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from guardian_loadouts import compile_loadouts, java_table
+from build_guardian_multi_review_library import build as build_candidate_library
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'fishing/native/settlement'))
@@ -82,7 +83,25 @@ def verify_native_multi_abi(jar,java):
     for token in ('invoke$lambda$2','722: invokevirtual','Pokemon.setCurrentHealth:(I)V'):
         if token not in healing:raise ValueError('Changed native heal boundary '+token)
 
-def verify(catalog, artifacts, java):
+def verify_native_online_abi(remapped,java):
+    # Pin the dedicated online-mode login path and non-local open channel
+    # read methods; test bytecode only, no client or auth request.
+    classes={
+        'net.minecraft.class_3806':('String online-mode','field_16813:Z'),
+        'net.minecraft.class_3176':('class_3806.field_16813:Z','method_3864:(Z)V'),
+        'net.minecraft.server.MinecraftServer':('boolean method_3828()','Field field_4543:Z','void method_3864(boolean)','boolean method_3724()','method_27050'),
+        'net.minecraft.class_5218':('String .','field_24188:'),
+        'net.minecraft.class_2535':('boolean method_10758()','Channel.isOpen:()Z','boolean method_10756()','LocalChannel','LocalServerChannel'),
+        'net.minecraft.class_3248':('MinecraftServer.method_3828:()Z','class_2535.method_10756:()Z'),
+        'net.minecraft.class_3248$1':('MinecraftSessionService.hasJoinedServer','MinecraftServer.method_3724:()Z','multiplayer.disconnect.unverified_username','multiplayer.disconnect.authservers_down'),
+    }
+    for clazz,tokens in classes.items():
+        view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(remapped),clazz],text=True,timeout=20)
+        for token in tokens:
+            if token not in view:raise ValueError('Native online ABI changed '+clazz+' '+token)
+    print('PASS pinned dedicated online-mode, actual session service and local/auth fallback refusal ABI')
+
+def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None):
     files={k:artifacts/(k+'.jar') for k in ('mojang','loader','intermediary','cobblemon')}
     for k,p in files.items():
         if sha(p.read_bytes())!=PINS[k]:
@@ -120,6 +139,7 @@ def verify(catalog, artifacts, java):
         subprocess.run([java,'-Dfabric.runtimeMappingNamespace=intermediary','-cp',cp,'RemapOnly.java'],
                        cwd=w,check=True,timeout=90)
         remapped=w/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
+        verify_native_online_abi(remapped,java)
         cp=os.pathsep.join(map(str,(remapped,w/'kotlin.jar',files['cobblemon'],files['loader'],*sorted(libs.glob('*.jar')))))
         table=w/'GuardianLoadoutSpec.java';table.write_text(java_table(report))
         native=ROOT/'wildlife/native'
@@ -147,6 +167,7 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianMultiReviewSpool.java'),str(native/'GuardianMultiReviewSpoolTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
                         str(native/'GuardianMultiApprovalProvider.java'),str(native/'GuardianMultiApprovalProviderTest.java'),
+                        str(native/'GuardianMultiInstalledWorldTrust.java'),str(native/'GuardianMultiInstalledWorldTrustTest.java'),
                         *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
@@ -189,6 +210,7 @@ def verify(catalog, artifacts, java):
             text=True,timeout=10)
         print(result.strip())
         subprocess.run([sys.executable,str(source/'test_guardian_multi_full_map.py')],check=True,timeout=10)
+        subprocess.run([sys.executable,str(source/'test_guardian_world_installation.py')],check=True,timeout=90)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiSessionTest'],text=True,timeout=10)
         print(result.strip())
@@ -198,7 +220,7 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiChoiceAITest'],text=True,timeout=10)
         print(result.strip())
-        for klass in ('GuardianMultiNativeBridgeTest','GuardianMultiReviewSpoolTest','GuardianMultiPrivateHostTest','GuardianMultiApprovalProviderTest'):
+        for klass in ('GuardianMultiNativeBridgeTest','GuardianMultiReviewSpoolTest','GuardianMultiPrivateHostTest','GuardianMultiApprovalProviderTest','GuardianMultiInstalledWorldTrustTest'):
             result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
                 'origins.nativeproof.'+klass],text=True,timeout=10)
             print(result.strip())
@@ -237,7 +259,12 @@ def verify(catalog, artifacts, java):
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiSpoolOffline':True,
+        package=None
+        if candidate_out is not None:
+            compiler=subprocess.check_output([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-version'],text=True,timeout=10).strip()
+            package=build_candidate_library(out,table,catalog,PINS,KOTLIN,compiler,candidate_out,candidate_proof_out)
+            print(json.dumps(package,indent=2))
+        print(json.dumps({'candidateLibrary':package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 
@@ -247,5 +274,8 @@ if __name__=='__main__':
     p.add_argument('--catalog',required=True,type=Path)
     p.add_argument('--typed-inputs',required=True,type=Path)
     p.add_argument('--java',default='java')
+    p.add_argument('--candidate-jar-out',type=Path)
+    p.add_argument('--candidate-proof-out',type=Path)
     a=p.parse_args()
-    verify(a.catalog,a.typed_inputs,a.java)
+    if a.candidate_proof_out and not a.candidate_jar_out:p.error("--candidate-proof-out requires --candidate-jar-out")
+    verify(a.catalog,a.typed_inputs,a.java,a.candidate_jar_out,a.candidate_proof_out)

@@ -712,3 +712,91 @@ signed Whiteout faction fixture. Only the existing separate
 fixture faction review can yield one symbolic entitlement;
 no actual boss, native access, production operator approval,
 client play, or direct reward is claimed.
+
+### Installed whole-world provenance and authenticated native channel (dormant)
+
+An explicit read-only pre-launch extraction auditor now compares
+all **55** actual installed region filenames and raw bytes
+against the independently selected whole source archive and arena
+manifest. It rejects extra/missing/changed files, symlinks and a
+world with a session lock; it records the exact canonical region
+inventory digest, canonical root path SHA and device/inode.
+The four authorized-for-review source archives were individually
+extracted into temporary test directories and checked, then a
+deliberately corrupted region was rejected. These are unsigned
+offline preflight reports, not evidence of an actual installed
+server. The audit doesn't claim level.dat or datapack contents
+from a geometry-only archive; those remain separate installation
+checks.
+
+The unregistered `GuardianMultiInstalledWorldTrust` accepts
+only an independently signed pre-launch installation receipt
+under a fourth distinct installation key. It binds the exact
+deployment UUID, full map and arena SHA, one of the four exact
+complete 55-region inventory digests, actual canonical root path
+SHA and device/inode, preflight time, expiry and explicit purpose.
+Room-only is rejected as full installed-world provenance. At
+runtime it would resolve the actual native server save root
+(not a caller-provided look-alike), reverify the immutable
+receipt and root identity, and require the exact dedicated
+overworld server in actual online-mode, on the server thread,
+with no native authentication fallback. The receipt asserts
+pre-launch bytes; it does not claim all region container bytes
+remain immutable after legitimate server saves. The arena
+witness checker still validates current native loaded blocks.
+
+The same trust provider would verify each actual native player
+and current registered network listener/connection by object
+identity: real current player manager entry, matching native
+GameProfile UUID and nonblank name, open **non-local** channel,
+actual overworld and online dedicated server. Pinned bytecode
+shows the dedicated server reads its online-mode property, the
+ordinary non-local online login branch invokes the real native
+Mojang session service, and username/auth-server failure only
+allows vanilla fallback when method_3724 is true; the trust
+candidate explicitly refuses that fallback. This is source
+verification, not a login service invocation or client auth
+claim. Operator approvals require this exact trust provider and
+distinct installation/draft/review/operator key pins. No actual
+signed installation receipt, production keys, actual native
+client, server process, login, or activation has been produced.
+
+### Deterministic dormant native review library
+
+The pinned offline verifier can now package the native symmetric
+source after all typed/fixture checks succeed, using
+`--candidate-jar-out` and optional `--candidate-proof-out`.
+This is a separate **review library**, not a registered Fabric
+mod, and leaves the existing legacy private Guardian JAR untouched.
+A strict production class allowlist includes exact generated
+loadout, native scheduler/arena/approval/dispatch/transport code
+and its required internal classes. All internal symbolic class
+references are checked; Java 21 class version is mandatory.
+The library includes the immutable historical room manifest plus
+the four exact full-map scopes independently. It does not include
+Fabric metadata, entrypoint, Mixin config registration, test
+classes, offline transform harness, approval/key material or
+runtime discovery. Existing Mixin source classes remain dormant.
+
+The embedded exact build proof records relative source paths and
+SHA-256s, generated native loadout table and canonical catalog
+pin, Mojang/Cobblemon/loader/intermediary/nested Kotlin input
+pins, Java compiler and options, every production class hash and
+five geometry file hashes; a separate receipt records archive
+hash and embedded proof hash. Fixed ZIP entry ordering,
+metadata, timestamps and compression make the archive
+deterministic under the same toolchain. Two independent full
+compiles with actual four-map fixture inputs, javac 21.0.13.1,
+different remapped-reference container hashes and the same
+pinned source produced byte-identical library and outer proof.
+Observed library SHA
+294e170305e3f0a7601dddfdd853e79c0467da9f537cb15a1147eca73ff837f1
+(212,835 bytes; 96 production class files, five geometry
+manifests, 103 total archive members). Embedded proof SHA
+ee2412a83ccf5f5e91dbe72d75aa95f8f39ebf339ab6d4a496280d17657f0d36;
+outer proof SHA
+87a6a43c49b45d9801aa6e57c554deae56215a1d480f4f3ff81a587b732cfd.
+CI publishes the dormant library and build receipt alongside
+existing offline compile evidence. Actual native start,
+registration, operator approvals, client authentication and
+production activation remain unexecuted.

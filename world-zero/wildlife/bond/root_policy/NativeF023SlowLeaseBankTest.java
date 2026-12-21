@@ -31,6 +31,15 @@ final class NativeF023SlowLeaseBankTest {
         bank=new NativeF023SlowLeaseBank(true,world,auth);
         ok(bank.apply(target,15,20,100)==Result.REFUSED&&bank.apply(target,15,40,100)==Result.APPLIED);
         bank.close();ok(a.method_6194()==.5);
+        bank=new NativeF023SlowLeaseBank(true,world,auth);
+        ok(!bank.canOffer(Source.F037_REEL,target,35,40,110)&&bank.canOffer(Source.F037_REEL,target,35,30,110));
+        ok(bank.apply(Source.F037_STRING,target,22,40,110)==Result.APPLIED&&Math.abs(a.method_6194()-.39)<1e-12);
+        ok(bank.apply(Source.F023_SILK_LINE,target,15,40,110)==Result.KEPT&&Math.abs(a.method_6194()-.39)<1e-12);
+        ok(bank.apply(Source.F037_REEL,target,35,30,110)==Result.APPLIED&&Math.abs(a.method_6194()-.325)<1e-12);
+        ok(bank.apply(Source.F037_STRING,target,10,20,110)==Result.KEPT);
+        for(int i=111;i<140;i++)ok(bank.advance(i));
+        ok(bank.advance(140)&&a.method_6194()==.5);
+        bank.close();
         System.out.println("PASS F023 exact native temporary strongest-only ledger, no refresh, inclusive expiry, invalidation, missed tick and close cleanup");
     }
 }

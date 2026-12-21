@@ -1,0 +1,291 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "activeSelectorAssigned": false,
+  "collisionChanged": false,
+  "nativeClientObserved": false,
+  "sourceSHA256": "b6094d5f551c0e5626486ca0f2fba2d1d88cec21e4f68fac9e4a8d41acf7f559",
+  "canonicalSourcePins": {
+    "forge_economy.py": "1ce23dca9fbf2c44815db99aaa1c7256036d720cc0ec8db4ca0b836027859145",
+    "canonical_frostpine.py": "7343b89b6030c7be2fee19fa15044290ede8d20c1c2c5a9a278c0f8d6c381bd2",
+    "canonical_stormfern.py": "94333d29bb51e2599a0cb25f3c7305d186d932b5a5e4a22a0856a535268ad77b",
+    "realm_harvest.py": "e0960bc80a76f7df462182703718e16fe319838897a20cb7fd768c04ae42391f",
+    "moltres/blackglass_copper_hosts.py": "76519997a946bfcc66cc8244fe8c913f8101ce889c3c1f84c8945553c8e44e02",
+    "moltres/canonical_blackglass.py": "c4dd839417a4aaa6bf0e066fb3de6b09acd77b132fb0098f5d2b433c7d0dfc7d",
+    "continental/frostiron_training.py": "92f1fd9450acb2d0c87c45fe7b84ff64462b27d7c3af3484d7b0fc224a4174e6",
+    "continental/iceglass_frostiron_workface.py": "14d564cbc9102e34f821074acdf97cde77d2a9a0faecc57eccd8cf46022d5f25"
+  },
+  "placement": "Original full visual shell at unit-block local coordinates; hypothetical item-display covering native host, no actual positional transform/selector/collision behavior authorized or tested. Front positive Z is work face.",
+  "placementOrOcclusionActuallyProved": false,
+  "hostBlockChanged": false,
+  "excludedOtherHostContracts": {
+    "stormfern_fiber": {
+      "host": "minecraft:fern",
+      "harvestedCarrier": "minecraft:string",
+      "harvestedCMD": 423231,
+      "recoveryTicks": 500,
+      "excludedReason": "Native crossed plant remains rooted; overlay would need separately proven occlusion/placement, not claimed."
+    },
+    "frostiron_ore": {
+      "legacyOreHost": "minecraft:iron_ore",
+      "supervisedTrainingHarvestedCarrier": "minecraft:raw_iron",
+      "supervisedTrainingHarvestedCMD": 423213,
+      "commercialWorkface": "minecraft:terracotta",
+      "commercialIssuerClaimed": false,
+      "excludedReason": "Existing Iceglass workface is inert prospect; do not imply an activated commercial iron node or receipt."
+    }
+  },
+  "items": [
+    {
+      "key": "blackglass_copper",
+      "name": "Blackglass Copper",
+      "nativeHost": "minecraft:copper_ore",
+      "harvestedCarrier": "minecraft:raw_copper",
+      "harvestedCMD": 423233,
+      "canonicalContract": {
+        "anchors": [
+          {
+            "label": "basalt_shoulder",
+            "host": [
+              -1077,
+              99,
+              665
+            ],
+            "feet": [
+              -1077,
+              99,
+              664
+            ],
+            "workFace": "north",
+            "support": "minecraft:basalt"
+          },
+          {
+            "label": "calcite_rib",
+            "host": [
+              -1031,
+              94,
+              713
+            ],
+            "feet": [
+              -1032,
+              94,
+              713
+            ],
+            "workFace": "west",
+            "support": "minecraft:calcite"
+          },
+          {
+            "label": "dry_fan",
+            "host": [
+              -967,
+              91,
+              675
+            ],
+            "feet": [
+              -968,
+              91,
+              675
+            ],
+            "workFace": "west",
+            "support": "minecraft:terracotta"
+          }
+        ],
+        "recoveryTicks": 700
+      },
+      "states": [
+        {
+          "state": "available",
+          "localVisualBounds": {
+            "x": [
+              0.0,
+              16.52
+            ],
+            "y": [
+              0.0,
+              16.0
+            ],
+            "z": [
+              0,
+              16.83
+            ]
+          },
+          "connectedCuboids": 5,
+          "faceNativeGrid": [
+            16,
+            16
+          ],
+          "javaModel": "assets/origins_blackglass_copper_node_shell_available/models/item/shell.json",
+          "javaModelSHA256": "91136fc82a8e2dc0aa676b6e7d9b46149588a78e7617bac5341b1f058014e250",
+          "atlasSHA256": "881da9af3e7c8c75145f0a0fbc869ffdc6526093f372471ce5712db53fab058d",
+          "cuboids": 5,
+          "faces": 30
+        },
+        {
+          "state": "recovering",
+          "localVisualBounds": {
+            "x": [
+              0.0,
+              16.0
+            ],
+            "y": [
+              0.0,
+              16.0
+            ],
+            "z": [
+              0,
+              16.19
+            ]
+          },
+          "connectedCuboids": 3,
+          "faceNativeGrid": [
+            16,
+            16
+          ],
+          "javaModel": "assets/origins_blackglass_copper_node_shell_recovering/models/item/shell.json",
+          "javaModelSHA256": "bfb124bd12b973d7116ba2a3a3a323f1bbf8d4f3623fe02d30961186dabe9db5",
+          "atlasSHA256": "252e31e97c4ae95c06f25d48ebfd4cdde75d2361a43cdc54bbe70177dd63e0e6",
+          "cuboids": 3,
+          "faces": 18
+        }
+      ],
+      "visualHold": true
+    },
+    {
+      "key": "frostpine_timber",
+      "name": "Frostpine Timber",
+      "nativeHost": "minecraft:stripped_spruce_log",
+      "harvestedCarrier": "minecraft:stick",
+      "harvestedCMD": 423211,
+      "canonicalContract": {
+        "anchors": [
+          {
+            "label": "Upper Tree Bank",
+            "host": [
+              -1252,
+              107,
+              -434
+            ],
+            "feet": [
+              -1253,
+              107,
+              -434
+            ],
+            "workFace": "west",
+            "trunkHeight": 8
+          },
+          {
+            "label": "Kettle Rim",
+            "host": [
+              -1294,
+              102,
+              -420
+            ],
+            "feet": [
+              -1294,
+              102,
+              -421
+            ],
+            "workFace": "north",
+            "trunkHeight": 9
+          },
+          {
+            "label": "Outwash Shoulder",
+            "host": [
+              -1250,
+              101,
+              -377
+            ],
+            "feet": [
+              -1251,
+              101,
+              -377
+            ],
+            "workFace": "west",
+            "trunkHeight": 9
+          }
+        ],
+        "recoveryTicks": 600
+      },
+      "states": [
+        {
+          "state": "available",
+          "localVisualBounds": {
+            "x": [
+              0.0,
+              16.0
+            ],
+            "y": [
+              0.0,
+              16.0
+            ],
+            "z": [
+              0,
+              16.45
+            ]
+          },
+          "connectedCuboids": 3,
+          "faceNativeGrid": [
+            16,
+            16
+          ],
+          "javaModel": "assets/origins_frostpine_timber_node_shell_available/models/item/shell.json",
+          "javaModelSHA256": "646d8b0e6b8e40bf8e2b33b5718c53731f3c42a2a55aefae3e99b9226845789f",
+          "atlasSHA256": "28ce3482ae80da7c57a3551dcdde330432ef9313588be25214ff6668fb364973",
+          "cuboids": 3,
+          "faces": 18
+        },
+        {
+          "state": "recovering",
+          "localVisualBounds": {
+            "x": [
+              0.0,
+              16.0
+            ],
+            "y": [
+              0.0,
+              16.0
+            ],
+            "z": [
+              0,
+              16.12
+            ]
+          },
+          "connectedCuboids": 2,
+          "faceNativeGrid": [
+            16,
+            16
+          ],
+          "javaModel": "assets/origins_frostpine_timber_node_shell_recovering/models/item/shell.json",
+          "javaModelSHA256": "03dee25606830c91b99afb44f8eefe79b7017bc8d37f891921306bce78eee4f6",
+          "atlasSHA256": "f43fc38dd8e6361fe2179ee21617ab8925cc83e367563a8674a1a8f021d40de9",
+          "cuboids": 2,
+          "faces": 12
+        }
+      ],
+      "visualHold": true
+    }
+  ],
+  "offlineBlenderActualViewHashes": {
+    "frostpine_timber_recovering-adjacent-eye.png": "a67456fa1b92aba23688ad2250934352c043ff8f72bc34b9c462d45f4274afbd",
+    "frostpine_timber_recovering-profile.png": "1a5aa291830f869d4ed2f854b786162808c7602b3c9092b24f9823645937959b",
+    "frostpine_timber_recovering-oblique.png": "6c8e8acb5397f9a0f1b556450d0200385428c0f0c3445bf485a5f5f1cf54d763",
+    "frostpine_timber_recovering-front.png": "bfef279ed82ec000684b683d70c33257803f224666ccf49b63735284361fffae",
+    "frostpine_timber_available-adjacent-eye.png": "d04c541aa6747cb29da80a4b9f611f5e4820d8e8dc351104005c579ac0faecad",
+    "frostpine_timber_available-profile.png": "44776681d0b2f33f49d8b452c4e9b1b3c78601807d886acdade0720929b7531b",
+    "frostpine_timber_available-oblique.png": "b56d069eed43b89e92ffe7b8042d16abf68fffe3f257e4cb816d4069ddd7a8f9",
+    "frostpine_timber_available-front.png": "31cdaaba640eb6d620b47f01378eeaad3f6010413be4ab14398764bd93d264fa",
+    "blackglass_copper_recovering-adjacent-eye.png": "a340baca53f08b8e690316c7d4c915c92a1a885be588bf601f6ed53acae73495",
+    "blackglass_copper_recovering-profile.png": "92066ca5f676966768d46b3da18dd7b34297f80f3335e2939d5b4c19bc2d49fb",
+    "blackglass_copper_recovering-oblique.png": "fd57c450acf9e4ba955358bf54990c1034a3be836064ae0f3313bab55f3fa599",
+    "blackglass_copper_recovering-front.png": "8667ff62cefb449c81ba532a14efbd573456ea61fa996f49a69141e07c3d4dbe",
+    "blackglass_copper_available-adjacent-eye.png": "cac17106a628bc4eef958e17060da8dc061fa0582c20e05e8f3242b47d446a60",
+    "blackglass_copper_available-profile.png": "dd39e7153f617f72379b32b51ffa85f213bc4268cd9719487f37c3899c43e8ab",
+    "blackglass_copper_available-oblique.png": "106c2378db1063610dfea3033316b59c6409780706d6c26e84008fa271e640a3",
+    "blackglass_copper_available-front.png": "a3f7746de06c37490b886ea8a75343e8183b39247c17ee0993fa02ac9ae0baad"
+  },
+  "stockFreeOfflineBoardSHA256": "91a438d59d2b1e9641dcb35603f9eab864e08705327354d604ea2485411ba5c5",
+  "nativeFramebufferClaimed": false,
+  "renderScope": "Original model body only; simulated adjacent eye perspective with extra plain timber trunk above to illustrate upright context. No terrain placement, collision or actual client.",
+  "discardedPriorPlaqueTrial": true
+}

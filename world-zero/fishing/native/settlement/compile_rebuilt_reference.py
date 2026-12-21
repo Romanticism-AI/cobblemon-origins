@@ -426,6 +426,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'moraine_starly').glob('*.java'))
             sources+=sorted((wildlife/'native'/'reedlock_weedle').glob('*.java'))
             sources+=sorted((wildlife/'native'/'leegrass_pidgey').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'splitweir_rattata').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -790,7 +791,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'sharedHuntControlLiveCallbacksDispatched':False,
                 'leegrassPidgeyAlertOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.leegrass.pidgey.PidgeyAlertWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'leegrassPidgeyQuietReturnOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.leegrass.pidgey.PidgeyQuietReturnTest'],cwd=root,text=True,timeout=20).strip(),
                 'leegrassPidgeyMounted':False,
+                'splitWeirRattataEscapeOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.splitweir.rattata.RattataWoundEscapeTest'],cwd=root,text=True,timeout=20).strip(),
+                'splitWeirRattataNativeObserved':False,
                 'sharedHuntControlTests':subprocess.check_output([java,'-ea','-cp',str(out),
                     'origins.hunt.control.HuntControlSlotsTest'],cwd=root,text=True,timeout=15).strip(),
                 'sharedHuntReturnTests':subprocess.check_output([java,'-ea','-cp',str(out),
@@ -1180,7 +1186,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1430,6 +1436,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['expandedCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricExpandedCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['successorRehearsalAdmissionOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.SuccessorRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['successorCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricSuccessorCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['guardianSelectionLeaseClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.GuardianSelectionLeaseTest'],cwd=root,text=True,timeout=15).strip()
+            guardian_clock=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(runtime),
+                'net.minecraft.class_3149'],text=True,timeout=15).split('method_13783(com.mojang.brigadier.context.CommandContext)',1)[1].split('\n\n',1)[0]
+            if 'class_3218.method_8510:()J' not in guardian_clock or 'long 2147483647l' not in guardian_clock or 'lrem' not in guardian_clock:
+                raise ValueError('Guardian exact native gametime scoreboard query drift')
+            warrior_transform['guardianSelectionAuthorityMounted']=False
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1535,6 +1547,42 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['dewpatchNativeMotionHookRegistered']=False
             warrior_transform['dewpatchNativeVoluntaryMotionObserved']=False
             warrior_transform['dewpatchNativeMotionCustodyClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeDewpatchMotionCustodyTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['bulbasaurNativeSeedHarvestClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeBulbasaurSeedHarvestTest'],cwd=root,text=True,timeout=15).strip()
+            seed_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeBulbasaurSeedHarvest$HostImpl'],text=True,timeout=15)
+            if seed_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in seed_writer or 'NativeBulbasaurSeedHarvest.receipt:' not in seed_writer \
+                or 'NativeBulbasaurSeedHarvest.unresolvedOvergrow:' not in seed_writer or seed_writer.index('NativeBulbasaurSeedHarvest.unresolvedOvergrow:')>seed_writer.index('method_5643:'):
+                raise ValueError('F036 safe native Seed/Harvest field receipt / pre-write Overgrow closure drift')
+            warrior_transform['bulbasaurNativeSingleCallPerTarget']=True
+            warrior_transform['bulbasaurNativeOvergrowMounted']=False
+            warrior_transform['bulbasaurNativeHarvestMounted']=False
+            warrior_transform['caterpieNativeThreadClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCaterpieThreadLineTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['caterpieDurableCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CaterpieCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            thread_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCaterpieThreadLine$HostImpl'],text=True,timeout=15)
+            if thread_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in thread_writer or 'NativeCaterpieThreadLine.receipt:' not in thread_writer \
+                or 'NativeF023SlowLeaseBank.canOffer:' not in thread_writer or 'NativeF023SlowLeaseBank.apply:' not in thread_writer:
+                raise ValueError('F037 exact native field hit / shared typed control ABI drift')
+            thread_clock=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCaterpieCooldownCustody'],text=True,timeout=15)
+            if 'class_3218.method_8510:()J' not in thread_clock or 'MinecraftServer.method_3780:()I' not in thread_clock:
+                raise ValueError('F037 saved vs callback clock boundary drift')
+            warrior_transform['caterpieNativeSingleHitCall']=True
+            warrior_transform['caterpieNativeThreadMounted']=False
+            warrior_transform['caterpieNativeBossControlGranted']=False
+            warrior_transform['chikoritaNativeSootheWindClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeChikoritaSootheWindTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['sootheDurableCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.SootheWindCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            soothe_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeChikoritaSootheWind$HostImpl'],text=True,timeout=15)
+            if soothe_writer.count('method_6025:')!=1 or 'NativeChikoritaSootheWind.receipt:' not in soothe_writer:
+                raise ValueError('F038 one native heal per prepared recipient / no Leaf Guard receipt drift')
+            soothe_clock=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeSootheWindCooldownCustody'],text=True,timeout=15)
+            if 'class_3218.method_8510:()J' not in soothe_clock or 'MinecraftServer.method_3780:()I' not in soothe_clock:
+                raise ValueError('F038 saved vs live clock drift')
+            warrior_transform['sootheNativeSingleHealPerRecipient']=True
+            warrior_transform['sootheNativePulseMounted']=False
+            warrior_transform['sootheNativeLeafGuardGranted']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

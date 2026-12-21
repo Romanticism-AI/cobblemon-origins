@@ -42,6 +42,10 @@ final class SignedPopulationLiveInspection {
         Review current(MinecraftServer server,class_3218 world,class_3222 actor,SignedPopulationSite site,long savedTick);
         default boolean approvedProposal(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedRattata(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedPidgey(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedHoothoot(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedChingling(MinecraftServer server,class_3218 world,class_3222 actor,
@@ -95,7 +99,7 @@ final class SignedPopulationLiveInspection {
     }
 
     private static boolean proposalApproved(PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,SignedPopulationSite site,long t){
-        return site.hoothootProposal()?h.approvedHoothoot(s,w,a,site,t):site.chinglingProposal()?h.approvedChingling(s,w,a,site,t):site.cleffaProposal()?h.approvedCleffa(s,w,a,site,t):site.weedleProposal()?h.approvedWeedle(s,w,a,site,t):h.approvedProposal(s,w,a,site,t);
+        return site.rattataProposal()?h.approvedRattata(s,w,a,site,t):site.pidgeyProposal()?h.approvedPidgey(s,w,a,site,t):site.hoothootProposal()?h.approvedHoothoot(s,w,a,site,t):site.chinglingProposal()?h.approvedChingling(s,w,a,site,t):site.cleffaProposal()?h.approvedCleffa(s,w,a,site,t):site.weedleProposal()?h.approvedWeedle(s,w,a,site,t):h.approvedProposal(s,w,a,site,t);
     }
     private static boolean valid(Review r,SignedPopulationRetainedOriginal held,class_3222 a,class_7822 session,long now){
         return r!=null&&r.account()!=null&&r.account().equals(a.method_5667())&&r.signedSession()==session
@@ -146,7 +150,7 @@ final class SignedPopulationLiveInspection {
                 ||p.getForm()!=p.getSpecies().getStandardForm()||p.getLevel()!=site.level)
             return new Sample(State.ORIGINAL_IDENTITY_REJECTED,body,p);
         var box=body.method_5829();
-        if(site.hoothootProposal()&&!site.bodyContained(box.field_1323,box.field_1322,box.field_1321,box.field_1320,box.field_1325,box.field_1324))
+        if((site.hoothootProposal()||site.pidgeyProposal()||site.rattataProposal())&&!site.bodyContained(box.field_1323,box.field_1322,box.field_1321,box.field_1320,box.field_1325,box.field_1324))
             return new Sample(State.ORIGINAL_OFF_BED,body,p);
         if(!body.method_24828()||Math.abs(body.method_23317()-site.bed.x()-.5)>.125
                 ||Math.abs(body.method_23318()-site.bed.y())>.125

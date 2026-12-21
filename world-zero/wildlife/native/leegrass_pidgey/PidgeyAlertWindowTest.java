@@ -54,6 +54,8 @@ public final class PidgeyAlertWindowTest{
         String combined="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
         need(LeegrassNativePidgeyAlert.armCombined(false,null,null,null,null,null)==null);
         need(LeegrassNativePidgeyAlert.armCombined(true,null,null,null,null,null)==null);
+        need(LeegrassNativePidgeyAlert.armCombinedBound(true,null,null,null,null,null,null)==null);
+        need(LeegrassNativePidgeyAlert.armCombinedBound(false,null,null,null,null,null,null)==null);
         need(LeegrassNativePidgeyAlert.mapPins(COMBINED,combined,region));
         need(!LeegrassNativePidgeyAlert.mapPins(COMBINED,combined,"wrong"));
         need(!LeegrassNativePidgeyAlert.mapPins(COMBINED,old,region));
@@ -64,6 +66,9 @@ public final class PidgeyAlertWindowTest{
         var host=(LeegrassNativePidgeyAlert.PrivateCandidateHost)(a,b,c,d,e)->null;
         need(!host.approvedPhysicalMap(null,null,null,null,null,0));
         need(!host.approvedCombinedMap(null,null,null,null,null,0));
+        need(!host.approvedRefugeRecovery(null,null,null,null,null,0));
+        need(LeegrassNativePidgeyAlert.armCombinedRecovery(false,null,null,null,null,null,null)==null);
+        need(LeegrassNativePidgeyAlert.armCombinedRecovery(true,null,null,null,null,null,null)==null);
         System.out.println(n+" directional Pidgey alert, quiet approach, motion/replay and closed native arm cases passed");
     }
 }

@@ -47,6 +47,10 @@ final class SignedPopulationNativeInsertion {
         /** No existing issuer silently promotes a newly proposed wildlife site. */
         default boolean approvedProposal(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedRattata(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedPidgey(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedHoothoot(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedChingling(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
@@ -234,7 +238,7 @@ final class SignedPopulationNativeInsertion {
     }
     private static boolean proposalApproved(PrivateIssuer i,MinecraftServer s,class_3218 w,SignedPopulationJournal.Key key,
             SignedPopulationIdentityFence.Scope fence,long time){
-        return key.site().hoothootProposal()?i.approvedHoothoot(s,w,key,fence,time):key.site().chinglingProposal()?i.approvedChingling(s,w,key,fence,time):key.site().cleffaProposal()?i.approvedCleffa(s,w,key,fence,time):key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
+        return key.site().rattataProposal()?i.approvedRattata(s,w,key,fence,time):key.site().pidgeyProposal()?i.approvedPidgey(s,w,key,fence,time):key.site().hoothootProposal()?i.approvedHoothoot(s,w,key,fence,time):key.site().chinglingProposal()?i.approvedChingling(s,w,key,fence,time):key.site().cleffaProposal()?i.approvedCleffa(s,w,key,fence,time):key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
     }
     private boolean current(long now){
         return !revoked&&privateRuntime(server,world)&&queue.available()&&world.method_8510()==now

@@ -36,6 +36,12 @@ public final class PrivateNativeCombatInputGateTest{
             ||Skill.POSITIVE_CHARGE.role!=Role.MAGE||Skill.NEGATIVE_CHARGE.role!=Role.MAGE||Skill.FIELD_BREAK.role!=Role.MAGE)throw new AssertionError();
         try{PrivateNativeCombatInputGate.dewbudMend(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.DEWBUD_MEND.windup!=5||Skill.DEWBUD_MEND.role!=Role.PRIEST)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.seedHarvest(null,null,null,null,BulbasaurSeedHarvest.Skill.SEED_SHOT);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.SEED_SHOT.windup!=5||Skill.HARVEST.windup!=11||Skill.SEED_SHOT.role!=Role.MAGE||Skill.HARVEST.role!=Role.MAGE)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.caterpieThread(null,null,null,null,CaterpieThreadLine.Skill.STRING);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.STRING_SHOT.windup!=5||Skill.THREAD_REEL.windup!=8||Skill.STRING_SHOT.role!=Role.HUNTER||Skill.THREAD_REEL.role!=Role.HUNTER)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }
 }

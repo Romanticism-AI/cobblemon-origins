@@ -1,0 +1,190 @@
+{
+  "archive": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "sourceLeaf": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+  "region": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+  "root": "F006",
+  "stockModSha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "species": "Rattata",
+  "nativeLevel": 1,
+  "bed": [
+    -837,
+    91,
+    687
+  ],
+  "observer": [
+    -843,
+    93,
+    685
+  ],
+  "westHitStances": [
+    [
+      -839,
+      91,
+      687
+    ],
+    [
+      -838,
+      91,
+      687
+    ]
+  ],
+  "eastRetreat": [
+    [
+      -836,
+      91,
+      687
+    ],
+    [
+      -835,
+      91,
+      687
+    ]
+  ],
+  "exactTreads": [
+    [
+      -843,
+      93,
+      685,
+      "minecraft:terracotta"
+    ],
+    [
+      -838,
+      91,
+      686,
+      "minecraft:clay"
+    ],
+    [
+      -838,
+      91,
+      687,
+      "minecraft:clay"
+    ],
+    [
+      -838,
+      91,
+      688,
+      "minecraft:clay"
+    ],
+    [
+      -837,
+      91,
+      686,
+      "minecraft:clay"
+    ],
+    [
+      -837,
+      91,
+      687,
+      "minecraft:clay"
+    ],
+    [
+      -837,
+      91,
+      688,
+      "minecraft:clay"
+    ],
+    [
+      -836,
+      91,
+      686,
+      "minecraft:clay"
+    ],
+    [
+      -836,
+      91,
+      687,
+      "minecraft:clay"
+    ],
+    [
+      -836,
+      91,
+      688,
+      "minecraft:clay"
+    ],
+    [
+      -839,
+      91,
+      687,
+      "minecraft:terracotta"
+    ],
+    [
+      -835,
+      91,
+      687,
+      "minecraft:terracotta"
+    ]
+  ],
+  "rayCells": [
+    [
+      -843,
+      94,
+      685
+    ],
+    [
+      -842,
+      94,
+      685
+    ],
+    [
+      -842,
+      93,
+      685
+    ],
+    [
+      -841,
+      93,
+      686
+    ],
+    [
+      -840,
+      93,
+      686
+    ],
+    [
+      -840,
+      92,
+      686
+    ],
+    [
+      -839,
+      92,
+      686
+    ],
+    [
+      -838,
+      92,
+      687
+    ],
+    [
+      -838,
+      91,
+      687
+    ],
+    [
+      -837,
+      91,
+      687
+    ],
+    [
+      -839,
+      92,
+      687
+    ],
+    [
+      -837,
+      92,
+      687
+    ]
+  ],
+  "stockHitbox": {
+    "fixed": false,
+    "height": 0.5,
+    "width": 0.6
+  },
+  "stockScale": 0.8,
+  "stockCry": "assets/cobblemon/sounds/pokemon/rattata/rattata_cry.ogg",
+  "stockCrySha256": "333795955d518a463aee57b0a2174b2bc6c53a079da6770c0b7d1678c8fd78b7",
+  "live": false,
+  "installed": false,
+  "visualApproval": false
+}

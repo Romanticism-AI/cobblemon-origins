@@ -1,0 +1,487 @@
+{
+  "geometry": {
+    "addedNativeBlocks": 13095,
+    "authoredFamilies": {
+      "contoured warm ash and basalt ledge": 13073,
+      "setback natural thermal rib": 15,
+      "vertical weathered mineral seam": 7
+    },
+    "bed": [
+      -2004,
+      77,
+      1609
+    ],
+    "bedNeighborReachableStances": 16,
+    "bedToObserver": 9,
+    "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+    "changedPackets": [
+      97,
+      98,
+      99,
+      129,
+      130,
+      131,
+      160,
+      161,
+      162,
+      163
+    ],
+    "codec": "25877502d559acfe6e8e48f28e9b6c845a07d8c18b9b3e6128ccd2cd1891d6d2",
+    "elevatedReachablePlatformOverBed": false,
+    "installed": false,
+    "maxBedNeighborDrop": 2,
+    "midpointToBed": 59,
+    "midpointToObserver": 50,
+    "nativeClient": false,
+    "newNativeColumns": 1090,
+    "newPackets": 6,
+    "newReachableColumns": 1075,
+    "northRetreat": 26,
+    "observer": [
+      -2009,
+      78,
+      1605
+    ],
+    "oldDistancesFromAllThreeOriginsExact": true,
+    "oldNorthTie": [
+      -2030,
+      78,
+      1600
+    ],
+    "oldReachableStancesFromMidpoint": 6404,
+    "oldSouthTie": [
+      -2031,
+      77,
+      1615
+    ],
+    "rayDistance": 6.777,
+    "region": "region/r.-4.3.mca",
+    "rootContacts": 204,
+    "source": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+    "southRetreat": 44,
+    "species": "F065 Charmander L4 review only",
+    "visualApproval": false
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 24 sections and 15,265 dry blocks.",
+  "rebuildByteIdentical": true,
+  "rejectedV1": {
+    "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+    "reason": "generic gray shelf, bright orange floor, rocky spikes",
+    "signedRoutes": {
+      "addedNativeBlocks": 13111,
+      "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+      "cinderlineToBed": 749,
+      "cinderlineToObserver": 740,
+      "cinderlineToRoad": 700,
+      "exactOldVoxelsInChangedPackets": 2170,
+      "haulToBed": 727,
+      "haulToObserver": 726,
+      "nativePlayer": false,
+      "newColumns": 1090,
+      "oldDirectCinderlineToHaul": 1390,
+      "parent": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+      "preservedPhysicalCookCells": 14,
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "rejectedV2": {
+    "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+    "reason": "native reachable overhead rock platform feet y83 directly adjacent to bed feet y77, six-block potential fall; root rejected. V3 retracts projection.",
+    "signedRoutes": {
+      "addedNativeBlocks": 13118,
+      "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+      "cinderlineToBed": 749,
+      "cinderlineToObserver": 740,
+      "cinderlineToRoad": 700,
+      "exactOldVoxelsInChangedPackets": 2170,
+      "haulToBed": 727,
+      "haulToObserver": 726,
+      "nativePlayer": false,
+      "newColumns": 1090,
+      "oldDirectCinderlineToHaul": 1390,
+      "parent": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+      "preservedPhysicalCookCells": 14,
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedCookAwareRoutes": {
+    "addedNativeBlocks": 13095,
+    "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+    "cinderlineToBed": 749,
+    "cinderlineToObserver": 740,
+    "cinderlineToRoad": 700,
+    "exactOldVoxelsInChangedPackets": 2170,
+    "haulToBed": 727,
+    "haulToObserver": 726,
+    "nativePlayer": false,
+    "newColumns": 1090,
+    "oldDirectCinderlineToHaul": 1390,
+    "parent": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v1-eyes-01": {
+      "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+      "images": {
+        "01-old-north-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2029.5,
+            79.62,
+            1600.5
+          ],
+          "feet": [
+            -2030,
+            78,
+            1600
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11773,
+          "sha256": "98ad2b7039937c37a3fcb79584ae3320fc873f45a3cede0451b09e905150f279"
+        },
+        "01-old-north-lee-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2029.5,
+            79.62,
+            1600.5
+          ],
+          "feet": [
+            -2030,
+            78,
+            1600
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 6179,
+          "sha256": "acaf6108c925348c16894254959ccf57d5909cf70d146dad67c6e79f6da78e44"
+        }
+      }
+    },
+    "v1-eyes-02": {
+      "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+      "images": {
+        "02-old-south-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2030.5,
+            78.62,
+            1615.5
+          ],
+          "feet": [
+            -2031,
+            77,
+            1615
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11773,
+          "sha256": "28042efb6639059ac78d7945b31ff59e59d2840d05780582e07d4d31a150a3b0"
+        },
+        "02-old-south-lee-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2030.5,
+            78.62,
+            1615.5
+          ],
+          "feet": [
+            -2031,
+            77,
+            1615
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 6179,
+          "sha256": "0fc647bbf57713ecce695ca0ac088567bd1a8682be64bf5fe0672f8ea6ef8fb8"
+        }
+      }
+    },
+    "v1-eyes-04": {
+      "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2003.5,
+            77.5,
+            1609.5
+          ],
+          "nativeFaces": 11773,
+          "sha256": "4341c7af760e22c8cee14697eeb0e2209cebbbab51de42d95d198f5e6b3f7a74"
+        }
+      }
+    },
+    "v1-eyes-05": {
+      "candidate": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2001.5,
+            82,
+            1606.5
+          ],
+          "nativeFaces": 11773,
+          "sha256": "305c7fed255230ba943f9313dc996c7d3fb86ca9d806d5077ddb1c8e4404e5b5"
+        }
+      }
+    },
+    "v2-eyes-01": {
+      "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+      "images": {
+        "01-old-north-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2029.5,
+            79.62,
+            1600.5
+          ],
+          "feet": [
+            -2030,
+            78,
+            1600
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11579,
+          "sha256": "ac92c7cc37d8dd0d5115e9007396a5eaa8c4822066eb225bdd93066b9c2d17fb"
+        }
+      }
+    },
+    "v2-eyes-02": {
+      "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+      "images": {
+        "02-old-south-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2030.5,
+            78.62,
+            1615.5
+          ],
+          "feet": [
+            -2031,
+            77,
+            1615
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11579,
+          "sha256": "c72d46f9226c32957eeb7cf6d464c122a99d541eab5d332e392e0b14e5a140e1"
+        }
+      }
+    },
+    "v2-eyes-04": {
+      "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2003.5,
+            77.5,
+            1609.5
+          ],
+          "nativeFaces": 11579,
+          "sha256": "ed5bb14fcf34a9b8e4db2de5407f192cebb47b1dffda5b4f13afa7e7b6cc4719"
+        }
+      }
+    },
+    "v2-eyes-05": {
+      "candidate": "daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2001.5,
+            82,
+            1606.5
+          ],
+          "nativeFaces": 11579,
+          "sha256": "67f9480fc991d4ad5a3cb6d3e87b04ea8eb3d43d394ce24cd5d6a22a982fa5fa"
+        }
+      }
+    },
+    "v3-eyes-01": {
+      "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "images": {
+        "01-old-north-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2029.5,
+            79.62,
+            1600.5
+          ],
+          "feet": [
+            -2030,
+            78,
+            1600
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11567,
+          "sha256": "401d7ccbc433f3a96612211d230523ea51209dd6b3f51082971de3884ea4df3e"
+        }
+      }
+    },
+    "v3-eyes-02": {
+      "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "images": {
+        "02-old-south-lee-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -2030.5,
+            78.62,
+            1615.5
+          ],
+          "feet": [
+            -2031,
+            77,
+            1615
+          ],
+          "lookAt": [
+            -2003.5,
+            79,
+            1609.5
+          ],
+          "nativeFaces": 11567,
+          "sha256": "bafee88fcb9ba89d53fe163860b735778c103362cc12164c92a1e4d2ebefc23c"
+        }
+      }
+    },
+    "v3-eyes-04": {
+      "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2003.5,
+            77.5,
+            1609.5
+          ],
+          "nativeFaces": 11567,
+          "sha256": "e4d128ca6f640efd0272c21854cbbd2143b03efea061b376752559c1d44b1d68"
+        }
+      }
+    },
+    "v3-eyes-05": {
+      "candidate": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -2008.5,
+            79.62,
+            1605.5
+          ],
+          "feet": [
+            -2009,
+            78,
+            1605
+          ],
+          "lookAt": [
+            -2001.5,
+            82,
+            1606.5
+          ],
+          "nativeFaces": 11567,
+          "sha256": "5b9b7b34fdf2d194696fbac115e7bcf01432d2c7630ce20fdce41a6b19f0f2a9"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: V3 clearer contiguous natural dark hill, no bright floor patch, but rough gray shelf and recess still generic and incomplete skyline; no native client."
+}

@@ -59,11 +59,89 @@ enum SignedPopulationSite {
         "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
         "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
         "3933105e276f5a97d69d42644e7c5fd56e24112428980c4e9f7f838cbc071b70",
-        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2");
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"),
+    LEEGRASS_PIDGEY_F004("leegrass-moss-seam-f004-combined","F004","cobblemon:pidgey",2,2,
+        new Feet(755,72,405),new Feet(749,72,403),"minecraft:moss_block",
+        "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+        "1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37",
+        "9b32afd2a31fb7d273d03e726dbf0f3b5c7aff03a1d9754c7aa687e26d30cfdb",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"),
+    SPLITWEIR_RATTATA_F006("splitweir-silt-verge-f006-combined","F006","cobblemon:rattata",1,3,
+        new Feet(-837,91,687),new Feet(-843,93,685),"minecraft:clay",
+        "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+        "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+        "31d46cf8d46dab115db5c1a5d8a7ef86e27253d56c6e3d427bcebe3bd380efcb",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+        "owos_gate","owos_spent","owos_result","owos_request");
 
     record Feet(int x,int y,int z){}
     record Block(Feet cell,String material){}
     private static Block block(int x,int y,int z,String material){return new Block(new Feet(x,y,z),"minecraft:"+material);}
+    // F004 uses exact direct geometry receipt digest in the historical sparse/source slot.
+    private static final java.util.List<Block> RATTATA_TERRAIN=java.util.List.of(
+        block(-843,93,685,"terracotta"),
+        block(-838,91,686,"clay"),
+        block(-838,91,687,"clay"),
+        block(-838,91,688,"clay"),
+        block(-837,91,686,"clay"),
+        block(-837,91,687,"clay"),
+        block(-837,91,688,"clay"),
+        block(-836,91,686,"clay"),
+        block(-836,91,687,"clay"),
+        block(-836,91,688,"clay"),
+        block(-839,91,687,"terracotta"),
+        block(-835,91,687,"terracotta"));
+    private static final java.util.List<Feet> RATTATA_RAY=java.util.List.of(
+        new Feet(-843,94,685),
+        new Feet(-842,94,685),
+        new Feet(-842,93,685),
+        new Feet(-841,93,686),
+        new Feet(-840,93,686),
+        new Feet(-840,92,686),
+        new Feet(-839,92,686),
+        new Feet(-838,92,687),
+        new Feet(-838,91,687),
+        new Feet(-837,91,687),
+        new Feet(-839,92,687),
+        new Feet(-837,92,687));
+    private static final java.util.List<Block> PIDGEY_TERRAIN=java.util.List.of(
+        block(749,72,403,"moss_block"),
+        block(750,72,403,"moss_block"),
+        block(751,72,403,"moss_block"),
+        block(752,72,403,"moss_block"),
+        block(753,72,403,"moss_block"),
+        block(754,72,403,"moss_block"),
+        block(755,72,403,"moss_block"),
+        block(755,72,404,"moss_block"),
+        block(755,72,405,"moss_block"),
+        block(754,72,404,"moss_block"),
+        block(754,72,405,"moss_block"),
+        block(754,72,406,"moss_block"),
+        block(755,72,406,"moss_block"),
+        block(756,72,404,"moss_block"),
+        block(756,72,405,"moss_block"),
+        block(756,72,406,"moss_block"),
+        block(757,72,405,"moss_block"));
+    private static final java.util.List<Feet> PIDGEY_RAY=java.util.List.of(
+        new Feet(749,73,403),
+        new Feet(750,73,403),
+        new Feet(751,73,404),
+        new Feet(752,73,404),
+        new Feet(752,72,404),
+        new Feet(753,72,404),
+        new Feet(754,72,405),
+        new Feet(755,72,405),
+        new Feet(751,73,403),
+        new Feet(753,73,404),
+        new Feet(754,72,404),
+        new Feet(752,73,403),
+        new Feet(753,73,403),
+        new Feet(754,73,404),
+        new Feet(754,73,403),
+        new Feet(755,73,404),
+        new Feet(755,72,404),
+        new Feet(755,73,403),
+        new Feet(755,73,405));
     private static final java.util.List<Block> ICEWASH_RETREAT=java.util.List.of(
         block(-1864,115,-1829,"cobblestone"),block(-1864,114,-1830,"cobblestone"),block(-1864,113,-1831,"cobblestone"),
         block(-1864,112,-1832,"cobblestone"),block(-1864,111,-1833,"cobblestone"),block(-1864,110,-1834,"cobblestone"),
@@ -198,25 +276,40 @@ enum SignedPopulationSite {
             case REEDLOCK_WEEDLE_F062 -> "minecraft:polished_tuff";
             case EAST_HOLLOW_CLEFFA_F011 -> "minecraft:andesite";
             case FROSTPINE_CHINGLING_F010 -> "minecraft:tuff";
+            case SPLITWEIR_RATTATA_F006 -> "minecraft:terracotta";
             default -> material;
         };
         if(cell.y()!=bed.y()||Math.abs((long)cell.x()-bed.x())>bedRadius()||Math.abs((long)cell.z()-bed.z())>bedRadius())return null;
         return this==EMBER_F078&&cell.x()==bed.x()-1?"minecraft:basalt":material;
     }
-    boolean proposalOnly(){return this==MORAINE_STARLY_F027||this==REEDLOCK_WEEDLE_F062||this==EAST_HOLLOW_CLEFFA_F011||this==FROSTPINE_CHINGLING_F010||this==HANGINGWATER_HOOTHOOT_F013;}
+    boolean proposalOnly(){return this==MORAINE_STARLY_F027||this==REEDLOCK_WEEDLE_F062||this==EAST_HOLLOW_CLEFFA_F011||this==FROSTPINE_CHINGLING_F010||this==HANGINGWATER_HOOTHOOT_F013||this==LEEGRASS_PIDGEY_F004||this==SPLITWEIR_RATTATA_F006;}
+    boolean rattataProposal(){return this==SPLITWEIR_RATTATA_F006;}
+    boolean pidgeyProposal(){return this==LEEGRASS_PIDGEY_F004;}
     boolean hoothootProposal(){return this==HANGINGWATER_HOOTHOOT_F013;}
     boolean chinglingProposal(){return this==FROSTPINE_CHINGLING_F010;}
     boolean cleffaProposal(){return this==EAST_HOLLOW_CLEFFA_F011;}
     boolean weedleProposal(){return this==REEDLOCK_WEEDLE_F062;}
-    int minParticipantLevel(){return this==ICEWASH_F008?6:hoothootProposal()?4:chinglingProposal()?2:proposalOnly()&&!cleffaProposal()?3:1;}
-    java.util.List<Block> retreat(){return this==ICEWASH_F008?ICEWASH_RETREAT:this==MORAINE_STARLY_F027?STARLY_TERRAIN:weedleProposal()?WEEDLE_TERRAIN:cleffaProposal()?CLEFFA_TERRAIN:chinglingProposal()?CHINGLING_TERRAIN:hoothootProposal()?HOOTHOOT_TERRAIN:java.util.List.of();}
-    java.util.List<Feet> ray(){return this==ICEWASH_F008?ICEWASH_RAY:this==MORAINE_STARLY_F027?STARLY_RAY:weedleProposal()?WEEDLE_RAY:cleffaProposal()?CLEFFA_RAY:chinglingProposal()?CHINGLING_RAY:hoothootProposal()?HOOTHOOT_RAY:java.util.List.of();}
+    int minParticipantLevel(){return this==ICEWASH_F008?6:hoothootProposal()?4:chinglingProposal()||pidgeyProposal()?2:proposalOnly()&&!cleffaProposal()&&!rattataProposal()?3:1;}
+    java.util.List<Block> retreat(){return this==ICEWASH_F008?ICEWASH_RETREAT:this==MORAINE_STARLY_F027?STARLY_TERRAIN:weedleProposal()?WEEDLE_TERRAIN:cleffaProposal()?CLEFFA_TERRAIN:chinglingProposal()?CHINGLING_TERRAIN:hoothootProposal()?HOOTHOOT_TERRAIN:pidgeyProposal()?PIDGEY_TERRAIN:rattataProposal()?RATTATA_TERRAIN:java.util.List.of();}
+    java.util.List<Feet> ray(){return this==ICEWASH_F008?ICEWASH_RAY:this==MORAINE_STARLY_F027?STARLY_RAY:weedleProposal()?WEEDLE_RAY:cleffaProposal()?CLEFFA_RAY:chinglingProposal()?CHINGLING_RAY:hoothootProposal()?HOOTHOOT_RAY:pidgeyProposal()?PIDGEY_RAY:rattataProposal()?RATTATA_RAY:java.util.List.of();}
     Block cover(){return this==ICEWASH_F008?ICEWASH_COVER:hoothootProposal()?HOOTHOOT_CAP:null;}
     Block secondaryCover(){return hoothootProposal()?HOOTHOOT_BLOCKER:null;}
     Block tertiaryCover(){return hoothootProposal()?HOOTHOOT_BLOCKER_2:null;}
     int bedRadius(){return hoothootProposal()?0:1;}
     boolean bodyContained(double x0,double y0,double z0,double x1,double y1,double z1){
         int x=bed.x(),y=bed.y(),z=bed.z();
+        if(rattataProposal()){
+            double w=x1-x0,d=z1-z0,h=y1-y0;
+            return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.601&&d>0&&d<=.601&&h>0&&h<=.501
+                &&x0>=x&&x1<=x+1&&z0>=z&&z1<=z+1&&y0>=y-.06&&y0<=y+.13&&y1<=y+.7
+                &&Math.abs((x0+x1)/2-x-.5)<=.125&&Math.abs((z0+z1)/2-z-.5)<=.125;
+        }
+        if(pidgeyProposal()){
+            double w=x1-x0,d=z1-z0,h=y1-y0;
+            return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.501&&d>0&&d<=.501&&h>0&&h<=.701
+                &&x0>=x&&x1<=x+1&&z0>=z&&z1<=z+1&&y0>=y-.06&&y0<=y+.13&&y1<=y+.9
+                &&Math.abs((x0+x1)/2-x-.5)<=.125&&Math.abs((z0+z1)/2-z-.5)<=.125;
+        }
         if(!hoothootProposal())return x0>=x-1&&x1<=x+2&&z0>=z-1&&z1<=z+2&&y0>=y-.125&&y1<=y+3;
         double w=x1-x0,d=z1-z0,h=y1-y0;
         return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.701&&d>0&&d<=.701&&h>0&&h<=1.001

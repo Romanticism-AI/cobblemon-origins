@@ -86,6 +86,14 @@ public final class PrivateCombatInputSchedulerTest{
         ok(ec.due()==117&&sonar.dispatch(ec,z,er,Phase.START,109)==State.STARTED&&sonar.dispatch(ec,z,er,Phase.FINISH,117)==State.WAIT);
         send.last=Effect.MARKED;ok(sonar.dispatch(sc,z,sr,Phase.DELIVERY,117)==State.MARKED&&sonar.dispatch(ec,z,er,Phase.FINISH,117)==State.APPLIED);
         ok(sonar.dispatch(sc,z,sr,Phase.DELIVERY,117)==State.REPLAY&&lock.finish==1&&send.finish==2);
+        var plants=new PrivateCombatInputScheduler(true);var bulba=scope(Skill.HARVEST);var hr=req(Skill.HARVEST);var harvest=new Sink(Skill.HARVEST);harvest.last=Effect.CLOSED_POLICY;
+        var hc=plants.stage(bulba,hr,harvest,150).cue();ok(plants.dispatch(hc,bulba,hr,Phase.START,150)==State.STARTED);
+        ok(plants.dispatch(hc,bulba,hr,Phase.FINISH,161)==State.CLOSED_POLICY&&harvest.cancel==0);
+        ok(plants.stage(bulba,req(Skill.SEED_SHOT),new Sink(Skill.SEED_SHOT),162).state()==State.STAGED);
+        var breeze=new PrivateCombatInputScheduler(true);var ch=scope(Skill.SOOTHE_WIND);var wind=req(Skill.SOOTHE_WIND);var sw=new Sink(Skill.SOOTHE_WIND);sw.last=Effect.MORE_PULSES;
+        var wc2=breeze.stage(ch,wind,sw,200).cue();ok(breeze.dispatch(wc2,ch,wind,Phase.START,200)==State.STARTED&&breeze.dispatch(wc2,ch,wind,Phase.FINISH,207)==State.PULSING);
+        ok(breeze.expectedTick(wc2,Phase.PULSE)==227&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,226)==State.WAIT);
+        sw.last=Effect.APPLIED;ok(breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.APPLIED&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.REPLAY);
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

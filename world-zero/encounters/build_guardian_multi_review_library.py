@@ -1,0 +1,109 @@
+"""Deterministic inert library packaging from already-verified native Java classes."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
+
+ROOT=Path(__file__).resolve().parents[1]
+PACKAGE='origins/nativeproof/'
+PROOF='origins-review/BUILD-PROOF.json'
+MANIFEST='META-INF/MANIFEST.MF'
+HEADER=b'Manifest-Version: 1.0\r\nImplementation-Title: ORIGINS Guardian Symmetric Review Library (OFF)\r\n\r\n'
+# Deliberate production-source allowlist. Never include test classes, offline
+# transform runner, real FabricGuardianMod entrypoint or generated test config.
+CLASSES={
+ 'GuardianEvidence','ReceiptAuthority','GuardianProposalStartGate','GuardianTactics','GuardianChoiceAI',
+ 'GuardianLoadoutObservation','GuardianLoadoutSpec',
+ 'GuardianMultiEvidence','GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiHpBoundary',
+ 'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
+ 'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
+ 'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
+ 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust',
+}
+GEOMETRY={
+ 'guardian_multi_arenas.json':'12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a',
+ 'guardian_multi_arenas-full-v1.json':'203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003',
+ 'guardian_multi_arenas-full-v3.json':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
+ 'guardian_multi_arenas-full-v3-physical.json':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e',
+ 'guardian_multi_arenas-full-v3-physical-starters.json':'c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be',
+}
+def sha(b):return sha256(b).hexdigest()
+def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':')).encode()+b'\n'
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def cls_base(p):return p.stem.split('$',1)[0]
+
+def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
+    native=ROOT/'wildlife/native';out={}
+    for name in sorted(CLASSES):
+        need((classes/PACKAGE/(name+'.class')).is_file(),'missing exact production class '+name)
+    for p in sorted((classes/PACKAGE).glob('*.class')):
+        if cls_base(p) not in CLASSES:continue
+        raw=p.read_bytes()
+        need(raw[:4]==b'\xca\xfe\xba\xbe' and int.from_bytes(raw[6:8],'big')==65,'not Java 21 class '+p.name)
+        out[PACKAGE+p.name]=raw
+    # Check internal symbolic class references, not merely top-level allowlist.
+    for name,raw in out.items():
+        for ref in set(re.findall(rb'origins/nativeproof/[A-Za-z0-9_$]+',raw)):
+            need(ref.decode()+'.class' in out,name+' missing internal '+ref.decode())
+    class_pins={name:sha(raw) for name,raw in out.items()}
+    source_pins={str((native/(name+'.java')).relative_to(ROOT)):sha((native/(name+'.java')).read_bytes()) for name in sorted(CLASSES-{'GuardianLoadoutSpec'})}
+    source_pins['encounters/guardian_loadouts.py']=sha((ROOT/'encounters/guardian_loadouts.py').read_bytes())
+    source_pins['encounters/verify_guardian_loadout_abi.py']=sha((ROOT/'encounters/verify_guardian_loadout_abi.py').read_bytes())
+    source_pins['encounters/build_guardian_multi_review_library.py']=sha(Path(__file__).read_bytes())
+    source_pins['fishing/native/settlement/compile_rebuilt_reference.py']=sha((ROOT/'fishing/native/settlement/compile_rebuilt_reference.py').read_bytes())
+    source_pins['generated:GuardianLoadoutSpec.java']=sha(generated.read_bytes())
+    geometry_pins={}
+    for file,expected in sorted(GEOMETRY.items()):
+        p=ROOT/'encounters/native_pair'/file;raw=p.read_bytes()
+        need(sha(raw)==expected,'wrong independent geometry manifest '+file)
+        name='origins-review/geometry/'+file;out[name]=raw;geometry_pins[name]=expected
+    proof=dict(schema='origins/guardian-multi-dormant-native-library/1',java=21,
+        sourceRoot='world-zero',sourceSha256=source_pins,classesSha256=class_pins,geometrySha256=geometry_pins,
+        canonicalCatalogSha256=sha(catalog.read_bytes()),nativeInputsSha256={k:inputs[k] for k in ('mojang','cobblemon','loader','intermediary')},
+        kotlinStdlibSha256=kotlin,compiledWith=dict(compiler=compiler,source=21,target=21,options=['-proc:none','-Werror','-Xlint:all,-classfile']),
+        reviewLibraryOnly=True,nativeRegistered=False,mixinRegistered=False,defaultKeys=False,
+        actualNativeBattle=False,actualClientAuthentication=False,productionApproval=False)
+    out[PROOF]=canonical(proof);out[MANIFEST]=HEADER
+    return out,proof
+
+def encode(entries,path):
+    need(not path.exists(),'no overwrite of existing candidate file')
+    with path.open('xb') as f,ZipFile(f,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
+        for name,raw in sorted(entries.items()):
+            info=ZipInfo(name,(1980,1,1,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
+            info.compress_type=ZIP_DEFLATED
+            z.writestr(info,raw,compress_type=ZIP_DEFLATED,compresslevel=9)
+
+def verify_archive(path):
+    with ZipFile(path) as z:
+        names=z.namelist()
+        need(len(names)==len(set(names)),'duplicate archive member')
+        need(z.read(MANIFEST)==HEADER,'unexpected Java entrypoint metadata')
+        proof=json.loads(z.read(PROOF))
+        for flag in ('nativeRegistered','mixinRegistered','defaultKeys','actualNativeBattle','actualClientAuthentication','productionApproval'):
+            need(proof[flag] is False,'non-dormant archive flag')
+        need(proof['reviewLibraryOnly'] is True,'review-only scope')
+        class_names=set(proof['classesSha256']);geometry=set(proof['geometrySha256'])
+        need(set(names)==class_names|geometry|{PROOF,MANIFEST},'unlisted archive member')
+        need({n.removeprefix(PACKAGE).split('$',1)[0].removesuffix('.class') for n in class_names}==CLASSES,
+             'wrong production class allowlist')
+        need(all(n.startswith(PACKAGE) and n.endswith('.class') and
+                 not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in class_names),'test or entrypoint class included')
+        need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in GEOMETRY.items()},'wrong map review pins')
+        for n,digest in {**proof['classesSha256'],**proof['geometrySha256']}.items():need(sha(z.read(n))==digest,'changed entry '+n)
+        need(all(info.date_time==(1980,1,1,0,0,0) and info.compress_type==ZIP_DEFLATED for info in z.infolist()),'nondeterministic archive metadata')
+    return proof
+
+def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None):
+    entries,proof=candidate_entries(classes,generated,catalog,inputs,kotlin,compiler)
+    encode(entries,path)
+    need(verify_archive(path)==proof,'archive proof roundtrip failed')
+    outer=dict(schema='origins/guardian-multi-dormant-library-build-receipt/1',jarSha256=sha(path.read_bytes()),
+               jarBytes=path.stat().st_size,embeddedProofSha256=sha(entries[PROOF]),entries=len(entries),
+               productionClasses=len(proof['classesSha256']),geometryFiles=len(GEOMETRY),
+               runtimeLoaded=False,activation=False)
+    if proof_path:
+        with proof_path.open('xb') as f:f.write(canonical(outer))
+    return outer

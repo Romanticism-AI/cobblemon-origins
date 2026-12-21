@@ -1,0 +1,636 @@
+{
+  "reviewOnly": true,
+  "hostBlockChanged": false,
+  "collisionChanged": false,
+  "nativeDisplayTransformProved": false,
+  "nativeClientObserved": false,
+  "activeSelectorAssigned": false,
+  "mathematicalUniformScale": 1.008,
+  "scope": "A standalone local model math target around exact host center. No actual renderer transform, world display entity, occlusion, collision, reach, line-of-sight, or item selectors tested. Distances are to mathematical stance centers, not a player hitbox.",
+  "items": [
+    {
+      "key": "blackglass_copper",
+      "site": "basalt_shoulder",
+      "host": [
+        -1077,
+        99,
+        665
+      ],
+      "feet": [
+        -1077,
+        99,
+        664
+      ],
+      "workFace": "north",
+      "positiveArtworkZ": [
+        0,
+        0,
+        -1
+      ],
+      "basisMatrixColumns": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -1077,
+          -1076
+        ],
+        [
+          99,
+          100
+        ],
+        [
+          665,
+          666
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -1077.004,
+          -1075.996
+        ],
+        [
+          98.996,
+          100.004
+        ],
+        [
+          664.996,
+          666.004
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -1077.03676,
+              -1075.996
+            ],
+            [
+              98.996,
+              100.004
+            ],
+            [
+              664.94371,
+              666.004
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.44371
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -1077.004,
+              -1075.996
+            ],
+            [
+              98.996,
+              100.004
+            ],
+            [
+              664.98403,
+              666.004
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48403
+        }
+      ]
+    },
+    {
+      "key": "blackglass_copper",
+      "site": "calcite_rib",
+      "host": [
+        -1031,
+        94,
+        713
+      ],
+      "feet": [
+        -1032,
+        94,
+        713
+      ],
+      "workFace": "west",
+      "positiveArtworkZ": [
+        -1,
+        0,
+        0
+      ],
+      "basisMatrixColumns": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -1031,
+          -1030
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          713,
+          714
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -1031.004,
+          -1029.996
+        ],
+        [
+          93.996,
+          95.004
+        ],
+        [
+          712.996,
+          714.004
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -1031.05629,
+              -1029.996
+            ],
+            [
+              93.996,
+              95.004
+            ],
+            [
+              712.996,
+              714.03676
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.44371
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -1031.01597,
+              -1029.996
+            ],
+            [
+              93.996,
+              95.004
+            ],
+            [
+              712.996,
+              714.004
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48403
+        }
+      ]
+    },
+    {
+      "key": "blackglass_copper",
+      "site": "dry_fan",
+      "host": [
+        -967,
+        91,
+        675
+      ],
+      "feet": [
+        -968,
+        91,
+        675
+      ],
+      "workFace": "west",
+      "positiveArtworkZ": [
+        -1,
+        0,
+        0
+      ],
+      "basisMatrixColumns": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -967,
+          -966
+        ],
+        [
+          91,
+          92
+        ],
+        [
+          675,
+          676
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -967.004,
+          -965.996
+        ],
+        [
+          90.996,
+          92.004
+        ],
+        [
+          674.996,
+          676.004
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -967.05629,
+              -965.996
+            ],
+            [
+              90.996,
+              92.004
+            ],
+            [
+              674.996,
+              676.03676
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.44371
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -967.01597,
+              -965.996
+            ],
+            [
+              90.996,
+              92.004
+            ],
+            [
+              674.996,
+              676.004
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48403
+        }
+      ]
+    },
+    {
+      "key": "frostpine_timber",
+      "site": "Upper Tree Bank",
+      "host": [
+        -1252,
+        107,
+        -434
+      ],
+      "feet": [
+        -1253,
+        107,
+        -434
+      ],
+      "workFace": "west",
+      "positiveArtworkZ": [
+        -1,
+        0,
+        0
+      ],
+      "basisMatrixColumns": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -1252,
+          -1251
+        ],
+        [
+          107,
+          108
+        ],
+        [
+          -434,
+          -433
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -1252.004,
+          -1250.996
+        ],
+        [
+          106.996,
+          108.004
+        ],
+        [
+          -434.004,
+          -432.996
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -1252.03235,
+              -1250.996
+            ],
+            [
+              106.996,
+              108.004
+            ],
+            [
+              -434.004,
+              -432.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.46765
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -1252.01156,
+              -1250.996
+            ],
+            [
+              106.996,
+              108.004
+            ],
+            [
+              -434.004,
+              -432.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48844
+        }
+      ]
+    },
+    {
+      "key": "frostpine_timber",
+      "site": "Kettle Rim",
+      "host": [
+        -1294,
+        102,
+        -420
+      ],
+      "feet": [
+        -1294,
+        102,
+        -421
+      ],
+      "workFace": "north",
+      "positiveArtworkZ": [
+        0,
+        0,
+        -1
+      ],
+      "basisMatrixColumns": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -1294,
+          -1293
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          -420,
+          -419
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -1294.004,
+          -1292.996
+        ],
+        [
+          101.996,
+          103.004
+        ],
+        [
+          -420.004,
+          -418.996
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -1294.004,
+              -1292.996
+            ],
+            [
+              101.996,
+              103.004
+            ],
+            [
+              -420.03235,
+              -418.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.46765
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -1294.004,
+              -1292.996
+            ],
+            [
+              101.996,
+              103.004
+            ],
+            [
+              -420.01156,
+              -418.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48844
+        }
+      ]
+    },
+    {
+      "key": "frostpine_timber",
+      "site": "Outwash Shoulder",
+      "host": [
+        -1250,
+        101,
+        -377
+      ],
+      "feet": [
+        -1251,
+        101,
+        -377
+      ],
+      "workFace": "west",
+      "positiveArtworkZ": [
+        -1,
+        0,
+        0
+      ],
+      "basisMatrixColumns": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "hostCubeUnitBounds": [
+        [
+          -1250,
+          -1249
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          -377,
+          -376
+        ]
+      ],
+      "targetBodyBounds": [
+        [
+          -1250.004,
+          -1248.996
+        ],
+        [
+          100.996,
+          102.004
+        ],
+        [
+          -377.004,
+          -375.996
+        ]
+      ],
+      "bodyMarginPerFace": 0.004,
+      "states": [
+        {
+          "state": "available",
+          "mathematicalVisualBounds": [
+            [
+              -1250.03235,
+              -1248.996
+            ],
+            [
+              100.996,
+              102.004
+            ],
+            [
+              -377.004,
+              -375.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.46765
+        },
+        {
+          "state": "recovering",
+          "mathematicalVisualBounds": [
+            [
+              -1250.01156,
+              -1248.996
+            ],
+            [
+              100.996,
+              102.004
+            ],
+            [
+              -377.004,
+              -375.996
+            ]
+          ],
+          "minimumAxialDistanceToAdjacentStanceCenter": 0.48844
+        }
+      ]
+    }
+  ]
+}

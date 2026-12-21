@@ -5,7 +5,7 @@ import net.minecraft.class_1324;
 import net.minecraft.class_2960;
 import net.minecraft.class_5134;
 
-/** OFF native attribute primitive for F023 exact graded slow; caller must provide independent expiry and same-entity ownership. */
+/** OFF native attribute primitive for exact graded F023/F037 slow; caller must provide independent expiry and same-entity ownership. */
 final class NativeExactMovementSlow {
     enum Result { APPLIED, REMOVED, FOREIGN, REFUSED, UNKNOWN }
     record Lease(class_1324 nativeAttribute,class_1322 exactModifier,int percent){}
@@ -16,31 +16,33 @@ final class NativeExactMovementSlow {
         return Double.isFinite(before)&&Double.isFinite(after)&&before>0&&after>=0
             &&Math.abs(after-before*(100-percent)/100.0)<=Math.max(1e-12,Math.ulp(before)*16);
     }
-    private static boolean exact(Lease lease){
+    static boolean owns(Lease lease){
         return lease!=null&&valid(lease.nativeAttribute)&&lease.exactModifier!=null
             &&lease.nativeAttribute.method_6199(id())==lease.exactModifier
             &&lease.exactModifier.comp_2447().equals(id())&&lease.exactModifier.comp_2450()==class_1322.class_1323.field_6331
             &&lease.exactModifier.comp_2449()==-lease.percent/100.0;
     }
     static Applied add(class_1324 a,int percent){
-        if(!valid(a)||(percent!=15&&percent!=8))return new Applied(Result.REFUSED,null);
+        if(!valid(a)||(percent!=15&&percent!=8&&percent!=22&&percent!=10&&percent!=35))return new Applied(Result.REFUSED,null);
         if(a.method_6199(id())!=null)return new Applied(Result.FOREIGN,null);
         var beforeNbt=a.method_26839();
         double before=a.method_6194();
         if(!Double.isFinite(before)||before<=0)return new Applied(Result.REFUSED,null);
         var marker=new class_1322(id(),-percent/100.0,class_1322.class_1323.field_6331);
         var lease=new Lease(a,marker,percent);
-        a.method_26835(marker); // transient modifier only, not persisted
-        if(exact(lease)&&provenRatio(before,a.method_6194(),percent)&&beforeNbt.equals(a.method_26839()))
-            return new Applied(Result.APPLIED,lease);
+        try{
+            a.method_26835(marker); // transient modifier only, not persisted
+            if(owns(lease)&&provenRatio(before,a.method_6194(),percent)&&beforeNbt.equals(a.method_26839()))
+                return new Applied(Result.APPLIED,lease);
+        }catch(RuntimeException|LinkageError uncertain){/* may have inserted before callback failed */}
         // Remove only exact identity authored in this invocation; never clear unknown or foreign status.
-        if(exact(lease))a.method_6200(id());
-        return new Applied(Result.UNKNOWN,null);
+        try{if(owns(lease))a.method_6200(id());}catch(RuntimeException|LinkageError uncertain){}
+        return new Applied(Result.UNKNOWN,owns(lease)?lease:null);
     }
     static Result remove(Lease lease){
         if(lease==null||!valid(lease.nativeAttribute()))return Result.REFUSED;
         var a=lease.nativeAttribute();
-        if(!exact(lease))return Result.FOREIGN;
+        if(!owns(lease))return Result.FOREIGN;
         var nbt=a.method_26839();double before=a.method_6194();
         boolean removed=a.method_6200(id());
         double after=a.method_6194();

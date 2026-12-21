@@ -22,11 +22,14 @@ on:
       - 'world-zero/qa/visual/check_server_gametest_capability.py'
       - 'world-zero/encounters/guardian_loadouts.py'
       - 'world-zero/encounters/verify_guardian_loadout_abi.py'
+      - 'world-zero/encounters/build_guardian_multi_review_library.py'
       - 'world-zero/wildlife/native/GuardianLoadoutObservation.java'
       - 'world-zero/wildlife/native/GuardianProposalStartGate*.java'
       - 'world-zero/wildlife/native/GuardianTactics*.java'
       - 'world-zero/wildlife/native/GuardianChoiceAI*.java'
-      - 'world-zero/wildlife/native/GuardianMultiEvidence*.java'
+      - 'world-zero/wildlife/native/GuardianMulti*.java'
+      - 'world-zero/wildlife/native/symmetric_guardian_*.py'
+      - 'world-zero/wildlife/native/test_symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/GuardianEvidence.java'
       - 'world-zero/wildlife/native/ReceiptAuthority.java'
       - '.github/workflows/origins-fishing-reference.yml'
@@ -67,7 +70,10 @@ jobs:
           python3 -B world-zero/economy/native/iceglass/verify_native_read.py "$base" | tee "$RUNNER_TEMP/Iceglass-Native-Receipt-Compile.json"
           ORIGINS_CANONICAL_CATALOG="$base/catalog.json" ORIGINS_COBBLEMON_JAR="$base/cobblemon.jar" python3 -B world-zero/encounters/test_guardian_loadouts.py
           python3 -B world-zero/encounters/guardian_loadouts.py --catalog "$base/catalog.json" --jar "$base/cobblemon.jar" --out "$RUNNER_TEMP/Guardian-Loadout-Proposals.json"
-          python3 -B world-zero/encounters/verify_guardian_loadout_abi.py --catalog "$base/catalog.json" --typed-inputs "$base" | tee "$RUNNER_TEMP/Guardian-Loadout-Typed.txt"
+          python3 -B world-zero/encounters/verify_guardian_loadout_abi.py --catalog "$base/catalog.json" --typed-inputs "$base" \
+            --candidate-jar-out "$RUNNER_TEMP/ORIGINS-Guardian-Multi-Review-Library-OFF.jar" \
+            --candidate-proof-out "$RUNNER_TEMP/Guardian-Multi-Library-Build.json" \
+            | tee "$RUNNER_TEMP/Guardian-Loadout-Typed.txt"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -78,5 +84,7 @@ jobs:
             ${{ runner.temp }}/Server-GameTest-Capability.json
             ${{ runner.temp }}/Guardian-Loadout-Proposals.json
             ${{ runner.temp }}/Guardian-Loadout-Typed.txt
+            ${{ runner.temp }}/ORIGINS-Guardian-Multi-Review-Library-OFF.jar
+            ${{ runner.temp }}/Guardian-Multi-Library-Build.json
           retention-days: 14
           if-no-files-found: error

@@ -1,0 +1,24 @@
+{
+  "modeColumns": {
+    "old": 1069315,
+    "new": 3705181
+  },
+  "regionTiles": 55,
+  "waypoints": 21,
+  "accessMarkers": 43,
+  "maxTileColumns": 243642,
+  "nativeVisualApproval": false,
+  "geometry": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "realmCounts": {
+    "articuno": 1275848,
+    "zapdos": 1182363,
+    "moltres": 1229024,
+    "neutral": 17946
+  },
+  "physicalResourceMarkers": 7,
+  "visualApproval": false,
+  "nativeClient": false,
+  "atlasSHA256": "9879d31dbec5fb2d5f84e9a8be617de31bdfa1da61d71e9a8ff76ee3d1381d35",
+  "desktopAndMobileActualCanvasSimulatedDOM": true,
+  "actualBrowserLaunch": false
+}

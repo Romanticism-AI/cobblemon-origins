@@ -7,6 +7,7 @@ import net.minecraft.class_1324;
 /** OFF world-local exact temporary slow ledger; native tick/target custody must be supplied by a separate admitted host. */
 final class NativeF023SlowLeaseBank {
     enum Result { APPLIED, REFUSED, KEPT, UNKNOWN, OFF }
+    enum Source { F023_SILK_LINE,F037_STRING,F037_REEL }
     record Target(Object world,Object entity,UUID uuid,Object room,class_1324 attribute,boolean eligible){
         boolean valid(){return world!=null&&entity!=null&&uuid!=null&&!uuid.equals(new UUID(0,0))&&room!=null&&attribute!=null&&eligible;}
         boolean same(Target t){return t!=null&&valid()&&t.valid()&&world==t.world&&entity==t.entity&&uuid.equals(t.uuid)&&room==t.room&&attribute==t.attribute;}
@@ -19,16 +20,25 @@ final class NativeF023SlowLeaseBank {
     private record Entry(Target target,NativeExactMovementSlow.Lease lease,int until){}
     private final Thread worker=Thread.currentThread();
     private final Object world;private final Authority authority;
-    private final IdentityHashMap<class_1324,Entry> active=new IdentityHashMap<>();
+    private final IdentityHashMap<class_1324,Entry> active=new IdentityHashMap<>(),cleanup=new IdentityHashMap<>();
     private boolean closed,busy;private int clock=-1;
     NativeF023SlowLeaseBank(boolean enabled,Object world,Authority authority){
         if(enabled&&(world==null||authority==null))throw new IllegalArgumentException("missing independent slow host");
         this.world=world;this.authority=authority;closed=!enabled;
     }
     private boolean thread(){return Thread.currentThread()==worker;}
+    private void cleanupOwned(){
+        for(var it=cleanup.values().iterator();it.hasNext();){
+            var e=it.next();
+            try{
+                if(!NativeExactMovementSlow.owns(e.lease)){it.remove();continue;} // absent or foreign, never clear foreign
+                NativeExactMovementSlow.remove(e.lease);
+                if(!NativeExactMovementSlow.owns(e.lease))it.remove();
+            }catch(RuntimeException|LinkageError uncertain){/* retain exact lease identity; a later cleanup-only native tick may retire it */}
+        }
+    }
     private void clear(){
-        for(var e:active.values())NativeExactMovementSlow.remove(e.lease);
-        active.clear();closed=true;
+        closed=true;cleanup.putAll(active);active.clear();cleanupOwned();
     }
     private boolean sweep(int tick){
         if(!authority.tick(world,tick)||tick<clock){clear();return false;}
@@ -37,17 +47,32 @@ final class NativeF023SlowLeaseBank {
         clock=tick;
         for(var it=active.values().iterator();it.hasNext();){
             var e=it.next();
+            if(!NativeExactMovementSlow.owns(e.lease)){clear();return false;}
             if(tick>=e.until||!authority.current(e.target,tick)){
                 var r=NativeExactMovementSlow.remove(e.lease);it.remove();
-                if(r!=NativeExactMovementSlow.Result.REMOVED){clear();return false;}
+                if(r!=NativeExactMovementSlow.Result.REMOVED){cleanup.put(e.target.attribute,e);clear();return false;}
             }
         }
         return true;
     }
-    Result apply(Target t,int percent,int duration,int tick){
+    static boolean reviewed(Source source,int percent,int duration){
+        return source==Source.F023_SILK_LINE&&(percent==15&&duration==40||percent==8&&duration==20)
+            ||source==Source.F037_STRING&&(percent==22&&duration==40||percent==10&&duration==20)
+            ||source==Source.F037_REEL&&percent==35&&duration==30;
+    }
+    boolean canOffer(Source source,Target t,int percent,int duration,int tick){
+        if(!thread()||closed||busy||t==null||!t.valid()||t.world!=world||tick<0||tick>Integer.MAX_VALUE-40||!reviewed(source,percent,duration))return false;
+        busy=true;try{
+            if(!sweep(tick)||!authority.current(t,tick))return false;
+            var old=active.get(t.attribute);
+            return old==null?t.attribute.method_6199(NativeExactMovementSlow.id())==null&&active.size()<1024:old.target.same(t)&&NativeExactMovementSlow.owns(old.lease);
+        }catch(RuntimeException|LinkageError denied){clear();return false;}finally{busy=false;}
+    }
+    Result apply(Target t,int percent,int duration,int tick){return apply(Source.F023_SILK_LINE,t,percent,duration,tick);}
+    Result apply(Source source,Target t,int percent,int duration,int tick){
         if(!thread()||closed||busy)return Result.OFF;
         if(t==null||!t.valid()||t.world!=world||tick<0||tick>Integer.MAX_VALUE-40
-            ||!((percent==15&&duration==40)||(percent==8&&duration==20)))return Result.REFUSED;
+            ||!reviewed(source,percent,duration))return Result.REFUSED;
         busy=true;
         try{
             if(!sweep(tick))return Result.UNKNOWN;
@@ -63,7 +88,10 @@ final class NativeF023SlowLeaseBank {
             if(active.size()>=1024||!authority.current(t,tick))return Result.REFUSED;
             var r=NativeExactMovementSlow.add(t.attribute,percent);
             if(r.result()!=NativeExactMovementSlow.Result.APPLIED){
-                if(r.result()==NativeExactMovementSlow.Result.UNKNOWN){clear();return Result.UNKNOWN;}
+                if(r.result()==NativeExactMovementSlow.Result.UNKNOWN){
+                    if(r.lease()!=null)cleanup.put(t.attribute,new Entry(t,r.lease(),tick+duration));
+                    clear();return Result.UNKNOWN;
+                }
                 return Result.REFUSED;
             }
             active.put(t.attribute,new Entry(t,r.lease(),tick+duration));
@@ -73,9 +101,9 @@ final class NativeF023SlowLeaseBank {
         finally{busy=false;}
     }
     boolean advance(int tick){
-        if(!thread()||closed||busy||tick<0)return false;busy=true;
-        try{return sweep(tick);}catch(RuntimeException|LinkageError error){clear();return false;}
+        if(!thread()||busy||tick<0)return false;busy=true;
+        try{if(closed){cleanupOwned();return false;}return sweep(tick);}catch(RuntimeException|LinkageError error){clear();return false;}
         finally{busy=false;}
     }
-    void close(){if(thread()&&!closed&&!busy)clear();}
+    void close(){if(thread()&&!busy){if(closed)cleanupOwned();else clear();}}
 }

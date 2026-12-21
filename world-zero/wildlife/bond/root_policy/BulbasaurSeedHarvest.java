@@ -21,7 +21,7 @@ final class BulbasaurSeedHarvest {
         final int cast,cd;Skill(int cast,int cd){this.cast=cast;this.cd=cd;}
     }
     enum Step { AIM, FINISH }
-    enum State { OFF, INVALID, REPLAY, STALE, NOT_READY, WINDUP, EMPTY, SETTLED, UNKNOWN }
+    enum State { OFF, INVALID, REPLAY, STALE, NOT_READY, WINDUP, EMPTY, SETTLED, BLOCKED_OVERGROW, UNKNOWN }
     record Mage(Read root,PlayerClass role,Affinity affinity,UUID bulbasaur,Object bond,Object life,Object profile,Object room,V eye) {}
     record Rival(UUID id,Object actor,Object room,V contact,boolean alive,boolean eligibleControlledPve,boolean visible,boolean loaded) {}
     record Wave(Mage mage,V point,Rival first,Object rayAuthority,boolean pointClear,boolean complete,List<Rival> area) {}

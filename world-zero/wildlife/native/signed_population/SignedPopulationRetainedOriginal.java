@@ -24,7 +24,7 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     }
     static SignedPopulationRetainedOriginal openReviewedProposal(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean independentSpeciesAndSiteApproval)throws IOException{
-        if(siteType==null||!siteType.proposalOnly()||siteType.weedleProposal()||siteType.cleffaProposal()||siteType.chinglingProposal()||siteType.hoothootProposal()||!independentSpeciesAndSiteApproval)
+        if(siteType==null||!siteType.proposalOnly()||siteType.weedleProposal()||siteType.cleffaProposal()||siteType.chinglingProposal()||siteType.hoothootProposal()||siteType.pidgeyProposal()||siteType.rattataProposal()||!independentSpeciesAndSiteApproval)
             throw new IOException("exact independent proposed site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
     }
@@ -50,6 +50,18 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
             boolean requested,boolean independentlyAttested,boolean independentHoothootApproval)throws IOException{
         if(siteType==null||!siteType.hoothootProposal()||!independentHoothootApproval)
             throw new IOException("exact separate Hoothoot site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
+    }
+    static SignedPopulationRetainedOriginal openReviewedPidgey(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentPidgeyApproval)throws IOException{
+        if(siteType==null||!siteType.pidgeyProposal()||!independentPidgeyApproval)
+            throw new IOException("exact separate Pidgey combined site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
+    }
+    static SignedPopulationRetainedOriginal openReviewedRattata(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentRattataApproval)throws IOException{
+        if(siteType==null||!siteType.rattataProposal()||!independentRattataApproval)
+            throw new IOException("exact separate Rattata combined site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
     }
     static SignedPopulationRetainedOriginal openReviewedLaterMap(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,

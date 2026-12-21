@@ -283,25 +283,25 @@ final class SignedPopulationJournalTest {
             var defeat=new SignedPopulationDefeatEligibility.Scope(DEPLOYMENT,WORLD,scope.canonicalFile());
             for(var site:SignedPopulationSite.values()){
                 var entity=id(100+2*site.ordinal());var mon=id(101+2*site.ordinal());
-                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,entity,id(118)));
-                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(118),mon));
+                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,entity,id(198)));
+                need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(198),mon));
                 need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,mon,entity));
             }
-            need(SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(118),id(119)));
-            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(null,defeat,id(118),id(119)));
-            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,null,id(118),id(119)));
-            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,null,id(119)));
+            need(SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,id(198),id(199)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(null,defeat,id(198),id(199)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,null,id(198),id(199)));
+            need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,defeat,null,id(199)));
             need(!SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(capture,
-                new SignedPopulationDefeatEligibility.Scope(DEPLOYMENT,id(90),scope.canonicalFile()),id(118),id(119)));
-            need(capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(118)));
-            need(!capture.omits(DEPLOYMENT,id(90),scope.canonicalFile(),id(118)));
-            need(!capture.omits(id(89),WORLD,scope.canonicalFile(),id(118)));
-            need(!capture.omits(DEPLOYMENT,WORLD,first,id(118)));
+                new SignedPopulationDefeatEligibility.Scope(DEPLOYMENT,id(90),scope.canonicalFile()),id(198),id(199)));
+            need(capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(198)));
+            need(!capture.omits(DEPLOYMENT,id(90),scope.canonicalFile(),id(198)));
+            need(!capture.omits(id(89),WORLD,scope.canonicalFile(),id(198)));
+            need(!capture.omits(DEPLOYMENT,WORLD,first,id(198)));
             need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),null));
             try(var writer=SignedPopulationIdentityFence.open(scope)){throw new AssertionError("writer active: "+writer);}
             catch(IOException expected){need(true);}
         }
-        need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(118)));
+        need(!capture.omits(DEPLOYMENT,WORLD,scope.canonicalFile(),id(198)));
         need(Arrays.equals(before,Files.readAllBytes(scope.canonicalFile())));
         try(var wrong=SignedPopulationCaptureExclusion.openPrivate(scope.canonicalFile(),DEPLOYMENT,id(90),true)){
             throw new AssertionError("foreign fence opened: "+wrong);

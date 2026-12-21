@@ -29,6 +29,10 @@ CANDIDATES={
  'reedlock-final-v2':'24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9',
  'split-weir-final-v1':'3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4',
  'leegrass-detail-v1':'b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2',
+ 'moltres-bagon-rise-v1':'0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b',
+ 'moltres-bagon-rise-v3':'02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979',
+ 'moltres-bagon-rise-v2':'17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034',
+ 'moltres-warm-lee-v3':'9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc',
  'moltres-warm-lee-v2':'daf33a91738857631edaa32d35deddd1e9e0f4341f89837d379bd6859e85a6bd',
  'moltres-warm-lee-v1':'b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae',
  'physical-starter-combined':'02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7',
@@ -49,7 +53,7 @@ CANDIDATES={
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }
-COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2'))
+COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3'))
 PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
 LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
 INTEGER=re.compile(r'-?\d+\Z')

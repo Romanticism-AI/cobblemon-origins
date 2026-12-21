@@ -17,6 +17,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
         boolean linked(GuardianMultiEvidence.Reservation exact,GuardianMultiRoster.Lead lead);
         boolean scopeCurrent(class_3218 world,GuardianMultiArena.Scope scope);
         String approvalKeyPin();
+        String installationKeyPin();
     }
     private final GuardianMultiArena arena;
     private final GuardianMultiEvidence.Reservation reservation;
@@ -44,7 +45,9 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
         if(!explicit||arena==null||reservation==null||reservation.world()==null||!(approval instanceof GuardianMultiApprovalProvider operator)||payload==null
             ||!independentPins(key,draftKeyPin,reviewKeyPin)||approval.approvalKeyPin()==null
             ||!approval.approvalKeyPin().matches("[a-f0-9]{64}")||approval.approvalKeyPin().equals(draftKeyPin)
-            ||approval.approvalKeyPin().equals(reviewKeyPin))return Optional.empty();
+            ||approval.approvalKeyPin().equals(reviewKeyPin)||approval.installationKeyPin()==null
+            ||!approval.installationKeyPin().matches("[a-f0-9]{64}")||Set.of(draftKeyPin,reviewKeyPin,approval.approvalKeyPin())
+                .contains(approval.installationKeyPin()))return Optional.empty();
         try{
             var now=Instant.now();long t=reservation.world().method_8510();
             if(t<0||t>Integer.MAX_VALUE||!reservation.world().method_8503().method_18854())return Optional.empty();

@@ -19,15 +19,19 @@ final class GuardianMultiArena {
     static final Scope ROOM_ONLY=new Scope("room-only",PIN);
     enum FullMap {
         V1("860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
-           "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003"),
+           "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003",
+           "13fa9494a17e18dd5a28a8b1302e3315ade67d71651890adb9e47d8a6ebc3f6f"),
         V3("f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
-           "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416"),
+           "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416",
+           "d83950c2d224d3643022bd1e0465e0add73a110573ee45fa85277256731a243b"),
         V3_PHYSICAL("9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
-                    "4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e"),
+                    "4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e",
+                    "fec5506fe1bfe269ebc4457173fe262e05c3c69cc2bf8e14fca91ac976edd2cf"),
         V3_PHYSICAL_STARTERS("02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
-                             "c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be");
-        final Scope scope;
-        FullMap(String map,String manifest){scope=new Scope(map,manifest);}
+                             "c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be",
+                             "b8c72c24ec14b3f2c4ee88271d45a59e98ce96d3849f0ddde14213d2ffb3d229");
+        final Scope scope;final String regionInventory;
+        FullMap(String map,String manifest,String regions){scope=new Scope(map,manifest);regionInventory=regions;}
     }
     record Scope(String mapGeometry,String manifest) {}
     record Cell(int x,int y,int z) {}

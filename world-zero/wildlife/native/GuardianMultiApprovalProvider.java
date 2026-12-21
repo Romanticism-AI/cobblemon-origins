@@ -19,6 +19,7 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
         boolean installed(class_3218 world,UUID deployment,GuardianMultiArena.Scope exact);
         /** Independent authenticated native access for that current channel. */
         boolean authenticated(class_3222 player,Object exactSession);
+        String installationKeyPin();
     }
     record Deployment(UUID id,GuardianMultiArena.Scope scope,Instant expires) {}
     record Run(UUID deployment,String run,String site,GuardianMultiArena.Scope scope,UUID first,UUID second,
@@ -79,7 +80,8 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
     }
     static Optional<GuardianMultiApprovalProvider> reviewedCandidateOnly(boolean explicit,class_3218 world,GuardianMultiArena arena,
         byte[] key,String independentKeyPin,byte[] signedDeployment,String mac,WorldTrust trust){
-        if(!explicit||world==null||arena==null||key==null||independentKeyPin==null||trust==null)return Optional.empty();
+        if(!explicit||world==null||arena==null||key==null||independentKeyPin==null||!(trust instanceof GuardianMultiInstalledWorldTrust)
+            ||trust.installationKeyPin().equals(independentKeyPin))return Optional.empty();
         try{
             if(!world.method_8503().method_18854()||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentKeyPin))
                 return Optional.empty();
@@ -113,6 +115,7 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
             &&approved.get(draft.run()).expires().isAfter(Instant.now());
     }
     @Override public String approvalKeyPin(){return pin;}
+    @Override public String installationKeyPin(){return trust.installationKeyPin();}
     @Override public boolean scopeCurrent(class_3218 exact,GuardianMultiArena.Scope scope){
         try{return exact==world&&deployment.scope().equals(scope)&&world.method_8503().method_18854()
             &&deployment.expires().isAfter(Instant.now())&&trust.installed(world,deployment.id(),scope);}

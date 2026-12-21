@@ -116,6 +116,49 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler sootheWind(MinecraftServer s,class_3218 w,class_3222 a,NativeChikoritaSootheWind c){
+        if(c==null)throw new IllegalArgumentException("missing Soothe Wind controller");
+        return bind(Skill.SOOTHE_WIND,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH&&p!=Phase.PULSE)return Effect.REFUSED;
+            if(p==Phase.START){
+                var r=c.cast(cue,t,ChikoritaSootheWind.Step.START,-1);
+                return r.state()==ChikoritaSootheWind.State.WINDUP&&c.due(cue)==cue.due()?Effect.STARTED:
+                    r.state()==ChikoritaSootheWind.State.UNKNOWN||r.state()==ChikoritaSootheWind.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+            }
+            int ordinal=p==Phase.FINISH?0:1;
+            var r=c.cast(cue,t,ChikoritaSootheWind.Step.PULSE,ordinal);
+            if((r.state()==ChikoritaSootheWind.State.PULSED||r.state()==ChikoritaSootheWind.State.EMPTY)&&r.ordinal()==ordinal){
+                if(ordinal==0)return c.due(cue)==t+20?Effect.MORE_PULSES:Effect.UNKNOWN;
+                return r.state()==ChikoritaSootheWind.State.PULSED?Effect.APPLIED:Effect.NO_CHANGE;
+            }
+            return r.state()==ChikoritaSootheWind.State.UNKNOWN||r.state()==ChikoritaSootheWind.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler caterpieThread(MinecraftServer s,class_3218 w,class_3222 a,NativeCaterpieThreadLine c,CaterpieThreadLine.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing Caterpie Thread controller");
+        var skill=ability==CaterpieThreadLine.Skill.STRING?Skill.STRING_SHOT:Skill.THREAD_REEL;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?CaterpieThreadLine.Step.AIM:CaterpieThreadLine.Step.FINISH,ability);
+            if(p==Phase.START&&r.status()==CaterpieThreadLine.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.status()==CaterpieThreadLine.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.status()==CaterpieThreadLine.State.MISS)return Effect.NO_CHANGE;
+            return r.status()==CaterpieThreadLine.State.OFF||r.status()==CaterpieThreadLine.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler seedHarvest(MinecraftServer s,class_3218 w,class_3222 a,NativeBulbasaurSeedHarvest c,BulbasaurSeedHarvest.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing Bulbasaur seed controller");
+        var skill=ability==BulbasaurSeedHarvest.Skill.SEED_SHOT?Skill.SEED_SHOT:Skill.HARVEST;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?BulbasaurSeedHarvest.Step.AIM:BulbasaurSeedHarvest.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==BulbasaurSeedHarvest.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==BulbasaurSeedHarvest.State.SETTLED)return r.targets()>0?Effect.APPLIED:Effect.NO_CHANGE;
+            if(p==Phase.FINISH&&r.state()==BulbasaurSeedHarvest.State.EMPTY)return Effect.NO_CHANGE;
+            if(p==Phase.FINISH&&r.state()==BulbasaurSeedHarvest.State.BLOCKED_OVERGROW)return Effect.CLOSED_POLICY;
+            return r.state()==BulbasaurSeedHarvest.State.UNKNOWN||r.state()==BulbasaurSeedHarvest.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler dewbudMend(MinecraftServer s,class_3218 w,class_3222 a,NativeBudewDewbudMend c){
         if(c==null)throw new IllegalArgumentException("missing Dewbud Mend controller");
         return bind(Skill.DEWBUD_MEND,s,w,a,c::boundTo,(cue,p,t)->{
