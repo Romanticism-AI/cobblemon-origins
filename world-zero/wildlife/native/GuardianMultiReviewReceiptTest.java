@@ -38,6 +38,14 @@ final class GuardianMultiReviewReceiptTest {
             throw new AssertionError("physical review HMAC cross-language vector");
         try{GuardianMultiReviewReceipt.canonicalFull(physicalReview,v3);throw new AssertionError("physical scope as V3");}
         catch(IllegalArgumentException correctlyDenied){}
+        var starters=GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS.scope;
+        var startersReview=new GuardianMultiEvidence.Review("whiteout","a".repeat(32),u(7),u(1),u(2),u(3),u(4),u(5),u(6),
+            4,5,Instant.ofEpochSecond(130),"attack","heal",starters);
+        if(!GuardianMultiReviewReceipt.mac(key,GuardianMultiReviewReceipt.canonicalFull(startersReview,starters)).equals(
+            "6fe1d989543dfea2747c82bd0debe402a866b0195d3d232cc4391d29a981d2aa"))
+            throw new AssertionError("starter-restored map review HMAC");
+        try{GuardianMultiReviewReceipt.canonicalFull(startersReview,physical);throw new AssertionError("starter-restored map as physical");}
+        catch(IllegalArgumentException correctlyDenied){}
         System.out.println("PASS: separate symmetric review canonical HMAC vector and contribution modes");
     }
 }

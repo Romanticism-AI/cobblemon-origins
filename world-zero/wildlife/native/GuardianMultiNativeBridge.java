@@ -137,7 +137,10 @@ final class GuardianMultiNativeBridge implements AutoCloseable {
             if(!context()||event==null||pending==null||!publisher.current(GuardianEvidence.Phase.START))return;
             var b=event.getBattle();var plan=pending.plan();
             if(b.getFormat()!=plan.format()||b.getSide1()!=plan.humans()||b.getSide2()!=plan.wilds())return;
-            if(!pending.owner().allowStart(plan)||active.containsKey(b)||!pending.session().started(event)){retire(pending.session());return;}
+            // A repeated authentic Post for the same already attached object
+            // must be inert, not retire the valid pending terminal route.
+            if(active.containsKey(b))return;
+            if(!pending.owner().allowStart(plan)||!pending.session().started(event)){retire(pending.session());return;}
             active.put(b,pending);
         }catch(RuntimeException|LinkageError denied){if(pending!=null)retire(pending.session());}
     }
@@ -148,6 +151,7 @@ final class GuardianMultiNativeBridge implements AutoCloseable {
         try{
             if(!publisher.current(GuardianEvidence.Phase.END))return;
             if(!context()){active.remove(b);retire(entry.session());return;}
+            if(entry.session().terminalPending())return;
             if(!entry.session().ended(event)){active.remove(b);retire(entry.session());}
         }catch(RuntimeException|LinkageError denied){active.remove(b);retire(entry.session());}
     }

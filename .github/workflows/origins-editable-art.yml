@@ -171,6 +171,7 @@ jobs:
           python3 -m unittest discover -s world-zero/art/riverhull_shield_rear_plane_review -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/nonbow_form_refinement -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/coplanar_face_review -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/native_inventory_border_review -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/signed_drop_high_overlap_corrections -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/signed_drop_high_overlap_batch2 -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/class_trial_talent_pairs -p 'test_*.py'

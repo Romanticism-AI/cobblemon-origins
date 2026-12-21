@@ -654,3 +654,61 @@ once-only registry call semantics. Pure tests exercise two
 concurrent distinct groups, crossed owner/session/run refusal
 and independent cleanup; no actual event subscription or native
 battle has been run.
+
+### Explicit independent operator approval verifier (no approvals supplied)
+
+The private native host now requires the exact dormant
+`GuardianMultiApprovalProvider`, not an arbitrary permissive
+approval interface. This provider accepts separately signed
+operator deployment and per-run envelopes, each under a third
+independent approval key pin distinct from the draft and review
+keys. The operator deployment envelope binds actual world key,
+deployment UUID, selected whole-map and arena manifest SHAs,
+private-review purpose and expiry. The run envelope explicitly
+binds that deployment, exact run and site, both original human
+IDs and linked native Pokémon IDs, separate Guardian/support
+entity and Pokémon IDs, each full proposed species/level/ordered
+move ID and PP envelope, scope and expiry. A different boss,
+support, move/PP choice, swapped linked lead, map, duplicate
+identity, altered purpose or expired approval is refused. The
+provider rechecks exact independently approved run against the
+same frozen signed draft and actual reservation on each phase.
+
+The independent `WorldTrust` source must still verify the actual
+installed whole map/deployment and actual authenticated original
+human channels, not simply matching arena block witnesses.
+No such production trust provider or operator approval/key was
+generated or installed. Synthetic parser tests verify exact
+scope, loadout, draft and lead matching and invalid re-signed
+or expired input refusal; they never register a real approval or
+start a native server. This source is explicitly not evidence
+that any proposed boss or player access is approved.
+
+### Fourth explicitly scoped starter-restored physical geometry
+
+The combined physical V3 map with starter restorations is
+V3-PHYSICAL-STARTERS, full source SHA
+02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7,
+arena manifest SHA
+c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be.
+Independent raw archive verification regenerated all eight native
+arena region hashes, 1,038 witness states/positions and exact
+retreat/ray definitions identically to prior physical V3; the
+historical three Cinderline support material differences remain
+explicit. Old room, V1, V3 and economy physical V3 manifest pins
+are unchanged.
+
+This fourth source is not admitted by equality of eight room
+regions. It has its distinct source and manifest scope through
+native reader, session, independently signed keys/draft/review,
+fixture promotion and separately signed operator approval
+verifier. The four exact source archives have been independently
+read; 8,336 pure full-map witness/refusal cases and 20 manifest
+scope substitutions pass. Actual combined starter source signed
+fixture draft/review paths exercised both crossed physical/V3
+scopes and successful exact native-fixture Thunderhead Guardian,
+synthetic egg, both returns and restart, plus an independently
+signed Whiteout faction fixture. Only the existing separate
+fixture faction review can yield one symbolic entitlement;
+no actual boss, native access, production operator approval,
+client play, or direct reward is claimed.

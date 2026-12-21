@@ -1,0 +1,17 @@
+{
+  "source": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "candidate": "b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2",
+  "region": "873ff31a55667a6ee8bddf30cc5fbb08a08f87e10dfbd397b72601ae1de86919",
+  "retainedRawStateEntries": 7138,
+  "unrelatedRegionBytes": 54,
+  "addedNativeBlocks": 148,
+  "details": {
+    "minecraft:short_grass": 61,
+    "minecraft:fern": 48,
+    "minecraft:spruce_leaves": 39
+  },
+  "existingLocalDistancesPreserved": 12048,
+  "visualApproval": false,
+  "installed": false,
+  "liveNativePlayer": false
+}

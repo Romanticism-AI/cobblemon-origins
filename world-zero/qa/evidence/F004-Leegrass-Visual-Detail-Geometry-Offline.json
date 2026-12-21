@@ -1,0 +1,28 @@
+{
+  "candidate": "b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2",
+  "codec": "41fd962e3b793f2bb3e28e6a77b47f1f6949a12744a64eae10a65da9e8ae463b",
+  "parent": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "sourceRegion": "1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37",
+  "newRegion": "873ff31a55667a6ee8bddf30cc5fbb08a08f87e10dfbd397b72601ae1de86919",
+  "details": {
+    "short_grass": 61,
+    "fern": 48,
+    "spruce_leaves": 39
+  },
+  "addedNativeBlocks": 148,
+  "existingLocalStancesPreserved": 12048,
+  "changedPackets": [
+    782,
+    783,
+    784,
+    814,
+    815,
+    816,
+    847,
+    848
+  ],
+  "nativeTreadsUnchanged": true,
+  "nativeRaysUnchanged": true,
+  "installed": false,
+  "visualApproval": false
+}

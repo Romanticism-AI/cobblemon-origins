@@ -51,6 +51,7 @@ final class GuardianMultiSession {
         this.reservation=Objects.requireNonNull(reservation);this.arena=Objects.requireNonNull(arena);
         this.upstream=Objects.requireNonNull(upstream);
     }
+    boolean terminalPending(){return lifecycle.phase()==Phase.ENDED;}
     boolean expired(){return !reservation.expires().isAfter(java.time.Instant.now())||evidence!=null&&!evidence.unexpired();}
     GuardianMultiEvidence.Reservation reservation(){return reservation;}
     GuardianMultiArena.Scope scope(){return arena.scope();}

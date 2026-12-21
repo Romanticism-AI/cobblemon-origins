@@ -33,23 +33,33 @@ def roster(catalog):
 
 def artifact_parity(bb,staged):
     """Require one exact Java geometry/display counterpart and its embedded texture."""
+    require(bb['resolution']=={'width':64,'height':64} and len(bb['textures'])==1,'exact review 64x64 single atlas grid')
+    t=bb['textures'][0];require(t['id']=='0' and all(t[k]==64 for k in ('width','height','uv_width','uv_height')),'embedded atlas dimensions/slot')
     def match(m):
         if bb['display']!=m['display'] or len(bb['elements'])!=len(m['elements']):return False
         for be,je in zip(bb['elements'],m['elements'],strict=True):
             if (be['from'],be['to'])!=(je['from'],je['to']):return False
-            angle=je.get('rotation',{}).get('angle',0)
+            rotation=je.get('rotation',{});angle=rotation.get('angle',0)
             if be.get('rotation',[0,0,0])!=[0,0,angle]:return False
-            if angle and be['origin']!=je['rotation']['origin']:return False
+            if rotation and (rotation.get('axis')!='z' or be['origin']!=rotation.get('origin')):return False
+            if be.get('rescale',False)!=rotation.get('rescale',False) or be.get('rescale',False) is not False:return False
             if set(be['faces'])!=set(je['faces']):return False
             for face in be['faces']:
-                if [x/4 for x in be['faces'][face]['uv']]!=je['faces'][face]['uv']:return False
+                bf,jf=be['faces'][face],je['faces'][face]
+                if bf.get('texture')!=0 or jf.get('texture')!='#atlas':return False
+                if bf.get('rotation',0)!=jf.get('rotation',0) or bf.get('cullface')!=jf.get('cullface'):return False
+                uv=bf['uv'];juv=jf['uv']
+                if len(uv)!=4 or not all(type(x) in (int,float) and 0<=x<=64 for x in uv) or [x/4 for x in uv]!=juv:return False
+                if not (0<=juv[0]<juv[2]<=16 and 0<=juv[1]<juv[3]<=16):return False
         return True
     candidates=[(p,json.loads(p.read_text())) for p in staged.glob('assets/*/models/item/*.json')]
     matches=[(p,m) for p,m in candidates if match(m)]
     require(len(matches)==1,'expected one exact Java counterpart')
     path,j=matches[0];ref=j['textures']['atlas'];ns,tail=ref.split(':')
     tex=staged/'assets'/ns/'textures'/(tail+'.png')
-    require(tex.is_file() and base64.b64decode(bb['textures'][0]['source'].split(',')[1])==tex.read_bytes(),'embedded atlas differs from Java texture')
+    require(tex.is_file() and base64.b64decode(bb['textures'][0]['source'].split(',')[1],validate=True)==tex.read_bytes(),'embedded atlas differs from Java texture')
+    import struct
+    image=tex.read_bytes();require(image[:8]==b'\x89PNG\r\n\x1a\n' and image[12:16]==b'IHDR' and struct.unpack('>II',image[16:24])==(64,64),'native atlas PNG dimensions differ from project')
     uu=[e['uuid'] for e in bb['elements']]
     members=[e for group in bb['outliner'] for e in group['children']]
     require(len(uu)==len(set(uu)) and sorted(uu)==sorted(members),'outliner cube membership drift')

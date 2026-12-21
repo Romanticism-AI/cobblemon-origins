@@ -14,10 +14,11 @@ from test_canonical_party_admission import WORLD,DEPLOY,KEY,FKEY,FACTION,OWNERS,
 ROOT=Path(__file__).resolve().parents[2]/'encounters/native_pair'
 ARCHIVE=os.environ.get('ORIGINS_SYMMETRIC_FULL_V1')
 PHYSICAL=os.environ.get('ORIGINS_SYMMETRIC_FULL_V3_PHYSICAL')
+STARTERS=os.environ.get('ORIGINS_SYMMETRIC_FULL_V3_STARTERS')
 class FactionPromotion(unittest.TestCase):
     def exercise(self,version=None):
         full=version is not None
-        archive=ARCHIVE if version=="V1" else PHYSICAL
+        archive={"V1":ARCHIVE,"V3-PHYSICAL":PHYSICAL,"V3-PHYSICAL-STARTERS":STARTERS}.get(version)
         manifest=ROOT/f"guardian_multi_arenas-full-{version.lower()}.json" if full else None
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'realm.sqlite';s=Scheduler(path,catalog(),fixture=True)
@@ -82,4 +83,6 @@ class FactionPromotion(unittest.TestCase):
     def test_full_v1_signed_faction_promotion(self):self.exercise("V1")
     @unittest.skipUnless(PHYSICAL,"explicit physical full archive unavailable")
     def test_full_v3_physical_signed_faction_promotion(self):self.exercise("V3-PHYSICAL")
+    @unittest.skipUnless(STARTERS,"explicit starter-restored full archive unavailable")
+    def test_full_v3_starters_signed_faction_promotion(self):self.exercise("V3-PHYSICAL-STARTERS")
 if __name__=='__main__':unittest.main()

@@ -11,8 +11,8 @@ final class GuardianMultiFullMapArenaTest {
     }
     public static void main(String[] args)throws Exception{
         Path old=Path.of(args[0]);
-        var a=GuardianMultiArena.FullMap.V1;var b=GuardianMultiArena.FullMap.V3;var c=GuardianMultiArena.FullMap.V3_PHYSICAL;
-        var manifests=java.util.Map.of(a,Path.of(args[1]),b,Path.of(args[2]),c,Path.of(args[3]));
+        var a=GuardianMultiArena.FullMap.V1;var b=GuardianMultiArena.FullMap.V3;var c=GuardianMultiArena.FullMap.V3_PHYSICAL;var d=GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS;
+        var manifests=java.util.Map.of(a,Path.of(args[1]),b,Path.of(args[2]),c,Path.of(args[3]),d,Path.of(args[4]));
         int substitutions=0;
         for(var selected:manifests.keySet()){
             denied(()->GuardianMultiArena.read(manifests.get(selected)));substitutions++;
@@ -47,8 +47,8 @@ final class GuardianMultiFullMapArenaTest {
             ||!cinder.witnesses().get(new GuardianMultiArena.Cell(-1694,94,1243)).equals("minecraft:polished_tuff")
             ||!cinder.witnesses().get(new GuardianMultiArena.Cell(-1694,94,1244)).equals("minecraft:tuff_bricks"))
             throw new AssertionError("new exact material mismatch");
-        if(args.length==7){
-            var archives=java.util.Map.of(a,Path.of(args[4]),b,Path.of(args[5]),c,Path.of(args[6]));
+        if(args.length==9){
+            var archives=java.util.Map.of(a,Path.of(args[5]),b,Path.of(args[6]),c,Path.of(args[7]),d,Path.of(args[8]));
             for(var selected:archives.keySet()){
                 if(!GuardianMultiArena.readFull(manifests.get(selected),archives.get(selected),selected).scope().equals(selected.scope))
                     throw new AssertionError("wrong explicit full scope");
@@ -57,7 +57,7 @@ final class GuardianMultiFullMapArenaTest {
                     denied(()->GuardianMultiArena.readFull(manifests.get(other),archives.get(selected),selected));
                 }
             }
-            System.out.println("PASS exact three full source archives, crossed archives/manifests rejected");
+            System.out.println("PASS exact four full source archives, crossed archives/manifests rejected");
         }
         System.out.println("PASS "+cases+" full-map native witness/refusal cases, "+substitutions+" map-scope substitutions denied");
     }

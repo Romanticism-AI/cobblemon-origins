@@ -50,6 +50,14 @@ final class GuardianMultiSignedDraftTest {
             ||GuardianMultiSignedDraft.reviewFullPacket(key,physicalBytes,physicalMac,Instant.ofEpochSecond(34),2004,physical).isEmpty()
             ||GuardianMultiSignedDraft.reviewFullPacket(key,physicalBytes,physicalMac,Instant.ofEpochSecond(34),2004,v3).isPresent())
             throw new AssertionError("physical map draft exact HMAC and scope");
+        var starters=GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS;
+        byte[] startersBytes=fullRaw.replace(v1.scope.mapGeometry(),starters.scope.mapGeometry())
+            .replace(v1.scope.manifest(),starters.scope.manifest()).getBytes(StandardCharsets.US_ASCII);
+        var startersMac=GuardianMultiReviewReceipt.mac(key,startersBytes);
+        if(!startersMac.equals("47c8c36cec962b293df996460382a294c2dc624610164e1352b7c270b96f777d")
+            ||GuardianMultiSignedDraft.reviewFullPacket(key,startersBytes,startersMac,Instant.ofEpochSecond(34),2004,starters).isEmpty()
+            ||GuardianMultiSignedDraft.reviewFullPacket(key,startersBytes,startersMac,Instant.ofEpochSecond(34),2004,physical).isPresent())
+            throw new AssertionError("starter-restored map draft exact HMAC and scope");
         System.out.println("PASS: native typed reservation draft cross-language HMAC/identity/clock refusals");
     }
 }

@@ -1,0 +1,85 @@
+{
+  "nativeClient": false,
+  "matchedStandingEyes": true,
+  "thinPlantsInPreview": "paired stock-cutout review cross planes, plain green reference tint",
+  "sourceSha256": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "candidateSha256": "b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2",
+  "images": {
+    "01-north-existing-edge-before.png": {
+      "sha256": "d3e790f843afa17f3654bb04efc33162ac154c236bba7bf571dd18553433131a",
+      "feet": [
+        743,
+        71,
+        402
+      ],
+      "eyes": [
+        743.5,
+        72.62,
+        402.5
+      ],
+      "lookAt": [
+        762.5,
+        73.5,
+        405.5
+      ],
+      "crop": [
+        725,
+        385,
+        790,
+        425
+      ],
+      "nativeFaces": 6093,
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace"
+      },
+      "beforeSameCameraWasNaturalStandingStance": true
+    },
+    "01-north-existing-edge-after.png": {
+      "sha256": "6ed9ef0e84f2e28add12d0ec1100e6a10360002df17e947bd468004ae1914c7f",
+      "feet": [
+        743,
+        71,
+        402
+      ],
+      "eyes": [
+        743.5,
+        72.62,
+        402.5
+      ],
+      "lookAt": [
+        762.5,
+        73.5,
+        405.5
+      ],
+      "crop": [
+        725,
+        385,
+        790,
+        425
+      ],
+      "nativeFaces": 6161,
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace"
+      },
+      "beforeSameCameraWasNaturalStandingStance": true
+    }
+  }
+}

@@ -18,11 +18,12 @@ NOOK='da082914d2df388e4997d63293037c849df42f477a9ed57218cf052b1850acc7'
 V3_NOOK='9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b'
 LEEGRASS_V3_NOOK='a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301'
 STARTERS_V3_NOOK='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+LEEGRASS_DETAIL='b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2'
 SIGNED='bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93'
 
 class CookRouteGraph(PooledNativeRouteGraph):
     def __init__(self,archive):
-        need(expansion.h(archive.read_bytes())in (CANDIDATE,SAFE,NOOK,V3_NOOK,LEEGRASS_V3_NOOK,STARTERS_V3_NOOK),'only exact Cook candidate geometry')
+        need(expansion.h(archive.read_bytes())in (CANDIDATE,SAFE,NOOK,V3_NOOK,LEEGRASS_V3_NOOK,STARTERS_V3_NOOK,LEEGRASS_DETAIL),'only exact Cook candidate geometry')
         self.masks=[0];self.feet=[0];self.chunks={};unique={0:0}
         # Same established graph semantics, with explicit non-solid brown
         # mushroom. The new podzol support remains a solid collision block.

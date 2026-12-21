@@ -116,6 +116,17 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler dewbudMend(MinecraftServer s,class_3218 w,class_3222 a,NativeBudewDewbudMend c){
+        if(c==null)throw new IllegalArgumentException("missing Dewbud Mend controller");
+        return bind(Skill.DEWBUD_MEND,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?BudewDewbudMend.Step.AIM:BudewDewbudMend.Step.FINISH);
+            if(p==Phase.START&&r.state()==BudewDewbudMend.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==BudewDewbudMend.State.HEALED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==BudewDewbudMend.State.EMPTY)return Effect.NO_CHANGE;
+            return r.state()==BudewDewbudMend.State.OFF||r.state()==BudewDewbudMend.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler polarity(MinecraftServer s,class_3218 w,class_3222 a,NativeBeldumPolarity c,BeldumPolarity.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing Beldum polarity controller");
         var skill=switch(ability){case POSITIVE->Skill.POSITIVE_CHARGE;case NEGATIVE->Skill.NEGATIVE_CHARGE;case BREAK->Skill.FIELD_BREAK;};

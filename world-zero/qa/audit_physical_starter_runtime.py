@@ -8,8 +8,12 @@ sys.path.insert(0,str(WORLD/'economy'))
 import audit_current_regional_cook_geometry as cook
 BASE='9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b'
 TARGET=CANDIDATES['physical-starter-combined']
-def audit(review,base,target):
-    need(digest(base)==BASE and digest(target)==TARGET,'exact physical lineage required')
+WARM=CANDIDATES['moltres-warm-lee-v1']
+WARM2=CANDIDATES['moltres-warm-lee-v2']
+DETAIL=CANDIDATES['leegrass-detail-v1']
+def audit(review,base,target,successor='starters'):
+    expected={'starters':(BASE,TARGET),'warm-lee':(TARGET,WARM),'warm-lee-v2':(TARGET,WARM2),'leegrass-detail':(TARGET,DETAIL)}[successor]
+    need(digest(base)==expected[0] and digest(target)==expected[1],'exact physical lineage required')
     fixed,relative,_=cook.extract(review.read_bytes(),relocated=True)
     changes=[];counts={'exact':0,'changed':0}
     with ZipFile(base) as a,ZipFile(target) as b:
@@ -20,12 +24,12 @@ def audit(review,base,target):
             else:
                 counts['changed']+=1
                 changes.append({'source':source,'at':pos,'expected':block,'before':old,'after':new,'beforeTruth':x,'afterTruth':y,'refs':refs})
-    return {'schema':'origins/physical-starters-runtime-guard-compare/1','physicalSource':BASE,'geometry':TARGET,'optionalReview':cook.NOOK_REVIEW,
+    return {'schema':'origins/physical-starters-runtime-guard-compare/1','physicalSource':expected[0],'geometry':expected[1],'optionalReview':cook.NOOK_REVIEW,
         'fixedOccurrences':sum(map(len,fixed.values())),'fixedUnique':len(fixed),'relativeOccurrences':len(relative),
         'status':counts,'changes':changes,'runtimeMounted':False,'nativeGameplay':False,'visualApproval':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for n in ('review','base','target','out'):p.add_argument(n,type=Path)
-    a=p.parse_args();d=audit(a.review,a.base,a.target)
+    p.add_argument('--successor',choices=('starters','warm-lee','warm-lee-v2','leegrass-detail'),default='starters');a=p.parse_args();d=audit(a.review,a.base,a.target,a.successor)
     with a.out.open('x') as f:json.dump(d,f,indent=2);f.write('\n')
     need(d['status']=={'exact':1482,'changed':0} and d['fixedOccurrences']==1983,'starter geometry changed physical resource guards')

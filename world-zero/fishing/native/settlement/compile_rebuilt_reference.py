@@ -1519,6 +1519,22 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('F034 once-per-prepared-target native field receipt boundary drift')
             warrior_transform['beldumNativeSingleCallPerTarget']=True
             warrior_transform['beldumNativePolarityMounted']=False
+            warrior_transform['budewNativeDewbudMendClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeBudewDewbudMendTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['dewpatchVoluntaryFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.DewpatchVoluntaryMotionFenceTest'],cwd=root,text=True,timeout=15).strip()
+            mend_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeBudewDewbudMend$HostImpl'],text=True,timeout=15)
+            if mend_writer.count('method_6025:')!=1 or 'NativeBudewDewbudMend.receipt:' not in mend_writer:
+                raise ValueError('F035 single heal / no Natural Cure receipt ABI drift')
+            movement_handler=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(runtime),
+                'net.minecraft.class_3244'],text=True,timeout=15).split('public void method_12063(net.minecraft.class_2828);',1)[1].split('\n\n',1)[0]
+            movement_call='net/minecraft/class_3222.method_5784:(Lnet/minecraft/class_1313;Lnet/minecraft/class_243;)V'
+            if movement_handler.count(movement_call)!=1 or 'class_1313.field_6305' not in movement_handler or 'method_14363:(DDDFF)V' not in movement_handler.split(movement_call,1)[1]:
+                raise ValueError('F035 original player-input movement / later correction boundary drift')
+            warrior_transform['budewNativeSingleHealCall']=True
+            warrior_transform['budewNativeMendMounted']=False
+            warrior_transform['dewpatchNativeMotionHookRegistered']=False
+            warrior_transform['dewpatchNativeVoluntaryMotionObserved']=False
+            warrior_transform['dewpatchNativeMotionCustodyClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeDewpatchMotionCustodyTest'],cwd=root,text=True,timeout=15).strip()
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

@@ -1,0 +1,19 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "geometryChanged": false,
+  "projectsReexported": 81,
+  "all81CorrectedProjectBytesUnchanged": true,
+  "cuboids": 1632,
+  "faces": 9792,
+  "invariants": [
+    "Java rotation axis z exactly agrees with authored BB rotation",
+    "origin and rescale false agree",
+    "every BB face uses atlas slot0, every Java face #atlas",
+    "UV range and direction, face rotation and cullface equality",
+    "64x64 project and atlas metadata, actual PNG IHDR dimensions, exact embedded bytes"
+  ],
+  "tamperCasesRejected": 9,
+  "allLegacyAndEightFollowOnReviewTestsPassed": true,
+  "freshProofSHA256": "c9a2e41441d285fa70d1c9ef00b449a2bd4221105ef958bffe995f2e0995d323"
+}

@@ -108,3 +108,18 @@ All three exact-map scopes refuse each other's archive bytes.
 229 strict directional/native guard and 80 shared assertions passed
 on exact compiled Cobblemon/Minecraft intermediary ABI. No approved
 host, no real client, and no mounted native behavior.
+
+## Separate visual detail successor, not a map scope
+
+The exact combined 02c5871b candidate has a strictly additive detail
+successor b6cf3a43, r.1.0 873ff31a, with 61 low grasses, 48 ferns and
+39 persistent spruce canopy leaves. All 7,138 touched original raw
+native block-state dictionaries remain unchanged, all 12,048 local
+distance labels and the actual F004 approach/bed/ray/retreat stay exact,
+and all 42 campaign distances pass. Native official reader checks
+8 changed chunks, 10 sections and 7,286 blocks; repeated archive
+and codec bytes match. No new Pidgey authority or admission pin
+exists for this separately reviewed map. The matched standing-eye
+preview improves vegetation clustering, but still shows a flat
+bare guided foreground and a distant unbuilt grey perimeter.
+Visual status remains HOLD. Do not silently promote or activate.

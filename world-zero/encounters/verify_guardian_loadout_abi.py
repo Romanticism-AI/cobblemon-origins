@@ -146,6 +146,7 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianMultiNativeBridge.java'),str(native/'GuardianMultiNativeBridgeTest.java'),
                         str(native/'GuardianMultiReviewSpool.java'),str(native/'GuardianMultiReviewSpoolTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
+                        str(native/'GuardianMultiApprovalProvider.java'),str(native/'GuardianMultiApprovalProviderTest.java'),
                         *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
@@ -183,7 +184,8 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiFullMapArenaTest',str(source/'guardian_multi_arenas.json'),
             str(source/'guardian_multi_arenas-full-v1.json'),str(source/'guardian_multi_arenas-full-v3.json'),
-            str(source/'guardian_multi_arenas-full-v3-physical.json')],
+            str(source/'guardian_multi_arenas-full-v3-physical.json'),
+            str(source/'guardian_multi_arenas-full-v3-physical-starters.json')],
             text=True,timeout=10)
         print(result.strip())
         subprocess.run([sys.executable,str(source/'test_guardian_multi_full_map.py')],check=True,timeout=10)
@@ -196,7 +198,7 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiChoiceAITest'],text=True,timeout=10)
         print(result.strip())
-        for klass in ('GuardianMultiNativeBridgeTest','GuardianMultiReviewSpoolTest','GuardianMultiPrivateHostTest'):
+        for klass in ('GuardianMultiNativeBridgeTest','GuardianMultiReviewSpoolTest','GuardianMultiPrivateHostTest','GuardianMultiApprovalProviderTest'):
             result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
                 'origins.nativeproof.'+klass],text=True,timeout=10)
             print(result.strip())
@@ -235,7 +237,7 @@ def verify(catalog, artifacts, java):
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiSpoolOffline':True,
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiSpoolOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

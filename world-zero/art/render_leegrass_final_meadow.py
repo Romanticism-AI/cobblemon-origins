@@ -19,14 +19,16 @@ CAMERAS={
 
 PARENT='f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a'
 SHA='255d9f797b99ac151f10de2326340f41421f990aa870b37198b20741afc16a20'
+DETAIL_PARENT='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+DETAIL='b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2'
 CLIENT='499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99'
 
 def render(parent,review,client,out,only=None,variant_only=None):
-    h=sha256(parent.read_bytes()).hexdigest();assert h==PARENT and sha256(review.read_bytes()).hexdigest()==SHA and sha256(client.read_bytes()).hexdigest()==CLIENT
+    h=sha256(parent.read_bytes()).hexdigest();r=sha256(review.read_bytes()).hexdigest();assert (h,r) in ((PARENT,SHA),(DETAIL_PARENT,DETAIL)) and sha256(client.read_bytes()).hexdigest()==CLIENT
     out.mkdir();report={'nativeClient':False,'matchedStandingEyes':True,'thinPlantsInPreview':'paired stock-cutout review cross planes, plain green reference tint','sourceSha256':h,
       'candidateSha256':sha256(review.read_bytes()).hexdigest(),'images':{}}
     with ZipFile(parent) as old,ZipFile(review) as new:
-        row=json.loads(new.read('geometry-receipt.json'))['composition']['leegrassFinalMeadow'];assert row['parent']==h
+        row=json.loads(new.read('geometry-receipt.json'))['composition']['leegrassVisualDetail' if h==DETAIL_PARENT else 'leegrassFinalMeadow'];assert row['parent']==h
         stock.DIRECT|={'terracotta','calcite','cobblestone','polished_andesite','smooth_basalt','packed_ice','blue_ice','snow','granite','dark_oak_planks','yellow_terracotta','cyan_terracotta','tuff_bricks','polished_diorite','moss_block','clay','stone_bricks'}
         stock.TOP['snow_block']=('snow','snow','snow')
         stock.TOP['deepslate']=('deepslate','deepslate_top','deepslate_top')

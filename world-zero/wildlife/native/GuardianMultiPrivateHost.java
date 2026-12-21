@@ -16,6 +16,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
         boolean reviewed(Check phase,GuardianMultiEvidence.Reservation exact,GuardianMultiArena.Scope scope);
         boolean linked(GuardianMultiEvidence.Reservation exact,GuardianMultiRoster.Lead lead);
         boolean scopeCurrent(class_3218 world,GuardianMultiArena.Scope scope);
+        String approvalKeyPin();
     }
     private final GuardianMultiArena arena;
     private final GuardianMultiEvidence.Reservation reservation;
@@ -40,13 +41,15 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
     static Optional<GuardianMultiPrivateHost> reviewedCandidateOnly(boolean explicit,GuardianMultiArena arena,
         GuardianMultiEvidence.Reservation reservation,IndependentApproval approval,byte[] key,byte[] payload,String mac,
         String draftKeyPin,String reviewKeyPin){
-        if(!explicit||arena==null||reservation==null||reservation.world()==null||approval==null||payload==null
-            ||!independentPins(key,draftKeyPin,reviewKeyPin))return Optional.empty();
+        if(!explicit||arena==null||reservation==null||reservation.world()==null||!(approval instanceof GuardianMultiApprovalProvider operator)||payload==null
+            ||!independentPins(key,draftKeyPin,reviewKeyPin)||approval.approvalKeyPin()==null
+            ||!approval.approvalKeyPin().matches("[a-f0-9]{64}")||approval.approvalKeyPin().equals(draftKeyPin)
+            ||approval.approvalKeyPin().equals(reviewKeyPin))return Optional.empty();
         try{
             var now=Instant.now();long t=reservation.world().method_8510();
             if(t<0||t>Integer.MAX_VALUE||!reservation.world().method_8503().method_18854())return Optional.empty();
             var draft=decode(arena,key,payload,mac,now,(int)t).orElse(null);
-            if(draft==null||!GuardianMultiSignedDraft.matches(draft,reservation)||!draft.scope().equals(arena.scope())
+            if(draft==null||!GuardianMultiSignedDraft.matches(draft,reservation)||!draft.scope().equals(arena.scope())||!operator.approvedDraft(draft)
                 ||!approval.scopeCurrent(reservation.world(),arena.scope())
                 ||!approval.reviewed(Check.DEPLOYMENT,reservation,arena.scope()))return Optional.empty();
             return Optional.of(new GuardianMultiPrivateHost(arena,reservation,approval,key,payload,mac,reviewKeyPin,draft));
@@ -62,6 +65,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
             return t>=0&&t<=Integer.MAX_VALUE&&w.method_8503().method_18854()
                 &&approval.scopeCurrent(w,arena.scope())&&approval.reviewed(phase,reservation,arena.scope())
                 &&decode(arena,key,payload,mac,Instant.now(),(int)t).filter(pinned::equals).isPresent()
+                &&approval instanceof GuardianMultiApprovalProvider operator&&operator.approvedDraft(pinned)
                 &&GuardianMultiSignedDraft.matches(pinned,reservation);
         }catch(RuntimeException|LinkageError denied){return false;}
     }

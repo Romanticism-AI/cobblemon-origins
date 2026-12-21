@@ -1,0 +1,94 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "newRasterCount": 0,
+  "nativeClientObserved": false,
+  "historicalStudyCount": 90,
+  "borderContactStudies": 3,
+  "historicalIssuerSubset": 13,
+  "borderContactDoesNotProvePixelTruncation": true,
+  "items": [
+    {
+      "key": "frostpine_timber",
+      "carrier": "stick",
+      "cmd": 423211,
+      "historicalOptionalFlatRoute": true,
+      "oldNativeRGBA": "defd60c644ac6b2a79f087465091ee39433df374135a0f432a49bf0ee283c69f",
+      "oldBounds": [
+        1,
+        4,
+        16,
+        13
+      ],
+      "oldBorderContact": [
+        "right"
+      ],
+      "selectedExistingReviewRGBA": "4b6bdc5e5b76809b8f81b15cf13ab9f39fc5c10cc3f1303da4617d68580b07b6",
+      "selectedBounds": [
+        1,
+        2,
+        15,
+        15
+      ],
+      "selectedSource": "harvest prior16",
+      "selectedBorderContact": [],
+      "visualHold": true,
+      "runtimeBindingChanged": false
+    },
+    {
+      "key": "reedlock_poultice",
+      "carrier": "paper",
+      "cmd": 423242,
+      "historicalOptionalFlatRoute": true,
+      "oldNativeRGBA": "9c0d299ca285b1574acf5fcbf288902b1ff4f7c9677df175a1d2fec634cbd935",
+      "oldBounds": [
+        2,
+        3,
+        16,
+        14
+      ],
+      "oldBorderContact": [
+        "right"
+      ],
+      "selectedExistingReviewRGBA": "fa01a756e1e25e57ab06346458e3a17c5328b94b33f6eb0b55b0d507e8ed9ecb",
+      "selectedBounds": [
+        1,
+        1,
+        14,
+        12
+      ],
+      "selectedSource": "profession readability authored16 alternative",
+      "selectedBorderContact": [],
+      "visualHold": true,
+      "runtimeBindingChanged": false
+    },
+    {
+      "key": "stillwing_repair_kit",
+      "carrier": "paper",
+      "cmd": 423212,
+      "historicalOptionalFlatRoute": false,
+      "oldNativeRGBA": "ef00e2bf27b2bc85a75ac807a2f2e042ef12bdaff344450fe247dac3ea1d4126",
+      "oldBounds": [
+        1,
+        2,
+        16,
+        15
+      ],
+      "oldBorderContact": [
+        "right"
+      ],
+      "selectedExistingReviewRGBA": "6d65c5a74e4b96d1ab1ca7f65a0d6996e35375af3965695493b4b2e0d15618f3",
+      "selectedBounds": [
+        1,
+        1,
+        14,
+        15
+      ],
+      "selectedSource": "profession readability prior retained",
+      "selectedBorderContact": [],
+      "visualHold": true,
+      "runtimeBindingChanged": false
+    }
+  ],
+  "stockFreeReviewSHA256": "2445733d22423e7e5d5ef11ff28527ec0c81fefe967bccdc28d85c24598f70d2"
+}

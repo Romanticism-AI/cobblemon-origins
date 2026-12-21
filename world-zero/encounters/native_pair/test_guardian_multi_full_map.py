@@ -7,7 +7,8 @@ from verify_guardian_multi_full_map import ROOM,MAPS,REGIONS,CHANGED
 ROOT=Path(__file__).parent
 PINS={'V1':'203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003',
       'V3':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
-      'V3-PHYSICAL':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e'}
+      'V3-PHYSICAL':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e',
+      'V3-PHYSICAL-STARTERS':'c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be'}
 class FullMapTests(unittest.TestCase):
     def test_separate_exact_full_map_scopes(self):
         room=(ROOT/'guardian_multi_arenas.json').read_bytes()
@@ -33,7 +34,8 @@ class FullMapTests(unittest.TestCase):
                 self.assertEqual({p:(v,new[p]) for p,v in prior.items() if v!=new[p]},CHANGED if site=='cinderline' else {})
             parsed[version]=d
         self.assertNotEqual(parsed['V1']['mapGeometrySha256'],parsed['V3']['mapGeometrySha256'])
-        self.assertEqual(len({x['mapGeometrySha256'] for x in parsed.values()}),3)
+        self.assertEqual(len({x['mapGeometrySha256'] for x in parsed.values()}),4)
         self.assertEqual(parsed['V1']['rows'],parsed['V3']['rows'])
-        self.assertEqual(parsed['V3']['rows'],parsed['V3-PHYSICAL']['rows']) # same region bytes, separate archive scope
+        self.assertEqual(parsed['V3']['rows'],parsed['V3-PHYSICAL']['rows'])
+        self.assertEqual(parsed['V3-PHYSICAL']['rows'],parsed['V3-PHYSICAL-STARTERS']['rows']) # same region bytes, separate archive scope
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,17 @@
+{
+  "schema": "origins/physical-starters-runtime-guard-compare/1",
+  "physicalSource": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "geometry": "b541f001107a92b2c213507a4a22dd336b44dac0840207550b91f368a54750ae",
+  "optionalReview": "911ec3a8538c33ddd59457353513f263d9326c0d8831822be959afbfa3ec7a63",
+  "fixedOccurrences": 1983,
+  "fixedUnique": 1482,
+  "relativeOccurrences": 22,
+  "status": {
+    "exact": 1482,
+    "changed": 0
+  },
+  "changes": [],
+  "runtimeMounted": false,
+  "nativeGameplay": false,
+  "visualApproval": false
+}

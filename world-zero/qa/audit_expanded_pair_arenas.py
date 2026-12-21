@@ -8,11 +8,12 @@ from pathlib import Path
 from zipfile import ZipFile
 from hashlib import sha256
 import json
-from audit_expanded_runtime_block_contracts import CANDIDATES,reader,need,digest
+from audit_expanded_runtime_block_contracts import CANDIDATES,COOK_REVISIONS,reader,need,digest
 PIN='12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a'
 FULL={'ashford-cave-final-v1':'203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003',
       'ashford-cave-final-v3':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
-      'ashford-v3-cinder-nook-physical':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e'}
+      'ashford-v3-cinder-nook-physical':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e',
+      'physical-starter-combined':'c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be'}
 SITES={'moraine','cinderline','iceglass','fulgar','blackglass','whiteout','thunderhead','ashencrown'}
 def audit(world,manifest,revision,scope='historical'):
     need(scope!='v3-physical-comparison' or revision=='ashford-v3-cinder-nook-physical','comparison requires exact physical successor')
@@ -25,7 +26,7 @@ def audit(world,manifest,revision,scope='historical'):
     need(len(rows)==8 and {r['site'] for r in rows}==SITES,'not eight exact site witnesses')
     results=[]
     with ZipFile(world) as z:
-        get=reader(z,cook_plants=revision=='ashford-v3-cinder-nook-physical')
+        get=reader(z,cook_plants=revision in COOK_REVISIONS)
         for row in rows:
             changed=[];unknown=0
             for x,y,t,expected in row['witnesses']:

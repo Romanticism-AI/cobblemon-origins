@@ -34,6 +34,8 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.polarity(null,null,null,null,BeldumPolarity.Skill.POSITIVE);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.POSITIVE_CHARGE.windup!=5||Skill.NEGATIVE_CHARGE.windup!=5||Skill.FIELD_BREAK.windup!=11
             ||Skill.POSITIVE_CHARGE.role!=Role.MAGE||Skill.NEGATIVE_CHARGE.role!=Role.MAGE||Skill.FIELD_BREAK.role!=Role.MAGE)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.dewbudMend(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.DEWBUD_MEND.windup!=5||Skill.DEWBUD_MEND.role!=Role.PRIEST)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }
 }
