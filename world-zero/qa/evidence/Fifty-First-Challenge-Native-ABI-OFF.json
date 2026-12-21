@@ -1,0 +1,12 @@
+{
+  "classes": {
+    "com.cobblemon.mod.common.net.serverhandling.ChallengeHandler": "3b82f279c64f80c0456ed36d88690ef8d828b2a9612ffffff7ef316b483c6bf5",
+    "com.cobblemon.mod.common.config.CobblemonConfig": "0fab967f160334b18cb27dbc9e1ce34763edc3e9d043f5af21b40fa41c8130ff"
+  },
+  "stockWildDistanceDefault": 12,
+  "actualStockTargetPartyDistanceCanBattleOrder": true,
+  "managedHeadCandidateOnly": true,
+  "genuineStockErrorReturnObservedOnly": true,
+  "registered": false,
+  "live": false
+}

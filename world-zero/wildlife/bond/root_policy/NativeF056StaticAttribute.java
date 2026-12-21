@@ -24,7 +24,7 @@ final class NativeF056StaticAttribute {
     }
     static Applied add(class_1324 a,int percent){
         if(!valid(a)||percent!=12)return new Applied(Result.REFUSED,null);
-        if(a.method_6199(id())!=null||a.method_6199(NativeF042RallyAttribute.id())!=null)return new Applied(Result.FOREIGN,null);
+        if(a.method_6199(id())!=null||a.method_6199(NativeF042RallyAttribute.id())!=null||a.method_6199(NativeF060GutsAttribute.id())!=null)return new Applied(Result.FOREIGN,null);
         var beforeNbt=a.method_26839();
         double before=a.method_6194();
         if(!Double.isFinite(before)||before<=0)return new Applied(Result.REFUSED,null);

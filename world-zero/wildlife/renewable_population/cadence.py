@@ -241,10 +241,12 @@ class RenewablePopulation:
             tx.execute("UPDATE slots SET state='FENCED' WHERE state='PENDING'")
             tx.execute("UPDATE generations SET phase='FENCED' WHERE phase='PENDING'")
             return len(pending)
-    def claim_engagement(self,slot,generation,entity,pokemon,actor,session,now,opaque):
+    def claim_engagement(self,slot,generation,entity,pokemon,actor,session,now,opaque,*,processing_now=None):
         a,s=_uuid(actor),_uuid(session);_tick(now+60)
+        processing=self._receipt_processing(now,processing_now,eligible=True)
+        require(processing<now+60,"native engagement receipt arrived after reservation window")
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(tx.execute('SELECT 1 FROM aliases WHERE alias=?',(a,)).fetchone() is None,'actor aliases a native specimen')
             require(r['state']=='BOUND' and r['engage'] is None and a not in (r['entity'],r['pokemon']),'active creature already contested')
             ack=self._receipt('FIRST_NATIVE_ENGAGEMENT',self._context(r,now,actor=a,session=s),opaque);self._spend(tx,ack,'FIRST_NATIVE_ENGAGEMENT')
@@ -285,7 +287,7 @@ class RenewablePopulation:
     def release_engagement(self,slot,generation,entity,pokemon,actor,session,now,reason,opaque,*,event_tick=None,processing_now=None):
         a,s=_uuid(actor),_uuid(session)
         require(reason in ('EXPIRED_IDLE','DISCONNECTED_IDLE','NATIVE_BATTLE_ABORT_SURVIVED','NATIVE_BATTLE_ENDED_SURVIVED'),'not a nonterminal native release')
-        processing=self._receipt_processing(now,processing_now,eligible=reason.startswith('NATIVE_BATTLE_'))
+        processing=self._receipt_processing(now,processing_now,eligible=reason.startswith('NATIVE_BATTLE_') or reason=='EXPIRED_IDLE')
         with self._tx() as tx:
             self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['actor']==a and r['session']==s,'wrong engagement owner')

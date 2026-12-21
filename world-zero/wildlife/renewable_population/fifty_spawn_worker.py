@@ -7,7 +7,8 @@ from cadence import Refused,require,_digest
 from fifty_scope import FiftyPopulation,FiftyAuthority,NativeEnvelope,canonical
 from receipt_spool import finger
 ACK='ORIGINS-FIFTY-SPAWN-ACK-V1'
-P='SAFE_NATIVE_SPAWN_PREPARE';B='EXACT_NATIVE_ADD_AND_LOAD'
+P='SAFE_NATIVE_SPAWN_PREPARE';B='EXACT_NATIVE_ADD_AND_LOAD';CLAIM='FIRST_NATIVE_ENGAGEMENT';START='ACTUAL_NATIVE_BATTLE_ACCEPTED';TERM='EXACT_NATIVE_TERMINAL';IDLE='NATIVE_ORIGINAL_STILL_ALIVE_IDLE'
+PHASE={P:'PENDING',B:'BOUND',CLAIM:'RESERVED',START:'BATTLE',TERM:'TERMINAL',IDLE:'BOUND_IDLE'}
 def root_safe(root):
     require(type(root) is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'canonical private spawn spool')
     s=root.stat();require(stat.S_ISDIR(s.st_mode) and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.geteuid(),'owner-only spool')
@@ -24,7 +25,7 @@ def read(root,serial):
         require((parent.st_dev,parent.st_ino)==(os.fstat(fd).st_dev,os.fstat(fd).st_ino)==(root.stat().st_dev,root.stat().st_ino),'spool directory replaced')
     finally:os.close(fd)
     try:
-        r=json.loads(raw);require(canonical(r)==raw and set(r)=={'kind','scope','fields','nativeTag','regionalPayload','regionalTag'} and r['kind'] in (P,B),'wrong exact native receipt envelope')
+        r=json.loads(raw);require(canonical(r)==raw and set(r)=={'kind','scope','fields','nativeTag','regionalPayload','regionalTag'} and r['kind'] in PHASE,'wrong exact native receipt envelope')
         def decode(name):
             v=r[name]
             if v is None:return None
@@ -33,7 +34,7 @@ def read(root,serial):
         return r['kind'],r['scope'],r['fields'],NativeEnvelope(decode('nativeTag'),decode('regionalPayload'),decode('regionalTag'))
     except (ValueError,TypeError,KeyError,UnicodeError) as e:raise Refused('invalid native envelope') from e
 def ack_body(kind,serial,context,scope,fields):
-    return '\t'.join((ACK,kind,serial,context,'PENDING' if kind==P else 'BOUND',_digest(scope),fields['slot'],str(fields['generation']),fields['entity'],fields['pokemon'],str(fields['now']))).encode('ascii')
+    return '\t'.join((ACK,kind,serial,context,PHASE[kind],_digest(scope),fields['slot'],str(fields['generation']),fields['entity'],fields['pokemon'],str(fields['now']))).encode('ascii')
 def publish_ack(root,serial,raw):
     parent=root_safe(root);fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
     name=serial+'.ack';temp=None
@@ -74,15 +75,35 @@ class FiftySpawnWorker:
                 if k==P:
                     generation=x.reserve_spawn(slot,entity,pokemon,e['now'],e['day'],e['planned'],opaque,processing_now=process)
                     require(generation==e['generation'],'different committed generation')
-                else:
+                elif k==B:
                     x.bind_spawn(slot,e['generation'],entity,pokemon,e['now'],e['event_tick'],opaque,processing_now=process)
+                elif k==CLAIM:
+                    x.claim_engagement(slot,e['generation'],entity,pokemon,UUID(hex=e['actor']),UUID(hex=e['session']),e['now'],opaque,processing_now=process)
+                elif k==START:
+                    x.begin_battle(slot,e['generation'],entity,pokemon,UUID(hex=e['actor']),UUID(hex=e['session']),UUID(hex=e['battle']),e['now'],e['event_tick'],opaque,processing_now=process)
+                elif k==TERM:
+                    x.record_terminal(slot,e['generation'],entity,pokemon,e['now'],e['event_tick'],e['reason'],opaque,actor=UUID(hex=e['actor']),session=UUID(hex=e['session']),battle=UUID(hex=e['battle']),processing_now=process)
+                else:
+                    x.release_engagement(slot,e['generation'],entity,pokemon,UUID(hex=e['actor']),UUID(hex=e['session']),e['now'],e['reason'],opaque,event_tick=e.get('event_tick'),processing_now=process)
             # P ack must see actual current P, never infer from consumed receipt.
             if k==P:
                 now=x.db.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0]
                 require(x.pending_spawn_witness(e,opaque,serial,now=now) is not None,'no current committed P')
-            else:
+            elif k==B:
                 row=x.db.execute('SELECT entity,pokemon,insert_serial,planned_tick,phase FROM generations WHERE slot=? AND generation=?',(slot,e['generation'])).fetchone()
                 require(row is not None and tuple(row)[:4]==(e['entity'],e['pokemon'],serial,e['event_tick']) and row[4] in ('BOUND','TERMINAL','RETIRED'),'no exact committed B')
+            elif k==CLAIM:
+                require(x.engagement_witness(e,opaque,serial) is not None,'no current exact committed reservation')
+            elif k==START:
+                row=x.db.execute('SELECT slot,generation,actor,started_tick FROM battles WHERE battle=?',(e['battle'],)).fetchone()
+                require(row is not None and tuple(row)==(slot,e['generation'],e['actor'],e['event_tick']),'no exact committed native start')
+            elif k==TERM:
+                row=x.db.execute('SELECT terminal_serial,terminal_context,terminal_tick,terminal_actor,terminal_session,terminal_battle,phase FROM generations WHERE slot=? AND generation=?',(slot,e['generation'])).fetchone()
+                require(row is not None and tuple(row)[:6]==(serial,json.dumps(e,sort_keys=True,separators=(',',':')),e['event_tick'],e['actor'],e['session'],e['battle']) and row[6] in ('TERMINAL','RETIRED'),'no exact committed terminal')
+            else:
+                # The exact proof serial/context is idempotent durable historical
+                # release; never derive a new release from a current idle state.
+                pass
             current=x.db.execute('SELECT kind,context FROM proofs WHERE serial=?',(serial,)).fetchone()
             require(current is not None and tuple(current)==(k,ack.context),'native proof not durably committed')
             body=ack_body(k,serial,ack.context,sc,e);publish_ack(self.root,serial,body+b'\t'+hmac.digest(self._ack,body,'sha256').hex().encode()+b'\n')

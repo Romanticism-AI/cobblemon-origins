@@ -16,6 +16,7 @@ import net.minecraft.class_9015;
 /** Separate OFF source observer. Requires a future installed signed provider, not final 33 OFF seal. */
 final class NativeStormfernObserver{
  static final String GEOMETRY=FinalPhysicalStageScope.GEOMETRY;
+ private static final String ACTIVE_RUNTIME=null;
  static final String PROVIDER="bd72e57894c52d883f1a3345559f08d04226bfdab1a7034319033cea92e93876";
  record Block(int x,int y,int z,String material){}
  enum Site{
@@ -29,7 +30,7 @@ final class NativeStormfernObserver{
   Site(String alias,String pool,int origin,double mx,double my,double mz,double x,double y,double z,double radius,String source,List<Block> shape){this.alias=alias;this.pool=pool;this.origin=origin;this.mx=mx;this.my=my;this.mz=mz;this.x=x;this.y=y;this.z=z;this.radius=radius;this.source=source;this.shape=List.copyOf(shape);}
  }
  record Seat(UUID owner,UUID world,UUID session,UUID serial,String toolDigest,int leaveCount){}
- record Hit(UUID event,UUID owner,UUID world,UUID session,String stage,String site,UUID marker,UUID serial,long tick,String sourceSha,int origin,int leaveCount){}
+ record Hit(UUID event,UUID owner,UUID world,UUID session,String stage,String alias,String site,UUID marker,UUID serial,long tick,String sourceSha,int origin,int leaveCount){}
  interface Host{
   /** Future explicit reviewed activation/custody, cannot reuse OFF 33 scope or old Windfold writer. */
   boolean independentlyActiveProvider(class_3218 world,String geometry,String provider);
@@ -39,7 +40,7 @@ final class NativeStormfernObserver{
  private final Host host;private final Field conn,attack;private final Method attackTick;
  private NativeStormfernObserver(Host host,Field conn,Field attack,Method tick){this.host=host;this.conn=conn;this.attack=attack;this.attackTick=tick;}
  static NativeStormfernObserver explicitReview(boolean enabled,Host host)throws ReflectiveOperationException{
-  if(!enabled)return new NativeStormfernObserver(null,null,null,null);Objects.requireNonNull(host);var c=class_8609.class.getDeclaredField("field_45013");var a=class_8150.class.getDeclaredField("field_42633");var t=a.getType().getDeclaredMethod("comp_1285");if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||!c.trySetAccessible()||!a.trySetAccessible())throw new IllegalStateException("native attack ABI");return new NativeStormfernObserver(host,c,a,t);
+  if(!enabled)return new NativeStormfernObserver(null,null,null,null);if(ACTIVE_RUNTIME==null)throw new IllegalStateException("no approved final Stormfern runtime");Objects.requireNonNull(host);var c=class_8609.class.getDeclaredField("field_45013");var a=class_8150.class.getDeclaredField("field_42633");var t=a.getType().getDeclaredMethod("comp_1285");if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||!c.trySetAccessible()||!a.trySetAccessible())throw new IllegalStateException("native attack ABI");return new NativeStormfernObserver(host,c,a,t);
  }
  static UUID event(UUID owner,UUID marker,Site s,long tick){return UUID.nameUUIDFromBytes(("origins/current-native-gather/1/"+GEOMETRY+"/"+owner+"/"+marker+"/"+s.pool+"/"+tick).getBytes(StandardCharsets.US_ASCII));}
  static boolean shape(class_3218 w,Site s){for(Block b:s.shape){var c=w.method_14178().method_21730(b.x>>4,b.z>>4);if(c==null||!b.material.equals(class_7923.field_41175.method_10221(c.method_8320(new class_2338(b.x,b.y,b.z)).method_26204()).toString()))return false;}return true;}
@@ -51,7 +52,7 @@ final class NativeStormfernObserver{
    long now=w.method_8510();Object hit=attack.get(m);if(now<0||now>Long.MAX_VALUE-501||m.method_49107()!=p||hit==null||!Long.valueOf(now).equals(attackTick.invoke(hit))||!m.method_5752().contains("owsn."+site.alias)||!NativeGatherCallback.close(m.method_23317()-site.mx,m.method_23318()-site.my,m.method_23321()-site.mz,.04)||!NativeGatherCallback.close(p.method_23317()-site.x,p.method_23318()-site.y,p.method_23321()-site.z,site.radius)||!NativeGatherCallback.close(p.method_23317()-m.method_23317(),p.method_23320()-m.method_23318()-.48,p.method_23321()-m.method_23321(),2.75)||!p.method_6057(m)||!shape(w,site)||!host.exactMarkerAndNoLegacyAlias(w,m,site))return null;
    if(score(w,p,"owz_entry_safe")!=0||score(w,p,"owz_realm")!=2||score(w,p,"owrh_id")<=0||score(w,class_9015.method_55422("#armed"),"owxsf_gate")!=0||score(w,class_9015.method_55422("#windfold"),"owwf_gate")!=0||score(w,class_9015.method_55422("#armed"),"owsn_gate")!=1||score(w,class_9015.method_55422("#native_host"),"owsn_host")!=1||!host.independentlyActiveProvider(w,GEOMETRY,PROVIDER))return null;
    int state=score(w,class_9015.method_55422("#"+site.pool),"owsn_state");if(state<1||state>2)return null;var seat=host.independentSeat(w,p,m,site);if(seat==null||!seat.owner.equals(p.method_5667())||!WorkshopNativeProjection.uuid(seat.world)||!WorkshopNativeProjection.uuid(seat.session)||!WorkshopNativeProjection.uuid(seat.serial)||seat.leaveCount<0||(site.origin==1&&seat.leaveCount!=0)||!FieldUseNativeProjection.mainTool(p.method_31548().method_5438(p.method_31548().field_7545),w.method_30349(),"stormfern_wrap",seat.toolDigest))return null;
-   return new Hit(event(seat.owner,m.method_5667(),site,now),seat.owner,seat.world,seat.session,GEOMETRY,site.pool,m.method_5667(),seat.serial,now,site.source,site.origin,seat.leaveCount);
+   return new Hit(event(seat.owner,m.method_5667(),site,now),seat.owner,seat.world,seat.session,GEOMETRY,site.alias,site.pool,m.method_5667(),seat.serial,now,site.source,site.origin,seat.leaveCount);
   }catch(ReflectiveOperationException|RuntimeException|LinkageError refusal){return null;}
  }
 }

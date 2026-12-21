@@ -116,6 +116,41 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler axewNotch(MinecraftServer s,class_3218 w,class_3222 a,NativeAxewNotch c,NativeAxewNotch.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F063 actual Notch");
+        var skill=switch(ability){case CLAW->Skill.DRAGON_CLAW;case FURROW->Skill.ROCK_FURROW;case CLEAVE->Skill.NOTCHED_CLEAVE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeAxewNotch.Step.AIM:NativeAxewNotch.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeAxewNotch.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeAxewNotch.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeAxewNotch.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeAxewNotch.State.OFF||r.state()==NativeAxewNotch.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler weedleVenom(MinecraftServer s,class_3218 w,class_3222 a,NativeWeedleVenom c,NativeWeedleVenom.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F062 actual Venom");
+        var skill=switch(ability){case STING->Skill.WEEDLE_POISON_STING;case SILK->Skill.VENOM_SILK_SLASH;case SPLIT->Skill.SPLIT_DOSE;case PINPOINT->Skill.PINPOINT_VENOM;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeWeedleVenom.Step.AIM:NativeWeedleVenom.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeWeedleVenom.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeWeedleVenom.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeWeedleVenom.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeWeedleVenom.State.OFF||r.state()==NativeWeedleVenom.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler turtwigRazor(MinecraftServer s,class_3218 w,class_3222 a,NativeTurtwigRazorLeaf c){
+        if(c==null)throw new IllegalArgumentException("missing F061 reserved Guardian Razor Leaf");
+        return bind(Skill.GUARDIAN_RAZOR_LEAF,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeTurtwigRazorLeaf.Step.AIM:NativeTurtwigRazorLeaf.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeTurtwigRazorLeaf.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeTurtwigRazorLeaf.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeTurtwigRazorLeaf.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler taillowTwin(MinecraftServer s,class_3218 w,class_3222 a,NativeTaillowTwinCut c){
         if(c==null)throw new IllegalArgumentException("missing F060 actual Twin Tail");
         return bind(Skill.TWIN_TAIL_CUT,s,w,a,c::boundTo,(cue,p,t)->{

@@ -1,0 +1,181 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "sourceSHA256": "341d0b41b8149aa9887a99bbc548479e74ce7d0eb727b9e39ff1863ac40a5c10",
+  "items": [
+    {
+      "family": "F054",
+      "name": "Mantid Sickles",
+      "catalogSlotWitness": "Weapon",
+      "catalogApproval": "agent_reviewed",
+      "reason": "Two independently centered matte green iron blades: straight flattened broad cutting planes and rectangular outer kinks, left longer than right, guards and leather grips. No copied organic talons.",
+      "physicalComponents": [
+        11,
+        11
+      ],
+      "pairClearance": 4.640000000000001,
+      "apertures": [],
+      "inventoryRGBA": "a33fc01fb2334333a810279ed928bfa95065bc542bf37235e5f10c0330ac2387",
+      "variants": [
+        {
+          "variant": "pair",
+          "guiMargin": 0.75734,
+          "guiScale": 1.06,
+          "javaModel": "assets/origins_late_weapon_review_mantid_sickles_pair/models/item/form.json",
+          "javaModelSHA256": "582a400cfa4410293872c67096477a92c81a22a4e21fd798b807f14744de338b",
+          "atlasSHA256": "c02898bb757d58189e5d85ca896bedabfd85da4523bfb7ca058de8ed0b31f538",
+          "cuboids": 22,
+          "faces": 132
+        },
+        {
+          "variant": "left",
+          "guiMargin": 1.34646,
+          "guiScale": 1.16,
+          "javaModel": "assets/origins_late_weapon_review_mantid_sickles_left/models/item/form.json",
+          "javaModelSHA256": "b093bbf0e3a6c51d160d721bbb2eebbddaf114c449ffa9fbb68dc291f9edc55e",
+          "atlasSHA256": "c02898bb757d58189e5d85ca896bedabfd85da4523bfb7ca058de8ed0b31f538",
+          "cuboids": 11,
+          "faces": 66
+        },
+        {
+          "variant": "right",
+          "guiMargin": 2.18806,
+          "guiScale": 1.16,
+          "javaModel": "assets/origins_late_weapon_review_mantid_sickles_right/models/item/form.json",
+          "javaModelSHA256": "20e40b0aa1892352a12cd50d1c318f46079baee68c23ba2a15821742f61b3f17",
+          "atlasSHA256": "c02898bb757d58189e5d85ca896bedabfd85da4523bfb7ca058de8ed0b31f538",
+          "cuboids": 11,
+          "faces": 66
+        }
+      ]
+    },
+    {
+      "family": "F030",
+      "name": "Rimeglass Nozzle",
+      "catalogSlotWitness": "Weapon",
+      "catalogApproval": "agent_reviewed",
+      "reason": "Compact matte ivory ceramic grip with deeper iron jaws and visibly faceted elongated opaque blue cooling needle, no firearm or ice cream silhouette.",
+      "physicalComponents": [
+        17
+      ],
+      "pairClearance": null,
+      "apertures": [
+        [
+          6.86,
+          9.45,
+          8.2
+        ],
+        [
+          9.24,
+          9.45,
+          8.2
+        ]
+      ],
+      "inventoryRGBA": "23c5dcc60e879488edd2ea931da039cd0f53b6e4976875e7c5a8552eb119a934",
+      "variants": [
+        {
+          "variant": "held",
+          "guiMargin": 2.20137,
+          "guiScale": 0.9,
+          "javaModel": "assets/origins_late_weapon_review_rimeglass_nozzle_held/models/item/form.json",
+          "javaModelSHA256": "f6921259c53b837da3bd1732ee8cc8b1638e3fb9bfdd7e698f0ad99e77d98634",
+          "atlasSHA256": "536d2c79592f4b1564768e021eae5f6ed8b542647e079951c304e0ede0309fcb",
+          "cuboids": 17,
+          "faces": 102
+        }
+      ]
+    },
+    {
+      "family": "F036",
+      "name": "Seedline Crook",
+      "catalogSlotWitness": "Weapon",
+      "catalogApproval": "agent_reviewed",
+      "reason": "Unequal short ashwood fork with actual curved branches, split ceramic clamp, two clearly differentiated green cords wrapped around stem and opposite branches; not a slingshot.",
+      "physicalComponents": [
+        22
+      ],
+      "pairClearance": null,
+      "apertures": [
+        [
+          8,
+          11.55,
+          8
+        ],
+        [
+          8,
+          12.5,
+          8
+        ]
+      ],
+      "inventoryRGBA": "de3a41b56021e2d8419c764d7f1ec92c13e959b967890f425453db3f30d697c7",
+      "variants": [
+        {
+          "variant": "held",
+          "guiMargin": 0.75825,
+          "guiScale": 0.98,
+          "javaModel": "assets/origins_late_weapon_review_seedline_crook_held/models/item/form.json",
+          "javaModelSHA256": "a315eb8482e93ffc2d315959e17d1a260198c363d1df944fe21d0e938c61db8f",
+          "atlasSHA256": "b5a2cb58914575538080f1dba59c8efc770bfae431b689f8a6cc993ea6b7aa80",
+          "cuboids": 22,
+          "faces": 132
+        }
+      ]
+    },
+    {
+      "family": "F090",
+      "name": "Plumbhook",
+      "catalogSlotWitness": "Weapon",
+      "catalogApproval": "agent_reviewed",
+      "reason": "Short asymmetrical squared surveyor hook, visibly open cavity and blunt return, long copper rivet and distinct dark faceted figurative lead counterweight at heel; not a generic hoe or walking cane.",
+      "physicalComponents": [
+        18
+      ],
+      "pairClearance": null,
+      "apertures": [
+        [
+          6.8,
+          12.2,
+          8
+        ],
+        [
+          7.6,
+          12.4,
+          8
+        ],
+        [
+          7.9,
+          13.0,
+          8
+        ]
+      ],
+      "inventoryRGBA": "449ee019240a2f73d6f24896da53b49330f18e48f59dc19bc23c4962fbf34819",
+      "variants": [
+        {
+          "variant": "held",
+          "guiMargin": 0.74581,
+          "guiScale": 1.05,
+          "javaModel": "assets/origins_late_weapon_review_plumbhook_held/models/item/form.json",
+          "javaModelSHA256": "e1741124aeb3435964ef636402038ccad76556442754e718d86477a8d035fdea",
+          "atlasSHA256": "54a2de93b9e4dd709a6daf043d724083783e22ce7fe60ccc4155e5f742012701",
+          "cuboids": 18,
+          "faces": 108
+        }
+      ]
+    }
+  ],
+  "productionVisualApproval": false,
+  "stockFreeBoardSHA256": "97b15782cd244dbcaf070b892ba07bd10237f6e3fe8b65e65c181d8e42490b0c",
+  "offlineRenderScope": "Exact archived and candidate GUI, candidate front/rear, separate declared-held hand transforms; no player avatar or native client. Native32 and fallback 16 inventory comparison.",
+  "reviewObservations": {
+    "F054": "Prior rods replaced with broad flat rectangular-kink blade planes. Independent left/right proof retained. New icon directional paired blades; not native-client approval.",
+    "F030": "Prior slender needle on generic grip improved through visible faceting, iron cradle and ceramic locking body.",
+    "F036": "Forked branches and two distinct green winding cord shapes; still ambiguous slingshot at tiny scale, hold if mismatch.",
+    "F090": "Open surveyor hook plus visible long pin and dark stone balance rather than cane profile.",
+    "retainedPrior": [
+      "F076 Strata Ram",
+      "F047 Bipolar Fork"
+    ]
+  }
+}

@@ -81,6 +81,18 @@ class Coordinator:
  def close(self):self.db.close()
  def owner(self,who):
   r=self.db.execute('SELECT progress,wear FROM owners WHERE owner=?',(who,)).fetchone();return (progress_doc(json.loads(r[0])),tuple(Wear(**v) for v in json.loads(r[1]))) if r else None
+ def availability(self,pool,now):
+  need(type(now) is int and 0<=now<=2**63-701,'exact saved world clock required');r=self.db.execute('SELECT due,holder,hits,last_tick FROM nodes WHERE pool=?',(pool,)).fetchone();need(r is not None,'unknown shared stock pool');due,holder,count,last=r
+  if self.db.execute('SELECT 1 FROM orders WHERE pool=? AND phase!="COMMITTED"',(pool,)).fetchone() or now<last:return (0,False)
+  if now<due:return (3,False)
+  if holder is not None and now-last<100:return (2,1<=count<3 and 8<=now-last<=14)
+  return (1,False)
+ def display_frame(self,now):
+  need(type(now) is int and self.db.execute('SELECT last_tick FROM meta').fetchone()[0]<=now<=2**63-701,'exact non-backward saved world display tick required');pools={}
+  with self.tx():
+   for key, in self.db.execute('SELECT pool FROM nodes ORDER BY pool'):
+    state,cue=self.availability(key,now);pools[key]={'state':state,'cue':cue}
+  need(len(pools)==9,'exact final shared marker pool roster');return {'schema':'origins/final-gather-display/1','geometry':GEOMETRY,'packset':PACKSET,'stormfernMarker':MARKER,'world':self.world,'tick':now,'pools':pools}
  def enroll(self,host,owner):
   s=stable(host.snapshot,owner);need(type(s) is Snapshot and s.progress.valid() and (s.progress.owner,s.progress.world,s.progress.revision,s.progress.xp)==(owner,self.world,0,(0,0,0)) and stable(host.fresh_authorized,owner,s) is True,'exact fresh enrollment required');inventory_digest(s.cells);need(type(s.wear) is tuple and 1<=len(s.wear)<=3 and tuple(v.key for v in s.wear)==tuple(sorted({v.key for v in s.wear})) and all(type(v) is Wear and v.valid() and (v.owner,v.world)==(owner,self.world) for v in s.wear) and len({v.serial for v in s.wear})==len(s.wear),'exact issued wear vector')
   with self.tx():need(self.owner(owner) is None,'already enrolled');self.db.execute('INSERT INTO owners VALUES(?,?,?)',(owner,canon(asdict(s.progress)),canon([asdict(v) for v in s.wear])))

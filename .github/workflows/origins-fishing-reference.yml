@@ -14,6 +14,9 @@ on:
       - 'world-zero/economy/native/workshop/**'
       - 'world-zero/wildlife/native/hunt_progression/**'
       - 'world-zero/wildlife/hunt_progression.py'
+      - 'world-zero/wildlife/native/drop_preflight/**'
+      - 'world-zero/wildlife/native/drop_grant/**'
+      - 'world-zero/wildlife/renewable_population/**'
       - 'world-zero/wildlife/test_hunt_progression.py'
       - 'world-zero/economy/workshop_native_*.py'
       - 'world-zero/profession_chains.json'
@@ -150,12 +153,17 @@ jobs:
           python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$base"
           python3 -B world-zero/economy/native/workshop/verify_workshop_native_projection.py "$base" | tee "$RUNNER_TEMP/Workshop-Native-Projection.json"
           python3 -B world-zero/wildlife/native/hunt_progression/verify_native_hunt_xp.py "$base" | tee "$RUNNER_TEMP/Hunt-XP-Native-Projection.json"
+          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$base/catalog.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
+          python3 -B world-zero/wildlife/native/drop_preflight/export_fifty_capacity_policy.py "$base/catalog.json" world-zero/wildlife/renewable_population/fifty_slots_candidate.json "$base/fifty-drop-index.json"
+          python3 -B world-zero/wildlife/native/drop_grant/verify_fifty_drop_grant.py "$base" "$base/fifty-drop-index.json" | tee "$RUNNER_TEMP/Fifty-Drop-Native-Grant.json"
       - uses: actions/upload-artifact@v4
         with:
           name: Workshop-native-detached-custody-no-runtime
           path: |
             ${{ runner.temp }}/Workshop-Native-Projection.json
             ${{ runner.temp }}/Hunt-XP-Native-Projection.json
+            ${{ runner.temp }}/Fifty-Drop-Native-Grant.json
           retention-days: 14
           if-no-files-found: error
 

@@ -22,7 +22,9 @@ def check(ok,msg):
 def sha(path):return sha256(path.read_bytes()).hexdigest()
 
 
-def verify(inputs,java,review=None,physical_geometry=None,final_physical_packset=None):
+def verify(inputs,java,review=None,physical_geometry=None,final_physical_packset=None,stormfern_marker_candidate=None):
+    java_paths=tuple(sorted(HERE.glob('*.java')));compiled_source={p.name:sha(p) for p in java_paths};verifier_sha=sha(Path(__file__).resolve())
+    python_paths=tuple(sorted((WORLD/'economy').glob('*.py')));python_source={p.name:sha(p) for p in python_paths}
     mojang,loader,intermediary=[(inputs/(n+'.jar')).resolve() for n in ('mojang','loader','intermediary')]
     fabric=(inputs/'fabric.jar').resolve()
     check(sha(fabric)==PINS['fabric'],'exact Fabric API required')
@@ -53,7 +55,7 @@ def verify(inputs,java,review=None,physical_geometry=None,final_physical_packset
             '-Dfabric.runtimeMappingNamespace=intermediary','-cp',cp(loader,intermediary),str(script)],
             cwd=root,check=True,stdout=sys.stderr,timeout=100)
         runtime=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
-        subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(runtime,attachment),'-d',str(out),*[str(p) for p in sorted(HERE.glob('*.java'))]],check=True,timeout=70,cwd=root)
+        subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(runtime,attachment),'-d',str(out),*[str(p) for p in java_paths]],check=True,timeout=70,cwd=root)
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopNativeProjectionTest'],cwd=root,text=True,timeout=70)
         check('PASS: 15 exact native outputs, 3 commercial grades, training exclusion, 41-slot projection and refusal matrix, closed host' in result,'native fixture failed')
         sys.path[:0]=[str(WORLD/p) for p in ('','economy','continental','platform','qa','zapdos')]
@@ -83,12 +85,40 @@ def verify(inputs,java,review=None,physical_geometry=None,final_physical_packset
         check('PASS exact signed 33 OFF scope' in finalScope,'final physical signed review scope failed')
         gatherXp=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-cp',cp(out,runtime,attachment),'origins.workshop.FinalGatherXpReceiptTest'],cwd=root,text=True,timeout=70)
         check('PASS exact 3 gathering XP curves/2163 states' in gatherXp,'final same-file gathering XP receipt failed')
+        finalObs=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.NativeFinalGatherObserverTest'],cwd=root,text=True,timeout=40)
+        from final_gather_node_coordinator import event_id as final_event_id
+        from uuid import UUID as FinalUUID
+        final_ids=dict(re.findall(r'final_gather_event,([a-z_]+),([0-9a-f-]{36})',finalObs));check(len(final_ids)==6 and final_ids=={k:final_event_id(str(FinalUUID(int=1)),str(FinalUUID(int=2)),k,100) for k in final_ids},'final native gather event identity mismatch')
+        finalDisplay=False
+        finalHitWire=False
+        if final_physical_packset is not None and stormfern_marker_candidate is not None:
+            from final_gather_node_coordinator import Book as FinalNodeBook
+            from final_gather_hit_wire import decode as final_hit_decode
+            fb=FinalNodeBook(final_physical_packset.read_bytes(),stormfern_marker_candidate.read_bytes());fh=root/'final-frost-hit.json';sh=root/'final-stormfern-hit.json';hitout=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FinalGatherHitWireTest',str(fh),str(sh)],cwd=root,text=True,timeout=40);fhit=final_hit_decode(fh.read_bytes(),fb);shit=final_hit_decode(sh.read_bytes(),fb);check('PASS detached final six/native Stormfern alias hit envelopes' in hitout and (fhit.alias,fhit.pool,fhit.origin)==('kettle','kettle',1) and (shit.alias,shit.pool,shit.origin,shit.leave_count)==('windfold_bank','stormfern_bank',2,7),'native-to-Python final hit wire mismatch');finalHitWire=True
+            from final_gather_node_coordinator import Coordinator as FinalNodeCoordinator,canon as final_canon
+            from test_final_gather_node_coordinator import Host as DisplayFixture, u as display_uuid
+            dh=DisplayFixture(fb);db=FinalNodeCoordinator(root/'display-fixture.db',display_uuid(90),fb,create=True)
+            try:
+                db.enroll(dh,display_uuid(1));db.submit(dh,display_uuid(1),dh.hit(display_uuid(1),'windfold_bank',100,50,7));frame=root/'final-display.json';frame.write_bytes(final_canon(db.display_frame(108)))
+            finally:db.close()
+            displayed=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FinalGatherDisplayFrameTest',str(frame)],cwd=root,text=True,timeout=40);check('PASS final nine-pool native display frame exact' in displayed,'final native marker display wire mismatch');finalDisplay=True
         finalXpWire=False
         if final_physical_packset is not None:
             from final_gather_profession_progress import Book as GatherXpBook,Progress as GatherXpProgress,PaidGather,Wear as GatherWear,GEOMETRY as FINAL_GEOMETRY,plan as gather_xp_plan
             from final_gather_xp_wire import encode as xp_wire_encode,decode_ack as xp_wire_ack
             from uuid import UUID
             gb=GatherXpBook(final_physical_packset.read_bytes());u=lambda i:str(UUID(int=i));gp=GatherXpProgress(u(1),u(2),FINAL_GEOMETRY,0,None,(0,719,0));gw0=GatherWear('owrh_uses2',u(1),u(2),u(5),'d'*64,'e'*64,3);gw1=GatherWear('owrh_uses2',u(1),u(2),u(5),'d'*64,'e'*64,0);paid=PaidGather(u(4),u(1),u(2),u(3),FINAL_GEOMETRY,'stormfern_fiber',3,100,0,600,3,0,0,1,u(5),'d'*64,'a'*64,'b'*64,gb.source['stormfern_fiber'][3],True,True,True,(gw0,),(gw1,));gm=gather_xp_plan(gb,paid,gp);gw=root/'gather-xp-wire.json';ga=root/'gather-xp-ack.json';gw.write_bytes(xp_wire_encode(gm));crossXp=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FinalGatherXpWireTest',str(gw),str(ga)],cwd=root,text=True,timeout=40);check('PASS exact Python final gather XP wire' in crossXp and xp_wire_ack(ga.read_bytes(),gm)=='f'*64,'cross-language final XP marker wire mismatch');finalXpWire=True
+        finalGatherPipe=False
+        if finalHitWire and finalXpWire:
+            from final_gather_local_ipc import PrivateFinalGatherPipe
+            for lane in ('hit','xp'):
+                proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FinalGatherLocalIpcTest',lane],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE);channel=PrivateFinalGatherPipe(proc,proc.pid)
+                try:
+                    answer=channel.receive_accepted_hit(fb) if lane=='hit' else channel.exchange_started(gm);proc.wait(timeout=7);diagnostic=proc.stderr.read().decode();check((answer.alias=='windfold_bank' and answer.pool=='stormfern_bank' if lane=='hit' else answer=='f'*64) and proc.returncode==0 and 'PASS detached final gather inherited HMAC pipe' in diagnostic,'final native gather inherited pipe mismatch')
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait()
+                    proc.stderr.close();channel.close()
+            finalGatherPipe=True
         stormfernNative=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-cp',cp(out,runtime,attachment),'origins.workshop.NativeStormfernProjectionTest'],cwd=root,text=True,timeout=70)
         check('PASS six native Stormfern aliases/three shared pools x3 grades' in stormfernNative and {int(q):d for q,d in re.findall(r'stormfern,([123]),([0-9a-f]{64})',stormfernNative)}=={q:material_digest('stormfern_fiber',q) for q in (1,2,3)},'native Stormfern projection/commodity mismatch')
         gatherCallback=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.NativeGatherCallbackTest'],cwd=root,text=True,timeout=40)
@@ -151,8 +181,9 @@ def verify(inputs,java,review=None,physical_geometry=None,final_physical_packset
             finally:
                 if proc.poll() is None:proc.kill();proc.wait()
                 proc.stderr.close();channel.close()
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,closedFieldAdmission=True,closedFieldComposite=True,detachedFieldWireAndPipe=fieldWireVerified,closedFinal33Scope=True,closedStormfernAliasProjection=True,closedGatherXpSameFileProjection=True,detachedFinalGatherXpWire=finalXpWire,closedNativeGatherCallback=True,detachedNativeGatherProjection=True,detachedNativeGatherSameFile=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        check(compiled_source=={p.name:sha(p) for p in sorted(HERE.glob('*.java'))} and verifier_sha==sha(Path(__file__).resolve()) and python_source=={p.name:sha(p) for p in sorted((WORLD/'economy').glob('*.py'))},'source changed during native compile/test; refuse report')
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source=compiled_source,verifierSha256=verifier_sha,pythonSource=python_source,nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,closedFieldAdmission=True,closedFieldComposite=True,detachedFieldWireAndPipe=fieldWireVerified,closedFinal33Scope=True,closedFinalGatherObserver=True,closedStormfernAliasProjection=True,closedGatherXpSameFileProjection=True,detachedFinalGatherXpWire=finalXpWire,detachedFinalGatherHitWire=finalHitWire,detachedFinalGatherHmacPipe=finalGatherPipe,detachedFinalGatherDisplayFrame=finalDisplay,closedNativeGatherCallback=True,detachedNativeGatherProjection=True,detachedNativeGatherSameFile=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);p.add_argument('--final-physical-packset',type=Path);a=p.parse_args()
-    print(json.dumps(verify(a.inputs,a.java,a.review,a.physical_geometry,a.final_physical_packset),sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);p.add_argument('--final-physical-packset',type=Path);p.add_argument('--stormfern-marker-candidate',type=Path);a=p.parse_args()
+    print(json.dumps(verify(a.inputs,a.java,a.review,a.physical_geometry,a.final_physical_packset,a.stormfern_marker_candidate),sort_keys=True))

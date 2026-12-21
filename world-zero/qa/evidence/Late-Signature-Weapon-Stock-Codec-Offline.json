@@ -1,0 +1,47 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "serverStarted": false,
+  "clientStarted": false,
+  "mountAuthorized": false,
+  "visualOrSlotApprovalClaimed": false,
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "verifiedReusableLibraries": 30,
+  "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+  "parsedModels": 6,
+  "parsedElements": 101,
+  "invalidAngleAndExtentRefusals": 12,
+  "items": [
+    {
+      "modelSHA256": "f6921259c53b837da3bd1732ee8cc8b1638e3fb9bfdd7e698f0ad99e77d98634",
+      "parsedElements": 17,
+      "receipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "a315eb8482e93ffc2d315959e17d1a260198c363d1df944fe21d0e938c61db8f",
+      "parsedElements": 22,
+      "receipt": "Official 1.21.1 client model parser: 22 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "b093bbf0e3a6c51d160d721bbb2eebbddaf114c449ffa9fbb68dc291f9edc55e",
+      "parsedElements": 11,
+      "receipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "582a400cfa4410293872c67096477a92c81a22a4e21fd798b807f14744de338b",
+      "parsedElements": 22,
+      "receipt": "Official 1.21.1 client model parser: 22 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "20e40b0aa1892352a12cd50d1c318f46079baee68c23ba2a15821742f61b3f17",
+      "parsedElements": 11,
+      "receipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "e1741124aeb3435964ef636402038ccad76556442754e718d86477a8d035fdea",
+      "parsedElements": 18,
+      "receipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+    }
+  ]
+}

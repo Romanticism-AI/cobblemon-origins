@@ -117,7 +117,7 @@ final class NativeShinxPursuit{
             boolean own=marked(target),enhance=k==Skill.RAKE&&own;if(k==Skill.PURSUIT&&own&&t-mark.since<=80){var result=motion.qualifies(mark,v(rogue.method_19538()),v(target.e.method_19538()),t);if(result==null)return no(State.REFUSED);enhance=result;}
             int pct=percent(k,enhance);double exact=(double)a.milliB*pct/100000;float amount=(float)exact;if(amount>exact)amount=Math.nextDown(amount);
             boolean coat=own&&ledger.ready(owner,ShinxPursuitCooldownLedger.Lane.STATIC,now);class_1324 attr=null;
-            if(coat){attr=rogue.method_5996(class_5134.field_23719);if(attr==null||speed!=null||cleanup!=null||attr.method_6199(NativeF056StaticAttribute.id())!=null||attr.method_6199(NativeF042RallyAttribute.id())!=null
+            if(coat){attr=rogue.method_5996(class_5134.field_23719);if(attr==null||speed!=null||cleanup!=null||attr.method_6199(NativeF056StaticAttribute.id())!=null||attr.method_6199(NativeF042RallyAttribute.id())!=null||attr.method_6199(NativeF060GutsAttribute.id())!=null
                 ||!authority.exclusiveSpeed(s,attr,t)||!authority.reserveSpeed(s,a,attr,t,t+40))return no(State.REFUSED);}
             var src=rogue.method_48923().method_48802(rogue);
             if(src.method_5526()!=rogue||src.method_5529()!=rogue||!src.method_49708(class_8111.field_42320)||src.method_48789(class_8103.field_42969)||src.method_48789(class_8103.field_42241)||src.method_48789(class_8103.field_42242)||src.method_48789(class_8103.field_42243)||src.method_48789(class_8103.field_42244)||src.method_48789(class_8103.field_42245)||src.method_48789(class_8103.field_43116))return no(State.REFUSED);

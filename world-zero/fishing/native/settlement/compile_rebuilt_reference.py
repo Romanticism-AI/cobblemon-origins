@@ -1730,6 +1730,44 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['axewNativeNotchClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAxewNotchTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['axewNotchCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.AxewNotchCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['axewNotchWindowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.AxewNotchWindowTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['rectangularLaneContactOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RectangularLaneContactTest'],cwd=root,text=True,timeout=15).strip()
+            axew_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeAxewNotch'],text=True,timeout=15)
+            if axew_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in axew_writer or 'AxewNotchWindow.consume:' not in axew_writer or axew_writer.find('AxewNotchWindow.consume:')>axew_writer.find('method_5643:'):
+                raise ValueError('F063 exact native one-hit and Notch preconsume drift')
+            warrior_transform['axewNotchMounted']=False
+            warrior_transform['axewRectangleVerticalPolicyProven']=False
+            warrior_transform['weedleNativeVenomClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeWeedleVenomTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['weedleVenomCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.WeedleVenomCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['weedleVenomBookOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.WeedleVenomBookTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['weedleDotTypeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeWeedleDotDamageTypeTest'],cwd=root,text=True,timeout=15).strip()
+            weedle_fixture=root/'weedle-dot-private-off.zip'
+            weedle_fixture_receipt=subprocess.check_output([sys.executable,str(bonds/'root_policy'/'build_private_weedle_dot_fixture.py'),str(weedle_fixture)],cwd=root,text=True,timeout=15).strip()
+            if weedle_fixture_receipt!='012534a211ca0c114b8e24012b125e44dd58fbecda2002c4778508de18ea85fa' or hashlib.sha256(weedle_fixture.read_bytes()).hexdigest()!=weedle_fixture_receipt:
+                raise ValueError('F062 no-bypass private dot fixture drift')
+            warrior_transform['weedleDotFixtureSHA']='012534a211ca0c114b8e24012b125e44dd58fbecda2002c4778508de18ea85fa'
+            weedle_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeWeedleVenom'],text=True,timeout=15)
+            if weedle_writer.count('method_5643:')!=2 or weedle_writer.count('NativeWildDamageEvidence.settle:')!=2 or 'NativeWeedleDotDamageType.periodic:' not in weedle_writer:
+                raise ValueError('F062 exact separate direct/periodic field writer drift')
+            warrior_transform['weedleVenomMounted']=False
+            warrior_transform['weedleDotFixtureInstalled']=False
+            warrior_transform['turtwigNativeRazorClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTurtwigRazorLeafTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['turtwigRazorCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TurtwigRazorCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            turtwig_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeTurtwigRazorLeaf'],text=True,timeout=15)
+            if turtwig_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in turtwig_writer or 'verifiedReservedGuardian:' not in turtwig_writer:
+                raise ValueError('F061 exact native one-hit/field boundary/reserved Guardian authority drift')
+            warrior_transform['turtwigRazorMounted']=False
+            warrior_transform['turtwigGuardianSelectable']=False
+            warrior_transform['taillowGutsClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTaillowGutsTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['taillowGutsCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TaillowGutsCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['taillowGutsAttributeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeF060GutsAttributeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['taillowGutsMounted']=False
+            warrior_transform['taillowCompleteDirectDamageAuthorityProven']=False
             warrior_transform['taillowNativeTwinClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTaillowTwinCutTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['taillowTwinCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TaillowTwinCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['taillowTwinMaskOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TaillowTwinMaskTest'],cwd=root,text=True,timeout=15).strip()

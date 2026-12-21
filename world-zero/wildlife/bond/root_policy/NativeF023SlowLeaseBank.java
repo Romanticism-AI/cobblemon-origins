@@ -7,7 +7,7 @@ import net.minecraft.class_1324;
 /** OFF world-local exact temporary slow ledger; native tick/target custody must be supplied by a separate admitted host. */
 final class NativeF023SlowLeaseBank {
     enum Result { APPLIED, REFUSED, KEPT, UNKNOWN, OFF }
-    enum Source { F023_SILK_LINE,F037_STRING,F037_REEL,F039_LOW_SWEEP,F048_COTTON_SPORE,F049_GREEN_POWDER,F050_NUZZLE,F057_STUN_SPORE,F058_VISCOUS_LENS,F059_FEATHER_WAKE,F059_TERRITORY_SWEEP }
+    enum Source { F023_SILK_LINE,F037_STRING,F037_REEL,F039_LOW_SWEEP,F048_COTTON_SPORE,F049_GREEN_POWDER,F050_NUZZLE,F057_STUN_SPORE,F058_VISCOUS_LENS,F059_FEATHER_WAKE,F059_TERRITORY_SWEEP,F062_VENOM_SILK,F063_ROCK_FURROW }
     record Target(Object world,Object entity,UUID uuid,Object room,class_1324 attribute,boolean eligible){
         boolean valid(){return world!=null&&entity!=null&&uuid!=null&&!uuid.equals(new UUID(0,0))&&room!=null&&attribute!=null&&eligible;}
         boolean same(Target t){return t!=null&&valid()&&t.valid()&&world==t.world&&entity==t.entity&&uuid.equals(t.uuid)&&room==t.room&&attribute==t.attribute;}
@@ -66,7 +66,9 @@ final class NativeF023SlowLeaseBank {
             ||source==Source.F057_STUN_SPORE&&(percent==30&&duration==40||percent==15&&duration==20)
             ||source==Source.F058_VISCOUS_LENS&&(percent==25&&duration==40||percent==10&&duration==20)
             ||source==Source.F059_FEATHER_WAKE&&(percent==20&&duration==40||percent==10&&duration==20)
-            ||source==Source.F059_TERRITORY_SWEEP&&percent==15&&duration==20;
+            ||source==Source.F059_TERRITORY_SWEEP&&percent==15&&duration==20
+            ||source==Source.F062_VENOM_SILK&&(percent==20&&duration==40||percent==10&&duration==20)
+            ||source==Source.F063_ROCK_FURROW&&(percent==18&&duration==40||percent==8&&duration==20);
     }
     boolean canOffer(Source source,Target t,int percent,int duration,int tick){
         if(!thread()||closed||busy||t==null||!t.valid()||t.world!=world||tick<0||tick>Integer.MAX_VALUE-40||!reviewed(source,percent,duration))return false;

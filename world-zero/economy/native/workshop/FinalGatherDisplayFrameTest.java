@@ -1,0 +1,6 @@
+package origins.workshop;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+final class FinalGatherDisplayFrameTest{
+ public static void main(String[] args)throws Exception{byte[] raw=Files.readAllBytes(Path.of(args[0]));var f=FinalGatherDisplayFrame.decode(raw);if(f==null||f.pools().size()!=9||f.pools().get("stormfern_bank").state()!=2||!f.pools().get("stormfern_bank").cue()||NativeFinalGatherDisplay.explicitReview(false,null).publish(null,f))throw new AssertionError("final display fixture");try{NativeFinalGatherDisplay.explicitReview(true,null);throw new AssertionError("unapproved display enabled");}catch(IllegalStateException expected){}if(FinalGatherDisplayFrame.decode(new String(raw,StandardCharsets.UTF_8).replace("\"state\":2","\"state\":3").getBytes(StandardCharsets.UTF_8))!=null)throw new AssertionError("depleted cue accepted");if(FinalGatherDisplayFrame.decode(new String(raw,StandardCharsets.UTF_8).replace("\"tick\":108","\"tick\":18446744073709551616").getBytes(StandardCharsets.UTF_8))!=null)throw new AssertionError("overflowing saved tick accepted");System.out.println("PASS final nine-pool native display frame exact, depleted cue refusal, publisher disabled");}
+}

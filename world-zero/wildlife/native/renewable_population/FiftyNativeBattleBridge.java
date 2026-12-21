@@ -73,6 +73,8 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
         default void observedStart(Started exact){}
         default void observedTerminal(Terminal exact){}
         default void observedSurvived(Survived exact){}
+        default boolean durableTerminalRecorded(MinecraftServer s,class_3218 w,Terminal exact,long savedTick){return false;}
+        default boolean durableSurvivedRecorded(MinecraftServer s,class_3218 w,Survived exact,long savedTick){return false;}
     }
     private record NativeRoster(PlayerBattleActor player,PokemonBattleActor wild,BattlePokemon wildMember,Pokemon original, class_3222 actor,PokemonEntity entity){}
     public static final class Started {
@@ -94,6 +96,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
         private final Started start;private final long tick;
         private byte[] sealed;
         private Terminal(Started start,long tick){this.start=start;this.tick=tick;}
+        Started started(){return start;}
         public UUID battle(){return start.battle();}
         public long generation(){return start.generation();}
         public long tick(){return tick;}
@@ -108,6 +111,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
         private final Started start;private final long endTick,tick;private final String reason;
         private byte[] sealed;
         private Survived(Started start,long endTick,long tick,String reason){this.start=start;this.endTick=endTick;this.tick=tick;this.reason=reason;}
+        Started started(){return start;}
         public long tick(){return tick;}
         public long endTick(){return endTick;}
         public UUID battle(){return start.battle();}
@@ -126,6 +130,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
     }
     private record PendingSurvival(Live live,long endTick,String reason){}
     private record PendingTerminal(Live live,Terminal exact){}
+    private record PendingSurvived(Live live,Survived exact){}
     private record Live(Started token,NativeRoster original,PokemonBattle battle,class_3244 handler,class_2535 transport){}
     private static Map<String,Object> nativeFields(Seat s,FiftyStage33Roster.Site slot,UUID battle,long tick,boolean terminal){
         Map<String,Object> m=new HashMap<>();
@@ -143,6 +148,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
     private final IdentityHashMap<PokemonBattle,Live> live=new IdentityHashMap<>();
     private final IdentityHashMap<PokemonBattle,PendingSurvival> survivors=new IdentityHashMap<>();
     private final IdentityHashMap<PokemonBattle,PendingTerminal> terminals=new IdentityHashMap<>();
+    private final IdentityHashMap<PokemonBattle,PendingSurvived> survivedReceipts=new IdentityHashMap<>();
     private ObservableSubscription<BattleStartedEvent.Post> starts;
     private ObservableSubscription<BattleEndedEvent> ends;
     private boolean closed,reading;
@@ -183,7 +189,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
     private static synchronized void forget(MinecraftServer s,FiftyNativeBattleBridge x){if(ACTIVE.get(s)==x)ACTIVE.remove(s);}
     @Override public void close(){
         if(!server.method_18854())throw new IllegalStateException("close on native server thread");
-        if(closed)return;closed=true;forget(server,this);live.clear();survivors.clear();terminals.clear();
+        if(closed)return;closed=true;forget(server,this);live.clear();survivors.clear();terminals.clear();survivedReceipts.clear();
         if(starts!=null)CobblemonEvents.BATTLE_STARTED_POST.unsubscribe(starts);
         if(ends!=null)CobblemonEvents.BATTLE_ENDED.unsubscribe(ends);
     }
@@ -237,8 +243,8 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
             &&transportField.get(handler)==channel&&authenticated(server,world,actor,handler,channel,seat.exactSession())&&nativeOriginal(r,h)&&real(nativeBattle)&&host.durableRegionalEngagement(server,world,seat,nativeBattle,world.method_8510());
     }
     private boolean free(Seat s){
-        if(live.size()+survivors.size()+terminals.size()>=FiftyStage33Roster.SITES.size())return false;
-        var occupied=new ArrayList<Live>(live.values());for(var pending:survivors.values())occupied.add(pending.live());for(var pending:terminals.values())occupied.add(pending.live());
+        if(live.size()+survivors.size()+terminals.size()+survivedReceipts.size()>=FiftyStage33Roster.SITES.size())return false;
+        var occupied=new ArrayList<Live>(live.values());for(var pending:survivors.values())occupied.add(pending.live());for(var pending:terminals.values())occupied.add(pending.live());for(var pending:survivedReceipts.values())occupied.add(pending.live());
         for(var x:occupied){
             var t=x.token().seat;
             if(t.slot().equals(s.slot())||t.actor().equals(s.actor())||t.session().equals(s.session())||t.entity().equals(s.entity())
@@ -322,13 +328,21 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
     static boolean timelyTerminal(long end,long now){return end>=0&&now>=end&&now-end<=1200;}
     private void publishTerminal(PokemonBattle battle,PendingTerminal pending,long now){
         if(!timelyTerminal(pending.exact().tick(),now)){terminals.remove(battle);return;}
-        if(!host.durableAcceptedBattle(server,world,pending.live().token(),now)||!liveScope()||world.method_8510()!=now)return;
+        if(!liveScope()||world.method_8510()!=now)return;
+        if(host.durableTerminalRecorded(server,world,pending.exact(),now)){terminals.remove(battle);return;}
+        if(!host.durableAcceptedBattle(server,world,pending.live().token(),now))return;
         // The original immutable event has exact native identity. Never ask
         // current registry/player state to reconstruct a vanished terminal.
         // If the transport fails after writing, an exact same-token repeat is
         // safe only in its independently reviewed immutable receipt spool.
-        host.observedTerminal(pending.exact());
-        terminals.remove(battle);
+        host.observedTerminal(pending.exact()); // same typed opaque token until actual ACK
+
+    }
+    private void publishSurvived(PokemonBattle battle,PendingSurvived p,long now){
+        if(!timelyTerminal(p.exact().tick(),now)){survivedReceipts.remove(battle);return;}
+        if(!liveScope()||world.method_8510()!=now)return;
+        if(host.durableSurvivedRecorded(server,world,p.exact(),now)){survivedReceipts.remove(battle);return;}
+        host.observedSurvived(p.exact()); // exact actual readback, no repeat native observation
     }
     private void observeSurvivors(){
         if(closed||reading||!server.method_18854())return;
@@ -342,6 +356,9 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
                 try{publishTerminal(entry.getKey(),entry.getValue(),now);}
                 catch(RuntimeException|LinkageError unavailable){/* retry only the same actual observation, bounded */}
             }
+            for(var entry:new ArrayList<>(survivedReceipts.entrySet())){
+                try{publishSurvived(entry.getKey(),entry.getValue(),now);}catch(RuntimeException|LinkageError denied){}
+            }
             var entries=new ArrayList<>(survivors.entrySet());
             for(var e:entries){
                 var pending=e.getValue();
@@ -350,7 +367,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
                 var x=pending.live();
                 if(!survivedNative(x))continue; // may still settle naturally; never teleport
                 if(!host.durableAcceptedBattle(server,world,x.token(),now)||!liveScope()||world.method_8510()!=now||!survivedNative(x))continue;
-                survivors.remove(e.getKey());host.observedSurvived(new Survived(x.token(),pending.endTick(),now,pending.reason()));
+                survivors.remove(e.getKey());var proof=new PendingSurvived(x,new Survived(x.token(),pending.endTick(),now,pending.reason()));survivedReceipts.put(e.getKey(),proof);publishSurvived(e.getKey(),proof,now);
             }
         }catch(RuntimeException|LinkageError unavailable){/* no receipt; native encounter remains held */}
         finally{reading=false;}

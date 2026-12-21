@@ -74,7 +74,7 @@ final class NativeFletchlingRallyChirp{
             if(step==Step.AIM){if(!ledger.ready(hunter.method_5667(),FletchlingRallyLedger.Lane.RALLY,world.method_8510()))return State.REFUSED;
                 pending=new Pending(cue,s,a,t+CAST,connection);return State.WINDUP;}
             var old=pending;pending=null;if(old.connection!=connection||!old.scope.same(s)||!old.action.same(a)||used.size()>=65536||used.containsKey(cue))return State.REFUSED;
-            var attr=hunter.method_5996(class_5134.field_23719);if(attr==null||attr.method_6199(NativeF042RallyAttribute.id())!=null||!authority.reserve(s,a,t,t+LIFE))return State.REFUSED;
+            var attr=hunter.method_5996(class_5134.field_23719);if(attr==null||attr.method_6199(NativeF042RallyAttribute.id())!=null||attr.method_6199(NativeF056StaticAttribute.id())!=null||attr.method_6199(NativeF060GutsAttribute.id())!=null||!authority.reserve(s,a,t,t+LIFE))return State.REFUSED;
             used.put(cue,Boolean.TRUE);long now=world.method_8510();var cd=ledger.reserve(hunter.method_5667(),s.fletchling,FletchlingRallyLedger.Lane.RALLY,now);
             if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||hunter.field_13987!=connection){revoke();return State.UNKNOWN;}
             var applied=NativeF042RallyAttribute.add(attr,18);if(applied.result()!=NativeF042RallyAttribute.Result.APPLIED){cleanup=applied.lease();revoke();return State.UNKNOWN;}

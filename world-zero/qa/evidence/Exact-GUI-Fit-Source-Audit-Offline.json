@@ -1,0 +1,1944 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "geometryProjectionOnly": true,
+  "heldSlotClippingClaimed": false,
+  "archived": [
+    {
+      "family": "F012",
+      "name": "Abyssal Lash",
+      "source": "world-zero/art/abyssal_lash/manual_source.json",
+      "exporterSHA256": "9ca16db950461b21af9d78986cbdf94d6909d0efe02a3481b51e55d94f25d87d",
+      "sourceSHA256": "02d5df70d6ea7b5e33b484331ab91b8f8e6faa31766c9751fd1bb2107be418a3",
+      "file": "Abyssal Lash-Java.bbmodel",
+      "projectSHA256": "ee3d0c28c3f56e12f57e1ed6f61ebe02371da20f7bdb72443336d663b5a3d6ba",
+      "exactDeclaredZyxMargin": 2.19494,
+      "sixEulerWorstMargin": 2.19494,
+      "bounds": [
+        4.0226827253497355,
+        2.1949363001038673,
+        12.55130919784478,
+        12.897373568340626
+      ]
+    },
+    {
+      "family": "F078",
+      "name": "Basalt Bellows",
+      "source": "world-zero/art/basalt_bellows/manual_source.json",
+      "exporterSHA256": "60c3dface7b192709ed12cf0f0b114d6af99d9d6627b355eef4599904f4cbb92",
+      "sourceSHA256": "7b5f0321268750dd09995b714b2737edc0d707977474d3700aba60789bd275b6",
+      "file": "Basalt-Bellows-Java.bbmodel",
+      "projectSHA256": "6328826ceaca45afaa80a0aab918f8ebb91565bd078b1aa9fc88a60fd4361acd",
+      "exactDeclaredZyxMargin": 1.41486,
+      "sixEulerWorstMargin": 1.22622,
+      "bounds": [
+        1.6839290135050273,
+        1.938110043430763,
+        13.040683436392214,
+        14.585138625203307
+      ]
+    },
+    {
+      "family": "F001",
+      "name": "Bedrock Shield",
+      "source": "world-zero/art/bedrock_shield/manual_source.json",
+      "exporterSHA256": "ae31638114c5066e674a4c9070e4435a320eaf52ff19dc6d1f2a7fda047515dc",
+      "sourceSHA256": "3f8b3ddab78b7f355ba21eb678b4d9c835378526caee821b8c9bcad2056629cf",
+      "file": "Bedrock Shield-Java.bbmodel",
+      "projectSHA256": "1a235a513f5516f5a82255031826377a25d68d476d32ac648f4d881d87152ea5",
+      "exactDeclaredZyxMargin": 2.49451,
+      "sixEulerWorstMargin": 2.35569,
+      "bounds": [
+        2.676626775941016,
+        2.568091210718973,
+        13.365346009678923,
+        13.505485226476251
+      ]
+    },
+    {
+      "family": "F047",
+      "name": "Bipolar Fork",
+      "source": "world-zero/art/bipolar_fork/manual_source.json",
+      "exporterSHA256": "1129c0684adaa45cc04530977e11814b0804290546867a464bd6ebcdec9d6b22",
+      "sourceSHA256": "74ad9217082ef9741fc3f82f266eade96f5a52d19bfc150c0ef9c4d9def4ba25",
+      "file": "Bipolar-Fork-Java.bbmodel",
+      "projectSHA256": "9312190eea1feae5e7d0cc134435e35e0a79e29f1d97926061be3baa6ce2537f",
+      "exactDeclaredZyxMargin": 1.05224,
+      "sixEulerWorstMargin": 1.05224,
+      "bounds": [
+        3.7410589436017254,
+        1.6172322525108127,
+        13.655733743452323,
+        14.947764664245408
+      ]
+    },
+    {
+      "family": "F077",
+      "name": "Brine Sifter",
+      "source": "world-zero/art/brine_sifter/manual_source.json",
+      "exporterSHA256": "ddbcfed3062ff62e6b7d95eebc814c7582b15bfdf169f54748a6b2fc53d3e19c",
+      "sourceSHA256": "1f496d4d6c36c0924213e3cd3646a4edec82d52448f613690489ccf432a6d07c",
+      "file": "Brine Sifter-Java.bbmodel",
+      "projectSHA256": "a87d7a12cdd7f97c5bacf5e396850d8fc55b2bcfebba59b8c2361d4dba2869dd",
+      "exactDeclaredZyxMargin": 2.36876,
+      "sixEulerWorstMargin": 2.14269,
+      "bounds": [
+        2.368760302772512,
+        4.106212166569638,
+        12.920827723302441,
+        11.472094368944546
+      ]
+    },
+    {
+      "family": "F077",
+      "name": "Brine Sifter",
+      "source": "world-zero/art/brine_sifter_held_v2/manual_source.json",
+      "exporterSHA256": "3add283c785c083fc50dc314020bf5944a593b4a2d7ac384006819df2b99d0dc",
+      "sourceSHA256": "137a56b819ca3220f7d1bd4c9907f6be9fce77b1ec81a846c0488d0e74e5bf63",
+      "file": "Brine Sifter-Java.bbmodel",
+      "projectSHA256": "db0627bb419d4930a972a6a034c6e47e33bb1fc386c98d255f649b7ecd94ced0",
+      "exactDeclaredZyxMargin": 0.93175,
+      "sixEulerWorstMargin": 0.90704,
+      "bounds": [
+        1.7908613142225942,
+        4.011842242841585,
+        15.06824856305552,
+        14.074989095195654
+      ]
+    },
+    {
+      "family": "F077",
+      "name": "Brine Sifter",
+      "source": "world-zero/art/brine_sifter_held_v3/manual_source.json",
+      "exporterSHA256": "9d8357d08ee6d767e831e8ed5bda30463868f6ebf1778c27e9d654993de3381a",
+      "sourceSHA256": "80f76d21be521de8f52f66a232e3e47fbc68ff91c9ccbf6f38b426c397cf5b11",
+      "file": "Brine Sifter-Java.bbmodel",
+      "projectSHA256": "0cf16bb1a9d2bd796824ae4ba3afa8301a5338c94d15d0691e2e97610ff6580f",
+      "exactDeclaredZyxMargin": 1.14898,
+      "sixEulerWorstMargin": 1.13412,
+      "bounds": [
+        1.1489756324242446,
+        2.753183856155359,
+        14.564077657574552,
+        13.629529151667661
+      ]
+    },
+    {
+      "family": "F062",
+      "name": "Canopy Lancet",
+      "source": "world-zero/art/canopy_lancet/manual_source.json",
+      "exporterSHA256": "97df065c26d9a3254617022bf894b27fd5568094136134b657ba92a671f26ccd",
+      "sourceSHA256": "b175bc5ef2410a9fd0acb4aa0187951b04f9674ead8ed533f8c67d31089d42f9",
+      "file": "Canopy Lancet-Java.bbmodel",
+      "projectSHA256": "e2054c4afda22e465d3b12030a9b56670af05fcede24b92de9d021f87cb6a97f",
+      "exactDeclaredZyxMargin": 2.75025,
+      "sixEulerWorstMargin": 2.75025,
+      "bounds": [
+        4.1967331623470745,
+        2.7502496633443165,
+        11.906249693553217,
+        12.32913169220536
+      ]
+    },
+    {
+      "family": "F053",
+      "name": "Canopy Recurve",
+      "source": "world-zero/art/canopy_recurve/manual_source.json",
+      "exporterSHA256": "f4ba4df2dba6481aff103337fb74f841b6d3aed7de2048ab032786dcb54d7c9e",
+      "sourceSHA256": "ad5fe81e0abe1ddc2c192c9bde2bc89f19c5f786e7cd5ea1867895bec1349fa0",
+      "file": "Canopy Recurve-Java.bbmodel",
+      "projectSHA256": "0eb13697b1f7a1d77a986e22832abd8ed833659d5403fa1c918c442f3cad2fd1",
+      "exactDeclaredZyxMargin": 2.53158,
+      "sixEulerWorstMargin": 2.53158,
+      "bounds": [
+        3.6467155134763978,
+        4.118858685088236,
+        10.771145511882857,
+        13.468416702161857
+      ]
+    },
+    {
+      "family": "F065",
+      "name": "Cinderrail Focus",
+      "source": "world-zero/art/cinderrail_focus/manual_source.json",
+      "exporterSHA256": "a8ca106e8ed1f2248d3828aaa3583c146b7831fa3ce3afe0c46066295d08ac80",
+      "sourceSHA256": "125b93bd8c2b17e7f53a6639a84dc839b2047bf69c25f8ca2553af108b8a5e83",
+      "file": "Cinderrail-Focus-Java.bbmodel",
+      "projectSHA256": "7b717aa0091334f8e72cd26f9068911d1b8db5f3d9532f069ebdd729ef33a3c9",
+      "exactDeclaredZyxMargin": 1.67044,
+      "sixEulerWorstMargin": 1.67044,
+      "bounds": [
+        3.3941773101480717,
+        1.7100756840103344,
+        12.377782258198526,
+        14.329556513627802
+      ]
+    },
+    {
+      "family": "F019",
+      "name": "Cliffhook Bracers",
+      "source": "world-zero/art/cliffhook_bracers/manual_source.json",
+      "exporterSHA256": "908989dd40b12ef9e7708ba8b0c19b05ccaaa621385f29f46c76673bc1ed4e9a",
+      "sourceSHA256": "5d233c0682523075f6b2308bf66e4d40bd38453f6177a8056a7f1b720780b900",
+      "file": "Cliffhook-Bracers-Java.bbmodel",
+      "projectSHA256": "4f18ee4cc37b54bba5420632a37598211b0b5ec0484c3bd017c28011811d054f",
+      "exactDeclaredZyxMargin": 1.50871,
+      "sixEulerWorstMargin": 1.43131,
+      "bounds": [
+        3.5933341256295916,
+        1.508706782860397,
+        12.217096574450586,
+        11.338072588013002
+      ]
+    },
+    {
+      "family": "F019",
+      "name": "Cliffhook Bracers",
+      "source": "world-zero/art/cliffhook_bracers_held_v2/manual_source.json",
+      "exporterSHA256": "a43fb66a44630864b055ab21b8a9f2d0b5add90d143e47bf8b997809e584e606",
+      "sourceSHA256": "27617e6c5d5e4cecb819904650588d7af06e03ed80160ba59357a69da8929d63",
+      "file": "Cliffhook-Bracers-Java.bbmodel",
+      "projectSHA256": "9280554ccb33f93832054ea8e56177279e0da917a95bd9c8fece90a7faf1ce99",
+      "exactDeclaredZyxMargin": 0.70387,
+      "sixEulerWorstMargin": 0.51184,
+      "bounds": [
+        3.2562086920221898,
+        0.7038686016145288,
+        13.479927737821576,
+        10.40991060458317
+      ]
+    },
+    {
+      "family": "F040",
+      "name": "Drift Reed Bow",
+      "source": "world-zero/art/drift_reed_bow/manual_source.json",
+      "exporterSHA256": "2f6029ece8cc2a009cb108317836974619d839f04070b8bc543e2f5f4321aaf0",
+      "sourceSHA256": "17e5cd711ad4a8241eb62e58e78622b8a7e819fca7821f55ecf5387e3103a725",
+      "file": "Drift-Reed-Bow-Java.bbmodel",
+      "projectSHA256": "69ad8cd4de5b1f3fd1bd491867186a9ab044f591971576a7aae540334649c22a",
+      "exactDeclaredZyxMargin": 0.9594,
+      "sixEulerWorstMargin": 0.85185,
+      "bounds": [
+        1.921341530814539,
+        3.433198750256719,
+        11.004516089112002,
+        15.040598495814166
+      ]
+    },
+    {
+      "family": "F045",
+      "name": "Floatleaf Ladle",
+      "source": "world-zero/art/floatleaf_ladle/manual_source.json",
+      "exporterSHA256": "214a9686d0b6679415a7ef62ad22ab2e55e9915d2d0ab5cabc2d695c11f6efdb",
+      "sourceSHA256": "40e0e8e4c24760bc16390f5075b6f68d519c927ffb334b2dc7cd4edaf85379a4",
+      "file": "Floatleaf Ladle-Java.bbmodel",
+      "projectSHA256": "4f58f31bf41c3651e40e93ca91568f80be550a30ac4ec92dcdacf518efd411bc",
+      "exactDeclaredZyxMargin": 1.52792,
+      "sixEulerWorstMargin": 1.52792,
+      "bounds": [
+        3.903295539874951,
+        1.527917025041881,
+        13.205524540410657,
+        14.189556415755607
+      ]
+    },
+    {
+      "family": "F045",
+      "name": "Floatleaf Ladle",
+      "source": "world-zero/art/floatleaf_ladle_held_v2/manual_source.json",
+      "exporterSHA256": "393974e0e1ef2c2dca1404666f3b2298193a362bb1c517da04d45cd2c42bf0bb",
+      "sourceSHA256": "f8b48bcca02e76b9d429a5293335c660242e42291bca7fb0f7eadb1ae6ac2501",
+      "file": "Floatleaf Ladle-Java.bbmodel",
+      "projectSHA256": "6eccf7d7935671e1c13da198a99829e0802ca8bb451c11d71dcc51514fe62531",
+      "exactDeclaredZyxMargin": 0.69035,
+      "sixEulerWorstMargin": 0.69035,
+      "bounds": [
+        3.7769534607481194,
+        0.6903479752090806,
+        13.753750283201652,
+        15.25305877740787
+      ]
+    },
+    {
+      "family": "F055",
+      "name": "Foldleaf Buckler",
+      "source": "world-zero/art/foldleaf_buckler/manual_source.json",
+      "exporterSHA256": "43eed10835394ccf3f2ebe6faac1290aa7bd7af2064e4932264b4a3f2b471dfb",
+      "sourceSHA256": "12c0c6a69df94be9ec0b9c2a6feadcd0deec35b215757491857503735fdc4544",
+      "file": "Foldleaf Buckler-Java.bbmodel",
+      "projectSHA256": "112c403e85e5c7e635f4de1403e42ee4d2387ad763d71460abcc9c8c630951c4",
+      "exactDeclaredZyxMargin": 2.03876,
+      "sixEulerWorstMargin": 1.95483,
+      "bounds": [
+        2.038761352753542,
+        3.5818673893514745,
+        13.357956115418625,
+        13.568659577440382
+      ]
+    },
+    {
+      "family": "F056",
+      "name": "Forkflash Claws",
+      "source": "world-zero/art/forkflash_claws/manual_source.json",
+      "exporterSHA256": "d7c9a23893a2c27ce5db0c01c9fc0cdf3fe2d8ee38f951a04d1adbaa010eed8d",
+      "sourceSHA256": "fcef8e8ddea6bc39632f3313cc85b7486edbad2378fa0c169d88aa5a636817be",
+      "file": "Forkflash Claws-Java.bbmodel",
+      "projectSHA256": "d69e33651e4e6f2b89eefcc2b04d9dc9e37d579e69c5c57b6ee62e8abaa7f7f3",
+      "exactDeclaredZyxMargin": 3.06424,
+      "sixEulerWorstMargin": 2.97265,
+      "bounds": [
+        4.794155216228532,
+        3.064239568408955,
+        11.521658536220414,
+        12.299883564461515
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives/manual_source.json",
+      "exporterSHA256": "cdade84bd16ec784f87bd2a616a4c56e8b51c3c2fe92157f9fddb0edb8a00711",
+      "sourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+      "file": "Forktail-Knives-Left.bbmodel",
+      "projectSHA256": "9a57960260c0a312c586a6e41014515aec00734e65867b571617718b6cc0d0e1",
+      "exactDeclaredZyxMargin": 0.55332,
+      "sixEulerWorstMargin": 0.54574,
+      "bounds": [
+        6.311601548715245,
+        0.5533215367345967,
+        9.510373514204991,
+        12.018782944133346
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives/manual_source.json",
+      "exporterSHA256": "cdade84bd16ec784f87bd2a616a4c56e8b51c3c2fe92157f9fddb0edb8a00711",
+      "sourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+      "file": "Forktail-Knives-Pair.bbmodel",
+      "projectSHA256": "a6034929af5c57a3e030e110be26224fcd18f849a11baf92cb569d5cbd4584dc",
+      "exactDeclaredZyxMargin": 0.2877,
+      "sixEulerWorstMargin": 0.28035,
+      "bounds": [
+        4.210300220623263,
+        0.2877049558327709,
+        11.522119052181402,
+        11.831290085366486
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives/manual_source.json",
+      "exporterSHA256": "cdade84bd16ec784f87bd2a616a4c56e8b51c3c2fe92157f9fddb0edb8a00711",
+      "sourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87",
+      "file": "Forktail-Knives-Right.bbmodel",
+      "projectSHA256": "28f5b677326e150dfebf3ac4199fd36173e05a45cc7c044542b781021627146d",
+      "exactDeclaredZyxMargin": 0.08851,
+      "sixEulerWorstMargin": 0.08132,
+      "bounds": [
+        6.375005410117474,
+        0.08850965836975622,
+        9.584778767254592,
+        12.373801362144457
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v2/manual_source.json",
+      "exporterSHA256": "8dc7b02f981dfb4386c622cb04a1d233793df90c9c86f15ccdd075804b962690",
+      "sourceSHA256": "573d27b166f57341b03588a6726f0afb3c507fd1c3819aead6e0887ebeb08123",
+      "file": "Forktail-Knives-Left.bbmodel",
+      "projectSHA256": "9a57960260c0a312c586a6e41014515aec00734e65867b571617718b6cc0d0e1",
+      "exactDeclaredZyxMargin": 0.55332,
+      "sixEulerWorstMargin": 0.54574,
+      "bounds": [
+        6.311601548715245,
+        0.5533215367345967,
+        9.510373514204991,
+        12.018782944133346
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v2/manual_source.json",
+      "exporterSHA256": "8dc7b02f981dfb4386c622cb04a1d233793df90c9c86f15ccdd075804b962690",
+      "sourceSHA256": "573d27b166f57341b03588a6726f0afb3c507fd1c3819aead6e0887ebeb08123",
+      "file": "Forktail-Knives-Pair.bbmodel",
+      "projectSHA256": "ee67435795c281854cbccd386aa301fac0edd73f80ef43d27e479e8c8e726ea0",
+      "exactDeclaredZyxMargin": -0.0313,
+      "sixEulerWorstMargin": -0.07812,
+      "bounds": [
+        3.2920528179712854,
+        -0.031298848015365976,
+        12.604327497998554,
+        12.253992855759332
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v2/manual_source.json",
+      "exporterSHA256": "8dc7b02f981dfb4386c622cb04a1d233793df90c9c86f15ccdd075804b962690",
+      "sourceSHA256": "573d27b166f57341b03588a6726f0afb3c507fd1c3819aead6e0887ebeb08123",
+      "file": "Forktail-Knives-Right.bbmodel",
+      "projectSHA256": "28f5b677326e150dfebf3ac4199fd36173e05a45cc7c044542b781021627146d",
+      "exactDeclaredZyxMargin": 0.08851,
+      "sixEulerWorstMargin": 0.08132,
+      "bounds": [
+        6.375005410117474,
+        0.08850965836975622,
+        9.584778767254592,
+        12.373801362144457
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v3/manual_source.json",
+      "exporterSHA256": "48424a9fadbb56e8bbba02516b0e636493893f04cb394fefde90eda4fa573675",
+      "sourceSHA256": "def1b26fb5e268d256124c84631ca2c8ae75d67589ba8f4dc8ef8db20fb5df1f",
+      "file": "Forktail-Knives-Left.bbmodel",
+      "projectSHA256": "9a57960260c0a312c586a6e41014515aec00734e65867b571617718b6cc0d0e1",
+      "exactDeclaredZyxMargin": 0.55332,
+      "sixEulerWorstMargin": 0.54574,
+      "bounds": [
+        6.311601548715245,
+        0.5533215367345967,
+        9.510373514204991,
+        12.018782944133346
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v3/manual_source.json",
+      "exporterSHA256": "48424a9fadbb56e8bbba02516b0e636493893f04cb394fefde90eda4fa573675",
+      "sourceSHA256": "def1b26fb5e268d256124c84631ca2c8ae75d67589ba8f4dc8ef8db20fb5df1f",
+      "file": "Forktail-Knives-Pair.bbmodel",
+      "projectSHA256": "10bb4facccb76e86b2a56eaf7c5d7498d000122337156e5393e5c35c63ed5068",
+      "exactDeclaredZyxMargin": 1.61623,
+      "sixEulerWorstMargin": 1.61623,
+      "bounds": [
+        4.374227420602191,
+        1.6162276594662428,
+        11.808949618582055,
+        12.49139058566396
+      ]
+    },
+    {
+      "family": "F060",
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v3/manual_source.json",
+      "exporterSHA256": "48424a9fadbb56e8bbba02516b0e636493893f04cb394fefde90eda4fa573675",
+      "sourceSHA256": "def1b26fb5e268d256124c84631ca2c8ae75d67589ba8f4dc8ef8db20fb5df1f",
+      "file": "Forktail-Knives-Right.bbmodel",
+      "projectSHA256": "28f5b677326e150dfebf3ac4199fd36173e05a45cc7c044542b781021627146d",
+      "exactDeclaredZyxMargin": 0.08851,
+      "sixEulerWorstMargin": 0.08132,
+      "bounds": [
+        6.375005410117474,
+        0.08850965836975622,
+        9.584778767254592,
+        12.373801362144457
+      ]
+    },
+    {
+      "family": "F029",
+      "name": "Fortune Mosaic",
+      "source": "world-zero/art/fortune_mosaic/manual_source.json",
+      "exporterSHA256": "e81416e4850463d0e44472dd790571a0a4c3790224a1914228a6f1c1354993d5",
+      "sourceSHA256": "93a469c4a8e7b98b5e25268fdfedfca1971c86f82edf09fa410b3729744b25bc",
+      "file": "Fortune-Mosaic-Java.bbmodel",
+      "projectSHA256": "c732760a20a69a0b96e758ddd3b7e557b3a64913a99deca4e1cfdabd44a53f3d",
+      "exactDeclaredZyxMargin": 1.25651,
+      "sixEulerWorstMargin": 1.23709,
+      "bounds": [
+        1.2587813533238439,
+        2.913272518999629,
+        14.743491392644312,
+        13.03823851829025
+      ]
+    },
+    {
+      "family": "F008",
+      "name": "Glacier Bulwark",
+      "source": "world-zero/art/glacier_bulwark/manual_source.json",
+      "exporterSHA256": "7b237814995f6256936c1451fb38d480fc82410260883f80cb9e5eae7800ed0c",
+      "sourceSHA256": "f8224b468377e4de38694efe37ee672453225c404633ca6d6864c14e1ce09705",
+      "file": "Glacier Bulwark-Java.bbmodel",
+      "projectSHA256": "f50c63918f067037ff9ebcb21fd7183537eb6f32165312a4996b06cb09aa9d03",
+      "exactDeclaredZyxMargin": 1.22695,
+      "sixEulerWorstMargin": 1.13015,
+      "bounds": [
+        3.524509618054073,
+        1.2269544140125088,
+        12.561553561283683,
+        14.126064531398011
+      ]
+    },
+    {
+      "family": "F071",
+      "name": "Hearthreed Mouthpiece",
+      "source": "world-zero/art/hearthreed_mouthpiece/manual_source.json",
+      "exporterSHA256": "7c23408e49d402e050ef1f7a559cf611c4fdcb3f0370c9d5e0b5f666ee469a93",
+      "sourceSHA256": "a4d85f06d537df83c98d54a93168f24906968f92063738994d15c904e7deb978",
+      "file": "Hearthreed Mouthpiece-Java.bbmodel",
+      "projectSHA256": "ea451b32850d0a7c6c88cc25ae1d3fc3f8b4c51071fd9a4c2ee696934beac996",
+      "exactDeclaredZyxMargin": 0.99967,
+      "sixEulerWorstMargin": 0.90564,
+      "bounds": [
+        0.9996725890923379,
+        4.831974377507251,
+        12.17045931695472,
+        11.001814203778109
+      ]
+    },
+    {
+      "family": "F038",
+      "name": "Herbal Wind Fan",
+      "source": "world-zero/art/herbal_wind_fan/manual_source.json",
+      "exporterSHA256": "b3631d5b533b604cf4125f5a10dfea58aa478863f7c8c43cc83d1e4ae69d4c20",
+      "sourceSHA256": "664f0db4bed619fb185f101cded9b3c68032107ee2fd54f2b8b8a0224cdda91f",
+      "file": "Herbal-Wind-Fan-Java.bbmodel",
+      "projectSHA256": "4ac34d51c2f6688e4c03e29e109cdff86b71ebf4373856aeb3e56bd5463b4dc4",
+      "exactDeclaredZyxMargin": 1.49459,
+      "sixEulerWorstMargin": 1.49459,
+      "bounds": [
+        3.9705951770364756,
+        1.7478577345874342,
+        13.54092994101338,
+        14.505407271326114
+      ]
+    },
+    {
+      "family": "F068",
+      "name": "Hewjaw Cestus",
+      "source": "world-zero/art/hewjaw_cestus/manual_source.json",
+      "exporterSHA256": "efe71bb4fe58000822fdd365f672a9921e1957a895939dc96b640d21cc953b6d",
+      "sourceSHA256": "19e9f469e1f912fb1cab3508233d3d5bd8cd6203545af7d5dc2e9d0386ae2d0d",
+      "file": "Hewjaw-Cestus-Java.bbmodel",
+      "projectSHA256": "c80184e268bb3d8179429cf7c09bea652e18b2b88f69235c6c49bdfdfb8b68e6",
+      "exactDeclaredZyxMargin": 2.12594,
+      "sixEulerWorstMargin": 2.08195,
+      "bounds": [
+        3.4767206738223253,
+        2.125939019889106,
+        11.30483875379605,
+        12.939611095557643
+      ]
+    },
+    {
+      "family": "F069",
+      "name": "Hewn Shelter",
+      "source": "world-zero/art/hewn_shelter/manual_source.json",
+      "exporterSHA256": "2376cc4bccab52727b11c202b23052110bd4c0c2b4358887f8c9b9fdf80190e4",
+      "sourceSHA256": "b8b5b325fc790a8cedf86b5c1156bc7e6032d6987079b96fa53400fc4adeed47",
+      "file": "Hewn Shelter-Java.bbmodel",
+      "projectSHA256": "ef31827012db4729f088e0ee95bacd54f675e96ef988088dafe2c9b4d4da244b",
+      "exactDeclaredZyxMargin": 1.9711,
+      "sixEulerWorstMargin": 1.87405,
+      "bounds": [
+        1.9711029553238317,
+        2.534929032852565,
+        13.810644488527892,
+        13.72941266206508
+      ]
+    },
+    {
+      "family": "F021",
+      "name": "Hinged Spike Rail",
+      "source": "world-zero/art/hinged_spike_rail/manual_source.json",
+      "exporterSHA256": "3d22a95e915933cd91329914e98c28f99fa3f040d163cefccb22c3db244ca9bc",
+      "sourceSHA256": "81d0e9d1de0d0a65318dad44e057177d2046a054d1652ecc6816eabac555001c",
+      "file": "Hinged-Spike-Rail-Java.bbmodel",
+      "projectSHA256": "f45f21ec2a1948b5b16366d1c3749b91187a674d029c26d2122c980b47a3a8b2",
+      "exactDeclaredZyxMargin": 2.47024,
+      "sixEulerWorstMargin": 2.25653,
+      "bounds": [
+        2.470237122459177,
+        2.5787963951298085,
+        12.625031685862899,
+        13.247389993161669
+      ]
+    },
+    {
+      "family": "F024",
+      "name": "Hollowstone Focus",
+      "source": "world-zero/art/hollowstone_focus/manual_source.json",
+      "exporterSHA256": "32e0dc36d37a2e0ecd41a8729c46fcdb80eda985c014c3b29c0745ccbb4dad84",
+      "sourceSHA256": "9426db3158355ed609aab0756afa222abd511775943d9767b764212699c26c36",
+      "file": "Hollowstone Focus-Java.bbmodel",
+      "projectSHA256": "94595e6d0dbde400af27803a755893574fcffdd671b30ca2cad578eccfb323a5",
+      "exactDeclaredZyxMargin": 1.64572,
+      "sixEulerWorstMargin": 1.50669,
+      "bounds": [
+        2.2213363128998713,
+        2.0013470857133644,
+        14.354281809842803,
+        13.265027295756301
+      ]
+    },
+    {
+      "family": "F024",
+      "name": "Hollowstone Focus",
+      "source": "world-zero/art/hollowstone_focus_held_v2/manual_source.json",
+      "exporterSHA256": "25920fbd228aa2e30fcaeae5664db2b7bed9b9adb44f6b072ee73e43f4e464af",
+      "sourceSHA256": "b74712b327dbe4690165b19047e472a3c0e304313529bb68ca51f28477046c76",
+      "file": "Hollowstone Focus-Java.bbmodel",
+      "projectSHA256": "1986ee44edab404282637140692bea2b1b16df98155c95d1e7bd8f76a2f27e2f",
+      "exactDeclaredZyxMargin": 1.83274,
+      "sixEulerWorstMargin": 1.82299,
+      "bounds": [
+        3.1992190656895714,
+        1.832741400125098,
+        12.887383267255366,
+        13.483597633868865
+      ]
+    },
+    {
+      "family": "F034",
+      "name": "Lode Slider",
+      "source": "world-zero/art/lode_slider/manual_source.json",
+      "exporterSHA256": "70e32264f5ff0c9388b14d52581311cd16ce83f169cab17275ea0d45e253dc8d",
+      "sourceSHA256": "5038c990836af6c697e9e7b8651e292460a604b4a6848cb1eab0f176e458858e",
+      "file": "Lode Slider-Java.bbmodel",
+      "projectSHA256": "7a1576093f034e1a6f7029ec1c2ada7b83be43b026fe9fc915799bffdc6bc099",
+      "exactDeclaredZyxMargin": 1.65963,
+      "sixEulerWorstMargin": 1.63428,
+      "bounds": [
+        1.6596254174115614,
+        5.261448802522646,
+        13.910179653930975,
+        10.119658758135708
+      ]
+    },
+    {
+      "family": "F054",
+      "name": "Mantid Sickles",
+      "source": "world-zero/art/mantid_sickles/manual_source.json",
+      "exporterSHA256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+      "sourceSHA256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2",
+      "file": "Mantid-Sickles-Left.bbmodel",
+      "projectSHA256": "b944d14ad84da11da64d0c0ebb3806ae17865c2905abc4b4f5236a9cd2c2f4fa",
+      "exactDeclaredZyxMargin": 2.17521,
+      "sixEulerWorstMargin": 2.17215,
+      "bounds": [
+        5.863791610051628,
+        2.175206426369673,
+        10.61436475569238,
+        12.900621471464905
+      ]
+    },
+    {
+      "family": "F054",
+      "name": "Mantid Sickles",
+      "source": "world-zero/art/mantid_sickles/manual_source.json",
+      "exporterSHA256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+      "sourceSHA256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2",
+      "file": "Mantid-Sickles-Pair.bbmodel",
+      "projectSHA256": "7245958b020ba3e74307b9f6f1b9e6061ad29736352c8fbd732ea20365853937",
+      "exactDeclaredZyxMargin": 0.92279,
+      "sixEulerWorstMargin": 0.91142,
+      "bounds": [
+        1.5189050180115826,
+        0.9227896119149133,
+        13.382806325638896,
+        13.305950479910269
+      ]
+    },
+    {
+      "family": "F054",
+      "name": "Mantid Sickles",
+      "source": "world-zero/art/mantid_sickles/manual_source.json",
+      "exporterSHA256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+      "sourceSHA256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2",
+      "file": "Mantid-Sickles-Right.bbmodel",
+      "projectSHA256": "abaf5a2ff56691cee48f615e5178bc4e8dd8de509a6b091bd77b90221a69acb1",
+      "exactDeclaredZyxMargin": 1.95941,
+      "sixEulerWorstMargin": 1.95541,
+      "bounds": [
+        5.6888476964096135,
+        1.9594059380357152,
+        11.011715937790866,
+        13.507584343228125
+      ]
+    },
+    {
+      "family": "F005",
+      "name": "Mindcrest Staff",
+      "source": "world-zero/art/mindcrest_staff/manual_source.json",
+      "exporterSHA256": "1139f471c31f9e36ad6d7aada315ffb4e4e0250a25ce24e43dd1b41a258d4a4d",
+      "sourceSHA256": "47bd50e424e273d1984a209cafdb6dd325c415b64f4736c4c8dd4b73cdecd4d2",
+      "file": "Mindcrest Staff-Java.bbmodel",
+      "projectSHA256": "0c6bbefda44ae9e3202c7fdac9ba91e7bc0da06a9d85b439577a940ba74b7bff",
+      "exactDeclaredZyxMargin": 0.79065,
+      "sixEulerWorstMargin": 0.79065,
+      "bounds": [
+        3.2843137080554836,
+        0.7906536577005303,
+        13.30437341539163,
+        14.948231068141684
+      ]
+    },
+    {
+      "family": "F058",
+      "name": "Mitosis Lens",
+      "source": "world-zero/art/mitosis_lens/manual_source.json",
+      "exporterSHA256": "d02e548b06b7bcf0874a0fd86686852c251199668afc95c705fbd20a4def3b13",
+      "sourceSHA256": "0a38984023f099ab068cb68a6fcfa1a0fa2667e7ad29fb0cf6c7c5464438dd39",
+      "file": "Mitosis Lens-Java.bbmodel",
+      "projectSHA256": "6097a894d4dc6a11b57d818b611c19a5a40d10eff4c77fbe0bdefa93828bed83",
+      "exactDeclaredZyxMargin": 1.03902,
+      "sixEulerWorstMargin": 0.90069,
+      "bounds": [
+        3.34133179777964,
+        1.1517802000964439,
+        13.3958434757363,
+        14.960978967993025
+      ]
+    },
+    {
+      "family": "F058",
+      "name": "Mitosis Lens",
+      "source": "world-zero/art/mitosis_lens_held_v2/manual_source.json",
+      "exporterSHA256": "727fe1312e4f3e3536645039ce7ff3827508751818b3e1db4c2d30d2baf8d4f4",
+      "sourceSHA256": "214180e76a21651ba04d9fe01f81f7c184eb0f5d141833e794dc4c28cbbacd16",
+      "file": "Mitosis Lens-Java.bbmodel",
+      "projectSHA256": "1f8ca7e6df7b503b93cdb26b2c089f9b656282c102a15f9e1dcd2946978023a5",
+      "exactDeclaredZyxMargin": 0.53549,
+      "sixEulerWorstMargin": 0.47758,
+      "bounds": [
+        4.2888540806256,
+        1.1517802000964439,
+        12.723755169129586,
+        15.464514230666035
+      ]
+    },
+    {
+      "family": "F013",
+      "name": "Nightwatch Longbow",
+      "source": "world-zero/art/nightwatch_longbow/manual_source.json",
+      "exporterSHA256": "2ddeb205b5a03d38ad9cb81ceeeaaab2a15d2d48ace5ebc3b23874065eac9819",
+      "sourceSHA256": "5b6ad9b5d42a5adee5c24937fcc1abb43c92a56d0576ea1c4d0d42283e69beda",
+      "file": "Nightwatch Longbow-Java.bbmodel",
+      "projectSHA256": "ef08e76752d2c1f3618d428ce75943bcc45609e3a1b21a44818f19504efe9993",
+      "exactDeclaredZyxMargin": 0.57758,
+      "sixEulerWorstMargin": 0.57758,
+      "bounds": [
+        2.495106893540549,
+        2.855796738566725,
+        10.796938517789116,
+        15.422416369757038
+      ]
+    },
+    {
+      "family": "F087",
+      "name": "Pilgrim Spore Tin",
+      "source": "world-zero/art/pilgrim_spore_tin/manual_source.json",
+      "exporterSHA256": "c1a023e7f988d52981f20ee6bfc9e87cf0f385bf0227aa6620183488a36b9542",
+      "sourceSHA256": "524c9ea1d0f3c66324fa84413e73262db73bb627b5dd26d4949756570f0a7573",
+      "file": "Pilgrim-Spore-Tin-Java.bbmodel",
+      "projectSHA256": "d594d3c19562dcba7df10cd4a5706a73708f21c83827a557888dbc8ff72696d5",
+      "exactDeclaredZyxMargin": 2.32698,
+      "sixEulerWorstMargin": 2.21328,
+      "bounds": [
+        2.723640900983076,
+        2.7131656727278592,
+        13.673022527407557,
+        11.408616140648492
+      ]
+    },
+    {
+      "family": "F090",
+      "name": "Plumbhook",
+      "source": "world-zero/art/plumbhook/manual_source.json",
+      "exporterSHA256": "e303a3615707b4e0f19bdfef41bf1181a157ed417b17fa5b5675c09d91f3b550",
+      "sourceSHA256": "8295b7a6ce016d46cc7f71c4a2eef9241e079d416e52246d35970b16122bc4e8",
+      "file": "Plumbhook-Java.bbmodel",
+      "projectSHA256": "f1273d0b783884280d8fe929f68aca02b9339e1e3525f42b3bf0528c1bf095e0",
+      "exactDeclaredZyxMargin": 1.6555,
+      "sixEulerWorstMargin": 1.6555,
+      "bounds": [
+        3.3849646866850547,
+        1.6555046169486491,
+        13.102349060765839,
+        11.846551506513588
+      ]
+    },
+    {
+      "family": "F051",
+      "name": "Pulsebound Wraps",
+      "source": "world-zero/art/pulsebound_wraps/manual_source.json",
+      "exporterSHA256": "bdcca22b5c6dc33f0d67b3383f78acb55a801fdf36e7035c5cc6f4ddaa1922cb",
+      "sourceSHA256": "66269d4ac5f0bf11c889588fe2e8bf9f9e1326acc94d08242a84d9e6915970a3",
+      "file": "Pulsebound-Wraps-Java.bbmodel",
+      "projectSHA256": "055faa4255189703b272c8a10529cb40f4fbbc25691aa402474f0f09e845a27d",
+      "exactDeclaredZyxMargin": 1.73055,
+      "sixEulerWorstMargin": 1.67833,
+      "bounds": [
+        4.329641415927897,
+        1.7305512415084259,
+        11.12766840865838,
+        12.474836063169175
+      ]
+    },
+    {
+      "family": "F046",
+      "name": "Quarry Knuckles",
+      "source": "world-zero/art/quarry_knuckles/manual_source.json",
+      "exporterSHA256": "dde0a6f149585346a444d2a55e63bf5a3455bd5c15ed7950e69e39b79c4082f9",
+      "sourceSHA256": "e09dc158ee82b7f86ff2399641696a78ab245924a2209c6f5de962bfedce78c5",
+      "file": "Quarry Knuckles-Java.bbmodel",
+      "projectSHA256": "59b580dafd7c5e805a44e56420539a192dae081bb65a5dc44fd6af057bc632ef",
+      "exactDeclaredZyxMargin": 1.91032,
+      "sixEulerWorstMargin": 1.80339,
+      "bounds": [
+        3.4427079545581583,
+        1.9103172717442307,
+        11.780901596801009,
+        10.45786933021674
+      ]
+    },
+    {
+      "family": "F046",
+      "name": "Quarry Knuckles",
+      "source": "world-zero/art/quarry_knuckles_held_v2/manual_source.json",
+      "exporterSHA256": "aa7165a42a2f302ce07f8cdb011c1c27bae91379fdb64b95d931589464c9c368",
+      "sourceSHA256": "cef0888f7b5cb4e251fea20b931a387a48e33565893fa26ad1f0f3c51daeebcc",
+      "file": "Quarry Knuckles-Java.bbmodel",
+      "projectSHA256": "c759d953a45d77783930cd82dc03679a83db9b5f0391f6b91ab26dbf55370a28",
+      "exactDeclaredZyxMargin": 1.91032,
+      "sixEulerWorstMargin": 1.80339,
+      "bounds": [
+        3.4427079545581583,
+        1.9103172717442307,
+        12.962106002939343,
+        10.910974802611602
+      ]
+    },
+    {
+      "family": "F046",
+      "name": "Quarry Knuckles",
+      "source": "world-zero/art/quarry_knuckles_held_v3/manual_source.json",
+      "exporterSHA256": "5286786eda95557a5ca41ed7d9208538ae0d3e649a9f1e277a3fce9a8d6793d6",
+      "sourceSHA256": "9b1f90d9abcee6157b61cea8687ec770b1c9a54a7cd23b132a5f22bc3ce6548b",
+      "file": "Quarry Knuckles-Java.bbmodel",
+      "projectSHA256": "2efdda865a571efa5ffb1c1f0c5383b031df43b0899afddc3e9cbda3b5bd3bf5",
+      "exactDeclaredZyxMargin": 0.10185,
+      "sixEulerWorstMargin": 0.09866,
+      "bounds": [
+        2.7586175835162425,
+        0.10184770552620304,
+        11.29469586613464,
+        10.032057064556362
+      ]
+    },
+    {
+      "family": "F023",
+      "name": "Reed Loom Focus",
+      "source": "world-zero/art/reed_loom_focus/manual_source.json",
+      "exporterSHA256": "4e1a1aefc46b91ee81b7de188e570fdf3b6b90a54f9d9f92fafac65ce7682a67",
+      "sourceSHA256": "89017bbf62650c1eed37d3cec9980a3dfef9584101e73d861c117e5ed0468afe",
+      "file": "Reed-Loom-Focus-Java.bbmodel",
+      "projectSHA256": "9ec08330cbdcb0692e5a2daaf7f1a61a9a53ac8f69931ee211bd6a47c39c7fd4",
+      "exactDeclaredZyxMargin": 1.86503,
+      "sixEulerWorstMargin": 1.86503,
+      "bounds": [
+        2.9704981268795256,
+        1.8650347215415426,
+        13.01758614991936,
+        13.730723045124869
+      ]
+    },
+    {
+      "family": "F039",
+      "name": "Reedseal Gauntlets",
+      "source": "world-zero/art/reedseal_gauntlets/manual_source.json",
+      "exporterSHA256": "f460e8fd75ed7532d047e718582f337fbf45a017fc933a60d574fc82e193b057",
+      "sourceSHA256": "cb513cf5a0eedd5ec9de7c87accc9ef11f6332a87e148e63d20f22da45d40483",
+      "file": "Reedseal-Gauntlets-Java.bbmodel",
+      "projectSHA256": "f41400c2cb98a93ef20eb0b25d22039349079517eabb0b4dd90d528f0c5c5391",
+      "exactDeclaredZyxMargin": 1.47779,
+      "sixEulerWorstMargin": 1.40632,
+      "bounds": [
+        3.8705903529625525,
+        1.477787092768862,
+        11.710931813991177,
+        13.01228335061795
+      ]
+    },
+    {
+      "family": "F063",
+      "name": "Renewal Axe",
+      "source": "world-zero/art/renewal_axe/manual_source.json",
+      "exporterSHA256": "adb1c910480be51e09436ea44d09c59b81c49f53859704ec61e3e109e9501ee6",
+      "sourceSHA256": "e7e51bd549f7228a09b8d1cefd3c3ac866454ed63e718489e00101dd31758821",
+      "file": "Renewal-Axe-Java.bbmodel",
+      "projectSHA256": "92ec21824e0e4d1c3b1414233e1feb2def73edadacc7f3f4f7bf30cf148d0ad7",
+      "exactDeclaredZyxMargin": 0.17532,
+      "sixEulerWorstMargin": 0.14191,
+      "bounds": [
+        3.4151231390081067,
+        1.2643728884187029,
+        13.380561647360627,
+        15.824676310915368
+      ]
+    },
+    {
+      "family": "F022",
+      "name": "Rimeclaw Wraps",
+      "source": "world-zero/art/rimeclaw_wraps/manual_source.json",
+      "exporterSHA256": "19a0dd0d4dfbfe90935d078193f0b840735c633d7ef0da55740cba5ce2af1e5f",
+      "sourceSHA256": "56f5a85a937d75a2e544a0735974e59502da686835bb5ddb27a8b90ede5dd468",
+      "file": "Rimeclaw Wraps-Java.bbmodel",
+      "projectSHA256": "4604908530c43cc21dab4cee4937b7ef2a2218e403b2e2354763ddb2a2396309",
+      "exactDeclaredZyxMargin": 2.19388,
+      "sixEulerWorstMargin": 2.18958,
+      "bounds": [
+        3.8064534247916617,
+        2.1938781595700245,
+        11.502999595338657,
+        12.012639307958622
+      ]
+    },
+    {
+      "family": "F026",
+      "name": "Riverhull Shield",
+      "source": "world-zero/art/riverhull_shield/manual_source.json",
+      "exporterSHA256": "3d04cadb54e3e346ca6bcf10c533e82cc302ceb40b9648b4f68b3f16fe4ae518",
+      "sourceSHA256": "4fda66529894984c03ca54a05a24e9c556d5cc8d5b1c2d0e575bc5027476cd72",
+      "file": "Riverhull-Shield-Java.bbmodel",
+      "projectSHA256": "c4505e63e22356efbe0cd2f5ec5080f3eaf5aba56cd23be39955c58737430657",
+      "exactDeclaredZyxMargin": 0.58117,
+      "sixEulerWorstMargin": 0.55474,
+      "bounds": [
+        0.5811678667194302,
+        1.8435481150140092,
+        15.374526393346326,
+        13.921766217752598
+      ]
+    },
+    {
+      "family": "F086",
+      "name": "Saffron Shutter",
+      "source": "world-zero/art/saffron_shutter/manual_source.json",
+      "exporterSHA256": "d5afe2632089221a2d4bd51b24df72e2f70f77cd9bf93fa7a395bd186b7f255b",
+      "sourceSHA256": "7dd31d719e1ecae02bd8caba29e3a8bac411ba86163d0873ba6a97973b7d8cb9",
+      "file": "Saffron-Shutter-Java.bbmodel",
+      "projectSHA256": "c6e033db3f11b2efb0571cfec598b36a02a5e9be6d59bfda85c51a3cb8575d5f",
+      "exactDeclaredZyxMargin": 2.44201,
+      "sixEulerWorstMargin": 2.4297,
+      "bounds": [
+        3.693278135921684,
+        2.442006741581527,
+        12.940994113329992,
+        12.810469359925717
+      ]
+    },
+    {
+      "family": "F086",
+      "name": "Saffron Shutter",
+      "source": "world-zero/art/saffron_shutter_held_v2/manual_source.json",
+      "exporterSHA256": "cf3466189dfeb9b1770b3b5d1451a66867ca9f064797067ce3e4dcde46613d64",
+      "sourceSHA256": "4f4c3d5705bc211fdaa206b516f30d46d6bc09af4013e0354b5e79b5ae4faa7e",
+      "file": "Saffron-Shutter-Java.bbmodel",
+      "projectSHA256": "4c5f9aff4399f2cb63bbf6feccde18599bf6cfffb064f5a03bc4c54c3f5ea5d5",
+      "exactDeclaredZyxMargin": 1.70715,
+      "sixEulerWorstMargin": 1.70655,
+      "bounds": [
+        3.3785696845401825,
+        1.707151167590073,
+        13.916243634337247,
+        13.252223731198725
+      ]
+    },
+    {
+      "family": "F059",
+      "name": "Scree Fletch Bow",
+      "source": "world-zero/art/scree_fletch_bow/manual_source.json",
+      "exporterSHA256": "c16996aabc4abfd2941d26b82f40d499711c3ffb5bf32599cb25f98ba364cb3a",
+      "sourceSHA256": "6cebc863b72b51d4ed04b9c3690f6f03e331dee2ae15f1932930d441684308e7",
+      "file": "Scree Fletch Bow-Java.bbmodel",
+      "projectSHA256": "aa01e33becb01e1cc4cb6d17d7a18ca23dc4ef48a4c86c8505652989e027fdbe",
+      "exactDeclaredZyxMargin": 1.33887,
+      "sixEulerWorstMargin": 1.33887,
+      "bounds": [
+        3.4265116649362923,
+        3.4581805630472235,
+        11.171115406097652,
+        14.661131411770137
+      ]
+    },
+    {
+      "family": "F059",
+      "name": "Scree Fletch Bow",
+      "source": "world-zero/art/scree_fletch_bow_held_v2/manual_source.json",
+      "exporterSHA256": "0b89eb8e9c278185063d19146487a20289299d70ebda7266fefb0b40491f3580",
+      "sourceSHA256": "a3c9c8a5c737a416c4772a014dfcdb95dabe164c3b99fc9d918f99b4d0740e32",
+      "file": "Scree Fletch Bow-Java.bbmodel",
+      "projectSHA256": "744b408e70e622b6c3f37dbaca790d47ee06c4ee5af612697f26b16680b1e55a",
+      "exactDeclaredZyxMargin": 0.75978,
+      "sixEulerWorstMargin": 0.75978,
+      "bounds": [
+        3.2047550003508203,
+        2.92004138575589,
+        11.255128517138385,
+        15.240215653980385
+      ]
+    },
+    {
+      "family": "F059",
+      "name": "Scree Fletch Bow",
+      "source": "world-zero/art/scree_fletch_bow_held_v3/manual_source.json",
+      "exporterSHA256": "e19b96b47dde63bf8e04a14907d6a70808dd742c91381401a7c4258c083f06b8",
+      "sourceSHA256": "af11780a3c195531b9ea199ff3ca4cd28d47705624a00660e100394d85222b28",
+      "file": "Scree Fletch Bow-Java.bbmodel",
+      "projectSHA256": "7c1bc269ee9e7afffaf2b08ae718842e16aa408d55ebfea76ce4822ca0c13640",
+      "exactDeclaredZyxMargin": 0.73967,
+      "sixEulerWorstMargin": 0.72388,
+      "bounds": [
+        3.8177894963471566,
+        2.100036939857243,
+        11.455339629189996,
+        15.260333731256829
+      ]
+    },
+    {
+      "family": "F036",
+      "name": "Seedline Crook",
+      "source": "world-zero/art/seedline_crook/manual_source.json",
+      "exporterSHA256": "17f040849f3fb4ac786f181441177cdd8ee5e0270020f22a7633a81012e84762",
+      "sourceSHA256": "6faaff1ae9b2db6f344fe9b30de4c461d33e823688a9addd55b0cc103c5dee24",
+      "file": "Seedline Crook-Java.bbmodel",
+      "projectSHA256": "c84e81eb07841d04dcede6c3942697e0079a65c93d9d5e90a9e77b4952416ae4",
+      "exactDeclaredZyxMargin": 0.58218,
+      "sixEulerWorstMargin": 0.58218,
+      "bounds": [
+        3.6204879930870053,
+        1.3278030844078028,
+        13.051505953541964,
+        15.41781804053289
+      ]
+    },
+    {
+      "family": "F057",
+      "name": "Silt Gill Censer",
+      "source": "world-zero/art/silt_gill_censer/manual_source.json",
+      "exporterSHA256": "5bc2cf08adaf90de031eef0e1a4326065e0e230463e57cd4b240371d74b2e80c",
+      "sourceSHA256": "3d9fac05e43454b0885df6a023d5c6fd8af5875ec950e9c75f84e5d9ced4758e",
+      "file": "Silt Gill Censer-Java.bbmodel",
+      "projectSHA256": "74013b8262164913dc239dc80f919cc7a08114eda97226155da3f3369de188dd",
+      "exactDeclaredZyxMargin": 2.28976,
+      "sixEulerWorstMargin": 2.28976,
+      "bounds": [
+        3.3250487740881534,
+        3.7736114120022437,
+        12.722727441701224,
+        13.710238906407476
+      ]
+    },
+    {
+      "family": "F057",
+      "name": "Silt Gill Censer",
+      "source": "world-zero/art/silt_gill_censer_held_v2/manual_source.json",
+      "exporterSHA256": "74e64b24c29ff80c4e248e0964e609f01961511486c704e6b05de8d3f786d285",
+      "sourceSHA256": "ec99b0e81704a7f23f5617f1895c22d3c533bc05935cf162a7acaea8e0ba8fb7",
+      "file": "Silt Gill Censer-Java.bbmodel",
+      "projectSHA256": "bc7e3f5cd81df43265fc335098de0739a8ac438884a5173af95d68bc057c5a82",
+      "exactDeclaredZyxMargin": 2.8278,
+      "sixEulerWorstMargin": 2.65883,
+      "bounds": [
+        2.8874711247238602,
+        2.827795258477912,
+        12.629906817663063,
+        12.939635240445687
+      ]
+    },
+    {
+      "family": "F043",
+      "name": "Smokeglass Globe",
+      "source": "world-zero/art/smokeglass_globe/manual_source.json",
+      "exporterSHA256": "c2163f8adab30d03da70f2bc8031338457bfe0ae7f38e22b8e716b347d417d70",
+      "sourceSHA256": "d0e5607ebf10636d0e67635999a81a7886f5a3ebe8257c35330b32f0b531f998",
+      "file": "Smokeglass Globe-Java.bbmodel",
+      "projectSHA256": "bcb92b357b6da1d56bd1e8f205f9749e13e568dbdd586f7a749d337d9a804aa5",
+      "exactDeclaredZyxMargin": 2.50747,
+      "sixEulerWorstMargin": 2.39681,
+      "bounds": [
+        3.2235740661765258,
+        3.24870768670867,
+        12.871340957227101,
+        13.492530717602751
+      ]
+    },
+    {
+      "family": "F043",
+      "name": "Smokeglass Globe",
+      "source": "world-zero/art/smokeglass_globe_held_v2/manual_source.json",
+      "exporterSHA256": "7ad4a67d2879e6f32816bec3b8198a3a0dbd796729ed106fa28ef17777ef6053",
+      "sourceSHA256": "b240b9b432a1ea21ff7f2d074cfd3ec23d342bddfb1a37c0eb94c994f0d0cf7c",
+      "file": "Smokeglass Globe-Java.bbmodel",
+      "projectSHA256": "406c3f9001392210fd1ab0290c427290b0810769c34cc16c226dbda545b7800a",
+      "exactDeclaredZyxMargin": 1.10611,
+      "sixEulerWorstMargin": 0.99181,
+      "bounds": [
+        2.330035602427963,
+        1.5967921298219991,
+        13.76514464812925,
+        14.8938920429544
+      ]
+    },
+    {
+      "family": "F043",
+      "name": "Smokeglass Globe",
+      "source": "world-zero/art/smokeglass_globe_held_v3/manual_source.json",
+      "exporterSHA256": "dc4ade3ec2215b24b17c11d5175d6ec00da6859dea9ee04ef74e65f58f66c60b",
+      "sourceSHA256": "c8f9e9f1b0b1d44ccb019199902d5142e03afb1a0052a8308b9e1da6ce52d3ef",
+      "file": "Smokeglass Globe-Java.bbmodel",
+      "projectSHA256": "0ac549c5e56320cd44cb74ac1488967c84141dcc985c7989d46d57a86185c96f",
+      "exactDeclaredZyxMargin": 1.84219,
+      "sixEulerWorstMargin": 1.47941,
+      "bounds": [
+        1.9791962250783879,
+        3.0607109341566794,
+        13.99081412031536,
+        14.157812067377114
+      ]
+    },
+    {
+      "family": "F032",
+      "name": "Sounding Fletch",
+      "source": "world-zero/art/sounding_fletch/manual_source.json",
+      "exporterSHA256": "c6f81eef792fb054bb8e7efb521a0c32c062e3abb5e60c70b282b958e8466c07",
+      "sourceSHA256": "a7b753b1487baf3d9135d4ce6dd07c86c1f8fbd6ba199f3594a85970d6eb4380",
+      "file": "Sounding Fletch-Java.bbmodel",
+      "projectSHA256": "a7e6591b24aacc43ab5eaf330b6da56509e171dc2e418bea5477a47db39261d6",
+      "exactDeclaredZyxMargin": 2.47795,
+      "sixEulerWorstMargin": 2.47795,
+      "bounds": [
+        3.231291713839272,
+        2.47794755225919,
+        11.347707125741666,
+        13.019260952444451
+      ]
+    },
+    {
+      "family": "F044",
+      "name": "Spool Talons",
+      "source": "world-zero/art/spool_talons/manual_source.json",
+      "exporterSHA256": "fabf3b25eb2b0508867d979620bfd7139116a376a00014aa4eef0fce5679a89b",
+      "sourceSHA256": "34cb6900a706c466a17300ea087450dc955c0570e25fb46e75e437f8f3b9dc6d",
+      "file": "Spool-Talons-Left.bbmodel",
+      "projectSHA256": "17224ff86b86296f120d1c42d2b4fbae7bc37b8c9886996adf4c0491b6ba37c4",
+      "exactDeclaredZyxMargin": 3.0322,
+      "sixEulerWorstMargin": 3.0149,
+      "bounds": [
+        5.670542550682567,
+        3.032204266721422,
+        10.162533157230662,
+        11.958226584810724
+      ]
+    },
+    {
+      "family": "F044",
+      "name": "Spool Talons",
+      "source": "world-zero/art/spool_talons/manual_source.json",
+      "exporterSHA256": "fabf3b25eb2b0508867d979620bfd7139116a376a00014aa4eef0fce5679a89b",
+      "sourceSHA256": "34cb6900a706c466a17300ea087450dc955c0570e25fb46e75e437f8f3b9dc6d",
+      "file": "Spool-Talons-Pair.bbmodel",
+      "projectSHA256": "fb3dd807e0380ac59cc0476ccdcde69d3a5c4d63bdfbdb4f133da42b5cea90ef",
+      "exactDeclaredZyxMargin": 0.68346,
+      "sixEulerWorstMargin": 0.68346,
+      "bounds": [
+        0.8395051566789116,
+        2.47492564081503,
+        15.316535734775698,
+        11.947770374318786
+      ]
+    },
+    {
+      "family": "F044",
+      "name": "Spool Talons",
+      "source": "world-zero/art/spool_talons/manual_source.json",
+      "exporterSHA256": "fabf3b25eb2b0508867d979620bfd7139116a376a00014aa4eef0fce5679a89b",
+      "sourceSHA256": "34cb6900a706c466a17300ea087450dc955c0570e25fb46e75e437f8f3b9dc6d",
+      "file": "Spool-Talons-Right.bbmodel",
+      "projectSHA256": "e184b269997f994c4cec6a5d3c5017cabe6b8295904c4b2c1c2b16d92f5443ca",
+      "exactDeclaredZyxMargin": 2.98741,
+      "sixEulerWorstMargin": 2.9698,
+      "bounds": [
+        5.7099108329315715,
+        2.9874089812680023,
+        10.661529082448208,
+        11.888443197641068
+      ]
+    },
+    {
+      "family": "F037",
+      "name": "Spoolgrip Bracer",
+      "source": "world-zero/art/spoolgrip_bracer/manual_source.json",
+      "exporterSHA256": "80e1597c3d766f35acafbbb97c6eb4e5b9c4c55a19782f5f299f31ea43c58411",
+      "sourceSHA256": "a39d529308023e6f55c234f33fb1ef3a07a2274922cc74779734531c5570ac71",
+      "file": "Spoolgrip Bracer-Java.bbmodel",
+      "projectSHA256": "9e2dc2fe23e3ce5bc7782b6fc8885e91036083a4381733ee1e5d787daa452020",
+      "exactDeclaredZyxMargin": 2.97184,
+      "sixEulerWorstMargin": 2.85897,
+      "bounds": [
+        4.4359879990006785,
+        2.971840557062408,
+        11.608250090462622,
+        12.910612737030693
+      ]
+    },
+    {
+      "family": "F037",
+      "name": "Spoolgrip Bracer",
+      "source": "world-zero/art/spoolgrip_bracer_held_v2/manual_source.json",
+      "exporterSHA256": "6839644e9ec608f68111df0b8e3785bd3fcf58ac570b1e7cee67191e64c7a0cd",
+      "sourceSHA256": "95fba91c16fd420c1254a156438bcf5d69522ecf904e62248724ea1959fbce89",
+      "file": "Spoolgrip Bracer-Java.bbmodel",
+      "projectSHA256": "ec2377f4d2c80890c896819bdbf8d985ab6b6c5eb9247dcd3922d64057a69893",
+      "exactDeclaredZyxMargin": 1.15382,
+      "sixEulerWorstMargin": 1.09118,
+      "bounds": [
+        3.264206659567588,
+        1.1538172378062583,
+        11.775871015633513,
+        11.973928680314685
+      ]
+    },
+    {
+      "family": "F049",
+      "name": "Spore Mortar",
+      "source": "world-zero/art/spore_mortar/manual_source.json",
+      "exporterSHA256": "31ffb9982c6077928e33ceb7d16ffbd5af33a92188d15a91a8d30856d8ac1b7d",
+      "sourceSHA256": "f8ccf3ca28da150be4d8187b802cc5306bd7be6c175921e2dc9f1ca841c5781a",
+      "file": "Spore-Mortar-Java.bbmodel",
+      "projectSHA256": "c9d793b6ee3d63b678fa3c943d0d32509c4e31691b7b8a235b60501c60b454d8",
+      "exactDeclaredZyxMargin": 2.47169,
+      "sixEulerWorstMargin": 2.47169,
+      "bounds": [
+        2.9518275913708907,
+        2.9420220504445664,
+        13.528305131399517,
+        12.573910839926757
+      ]
+    },
+    {
+      "family": "F049",
+      "name": "Spore Mortar",
+      "source": "world-zero/art/spore_mortar_held_v2/manual_source.json",
+      "exporterSHA256": "72906976f52048edc8eab8b087a8b735f45bf654751db013f70e3f08092556b8",
+      "sourceSHA256": "651e0bf9456a6f5b96d05e052f38f39b8f9a0a499dbe6d757ad3019e1fab01dd",
+      "file": "Spore-Mortar-Java.bbmodel",
+      "projectSHA256": "5fd30c7404331a53ea2fc857209f05dc07c57a50d3e755c3a96ac43d437eb27b",
+      "exactDeclaredZyxMargin": 2.51577,
+      "sixEulerWorstMargin": 2.42279,
+      "bounds": [
+        2.92939289420715,
+        2.8982478580837343,
+        13.097069867587921,
+        13.484230932102864
+      ]
+    },
+    {
+      "family": "F076",
+      "name": "Strata Ram",
+      "source": "world-zero/art/strata_ram/manual_source.json",
+      "exporterSHA256": "8ef5aa166e58b0bb7da55bddb0b1ea8166a67c6844ffeebf9a408240e55652ab",
+      "sourceSHA256": "365eee315be3f2c4614701b35e16b59b6a6985d6613163a590795096513f7109",
+      "file": "Strata-Ram-Java.bbmodel",
+      "projectSHA256": "06a0f2881896cc022d81daddfdcfaeecece9c9f7d6b2f1f7aba3825231639bf0",
+      "exactDeclaredZyxMargin": 1.35742,
+      "sixEulerWorstMargin": 1.35742,
+      "bounds": [
+        3.2835118837355175,
+        1.3870219437618747,
+        12.710143859273835,
+        14.642577412375925
+      ]
+    },
+    {
+      "family": "F085",
+      "name": "Surveyor's Jaw",
+      "source": "world-zero/art/surveyors_jaw/manual_source.json",
+      "exporterSHA256": "f11716ca6b2516296335400d86b14f97448f5aa895f2f7fb1c89eaf3ea6ccc98",
+      "sourceSHA256": "4930fefdf8e38e9742e684d316853f92c7bbb5d71b213179b8a10da4fa914fa0",
+      "file": "Surveyors-Jaw-Java.bbmodel",
+      "projectSHA256": "00fde5e05e62fae74dc7313fba4ac05f687bc34ab1ec1db3ab90c45cb6a5383d",
+      "exactDeclaredZyxMargin": 2.73531,
+      "sixEulerWorstMargin": 2.73531,
+      "bounds": [
+        3.791177550571412,
+        2.740337255559613,
+        12.154367288609606,
+        13.264690659084032
+      ]
+    },
+    {
+      "family": "F085",
+      "name": "Surveyor's Jaw",
+      "source": "world-zero/art/surveyors_jaw_held_v2/manual_source.json",
+      "exporterSHA256": "a58e349128a8b8b61194f8ec5910ed2693f5e36ea63992f29587f0f6159a94f6",
+      "sourceSHA256": "a5acc9cadf77f46157ef6c2fb97046741c1e503d636970a543c5f256d842357a",
+      "file": "Surveyors-Jaw-Java.bbmodel",
+      "projectSHA256": "9e8d9c51bbec1134bf9426896c84b219840ec1c71e3553000844c6ee204a3e99",
+      "exactDeclaredZyxMargin": 2.14021,
+      "sixEulerWorstMargin": 2.03836,
+      "bounds": [
+        4.548117852270803,
+        2.140206190642308,
+        12.127654177913005,
+        13.858141452616785
+      ]
+    },
+    {
+      "family": "F085",
+      "name": "Surveyor's Jaw",
+      "source": "world-zero/art/surveyors_jaw_held_v3/manual_source.json",
+      "exporterSHA256": "9884a56ce6892df229c047d504f78d9239ead35d21cb4f6b930afbfc24684444",
+      "sourceSHA256": "9e455630660d635a040c4bb05ddd30641768ab389f903bacda739a21773cfaf9",
+      "file": "Surveyors-Jaw-Java.bbmodel",
+      "projectSHA256": "08363aa3d9c29db1ee2e17ef8fb3b19bef8349762317904570253c834890ee2b",
+      "exactDeclaredZyxMargin": 0.53074,
+      "sixEulerWorstMargin": 0.43609,
+      "bounds": [
+        2.0251285822648004,
+        0.5307372125644116,
+        14.636965667177256,
+        15.454593711430158
+      ]
+    },
+    {
+      "family": "F006",
+      "name": "Twin Incisors",
+      "source": "world-zero/art/twin_incisors/manual_source.json",
+      "exporterSHA256": "b21b4420552e72c4f72ffd3b348b29dc6c6fd4d8e3e894e14f0ed495342ad580",
+      "sourceSHA256": "1af10c32866e6aee4e108f0b8efbd9fc4c9f9f89177b7537326a06f17886cd21",
+      "file": "Twin-Incisors-Left.bbmodel",
+      "projectSHA256": "7537a757b0bda66da78f694ad934011fcea4554024068b1b0790ec994afb3b4c",
+      "exactDeclaredZyxMargin": 2.62059,
+      "sixEulerWorstMargin": 2.62059,
+      "bounds": [
+        5.241973720253613,
+        2.6205854297297995,
+        10.194222772394077,
+        12.056415802018929
+      ]
+    },
+    {
+      "family": "F006",
+      "name": "Twin Incisors",
+      "source": "world-zero/art/twin_incisors/manual_source.json",
+      "exporterSHA256": "b21b4420552e72c4f72ffd3b348b29dc6c6fd4d8e3e894e14f0ed495342ad580",
+      "sourceSHA256": "1af10c32866e6aee4e108f0b8efbd9fc4c9f9f89177b7537326a06f17886cd21",
+      "file": "Twin-Incisors-Pair.bbmodel",
+      "projectSHA256": "bcd430a3c1ce901093e58b093217f4631a426bcd38558bc5e89a03e38b47d49e",
+      "exactDeclaredZyxMargin": 1.08527,
+      "sixEulerWorstMargin": 1.03611,
+      "bounds": [
+        2.749581451245244,
+        1.0852682260385578,
+        11.696761507077671,
+        13.408460395595924
+      ]
+    },
+    {
+      "family": "F006",
+      "name": "Twin Incisors",
+      "source": "world-zero/art/twin_incisors/manual_source.json",
+      "exporterSHA256": "b21b4420552e72c4f72ffd3b348b29dc6c6fd4d8e3e894e14f0ed495342ad580",
+      "sourceSHA256": "1af10c32866e6aee4e108f0b8efbd9fc4c9f9f89177b7537326a06f17886cd21",
+      "file": "Twin-Incisors-Right.bbmodel",
+      "projectSHA256": "8424a27485437a21552ce24f7bd5e414c43c4b53a8017e6dc4a283c73f5e3dfd",
+      "exactDeclaredZyxMargin": 2.22408,
+      "sixEulerWorstMargin": 2.22408,
+      "bounds": [
+        5.089371555562181,
+        2.2240848818116605,
+        9.234856993394574,
+        13.261763478591394
+      ]
+    },
+    {
+      "family": "F009",
+      "name": "Twinfin Glaive",
+      "source": "world-zero/art/twinfin_glaive/manual_source.json",
+      "exporterSHA256": "8f3c28e28decb521738118bd9adeeb51568b881ba2305ab3832727508675d694",
+      "sourceSHA256": "21160566dcf4e1fdcaffeaa0733df774f186cee37a18f0191dcc03bf39b401ab",
+      "file": "Twinfin Glaive-Java.bbmodel",
+      "projectSHA256": "b7812025f0a318274182dab49de6fdc549d6250290f89959e75dfe88e9abb332",
+      "exactDeclaredZyxMargin": 0.91946,
+      "sixEulerWorstMargin": 0.91946,
+      "bounds": [
+        3.277558563296064,
+        0.9194579583439113,
+        14.116565331544544,
+        14.881923588098786
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "source": "boulder_mace.py",
+      "sourceSHA256": "f8624f8b1c58989ec4fe0a9e30927f41e5903206183c76ec7cf98c025dce1c1c",
+      "name": "Boulder Mace",
+      "exactDeclaredZyxMargin": -1.62091,
+      "sixEulerWorstMargin": -1.62091,
+      "bounds": [
+        0.632827185459349,
+        0.6718318172142705,
+        11.135045905137655,
+        17.62091112836943
+      ]
+    },
+    {
+      "source": "breakwater_treads.py",
+      "sourceSHA256": "e95f6bd0e7d0a0aecd73243f35f1df3225743978438d7746b20e6bae8842f86a",
+      "name": "Breakwater Treads",
+      "exactDeclaredZyxMargin": 0.60131,
+      "sixEulerWorstMargin": -0.29963,
+      "bounds": [
+        1.160921395139491,
+        1.3811760813691372,
+        15.398685317807526,
+        10.94745835205013
+      ]
+    },
+    {
+      "source": "cistern_buckler.py",
+      "sourceSHA256": "a5fe686f220b4ab2516bb211fd3e6ea2887892f141a306093c0854c57bb54097",
+      "name": "Cistern Buckler",
+      "exactDeclaredZyxMargin": 0.26667,
+      "sixEulerWorstMargin": 0.14256,
+      "bounds": [
+        1.8834561639252545,
+        0.6138736016576365,
+        14.113596632913865,
+        15.733328191167391
+      ]
+    },
+    {
+      "source": "concord_prism.py",
+      "sourceSHA256": "72e174b9590d08b625f3df67bdbdf9688cfe81be507eb7368804e89f8151d588",
+      "name": "Concord Prism",
+      "exactDeclaredZyxMargin": 0.61994,
+      "sixEulerWorstMargin": 0.44394,
+      "bounds": [
+        1.6522495741219059,
+        1.6663236558516425,
+        14.39681339439678,
+        15.380057745309943
+      ]
+    },
+    {
+      "source": "harmony_ribbon.py",
+      "sourceSHA256": "3bcabb7fb7691acc0405df57e5ba125141e4d780efe29806f260bf71a28664a9",
+      "name": "Harmony Ribbon",
+      "exactDeclaredZyxMargin": 0.20072,
+      "sixEulerWorstMargin": 0.20072,
+      "bounds": [
+        3.4415933323646666,
+        3.5476099607892415,
+        14.639710857281953,
+        15.79928185592663
+      ]
+    },
+    {
+      "source": "lullaby_microphone.py",
+      "sourceSHA256": "f40869685b9e8534fabb3593800e345a4d9a1f2a8d471faf8a7dd21ba43915b2",
+      "name": "Lullaby Microphone",
+      "exactDeclaredZyxMargin": 0.73658,
+      "sixEulerWorstMargin": 0.73658,
+      "bounds": [
+        4.170500207921028,
+        1.3837691283596687,
+        14.036222612434528,
+        15.263423385093631
+      ]
+    },
+    {
+      "source": "lullaby_microphone_review_v2.py",
+      "sourceSHA256": "ebf1c39215adf2b75734b9a732d2e54ac0d382cfa8c0c2da56209abb1c8a51e6",
+      "name": "Lullaby Microphone \u00b7 V2",
+      "exactDeclaredZyxMargin": 1.19696,
+      "sixEulerWorstMargin": 1.16105,
+      "bounds": [
+        4.590600156926459,
+        1.3952863015296497,
+        11.968561621572777,
+        14.803041713114506
+      ]
+    },
+    {
+      "source": "nightglass_visor.py",
+      "sourceSHA256": "b96d83cd805e8bc10f59691a32c2f47f694c41dd653f6f3b83a95a1de66d8977",
+      "name": "Nightglass Visor",
+      "exactDeclaredZyxMargin": 1.008,
+      "sixEulerWorstMargin": 0.9821,
+      "bounds": [
+        1.008003206730284,
+        6.068735184068403,
+        14.538969209991325,
+        11.72281007805882
+      ]
+    },
+    {
+      "source": "ribshell_buckler.py",
+      "sourceSHA256": "df0d6f2467fee46f0d61e54f03d45b6c8cd6257524b783d6c0f8fd2a11bf2851",
+      "name": "Ribshell Buckler",
+      "exactDeclaredZyxMargin": 0.79155,
+      "sixEulerWorstMargin": 0.79155,
+      "bounds": [
+        0.7915512992544276,
+        2.1233514057128353,
+        13.228517810466435,
+        13.21490640448107
+      ]
+    },
+    {
+      "source": "rift_scepter.py",
+      "sourceSHA256": "436f54266758086ca2ec15b09a526e9877254a3c86b793f55c4526db4641b6fa",
+      "name": "Rift Scepter",
+      "exactDeclaredZyxMargin": 2.0048,
+      "sixEulerWorstMargin": 2.0048,
+      "bounds": [
+        4.665757071008397,
+        2.2089145495598492,
+        12.852442867981235,
+        13.995200510185645
+      ]
+    },
+    {
+      "source": "stonefist_gauntlets.py",
+      "sourceSHA256": "94a940544b86805c2eaccbd801e26d45d076c67ad2ea9e5dc0052ede22614589",
+      "name": "Stonefist Gauntlets / held source",
+      "exactDeclaredZyxMargin": 1.18966,
+      "sixEulerWorstMargin": -0.07482,
+      "bounds": [
+        2.878547460870668,
+        2.175968885847859,
+        12.185818791238987,
+        14.810338424684332
+      ]
+    },
+    {
+      "source": "stonefist_gauntlets.py",
+      "sourceSHA256": "94a940544b86805c2eaccbd801e26d45d076c67ad2ea9e5dc0052ede22614589",
+      "name": "Stonefist Gauntlets / pair display - do not export as held alias",
+      "exactDeclaredZyxMargin": -2.42569,
+      "sixEulerWorstMargin": -4.29343,
+      "bounds": [
+        -2.425687879541533,
+        0.9493015920317456,
+        15.029694173412638,
+        17.269101387495738
+      ]
+    },
+    {
+      "source": "topknot_pendant.py",
+      "sourceSHA256": "c5bae9ba5aeccc9cbff50bb3dbf51e2357a0d0fb9716c9013bb903314ad5e7bc",
+      "name": "Topknot Pendant",
+      "exactDeclaredZyxMargin": -0.70758,
+      "sixEulerWorstMargin": -0.70758,
+      "bounds": [
+        3.342113749998303,
+        1.7260638728577966,
+        13.896563384400391,
+        16.707576090181863
+      ]
+    },
+    {
+      "source": "wickglass_lantern.py",
+      "sourceSHA256": "d1dfbc005d9c202393d88ba4ed2cfb8a5c0a11a383904e872a8542b2de0e1f9f",
+      "name": "Wickglass Lantern",
+      "exactDeclaredZyxMargin": 0.34727,
+      "sixEulerWorstMargin": 0.28789,
+      "bounds": [
+        1.6964295659902264,
+        0.4896804075498684,
+        13.676222610545848,
+        15.652730236165214
+      ]
+    },
+    {
+      "source": "wraithsilk_mantle.py",
+      "sourceSHA256": "b0fb6a2cce23d4b4c2b4b44d5f0bd7dce1cec2494f388006f69deb40b5ba525b",
+      "name": "Wraithsilk Mantle",
+      "exactDeclaredZyxMargin": 0.43858,
+      "sixEulerWorstMargin": 0.40438,
+      "bounds": [
+        1.7377630593870146,
+        0.8142066770229626,
+        15.37486002459908,
+        15.561421774215079
+      ]
+    }
+  ],
+  "recent": [
+    {
+      "name": "Wickglass Lantern",
+      "projectSHA256": "adee1d11cb05fe7a1097728c2ae5f6d519b9b50f8a2f90411fab8aa929dfc8d3",
+      "exactDeclaredZyxMargin": 0.79314,
+      "sixEulerWorstMargin": 0.79314,
+      "bounds": [
+        2.605704127053226,
+        0.7931405865469419,
+        12.913252358830835,
+        12.659781897704242
+      ]
+    },
+    {
+      "name": "Ribshell Buckler",
+      "projectSHA256": "99534faa004e4c191c54dd636d10e2587ced05ec71458d4f635a2931769bab4b",
+      "exactDeclaredZyxMargin": 0.74947,
+      "sixEulerWorstMargin": 0.74947,
+      "bounds": [
+        0.7494712595610364,
+        2.113879763424107,
+        13.47868491796005,
+        13.58923121128604
+      ]
+    },
+    {
+      "name": "Concord Prism",
+      "projectSHA256": "6463e2f37debe3b117278b70c6e4c18bd7a7a591a16f4311ab6b2788287df944",
+      "exactDeclaredZyxMargin": 1.30132,
+      "sixEulerWorstMargin": 0.77538,
+      "bounds": [
+        2.3495975179026507,
+        1.884069350851865,
+        13.50636605262655,
+        14.698679873590882
+      ]
+    },
+    {
+      "name": "Boulder Mace",
+      "projectSHA256": "30c7a27fd8820c8b63d02d93d4b24c44d7c9227b93f6d1b362b4463ebbe6cd74",
+      "exactDeclaredZyxMargin": 0.87228,
+      "sixEulerWorstMargin": 0.87228,
+      "bounds": [
+        1.8073040109658303,
+        0.8806702231656187,
+        10.635255978231653,
+        15.127722397759811
+      ]
+    },
+    {
+      "name": "Stonefist Gauntlets",
+      "projectSHA256": "21ef8ff26fecee42dce5630a98c1825681fbb4b4c2f84af3468510591e3cf74d",
+      "exactDeclaredZyxMargin": 1.37597,
+      "sixEulerWorstMargin": 0.72518,
+      "bounds": [
+        2.878547460870668,
+        1.3759688858478594,
+        12.185818791238987,
+        14.010338424684331
+      ]
+    },
+    {
+      "name": "Boulder Mace",
+      "projectSHA256": "78e455fa9d642f644fe53cc5f1e4c84411de982b706bdcd6e0884f615356f7f9",
+      "exactDeclaredZyxMargin": 0.8386,
+      "sixEulerWorstMargin": 0.7275,
+      "bounds": [
+        0.8385956911923307,
+        1.699845928107563,
+        11.908777524563298,
+        15.068171924400016
+      ]
+    },
+    {
+      "name": "Lunar Aegis",
+      "projectSHA256": "eb884f97ad9e86215295d2352442fe87026c6db514346436c54ebb7dfae69d6c",
+      "exactDeclaredZyxMargin": 2.70554,
+      "sixEulerWorstMargin": 2.4097,
+      "bounds": [
+        2.705542744906208,
+        3.2476578863981453,
+        12.758442743398025,
+        13.177018290425844
+      ]
+    },
+    {
+      "name": "Starweaver Mace",
+      "projectSHA256": "5261f9f5ae518c0017a12670b48f6e2bf6952fbe5f39318d2d801d1be8bea10a",
+      "exactDeclaredZyxMargin": 1.52333,
+      "sixEulerWorstMargin": 1.52333,
+      "bounds": [
+        3.715006434142416,
+        1.523328125788301,
+        11.556904124871762,
+        14.394286447667323
+      ]
+    },
+    {
+      "name": "Stonefist Gauntlets",
+      "projectSHA256": "1216019b394f65383627d836a1e25cc6c7a030fda47a45ccc6c0cc48567c848c",
+      "exactDeclaredZyxMargin": 1.97237,
+      "sixEulerWorstMargin": 0.73139,
+      "bounds": [
+        2.58367055019498,
+        1.9723679932443652,
+        11.892178100561683,
+        13.855998694160597
+      ]
+    },
+    {
+      "name": "Rift Scepter",
+      "projectSHA256": "e04fc2a9b2cb30b0289c0b0b6d61c14dc9cf73806f0b72dc983e5dfd32279741",
+      "exactDeclaredZyxMargin": 1.53499,
+      "sixEulerWorstMargin": 1.50154,
+      "bounds": [
+        4.647814486497831,
+        2.0946484416395874,
+        11.774513790736304,
+        14.465011008588199
+      ]
+    },
+    {
+      "name": "Harmony Ribbon",
+      "projectSHA256": "29589a91db6eaac46269df9cfb81ffcaa6cd3bcd334ecae870569f4dde11fb51",
+      "exactDeclaredZyxMargin": 1.98034,
+      "sixEulerWorstMargin": 1.96175,
+      "bounds": [
+        3.433015244409522,
+        3.984334182930782,
+        13.884097121647253,
+        14.019658973971222
+      ]
+    },
+    {
+      "name": "Nightglass Visor",
+      "projectSHA256": "dab1392d7b8eebf3e42d9c6d0ace3e6a707a51fdfa29f52d4c4acf8716e4a305",
+      "exactDeclaredZyxMargin": 1.73078,
+      "sixEulerWorstMargin": 1.61263,
+      "bounds": [
+        1.92471305511389,
+        6.374094448269448,
+        14.269218781081772,
+        11.263189475934315
+      ]
+    },
+    {
+      "name": "Forktail Knives",
+      "projectSHA256": "4f8ca9fab45ffd0347fd97f6ba91c05c0b961916be286597be5cb5f9090cdb35",
+      "exactDeclaredZyxMargin": 1.6687,
+      "sixEulerWorstMargin": 1.62188,
+      "bounds": [
+        3.2920528179712854,
+        1.6687011519846333,
+        12.604327497998554,
+        13.953992855759333
+      ]
+    },
+    {
+      "name": "Rimeglass Nozzle",
+      "projectSHA256": "9dcc7de39ca871ab06381c2c0f4140e73cca22ebd0edc2eb6e608d280bdc30ad",
+      "exactDeclaredZyxMargin": 2.41108,
+      "sixEulerWorstMargin": 2.20137,
+      "bounds": [
+        3.41460340781681,
+        2.4110784758364305,
+        12.356133224572122,
+        11.810688346169595
+      ]
+    },
+    {
+      "name": "Seedline Crook",
+      "projectSHA256": "19e2d9b892bfd8466334da6b4198bf6867e9bb93a84f45e6135d23def99f1cc5",
+      "exactDeclaredZyxMargin": 0.75825,
+      "sixEulerWorstMargin": 0.75825,
+      "bounds": [
+        3.6010519621989676,
+        1.5222114432779446,
+        12.978204420270536,
+        15.241747689066749
+      ]
+    },
+    {
+      "name": "Mantid Sickles",
+      "projectSHA256": "a40ad2455f652640b17f24bc134cb91dfb123e4666133353afdf8eab7b04a6a7",
+      "exactDeclaredZyxMargin": 1.35831,
+      "sixEulerWorstMargin": 1.34646,
+      "bounds": [
+        5.331855162444333,
+        1.3583113777919804,
+        10.315154528036825,
+        14.232731199792703
+      ]
+    },
+    {
+      "name": "Mantid Sickles",
+      "projectSHA256": "6ccfe86c22bf4ea49cc86d27f4c50f3848b88929be8f9c815626abb0ee067994",
+      "exactDeclaredZyxMargin": 0.7893,
+      "sixEulerWorstMargin": 0.75734,
+      "bounds": [
+        2.175826173997825,
+        1.7705518893763008,
+        15.210697254463598,
+        14.664606036421272
+      ]
+    },
+    {
+      "name": "Mantid Sickles",
+      "projectSHA256": "fa04ded8ba47bce971297830c3a993fed89f120acbc067f462dc318b7f8c9de9",
+      "exactDeclaredZyxMargin": 2.20197,
+      "sixEulerWorstMargin": 2.18806,
+      "bounds": [
+        5.571966745521698,
+        2.201969926551813,
+        12.159057268702131,
+        12.542193729437034
+      ]
+    },
+    {
+      "name": "Plumbhook",
+      "projectSHA256": "2f86d99eef7dc91568631d8c4564be36e14d136a496decc424e0b900d32247a8",
+      "exactDeclaredZyxMargin": 0.74581,
+      "sixEulerWorstMargin": 0.74581,
+      "bounds": [
+        2.6095224053697006,
+        0.7458086457254636,
+        12.300148242028015,
+        14.997881965467652
+      ]
+    },
+    {
+      "name": "Fleece Grounder",
+      "projectSHA256": "ef1079fea1a1be784b60b8a5c34c6da0205115316149d9c984b96a5db708980b",
+      "exactDeclaredZyxMargin": 1.94217,
+      "sixEulerWorstMargin": 1.79966,
+      "bounds": [
+        1.9421741812809694,
+        3.1676104895481503,
+        13.447266004525881,
+        12.679359387805567
+      ]
+    },
+    {
+      "name": "Crag Crest Helm",
+      "projectSHA256": "f551736be88423aa42d52c1d2a1fe878d92668f20ab67714163a536533de1d7b",
+      "exactDeclaredZyxMargin": 2.57804,
+      "sixEulerWorstMargin": 2.48667,
+      "bounds": [
+        2.6443606183545842,
+        4.146939854310098,
+        13.173334059381368,
+        13.421956404374987
+      ]
+    },
+    {
+      "name": "Adderline Sash",
+      "projectSHA256": "ad765b421d967c664b4be16baeda69b685716d6fffbda22c78df0f492a8eae60",
+      "exactDeclaredZyxMargin": 1.75309,
+      "sixEulerWorstMargin": 1.08829,
+      "bounds": [
+        2.6857612315608446,
+        1.7530859273264525,
+        13.486926896716671,
+        10.698743683344922
+      ]
+    },
+    {
+      "name": "Sunleaf Cowl",
+      "projectSHA256": "1394f90ded0191169432f9ffa8f58691aff597a3fe29de27326eb2d78de4d599",
+      "exactDeclaredZyxMargin": 2.39983,
+      "sixEulerWorstMargin": 2.10055,
+      "bounds": [
+        2.3998259823858428,
+        2.941543956589184,
+        13.021291781237963,
+        13.518543706675668
+      ]
+    },
+    {
+      "name": "Cliffhook Bracers",
+      "projectSHA256": "0dc4a2968b1aa452ced73012bcadd633f93bfe082331e8c924ca8576b2837558",
+      "exactDeclaredZyxMargin": 0.86091,
+      "sixEulerWorstMargin": 0.76418,
+      "bounds": [
+        3.6510939447370516,
+        0.8609145637762792,
+        13.97050163470714,
+        10.920369224201789
+      ]
+    },
+    {
+      "name": "Hinged Spike Rail",
+      "projectSHA256": "e7285b697697d6ddd1d7b91dbf7b396074bea1cb51690999c99773f48cebea79",
+      "exactDeclaredZyxMargin": 1.74531,
+      "sixEulerWorstMargin": 1.48354,
+      "bounds": [
+        1.768401229945459,
+        1.7453118172348523,
+        13.28278466060554,
+        13.901745955891286
+      ]
+    },
+    {
+      "name": "Reed Loom Focus",
+      "projectSHA256": "17a69a4ff2c5f72c313e0172e27eff63684ba8f2784390bfda3b09d5c26c8971",
+      "exactDeclaredZyxMargin": 1.45436,
+      "sixEulerWorstMargin": 1.45436,
+      "bounds": [
+        2.6007860744738727,
+        1.4543637943933865,
+        13.364977697927445,
+        13.897036542808413
+      ]
+    },
+    {
+      "name": "Floebraid Mantle",
+      "projectSHA256": "407a163579511aff1f6238d3159e4c0ce3aa101d6d92bf0896dfdeb2276776a9",
+      "exactDeclaredZyxMargin": 2.08855,
+      "sixEulerWorstMargin": 1.62297,
+      "bounds": [
+        2.199028896005191,
+        2.7955473069939796,
+        13.53962972462508,
+        13.9114539383926
+      ]
+    },
+    {
+      "name": "Roundwood Harness",
+      "projectSHA256": "f8d21ba5e3ae3ff1de7bdc416b07b431ecb35fad95ac905211d06b2efb23fd06",
+      "exactDeclaredZyxMargin": 3.02471,
+      "sixEulerWorstMargin": 2.80403,
+      "bounds": [
+        3.0324161760229114,
+        3.9499452963260575,
+        12.9752949553395,
+        12.917258146415833
+      ]
+    },
+    {
+      "name": "Sparkwell Cap",
+      "projectSHA256": "f452a630ff1151c92952a11fab97ae92ca40664030705b931f29a2b70ff2839d",
+      "exactDeclaredZyxMargin": 2.48178,
+      "sixEulerWorstMargin": 2.30104,
+      "bounds": [
+        2.4817800268191963,
+        5.837034658758917,
+        13.191439963728648,
+        12.705072369237229
+      ]
+    },
+    {
+      "name": "Briar Crest",
+      "projectSHA256": "c02feae20e9211a99d5c865a3dc9ee8d663fd3c7f261387819e3e924b3d671d4",
+      "exactDeclaredZyxMargin": 1.18131,
+      "sixEulerWorstMargin": 1.18131,
+      "bounds": [
+        1.181310857699371,
+        6.778704775575105,
+        13.154903033608829,
+        13.530159067059067
+      ]
+    }
+  ]
+}

@@ -36,6 +36,8 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
    default void observedBound(Bound exact){}
    /** True only if exact B receipt now independently durable. */
    default boolean durableBound(MinecraftServer s,class_3218 w,Bound exact,long tick){return false;}
+   /** Actual prior same-generation terminal and independently saved absence, never elapsed or unload. */
+   default boolean durablePriorRetired(MinecraftServer s,class_3218 w,Bound exact,long tick){return false;}
    /** Does not remove entity/release identity; worker must fence uncertainty. */
    default void uncertain(Prepared exact){}
  }
@@ -77,7 +79,7 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
  private record Retained(Pending pending,Bound bound){}
  private final MinecraftServer server;private final class_3218 world;private final Host host;private final FiftyRegionalAdmission.Scope scope;
  private final SecretKey stageKey;private final byte[] stagePin;private final FiftyStage33NativeInventory.Witness files;private final Field connectionField;
- private final Map<String,Pending> awaiting=new LinkedHashMap<>();private final Map<String,Retained> awaitingB=new LinkedHashMap<>();
+ private final Map<String,Pending> awaiting=new LinkedHashMap<>();private final Map<String,Retained> awaitingB=new LinkedHashMap<>(),boundOriginals=new LinkedHashMap<>();
  private final GustbreakInsertionCorrelation correlation=new GustbreakInsertionCorrelation();private Pending attempting;private boolean closed,reading;
  private FiftyManagedSpawnHost(MinecraftServer s,class_3218 w,Host h,FiftyRegionalAdmission.Scope scope,SecretKey key,FiftyStage33NativeInventory.Witness files,Field f)throws GeneralSecurityException{
    server=s;world=w;host=h;this.scope=scope;stageKey=key;stagePin=MessageDigest.getInstance("SHA-256").digest(key.getEncoded());this.files=files;connectionField=f;
@@ -157,6 +159,31 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
    }
    return saw==added;
  }
+ /** Native-thread exact in-flight/retained identity fence, including same UUID
+  * different-object aliases. Never claim an arbitrary ordinary wild Pokémon. */
+ static boolean knownNative(MinecraftServer server,PokemonEntity entity){
+   var x=active(server);if(x==null||entity==null||!server.method_18854())return false;
+   if(x.attempting!=null&&matches(x.attempting,entity))return true;
+   for(var p:x.awaiting.values())if(matches(p,entity))return true;
+   for(var p:x.awaitingB.values())if(matches(p.pending,entity))return true;
+   for(var p:x.boundOriginals.values())if(matches(p.pending,entity))return true;
+   return false;
+ }
+ private static boolean matches(Pending p,PokemonEntity e){
+   var m=e.getPokemon();return p.entity==e||p.p.entity.equals(e.method_5667())||p.p.pokemon.equals(e.method_5667())
+     ||m!=null&&(p.p.entity.equals(m.getUuid())||p.p.pokemon.equals(m.getUuid()));
+ }
+ /** Exact actual B token retained only after independent durable ACK. Native
+  * caller still must revalidate durable ledger and current stock identity. */
+ static FiftyFirstEngagementHost.ManagedSeat knownBound(MinecraftServer s,PokemonEntity e){
+   var x=active(s);if(x==null||e==null||!s.method_18854())return null;
+   for(var p:x.boundOriginals.values())if(p.pending.entity==e&&p.pending.pokemon==e.getPokemon()&&x.world.method_14190(e.method_5667())==e
+       &&p.pending.p.entity.equals(e.method_5667())&&p.pending.p.pokemon.equals(e.getPokemon().getUuid())){
+       try{var b=p.bound;String serial=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(Arrays.asList(DOMAIN,BOUND,b.receiptScope(),b.receiptFields(),null)));
+          return new FiftyFirstEngagementHost.ManagedSeat(x.scope,p.pending.p.site.slot(),p.pending.p.generation,e,p.pending.pokemon,serial);}
+       catch(GeneralSecurityException denied){return null;}
+   }return null;
+ }
  public boolean prepare(class_3222 a,String slot,int delay){
    if(closed||reading||a==null||!server.method_18854()||delay<6||delay>24||awaiting.containsKey(slot)||awaitingB.containsKey(slot)||awaiting.size()+awaitingB.size()>=50)return false;
    reading=true;
@@ -164,6 +191,8 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
      long t=world.method_8510();var site=FiftyStage33Roster.exact(slot);if(site==null||t<0||!current(t)||a.field_13987==null)return false;
      var session=a.method_45163();var conn=(class_2535)connectionField.get(a.field_13987);long gen=host.exactNextGeneration(server,world,slot,t);
      if(gen<=0||!FiftyRegionalAdmission.actor(server,world,a,session,conn)||!FiftyRegionalAdmission.onSite(world,a,site))return false;
+     var former=boundOriginals.get(slot);
+     if(former!=null&&(gen<=former.pending.p.generation||!host.durablePriorRetired(server,world,former.bound,t)||!aliases(former.pending,false)))return false;
      for(var x:awaiting.values())if(x.actor==a||x.session==session)return false;
      for(var x:awaitingB.values())if(x.pending.actor==a||x.pending.session==session)return false;
      var gate=host.currentGate(server,world,a,slot,gen,t);if(gate==null||!gate.exact(scope,slot,gen,PREPARE,a.method_5667(),session.comp_1085(),t))return false;
@@ -175,7 +204,7 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
      if(!actor(x,t)||!original(x,false)||!landing(x,false)||host.exactNextGeneration(server,world,slot,t)!=gen)return false;
      for(var other:awaiting.values())if(sameAlias(p,other.p))return false;
      for(var other:awaitingB.values())if(sameAlias(p,other.pending.p))return false;
-     awaiting.put(slot,x);try{host.observedPrepared(p);}catch(RuntimeException|LinkageError refused){awaiting.remove(slot);host.uncertain(p);return false;}
+     awaiting.put(slot,x);if(former!=null)boundOriginals.remove(slot);try{host.observedPrepared(p);}catch(RuntimeException|LinkageError refused){awaiting.remove(slot);host.uncertain(p);return false;}
      return true;
    }catch(ReflectiveOperationException|RuntimeException|LinkageError refused){return false;}
    finally{reading=false;}
@@ -205,13 +234,13 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
        host.uncertain(p);
      }
      for(var q:new ArrayList<>(awaitingB.entrySet())){
-       var x=q.getValue();if(host.durableBound(server,world,x.bound,t)){awaitingB.remove(q.getKey());continue;}
+       var x=q.getValue();if(host.durableBound(server,world,x.bound,t)){awaitingB.remove(q.getKey());boundOriginals.put(q.getKey(),x);continue;}
        if(t-x.bound.tick>1200||t<x.bound.tick||!current(t)){awaitingB.remove(q.getKey());host.uncertain(x.pending.p);continue;}
        try{host.observedBound(x.bound);}catch(RuntimeException|LinkageError ignored){} // same opaque B only; no add repeat
      }
    }catch(RuntimeException|LinkageError unavailable){/* pending remains held */}finally{reading=false;}
  }
  @Override public void close(){if(!server.method_18854())throw new IllegalStateException("server thread required");if(closed)return;closed=true;synchronized(FiftyManagedSpawnHost.class){if(ACTIVE.get(server)==this)ACTIVE.remove(server);}
-   for(var x:awaiting.values())host.uncertain(x.p);for(var x:awaitingB.values())host.uncertain(x.pending.p);awaiting.clear();awaitingB.clear();
+   for(var x:awaiting.values())host.uncertain(x.p);for(var x:awaitingB.values())host.uncertain(x.pending.p);awaiting.clear();awaitingB.clear();boundOriginals.clear();
  }
 }

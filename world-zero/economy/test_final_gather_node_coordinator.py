@@ -29,14 +29,14 @@ class FinalCoordinatorTest(unittest.TestCase):
  def test_alias_lease_q3_stock_wear_xp_restart(self):
   book=self.book;host=Host(book)
   with TemporaryDirectory() as tmp:
-   path=Path(tmp)/'nodes';c=Coordinator(path,u(90),book,create=True);c.enroll(host,u(1));c.enroll(host,u(2));self.assertIsNone(c.submit(host,u(1),host.hit(u(1),'windfold_bank',100,50,7)))
+   path=Path(tmp)/'nodes';c=Coordinator(path,u(90),book,create=True);c.enroll(host,u(1));c.enroll(host,u(2));self.assertEqual(c.availability('stormfern_bank',99),(1,False));self.assertIsNone(c.submit(host,u(1),host.hit(u(1),'windfold_bank',100,50,7)));self.assertEqual(c.availability('stormfern_bank',108),(2,True));self.assertEqual(c.display_frame(108)['pools']['stormfern_bank'],{'state':2,'cue':True});self.assertEqual(len(c.display_frame(108)['pools']),9);self.assertEqual(c.availability('stormfern_bank',115),(2,False))
    with self.assertRaises(ValueError):c.submit(host,u(2),host.hit(u(2),'reedlock_bank',106,51))
    with self.assertRaises(ValueError):c.submit(host,u(1),host.hit(u(1),'windfold_bank',105,50,7))
-   self.assertIsNone(c.submit(host,u(1),host.hit(u(1),'windfold_bank',110,50,7)));i=c.submit(host,u(1),host.hit(u(1),'windfold_bank',120,50,7));self.assertEqual((i.paid.grade,i.paid.after_due,i.paid.wear_after),(3,620,3));m=c.start(host,i.hit.event);self.assertEqual(m.after.xp,(0,5,0));c.close()
+   self.assertIsNone(c.submit(host,u(1),host.hit(u(1),'windfold_bank',110,50,7)));i=c.submit(host,u(1),host.hit(u(1),'windfold_bank',120,50,7));self.assertEqual((i.paid.grade,i.paid.after_due,i.paid.wear_after),(3,620,3));self.assertEqual(c.availability('stormfern_bank',120),(0,False));m=c.start(host,i.hit.event);self.assertEqual(m.after.xp,(0,5,0));c.close()
    c=Coordinator(path,u(90),book)
    with self.assertRaises(ValueError):c.recover(host,i.hit.event)
    with self.assertRaises(ValueError):c.submit(host,u(2),host.hit(u(2),'reedlock_bank',800,51))
-   host.settle(i,m);self.assertEqual(c.recover(host,i.hit.event),(m.after,m.paid.wear_after_vector));self.assertEqual(c.recover(host,i.hit.event),(m.after,m.paid.wear_after_vector));self.assertEqual(c.owner(u(1))[0].xp,(0,5,0));self.assertEqual(c.owner(u(1))[1][1].uses,9)
+   host.settle(i,m);self.assertEqual(c.recover(host,i.hit.event),(m.after,m.paid.wear_after_vector));self.assertEqual(c.recover(host,i.hit.event),(m.after,m.paid.wear_after_vector));self.assertEqual(c.owner(u(1))[0].xp,(0,5,0));self.assertEqual(c.owner(u(1))[1][1].uses,9);self.assertEqual(c.availability('stormfern_bank',619),(3,False));self.assertEqual(c.availability('stormfern_bank',620),(1,False))
    with self.assertRaises(ValueError):c.submit(host,u(2),host.hit(u(2),'reedlock_bank',619,51))
    self.assertIsNone(c.submit(host,u(2),host.hit(u(2),'reedlock_bank',620,51)));c.close()
  def test_full_inventory_refuses_no_spend(self):

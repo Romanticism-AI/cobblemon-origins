@@ -1,0 +1,173 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "items": [
+    {
+      "item": "Topknot Pendant",
+      "prior": {
+        "exactDeclaredZyxMargin": -0.70758,
+        "sixEulerWorstMargin": -0.70758,
+        "bounds": [
+          3.342113749998303,
+          1.7260638728577966,
+          13.896563384400391,
+          16.707576090181863
+        ]
+      },
+      "corrected": {
+        "exactDeclaredZyxMargin": 0.82191,
+        "sixEulerWorstMargin": 0.80858,
+        "bounds": [
+          2.555635862451215,
+          0.8523668414692782,
+          12.296664409450173,
+          15.178093753090955
+        ]
+      },
+      "originalGui": {
+        "rotation": [
+          11,
+          26,
+          -13
+        ],
+        "translation": [
+          0,
+          -0.4,
+          0
+        ],
+        "scale": [
+          0.96,
+          0.96,
+          0.96
+        ]
+      },
+      "correctedGui": {
+        "rotation": [
+          11,
+          154,
+          -13
+        ],
+        "translation": [
+          -0.1,
+          -1.55,
+          0
+        ],
+        "scale": [
+          0.92,
+          0.92,
+          0.92
+        ]
+      },
+      "exactAllNonGui": true,
+      "exactEditableElements": true,
+      "atlasSHA256": "6f26d36441060bb8865430da10e017797d1b94b4de30c2adc238fcff9cfc302e",
+      "inventorySHA256": "108be0e0c564fcfcde4251bee5f515e4796108d6997e3fa16b4b11aab1021d10",
+      "editorPairOnly": false,
+      "javaModel": "assets/origins_topknot_gui_fit_review/models/item/form.json",
+      "javaModelSHA256": "a2465966df3708eb3c7880a38932f39f09cfb49929df1389446c17f02e3443a7",
+      "cuboids": 28,
+      "faces": 168
+    },
+    {
+      "item": "Stonefist Gauntlets / pair display - do not export as held alias",
+      "prior": {
+        "exactDeclaredZyxMargin": -2.42569,
+        "sixEulerWorstMargin": -4.29343,
+        "bounds": [
+          -2.425687879541533,
+          0.9493015920317456,
+          15.029694173412638,
+          17.269101387495738
+        ]
+      },
+      "corrected": {
+        "exactDeclaredZyxMargin": 1.08702,
+        "sixEulerWorstMargin": 0.96845,
+        "bounds": [
+          2.316307715794772,
+          2.1018671282703316,
+          14.912975176689532,
+          13.879042238398986
+        ]
+      },
+      "originalGui": {
+        "rotation": [
+          16,
+          143,
+          12
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.97,
+          0.97,
+          0.97
+        ]
+      },
+      "correctedGui": {
+        "rotation": [
+          16,
+          143,
+          12
+        ],
+        "translation": [
+          1.84,
+          -0.81,
+          0
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "exactAllNonGui": true,
+      "exactEditableElements": true,
+      "atlasSHA256": "65c72c88da4d5a775f005e09c1382441858957e6cf61fa2829cfd4fb5b26f0f0",
+      "inventorySHA256": "d8f0e396b65f9a6ede60bb035e8e1b66eb5b4e63760fb593e07a69fae6a62fe5",
+      "editorPairOnly": true,
+      "cuboids": 54,
+      "javaModelEmitted": false
+    }
+  ],
+  "auditCounts": {
+    "archived": 81,
+    "standalone": 15,
+    "recent": 30
+  },
+  "actualNegativeMargins": [
+    {
+      "name": "Forktail Knives",
+      "source": "world-zero/art/forktail_knives_held_v2/manual_source.json",
+      "file": "Forktail-Knives-Pair.bbmodel",
+      "exactDeclaredZyxMargin": -0.0313
+    },
+    {
+      "source": "boulder_mace.py",
+      "name": "Boulder Mace",
+      "exactDeclaredZyxMargin": -1.62091
+    },
+    {
+      "source": "stonefist_gauntlets.py",
+      "name": "Stonefist Gauntlets / pair display - do not export as held alias",
+      "exactDeclaredZyxMargin": -2.42569
+    },
+    {
+      "source": "topknot_pendant.py",
+      "name": "Topknot Pendant",
+      "exactDeclaredZyxMargin": -0.70758
+    }
+  ],
+  "recentMinimumMargin": 0.74581,
+  "reviewBoardSHA256": "a795c1aab01a1c7445253e47088975168ad512d641b2b3faeba19507b49dec3b",
+  "observations": [
+    "Topknot archived upper jump-loop visibly clipped and plain back in GUI. Corrected GUI retains all non-GUI pose, geometry and raster and reveals authored front.",
+    "Archived Stonefist pair visibly clipped left and upper edges. Fitted editor-only pair no equip Java model. Existing single held source was not clipped in declared order.",
+    "Boulder Mace and Forktail V2 pair already corrected separately; no duplicate correction. Positive near-margin assets unmodified."
+  ]
+}

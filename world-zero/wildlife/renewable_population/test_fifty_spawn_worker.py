@@ -3,7 +3,7 @@ import tempfile,unittest,hmac
 from pathlib import Path
 from cadence import Refused
 from fifty_scope import *
-from fifty_spawn_worker import FiftySpawnWorker,ack_body,P,B
+from fifty_spawn_worker import FiftySpawnWorker,ack_body,P,B,CLAIM,START,TERM,IDLE
 from test_cadence import uid
 from test_fifty_scope import fixture,F,N,R
 A=b'a'*32
@@ -36,6 +36,38 @@ class Test(unittest.TestCase):
     serial2,_=self.write(B,b);self.assertEqual(self.w.apply(serial2),'DURABLY_COMMITTED');self.assertEqual(self.w.apply(serial2),'ALREADY_DURABLE')
     self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'BOUND')
     with self.assertRaises(Refused):self.w.apply(serial) # stale P never re-acknowledged
+ def bound(self,s,entity,pokemon,now,planned):
+    e=self.prep(s,entity=entity,pokemon=pokemon,now=now,planned=planned)
+    serial,_=self.write(P,e,self.gate(e,s));self.w.apply(serial)
+    b={k:v for k,v in e.items() if k not in ('day','planned')};b.update(now=planned,event_tick=planned,family=s.family)
+    serial,_=self.write(B,b);opaque=fixture(B,self.s,b)
+    self.assertIsNone(self.x.bound_original_witness(b,opaque,serial));self.w.apply(serial)
+    self.assertEqual(self.x.bound_original_witness(b,opaque,serial)['boundSerial'],serial)
+    self.assertIsNone(self.x.bound_original_witness(b,opaque,'a'*64))
+    b.pop('event_tick');return b
+ def test_full_delayed_claim_start_terminal_and_historical_ack(self):
+    e=self.bound(self.slot,10,11,100,110)
+    other=self.bound(self.other,40,41,111,121)
+    e.update(now=111,actor=uid(20).hex,session=uid(21).hex)
+    g=self.gate(e,self.slot);g['purpose']=CLAIM
+    claim,_=self.write(CLAIM,e,g);self.assertEqual(self.w.apply(claim),'DURABLY_COMMITTED')
+    e.update(now=112,event_tick=112,battle=uid(22).hex)
+    start,_=self.write(START,e)
+    e.update(now=113,event_tick=113,reason='NATIVE_PVW_DEFEAT')
+    terminal,_=self.write(TERM,e)
+    with self.assertRaises(Refused):self.w.apply(terminal)
+    self.assertEqual(self.w.apply(start),'DURABLY_COMMITTED')
+    self.assertEqual(self.w.apply(terminal),'DURABLY_COMMITTED')
+    self.assertEqual(self.w.apply(start),'ALREADY_DURABLE');self.assertEqual(self.w.apply(terminal),'ALREADY_DURABLE')
+    self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'TERMINAL')
+ def test_expired_idle_actual_receipt_after_other_clock_advances(self):
+    e=self.bound(self.slot,10,11,100,110);e.update(now=111,actor=uid(20).hex,session=uid(21).hex)
+    g=self.gate(e,self.slot);g['purpose']=CLAIM;claim,_=self.write(CLAIM,e,g);self.w.apply(claim)
+    other=self.bound(self.other,40,41,175,185)
+    e.update(now=171,reason='EXPIRED_IDLE',battle=None);idle,_=self.write(IDLE,e)
+    self.assertEqual(self.w.apply(idle),'DURABLY_COMMITTED')
+    self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'BOUND');self.assertIsNone(self.x.snapshot(self.slot.slot)['engage'])
+    self.assertEqual(self.w.apply(idle),'ALREADY_DURABLE')
  def test_prepare_after_selected_tick_denied(self):
     other=self.prep(self.other,entity=40,pokemon=41,now=120,planned=130);s,_=self.write(P,other,self.gate(other,self.other));self.w.apply(s)
     e=self.prep(self.slot);ser,_=self.write(P,e,self.gate(e,self.slot))

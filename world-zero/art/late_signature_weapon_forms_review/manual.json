@@ -1,0 +1,2551 @@
+{
+  "schema": "origins/late-signature-weapon-forms/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "family": "F054",
+      "folder": "mantid_sickles",
+      "name": "Mantid Sickles",
+      "sourceFile": "manual_source.json",
+      "exporterFile": "export_review.py",
+      "priorSourceSHA256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2",
+      "priorExporterSHA256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+      "parts": [
+        [
+          "left weathered leather grip",
+          "Left long sickle",
+          "leather",
+          [
+            4.08,
+            2.3,
+            7.4
+          ],
+          [
+            5.199999999999999,
+            5.56,
+            8.6
+          ],
+          0,
+          [
+            4.64,
+            3.9299999999999997,
+            8.0
+          ]
+        ],
+        [
+          "left dark green heel cap",
+          "Left long sickle",
+          "iron",
+          [
+            3.8899999999999997,
+            2.11,
+            7.23
+          ],
+          [
+            5.39,
+            2.7699999999999996,
+            8.77
+          ],
+          0,
+          [
+            4.64,
+            2.4399999999999995,
+            8.0
+          ]
+        ],
+        [
+          "left short broad finger guard",
+          "Left long sickle",
+          "iron",
+          [
+            3.5999999999999996,
+            5.27,
+            7.2
+          ],
+          [
+            5.68,
+            5.97,
+            8.8
+          ],
+          0,
+          [
+            4.64,
+            5.619999999999999,
+            8.0
+          ]
+        ],
+        [
+          "left copper socket pin",
+          "Left long sickle",
+          "pin",
+          [
+            4.43,
+            5.369999999999999,
+            7.02
+          ],
+          [
+            4.85,
+            5.83,
+            7.29
+          ],
+          0,
+          [
+            4.64,
+            5.6,
+            7.154999999999999
+          ]
+        ],
+        [
+          "left wide blade tang",
+          "Left long sickle",
+          "iron",
+          [
+            3.82,
+            5.76,
+            7.68
+          ],
+          [
+            5.359999999999999,
+            7.609999999999999,
+            8.32
+          ],
+          0,
+          [
+            4.59,
+            6.685,
+            8.0
+          ]
+        ],
+        [
+          "left long flattened matte green blade",
+          "Left long sickle",
+          "blade",
+          [
+            3.6999999999999997,
+            7.37,
+            7.61
+          ],
+          [
+            5.46,
+            11.379999999999999,
+            8.39
+          ],
+          0,
+          [
+            4.58,
+            9.375,
+            8.0
+          ]
+        ],
+        [
+          "left Thin sharpened straight inner edge",
+          "Left long sickle",
+          "edge",
+          [
+            5.1499999999999995,
+            7.49,
+            7.78
+          ],
+          [
+            5.58,
+            11.329999999999998,
+            8.22
+          ],
+          0,
+          [
+            5.365,
+            9.41,
+            8.0
+          ]
+        ],
+        [
+          "left Rectangular blade kink outer shoulder",
+          "Left long sickle",
+          "blade",
+          [
+            2.3299999999999996,
+            11.120000000000001,
+            7.68
+          ],
+          [
+            5.319999999999999,
+            12.34,
+            8.32
+          ],
+          0,
+          [
+            3.8249999999999993,
+            11.73,
+            8.0
+          ]
+        ],
+        [
+          "left Thin angled rectangular end edge",
+          "Left long sickle",
+          "edge",
+          [
+            2.1499999999999995,
+            11.3,
+            7.77
+          ],
+          [
+            2.7699999999999996,
+            12.46,
+            8.23
+          ],
+          0,
+          [
+            2.4599999999999995,
+            11.88,
+            8.0
+          ]
+        ],
+        [
+          "left Outer notched square point",
+          "Left long sickle",
+          "edge",
+          [
+            2.11,
+            12.05,
+            7.85
+          ],
+          [
+            2.67,
+            12.64,
+            8.15
+          ],
+          -22.5,
+          [
+            2.38,
+            12.32,
+            8
+          ]
+        ],
+        [
+          "left Exposed dark blade flat seam",
+          "Left long sickle",
+          "iron",
+          [
+            3.9699999999999998,
+            7.6899999999999995,
+            7.46
+          ],
+          [
+            4.26,
+            10.850000000000001,
+            7.7
+          ],
+          0,
+          [
+            4.115,
+            9.27,
+            7.58
+          ]
+        ],
+        [
+          "right weathered leather grip",
+          "Right short sickle",
+          "leather",
+          [
+            10.799999999999999,
+            3.03,
+            7.4
+          ],
+          [
+            11.92,
+            5.833599999999999,
+            8.6
+          ],
+          0,
+          [
+            11.36,
+            4.431799999999999,
+            8.0
+          ]
+        ],
+        [
+          "right dark green heel cap",
+          "Right short sickle",
+          "iron",
+          [
+            10.61,
+            2.8666,
+            7.23
+          ],
+          [
+            12.11,
+            3.4342,
+            8.77
+          ],
+          0,
+          [
+            11.36,
+            3.1504000000000003,
+            8.0
+          ]
+        ],
+        [
+          "right short broad finger guard",
+          "Right short sickle",
+          "iron",
+          [
+            10.32,
+            5.5842,
+            7.2
+          ],
+          [
+            12.399999999999999,
+            6.1861999999999995,
+            8.8
+          ],
+          0,
+          [
+            11.36,
+            5.885199999999999,
+            8.0
+          ]
+        ],
+        [
+          "right copper socket pin",
+          "Right short sickle",
+          "pin",
+          [
+            11.149999999999999,
+            5.6701999999999995,
+            7.02
+          ],
+          [
+            11.57,
+            6.065799999999999,
+            7.29
+          ],
+          0,
+          [
+            11.36,
+            5.867999999999999,
+            7.154999999999999
+          ]
+        ],
+        [
+          "right wide blade tang",
+          "Right short sickle",
+          "iron",
+          [
+            10.639999999999999,
+            6.0056,
+            7.68
+          ],
+          [
+            12.18,
+            7.5966000000000005,
+            8.32
+          ],
+          0,
+          [
+            11.41,
+            6.8011,
+            8.0
+          ]
+        ],
+        [
+          "right long flattened matte green blade",
+          "Right short sickle",
+          "blade",
+          [
+            10.54,
+            7.3902,
+            7.61
+          ],
+          [
+            12.299999999999999,
+            10.838799999999999,
+            8.39
+          ],
+          0,
+          [
+            11.419999999999998,
+            9.1145,
+            8.0
+          ]
+        ],
+        [
+          "right Thin sharpened straight inner edge",
+          "Right short sickle",
+          "edge",
+          [
+            10.42,
+            7.493400000000001,
+            7.78
+          ],
+          [
+            10.85,
+            10.7958,
+            8.22
+          ],
+          0,
+          [
+            10.635,
+            9.1446,
+            8.0
+          ]
+        ],
+        [
+          "right Rectangular blade kink outer shoulder",
+          "Right short sickle",
+          "blade",
+          [
+            10.68,
+            10.6152,
+            7.68
+          ],
+          [
+            13.67,
+            11.664399999999999,
+            8.32
+          ],
+          0,
+          [
+            12.175,
+            11.1398,
+            8.0
+          ]
+        ],
+        [
+          "right Thin angled rectangular end edge",
+          "Right short sickle",
+          "edge",
+          [
+            13.23,
+            10.77,
+            7.77
+          ],
+          [
+            13.85,
+            11.7676,
+            8.23
+          ],
+          0,
+          [
+            13.54,
+            11.268799999999999,
+            8.0
+          ]
+        ],
+        [
+          "right Outer notched square point",
+          "Right short sickle",
+          "edge",
+          [
+            13.33,
+            11.415,
+            7.85
+          ],
+          [
+            13.889999999999999,
+            11.9224,
+            8.15
+          ],
+          22.5,
+          [
+            13.62,
+            11.647199999999998,
+            8
+          ]
+        ],
+        [
+          "right Exposed dark blade flat seam",
+          "Right short sickle",
+          "iron",
+          [
+            11.74,
+            7.6654,
+            7.46
+          ],
+          [
+            12.03,
+            10.383000000000001,
+            7.7
+          ],
+          0,
+          [
+            11.885,
+            9.0242,
+            7.58
+          ]
+        ]
+      ],
+      "materials": {
+        "leather": [
+          "#41362d",
+          "#654a37",
+          "#8b6345",
+          "#b48b61",
+          "#d3b78a"
+        ],
+        "iron": [
+          "#303e3c",
+          "#465b54",
+          "#61786a",
+          "#839486",
+          "#aebbb0"
+        ],
+        "blade": [
+          "#405e4e",
+          "#587f62",
+          "#7da283",
+          "#a8c2a0",
+          "#d1ddbc"
+        ],
+        "edge": [
+          "#728e72",
+          "#94b18d",
+          "#b4c9a8",
+          "#d8e1c4",
+          "#f0f0d6"
+        ],
+        "pin": [
+          "#6c5542",
+          "#96774f",
+          "#bd9a68",
+          "#d8b984",
+          "#f2d9a8"
+        ]
+      },
+      "reason": "Two independently centered matte green iron blades: straight flattened broad cutting planes and rectangular outer kinks, left longer than right, guards and leather grips. No copied organic talons.",
+      "apertures": [],
+      "pair": true,
+      "display": {
+        "gui": [
+          [
+            4,
+            7,
+            -16
+          ],
+          [
+            0.14,
+            0.22,
+            0
+          ],
+          1.16
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -39
+          ],
+          [
+            0,
+            2.16,
+            0
+          ],
+          0.61
+        ],
+        "fixed": [
+          [
+            -5,
+            168,
+            5
+          ],
+          [
+            0,
+            0.14,
+            0
+          ],
+          1.01
+        ],
+        "firstperson_righthand": [
+          [
+            13,
+            22,
+            -16
+          ],
+          [
+            0.68,
+            1,
+            0.12
+          ],
+          1
+        ],
+        "firstperson_lefthand": [
+          [
+            13,
+            -22,
+            16
+          ],
+          [
+            -0.68,
+            1,
+            0.12
+          ],
+          1
+        ],
+        "thirdperson_righthand": [
+          [
+            8,
+            17,
+            -10
+          ],
+          [
+            0.25,
+            1.73,
+            0
+          ],
+          0.88
+        ],
+        "thirdperson_lefthand": [
+          [
+            8,
+            -17,
+            10
+          ],
+          [
+            -0.25,
+            1.73,
+            0
+          ],
+          0.88
+        ]
+      },
+      "icon32": {
+        "palette": {
+          "o": "#303039",
+          "d": "#494039",
+          "w": "#79573d",
+          "h": "#a77e52",
+          "b": "#cba26e",
+          "i": "#edd4a2",
+          "k": "#3d514a",
+          "s": "#628274",
+          "a": "#8fac96",
+          "f": "#d4e0c9",
+          "j": "#506675",
+          "r": "#7898ab",
+          "m": "#afc5ce",
+          "z": "#eef4e7",
+          "n": "#2f3744",
+          "q": "#51675d",
+          "v": "#6b935d",
+          "g": "#a1c37d",
+          "l": "#d2dfac",
+          "c": "#a49b7c",
+          "e": "#e4d8b9",
+          "t": "#64636e",
+          "p": "#9e9b8e"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "....................o...........",
+          ".................oooaoo.........",
+          "................oofffaoo........",
+          "................ofaaafaaoo......",
+          "...............oofaassffao......",
+          "..............oofaasoossfoo.....",
+          "..............oafaasooosssoo....",
+          ".............oofaaso..ooooooo...",
+          "............oofaasso....oosfso..",
+          "............oafaaso....oosfsfoo.",
+          "...........oofaasoo....oofsssso.",
+          "..........oofaasso....oofssooo..",
+          "..........oafaaso.....osfsoooo..",
+          ".........oofaasoo....oofssooo...",
+          ".........kaaaaso.....osfsoooo...",
+          "......ookkkkaso.....oofssooo....",
+          ".....ookkaakkkk.....osssoooo....",
+          ".....oookkkiakk....okkksoooo....",
+          "....oooowkkkkk....okkkkikkk.....",
+          "....oowwwhkkkk....oookkkkko.....",
+          "...oowwwhwhwoo...ooowwkkkko.....",
+          "...oowwhwwwwo....oowwhwwwwo.....",
+          "..oowwhwwwwoo....oowwhwwwoo.....",
+          "...oowwwwwwo.....owwhwwwwo......",
+          "...ookwwwwoo.....oowwwwwo.......",
+          "....okkkooo.......owwwooo.......",
+          ".....owkoo.........owooo........",
+          ".....ooo...........ooo..........",
+          "......o.............o...........",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F030",
+      "folder": "rimeglass_nozzle_editable",
+      "name": "Rimeglass Nozzle",
+      "sourceFile": "rimeglass_nozzle_source.json",
+      "exporterFile": "export_rimeglass_nozzle.py",
+      "priorSourceSHA256": "5762aee35c1243b97d5f68f51a8db766f761e998a2156422b6367a810a97f0b0",
+      "priorExporterSHA256": "cd547e9bc94b8698266ad638f560f2138142d905830e40d6f76e6ff4f76a41b3",
+      "parts": [
+        [
+          "Ceramic broad lower handle",
+          "Ivory ceramic focus grip",
+          "cream",
+          [
+            6.86,
+            1.4,
+            6.81
+          ],
+          [
+            9.14,
+            7.77,
+            9.19
+          ],
+          0,
+          [
+            8.0,
+            4.585,
+            8.0
+          ]
+        ],
+        [
+          "Ceramic left long matte face",
+          "Ivory ceramic focus grip",
+          "white",
+          [
+            6.53,
+            2.24,
+            7.14
+          ],
+          [
+            7.11,
+            7.42,
+            8.85
+          ],
+          0,
+          [
+            6.82,
+            4.83,
+            7.994999999999999
+          ]
+        ],
+        [
+          "Ceramic right muted face",
+          "Ivory ceramic focus grip",
+          "cream",
+          [
+            8.89,
+            2.23,
+            7.17
+          ],
+          [
+            9.46,
+            7.41,
+            8.83
+          ],
+          0,
+          [
+            9.175,
+            4.82,
+            8.0
+          ]
+        ],
+        [
+          "Short ceramic heel foot",
+          "Ivory ceramic focus grip",
+          "cream",
+          [
+            7.12,
+            0.85,
+            7.07
+          ],
+          [
+            8.88,
+            1.69,
+            8.93
+          ],
+          0,
+          [
+            8.0,
+            1.27,
+            8.0
+          ]
+        ],
+        [
+          "Leather narrow grip inset",
+          "Ivory ceramic focus grip",
+          "hide",
+          [
+            7.17,
+            3.2,
+            6.56
+          ],
+          [
+            8.83,
+            5.87,
+            7.0
+          ],
+          0,
+          [
+            8.0,
+            4.535,
+            6.779999999999999
+          ]
+        ],
+        [
+          "Iron upper clamp seat",
+          "Irregular iron clamp",
+          "iron",
+          [
+            6.14,
+            7.21,
+            6.56
+          ],
+          [
+            9.86,
+            8.38,
+            9.44
+          ],
+          0,
+          [
+            8.0,
+            7.795,
+            8.0
+          ]
+        ],
+        [
+          "Left iron clamp oblique rise",
+          "Irregular iron clamp",
+          "iron",
+          [
+            5.989999999999999,
+            7.719253388675896,
+            6.91
+          ],
+          [
+            6.819999999999999,
+            9.640746611324104,
+            9.05
+          ],
+          22.5,
+          [
+            6.404999999999999,
+            8.68,
+            7.98
+          ]
+        ],
+        [
+          "Right iron clamp oblique rise",
+          "Irregular iron clamp",
+          "iron",
+          [
+            9.165000000000001,
+            7.707587797798298,
+            6.93
+          ],
+          [
+            9.995,
+            9.482412202201704,
+            9.07
+          ],
+          -22.5,
+          [
+            9.58,
+            8.595,
+            8.0
+          ]
+        ],
+        [
+          "Left wrapped inward clamp jaw",
+          "Irregular iron clamp",
+          "iron",
+          [
+            6.114999999999999,
+            9.115768061331762,
+            7.12
+          ],
+          [
+            6.784999999999999,
+            10.534231938668237,
+            8.88
+          ],
+          -45.0,
+          [
+            6.449999999999999,
+            9.825,
+            8.0
+          ]
+        ],
+        [
+          "Right wrapped inward clamp jaw",
+          "Irregular iron clamp",
+          "iron",
+          [
+            9.26,
+            8.967908926275545,
+            7.13
+          ],
+          [
+            9.9,
+            10.302091073724455,
+            8.87
+          ],
+          45.0,
+          [
+            9.58,
+            9.635,
+            8.0
+          ]
+        ],
+        [
+          "Small restrained bronze clamp pin",
+          "Irregular iron clamp",
+          "pin",
+          [
+            6.21,
+            8.18,
+            6.72
+          ],
+          [
+            6.66,
+            8.64,
+            7.12
+          ],
+          0,
+          [
+            6.4350000000000005,
+            8.41,
+            6.92
+          ]
+        ],
+        [
+          "Right iron rivet",
+          "Irregular iron clamp",
+          "pin",
+          [
+            9.32,
+            8.17,
+            9.0
+          ],
+          [
+            9.77,
+            8.63,
+            9.4
+          ],
+          0,
+          [
+            9.545,
+            8.4,
+            9.2
+          ]
+        ],
+        [
+          "Blue crystal lower broad base",
+          "Opaque blue crystal needle",
+          "ice",
+          [
+            6.97,
+            8.01,
+            7.0
+          ],
+          [
+            9.03,
+            9.4,
+            9.0
+          ],
+          0,
+          [
+            8.0,
+            8.705,
+            8.0
+          ]
+        ],
+        [
+          "Long opaque blue crystal needle",
+          "Opaque blue crystal needle",
+          "ice",
+          [
+            7.23,
+            9.11,
+            7.34
+          ],
+          [
+            8.77,
+            13.22,
+            8.66
+          ],
+          -22.5,
+          [
+            8,
+            9.25,
+            8
+          ]
+        ],
+        [
+          "Needle pale front faceted stripe",
+          "Opaque blue crystal needle",
+          "frost",
+          [
+            7.29,
+            9.34,
+            7.11
+          ],
+          [
+            8.03,
+            12.96,
+            7.52
+          ],
+          -22.5,
+          [
+            8,
+            9.25,
+            8
+          ]
+        ],
+        [
+          "Needle narrow long upper taper",
+          "Opaque blue crystal needle",
+          "ice",
+          [
+            7.54,
+            12.99,
+            7.54
+          ],
+          [
+            8.45,
+            14.43,
+            8.46
+          ],
+          -22.5,
+          [
+            8,
+            9.25,
+            8
+          ]
+        ],
+        [
+          "Needle terminal faceted point",
+          "Opaque blue crystal needle",
+          "frost",
+          [
+            9.53,
+            13.78,
+            7.75
+          ],
+          [
+            10.16,
+            14.41,
+            8.25
+          ],
+          45,
+          [
+            9.845,
+            14.095,
+            8
+          ]
+        ]
+      ],
+      "materials": {
+        "cream": [
+          "#746d5e",
+          "#a29b84",
+          "#c5bea0",
+          "#e0d7bd",
+          "#f4ead3"
+        ],
+        "white": [
+          "#8e8878",
+          "#b3ad99",
+          "#d6d1bb",
+          "#ebe4d0",
+          "#fff5df"
+        ],
+        "hide": [
+          "#47413d",
+          "#665a52",
+          "#8e7a67",
+          "#b29c82",
+          "#d9c4a6"
+        ],
+        "iron": [
+          "#303b49",
+          "#475866",
+          "#667d8d",
+          "#8e9fa7",
+          "#bec8c8"
+        ],
+        "pin": [
+          "#745d47",
+          "#a18459",
+          "#c8ad78",
+          "#e4c896",
+          "#f5e2b6"
+        ],
+        "ice": [
+          "#47738e",
+          "#699cb6",
+          "#87bed3",
+          "#b5dbe1",
+          "#d9eee9"
+        ],
+        "frost": [
+          "#91b9ca",
+          "#b4d4da",
+          "#d5e8e4",
+          "#ecf5ea",
+          "#fff9e5"
+        ]
+      },
+      "reason": "Compact matte ivory ceramic grip with deeper iron jaws and visibly faceted elongated opaque blue cooling needle, no firearm or ice cream silhouette.",
+      "apertures": [
+        [
+          6.86,
+          9.45,
+          8.2
+        ],
+        [
+          9.24,
+          9.45,
+          8.2
+        ]
+      ],
+      "pair": false,
+      "display": {
+        "gui": [
+          [
+            9,
+            -18,
+            -34
+          ],
+          [
+            -0.28,
+            0.1,
+            0
+          ],
+          0.9
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -69
+          ],
+          [
+            0,
+            2.1,
+            0
+          ],
+          0.49
+        ],
+        "fixed": [
+          [
+            2,
+            180,
+            -7
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.81
+        ],
+        "firstperson_righthand": [
+          [
+            13,
+            -21,
+            -21
+          ],
+          [
+            0.62,
+            1.16,
+            0
+          ],
+          0.78
+        ],
+        "firstperson_lefthand": [
+          [
+            13,
+            21,
+            21
+          ],
+          [
+            -0.62,
+            1.16,
+            0
+          ],
+          0.78
+        ],
+        "thirdperson_righthand": [
+          [
+            5,
+            -22,
+            -16
+          ],
+          [
+            0.22,
+            1.65,
+            0
+          ],
+          0.7
+        ],
+        "thirdperson_lefthand": [
+          [
+            5,
+            22,
+            16
+          ],
+          [
+            -0.22,
+            1.65,
+            0
+          ],
+          0.7
+        ]
+      },
+      "icon32": {
+        "palette": {
+          "o": "#303039",
+          "d": "#494039",
+          "w": "#79573d",
+          "h": "#a77e52",
+          "b": "#cba26e",
+          "i": "#edd4a2",
+          "k": "#3d514a",
+          "s": "#628274",
+          "a": "#8fac96",
+          "f": "#d4e0c9",
+          "j": "#506675",
+          "r": "#7898ab",
+          "m": "#afc5ce",
+          "z": "#eef4e7",
+          "n": "#2f3744",
+          "q": "#51675d",
+          "v": "#6b935d",
+          "g": "#a1c37d",
+          "l": "#d2dfac",
+          "c": "#a49b7c",
+          "e": "#e4d8b9",
+          "t": "#64636e",
+          "p": "#9e9b8e"
+        },
+        "rows": [
+          "................................",
+          "...........................n....",
+          ".........................nnrnn..",
+          ".......................nrrzzrn..",
+          "......................nrrzmmr...",
+          ".....................nrrzmmrn...",
+          ".....................nrrzmmrn...",
+          "....................nrrzmmrn....",
+          "...................nrrzmmrnn....",
+          ".................nnnrrmmmrn.....",
+          ".................nnrrmmmrnn.....",
+          "..............nnnnnrmmmrnn......",
+          ".............nnmmnrrrmrnn.......",
+          "............onmjjmnrrrnn........",
+          "...........onjjjjjnnrnn.........",
+          "...........oonjjijjnnn..........",
+          "..........oocenjjjjn............",
+          ".........ooczzenjjjo............",
+          "........ooczeeecnjno............",
+          ".......ooczeeeeccno.............",
+          "......ooczeeeeccco..............",
+          "....oooezeeeecccco..............",
+          "..ooooezeeeecccco...............",
+          "...ooczeeeecwcco................",
+          "...oceeewecwwwo.................",
+          "...oocewwwwwwo..................",
+          "....occecwwwc...................",
+          "....ooccccwco...................",
+          ".....occccco....................",
+          ".....ooooco.....................",
+          ".........o......................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F036",
+      "folder": "seedline_crook",
+      "name": "Seedline Crook",
+      "sourceFile": "manual_source.json",
+      "exporterFile": "export_review.py",
+      "priorSourceSHA256": "6faaff1ae9b2db6f344fe9b30de4c461d33e823688a9addd55b0cc103c5dee24",
+      "priorExporterSHA256": "17f040849f3fb4ac786f181441177cdd8ee5e0270020f22a7633a81012e84762",
+      "parts": [
+        [
+          "Short brown wooden shaft",
+          "Short living ashwood crook",
+          "wood",
+          [
+            7.47,
+            1.08,
+            7.4
+          ],
+          [
+            8.53,
+            10.38,
+            8.6
+          ],
+          0,
+          [
+            8.0,
+            5.73,
+            8.0
+          ]
+        ],
+        [
+          "Small leather lower grip",
+          "Short living ashwood crook",
+          "hide",
+          [
+            7.22,
+            1.74,
+            7.14
+          ],
+          [
+            8.78,
+            5.64,
+            8.86
+          ],
+          0,
+          [
+            8.0,
+            3.69,
+            8.0
+          ]
+        ],
+        [
+          "Dark heel binding",
+          "Short living ashwood crook",
+          "wood",
+          [
+            7.08,
+            0.79,
+            7.1
+          ],
+          [
+            8.92,
+            1.51,
+            8.9
+          ],
+          0,
+          [
+            8.0,
+            1.15,
+            8.0
+          ]
+        ],
+        [
+          "Left longer natural wood branch root",
+          "Unequal tree fork",
+          "wood",
+          [
+            6.7299999999999995,
+            9.298934807702437,
+            7.35
+          ],
+          [
+            7.62,
+            11.481065192297564,
+            8.65
+          ],
+          45.0,
+          [
+            7.175,
+            10.39,
+            8.0
+          ]
+        ],
+        [
+          "Left crooked wood branch middle",
+          "Unequal tree fork",
+          "wood",
+          [
+            5.76,
+            10.855357215773207,
+            7.39
+          ],
+          [
+            6.58,
+            12.884642784226795,
+            8.61
+          ],
+          22.5,
+          [
+            6.17,
+            11.870000000000001,
+            8.0
+          ]
+        ],
+        [
+          "Left irregular branch rounded terminal",
+          "Unequal tree fork",
+          "wood",
+          [
+            5.27,
+            12.508034897065324,
+            7.47
+          ],
+          [
+            5.93,
+            14.621965102934675,
+            8.53
+          ],
+          22.5,
+          [
+            5.6,
+            13.565,
+            8.0
+          ]
+        ],
+        [
+          "Left cut exposed grain pale cap",
+          "Unequal tree fork",
+          "edge",
+          [
+            5.1,
+            14.03,
+            7.53
+          ],
+          [
+            5.7,
+            14.64,
+            8.47
+          ],
+          22.5,
+          [
+            5.4,
+            14.33,
+            8
+          ]
+        ],
+        [
+          "Right shorter natural wood fork root",
+          "Unequal tree fork",
+          "wood",
+          [
+            8.49,
+            9.133965628991067,
+            7.37
+          ],
+          [
+            9.35,
+            11.276034371008933,
+            8.63
+          ],
+          -45.0,
+          [
+            8.92,
+            10.205,
+            8.0
+          ]
+        ],
+        [
+          "Right shorter crooked wood branch",
+          "Unequal tree fork",
+          "wood",
+          [
+            9.73,
+            10.49896173895195,
+            7.43
+          ],
+          [
+            10.45,
+            12.32103826104805,
+            8.57
+          ],
+          -45.0,
+          [
+            10.09,
+            11.41,
+            8.0
+          ]
+        ],
+        [
+          "Right short cut branch tip",
+          "Unequal tree fork",
+          "edge",
+          [
+            10.335,
+            11.897689437438233,
+            7.48
+          ],
+          [
+            10.905000000000001,
+            13.002310562561766,
+            8.52
+          ],
+          -22.5,
+          [
+            10.620000000000001,
+            12.45,
+            8.0
+          ]
+        ],
+        [
+          "Cream split ceramic collar base",
+          "Ivory ceramic clamp",
+          "cream",
+          [
+            6.82,
+            8.81,
+            6.97
+          ],
+          [
+            9.18,
+            9.88,
+            9.03
+          ],
+          0,
+          [
+            8.0,
+            9.345,
+            8.0
+          ]
+        ],
+        [
+          "Cream front ceramic clamp ridge",
+          "Ivory ceramic clamp",
+          "cream",
+          [
+            6.93,
+            9.49,
+            6.79
+          ],
+          [
+            9.07,
+            10.06,
+            7.25
+          ],
+          0,
+          [
+            8.0,
+            9.775,
+            7.02
+          ]
+        ],
+        [
+          "Cream rear clamp ridge",
+          "Ivory ceramic clamp",
+          "cream",
+          [
+            7.03,
+            9.42,
+            8.76
+          ],
+          [
+            8.97,
+            10.06,
+            9.21
+          ],
+          0,
+          [
+            8.0,
+            9.74,
+            8.985
+          ]
+        ],
+        [
+          "First thick green cord lower wrap",
+          "Two green cords",
+          "green",
+          [
+            7.06,
+            5.98,
+            7.04
+          ],
+          [
+            8.94,
+            6.65,
+            8.96
+          ],
+          0,
+          [
+            8.0,
+            6.315,
+            8.0
+          ]
+        ],
+        [
+          "First thick cord front winding",
+          "Two green cords",
+          "green",
+          [
+            7.68,
+            6.0013216526519235,
+            7.0
+          ],
+          [
+            8.17,
+            7.698678347348076,
+            7.43
+          ],
+          -45.0,
+          [
+            7.925,
+            6.85,
+            7.215
+          ]
+        ],
+        [
+          "First thick green cord upper wrap",
+          "Two green cords",
+          "green",
+          [
+            7.06,
+            7.04,
+            7.04
+          ],
+          [
+            8.94,
+            7.72,
+            8.96
+          ],
+          0,
+          [
+            8.0,
+            7.38,
+            8.0
+          ]
+        ],
+        [
+          "First thick vine along left root",
+          "Two green cords",
+          "green",
+          [
+            6.800000000000001,
+            9.529474588668789,
+            7.17
+          ],
+          [
+            7.23,
+            11.570525411331213,
+            7.55
+          ],
+          45.0,
+          [
+            7.015000000000001,
+            10.55,
+            7.359999999999999
+          ]
+        ],
+        [
+          "First thick vine along left middle",
+          "Two green cords",
+          "green",
+          [
+            5.96,
+            10.985110303063799,
+            7.18
+          ],
+          [
+            6.37,
+            12.6248896969362,
+            7.56
+          ],
+          22.5,
+          [
+            6.165,
+            11.805,
+            7.369999999999999
+          ]
+        ],
+        [
+          "Second thinner green cord lower return",
+          "Two green cords",
+          "leaf",
+          [
+            7.15,
+            8.02,
+            7.08
+          ],
+          [
+            8.85,
+            8.39,
+            8.92
+          ],
+          0,
+          [
+            8.0,
+            8.205,
+            8.0
+          ]
+        ],
+        [
+          "Second thinner green cord along right fork",
+          "Two green cords",
+          "leaf",
+          [
+            7.940368676873485,
+            10.250000000000002,
+            8.37
+          ],
+          [
+            9.779631323126514,
+            10.56,
+            8.82
+          ],
+          22.5,
+          [
+            8.86,
+            10.405000000000001,
+            8.594999999999999
+          ]
+        ],
+        [
+          "Second thinner vine near right tip",
+          "Two green cords",
+          "leaf",
+          [
+            9.784999999999998,
+            10.548664433151949,
+            8.38
+          ],
+          [
+            10.084999999999999,
+            12.271335566848052,
+            8.82
+          ],
+          -45.0,
+          [
+            9.934999999999999,
+            11.41,
+            8.600000000000001
+          ]
+        ],
+        [
+          "Second thinner cord rear short loop",
+          "Two green cords",
+          "leaf",
+          [
+            7.18,
+            7.98,
+            8.76
+          ],
+          [
+            8.83,
+            8.29,
+            9.1
+          ],
+          0,
+          [
+            8.004999999999999,
+            8.135,
+            8.93
+          ]
+        ]
+      ],
+      "materials": {
+        "wood": [
+          "#4b392d",
+          "#6f5237",
+          "#957047",
+          "#bc8b57",
+          "#d9b27b"
+        ],
+        "hide": [
+          "#44352d",
+          "#654939",
+          "#89634a",
+          "#b58963",
+          "#d1ad83"
+        ],
+        "edge": [
+          "#8b6e49",
+          "#b49366",
+          "#d4b784",
+          "#e6d0a4",
+          "#f5e0b9"
+        ],
+        "cream": [
+          "#8c8065",
+          "#b6a682",
+          "#d8c8a6",
+          "#ecdfbc",
+          "#fff1d5"
+        ],
+        "green": [
+          "#375838",
+          "#527f49",
+          "#6d9e58",
+          "#90bb71",
+          "#bbd596"
+        ],
+        "leaf": [
+          "#4f7248",
+          "#74995d",
+          "#a0bc7d",
+          "#bfce98",
+          "#e0e0b3"
+        ]
+      },
+      "reason": "Unequal short ashwood fork with actual curved branches, split ceramic clamp, two clearly differentiated green cords wrapped around stem and opposite branches; not a slingshot.",
+      "apertures": [
+        [
+          8,
+          11.55,
+          8
+        ],
+        [
+          8,
+          12.5,
+          8
+        ]
+      ],
+      "pair": false,
+      "display": {
+        "gui": [
+          [
+            8,
+            14,
+            -30
+          ],
+          [
+            0,
+            0.24,
+            0
+          ],
+          1.11
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -46
+          ],
+          [
+            0,
+            2.1,
+            0
+          ],
+          0.59
+        ],
+        "fixed": [
+          [
+            -7,
+            161,
+            8
+          ],
+          [
+            0,
+            0.18,
+            0
+          ],
+          1
+        ],
+        "firstperson_righthand": [
+          [
+            14,
+            22,
+            -17
+          ],
+          [
+            0.64,
+            1.09,
+            0.12
+          ],
+          0.92
+        ],
+        "firstperson_lefthand": [
+          [
+            14,
+            -22,
+            17
+          ],
+          [
+            -0.64,
+            1.09,
+            0.12
+          ],
+          0.92
+        ],
+        "thirdperson_righthand": [
+          [
+            8,
+            15,
+            -11
+          ],
+          [
+            0.25,
+            1.64,
+            0
+          ],
+          0.8
+        ],
+        "thirdperson_lefthand": [
+          [
+            8,
+            -15,
+            11
+          ],
+          [
+            -0.25,
+            1.64,
+            0
+          ],
+          0.8
+        ]
+      },
+      "icon32": {
+        "palette": {
+          "o": "#303039",
+          "d": "#494039",
+          "w": "#79573d",
+          "h": "#a77e52",
+          "b": "#cba26e",
+          "i": "#edd4a2",
+          "k": "#3d514a",
+          "s": "#628274",
+          "a": "#8fac96",
+          "f": "#d4e0c9",
+          "j": "#506675",
+          "r": "#7898ab",
+          "m": "#afc5ce",
+          "z": "#eef4e7",
+          "n": "#2f3744",
+          "q": "#51675d",
+          "v": "#6b935d",
+          "g": "#a1c37d",
+          "l": "#d2dfac",
+          "c": "#a49b7c",
+          "e": "#e4d8b9",
+          "t": "#64636e",
+          "p": "#9e9b8e"
+        },
+        "rows": [
+          "................................",
+          "............o...................",
+          "...........owoo.................",
+          "..........owiwo.................",
+          "..........owbwo.................",
+          "..........owbwo.................",
+          "..........owbwo.................",
+          "..........owvvo.........o.......",
+          "...........ovvo........owooo....",
+          "...........owvgo......owwbww....",
+          "............ovgv.....owbblbwo...",
+          "............owvgv...owbwgwwwo...",
+          ".............owvwc.owwwgwwwo....",
+          "..............ccceewwggwwwo.....",
+          ".............oceeeeegwwwwo......",
+          "............oooecceeewwo........",
+          "...........ooowccccewo..........",
+          "..........oowwwccccc............",
+          ".........oowqwhwwwc.............",
+          "........oowwqgqwwo..............",
+          ".......oowwwqgggq...............",
+          "......oowwqhwwqgq...............",
+          ".....oowwwvqqwo.q...............",
+          "....oowwwdvvvvq.................",
+          "...ooowhhwddqvq.................",
+          "...oowhdwwwd..q.................",
+          "..oowhdddwo.....................",
+          "...oowwddd......................",
+          "....oowod.......................",
+          "....ooo.........................",
+          ".....o..........................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F090",
+      "folder": "plumbhook",
+      "name": "Plumbhook",
+      "sourceFile": "manual_source.json",
+      "exporterFile": "export_review.py",
+      "priorSourceSHA256": "8295b7a6ce016d46cc7f71c4a2eef9241e079d416e52246d35970b16122bc4e8",
+      "priorExporterSHA256": "e303a3615707b4e0f19bdfef41bf1181a157ed417b17fa5b5675c09d91f3b550",
+      "parts": [
+        [
+          "Short slender dark ashwood handle",
+          "Surveyor leather haft",
+          "wood",
+          [
+            7.49,
+            2.4,
+            7.43
+          ],
+          [
+            8.51,
+            10.22,
+            8.57
+          ],
+          0,
+          [
+            8.0,
+            6.3100000000000005,
+            8.0
+          ]
+        ],
+        [
+          "Wrapped brown grip section",
+          "Surveyor leather haft",
+          "hide",
+          [
+            7.23,
+            3.08,
+            7.15
+          ],
+          [
+            8.77,
+            6.85,
+            8.85
+          ],
+          0,
+          [
+            8.0,
+            4.965,
+            8.0
+          ]
+        ],
+        [
+          "Small bronze wrap collar",
+          "Surveyor leather haft",
+          "bronze",
+          [
+            7.07,
+            6.62,
+            7.06
+          ],
+          [
+            8.93,
+            7.19,
+            8.94
+          ],
+          0,
+          [
+            8.0,
+            6.905,
+            8.0
+          ]
+        ],
+        [
+          "Long visible surveyor rivet",
+          "Surveyor leather haft",
+          "bronze",
+          [
+            7.77,
+            7.35,
+            7.21
+          ],
+          [
+            8.15,
+            9.17,
+            7.58
+          ],
+          0,
+          [
+            7.96,
+            8.26,
+            7.395
+          ]
+        ],
+        [
+          "Dark narrow upper shaft socket",
+          "Asymmetric short hook",
+          "iron",
+          [
+            6.96,
+            9.38,
+            6.96
+          ],
+          [
+            9.04,
+            10.45,
+            9.04
+          ],
+          0,
+          [
+            8.0,
+            9.915,
+            8.0
+          ]
+        ],
+        [
+          "Short broad hook lower root",
+          "Asymmetric short hook",
+          "iron",
+          [
+            6.176470147646386,
+            9.875,
+            7.15
+          ],
+          [
+            8.223529852353614,
+            10.875,
+            8.85
+          ],
+          -22.5,
+          [
+            7.2,
+            10.375,
+            8.0
+          ]
+        ],
+        [
+          "Hook outward curved rising segment",
+          "Asymmetric short hook",
+          "iron",
+          [
+            5.4399999999999995,
+            10.400822151001586,
+            7.24
+          ],
+          [
+            6.35,
+            12.109177848998412,
+            8.76
+          ],
+          45.0,
+          [
+            5.895,
+            11.254999999999999,
+            8.0
+          ]
+        ],
+        [
+          "Hook high rounded outer elbow",
+          "Asymmetric short hook",
+          "iron",
+          [
+            4.965,
+            11.62,
+            7.3
+          ],
+          [
+            5.8149999999999995,
+            13.200000000000001,
+            8.7
+          ],
+          0.0,
+          [
+            5.39,
+            12.41,
+            8.0
+          ]
+        ],
+        [
+          "Hook broad high return shoulder",
+          "Asymmetric short hook",
+          "iron",
+          [
+            5.6049999999999995,
+            12.66318759132868,
+            7.34
+          ],
+          [
+            6.415,
+            14.696812408671319,
+            8.66
+          ],
+          -45.0,
+          [
+            6.01,
+            13.68,
+            8.0
+          ]
+        ],
+        [
+          "Hook short return inward arm",
+          "Asymmetric short hook",
+          "iron",
+          [
+            6.49,
+            13.940000000000001,
+            7.41
+          ],
+          [
+            8.360000000000001,
+            14.66,
+            8.59
+          ],
+          0.0,
+          [
+            7.425000000000001,
+            14.3,
+            8.0
+          ]
+        ],
+        [
+          "Hook blunt small inward point",
+          "Asymmetric short hook",
+          "edge",
+          [
+            8.265,
+            13.375380592228746,
+            7.52
+          ],
+          [
+            8.825,
+            14.574619407771257,
+            8.48
+          ],
+          45.0,
+          [
+            8.545,
+            13.975000000000001,
+            8.0
+          ]
+        ],
+        [
+          "Small dark hook cheek seam",
+          "Asymmetric short hook",
+          "edge",
+          [
+            5.2,
+            12.53,
+            7.13
+          ],
+          [
+            5.61,
+            13.1,
+            7.55
+          ],
+          0,
+          [
+            5.405,
+            12.815,
+            7.34
+          ]
+        ],
+        [
+          "Long rivet socket head",
+          "Asymmetric short hook",
+          "bronze",
+          [
+            7.66,
+            9.6,
+            6.81
+          ],
+          [
+            8.22,
+            10.16,
+            7.23
+          ],
+          0,
+          [
+            7.94,
+            9.879999999999999,
+            7.02
+          ]
+        ],
+        [
+          "Dark dense counterweight core",
+          "Black figurative counterweight",
+          "stone",
+          [
+            6.43,
+            1.11,
+            6.52
+          ],
+          [
+            9.57,
+            3.4,
+            9.48
+          ],
+          0,
+          [
+            8.0,
+            2.255,
+            8.0
+          ]
+        ],
+        [
+          "Dark irregular left weight shoulder",
+          "Black figurative counterweight",
+          "stone",
+          [
+            6.06,
+            1.75,
+            6.86
+          ],
+          [
+            6.94,
+            2.98,
+            9.18
+          ],
+          22.5,
+          [
+            6.5,
+            2.36,
+            8
+          ]
+        ],
+        [
+          "Dark irregular right weight shoulder",
+          "Black figurative counterweight",
+          "stone",
+          [
+            9.1,
+            1.6,
+            6.88
+          ],
+          [
+            9.95,
+            2.83,
+            9.16
+          ],
+          -22.5,
+          [
+            9.53,
+            2.2,
+            8
+          ]
+        ],
+        [
+          "Dark tapered weight heel",
+          "Black figurative counterweight",
+          "stone",
+          [
+            6.94,
+            0.65,
+            6.91
+          ],
+          [
+            9.06,
+            1.36,
+            9.09
+          ],
+          0,
+          [
+            8.0,
+            1.0050000000000001,
+            8.0
+          ]
+        ],
+        [
+          "Copper weight tether collar",
+          "Black figurative counterweight",
+          "bronze",
+          [
+            7.19,
+            3.12,
+            7.16
+          ],
+          [
+            8.81,
+            3.62,
+            8.84
+          ],
+          0,
+          [
+            8.0,
+            3.37,
+            8.0
+          ]
+        ]
+      ],
+      "materials": {
+        "wood": [
+          "#48382f",
+          "#6c4c39",
+          "#88664b",
+          "#b48a63",
+          "#d0ac80"
+        ],
+        "hide": [
+          "#413031",
+          "#63473e",
+          "#8b6353",
+          "#aa836b",
+          "#c6ad90"
+        ],
+        "bronze": [
+          "#614738",
+          "#8e694a",
+          "#bb925e",
+          "#d6b27b",
+          "#efd2a2"
+        ],
+        "iron": [
+          "#35434c",
+          "#516470",
+          "#758b93",
+          "#96a7aa",
+          "#c2c9c5"
+        ],
+        "edge": [
+          "#71848a",
+          "#96a8ad",
+          "#bdc7c5",
+          "#d7ddce",
+          "#eff1df"
+        ],
+        "stone": [
+          "#292b30",
+          "#3d4249",
+          "#565c62",
+          "#74787a",
+          "#a0a3a0"
+        ]
+      },
+      "reason": "Short asymmetrical squared surveyor hook, visibly open cavity and blunt return, long copper rivet and distinct dark faceted figurative lead counterweight at heel; not a generic hoe or walking cane.",
+      "apertures": [
+        [
+          6.8,
+          12.2,
+          8
+        ],
+        [
+          7.6,
+          12.4,
+          8
+        ],
+        [
+          7.9,
+          13.0,
+          8
+        ]
+      ],
+      "pair": false,
+      "display": {
+        "gui": [
+          [
+            10,
+            12,
+            -32
+          ],
+          [
+            0.05,
+            0.08,
+            0
+          ],
+          1.05
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -64
+          ],
+          [
+            0,
+            2.05,
+            0
+          ],
+          0.55
+        ],
+        "fixed": [
+          [
+            -5,
+            161,
+            8
+          ],
+          [
+            0,
+            0.04,
+            0
+          ],
+          0.98
+        ],
+        "firstperson_righthand": [
+          [
+            15,
+            23,
+            -15
+          ],
+          [
+            0.63,
+            0.98,
+            0.12
+          ],
+          0.93
+        ],
+        "firstperson_lefthand": [
+          [
+            15,
+            -23,
+            15
+          ],
+          [
+            -0.63,
+            0.98,
+            0.12
+          ],
+          0.93
+        ],
+        "thirdperson_righthand": [
+          [
+            9,
+            14,
+            -10
+          ],
+          [
+            0.25,
+            1.69,
+            0
+          ],
+          0.79
+        ],
+        "thirdperson_lefthand": [
+          [
+            9,
+            -14,
+            10
+          ],
+          [
+            -0.25,
+            1.69,
+            0
+          ],
+          0.79
+        ]
+      },
+      "icon32": {
+        "palette": {
+          "o": "#303039",
+          "d": "#494039",
+          "w": "#79573d",
+          "h": "#a77e52",
+          "b": "#cba26e",
+          "i": "#edd4a2",
+          "k": "#3d514a",
+          "s": "#628274",
+          "a": "#8fac96",
+          "f": "#d4e0c9",
+          "j": "#506675",
+          "r": "#7898ab",
+          "m": "#afc5ce",
+          "z": "#eef4e7",
+          "n": "#2f3744",
+          "q": "#51675d",
+          "v": "#6b935d",
+          "g": "#a1c37d",
+          "l": "#d2dfac",
+          "c": "#a49b7c",
+          "e": "#e4d8b9",
+          "t": "#64636e",
+          "p": "#9e9b8e"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          ".................ooooo..........",
+          "................ojjjjmm.........",
+          "..............oommmmmmmmo.......",
+          ".............oommmoooommmo......",
+          ".............ommm.....ommm......",
+          "............ommm.......jmmo.....",
+          "............ojmo.......ojmm.....",
+          ".............ojo.......ojjo.....",
+          ".............ojo......ojzjo.....",
+          ".............ojjooo...oojo......",
+          "..............oojjooo...o.......",
+          "..............oorjjjj...........",
+          ".............oowwbrjjo..........",
+          "............oowwbojjjo..........",
+          "...........oowwbwwjo............",
+          "..........oowwbwwwo.............",
+          ".........oowwhwwwo..............",
+          "........ooowhbwwo...............",
+          "........oowhbbbo................",
+          "....oooonwhwwbbb................",
+          "....ooonwhwwwwb.................",
+          "...oonnpptwww...................",
+          "...ontpttttwo...................",
+          "..oontttttnno...................",
+          "..onttttttnno...................",
+          "...nnntnnnoo....................",
+          "...onnnnnoo.....................",
+          "...oonoooo......................",
+          "......o.........................",
+          "................................"
+        ]
+      }
+    }
+  ]
+}

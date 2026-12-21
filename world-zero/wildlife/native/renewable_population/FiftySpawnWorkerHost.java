@@ -17,5 +17,6 @@ public final class FiftySpawnWorkerHost implements FiftyManagedSpawnHost.Host {
  @Override public boolean durablePrepared(MinecraftServer s,class_3218 w,FiftyManagedSpawnHost.Prepared p,long t){return worker.durablePrepared(p);}
  @Override public void observedBound(FiftyManagedSpawnHost.Bound b){if(!worker.submitBound(b))throw new IllegalStateException("bounded native B queue refused");}
  @Override public boolean durableBound(MinecraftServer s,class_3218 w,FiftyManagedSpawnHost.Bound b,long t){if(!worker.durableBound(b))return false;worker.forget(b);worker.forget(b.prepared());return true;}
+ @Override public boolean durablePriorRetired(MinecraftServer s,class_3218 w,FiftyManagedSpawnHost.Bound b,long t){return authority.durablePriorRetired(s,w,b,t);}
  @Override public void uncertain(FiftyManagedSpawnHost.Prepared p){worker.forget(p);authority.uncertain(p);}
 }

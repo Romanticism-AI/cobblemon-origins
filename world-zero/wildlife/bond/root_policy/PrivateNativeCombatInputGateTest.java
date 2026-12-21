@@ -43,6 +43,9 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.DRAGON_CLAW.windup!=5||Skill.ROCK_FURROW.windup!=7||Skill.NOTCHED_CLEAVE.windup!=11||Skill.DRAGON_CLAW.role!=Role.WARRIOR||Skill.ROCK_FURROW.role!=Role.WARRIOR||Skill.NOTCHED_CLEAVE.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.WEEDLE_POISON_STING.windup!=3||Skill.VENOM_SILK_SLASH.windup!=4||Skill.SPLIT_DOSE.windup!=5||Skill.PINPOINT_VENOM.windup!=7||Skill.WEEDLE_POISON_STING.role!=Role.ROGUE||Skill.VENOM_SILK_SLASH.role!=Role.ROGUE||Skill.SPLIT_DOSE.role!=Role.ROGUE||Skill.PINPOINT_VENOM.role!=Role.ROGUE)throw new AssertionError();
+        if(Skill.GUARDIAN_RAZOR_LEAF.windup!=4||Skill.GUARDIAN_RAZOR_LEAF.role!=Role.GUARDIAN_RESERVED)throw new AssertionError();
         if(Skill.TWIN_TAIL_CUT.windup!=7||Skill.TWIN_TAIL_CUT.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.SCREE_PECK.windup!=4||Skill.FEATHER_WAKE.windup!=5||Skill.TALON_HALT.windup!=2||Skill.TERRITORY_SWEEP.windup!=8||Skill.RECLAIM_SHOT.windup!=9||Skill.SCREE_PECK.role!=Role.HUNTER||Skill.FEATHER_WAKE.role!=Role.HUNTER||Skill.TALON_HALT.role!=Role.HUNTER||Skill.TERRITORY_SWEEP.role!=Role.HUNTER||Skill.RECLAIM_SHOT.role!=Role.HUNTER)throw new AssertionError();
         if(Skill.PSYSHOCK.windup!=5||Skill.CELL_SPLIT.windup!=6||Skill.VISCOUS_LENS.windup!=4||Skill.PRESSURE_COLLAPSE.windup!=9||Skill.PSYSHOCK.role!=Role.MAGE||Skill.CELL_SPLIT.role!=Role.MAGE||Skill.VISCOUS_LENS.role!=Role.MAGE||Skill.PRESSURE_COLLAPSE.role!=Role.MAGE)throw new AssertionError();

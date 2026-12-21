@@ -1,0 +1,21 @@
+{
+  "schema": "origins/fifty-drop-native-grant-off/1",
+  "inputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d"
+  },
+  "nativeDerived": "11254ce008671c83a81a9c90c45e1ba27a05c4e2530bc558f294d525fbee1cd4",
+  "source": {
+    "FiftyDropGrantReceipt.java": "05b6ad443ebb74d9479e63f33771ec540c8b00a7820b9c9d2dedc2db96d56a76",
+    "FiftyDropGrantTest.java": "a82c8f729a6b35183d242dcf2c4a643a19fe0dc3f2b57ae3e0d4af9389fdefd2",
+    "FiftyDropGrantWriter.java": "18cea9aeec0f73cd9bb86d8e32927330ff536a2ca5dfb3c40277469d971a7905"
+  },
+  "index": "8efbd27786c9f0100bb41f5ef56f0d82a4db04ca7287cacc556658b1ea5acc30",
+  "test": "[14:27:44] [main/INFO]: [STDOUT]: wirePrefix=ORIGINS/FIFTY-DROP-GRANT/1|cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e|591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a|8b2f669ed24847a8bbca32e5d37cd5e191d4d395d93bd3f30924416450839873|1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296|00000000000000000000000000000004|00000000000000000000000000000002|c58bc2a284c0ff59d985a9fe569efc9deecce0662241624d580c07af90ac7fd5|d048de9bce2d724d767e255b1668e404421defd0532612a6eee396e36c8e2725|00bdd7428fa96637da76f5cccc03d4d59b651d6525abca7db6ed9b7e731540d3|00000000000000000000000000000001|00000000000000000000000000000003|frostpine-hollow/bed-01|1|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|1a12f4df7184addc9c548afe416db82bfe2f0c15fce3fee26dc2ac8dc3e515bf|origins:drop_shared_glacial_shard:4:63:64|1b839a50e922c05e5da8122f57900026995b0355310220cc54bd9693d82fbbbe|1e00ad5e5cc6d18e9b9771f3d57644b576e7c4bb2ecb77f0957fd76e68d55bb5|0|0\n[14:27:44] [main/INFO]: [STDOUT]: PASS 11 exact stage33 full 41-slot grant projection, same-file native marker, off-thread readback and disabled writer refusal",
+  "nativeEffect": false,
+  "serverStarted": false,
+  "hostRegistered": false,
+  "inventoryGranted": false
+}

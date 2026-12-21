@@ -159,3 +159,42 @@ class FiftyPopulation(RenewablePopulation):
             self._stable();current=self.db.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0]
             require(now==max(current,saved_tick),'save ack processing must equal authenticated watermark')
             return super().confirm_saved_absence(slot,generation,entity,pokemon,now,saved_tick,opaque)
+
+    def bound_original_witness(self,expected,opaque,serial):
+        """Independent read-only actual durable B and exact currently BOUND row.
+        Native receipt is authenticated and same insertion generation/aliases.
+        A pending P or unrelated UUID cannot authorize battle."""
+        try:
+            e=dict(expected)
+            if set(e)!={'slot','generation','entity','pokemon','now','family','species','realm','level','region','witness','event_tick'}:return None
+            ack=self.authority.review('EXACT_NATIVE_ADD_AND_LOAD',self.scope,e,opaque)
+            if ack is None or ack.serial!=serial:return None
+            with self._lock:
+                self._stable();self.db.execute('BEGIN')
+                try:
+                    r=self._slot(self.db,e['slot']);self._exact(r,e['generation'],UUID(hex=e['entity']),UUID(hex=e['pokemon']))
+                    if r['state']!='BOUND' or r['spawn_tick']!=e['event_tick'] or dict(e)!=self._context(r,e['now'],event_tick=e['event_tick']):return None
+                    g=self.db.execute('SELECT entity,pokemon,planned_tick,phase,insert_serial FROM generations WHERE slot=? AND generation=?',(e['slot'],e['generation'])).fetchone()
+                    if g is None or tuple(g)!=(e['entity'],e['pokemon'],e['event_tick'],'BOUND',serial):return None
+                    a={row[0] for row in self.db.execute('SELECT alias FROM aliases WHERE slot=? AND generation=?',(e['slot'],e['generation']))}
+                    if a!={e['entity'],e['pokemon']}:return None
+                    p=self.db.execute('SELECT kind,context FROM proofs WHERE serial=?',(serial,)).fetchone()
+                    if p is None or tuple(p)!=('EXACT_NATIVE_ADD_AND_LOAD',ack.context):return None
+                    return dict(slot=e['slot'],generation=e['generation'],entity=e['entity'],pokemon=e['pokemon'],boundSerial=serial)
+                finally:self.db.execute('ROLLBACK')
+        except (ValueError,TypeError,KeyError,RuntimeError):return None
+
+    def retired_original_witness(self,slot,generation,entity,pokemon,bound_serial):
+        """Read-only historical exact native B→PvW→actual saved absence.
+        The retained native object may be forgotten only after this proof and
+        independent actual loaded alias absence in the native host."""
+        try:
+            e,p=_uuid(entity),_uuid(pokemon)
+            with self._lock:
+                self._stable()
+                r=self.db.execute('SELECT phase,entity,pokemon,insert_serial,terminal_kind,terminal_tick,terminal_serial,retire_serial,retire_saved_tick,retired_tick FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+                if r is None or tuple(r)[:5]!=('RETIRED',e,p,bound_serial,'NATIVE_PVW_DEFEAT') or not r[5]<r[8]<=r[9]:return None
+                rows=dict(self.db.execute('SELECT serial,kind FROM proofs WHERE serial IN (?,?,?)',(bound_serial,r[6],r[7])))
+                if rows!={bound_serial:'EXACT_NATIVE_ADD_AND_LOAD',r[6]:'EXACT_NATIVE_TERMINAL',r[7]:'NATIVE_TERMINAL_SAVE_ABSENCE'}:return None
+                return dict(slot=slot,generation=generation,entity=e,pokemon=p,boundSerial=bound_serial,retireSerial=r[7],savedTick=r[8])
+        except (ValueError,TypeError,KeyError,RuntimeError):return None
