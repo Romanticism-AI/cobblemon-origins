@@ -121,6 +121,7 @@ final class GuardianReedglassSoloRoster {
         Path manifest,byte[] key,String independentPin,byte[] raw,String mac){
         try{
             if(!explicit||world==null||trust==null||room==null||key==null||independentPin==null||trust.installationKeyPin().equals(independentPin)||
+                (room instanceof GuardianReedglassSoloSeatAuthority seat&&seat.keyPin().equals(independentPin))||
                 !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentPin)||
                 !Files.isRegularFile(manifest,LinkOption.NOFOLLOW_LINKS)||Files.size(manifest)>65_536)return Optional.empty();
             var permit=verifyPermit(key,raw,mac,Instant.now());
@@ -132,10 +133,12 @@ final class GuardianReedglassSoloRoster {
         Path manifest,byte[] key,String independentPin,byte[] raw,String mac){
         try{
             if(!explicit||world==null||trust==null||room==null||key==null||independentPin==null||trust.installationKeyPin().equals(independentPin)||
+                (room instanceof GuardianReedglassSoloSeatAuthority seat&&seat.keyPin().equals(independentPin))||
                 !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentPin)||
                 !Files.isRegularFile(manifest,LinkOption.NOFOLLOW_LINKS)||Files.size(manifest)>65_536)return Optional.empty();
             var permit=verifyLatePermit(key,raw,mac,trust.stage(),Instant.now());
             if(permit==null||permit.reviewKeyPin().equals(independentPin)||permit.reviewKeyPin().equals(trust.installationKeyPin())||
+                (room instanceof GuardianReedglassSoloSeatAuthority seat&&permit.reviewKeyPin().equals(seat.keyPin()))||
                 !trust.installed(world,permit.deployment(),GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope))return Optional.empty();
             return Optional.of(new GuardianReedglassSoloRoster(world,trust,room,reviewLate(Files.readAllBytes(manifest)),permit,independentPin));
         }catch(IOException|NoSuchAlgorithmException|RuntimeException|LinkageError denied){return Optional.empty();}
@@ -143,7 +146,7 @@ final class GuardianReedglassSoloRoster {
     private GuardianMultiArena.Scope worldScope(){
         return permit.stage()==null?WORLD_SCOPE:GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope;
     }
-    boolean acceptsReviewKey(String exact){return exact!=null&&(permit.stage()==null||exact.equals(permit.reviewKeyPin()));}
+    boolean acceptsReviewKey(String exact){return exact!=null&&(!(room instanceof GuardianReedglassSoloSeatAuthority seat)||!exact.equals(seat.keyPin()))&&(permit.stage()==null||exact.equals(permit.reviewKeyPin()));}
     private String block(Cell c){
         var chunk=world.method_14178().method_21730(c.x()>>4,c.z()>>4);
         if(chunk==null)return null;
@@ -232,7 +235,7 @@ final class GuardianReedglassSoloRoster {
     }
     boolean scenarioKeyDistinct(LimitedScenarioPlan p,String pin){
         return p!=null&&p==scenarioPlan&&pin!=null&&!pin.equals(approvalKeyPin)&&!pin.equals(trust.installationKeyPin())&&
-            !pin.equals(p.affordance().approvalKeyPin())&&(permit.reviewKeyPin()==null||!pin.equals(permit.reviewKeyPin()));
+            !pin.equals(p.affordance().approvalKeyPin())&&(!(room instanceof GuardianReedglassSoloSeatAuthority seat)||!pin.equals(seat.keyPin()))&&(permit.reviewKeyPin()==null||!pin.equals(permit.reviewKeyPin()));
     }
     class_3218 world(){return world;}
     String approvalKeyPin(){return approvalKeyPin;}

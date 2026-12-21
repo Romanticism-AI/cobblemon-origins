@@ -24,6 +24,8 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
     private AutoCloseable subscription;
     private boolean closed,attempted,pending,seenStart;
     private UUID battle;
+    private GuardianSoloDamageEvidence damage;
+    private long dispatchEpoch=-1,dispatchTick=-1;
     private GuardianReedglassSoloDispatch(GuardianReedglassSoloRoster roster,GuardianReedglassSoloRoster.Prepared plan,Path root,byte[] key){
         this.roster=roster;p=plan;this.root=root;this.key=key.clone();
     }
@@ -72,22 +74,25 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
         try{
             var k=p.permit();
             var domain=k.stage()==null?"ORIGINS-REEDGLASS-SOLO-DISPATCH-1":"ORIGINS-REEDGLASS-SOLO-LATE-STAGE-DISPATCH-1";
+            dispatchEpoch=Instant.now().getEpochSecond();dispatchTick=roster.world().method_8510();
+            if(dispatchEpoch<=0||dispatchTick<0||dispatchEpoch>=k.expires().getEpochSecond())return Result.REFUSED;
             var claim=signed(String.join("\n",domain,k.deployment().toString(),k.run(),
                 k.map(),k.manifest()+stageSuffix(k),k.player().toString(),k.lead().toString(),
-                k.guardianEntity().toString(),k.guardian().toString(),Long.toString(k.expires().getEpochSecond())));
+                k.guardianEntity().toString(),k.guardian().toString(),Long.toString(k.expires().getEpochSecond()),Long.toString(dispatchEpoch),Long.toString(dispatchTick)));
             if(!fresh(root,k.run(),".dispatch",claim)||!roster.stillReady(p))return Result.REFUSED;
             pending=true;called=true;
             var result=BattleRegistry.startBattle(p.format(),p.human(),p.wild(),true);
             if(result instanceof SuccessfulBattleStart ok){
                 var b=ok.getBattle();
                 if(seenStart&&BattleRegistry.getBattle(b.getBattleId())==b&&b.getFormat()==p.format()&&b.getSide1()==p.human()&&b.getSide2()==p.wild()){
-                    battle=b.getBattleId();return Result.STARTED_REVIEW_CANDIDATE;
+                    battle=b.getBattleId();damage=GuardianSoloDamageEvidence.attach(b,p.human(),p.wild());
+                    return damage==null?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.STARTED_REVIEW_CANDIDATE;
                 }
                 return Result.HOLD_NATIVE_MAY_HAVE_STARTED;
             }
             return seenStart?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.CANCELLED;
         }catch(IOException|RuntimeException|LinkageError denied){return called?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.REFUSED;}
-        finally{pending=false;}
+        finally{pending=false;if(battle==null||damage==null)close();}
     }
     private GuardianEvidence.Authority policy(){
         return new GuardianEvidence.Authority(){
@@ -114,8 +119,12 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
         };
     }
     private void review(GuardianEvidence.NativeVictoryObservation v){
-        if(closed||battle==null||v==null||!battle.equals(v.battle())||!p.binding().equals(v.binding())||v.world()!=roster.world()||
-            !roster.terminalCurrent(p)||!v.proof().actor().equals(p.permit().player())||
+        if(closed||battle==null||v==null||!battle.equals(v.battle()))return;
+        try{
+        if(damage==null||damage.total()<=0||!p.binding().equals(v.binding())||v.world()!=roster.world()||
+            !roster.terminalCurrent(p)||dispatchEpoch<=0||dispatchTick<0||v.worldTick()<dispatchTick||
+            v.proof().observedAt().getEpochSecond()<dispatchEpoch||v.proof().observedAt().getEpochSecond()>=p.permit().expires().getEpochSecond()||
+            !v.proof().actor().equals(p.permit().player())||
             !v.proof().participants().equals(p.binding().enrolled()))return;
         var seat=v.seats().get(p.permit().player());
         if(seat==null||seat.nativePlayer()!=p.player()||seat.connection()!=p.session())return;
@@ -123,12 +132,14 @@ final class GuardianReedglassSoloDispatch implements AutoCloseable {
         var data=signed(String.join("\n",domain,k.deployment().toString(),k.run(),
             k.map(),k.manifest()+stageSuffix(k),battle.toString(),k.player().toString(),
             p.permit().lead().toString(),p.permit().guardianEntity().toString(),p.permit().guardian().toString(),
-            Long.toString(v.worldTick()),Long.toString(v.proof().observedAt().getEpochSecond()),"review-only-no-reward"));
+            Long.toString(v.worldTick()),Long.toString(v.proof().observedAt().getEpochSecond()),Integer.toString(damage.total()),"review-only-no-reward"));
         try{fresh(root,p.permit().run(),".review",data);}
         catch(IOException|RuntimeException denied){/* no retry or gameplay grant */}
+        }finally{close();}
     }
     @Override public void close(){
-        closed=true;
+        if(closed)return;closed=true;
+        if(damage!=null)damage.close();
         if(subscription!=null)try{subscription.close();}catch(Exception ignored){}
         Arrays.fill(key,(byte)0);
     }

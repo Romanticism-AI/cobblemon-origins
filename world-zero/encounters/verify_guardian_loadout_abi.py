@@ -198,6 +198,8 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
                         str(native/'GuardianReedglassSoloRoster.java'),str(native/'GuardianReedglassSoloDispatch.java'),str(native/'GuardianReedglassSoloRosterTest.java'),
                         str(native/'GuardianReedglassLimitedScenarioDispatch.java'),str(native/'GuardianReedglassLimitedScenarioDispatchTest.java'),
+                        str(native/'GuardianReedglassSoloSeatAuthority.java'),str(native/'GuardianReedglassSoloSeatAuthorityTest.java'),
+                        str(native/'GuardianSoloDamageEvidence.java'),str(native/'GuardianSoloDamageEvidenceTest.java'),
                         str(native/'GuardianReedglassLateScopeTest.java'),
                         str(native/'GuardianMagikarpScenarioAffordance.java'),str(native/'GuardianMagikarpScenarioAffordanceTest.java'),
                         str(native/'GuardianLimitedRootScenarioAffordance.java'),str(native/'GuardianLimitedRootScenarioAffordanceTest.java'),
@@ -261,6 +263,12 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             'origins.nativeproof.GuardianReedglassLimitedScenarioDispatchTest'],text=True,timeout=10)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassSoloSeatAuthorityTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianSoloDamageEvidenceTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianEvidenceTest'],text=True,timeout=10)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
@@ -318,6 +326,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(source/'test_31db_stage_packset_installation.py')],check=True,timeout=40)
         subprocess.run([sys.executable,str(native/'test_late_guardian_stage_review_reader.py')],check=True,timeout=15)
         subprocess.run([sys.executable,str(native/'test_limited_solo_review_reader.py')],check=True,timeout=15)
+        subprocess.run([sys.executable,str(native/'test_reedglass_solo_fixture_promotion.py')],check=True,timeout=15)
         late_args=[str(source/'31db-stage31-packset-preflight.json'),str(source/'31db-stage32-packset-preflight.json')]
         archives=[os.getenv('ORIGINS_LATE_STAGE31'),os.getenv('ORIGINS_LATE_STAGE32')]
         if all(archives):late_args+=archives

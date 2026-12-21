@@ -16,6 +16,16 @@ public final class GuardianEvidenceTest {
     if (!same) throw new AssertionError(name);
   }
   public static void main(String[] argv) {
+    // Actual pinned native observable takes a snapshot while emitting.
+    // Self-unsubscribe must not skip another listener or repeat on later events.
+    var signal=new com.cobblemon.mod.common.api.reactive.SimpleObservable<String>();
+    var token=new java.util.concurrent.atomic.AtomicReference<com.cobblemon.mod.common.api.reactive.ObservableSubscription<String>>();
+    var one=new java.util.concurrent.atomic.AtomicInteger();
+    var two=new java.util.concurrent.atomic.AtomicInteger();
+    token.set(signal.subscribe((java.util.function.Consumer<String>)x->{one.incrementAndGet();signal.unsubscribe(token.get());}));
+    signal.subscribe((java.util.function.Consumer<String>)x->two.incrementAndGet());
+    signal.emit("first");signal.emit("second");
+    expect(one.get()==1&&two.get()==2,"native listener self-close preserves peer delivery");
     Instant now = Instant.parse("2026-12-17T00:00:00Z");
     var r = new Binding("stillwing-guardian", "minecraft:overworld",u(11),u(12),
                         Set.of(u(1),u(2)),now.plusSeconds(60));

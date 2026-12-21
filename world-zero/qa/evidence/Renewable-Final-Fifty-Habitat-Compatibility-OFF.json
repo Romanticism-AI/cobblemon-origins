@@ -1,0 +1,1934 @@
+{
+  "archive": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "previous": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "physicalBeds": 50,
+  "completeInsertionEnvelopes": 50,
+  "rawProtectedCells": 14186,
+  "starterAndOld": 26,
+  "midLate": 24,
+  "exactRetreatFootPlants": [
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1660,
+        101,
+        -1538
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1660,
+        101,
+        -1537
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1659,
+        102,
+        -1535
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1656,
+        102,
+        -1535
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1654,
+        102,
+        -1535
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1654,
+        103,
+        -1540
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1654,
+        103,
+        -1539
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1653,
+        102,
+        -1541
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-togepi",
+      [
+        -1651,
+        102,
+        -1541
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-snom",
+      [
+        -1683,
+        102,
+        -1512
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "hangingwater-rimewood-snom",
+      [
+        -1683,
+        102,
+        -1511
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1970,
+        95,
+        950
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1972,
+        95,
+        951
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1975,
+        95,
+        951
+      ],
+      "minecraft:short_grass"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1976,
+        93,
+        954
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1976,
+        94,
+        953
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1976,
+        96,
+        948
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1976,
+        96,
+        949
+      ],
+      "minecraft:fern"
+    ],
+    [
+      "gale-reed-commons-oddish",
+      [
+        1979,
+        95,
+        948
+      ],
+      "minecraft:short_grass"
+    ],
+    [
+      "gale-reed-commons-mareep",
+      [
+        1947,
+        96,
+        976
+      ],
+      "minecraft:short_grass"
+    ],
+    [
+      "galespine-high-pasture-shinx",
+      [
+        2269,
+        147,
+        -601
+      ],
+      "minecraft:short_grass"
+    ],
+    [
+      "galespine-high-pasture-shinx",
+      [
+        2269,
+        147,
+        -600
+      ],
+      "minecraft:short_grass"
+    ]
+  ],
+  "rows": [
+    {
+      "site": "rushwater-flats",
+      "family": "F059",
+      "species": "cobblemon:spearow",
+      "realm": "Zapdos",
+      "level": 2,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        933,
+        70,
+        569
+      ],
+      "observer": [
+        925,
+        70,
+        571
+      ],
+      "nativeRegion": "region/r.1.1.mca",
+      "uniqueCells": 196,
+      "cellWitness": "1be418aee413e625d89a6d99b915c644ddd5164cd9c5cbb16e537460f98d26c0",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [
+        [
+          57,
+          35,
+          2
+        ],
+        [
+          58,
+          35,
+          2
+        ],
+        [
+          58,
+          36,
+          2
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318",
+      "regionSha": "26a499aaae3b1ce6c57b94ba361e35f96a53b2db492700d47d53b04f07ef1e9f",
+      "originalWitness": "4b97c74b7465d0909c605818e0bee207c81ec9dec6a2d33a4183f00649e476ff"
+    },
+    {
+      "site": "frostpine-hollow",
+      "family": "F028",
+      "species": "cobblemon:swinub",
+      "realm": "Articuno",
+      "level": 3,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1295,
+        105,
+        -447
+      ],
+      "observer": [
+        -1294,
+        105,
+        -455
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 40,
+      "cellWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [
+        [
+          -81,
+          -28,
+          5
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "originalWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6"
+    },
+    {
+      "site": "ember-scrape",
+      "family": "F078",
+      "species": "cobblemon:numel",
+      "realm": "Moltres",
+      "level": 2,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1009,
+        87,
+        630
+      ],
+      "observer": [
+        -1012,
+        86,
+        623
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 48,
+      "cellWitness": "a8fa9f51ba50103885cbc1a45d5bddfa793791b3d9a47e5f2e316ed75da927f9",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "originalWitness": "a8fa9f51ba50103885cbc1a45d5bddfa793791b3d9a47e5f2e316ed75da927f9"
+    },
+    {
+      "site": "split-ice-wash",
+      "family": "F008",
+      "species": "cobblemon:bergmite",
+      "realm": "Articuno",
+      "level": 6,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1870,
+        116,
+        -1826
+      ],
+      "observer": [
+        -1864,
+        116,
+        -1828
+      ],
+      "nativeRegion": "region/r.-4.-4.mca",
+      "uniqueCells": 82,
+      "cellWitness": "2ce51ec736956fd445eb70b25d3e802ec47b2974c699eb812c9c5bf639258463",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c",
+      "regionSha": "68d986b7ad9aaeab53ca68b0c399c2eb049e05d6e762f4def4264a434db93b29",
+      "originalWitness": "2ce51ec736956fd445eb70b25d3e802ec47b2974c699eb812c9c5bf639258463"
+    },
+    {
+      "site": "reedlock-fen-floodgate",
+      "family": "F062",
+      "species": "cobblemon:weedle",
+      "realm": "Zapdos",
+      "level": 3,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        1247,
+        63,
+        478
+      ],
+      "observer": [
+        1241,
+        64,
+        474
+      ],
+      "nativeRegion": "region/r.2.0.mca",
+      "uniqueCells": 484,
+      "cellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+      "protectedChunks": 10,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf",
+      "regionSha": "082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf",
+      "originalWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d"
+    },
+    {
+      "site": "east-hollow-calcite",
+      "family": "F011",
+      "species": "cobblemon:cleffa",
+      "realm": "Articuno",
+      "level": 1,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1237,
+        106,
+        -448
+      ],
+      "observer": [
+        -1243,
+        105,
+        -448
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 5821,
+      "cellWitness": "3f23bb8e9fde21a1272e15862c14d19d6e860dec9c17c04eb62b49eb193d8571",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "originalWitness": "3f23bb8e9fde21a1272e15862c14d19d6e860dec9c17c04eb62b49eb193d8571"
+    },
+    {
+      "site": "frostpine-echo-ledge",
+      "family": "F010",
+      "species": "cobblemon:chingling",
+      "realm": "Articuno",
+      "level": 2,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1357,
+        111,
+        -384
+      ],
+      "observer": [
+        -1352,
+        110,
+        -384
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 60,
+      "cellWitness": "b438b0a3db22038618a1d201e8f2cde0b22e9c784bdfcf0e0e22e4712fecdfb1",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "originalWitness": "b438b0a3db22038618a1d201e8f2cde0b22e9c784bdfcf0e0e22e4712fecdfb1"
+    },
+    {
+      "site": "hangingwater-dry-receiver",
+      "family": "F013",
+      "species": "cobblemon:hoothoot",
+      "realm": "Articuno",
+      "level": 4,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1675,
+        102,
+        -1635
+      ],
+      "observer": [
+        -1669,
+        100,
+        -1624
+      ],
+      "nativeRegion": "region/r.-4.-4.mca",
+      "uniqueCells": 37,
+      "cellWitness": "a6941931bd7c652e5e7a98af535f0b36dc07a0ff47970beed442a08808a74850",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c",
+      "regionSha": "68d986b7ad9aaeab53ca68b0c399c2eb049e05d6e762f4def4264a434db93b29",
+      "originalWitness": "a6941931bd7c652e5e7a98af535f0b36dc07a0ff47970beed442a08808a74850"
+    },
+    {
+      "site": "leegrass-moss-seam",
+      "family": "F004",
+      "species": "cobblemon:pidgey",
+      "realm": "Zapdos",
+      "level": 2,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        755,
+        72,
+        405
+      ],
+      "observer": [
+        749,
+        72,
+        403
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "uniqueCells": 73,
+      "cellWitness": "b4c874da92cc19f425796c30496c31dafc937dc31ea56e2be613480e3afb37c1",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37",
+      "regionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "originalWitness": "b4c874da92cc19f425796c30496c31dafc937dc31ea56e2be613480e3afb37c1"
+    },
+    {
+      "site": "splitweir-silt-verge",
+      "family": "F006",
+      "species": "cobblemon:rattata",
+      "realm": "Moltres",
+      "level": 1,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -837,
+        91,
+        687
+      ],
+      "observer": [
+        -843,
+        93,
+        685
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 54,
+      "cellWitness": "a452753f3b0314a001d0e747b1681a59ef2ee1b3e30f6029821845ffdffe3269",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [
+        [
+          -52,
+          42,
+          2772
+        ],
+        [
+          -52,
+          43,
+          1890
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "originalWitness": "a452753f3b0314a001d0e747b1681a59ef2ee1b3e30f6029821845ffdffe3269"
+    },
+    {
+      "site": "quarry-warm-lee",
+      "family": "F065",
+      "species": "cobblemon:charmander",
+      "realm": "Moltres",
+      "level": 4,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -2004,
+        77,
+        1609
+      ],
+      "observer": [
+        -2009,
+        78,
+        1605
+      ],
+      "nativeRegion": "region/r.-4.3.mca",
+      "uniqueCells": 70,
+      "cellWitness": "64e01c04c5120c0c0e805e05c4bd36ba4c741e13ebfdac8dabc0847cb1683dec",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [
+        [
+          -126,
+          101,
+          2711
+        ],
+        [
+          -125,
+          101,
+          3832
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "21957604daba490af02eaea63c271bb9684c59eabd483db002ad73eb0c91c99f",
+      "regionSha": "e60bbc98f23cbe773f5aaf4ae149324401c6d6375cdac4901458b33796c1b35e",
+      "originalWitness": "8b8f0d2332028790fa3b26e516282d2218db8b7c411674c38288d98d469f305d"
+    },
+    {
+      "site": "kilnward-rise",
+      "family": "F064",
+      "species": "cobblemon:bagon",
+      "realm": "Moltres",
+      "level": 9,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -263,
+        172,
+        2137
+      ],
+      "observer": [
+        -269,
+        170,
+        2140
+      ],
+      "nativeRegion": "region/r.-1.4.mca",
+      "uniqueCells": 110,
+      "cellWitness": "15ab326e68bad0e5b5448cb305c894a4d07f5d17a16d8afe0a2efa21fb34198b",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "c7c19317583c6d77171584e471c1ca915406d463343e954da241c34ecd6344a3",
+      "regionSha": "c7c19317583c6d77171584e471c1ca915406d463343e954da241c34ecd6344a3",
+      "originalWitness": "ec08dc8b95b34f4906d31086b33a2fb055e7040cf19e496b6ca91671be51fc41"
+    },
+    {
+      "site": "whiteout-frozen-seep",
+      "family": "F030",
+      "species": "cobblemon:vanillite",
+      "realm": "Articuno",
+      "level": 8,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        -1480,
+        151,
+        -2299
+      ],
+      "observer": [
+        -1475,
+        152,
+        -2303
+      ],
+      "nativeRegion": "region/r.-3.-5.mca",
+      "uniqueCells": 117,
+      "cellWitness": "cec844d66d2e0b1a828a545f2cde733e145b237edd6d69a64c3574c51f4d9cfd",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "c71395733b7eb09b26cfec77f5db79b6eefa5a7ad75f16bc2eb4f0871b13d482",
+      "regionSha": "c71395733b7eb09b26cfec77f5db79b6eefa5a7ad75f16bc2eb4f0871b13d482",
+      "originalWitness": "8f004e84fce7c0b0f139dbbc5306c0fc0a09b60702c600ad42288464a5284eb2"
+    },
+    {
+      "site": "fulgar-training-terrace",
+      "family": "F046",
+      "species": "cobblemon:machop",
+      "realm": "Zapdos",
+      "level": 5,
+      "source": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+      "bed": [
+        2005,
+        81,
+        966
+      ],
+      "observer": [
+        2005,
+        81,
+        958
+      ],
+      "nativeRegion": "region/r.3.1.mca",
+      "uniqueCells": 203,
+      "cellWitness": "76e8825461d95052434a1dbf05f165f6da9353737b2c25ce2bfe76474a8f157a",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [
+        [
+          124,
+          59,
+          1491
+        ],
+        [
+          124,
+          60,
+          477
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "oldRegionSha": "ebd952809dd7d21babaee4966125c87aafdbadd6866abdc23480630ceaa6c28e",
+      "regionSha": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "originalWitness": "83210d2ee34337d3dfa8f8bced5188bdcf742385b3593024ac22ba0b221bece4"
+    },
+    {
+      "site": "frostwillow-run-geodude",
+      "family": "F001",
+      "species": "cobblemon:geodude",
+      "realm": "Articuno",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -1195,
+        110,
+        -443
+      ],
+      "observer": [
+        -1202,
+        110,
+        -443
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 117,
+      "cellWitness": "89b2aeb1551d59236d6a6964f1bee8bffb00569091a94b6062aceb6c5689261a",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "96b65be81edc608336a128b9e97c0b6b685054189855eaeb6b6443002209c2d9",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "frostwillow-run-igglybuff",
+      "family": "F002",
+      "species": "cobblemon:igglybuff",
+      "realm": "Articuno",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -1187,
+        111,
+        -420
+      ],
+      "observer": [
+        -1194,
+        111,
+        -420
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "bfa4b5db9101411f184dd682efa1001d8c980510f4c8913d5febd4cc6a35115f",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "96b65be81edc608336a128b9e97c0b6b685054189855eaeb6b6443002209c2d9",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "frostwillow-run-pidgey",
+      "family": "F004",
+      "species": "cobblemon:pidgey",
+      "realm": "Articuno",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -1163,
+        110,
+        -444
+      ],
+      "observer": [
+        -1170,
+        110,
+        -444
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "ccb69b96c56675a91e5187c144d2479124c98d539e133ef0491790ec618268cf",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "96b65be81edc608336a128b9e97c0b6b685054189855eaeb6b6443002209c2d9",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "frostwillow-run-rattata",
+      "family": "F006",
+      "species": "cobblemon:rattata",
+      "realm": "Articuno",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -1167,
+        108,
+        -419
+      ],
+      "observer": [
+        -1174,
+        108,
+        -419
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "f4d8bb97c0a7b11f61fe16ef2ba57225f3d77063a4337b1a8e6589d34258597b",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "96b65be81edc608336a128b9e97c0b6b685054189855eaeb6b6443002209c2d9",
+      "regionSha": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "emberthorn-wash-geodude",
+      "family": "F001",
+      "species": "cobblemon:geodude",
+      "realm": "Moltres",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -813,
+        91,
+        676
+      ],
+      "observer": [
+        -820,
+        91,
+        676
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "d554a74b47938d8774c0159aee3cac6774d141404ed9de8a1c634c6443613052",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "85cfcbff2529fe9da10443561ec3c2dbac8cf641b740d8b8b14a40774922b8f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "emberthorn-wash-igglybuff",
+      "family": "F002",
+      "species": "cobblemon:igglybuff",
+      "realm": "Moltres",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -805,
+        90,
+        698
+      ],
+      "observer": [
+        -812,
+        90,
+        698
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 148,
+      "cellWitness": "cd611d41a170847c35bb3e3105a4eea3550dd998fca58cf26ddc72ceed2d0338",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [
+        [
+          -50,
+          44,
+          240
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "85cfcbff2529fe9da10443561ec3c2dbac8cf641b740d8b8b14a40774922b8f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        18
+      ]
+    },
+    {
+      "site": "emberthorn-wash-pidgey",
+      "family": "F004",
+      "species": "cobblemon:pidgey",
+      "realm": "Moltres",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -780,
+        92,
+        678
+      ],
+      "observer": [
+        -787,
+        92,
+        678
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "575425cd5bc1dc48e0347ecd946a8be09231d5c298ab35fdb08df37b0386934e",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "85cfcbff2529fe9da10443561ec3c2dbac8cf641b740d8b8b14a40774922b8f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "emberthorn-wash-rattata",
+      "family": "F006",
+      "species": "cobblemon:rattata",
+      "realm": "Moltres",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        -786,
+        90,
+        697
+      ],
+      "observer": [
+        -793,
+        90,
+        697
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "uniqueCells": 118,
+      "cellWitness": "e410da2d6712e387a2a9867cb7692409cb3d172f6d5b230a3d9b6a74eac3f26b",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [
+        [
+          -50,
+          44,
+          240
+        ],
+        [
+          -49,
+          43,
+          165
+        ],
+        [
+          -49,
+          44,
+          "new-envelope-packet"
+        ]
+      ],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "85cfcbff2529fe9da10443561ec3c2dbac8cf641b740d8b8b14a40774922b8f7",
+      "regionSha": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "reedwind-meadows-geodude",
+      "family": "F001",
+      "species": "cobblemon:geodude",
+      "realm": "Zapdos",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        801,
+        74,
+        397
+      ],
+      "observer": [
+        794,
+        74,
+        397
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "uniqueCells": 160,
+      "cellWitness": "51d02c87594a9a5c21593be0f8c66a649068797eaa38a0557a29401bbe6ca572",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "regionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        21,
+        9
+      ]
+    },
+    {
+      "site": "reedwind-meadows-igglybuff",
+      "family": "F002",
+      "species": "cobblemon:igglybuff",
+      "realm": "Zapdos",
+      "level": 1,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        809,
+        74,
+        420
+      ],
+      "observer": [
+        802,
+        74,
+        420
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "uniqueCells": 118,
+      "cellWitness": "e0884b16aa2852589926758ae31b8c7b07b23c4fa8085cbc3e5283d4e4b5ac45",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "regionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "reedwind-meadows-pidgey",
+      "family": "F004",
+      "species": "cobblemon:pidgey",
+      "realm": "Zapdos",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        832,
+        75,
+        404
+      ],
+      "observer": [
+        825,
+        75,
+        404
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "uniqueCells": 118,
+      "cellWitness": "8acdc6742394b577d79fa651644018f5e7b39de29e1559a17248eac3c2f32350",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "regionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "reedwind-meadows-rattata",
+      "family": "F006",
+      "species": "cobblemon:rattata",
+      "realm": "Zapdos",
+      "level": 2,
+      "source": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af",
+      "bed": [
+        827,
+        74,
+        423
+      ],
+      "observer": [
+        820,
+        74,
+        423
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "uniqueCells": 118,
+      "cellWitness": "e323a7bbc14899e20b8cb92e90966ec1dd0cd87b058e39ea298d279f6083f901",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "sourceRegionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "regionSha": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "review": "user_approved_species_new_site_not_native_authority",
+      "dualDryRetreats": [
+        9,
+        9
+      ]
+    },
+    {
+      "site": "hangingwater-rimewood-abra",
+      "family": "F007",
+      "species": "cobblemon:abra",
+      "realm": "Articuno",
+      "level": 4,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1684,
+        99,
+        -1541
+      ],
+      "observer": [
+        -1684,
+        99,
+        -1549
+      ],
+      "nativeRegion": "region/r.-4.-4.mca",
+      "uniqueCells": 231,
+      "cellWitness": "88bcd74888b5318bf7e5eec7d84024c7bdd1d6ad472ae071e9bfff5bf4f26ed3",
+      "protectedChunks": 6,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "68d986b7ad9aaeab53ca68b0c399c2eb049e05d6e762f4def4264a434db93b29",
+      "tier": "mid",
+      "review": "user_approved",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "hangingwater-rimewood-togepi",
+      "family": "F029",
+      "species": "cobblemon:togepi",
+      "realm": "Articuno",
+      "level": 4,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1655,
+        101,
+        -1525
+      ],
+      "observer": [
+        -1655,
+        101,
+        -1533
+      ],
+      "nativeRegion": "region/r.-4.-3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "af58d2aca0497225d6c37326318331eab0e40d35b35d27c006656abeb4ee4fc3",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "04b6728310de84ceb90a4deacaf4ec47b7affc6270f14849b01e9b9220dca28d",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "hangingwater-rimewood-snom",
+      "family": "F023",
+      "species": "cobblemon:snom",
+      "realm": "Articuno",
+      "level": 5,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1683,
+        102,
+        -1501
+      ],
+      "observer": [
+        -1683,
+        102,
+        -1509
+      ],
+      "nativeRegion": "region/r.-4.-3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "efd04df8852595f6b62c18444f8bd035f71c080c916e0ae19f1a48f049085791",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "04b6728310de84ceb90a4deacaf4ec47b7affc6270f14849b01e9b9220dca28d",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "hangingwater-rimewood-rufflet",
+      "family": "F019",
+      "species": "cobblemon:rufflet",
+      "realm": "Articuno",
+      "level": 6,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1655,
+        97,
+        -1504
+      ],
+      "observer": [
+        -1655,
+        97,
+        -1512
+      ],
+      "nativeRegion": "region/r.-4.-3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "8c53373645989ddc527aa39d03808d37e2f0355a26c09deb49ef3ed03e2435a6",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "04b6728310de84ceb90a4deacaf4ec47b7affc6270f14849b01e9b9220dca28d",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "blackglass-cinderwood-ekans",
+      "family": "F070",
+      "species": "cobblemon:ekans",
+      "realm": "Moltres",
+      "level": 4,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -2007,
+        75,
+        1662
+      ],
+      "observer": [
+        -2015,
+        75,
+        1662
+      ],
+      "nativeRegion": "region/r.-4.3.mca",
+      "uniqueCells": 230,
+      "cellWitness": "01f1c92991c68dabcaf1fbb31c7d659e0d33a5d4fbf06deac8b97da8dba2110f",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "e60bbc98f23cbe773f5aaf4ae149324401c6d6375cdac4901458b33796c1b35e",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "blackglass-cinderwood-cyndaquil",
+      "family": "F067",
+      "species": "cobblemon:cyndaquil",
+      "realm": "Moltres",
+      "level": 5,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1995,
+        76,
+        1632
+      ],
+      "observer": [
+        -2003,
+        76,
+        1632
+      ],
+      "nativeRegion": "region/r.-4.3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "c028b7c5e8df2e64ba0c84c56b126c4290faa79806fbb1c000dec0d1381ff315",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "e60bbc98f23cbe773f5aaf4ae149324401c6d6375cdac4901458b33796c1b35e",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "blackglass-cinderwood-nacli",
+      "family": "F077",
+      "species": "cobblemon:nacli",
+      "realm": "Moltres",
+      "level": 5,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1971,
+        81,
+        1660
+      ],
+      "observer": [
+        -1979,
+        81,
+        1660
+      ],
+      "nativeRegion": "region/r.-4.3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "ff2698f1f1c1b76173e749914d7bb72a6f7a92c8eca9885ba5377c060cb8781f",
+      "protectedChunks": 6,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "e60bbc98f23cbe773f5aaf4ae149324401c6d6375cdac4901458b33796c1b35e",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "blackglass-cinderwood-growlithe",
+      "family": "F073",
+      "species": "cobblemon:growlithe",
+      "realm": "Moltres",
+      "level": 6,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        -1973,
+        75,
+        1633
+      ],
+      "observer": [
+        -1981,
+        75,
+        1633
+      ],
+      "nativeRegion": "region/r.-4.3.mca",
+      "uniqueCells": 231,
+      "cellWitness": "b8760e068b8b825210a4b2357d32be07465dbb161285fe13a4815e058981d112",
+      "protectedChunks": 6,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "e60bbc98f23cbe773f5aaf4ae149324401c6d6375cdac4901458b33796c1b35e",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "gale-reed-commons-budew",
+      "family": "F035",
+      "species": "cobblemon:budew",
+      "realm": "Zapdos",
+      "level": 4,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        1947,
+        92,
+        947
+      ],
+      "observer": [
+        1947,
+        92,
+        939
+      ],
+      "nativeRegion": "region/r.3.1.mca",
+      "uniqueCells": 231,
+      "cellWitness": "f8384a7bbf3179a4a72ff0d1adf8fa16f1f8219f0bf013b9a5d0835ad38d8110",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "gale-reed-commons-oddish",
+      "family": "F049",
+      "species": "cobblemon:oddish",
+      "realm": "Zapdos",
+      "level": 4,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        1975,
+        92,
+        964
+      ],
+      "observer": [
+        1975,
+        92,
+        956
+      ],
+      "nativeRegion": "region/r.3.1.mca",
+      "uniqueCells": 231,
+      "cellWitness": "5953a8e77d01b229cda9e4f157200222c83fee8a5fe25a25e1ff631dd524a914",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "gale-reed-commons-mareep",
+      "family": "F048",
+      "species": "cobblemon:mareep",
+      "realm": "Zapdos",
+      "level": 5,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        1947,
+        96,
+        986
+      ],
+      "observer": [
+        1947,
+        96,
+        978
+      ],
+      "nativeRegion": "region/r.3.1.mca",
+      "uniqueCells": 231,
+      "cellWitness": "e864a6caacf835d044418b577ea6dab2ed9b8f23e19ece42cc0f4c00ceae75f2",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "gale-reed-commons-riolu",
+      "family": "F051",
+      "species": "cobblemon:riolu",
+      "realm": "Zapdos",
+      "level": 6,
+      "source": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44",
+      "bed": [
+        1974,
+        91,
+        985
+      ],
+      "observer": [
+        1974,
+        91,
+        977
+      ],
+      "nativeRegion": "region/r.3.1.mca",
+      "uniqueCells": 231,
+      "cellWitness": "5d3ee21c152171af4aa74314cd97f5c9f27f7ef1debbb70eeef3f085c9a930e9",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "tier": "mid",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "ashen-crown-shoulders-rhyhorn",
+      "family": "F081",
+      "species": "cobblemon:rhyhorn",
+      "realm": "Moltres",
+      "level": 9,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        48,
+        158,
+        2139
+      ],
+      "observer": [
+        56,
+        158,
+        2139
+      ],
+      "nativeRegion": "region/r.0.4.mca",
+      "uniqueCells": 230,
+      "cellWitness": "99579310e63dd42f8c25de8ddff70085981fa5e52d0086c0b4fac2968aa18d2e",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "eb61fe5914b6c1cb419f0e7bc0fcb322fafd680b7bc0f40c0cb85ab94f9a5320",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "calcite-breach-snorunt",
+      "family": "F024",
+      "species": "cobblemon:snorunt",
+      "realm": "Articuno",
+      "level": 9,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -1006,
+        159,
+        -2480
+      ],
+      "observer": [
+        -998,
+        159,
+        -2480
+      ],
+      "nativeRegion": "region/r.-2.-5.mca",
+      "uniqueCells": 185,
+      "cellWitness": "2fd5d93a881510781512cd6ddd9933902a83e8c3c7a12597b74caef0df84c542",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "92ae5f621fcc043bf0395b52a446eefd3d28cad74c80599ed1000360d38900b8",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 1,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        22
+      ]
+    },
+    {
+      "site": "calcite-breach-ralts",
+      "family": "F018",
+      "species": "cobblemon:ralts",
+      "realm": "Articuno",
+      "level": 8,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -950,
+        149,
+        -2446
+      ],
+      "observer": [
+        -950,
+        151,
+        -2454
+      ],
+      "nativeRegion": "region/r.-2.-5.mca",
+      "uniqueCells": 201,
+      "cellWitness": "eae2ec5f7716515dfec17129adc25b899fb24e4935ea46671b01e67cfb176d8b",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "92ae5f621fcc043bf0395b52a446eefd3d28cad74c80599ed1000360d38900b8",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 1,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        24,
+        12
+      ]
+    },
+    {
+      "site": "embercrust-ravines-gible",
+      "family": "F072",
+      "species": "cobblemon:gible",
+      "realm": "Moltres",
+      "level": 7,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -633,
+        127,
+        2217
+      ],
+      "observer": [
+        -625,
+        127,
+        2217
+      ],
+      "nativeRegion": "region/r.-2.4.mca",
+      "uniqueCells": 230,
+      "cellWitness": "59beb8ac12099fcf320727ffa059955ec52c674233de0e5ec16c3705a6a8d491",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "57ba4b38e4b4d5cb695c0141358cc3e299e5ebd9debbb02f8b1decfe2447af41",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "embercrust-ravines-houndour",
+      "family": "F075",
+      "species": "cobblemon:houndour",
+      "realm": "Moltres",
+      "level": 7,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -567,
+        130,
+        2208
+      ],
+      "observer": [
+        -559,
+        131,
+        2208
+      ],
+      "nativeRegion": "region/r.-2.4.mca",
+      "uniqueCells": 230,
+      "cellWitness": "6a8dc3566e3ed92718bf683aad34eb6a5127bfad1157d5b3b314720baa9b3775",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "57ba4b38e4b4d5cb695c0141358cc3e299e5ebd9debbb02f8b1decfe2447af41",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "embercrust-ravines-larvitar",
+      "family": "F076",
+      "species": "cobblemon:larvitar",
+      "realm": "Moltres",
+      "level": 8,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -582,
+        130,
+        2241
+      ],
+      "observer": [
+        -582,
+        130,
+        2249
+      ],
+      "nativeRegion": "region/r.-2.4.mca",
+      "uniqueCells": 231,
+      "cellWitness": "70aa95493b3c65686ceab9f74989c1006366ce4b5cba68430e2d806ab5300086",
+      "protectedChunks": 6,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "57ba4b38e4b4d5cb695c0141358cc3e299e5ebd9debbb02f8b1decfe2447af41",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "galespine-high-pasture-shinx",
+      "family": "F056",
+      "species": "cobblemon:shinx",
+      "realm": "Zapdos",
+      "level": 7,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        2262,
+        148,
+        -603
+      ],
+      "observer": [
+        2270,
+        148,
+        -603
+      ],
+      "nativeRegion": "region/r.4.-2.mca",
+      "uniqueCells": 230,
+      "cellWitness": "be6e780dc8d6d42bc529abcc4d5b0e1250ff8a5e27f6eeb47bdb81b0beda654e",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "3ead71f8b516f923439252c06c415ce512dfb97d10829f65333af6ab5c823a45",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "galespine-high-pasture-scyther",
+      "family": "F054",
+      "species": "cobblemon:scyther",
+      "realm": "Zapdos",
+      "level": 8,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        2358,
+        146,
+        -579
+      ],
+      "observer": [
+        2366,
+        145,
+        -579
+      ],
+      "nativeRegion": "region/r.4.-2.mca",
+      "uniqueCells": 229,
+      "cellWitness": "aabbbff799c923c65e9fa412a6b16bebf026713e1914463f5f35b7ab3c226c78",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "3ead71f8b516f923439252c06c415ce512dfb97d10829f65333af6ab5c823a45",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "galespine-high-pasture-croagunk",
+      "family": "F039",
+      "species": "cobblemon:croagunk",
+      "realm": "Zapdos",
+      "level": 8,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        2145,
+        72,
+        -636
+      ],
+      "observer": [
+        2153,
+        74,
+        -636
+      ],
+      "nativeRegion": "region/r.4.-2.mca",
+      "uniqueCells": 231,
+      "cellWitness": "a315429de37ced27cf46164955b96af6a5f6e62c43940b38d054f1c04db5b95b",
+      "protectedChunks": 4,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "3ead71f8b516f923439252c06c415ce512dfb97d10829f65333af6ab5c823a45",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "needlewind-tarns-sneasel",
+      "family": "F022",
+      "species": "cobblemon:sneasel",
+      "realm": "Articuno",
+      "level": 7,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -1462,
+        131,
+        -1932
+      ],
+      "observer": [
+        -1470,
+        132,
+        -1932
+      ],
+      "nativeRegion": "region/r.-3.-4.mca",
+      "uniqueCells": 153,
+      "cellWitness": "dcd5c3f5a71e8fc88c82f975d9dc24f748fdad099c61b4b648e9a38ba92c0b63",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f9d6789ef343b12c62f9b08dcd79ac405b5a19cd50d244a420936072ba1ba35d",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 1,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "needlewind-tarns-zorua",
+      "family": "F031",
+      "species": "cobblemon:zorua",
+      "realm": "Articuno",
+      "level": 8,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        -1410,
+        141,
+        -1928
+      ],
+      "observer": [
+        -1418,
+        141,
+        -1928
+      ],
+      "nativeRegion": "region/r.-3.-4.mca",
+      "uniqueCells": 152,
+      "cellWitness": "dec909a02492b9ecc3b5c70cd06a813f8f0ecf193b23b25f68c841c346fb3cc6",
+      "protectedChunks": 5,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "f9d6789ef343b12c62f9b08dcd79ac405b5a19cd50d244a420936072ba1ba35d",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 1,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    },
+    {
+      "site": "thunderhead-scree-rookidee",
+      "family": "F052",
+      "species": "cobblemon:rookidee",
+      "realm": "Zapdos",
+      "level": 9,
+      "source": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0",
+      "bed": [
+        2091,
+        140,
+        -1011
+      ],
+      "observer": [
+        2083,
+        140,
+        -1011
+      ],
+      "nativeRegion": "region/r.4.-2.mca",
+      "uniqueCells": 231,
+      "cellWitness": "a134c644ed2e5df3bcc8075b81e589ab7140d5500bec77707a0b206ba4064213",
+      "protectedChunks": 6,
+      "alteredLocalPackets": [],
+      "missingInsertionEnvelopeChunks": [],
+      "insertionEnvelopeComplete": true,
+      "compatible": true,
+      "regionSha": "3ead71f8b516f923439252c06c415ce512dfb97d10829f65333af6ab5c823a45",
+      "tier": "late",
+      "review": "agent_reviewed",
+      "bedRadius": 2,
+      "bedClearance": 4,
+      "dualDryRetreats": [
+        12,
+        12
+      ]
+    }
+  ],
+  "runtimeApproved": false,
+  "migration": false,
+  "ratesApproved": false,
+  "visualApproval": false
+}

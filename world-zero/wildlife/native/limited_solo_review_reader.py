@@ -33,12 +33,43 @@ def read_limited_solo(base,run,stage,key,review_key_pin,now):
         need(_directory_same(a,os.fstat(dfd)) and _directory_same(a,os.stat(base,follow_symlinks=False)),'replaced retained directory')
     finally:os.close(dfd)
     n=7+len(stage_suffix)
-    need(len(d)==n+3 and len(r)==n+4 and d[0]==domain+'DISPATCH-1' and r[0]==domain+'REVIEW-1' and d[1:n]==r[1:n],'wrong review domain or changed claim')
+    need(len(d)==n+3 and len(r)==n+5 and d[0]==domain+'DISPATCH-1' and r[0]==domain+'REVIEW-1' and d[1:n]==r[1:n],'wrong review domain or changed claim')
     need(d[2:5]==[run,map_pin,geom] and d[6:n]==['F003:tackle:5']+stage_suffix,'crossed map/stage or scenario')
     ids=[ident(v) for v in d[5].split(',')];ident(d[1]);battle=ident(r[n]);need(len(ids)==5 and len(set(ids+[d[1],battle]))==7,'alias native UUID')
     expiry,dispatched,tick=(number(v,allow_zero=i==2) for i,v in enumerate(d[n:]))
     observed_tick,observed=number(r[n+1],True),number(r[n+2])
-    need(dispatched<=observed<expiry and observed<=now and observed_tick>=tick and expiry-dispatched<=900 and r[n+3]=='review-only-no-canonical-guardian-receipt','inconsistent terminal time or marker')
+    need(dispatched<=observed<expiry and observed<=now and observed_tick>=tick and expiry-dispatched<=900 and 0<number(r[n+3])<=2**31-1 and r[n+4]=='review-only-no-canonical-guardian-receipt','inconsistent terminal time or marker')
     return dict(schema='origins/limited-solo-native-guardian-review-readonly/1',run=run,stage=stage,mapGeometrySha256=map_pin,
                 soloManifestSha256=geom,player=ids[0],originalPokemon=ids[1],clonePokemon=ids[2],guardianEntity=ids[3],guardianPokemon=ids[4],battle=battle,
-                observed=observed,worldTick=observed_tick,receiptSha256=sha256(receipt).hexdigest(),readOnly=True,canonicalProgression=False,reward=False)
+                observed=observed,worldTick=observed_tick,directDamage=number(r[n+3]),receiptSha256=sha256(receipt).hexdigest(),readOnly=True,canonicalProgression=False,reward=False)
+
+def read_original_solo(base,run,stage,key,review_key_pin,now):
+    """Read stock singles review only; explicit separate from finite clone."""
+    need(isinstance(base,Path) and base.is_absolute() and base.resolve(strict=True)==base and isinstance(run,str) and re.fullmatch('[0-9a-f]{32}',run) is not None,'exact private run required')
+    need(isinstance(key,bytes) and len(key)>=32 and isinstance(review_key_pin,str) and hmac.compare_digest(sha256(key).hexdigest(),review_key_pin) and type(now) is int and now>0,'exact review key/time required')
+    if stage is None:
+        map_pin,geom,suffix=OLD_MAP,SOLO_OLD_PIN,[]
+        domain='ORIGINS-REEDGLASS-SOLO-'
+    else:
+        p=stage_manifest(stage);map_pin,geom,suffix=LATER,SOLO_LATE_PIN,['|'.join((stage,p['stageArchiveSha256'],p['packsetSha256']))]
+        domain='ORIGINS-REEDGLASS-SOLO-LATE-STAGE-'
+    geo=Path(__file__).resolve().parents[2]/"encounters/native_pair"/("reedglass-canonical-solo-02c.json" if stage is None else "reedglass-canonical-solo-31db.json")
+    need(sha256(geo.read_bytes()).hexdigest()==geom,"changed exact solo geometry manifest")
+    dfd=os.open(base,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        a=os.fstat(dfd)
+        need(stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700 and _directory_same(a,os.stat(base,follow_symlinks=False)),'unsafe retained solo directory')
+        _,d=_decode(_read_at(dfd,f'reedglass-solo-{run}.dispatch',a.st_uid),key)
+        receipt,r=_decode(_read_at(dfd,f'reedglass-solo-{run}.review',a.st_uid),key)
+        need(_directory_same(a,os.fstat(dfd)) and _directory_same(a,os.stat(base,follow_symlinks=False)),'replaced retained directory')
+    finally:os.close(dfd)
+    n=5+len(suffix)
+    need(len(d)==n+7 and len(r)==n+9 and d[0]==domain+'DISPATCH-1' and r[0]==domain+'REVIEW-1' and d[1:n]==r[1:n],'wrong review domain or changed claim')
+    need(d[2:n]==[run,map_pin,geom]+suffix and d[n:n+4]==r[n+1:n+5],'crossed map/stage or native roster')
+    ids=[ident(v) for v in d[n:n+4]];ident(d[1]);battle=ident(r[n]);need(len(set(ids+[d[1],battle]))==6,'alias native UUID')
+    expiry,dispatched,tick=(number(v,allow_zero=i==2) for i,v in enumerate(d[n+4:]))
+    observed_tick,observed=number(r[n+5],True),number(r[n+6])
+    need(dispatched<=observed<expiry and observed<=now and observed_tick>=tick and expiry-dispatched<=900 and 0<number(r[n+7])<=2**31-1 and r[n+8]=='review-only-no-reward','inconsistent terminal time or marker')
+    return dict(schema='origins/original-solo-native-guardian-review-readonly/1',run=run,stage=stage,mapGeometrySha256=map_pin,
+                soloManifestSha256=geom,player=ids[0],originalPokemon=ids[1],guardianEntity=ids[2],guardianPokemon=ids[3],battle=battle,
+                dispatched=dispatched,dispatchWorldTick=tick,observed=observed,worldTick=observed_tick,directDamage=number(r[n+7]),receiptSha256=sha256(receipt).hexdigest(),readOnly=True,canonicalProgression=False,reward=False)

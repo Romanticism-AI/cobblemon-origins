@@ -472,3 +472,33 @@ current unapproved Poliwag L5 boss is accessible: the finite scenario
 engine study still failed that matchup at L3/L5; the separate Lotad L3
 proposal remains unapproved. No native launch, authenticated clear or
 reward has occurred.
+
+The dormant Reedglass solo seat implementation now checks the actual
+existing native survey scoreboard (solo size and original nonce/role,
+Zapdos home/realm, level/class, stage 4, active room, no departure or
+death change), together with exact separately signed original linked
+Pokémon and guardian IDs, canonical native world time, installed-stage
+identity and current nonlocal authenticated session. The same read-only
+room object can support the F003 finite scenario, but none of the
+admission, installation, scenario, dispatch or review keys may collapse
+into the room key. This does not create a ticket, alter a scoreboard,
+start a native battle, or grant progression.
+
+Both stock and finite-copy solo review paths now also require positive
+native direct HP damage to the exact original guardian. They attach a
+separate solo observer to the already reviewed DamageInstruction /
+central Pokemon setter interception (one shared Mixin, no competing
+redirect). The exact player BattlePokemon is the move source, the exact
+guardian target must match native public/private damage attribution,
+and the scheduled stock closure must execute once with exactly one
+target setter and a real positive HP decrease. The signed read-only
+receipt reports this observed damage; facing an opponent alone cannot
+produce a solo review. No Mixin or host is registered by this library.
+
+Separately, an explicit offline stock-solo fixture bridge exercises
+Reedglass's actual canonical scheduler after an original independently
+bound solo survey and verified stock review with direct damage. It
+refuses the finite-copy domain, other stage or packset, changed cohort,
+late binding, prior competing proof and any reward policy. The fixture
+can open return, but only independent return proof completes the
+milestone; replay/reopen never repeats progression or creates a reward.

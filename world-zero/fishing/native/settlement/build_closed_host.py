@@ -71,7 +71,7 @@ def build(server,cobblemon,fabric,kotlin,libraries,jdk,output):
             need(forbidden not in witness,'unexpected host capability '+forbidden)
         tests={}
         for test in ('ClosedMeltwaterSessionTest','ClosedWorldClockFactoryTest','MeltwaterReadyWindowTest','PrivateMeltwaterLeaseServiceTest',
-                     'F005ManagedHandoffTest','ReelSettlementTest','PsyduckPlacementGateTest'):
+                     'F005ManagedHandoffTest','ReelSettlementTest','PsyduckPlacementGateTest','MeltwaterSpawnPaceTest','MeltwaterOutstandingFenceTest','MeltwaterPacedWorkerTest'):
             tests[test]=subprocess.check_output([str(jdk/'java'),'-cp',str(classes)+':'+cp,'origins.fishing.'+test],
                 text=True,timeout=45 if test=='PrivateMeltwaterLeaseServiceTest' else 25).strip()
         compiled={str(p.relative_to(classes)):p.read_bytes() for p in sorted(classes.rglob('*.class'))

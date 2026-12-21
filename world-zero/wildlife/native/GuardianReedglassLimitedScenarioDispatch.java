@@ -23,6 +23,7 @@ final class GuardianReedglassLimitedScenarioDispatch implements AutoCloseable {
     private AutoCloseable subscription;
     private boolean closed,attempted,pending,seenStart;
     private UUID battle;
+    private GuardianSoloDamageEvidence damage;
     private long dispatchEpoch=-1,dispatchTick=-1;
     private GuardianReedglassLimitedScenarioDispatch(GuardianReedglassSoloRoster r,GuardianReedglassSoloRoster.LimitedScenarioPlan p,Path root,byte[] key,Approval a){
         roster=r;plan=p;this.root=root;reviewKey=key.clone();approval=a;
@@ -91,13 +92,14 @@ final class GuardianReedglassLimitedScenarioDispatch implements AutoCloseable {
             if(result instanceof SuccessfulBattleStart ok){
                 var b=ok.getBattle();
                 if(seenStart&&BattleRegistry.getBattle(b.getBattleId())==b&&b.getFormat()==plan.format()&&b.getSide1()==plan.human()&&b.getSide2()==plan.wild()){
-                    battle=b.getBattleId();return Result.STARTED_REVIEW_CANDIDATE;
+                    battle=b.getBattleId();damage=GuardianSoloDamageEvidence.attach(b,plan.human(),plan.wild());
+                    return damage==null?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.STARTED_REVIEW_CANDIDATE;
                 }
                 return Result.HOLD_NATIVE_MAY_HAVE_STARTED;
             }
             return seenStart?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.CANCELLED;
         }catch(IOException|RuntimeException|LinkageError denied){return called?Result.HOLD_NATIVE_MAY_HAVE_STARTED:Result.REFUSED;}
-        finally{pending=false;}
+        finally{pending=false;if(battle==null||damage==null)close();}
     }
     private GuardianEvidence.Authority policy(){
         return new GuardianEvidence.Authority(){
@@ -121,7 +123,9 @@ final class GuardianReedglassLimitedScenarioDispatch implements AutoCloseable {
         };
     }
     private void review(GuardianEvidence.NativeVictoryObservation v){
-        if(closed||battle==null||v==null||!battle.equals(v.battle())||!plan.binding().equals(v.binding())||
+        if(closed||battle==null||v==null||!battle.equals(v.battle()))return;
+        try{
+        if(damage==null||damage.total()<=0||!plan.binding().equals(v.binding())||
             v.world()!=roster.world()||!matches(approval,plan)||!roster.scenarioCurrent(plan)||
             dispatchEpoch<=0||dispatchTick<0||v.worldTick()<dispatchTick||v.proof().observedAt().getEpochSecond()<dispatchEpoch||
             v.proof().observedAt().getEpochSecond()>=approval.expiry().getEpochSecond()||
@@ -130,10 +134,11 @@ final class GuardianReedglassLimitedScenarioDispatch implements AutoCloseable {
         if(seat==null||seat.nativePlayer()!=plan.player()||seat.connection()!=plan.session())return;
         var domain=approval.stage()==null?"ORIGINS-REEDGLASS-LIMITED-SOLO-SCENARIO-REVIEW-1":"ORIGINS-REEDGLASS-LIMITED-SOLO-SCENARIO-LATE-STAGE-REVIEW-1";
         try{GuardianReedglassSoloDispatch.freshScenarioReview(root,approval.run(),signed(domain+"\n"+identity()+"\n"+battle+"\n"+v.worldTick()+"\n"+
-            v.proof().observedAt().getEpochSecond()+"\nreview-only-no-canonical-guardian-receipt"));}
+            v.proof().observedAt().getEpochSecond()+"\n"+damage.total()+"\nreview-only-no-canonical-guardian-receipt"));}
         catch(IOException|RuntimeException denied){}
+        }finally{close();}
     }
     @Override public void close(){
-        closed=true;if(subscription!=null)try{subscription.close();}catch(Exception ignored){}Arrays.fill(reviewKey,(byte)0);
+        if(closed)return;closed=true;if(damage!=null)damage.close();if(subscription!=null)try{subscription.close();}catch(Exception ignored){}Arrays.fill(reviewKey,(byte)0);
     }
 }

@@ -199,7 +199,11 @@ public final class GuardianEvidence {
                           catch (ReflectiveOperationException e) { throw new IllegalStateException(e); } });
     }
     private boolean closed;
-    private void close() { closed = true; battle.clear(); terminal.clear(); close.forEach(Runnable::run); close.clear(); }
+    private void close() {
+        if(closed)return;closed=true;battle.clear();terminal.clear();
+        for(var unsubscribe:List.copyOf(close))try{unsubscribe.run();}catch(RuntimeException|LinkageError ignored){}
+        close.clear();
+    }
     private static Object call(Object o, String method) throws ReflectiveOperationException {
         return o.getClass().getMethod(method).invoke(o);
     }

@@ -1,0 +1,123 @@
+{
+  "schema": "origins/final-physical-33-alpha-readiness/1",
+  "ready": false,
+  "stage": "591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a",
+  "geometry": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "packset": "8b2f669ed24847a8bbca32e5d37cd5e191d4d395d93bd3f30924416450839873",
+  "priorStage": "e2b46f3b9dc5d2e8dbeb7d29fe436f98dabca6c8b23387e917730ae298469913",
+  "offline": {
+    "regions": 55,
+    "chunks": 16856,
+    "dryBlocks": 48924502,
+    "sourceWater": 5,
+    "disabledPacks": 33,
+    "physicalResourceAndCourtStates": 276,
+    "nativeMetadataRoundtrip": true,
+    "officialParserFunctions": 5627
+  },
+  "unmet": {
+    "authenticated_clients": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Authorized ordinary online Fabric client, whitelist, realm selection, reconnect and death."
+    },
+    "natural_wild_lifecycle": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Two players on one independently admitted exact current-map habitat; threat, retreat and natural regeneration."
+    },
+    "wild_native_battle": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "One ordinary exact wild PvW accepted start, terminal event and original participant."
+    },
+    "native_capture_persistence": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Native ball debit, owned Party/PC specimen save and restart without duplicate capture."
+    },
+    "common_and_rare_drop_delivery": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Approve exact table; observed common/rare outcomes and delivery across full inventory/restart."
+    },
+    "authenticated_class_bond_equipment": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Legal six-class admission including Guardian, owned native bond, skill/talent and issued gear."
+    },
+    "professions_economy_multiplayer": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Native current same-player Workshop save/receipt, two-player contention and durable trade."
+    },
+    "party_egg_and_faction_settlement": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Original party native clear, same-run egg, independently approved individual/faction effect."
+    },
+    "in_game_visual_review": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Ordinary Java graphical client with matching resource pack, actual sanctuary, hunts, dungeons, held models and sprites."
+    },
+    "rooted_dungeon_battles": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "All nine actual native player guardian clears with unapproved boss choices and reward policies resolved independently.",
+      "nineMilestones": {
+        "moraine": {
+          "realm": "articuno",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "iceglass": {
+          "realm": "articuno",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "whiteout": {
+          "realm": "articuno",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        },
+        "reedglass": {
+          "realm": "zapdos",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "fulgar": {
+          "realm": "zapdos",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "thunderhead": {
+          "realm": "zapdos",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        },
+        "cinderline": {
+          "realm": "moltres",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "blackglass": {
+          "realm": "moltres",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "ashencrown": {
+          "realm": "moltres",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        }
+      }
+    },
+    "coherent_campaign_traversal": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Real ordinary player travel from each sanctuary through each milestone, then home with no fixture teleport."
+    }
+  },
+  "authenticatedClientObserved": false,
+  "nativeActivation": false,
+  "excluded": "Historical client/bot evidence, all optional providers disabled, no active creature or reward host; visual HOLD."
+}

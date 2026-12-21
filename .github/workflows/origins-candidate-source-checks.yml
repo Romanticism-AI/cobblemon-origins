@@ -85,7 +85,7 @@ jobs:
           python3 -B world-zero/encounters/test_earned_return_departure.py
           python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py
-          python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_cadence.py'
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_progression.py
       - name: Durable population and direct-hit correlation
         run: |

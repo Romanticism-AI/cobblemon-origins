@@ -75,8 +75,10 @@ def row(old,new,source_name,site_name,family,species,realm,level,bed,observer,ce
  return dict(site=site_name,family=family,species=species,realm=realm,level=level,source=source_name,bed=bed,observer=observer,
              nativeRegion=f'region/r.{x//512}.{z//512}.mca',uniqueCells=len(cells),cellWitness=obj(witness),protectedChunks=len(chunks),
              alteredLocalPackets=altered,missingInsertionEnvelopeChunks=missing,insertionEnvelopeComplete=not missing,compatible=True)
-def verify(old,source,review,new,catalog,policy):
- for p,pin in ((old,OLD),(source,SOURCE),(new,NEW),(catalog,CAT),(policy,OLD_POLICY)):
+def verify(old,source,review,new,catalog,policy,*,separate_final=None):
+ final=NEW if separate_final is None else separate_final
+ need(final in (NEW,"cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e"),"unreviewed separate geometry candidate")
+ for p,pin in ((old,OLD),(source,SOURCE),(new,final),(catalog,CAT),(policy,OLD_POLICY)):
   need(digest(p.read_bytes())==pin,'wrong exact pinned source '+p.name)
  registry={r['id']:r for r in json.loads(catalog.read_bytes())['registry']}
  previous={r['family']:r for r in json.loads(policy.read_bytes())['slots']}
@@ -112,8 +114,9 @@ def verify(old,source,review,new,catalog,policy):
     r.update(sourceRegionSha=digest(sourcezip.read(r['nativeRegion'])),regionSha=digest(newzip.read(r['nativeRegion'])),review='user_approved_species_new_site_not_native_authority',dualDryRetreats=[len(x['retreatA'])-1,len(x['retreatB'])-1])
     rows.append(r)
  need(len(rows)==26 and len({r['site'] for r in rows})==26,'incorrect independent cohort')
- return dict(previous=OLD,starterSource=SOURCE,archive=NEW,previousSlots=14,newStarterSlots=12,physicalSlots=26,completeInsertionEnvelopes=sum(not r['missingInsertionEnvelopeChunks'] for r in rows),rows=rows,runtimeApproved=False,migration=False,visualApproval=False)
+ return dict(previous=OLD,starterSource=SOURCE,archive=final,previousSlots=14,newStarterSlots=12,physicalSlots=26,completeInsertionEnvelopes=sum(not r['missingInsertionEnvelopeChunks'] for r in rows),rows=rows,runtimeApproved=False,migration=False,visualApproval=False)
 def candidate(proof,old_policy):
+ need(proof["archive"]==NEW,"old candidate policy cannot repin separate final geometry")
  old={r['site']:r for r in json.loads(old_policy.read_bytes())['slots']}
  rates={'F001':(500,850),'F002':(650,1000),'F004':(600,900),'F006':(500,800)}
  out=[]

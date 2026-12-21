@@ -27,12 +27,17 @@ final class MeltwaterF005Spawn {
         // Memory-only, independently durable opportunity seal; after restart an unresolved
         // old spawn attempt is never inferred finished from an unloaded/absent entity.
         default boolean noUnsettledPriorAttempt(class_3218 world,String digest,long worldTick){return false;}
+        default boolean reservedOpportunity(class_3218 world,String digest,UUID bobber,long worldTick){return false;}
+        default void publishVerifiedSpawn(class_3218 world,UUID opportunity,UUID entity,long worldTick){}
+        default void publishKnownEmpty(class_3218 world,UUID opportunity,long worldTick){}
+        default void publishObservedTerminal(class_3218 world,UUID opportunity,PokemonEntity entity,long worldTick){}
     }
     private final MeltwaterSpawnPace pace;
     private final TerminalAuthority terminals;
     // One outstanding encounter per provider lifetime. Local query also rejects an existing
     // specimen from a prior runtime. No queue, callback, kill/drop, or respawn mechanism.
     private volatile UUID retained;
+    private UUID retainedOpportunity;
     private boolean inserting;
     private boolean burned;
     private MeltwaterF005Spawn(PrivateMeltwaterLeaseService durable,class_3218 world,TerminalAuthority terminals) {
@@ -56,6 +61,7 @@ final class MeltwaterF005Spawn {
         var k=offer.key();
         if(k.world()!=exactWorld||!(k.player() instanceof class_3222 owner)
             ||!(k.hook() instanceof class_1536 original)||!sameFrame(k,owner,original)) return;
+        if(pace!=null&&!terminals.reservedOpportunity(exactWorld,WET_SCOPE,k.bobber(),exactWorld.method_8510()))return;
         if(!offer.consume()||!durable.claimNativeSpawn(offer.lease(),k)) return;
         if(pace!=null){if(!pace.begin(k.bobber(),exactWorld.method_8510()))return;}else burned=true;
         inserting=true;
@@ -80,15 +86,16 @@ final class MeltwaterF005Spawn {
             if(exactWorld.method_14190(uuid)!=specimen||found.size()!=1||found.getFirst()!=specimen
                 ||!identity(specimen,species)||!contained(specimen.method_5829())) return;
             retained=uuid;
-            if(pace!=null)pace.spawned(uuid);
+            if(pace!=null){pace.spawned(uuid);retainedOpportunity=k.bobber();}
             verified=true;
+            if(pace!=null)terminals.publishVerifiedSpawn(exactWorld,k.bobber(),uuid,exactWorld.method_8510());
         } catch(RuntimeException | LinkageError unavailable) {
             // Uncertain native join still burns the offer. Only this constructed entity may be discarded.
         } finally {
             boolean exactEmpty=specimen==null;
             try {
                 if(specimen!=null&&!verified){if(!specimen.method_31481())specimen.method_31472();exactEmpty=specimen.method_31481()&&exactWorld.method_14190(specimen.method_5667())==null;}
-            } finally { inserting=false;if(pace!=null&&!verified)pace.finishEmpty(exactEmpty); }
+            } finally { inserting=false;if(pace!=null&&!verified){pace.finishEmpty(exactEmpty);if(exactEmpty)terminals.publishKnownEmpty(exactWorld,k.bobber(),exactWorld.method_8510());} }
         }
     }
 
@@ -97,9 +104,11 @@ final class MeltwaterF005Spawn {
         if(pace==null||terminals==null||entity==null||!exactWorld.method_8503().method_18854()||inserting||retained==null||!retained.equals(entity.method_5667())||entity.method_37908()!=exactWorld||!entity.method_31481())return false;
         var reason=entity.method_35049();if(reason!=class_1297.class_5529.field_26998&&reason!=class_1297.class_5529.field_26999)return false;
         Object lookup=exactWorld.method_14190(retained);if(lookup!=null&&lookup!=entity)return false;
-        try { if(!terminals.verifiedWetScope(exactWorld,WET_SCOPE)||!terminals.independentlySettledTerminal(exactWorld,entity,retained)||!pace.terminal(retained,exactWorld.method_8510(),true))return false; }
+        try { if(!terminals.verifiedWetScope(exactWorld,WET_SCOPE))return false;
+            terminals.publishObservedTerminal(exactWorld,retainedOpportunity,entity,exactWorld.method_8510());
+            if(!terminals.independentlySettledTerminal(exactWorld,entity,retained)||!pace.terminal(retained,exactWorld.method_8510(),true))return false; }
         catch(RuntimeException | LinkageError unavailable){return false;}
-        retained=null;return true;
+        retained=null;retainedOpportunity=null;return true;
     }
 
     private boolean sameFrame(ReelSettlement.Key k,class_3222 owner,class_1536 original) {

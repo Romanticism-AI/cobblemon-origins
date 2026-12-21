@@ -15,7 +15,7 @@ HEADER=b'Manifest-Version: 1.0\r\nImplementation-Title: ORIGINS Guardian Symmetr
 CLASSES={
  'GuardianEvidence','ReceiptAuthority','GuardianProposalStartGate','GuardianTactics','GuardianChoiceAI',
  'GuardianLoadoutObservation','GuardianLoadoutSpec',
- 'GuardianMultiEvidence','GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiHpBoundary',
+ 'GuardianMultiEvidence','GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiHpBoundary','GuardianSoloDamageEvidence',
  'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
  'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',

@@ -240,10 +240,31 @@ class RenewablePopulation:
             ack=self._receipt('FIRST_NATIVE_ENGAGEMENT',self._context(r,now,actor=a,session=s),opaque);self._spend(tx,ack,'FIRST_NATIVE_ENGAGEMENT')
             try:tx.execute("UPDATE slots SET engage='RESERVED',actor=?,session=?,engage_until=? WHERE slot=?",(a,s,now+60,slot))
             except sqlite3.IntegrityError as e:raise Conflict('native actor/session already engages another population slot') from e
-    def begin_battle(self,slot,generation,entity,pokemon,actor,session,battle,now,native_tick,opaque):
+    @staticmethod
+    def _receipt_processing(observed,processing,*,eligible):
+        # Native callback observation remains inside the authenticated receipt.
+        # Only separately verified native PvW callback paths may deliver later.
+        # The global ledger uses current processing time; unaffected slots cannot
+        # regress it. Per-generation reservation/battle identity and event clocks
+        # are still checked transactionally against actual durable rows.
+        _tick(observed)
+        if processing is None:return observed
+        _tick(processing)
+        require(eligible and processing>=observed,'unreviewed delayed native receipt or future observation')
+        return processing
+    def _receipt_clock(self,tx,observed,processing,explicit):
+        # The callback only authenticates observed, not a caller-selected future
+        # clock. Delayed processing may use an already durable world watermark,
+        # never move the world clock past the latest authenticated observation.
+        if explicit:
+            current=tx.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0]
+            require(processing==max(observed,current),'processing time must equal authenticated durable watermark')
+        self._clock(tx,processing)
+    def begin_battle(self,slot,generation,entity,pokemon,actor,session,battle,now,native_tick,opaque,*,processing_now=None):
         a,s,b=_uuid(actor),_uuid(session),_uuid(battle);_tick(native_tick)
+        processing=self._receipt_processing(now,processing_now,eligible=now==native_tick)
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['engage']=='RESERVED' and r['actor']==a and r['session']==s
                 and native_tick<=now and native_tick<r['engage_until'] and native_tick>=r['engage_until']-60 and b not in (a,r['entity'],r['pokemon']),'wrong or expired native reservation')
             require(tx.execute('SELECT 1 FROM aliases WHERE alias=?',(b,)).fetchone() is None,'battle aliases a native specimen')
@@ -251,11 +272,12 @@ class RenewablePopulation:
             try:tx.execute('INSERT INTO battles VALUES(?,?,?,?,?)',(b,slot,generation,a,native_tick))
             except sqlite3.IntegrityError as e:raise Conflict('battle identity already used') from e
             tx.execute("UPDATE slots SET engage='BATTLE',battle=?,engage_until=NULL WHERE slot=?",(b,slot))
-    def release_engagement(self,slot,generation,entity,pokemon,actor,session,now,reason,opaque,*,event_tick=None):
+    def release_engagement(self,slot,generation,entity,pokemon,actor,session,now,reason,opaque,*,event_tick=None,processing_now=None):
         a,s=_uuid(actor),_uuid(session)
         require(reason in ('EXPIRED_IDLE','DISCONNECTED_IDLE','NATIVE_BATTLE_ABORT_SURVIVED','NATIVE_BATTLE_ENDED_SURVIVED'),'not a nonterminal native release')
+        processing=self._receipt_processing(now,processing_now,eligible=reason.startswith('NATIVE_BATTLE_'))
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['actor']==a and r['session']==s,'wrong engagement owner')
             if reason in ('EXPIRED_IDLE','DISCONNECTED_IDLE'):
                 require(r['engage']=='RESERVED' and (reason!='EXPIRED_IDLE' or now>=r['engage_until']),'cannot treat live battle/disconnect as terminal')
@@ -269,12 +291,13 @@ class RenewablePopulation:
             ack=self._receipt('NATIVE_ORIGINAL_STILL_ALIVE_IDLE',fields,opaque)
             self._spend(tx,ack,'NATIVE_ORIGINAL_STILL_ALIVE_IDLE')
             tx.execute('UPDATE slots SET engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL WHERE slot=?',(slot,))
-    def record_terminal(self,slot,generation,entity,pokemon,now,event_tick,reason,opaque,*,actor=None,session=None,battle=None):
+    def record_terminal(self,slot,generation,entity,pokemon,now,event_tick,reason,opaque,*,actor=None,session=None,battle=None,processing_now=None):
         require(reason in ('NATIVE_PVW_DEFEAT','NATIVE_DIRECT_DEFEAT','NATIVE_CAPTURE','NATIVE_STOCK_DESPAWN'),'unload/restart/timeouts are not native terminal events')
         _tick(event_tick)
         a,s,b=(_uuid(x) if x is not None else None for x in (actor,session,battle))
+        processing=self._receipt_processing(now,processing_now,eligible=reason=='NATIVE_PVW_DEFEAT' and now==event_tick)
         with self._tx() as tx:
-            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['spawn_tick']<=event_tick<=now,'not active native original')
             if reason=='NATIVE_STOCK_DESPAWN':require(r['engage'] is None and a is None and s is None and b is None,'cannot despawn contested original')
             else:

@@ -114,6 +114,7 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
         synchronized byte[] remember(byte[] v){if(sealed==null)sealed=v.clone();else if(!MessageDigest.isEqual(sealed,v))throw new IllegalStateException("native survival key/bytes changed");return sealed.clone();}
     }
     private record PendingSurvival(Live live,long endTick,String reason){}
+    private record PendingTerminal(Live live,Terminal exact){}
     private record Live(Started token,NativeRoster original,PokemonBattle battle,class_3244 handler,class_2535 transport){}
     private static Map<String,Object> nativeFields(Seat s,RenewableCohort.Slot slot,UUID battle,long tick,boolean terminal){
         Map<String,Object> m=new HashMap<>();
@@ -130,6 +131,7 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
     private final NativeBattleEndIngress terminalIngress=new NativeBattleEndIngress(PokemonBattle.class,ObservableSubscription.class,SimpleObservable.class);
     private final IdentityHashMap<PokemonBattle,Live> live=new IdentityHashMap<>();
     private final IdentityHashMap<PokemonBattle,PendingSurvival> survivors=new IdentityHashMap<>();
+    private final IdentityHashMap<PokemonBattle,PendingTerminal> terminals=new IdentityHashMap<>();
     private ObservableSubscription<BattleStartedEvent.Post> starts;
     private ObservableSubscription<BattleEndedEvent> ends;
     private boolean closed,reading;
@@ -170,7 +172,7 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
     private static synchronized void forget(MinecraftServer s,RenewableNativeBattleBridge x){if(ACTIVE.get(s)==x)ACTIVE.remove(s);}
     @Override public void close(){
         if(!server.method_18854())throw new IllegalStateException("close on native server thread");
-        if(closed)return;closed=true;forget(server,this);live.clear();survivors.clear();
+        if(closed)return;closed=true;forget(server,this);live.clear();survivors.clear();terminals.clear();
         if(starts!=null)CobblemonEvents.BATTLE_STARTED_POST.unsubscribe(starts);
         if(ends!=null)CobblemonEvents.BATTLE_ENDED.unsubscribe(ends);
     }
@@ -213,8 +215,8 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
             &&transportField.get(handler)==channel&&authenticated(server,world,actor,handler,channel,seat.exactSession())&&nativeOriginal(r,h);
     }
     private boolean free(Seat s){
-        if(live.size()+survivors.size()>=RenewableCohort.SLOTS.size())return false;
-        var occupied=new ArrayList<Live>(live.values());for(var pending:survivors.values())occupied.add(pending.live());
+        if(live.size()+survivors.size()+terminals.size()>=RenewableCohort.SLOTS.size())return false;
+        var occupied=new ArrayList<Live>(live.values());for(var pending:survivors.values())occupied.add(pending.live());for(var pending:terminals.values())occupied.add(pending.live());
         for(var x:occupied){
             var t=x.token().seat;
             if(t.slot().equals(s.slot())||t.actor().equals(s.actor())||t.session().equals(s.session())||t.entity().equals(s.entity())
@@ -257,7 +259,7 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
                 WildDropEndObserver.sameTerminalActors(battle.getWinners(),battle.getLosers(),r.wild(),r.player()),r.wildMember().getHealth()>0);
             if(survivor!=null){
                 long seen=world.method_8510();
-                if(seen>=x.token().tick()&&nativeOriginal(r,x.token().slot)&&host.durableAcceptedBattle(server,world,x.token(),seen)
+                if(seen>=x.token().tick()&&nativeOriginal(r,x.token().slot)
                     &&liveScope()&&world.method_8510()==seen&&sameOriginal(r,roster(battle)))
                     survivors.put(battle,new PendingSurvival(x,seen,survivor));
                 return;
@@ -268,12 +270,17 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
             boolean faced=r.player().getPokemonList().stream().anyMatch(mon->mon.getFacedOpponents().stream().anyMatch(opponent->opponent==r.wildMember()));
             var token=x.token();long tick=world.method_8510();
             if(!faced||tick<token.tick()||!exactSeat(token.seat,r,token.slot,x.handler(),x.transport())
-                ||!host.durableAcceptedBattle(server,world,token,tick)||!liveScope()||world.method_8510()!=tick
+                ||!liveScope()||world.method_8510()!=tick
                 ||!sameOriginal(r,roster(battle))||!exactSeat(token.seat,r,token.slot,x.handler(),x.transport())
                 ||!NativeBattleEndIngress.exactResult(event.getResult(),battle.getEndResult())||!battle.getEnded()
                 ||r.wildMember().getHealth()!=0||r.wildMember().getFaintedAt()==null
                 ||!WildDropEndObserver.sameTerminalActors(battle.getWinners(),battle.getLosers(),r.player(),r.wild()))return;
-            host.observedTerminal(new Terminal(token,tick));
+            // Keep the only genuine typed native terminal observation even if
+            // the worker has not yet durably accepted its matching start.
+            // Later ack may unlock publication, never fabricate an event.
+            var pending=new PendingTerminal(x,new Terminal(token,tick));
+            terminals.put(battle,pending);
+            publishTerminal(battle,pending,tick);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){/* no receipt, never respawn */}
         finally{reading=false;}
     }
@@ -290,6 +297,17 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
         return nativeOriginal(r,x.token().slot)&&world.method_14190(e.method_5667())==e&&!e.method_31481()&&e.method_5805()
             &&p.getCurrentHealth()>0&&!e.isBattling()&&e.getBattleId()==null&&BattleRegistry.getBattle(x.token().battle())==null;
     }
+    static boolean timelyTerminal(long end,long now){return end>=0&&now>=end&&now-end<=1200;}
+    private void publishTerminal(PokemonBattle battle,PendingTerminal pending,long now){
+        if(!timelyTerminal(pending.exact().tick(),now)){terminals.remove(battle);return;}
+        if(!host.durableAcceptedBattle(server,world,pending.live().token(),now)||!liveScope()||world.method_8510()!=now)return;
+        // The original immutable event has exact native identity. Never ask
+        // current registry/player state to reconstruct a vanished terminal.
+        // If the transport fails after writing, an exact same-token repeat is
+        // safe only in its independently reviewed immutable receipt spool.
+        host.observedTerminal(pending.exact());
+        terminals.remove(battle);
+    }
     private void observeSurvivors(){
         if(closed||reading||!server.method_18854())return;
         reading=true;
@@ -298,6 +316,10 @@ public final class RenewableNativeBattleBridge implements AutoCloseable {
             long now=world.method_8510();
             // A missing registry object without genuine terminal event never grants release.
             live.entrySet().removeIf(e->BattleRegistry.getBattle(e.getKey().getBattleId())!=e.getKey());
+            for(var entry:new ArrayList<>(terminals.entrySet())){
+                try{publishTerminal(entry.getKey(),entry.getValue(),now);}
+                catch(RuntimeException|LinkageError unavailable){/* retry only the same actual observation, bounded */}
+            }
             var entries=new ArrayList<>(survivors.entrySet());
             for(var e:entries){
                 var pending=e.getValue();

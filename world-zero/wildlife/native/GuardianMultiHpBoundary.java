@@ -40,7 +40,8 @@ public final class GuardianMultiHpBoundary {
     }
     public static <T> Function0<T> damage(PokemonBattle b,DamageInstruction instruction,BattlePokemon target,Function0<T> stock){
         var review=get(b);
-        if(review==null||target==null)return stock;
+        if(target==null)return stock;
+        if(review==null){var solo=GuardianSoloDamageEvidence.find(b);return solo==null?stock:solo.wrap(instruction,target,stock);}
         return ()->execute(review,b,target,stock,
             ()->review.beforeHpWrite(instruction),()->review.afterHpWrite(instruction));
     }
@@ -76,6 +77,11 @@ public final class GuardianMultiHpBoundary {
             }
         }
     }
+    static WriteFence soloBegin(Pokemon target){
+        if(target==null||writing.get()!=null)return null;
+        var fence=new WriteFence(target);writing.set(fence);return fence;
+    }
+    static void soloEnd(WriteFence fence){if(writing.get()==fence)writing.remove();}
     /** Central setter injection HEAD observes even writes outside the
      * Damage/Heal closures; no setter call or HP mutation is made here. */
     public static void setter(Pokemon observed){

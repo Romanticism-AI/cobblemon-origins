@@ -1550,6 +1550,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['lateWorkshopScopeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.LateWorkshopScopeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeBattleBridgeClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeBattleBridgeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['meltwaterNativePaceClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterSpawnPaceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['meltwaterOutstandingClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterOutstandingFenceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['meltwaterPacedWorkerClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterPacedWorkerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1691,6 +1695,31 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['shroomishNativeBedClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeShroomishSporeBedTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['shroomishPulseBoardOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ShroomishBedPulseBoardTest'],cwd=root,text=True,timeout=15).strip()
+            spore_bed_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeShroomishSporeBed$Bank'],text=True,timeout=15)
+            if spore_bed_writer.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in spore_bed_writer or 'ShroomishBedPulseBoard.paid:' not in spore_bed_writer:
+                raise ValueError('F057 exact native one periodic healing operation/recipient and shared payment replay drift')
+            warrior_transform['shroomishSporeBedMounted']=False
+            warrior_transform['shroomishAsyncArbitrationAuthorityProven']=False
+            warrior_transform['shroomishNativeStunClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeShroomishStunSporeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['shroomishCombatCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ShroomishCombatCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            shroomish_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeShroomishStunSpore'],text=True,timeout=15)
+            if shroomish_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in shroomish_writer:
+                raise ValueError('F057 exact native one-hit and field boundary drift')
+            warrior_transform['shroomishStunMounted']=False
+            warrior_transform['shinxNativePursuitClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeShinxPursuitTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['shinxPursuitCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ShinxPursuitCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['shinxPursuitGroundOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ShinxPursuitGroundTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['shinxStaticAttributeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeF056StaticAttributeTest'],cwd=root,text=True,timeout=15).strip()
+            shinx_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeShinxPursuit'],text=True,timeout=15)
+            if shinx_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in shinx_writer or shinx_writer.count('method_14166:')!=1 or shinx_writer.count('NativeF056StaticAttribute.add:')!=1:
+                raise ValueError('F056 exact native one-hit, field boundary, temporary speed and owner cue drift')
+            warrior_transform['shinxPursuitMounted']=False
+            warrior_transform['shinxVoluntaryHostProven']=False
             warrior_transform['scytherNativeCutClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeScytherCutTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['scytherCutCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ScytherCutCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['scytherCutWindowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.ScytherCutWindowTest'],cwd=root,text=True,timeout=15).strip()

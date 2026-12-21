@@ -54,6 +54,11 @@ public final class RenewableNativeBattleBridgeTest {
         f.put("now",115L);f.put("event_tick",113L);f.put("reason","NATIVE_BATTLE_ABORT_SURVIVED");
         need(RenewableBattleReceiptSeal.context("NATIVE_ORIGINAL_STILL_ALIVE_IDLE",scope.fields(),f).equals("ff8ed232fb91a60b9c9d16050e10b08a466da2e637713f22ecb11f25a101455a"));
         try{RenewableBattleReceiptSeal.sealSurvived(null,key);throw new AssertionError("fabricated surviving readback");}catch(IllegalStateException expected){n++;}
+        need(RenewableNativeBattleBridge.timelyTerminal(113,113));
+        need(RenewableNativeBattleBridge.timelyTerminal(113,1313));
+        need(!RenewableNativeBattleBridge.timelyTerminal(113,1314));
+        need(!RenewableNativeBattleBridge.timelyTerminal(113,112));
+        need(!RenewableNativeBattleBridge.timelyTerminal(-1,113));
         System.out.println(n+" renewable start ingress, exact context cross-language golden and opaque terminal refusal checks passed");
     }
 }

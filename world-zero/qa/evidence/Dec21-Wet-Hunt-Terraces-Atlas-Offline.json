@@ -1,0 +1,22 @@
+{
+  "modeColumns": {
+    "old": 1069315,
+    "new": 3727394
+  },
+  "regionTiles": 55,
+  "waypoints": 21,
+  "accessMarkers": 85,
+  "maxTileColumns": 243642,
+  "nativeVisualApproval": false,
+  "geometry": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "realmCounts": {
+    "articuno": 1282959,
+    "zapdos": 1189970,
+    "moltres": 1236519,
+    "neutral": 17946
+  },
+  "newHuntMarkers": 36,
+  "sourceWater": 5,
+  "visualApproval": false,
+  "nativeClient": false
+}

@@ -31,6 +31,7 @@ CANDIDATES={
  'leegrass-detail-v1':'b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2',
  'moltres-bagon-rise-v1':'0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b',
  'starter-acreage-v1':'056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af',
+ 'wet-late-combined':'cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e',
  'acreage-gathering-combined':'c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc',
  'stillwing-rimebird-v2':'4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8',
  'stillwing-rimebird-v1':'f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26',
@@ -69,8 +70,8 @@ CANDIDATES={
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }
-COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3','articuno-frozen-seep-v1','articuno-frozen-seep-v2','zapdos-training-terrace-v1','commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1','emberwell-flamebird-v2','stillwing-rimebird-v1','stillwing-rimebird-v2','physical-blackglass-hosts-v1','physical-gather-hosts-v2','starter-acreage-v1','acreage-gathering-combined'))
-COMMERCIAL_REVISIONS=frozenset(('commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1','emberwell-flamebird-v2','stillwing-rimebird-v1','stillwing-rimebird-v2','physical-blackglass-hosts-v1','physical-gather-hosts-v2','starter-acreage-v1','acreage-gathering-combined'))
+COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3','articuno-frozen-seep-v1','articuno-frozen-seep-v2','zapdos-training-terrace-v1','commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1','emberwell-flamebird-v2','stillwing-rimebird-v1','stillwing-rimebird-v2','physical-blackglass-hosts-v1','physical-gather-hosts-v2','starter-acreage-v1','acreage-gathering-combined','wet-late-combined'))
+COMMERCIAL_REVISIONS=frozenset(('commercial-shelf-v1','stormbird-monument-v1','stormbird-monument-v2','stormbird-monument-v3','stormbird-monument-v4','emberwell-flamebird-v1','emberwell-flamebird-v2','stillwing-rimebird-v1','stillwing-rimebird-v2','physical-blackglass-hosts-v1','physical-gather-hosts-v2','starter-acreage-v1','acreage-gathering-combined','wet-late-combined'))
 PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
 LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
 INTEGER=re.compile(r'-?\d+\Z')
@@ -108,7 +109,7 @@ def extract(runtime):
     need(packs==18 and tag==PASSABLE,'expected exact current eighteen packs and passable tag')
     return fixed,relative
 
-def reader(z,*,cook_plants=False,commercial_shelf=False,blackglass_hosts=False,stormfern_hosts=False):
+def reader(z,*,cook_plants=False,commercial_shelf=False,blackglass_hosts=False,stormfern_hosts=False,meltwater=False):
     names=set(z.namelist())
     @lru_cache(maxsize=4)
     def region(name):
@@ -118,7 +119,7 @@ def reader(z,*,cook_plants=False,commercial_shelf=False,blackglass_hosts=False,s
         r=region(f'region/r.{cx//32}.{cz//32}.mca')
         if r is None:return None
         packet=r.get(cx%32+32*(cz%32))
-        return parse_chunk(payload(packet),cx,cz,extra_dry={'moss_block'},persistent_spruce=True,wetland_plants=True,cook_plants=cook_plants,commercial_shelf=(commercial_shelf and (cx//32,cz//32)==(-4,-4)) or (blackglass_hosts and (cx//32,cz//32) in {(-2,1),(-3,1)}),stormfern_hosts=stormfern_hosts and (cx//32,cz//32)==(1,1)) if packet is not None else None
+        return parse_chunk(payload(packet),cx,cz,extra_dry={'moss_block'},persistent_spruce=True,wetland_plants=True,cook_plants=cook_plants,commercial_shelf=(commercial_shelf and (cx//32,cz//32)==(-4,-4)) or (blackglass_hosts and (cx//32,cz//32) in {(-2,1),(-3,1)}),stormfern_hosts=stormfern_hosts and (cx//32,cz//32)==(1,1),meltwater_sources=meltwater and (cx,cz)==(-81,-28)) if packet is not None else None
     def get(point):
         x,y,t=point;c=chunk(x//16,t//16)
         return None if c is None else c.get((x%16,y,t%16),'minecraft:air')
@@ -135,7 +136,7 @@ def audit(runtime,base,candidate,revision):
     predicates,relative=extract(runtime)
     result=[];changed=[]
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        before,after=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS,commercial_shelf=revision in COMMERCIAL_REVISIONS,blackglass_hosts=revision in ("physical-blackglass-hosts-v1","physical-gather-hosts-v2","acreage-gathering-combined"),stormfern_hosts=revision in ("physical-gather-hosts-v2","acreage-gathering-combined"))
+        before,after=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS,commercial_shelf=revision in COMMERCIAL_REVISIONS,blackglass_hosts=revision in ("physical-blackglass-hosts-v1","physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined"),stormfern_hosts=revision in ("physical-gather-hosts-v2","acreage-gathering-combined","wet-late-combined"),meltwater=revision=="wet-late-combined")
         for (kind,p,block),refs in sorted(predicates.items()):
             a,b=before(p),after(p);x,y=truth(kind,block,a),truth(kind,block,b)
             row={'condition':kind,'at':p,'expected':block,'baseline':a,'candidate':b,

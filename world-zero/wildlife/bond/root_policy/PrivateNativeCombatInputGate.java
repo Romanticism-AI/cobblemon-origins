@@ -116,6 +116,39 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler shroomishBed(MinecraftServer s,class_3218 w,class_3222 a,NativeShroomishSporeBed c){
+        if(c==null)throw new IllegalArgumentException("missing F057 actual Spore Bed");
+        return bind(Skill.SPORE_BED,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeShroomishSporeBed.Step.AIM:NativeShroomishSporeBed.Step.FINISH);
+            if(p==Phase.START&&r==NativeShroomishSporeBed.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeShroomishSporeBed.State.PLACED)return Effect.CONSUMED;
+            return r==NativeShroomishSporeBed.State.OFF||r==NativeShroomishSporeBed.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler shroomishStun(MinecraftServer s,class_3218 w,class_3222 a,NativeShroomishStunSpore c){
+        if(c==null)throw new IllegalArgumentException("missing F057 actual Stun Spore");
+        return bind(Skill.STUN_SPORE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeShroomishStunSpore.Step.AIM:NativeShroomishStunSpore.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeShroomishStunSpore.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeShroomishStunSpore.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeShroomishStunSpore.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeShroomishStunSpore.State.OFF||r.state()==NativeShroomishStunSpore.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler shinxPursuit(MinecraftServer s,class_3218 w,class_3222 a,NativeShinxPursuit c,NativeShinxPursuit.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F056 actual pursuit");
+        var skill=switch(ability){case SIGNAL->Skill.SIGNAL_FLASH;case RAKE->Skill.SPARK_RAKE;case PURSUIT->Skill.PURSUIT_CURRENT;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeShinxPursuit.Step.AIM:NativeShinxPursuit.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeShinxPursuit.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeShinxPursuit.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeShinxPursuit.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeShinxPursuit.State.OFF||r.state()==NativeShinxPursuit.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler scytherCut(MinecraftServer s,class_3218 w,class_3222 a,NativeScytherCut c,NativeScytherCut.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F054 actual cut");
         var skill=switch(ability){case CROSS->Skill.CROSS_CUT;case COUNTER->Skill.COUNTER_CUT;case CARVE->Skill.CARVE_ARC;};

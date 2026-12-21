@@ -94,6 +94,7 @@ final class GuardianLimitedRootScenarioAffordance {
         byte[] key,String independentPin,byte[] raw,String mac){
         try{
             if(!explicit||world==null||trust==null||room==null||key==null||independentPin==null||trust.installationKeyPin().equals(independentPin)||
+                (room instanceof GuardianReedglassSoloSeatAuthority seat&&seat.keyPin().equals(independentPin))||
                 !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentPin))return Optional.empty();
             var p=verify(key,raw,mac,Instant.now());
             if(p==null||!trust.installed(world,p.deployment(),GuardianMultiArena.FullMap.V3_PHYSICAL_STARTERS.scope))return Optional.empty();
@@ -104,6 +105,7 @@ final class GuardianLimitedRootScenarioAffordance {
         byte[] key,String independentPin,byte[] raw,String mac){
         try{
             if(!explicit||world==null||trust==null||room==null||key==null||independentPin==null||trust.installationKeyPin().equals(independentPin)||
+                (room instanceof GuardianReedglassSoloSeatAuthority seat&&seat.keyPin().equals(independentPin))||
                 !HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key)).equals(independentPin))return Optional.empty();
             var p=verifyLate(key,raw,mac,trust.stage(),Instant.now());
             if(p==null||!trust.installed(world,p.deployment(),GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope))return Optional.empty();

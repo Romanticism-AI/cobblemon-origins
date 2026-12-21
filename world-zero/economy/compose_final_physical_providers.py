@@ -1,6 +1,7 @@
 """Final physical provider packset (OFF). Must be explicitly pinned after independent final native geometry proofs."""
 from argparse import ArgumentParser
 from pathlib import Path
+from collections import Counter
 from io import BytesIO
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 from hashlib import sha256
@@ -11,9 +12,15 @@ for sub in ('platform','continental','qa','fishing'):
 from author_meltwater_physical_sources import decode
 from galespine_lee_spall import records,payload
 from iceglass_commercial_miner import need
-# Deliberately unconfigured until root supplies exact independently qualified final
-# geometry, native wet codec, global routes and absolute/relative guard proofs.
-FINAL=None
+# Exact independently qualified final geometry, global routes, native wet codec,
+# and separate absolute/relative guard proofs. No alternate map auto-adoption.
+FINAL=(
+ "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+ "082c5671830332d84bdda7c71f5fc87c1000c43e1c455d5eb13530896e130742",
+ "efc4433f8871a2c09178b41a35766d26b51c664d3b5056f0588356dac677cce0",
+ "697e5ffeeebcd919a14188ba2a643c46ff067a3ec47fa719a091816decd78202",
+ "23488f76ecf1d168b8e9bfad2a2708c8f83e5900acf55275353fe0f2eb3b880f",
+)
 REVIEW="f3337de19f6841df17c07d0374fac279e5f13123aa2f74cc9aaadbbc56daa197"
 INPUTS={
  "blackglass":"cf5d6ac5be39edf7d8ccd38f40d54cbb515e1e3667a32cf4862d70879dd9f2d0",
@@ -50,11 +57,15 @@ def scope_pack(raw,key,meta_name,fields):
  f[meta_name]=json.dumps(m,sort_keys=True).encode()
  need(all(f[n]==v for n,v in before.items()),'native executable payload changed while scoping')
  return bundle(f)
-def build(geometry,review,providers,routes,native,guards):
+def build(geometry,review,providers,routes,native,fixed,relative):
  need(FINAL is not None,'final immutable geometry/proof pins not yet approved')
- need(tuple(map(h,(geometry,routes,native,guards)))==FINAL,'exact final geometry+proof pins required')
+ need(tuple(map(h,(geometry,routes,native,fixed,relative)))==FINAL,'exact final geometry+proof pins required')
  need(h(review)==REVIEW and all(h(providers[k])==v for k,v in INPUTS.items()),'exact provider ancestry changed')
- geometry_pin=h(geometry);g=Actual(geometry);r=flat(review);packs={Path(n).name:v for n,v in r.items() if n.startswith('REVIEW_ONLY/') and n.endswith('.zip')};need(len(packs)==29,'wrong current 29 roster')
+ geometry_pin=h(geometry);route=json.loads(routes);codec=json.loads(native);need(route['geometry']==codec['archive']==geometry_pin and route['preservedSignedDistances']==42 and route['exactPhysicalHostStates']==147 and route['waterDryFeetForbidden']==route['waterSources']==codec['decodedSourceWater']==5 and codec['exactNativeWaterLevel0'] and codec['exactWaterCoordinates'] and codec['officialRegionFileNBTBlockStateCodec'] and codec['decodedChunks']==route['nativeChunks']==16856 and codec['decodedSections']==35906 and codec['decodedDryBlocks']==48924502 and not route['runtimeActivated'] and not codec['activated'] and not codec['serverStarted'],'final native/route proof semantic mismatch'); fg=json.loads(fixed);rg=json.loads(relative);expected={(-1077,99,665),(-1031,94,713),(-967,91,675),(943,70,570),(943,71,570),(929,70,580),(929,71,580),(923,69,567),(923,70,567)}
+ need(fg['candidate']==rg['candidate']==geometry_pin and fg['statuses']=={'EQUIVALENT_PREDICATE_MATERIAL_CHANGED':0,'EXACT':1181,'TRUTH_CHANGED':36,'UNLOADED_OR_UNAUTHORED':0} and Counter(tuple(d['at']) for d in fg['differences'])==Counter({p:4 for p in expected}),'unexpected absolute guard conflict')
+ need(all(d['status']=='TRUTH_CHANGED' and all(s.startswith(('ORIGINS-Canonical-Blackglass-Copper-OFF.zip:','ORIGINS-Canonical-Stormfern-OFF.zip:')) for s in d['sources']) for d in fg['differences']),'non-physical provider conflict')
+ need(rg['riftRingGeometry']['allSampledOutcomesPreserved'] and rg['frostpineDrillAim']['exactSampledRayPreserved'],'relative guard conflict')
+ g=Actual(geometry);r=flat(review);packs={Path(n).name:v for n,v in r.items() if n.startswith('REVIEW_ONLY/') and n.endswith('.zip')};need(len(packs)==29,'wrong current 29 roster')
  # Independently prove existing static source shapes including old gathering and physically linked Cook.
  checks=[]
  def audit(name,raw,select):
@@ -89,13 +100,13 @@ def build(geometry,review,providers,routes,native,guards):
  packs['ORIGINS-Iceglass-Physical-Qualification-OFF.zip']=qualification
  packs['ORIGINS-Iceglass-Commercial-Input-OFF.zip']=scope_pack(providers['commercial'],'commercial','origins-iceglass-commercial-input.json',{'archive':geometry_pin,'region':region,'physicalShelfQualification':h(qualification),'nativeHostMounted':False,'mutationAuthority':False})
  need(len(packs)==33,'unexpected final optional roster');original={Path(n).name:v for n,v in r.items() if n.startswith('REVIEW_ONLY/') and n.endswith('.zip')};replaced={'ORIGINS-Canonical-Blackglass-Copper-OFF.zip','ORIGINS-Canonical-Stormfern-OFF.zip'};need({k for k,v in original.items() if packs[k]!=v}==replaced,'unexpected retained core change')
- proof=dict(schema='origins/final-physical-providers-off/1',geometry=geometry_pin,routes=h(routes),nativeWetCodec=h(native),guards=h(guards),exactPhysicalStates=checks,waterSources=5,packHashes={k:h(v) for k,v in sorted(packs.items())},legacyPhysicalProvidersReplaced=['ORIGINS-Canonical-Blackglass-Copper-OFF.zip','ORIGINS-Canonical-Stormfern-OFF.zip'],otherOriginal27ByteExact=True,runtimeActivated=False,hostRegistered=False,nativeCurrentScopeRepinned=False)
+ proof=dict(schema='origins/final-physical-providers-off/1',geometry=geometry_pin,routes=h(routes),nativeWetCodec=h(native),fixedGuardProof=h(fixed),relativeGuardProof=h(relative),exactPhysicalStates=checks,waterSources=5,packHashes={k:h(v) for k,v in sorted(packs.items())},legacyPhysicalProvidersReplaced=['ORIGINS-Canonical-Blackglass-Copper-OFF.zip','ORIGINS-Canonical-Stormfern-OFF.zip'],otherOriginal27ByteExact=True,runtimeActivated=False,hostRegistered=False,nativeCurrentScopeRepinned=False)
  files={f'REVIEW_ONLY/{k}':v for k,v in packs.items()};files['Review-Proof.json']=json.dumps(proof,sort_keys=True).encode()
  return bundle(files),proof
 if __name__=='__main__':
  p=ArgumentParser(description=__doc__)
- for name in ('geometry','review','blackglass','stormfern','marker','input','qualification','commercial','routes','native','guards','out','proof'):p.add_argument(name,type=Path)
- a=p.parse_args();raw,proof=build(a.geometry.read_bytes(),a.review.read_bytes(),{k:getattr(a,k).read_bytes() for k in INPUTS},a.routes.read_bytes(),a.native.read_bytes(),a.guards.read_bytes())
+ for name in ('geometry','review','blackglass','stormfern','marker','input','qualification','commercial','routes','native','fixed','relative','out','proof'):p.add_argument(name,type=Path)
+ a=p.parse_args();raw,proof=build(a.geometry.read_bytes(),a.review.read_bytes(),{k:getattr(a,k).read_bytes() for k in INPUTS},a.routes.read_bytes(),a.native.read_bytes(),a.fixed.read_bytes(),a.relative.read_bytes())
  with a.out.open('xb') as f:f.write(raw)
  with a.proof.open('x') as f:json.dump(proof,f,sort_keys=True)
  print(h(raw))

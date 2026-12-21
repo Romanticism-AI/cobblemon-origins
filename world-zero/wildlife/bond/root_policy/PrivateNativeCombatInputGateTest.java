@@ -43,6 +43,8 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.STUN_SPORE.windup!=5||Skill.STUN_SPORE.role!=Role.PRIEST||Skill.SPORE_BED.windup!=6||Skill.SPORE_BED.role!=Role.PRIEST)throw new AssertionError();
+        if(Skill.SIGNAL_FLASH.windup!=3||Skill.SPARK_RAKE.windup!=3||Skill.PURSUIT_CURRENT.windup!=7||Skill.SIGNAL_FLASH.role!=Role.ROGUE||Skill.SPARK_RAKE.role!=Role.ROGUE||Skill.PURSUIT_CURRENT.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.CROSS_CUT.windup!=0||Skill.COUNTER_CUT.windup!=3||Skill.CARVE_ARC.windup!=10||Skill.CROSS_CUT.role!=Role.ROGUE||Skill.COUNTER_CUT.role!=Role.ROGUE||Skill.CARVE_ARC.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.FEATHER_STAKE.windup!=6||Skill.ROWLET_LEAF_DART.windup!=5||Skill.FAN_OF_LEAVES.windup!=7||Skill.RETURN_QUILL.windup!=9||Skill.FEATHER_STAKE.role!=Role.HUNTER||Skill.ROWLET_LEAF_DART.role!=Role.HUNTER||Skill.FAN_OF_LEAVES.role!=Role.HUNTER||Skill.RETURN_QUILL.role!=Role.HUNTER)throw new AssertionError();
         if(Skill.ROOKIDEE_PECK.windup!=0||Skill.FEATHER_RUSH.windup!=9||Skill.POWER_TRIP.windup!=7||Skill.ROOKIDEE_PECK.role!=Role.WARRIOR||Skill.FEATHER_RUSH.role!=Role.WARRIOR||Skill.POWER_TRIP.role!=Role.WARRIOR)throw new AssertionError();

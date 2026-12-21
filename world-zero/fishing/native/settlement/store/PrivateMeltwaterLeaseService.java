@@ -58,14 +58,19 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     private final UUID deployment;
     private final Object world;
     private final Journal journal;
+    interface PacedWorker extends AutoCloseable {boolean canReserveBeforeNativeGrant(long now);boolean reserveBeforeNativeGrant(UUID opportunity,long now)throws IOException;boolean hasPending();boolean drainOne()throws IOException;boolean expireUnclaimed(UUID opportunity,long now)throws IOException;@Override void close()throws IOException;}
+    interface PacedFactory {PacedWorker openOnWorker(Runnable wake)throws IOException;}
+    private final PacedFactory paced;
+    private final AtomicReference<PacedWorker> pacedAuthority=new AtomicReference<>();
     private final Thread worker;
     private final AtomicReference<Frame> live=new AtomicReference<>(), pending=new AtomicReference<>();
     private final AtomicReference<Grant> grant=new AtomicReference<>();
     private volatile boolean closed, unavailable;
-    private long publishedWorldTick=-1;
+    private volatile long publishedWorldTick=-1;
     private long publishedTick=-1; // publisher is the one trusted server thread
-    private PrivateMeltwaterLeaseService(UUID deployment,Object world,Journal journal) {
-        this.deployment=deployment; this.world=Objects.requireNonNull(world); this.journal=journal;
+    private PrivateMeltwaterLeaseService(UUID deployment,Object world,Journal journal) {this(deployment,world,journal,null);}
+    private PrivateMeltwaterLeaseService(UUID deployment,Object world,Journal journal,PacedFactory paced) {
+        this.deployment=deployment; this.world=Objects.requireNonNull(world); this.journal=journal;this.paced=paced;
         worker=new Thread(this::drain,"origins-private-meltwater-fsync");
         worker.setDaemon(true); worker.start();
     }
@@ -101,6 +106,14 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         check(localPosixAndRollbackAttested&&valid(deployment)&&realmWorld!=null,"private durable local deployment required");
         return new PrivateMeltwaterLeaseService(deployment,realmWorld,new Journal(trustedLocation(exact),deployment,magic));
     }
+
+    /** Separate OFF optional same-worker composition of saved-world lease and outstanding entity fence.
+     * Both journals are already independently provisioned, and native host remains unregistered. */
+    static PrivateMeltwaterLeaseService openPacedWorldClockCandidate(Path exact,UUID deployment,Object world,PacedFactory factory,boolean attested)throws IOException {
+        check(attested&&valid(deployment)&&world!=null&&factory!=null,"distinct private world and fence custody required");
+        return new PrivateMeltwaterLeaseService(deployment,world,new Journal(trustedLocation(exact),deployment,MAGIC_WORLD_CLOCK),factory);
+    }
+    PacedWorker pacedAuthority(){return pacedAuthority.get();}
 
     /** Offline candidate export only. Caller must keep the independently quiesced source retired;
      * the retained source is not marked, removed, or selected by this helper. A failure after
@@ -147,11 +160,18 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
         if(!eligible(current) || current.tick()<publishedTick || current.worldTick()<publishedWorldTick
             || (current.tick()==publishedTick && live.get()!=current)) {
             live.set(null); // reject an earlier tick or replacement after same-tick revocation
-            return;
+            wakePacedExpiredReady();return;
         }
         publishedTick=current.tick();
         publishedWorldTick=current.worldTick();
-        live.set(current);
+        live.set(current);wakePacedExpiredReady();
+    }
+    private void wakePacedExpiredReady(){var g=grant.get();if(paced!=null&&g!=null&&g.phase()==Phase.READY&&!g.requested().still(live.get()))LockSupport.unpark(worker);}
+    private void expirePacedUnclaimed(PacedWorker authority)throws IOException{
+        var g=grant.get();if(g==null||g.phase()!=Phase.READY||g.requested().still(live.get()))return;
+        // CAS races exact native burnOnce. Only if no native claim EVER succeeded may
+        // worker settle known empty; an ambiguous/restarted RESERVED record stays quarantined.
+        if(grant.compareAndSet(g,null)&&!authority.expireUnclaimed(g.requested().bobber(),Math.max(g.requested().worldTick(),publishedWorldTick)))throw new IOException("unclaimed opportunity terminal was not committed");
     }
     private boolean eligible(Frame f) {
         return !closed&&!unavailable&&f!=null&&f.shape()&&world==f.world()&&deployment.equals(f.deployment())
@@ -198,19 +218,24 @@ final class PrivateMeltwaterLeaseService implements AutoCloseable {
     }
 
     private void drain() {
-        try(journal) {
+        try(journal;var authority=paced==null?null:paced.openOnWorker(()->LockSupport.unpark(worker))) {
+            if(paced!=null&&authority==null)throw new IOException("missing independent outstanding worker");
+            if(authority!=null)pacedAuthority.set(authority);
             while(!closed) {
+                if(authority!=null){if(authority.hasPending()&&!authority.drainOne())throw new IOException("outstanding native receipt was not committed");expirePacedUnclaimed(authority);}
                 Frame next=pending.getAndSet(null);
                 if(next==null) { LockSupport.park(this); continue; }
-                if(!eligible(next)||!next.still(live.get())) continue;
+                if(!eligible(next)||!next.still(live.get())||(authority!=null&&!authority.canReserveBeforeNativeGrant(next.worldTick()))) continue;
                 if(journal.append(next)&&eligible(next)&&next.still(live.get())) {
-                    // Prior restart records never appear here. Fsync happens before publication.
-                    grant.set(new Grant(next,Phase.READY,null,null));
+                    if(authority!=null&&!authority.reserveBeforeNativeGrant(next.bobber(),next.worldTick()))throw new IOException("outstanding opportunity was not committed");
+                    // The separately durable opportunity is pessimistically retained if the native frame went stale.
+                    if(eligible(next)&&next.still(live.get()))grant.set(new Grant(next,Phase.READY,null,null));
+                    else if(authority!=null&&!authority.expireUnclaimed(next.bobber(),Math.max(next.worldTick(),publishedWorldTick)))throw new IOException("never-published opportunity terminal was not committed");
                 }
             }
         } catch(IOException | RuntimeException failure) {
             unavailable=true;
-        } finally { grant.set(null); pending.set(null); live.set(null); }
+        } finally { pacedAuthority.set(null);grant.set(null); pending.set(null); live.set(null); }
     }
 
     /** Signal is memory-only; physical close/join stays on the lifecycle supervisor. */
