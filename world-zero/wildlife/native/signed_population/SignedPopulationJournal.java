@@ -26,7 +26,7 @@ final class SignedPopulationJournal implements AutoCloseable {
         Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap){this(deployment,retainedWorld,site,laterMap,finalMap,false,false);}
         Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap,boolean currentMap){this(deployment,retainedWorld,site,laterMap,finalMap,currentMap,false);}
         boolean valid(){return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)&&site!=null
-            &&!(commercialMap&&(laterMap||finalMap||currentMap))&&(!commercialMap||SignedPopulationCommercialMap.localPin(site)!=null)
+            &&(!(site.newCommercialProposal()||site.hoverProposal())||commercialMap)&&!(commercialMap&&(laterMap||finalMap||currentMap))&&(!commercialMap||SignedPopulationCommercialMap.localPin(site)!=null)
             &&!(laterMap&&finalMap)&&!(currentMap&&(laterMap||finalMap))&&(!laterMap||SignedPopulationLateMap.localPin(site)!=null)
             &&(!finalMap||SignedPopulationFinalMap.localPin(site)!=null)&&(!currentMap||SignedPopulationCurrentMap.localPin(site)!=null);}
         String header(){

@@ -4,6 +4,7 @@ import java.util.*;
 final class SignedPopulationLateCommercialGeometryRoster {
     public static void main(String[] args){
         for(var s:SignedPopulationSite.values()){
+            if(s.newCommercialProposal()||s.hoverProposal())continue;
             if(s==SignedPopulationSite.MORAINE_STARLY_F027)continue;
             var cells=new LinkedHashMap<SignedPopulationSite.Feet,String>();
             addTread(cells,s.stand,s.footing(s.stand));

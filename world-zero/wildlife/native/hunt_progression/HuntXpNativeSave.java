@@ -33,7 +33,12 @@ final class HuntXpNativeSave {
         Ticket{inventoryWitness=inventoryWitness.method_10553();}
         @Override public class_2487 inventoryWitness(){return inventoryWitness.method_10553();}
     }
-    record DurableProof(HuntXpPersistentProfile mark,String playerFileSha){}
+    static final class DurableProof{
+        private final HuntXpPersistentProfile mark;private final String playerFileSha;
+        private DurableProof(HuntXpPersistentProfile m,String h){mark=m;playerFileSha=h;}
+        HuntXpPersistentProfile mark(){return mark;}
+        String playerFileSha(){return playerFileSha;}
+    }
     // Inventory witness must come from independently captured exact native NBT.
     // Use a typed actor parameter, never a client-supplied inventory.
     interface NativeHost{
@@ -87,10 +92,10 @@ final class HuntXpNativeSave {
         if(after==null||!after.valid())return false;
         if(before==null)return after.revision()==1&&after.previousXp()==3&&after.previousLevel()==3;
         return before.valid()&&before.owner().equals(after.owner())&&before.world().equals(after.world())
-            &&before.realm()==after.realm()&&before.role()==after.role()&&before.revision()+1==after.revision()
+            &&before.stage().equals(after.stage())&&before.realm()==after.realm()&&before.role()==after.role()&&before.revision()+1==after.revision()
             &&before.xp()==after.previousXp()&&before.level()==after.previousLevel()
             &&after.previousPoints()<=before.points()&&after.milestones()>=before.milestones()
-            &&!before.nonce().equals(after.nonce())&&!before.battle().equals(after.battle())&&!before.specimen().equals(after.specimen());
+            &&!before.nonce().equals(after.nonce())&&!before.battle().equals(after.battle())&&!before.specimen().equals(after.specimen())&&!before.encounter().equals(after.encounter());
     }
     private static boolean safe(Path p)throws IOException{
         return p!=null&&p.isAbsolute()&&p.equals(p.normalize())&&p.getFileName().toString().equals("playerdata")

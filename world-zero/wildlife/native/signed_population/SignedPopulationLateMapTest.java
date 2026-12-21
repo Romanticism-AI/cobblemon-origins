@@ -22,7 +22,7 @@ public final class SignedPopulationLateMapTest {
                 var legacy=new SignedPopulationJournal.Key(new UUID(1,1),new UUID(1,2),site);
                 var later=new SignedPopulationJournal.Key(legacy.deployment(),legacy.retainedWorld(),site,true);
                 var p=root.resolve(site.name()+"-late");
-                need(legacy.valid());
+                need(legacy.valid()!= (site.newCommercialProposal()||site.hoverProposal()));
                 need(SignedPopulationQueue.candidateOnly(true,p,later,true)==null);
                 need(SignedPopulationQueue.reviewedLaterMapOnly(true,p,later,true,false)==null);
                 need(SignedPopulationQueue.reviewedLaterMapOnly(true,p,legacy,true,true)==null);

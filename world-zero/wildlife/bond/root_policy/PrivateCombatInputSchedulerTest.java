@@ -97,6 +97,19 @@ public final class PrivateCombatInputSchedulerTest{
         var ventGate=new PrivateCombatInputScheduler(true);var croa=scope(Skill.PRESSURE_VENT);var vent=req(Skill.PRESSURE_VENT);var vh=new Sink(Skill.PRESSURE_VENT);vh.last=Effect.CONSUMED;
         var vcue=ventGate.stage(croa,vent,vh,300).cue();ok(ventGate.dispatch(vcue,croa,vent,Phase.START,300)==State.STARTED
             &&ventGate.dispatch(vcue,croa,vent,Phase.FINISH,309)==State.CONSUMED&&vh.cancel==0);
+        for(var skill:new Skill[]{Skill.DRAIN_PUNCH,Skill.LOW_SWEEP,Skill.DRIFTLINE,Skill.RETURN_LANE,Skill.GALE_PECK,Skill.CLOSING_PASS,
+                Skill.FOG_LENS,Skill.GASTLY_NIGHT_SHADE,Skill.FOGFOLD,Skill.CLING_THREAD,Skill.VOLT_TAP,Skill.LILY_FLOAT,Skill.LEAF_RILL,
+                Skill.POND_RETURN,Skill.MACHOP_FOCUS,Skill.MACHOP_LOW_KICK,Skill.GUARDBREAKER,Skill.POLAR_PIN,Skill.MAGNEMITE_THUNDER_SHOCK,Skill.FLUX_BRIDGE,Skill.COTTON_SPORE,Skill.WOOL_DRESSING}){
+            var gate=new PrivateCombatInputScheduler(true);var view=scope(skill);var request=req(skill);var handler=new Sink(skill);handler.last=Effect.CONSUMED;
+            var cast=gate.stage(view,request,handler,400).cue();ok(gate.dispatch(cast,view,request,Phase.START,400)==State.STARTED
+                &&gate.dispatch(cast,view,request,Phase.FINISH,400+skill.windup)==State.CONSUMED&&handler.cancel==0);
+            ok(gate.stage(view,req(skill),new Sink(skill),401+skill.windup).state()==State.STAGED);
+        }
+        for(var skill:new Skill[]{Skill.LEAF_RILL,Skill.GUARDBREAKER}){
+            var gate=new PrivateCombatInputScheduler(true);var view=scope(skill);var request=req(skill);var handler=new Sink(skill);handler.last=Effect.CLOSED_POLICY;
+            var cast=gate.stage(view,request,handler,500).cue();ok(gate.dispatch(cast,view,request,Phase.START,500)==State.STARTED
+                &&gate.dispatch(cast,view,request,Phase.FINISH,500+skill.windup)==State.CLOSED_POLICY&&handler.cancel==0);
+        }
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

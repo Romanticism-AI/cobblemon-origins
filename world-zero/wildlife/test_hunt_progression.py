@@ -75,12 +75,35 @@ class Campaign(TestCase):
         latest=Book(raw,late_stage=Path(stage).read_bytes());self.assertEqual(latest.geometry,LATE_GEOMETRY)
         p=self.player();h=self.evidence(p)
         with self.assertRaises(Refused):latest.decide(p,h)
-        current=replace(h,geometry=LATE_GEOMETRY)
+        current=replace(h,geometry=LATE_GEOMETRY,stage=latest.stage)
         with self.assertRaises(Refused):self.book.decide(p,current)
         self.assertEqual(latest.decide(p,current).xp,4)
         with TemporaryDirectory() as td:
             path=Path(td)/'xp.sqlite';j=_ProjectionJournal(path,self.book,p.world);j.close()
             with self.assertRaises(Refused):_ProjectionJournal(path,latest,p.world)
+    def test_signed_current_commit_recovery_only_after_exact_projection(self):
+        stage=os.environ.get('ORIGINS_LATE_STAGE')
+        if not stage:self.skipTest('exact late staged artifact not supplied')
+        raw=Path(os.environ['ORIGINS_CANONICAL_CATALOG']).read_bytes()
+        book=Book(raw,late_stage=Path(stage).read_bytes());p=self.player()
+        h=replace(self.evidence(p),geometry=LATE_GEOMETRY,stage=book.stage);key=bytes(range(32))
+        with TemporaryDirectory() as td:
+            path=Path(td)/'xp.sqlite';j=_ProjectionJournal(path,book,p.world)
+            v,state=j.reserve(p,h);self.assertEqual(state,'HELD')
+            wire='|'.join(map(str,('ORIGINS-HUNT-XP-COMMIT/1',LATE_GEOMETRY,h.receipt,p.world,p.owner,h.start.battle,h.binding.specimen,h.session,h.binding.encounter,
+                h.binding.family,h.observed_level,1,p.class_id,v.revision,p.xp,p.level,p.points,v.xp,v.level,v.points,len(p.milestones),'0,0,0,0',v.result,'a'*64,book.stage)))
+            mac=lambda w:hmac.digest(key,w.encode('ascii'),'sha256').hex()
+            with self.assertRaises(Refused):j.reconcile_signed_current(wire,'a'*64,key)
+            bad=wire.replace('|EARNED|','|LEVEL_RANGE|')
+            with self.assertRaises(Refused):j.reconcile_signed_current(bad,mac(bad),key)
+            self.assertEqual(j.reconcile_signed_current(wire,mac(wire),key),'ACKNOWLEDGED');j.close()
+            j=_ProjectionJournal(path,book,p.world)
+            self.assertEqual(j.reconcile_signed_current(wire,mac(wire),key),'ACKNOWLEDGED')
+            bad=wire.replace('a'*64,'b'*64)
+            with self.assertRaises(Refused):j.reconcile_signed_current(bad,mac(bad),key)
+            p2=replace(p,xp=v.xp,level=v.level,points=v.points,revision=v.revision)
+            h2=replace(self.evidence(p2,2),geometry=LATE_GEOMETRY,stage=book.stage)
+            self.assertEqual(j.reserve(p2,h2)[0].xp,5);j.close()
     def test_all_planned_level_bands_have_choices(self):
         for realm in REALMS:
             for lv in range(3,10):

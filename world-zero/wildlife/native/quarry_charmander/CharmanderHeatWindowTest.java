@@ -61,6 +61,8 @@ public final class CharmanderHeatWindowTest{
         need(new QuarryNativeCharmanderHeat.CommercialHeatReceipt(effect,commercial,region).exact());
         need(!new QuarryNativeCharmanderHeat.CommercialHeatReceipt(effect,"9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",region).exact());
         need(!new QuarryNativeCharmanderHeat.CommercialHeatReceipt(null,commercial,region).exact());
+        need(QuarryNativeCharmanderHeat.armCommercialWarningBound(true,null,null,null,null,null,null)==null);
+        need(QuarryNativeCharmanderHeat.armCommercialHostileBound(true,null,null,null,null,null,null)==null);
         System.out.println(n+" exact thermal warning, voluntary exit, delivery/replay and separate hostile refusal cases passed");
     }
 }

@@ -33,6 +33,10 @@ def verify(base,java):
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(native,root/'attachments.jar'),'-d',str(out),*map(str,sorted(HERE.glob('*.java')))],cwd=root,check=True,timeout=70)
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpNativeSaveTest'],cwd=root,text=True,timeout=70)
         need('exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save' in result,'missing exact native fixture')
-        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in HERE.glob('*.java')},'test':result.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
+        mirror=subprocess.check_output([java,'-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpScoreMirrorTest'],cwd=root,text=True,timeout=30)
+        need('absolute XP mirror and partial-write repeat' in mirror,'missing native mirror fixture')
+        wire=subprocess.check_output([java,'-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpCommitWireTest'],cwd=root,text=True,timeout=30)
+        need('exact native HMAC wire/opaque mirror/default-key cases' in wire,'missing current HMAC fixture')
+        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in HERE.glob('*.java')},'test':result.strip(),'mirrorTest':mirror.strip(),'wireTest':wire.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');a=p.parse_args();print(json.dumps(verify(a.inputs.resolve(),a.java),indent=2))

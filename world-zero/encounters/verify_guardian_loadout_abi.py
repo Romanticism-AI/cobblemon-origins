@@ -104,6 +104,7 @@ def verify_native_scenario_clone_abi(jar,java):
         'api.storage.party.PartyStore':[(95,'safeCopyOf'),(142,'playerOwned')],
         'battles.BattleRegistry':[(46,'getEffectedPokemon'),(288,'Pokemon.getMoveSet'),(490,'packTeam')],
         'battles.actor.PlayerBattleActor':[(52,'getEffectedPokemon'),(56,'getOriginalPokemon'),(59,'Intrinsics.areEqual'),(62,'ifeq')],
+        'api.moves.MoveTemplate':[(3,'create:(II)')],
     }
     for clazz,sites in expected.items():
         raw=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
@@ -197,6 +198,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
                         str(native/'GuardianReedglassSoloRoster.java'),str(native/'GuardianReedglassSoloDispatch.java'),str(native/'GuardianReedglassSoloRosterTest.java'),
                         str(native/'GuardianMagikarpScenarioAffordance.java'),str(native/'GuardianMagikarpScenarioAffordanceTest.java'),
+                        str(native/'GuardianLimitedRootScenarioAffordance.java'),str(native/'GuardianLimitedRootScenarioAffordanceTest.java'),
+                        str(native/'GuardianLimitedScenarioPairRoster.java'),str(native/'GuardianLimitedScenarioPairRosterTest.java'),
+                        str(native/'GuardianLimitedScenarioPairDispatch.java'),str(native/'GuardianLimitedScenarioPairDispatchTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
                         str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
                         str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
@@ -256,7 +260,20 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMagikarpScenarioAffordanceTest'],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianLimitedRootScenarioAffordanceTest',str(reedglass/'limited-root-scenario-allowlist.json')],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianLimitedScenarioPairRosterTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianLimitedScenarioPairDispatchTest'],text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(ROOT/'encounters/test_audit_root_native_scenario_access.py')],check=True,timeout=40,
+            env=dict(os.environ,ORIGINS_CANONICAL_CATALOG=str(catalog),ORIGINS_COBBLEMON_JAR=str(files['cobblemon'])))
         if optional_map:
+            subprocess.run([sys.executable,str(reedglass/'simulate_root_scenario_multi.py'),'--archive',optional_map,
+                '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--limited','--out',str(w/'All90-Limited-Scenario-Multi-Study.json')],check=True,timeout=180)
             subprocess.run([sys.executable,str(reedglass/'simulate_magikarp_scenario_affordance.py'),'--archive',optional_map,
                 '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--out',str(w/'F003-Ephemeral-Engine-Study.json')],check=True,timeout=120)
             solo=w/'Reedglass-Solo-Geometry-Check.json'

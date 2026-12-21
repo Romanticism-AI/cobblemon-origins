@@ -1,0 +1,144 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "sourceSHA256": "9ab8cb57ca2891cfe843b02b7e324d471a0d82e10c05baa2349a62b06b7b92df",
+  "items": [
+    {
+      "family": "F019",
+      "name": "Cliffhook Bracers",
+      "reason": "Tapered hollow asymmetrical bracer, two weathered strap bands, real riveted external blunt cliff hook with visible angled return, not a rectangular hollow bag.",
+      "physicalComponents": [
+        35
+      ],
+      "apertures": [
+        [
+          8,
+          3.8,
+          8
+        ],
+        [
+          8,
+          7.1,
+          8
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          11.05,
+          8.33,
+          9.88
+        ]
+      ],
+      "inventoryRGBA": "dedf3487d9cd11cf523f28587c9a7c35f455199c146194aa1abb3863a879dd4e",
+      "priorSourceSHA256": "27617e6c5d5e4cecb819904650588d7af06e03ed80160ba59357a69da8929d63",
+      "catalogSlotWitness": "Relic",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 0.76418,
+      "guiScale": 1.19,
+      "javaModel": "assets/origins_stage2_functional_forms_cliffhook_bracers/models/item/form.json",
+      "javaModelSHA256": "35dfd5ce58297b899a43cb6cd0c6398bfe1cd929f959511192960d765ed741e2",
+      "atlasSHA256": "d57f28aea92d3cc923dc03c0f2d4ccfa614e4349188b2198751f3011a4a83279",
+      "cuboids": 35,
+      "faces": 210
+    },
+    {
+      "family": "F021",
+      "name": "Hinged Spike Rail",
+      "reason": "Decorative black iron shell reliquary panel, two slimmer flared cover valves and exactly three raised quartz specimens with distinct diamond-cut pale faces and small pennants; no functional mechanism.",
+      "physicalComponents": [
+        32
+      ],
+      "apertures": [
+        [
+          8,
+          6.56,
+          8.95
+        ],
+        [
+          8,
+          9.03,
+          8.95
+        ],
+        [
+          8,
+          11.75,
+          9.0
+        ]
+      ],
+      "inventoryRGBA": "cae1de6e779adb3c6e7d7a3cd2d6b2eac43b7088fcd0a25ceedd7dd6155708b1",
+      "priorSourceSHA256": "81d0e9d1de0d0a65318dad44e057177d2046a054d1652ecc6816eabac555001c",
+      "catalogSlotWitness": "Relic",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 1.48354,
+      "guiScale": 1.08,
+      "javaModel": "assets/origins_stage2_functional_forms_hinged_spike_rail/models/item/form.json",
+      "javaModelSHA256": "70f2c5baa079d6c6d04d6fb85331955f9fc4c391be991052381b0092332136e5",
+      "atlasSHA256": "31641c1a5dda1b83967bff1b6773450ca5eda73590449f1c01272d3658798b84",
+      "cuboids": 32,
+      "faces": 192
+    },
+    {
+      "family": "F023",
+      "name": "Reed Loom Focus",
+      "reason": "Rectangular hand loom with dark reed frame, six ivory pegs per sill, fine exposed icy warp and alternating partly woven frost-silk weft, small angled shuttle; visibly a hand loom instead of a window grille.",
+      "physicalComponents": [
+        44
+      ],
+      "apertures": [
+        [
+          6.2,
+          9.5,
+          8.72
+        ],
+        [
+          7.13,
+          9.5,
+          8.72
+        ],
+        [
+          8.0,
+          9.5,
+          8.72
+        ],
+        [
+          9.0,
+          9.5,
+          8.72
+        ],
+        [
+          9.8,
+          9.5,
+          8.72
+        ]
+      ],
+      "inventoryRGBA": "145a5c44857e0850fcbf6c0852ac3e51ccad6e2c0a0f1bdd3fc442f90c628ed9",
+      "priorSourceSHA256": "89017bbf62650c1eed37d3cec9980a3dfef9584101e73d861c117e5ed0468afe",
+      "catalogSlotWitness": "Relic",
+      "catalogApprovalState": "agent_reviewed",
+      "guiMargin": 1.45436,
+      "guiScale": 1.11,
+      "javaModel": "assets/origins_stage2_functional_forms_reed_loom_focus/models/item/form.json",
+      "javaModelSHA256": "d9060f3eede687d00a3974cf6c363fcc386e4f1a709c435e412b2a1f6a9f5deb",
+      "atlasSHA256": "75776a9489f73e9bc74d242f18718a0ce72dc6f9331be4d226a1c937f2e1b5a8",
+      "cuboids": 44,
+      "faces": 264
+    }
+  ],
+  "actualOfflineRender": {
+    "engine": "Blender Cycles CPU 8 samples, closest atlas interpolation",
+    "reviewBoardSHA256": "92510f78fe3f3a43485736fae5cd6a8c74c1f1516e3f4d3cba24b744d8ba8f08",
+    "nativeClientObserved": false,
+    "visualApproval": false,
+    "reviewNotes": [
+      "F019 tapered open leather bracer replaces flat block, multiple strap bands and prominent blunt riveted hook; actual review not native equipped.",
+      "F021 narrower open iron shell valves and exactly three bright cut quartz specimens; early squares replaced elongated facets, still small at GUI and visual HOLD; no mechanism.",
+      "F023 recognized functional small rectangular textile loom, six upper/lower ivory pegs and visible partly woven frosted silk, not generic window grille.",
+      "F022 previous articulated glove deliberately retained; not revised."
+    ]
+  }
+}

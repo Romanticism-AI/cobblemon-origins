@@ -9,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 public sealed interface CombatLifecycleEvidence permits FabricPrivateLifecycle.CurrentProof,FabricPrivateLifecycle.OffProof {
     boolean isCurrentFactory();
     String geometry();
+    default String archive(){return "";}
     boolean boundTo(MinecraftServer server);
     boolean verifyJoin(MinecraftServer server,class_3244 handler,Object exactCallbackWitness,int tick);
     boolean verifyDisconnect(MinecraftServer server,class_3244 handler,Object exactCallbackWitness,int tick);

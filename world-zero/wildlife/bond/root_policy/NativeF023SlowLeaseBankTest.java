@@ -42,6 +42,10 @@ final class NativeF023SlowLeaseBankTest {
         bank.close();
         ok(NativeF023SlowLeaseBank.reviewed(Source.F039_LOW_SWEEP,20,30)&&NativeF023SlowLeaseBank.reviewed(Source.F039_LOW_SWEEP,10,20)
             &&!NativeF023SlowLeaseBank.reviewed(Source.F039_LOW_SWEEP,20,40));
+        ok(NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F048_COTTON_SPORE,20,40)
+            &&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F048_COTTON_SPORE,10,20)
+            &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F048_COTTON_SPORE,20,30)
+            &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F048_COTTON_SPORE,15,40));
         System.out.println("PASS F023 exact native temporary strongest-only ledger, no refresh, inclusive expiry, invalidation, missed tick and close cleanup");
     }
 }

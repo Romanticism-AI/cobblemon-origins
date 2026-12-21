@@ -77,6 +77,10 @@ def verify(inputs,java,review=None,physical_geometry=None):
         check(gathered=={(k,q):material_digest(k,q) for k in ('frostpine_timber','blackglass_copper') for q in (1,2,3)},'native gathering commodity fingerprints differ')
         fieldSave=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseFabricReceiptTest'],cwd=root,text=True,timeout=70)
         check('PASS: exact native same-file offhand/effect/wear/field marker, absent/mismatch/hardlink refusal, closed host' in fieldSave,'native field same-file fixture failed')
+        fieldAdmission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseAdmissionTest'],cwd=root,text=True,timeout=40)
+        check('PASS: distinct field request codes, all barrier omissions, tick/leave/refusal and closed native host' in fieldAdmission,'native current field admission failed')
+        fieldComposite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.FieldUseCoordinatorTest'],cwd=root,text=True,timeout=40)
+        check('PASS: exact field STARTED lease/marker coordinator, no registration' in fieldComposite,'native field composite failed')
         wireVerified=False;pipeVerified=False;coordinatorVerified=False;currentStageVerified=False
         if review is not None:
             from workshop_native_cas import Book,read,REVIEW,plan
@@ -111,7 +115,7 @@ def verify(inputs,java,review=None,physical_geometry=None):
             finally:
                 if proc.poll() is None:proc.kill();proc.wait()
                 proc.stderr.close();channel.close()
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,nativeFieldUseDetached=True,nativeGatherCommodityDigests=6,detachedNativeFieldSameFile=True,closedFieldAdmission=True,closedFieldComposite=True,liveFieldWearAuthority=False,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);a=p.parse_args()

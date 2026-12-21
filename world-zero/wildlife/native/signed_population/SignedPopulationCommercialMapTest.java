@@ -48,6 +48,11 @@ public final class SignedPopulationCommercialMapTest {
                 need(SignedPopulationQueue.reviewedCommercialMapOnly(true,p,old,true,true,true)==null);
                 need(SignedPopulationQueue.reviewedCommercialMapOnly(true,p,exact,true,false,true)==null);
                 need(SignedPopulationQueue.reviewedCommercialMapOnly(true,p,exact,true,true,false)==null);
+                if(site.newCommercialProposal()||site.hoverProposal()){
+                    need(exact.valid()&&SignedPopulationCommercialMap.localPin(site)!=null);
+                    need(SignedPopulationQueue.reviewedCommercialMapOnly(true,p,exact,true,true,true)==null);
+                    continue;
+                }
                 if(site==SignedPopulationSite.MORAINE_STARLY_F027){
                     need(!exact.valid()&&SignedPopulationCommercialMap.localPin(site)==null);
                     need(SignedPopulationQueue.reviewedCommercialMapOnly(true,p,exact,true,true,true)==null);

@@ -1,0 +1,4 @@
+# OFF native field composite
+Only the exact current independent field STARTED lease and same-file field marker with matching owner, world, request nonce, field revision+1 and full native intent digests are accepted. Separate field admission lease cannot be used as a paid craft lease. Native game-thread executor applies exact offhand projection and native Speed effect or authoritative repair marker; actual current Fabric native save ticket then moves to a worker for forced readback. No synchronous fsync/decompression on game thread (the vanilla per-player save itself is synchronous). Timeout, refusal or uncertain save stays STARTED; no retry, fallback or release.
+
+Detached exact marker/lease policy and native compiler passed. Independent authenticated full freeze/registered field authority and actual Python/native field wire dispatch remain missing. No real player, packet observer, repair, speed effect or activation.

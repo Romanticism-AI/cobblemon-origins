@@ -33,9 +33,11 @@ final class DreepyLaneContact{
         double[] p=box(origin,d,first+(last-first)/2,lo,hi);
         return Math.abs(dot(subtract(p,a),d)-t*n2)<=Math.max(1,n2)*1e-12?p:null;
     }
-    static V contact(Lane lane,V minimum,V maximum){
+    static V contact(Lane lane,V minimum,V maximum){return contact(lane,minimum,maximum,.625);}
+    static V fluxBridgeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.3?contact(lane,minimum,maximum,1.3):null;}
+    private static V contact(Lane lane,V minimum,V maximum,double reviewedMax){
         if(lane==null||lane.from()==null||lane.to()==null||minimum==null||maximum==null||!lane.from().valid()||!lane.to().valid()
-            ||!minimum.valid()||!maximum.valid()||!Double.isFinite(lane.halfWidth())||lane.halfWidth()<0||lane.halfWidth()>.625)return null;
+            ||!minimum.valid()||!maximum.valid()||!Double.isFinite(lane.halfWidth())||lane.halfWidth()<0||lane.halfWidth()>reviewedMax)return null;
         var a=arr(lane.from());var d=subtract(arr(lane.to()),a);var lo=arr(minimum);var hi=arr(maximum);
         for(int k=0;k<3;k++)if(lo[k]>hi[k])return null;
         double n2=dot(d,d);if(n2<1e-12||!Double.isFinite(n2))return null;

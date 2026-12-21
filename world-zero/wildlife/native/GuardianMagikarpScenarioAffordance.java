@@ -122,6 +122,125 @@ final class GuardianMagikarpScenarioAffordance {
         for(var a:original.getMovesWithNulls())for(var b:clone.getMovesWithNulls())if(a!=null&&a==b)return false;
         return true;
     }
+    /** Shared isolated stock clone utility for the separately scoped and
+     * finite two-root scenario review. No saved owner mutation. */
+    record LimitedCopy(Pokemon original,MoveSet originalMoves,List<Stamp> snapshot,BattlePokemon record,
+                       Pokemon clonePokemon,int slot,String originalName,String temporaryName,int maximumPp,int charges,String packedSha256){}
+    static boolean statusOnly(List<Stamp> cells,String name){
+        if(cells==null||cells.size()!=1||name==null)return false;
+        var x=cells.getFirst();
+        return x!=null&&x.slot()>=0&&x.slot()<4&&name.equals(x.name())&&x.maxPp()>0&&x.pp()>=0&&x.pp()<=x.maxPp()&&x.raised()>=0&&x.raised()<=3;
+    }
+    static int vacant(List<Stamp> cells,String name){
+        if(!statusOnly(cells,name))return -1;
+        for(int n=0;n<4;n++)if(n!=cells.getFirst().slot())return n;
+        return -1;
+    }
+    static boolean limitedShape(List<Stamp> original,List<Stamp> clone,int slot,String status,String temporary,int max,int charges,boolean spent){
+        if(!statusOnly(original,status)||slot!=vacant(original,status)||clone==null||clone.size()!=2||max<=0||charges<1||charges>max||status.equals(temporary))return false;
+        var o=original.getFirst();var a=clone.stream().filter(x->x.slot()==o.slot()).findFirst().orElse(null);
+        var b=clone.stream().filter(x->x.slot()==slot).findFirst().orElse(null);
+        return a!=null&&b!=null&&status.equals(a.name())&&temporary.equals(b.name())&&a.maxPp()==o.maxPp()&&a.raised()==o.raised()&&
+            (spent?a.pp()>=0&&a.pp()<=o.pp():a.pp()==o.pp())&&b.maxPp()==max&&b.raised()==0&&
+            (spent?b.pp()>=0&&b.pp()<=charges:b.pp()==charges);
+    }
+    static boolean packedExpected(String packed,UUID original,UUID clone,String status,String temporary){
+        if(packed==null||!isolatedIds(original,clone)||status==null||temporary==null||status.equals(temporary)||
+            packed.contains(original.toString())||!packed.contains(clone.toString()))return false;
+        int matched=0;
+        for(String field:packed.split("\\|",-1)){
+            var parts=field.split(",",-1);
+            if(parts.length==2&&new HashSet<>(Arrays.asList(parts)).equals(Set.of(status,temporary)))matched++;
+        }
+        return matched==1;
+    }
+    static Optional<LimitedCopy> copyOnly(Pokemon original,String status,MoveTemplate move,int charges){
+        try{
+            if(original==null||move==null||original.isBattleClone()||original.getEntity()!=null||original.getCurrentHealth()<=0||
+                !original.heldItem().method_7960()||charges<1||charges>move.getPp())return Optional.empty();
+            var saved=original.getMoveSet();var before=read(saved);int slot=vacant(before,status);
+            if(slot<0)return Optional.empty();
+            var bp=BattlePokemon.Companion.safeCopyOf(original);var clone=bp.getEffectedPokemon();
+            if(bp.getOriginalPokemon()!=original||clone==original||!isolatedIds(original.getUuid(),clone.getUuid())||!bp.getUuid().equals(clone.getUuid())||
+                !clone.isBattleClone()||!UncatchableProperty.INSTANCE.uncatchable().matches(clone)||
+                clone.getStoreCoordinates().get()!=null||clone.getEntity()!=null||bp.getMoveSet()!=clone.getMoveSet()||
+                !noAlias(saved,clone.getMoveSet())||!before.equals(read(saved))||!before.equals(read(clone.getMoveSet()))||
+                clone.getSpecies()!=original.getSpecies()||clone.getForm()!=original.getForm()||clone.getLevel()!=original.getLevel()||
+                clone.getCurrentHealth()!=original.getCurrentHealth()||clone.getMaxHealth()!=original.getMaxHealth()||
+                !clone.getAbility().getName().equals(original.getAbility().getName())||!clone.heldItem().method_7960())return Optional.empty();
+            // Stock MoveTemplate's native create(currentPP) does not change max PP.
+            clone.getMoveSet().setMove(slot,move.create(charges));
+            if(original.getMoveSet()!=saved||!before.equals(read(saved))||!noAlias(saved,clone.getMoveSet())||
+               !limitedShape(before,read(clone.getMoveSet()),slot,status,move.getName(),move.getPp(),charges,false))return Optional.empty();
+            var packed=BattleRegistry.INSTANCE.packTeam(List.of(bp));
+            if(!packedExpected(packed,original.getUuid(),clone.getUuid(),status,move.getName())||!before.equals(read(saved)))return Optional.empty();
+            var digest=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(packed.getBytes(StandardCharsets.UTF_8)));
+            return Optional.of(new LimitedCopy(original,saved,before,bp,clone,slot,status,move.getName(),move.getPp(),charges,digest));
+        }catch(NoSuchAlgorithmException|RuntimeException|LinkageError denied){return Optional.empty();}
+    }
+    static boolean limitedStillIsolated(LimitedCopy v,boolean spent){
+        try{
+            if(v==null||v.original().getMoveSet()!=v.originalMoves()||!v.snapshot().equals(read(v.originalMoves()))||
+                v.record().getOriginalPokemon()!=v.original()||v.record().getEffectedPokemon()!=v.clonePokemon()||
+                !isolatedIds(v.original().getUuid(),v.clonePokemon().getUuid())||!v.clonePokemon().isBattleClone()||
+                !UncatchableProperty.INSTANCE.uncatchable().matches(v.clonePokemon())||v.clonePokemon().getStoreCoordinates().get()!=null||
+                !noAlias(v.originalMoves(),v.clonePokemon().getMoveSet())||
+                !limitedShape(v.snapshot(),read(v.clonePokemon().getMoveSet()),v.slot(),v.originalName(),v.temporaryName(),v.maximumPp(),v.charges(),spent))return false;
+            var packed=BattleRegistry.INSTANCE.packTeam(List.of(v.record()));
+            if(!packedExpected(packed,v.original().getUuid(),v.clonePokemon().getUuid(),v.originalName(),v.temporaryName()))return false;
+            return spent||HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(packed.getBytes(StandardCharsets.UTF_8))).equals(v.packedSha256());
+        }catch(NoSuchAlgorithmException|RuntimeException|LinkageError denied){return false;}
+    }
+    /** Other original partners also get an unchanged stock safe copy in a
+     * no-native-XP rehearsal; only the signed blocked root may add a move. */
+    record StockCopy(Pokemon original,MoveSet originalMoves,List<Stamp> snapshot,BattlePokemon record,
+                     Pokemon clonePokemon,String packedSha256){}
+    static boolean stockShape(List<Stamp> original,List<Stamp> clone,boolean spent){
+        if(original==null||clone==null||original.isEmpty()||original.size()!=clone.size()||original.size()>4)return false;
+        Set<Integer> seen=new HashSet<>();
+        for(var s:original){
+            if(s==null||s.slot()<0||s.slot()>3||!seen.add(s.slot())||s.name()==null||s.maxPp()<=0||s.pp()<0||s.pp()>s.maxPp())return false;
+            var c=clone.stream().filter(x->x!=null&&x.slot()==s.slot()).findFirst().orElse(null);
+            if(c==null||!s.name().equals(c.name())||s.maxPp()!=c.maxPp()||s.raised()!=c.raised()||
+                (spent?c.pp()<0||c.pp()>s.pp():c.pp()!=s.pp()))return false;
+        }
+        return true;
+    }
+    static boolean packedStock(String packed,UUID original,UUID clone,List<Stamp> moves){
+        if(packed==null||!isolatedIds(original,clone)||packed.contains(original.toString())||!packed.contains(clone.toString())||moves==null||moves.isEmpty())return false;
+        int count=0;String expected=String.join(",",moves.stream().map(Stamp::name).toList());
+        for(String field:packed.split("\\|",-1))if(field.equals(expected))count++;
+        return count==1;
+    }
+    static Optional<StockCopy> copyStock(Pokemon original){
+        try{
+            if(original==null||original.isBattleClone()||original.getEntity()!=null||original.getCurrentHealth()<=0||
+                original.getStatus()!=null||!original.heldItem().method_7960())return Optional.empty();
+            var saved=original.getMoveSet();var before=read(saved);if(!stockShape(before,before,false))return Optional.empty();
+            var bp=BattlePokemon.Companion.safeCopyOf(original);var clone=bp.getEffectedPokemon();
+            if(bp.getOriginalPokemon()!=original||clone==original||!isolatedIds(original.getUuid(),clone.getUuid())||!bp.getUuid().equals(clone.getUuid())||
+                !clone.isBattleClone()||!UncatchableProperty.INSTANCE.uncatchable().matches(clone)||clone.getStoreCoordinates().get()!=null||clone.getEntity()!=null||
+                bp.getMoveSet()!=clone.getMoveSet()||!noAlias(saved,clone.getMoveSet())||!before.equals(read(saved))||
+                !stockShape(before,read(clone.getMoveSet()),false)||clone.getSpecies()!=original.getSpecies()||clone.getForm()!=original.getForm()||
+                clone.getLevel()!=original.getLevel()||clone.getCurrentHealth()!=original.getCurrentHealth()||clone.getMaxHealth()!=original.getMaxHealth()||
+                !clone.getAbility().getName().equals(original.getAbility().getName())||!clone.heldItem().method_7960())return Optional.empty();
+            var packed=BattleRegistry.INSTANCE.packTeam(List.of(bp));
+            if(!packedStock(packed,original.getUuid(),clone.getUuid(),before)||!before.equals(read(saved)))return Optional.empty();
+            return Optional.of(new StockCopy(original,saved,before,bp,clone,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(packed.getBytes(StandardCharsets.UTF_8)))));
+        }catch(NoSuchAlgorithmException|RuntimeException|LinkageError denied){return Optional.empty();}
+    }
+    static boolean stockStillIsolated(StockCopy v,boolean spent){
+        try{
+            if(v==null||v.original().getMoveSet()!=v.originalMoves()||!v.snapshot().equals(read(v.originalMoves()))||
+                v.record().getOriginalPokemon()!=v.original()||v.record().getEffectedPokemon()!=v.clonePokemon()||
+                !isolatedIds(v.original().getUuid(),v.clonePokemon().getUuid())||!v.clonePokemon().isBattleClone()||
+                !UncatchableProperty.INSTANCE.uncatchable().matches(v.clonePokemon())||v.clonePokemon().getStoreCoordinates().get()!=null||
+                !noAlias(v.originalMoves(),v.clonePokemon().getMoveSet())||!stockShape(v.snapshot(),read(v.clonePokemon().getMoveSet()),spent))return false;
+            var packed=BattleRegistry.INSTANCE.packTeam(List.of(v.record()));
+            return packedStock(packed,v.original().getUuid(),v.clonePokemon().getUuid(),v.snapshot())&&
+                (spent||HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(packed.getBytes(StandardCharsets.UTF_8))).equals(v.packedSha256()));
+        }catch(NoSuchAlgorithmException|RuntimeException|LinkageError denied){return false;}
+    }
     /** Real stock safe-copy code is called only by a future explicit scenario
      * authority. It generates a fresh BattleClone UUID; never modifies a
      * stored Pokémon or assigns a new move to any native family record. */

@@ -55,7 +55,8 @@ final class FieldUseNativeProjection{
  boolean commit(class_3218 world,class_3222 player,Plan p){
   if(host==null||world==null||player==null||!valid(p))return false;boolean started=false;
   try{
-   var server=world.method_8503();if(!server.method_18854()||player.method_37908()!=world||!p.owner.equals(player.method_5667())||server.method_3760().method_14602(p.owner)!=player||!host.sealedStarted(world,player,p))return false;
+   var server=world.method_8503();if(p.residual&&(!WorkshopAdmission.exactCourt(world,WorkshopAdmission.Realm.MOLTRES)||!WorkshopAdmission.near(WorkshopAdmission.Realm.MOLTRES,player.method_23317(),player.method_23318(),player.method_23321())))return false;
+   if(!server.method_18854()||player.method_37908()!=world||!p.owner.equals(player.method_5667())||server.method_3760().method_14602(p.owner)!=player||!host.sealedStarted(world,player,p))return false;
    var inv=player.method_31548();if(inv.field_7545!=p.selected)return false;var original=new class_1799[41];for(int i=0;i<41;i++)original[i]=inv.method_5438(i);
    var after=project(p,original,world.method_30349(),player.method_6059(class_1294.field_5904));if(after==null||!host.sealedStarted(world,player,p))return false;
    started=true;inv.method_5447(40,after[40]);inv.method_5431();

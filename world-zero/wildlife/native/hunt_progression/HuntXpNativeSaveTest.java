@@ -17,7 +17,7 @@ final class HuntXpNativeSaveTest{
     static void need(boolean x){n++;if(!x)throw new AssertionError("case "+n);}
     static UUID u(int i){return new UUID(0,i);}
     static HuntXpPersistentProfile mark(int nonce,int rev,int xp,int prev,int ms,String reason){
-        return new HuntXpPersistentProfile(u(1),u(2),u(nonce),u(nonce+1),u(nonce+2),HuntXpPersistentProfile.GEOMETRY,1,2,xp,HuntXpPersistentProfile.level(xp),HuntXpPersistentProfile.level(xp)-1,
+        return new HuntXpPersistentProfile(u(1),u(2),u(nonce),u(nonce+1),u(nonce+2),u(3),u(nonce+3),"F028",HuntXpPersistentProfile.level(prev),HuntXpPersistentProfile.GEOMETRY,HuntXpPersistentProfile.STAGE,1,2,xp,HuntXpPersistentProfile.level(xp),HuntXpPersistentProfile.level(xp)-1,
             List.of(0,0,0,0),ms,rev,prev,HuntXpPersistentProfile.level(prev),HuntXpPersistentProfile.level(prev)-1,reason);
     }
     public static void main(String[] a)throws Exception{

@@ -1,0 +1,3201 @@
+{
+  "schema": "origins/stage2-functional-forms/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "family": "F019",
+      "folder": "cliffhook_bracers_held_v2",
+      "name": "Cliffhook Bracers",
+      "parts": [
+        [
+          "Wrist narrow front face",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.47,
+            2.25,
+            8.86
+          ],
+          [
+            9.53,
+            5.46,
+            9.44
+          ],
+          0,
+          [
+            8.0,
+            3.855,
+            9.149999999999999
+          ]
+        ],
+        [
+          "Wrist narrow rear face",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.49,
+            2.26,
+            6.56
+          ],
+          [
+            9.51,
+            5.47,
+            7.14
+          ],
+          0,
+          [
+            8.0,
+            3.8649999999999998,
+            6.85
+          ]
+        ],
+        [
+          "Wrist narrow left seam",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.43,
+            2.27,
+            7.02
+          ],
+          [
+            7.02,
+            5.47,
+            8.98
+          ],
+          0,
+          [
+            6.725,
+            3.87,
+            8.0
+          ]
+        ],
+        [
+          "Wrist narrow right seam",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            8.98,
+            2.28,
+            7.03
+          ],
+          [
+            9.57,
+            5.48,
+            8.99
+          ],
+          0,
+          [
+            9.275,
+            3.88,
+            8.01
+          ]
+        ],
+        [
+          "Flared upper forearm face",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.02,
+            5.21,
+            8.8
+          ],
+          [
+            9.98,
+            9.46,
+            9.6
+          ],
+          0,
+          [
+            8.0,
+            7.335000000000001,
+            9.2
+          ]
+        ],
+        [
+          "Flared upper forearm rear",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.04,
+            5.22,
+            6.4
+          ],
+          [
+            9.99,
+            9.47,
+            7.2
+          ],
+          0,
+          [
+            8.015,
+            7.345000000000001,
+            6.800000000000001
+          ]
+        ],
+        [
+          "Flared left upper seam",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.0,
+            5.23,
+            7.04
+          ],
+          [
+            6.72,
+            9.46,
+            8.97
+          ],
+          0,
+          [
+            6.359999999999999,
+            7.345000000000001,
+            8.005
+          ]
+        ],
+        [
+          "Flared right upper seam",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            9.28,
+            5.24,
+            7.03
+          ],
+          [
+            10,
+            9.47,
+            8.98
+          ],
+          0,
+          [
+            9.64,
+            7.355,
+            8.005
+          ]
+        ],
+        [
+          "Lower rolled wrist lip front",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            6.35,
+            2.13,
+            8.84
+          ],
+          [
+            9.66,
+            2.79,
+            9.64
+          ],
+          0,
+          [
+            8.004999999999999,
+            2.46,
+            9.24
+          ]
+        ],
+        [
+          "Lower rolled wrist lip rear",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            6.37,
+            2.14,
+            6.34
+          ],
+          [
+            9.65,
+            2.8,
+            7.16
+          ],
+          0,
+          [
+            8.01,
+            2.4699999999999998,
+            6.75
+          ]
+        ],
+        [
+          "Upper flared rolled lip front",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            5.91,
+            8.88,
+            8.75
+          ],
+          [
+            10.1,
+            9.61,
+            9.84
+          ],
+          0,
+          [
+            8.004999999999999,
+            9.245000000000001,
+            9.295
+          ]
+        ],
+        [
+          "Upper flared rolled lip rear",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            5.91,
+            8.9,
+            6.2
+          ],
+          [
+            10.12,
+            9.62,
+            7.18
+          ],
+          0,
+          [
+            8.015,
+            9.26,
+            6.6899999999999995
+          ]
+        ],
+        [
+          "Upper flared rolled lip left",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            5.92,
+            8.91,
+            7.01
+          ],
+          [
+            6.78,
+            9.6,
+            8.98
+          ],
+          0,
+          [
+            6.35,
+            9.254999999999999,
+            7.995
+          ]
+        ],
+        [
+          "Upper flared rolled lip right",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            9.24,
+            8.91,
+            7.02
+          ],
+          [
+            10.09,
+            9.61,
+            8.99
+          ],
+          0,
+          [
+            9.665,
+            9.26,
+            8.004999999999999
+          ]
+        ],
+        [
+          "Lower cross strap front",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.34,
+            3.26,
+            9.23
+          ],
+          [
+            9.66,
+            4.11,
+            9.82
+          ],
+          0,
+          [
+            8.0,
+            3.685,
+            9.525
+          ]
+        ],
+        [
+          "Lower cross strap rear",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.35,
+            3.27,
+            6.21
+          ],
+          [
+            9.65,
+            4.12,
+            6.76
+          ],
+          0,
+          [
+            8.0,
+            3.6950000000000003,
+            6.484999999999999
+          ]
+        ],
+        [
+          "Lower strap left fold",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.29,
+            3.26,
+            6.62
+          ],
+          [
+            6.77,
+            4.12,
+            9.45
+          ],
+          0,
+          [
+            6.529999999999999,
+            3.69,
+            8.035
+          ]
+        ],
+        [
+          "Lower strap right fold",
+          "Riveted strap bands",
+          "dark",
+          [
+            9.22,
+            3.28,
+            6.63
+          ],
+          [
+            9.7,
+            4.13,
+            9.46
+          ],
+          0,
+          [
+            9.46,
+            3.705,
+            8.045
+          ]
+        ],
+        [
+          "Second angled forearm strap",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.22,
+            6.15,
+            9.43
+          ],
+          [
+            9.9,
+            6.93,
+            9.93
+          ],
+          22.5,
+          [
+            8,
+            6.55,
+            9.62
+          ]
+        ],
+        [
+          "Lower brass strap buckle frame",
+          "Riveted strap bands",
+          "brass",
+          [
+            6.54,
+            3.36,
+            9.67
+          ],
+          [
+            7.41,
+            4.01,
+            10.03
+          ],
+          0,
+          [
+            6.975,
+            3.6849999999999996,
+            9.85
+          ]
+        ],
+        [
+          "Buckle inner leather seat",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.72,
+            3.51,
+            9.97
+          ],
+          [
+            7.26,
+            3.85,
+            10.13
+          ],
+          0,
+          [
+            6.99,
+            3.6799999999999997,
+            10.05
+          ]
+        ],
+        [
+          "Hook bronze mounting plate",
+          "Blunt cliff hook",
+          "iron",
+          [
+            8.06,
+            5.86,
+            9.32
+          ],
+          [
+            10.48,
+            7.61,
+            10.32
+          ],
+          0,
+          [
+            9.27,
+            6.735,
+            9.82
+          ]
+        ],
+        [
+          "Hook outward rising curved shaft",
+          "Blunt cliff hook",
+          "iron",
+          [
+            9.735000000000001,
+            6.844683145726119,
+            9.51
+          ],
+          [
+            10.565,
+            9.255316854273882,
+            10.3
+          ],
+          -22.5,
+          [
+            10.15,
+            8.05,
+            9.905000000000001
+          ]
+        ],
+        [
+          "Hook bent crown",
+          "Blunt cliff hook",
+          "iron",
+          [
+            10.539566518271846,
+            8.76,
+            9.55
+          ],
+          [
+            11.800433481728154,
+            9.53,
+            10.27
+          ],
+          22.5,
+          [
+            11.17,
+            9.145,
+            9.91
+          ]
+        ],
+        [
+          "Hook rounded short return",
+          "Blunt cliff hook",
+          "mark",
+          [
+            11.525,
+            8.632659812842324,
+            9.57
+          ],
+          [
+            12.185,
+            9.577340187157677,
+            10.23
+          ],
+          45.0,
+          [
+            11.855,
+            9.105,
+            9.9
+          ]
+        ],
+        [
+          "Hook blunt square tip",
+          "Blunt cliff hook",
+          "iron",
+          [
+            11.79,
+            8.42,
+            9.61
+          ],
+          [
+            12.31,
+            8.99,
+            10.19
+          ],
+          0,
+          [
+            12.05,
+            8.705,
+            9.899999999999999
+          ]
+        ],
+        [
+          "First fastening bronze rivet",
+          "Riveted strap bands",
+          "brass",
+          [
+            8.25,
+            6.16,
+            10.14
+          ],
+          [
+            8.73,
+            6.64,
+            10.45
+          ],
+          0,
+          [
+            8.49,
+            6.4,
+            10.295
+          ]
+        ],
+        [
+          "Second fastening bronze rivet",
+          "Riveted strap bands",
+          "brass",
+          [
+            9.71,
+            6.86,
+            10.15
+          ],
+          [
+            10.19,
+            7.34,
+            10.46
+          ],
+          0,
+          [
+            9.95,
+            7.1,
+            10.305
+          ]
+        ],
+        [
+          "Small side wrist rivet",
+          "Riveted strap bands",
+          "brass",
+          [
+            9.58,
+            3.39,
+            8.52
+          ],
+          [
+            9.88,
+            3.92,
+            9.03
+          ],
+          0,
+          [
+            9.73,
+            3.6550000000000002,
+            8.774999999999999
+          ]
+        ],
+        [
+          "Left upper curved leather reinforcing welt",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            5.98,
+            5.38,
+            8.52
+          ],
+          [
+            6.36,
+            8.97,
+            9.58
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Right upper curved leather reinforcing welt",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            9.62,
+            5.39,
+            8.52
+          ],
+          [
+            10.03,
+            8.98,
+            9.61
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Left angled transition leather panel",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            6.2,
+            4.43,
+            8.72
+          ],
+          [
+            6.75,
+            5.81,
+            9.48
+          ],
+          -22.5,
+          [
+            6.5,
+            5.2,
+            9
+          ]
+        ],
+        [
+          "Right angled transition leather panel",
+          "Tapered hollow leather bracer",
+          "leather",
+          [
+            9.25,
+            4.44,
+            8.72
+          ],
+          [
+            9.81,
+            5.82,
+            9.48
+          ],
+          22.5,
+          [
+            9.5,
+            5.2,
+            9
+          ]
+        ],
+        [
+          "Rear upper leather stitched panel stripe",
+          "Tapered hollow leather bracer",
+          "trim",
+          [
+            6.42,
+            5.57,
+            6.22
+          ],
+          [
+            6.77,
+            8.83,
+            6.58
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Rear lower buckle strap visible ridge",
+          "Riveted strap bands",
+          "dark",
+          [
+            6.29,
+            5.85,
+            6.11
+          ],
+          [
+            9.69,
+            6.57,
+            6.45
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ]
+      ],
+      "reason": "Tapered hollow asymmetrical bracer, two weathered strap bands, real riveted external blunt cliff hook with visible angled return, not a rectangular hollow bag.",
+      "display": {
+        "gui": [
+          [
+            23,
+            32,
+            -17
+          ],
+          [
+            0,
+            0.22,
+            0
+          ],
+          1.27
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -45
+          ],
+          [
+            0,
+            2.16,
+            0
+          ],
+          0.61
+        ],
+        "fixed": [
+          [
+            -9,
+            160,
+            10
+          ],
+          [
+            0,
+            0.12,
+            0
+          ],
+          1.02
+        ],
+        "firstperson_righthand": [
+          [
+            14,
+            22,
+            -14
+          ],
+          [
+            0.57,
+            1.08,
+            0.12
+          ],
+          0.92
+        ],
+        "firstperson_lefthand": [
+          [
+            14,
+            -22,
+            14
+          ],
+          [
+            -0.57,
+            1.08,
+            0.12
+          ],
+          0.92
+        ],
+        "thirdperson_righthand": [
+          [
+            8,
+            16,
+            -10
+          ],
+          [
+            0.25,
+            1.74,
+            0
+          ],
+          0.83
+        ],
+        "thirdperson_lefthand": [
+          [
+            8,
+            -16,
+            10
+          ],
+          [
+            -0.25,
+            1.74,
+            0
+          ],
+          0.83
+        ]
+      },
+      "priorSourceSHA256": "27617e6c5d5e4cecb819904650588d7af06e03ed80160ba59357a69da8929d63",
+      "priorExporterSHA256": "a43fb66a44630864b055ab21b8a9f2d0b5add90d143e47bf8b997809e584e606",
+      "palette": {
+        "leather": [
+          "#51372f",
+          "#81553d",
+          "#aa7756",
+          "#c9996b",
+          "#ddba86"
+        ],
+        "trim": [
+          "#6a4736",
+          "#966648",
+          "#bb8b5f",
+          "#dcb17a",
+          "#edd0a1"
+        ],
+        "dark": [
+          "#35282b",
+          "#4c3732",
+          "#6d4b3b",
+          "#8e6249",
+          "#b2845c"
+        ],
+        "iron": [
+          "#303940",
+          "#475760",
+          "#65767e",
+          "#939fa1",
+          "#cad1c8"
+        ],
+        "mark": [
+          "#46565b",
+          "#65777c",
+          "#92a0a1",
+          "#bfc8c3",
+          "#e2e0cd"
+        ],
+        "brass": [
+          "#614633",
+          "#936e43",
+          "#be955c",
+          "#ddb77b",
+          "#f0d39f"
+        ]
+      },
+      "patterns": {
+        "leather": [
+          "23333221",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111"
+        ],
+        "trim": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ],
+        "dark": [
+          "22222221",
+          "23333321",
+          "22222221",
+          "23333321",
+          "22222221",
+          "23333321",
+          "22222221",
+          "22222111"
+        ],
+        "iron": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ],
+        "mark": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ],
+        "brass": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          3.8,
+          8
+        ],
+        [
+          8,
+          7.1,
+          8
+        ],
+        [
+          8,
+          9.3,
+          8
+        ],
+        [
+          11.05,
+          8.33,
+          9.88
+        ]
+      ],
+      "icon32": {
+        "palette": {
+          "o": "#302731",
+          "d": "#423134",
+          "w": "#704932",
+          "l": "#a2754f",
+          "h": "#c89d6b",
+          "b": "#e0b77b",
+          "i": "#f3d9a5",
+          "k": "#3f4a54",
+          "s": "#647782",
+          "a": "#9caeb2",
+          "v": "#d0d9d5",
+          "f": "#edf3e8",
+          "t": "#26343e",
+          "q": "#405766",
+          "r": "#7494a0",
+          "m": "#a7c4cb",
+          "c": "#dbe7e2",
+          "e": "#867151",
+          "y": "#bfa681"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "...........................o....",
+          "............o...........oooko...",
+          "........ooowhoo.........kaaakoo.",
+          "........ohhhdhhho......oakkvaao.",
+          ".......ohhdddddhhhoo...kaookvko.",
+          ".......ohdddddddddhhhokak.okvko.",
+          "......ohhhbbbdddddddhkako.ooko..",
+          "......owbblllbbdddddoakko...o...",
+          "......owlllldllbbbhokakoo.......",
+          ".....oolldwwdddlllokakkoo.......",
+          ".....owlldddwwooookakkoo........",
+          ".....owlddddddokkkakkkoo........",
+          "....oowlllddddokbkkkkooo........",
+          "....owllllllldokkkboowoo........",
+          "....owldlllllloookoddoo.........",
+          "...ooddhddlllllllollwoo.........",
+          "...owwdhdhhdllllllllwo..........",
+          "...odwwhhhhddddllllwoo..........",
+          "..owdddhhhhddddddllwoo..........",
+          "..owwllddddwwwbddddwo...........",
+          "..oowhlllddddwwwwdwoo...........",
+          "...owhhhllllddddwdwoo...........",
+          "...oowlhhhlllldllwwo............",
+          "....owwwwlhhhlllhwoo............",
+          "....oowwwwwlhhhhhwo.............",
+          ".....owwwwwwwwhwwoo.............",
+          ".....ooooowwwwwwoo..............",
+          "..........oooowo................",
+          "..............o.................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F021",
+      "folder": "hinged_spike_rail",
+      "name": "Hinged Spike Rail",
+      "parts": [
+        [
+          "Broad short black panel",
+          "Blackened iron relic panel",
+          "iron",
+          [
+            6.32,
+            3.35,
+            7.25
+          ],
+          [
+            9.68,
+            13.04,
+            8.1
+          ],
+          0,
+          [
+            8.0,
+            8.195,
+            7.675
+          ]
+        ],
+        [
+          "Dark leather low hand rest",
+          "Blackened iron relic panel",
+          "leather",
+          [
+            7.06,
+            1.97,
+            7.08
+          ],
+          [
+            8.94,
+            3.59,
+            8.38
+          ],
+          0,
+          [
+            8.0,
+            2.78,
+            7.73
+          ]
+        ],
+        [
+          "Small rear heel stop",
+          "Blackened iron relic panel",
+          "rail",
+          [
+            6.9,
+            1.77,
+            7.02
+          ],
+          [
+            9.1,
+            2.43,
+            8.44
+          ],
+          0,
+          [
+            8.0,
+            2.1,
+            7.7299999999999995
+          ]
+        ],
+        [
+          "Lower dark panel bracket",
+          "Blackened iron relic panel",
+          "rail",
+          [
+            6.13,
+            3.17,
+            7.1
+          ],
+          [
+            9.87,
+            3.95,
+            8.27
+          ],
+          0,
+          [
+            8.0,
+            3.56,
+            7.685
+          ]
+        ],
+        [
+          "Upper dark panel cap",
+          "Blackened iron relic panel",
+          "rail",
+          [
+            6.18,
+            12.35,
+            7.11
+          ],
+          [
+            9.81,
+            13.25,
+            8.37
+          ],
+          0,
+          [
+            7.995,
+            12.8,
+            7.74
+          ]
+        ],
+        [
+          "Left shell narrow rolled spine",
+          "Split shell cover",
+          "rail",
+          [
+            5.92,
+            4.01,
+            7.76
+          ],
+          [
+            6.54,
+            12.26,
+            8.55
+          ],
+          0,
+          [
+            6.23,
+            8.135,
+            8.155000000000001
+          ]
+        ],
+        [
+          "Right shell narrow rolled spine",
+          "Split shell cover",
+          "rail",
+          [
+            9.46,
+            4.02,
+            7.76
+          ],
+          [
+            10.08,
+            12.27,
+            8.56
+          ],
+          0,
+          [
+            9.77,
+            8.145,
+            8.16
+          ]
+        ],
+        [
+          "Left splayed dark shell valve",
+          "Split shell cover",
+          "plate",
+          [
+            5.11,
+            4.12,
+            8.22
+          ],
+          [
+            6.2,
+            11.38,
+            9.57
+          ],
+          -22.5,
+          [
+            6.11,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Right splayed dark shell valve",
+          "Split shell cover",
+          "plate",
+          [
+            9.8,
+            4.13,
+            8.24
+          ],
+          [
+            10.89,
+            11.4,
+            9.59
+          ],
+          22.5,
+          [
+            9.89,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Left valve edge ridge",
+          "Split shell cover",
+          "rail",
+          [
+            5.04,
+            4.25,
+            9.37
+          ],
+          [
+            5.43,
+            11.16,
+            9.81
+          ],
+          -22.5,
+          [
+            6.11,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Right valve edge ridge",
+          "Split shell cover",
+          "rail",
+          [
+            10.57,
+            4.26,
+            9.38
+          ],
+          [
+            10.96,
+            11.18,
+            9.83
+          ],
+          22.5,
+          [
+            9.89,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Left dark lower shell cap",
+          "Split shell cover",
+          "rail",
+          [
+            5.16,
+            4.17,
+            8.34
+          ],
+          [
+            6.34,
+            4.85,
+            9.67
+          ],
+          -22.5,
+          [
+            6.11,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Right dark lower shell cap",
+          "Split shell cover",
+          "rail",
+          [
+            9.66,
+            4.18,
+            8.35
+          ],
+          [
+            10.84,
+            4.86,
+            9.68
+          ],
+          22.5,
+          [
+            9.89,
+            11.08,
+            8.8
+          ]
+        ],
+        [
+          "Left square iron cover rivet",
+          "Split shell cover",
+          "iron",
+          [
+            6.07,
+            11.8,
+            8.09
+          ],
+          [
+            6.81,
+            12.47,
+            8.81
+          ],
+          0,
+          [
+            6.4399999999999995,
+            12.135000000000002,
+            8.45
+          ]
+        ],
+        [
+          "Right square iron cover rivet",
+          "Split shell cover",
+          "iron",
+          [
+            9.18,
+            11.8,
+            8.1
+          ],
+          [
+            9.92,
+            12.48,
+            8.82
+          ],
+          0,
+          [
+            9.55,
+            12.14,
+            8.46
+          ]
+        ],
+        [
+          "Low visible cream pennant",
+          "Spring pennants",
+          "flag",
+          [
+            7.03,
+            4.22,
+            8.02
+          ],
+          [
+            7.42,
+            5.1,
+            8.65
+          ],
+          0,
+          [
+            7.225,
+            4.66,
+            8.335
+          ]
+        ],
+        [
+          "High visible cream pennant",
+          "Spring pennants",
+          "flag",
+          [
+            8.59,
+            11.43,
+            8.02
+          ],
+          [
+            8.98,
+            12.21,
+            8.66
+          ],
+          0,
+          [
+            8.785,
+            11.82,
+            8.34
+          ]
+        ],
+        [
+          "Quartz specimen 1 broad cut base",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.25,
+            4.95,
+            7.92
+          ],
+          [
+            8.75,
+            5.89,
+            8.9
+          ],
+          0,
+          [
+            8.0,
+            5.42,
+            8.41
+          ]
+        ],
+        [
+          "Quartz specimen 1 tapered face",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.52,
+            5.08,
+            8.72
+          ],
+          [
+            8.48,
+            5.76,
+            9.492
+          ],
+          0,
+          [
+            8.0,
+            5.42,
+            9.106000000000002
+          ]
+        ],
+        [
+          "Quartz specimen 1 visible diamond face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.65,
+            4.92,
+            9.0
+          ],
+          [
+            8.35,
+            5.9,
+            9.7935
+          ],
+          22.5,
+          [
+            8,
+            5.42,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 1 terminal pale face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.66,
+            5.7299999999999995,
+            9.06
+          ],
+          [
+            8.14,
+            6.21,
+            9.7145
+          ],
+          45,
+          [
+            7.9,
+            5.97,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 2 broad cut base",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.17,
+            7.32,
+            7.92
+          ],
+          [
+            8.83,
+            8.26,
+            8.9
+          ],
+          0,
+          [
+            8.0,
+            7.79,
+            8.41
+          ]
+        ],
+        [
+          "Quartz specimen 2 tapered face",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.4688,
+            7.45,
+            8.72
+          ],
+          [
+            8.5312,
+            8.13,
+            9.5532
+          ],
+          0,
+          [
+            8.0,
+            7.790000000000001,
+            9.136600000000001
+          ]
+        ],
+        [
+          "Quartz specimen 2 visible diamond face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.65,
+            7.29,
+            9.0
+          ],
+          [
+            8.35,
+            8.27,
+            9.8496
+          ],
+          22.5,
+          [
+            8,
+            7.79,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 2 terminal pale face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.66,
+            8.1,
+            9.06
+          ],
+          [
+            8.14,
+            8.58,
+            9.7672
+          ],
+          45,
+          [
+            7.9,
+            8.34,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 3 broad cut base",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.08,
+            9.87,
+            7.92
+          ],
+          [
+            8.92,
+            10.81,
+            8.9
+          ],
+          0,
+          [
+            8.0,
+            10.34,
+            8.41
+          ]
+        ],
+        [
+          "Quartz specimen 3 tapered face",
+          "Opaque quartz specimens",
+          "quartz",
+          [
+            7.4112,
+            10.0,
+            8.72
+          ],
+          [
+            8.588799999999999,
+            10.68,
+            9.618
+          ],
+          0,
+          [
+            8.0,
+            10.34,
+            9.169
+          ]
+        ],
+        [
+          "Quartz specimen 3 visible diamond face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.65,
+            9.84,
+            9.0
+          ],
+          [
+            8.35,
+            10.82,
+            9.909
+          ],
+          22.5,
+          [
+            8,
+            10.34,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 3 terminal pale face",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.66,
+            10.65,
+            9.06
+          ],
+          [
+            8.14,
+            11.129999999999999,
+            9.823
+          ],
+          45,
+          [
+            7.9,
+            10.89,
+            9.25
+          ]
+        ],
+        [
+          "Quartz specimen 1 cut bevel plane",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.79,
+            5.18,
+            9.46
+          ],
+          [
+            8.09,
+            5.79,
+            9.8555
+          ],
+          22.5,
+          [
+            8,
+            5.42,
+            9.55
+          ]
+        ],
+        [
+          "Quartz specimen 2 cut bevel plane",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.79,
+            7.55,
+            9.46
+          ],
+          [
+            8.09,
+            8.16,
+            9.9048
+          ],
+          22.5,
+          [
+            8,
+            7.79,
+            9.55
+          ]
+        ],
+        [
+          "Quartz specimen 3 cut bevel plane",
+          "Opaque quartz specimens",
+          "frost",
+          [
+            7.79,
+            10.1,
+            9.46
+          ],
+          [
+            8.09,
+            10.709999999999999,
+            9.957
+          ],
+          22.5,
+          [
+            8,
+            10.34,
+            9.55
+          ]
+        ]
+      ],
+      "reason": "Decorative black iron shell reliquary panel, two slimmer flared cover valves and exactly three raised quartz specimens with distinct diamond-cut pale faces and small pennants; no functional mechanism.",
+      "display": {
+        "gui": [
+          [
+            13,
+            14,
+            -44
+          ],
+          [
+            0,
+            0.25,
+            0
+          ],
+          1.08
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -68
+          ],
+          [
+            0,
+            2.1,
+            0
+          ],
+          0.57
+        ],
+        "fixed": [
+          [
+            -4,
+            156,
+            13
+          ],
+          [
+            0,
+            0.15,
+            0
+          ],
+          0.97
+        ],
+        "firstperson_righthand": [
+          [
+            18,
+            23,
+            -26
+          ],
+          [
+            0.63,
+            1.1,
+            0.1
+          ],
+          0.92
+        ],
+        "firstperson_lefthand": [
+          [
+            18,
+            -23,
+            26
+          ],
+          [
+            -0.63,
+            1.1,
+            0.1
+          ],
+          0.92
+        ],
+        "thirdperson_righthand": [
+          [
+            13,
+            14,
+            -13
+          ],
+          [
+            0.25,
+            1.65,
+            0
+          ],
+          0.79
+        ],
+        "thirdperson_lefthand": [
+          [
+            13,
+            -14,
+            13
+          ],
+          [
+            -0.25,
+            1.65,
+            0
+          ],
+          0.79
+        ]
+      },
+      "priorSourceSHA256": "81d0e9d1de0d0a65318dad44e057177d2046a054d1652ecc6816eabac555001c",
+      "priorExporterSHA256": "3d22a95e915933cd91329914e98c28f99fa3f040d163cefccb22c3db244ca9bc",
+      "palette": {
+        "iron": [
+          "#25313c",
+          "#394b56",
+          "#526872",
+          "#718591",
+          "#a7b5b7"
+        ],
+        "rail": [
+          "#33424d",
+          "#50616d",
+          "#6a808a",
+          "#8c9ca4",
+          "#bfc9c6"
+        ],
+        "plate": [
+          "#2d3949",
+          "#415364",
+          "#5c7582",
+          "#8098a1",
+          "#aebdbb"
+        ],
+        "leather": [
+          "#46342d",
+          "#6e4f3d",
+          "#947052",
+          "#b69069",
+          "#d4b88b"
+        ],
+        "flag": [
+          "#766651",
+          "#9d8967",
+          "#c2ab80",
+          "#e0c99c",
+          "#f3dfb5"
+        ],
+        "quartz": [
+          "#7895a1",
+          "#a5bac0",
+          "#d1dfdc",
+          "#ecf2e8",
+          "#fffff0"
+        ],
+        "frost": [
+          "#a3c0c6",
+          "#c5dbdb",
+          "#e0ede7",
+          "#f6f9e8",
+          "#fffbed"
+        ]
+      },
+      "patterns": {
+        "iron": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111",
+          "12222111"
+        ],
+        "rail": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111",
+          "12222111"
+        ],
+        "plate": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111",
+          "12222111"
+        ],
+        "leather": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111",
+          "12222111"
+        ],
+        "flag": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332221",
+          "22222111",
+          "12222111"
+        ],
+        "quartz": [
+          "34444332",
+          "34444332",
+          "34444332",
+          "34443332",
+          "34443332",
+          "34443332",
+          "34443332",
+          "33332221"
+        ],
+        "frost": [
+          "34444332",
+          "34444332",
+          "34444332",
+          "34444332",
+          "34444332",
+          "34444332",
+          "34444332",
+          "33332221"
+        ]
+      },
+      "apertures": [
+        [
+          8,
+          6.56,
+          8.95
+        ],
+        [
+          8,
+          9.03,
+          8.95
+        ],
+        [
+          8,
+          11.75,
+          9.0
+        ]
+      ],
+      "icon32": {
+        "palette": {
+          "o": "#302731",
+          "d": "#423134",
+          "w": "#704932",
+          "l": "#a2754f",
+          "h": "#c89d6b",
+          "b": "#e0b77b",
+          "i": "#f3d9a5",
+          "k": "#3f4a54",
+          "s": "#647782",
+          "a": "#9caeb2",
+          "v": "#d0d9d5",
+          "f": "#edf3e8",
+          "t": "#26343e",
+          "q": "#405766",
+          "r": "#7494a0",
+          "m": "#a7c4cb",
+          "c": "#dbe7e2",
+          "e": "#867151",
+          "y": "#bfa681"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "..........................o.....",
+          ".......................oooto....",
+          "......................ooktttoo..",
+          "....................kkocoqttto..",
+          "..................okkorfcoqtt...",
+          "................ooksorccfcotk...",
+          "...............otksssorcrotkak..",
+          ".............ootksssqqorottkak..",
+          "............ottssosqqqyottkak...",
+          "...........ottssocoqqqttttkak...",
+          "..........ottssorfcoqttttkak....",
+          "..........ttssorccfcotttkakk....",
+          ".........otsssqorcrotttkakk.....",
+          "........otqssqqqorotttkakk......",
+          "......ootqsoqqqqqottkkakk.......",
+          "....ooottsocoqqqtttkkakk........",
+          "....oottsorfcoqtttkkakk.........",
+          "...oottsorccfcottkkakk..........",
+          "...oottksorcrottkkakk...........",
+          "...ottkkkkorottkkakk............",
+          "...ottkkkkyottkkakk.............",
+          "..ottwkkkkwwtokakk..............",
+          "..otwkkkkwwtokkkk...............",
+          "..ootkkkkwto.kkk................",
+          "...otwwkwto.....................",
+          "...ootwwtt......................",
+          "....otwtto......................",
+          "....oooto.......................",
+          ".......o........................",
+          "................................"
+        ]
+      }
+    },
+    {
+      "family": "F023",
+      "folder": "reed_loom_focus",
+      "name": "Reed Loom Focus",
+      "parts": [
+        [
+          "Left narrow timber frame",
+          "Dark reed rectangular frame",
+          "wood",
+          [
+            4.52,
+            3.87,
+            7.28
+          ],
+          [
+            5.37,
+            12.05,
+            8.59
+          ],
+          0,
+          [
+            4.945,
+            7.960000000000001,
+            7.9350000000000005
+          ]
+        ],
+        [
+          "Right narrow timber frame",
+          "Dark reed rectangular frame",
+          "wood",
+          [
+            10.63,
+            3.89,
+            7.29
+          ],
+          [
+            11.48,
+            12.07,
+            8.6
+          ],
+          0,
+          [
+            11.055,
+            7.98,
+            7.945
+          ]
+        ],
+        [
+          "Upper timber frame",
+          "Dark reed rectangular frame",
+          "wood",
+          [
+            5.1,
+            11.24,
+            7.3
+          ],
+          [
+            10.91,
+            12.12,
+            8.62
+          ],
+          0,
+          [
+            8.004999999999999,
+            11.68,
+            7.959999999999999
+          ]
+        ],
+        [
+          "Lower timber frame",
+          "Dark reed rectangular frame",
+          "wood",
+          [
+            5.08,
+            3.78,
+            7.29
+          ],
+          [
+            10.93,
+            4.68,
+            8.62
+          ],
+          0,
+          [
+            8.004999999999999,
+            4.2299999999999995,
+            7.955
+          ]
+        ],
+        [
+          "Left upper pale joint cap",
+          "Dark reed rectangular frame",
+          "edge",
+          [
+            4.45,
+            11.29,
+            7.19
+          ],
+          [
+            5.41,
+            12.16,
+            8.72
+          ],
+          0,
+          [
+            4.93,
+            11.725,
+            7.955
+          ]
+        ],
+        [
+          "Right upper pale joint cap",
+          "Dark reed rectangular frame",
+          "edge",
+          [
+            10.58,
+            11.3,
+            7.2
+          ],
+          [
+            11.54,
+            12.17,
+            8.73
+          ],
+          0,
+          [
+            11.059999999999999,
+            11.735,
+            7.965
+          ]
+        ],
+        [
+          "Left lower pale binding",
+          "Dark reed rectangular frame",
+          "edge",
+          [
+            4.46,
+            3.79,
+            7.2
+          ],
+          [
+            5.4,
+            4.62,
+            8.71
+          ],
+          0,
+          [
+            4.93,
+            4.205,
+            7.955
+          ]
+        ],
+        [
+          "Right lower pale binding",
+          "Dark reed rectangular frame",
+          "edge",
+          [
+            10.59,
+            3.8,
+            7.21
+          ],
+          [
+            11.55,
+            4.63,
+            8.72
+          ],
+          0,
+          [
+            11.07,
+            4.215,
+            7.965
+          ]
+        ],
+        [
+          "Tapered small wooden heel grip",
+          "Hand support and shuttle",
+          "wood",
+          [
+            7.24,
+            1.89,
+            7.36
+          ],
+          [
+            8.76,
+            4.12,
+            8.63
+          ],
+          0,
+          [
+            8.0,
+            3.005,
+            7.995000000000001
+          ]
+        ],
+        [
+          "Pale silk wrapped heel",
+          "Hand support and shuttle",
+          "edge",
+          [
+            7.15,
+            2.23,
+            7.26
+          ],
+          [
+            8.85,
+            3.37,
+            8.73
+          ],
+          0,
+          [
+            8.0,
+            2.8,
+            7.995
+          ]
+        ],
+        [
+          "Upper small ivory peg 1",
+          "Ivory pegs",
+          "ivory",
+          [
+            5.61,
+            10.9,
+            8.43
+          ],
+          [
+            5.97,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            5.79,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 1",
+          "Ivory pegs",
+          "ivory",
+          [
+            5.61,
+            4.37,
+            8.42
+          ],
+          [
+            5.97,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            5.79,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 1",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            5.72,
+            4.91,
+            8.62
+          ],
+          [
+            5.86,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            5.79,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Upper small ivory peg 2",
+          "Ivory pegs",
+          "ivory",
+          [
+            6.49,
+            10.9,
+            8.43
+          ],
+          [
+            6.85,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            6.67,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 2",
+          "Ivory pegs",
+          "ivory",
+          [
+            6.49,
+            4.37,
+            8.42
+          ],
+          [
+            6.85,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            6.67,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 2",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            6.6,
+            4.91,
+            8.62
+          ],
+          [
+            6.74,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            6.67,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Upper small ivory peg 3",
+          "Ivory pegs",
+          "ivory",
+          [
+            7.37,
+            10.9,
+            8.43
+          ],
+          [
+            7.7299999999999995,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            7.55,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 3",
+          "Ivory pegs",
+          "ivory",
+          [
+            7.37,
+            4.37,
+            8.42
+          ],
+          [
+            7.7299999999999995,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            7.55,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 3",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            7.4799999999999995,
+            4.91,
+            8.62
+          ],
+          [
+            7.62,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            7.55,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Upper small ivory peg 4",
+          "Ivory pegs",
+          "ivory",
+          [
+            8.25,
+            10.9,
+            8.43
+          ],
+          [
+            8.61,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            8.43,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 4",
+          "Ivory pegs",
+          "ivory",
+          [
+            8.25,
+            4.37,
+            8.42
+          ],
+          [
+            8.61,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            8.43,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 4",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            8.36,
+            4.91,
+            8.62
+          ],
+          [
+            8.5,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            8.43,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Upper small ivory peg 5",
+          "Ivory pegs",
+          "ivory",
+          [
+            9.13,
+            10.9,
+            8.43
+          ],
+          [
+            9.49,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            9.31,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 5",
+          "Ivory pegs",
+          "ivory",
+          [
+            9.13,
+            4.37,
+            8.42
+          ],
+          [
+            9.49,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            9.31,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 5",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            9.24,
+            4.91,
+            8.62
+          ],
+          [
+            9.38,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            9.31,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Upper small ivory peg 6",
+          "Ivory pegs",
+          "ivory",
+          [
+            10.01,
+            10.9,
+            8.43
+          ],
+          [
+            10.37,
+            11.57,
+            8.99
+          ],
+          0,
+          [
+            10.19,
+            11.235,
+            8.71
+          ]
+        ],
+        [
+          "Lower ivory peg 6",
+          "Ivory pegs",
+          "ivory",
+          [
+            10.01,
+            4.37,
+            8.42
+          ],
+          [
+            10.37,
+            5.02,
+            8.96
+          ],
+          0,
+          [
+            10.19,
+            4.695,
+            8.690000000000001
+          ]
+        ],
+        [
+          "Taut silk warp 6",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            10.12,
+            4.91,
+            8.62
+          ],
+          [
+            10.26,
+            11.11,
+            8.82
+          ],
+          0,
+          [
+            10.19,
+            8.01,
+            8.719999999999999
+          ]
+        ],
+        [
+          "Woven frosted weft strip 1",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            5.72,
+            5.03,
+            8.64
+          ],
+          [
+            10.27,
+            5.3100000000000005,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            5.17,
+            8.785
+          ]
+        ],
+        [
+          "Woven frosted weft strip 2",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            5.72,
+            5.43,
+            8.64
+          ],
+          [
+            10.27,
+            5.71,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            5.57,
+            8.785
+          ]
+        ],
+        [
+          "Woven frosted weft strip 3",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            5.72,
+            5.83,
+            8.64
+          ],
+          [
+            10.27,
+            6.11,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            5.970000000000001,
+            8.785
+          ]
+        ],
+        [
+          "Woven frosted weft strip 4",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            5.72,
+            6.23,
+            8.64
+          ],
+          [
+            10.27,
+            6.510000000000001,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            6.370000000000001,
+            8.785
+          ]
+        ],
+        [
+          "Woven frosted weft strip 5",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            5.72,
+            6.63,
+            8.64
+          ],
+          [
+            10.27,
+            6.91,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            6.77,
+            8.785
+          ]
+        ],
+        [
+          "Woven frosted weft strip 6",
+          "Frost silk warp and cloth",
+          "silk",
+          [
+            5.72,
+            7.03,
+            8.64
+          ],
+          [
+            10.27,
+            7.3100000000000005,
+            8.93
+          ],
+          0,
+          [
+            7.994999999999999,
+            7.17,
+            8.785
+          ]
+        ],
+        [
+          "Raised weave surface stripe 1",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            5.72,
+            5.15,
+            8.86
+          ],
+          [
+            5.88,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            5.8,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Raised weave surface stripe 2",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            6.6,
+            5.15,
+            8.86
+          ],
+          [
+            6.76,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            6.68,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Raised weave surface stripe 3",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            7.4799999999999995,
+            5.15,
+            8.86
+          ],
+          [
+            7.64,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            7.56,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Raised weave surface stripe 4",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            8.36,
+            5.15,
+            8.86
+          ],
+          [
+            8.52,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            8.44,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Raised weave surface stripe 5",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            9.24,
+            5.15,
+            8.86
+          ],
+          [
+            9.4,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            9.32,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Raised weave surface stripe 6",
+          "Frost silk warp and cloth",
+          "frost",
+          [
+            10.12,
+            5.15,
+            8.86
+          ],
+          [
+            10.28,
+            7.22,
+            9.01
+          ],
+          0,
+          [
+            10.2,
+            6.1850000000000005,
+            8.934999999999999
+          ]
+        ],
+        [
+          "Partially crossed pale needle",
+          "Hand support and shuttle",
+          "ivory",
+          [
+            6.65,
+            7.05,
+            8.77
+          ],
+          [
+            10.23,
+            7.48,
+            9.08
+          ],
+          22.5,
+          [
+            8.44,
+            7.27,
+            8.94
+          ]
+        ],
+        [
+          "Left small wound silk hank",
+          "Hand support and shuttle",
+          "silk",
+          [
+            4.92,
+            5.22,
+            8.47
+          ],
+          [
+            5.58,
+            6.19,
+            9.22
+          ],
+          0,
+          [
+            5.25,
+            5.705,
+            8.905000000000001
+          ]
+        ],
+        [
+          "Small pale wound silk bands",
+          "Hand support and shuttle",
+          "frost",
+          [
+            4.85,
+            5.43,
+            8.73
+          ],
+          [
+            5.61,
+            5.85,
+            9.3
+          ],
+          0,
+          [
+            5.23,
+            5.64,
+            9.015
+          ]
+        ],
+        [
+          "Right rear dark reinforcing block",
+          "Dark reed rectangular frame",
+          "wood",
+          [
+            10.67,
+            7.08,
+            6.98
+          ],
+          [
+            11.36,
+            8.21,
+            7.4
+          ],
+          0,
+          [
+            11.015,
+            7.6450000000000005,
+            7.19
+          ]
+        ]
+      ],
+      "reason": "Rectangular hand loom with dark reed frame, six ivory pegs per sill, fine exposed icy warp and alternating partly woven frost-silk weft, small angled shuttle; visibly a hand loom instead of a window grille.",
+      "display": {
+        "gui": [
+          [
+            7,
+            14,
+            -21
+          ],
+          [
+            0,
+            0.17,
+            0
+          ],
+          1.11
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -45
+          ],
+          [
+            0,
+            2.16,
+            0
+          ],
+          0.61
+        ],
+        "fixed": [
+          [
+            -9,
+            160,
+            10
+          ],
+          [
+            0,
+            0.12,
+            0
+          ],
+          1.02
+        ],
+        "firstperson_righthand": [
+          [
+            14,
+            22,
+            -14
+          ],
+          [
+            0.57,
+            1.08,
+            0.12
+          ],
+          0.92
+        ],
+        "firstperson_lefthand": [
+          [
+            14,
+            -22,
+            14
+          ],
+          [
+            -0.57,
+            1.08,
+            0.12
+          ],
+          0.92
+        ],
+        "thirdperson_righthand": [
+          [
+            8,
+            16,
+            -10
+          ],
+          [
+            0.25,
+            1.74,
+            0
+          ],
+          0.83
+        ],
+        "thirdperson_lefthand": [
+          [
+            8,
+            -16,
+            10
+          ],
+          [
+            -0.25,
+            1.74,
+            0
+          ],
+          0.83
+        ]
+      },
+      "priorSourceSHA256": "89017bbf62650c1eed37d3cec9980a3dfef9584101e73d861c117e5ed0468afe",
+      "priorExporterSHA256": "4e1a1aefc46b91ee81b7de188e570fdf3b6b90a54f9d9f92fafac65ce7682a67",
+      "palette": {
+        "wood": [
+          "#392a28",
+          "#604638",
+          "#87634a",
+          "#ac8965",
+          "#d0b38b"
+        ],
+        "edge": [
+          "#6b5941",
+          "#927b59",
+          "#b89a70",
+          "#d1b78a",
+          "#eed6a9"
+        ],
+        "ivory": [
+          "#8c8068",
+          "#b4ac91",
+          "#d8d2b3",
+          "#f0e6cf",
+          "#fff5df"
+        ],
+        "silk": [
+          "#5b8298",
+          "#84adba",
+          "#aacbd1",
+          "#d3e2dc",
+          "#eff5e6"
+        ],
+        "frost": [
+          "#7f9ba2",
+          "#adc7cb",
+          "#cde3dd",
+          "#e9f4e9",
+          "#fffbe4"
+        ]
+      },
+      "patterns": {
+        "wood": [
+          "22332212",
+          "22332212",
+          "22332212",
+          "22332212",
+          "22332212",
+          "22332212",
+          "22332212",
+          "22332212"
+        ],
+        "edge": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ],
+        "ivory": [
+          "23333221",
+          "23344321",
+          "23333221",
+          "23333221",
+          "23333221",
+          "23332211",
+          "22222111",
+          "12222111"
+        ],
+        "silk": [
+          "34343432",
+          "23232321",
+          "34343432",
+          "23232321",
+          "34343432",
+          "23232321",
+          "34343432",
+          "23232321"
+        ],
+        "frost": [
+          "34343432",
+          "34343432",
+          "34343432",
+          "34343432",
+          "34343432",
+          "34343432",
+          "34343432",
+          "34343432"
+        ]
+      },
+      "apertures": [
+        [
+          6.2,
+          9.5,
+          8.72
+        ],
+        [
+          7.13,
+          9.5,
+          8.72
+        ],
+        [
+          8.0,
+          9.5,
+          8.72
+        ],
+        [
+          9.0,
+          9.5,
+          8.72
+        ],
+        [
+          9.8,
+          9.5,
+          8.72
+        ]
+      ],
+      "icon32": {
+        "palette": {
+          "o": "#302731",
+          "d": "#423134",
+          "w": "#704932",
+          "l": "#a2754f",
+          "h": "#c89d6b",
+          "b": "#e0b77b",
+          "i": "#f3d9a5",
+          "k": "#3f4a54",
+          "s": "#647782",
+          "a": "#9caeb2",
+          "v": "#d0d9d5",
+          "f": "#edf3e8",
+          "t": "#26343e",
+          "q": "#405766",
+          "r": "#7494a0",
+          "m": "#a7c4cb",
+          "c": "#dbe7e2",
+          "e": "#867151",
+          "y": "#bfa681"
+        },
+        "rows": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "....oooooooooooooooooooooo......",
+          "....obwwwwwwwwwwwwwwwwwwwbo.....",
+          "...oohhhhhhhhhhhhhhhhhhhhwoo....",
+          "...owlhhhhhhhhhhhhhhhhhhhhwo....",
+          "...owloocoocoocoocoocoocohwo....",
+          "...owloofoofoofoofoofoofohwo....",
+          "...owlo.r..r..r..r..r..rohwo....",
+          "...owlo.r..r..r..r..r..rohwo....",
+          "...owlo.r..r..r..r..r..rohwo....",
+          "...owlo.r..r..r..r..r..iohwo....",
+          "...owlo.r..r..r..r..f..iohwo....",
+          "...owloorooroorooffiioomohwo....",
+          "...owooorccrccrffiicrccrohwo....",
+          "...orrrormmrmffimrmmrmmrohwo....",
+          "...occcorcciiirccrccrccrohwo....",
+          "...orrrormmimmrmmrmmrmmrohwo....",
+          "...occcorccrccrccrccrccrohwo....",
+          "...orrrormmrmmrmmrmmrmmrohwo....",
+          "...orrrorccrccrccrccrccrohwo....",
+          "...owooormmrmmrmmrmmrmmrohwo....",
+          "...owlwoooooooooooooooooohwo....",
+          "...oobhhhhhhhhhhhhhhhhhhhbwo....",
+          "....owhhhhhhhhhhhhhhhhhhho......",
+          ".....oooooooowbbbbwoooooo.......",
+          "............oobbbboo............",
+          ".............owwwwo.............",
+          ".............oooooo.............",
+          "................................"
+        ]
+      }
+    }
+  ]
+}

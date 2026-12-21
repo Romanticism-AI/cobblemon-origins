@@ -72,12 +72,231 @@ enum SignedPopulationSite {
         "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
         "31d46cf8d46dab115db5c1a5d8a7ef86e27253d56c6e3d427bcebe3bd380efcb",
         "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
-        "owos_gate","owos_spent","owos_result","owos_request");
+        "owos_gate","owos_spent","owos_result","owos_request"),
+    QUARRY_CHARMANDER_F065("quarry-warm-lee-f065-commercial","F065","cobblemon:charmander",4,3,
+        new Feet(-2004,77,1609),new Feet(-2009,78,1605),"minecraft:smooth_basalt",
+        "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "21957604daba490af02eaea63c271bb9684c59eabd483db002ad73eb0c91c99f",
+        "8b8f0d2332028790fa3b26e516282d2218db8b7c411674c38288d98d469f305d",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"),
+    KILNWARD_BAGON_F064("kilnward-rise-f064-commercial","F064","cobblemon:bagon",9,3,
+        new Feet(-263,172,2137),new Feet(-269,170,2140),"minecraft:andesite",
+        "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "c7c19317583c6d77171584e471c1ca915406d463343e954da241c34ecd6344a3",
+        "ec08dc8b95b34f4906d31086b33a2fb055e7040cf19e496b6ca91671be51fc41",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"),
+    FULGAR_MACHOP_F046("fulgar-training-terrace-f046-commercial","F046","cobblemon:machop",5,2,
+        new Feet(2005,81,966),new Feet(2005,81,958),"minecraft:andesite",
+        "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "ebd952809dd7d21babaee4966125c87aafdbadd6866abdc23480630ceaa6c28e",
+        "83210d2ee34337d3dfa8f8bced5188bdcf742385b3593024ac22ba0b221bece4",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2"),
+    WHITEOUT_VANILLITE_F030("whiteout-frozen-seep-f030-commercial","F030","cobblemon:vanillite",8,1,
+        new Feet(-1480,151,-2299),new Feet(-1475,152,-2303),"minecraft:packed_ice",
+        "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+        "c71395733b7eb09b26cfec77f5db79b6eefa5a7ad75f16bc2eb4f0871b13d482",
+        "8f004e84fce7c0b0f139dbbc5306c0fc0a09b60702c600ad42288464a5284eb2",
+        "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2");
 
     record Feet(int x,int y,int z){}
     record Block(Feet cell,String material){}
     private static Block block(int x,int y,int z,String material){return new Block(new Feet(x,y,z),"minecraft:"+material);}
     // F004 uses exact direct geometry receipt digest in the historical sparse/source slot.
+    private static final java.util.List<Block> F030_COMMERCIAL_TREADS=java.util.List.of(
+        new Block(new Feet(-1475,152,-2303),"minecraft:tuff"),
+        new Block(new Feet(-1478,152,-2299),"minecraft:tuff"),
+        new Block(new Feet(-1477,152,-2299),"minecraft:tuff"),
+        new Block(new Feet(-1481,151,-2300),"minecraft:packed_ice"),
+        new Block(new Feet(-1481,151,-2299),"minecraft:packed_ice"),
+        new Block(new Feet(-1481,151,-2298),"minecraft:packed_ice"),
+        new Block(new Feet(-1480,151,-2300),"minecraft:packed_ice"),
+        new Block(new Feet(-1480,151,-2299),"minecraft:packed_ice"),
+        new Block(new Feet(-1480,151,-2298),"minecraft:packed_ice"),
+        new Block(new Feet(-1479,151,-2300),"minecraft:packed_ice"),
+        new Block(new Feet(-1479,151,-2299),"minecraft:packed_ice"),
+        new Block(new Feet(-1479,151,-2298),"minecraft:packed_ice"),
+        new Block(new Feet(-1474,152,-2303),"minecraft:tuff"),
+        new Block(new Feet(-1473,152,-2303),"minecraft:tuff"),
+        new Block(new Feet(-1472,152,-2303),"minecraft:tuff"),
+        new Block(new Feet(-1471,153,-2303),"minecraft:snow_block"),
+        new Block(new Feet(-1470,154,-2303),"minecraft:snow_block"),
+        new Block(new Feet(-1469,154,-2303),"minecraft:snow_block"),
+        new Block(new Feet(-1469,154,-2304),"minecraft:snow_block"),
+        new Block(new Feet(-1469,154,-2305),"minecraft:snow_block"),
+        new Block(new Feet(-1475,152,-2302),"minecraft:tuff"),
+        new Block(new Feet(-1474,152,-2302),"minecraft:tuff"),
+        new Block(new Feet(-1473,151,-2302),"minecraft:tuff"),
+        new Block(new Feet(-1472,152,-2302),"minecraft:snow_block"),
+        new Block(new Feet(-1471,153,-2302),"minecraft:snow_block"),
+        new Block(new Feet(-1470,153,-2302),"minecraft:snow_block"),
+        new Block(new Feet(-1470,153,-2301),"minecraft:snow_block"));
+    private static final java.util.List<Feet> F030_COMMERCIAL_RAYS=java.util.List.of(
+        new Feet(-1475,153,-2303),
+        new Feet(-1476,153,-2303),
+        new Feet(-1476,153,-2302),
+        new Feet(-1476,152,-2302),
+        new Feet(-1477,152,-2302),
+        new Feet(-1477,152,-2301),
+        new Feet(-1478,152,-2301),
+        new Feet(-1478,152,-2300),
+        new Feet(-1479,152,-2300),
+        new Feet(-1479,151,-2300),
+        new Feet(-1479,151,-2299),
+        new Feet(-1480,151,-2299),
+        new Feet(-1478,153,-2299),
+        new Feet(-1479,153,-2299),
+        new Feet(-1479,152,-2299),
+        new Feet(-1477,153,-2299),
+        new Feet(-1478,152,-2299),
+        new Feet(-1480,152,-2299),
+        new Feet(-1477,153,-2302),
+        new Feet(-1477,153,-2301));
+    private static final java.util.List<Block> F065_COMMERCIAL_TREADS=java.util.List.of(
+        new Block(new Feet(-2009,78,1605),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2005,77,1608),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2005,77,1609),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2005,77,1610),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2004,77,1608),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2004,77,1609),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2004,77,1610),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2003,77,1608),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2003,77,1609),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2003,77,1610),"minecraft:smooth_basalt"),
+        new Block(new Feet(-2006,78,1608),"minecraft:andesite"),
+        new Block(new Feet(-2006,78,1609),"minecraft:tuff"),
+        new Block(new Feet(-2006,78,1610),"minecraft:tuff"),
+        new Block(new Feet(-2007,78,1608),"minecraft:andesite"),
+        new Block(new Feet(-2007,78,1609),"minecraft:tuff"),
+        new Block(new Feet(-2007,78,1610),"minecraft:tuff"));
+    private static final java.util.List<Feet> F065_COMMERCIAL_RAYS=java.util.List.of(
+        new Feet(-2009,79,1605),
+        new Feet(-2008,79,1605),
+        new Feet(-2008,79,1606),
+        new Feet(-2008,78,1606),
+        new Feet(-2007,78,1606),
+        new Feet(-2007,78,1607),
+        new Feet(-2006,78,1607),
+        new Feet(-2006,78,1608),
+        new Feet(-2005,78,1608),
+        new Feet(-2005,77,1608),
+        new Feet(-2005,77,1609),
+        new Feet(-2004,77,1609),
+        new Feet(-2006,79,1608),
+        new Feet(-2005,79,1608),
+        new Feet(-2005,78,1609),
+        new Feet(-2006,79,1609),
+        new Feet(-2005,79,1609),
+        new Feet(-2006,79,1610),
+        new Feet(-2005,79,1610),
+        new Feet(-2005,78,1610));
+    private static final java.util.List<Block> F064_COMMERCIAL_TREADS=java.util.List.of(
+        new Block(new Feet(-269,170,2140),"minecraft:smooth_basalt"),
+        new Block(new Feet(-265,172,2137),"minecraft:tuff"),
+        new Block(new Feet(-265,172,2136),"minecraft:tuff"),
+        new Block(new Feet(-264,172,2136),"minecraft:andesite"),
+        new Block(new Feet(-264,172,2137),"minecraft:andesite"),
+        new Block(new Feet(-264,172,2138),"minecraft:andesite"),
+        new Block(new Feet(-263,172,2136),"minecraft:andesite"),
+        new Block(new Feet(-263,172,2137),"minecraft:andesite"),
+        new Block(new Feet(-263,172,2138),"minecraft:andesite"),
+        new Block(new Feet(-262,172,2136),"minecraft:andesite"),
+        new Block(new Feet(-262,172,2137),"minecraft:andesite"),
+        new Block(new Feet(-262,172,2138),"minecraft:andesite"),
+        new Block(new Feet(-270,170,2140),"minecraft:smooth_basalt"),
+        new Block(new Feet(-270,170,2141),"minecraft:smooth_basalt"),
+        new Block(new Feet(-270,169,2142),"minecraft:tuff"),
+        new Block(new Feet(-270,169,2143),"minecraft:smooth_basalt"),
+        new Block(new Feet(-268,171,2140),"minecraft:tuff"),
+        new Block(new Feet(-267,171,2140),"minecraft:tuff"),
+        new Block(new Feet(-266,171,2140),"minecraft:tuff"),
+        new Block(new Feet(-266,171,2141),"minecraft:tuff"),
+        new Block(new Feet(-266,170,2142),"minecraft:tuff"),
+        new Block(new Feet(-266,170,2143),"minecraft:tuff"),
+        new Block(new Feet(-266,170,2144),"minecraft:tuff"),
+        new Block(new Feet(-266,170,2145),"minecraft:tuff"),
+        new Block(new Feet(-266,169,2146),"minecraft:tuff"),
+        new Block(new Feet(-266,169,2147),"minecraft:smooth_basalt"));
+    private static final java.util.List<Feet> F064_COMMERCIAL_RAYS=java.util.List.of(
+        new Feet(-269,171,2140),
+        new Feet(-268,171,2140),
+        new Feet(-268,171,2139),
+        new Feet(-267,171,2139),
+        new Feet(-266,171,2139),
+        new Feet(-266,172,2139),
+        new Feet(-266,172,2138),
+        new Feet(-265,172,2138),
+        new Feet(-264,172,2138),
+        new Feet(-264,172,2137),
+        new Feet(-263,172,2137),
+        new Feet(-265,173,2137),
+        new Feet(-264,173,2137),
+        new Feet(-265,173,2136),
+        new Feet(-264,173,2136));
+    private static final java.util.List<Block> F046_COMMERCIAL_TREADS=java.util.List.of(
+        new Block(new Feet(2005,81,958),"minecraft:tuff_bricks"),
+        new Block(new Feet(2005,81,962),"minecraft:polished_andesite"),
+        new Block(new Feet(2005,81,961),"minecraft:polished_tuff"),
+        new Block(new Feet(2004,81,965),"minecraft:andesite"),
+        new Block(new Feet(2004,81,966),"minecraft:andesite"),
+        new Block(new Feet(2004,81,967),"minecraft:andesite"),
+        new Block(new Feet(2005,81,965),"minecraft:andesite"),
+        new Block(new Feet(2005,81,966),"minecraft:andesite"),
+        new Block(new Feet(2005,81,967),"minecraft:andesite"),
+        new Block(new Feet(2006,81,965),"minecraft:andesite"),
+        new Block(new Feet(2006,81,966),"minecraft:andesite"),
+        new Block(new Feet(2006,81,967),"minecraft:andesite"),
+        new Block(new Feet(2004,81,958),"minecraft:tuff_bricks"),
+        new Block(new Feet(2004,81,957),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,956),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,955),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,954),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,953),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,952),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,951),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,950),"minecraft:polished_andesite"),
+        new Block(new Feet(2004,81,949),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,948),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,947),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,946),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,945),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,944),"minecraft:moss_block"),
+        new Block(new Feet(2004,81,943),"minecraft:moss_block"),
+        new Block(new Feet(2004,80,942),"minecraft:moss_block"),
+        new Block(new Feet(2004,80,941),"minecraft:moss_block"),
+        new Block(new Feet(2006,81,958),"minecraft:tuff_bricks"),
+        new Block(new Feet(2007,81,958),"minecraft:tuff_bricks"),
+        new Block(new Feet(2008,81,958),"minecraft:tuff_bricks"),
+        new Block(new Feet(2008,81,957),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,956),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,955),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,954),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,953),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,952),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,951),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,950),"minecraft:polished_andesite"),
+        new Block(new Feet(2008,81,949),"minecraft:moss_block"),
+        new Block(new Feet(2008,81,948),"minecraft:moss_block"),
+        new Block(new Feet(2008,81,947),"minecraft:moss_block"),
+        new Block(new Feet(2008,81,946),"minecraft:moss_block"),
+        new Block(new Feet(2008,80,945),"minecraft:moss_block"),
+        new Block(new Feet(2008,79,944),"minecraft:moss_block"),
+        new Block(new Feet(2008,78,943),"minecraft:moss_block"),
+        new Block(new Feet(2008,78,942),"minecraft:moss_block"));
+    private static final java.util.List<Feet> F046_COMMERCIAL_RAYS=java.util.List.of(
+        new Feet(2005,82,958),
+        new Feet(2005,82,959),
+        new Feet(2005,82,960),
+        new Feet(2005,82,961),
+        new Feet(2005,82,962),
+        new Feet(2005,81,962),
+        new Feet(2005,81,963),
+        new Feet(2005,81,964),
+        new Feet(2005,81,965),
+        new Feet(2005,81,966),
+        new Feet(2005,82,963),
+        new Feet(2005,82,964),
+        new Feet(2005,81,960),
+        new Feet(2005,81,961));
     private static final java.util.List<Block> RATTATA_TERRAIN=java.util.List.of(
         block(-843,93,685,"terracotta"),
         block(-838,91,686,"clay"),
@@ -277,27 +496,41 @@ enum SignedPopulationSite {
             case EAST_HOLLOW_CLEFFA_F011 -> "minecraft:andesite";
             case FROSTPINE_CHINGLING_F010 -> "minecraft:tuff";
             case SPLITWEIR_RATTATA_F006 -> "minecraft:terracotta";
+            case KILNWARD_BAGON_F064 -> "minecraft:smooth_basalt";
+            case FULGAR_MACHOP_F046 -> "minecraft:tuff_bricks";
+            case WHITEOUT_VANILLITE_F030 -> "minecraft:tuff";
             default -> material;
         };
         if(cell.y()!=bed.y()||Math.abs((long)cell.x()-bed.x())>bedRadius()||Math.abs((long)cell.z()-bed.z())>bedRadius())return null;
         return this==EMBER_F078&&cell.x()==bed.x()-1?"minecraft:basalt":material;
     }
-    boolean proposalOnly(){return this==MORAINE_STARLY_F027||this==REEDLOCK_WEEDLE_F062||this==EAST_HOLLOW_CLEFFA_F011||this==FROSTPINE_CHINGLING_F010||this==HANGINGWATER_HOOTHOOT_F013||this==LEEGRASS_PIDGEY_F004||this==SPLITWEIR_RATTATA_F006;}
+    boolean hoverProposal(){return this==WHITEOUT_VANILLITE_F030;}
+    boolean newCommercialProposal(){return this==QUARRY_CHARMANDER_F065||this==KILNWARD_BAGON_F064||this==FULGAR_MACHOP_F046;}
+    boolean proposalOnly(){return hoverProposal()||newCommercialProposal()|| this==MORAINE_STARLY_F027||this==REEDLOCK_WEEDLE_F062||this==EAST_HOLLOW_CLEFFA_F011||this==FROSTPINE_CHINGLING_F010||this==HANGINGWATER_HOOTHOOT_F013||this==LEEGRASS_PIDGEY_F004||this==SPLITWEIR_RATTATA_F006;}
     boolean rattataProposal(){return this==SPLITWEIR_RATTATA_F006;}
     boolean pidgeyProposal(){return this==LEEGRASS_PIDGEY_F004;}
     boolean hoothootProposal(){return this==HANGINGWATER_HOOTHOOT_F013;}
     boolean chinglingProposal(){return this==FROSTPINE_CHINGLING_F010;}
     boolean cleffaProposal(){return this==EAST_HOLLOW_CLEFFA_F011;}
     boolean weedleProposal(){return this==REEDLOCK_WEEDLE_F062;}
-    int minParticipantLevel(){return this==ICEWASH_F008?6:hoothootProposal()?4:chinglingProposal()||pidgeyProposal()?2:proposalOnly()&&!cleffaProposal()&&!rattataProposal()?3:1;}
-    java.util.List<Block> retreat(){return this==ICEWASH_F008?ICEWASH_RETREAT:this==MORAINE_STARLY_F027?STARLY_TERRAIN:weedleProposal()?WEEDLE_TERRAIN:cleffaProposal()?CLEFFA_TERRAIN:chinglingProposal()?CHINGLING_TERRAIN:hoothootProposal()?HOOTHOOT_TERRAIN:pidgeyProposal()?PIDGEY_TERRAIN:rattataProposal()?RATTATA_TERRAIN:java.util.List.of();}
-    java.util.List<Feet> ray(){return this==ICEWASH_F008?ICEWASH_RAY:this==MORAINE_STARLY_F027?STARLY_RAY:weedleProposal()?WEEDLE_RAY:cleffaProposal()?CLEFFA_RAY:chinglingProposal()?CHINGLING_RAY:hoothootProposal()?HOOTHOOT_RAY:pidgeyProposal()?PIDGEY_RAY:rattataProposal()?RATTATA_RAY:java.util.List.of();}
+    int minParticipantLevel(){return (newCommercialProposal()||hoverProposal())?level: this==ICEWASH_F008?6:hoothootProposal()?4:chinglingProposal()||pidgeyProposal()?2:proposalOnly()&&!cleffaProposal()&&!rattataProposal()?3:1;}
+    java.util.List<Block> retreat(){return hoverProposal()?F030_COMMERCIAL_TREADS:this==QUARRY_CHARMANDER_F065?F065_COMMERCIAL_TREADS:this==KILNWARD_BAGON_F064?F064_COMMERCIAL_TREADS:this==FULGAR_MACHOP_F046?F046_COMMERCIAL_TREADS: this==ICEWASH_F008?ICEWASH_RETREAT:this==MORAINE_STARLY_F027?STARLY_TERRAIN:weedleProposal()?WEEDLE_TERRAIN:cleffaProposal()?CLEFFA_TERRAIN:chinglingProposal()?CHINGLING_TERRAIN:hoothootProposal()?HOOTHOOT_TERRAIN:pidgeyProposal()?PIDGEY_TERRAIN:rattataProposal()?RATTATA_TERRAIN:java.util.List.of();}
+    java.util.List<Feet> ray(){return hoverProposal()?F030_COMMERCIAL_RAYS:this==QUARRY_CHARMANDER_F065?F065_COMMERCIAL_RAYS:this==KILNWARD_BAGON_F064?F064_COMMERCIAL_RAYS:this==FULGAR_MACHOP_F046?F046_COMMERCIAL_RAYS: this==ICEWASH_F008?ICEWASH_RAY:this==MORAINE_STARLY_F027?STARLY_RAY:weedleProposal()?WEEDLE_RAY:cleffaProposal()?CLEFFA_RAY:chinglingProposal()?CHINGLING_RAY:hoothootProposal()?HOOTHOOT_RAY:pidgeyProposal()?PIDGEY_RAY:rattataProposal()?RATTATA_RAY:java.util.List.of();}
     Block cover(){return this==ICEWASH_F008?ICEWASH_COVER:hoothootProposal()?HOOTHOOT_CAP:null;}
     Block secondaryCover(){return hoothootProposal()?HOOTHOOT_BLOCKER:null;}
     Block tertiaryCover(){return hoothootProposal()?HOOTHOOT_BLOCKER_2:null;}
     int bedRadius(){return hoothootProposal()?0:1;}
     boolean bodyContained(double x0,double y0,double z0,double x1,double y1,double z1){
         int x=bed.x(),y=bed.y(),z=bed.z();
+        if(hoverProposal())return positionedHoverBox(x0,y0,z0,x1,y1,z1,false);
+        if(newCommercialProposal()){
+            double width=this==QUARRY_CHARMANDER_F065?.8:this==KILNWARD_BAGON_F064?.6:.7;
+            double height=this==QUARRY_CHARMANDER_F065?1.3:this==KILNWARD_BAGON_F064?1.1:1.4;
+            double w=x1-x0,d=z1-z0,h=y1-y0;
+            return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=width+.021&&d>0&&d<=width+.021&&h>0&&h<=height+.021
+                &&x0>=x-1&&x1<=x+2&&z0>=z-1&&z1<=z+2&&y0>=y-.125&&y1<=y+1.6
+                &&Math.abs((x0+x1)/2-x-.5)<=.125&&Math.abs((z0+z1)/2-z-.5)<=.125;
+        }
         if(rattataProposal()){
             double w=x1-x0,d=z1-z0,h=y1-y0;
             return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.601&&d>0&&d<=.601&&h>0&&h<=.501
@@ -315,6 +548,15 @@ enum SignedPopulationSite {
         return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.701&&d>0&&d<=.701&&h>0&&h<=1.001
             &&x0>=x&&x1<=x+1&&z0>=z&&z1<=z+1&&y0>=y-.06&&y0<=y+.13&&y1<=y+1.2
             &&Math.abs((x0+x1)/2-x-.5)<=.14&&Math.abs((z0+z1)/2-z-.5)<=.14;
+    }
+    boolean positionedHoverBox(double x0,double y0,double z0,double x1,double y1,double z1,boolean actuallyHovering){
+        if(!hoverProposal())return false;
+        int x=bed.x(),y=bed.y(),z=bed.z();
+        double w=x1-x0,d=z1-z0,h=y1-y0;
+        return Double.isFinite(x0+y0+z0+x1+y1+z1)&&w>0&&w<=.721&&d>0&&d<=.721&&h>0&&h<=1.021
+            &&x0>=x-1&&x1<=x+2&&z0>=z-1&&z1<=z+2
+            &&(actuallyHovering?y0>=y+.15&&y0<=y+1.0&&y1<=y+2.1&&Math.abs((x0+x1)/2-x-.5)<=.35&&Math.abs((z0+z1)/2-z-.5)<=.35
+                :Math.abs(y0-y)<=.125&&Math.abs((x0+x1)/2-x-.5)<=.125&&Math.abs((z0+z1)/2-z-.5)<=.125&&y1<=y+1.2);
     }
     boolean legacyPresent(java.util.function.Predicate<String> exists){
         return legacyObjectives.stream().anyMatch(exists);

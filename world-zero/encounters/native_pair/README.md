@@ -232,3 +232,117 @@ adds the separate F003 candidate class, not an entrypoint or any
 authorization. Real native client rendering of clone and selection,
 durable owner inventory unchanged across battle and native class
 effects still require a separately authorized real runtime test.
+
+### Exactly two blocked linked roots across all 90; finite native affordances
+
+The full all-90 exact root audit enumerates each level 1–10 of the
+pinned native natural learnsets against 129 exact bundled engine moves.
+Its stable semantic digest (independent of local Node version) is
+834728a353c29626dfadf6b38fcdf8c490f23935f733dd45ba3fd8bac6ccf692.
+The compact tracked audit preserves all 90 root IDs/roles, natural
+moves and no-damage classification with the exact catalog/native/engine
+hashes. Only F003 Magikarp Warrior (Splash) and F007 Abra Mage
+(Teleport) have no damaging natural stock move through level 10.
+Spheal (Rollout, Water Gun at 8), Machop (Low Kick/Revenge, Karate
+Chop Past), Dwebble (Fury Cutter, Smack Down at 8), Sandile
+(Power Trip, Sand Tomb at 9) have conditional/variable native damage
+even when no ordinary constant-power move exists; **no grant to
+these or any of the remaining 84 roots**. A player selecting support
+slots instead of available native damage does not qualify either.
+
+The separate actually bundled multi simulator tests positive direct HP
+change from each original actor (private exact HP denominators,
+not public ratios, no residual damage). Six Articuno partner roles
+for F007 plus varied F003 groups in all three kingdoms: 30 cases ×32
+fixed seeds. Natural Teleport/Splash produced zero eligible first-actor
+direct contribution even if its partner won. Unlimited temporary
+Swift/Confusion tended to trivialize the groups, and full PP was not
+selected. A separate 36×32 fixed-seed screen uses **finite stock current
+PP, not max PP, level or stat edits**:
+
+- F007 Abra: stock Psychic Confusion 50, **2 current PP** only, original
+  Teleport preserved. Across Warrior/Guardian/Hunter/Priest/Rogue/Mage
+  partners, both-original-damage victories were 31/32, 32/32, 32/32,
+  27/32, 32/32, 32/32; upper median 6/2/6/7/4/4 turns. One PP leaves
+  the Priest group only 4/32; three PP all 32 with fast wins.
+- F003 Magikarp: stock Normal Tackle 40, **5 current PP** only,
+  original Splash preserved. With Psyduck (Moraine), Bulbasaur
+  (Fulgar), Petilil (Cinderline) both-original-damage wins were
+  32/32, 7/32, 29/32. Three PP reduced Cinderline to 4/32.
+  In separate actual bundled singles, five PP still yields 32/32
+  native L3/L5 wins against the *unapproved* Lotad neutral-pressure
+  draft, median five turns, but 0/32 against original L5 Poliwag.
+
+The finite `GuardianLimitedRootScenarioAffordance` source reuses the
+exact native safeCopyOf isolation utility, stock MoveTemplate.create(int)
+to set finite current PP, and native packTeam check on the fresh clone.
+It only recognizes the two explicit root IDs, exact species, stored
+single natural status move, site and independent signed run/actor/
+original-lead/canonical audit/draft map scope. F003 can be considered
+only for the explicitly listed early 02c scopes (Reedglass solo,
+Moraine, Fulgar, Cinderline); F007 only Moraine 02c. No admission is
+issued by this class, late-stage 31db or other geometry cannot be
+silently substituted, no move is written into the owner's actual
+record, and no current PP may be restored beyond the finite allowance.
+Actual linked original owner and party identity, dedicated online
+session, independent installation proof and explicit room permit are
+required. Native XP is suppressed by the stock clone route. Any
+actual future dispatch needs a separately reviewed scenario host.
+
+295 strict typed pure exact scope/permit/all90 allowlist/finite PP
+assertions pass, plus the direct exact native semantic audit. The
+actual clone is not invoked here; no actual authenticated battle,
+real native class effect, persisted skill move, reward, or approved
+boss is demonstrated. Fulgar still needs design balance, not a forced
+root change. These proposed native scenario actions are not the
+already approved MMO class skill effects.
+
+The separate `GuardianLimitedScenarioPairRoster` now assembles two
+actual PlayerBattleActor objects using safe-copy clone-only linked
+leads. At least one must be the exact separately permitted F003/F007
+finite scenario copy; the ordinary partner receives an unchanged
+stock safe copy, preserving all native move slots, PP and original
+UUID ownership. Both copies retain fresh isolated UUIDs, original
+stored records and exact native packed-team hashes; neither receives
+stock native XP. The chosen exact 02c symmetric arena, canonical
+original frozen room/party authority, both actual dedicated online
+channels, and exact native original wild Guardian/support must still
+match. No automatic late-map review transfer.
+
+The returned `ScenarioPlan` is deliberately **not**
+`GuardianMultiRoster.Prepared` and cannot be fed to the normal
+canonical native dispatch. Before future scenario dispatch/readout
+the exact private minted object and both original/clone snapshots
+are rechecked. 29 pure scope/stock/UUID/no-canonical-plan assertions
+plus strict native compilation pass. This is a separate review/no-XP
+roster proposal, with no actual game runtime, reward or class skill.
+
+The **separate dormant limited scenario pair dispatch** now has an
+additional exact operator signature over deployment, run, explicit
+02c arena/site, two original players/leads, the two actual freshly
+cloned Pokémon UUIDs, original Guardian/support entity and Pokémon
+UUIDs, both exact finite/no-extra move modes, and expiry. This
+approval key and scenario review key are distinct from the installed
+world, individual scenario permit and canonical review keys. Both
+original room/seat/geometry checks and cloned move isolation are
+rechecked before the single native BattleRegistry.startBattle call.
+
+It deliberately shares the original canonical run-burn namespace
+(`guardian-multi-RUN.dispatch`) so a run cannot be dispatched both as
+normal and as scenario, even after restart. An internal private native
+evidence carrier consumes only genuinely published native started,
+ended/victory callbacks and exact HP contribution hooks, with both
+original actor identities and clone-only snapshots rechecked. Its
+receipt is independently HMAC-authenticated
+`ORIGINS-LIMITED-SCENARIO-PAIR-REVIEW-1` and goes exclusively to
+`limited-scenario-RUN.review`, never the canonical
+`guardian-multi-RUN.review` inbox. The existing canonical spool
+reader seeks only that canonical name; this scenario result is not a
+Guardian progression receipt or reward. No native battle start or
+event subscription is registered by the shipping package.
+
+43 strict pure signature/shared durable run burn/no canonical review
+assertions and the original canonical spool no-clobber/privacy/
+symlink tests pass, with exact pinned native Java compilation. No
+real operator signature, actual native scenario, mixin registration,
+authenticated player, skill effect or progression was performed.

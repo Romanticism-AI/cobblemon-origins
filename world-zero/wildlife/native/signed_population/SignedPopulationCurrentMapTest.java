@@ -39,7 +39,7 @@ public final class SignedPopulationCurrentMapTest {
                 need(SignedPopulationQueue.reviewedCurrentMapOnly(true,p,old,true,true,true)==null);
                 need(SignedPopulationQueue.reviewedCurrentMapOnly(true,p,exact,true,false,true)==null);
                 need(SignedPopulationQueue.reviewedCurrentMapOnly(true,p,exact,true,true,false)==null);
-                if(site.pidgeyProposal()||site.rattataProposal()||site==SignedPopulationSite.MORAINE_STARLY_F027){
+                if(site.hoverProposal()||site.newCommercialProposal()||site.pidgeyProposal()||site.rattataProposal()||site==SignedPopulationSite.MORAINE_STARLY_F027){
                     need(!exact.valid()&&SignedPopulationCurrentMap.localPin(site)==null);
                     need(SignedPopulationQueue.reviewedCurrentMapOnly(true,p,exact,true,true,true)==null);
                     continue;

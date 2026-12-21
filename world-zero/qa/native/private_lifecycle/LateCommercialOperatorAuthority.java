@@ -75,23 +75,24 @@ final class LateCommercialOperatorAuthority implements Authority {
     private Request lastRequest;
     private LateNativePackInventory.NativeRead lastRead;
     private LateCommercialOperatorAuthority(MinecraftServer s,Permit p,LateNativePackInventory.FileWitness f){server=s;permit=p;files=f;}
-    private static String pathHash(Path p)throws GeneralSecurityException{
+    static String pathHash(Path p)throws GeneralSecurityException{
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(p.toString().getBytes(StandardCharsets.UTF_8)));
     }
-    private static boolean online(MinecraftServer s){
+    static boolean online(MinecraftServer s){
         return s!=null&&s.method_18854()&&s.method_3860()&&s.method_3828()&&s.method_43500()&&!s.method_3724()&&java.net.Proxy.NO_PROXY.equals(s.method_36113());
     }
-    private static boolean exactMods(Permit p){
+    private static boolean exactMods(Permit p){return exactMods(p.exactMods);}
+    static boolean exactMods(List<String> mods){
         try{
             var actual=FabricLoader.getInstance().getAllMods().stream()
                 .map(m->m.getMetadata().getId()+"@"+m.getMetadata().getVersion().getFriendlyString()).sorted().toList();
-            return actual.equals(p.exactMods);
+            return actual.equals(mods);
         }catch(RuntimeException|LinkageError denied){return false;}
     }
     boolean matches(Set<UUID> roster,UUID run,UUID world){
         return roster!=null&&permit.run.equals(run)&&permit.savedWorld.equals(world)&&Set.copyOf(permit.testRoster).equals(roster);
     }
-    private static boolean closedScoreboard(MinecraftServer s){
+    static boolean closedScoreboard(MinecraftServer s){
         try{
             var b=s.method_3845();var armed=class_9015.method_55422("#armed");
             for(String k:ARMED)if(!zero(b,armed,k))return false;
@@ -99,7 +100,7 @@ final class LateCommercialOperatorAuthority implements Authority {
                 &&zero(b,class_9015.method_55422("#survey"),"owsuv_gate");
         }catch(RuntimeException|LinkageError denied){return false;}
     }
-    private static boolean zero(net.minecraft.class_269 b,class_9015 who,String key){
+    static boolean zero(net.minecraft.class_269 b,class_9015 who,String key){
         var o=b.method_1170(key);if(o==null||o.method_1116()!=class_274.field_1468)return false;
         var v=b.method_55430(who,o);return v!=null&&v.method_55397()==0;
     }

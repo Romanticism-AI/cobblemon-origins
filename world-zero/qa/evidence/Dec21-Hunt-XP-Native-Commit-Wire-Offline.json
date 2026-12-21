@@ -1,0 +1,26 @@
+{
+  "schema": "origins/hunt-xp-native-detached-save/1",
+  "inputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d"
+  },
+  "nativeDerived": "c5ae132bfc8f60db910c25b370b904f50a262d75471c7fbcb031b0218dea70b4",
+  "source": {
+    "HuntXpCommitWireTest.java": "79c01f0796565b69086d93bfb000e88bcc76c2f56f62770bcea7f2b510711d9f",
+    "HuntXpCommitWire.java": "55d0d2eb5190e6cb5b84dc649d27400f12e22015bf283bea6a3cd2facb5916bb",
+    "HuntXpScoreMirrorTest.java": "e98db3de7199d62b32a74d54642f7f211d9cf5c95d892bb8dfd74abc99c68822",
+    "HuntXpScoreMirror.java": "88936db75edf7b283f3392cb81955b4263f6fddf7cdd37137a2d700c5d45533f",
+    "HuntXpNativeSave.java": "5127bb308575b7a4f534e69396698883b312306820002c845de9731bcc6a4e1b",
+    "HuntXpNativeSaveTest.java": "f23983df8710fac2b070cfc3f81289113c287c93ffa29b6c6d8101c8d6df295c",
+    "HuntXpPersistentProfile.java": "8dde7a6f5d73c4fde3f90e2c81a8da797d68eede79b48115564130fc2536a2b8"
+  },
+  "test": "[13:17:09] [main/INFO]: [STDOUT]: PASS 17 exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save",
+  "mirrorTest": "PASS 12 native absolute XP mirror and partial-write repeat without extra point/XP; no live scoreboard write",
+  "wireTest": "PASS 3 exact native HMAC wire/opaque mirror/default-key cases",
+  "nativeEffect": false,
+  "serverStarted": false,
+  "hostRegistered": false,
+  "nativeXpAwarded": false
+}

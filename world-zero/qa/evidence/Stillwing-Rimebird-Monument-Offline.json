@@ -1,0 +1,1467 @@
+{
+  "installed": false,
+  "nativeClient": false,
+  "variants": {
+    "v1": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "bent frosted talon": 8,
+          "cold ledge ice crystal shoulder": 44,
+          "continuous dark-blue shoulder joint": 74,
+          "curved elegant neck and head": 79,
+          "deep pale breast and blue back": 152,
+          "hewn icy ledge altar and glacial stratum": 622,
+          "individual hooked toe": 5,
+          "long flowing curled blue tail": 63,
+          "north individually carved ice feather 1": 181,
+          "north individually carved ice feather 2": 174,
+          "north individually carved ice feather 3": 150,
+          "north raised icy vane 1": 14,
+          "north raised icy vane 2": 14,
+          "north raised icy vane 3": 9,
+          "short icy beak": 4,
+          "short physical feather joint": 12,
+          "single lateral eye": 1,
+          "south individually carved ice feather 1": 174,
+          "south individually carved ice feather 2": 170,
+          "south individually carved ice feather 3": 110,
+          "south raised icy vane 1": 22,
+          "south raised icy vane 2": 17,
+          "south raised icy vane 3": 5,
+          "swept crown quill 1": 4,
+          "swept crown quill 2": 4,
+          "swept crown quill 3": 4
+        },
+        "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+        "changedPackets": [
+          24,
+          55,
+          56,
+          87,
+          88,
+          89
+        ],
+        "codec": "07e796b0f4c189075a048864d4051c98870cbf07d9fb3d400ec21552a3dedc91",
+        "installed": false,
+        "nativeClient": false,
+        "newNativeBlocks": 2116,
+        "newPackets": 1,
+        "newStances": 0,
+        "observations": {
+          "eastExterior": {
+            "feet": [
+              -1135,
+              111,
+              -482
+            ],
+            "visible": {
+              "beak": false,
+              "crest": false,
+              "eye": false,
+              "northWing": false,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "southTurn": {
+            "feet": [
+              -1177,
+              116,
+              -499
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": true,
+              "northWing": true,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "spawn": {
+            "feet": [
+              -1176,
+              116,
+              -502
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": true,
+              "northWing": false,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "westApproach": {
+            "feet": [
+              -1189,
+              116,
+              -508
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": true,
+              "northWing": true,
+              "southWing": false,
+              "tail": false
+            }
+          }
+        },
+        "oldMaterialsExact": true,
+        "oldServiceDistances": {
+          "(-1161, 116, -502)": 15,
+          "(-1176, 116, -502)": 0,
+          "(-1190, 116, -486)": 42,
+          "(-1202, 115, -502)": 26,
+          "(-1236, 112, -502)": 60,
+          "(-1237, 112, -502)": 61
+        },
+        "oldStances": 23500,
+        "originalAltarAndLookoutRays": 6,
+        "protectedPad": true,
+        "region": "region/r.-3.-1.mca",
+        "rootContacts": 152,
+        "source": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "sha256": "ecb59a8d9241f09293a746adc7ac4a61d19c29dbee6868be915df22a9bf8015d"
+        },
+        "regional-guards": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "sha256": "b19082538d0eb14827536b229ec45f5e8bc93d8fa67956ea03e4d77dfb18263d"
+        },
+        "relative": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "sha256": "f783ce5672acf10a03fbc39acc138277c401840e9fff08fefdbf8f8d5fa34344"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualRimebirdRays": [
+          {
+            "feet": [
+              -1176,
+              116,
+              -502
+            ],
+            "homeDryEdges": 0,
+            "targets": [
+              [
+                -1149,
+                144,
+                -503
+              ],
+              [
+                -1150,
+                138,
+                -476
+              ],
+              [
+                -1157,
+                135,
+                -492
+              ],
+              [
+                -1155,
+                136,
+                -490
+              ]
+            ],
+            "upwardAngleDegrees": 27.13,
+            "visibleFoci": 4
+          },
+          {
+            "feet": [
+              -1177,
+              116,
+              -499
+            ],
+            "homeDryEdges": 4,
+            "targets": [
+              [
+                -1149,
+                145,
+                -503
+              ],
+              [
+                -1150,
+                138,
+                -476
+              ],
+              [
+                -1157,
+                135,
+                -492
+              ],
+              [
+                -1155,
+                136,
+                -490
+              ]
+            ],
+            "upwardAngleDegrees": 27.5,
+            "visibleFoci": 4
+          },
+          {
+            "feet": [
+              -1189,
+              116,
+              -508
+            ],
+            "homeDryEdges": 19,
+            "targets": [
+              [
+                -1149,
+                145,
+                -503
+              ],
+              [
+                -1150,
+                138,
+                -476
+              ],
+              [
+                -1157,
+                135,
+                -492
+              ],
+              [
+                -1155,
+                136,
+                -490
+              ],
+              [
+                -1150,
+                142,
+                -489
+              ]
+            ],
+            "upwardAngleDegrees": 19.15,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -1135,
+              111,
+              -482
+            ],
+            "homeDryEdges": 61,
+            "targets": [
+              [
+                -1148,
+                138,
+                -508
+              ],
+              [
+                -1148,
+                136,
+                -472
+              ],
+              [
+                -1131,
+                131,
+                -479
+              ]
+            ],
+            "upwardAngleDegrees": 52.19,
+            "visibleFoci": 3
+          }
+        ],
+        "addedNativeBlocks": 2116,
+        "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+        "materialReplacements": 0,
+        "nativePlayer": false,
+        "oldLocalStances": 23500,
+        "oldOccupiedPreserved": true,
+        "parent": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 6 chunks, 18 sections and 8,116 dry blocks.",
+      "visualEvidence": {
+        "v1-01-canonical-spawn-yaw": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1137.5,
+                117.62,
+                -501.5
+              ],
+              "nativeFaces": 15412,
+              "sha256": "e6f94a63477b3a4266d1bd4326f8b44f1d4579a9b1b9c8196d402cc78a596cad"
+            },
+            "01-canonical-spawn-yaw-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1137.5,
+                117.62,
+                -501.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "f9fa5dc451a1374fadedc2df73ff79e59fe067a513cd0553859562679062b617"
+            }
+          }
+        },
+        "v1-02-spawn-upward-rime-reveal": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "02-spawn-upward-rime-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 15412,
+              "sha256": "d38b5b0860f00ad3624ac0f820b5cf0859bf2e79750632b10b75f232954452c7"
+            },
+            "02-spawn-upward-rime-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "24b0d12307319a30173be25f508712969754b844bf143e3a8f2ac096d00deea9"
+            }
+          }
+        },
+        "v1-03-four-step-south-turn": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "03-four-step-south-turn-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1176.5,
+                117.62,
+                -498.5
+              ],
+              "feet": [
+                -1177,
+                116,
+                -499
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 15412,
+              "sha256": "6281ad3892f4e8e57c98f49eb3ca545f5f92d2fa9b384dd5b331b439ee9f7e77"
+            },
+            "03-four-step-south-turn-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1176.5,
+                117.62,
+                -498.5
+              ],
+              "feet": [
+                -1177,
+                116,
+                -499
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "360395bf3baf59bf575d791741eceffcecddcde75354298ab23d28b60b36ffac"
+            }
+          }
+        },
+        "v1-04-nineteen-step-west-approach": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "04-nineteen-step-west-approach-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1188.5,
+                117.62,
+                -507.5
+              ],
+              "feet": [
+                -1189,
+                116,
+                -508
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 15412,
+              "sha256": "fe9ba245396831cd903c7fa21bbf2cbb33b3a9bdc4c3cd47d56b75561e5352b4"
+            },
+            "04-nineteen-step-west-approach-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1188.5,
+                117.62,
+                -507.5
+              ],
+              "feet": [
+                -1189,
+                116,
+                -508
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "90c5906f6199e27e206e2a442c27de72d7ce240cbb911d3921f01129ec5c9783"
+            }
+          }
+        },
+        "v1-05-east-exterior-perch": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "05-east-exterior-perch-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1180,
+                -525,
+                -1123,
+                -463
+              ],
+              "eyes": [
+                -1134.5,
+                112.62,
+                -481.5
+              ],
+              "feet": [
+                -1135,
+                111,
+                -482
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 11147,
+              "sha256": "c41aa1e909edba9ea2bfda7a031320323d4bbb54815476b8ad1a34ee523cb267"
+            },
+            "05-east-exterior-perch-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1180,
+                -525,
+                -1123,
+                -463
+              ],
+              "eyes": [
+                -1134.5,
+                112.62,
+                -481.5
+              ],
+              "feet": [
+                -1135,
+                111,
+                -482
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 8983,
+              "sha256": "62cf89d154fb55679afcd02f07d29902a09588314a527bc6cc2e0b2e6bd33d03"
+            }
+          }
+        },
+        "v1-06-south-lookout-gallery": {
+          "candidate": "f738f041b9a1717a8de7c65cdd143f87cd15452275ad137bc61bd9fbfae7be26",
+          "images": {
+            "06-south-lookout-gallery-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1189.5,
+                117.62,
+                -485.5
+              ],
+              "feet": [
+                -1190,
+                116,
+                -486
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 15412,
+              "sha256": "28ad41c4837db175d2871e505b104383b51a1ffc5548c4971b4a3a70ec66b1b3"
+            },
+            "06-south-lookout-gallery-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -463
+              ],
+              "eyes": [
+                -1189.5,
+                117.62,
+                -485.5
+              ],
+              "feet": [
+                -1190,
+                116,
+                -486
+              ],
+              "lookAt": [
+                -1149.5,
+                133.0,
+                -486.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "e3f045ef0218b1c6627a62ed0c302499f71bd886795da013cb82aa01f5e84d7b"
+            }
+          }
+        }
+      }
+    },
+    "v2": {
+      "additionalActualDecodedRays": [
+        {
+          "feet": [
+            -1176,
+            116,
+            -501
+          ],
+          "homeDryEdges": 1,
+          "targets": [
+            [
+              -1148,
+              145,
+              -496
+            ],
+            [
+              -1149,
+              138,
+              -469
+            ],
+            [
+              -1149,
+              142,
+              -482
+            ],
+            [
+              -1156,
+              135,
+              -485
+            ],
+            [
+              -1154,
+              136,
+              -483
+            ]
+          ],
+          "upwardAngleDegrees": 24.21,
+          "visibleFoci": 5
+        },
+        {
+          "feet": [
+            -1199,
+            116,
+            -509
+          ],
+          "homeDryEdges": 30,
+          "targets": [
+            [
+              -1148,
+              145,
+              -496
+            ],
+            [
+              -1149,
+              138,
+              -469
+            ],
+            [
+              -1149,
+              142,
+              -482
+            ],
+            [
+              -1156,
+              135,
+              -485
+            ],
+            [
+              -1154,
+              136,
+              -483
+            ]
+          ],
+          "upwardAngleDegrees": 14.9,
+          "visibleFoci": 5
+        }
+      ],
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "bent frosted talon": 8,
+          "cold ledge ice crystal shoulder": 50,
+          "continuous dark-blue shoulder joint": 74,
+          "curved elegant neck and head": 79,
+          "deep pale breast and blue back": 152,
+          "hewn icy ledge altar and glacial stratum": 908,
+          "individual hooked toe": 5,
+          "long flowing curled blue tail": 63,
+          "north individually carved ice feather 1": 181,
+          "north individually carved ice feather 2": 174,
+          "north individually carved ice feather 3": 150,
+          "north raised icy vane 1": 14,
+          "north raised icy vane 2": 14,
+          "north raised icy vane 3": 9,
+          "short icy beak": 4,
+          "short physical feather joint": 12,
+          "single lateral eye": 1,
+          "south individually carved ice feather 1": 174,
+          "south individually carved ice feather 2": 170,
+          "south individually carved ice feather 3": 110,
+          "south raised icy vane 1": 22,
+          "south raised icy vane 2": 17,
+          "south raised icy vane 3": 5,
+          "swept crown quill 1": 4,
+          "swept crown quill 2": 4,
+          "swept crown quill 3": 4
+        },
+        "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+        "changedPackets": [
+          23,
+          24,
+          55,
+          56,
+          87,
+          88,
+          89,
+          120
+        ],
+        "codec": "89c25c61c14b0a47c39d037263c2cfdf82d98ba6a70a52e34b380e3462bef345",
+        "installed": false,
+        "materialReplacements": 30,
+        "nativeClient": false,
+        "newNativeBlocks": 2408,
+        "newPackets": 2,
+        "newStances": 0,
+        "observations": {
+          "eastExterior": {
+            "feet": [
+              -1135,
+              111,
+              -482
+            ],
+            "visible": {
+              "beak": false,
+              "crest": true,
+              "eye": false,
+              "northWing": false,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "southTurn": {
+            "feet": [
+              -1177,
+              116,
+              -499
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": true,
+              "northWing": true,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "spawn": {
+            "feet": [
+              -1176,
+              116,
+              -502
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": false,
+              "northWing": true,
+              "southWing": false,
+              "tail": false
+            }
+          },
+          "westApproach": {
+            "feet": [
+              -1189,
+              116,
+              -508
+            ],
+            "visible": {
+              "beak": true,
+              "crest": false,
+              "eye": false,
+              "northWing": true,
+              "southWing": false,
+              "tail": false
+            }
+          }
+        },
+        "oldOccupiedExact": true,
+        "oldServiceDistances": {
+          "(-1161, 116, -502)": 15,
+          "(-1176, 116, -502)": 0,
+          "(-1190, 116, -486)": 42,
+          "(-1202, 115, -502)": 26,
+          "(-1236, 112, -502)": 60,
+          "(-1237, 112, -502)": 61
+        },
+        "oldStances": 23500,
+        "originalAltarAndLookoutRays": 6,
+        "protectedPad": true,
+        "region": "region/r.-3.-1.mca",
+        "rootContacts": 45,
+        "signedOldMaterialExact": true,
+        "source": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "sha256": "f1508e759129edb34280acb71db9e04dfb931f8bd1783e0962e8810491fdc626"
+        },
+        "regional-guards": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "sha256": "cc761c1c04b22c4e5a73d0e8f05f72444f868717f0b022b3367051b9e2a043b8"
+        },
+        "relative": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "sha256": "aec15368bf21b4f1cabf39cc2c843bdadddcb6227f6cdb07525171f30da4bf11"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualRimebirdRays": [
+          {
+            "feet": [
+              -1176,
+              116,
+              -502
+            ],
+            "homeDryEdges": 0,
+            "targets": [
+              [
+                -1148,
+                145,
+                -496
+              ],
+              [
+                -1149,
+                138,
+                -469
+              ],
+              [
+                -1149,
+                142,
+                -482
+              ],
+              [
+                -1156,
+                135,
+                -485
+              ]
+            ],
+            "upwardAngleDegrees": 23.83,
+            "visibleFoci": 4
+          },
+          {
+            "feet": [
+              -1177,
+              116,
+              -499
+            ],
+            "homeDryEdges": 4,
+            "targets": [
+              [
+                -1148,
+                145,
+                -496
+              ],
+              [
+                -1149,
+                138,
+                -469
+              ],
+              [
+                -1149,
+                142,
+                -482
+              ],
+              [
+                -1156,
+                135,
+                -485
+              ],
+              [
+                -1154,
+                136,
+                -483
+              ]
+            ],
+            "upwardAngleDegrees": 24.44,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -1189,
+              116,
+              -508
+            ],
+            "homeDryEdges": 19,
+            "targets": [
+              [
+                -1148,
+                145,
+                -496
+              ],
+              [
+                -1149,
+                138,
+                -469
+              ],
+              [
+                -1149,
+                142,
+                -482
+              ],
+              [
+                -1156,
+                135,
+                -485
+              ]
+            ],
+            "upwardAngleDegrees": 17.48,
+            "visibleFoci": 4
+          },
+          {
+            "feet": [
+              -1135,
+              111,
+              -482
+            ],
+            "homeDryEdges": 61,
+            "targets": [
+              [
+                -1147,
+                138,
+                -494
+              ],
+              [
+                -1146,
+                136,
+                -465
+              ],
+              [
+                -1148,
+                142,
+                -482
+              ],
+              [
+                -1130,
+                131,
+                -472
+              ]
+            ],
+            "upwardAngleDegrees": 55.24,
+            "visibleFoci": 4
+          }
+        ],
+        "addedNativeBlocks": 2408,
+        "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+        "materialReplacements": 30,
+        "nativePlayer": false,
+        "oldLocalStances": 23500,
+        "oldOccupiedPreserved": true,
+        "parent": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 8 chunks, 22 sections and 10,556 dry blocks.",
+      "visualEvidence": {
+        "v2-01-canonical-spawn-yaw": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1137.5,
+                117.62,
+                -501.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "4d007f689e172936791c2be1a85a14899da5a5bc7961193e196bd82793c26367"
+            },
+            "01-canonical-spawn-yaw-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1137.5,
+                117.62,
+                -501.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "8f5c8e9c39a451c462fe8da980aa87cc9cb3a70a34f35916cd9f2d468d5cfe90"
+            }
+          }
+        },
+        "v2-02-spawn-upward-rime-reveal": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "02-spawn-upward-rime-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "d8b6dc6ec40638cfaa263450a6f48f34799756c588db2bd50a052548f1512548"
+            },
+            "02-spawn-upward-rime-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -501.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -502
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "c95cc57da5af30f77b08d9dd533d163f3a0294d31db0e5eb9df7a1f39b727859"
+            }
+          }
+        },
+        "v2-03-four-step-south-turn": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "03-four-step-south-turn-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1176.5,
+                117.62,
+                -498.5
+              ],
+              "feet": [
+                -1177,
+                116,
+                -499
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "6953078c0329f5407bc0ffb6e695cbc0d215dd3065869e3bd9f8b7283a8b9104"
+            },
+            "03-four-step-south-turn-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1176.5,
+                117.62,
+                -498.5
+              ],
+              "feet": [
+                -1177,
+                116,
+                -499
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "18394de3261632554f0be66d5c7a6e9c00acc6be1871016e54aa9dfb3057816b"
+            }
+          }
+        },
+        "v2-04-nineteen-step-west-approach": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "04-nineteen-step-west-approach-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1188.5,
+                117.62,
+                -507.5
+              ],
+              "feet": [
+                -1189,
+                116,
+                -508
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "fdf972325251abee5949cf9d8502c51a20966bbde7f73bdab91e7efbfad7de42"
+            },
+            "04-nineteen-step-west-approach-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1188.5,
+                117.62,
+                -507.5
+              ],
+              "feet": [
+                -1189,
+                116,
+                -508
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "d19d7cdf02954c249db6c544fbcbafde37280330c74c47a28397690e9cd56363"
+            }
+          }
+        },
+        "v2-05-east-exterior-perch": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "05-east-exterior-perch-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1180,
+                -525,
+                -1123,
+                -454
+              ],
+              "eyes": [
+                -1134.5,
+                112.62,
+                -481.5
+              ],
+              "feet": [
+                -1135,
+                111,
+                -482
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 11461,
+              "sha256": "4a184451e1a202d4f1c20f6fd86ac511648bc8ef72314e94097e893bebb9ee8b"
+            },
+            "05-east-exterior-perch-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1180,
+                -525,
+                -1123,
+                -454
+              ],
+              "eyes": [
+                -1134.5,
+                112.62,
+                -481.5
+              ],
+              "feet": [
+                -1135,
+                111,
+                -482
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 8983,
+              "sha256": "f7ac4c5b275627da8216f3bcacf16b0c8e69f9745896dedf2ab5add57f274f40"
+            }
+          }
+        },
+        "v2-06-south-lookout-gallery": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "06-south-lookout-gallery-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1189.5,
+                117.62,
+                -485.5
+              ],
+              "feet": [
+                -1190,
+                116,
+                -486
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "5a9a363bf2202cd9355fc17f7cdea94b6d815ca151fcdaac385e1bd19ac95b76"
+            },
+            "06-south-lookout-gallery-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1189.5,
+                117.62,
+                -485.5
+              ],
+              "feet": [
+                -1190,
+                116,
+                -486
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "7940ead1785a726d4b9db8e62d0d67d86e7356ecbc9e059290b99013ca6aa47a"
+            }
+          }
+        },
+        "v2-07-one-step-rime-reveal": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "07-one-step-rime-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -500.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -501
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "afc5840044de141b529f474514e236ff593ca9d3c22fbcca0ea0ffaa979646f1"
+            },
+            "07-one-step-rime-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1175.5,
+                117.62,
+                -500.5
+              ],
+              "feet": [
+                -1176,
+                116,
+                -501
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "e4517ab8baaf6cc811ac7ff226a6658e0e21e4f86fe2c408d89bab8a206030de"
+            }
+          }
+        },
+        "v2-08-thirty-step-low-angle-reveal": {
+          "candidate": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8",
+          "images": {
+            "08-thirty-step-low-angle-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1198.5,
+                117.62,
+                -508.5
+              ],
+              "feet": [
+                -1199,
+                116,
+                -509
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 15726,
+              "sha256": "d831fba3543e9417feaf09adcb4c0551e31d515df06342b6301cc26c9c42fd82"
+            },
+            "08-thirty-step-low-angle-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -1213,
+                -530,
+                -1124,
+                -454
+              ],
+              "eyes": [
+                -1198.5,
+                117.62,
+                -508.5
+              ],
+              "feet": [
+                -1199,
+                116,
+                -509
+              ],
+              "lookAt": [
+                -1148.5,
+                133.0,
+                -479.5
+              ],
+              "nativeFaces": 13248,
+              "sha256": "0abec417e13428323fc2dede3a8c3382a22d9a4f3a50ca8496f1de9c097df498"
+            }
+          }
+        }
+      }
+    }
+  },
+  "visualApproval": false,
+  "visualDisposition": "HOLD: V1 blue wing/head merges old giant portal; V2 deeper contrast and shifted perch with actual one-step five-ray view but old portal/gray pillars and side gallery occlude, cross-like dressing unintended, tail steep exterior underside. Not native client."
+}

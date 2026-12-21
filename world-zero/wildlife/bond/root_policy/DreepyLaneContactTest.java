@@ -22,6 +22,9 @@ final class DreepyLaneContactTest{
         var direct=new Lane(v(0,1,0),v(8,1,0),0);
         ok(DreepyLaneContact.contact(direct,v(3,0,-.1),v(4,2,.2))!=null);
         ok(DreepyLaneContact.contact(direct,v(3,0,.01),v(4,2,.2))==null);
+        var flux=new Lane(v(0,1,0),v(8,1,0),1.3);
+        ok(DreepyLaneContact.fluxBridgeContact(flux,v(3,0,1.28),v(4,2,2))!=null&&DreepyLaneContact.fluxBridgeContact(flux,v(3,0,1.31),v(4,2,2))==null);
+        ok(DreepyLaneContact.contact(flux,v(3,0,1.28),v(4,2,2))==null&&DreepyLaneContact.fluxBridgeContact(lane,v(3,0,.45),v(4,2,1.45))==null);
         System.out.println("PASS F040 finite-cylinder body contacts, flat caps, radial widths, diagonal sloping return and zero-width first-target ray");
     }
 }

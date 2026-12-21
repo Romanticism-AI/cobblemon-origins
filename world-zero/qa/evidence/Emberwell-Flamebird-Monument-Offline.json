@@ -1,0 +1,1003 @@
+{
+  "installed": false,
+  "nativeClient": false,
+  "variants": {
+    "v1": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "ceramic brazier collar": 54,
+          "continuous deep flame shoulder": 78,
+          "copper heat-channel ring": 18,
+          "curved dark talon": 6,
+          "curved descending flame tail": 40,
+          "curved neck and side head": 63,
+          "east curved flame primary 1": 269,
+          "east curved flame primary 2": 201,
+          "east curved flame primary 3": 132,
+          "east raised warm vane 1": 36,
+          "east raised warm vane 2": 16,
+          "east raised warm vane 3": 8,
+          "faceted ash brazier pedestal": 1764,
+          "flamebird bent leg": 6,
+          "sculpted flamebird breast": 209,
+          "short face-connected flame joint": 14,
+          "short tapered bill": 4,
+          "single lateral eye": 1,
+          "swept flame crest": 10,
+          "west curved flame primary 1": 246,
+          "west curved flame primary 2": 193,
+          "west curved flame primary 3": 138,
+          "west raised warm vane 1": 25,
+          "west raised warm vane 2": 13,
+          "west raised warm vane 3": 8
+        },
+        "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+        "changedPackets": [
+          358,
+          359,
+          360,
+          361,
+          390,
+          391,
+          392,
+          393
+        ],
+        "codec": "ad3039ee59ef05ee36d20f8ec427cb3a523645319307393282d098a7aa0cc00d",
+        "installed": false,
+        "nativeClient": false,
+        "newNativeBlocks": 3552,
+        "newPackets": 0,
+        "newStances": 0,
+        "observations": {
+          "northApproach": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": false
+            }
+          },
+          "sideService": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": false
+            }
+          },
+          "spawn": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": false
+            }
+          }
+        },
+        "oldMaterialsPreserved": true,
+        "oldServiceDistances": {
+          "(-879, 104, 673)": 17,
+          "(-883, 104, 665)": 21,
+          "(-896, 101, 640)": 33,
+          "(-896, 104, 690)": 17,
+          "(-896, 98, 614)": 59,
+          "(-905, 104, 682)": 18
+        },
+        "oldStances": 22219,
+        "originalFirecrestRays": 6,
+        "protectedSpawn": true,
+        "region": "region/r.-2.1.mca",
+        "rootContacts": 321,
+        "source": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "sha256": "5a0abbfa3bad2fa714a6cce0c362e36b3d781c7feaaed17e32d47c7e17837511"
+        },
+        "regional-guards": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "sha256": "1a0756fcdd207451b486f2543dd1141cbd91bb09ffd5e7b8fda487e7e566beb5"
+        },
+        "relative": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "sha256": "916a020881cf92f524bd582635be5e336f75fedf1b74ca8735eeaeb2d285e139"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualFlamebirdRays": [
+          {
+            "feet": [
+              -896,
+              104,
+              673
+            ],
+            "homeDryEdges": 0,
+            "upwardAngleDegrees": 24.99,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -896,
+              104,
+              665
+            ],
+            "homeDryEdges": 8,
+            "upwardAngleDegrees": 20.56,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -883,
+              104,
+              665
+            ],
+            "homeDryEdges": 21,
+            "upwardAngleDegrees": 19.68,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -896,
+              101,
+              640
+            ],
+            "homeDryEdges": 33,
+            "upwardAngleDegrees": 15.56,
+            "visibleFoci": 5
+          }
+        ],
+        "addedNativeBlocks": 3552,
+        "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+        "nativePlayer": false,
+        "oldLocalStances": 22219,
+        "oldMaterialsPreserved": true,
+        "parent": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 8 chunks, 26 sections and 14,871 dry blocks.",
+      "visualEvidence": {
+        "v1-01-canonical-spawn-yaw": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                105.62,
+                705.5
+              ],
+              "nativeFaces": 19154,
+              "sha256": "0e136daa7e4763c8f5f45d7322300d5311d6785a90f82072b2b3403703108e5a"
+            },
+            "01-canonical-spawn-yaw-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                105.62,
+                705.5
+              ],
+              "nativeFaces": 16468,
+              "sha256": "420d70016b7b74504054d9781bd11b0cd1e5a72c7e65281afa205ab1d722b03a"
+            }
+          }
+        },
+        "v1-02-spawn-upward-flame-reveal": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "images": {
+            "02-spawn-upward-flame-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                121.0,
+                706.5
+              ],
+              "nativeFaces": 19154,
+              "sha256": "b35c5fc7d68186481f30f492b7e2d8788d8c798473c923ade8bd3de50707f0b6"
+            },
+            "02-spawn-upward-flame-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                121.0,
+                706.5
+              ],
+              "nativeFaces": 16468,
+              "sha256": "e1585ed823c2b5d9156a4f273e9316976feb084513c57a0b99b1a5ba87775057"
+            }
+          }
+        },
+        "v1-03-north-approach-flame-reveal": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "images": {
+            "03-north-approach-flame-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -896,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                119.0,
+                706.5
+              ],
+              "nativeFaces": 19154,
+              "sha256": "f8f192062e40732a399d824e03fc68156240b490a35cb47080896e88d4d86ae6"
+            },
+            "03-north-approach-flame-reveal-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -896,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                119.0,
+                706.5
+              ],
+              "nativeFaces": 16468,
+              "sha256": "e3fc837a0c2d2703536c726c60f307db9d22a37716c09f73450367fa524e92f1"
+            }
+          }
+        },
+        "v1-04-east-service-side-flame": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "images": {
+            "04-east-service-side-flame-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -882.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -883,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                120.0,
+                706.5
+              ],
+              "nativeFaces": 19154,
+              "sha256": "12c801ed3b180ee3873c71428f5027ca80b0f1a9363a54ad8af4af538c8e0c7e"
+            },
+            "04-east-service-side-flame-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -882.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -883,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                120.0,
+                706.5
+              ],
+              "nativeFaces": 16468,
+              "sha256": "d32649a4334cc4f55c79a448a9e797077f4d0c79ae89dbdebfe8108c1a5b937a"
+            }
+          }
+        },
+        "v1-05-gate-return-look": {
+          "candidate": "28bec64ffd08d4b980a626ebe3acd330ce553df37a81093ab1bd77b75404f6e0",
+          "images": {
+            "05-gate-return-look-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -935,
+                615,
+                -855,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                102.62,
+                640.5
+              ],
+              "feet": [
+                -896,
+                101,
+                640
+              ],
+              "lookAt": [
+                -895.5,
+                116.0,
+                706.5
+              ],
+              "nativeFaces": 24312,
+              "sha256": "003de94bd71b0845cf1b147b4ac3ef663997400b9963ca15efbeb376cb49345a"
+            },
+            "05-gate-return-look-before.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -935,
+                615,
+                -855,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                102.62,
+                640.5
+              ],
+              "feet": [
+                -896,
+                101,
+                640
+              ],
+              "lookAt": [
+                -895.5,
+                116.0,
+                706.5
+              ],
+              "nativeFaces": 21626,
+              "sha256": "c19d37f0ccfd45a807207f46d2c7e66fc83d92705dce6f4e010cd0cc975da8ce"
+            }
+          }
+        }
+      }
+    },
+    "v2": {
+      "byteIdenticalCandidateAndCodecRepeat": true,
+      "geometry": {
+        "authoredFamilies": {
+          "ceramic brazier collar": 47,
+          "continuous deep flame shoulder": 78,
+          "copper heat-channel ring": 16,
+          "curved dark talon": 3,
+          "curved neck and side head": 63,
+          "east curved flame primary 1": 273,
+          "east curved flame primary 2": 221,
+          "east curved flame primary 3": 246,
+          "east curved flame primary 4": 167,
+          "east raised warm vane 1": 26,
+          "east raised warm vane 2": 11,
+          "east raised warm vane 3": 18,
+          "east raised warm vane 4": 14,
+          "faceted ash brazier pedestal": 1758,
+          "flamebird bent leg": 5,
+          "sculpted flamebird breast": 208,
+          "short face-connected flame joint": 23,
+          "short swept rear counterplume": 12,
+          "short tapered bill": 4,
+          "single lateral eye": 1,
+          "swept flame crest": 10,
+          "visible curved long flame tail": 62,
+          "west curved flame primary 1": 267,
+          "west curved flame primary 2": 209,
+          "west curved flame primary 3": 222,
+          "west curved flame primary 4": 170,
+          "west raised warm vane 1": 20,
+          "west raised warm vane 2": 8,
+          "west raised warm vane 3": 15,
+          "west raised warm vane 4": 13
+        },
+        "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "changedPackets": [
+          327,
+          328,
+          358,
+          359,
+          360,
+          361,
+          390,
+          391,
+          392,
+          393
+        ],
+        "codec": "554d952899d86786b77d19855d3d924e82954556436a332d81177bda8fc339af",
+        "installed": false,
+        "materialReplacements": 86,
+        "nativeClient": false,
+        "newNativeBlocks": 4190,
+        "newPackets": 0,
+        "newStances": 0,
+        "observations": {
+          "northApproach": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": true
+            }
+          },
+          "sideService": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": true
+            }
+          },
+          "spawn": {
+            "beak": {
+              "at": [
+                -903,
+                125,
+                704
+              ],
+              "visible": true
+            },
+            "crest": {
+              "at": [
+                -894,
+                131,
+                706
+              ],
+              "visible": true
+            },
+            "head": {
+              "at": [
+                -899,
+                125,
+                703
+              ],
+              "visible": true
+            },
+            "leftFlame": {
+              "at": [
+                -913,
+                126,
+                705
+              ],
+              "visible": false
+            },
+            "rightFlame": {
+              "at": [
+                -880,
+                127,
+                706
+              ],
+              "visible": true
+            }
+          }
+        },
+        "oldOccupiedPreserved": true,
+        "oldServiceDistances": {
+          "(-879, 104, 673)": 17,
+          "(-883, 104, 665)": 21,
+          "(-896, 101, 640)": 33,
+          "(-896, 104, 690)": 17,
+          "(-896, 98, 614)": 59,
+          "(-905, 104, 682)": 18
+        },
+        "oldStances": 22219,
+        "originalFirecrestMaterialPreserved": true,
+        "originalFirecrestRays": 6,
+        "protectedSpawn": true,
+        "region": "region/r.-2.1.mca",
+        "rootContacts": 321,
+        "source": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+        "visualApproval": false
+      },
+      "independentGuardEvidence": {
+        "fixed": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "sha256": "71db25c4c33715887e2cabe4ead78a0229198e20e5cf5a7ec56201185fde7971"
+        },
+        "regional-guards": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "sha256": "3ed33a45e3b288d0e22a0c35fcb93dd7bb4ad1f9d7d8d67c233f3211dcf8b07a"
+        },
+        "relative": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "sha256": "0217da84f5a61a7b43165d57c8adb220af0694989e19e50b6e814530a084a9dd"
+        }
+      },
+      "nativeAndGlobalAudit": {
+        "actualFlamebirdRays": [
+          {
+            "feet": [
+              -896,
+              104,
+              673
+            ],
+            "homeDryEdges": 0,
+            "upwardAngleDegrees": 24.99,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -896,
+              104,
+              665
+            ],
+            "homeDryEdges": 8,
+            "upwardAngleDegrees": 20.56,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -883,
+              104,
+              665
+            ],
+            "homeDryEdges": 21,
+            "upwardAngleDegrees": 19.68,
+            "visibleFoci": 5
+          },
+          {
+            "feet": [
+              -896,
+              101,
+              640
+            ],
+            "homeDryEdges": 33,
+            "upwardAngleDegrees": 15.56,
+            "visibleFoci": 5
+          }
+        ],
+        "actualSideTailRay": {
+          "feet": [
+            -883,
+            104,
+            665
+          ],
+          "target": [
+            -877,
+            124,
+            705
+          ],
+          "visible": true
+        },
+        "addedNativeBlocks": 4190,
+        "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+        "materialReplacements": 86,
+        "nativePlayer": false,
+        "oldLocalStances": 22219,
+        "oldOccupiedPreserved": true,
+        "parent": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e",
+        "preservedCommercialCells": 7,
+        "preservedPhysicalCookCells": 14,
+        "preservedSignedDistances": 42,
+        "priorCompositionRetained": true,
+        "unchangedRegions": 54,
+        "visualApproval": false
+      },
+      "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 30 sections and 18,334 dry blocks.",
+      "visualEvidence": {
+        "v2-01-canonical-spawn-yaw": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "images": {
+            "01-canonical-spawn-yaw-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                105.62,
+                705.5
+              ],
+              "nativeFaces": 19776,
+              "sha256": "f26d8e55ba8fb49c1f1e1d0740fb80f6bd07ca450cfcc8477ad972159386e6de"
+            }
+          }
+        },
+        "v2-02-spawn-upward-flame-reveal": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "images": {
+            "02-spawn-upward-flame-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                673.5
+              ],
+              "feet": [
+                -896,
+                104,
+                673
+              ],
+              "lookAt": [
+                -895.5,
+                121.0,
+                706.5
+              ],
+              "nativeFaces": 19776,
+              "sha256": "3bbf689969faa7b52f16bc304d8af3b494dec1fd68cde617c2b709046daf0b59"
+            }
+          }
+        },
+        "v2-03-north-approach-flame-reveal": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "images": {
+            "03-north-approach-flame-reveal-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -896,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                119.0,
+                706.5
+              ],
+              "nativeFaces": 19776,
+              "sha256": "ff5d1660aba9955d553ec64182e043c77cc96e8558bf1cd3cfb1187b4f0015b8"
+            }
+          }
+        },
+        "v2-04-east-service-side-flame": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "images": {
+            "04-east-service-side-flame-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -930,
+                630,
+                -862,
+                725
+              ],
+              "eyes": [
+                -882.5,
+                105.62,
+                665.5
+              ],
+              "feet": [
+                -883,
+                104,
+                665
+              ],
+              "lookAt": [
+                -895.5,
+                120.0,
+                706.5
+              ],
+              "nativeFaces": 19776,
+              "sha256": "7e5b2a30b66325633cdd57071e57a2e7a1bca4b6e29b7c54105f9f3d2939082a"
+            }
+          }
+        },
+        "v2-05-gate-return-look": {
+          "candidate": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b",
+          "images": {
+            "05-gate-return-look-after.png": {
+              "beforeSameCameraWasNaturalStandingStance": true,
+              "crop": [
+                -935,
+                615,
+                -855,
+                725
+              ],
+              "eyes": [
+                -895.5,
+                102.62,
+                640.5
+              ],
+              "feet": [
+                -896,
+                101,
+                640
+              ],
+              "lookAt": [
+                -895.5,
+                116.0,
+                706.5
+              ],
+              "nativeFaces": 24934,
+              "sha256": "b8ebb28133de7a57fcf3944bdbdd2d992cb9a9222ad45ce1fed044c29b7ff269"
+            }
+          }
+        }
+      }
+    }
+  },
+  "visualApproval": false,
+  "visualDisposition": "HOLD: V1 curved wings but crowded uniform yellow; V2 stronger red/copper and dressed parapets but broad leaf-like silhouette and generic old gray terrain. Not native client."
+}

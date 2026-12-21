@@ -11,7 +11,7 @@ from build_reedglass_solo_scope import build
 from simulate_reedglass_canonical_solo import PIN
 from simulate_guardian_multi import SHOWDOWN,learned
 from rooted_guardians import native_index
-def run(archive,catalog,jar,node,seeds,out):
+def run(archive,catalog,jar,node,seeds,out,limited=False):
     need(32<=seeds<=64,'32–64 deterministic seeds')
     manifest=json.dumps(build(archive,catalog,jar),sort_keys=True,separators=(',',':')).encode()+b'\n'
     need(sha(manifest)==PIN,'wrong canonical solo scope')
@@ -23,11 +23,11 @@ def run(archive,catalog,jar,node,seeds,out):
         need(levels=={1:'splash',15:'tackle',25:'flail'},'changed Magikarp natural native learnset')
         players=[]
         for l in (3,5,10):
-            for move in (None,'tackle','flail'):
+            for move in ((None,'tackle') if limited else (None,'tackle','flail')):
                 moves=['splash']+([move] if move else [])
                 need(not move or not learned(mag,move,l),'scenario attack must not be mislabeled as naturally learned')
                 players.append(dict(species='Magikarp',root='F003',role='Warrior',level=l,moves=moves,ability=mag['abilities'][0],
-                    scenarioAffordance=move,originalNaturalMoves=['splash'],temporaryCloneOnly=bool(move)))
+                    scenarioAffordance=move,scenarioPp=5 if limited and move else None,originalNaturalMoves=['splash'],temporaryCloneOnly=bool(move)))
         def guard(name,level,moves,variant,**extra):
             data=json.loads(z.read(idx[name.lower()]));need(all(learned(data,m,level) for m in moves),'illegal draft guardian stock move')
             return dict(species=name,level=level,moves=moves,ability=data['abilities'][0],variant=variant,**extra)
@@ -45,10 +45,10 @@ def run(archive,catalog,jar,node,seeds,out):
     result.update(schema='origins/f003-stock-battle-only-affordance-engine-study/1',mapSha256=MAP,soloManifestSha256=PIN,
                   catalogSha256=CATALOG,cobblemonSha256=JAR,bundledShowdownSha256=SHOWDOWN,authorization=False,
                   actualNativeClient=False,actualNativeServer=False,actualNativeCloneInvoked=False,originalRootMutation=False,
-                  naturalLearnset=levels,tackleCloneSourceCandidate=True,flailComparisonOnly=True,actualClassEffect=False)
+                  naturalLearnset=levels,tackleCloneSourceCandidate=True,flailComparisonOnly=not limited,actualClassEffect=False,limitedCurrentPp=limited)
     with out.open('x') as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\n')
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for k in ('archive','catalog','jar','out'):p.add_argument('--'+k,required=True,type=Path)
     p.add_argument('--node',default='node');p.add_argument('--seeds',type=int,default=32)
-    a=p.parse_args();run(a.archive,a.catalog,a.jar,a.node,a.seeds,a.out)
+    p.add_argument('--limited',action='store_true');a=p.parse_args();run(a.archive,a.catalog,a.jar,a.node,a.seeds,a.out,a.limited)

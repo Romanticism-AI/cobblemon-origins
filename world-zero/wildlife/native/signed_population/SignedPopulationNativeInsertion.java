@@ -59,6 +59,10 @@ final class SignedPopulationNativeInsertion {
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedWeedle(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedCommercialHoverSpecies(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedNewCommercialSpecies(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedCommercialMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedCurrentMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
@@ -141,6 +145,12 @@ final class SignedPopulationNativeInsertion {
 
     /** Explicit managed factory preflight; no entity creation, add, filesystem or new authority. */
     SignedPopulationSite claimManagedPreparation(class_3218 exactWorld,class_3222 who){
+        return claimManagedPreparation(exactWorld,who,false);
+    }
+    SignedPopulationSite claimManagedHoverPreparation(class_3218 exactWorld,class_3222 who){
+        return claimManagedPreparation(exactWorld,who,true);
+    }
+    private SignedPopulationSite claimManagedPreparation(class_3218 exactWorld,class_3222 who,boolean hover){
         if(revoked||inspecting||managedPreparationSpent||exactWorld!=world||who==null||request!=null
                 ||!server.method_18854()||ACTIVE.get()!=this)return null;
         inspecting=true;
@@ -150,6 +160,7 @@ final class SignedPopulationNativeInsertion {
             if(handler==null||!current(now))return null;
             var channel=(class_2535)transport.get(handler);
             var site=queue.key.site();
+            if(site.hoverProposal()!=hover)return null;
             if(seat(who,handler,channel,who.method_45163(),site,now)==null)return null;
             for(int x=site.bed.x()-site.bedRadius();x<=site.bed.x()+site.bedRadius();x++)for(int z=site.bed.z()-site.bedRadius();z<=site.bed.z()+site.bedRadius();z++)
                 if(!tread(new SignedPopulationSite.Feet(x,site.bed.y(),z)))return null;
@@ -244,7 +255,7 @@ final class SignedPopulationNativeInsertion {
     }
     private static boolean proposalApproved(PrivateIssuer i,MinecraftServer s,class_3218 w,SignedPopulationJournal.Key key,
             SignedPopulationIdentityFence.Scope fence,long time){
-        return key.site().rattataProposal()?i.approvedRattata(s,w,key,fence,time):key.site().pidgeyProposal()?i.approvedPidgey(s,w,key,fence,time):key.site().hoothootProposal()?i.approvedHoothoot(s,w,key,fence,time):key.site().chinglingProposal()?i.approvedChingling(s,w,key,fence,time):key.site().cleffaProposal()?i.approvedCleffa(s,w,key,fence,time):key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
+        return key.site().hoverProposal()?i.approvedCommercialHoverSpecies(s,w,key,fence,time):key.site().newCommercialProposal()?i.approvedNewCommercialSpecies(s,w,key,fence,time):key.site().rattataProposal()?i.approvedRattata(s,w,key,fence,time):key.site().pidgeyProposal()?i.approvedPidgey(s,w,key,fence,time):key.site().hoothootProposal()?i.approvedHoothoot(s,w,key,fence,time):key.site().chinglingProposal()?i.approvedChingling(s,w,key,fence,time):key.site().cleffaProposal()?i.approvedCleffa(s,w,key,fence,time):key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
     }
     private boolean current(long now){
         return !revoked&&privateRuntime(server,world)&&queue.available()&&world.method_8510()==now
@@ -295,6 +306,7 @@ final class SignedPopulationNativeInsertion {
             ||p.isBattleClone()||e.getBattleId()!=null||e.isBattling()||!p.isUncatchable()
             ||p.getOwnerUUID()!=null||p.getStoreCoordinates().get()!=null||p.getOriginalTrainer()!=null
             ||p.getOriginalTrainerType()!=OriginalTrainerType.NONE)return false;
+        if(h.hoverProposal()&&(!e.canFly()||e.canWalk()))return false;
         return Math.abs(e.method_23317()-(h.bed.x()+.5))<=.125&&Math.abs(e.method_23318()-h.bed.y())<=.125
             &&Math.abs(e.method_23321()-(h.bed.z()+.5))<=.125;
     }

@@ -60,6 +60,9 @@ public final class CommercialHabitatCueTest {
         need(CommercialNativeHabitatCue.armBagon(true,null,null,null,null,null)==null);
         need(CommercialNativeHabitatCue.armVanillite(true,null,null,null,null,null)==null);
         need(CommercialNativeHabitatCue.armMachop(true,null,null,null,null,null)==null);
+        need(CommercialNativeHabitatCue.armBagonBound(true,null,null,null,null,null,null)==null);
+        need(CommercialNativeHabitatCue.armMachopBound(true,null,null,null,null,null,null)==null);
+        need(CommercialNativeHabitatCue.armVanilliteBound(true,null,null,null,null,null,null)==null);
         System.out.println(n+" exact raw site pins, distinct Bagon rush, Vanillite hover/quiet and Machop two-bow native OFF refusal cases passed");
     }
 }

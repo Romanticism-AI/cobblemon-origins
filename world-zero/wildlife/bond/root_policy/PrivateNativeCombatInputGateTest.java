@@ -43,6 +43,8 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.COTTON_SPORE.windup!=6||Skill.WOOL_DRESSING.windup!=4||Skill.COTTON_SPORE.role!=Role.PRIEST||Skill.WOOL_DRESSING.role!=Role.PRIEST)throw new AssertionError();
+        if(Skill.POLAR_PIN.windup!=5||Skill.MAGNEMITE_THUNDER_SHOCK.windup!=5||Skill.FLUX_BRIDGE.windup!=10||Skill.POLAR_PIN.role!=Role.MAGE||Skill.MAGNEMITE_THUNDER_SHOCK.role!=Role.MAGE||Skill.FLUX_BRIDGE.role!=Role.MAGE)throw new AssertionError();
         if(Skill.MACHOP_FOCUS.windup!=5||Skill.MACHOP_LOW_KICK.windup!=5||Skill.GUARDBREAKER.windup!=7||Skill.MACHOP_FOCUS.role!=Role.WARRIOR||Skill.MACHOP_LOW_KICK.role!=Role.WARRIOR||Skill.GUARDBREAKER.role!=Role.WARRIOR)throw new AssertionError();
         if(Skill.LILY_FLOAT.windup!=7||Skill.LEAF_RILL.windup!=6||Skill.POND_RETURN.windup!=8||Skill.LILY_FLOAT.role!=Role.PRIEST||Skill.LEAF_RILL.role!=Role.PRIEST||Skill.POND_RETURN.role!=Role.PRIEST)throw new AssertionError();
         if(Skill.CLING_THREAD.windup!=4||Skill.VOLT_TAP.windup!=6||Skill.CLING_THREAD.role!=Role.ROGUE||Skill.VOLT_TAP.role!=Role.ROGUE)throw new AssertionError();

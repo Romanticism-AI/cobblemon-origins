@@ -101,8 +101,22 @@ final class SignedPopulationQueue {
     /** V5 exact commercial successor, no automatic V4 or historical migration. */
     static SignedPopulationQueue reviewedCommercialMapOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                  boolean durableLocalAttested,boolean independentMapApproval,boolean independentSiteApproval){
-        if(!requested||retained==null||key==null||!key.valid()||!key.commercialMap()
+        if(!requested||retained==null||key==null||!key.valid()||!key.commercialMap()||key.site().newCommercialProposal()||key.site().hoverProposal()
                 ||!durableLocalAttested||!independentMapApproval||!independentSiteApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    /** Three separately reviewed grounded agent-design proposals; no Vanillite workaround. */
+    static SignedPopulationQueue reviewedNewCommercialProposalOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+            boolean durableLocalAttested,boolean independentMapApproval,boolean independentSpeciesApproval,boolean independentSiteApproval){
+        if(!requested||retained==null||key==null||!key.valid()||!key.commercialMap()||!key.site().newCommercialProposal()
+            ||!durableLocalAttested||!independentMapApproval||!independentSpeciesApproval||!independentSiteApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    /** Distinct stock-grounded Vanillite insert; B says only native identity, never natural hover. */
+    static SignedPopulationQueue reviewedCommercialHoverOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+            boolean durableLocalAttested,boolean independentMapApproval,boolean independentSpeciesApproval,boolean independentSiteApproval,boolean independentStockHoverReview){
+        if(!requested||retained==null||key==null||!key.valid()||!key.commercialMap()||!key.site().hoverProposal()
+            ||!durableLocalAttested||!independentMapApproval||!independentSpeciesApproval||!independentSiteApproval||!independentStockHoverReview)return null;
         return new SignedPopulationQueue(retained,key);
     }
     boolean available(){var s=state.get();return opened&&unused&&!failed&&(s==null||!s.closing);}

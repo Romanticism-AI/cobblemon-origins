@@ -36,6 +36,12 @@ final class FabricPrivateLifecycle {
         private CurrentProof(FabricPrivateLifecycle owner){this.owner=owner;}
         public boolean isCurrentFactory(){return owner.combatObserver!=null;}
         public String geometry(){return owner.geometry;}
+        public String archive(){
+            if(LateCommercialRehearsalAdmission.LEVEL.equals(owner.levelName))return LateCommercialRehearsalAdmission.ARCHIVE;
+            if(LateWorkshopRehearsalAdmission.LEVEL.equals(owner.levelName))return LateWorkshopRehearsalAdmission.ARCHIVE;
+            if(RegionalStagedRehearsalAdmission.LEVEL.equals(owner.levelName))return RegionalStagedRehearsalAdmission.ARCHIVE;
+            return "";
+        }
         public boolean boundTo(MinecraftServer s){return isCurrentFactory()&&s!=null&&s==owner.instance;}
         public boolean verifyJoin(MinecraftServer server,class_3244 handler,Object witness,int tick){
             var a=owner.combatFence.current();
@@ -234,6 +240,40 @@ final class FabricPrivateLifecycle {
             throw new IOException("unverified late hunt progression lifecycle");
         return FabricHuntProgressionSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission);
     }
+    static CombatCallbacks lateWorkshopCombatCandidateOnly(boolean armed,MinecraftServer instance,Path exactArchive,
+            LateWorkshopOperatorAuthority operator,Set<UUID> testRoster,UUID run,UUID savedWorld,byte[] pseudonymKey,
+            PrivateLifecycle.Sink sink,CombatLifecycleEvidence.Observer observer)throws IOException,ReflectiveOperationException {
+        if(!armed)return new CombatCallbacks(candidateOnly(false,null,null,false,null,null,null,null),new OffProof());
+        if(observer==null||!runtimePrivate(instance,LateWorkshopRehearsalAdmission.LEVEL)||instance.method_3788()!=0
+            ||operator==null||!operator.matches(testRoster,run,savedWorld)
+            ||testRoster==null||testRoster.isEmpty()||testRoster.size()>2||testRoster.contains(new UUID(0,0))
+            ||!lateWorkshopArchive(exactArchive)||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
+            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1"))
+            throw new IOException("unverified distinct 32-pack private deployment");
+        BooleanSupplier custody=()->LateWorkshopRehearsalAdmission.verifiedLive(operator,instance,run,savedWorld,instance.method_3780());
+        if(!custody.getAsBoolean())throw new IOException("actual 32 native pack registry and independent operator custody missing");
+        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,LateWorkshopRehearsalAdmission.LEVEL,LateWorkshopRehearsalAdmission.GEOMETRY);
+        return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
+    }
+
+    static GuardianSelectionLease workshopGuardianSelectionOnly(boolean armed,MinecraftServer instance,CombatLifecycleEvidence evidence,
+            GuardianSelectionLease.Authority authority)throws IOException {
+        if(!armed)return GuardianSelectionLease.lateCandidateOnly(false,null,null,null);
+        if(!(evidence instanceof CurrentProof p)||instance==null||!p.boundTo(instance)
+            ||!LateWorkshopRehearsalAdmission.ARCHIVE.equals(p.archive())||!LateWorkshopRehearsalAdmission.LEVEL.equals(p.owner.levelName)
+            ||!runtimePrivate(instance,p.owner.levelName)||!p.owner.currentCustody.getAsBoolean()||authority==null)
+            throw new IOException("unverified 32 Guardian lifecycle");
+        return GuardianSelectionLease.lateCandidateOnly(true,instance,p.owner::profileAdmission,authority);
+    }
+    static FabricHuntProgressionSnapshot workshopHuntProgressionOnly(boolean armed,MinecraftServer instance,CombatLifecycleEvidence evidence)throws IOException {
+        if(!armed)return FabricHuntProgressionSnapshot.candidateOnly(false,null,null);
+        if(!(evidence instanceof CurrentProof p)||instance==null||!p.boundTo(instance)
+            ||!LateWorkshopRehearsalAdmission.ARCHIVE.equals(p.archive())||!LateWorkshopRehearsalAdmission.LEVEL.equals(p.owner.levelName)
+            ||!runtimePrivate(instance,p.owner.levelName)||!p.owner.currentCustody.getAsBoolean())
+            throw new IOException("unverified 32 hunt progression lifecycle");
+        return FabricHuntProgressionSnapshot.candidateOnly(true,instance,p.owner::profileAdmission);
+    }
+
     /** The only regional Guardian lease source from an exact internally
      * created callback proof. No arbitrary caller-supplied admission interface. */
     static GuardianSelectionLease regionalGuardianSelectionOnly(boolean armed,MinecraftServer instance,
@@ -295,6 +335,7 @@ final class FabricPrivateLifecycle {
     static boolean successorArchive(Path p) throws IOException { return archiveMatches(p,SuccessorRehearsalAdmission.ARCHIVE); }
     static boolean regionalArchive(Path p) throws IOException { return archiveMatches(p,RegionalStagedRehearsalAdmission.ARCHIVE); }
     static boolean lateCommercialArchive(Path p) throws IOException { return archiveMatches(p,LateCommercialRehearsalAdmission.ARCHIVE); }
+    static boolean lateWorkshopArchive(Path p) throws IOException { return archiveMatches(p,LateWorkshopRehearsalAdmission.ARCHIVE); }
     private static boolean archiveMatches(Path p,String pin) throws IOException {
         if(p==null || !Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>96_000_000) return false;
         try(var stream=Files.newInputStream(p,LinkOption.NOFOLLOW_LINKS)) {

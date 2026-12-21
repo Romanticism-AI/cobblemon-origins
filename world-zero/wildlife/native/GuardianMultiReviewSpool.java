@@ -64,16 +64,29 @@ final class GuardianMultiReviewSpool {
     }
     /** Inert byte transport exposed only for tests; exact no-clobber publication. */
     static void publishExact(Path base,String run,byte[] raw)throws IOException{
-        publishNamed(base,run,raw,true);
+        publishNamed(base,run,raw,true,"guardian-multi-");
     }
-    static boolean claimExact(Path base,String run,byte[] raw)throws IOException{return publishNamed(base,run,raw,false);}
-    private static boolean publishNamed(Path base,String run,byte[] raw,boolean review)throws IOException{
+    static boolean claimExact(Path base,String run,byte[] raw)throws IOException{return publishNamed(base,run,raw,false,"guardian-multi-");}
+    /** Scenario and canonical share a single run-burn namespace, but
+     * scenario review files never use the canonical inbox prefix. */
+    boolean claimScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{
+        if(!scope.equals(exact))throw new IOException("wrong original spool scope");
+        return claimExact(base,run,raw);
+    }
+    void publishScenario(GuardianMultiArena.Scope exact,String run,byte[] raw)throws IOException{
+        if(!scope.equals(exact))throw new IOException("wrong original spool scope");
+        publishScenarioExact(base,run,raw);
+    }
+    static void publishScenarioExact(Path base,String run,byte[] raw)throws IOException{
+        publishNamed(base,run,raw,true,"limited-scenario-");
+    }
+    private static boolean publishNamed(Path base,String run,byte[] raw,boolean review,String prefix)throws IOException{
         if(run==null||!run.matches("[a-f0-9]{32}")||raw==null||raw.length<1||raw.length>4300
             ||base==null||!base.isAbsolute()||!base.equals(base.toRealPath()))throw new IOException("private exact receipt required");
         var exact=raw.clone();var d=attrs(base);
         if(!d.isDirectory()||d.fileKey()==null||!d.permissions().equals(PosixFilePermissions.fromString("rwx------")))
             throw new IOException("unsafe private receipt directory");
-        Path destination=base.resolve("guardian-multi-"+run+(review?".review":".dispatch"));
+        Path destination=base.resolve(prefix+run+(review?".review":".dispatch"));
         try(var parent=FileChannel.open(base,READ,LinkOption.NOFOLLOW_LINKS)){
             stable(base,d);
             Path temp=Files.createTempFile(base,".guardian-multi-work-",".tmp",

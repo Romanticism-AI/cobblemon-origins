@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from build_guardian_multi_review_library import (
     ROOT,CLASSES,GEOMETRY,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
 )
-EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance'}
+EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch'}
 EXTRA_GEOMETRY={
     'reedglass-optional-pair-02c.json':'0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907',
     'reedglass-canonical-solo-02c.json':'9f0776ea64c6d14f9237a7126ff4c5a960b17e99d61cd0837b9c279d758542c8',
@@ -23,17 +23,23 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
     for file in ('encounters/native_pair/verify_reedglass_optional_pair.py','encounters/native_pair/build_reedglass_solo_scope.py',
                  'encounters/build_guardian_solo_review_library.py','encounters/native_pair/simulate_reedglass_optional_pair.py',
                  'encounters/native_pair/simulate_reedglass_canonical_solo.py','encounters/native_pair/simulate_reedglass_canonical_solo.cjs',
-                 'encounters/native_pair/study_reedglass_solo_stock_counterplay.py','encounters/native_pair/simulate_magikarp_scenario_affordance.py'):
+                 'encounters/native_pair/study_reedglass_solo_stock_counterplay.py','encounters/native_pair/simulate_magikarp_scenario_affordance.py',
+                 'encounters/audit_root_native_scenario_access.py','encounters/audit_root_native_scenario_access.cjs',
+                 'encounters/native_pair/simulate_root_scenario_multi.py','encounters/native_pair/simulate_root_scenario_multi.cjs'):
         proof['sourceSha256'][file]=sha((ROOT/file).read_bytes())
     for name,digest in EXTRA_GEOMETRY.items():
         raw=(ROOT/'encounters/native_pair'/name).read_bytes();need(sha(raw)==digest,'wrong separate Reedglass manifest')
         file='origins-review/geometry/'+name;entries[file]=raw;proof['geometrySha256'][file]=digest
+    audit=(ROOT/'encounters/native_pair/limited-root-scenario-allowlist.json').read_bytes()
+    need(sha(audit)=='9384c862602846a6cd4e507241654ba938317e657eaad8e4fd8a3c72164e9d3a','wrong exact all90 compact audit')
+    audit_name='origins-review/audit/limited-root-scenario-allowlist.json'
+    entries[audit_name]=audit;proof['auditSha256']={audit_name:sha(audit)}
     for name,raw in entries.items():
         if not name.endswith('.class'):continue
         for ref in set(re.findall(rb'origins/nativeproof/[A-Za-z0-9_$]+',raw)):
             need(ref.decode()+'.class' in entries,name+' missing internal '+ref.decode())
     proof.update(schema='origins/guardian-multi-and-reedglass-solo-dormant-library/1',
-                 canonicalReedglassSoloSeparate=True,optionalReedglassPairUnapproved=True,magikarpScenarioAdapterUnapproved=True)
+                 canonicalReedglassSoloSeparate=True,optionalReedglassPairUnapproved=True,magikarpScenarioAdapterUnapproved=True,finiteBlockedRootScenarioUnapproved=True)
     entries[MANIFEST]=HEADER;entries[PROOF]=canonical(proof)
     encode(entries,path)
     with ZipFile(path) as z:
@@ -42,6 +48,7 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
         need(json.loads(z.read(PROOF))==proof,'wrong resulting proof')
         need({n.removeprefix(PACKAGE).split('$',1)[0].removesuffix('.class') for n in proof['classesSha256']}==CLASSES|EXTRA,'wrong class allowlist')
         need(all(n.startswith(PACKAGE) and n.endswith('.class') and not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in proof['classesSha256']),'test or entrypoint included')
+        need(proof['auditSha256']=={audit_name:sha(audit)},'wrong exact root audit')
         need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in (GEOMETRY|EXTRA_GEOMETRY).items()},'wrong exact manifest allowlist')
         for n,raw in entries.items():need(z.read(n)==raw,'changed entry '+n)
         for k in ('nativeRegistered','mixinRegistered','defaultKeys','actualNativeBattle','actualClientAuthentication','productionApproval'):

@@ -55,12 +55,22 @@ final class LateNativePackInventory {
         Map.entry("Shore-Field-Cook-Scoped-XP-OFF.zip","f5a9c5857db1089647a04881b5f137f1cd2e02ad3a4a885aa04692427b7404da")
     );
     static final List<String> FILE_IDS=FILES.keySet().stream().sorted().map(n->"file/"+n).toList();
+    static final String WORKSHOP_INPUT="c6cba140e9bb7e4cbb237df9727f05f2d16eb287dd1ae06b04be3f142267c1a6";
+    static final Map<String,String> WORKSHOP_FILES;
+    static final List<String> WORKSHOP_IDS;
+    static{
+        var m=new java.util.TreeMap<String,String>(FILES);
+        m.put("ORIGINS-Native-Workshop-Input-OFF.zip",WORKSHOP_INPUT);
+        WORKSHOP_FILES=Map.copyOf(m);WORKSHOP_IDS=m.keySet().stream().map(n->"file/"+n).toList();
+    }
+
     record Identity(Object key,long size,long modified){}
     static final class FileWitness {
-        private final Path directory;private final Object directoryKey;private final Map<String,String> packset;
-        private FileWitness(Path p,Object k,Map<String,String> m){directory=p;directoryKey=k;packset=m;}
+        private final Path directory;private final Object directoryKey;private final Map<String,String> packset;private final boolean workshop;
+        private FileWitness(Path p,Object k,Map<String,String> m,boolean w){directory=p;directoryKey=k;packset=m;workshop=w;}
         Path directory(){return directory;}
-        boolean exact(){return FILES.equals(packset)&&directoryKey!=null;}
+        boolean exact(){return (workshop?WORKSHOP_FILES:FILES).equals(packset)&&directoryKey!=null;}
+        boolean workshop(){return workshop;}
     }
     static final class NativeRead {
         private final MinecraftServer server;private final FileWitness files;private final int tick;
@@ -71,10 +81,11 @@ final class LateNativePackInventory {
         boolean exact(MinecraftServer s,long t){
             return s!=null&&server==s&&tick==t&&files.exact()&&orderedEnabled.size()>=32
                 &&s.method_18854()&&s.method_3780()==tick&&s.method_3836()==manager
-                &&exactOrder(manager.method_29206(),manager.method_29210(),manager.method_14444().stream().map(p->p.method_14463()).toList(),orderedEnabled);
+                &&exactOrder(manager.method_29206(),manager.method_29210(),manager.method_14444().stream().map(p->p.method_14463()).toList(),orderedEnabled,files.workshop?WORKSHOP_IDS:FILE_IDS);
         }
         String geometry(){return LateCommercialRehearsalAdmission.GEOMETRY;}
-        String packset(){return LateCommercialRehearsalAdmission.PACKSET;}
+        String packset(){return files.workshop?LateWorkshopRehearsalAdmission.PACKSET:LateCommercialRehearsalAdmission.PACKSET;}
+        boolean workshop(){return files.workshop;}
         List<String> orderedEnabled(){return orderedEnabled;}
     }
     private static void need(boolean v,String message)throws IOException{if(!v)throw new IOException(message);}
@@ -98,28 +109,37 @@ final class LateNativePackInventory {
     private static Set<String> names(Path dir)throws IOException{
         try(var paths=Files.list(dir)){return Set.copyOf(paths.map(p->p.getFileName().toString()).toList());}
     }
-    static FileWitness scanOffThread(Path dir)throws IOException {
+    static FileWitness scanOffThread(Path dir)throws IOException{return scan(dir,false);}
+    static FileWitness scanWorkshopOffThread(Path dir)throws IOException{return scan(dir,true);}
+    private static FileWitness scan(Path dir,boolean workshop)throws IOException {
+        var expected=workshop?WORKSHOP_FILES:FILES;
         need(dir!=null&&dir.isAbsolute()&&dir.equals(dir.toRealPath())&&!Files.isSymbolicLink(dir),"canonical pack directory required");
         var a=Files.readAttributes(dir,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
-        need(a.isDirectory()&&a.fileKey()!=null&&names(dir).equals(FILES.keySet()),"wrong exact 31 pack directory");
+        need(a.isDirectory()&&a.fileKey()!=null&&names(dir).equals(expected.keySet()),"wrong exact 31 pack directory");
         var ids=new java.util.HashMap<String,Identity>();
-        for(var e:FILES.entrySet()){
+        for(var e:expected.entrySet()){
             Path p=dir.resolve(e.getKey());Identity first=identity(p);
             need(e.getValue().equals(hash(p))&&first.equals(identity(p)),"pack changed or wrong bytes "+e.getKey());
             ids.put(e.getKey(),first);
         }
-        need(names(dir).equals(FILES.keySet())&&a.fileKey().equals(Files.readAttributes(dir,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS).fileKey()),"pack directory changed");
+        need(names(dir).equals(expected.keySet())&&a.fileKey().equals(Files.readAttributes(dir,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS).fileKey()),"pack directory changed");
         for(var e:ids.entrySet())need(e.getValue().equals(identity(dir.resolve(e.getKey()))),"pack changed after read");
-        return new FileWitness(dir,a.fileKey(),FILES);
+        return new FileWitness(dir,a.fileKey(),expected,workshop);
     }
     static boolean exactOrder(Collection<String> available,Collection<String> enabledIds,List<String> actualOrder,List<String> approvedOrder){
+        return exactOrder(available,enabledIds,actualOrder,approvedOrder,FILE_IDS);
+    }
+    static boolean exactWorkshopOrder(Collection<String> available,Collection<String> enabledIds,List<String> actualOrder,List<String> approvedOrder){
+        return exactOrder(available,enabledIds,actualOrder,approvedOrder,WORKSHOP_IDS);
+    }
+    private static boolean exactOrder(Collection<String> available,Collection<String> enabledIds,List<String> actualOrder,List<String> approvedOrder,List<String> expected){
         if(available==null||enabledIds==null||actualOrder==null||approvedOrder==null||!actualOrder.equals(approvedOrder)
             ||actualOrder.size()!=new HashSet<>(actualOrder).size()||!actualOrder.contains("vanilla")
             ||!new HashSet<>(enabledIds).equals(new HashSet<>(actualOrder))||enabledIds.size()!=actualOrder.size()
             ||!actualOrder.stream().allMatch(s->s!=null&&s.matches("[A-Za-z0-9_.:/-]{1,180}")))return false;
         List<String> file=actualOrder.stream().filter(s->s.startsWith("file/")).toList();
         Set<String> offered=new HashSet<>();for(String s:available){if(s==null)return false;if(s.startsWith("file/"))offered.add(s);}
-        return file.equals(FILE_IDS)&&offered.equals(Set.copyOf(FILE_IDS))&&new HashSet<>(available).containsAll(actualOrder);
+        return file.equals(expected)&&offered.equals(Set.copyOf(expected))&&new HashSet<>(available).containsAll(actualOrder);
     }
     /** The approved complete order must be independently signed by the future
      * host. Registry observation cannot authorize itself; disk and native load
@@ -133,7 +153,7 @@ final class LateNativePackInventory {
             var m=s.method_3836();if(m==null)return null;
             var order=new ArrayList<String>();for(var p:m.method_14444())order.add(p.method_14463());
             var available=m.method_29206();var ids=m.method_29210();
-            if(!exactOrder(available,ids,order,approvedOrder)||s.method_3780()!=tick)return null;
+            if(!exactOrder(available,ids,order,approvedOrder,files.workshop?WORKSHOP_IDS:FILE_IDS)||s.method_3780()!=tick)return null;
             return new NativeRead(s,files,tick,order,m);
         }catch(RuntimeException|LinkageError denied){return null;}
     }

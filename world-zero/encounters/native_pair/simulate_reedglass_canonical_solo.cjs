@@ -7,7 +7,7 @@ const ids=['00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-00000
 function need(q,msg){if(!q)throw Error(msg)}
 function set(b,s,i){
   return {name:s.species,species:s.species,level:s.level,ability:s.ability,uuid:'10000000-0000-0000-0000-00000000000'+(i+1),
-    moves:s.moves,movesInfo:s.moves.map(id=>({pp:b.dex.moves.get(id).pp,maxPp:b.dex.moves.get(id).pp})),
+    moves:s.moves,movesInfo:s.moves.map(id=>({pp:id===s.scenarioAffordance&&s.scenarioPp!==null&&s.scenarioPp!==undefined?s.scenarioPp:b.dex.moves.get(id).pp,maxPp:b.dex.moves.get(id).pp})),
     nature:'Serious',evs:{hp:0,atk:0,def:0,spa:0,spd:0,spe:0},ivs:{hp:15,atk:15,def:15,spa:15,spd:15,spe:15}};
 }
 function run(player,seed,guardian){

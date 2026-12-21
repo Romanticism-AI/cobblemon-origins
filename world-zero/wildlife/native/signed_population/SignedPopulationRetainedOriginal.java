@@ -84,9 +84,22 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     }
     static SignedPopulationRetainedOriginal openReviewedCommercialMap(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
-        if(!independentMapApproval||!independentSiteApproval||SignedPopulationCommercialMap.localPin(siteType)==null)
+        if(!independentMapApproval||!independentSiteApproval||SignedPopulationCommercialMap.localPin(siteType)==null||siteType.newCommercialProposal()||siteType.hoverProposal())
             throw new IOException("exact commercial successor and independent site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,siteType.proposalOnly(),false,false,false,true);
+    }
+    static SignedPopulationRetainedOriginal openReviewedNewCommercialProposal(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSpeciesApproval,boolean independentSiteApproval)throws IOException{
+        if(!independentMapApproval||!independentSpeciesApproval||!independentSiteApproval||siteType==null||!siteType.newCommercialProposal()
+            ||SignedPopulationCommercialMap.localPin(siteType)==null)throw new IOException("independent commercial map, new species and site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false,false,false,true);
+    }
+    static SignedPopulationRetainedOriginal openReviewedCommercialHover(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSpeciesApproval,boolean independentSiteApproval,boolean independentStockHoverReview)throws IOException{
+        if(!independentMapApproval||!independentSpeciesApproval||!independentSiteApproval||!independentStockHoverReview
+            ||siteType==null||!siteType.hoverProposal()||SignedPopulationCommercialMap.localPin(siteType)==null)
+            throw new IOException("independent commercial map, Vanillite, site and stock hover review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false,false,false,true);
     }
     private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap)throws IOException{

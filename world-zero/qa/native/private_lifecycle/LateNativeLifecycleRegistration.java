@@ -28,19 +28,25 @@ final class LateNativeLifecycleRegistration {
     static final class Registered{
         private final FabricPrivateLifecycle.CombatCallbacks callbacks;
         private final Fence fence;
-        private final MinecraftServer server;private final LateCommercialOperatorAuthority operator;private final Set<UUID> roster;private final UUID run,world;
+        private final MinecraftServer server;private final LateCommercialOperatorAuthority operator;private final LateWorkshopOperatorAuthority workshop;private final Set<UUID> roster;private final UUID run,world;
         private Registered(FabricPrivateLifecycle.CombatCallbacks c,Fence f,MinecraftServer s,LateCommercialOperatorAuthority o,Set<UUID> r,UUID run,UUID world){
-            callbacks=c;fence=f;server=s;operator=o;roster=r==null?Set.of():Set.copyOf(r);this.run=run;this.world=world;
+            this(c,f,s,o,null,r,run,world);
+        }
+        private Registered(FabricPrivateLifecycle.CombatCallbacks c,Fence f,MinecraftServer s,LateCommercialOperatorAuthority o,LateWorkshopOperatorAuthority w,Set<UUID> r,UUID run,UUID world){
+            callbacks=c;fence=f;server=s;operator=o;workshop=w;roster=r==null?Set.of():Set.copyOf(r);this.run=run;this.world=world;
         }
         CombatLifecycleEvidence evidence(){return callbacks==null?null:callbacks.evidence();}
         boolean active(){return fence!=null&&fence.active();}
         void retire(){if(fence!=null)fence.retire();}
         /** Read-only registration custody: actual signed roster, loaded native registry and exact same evidence instance. */
         boolean current(MinecraftServer s,CombatLifecycleEvidence exact,int tick){
-            if(!active()||server==null||s!=server||operator==null||exact==null||exact!=evidence()||!s.method_18854()
+            if(!active()||server==null||s!=server||operator==null&&workshop==null||exact==null||exact!=evidence()||!s.method_18854()
                 ||s.method_3780()!=tick||!exact.isCurrentFactory()||!exact.boundTo(s))return false;
             try{
-                if(!operator.matches(roster,run,world)||!LateCommercialRehearsalAdmission.verifiedLive(operator,s,run,world,tick)){retire();return false;}
+                boolean scoped=operator!=null
+                    ?LateCommercialRehearsalAdmission.ARCHIVE.equals(exact.archive())&&operator.matches(roster,run,world)&&LateCommercialRehearsalAdmission.verifiedLive(operator,s,run,world,tick)
+                    :LateWorkshopRehearsalAdmission.ARCHIVE.equals(exact.archive())&&workshop.matches(roster,run,world)&&LateWorkshopRehearsalAdmission.verifiedLive(workshop,s,run,world,tick);
+                if(!scoped){retire();return false;}
                 return active();
             }catch(RuntimeException|LinkageError denied){retire();return false;}
         }
@@ -70,5 +76,23 @@ final class LateNativeLifecycleRegistration {
             }));
         if(!ok)throw new IOException("partial registration held inert; no retry in this JVM");
         return new Registered(cb,fence,s,operator,roster,run,world);
+    }
+    static Registered registerWorkshop(boolean armed,MinecraftServer s,Path archive,LateWorkshopOperatorAuthority operator,
+            Set<UUID> roster,UUID run,UUID world,byte[] pseudonymKey,PrivateLifecycle.Sink sink,
+            CombatLifecycleEvidence.Observer observer,Predicate<CombatLifecycleEvidence> bindExact)
+            throws IOException,ReflectiveOperationException{
+        if(!armed)return new Registered(null,null,null,null,null,null,null);
+        if(s==null||!s.method_18854()||s.method_3788()!=0||operator==null||observer==null||bindExact==null||BURNED.get())
+            throw new IOException("explicit native 32 lifecycle registration unavailable");
+        var cb=FabricPrivateLifecycle.lateWorkshopCombatCandidateOnly(true,s,archive,operator,roster,run,world,pseudonymKey,sink,observer);
+        if(!BURNED.compareAndSet(false,true)||!bindExact.test(cb.evidence()))throw new IOException("32 evidence binding refused or prior attempt");
+        var fence=new Fence();
+        boolean ok=fence.register(()->ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->{
+                if(fence.active()&&server==s&&s.method_18854())cb.lifecycle().join().onPlayReady(handler,sender,server);
+            }),()->ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->{
+                if(fence.active()&&server==s&&s.method_18854())cb.lifecycle().disconnect().onPlayDisconnect(handler,server);
+            }));
+        if(!ok)throw new IOException("partial 32 registration held inert; no retry");
+        return new Registered(cb,fence,s,null,operator,roster,run,world);
     }
 }

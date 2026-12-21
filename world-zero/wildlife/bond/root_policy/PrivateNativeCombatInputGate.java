@@ -116,6 +116,40 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler mareepCotton(MinecraftServer s,class_3218 w,class_3222 a,NativeMareepCottonSpore c){
+        if(c==null)throw new IllegalArgumentException("missing F048 Cotton Spore");
+        return bind(Skill.COTTON_SPORE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeMareepCottonSpore.Step.AIM:NativeMareepCottonSpore.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeMareepCottonSpore.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeMareepCottonSpore.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeMareepCottonSpore.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeMareepCottonSpore.State.OFF||r.state()==NativeMareepCottonSpore.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler mareepWool(MinecraftServer s,class_3218 w,class_3222 a,NativeMareepWoolDressing c){
+        if(c==null)throw new IllegalArgumentException("missing F048 Wool Dressing");
+        return bind(Skill.WOOL_DRESSING,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeMareepWoolDressing.Step.AIM:NativeMareepWoolDressing.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeMareepWoolDressing.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeMareepWoolDressing.State.HEALED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeMareepWoolDressing.State.EMPTY)return Effect.CONSUMED;
+            return r.state()==NativeMareepWoolDressing.State.OFF||r.state()==NativeMareepWoolDressing.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler magnemitePolar(MinecraftServer s,class_3218 w,class_3222 a,NativeMagnemitePolarBridge c,NativeMagnemitePolarBridge.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F047 native pole/bridge");
+        var skill=switch(ability){case PIN->Skill.POLAR_PIN;case SHOCK->Skill.MAGNEMITE_THUNDER_SHOCK;case BRIDGE->Skill.FLUX_BRIDGE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeMagnemitePolarBridge.Step.AIM:NativeMagnemitePolarBridge.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeMagnemitePolarBridge.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeMagnemitePolarBridge.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&(r.state()==NativeMagnemitePolarBridge.State.PLACED||r.state()==NativeMagnemitePolarBridge.State.CONSUMED||r.state()==NativeMagnemitePolarBridge.State.MISS))return Effect.CONSUMED;
+            return r.state()==NativeMagnemitePolarBridge.State.OFF||r.state()==NativeMagnemitePolarBridge.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler machopCombat(MinecraftServer s,class_3218 w,class_3222 a,NativeMachopFocusKick c,NativeMachopFocusKick.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F046 direct Focus/Kick/Breaker");
         var skill=switch(ability){case FOCUS->Skill.MACHOP_FOCUS;case KICK->Skill.MACHOP_LOW_KICK;case BREAKER->Skill.GUARDBREAKER;};

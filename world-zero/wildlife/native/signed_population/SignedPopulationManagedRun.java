@@ -29,17 +29,28 @@ final class SignedPopulationManagedRun {
      * No native species string, position, level or actor identity is request-supplied. */
     static synchronized SignedPopulationManagedRun start(boolean explicitlyRequested,SignedPopulationNativeInsertion i,
             class_3218 world,class_3222 actor,int delay){
+        return startExact(explicitlyRequested,i,world,actor,delay,false);
+    }
+    static synchronized SignedPopulationManagedRun startHover(boolean explicitlyRequested,SignedPopulationNativeInsertion i,
+            class_3218 world,class_3222 actor,int delay){
+        return startExact(explicitlyRequested,i,world,actor,delay,true);
+    }
+    private static SignedPopulationManagedRun startExact(boolean explicitlyRequested,SignedPopulationNativeInsertion i,
+            class_3218 world,class_3222 actor,int delay,boolean hover){
         if(!explicitlyRequested||i==null||world==null||actor==null||delay<6||delay>24
                 ||!world.method_8503().method_18854()||preparing||ACTIVE.get()!=null||hooks==Hooks.POISONED)return null;
         preparing=true;
         boolean claimed=false,accepted=false;
         try{
-            var site=i.claimManagedPreparation(world,actor);
+            var site=hover?i.claimManagedHoverPreparation(world,actor):i.claimManagedPreparation(world,actor);
             if(site==null)return null;
             claimed=true;
             // Exact enum-owned species, level and canonical bed only. Still unloaded
             // and not yet visible to the world; the insertion rechecks all live scope.
             var prepared=PokemonProperties.Companion.parse(site.species+" level="+site.level+" uncatchable").createEntity(world);
+            // Stock Vanillite's released spawn pool is grounded. Initial unloaded placement only;
+            // do not setFlying, levitate, teleport a loaded body or claim hover from this insertion.
+            if(hover&&(!prepared.canFly()||prepared.canWalk()))return null;
             prepared.method_5814(site.bed.x()+.5,site.bed.y(),site.bed.z()+.5);
             var t=i.offer(actor,site,prepared,delay);
             if(t==null)return null;

@@ -15,10 +15,11 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
         boolean respawned(MinecraftServer s,class_3222 oldPlayer,class_3222 newPlayer,Object witness,int tick);
         boolean changedWorld(MinecraftServer s,class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object witness,int tick);
     }
-    private final MinecraftServer server;private final LifeTransitionAuthority transitions;private final String geometry;
+    private final MinecraftServer server;private final LifeTransitionAuthority transitions;private final String geometry;private final String archive;
     private final PrivateNativeAuthenticatedAdmission admission;private CombatLifecycleEvidence evidence;private boolean retired;
-    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions,String geometry){
-        server=s;this.transitions=transitions;this.geometry=geometry;admission=PrivateNativeAuthenticatedAdmission.candidateOnly(s!=null,s,this);
+    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions,String geometry){this(s,transitions,geometry,"");}
+    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions,String geometry,String archive){
+        server=s;this.transitions=transitions;this.geometry=geometry;this.archive=archive;admission=PrivateNativeAuthenticatedAdmission.candidateOnly(s!=null,s,this);
     }
     public static CurrentLifecycleCombatAdmissionBridge candidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
         if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
@@ -43,12 +44,17 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
     public static CurrentLifecycleCombatAdmissionBridge lateCommercialCandidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
         if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
         if(server==null||!server.method_18854())throw new IllegalArgumentException("exact late commercial private scope");
-        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9");
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9","94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260");
+    }
+    public static CurrentLifecycleCombatAdmissionBridge lateWorkshopCandidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
+        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
+        if(server==null||!server.method_18854())throw new IllegalArgumentException("exact late workshop private scope");
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9","e2b46f3b9dc5d2e8dbeb7d29fe436f98dabca6c8b23387e917730ae298469913");
     }
     /** Bind once to the exact CurrentCombatCallbacks.evidence returned by the reviewed current factory, before any callback.
      * This is composition of unregistered candidates, not an event-registration API. */
     public boolean bindEvidence(CombatLifecycleEvidence proof){
-        if(server==null||retired||!server.method_18854()||proof==null||!proof.isCurrentFactory()||!proof.boundTo(server)||!geometry.equals(proof.geometry())||evidence!=null)return false;
+        if(server==null||retired||!server.method_18854()||proof==null||!proof.isCurrentFactory()||!proof.boundTo(server)||!geometry.equals(proof.geometry())||!archive.isEmpty()&&!archive.equals(proof.archive())||evidence!=null)return false;
         evidence=proof;return true;
     }
     private boolean live(MinecraftServer s,int t){return server!=null&&!retired&&s==server&&server.method_18854()&&server.method_3780()==t&&evidence!=null;}

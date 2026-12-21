@@ -40,6 +40,8 @@ import net.minecraft.class_8111;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
+import origins.population.signed.NewCommercialBoundSpecimen;
+import origins.population.signed.HoverCommercialBoundSpecimen;
 import origins.hunt.control.HuntControlReturnWindow;
 
 /** Exact private stock cue only; no spawn, combat, damage, movement, capture or reward writer. */
@@ -66,24 +68,37 @@ final class CommercialNativeHabitatCue {
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
     private final PokemonEntity target;private final class_3244 handler;private final class_2535 transport;private final Field channel;
-    private final PrivateHost host;private final Lease lease;private final CommercialHabitat habitat;
+    private final PrivateHost host;private final Lease lease;private final CommercialHabitat habitat;private final NewCommercialBoundSpecimen bound;private final HoverCommercialBoundSpecimen hoverBound;
     private final HuntControlSlots.Ticket slot;private final UUID account,body,pokemon;
     private final HabitatCueWindow window;
     private boolean checking,writing;private volatile boolean closed;private volatile CueReceipt receipt;
     private double lastX,lastY,lastZ;private boolean sampled;
     private CommercialNativeHabitatCue(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Field f,class_2535 c,
-            PrivateHost h,Lease l,HuntControlSlots.Ticket control,CommercialHabitat habitat){
-        server=s;world=w;actor=a;target=g;channel=f;transport=c;host=h;lease=l;slot=control;this.habitat=habitat;
+            PrivateHost h,Lease l,HuntControlSlots.Ticket control,CommercialHabitat habitat,NewCommercialBoundSpecimen bound,HoverCommercialBoundSpecimen hoverBound){
+        server=s;world=w;actor=a;target=g;channel=f;transport=c;host=h;lease=l;slot=control;this.habitat=habitat;this.bound=bound;this.hoverBound=hoverBound;
         window=new HabitatCueWindow(habitat);handler=a.field_13987;account=a.method_5667();body=g.method_5667();pokemon=l.original().getUuid();
     }
     static synchronized CommercialNativeHabitatCue armBagon(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
-        return arm(requested,s,w,a,g,h,CommercialHabitat.BAGON);
+        return null; // old proof-only entry cannot bypass durable custody
     }
     static synchronized CommercialNativeHabitatCue armVanillite(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
-        return arm(requested,s,w,a,g,h,CommercialHabitat.VANILLITE);
+        return null; // proof-only path cannot bypass actual B and natural hover
     }
     static synchronized CommercialNativeHabitatCue armMachop(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h){
-        return arm(requested,s,w,a,g,h,CommercialHabitat.MACHOP);
+        return null; // old proof-only entry cannot bypass durable custody
+    }
+    static synchronized CommercialNativeHabitatCue armBagonBound(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,NewCommercialBoundSpecimen bound){
+        return arm(requested,s,w,a,g,h,CommercialHabitat.BAGON,bound,null);
+    }
+    static synchronized CommercialNativeHabitatCue armMachopBound(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,NewCommercialBoundSpecimen bound){
+        return arm(requested,s,w,a,g,h,CommercialHabitat.MACHOP,bound,null);
+    }
+    static synchronized CommercialNativeHabitatCue armVanilliteBound(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,HoverCommercialBoundSpecimen bound){
+        return arm(requested,s,w,a,g,h,CommercialHabitat.VANILLITE,null,bound);
+    }
+    private static boolean held(CommercialHabitat habitat,NewCommercialBoundSpecimen bound,HoverCommercialBoundSpecimen hover,class_3218 w,PokemonEntity g,Lease l){
+        if(habitat.hover)return bound==null&&hover!=null&&hover.matches(l.deployment(),l.retainedWorld(),habitat.family,g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510());
+        return hover==null&&bound!=null&&bound.matches(l.deployment(),l.retainedWorld(),habitat.family,g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510());
     }
     private static boolean approved(CommercialHabitat habitat,PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
         return switch(habitat){
@@ -92,8 +107,8 @@ final class CommercialNativeHabitatCue {
             case MACHOP -> h.approvedMachop(s,w,a,g,l,t);
         };
     }
-    private static CommercialNativeHabitatCue arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,CommercialHabitat habitat){
-        if(!requested||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
+    private static CommercialNativeHabitatCue arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,PrivateHost h,CommercialHabitat habitat,NewCommercialBoundSpecimen bound,HoverCommercialBoundSpecimen hoverBound){
+        if(!requested||(habitat.hover?hoverBound==null||bound!=null:bound==null||hoverBound!=null)||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
             if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,g,habitat)||!terrain(w,habitat)||!bed(g,habitat))return null;
@@ -102,13 +117,13 @@ final class CommercialNativeHabitatCue {
             var c=(class_2535)f.get(a.field_13987);
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();var l=h.current(s,w,a,g,now);
-            if(!valid(l,now,habitat)||!approved(habitat,h,s,w,a,g,l,now)||l.serial()<=generation
+            if(!valid(l,now,habitat)||!held(habitat,bound,hoverBound,w,g,l)||!approved(habitat,h,s,w,a,g,l,now)||l.serial()<=generation
                 ||l.session()!=a.method_45163()||l.original()!=g.getPokemon()
                 ||!RECOVERY.available(l.retainedWorld(),g.method_5667(),l.original().getUuid(),w.method_8510()))return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.COMMERCIAL_HABITAT_CUE,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,l.session(),g,l.original(),l.deployment(),a.method_5667(),g.method_5667(),l.original().getUuid()));
             if(control==null)return null;
-            var self=new CommercialNativeHabitatCue(s,w,a,g,f,c,h,l,control,habitat);boolean committed=false;
+            var self=new CommercialNativeHabitatCue(s,w,a,g,f,c,h,l,control,habitat,bound,hoverBound);boolean committed=false;
             try{
                 if(!self.current(now))return null;
                 if(hooks==Hooks.NEW){hooks=Hooks.POISONED;register();hooks=Hooks.BANK;}
@@ -136,7 +151,7 @@ final class CommercialNativeHabitatCue {
         return !closed&&HuntControlSlots.current(slot)&&server.method_3780()==t&&runtime(server,world)
             &&channel.get(handler)==transport&&securePlayer(server,world,actor,handler,transport,lease.session())
             &&account.equals(actor.method_5667())&&original(world,target,habitat)&&lease.original()==target.getPokemon()
-            &&body.equals(target.method_5667())&&pokemon.equals(target.getPokemon().getUuid())&&valid(lease,t,habitat)&&terrain(world,habitat)&&bed(target,habitat);
+            &&body.equals(target.method_5667())&&pokemon.equals(target.getPokemon().getUuid())&&valid(lease,t,habitat)&&held(habitat,bound,hoverBound,world,target,lease)&&terrain(world,habitat)&&bed(target,habitat);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(closed||checking)return false;checking=true;
@@ -193,7 +208,7 @@ final class CommercialNativeHabitatCue {
     }
     private static boolean bed(PokemonEntity g,CommercialHabitat h){
         var b=g.method_5829();var p=h.bed;
-        return h.bedPose(g.method_23317(),g.method_23318(),g.method_23321(),g.method_24828())
+        return (!h.hover||g.canFly()&&!g.canWalk()&&g.isFlying())&&h.bedPose(g.method_23317(),g.method_23318(),g.method_23321(),g.method_24828())
             &&Double.isFinite(b.field_1323+b.field_1320+b.field_1321+b.field_1324+b.field_1322+b.field_1325)
             &&b.field_1320>b.field_1323&&b.field_1324>b.field_1321&&b.field_1325>b.field_1322
             &&b.field_1320-b.field_1323<=h.width+.021&&b.field_1324-b.field_1321<=h.width+.021&&b.field_1325-b.field_1322<=h.height+.021

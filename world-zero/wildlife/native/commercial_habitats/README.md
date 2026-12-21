@@ -28,3 +28,27 @@ client/audio/visual approval is claimed.
 Geometry source: verify_geometry.py and the pinned
 Commercial-New-Wild-Habitats-OFF.json. The prior native authored region
 receipts remain independently preserved; source proof is not map approval.
+
+Provider boundary: Bagon and Machop commercial cue arms now require a separate
+`NewCommercialBoundSpecimen` carrying actual durable site B plus the original
+shared fleet UUID lock; the old host-only methods permanently refuse. The
+same grounded provider path covers F065 Charmander under separate species/site
+review. The V5 ten-site ordinary reviewed queue cannot opt into these.
+Vanillite remains held: the existing factory positions a ground specimen at
+bed Y and verifies that exact pose, while the released Vanillite cannot walk.
+No ground-insertion workaround or forced hover has been introduced.
+
+F030 separate release-native stock path: the pinned Cobblemon spawn-pool JSON
+has three entries, all `spawnablePositionType=grounded`. This confirms the
+normal released initial spawn behavior even though the species can fly and
+cannot walk. Distinct V5 hover-only queue, native species/map/site/stock
+approval gates, `startHover` and typed `HoverCommercialBoundSpecimen` allow
+only that normal **initial unloaded** placement. The B journal records the
+one actual insertion and fleet identity, never a natural hover. A separate
+native inspection returns HOVER_PENDING, HOVER_VISIBLE or HOVER_NOT_VISIBLE
+with the real `isFlying()` behavior flag, actual ungrounded pose and bounded
+body. A Vanillite cue requires the same B/fleet, continuous genuine native
+hover throughout the 16-tick quiet window, exact signed user/stock species,
+and fresh independent native approval before every observation/cue. If stock
+AI does not naturally hover in the authored bed, it remains non-usable;
+no forced flying, teleport, recovery spawn or duplicate B. No runtime proof.

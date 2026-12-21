@@ -35,7 +35,7 @@ public final class SignedPopulationFinalMapTest {
                 need(SignedPopulationQueue.reviewedFinalMapOnly(true,p,later,true,true,true)==null);
                 need(SignedPopulationQueue.reviewedFinalMapOnly(true,p,exact,true,false,true)==null);
                 need(SignedPopulationQueue.reviewedFinalMapOnly(true,p,exact,true,true,false)==null);
-                if(site==SignedPopulationSite.MORAINE_STARLY_F027||site==SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013||site.pidgeyProposal()||site.rattataProposal()){
+                if(site.hoverProposal()||site.newCommercialProposal()||site==SignedPopulationSite.MORAINE_STARLY_F027||site==SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013||site.pidgeyProposal()||site.rattataProposal()){
                     need(!exact.valid()&&SignedPopulationFinalMap.localPin(site)==null);
                     need(SignedPopulationQueue.reviewedFinalMapOnly(true,p,exact,true,true,true)==null);
                     continue;
