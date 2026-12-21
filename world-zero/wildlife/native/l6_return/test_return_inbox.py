@@ -61,11 +61,11 @@ class ReturnInboxTests(TestCase):
         payload,mac=return_packet(b,2,16)
         self.assertEqual(mac,'01b427bc240002d9060879edd50c9bbde7bf9389cf65a5a2a7c58ad565adb3df')
 
-    def test_all_five_sites_solo_and_duo_restart_and_reward(self):
+    def test_all_six_sites_valid_roles_restart_and_reward(self):
         for site,realm,previous in (
-            ('moraine','articuno',None),('cinderline','moltres',None),
+            ('moraine','articuno',None),('reedglass','zapdos',None),('cinderline','moltres',None),
             ('iceglass','articuno','moraine'),('fulgar','zapdos','reedglass'),('blackglass','moltres','cinderline')):
-            for owners in ((A,),(B,A)): # order is authoritative; guardian packet sorted separately
+            for owners in (((A,),) if site=='reedglass' else ((A,),(B,A))): # order is authoritative; guardian packet sorted separately
                 with self.subTest(site=site,owners=owners), TemporaryDirectory() as d:
                     path=Path(d)/'ledger.sqlite'
                     s=Scheduler(path,catalog(),fixture=True)
@@ -89,6 +89,16 @@ class ReturnInboxTests(TestCase):
                     self.assertIsNone(s.claim(18,25))
                     self.assertEqual(s.db.execute('SELECT count(*) FROM native_l6_return_applied').fetchone(),(len(owners),))
                     s.close()
+
+    def test_reedglass_signed_duo_never_widens_canonical_solo_scope(self):
+        with TemporaryDirectory() as d:
+            s=Scheduler(Path(d)/'ledger.sqlite',catalog(),fixture=True)
+            _,g,b=seed(s,'reedglass','zapdos',(A,B))
+            box=ReturnInbox(s,g,RETURN_KEY,fixture=True)
+            self.assertFalse(box.bind_fixture(b,14))
+            self.assertEqual(box.ingest(*return_packet(b),16),'rejected')
+            self.assertIsNone(s.claim(16,25))
+            s.close()
 
     def test_return_commit_and_receipt_insert_roll_back_together(self):
         with TemporaryDirectory() as d:

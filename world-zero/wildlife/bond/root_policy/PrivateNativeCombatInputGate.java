@@ -1,0 +1,207 @@
+package origins.partybond.root;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
+import net.minecraft.server.MinecraftServer;
+import static origins.partybond.root.PrivateCombatInputScheduler.*;
+import static origins.partybond.root.RootBondPolicy.*;
+
+/** OFF native accepted server-input staging. No login bypass, network listener, synthetic accepted action, automatic scheduler callback or registration. */
+final class PrivateNativeCombatInputGate {
+    interface Authority{
+        /** Exact independently authenticated connection session, earned role/profile, uninterrupted life/room and active bond. */
+        Scope current(MinecraftServer server,class_3218 world,class_3222 actor,int tick);
+        /** The exact admitted native server event, resolved independently; never synthesize from packet, item name or a client action id. */
+        Request accepted(Scope scope,Object nativeEvent,int tick);
+        /** Same immutable accepted event, phase and exact due tick from independent scheduler/encounter owner. */
+        boolean stillAccepted(Scope scope,Request request,Phase phase,int tick);
+        /** Separate provisional role proof; selectable class scoreboard is not a Guardian authorization. */
+        boolean reservedGuardian(Scope scope,int tick);
+        /** Existing trusted exclusive gate lease; only one gate identity may be current for a native connection/session. */
+        boolean exclusiveGate(Scope scope,Object gateIdentity,int tick);
+    }
+    private interface Binding{boolean current(MinecraftServer s,class_3218 w,class_3222 a);}
+    private interface Execute{Effect run(Cue cue,Phase phase,int tick);}
+    private static final class BoundHandler implements Handler{
+        private final Skill skill;private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
+        private final Binding binding;private final Execute execute;private final Runnable retirement;
+        BoundHandler(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r){
+            skill=sk;server=s;world=w;actor=a;binding=b;execute=e;retirement=r;
+        }
+        boolean bound(MinecraftServer s,class_3218 w,class_3222 a){return server==s&&world==w&&actor==a&&binding.current(s,w,a);}
+        public Skill skill(){return skill;}
+        public Effect execute(Cue cue,Phase phase,int tick){
+            if(!bound(server,world,actor))return Effect.UNKNOWN;
+            return execute.run(cue,phase,tick);
+        }
+        public void cancel(){retirement.run();}
+    }
+    private static Handler bind(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r){
+        if(s==null||w==null||a==null||!s.method_18854()||!b.current(s,w,a))throw new IllegalArgumentException("exact private input controller binding");
+        return new BoundHandler(sk,s,w,a,b,e,r);
+    }
+    static Handler suckerPunch(MinecraftServer s,class_3218 w,class_3222 a,NativeRattataSuckerPunch c){
+        if(c==null)throw new IllegalArgumentException("missing Sucker Punch");
+        return bind(Skill.SUCKER_PUNCH,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START)return Effect.REFUSED;
+            // The controller must still receive the native original admitted action, not a scheduler-created alias.
+            var result=c.cast(cue.request().nativeAcceptedEvent(),t);
+            return result==RattataSuckerPunch.Outcome.HIT?Effect.APPLIED:result==RattataSuckerPunch.Outcome.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler wicklight(MinecraftServer s,class_3218 w,class_3222 a,NativeLitwickWicklight c){
+        if(c==null)throw new IllegalArgumentException("missing Wicklight");
+        return bind(Skill.WICKLIGHT,s,w,a,c::boundTo,(cue,p,t)->{
+            var result=c.cast(cue,t,p==Phase.START?LitwickWicklight.Step.AIM:LitwickWicklight.Step.FINISH).state();
+            if(p==Phase.START&&result==LitwickWicklight.State.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==LitwickWicklight.State.PLACED)return Effect.APPLIED;
+            return result==LitwickWicklight.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler astonish(MinecraftServer s,class_3218 w,class_3222 a,NativeMisdreavusAstonish c){
+        if(c==null)throw new IllegalArgumentException("missing Astonish");
+        return bind(Skill.ASTONISH,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START)return Effect.REFUSED;
+            var result=c.strike(cue.request().nativeAcceptedEvent(),t).state();
+            return result==MisdreavusAstonish.State.SETTLED?Effect.APPLIED:
+                result==MisdreavusAstonish.State.UNKNOWN||result==MisdreavusAstonish.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler raltsWard(MinecraftServer s,class_3218 w,class_3222 a,NativeRaltsWard c){
+        if(c==null)throw new IllegalArgumentException("missing Ralts ward");
+        return bind(Skill.RALTS_WARD,s,w,a,c::boundTo,(cue,p,t)->{
+            var result=c.update(cue,t,p==Phase.START?RaltsEmpathicWard.Step.WARD_AIM:RaltsEmpathicWard.Step.WARD_FINISH).state();
+            if(p==Phase.START&&result==RaltsEmpathicWard.State.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==RaltsEmpathicWard.State.SHIELDED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&result==RaltsEmpathicWard.State.KEPT)return Effect.NO_CHANGE;
+            return result==RaltsEmpathicWard.State.UNKNOWN||result==RaltsEmpathicWard.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler shellGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeOshawottShellDuel c){
+        if(c==null)throw new IllegalArgumentException("missing Shell Guard");
+        return bind(Skill.SHELL_GUARD,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START)return Effect.REFUSED;
+            var result=c.arm(cue,t).state();
+            return result==OshawottShellDuel.State.ARMED?Effect.APPLIED:result==OshawottShellDuel.State.UNKNOWN||result==OshawottShellDuel.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler tideSlide(MinecraftServer s,class_3218 w,class_3222 a,NativePiplupTideSlideWriter c){
+        if(c==null)throw new IllegalArgumentException("missing Tide Slide");
+        return bind(Skill.TIDE_SLIDE,s,w,a,c::boundTo,(cue,p,t)->{
+            var input=switch(cue.request().direction()){case LEFT->TideSlidePolicy.Input.LEFT;case RIGHT->TideSlidePolicy.Input.RIGHT;
+                case BACK->TideSlidePolicy.Input.BACK;case NONE->null;};
+            if(input==null)return Effect.REFUSED;
+            var result=p==Phase.START?c.begin(cue,t,input):c.finish(cue,t);
+            if(p==Phase.START&&result==TideSlidePolicy.Result.CASTING)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==TideSlidePolicy.Result.MOVED)return Effect.APPLIED;
+            return result==TideSlidePolicy.Result.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler braveStance(MinecraftServer s,class_3218 w,class_3222 a,NativeRuffletBraveStance c){
+        if(c==null)throw new IllegalArgumentException("missing Brave Stance");
+        return bind(Skill.BRAVE_STANCE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START)return Effect.REFUSED;
+            var result=c.arm(cue,t);return result==RuffletBraveStance.Arm.ARMED?Effect.APPLIED:result==RuffletBraveStance.Arm.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler ironBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeAronIronBrace c){
+        if(c==null)throw new IllegalArgumentException("missing Iron Brace");
+        return bind(Skill.IRON_BRACE,s,w,a,c::boundTo,(cue,p,t)->{
+            var result=c.cast(cue,t,p==Phase.START?AronIronBrace.Step.START:AronIronBrace.Step.FINISH).state();
+            if(p==Phase.START&&result==AronIronBrace.State.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==AronIronBrace.State.ARMED)return Effect.APPLIED;
+            return result==AronIronBrace.State.UNKNOWN||result==AronIronBrace.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::abandon);
+    }
+    private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
+    private final NativeRootBondEligibility ownership;private final Authority authority;private final PrivateCombatInputScheduler scheduler;
+    private final Object gateIdentity=new Object();
+    private boolean busy,retired;private Scope dispatchScope;
+    private PrivateNativeCombatInputGate(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility o,Authority h){
+        server=s;world=w;actor=a;ownership=o;authority=h;scheduler=new PrivateCombatInputScheduler(s!=null);
+    }
+    static PrivateNativeCombatInputGate candidateOnly(boolean on,MinecraftServer s,class_3218 w,class_3222 a,
+            NativeRootBondEligibility.PrivateAdmission admission,Authority authority,Path roots)throws IOException{
+        if(!on)return new PrivateNativeCombatInputGate(null,null,null,null,null);
+        if(s==null||w==null||a==null||admission==null||authority==null||roots==null||!s.method_18854()||w.method_8503()!=s||a.method_37908()!=w)
+            throw new IllegalArgumentException("exact private native gate scope");
+        return new PrivateNativeCombatInputGate(s,w,a,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority);
+    }
+    private boolean live(int t){return !retired&&server!=null&&server.method_18854()&&server.method_3780()==t&&server.method_3860()&&server.method_3828()&&server.method_43500()
+        &&!server.method_3724()&&actor.method_37908()==world&&!actor.method_31481()&&actor.method_5805()
+        &&actor.field_13987!=null&&actor.field_13987.method_32311()==actor&&server.method_3760().method_14602(actor.method_5667())==actor;}
+    private Scope scope(int t){
+        if(!live(t))return null;var a=authority.current(server,world,actor,t);
+        if(a==null||!a.valid()||a.server()!=server||a.world()!=world||a.actor()!=actor||a.connection()!=actor.field_13987
+            ||!a.account().equals(actor.method_5667()))return null;
+        var root=ownership.observe(world,actor,t,a.specimen());
+        if(root.decision().reason()!=Reason.BASE_ELIGIBLE||!a.family().equals(root.decision().family())||root.ownership()==null
+            ||root.ownership().session()!=a.session())return null;
+        boolean role=switch(a.role()){
+            case WARRIOR -> root.role()==PlayerClass.WARRIOR;
+            case HUNTER -> root.role()==PlayerClass.HUNTER;
+            case ROGUE -> root.role()==PlayerClass.ROGUE;
+            case MAGE -> root.role()==PlayerClass.MAGE;
+            case PRIEST -> root.role()==PlayerClass.PRIEST;
+            case GUARDIAN_RESERVED -> "F033".equals(a.family())&&authority.reservedGuardian(a,t);
+        };
+        if(!role||!authority.exclusiveGate(a,gateIdentity,t)||!a.same(authority.current(server,world,actor,t))
+            ||a.role()==Role.GUARDIAN_RESERVED&&!authority.reservedGuardian(a,t)||!live(t))return null;
+        return a;
+    }
+    /** Opaque gate reference for the external exclusive admission owner; not an authority itself. */
+    Object identity(){return gateIdentity;}
+    Stage stage(Object nativeEvent,Handler handler,int t){
+        if(!live(t))return new Stage(State.OFF,null);
+        if(busy)return new Stage(State.BUSY,null);
+        if(nativeEvent==null||!(handler instanceof BoundHandler bound)||!bound.bound(server,world,actor))return new Stage(State.INVALID,null);
+        busy=true;
+        try{
+            var s=scope(t);if(s==null){scheduler.advance(t,null);return new Stage(State.STALE,null);}
+            var r=authority.accepted(s,nativeEvent,t);
+            if(r==null||r.nativeAcceptedEvent()!=nativeEvent||!r.valid(s)||!s.same(scope(t))||!authority.stillAccepted(s,r,Phase.START,t))
+                return new Stage(State.INVALID,null);
+            return scheduler.stage(s,r,bound,t);
+        }catch(RuntimeException|LinkageError uncertain){close();return new Stage(State.OFF,null);}
+        finally{busy=false;}
+    }
+    State dispatch(Cue cue,Phase phase,int t){
+        if(server==null||!server.method_18854())return State.OFF;
+        if(busy)return State.BUSY;
+        if(!live(t)){if(!retired)close();return State.OFF;}
+        if(cue==null||phase==null)return State.INVALID;
+        busy=true;
+        try{
+            var s=scope(t);
+            if(s==null){scheduler.advance(t,null);return State.STALE;}
+            // Early completion never reaches a native handler or independent accepted completion callback.
+            if(phase==Phase.FINISH&&t<cue.due())return scheduler.dispatch(cue,s,cue.request(),phase,t);
+            var r=authority.accepted(s,cue.request().nativeAcceptedEvent(),t);
+            if(r==null||!r.valid(s)||!r.same(cue.request())||!s.same(scope(t))||!authority.stillAccepted(s,r,phase,t)){
+                scheduler.invalidate(cue,t);scheduler.advance(t,s);return State.STALE;
+            }
+            dispatchScope=s;
+            return scheduler.dispatch(cue,s,r,phase,t);
+        }catch(RuntimeException|LinkageError uncertain){close();return State.UNKNOWN;}
+        finally{dispatchScope=null;busy=false;}
+    }
+    /** Root-specific accepted-input authority may inspect this exact currently executing minted cue.
+     * It is not evidence of a completed ability, nor an authentication grant. */
+    boolean dispatchWitness(Object cue,Skill skill,Phase phase,int tick){
+        return busy&&live(tick)&&dispatchScope!=null&&dispatchScope.connection()==actor.field_13987
+            &&authority.exclusiveGate(dispatchScope,gateIdentity,tick)&&scheduler.dispatchWitness(cue,skill,phase,tick,dispatchScope);
+    }
+    /** For existing original direct-attack handlers: same native event, not an invented replacement cue. */
+    boolean dispatchEventWitness(Object nativeEvent,Skill skill,Phase phase,int tick){
+        return busy&&live(tick)&&dispatchScope!=null&&dispatchScope.connection()==actor.field_13987
+            &&authority.exclusiveGate(dispatchScope,gateIdentity,tick)&&scheduler.dispatchEventWitness(nativeEvent,skill,phase,tick,dispatchScope);
+    }
+    void advance(int t){
+        if(server==null||!server.method_18854()||busy)return;
+        if(!live(t)){close();return;}
+        busy=true;try{scheduler.advance(t,scope(t));}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
+    }
+    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();}}
+}

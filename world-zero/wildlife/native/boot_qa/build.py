@@ -18,7 +18,7 @@ here = Path(__file__).resolve().parent
 with TemporaryDirectory() as tmp:
     classes = Path(tmp)
     subprocess.run([a.javac,'-Werror','-Xlint:all','--release','21','-cp',str(a.loader),'-d',tmp,
-                    str(here.parent/'WildDropEndObserver.java'),str(here/'UncertifiedWildBoot.java'),
+                    str(here.parent/'WildDropEndObserver.java'),str(here.parent/'NativeBattleEndIngress.java'),str(here/'UncertifiedWildBoot.java'),
                     *(str(here.parent/'signed_population'/f'SignedPopulation{name}.java') for name in
                       ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat'))],check=True)
     with ZipFile(a.out,'x') as z:

@@ -59,11 +59,21 @@ def verify(catalog, artifacts, java):
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
                         '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(out),
                         str(table),str(native/'GuardianLoadoutObservation.java'),
-                        str(native/'GuardianLoadoutObservationTest.java')],check=True,timeout=45)
+                        str(native/'GuardianLoadoutObservationTest.java'),
+                        str(native/'GuardianEvidence.java'),str(native/'ReceiptAuthority.java'),
+                        str(native/'GuardianProposalStartGate.java'),
+                        str(native/'GuardianProposalStartGateTest.java'),str(native/'GuardianTactics.java'),
+                        str(native/'GuardianTacticsTest.java')],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
         print(result.strip())
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianProposalStartGateTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianTacticsTest'],text=True,timeout=10)
+        print(result.strip())
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

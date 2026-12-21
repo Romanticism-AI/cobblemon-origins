@@ -16,6 +16,7 @@ FORMAT='ORIGINS-DUNGEON-RETURN-1'
 WORLD='minecraft:overworld'
 SITES={
     'moraine':'-1785,81,-1110,andesite',
+    'reedglass':'1503,69,681,polished_tuff',
     'cinderline':'-1788,99,1269,tuff',
     'iceglass':'-1445,122,-1919,cyan_terracotta',
     'fulgar':'2425,113,238,tuff_bricks',
@@ -120,6 +121,7 @@ class ReturnInbox:
         if (not isinstance(b,Binding) or not isinstance(b.run,str) or not re.fullmatch('[0-9a-f]{32}',b.run)
                 or not uuid_value(b.deployment) or b.site not in SITES or not positive_score(b.ticket)
                 or not positive_score(b.group) or not isinstance(b.owners,tuple) or not 1<=len(b.owners)<=2
+                or (b.site=='reedglass' and len(b.owners)!=1)
                 or len(set(b.owners))!=len(b.owners) or not all(uuid_value(p) for p in b.owners)
                 or not all(tick(t) for t in (b.guardian_observed,b.verified,b.expires,now))
                 or not b.guardian_observed<=now or not 1<=b.expires-b.verified<=12000):
@@ -179,7 +181,8 @@ class ReturnInbox:
                     or bind[5:]!=(g[0][5],p.verified,p.expires)):
                 return 'rejected'
             owners=bind[4].split(',')
-            if (p.role>len(owners) or owners[p.role-1]!=p.owner or set(owners)!=set(g[0][7])):
+            if ((p.site=='reedglass' and len(owners)!=1) or p.role>len(owners)
+                    or owners[p.role-1]!=p.owner or set(owners)!=set(g[0][7])):
                 return 'rejected'
             prior=self.db.execute('SELECT role,event,payload,mac FROM native_l6_return_applied WHERE run=? AND owner=?',
                                   (p.run,p.owner)).fetchone()

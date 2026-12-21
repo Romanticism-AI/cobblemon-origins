@@ -17,10 +17,15 @@ on:
       - 'world-zero/wildlife/native/gustbreak/**'
       - 'world-zero/wildlife/native/signed_population/**'
       - 'world-zero/wildlife/native/l6_return/**'
+      - 'world-zero/wildlife/native/capstone_contacts/**'
       - 'world-zero/qa/visual/check_server_gametest_capability.py'
       - 'world-zero/encounters/guardian_loadouts.py'
       - 'world-zero/encounters/verify_guardian_loadout_abi.py'
       - 'world-zero/wildlife/native/GuardianLoadoutObservation.java'
+      - 'world-zero/wildlife/native/GuardianProposalStartGate*.java'
+      - 'world-zero/wildlife/native/GuardianTactics*.java'
+      - 'world-zero/wildlife/native/GuardianEvidence.java'
+      - 'world-zero/wildlife/native/ReceiptAuthority.java'
       - '.github/workflows/origins-fishing-reference.yml'
 permissions:
   contents: read

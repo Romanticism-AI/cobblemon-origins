@@ -27,17 +27,21 @@ final class IceglassNativeMutation {
          * No command/tag/packet or inventory snapshot alone can grant this.
          */
         boolean sealedStartedFrozen(class_3218 world,class_3222 player,Plan plan);
-        /** Actual persistent receipt and native player save implementation remains an external requirement.
-         * Must store receipt within the very same player file as the complete slot image, force durability,
-         * read actual bytes back through native reader, and retain quarantine until ledger acknowledgement.
+        /** Call the closed Fabric receipt adapter on the server thread. This only returns a native
+         * save ticket, never delivery proof. Independently schedule forced readback off-thread
+         * and retain quarantine until durable ledger acknowledgement.
          */
-        DurableProof writeAndReadSameFile(class_3218 world,class_3222 player,Plan plan);
+        IceglassFabricReceipt.SaveTicket beginNativeSave(class_3218 world,class_3222 player,Plan plan);
         void quarantine(class_3218 world,class_3222 player,Plan plan);
     }
     private final Host host;
     private IceglassNativeMutation(Host host){this.host=host;}
     static IceglassNativeMutation explicitReview(boolean allowed,Host host){
         return new IceglassNativeMutation(allowed?java.util.Objects.requireNonNull(host):null);
+    }
+    static boolean sameFrozenSeat(IceglassNativeRead.Seat original,IceglassNativeRead.Seat now){
+        return original!=null&&now!=null&&original.owner().equals(now.owner())&&original.session().equals(now.session())
+            &&original.world().equals(now.world())&&original.revision()==now.revision()&&now.tick()>=original.tick()&&now.tick()-original.tick()<=40;
     }
     static boolean valid(Plan p){
         return p!=null&&IceglassNativeRead.uuid(p.nonce())&&p.beforeSeat()!=null
@@ -79,12 +83,12 @@ final class IceglassNativeMutation {
             return plan.after().equals(projected)?next:null;
         }catch(Exception|LinkageError invalid){return null;}
     }
-    DurableProof commit(class_3218 world,class_3222 player,Plan plan){
+    IceglassFabricReceipt.SaveTicket commit(class_3218 world,class_3222 player,Plan plan){
         if(host==null||world==null||player==null||!valid(plan))return null;
         boolean started=false;
         try{
             var current=IceglassNativeRead.explicitReview(true,host).capture(world,player);
-            if(current==null||!current.seat().equals(plan.beforeSeat())||current.selected()!=plan.selected()
+            if(current==null||!sameFrozenSeat(plan.beforeSeat(),current.seat())||current.selected()!=plan.selected()
                     ||!current.cells().equals(plan.before())||!host.sealedStartedFrozen(world,player,plan))return null;
             var inv=player.method_31548();var original=new class_1799[41];
             for(int i=0;i<41;i++)original[i]=inv.method_5438(i).method_7972();
@@ -95,9 +99,10 @@ final class IceglassNativeMutation {
             inv.method_5431();
             if(inv.field_7545!=plan.selected()||!plan.after().equals(IceglassNativeRead.read(i->inv.method_5438(i),plan.selected(),world.method_30349())))
                 throw new IllegalStateException("native changed slots did not match sealed plan");
-            var proof=host.writeAndReadSameFile(world,player,plan);
-            if(!matches(plan,proof))throw new IllegalStateException("same-file durable receipt missing");
-            return proof;
+            var ticket=host.beginNativeSave(world,player,plan);
+            if(ticket==null||!plan.equals(ticket.plan())||Thread.currentThread()!=ticket.serverThread())
+                throw new IllegalStateException("native save ticket missing");
+            return ticket; // no delivery proof; off-thread forced readback still required
         }catch(RuntimeException|LinkageError uncertain){
             if(started)host.quarantine(world,player,plan);
             // No blind rollback or second native mutation. Ledger STARTED stays held.

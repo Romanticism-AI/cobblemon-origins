@@ -41,3 +41,28 @@ battle, capture, loot or startup writer; exact registry Poison and
 stock Ekans cry confirmed. No independently authorized host mounted,
 no real native event, cry reception, effect, poison damage, graphical
 client or server boot observed.
+
+## Separate floodbench V4 sibling (OFF)
+
+The same coil timing is now parameterized by a mutually exclusive exact
+archive+region pair. The new Floodbench V4 authored habitat is not a
+silent replacement or a merge of the earlier baseline. Existing baseline
+proof and behavior are unchanged. A mixed archive/region pair refuses.
+An independent host must explicitly attest which exact sibling is
+loaded; only that sibling's original bed, contact treads, support
+materials and both complete retreat routes qualify. Shared controller
+occupancy is unchanged, so these are alternatives, never two concurrent
+armings of one original.
+
+V4 native candidate 9ba51002... / local region bbbd71fb... re-decoded:
+bed (-1582,86,745), two exact inner treads (-1582,86,744) and
+(-1581,86,744), immediate exit (-1580,87,744), observation stand
+(-1573,88,744). All nine bed supports are tuff. Ten steps from bed to
+stand, then two independent 54/49-edge public returns, both reciprocal
+when the other route and bed are blocked. All exact route support and
+headroom cells are encoded in the new variant. No geometry write,
+client review, new version selection, balance approval or activation
+is made. Same 8–24 tick actual-wound timing and 26-tick one-Poison-I
+candidate, with the same closed private native scope. 894 timing,
+228 sibling pin/retreat, 77 shared exclusion and closed factory checks
+passed against the strict pinned reference.

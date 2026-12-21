@@ -1,0 +1,47 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "native16PreviewReplaced": false,
+  "items": [
+    {
+      "family": "F007",
+      "name": "Rift Scepter",
+      "rgbaSHA256": "b2fc6eb99236c6879b614d5a509b600d22f9cf3ba1c39962cfb7857e23f81441",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "components": [
+        234
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F010",
+      "name": "Harmony Ribbon",
+      "rgbaSHA256": "87faf4f773f4bfd1938cf8a4a115fd9980c1e609c56560f36bc12d2ebb235f78",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "components": [
+        351
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F013",
+      "name": "Nightglass Visor",
+      "rgbaSHA256": "dcd261422392ef05d1a4a9788e341a7d65a10ffa6c61ec2d0d1fed7150d4108f",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "components": [
+        391
+      ],
+      "visualHold": true
+    }
+  ]
+}

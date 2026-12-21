@@ -68,7 +68,7 @@ def verify(inputs,java):
         check('Iceglass exact 41-slot native codec and same-file receipt decoding passed' in result,'missing native test receipt')
         writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
             'origins.iceglass.IceglassNativeMutation'],cwd=root,text=True,timeout=40)
-        for call in ('method_5447:', 'method_5431:', 'sealedStartedFrozen:', 'writeAndReadSameFile:', 'quarantine:'):
+        for call in ('method_5447:', 'method_5431:', 'sealedStartedFrozen:', 'beginNativeSave:', 'quarantine:'):
             check(call in writer,'Missing sealed native mutation ABI: '+call)
         for call in ('onInitialize','ServerPlayConnectionEvents'):
             check(call not in writer,'Unexpected automatic registration: '+call)
@@ -86,9 +86,31 @@ def verify(inputs,java):
         if receipt.returncode:
             print(receipt.stdout,file=sys.stderr);receipt.check_returncode()
         check('Iceglass Fabric receipt and exact native player-file forced readback passed' in receipt.stdout,'missing native receipt codec fixture')
+        admission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),
+            'origins.iceglass.IceglassAdmissionTest'],cwd=root,text=True,timeout=40)
+        check('Iceglass authenticated native admission and full freeze contract passed' in admission,'missing admission refusal receipt')
+        sys.path.insert(0,str(HERE.parents[1]))
+        from iceglass_native_wire import wire_fixture,encode_plan,decode_proof
+        plan=wire_fixture();wire=root/'native-plan.tsv';proof=root/'native-proof.tsv';wire.write_bytes(encode_plan(plan))
+        cross=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),
+            'origins.iceglass.IceglassNativeWireTest',str(wire),str(proof)],cwd=root,text=True,timeout=40)
+        check('Iceglass Python-native canonical private IPC roundtrip passed' in cross,'missing native wire result')
+        check(decode_proof(proof.read_bytes(),plan).after==plan.after,'native roundtrip slot image mismatch')
+        from iceglass_local_ipc import PrivatePlanPipe
+        proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.iceglass.IceglassLocalIpcTest'],
+             cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+        pipe=PrivatePlanPipe(proc,proc.pid)
+        try:
+            native_proof=pipe._exchange_fixture_or_started(plan,5.0)
+            pipe.close();proc.wait(timeout=7);output=proc.stderr.read().decode()
+            check(proc.returncode==0 and 'Iceglass bounded Python-Java private inherited IPC passed' in output,'private IPC JVM refused: '+output)
+            check(native_proof.after==plan.after,'private inherited pipe proof differs')
+        finally:
+            if proc.poll() is None:proc.kill();proc.wait()
+            proc.stderr.close();pipe.close()
         return dict(schema='origins/iceglass-native-read/1',referenceSha256=sha(runtime),
             source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
-            nativeCodecFixture=True,nativeMutationSourceCompiled=True,nativeMutationPreflightFixture=True,nativeSameFileFixture=True,realClientObserved=False,inventoryMutation=False,stageMutation=False,
+            nativeCodecFixture=True,nativeMutationSourceCompiled=True,nativeMutationPreflightFixture=True,nativeSameFileFixture=True,authenticatedAdmissionContract=True,privateWireRoundtrip=True,privateInheritedPipeFixture=True,realClientObserved=False,inventoryMutation=False,stageMutation=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 
 

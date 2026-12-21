@@ -117,5 +117,6 @@ final class NativePiplupTideSlideWriter {
     static boolean arrived(V expected,V observed){return expected!=null&&observed!=null&&expected.valid()&&observed.valid()
         &&Math.abs(expected.x()-observed.x())<=1e-8&&Math.abs(expected.y()-observed.y())<=1e-8&&Math.abs(expected.z()-observed.z())<=1e-8;}
     boolean recovering(int tick){return live(tick)&&state.recovering(tick);}
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&player==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;pending=null;state.revoke();}}
 }

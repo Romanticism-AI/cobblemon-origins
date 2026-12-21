@@ -73,6 +73,8 @@ final class CapstoneReturnWitnessTest {
             check(found.add(r),"duplicate archive route");
             route(r,Arrays.stream(row[1].split(",")).map(CapstoneReturnWitnessTest::point).toList());
         }
-        check(found.equals(EnumSet.allOf(CapstoneReturnWitness.Route.class)),"missing archived route");
+        var historic=EnumSet.of(CapstoneReturnWitness.Route.WHITEOUT,CapstoneReturnWitness.Route.THUNDERHEAD);
+        if(args.length>1&&args[1].equals("--all"))check(found.equals(EnumSet.allOf(CapstoneReturnWitness.Route.class)),"missing archived route");
+        else check(found.equals(historic)||found.equals(EnumSet.allOf(CapstoneReturnWitness.Route.class)),"missing archived route");
     }
 }

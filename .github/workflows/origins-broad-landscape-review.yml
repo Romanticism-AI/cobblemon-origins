@@ -31,6 +31,9 @@ on:
       - 'world-zero/moltres/test_scoria_runoff_basin.py'
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
+      - 'world-zero/qa/rebuild_habitat_successor.sh'
+      - 'world-zero/qa/compose_authored_habitat_successor.py'
+      - 'world-zero/continental/compose_authored_habitat_fronts.py'
       - 'world-zero/qa/compare_landscape_routes.py'
       - 'world-zero/qa/compare_scoria_landscape_routes.py'
       - 'world-zero/qa/compose_three_realm_fronts.py'
@@ -53,7 +56,7 @@ permissions:
   contents: read
 concurrency:
   group: origins-broad-landscape-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
@@ -200,12 +203,36 @@ jobs:
           echo "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a  $B/four-accesses.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/four-accesses.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Four-Accesses-Decode.txt"
           echo "0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845  $B/zapdos-substrate.zip" | sha256sum -c -
+          echo "5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6  $B/articuno-two-ties.zip" | sha256sum -c -
+          echo "50c1570c8e064bcf18d9bd6272a3baa91e812661cba50d15ffcea7b6f21b1ac7  $B/rhyolite-local.zip" | sha256sum -c -
+          echo "526e44589aa5dcd57e1a6c8298f16fb4e11599c556d6bf3efb57ef25c9801f3d  $B/other-substrates.zip" | sha256sum -c -
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-native-lineage-four-accesses-bed78e7a
           path: |
             ${{ runner.temp }}/landscape/four-accesses.zip
             ${{ runner.temp }}/landscape/zapdos-substrate.zip
+            ${{ runner.temp }}/landscape/articuno-two-ties.zip
+            ${{ runner.temp }}/landscape/rhyolite-local.zip
+            ${{ runner.temp }}/landscape/other-substrates.zip
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - name: Rebuild exact authored habitat successor without server
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          python3 -m pip install numpy==2.3.5 scipy==1.17.0
+          bash world-zero/qa/rebuild_habitat_successor.sh "$B" "$RUNNER_TEMP/habitat-successor" \
+            "$B/catalog.json" "$B/cobblemon.jar" "$B/pinned.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-authored-dc8ccb54
+          path: |
+            ${{ runner.temp }}/habitat-successor/habitat-fronts.zip
+            ${{ runner.temp }}/habitat-successor/habitat-fronts-proof.json
+            ${{ runner.temp }}/habitat-successor/habitat-successor.zip
+            ${{ runner.temp }}/habitat-successor/habitat-successor-proof.json
           retention-days: 7
           compression-level: 0
           if-no-files-found: error

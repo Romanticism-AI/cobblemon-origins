@@ -1,0 +1,51 @@
+{
+  "schema": "origins/drop-supply-conservation-review-receipt/1",
+  "reportSHA256": "2048f340d42154448ea5931c3fbd4035507d4893883c9a65dd86909ba4b957cd",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "placementMatrixSHA256": "0cdd82ae235c4d31dfb343078a9763f158a43813ce8cafd3b8c46737ec9a82b1",
+  "canonicalTablesUnchanged": 77,
+  "earlyProposalOnlyTables": 13,
+  "exactProbabilityMassConserved": true,
+  "nativeRewardsEnabled": false,
+  "approvedNewRates": false,
+  "nativeEligibleWinsObserved": false,
+  "wholeRealmFixed10WinsEach": {
+    "Articuno": {
+      "cohorts": 35,
+      "eligibleWins": 350,
+      "expectedCommonUnits": 254.6,
+      "expectedRareUnits": 18.1,
+      "expectedEmptyStartingStacks": 33.404835,
+      "probabilityExceedsFreeSlotsPercent": {
+        "9": 100.0,
+        "18": 100.0,
+        "36": 14.380055
+      }
+    },
+    "Moltres": {
+      "cohorts": 32,
+      "eligibleWins": 320,
+      "expectedCommonUnits": 220.1,
+      "expectedRareUnits": 16.4,
+      "expectedEmptyStartingStacks": 39.080119,
+      "probabilityExceedsFreeSlotsPercent": {
+        "9": 100.0,
+        "18": 100.0,
+        "36": 82.292887
+      }
+    },
+    "Zapdos": {
+      "cohorts": 39,
+      "eligibleWins": 390,
+      "expectedCommonUnits": 272.1,
+      "expectedRareUnits": 19.7,
+      "expectedEmptyStartingStacks": 49.768989,
+      "probabilityExceedsFreeSlotsPercent": {
+        "9": 100.0,
+        "18": 100.0,
+        "36": 99.999938
+      }
+    }
+  },
+  "recommendedAction": "Provide voluntary storage/mailbox review and common-material uses; no rate reduction as inventory workaround."
+}

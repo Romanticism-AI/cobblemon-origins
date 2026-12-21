@@ -1,0 +1,33 @@
+{
+  "archive": "cbe3e092444c7a75544a20d1519de581206b88ec5c4f48fae67b274b7398ef44",
+  "authenticatedClientObserved": false,
+  "callbackRegistered": false,
+  "currentAuthorityProvided": false,
+  "derivedReference": "01f961bf3600ec6a60837f4d0f0dffac2a4b2fdee84e0f14189bbe65b7b3ae8c",
+  "schema": "origins/current-lifecycle-compile/1",
+  "serverStarted": false,
+  "source": {
+    "ArrivalClassSnapshot.java": "380fbb66aaad31277a18290a9923bab1c29986edd6a441a970457d3bba8d7927",
+    "ArrivalClassSnapshotTest.java": "d2ff8031b84e83c626c939ea54eb51737a94e0d6649b6db659491f21294882dd",
+    "ArrivalClassWitness.java": "4613c1170f87ae86b2f5429ea9f3cfafe2aacf376346d03d739055afb31a5f1a",
+    "ArrivalClassWitnessTest.java": "34474b6525b47f14dc7f67c9797097e4158fb8c030d2eadd9b048810d4ec1d42",
+    "CurrentRehearsalAdmission.java": "96e7c30ff64c3dc0b726c4ffe600364c960d6669cfece6541f18ca688477f37d",
+    "CurrentRehearsalAdmissionTest.java": "cc6fac0acbcea140434b6214f8a7b93aa87b37b96e900e2e77fec372722ef45f",
+    "FabricArrivalClassSnapshot.java": "3ec16c108db3b60112f81068e4c42bde366d6e776aadea459cb8c1ebcb3a25df",
+    "FabricCurrentLifecycleClosedTest.java": "84fa6a4928aada3ce34fc26d3cea1fb023ca00fa5571c76eec49e2f3707d65e9",
+    "FabricPlainTriggerIntent.java": "4df19063af487018a2387f2a8df55a4bb1237a9a746424076538bcbf254a94e6",
+    "FabricPrivateLifecycle.java": "b1d0bfb56da40ea5915c3e3e9d7f94e0f6261f5eeed7888d376a914d1db2057c",
+    "PlainTriggerIntent.java": "a698ea495d804e119d1836471e478e73034f9fd44c505d8c085d372e4a954c56",
+    "PlainTriggerIntentTest.java": "338f1814af78a89f501165de3bb508bd9db0504ff5a16b1146f9c847f36f33e6",
+    "PrivateArrivalPilotTest.java": "383c957d199c71d50622c924255a89c4926d14e6349489e08074025e8c3fc90a",
+    "PrivateJournalWriter.java": "e29d06f2488c0cb44a889b540a2da5f68434b61b1b24cd1ef2f76fc83c029a66",
+    "PrivateJournalWriterTest.java": "7b9a8efb20cd3c62148cca677ef43546a9dd3afbc25e4c55c8557ddba3328a7a",
+    "PrivateLifecycle.java": "fd165ff869a205278594d20f92e946954c0f6561cc7ad3b8c35fda63f960ae33",
+    "PrivateLifecycleTest.java": "124ea03b490974d9cf33f99224f71ee4898b8f41a81f1127799f83f62d28be5b"
+  },
+  "tests": [
+    "Current rehearsal exact independent custody, stale/foreign/legacy refusal passed; no native login.",
+    "Current lifecycle typed factory OFF, historical separation and absent host refused; no server."
+  ],
+  "typedCompiled": true
+}

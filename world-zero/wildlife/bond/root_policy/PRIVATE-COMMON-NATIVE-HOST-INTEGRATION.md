@@ -69,3 +69,105 @@ OPERAND, NORMAL_RETURN. It gates on the existing authenticated server and
 native connection checks; no authority is implemented or authenticated
 session simulated. There is no Mixin/config/initializer, static mount,
 default build activation, or native damage invocation.
+
+## First accepted-input scheduler and concrete native gate, still OFF
+
+PrivateCombatInputScheduler stages immutable accepted server action IDs/
+event identities scoped to exact server, world, connection, session,
+account, uninterrupted life/profile/room/bond/specimen/family/role and
+affinity witness. Only one cast may be pending per gate; a staged cue
+is minted once, phase is consumed before callback, exact start and due
+ticks enforced, early completion does not dispatch, stale or expired
+windup retires its selected private candidate; off-thread or reentrant
+dispatch cannot issue another operation. Unknown effect retires the
+private scheduler. This is not the game's cooldown/balance or input
+authority.
+
+PrivateNativeCombatInputGate binds concrete F016/F017/F019/F033
+controllers to the same exact native server/world/player, checks existing
+authenticated server flags and exact live handler/connection, compares
+independent admission identity with actual standard owned rooted party
+and native earned Warrior/Hunter score, requires a separately verified
+provisional role for F033 reserved Guardian, and requires an independently
+verified exclusive gate identity lease. External authority must provide
+real login/admission, room/profile/life/bond, accepted native event and
+phase evidence; the gate cannot create any of these. Handler selection
+is typed; arbitrary caller handlers and cross-owner controllers cannot
+enter. Each root-specific authority can verify the exact currently
+dispatching minted cue with dispatchWitness, while still validating its
+own effect-specific world/attack/cast permissions. Tide Slide direction
+is immutable LEFT/RIGHT/BACK; no Shore Brake grant. The host still must
+register the gate and drive native callbacks at actual ticks; none is
+installed. No authenticated client, native input or game effect observed.
+
+The gate also binds F006 Sucker Punch, F014 Wicklight, F015 Astonish and
+F018 Ralts Ward. For F006/F015, the typed adapter receives the unchanged
+original independently accepted server action object; dispatchEventWitness
+checks that exact event rather than fabricating a scheduler alias or new
+direct attack. For Wicklight and Ralts Ward the same minted aim/finish
+cue is passed at exactly six ticks. A Ralts stronger-ward-kept terminal
+result is NO_CHANGE, not a new shield and not an ambiguous abort. These
+input callbacks do not ratify pending production coefficients or create
+an actual native accepted cast. F013 remains a distinct paired impact/
+heal observer, not a scheduled input handler.
+
+## Native authentication lifecycle ledger candidate, still OFF
+
+PrivateNativeAuthenticatedAdmission implements the already expected
+NativeRootBondEligibility.PrivateAdmission interface. It checks the
+actual dedicated remote server, online authentication, secure-profile
+enforcement, non-singleplayer, exact current native play handler,
+registered player, GameProfile UUID and world. A separately trusted
+private LifecycleAuthority must corroborate each genuine JOIN, respawn,
+world change and disconnect callback before the ledger issues or renews
+a lease. No arbitrary UUID, packet, item, tag, command, or fabricated
+join receipt can create it. No callbacks are registered here.
+
+One live account/connection owns a stable opaque session/life token; an
+old or different connection cannot replace it. Independently verified
+respawn/world transition preserves the authenticated login identity while
+minting a new life token and invalidating the old gate. Disconnect burns
+the connection identity; a legitimate new login requires a new native
+connection and new verified join. Same live life may claim only one
+gate identity; a retired gate is not quietly reissued. The input
+Authority can call exclusiveGate against the same actual native
+admission token and gate identity, rather than inventing that permission.
+A real licensed authenticated client, actual registered lifecycle
+observer and independent provenance remain required. Tests do not claim
+a successful real JOIN or client.
+The future private lifecycle owner must also call tickAuth on each native
+server tick; any authentication-mode/secure-profile/dedicated flag loss
+retires the registry rather than silently resuming old sessions. A dead
+or removed exact actor invalidates its life even if its play handler has
+already been cleared.
+
+## Current saved-world QA callback bridge, still OFF
+
+The separate exact current rehearsal factory now optionally creates an
+unregistered current combat callback pair. Its sealed evidence has only
+factory-owned current and inert OFF implementations; arbitrary caller
+objects cannot implement the native evidence contract. Only after the
+same actual Fabric lifecycle callback passes current independently
+attested archive/geometry/runtime/packset custody, exact pinned versions,
+encrypted nonlocal loopback channel, roster/non-operator whitelist, and
+accepted existing PrivateLifecycle join/leave journal observation, it
+invokes the private combat observer with a newly minted ephemeral event
+object. Verification requires the very same server, handler, underlying
+native channel object, callback phase, tick and event identity while the
+callback is active; it cannot be replayed after the callback returns.
+Historical hosted factory remains unchanged and has no combat observer.
+
+CurrentLifecycleCombatAdmissionBridge binds once to that exact factory
+evidence, implements the independent admission lifecycle authority,
+and delegates accepted same-callback join/disconnect to
+PrivateNativeAuthenticatedAdmission. Each native admission read must
+still pass the current encrypted channel and independently attested
+saved-world current custody; old archive materials or an earlier login
+receipt are insufficient. The bridge constructs the input gate with that
+same native admission provider so NativeRootBondEligibility independently
+rereads actual current Cobblemon party, root/specimen and native role
+before each ability dispatch. A profile/room/bond/input authority is
+still required. Actual respawn/world transitions require a separately
+verified native transition observer and live existing channel custody;
+they are not fabricated from a new player object. No lifecycle callback
+is registered or real authentication observed in these source tests.

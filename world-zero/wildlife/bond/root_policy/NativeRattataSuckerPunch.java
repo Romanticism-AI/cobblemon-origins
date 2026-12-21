@@ -159,5 +159,6 @@ final class NativeRattataSuckerPunch {
         }catch(RuntimeException|LinkageError unknown){revoke();return Outcome.OFF;}
         finally{busy=false;}
     }
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&actor==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;policy.revoke();}}
 }

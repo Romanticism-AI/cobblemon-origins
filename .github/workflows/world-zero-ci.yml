@@ -149,6 +149,7 @@ jobs:
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" \
             python3 -m unittest discover -s world-zero/wildlife -p test_audit_rare_drop_cadence.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_propose_early_drop_tables.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_audit_drop_supply_conservation.py
           python3 -B world-zero/wildlife/propose_early_drop_tables.py --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out "$RUNNER_TEMP/ORIGINS-Early-Drop-Proposals.json"
           python3 world-zero/wildlife/audit_rare_drop_cadence.py --catalog "$RUNNER_TEMP/stage-ii.json" \
@@ -224,6 +225,12 @@ jobs:
             world-zero/wildlife/native/capstone_return/CapstoneReturnReceipt.java \
             world-zero/wildlife/native/capstone_return/CapstoneReturnReceiptTest.java
           java -cp "$RUNNER_TEMP/capstone-return-receipt" origins.nativeproof.capstonereturn.CapstoneReturnReceiptTest > "$RUNNER_TEMP/capstone-return-receipt.txt"
+          PYTHONPATH=world-zero python3 -B world-zero/wildlife/native/ashen_egg/test_egg_inbox.py -q
+          java -m jdk.compiler/com.sun.tools.javac.Main -Werror -Xlint:all -d "$RUNNER_TEMP/ashen-contact-receipt" \
+            world-zero/wildlife/native/ashen_egg/AshenEggWitness.java \
+            world-zero/wildlife/native/ashen_egg/AshenEggContactReceipt.java \
+            world-zero/wildlife/native/ashen_egg/AshenEggContactReceiptTest.java
+          java -cp "$RUNNER_TEMP/ashen-contact-receipt" origins.nativeproof.ashenegg.AshenEggContactReceiptTest > "$RUNNER_TEMP/ashen-contact-receipt.txt"
           python3 -m unittest discover -s world-zero/wildlife/native -p 'test_*reedglass*.py' -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
@@ -608,12 +615,29 @@ jobs:
           cp "$RUNNER_TEMP/rehearsal-fresh/server.properties.example" "$RUNNER_TEMP/rehearsal-fresh/server.properties"
           cp "$RUNNER_TEMP/rehearsal-fresh/whitelist.json.example" "$RUNNER_TEMP/rehearsal-fresh/whitelist.json"
           python3 world-zero/qa/rehearsal_doctor.py "$RUNNER_TEMP/rehearsal-fresh"
+          contact_scope=world-zero/wildlife/native/capstone_contacts
+          python3 -B "$contact_scope/test_contract.py"
+          contact_regions="$RUNNER_TEMP/rehearsal-fresh/ORIGINS-Private-Rehearsal/region"
+          if printf '%s  %s\n' \
+            32001860b905d79e110b65f1815aa159920bb0128759546e129b70a3544307d5 "$contact_regions/r.-2.-5.mca" \
+            50310239213132bb100774c72d2263262e3a62bf3e2db87bea4f5b51e38cb3a0 "$contact_regions/r.3.-2.mca" | sha256sum -c --status; then
+            python3 -B "$contact_scope/compile_contacts.py" "$contact_regions" world-zero/build/dungeons "$RUNNER_TEMP/Capstone-Contacts-OFF.json"
+            cmp "$contact_scope/proposed_contacts.json" "$RUNNER_TEMP/Capstone-Contacts-OFF.json"
+          else
+            printf '%s\n' 'Unapproved capstone contact proposals remain OFF: exact original region fixture unavailable.' >> "$GITHUB_STEP_SUMMARY"
+          fi
           python3 world-zero/qa/test_current_rehearsal.py
           python3 world-zero/qa/verify_current_rehearsal.py \
             world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
             world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip \
             world-zero/build/regions/Region-Preview-Verification.json > "$RUNNER_TEMP/current-rehearsal-independent.json"
+      - name: Compile current exact private lifecycle without registration or server
+        run: |
+          base="$RUNNER_TEMP/origins-current-lifecycle-inputs"
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$base"
+          python3 -B world-zero/qa/native/private_lifecycle/verify_current_lifecycle.py "$base" \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip > "$RUNNER_TEMP/current-native-lifecycle.json"
       - name: Compile the optional Stormcut handline on its exact hosted archive
         id: stormcut
         run: |
@@ -1145,6 +1169,7 @@ jobs:
             world-zero/build/canonical-runtime/Trial-Verification.json
             ${{ runner.temp }}/Current-Registry-Compatibility.json
             ${{ runner.temp }}/current-rehearsal-independent.json
+            ${{ runner.temp }}/current-native-lifecycle.json
             ${{ runner.temp }}/ORIGINS-Full-Signed-Drop-Art-Review.zip
             world-zero/build/hunts/*Proof.json
             world-zero/build/hunts/Continental-Habitats.json

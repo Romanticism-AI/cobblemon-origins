@@ -1,0 +1,150 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "signedResolvedSlotCountChanges": 0,
+  "previousPreviewReplaced": false,
+  "sourceSHA256": "8f9cba11f39f9600611cc2f9a46194b2bddae45d0fddc018f6cd4059553ee6b6",
+  "registrySHA256": "5a0f0d5565908d57171a95d22f85cfbab0f2c968ee2163d5aa60c059a16bb95a",
+  "items": [
+    {
+      "family": "F001",
+      "name": "Bedrock Shield",
+      "slot": "shield",
+      "nameStatus": "archival_slot",
+      "cuboids": 17,
+      "components": [
+        17
+      ],
+      "openingWitnesses": [
+        [
+          8.0,
+          9.0,
+          5.3
+        ],
+        [
+          2.1,
+          4.0,
+          7.0
+        ]
+      ],
+      "spriteRGBA": "0873d967717a3cbb27a2a81f45c1c6de7887c6b691b0b402f1ad8703106fc97a",
+      "atlasRGB": "ee4866ddb12c42eb4943b7965d42f8f2e1e9792df904e9fd3bc3c70de229b1dd",
+      "modelCanonicalSHA256": "7d02c276eebd2ae8f69eddff99f79f23aaee11f23a0d89e7ce4c2cccde4bf250",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F008",
+      "name": "Glacier Bulwark",
+      "slot": "shield",
+      "nameStatus": "archival_slot",
+      "cuboids": 16,
+      "components": [
+        16
+      ],
+      "openingWitnesses": [
+        [
+          8.0,
+          9.0,
+          5.3
+        ],
+        [
+          3.0,
+          4.0,
+          7.0
+        ]
+      ],
+      "spriteRGBA": "c6c43434e8ad75129d63a3ffc0e57a85e0f4165739e6624c2d04925323772c30",
+      "atlasRGB": "6d7ac510cefdfe8ffd46af891c882277474814a83705ec3d0ae10425db319828",
+      "modelCanonicalSHA256": "56c5e9819dc0b3ed4c30fe95f3e462489fad03474b268e655219811eb2c2d80b",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F013",
+      "name": "Nightwatch Longbow",
+      "slot": "weapon",
+      "nameStatus": "archival_named_bow",
+      "cuboids": 13,
+      "components": [
+        13
+      ],
+      "openingWitnesses": [
+        [
+          9.5,
+          8.0,
+          8.0
+        ],
+        [
+          9.0,
+          10.5,
+          8.0
+        ],
+        [
+          9.0,
+          5.5,
+          8.0
+        ]
+      ],
+      "spriteRGBA": "31e21966ede004221472fe12e4146979a2a3a851127ddd04fbd8791b28cff4b2",
+      "atlasRGB": "72a50aad0ba256e5ecefaf3baaa39bc355de2316950e5364548874641fcd87ba",
+      "modelCanonicalSHA256": "8f4719ac5824bdd015c5d335e6feb362599329b215528b0535684b8b732e79ce",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    }
+  ],
+  "offlineBlenderReview": {
+    "priorRenders": 6,
+    "alternativeRenders": 6,
+    "renderer": "Blender 4.3.2 CPU Cycles eight samples; exact Java geometry and per-face atlas UV including z rotations; not native client",
+    "priorRenderSHA256": {
+      "bedrock_shield-front": "8a95be79975601360025601220738a323dc43cdc5ca51680f9e50a9e1366d728",
+      "bedrock_shield-rear": "1811a7bead59d6e068190f94c434cd3db4a93c65d399d28635e75c9854a61188",
+      "glacier_bulwark-front": "020f84c7c344b316c7430ef4e5d7ec255fcc07f5e8c5dce6ff2010ef56cbc0cf",
+      "glacier_bulwark-rear": "175ff6c85791e2d2cd7248e2b364b636c56af9427653ed91ee375236e9d8564d",
+      "nightwatch_longbow-front": "198315d8e50bf5b27f48735384eb5b3bc47340732e41202b4d844c3acc54f2a3",
+      "nightwatch_longbow-rear": "7fda67a797405d71f881f71ee8a302f513d40e7e70c03c4c18faad00904ab462"
+    },
+    "alternativeRenderSHA256": {
+      "bedrock_shield-front.png": "5005b0615609fe348e908c8bdd71227d55b3935d5d999fd99fbfeebb261a8bc2",
+      "bedrock_shield-rear.png": "055cf43594bef814ea97a0db211c32bca556f984366959591cfa30e2d9f7a836",
+      "glacier_bulwark-front.png": "4e5b564c1ca96c104cfa8fdf1bba6e3bea61aa59ac16ef65faebb4bf56707e04",
+      "glacier_bulwark-rear.png": "d62ee94f9739eaf7408d988417056fad1bdb11e2f132cd9970019aaae097884c",
+      "nightwatch_longbow-front.png": "83b457e28480b154f987cccd2a570d7d3adf7eceb4981e60ede116671ebd102a",
+      "nightwatch_longbow-rear.png": "5559635f4b0bea5084dd659b35ed48fb63cfa17711f4ea7240b98fd1e2b12929"
+    },
+    "matchedComparisonBoardSHA256": "fc802e0ab989c69c2d85a99f3f3b6222ac7c3d32026274c845757102b3c9980f"
+  },
+  "archivedPriorSources": [
+    {
+      "source": "world-zero/art/bedrock_shield/manual_source.json",
+      "sha256": "3f8b3ddab78b7f355ba21eb678b4d9c835378526caee821b8c9bcad2056629cf",
+      "exporterSha256": "ae31638114c5066e674a4c9070e4435a320eaf52ff19dc6d1f2a7fda047515dc"
+    },
+    {
+      "source": "world-zero/art/glacier_bulwark/manual_source.json",
+      "sha256": "f8224b468377e4de38694efe37ee672453225c404633ca6d6864c14e1ce09705",
+      "exporterSha256": "7b237814995f6256936c1451fb38d480fc82410260883f80cb9e5eae7800ed0c"
+    },
+    {
+      "source": "world-zero/art/nightwatch_longbow/manual_source.json",
+      "sha256": "5b6ad9b5d42a5adee5c24937fcc1abb43c92a56d0576ea1c4d0d42283e69beda",
+      "exporterSha256": "2ddeb205b5a03d38ad9cb81ceeeaaab2a15d2d48ace5ebc3b23874065eac9819"
+    }
+  ],
+  "stockReview": {
+    "verifiedClientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "comparators": [
+      "shield_base entity atlas (not inventory render)",
+      "bow item texture"
+    ],
+    "redistributed": false,
+    "privatePriorComparisonSHA256": "105296ac0c67d688bce5d7ef6d91e98061fc2d55b339760536e6e280326602f1"
+  },
+  "holds": {
+    "Bedrock Shield": "Broad horizontal stratum and triangular point differ from rectangular original; still stylized mineral shield and not native client reviewed.",
+    "Glacier Bulwark": "Long frosted vertical facet now distinct from Bedrock; color alone not approval.",
+    "Nightwatch Longbow": "Straight lighter string and wood branch make bow form clearer than prior loop; no native client or actual drawing state validated."
+  }
+}

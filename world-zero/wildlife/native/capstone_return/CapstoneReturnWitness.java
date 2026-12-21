@@ -13,7 +13,12 @@ final class CapstoneReturnWitness {
         THUNDERHEAD("thunderhead",2,8,List.of(
             new Pad(1918,138,-905,"polished_tuff"),new Pad(1935,138,-899,"polished_tuff"),
             new Pad(1956,137,-918,"polished_tuff"),new Pad(1962,137,-918,"polished_andesite"),
-            new Pad(1963,137,-918,"tuff")));
+            new Pad(1963,137,-918,"tuff"))),
+        ASHENCROWN("ashencrown",3,9,List.of(
+            new Pad(195,161,2141,"smooth_basalt"),new Pad(195,163,2175,"tuff"),
+            new Pad(171,164,2173,"tuff"),new Pad(147,164,2174,"tuff"),
+            new Pad(126,164,2170,"tuff"),new Pad(105,165,2160,"tuff"),
+            new Pad(104,165,2160,"obsidian")));
         final String site;
         final int realm,code;
         final List<Pad> pads;

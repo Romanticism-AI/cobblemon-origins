@@ -1,0 +1,119 @@
+{
+  "schema": "origins/combined-signature-visual-reference-audit/1",
+  "families": 90,
+  "namedRows": 106,
+  "baselineSourceCandidateRows": 103,
+  "baselineUnmatchedRows": [
+    [
+      "F002",
+      "Decoy Balloon"
+    ],
+    [
+      "F003",
+      "Crownfin Sword"
+    ],
+    [
+      "F010",
+      "Resonant Bell"
+    ]
+  ],
+  "separateArchivalDraftVisualRows": 3,
+  "namedRowsWithAnyVisualSourceOrSeparateArchivalDraft": 106,
+  "resolvedSlotCountChanges": 0,
+  "nativeClientApproval": false,
+  "equipmentActivation": false,
+  "warning": "Visual breadth only; draft archival names/status/slots are unresolved. Baseline verifier is unchanged.",
+  "draftVisualRows": [
+    {
+      "family": "F002",
+      "name": "Decoy Balloon",
+      "slot": null,
+      "nameStatus": "offhand_kind_unresolved",
+      "cuboids": 15,
+      "components": [
+        15
+      ],
+      "openingWitnesses": [
+        [
+          4.0,
+          5.0,
+          8.0
+        ],
+        [
+          10.5,
+          5.0,
+          8.0
+        ]
+      ],
+      "spriteRGBA": "4ac552d95034666667d9e16024ffa6a9a5531dbbffbafd6340e5784894045da2",
+      "atlasRGB": "1c0eb5545471c2c984f2451af3ec170228a2a21627ab8d4495929206e023a0bd",
+      "modelCanonicalSHA256": "06744a3e7c81529ed5def051cdac1c4478e66f7ceb2621e528990c908a746253",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F003",
+      "name": "Crownfin Sword",
+      "slot": null,
+      "nameStatus": "retrospective_name_unratified",
+      "cuboids": 18,
+      "components": [
+        18
+      ],
+      "openingWitnesses": [
+        [
+          5.0,
+          8.3,
+          8.0
+        ],
+        [
+          10.8,
+          8.3,
+          8.0
+        ]
+      ],
+      "spriteRGBA": "0ca193b9721ebc868ea60c4b33bda87eb37b9750048b1ca613f5da838dbc6d01",
+      "atlasRGB": "3946b5e7594fae00be4be12154374959a1253cf1b06818198921b2b42fc1c407",
+      "modelCanonicalSHA256": "1c240ae10bf8fa76d002ab1a768f61cf028e612c0aeaa5d15e5b867a5135dded",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F010",
+      "name": "Resonant Bell",
+      "slot": null,
+      "nameStatus": "slot_unresolved",
+      "cuboids": 18,
+      "components": [
+        18
+      ],
+      "openingWitnesses": [
+        [
+          8.0,
+          14.55,
+          8.0
+        ],
+        [
+          6.2,
+          6.45,
+          6.2
+        ],
+        [
+          9.8,
+          6.45,
+          9.8
+        ],
+        [
+          8.0,
+          7.0,
+          6.5
+        ]
+      ],
+      "spriteRGBA": "387ae15bb6ef9f864a7fdbaa9d218d64d9ba7caac6f6aed0fac8aed1b954720e",
+      "atlasRGB": "57e9c41d9b9fd009cae2fbf099bdfa7f29afc25f0c013f3d9455e89b7abff81e",
+      "modelCanonicalSHA256": "99523216b0244bbde92dc3ebcfba24536075d4c225bc71dc03ae05120ff25b8c",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    }
+  ]
+}

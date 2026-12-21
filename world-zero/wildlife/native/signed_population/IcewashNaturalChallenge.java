@@ -16,6 +16,11 @@ import com.cobblemon.mod.common.util.PlayerExtensionsKt;
 import java.lang.reflect.Field;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.class_2535;
 import net.minecraft.class_3218;
 import net.minecraft.class_3222;
@@ -31,6 +36,8 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
     private static final SignedPopulationSite SITE=SignedPopulationSite.ICEWASH_F008;
     private static long lastGeneration;
     private static boolean preparing;
+    private enum Hooks { NEW, INSTALLED, POISONED }
+    private static Hooks hooks=Hooks.NEW;
     record Seat(UUID deployment,UUID retainedWorld,UUID encounter,Object optIn,class_7822 signed,Pokemon original,
                 IcewashBoundSpecimen binding,int realm,int level,long generation,int expires) {
         boolean same(Seat x){
@@ -93,7 +100,7 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
     static synchronized IcewashNaturalChallenge arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity target,PrivateHost h){
         if(!requested||s==null||w==null||a==null||target==null||h==null||!s.method_18854()
-            ||ACTIVE.get()!=null||preparing)return null;
+            ||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
             if(!IcewashNativeBrace.privateWorld(s,w)||!IcewashNativeBrace.pins()||!IcewashNativeBrace.exactLoadedBed(w)
@@ -111,11 +118,55 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
                     p.deployment(),a.method_5667(),target.method_5667(),p.original().getUuid()));
             if(slot==null)return null;
             var self=new IcewashNaturalChallenge(s,w,a,target,f,c,h,p,slot);
-            if(!ACTIVE.compareAndSet(null,self)){HuntControlSlots.finishRelease(slot);return null;}
-            lastGeneration=p.generation();
-            return self;
+            boolean committed=false;
+            try{
+                if(!self.current(now))return null;
+                if(hooks==Hooks.NEW){
+                    hooks=Hooks.POISONED;
+                    register();
+                    hooks=Hooks.INSTALLED;
+                }
+                if(!self.current(now)||!ACTIVE.compareAndSet(null,self))return null;
+                committed=true;
+                lastGeneration=p.generation();
+                return self;
+            }finally{if(!committed)self.close();}
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
         finally{preparing=false;}
+    }
+    /** Registered only by an explicitly approved future arm; inert with no ACTIVE. */
+    private static void register(){
+        ServerTickEvents.END_WORLD_TICK.register(w->{
+            var a=ACTIVE.get();if(a!=null&&a.world==w&&a.server.method_18854())a.expire();
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((h,s)->{
+            var a=ACTIVE.get();if(a!=null&&a.handler==h&&a.server==s)a.close();
+        });
+        ServerEntityEvents.ENTITY_UNLOAD.register((e,w)->{
+            var a=ACTIVE.get();if(a!=null&&a.world==w&&(e==a.actor||e==a.target))a.close();
+        });
+        ServerLivingEntityEvents.AFTER_DEATH.register((e,source)->{
+            var a=ACTIVE.get();if(a!=null&&(e==a.actor||e==a.target))a.close();
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(s->{
+            var a=ACTIVE.get();if(a!=null&&a.server==s)a.close();
+        });
+    }
+    private void expire(){
+        if(closed||reading||observing)return;
+        try{
+            int now=server.method_3780();
+            if(!current(now)){close();return;}
+            if(!spent){
+                if(!IcewashChallengeLifetime.mayWait(now,lease.expires(),false,-1,
+                    !PlayerExtensionsKt.isInBattle(actor)&&!target.isBattling()&&target.getBattleId()==null))close();
+                return;
+            }
+            var exact=observed;
+            if(exact==null||observedPacket==null||observedRoster==null
+                ||!IcewashChallengeLifetime.mayWait(now,lease.expires(),true,exact.tick(),
+                    observedRoster.same(validate(observedPacket,exact.battle))))close();
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){close();}
     }
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
     private static boolean valid(Seat p,class_3218 w,class_3222 a,PokemonEntity b,int tick){
@@ -218,9 +269,11 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
         observedRoster=null;
         try{
             int now=server.method_3780();
-            return result!=null&&packet!=null&&roster!=null&&now>=result.tick()&&now-(long)result.tick()<=1
+            return result!=null&&packet!=null&&roster!=null
+                &&IcewashChallengeLifetime.mayWait(now,lease.expires(),true,result.tick(),true)
                 &&current(now)&&roster.same(validate(packet,result.battle))?result:null;
-        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){close();return null;}
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
+        finally{close();} // one-time read retires its shared hunt control, even if validation failed.
     }
     @Override public void close(){
         closed=true;

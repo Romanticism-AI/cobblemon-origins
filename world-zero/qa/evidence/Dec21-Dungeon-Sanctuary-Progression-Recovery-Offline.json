@@ -1,0 +1,34 @@
+{
+  "archives": {
+    "ecology": "0d34f8dfdb498e1dac276293070531994c6329c85c9865db61fbf52064844244",
+    "galespine": "f2d84f4dce5baeb78a98acaaec41625627dca80c177b56e910c5932e2d510635",
+    "galespine-shelter": "16dd9bdbaa58f43ae5da5558f3942b3206d494843eb75b7b7e02d55c776505b0",
+    "nine-rooms": "30a30fd05f54269ffa97a20359f6ec8fefc380124fc1ea907f519615adbcec74",
+    "progression": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021",
+    "sanctuaries": "6b8bf520bcbcfc4f00de21cf991384bf358f2f73eb9f3398bc35fb046edc7661"
+  },
+  "currentProgression": {
+    "addedDryVoxels": 32252,
+    "archive": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021",
+    "changedPackets": 14,
+    "chunks": 16395,
+    "dryBlocks": 46193530,
+    "gibleSource": "48c6cbc99f51719dfe7cdc925bd9f427a3eff35fae3c6729f620f0d8fa8ced25",
+    "localRegion": "region/r.-2.4.mca",
+    "newChunks": 7,
+    "parent": "16dd9bdbaa58f43ae5da5558f3942b3206d494843eb75b7b7e02d55c776505b0",
+    "preservedCurrentRegionPackets": 580,
+    "spawnApproved": false,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "currentRosterSha256": "ba576c7eac98f53b11852e329511a0ee56b25de172a9e8f28891d66ae267057c",
+  "exactSourceReplay": true,
+  "finalShelterAndProgressionMatchHistoricalBytes": true,
+  "historicalRosterPinChanged": false,
+  "historicalRosterRecovered": false,
+  "localSurveyReplayedWithExactCurrentRoster": true,
+  "nativeGameplay": false,
+  "nativeNineRoomReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 16,376 chunks, 34,302 sections and 46,086,455 dry blocks.",
+  "worldInstalled": false
+}

@@ -144,5 +144,6 @@ final class NativeMisdreavusAstonish {
             return Commit.APPLIED;
         }
     }
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&actor==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;cue=null;frozen=null;policy.revoke();}}
 }

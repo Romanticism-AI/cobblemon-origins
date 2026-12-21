@@ -40,7 +40,7 @@ public final class RetainedWildLossObservation {
         private final UUID exactEntityId;
         private final Reservation reservation;
         private final long observedTick;
-        private boolean issued;
+        private boolean attempted;
         private Candidate(Object player,Object entity,Object exactPokemon,UUID exactEntityId,
                           Reservation reservation,long observedTick) {
             this.player=player;this.entity=entity;this.exactPokemon=exactPokemon;this.exactEntityId=exactEntityId;
@@ -51,6 +51,7 @@ public final class RetainedWildLossObservation {
     private final Host host;
     private final Class<?> eventClass,battleClass,playerActor,wildActor,pokemonEntity;
     private final Method registryGet;
+    private final NativeBattleEndIngress ingress;
     private final SignedPopulationCaptureExclusion exclusion;
     private final Scope scope;
 
@@ -71,6 +72,8 @@ public final class RetainedWildLossObservation {
         if(!PIN.equals(HexFormat.of().formatHex(hash.digest()))) throw new IllegalStateException("unreviewed native jar");
         eventClass=exact("api.events.battles.BattleEndedEvent",loader,jar);
         battleClass=exact("api.battles.model.PokemonBattle",loader,jar);
+        ingress=new NativeBattleEndIngress(battleClass,exact("api.reactive.ObservableSubscription",loader,jar),
+                exact("api.reactive.SimpleObservable",loader,jar));
         playerActor=exact("battles.actor.PlayerBattleActor",loader,jar);
         wildActor=exact("battles.actor.PokemonBattleActor",loader,jar);
         pokemonEntity=exact("entity.pokemon.PokemonEntity",loader,jar);
@@ -135,10 +138,11 @@ public final class RetainedWildLossObservation {
 
     /** Capture only from an actual subscribed host event while that same battle is still registered. */
     public Optional<Candidate> capture(Object event) {
-        if(!host.privateOnlineServerThread()||event==null||event.getClass()!=eventClass)return Optional.empty();
+        if(!host.privateOnlineServerThread()||event==null||event.getClass()!=eventClass||!ingress.nativeStack())return Optional.empty();
         try {
             Object result=call(event,"getResult"), battle=call(event,"getBattle");
             if(!(result instanceof Enum<?> reason)||battle==null||battle.getClass()!=battleClass
+               ||!NativeBattleEndIngress.exactResult(reason,call(battle,"getEndResult"))
                ||!(call(battle,"getWinners") instanceof List<?> winners)||winners.size()!=1
                ||!(call(battle,"getLosers") instanceof List<?> losers)||losers.size()!=1)return Optional.empty();
             Object wild=winners.getFirst(), player=losers.getFirst();
@@ -166,6 +170,10 @@ public final class RetainedWildLossObservation {
                             &&battleId.equals(r.battle())&&species.equals(r.species()))
                     .map(r->new Candidate(playerEntity,wildEntity,original,entityId,r,tick));
             return populationNonmatch(wildEntity,specimen)&&entityId.equals(id(wildEntity,"method_5667"))
+                &&registryGet.invoke(null,battleId)==battle&&yes(battle,"getEnded")
+                &&NativeBattleEndIngress.exactResult(reason,call(battle,"getEndResult"))
+                &&WildDropEndObserver.currentTerminalActors(battle,wild,player)
+                &&species.equals(originalSpecies(wildEntity,specimen))
                 &&WildDropEndObserver.exactOriginal(original,call(wildEntity,"getPokemon"))?candidate:Optional.empty();
         } catch(ReflectiveOperationException|RuntimeException incompatible) {
             return Optional.empty();
@@ -179,8 +187,9 @@ public final class RetainedWildLossObservation {
 
     /** On the next server tick only. Does not load entities, publish events, or mutate the battle or player. */
     public Optional<Loss> confirm(Candidate candidate) {
-        if(!host.privateOnlineServerThread()||candidate==null||candidate.inspector!=this||candidate.issued
+        if(!host.privateOnlineServerThread()||candidate==null||candidate.inspector!=this||candidate.attempted
                 ||host.nativeTick()!=candidate.observedTick+1)return Optional.empty();
+        candidate.attempted=true; // one exact next-tick confirmation attempt, even if denied
         var r=candidate.reservation;
         try {
             if(!exactLossOriginal(candidate)||!populationNonmatch(candidate.entity,r.specimen())||registryGet.invoke(null,r.battle())!=null||!no(candidate.entity,"isBattling")
@@ -189,7 +198,6 @@ public final class RetainedWildLossObservation {
                     ||host.resolve(candidate.player,candidate.entity,r.specimen(),r.participant(),r.battle()).filter(r::equals).isEmpty()
                     ||!populationNonmatch(candidate.entity,r.specimen())||!exactLossOriginal(candidate))
                 return Optional.empty();
-            candidate.issued=true;
             return Optional.of(new Loss(r,"PLAYER_DEFEATED"));
         } catch(ReflectiveOperationException|RuntimeException incompatible) {
             return Optional.empty();

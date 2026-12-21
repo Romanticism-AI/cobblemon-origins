@@ -9,6 +9,7 @@ final class L6ReturnEvidence {
         // The second point is a native geometry witness only, not approval
         // of a guardian at a position labeled candidate in old terrain.
         MORAINE("moraine",1,1,3,new Point(-1785,81,-1110,"andesite"),new Point(-1786,81,-1110,"tuff")),
+        REEDGLASS("reedglass",2,2,3,new Point(1503,69,681,"polished_tuff"),new Point(1509,69,672,"stone_bricks")),
         CINDERLINE("cinderline",3,3,3,new Point(-1788,99,1269,"tuff"),new Point(-1789,99,1269,"basalt")),
         ICEGLASS("iceglass",1,4,6,new Point(-1445,122,-1919,"cyan_terracotta"),new Point(-1446,122,-1919,"andesite")),
         FULGAR("fulgar",2,5,6,new Point(2425,113,238,"tuff_bricks"),new Point(2426,113,227,"tuff_bricks")),
@@ -27,7 +28,7 @@ final class L6ReturnEvidence {
             if (site==null||!valid(deployment)||run==null||!run.matches("[0-9a-f]{32}")||!valid(nativeBattle)
                 ||!valid(originalGuardian)||!valid(originalPokemon)||nativeBattle.equals(originalGuardian)
                 ||nativeBattle.equals(originalPokemon)||originalGuardian.equals(originalPokemon)
-                ||roleOwners.isEmpty()||roleOwners.size()>2||roleOwners.stream().anyMatch(p->!valid(p))
+                ||roleOwners.isEmpty()||roleOwners.size()>2||(site==Site.REEDGLASS&&roleOwners.size()!=1)||roleOwners.stream().anyMatch(p->!valid(p))
                 ||new HashSet<>(roleOwners).size()!=roleOwners.size()||ticket<1||group<1
                 ||verifiedAt<0||expiresAt<=verifiedAt||expiresAt-verifiedAt>12000)
                 throw new IllegalArgumentException("invalid exact dungeon native victory scope");

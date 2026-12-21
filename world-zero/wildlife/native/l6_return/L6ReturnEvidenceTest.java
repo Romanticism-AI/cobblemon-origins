@@ -90,6 +90,12 @@ final class L6ReturnEvidenceTest {
         var kiln=d.resolve("cinderline/Cinderline-Quarry-L3-Sparse-Job.json");
         var m=L6ReturnEvidence.Site.MORAINE;
         var c=L6ReturnEvidence.Site.CINDERLINE;
+        var reed=d.resolve("reedglass/Reedglass-Sluice-L3-Proof.json");
+        var reedJob=d.resolve("reedglass/Reedglass-Sluice-L3-Sparse-Job.json");
+        var r=L6ReturnEvidence.Site.REEDGLASS;
+        L6NativeReturn.verifyGeometryInputs(r,reed,reedJob);
+        denies(()->L6NativeReturn.verifyGeometryInputs(r,reed,kiln));
+        denies(()->L6NativeReturn.verifyGeometryInputs(r,cinder,reedJob));
         L6NativeReturn.verifyGeometryInputs(m,moraine,rooms,back);
         L6NativeReturn.verifyGeometryInputs(c,cinder,kiln);
         denies(()->L6NativeReturn.verifyGeometryInputs(m,moraine,rooms));
@@ -97,10 +103,14 @@ final class L6ReturnEvidenceTest {
         denies(()->L6NativeReturn.verifyGeometryInputs(m,moraine,rooms,kiln));
         denies(()->L6NativeReturn.verifyGeometryInputs(c,moraine,kiln));
         denies(()->L6NativeReturn.verifyGeometryInputs(c,cinder,kiln,back));
-        System.out.println("Two exact L3 source contracts and five fail-closed file mutations passed");
+        System.out.println("Three exact L3 source contracts and seven fail-closed file mutations passed");
     }
     public static void main(String[] args)throws Exception{
-        for(var s:L6ReturnEvidence.Site.values())for(int r=1;r<=2;r++)run(s,r);
+        for(var s:L6ReturnEvidence.Site.values())for(int r=1;r<=(s==L6ReturnEvidence.Site.REEDGLASS?1:2);r++)run(s,r);
+        try{
+            victory(L6ReturnEvidence.Site.REEDGLASS,2);
+            throw new AssertionError("Reedglass canonical solo path cannot be widened");
+        }catch(IllegalArgumentException expected){}
         eq(L6NativeReturn.reviewedCandidateOnly(false,null,null,null,null)==null,"No implicit observer");
         if(args.length==1)checkStarterPins(Path.of(args[0]));
     }

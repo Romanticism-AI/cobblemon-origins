@@ -42,11 +42,14 @@ final class IceglassFabricReceipt {
         UUID_CODEC.fieldOf("world").forGetter(Mark::world),Codec.LONG.fieldOf("revision").forGetter(Mark::revision),
         Codec.STRING.fieldOf("before").forGetter(Mark::before),Codec.STRING.fieldOf("after").forGetter(Mark::after)
     ).apply(x,Mark::new)).validate(m->valid(m)?DataResult.success(m):DataResult.error(()->"invalid Iceglass receipt"));
+    record SaveTicket(IceglassNativeMutation.Plan plan,Path directory,class_7225.class_7874 registry,Thread serverThread){}
     interface Host {
         /** Sole independent native admission. Must keep player and save path frozen. */
         boolean authorizedFrozen(class_3218 world,class_3222 player,IceglassNativeMutation.Plan plan);
         /** Exact configured native playerdata directory; never player-supplied. */
         Path playerDataDirectory(class_3218 world);
+        /** Thread-safe independent freeze token check; must not read mutable Minecraft world off-thread. */
+        boolean frozenTicket(SaveTicket ticket);
     }
     private final Host host;
     private final AttachmentType<Mark> type;
@@ -127,7 +130,7 @@ final class IceglassFabricReceipt {
         var proof=new IceglassNativeMutation.DurableProof(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)),record);
         return IceglassNativeMutation.matches(plan,proof)?proof:null;
     }
-    IceglassNativeMutation.DurableProof persist(class_3218 world,class_3222 player,IceglassNativeMutation.Plan plan){
+    SaveTicket beginNativeSave(class_3218 world,class_3222 player,IceglassNativeMutation.Plan plan){
         if(host==null||world==null||player==null||!IceglassNativeMutation.valid(plan))return null;
         try{
             var server=world.method_8503();
@@ -140,13 +143,22 @@ final class IceglassFabricReceipt {
             if(prior!=null&&(!valid(prior)||!prior.owner().equals(next.owner())||!prior.world().equals(next.world())
                     ||prior.revision()>=next.revision()||prior.nonce().equals(next.nonce())))return null;
             Path directory=host.playerDataDirectory(world);
-            if(!safeDirectory(directory)||!host.authorizedFrozen(world,player,plan))return null;
+            if(directory==null||!directory.isAbsolute()||!directory.equals(directory.normalize())||directory.getFileName()==null
+                    ||!directory.getFileName().toString().equals("playerdata")||!host.authorizedFrozen(world,player,plan))return null;
             target.setAttached(type,next);
             if(!next.equals(target.getAttached(type)))return null;
             save.invoke(server.method_3760(),player); // vanilla save is void, no success inference
             if(!host.authorizedFrozen(world,player,plan))return null;
-            var proof=readback(directory,plan,type,world.method_30349());
-            return host.authorizedFrozen(world,player,plan)?proof:null;
+            // Native vanilla save itself is synchronous. No extra file fsync,
+            // decompression or double read occurs on this server thread.
+            return new SaveTicket(plan,directory,world.method_30349(),Thread.currentThread());
         }catch(Exception|LinkageError uncertain){return null;}
+    }
+    IceglassNativeMutation.DurableProof verifyOffThread(SaveTicket ticket){
+        if(host==null||ticket==null||Thread.currentThread()==ticket.serverThread()||!host.frozenTicket(ticket))return null;
+        try{
+            var proof=readback(ticket.directory(),ticket.plan(),type,ticket.registry());
+            return host.frozenTicket(ticket)?proof:null;
+        }catch(Exception|LinkageError refused){return null;}
     }
 }

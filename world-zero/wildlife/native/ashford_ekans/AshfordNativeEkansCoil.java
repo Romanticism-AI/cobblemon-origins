@@ -42,8 +42,6 @@ import origins.hunt.control.HuntControlSlots;
 
 /** Optional F070 coil reaction, not an attack, damage, spawn, loot or installed host. */
 final class AshfordNativeEkansCoil {
-    private static final String ARCHIVE="7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95";
-    private static final String REGION="37dcc78dbad22e8ee34700a9a878968706077bc3e2885a3f5f97fcfa481aab9b";
     private static final int VENOM_TICKS=26;
     private static final AtomicReference<AshfordNativeEkansCoil> ACTIVE=new AtomicReference<>();
     enum Hooks { NEW,BANK,POISONED }
@@ -71,14 +69,15 @@ final class AshfordNativeEkansCoil {
     private final Field channel;
     private final PrivateHost host;
     private final Lease lease;
+    private final EkansCoilHabitat habitat;
     private final HuntControlSlots.Ticket slot;
     private final UUID account,body,pokemon;
     private final EkansCoilWindow state=new EkansCoilWindow();
     private boolean checking,writing;
     private volatile boolean closed;
     private AshfordNativeEkansCoil(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity l,Field field,
-            class_2535 c,PrivateHost h,Lease scope,HuntControlSlots.Ticket exclusive){
-        server=s;world=w;actor=a;ekans=l;handler=a.field_13987;transport=c;channel=field;host=h;lease=scope;slot=exclusive;
+            class_2535 c,PrivateHost h,Lease scope,HuntControlSlots.Ticket exclusive,EkansCoilHabitat habitat){
+        server=s;world=w;actor=a;ekans=l;handler=a.field_13987;transport=c;channel=field;host=h;lease=scope;slot=exclusive;this.habitat=habitat;
         account=a.method_5667();body=l.method_5667();pokemon=scope.original().getUuid();
     }
     static synchronized AshfordNativeEkansCoil arm(boolean requested,MinecraftServer s,class_3218 w,
@@ -87,7 +86,7 @@ final class AshfordNativeEkansCoil {
             ||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
-            if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,l)||!terrain(w)||!bed(l))return null;
+            if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,l))return null;
             var field=class_8609.class.getDeclaredField("field_45013");
             if(field.getType()!=class_2535.class||!field.trySetAccessible())return null;
             var c=(class_2535)field.get(a.field_13987);
@@ -95,10 +94,12 @@ final class AshfordNativeEkansCoil {
             int tick=s.method_3780();
             var lease=h.current(s,w,a,l,tick);
             if(!valid(lease,tick)||lease.generation()<=serial||lease.session()!=a.method_45163()||lease.original()!=l.getPokemon())return null;
+            var habitat=EkansCoilHabitat.find(lease.archive(),lease.region());
+            if(habitat==null||!terrain(w,habitat)||!bed(l,habitat))return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.ASHFORD_EKANS,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,lease.session(),l,lease.original(),lease.deployment(),a.method_5667(),l.method_5667(),lease.original().getUuid()));
             if(control==null)return null;
-            var self=new AshfordNativeEkansCoil(s,w,a,l,field,c,h,lease,control);
+            var self=new AshfordNativeEkansCoil(s,w,a,l,field,c,h,lease,control,habitat);
             boolean committed=false;
             try{
                 if(!self.current(tick))return null;
@@ -139,14 +140,14 @@ final class AshfordNativeEkansCoil {
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
     private static boolean valid(Lease l,int t){
         return l!=null&&id(l.deployment())&&id(l.retainedWorld())&&id(l.encounter())&&l.reviewedOptIn()!=null&&l.session()!=null
-            &&l.original()!=null&&ARCHIVE.equals(l.archive())&&REGION.equals(l.region())&&l.realm()==3&&l.level()>=2&&l.level()<=3
+            &&l.original()!=null&&EkansCoilHabitat.find(l.archive(),l.region())!=null&&l.realm()==3&&l.level()>=2&&l.level()<=3
             &&l.generation()>0&&t>=0&&l.until()>t&&l.until()-(long)t<=240;
     }
     private boolean nativeBinding(int t)throws ReflectiveOperationException{
         return !closed&&HuntControlSlots.current(slot)&&server.method_3780()==t&&runtime(server,world)&&channel.get(handler)==transport
             &&securePlayer(server,world,actor,handler,transport,lease.session())&&account.equals(actor.method_5667())
             &&original(world,ekans)&&lease.original()==ekans.getPokemon()&&body.equals(ekans.method_5667())
-            &&pokemon.equals(ekans.getPokemon().getUuid())&&valid(lease,t)&&terrain(world);
+            &&pokemon.equals(ekans.getPokemon().getUuid())&&valid(lease,t)&&habitat==EkansCoilHabitat.find(lease.archive(),lease.region())&&terrain(world,habitat);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(closed||checking)return false;
@@ -197,30 +198,23 @@ final class AshfordNativeEkansCoil {
         for(int i=0;i<3;i++)if(!w.method_8320(new class_2338(x,y+i,z)).method_26215())return false;
         return true;
     }
-    // Exact restored old wash contact-to-stand path. Retreat starts with
-    // the first uphill, outside-footprint tread at (-1550,91,746).
-    private static final int[][] COURSE={{-1552,89,745},{-1551,89,745},{-1550,90,745},{-1550,91,746},
-        {-1549,92,746},{-1549,92,745},{-1549,92,744},{-1549,92,743}};
-    private static final int[][] NORTH={{-1549,92,743},{-1549,92,742},{-1549,93,741},{-1548,94,741},{-1548,95,740},{-1548,96,739},{-1548,96,738},{-1548,96,737},{-1548,96,736},{-1548,96,735},{-1548,97,734},{-1547,98,734},{-1547,98,733},{-1547,98,732},{-1547,98,731},{-1547,99,730},{-1546,100,730},{-1546,100,729},{-1546,100,728},{-1546,100,727},{-1546,100,726},{-1546,101,725},{-1546,101,724},{-1546,101,723},{-1546,102,722},{-1545,103,722},{-1544,104,722},{-1543,104,722},{-1542,104,722},{-1541,104,722}};
-    private static final int[][] SOUTH={{-1549,92,743},{-1549,92,744},{-1549,92,745},{-1549,92,746},{-1549,92,747},{-1549,93,748},{-1548,94,748},{-1548,94,749},{-1548,94,750},{-1548,94,751},{-1548,94,752},{-1548,94,753},{-1548,94,754},{-1548,95,755},{-1547,96,755},{-1547,96,754},{-1547,96,753},{-1547,96,752},{-1547,96,751},{-1546,97,751},{-1546,98,752},{-1545,99,752},{-1544,100,752},{-1543,101,752},{-1542,101,752},{-1541,101,752},{-1540,101,752}};
-    private static boolean terrain(class_3218 w){
-        for(var q:COURSE)if(!tread(w,q[0],q[1],q[2],"minecraft:terracotta"))return false;
-        for(int x=-1553;x<=-1551;x++)for(int z=744;z<=746;z++)if(!tread(w,x,89,z,"minecraft:terracotta"))return false;
-        for(int i=0;i<NORTH.length;i++){var q=NORTH[i];
-            if(!tread(w,q[0],q[1],q[2],i<NORTH.length-2?"minecraft:terracotta":"minecraft:andesite"))return false;}
-        for(int i=0;i<SOUTH.length;i++){var q=SOUTH[i];
-            if(!tread(w,q[0],q[1],q[2],i<SOUTH.length-2?"minecraft:terracotta":"minecraft:polished_tuff"))return false;}
+    private static boolean terrain(class_3218 w,EkansCoilHabitat habitat){
+        for(var route:java.util.List.of(habitat.course,habitat.north,habitat.south))
+            for(var q:route)if(!tread(w,q.x(),q.y(),q.z(),q.floor()))return false;
+        var b=habitat.bed();
+        for(int x=b.x()-1;x<=b.x()+1;x++)for(int z=b.z()-1;z<=b.z()+1;z++)
+            if(!tread(w,x,b.y(),z,habitat.padFloor))return false;
         return true;
     }
-    private static boolean bed(PokemonEntity l){
-        return l.method_24828()&&EkansCoilWindow.bed(l.method_23317(),l.method_23318(),l.method_23321());
+    private static boolean bed(PokemonEntity l,EkansCoilHabitat habitat){
+        return l.method_24828()&&habitat.bed(l.method_23317(),l.method_23318(),l.method_23321());
     }
     private boolean exposed(){
-        return bed(ekans)&&actor.method_24828()&&ekans.method_5968()==null
-            &&EkansCoilWindow.contact(actor.method_23317(),actor.method_23318(),actor.method_23321())
+        return bed(ekans,habitat)&&actor.method_24828()&&ekans.method_5968()==null
+            &&habitat.contact(actor.method_23317(),actor.method_23318(),actor.method_23321())
             &&actor.method_6057(ekans)&&ekans.method_6057(actor)
             &&PlayerLookup.tracking(ekans).stream().anyMatch(x->x==actor)
-            &&world.method_18456().stream().noneMatch(x->x!=actor&&EkansCoilWindow.near(x.method_23317(),x.method_23318(),x.method_23321()));
+            &&world.method_18456().stream().noneMatch(x->x!=actor&&habitat.near(x.method_23317(),x.method_23318(),x.method_23321()));
     }
     private boolean direct(class_1282 source){
         return source!=null&&source.method_49708(class_8111.field_42320)&&source.method_5526()==actor&&source.method_5529()==actor;

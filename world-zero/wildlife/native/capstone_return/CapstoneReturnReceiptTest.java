@@ -34,6 +34,8 @@ public final class CapstoneReturnReceiptTest {
             throw new AssertionError("canonical Whiteout vector changed");
         if(route==CapstoneReturnWitness.Route.THUNDERHEAD&&!signed.mac().equals("2cb98c6b7adcab74f96c16053b1ffc477a824fc589b090cb4e13059e01b40159"))
             throw new AssertionError("canonical Thunderhead vector changed");
+        if(route==CapstoneReturnWitness.Route.ASHENCROWN&&!signed.mac().equals("55dca91ab3e4497bc900170ca8629ab5613548c740fc60434543ae447ca21511"))
+            throw new AssertionError("canonical Ashen vector changed");
         System.out.println(new String(signed.payload(),StandardCharsets.US_ASCII));
         System.out.println(signed.mac());
         try{

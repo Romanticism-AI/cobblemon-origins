@@ -1,0 +1,267 @@
+{
+  "byteIdenticalRebuild": true,
+  "candidateOnlyEyes": {
+    "bed": {
+      "candidateOnlySha256": "f06fe8a029f0375294c81e65fd931c0dfdd40b5eaaac3450a6cee76bdef2a8b2",
+      "eye": [
+        -1640.5,
+        93.62,
+        -582.5
+      ],
+      "feet": [
+        -1641,
+        92,
+        -583
+      ],
+      "lookAt": [
+        -1643.5,
+        93.2,
+        -569.5
+      ],
+      "oldStandingCamera": false
+    },
+    "shelter": {
+      "candidateOnlySha256": "cf698bd669ad6396a105dca4cf379bb6dc7de5b3941b4e0116a40c385acef693",
+      "eye": [
+        -1640.5,
+        93.62,
+        -582.5
+      ],
+      "feet": [
+        -1641,
+        92,
+        -583
+      ],
+      "lookAt": [
+        -1650.5,
+        95.7,
+        -578.5
+      ],
+      "oldStandingCamera": false
+    }
+  },
+  "global": {
+    "addedNativeBlocks": 80955,
+    "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "candidate": "2403d0bb4c15849ab2471623727f72f699e5fcdad5780448aae5dd8fcc73ebbf",
+    "exactOldVoxelsInChangedPackets": 5512,
+    "nativePlayer": false,
+    "newColumns": 4780,
+    "preservedSignedDistances": 42,
+    "unchangedRegions": 41,
+    "visualApproval": false
+  },
+  "installed": false,
+  "local": {
+    "ChinglingToBed": 677,
+    "addedNativeBlocks": 80955,
+    "bedToMoraine": 1361,
+    "candidate": "2403d0bb4c15849ab2471623727f72f699e5fcdad5780448aae5dd8fcc73ebbf",
+    "changedPackets": [
+      822,
+      823,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      887,
+      888,
+      889,
+      890,
+      891,
+      892,
+      919,
+      920,
+      921,
+      922,
+      923,
+      951,
+      952,
+      953,
+      954,
+      955,
+      984,
+      985,
+      986,
+      1016,
+      1017,
+      1018
+    ],
+    "codec": "6c3a6aa98e5e943ec60849007df09a26222fe41c9ec66f3c0bfb62feb3c55e7e",
+    "eastRetreat": 51,
+    "installed": false,
+    "materials": {
+      "andesite": 4251,
+      "calcite": 55,
+      "copper_block": 1,
+      "dark_oak_planks": 27,
+      "packed_ice": 45,
+      "polished_andesite": 55,
+      "polished_tuff": 6,
+      "snow_block": 1870,
+      "spruce_leaves": 1271,
+      "spruce_log": 216,
+      "spruce_planks": 119,
+      "stone": 57157,
+      "stripped_spruce_log": 13,
+      "tuff": 15857,
+      "tuff_bricks": 12
+    },
+    "nativePlayer": false,
+    "newBed": [
+      -1642,
+      93,
+      -573
+    ],
+    "newNativeColumns": 4780,
+    "newObservationStand": [
+      -1641,
+      92,
+      -583
+    ],
+    "newPackets": 24,
+    "newReachableColumns": 4666,
+    "oldChinglingStances": 76750,
+    "oldChinglingToMoraine": 1972,
+    "oldMoraineStances": 76750,
+    "oldSignedApproachDistances": {
+      "(-1625, 89, -618)": 639,
+      "(-1637, 95, -606)": 641,
+      "(-1660, 90, -618)": 674
+    },
+    "oldStarlySurveyStand": [
+      -1637,
+      95,
+      -606
+    ],
+    "region": "region/r.-4.-2.mca",
+    "rootContacts": 720,
+    "source": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "species": "F027 Starly L3, review-only",
+    "treeBlocks": 1465,
+    "treeCount": 12,
+    "viaBedExtra": 66,
+    "visualApproval": false,
+    "westRetreat": 54
+  },
+  "matchedStockEyes": {
+    "east": {
+      "afterSha256": "4f2b28ffe094bd7dba86cc5fe1bfaad57a810e49c7975b4578a4606ec1d98d0a",
+      "beforeSha256": "bdc9f7674019431495f462c2fc721a8786aaf3d0b96eb410efb1a30b4354ddce",
+      "eye": [
+        -1624.5,
+        90.62,
+        -617.5
+      ],
+      "feet": [
+        -1625,
+        89,
+        -618
+      ],
+      "lookAt": [
+        -1648.5,
+        101.5,
+        -600.5
+      ],
+      "matchedOldStandingEyes": true
+    },
+    "oldLee": {
+      "afterSha256": "58986c91d22fe12795660b8b71da674e012c260a5d7a4d427b186546a1928a63",
+      "beforeSha256": "ea4fbd2f5dd0d810656fe1c3caaa27b40e2ad37d3a6a96ec76d4592976f256a7",
+      "eye": [
+        -1636.5,
+        96.62,
+        -605.5
+      ],
+      "feet": [
+        -1637,
+        95,
+        -606
+      ],
+      "lookAt": [
+        -1644.5,
+        94.5,
+        -564.5
+      ],
+      "matchedOldStandingEyes": true
+    },
+    "west": {
+      "afterSha256": "e8185b8e36d1a071ab2a513d05a363b9e27dd145304945b0d0cd4c8c2f2bb9dc",
+      "beforeSha256": "85e0b224aa144cd77534ee91cd449fd3112b803eae20fc20d5cdafe116a7e507",
+      "eye": [
+        -1659.5,
+        91.62,
+        -617.5
+      ],
+      "feet": [
+        -1660,
+        90,
+        -618
+      ],
+      "lookAt": [
+        -1648.5,
+        101.5,
+        -600.5
+      ],
+      "matchedOldStandingEyes": true
+    }
+  },
+  "nativePlayer": false,
+  "nativeReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 31 chunks, 89 sections and 86,467 dry blocks.",
+  "oldRoutesFromBothAnchorsIdentical": true,
+  "priorRejectedDrafts": [
+    "V1 barren enclosed bowl",
+    "V2 flat low roof and noisy blue ice pattern",
+    "V3 foreground ridge hid turnout cue",
+    "V4 first adjacent calcite blocked east optical ray; moved below copper vane"
+  ],
+  "retreatsReciprocal": true,
+  "schema": "origins/moraine-shelf-lee-woodland-offline/4",
+  "shelterInterior": {
+    "eastOpening": [
+      -1647,
+      93,
+      -579
+    ],
+    "feet": [
+      -1649,
+      93,
+      -578
+    ],
+    "southOpening": [
+      -1649,
+      93,
+      -576
+    ],
+    "stepsFromNewObserver": 13,
+    "stepsFromOldLeeObserver": 40,
+    "threeBlockClearance": true
+  },
+  "visualApproval": false,
+  "visualHold": "The intentional woodland, actual roofed snow shelter, narrow worn trail and visible weather-frame improve the former bare side slope. The original road rock face still hides the low approach until the player climbs the existing lee shoulder; the weather-frame can be seen from both surveyed road views but remains small above the crest. Old foreground and some new terraced gray surfaces remain generic; this is not finished visual quality or a native-client review.",
+  "weatherFrame": {
+    "copperFirstHit": [
+      -1649,
+      101,
+      -601
+    ],
+    "eastRoadSteps": 41,
+    "firstHitFrom": [
+      "east signed road",
+      "west signed road",
+      "old Starly survey stand"
+    ],
+    "newObserverSteps": 26,
+    "oldSurveySteps": 17,
+    "threeBlockClearance": true,
+    "walkableFoot": [
+      -1649,
+      96,
+      -601
+    ],
+    "westRoadSteps": 28
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "schema": "origins/blockbench-title-correction/1",
+  "rows": [
+    {
+      "family": "F012",
+      "label": "Abyssal Lash",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/abyssal_lash/export_review.py",
+      "source": "world-zero/art/abyssal_lash/manual_source.json",
+      "exporterSHA256": "9ca16db950461b21af9d78986cbdf94d6909d0efe02a3481b51e55d94f25d87d",
+      "sourceSHA256": "02d5df70d6ea7b5e33b484331ab91b8f8e6faa31766c9751fd1bb2107be418a3"
+    },
+    {
+      "family": "F078",
+      "label": "Basalt Bellows",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/basalt_bellows/export_review.py",
+      "source": "world-zero/art/basalt_bellows/manual_source.json",
+      "exporterSHA256": "60c3dface7b192709ed12cf0f0b114d6af99d9d6627b355eef4599904f4cbb92",
+      "sourceSHA256": "7b5f0321268750dd09995b714b2737edc0d707977474d3700aba60789bd275b6"
+    },
+    {
+      "family": "F001",
+      "label": "Bedrock Shield",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/bedrock_shield/export_review.py",
+      "source": "world-zero/art/bedrock_shield/manual_source.json",
+      "exporterSHA256": "ae31638114c5066e674a4c9070e4435a320eaf52ff19dc6d1f2a7fda047515dc",
+      "sourceSHA256": "3f8b3ddab78b7f355ba21eb678b4d9c835378526caee821b8c9bcad2056629cf"
+    },
+    {
+      "family": "F047",
+      "label": "Bipolar Fork",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/bipolar_fork/export_review.py",
+      "source": "world-zero/art/bipolar_fork/manual_source.json",
+      "exporterSHA256": "1129c0684adaa45cc04530977e11814b0804290546867a464bd6ebcdec9d6b22",
+      "sourceSHA256": "74ad9217082ef9741fc3f82f266eade96f5a52d19bfc150c0ef9c4d9def4ba25"
+    },
+    {
+      "family": "F077",
+      "label": "Brine Sifter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/brine_sifter/export_review.py",
+      "source": "world-zero/art/brine_sifter/manual_source.json",
+      "exporterSHA256": "ddbcfed3062ff62e6b7d95eebc814c7582b15bfdf169f54748a6b2fc53d3e19c",
+      "sourceSHA256": "1f496d4d6c36c0924213e3cd3646a4edec82d52448f613690489ccf432a6d07c"
+    },
+    {
+      "family": "F077",
+      "label": "Brine Sifter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/brine_sifter_held_v2/export_review.py",
+      "source": "world-zero/art/brine_sifter_held_v2/manual_source.json",
+      "exporterSHA256": "3add283c785c083fc50dc314020bf5944a593b4a2d7ac384006819df2b99d0dc",
+      "sourceSHA256": "137a56b819ca3220f7d1bd4c9907f6be9fce77b1ec81a846c0488d0e74e5bf63"
+    },
+    {
+      "family": "F077",
+      "label": "Brine Sifter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/brine_sifter_held_v3/export_review.py",
+      "source": "world-zero/art/brine_sifter_held_v3/manual_source.json",
+      "exporterSHA256": "9d8357d08ee6d767e831e8ed5bda30463868f6ebf1778c27e9d654993de3381a",
+      "sourceSHA256": "80f76d21be521de8f52f66a232e3e47fbc68ff91c9ccbf6f38b426c397cf5b11"
+    },
+    {
+      "family": "F062",
+      "label": "Canopy Lancet",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/canopy_lancet/export_review.py",
+      "source": "world-zero/art/canopy_lancet/manual_source.json",
+      "exporterSHA256": "97df065c26d9a3254617022bf894b27fd5568094136134b657ba92a671f26ccd",
+      "sourceSHA256": "b175bc5ef2410a9fd0acb4aa0187951b04f9674ead8ed533f8c67d31089d42f9"
+    },
+    {
+      "family": "F053",
+      "label": "Canopy Recurve",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/canopy_recurve/export_review.py",
+      "source": "world-zero/art/canopy_recurve/manual_source.json",
+      "exporterSHA256": "f4ba4df2dba6481aff103337fb74f841b6d3aed7de2048ab032786dcb54d7c9e",
+      "sourceSHA256": "ad5fe81e0abe1ddc2c192c9bde2bc89f19c5f786e7cd5ea1867895bec1349fa0"
+    },
+    {
+      "family": "F065",
+      "label": "Cinderrail Focus",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/cinderrail_focus/export_review.py",
+      "source": "world-zero/art/cinderrail_focus/manual_source.json",
+      "exporterSHA256": "a8ca106e8ed1f2248d3828aaa3583c146b7831fa3ce3afe0c46066295d08ac80",
+      "sourceSHA256": "125b93bd8c2b17e7f53a6639a84dc839b2047bf69c25f8ca2553af108b8a5e83"
+    },
+    {
+      "family": "F019",
+      "label": "Cliffhook Bracers",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/cliffhook_bracers/export_review.py",
+      "source": "world-zero/art/cliffhook_bracers/manual_source.json",
+      "exporterSHA256": "908989dd40b12ef9e7708ba8b0c19b05ccaaa621385f29f46c76673bc1ed4e9a",
+      "sourceSHA256": "5d233c0682523075f6b2308bf66e4d40bd38453f6177a8056a7f1b720780b900"
+    },
+    {
+      "family": "F019",
+      "label": "Cliffhook Bracers",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/cliffhook_bracers_held_v2/export_review.py",
+      "source": "world-zero/art/cliffhook_bracers_held_v2/manual_source.json",
+      "exporterSHA256": "a43fb66a44630864b055ab21b8a9f2d0b5add90d143e47bf8b997809e584e606",
+      "sourceSHA256": "27617e6c5d5e4cecb819904650588d7af06e03ed80160ba59357a69da8929d63"
+    },
+    {
+      "family": "F040",
+      "label": "Drift Reed Bow",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/drift_reed_bow/export_review.py",
+      "source": "world-zero/art/drift_reed_bow/manual_source.json",
+      "exporterSHA256": "2f6029ece8cc2a009cb108317836974619d839f04070b8bc543e2f5f4321aaf0",
+      "sourceSHA256": "17e5cd711ad4a8241eb62e58e78622b8a7e819fca7821f55ecf5387e3103a725"
+    },
+    {
+      "family": "F045",
+      "label": "Floatleaf Ladle",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/floatleaf_ladle/export_review.py",
+      "source": "world-zero/art/floatleaf_ladle/manual_source.json",
+      "exporterSHA256": "214a9686d0b6679415a7ef62ad22ab2e55e9915d2d0ab5cabc2d695c11f6efdb",
+      "sourceSHA256": "40e0e8e4c24760bc16390f5075b6f68d519c927ffb334b2dc7cd4edaf85379a4"
+    },
+    {
+      "family": "F045",
+      "label": "Floatleaf Ladle",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/floatleaf_ladle_held_v2/export_review.py",
+      "source": "world-zero/art/floatleaf_ladle_held_v2/manual_source.json",
+      "exporterSHA256": "393974e0e1ef2c2dca1404666f3b2298193a362bb1c517da04d45cd2c42bf0bb",
+      "sourceSHA256": "f8b48bcca02e76b9d429a5293335c660242e42291bca7fb0f7eadb1ae6ac2501"
+    },
+    {
+      "family": "F055",
+      "label": "Foldleaf Buckler",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/foldleaf_buckler/export_review.py",
+      "source": "world-zero/art/foldleaf_buckler/manual_source.json",
+      "exporterSHA256": "43eed10835394ccf3f2ebe6faac1290aa7bd7af2064e4932264b4a3f2b471dfb",
+      "sourceSHA256": "12c0c6a69df94be9ec0b9c2a6feadcd0deec35b215757491857503735fdc4544"
+    },
+    {
+      "family": "F056",
+      "label": "Forkflash Claws",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/forkflash_claws/export_review.py",
+      "source": "world-zero/art/forkflash_claws/manual_source.json",
+      "exporterSHA256": "d7c9a23893a2c27ce5db0c01c9fc0cdf3fe2d8ee38f951a04d1adbaa010eed8d",
+      "sourceSHA256": "fcef8e8ddea6bc39632f3313cc85b7486edbad2378fa0c169d88aa5a636817be"
+    },
+    {
+      "family": "F060",
+      "label": "Forktail Knives",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/forktail_knives/export_review.py",
+      "source": "world-zero/art/forktail_knives/manual_source.json",
+      "exporterSHA256": "cdade84bd16ec784f87bd2a616a4c56e8b51c3c2fe92157f9fddb0edb8a00711",
+      "sourceSHA256": "1817f1184504184973744b00e285440c3494d32f36476a115280fd731c50eb87"
+    },
+    {
+      "family": "F060",
+      "label": "Forktail Knives",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/forktail_knives_held_v2/export_review.py",
+      "source": "world-zero/art/forktail_knives_held_v2/manual_source.json",
+      "exporterSHA256": "8dc7b02f981dfb4386c622cb04a1d233793df90c9c86f15ccdd075804b962690",
+      "sourceSHA256": "573d27b166f57341b03588a6726f0afb3c507fd1c3819aead6e0887ebeb08123"
+    },
+    {
+      "family": "F060",
+      "label": "Forktail Knives",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/forktail_knives_held_v3/export_review.py",
+      "source": "world-zero/art/forktail_knives_held_v3/manual_source.json",
+      "exporterSHA256": "48424a9fadbb56e8bbba02516b0e636493893f04cb394fefde90eda4fa573675",
+      "sourceSHA256": "def1b26fb5e268d256124c84631ca2c8ae75d67589ba8f4dc8ef8db20fb5df1f"
+    },
+    {
+      "family": "F029",
+      "label": "Fortune Mosaic",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/fortune_mosaic/export_review.py",
+      "source": "world-zero/art/fortune_mosaic/manual_source.json",
+      "exporterSHA256": "e81416e4850463d0e44472dd790571a0a4c3790224a1914228a6f1c1354993d5",
+      "sourceSHA256": "93a469c4a8e7b98b5e25268fdfedfca1971c86f82edf09fa410b3729744b25bc"
+    },
+    {
+      "family": "F008",
+      "label": "Glacier Bulwark",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/glacier_bulwark/export_review.py",
+      "source": "world-zero/art/glacier_bulwark/manual_source.json",
+      "exporterSHA256": "7b237814995f6256936c1451fb38d480fc82410260883f80cb9e5eae7800ed0c",
+      "sourceSHA256": "f8224b468377e4de38694efe37ee672453225c404633ca6d6864c14e1ce09705"
+    },
+    {
+      "family": "F071",
+      "label": "Hearthreed Mouthpiece",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hearthreed_mouthpiece/export_review.py",
+      "source": "world-zero/art/hearthreed_mouthpiece/manual_source.json",
+      "exporterSHA256": "7c23408e49d402e050ef1f7a559cf611c4fdcb3f0370c9d5e0b5f666ee469a93",
+      "sourceSHA256": "a4d85f06d537df83c98d54a93168f24906968f92063738994d15c904e7deb978"
+    },
+    {
+      "family": "F038",
+      "label": "Herbal Wind Fan",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/herbal_wind_fan/export_review.py",
+      "source": "world-zero/art/herbal_wind_fan/manual_source.json",
+      "exporterSHA256": "b3631d5b533b604cf4125f5a10dfea58aa478863f7c8c43cc83d1e4ae69d4c20",
+      "sourceSHA256": "664f0db4bed619fb185f101cded9b3c68032107ee2fd54f2b8b8a0224cdda91f"
+    },
+    {
+      "family": "F068",
+      "label": "Hewjaw Cestus",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hewjaw_cestus/export_review.py",
+      "source": "world-zero/art/hewjaw_cestus/manual_source.json",
+      "exporterSHA256": "efe71bb4fe58000822fdd365f672a9921e1957a895939dc96b640d21cc953b6d",
+      "sourceSHA256": "19e9f469e1f912fb1cab3508233d3d5bd8cd6203545af7d5dc2e9d0386ae2d0d"
+    },
+    {
+      "family": "F069",
+      "label": "Hewn Shelter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hewn_shelter/export_review.py",
+      "source": "world-zero/art/hewn_shelter/manual_source.json",
+      "exporterSHA256": "2376cc4bccab52727b11c202b23052110bd4c0c2b4358887f8c9b9fdf80190e4",
+      "sourceSHA256": "b8b5b325fc790a8cedf86b5c1156bc7e6032d6987079b96fa53400fc4adeed47"
+    },
+    {
+      "family": "F021",
+      "label": "Hinged Spike Rail",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hinged_spike_rail/export_review.py",
+      "source": "world-zero/art/hinged_spike_rail/manual_source.json",
+      "exporterSHA256": "3d22a95e915933cd91329914e98c28f99fa3f040d163cefccb22c3db244ca9bc",
+      "sourceSHA256": "81d0e9d1de0d0a65318dad44e057177d2046a054d1652ecc6816eabac555001c"
+    },
+    {
+      "family": "F024",
+      "label": "Hollowstone Focus",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hollowstone_focus/export_review.py",
+      "source": "world-zero/art/hollowstone_focus/manual_source.json",
+      "exporterSHA256": "32e0dc36d37a2e0ecd41a8729c46fcdb80eda985c014c3b29c0745ccbb4dad84",
+      "sourceSHA256": "9426db3158355ed609aab0756afa222abd511775943d9767b764212699c26c36"
+    },
+    {
+      "family": "F024",
+      "label": "Hollowstone Focus",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/hollowstone_focus_held_v2/export_review.py",
+      "source": "world-zero/art/hollowstone_focus_held_v2/manual_source.json",
+      "exporterSHA256": "25920fbd228aa2e30fcaeae5664db2b7bed9b9adb44f6b072ee73e43f4e464af",
+      "sourceSHA256": "b74712b327dbe4690165b19047e472a3c0e304313529bb68ca51f28477046c76"
+    },
+    {
+      "family": "F034",
+      "label": "Lode Slider",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/lode_slider/export_review.py",
+      "source": "world-zero/art/lode_slider/manual_source.json",
+      "exporterSHA256": "70e32264f5ff0c9388b14d52581311cd16ce83f169cab17275ea0d45e253dc8d",
+      "sourceSHA256": "5038c990836af6c697e9e7b8651e292460a604b4a6848cb1eab0f176e458858e"
+    },
+    {
+      "family": "F054",
+      "label": "Mantid Sickles",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/mantid_sickles/export_review.py",
+      "source": "world-zero/art/mantid_sickles/manual_source.json",
+      "exporterSHA256": "f245020ab222d902f1d43a57c6a6bf036ad0dcb5e718e899bf4c409b50861d1b",
+      "sourceSHA256": "594540418b781cfab455afc23eba27b29dfff89f5e9b8dfd6848bec972b00eb2"
+    },
+    {
+      "family": "F005",
+      "label": "Mindcrest Staff",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/mindcrest_staff/export_review.py",
+      "source": "world-zero/art/mindcrest_staff/manual_source.json",
+      "exporterSHA256": "1139f471c31f9e36ad6d7aada315ffb4e4e0250a25ce24e43dd1b41a258d4a4d",
+      "sourceSHA256": "47bd50e424e273d1984a209cafdb6dd325c415b64f4736c4c8dd4b73cdecd4d2"
+    },
+    {
+      "family": "F058",
+      "label": "Mitosis Lens",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/mitosis_lens/export_review.py",
+      "source": "world-zero/art/mitosis_lens/manual_source.json",
+      "exporterSHA256": "d02e548b06b7bcf0874a0fd86686852c251199668afc95c705fbd20a4def3b13",
+      "sourceSHA256": "0a38984023f099ab068cb68a6fcfa1a0fa2667e7ad29fb0cf6c7c5464438dd39"
+    },
+    {
+      "family": "F058",
+      "label": "Mitosis Lens",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/mitosis_lens_held_v2/export_review.py",
+      "source": "world-zero/art/mitosis_lens_held_v2/manual_source.json",
+      "exporterSHA256": "727fe1312e4f3e3536645039ce7ff3827508751818b3e1db4c2d30d2baf8d4f4",
+      "sourceSHA256": "214180e76a21651ba04d9fe01f81f7c184eb0f5d141833e794dc4c28cbbacd16"
+    },
+    {
+      "family": "F013",
+      "label": "Nightwatch Longbow",
+      "sourceNameStatus": "archival_named_bow",
+      "exporter": "world-zero/art/nightwatch_longbow/export_review.py",
+      "source": "world-zero/art/nightwatch_longbow/manual_source.json",
+      "exporterSHA256": "2ddeb205b5a03d38ad9cb81ceeeaaab2a15d2d48ace5ebc3b23874065eac9819",
+      "sourceSHA256": "5b6ad9b5d42a5adee5c24937fcc1abb43c92a56d0576ea1c4d0d42283e69beda"
+    },
+    {
+      "family": "F087",
+      "label": "Pilgrim Spore Tin",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/pilgrim_spore_tin/export_review.py",
+      "source": "world-zero/art/pilgrim_spore_tin/manual_source.json",
+      "exporterSHA256": "c1a023e7f988d52981f20ee6bfc9e87cf0f385bf0227aa6620183488a36b9542",
+      "sourceSHA256": "524c9ea1d0f3c66324fa84413e73262db73bb627b5dd26d4949756570f0a7573"
+    },
+    {
+      "family": "F090",
+      "label": "Plumbhook",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/plumbhook/export_review.py",
+      "source": "world-zero/art/plumbhook/manual_source.json",
+      "exporterSHA256": "e303a3615707b4e0f19bdfef41bf1181a157ed417b17fa5b5675c09d91f3b550",
+      "sourceSHA256": "8295b7a6ce016d46cc7f71c4a2eef9241e079d416e52246d35970b16122bc4e8"
+    },
+    {
+      "family": "F051",
+      "label": "Pulsebound Wraps",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/pulsebound_wraps/export_review.py",
+      "source": "world-zero/art/pulsebound_wraps/manual_source.json",
+      "exporterSHA256": "bdcca22b5c6dc33f0d67b3383f78acb55a801fdf36e7035c5cc6f4ddaa1922cb",
+      "sourceSHA256": "66269d4ac5f0bf11c889588fe2e8bf9f9e1326acc94d08242a84d9e6915970a3"
+    },
+    {
+      "family": "F046",
+      "label": "Quarry Knuckles",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/quarry_knuckles/export_review.py",
+      "source": "world-zero/art/quarry_knuckles/manual_source.json",
+      "exporterSHA256": "dde0a6f149585346a444d2a55e63bf5a3455bd5c15ed7950e69e39b79c4082f9",
+      "sourceSHA256": "e09dc158ee82b7f86ff2399641696a78ab245924a2209c6f5de962bfedce78c5"
+    },
+    {
+      "family": "F046",
+      "label": "Quarry Knuckles",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/quarry_knuckles_held_v2/export_review.py",
+      "source": "world-zero/art/quarry_knuckles_held_v2/manual_source.json",
+      "exporterSHA256": "aa7165a42a2f302ce07f8cdb011c1c27bae91379fdb64b95d931589464c9c368",
+      "sourceSHA256": "cef0888f7b5cb4e251fea20b931a387a48e33565893fa26ad1f0f3c51daeebcc"
+    },
+    {
+      "family": "F046",
+      "label": "Quarry Knuckles",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/quarry_knuckles_held_v3/export_review.py",
+      "source": "world-zero/art/quarry_knuckles_held_v3/manual_source.json",
+      "exporterSHA256": "5286786eda95557a5ca41ed7d9208538ae0d3e649a9f1e277a3fce9a8d6793d6",
+      "sourceSHA256": "9b1f90d9abcee6157b61cea8687ec770b1c9a54a7cd23b132a5f22bc3ce6548b"
+    },
+    {
+      "family": "F023",
+      "label": "Reed Loom Focus",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/reed_loom_focus/export_review.py",
+      "source": "world-zero/art/reed_loom_focus/manual_source.json",
+      "exporterSHA256": "4e1a1aefc46b91ee81b7de188e570fdf3b6b90a54f9d9f92fafac65ce7682a67",
+      "sourceSHA256": "89017bbf62650c1eed37d3cec9980a3dfef9584101e73d861c117e5ed0468afe"
+    },
+    {
+      "family": "F039",
+      "label": "Reedseal Gauntlets",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/reedseal_gauntlets/export_review.py",
+      "source": "world-zero/art/reedseal_gauntlets/manual_source.json",
+      "exporterSHA256": "f460e8fd75ed7532d047e718582f337fbf45a017fc933a60d574fc82e193b057",
+      "sourceSHA256": "cb513cf5a0eedd5ec9de7c87accc9ef11f6332a87e148e63d20f22da45d40483"
+    },
+    {
+      "family": "F063",
+      "label": "Renewal Axe",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/renewal_axe/export_review.py",
+      "source": "world-zero/art/renewal_axe/manual_source.json",
+      "exporterSHA256": "adb1c910480be51e09436ea44d09c59b81c49f53859704ec61e3e109e9501ee6",
+      "sourceSHA256": "e7e51bd549f7228a09b8d1cefd3c3ac866454ed63e718489e00101dd31758821"
+    },
+    {
+      "family": "F022",
+      "label": "Rimeclaw Wraps",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/rimeclaw_wraps/export_review.py",
+      "source": "world-zero/art/rimeclaw_wraps/manual_source.json",
+      "exporterSHA256": "19a0dd0d4dfbfe90935d078193f0b840735c633d7ef0da55740cba5ce2af1e5f",
+      "sourceSHA256": "56f5a85a937d75a2e544a0735974e59502da686835bb5ddb27a8b90ede5dd468"
+    },
+    {
+      "family": "F026",
+      "label": "Riverhull Shield",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/riverhull_shield/export_review.py",
+      "source": "world-zero/art/riverhull_shield/manual_source.json",
+      "exporterSHA256": "3d04cadb54e3e346ca6bcf10c533e82cc302ceb40b9648b4f68b3f16fe4ae518",
+      "sourceSHA256": "4fda66529894984c03ca54a05a24e9c556d5cc8d5b1c2d0e575bc5027476cd72"
+    },
+    {
+      "family": "F086",
+      "label": "Saffron Shutter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/saffron_shutter/export_review.py",
+      "source": "world-zero/art/saffron_shutter/manual_source.json",
+      "exporterSHA256": "d5afe2632089221a2d4bd51b24df72e2f70f77cd9bf93fa7a395bd186b7f255b",
+      "sourceSHA256": "7dd31d719e1ecae02bd8caba29e3a8bac411ba86163d0873ba6a97973b7d8cb9"
+    },
+    {
+      "family": "F086",
+      "label": "Saffron Shutter",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/saffron_shutter_held_v2/export_review.py",
+      "source": "world-zero/art/saffron_shutter_held_v2/manual_source.json",
+      "exporterSHA256": "cf3466189dfeb9b1770b3b5d1451a66867ca9f064797067ce3e4dcde46613d64",
+      "sourceSHA256": "4f4c3d5705bc211fdaa206b516f30d46d6bc09af4013e0354b5e79b5ae4faa7e"
+    },
+    {
+      "family": "F059",
+      "label": "Scree Fletch Bow",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/scree_fletch_bow/export_review.py",
+      "source": "world-zero/art/scree_fletch_bow/manual_source.json",
+      "exporterSHA256": "c16996aabc4abfd2941d26b82f40d499711c3ffb5bf32599cb25f98ba364cb3a",
+      "sourceSHA256": "6cebc863b72b51d4ed04b9c3690f6f03e331dee2ae15f1932930d441684308e7"
+    },
+    {
+      "family": "F059",
+      "label": "Scree Fletch Bow",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/scree_fletch_bow_held_v2/export_review.py",
+      "source": "world-zero/art/scree_fletch_bow_held_v2/manual_source.json",
+      "exporterSHA256": "0b89eb8e9c278185063d19146487a20289299d70ebda7266fefb0b40491f3580",
+      "sourceSHA256": "a3c9c8a5c737a416c4772a014dfcdb95dabe164c3b99fc9d918f99b4d0740e32"
+    },
+    {
+      "family": "F059",
+      "label": "Scree Fletch Bow",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/scree_fletch_bow_held_v3/export_review.py",
+      "source": "world-zero/art/scree_fletch_bow_held_v3/manual_source.json",
+      "exporterSHA256": "e19b96b47dde63bf8e04a14907d6a70808dd742c91381401a7c4258c083f06b8",
+      "sourceSHA256": "af11780a3c195531b9ea199ff3ca4cd28d47705624a00660e100394d85222b28"
+    },
+    {
+      "family": "F036",
+      "label": "Seedline Crook",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/seedline_crook/export_review.py",
+      "source": "world-zero/art/seedline_crook/manual_source.json",
+      "exporterSHA256": "17f040849f3fb4ac786f181441177cdd8ee5e0270020f22a7633a81012e84762",
+      "sourceSHA256": "6faaff1ae9b2db6f344fe9b30de4c461d33e823688a9addd55b0cc103c5dee24"
+    },
+    {
+      "family": "F057",
+      "label": "Silt Gill Censer",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/silt_gill_censer/export_review.py",
+      "source": "world-zero/art/silt_gill_censer/manual_source.json",
+      "exporterSHA256": "5bc2cf08adaf90de031eef0e1a4326065e0e230463e57cd4b240371d74b2e80c",
+      "sourceSHA256": "3d9fac05e43454b0885df6a023d5c6fd8af5875ec950e9c75f84e5d9ced4758e"
+    },
+    {
+      "family": "F057",
+      "label": "Silt Gill Censer",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/silt_gill_censer_held_v2/export_review.py",
+      "source": "world-zero/art/silt_gill_censer_held_v2/manual_source.json",
+      "exporterSHA256": "74e64b24c29ff80c4e248e0964e609f01961511486c704e6b05de8d3f786d285",
+      "sourceSHA256": "ec99b0e81704a7f23f5617f1895c22d3c533bc05935cf162a7acaea8e0ba8fb7"
+    },
+    {
+      "family": "F043",
+      "label": "Smokeglass Globe",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/smokeglass_globe/export_review.py",
+      "source": "world-zero/art/smokeglass_globe/manual_source.json",
+      "exporterSHA256": "c2163f8adab30d03da70f2bc8031338457bfe0ae7f38e22b8e716b347d417d70",
+      "sourceSHA256": "d0e5607ebf10636d0e67635999a81a7886f5a3ebe8257c35330b32f0b531f998"
+    },
+    {
+      "family": "F043",
+      "label": "Smokeglass Globe",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/smokeglass_globe_held_v2/export_review.py",
+      "source": "world-zero/art/smokeglass_globe_held_v2/manual_source.json",
+      "exporterSHA256": "7ad4a67d2879e6f32816bec3b8198a3a0dbd796729ed106fa28ef17777ef6053",
+      "sourceSHA256": "b240b9b432a1ea21ff7f2d074cfd3ec23d342bddfb1a37c0eb94c994f0d0cf7c"
+    },
+    {
+      "family": "F043",
+      "label": "Smokeglass Globe",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/smokeglass_globe_held_v3/export_review.py",
+      "source": "world-zero/art/smokeglass_globe_held_v3/manual_source.json",
+      "exporterSHA256": "dc4ade3ec2215b24b17c11d5175d6ec00da6859dea9ee04ef74e65f58f66c60b",
+      "sourceSHA256": "c8f9e9f1b0b1d44ccb019199902d5142e03afb1a0052a8308b9e1da6ce52d3ef"
+    },
+    {
+      "family": "F032",
+      "label": "Sounding Fletch",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/sounding_fletch/export_review.py",
+      "source": "world-zero/art/sounding_fletch/manual_source.json",
+      "exporterSHA256": "c6f81eef792fb054bb8e7efb521a0c32c062e3abb5e60c70b282b958e8466c07",
+      "sourceSHA256": "a7b753b1487baf3d9135d4ce6dd07c86c1f8fbd6ba199f3594a85970d6eb4380"
+    },
+    {
+      "family": "F044",
+      "label": "Spool Talons",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/spool_talons/export_review.py",
+      "source": "world-zero/art/spool_talons/manual_source.json",
+      "exporterSHA256": "fabf3b25eb2b0508867d979620bfd7139116a376a00014aa4eef0fce5679a89b",
+      "sourceSHA256": "34cb6900a706c466a17300ea087450dc955c0570e25fb46e75e437f8f3b9dc6d"
+    },
+    {
+      "family": "F037",
+      "label": "Spoolgrip Bracer",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/spoolgrip_bracer/export_review.py",
+      "source": "world-zero/art/spoolgrip_bracer/manual_source.json",
+      "exporterSHA256": "80e1597c3d766f35acafbbb97c6eb4e5b9c4c55a19782f5f299f31ea43c58411",
+      "sourceSHA256": "a39d529308023e6f55c234f33fb1ef3a07a2274922cc74779734531c5570ac71"
+    },
+    {
+      "family": "F037",
+      "label": "Spoolgrip Bracer",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/spoolgrip_bracer_held_v2/export_review.py",
+      "source": "world-zero/art/spoolgrip_bracer_held_v2/manual_source.json",
+      "exporterSHA256": "6839644e9ec608f68111df0b8e3785bd3fcf58ac570b1e7cee67191e64c7a0cd",
+      "sourceSHA256": "95fba91c16fd420c1254a156438bcf5d69522ecf904e62248724ea1959fbce89"
+    },
+    {
+      "family": "F049",
+      "label": "Spore Mortar",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/spore_mortar/export_review.py",
+      "source": "world-zero/art/spore_mortar/manual_source.json",
+      "exporterSHA256": "31ffb9982c6077928e33ceb7d16ffbd5af33a92188d15a91a8d30856d8ac1b7d",
+      "sourceSHA256": "f8ccf3ca28da150be4d8187b802cc5306bd7be6c175921e2dc9f1ca841c5781a"
+    },
+    {
+      "family": "F049",
+      "label": "Spore Mortar",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/spore_mortar_held_v2/export_review.py",
+      "source": "world-zero/art/spore_mortar_held_v2/manual_source.json",
+      "exporterSHA256": "72906976f52048edc8eab8b087a8b735f45bf654751db013f70e3f08092556b8",
+      "sourceSHA256": "651e0bf9456a6f5b96d05e052f38f39b8f9a0a499dbe6d757ad3019e1fab01dd"
+    },
+    {
+      "family": "F076",
+      "label": "Strata Ram",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/strata_ram/export_review.py",
+      "source": "world-zero/art/strata_ram/manual_source.json",
+      "exporterSHA256": "8ef5aa166e58b0bb7da55bddb0b1ea8166a67c6844ffeebf9a408240e55652ab",
+      "sourceSHA256": "365eee315be3f2c4614701b35e16b59b6a6985d6613163a590795096513f7109"
+    },
+    {
+      "family": "F085",
+      "label": "Surveyor's Jaw",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/surveyors_jaw/export_review.py",
+      "source": "world-zero/art/surveyors_jaw/manual_source.json",
+      "exporterSHA256": "f11716ca6b2516296335400d86b14f97448f5aa895f2f7fb1c89eaf3ea6ccc98",
+      "sourceSHA256": "4930fefdf8e38e9742e684d316853f92c7bbb5d71b213179b8a10da4fa914fa0"
+    },
+    {
+      "family": "F085",
+      "label": "Surveyor's Jaw",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/surveyors_jaw_held_v2/export_review.py",
+      "source": "world-zero/art/surveyors_jaw_held_v2/manual_source.json",
+      "exporterSHA256": "a58e349128a8b8b61194f8ec5910ed2693f5e36ea63992f29587f0f6159a94f6",
+      "sourceSHA256": "a5acc9cadf77f46157ef6c2fb97046741c1e503d636970a543c5f256d842357a"
+    },
+    {
+      "family": "F085",
+      "label": "Surveyor's Jaw",
+      "sourceNameStatus": "exact_v022_agent_reviewed",
+      "exporter": "world-zero/art/surveyors_jaw_held_v3/export_review.py",
+      "source": "world-zero/art/surveyors_jaw_held_v3/manual_source.json",
+      "exporterSHA256": "9884a56ce6892df229c047d504f78d9239ead35d21cb4f6b930afbfc24684444",
+      "sourceSHA256": "9e455630660d635a040c4bb05ddd30641768ab389f903bacda739a21773cfaf9"
+    },
+    {
+      "family": "F006",
+      "label": "Twin Incisors",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/twin_incisors/export_review.py",
+      "source": "world-zero/art/twin_incisors/manual_source.json",
+      "exporterSHA256": "b21b4420552e72c4f72ffd3b348b29dc6c6fd4d8e3e894e14f0ed495342ad580",
+      "sourceSHA256": "1af10c32866e6aee4e108f0b8efbd9fc4c9f9f89177b7537326a06f17886cd21"
+    },
+    {
+      "family": "F009",
+      "label": "Twinfin Glaive",
+      "sourceNameStatus": "archival_slot",
+      "exporter": "world-zero/art/twinfin_glaive/export_review.py",
+      "source": "world-zero/art/twinfin_glaive/manual_source.json",
+      "exporterSHA256": "8f3c28e28decb521738118bd9adeeb51568b881ba2305ab3832727508675d694",
+      "sourceSHA256": "21160566dcf4e1fdcaffeaa0733df774f186cee37a18f0191dcc03bf39b401ab"
+    }
+  ]
+}

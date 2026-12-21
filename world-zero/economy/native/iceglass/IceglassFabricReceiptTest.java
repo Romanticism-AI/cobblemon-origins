@@ -51,12 +51,19 @@ final class IceglassFabricReceiptTest {
             need(IceglassFabricReceipt.readback(dir,plan,type,reg)==null);
             Files.delete(alias);
             var off=IceglassFabricReceipt.explicitReview(false,null,null);
-            need(off.persist(null,null,plan)==null);
+            need(off.beginNativeSave(null,null,plan)==null);
             var resolved=IceglassFabricReceipt.explicitReview(true,new IceglassFabricReceipt.Host(){
                 public boolean authorizedFrozen(class_3218 w,class_3222 p,IceglassNativeMutation.Plan q){return false;}
                 public Path playerDataDirectory(class_3218 w){return null;}
+                public boolean frozenTicket(IceglassFabricReceipt.SaveTicket t){return true;}
             },type);
-            need(resolved.persist(null,null,plan)==null); // actual save ABI resolved; never invoked
+            need(resolved.beginNativeSave(null,null,plan)==null); // actual save ABI resolved; never invoked
+            try(var out=Files.newOutputStream(file)){class_2507.method_10634(sealed,out);}
+            var ticket=new IceglassFabricReceipt.SaveTicket(plan,dir,reg,Thread.currentThread());
+            need(resolved.verifyOffThread(ticket)==null);
+            var verified=new java.util.concurrent.atomic.AtomicReference<IceglassNativeMutation.DurableProof>();
+            var worker=new Thread(()->verified.set(resolved.verifyOffThread(ticket)));worker.start();worker.join();
+            need(IceglassNativeMutation.matches(plan,verified.get()));
         }finally{Files.deleteIfExists(file);Files.deleteIfExists(dir);Files.deleteIfExists(tmp);}
         System.out.println("Iceglass Fabric receipt and exact native player-file forced readback passed");
     }

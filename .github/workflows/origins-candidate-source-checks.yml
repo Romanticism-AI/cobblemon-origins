@@ -64,6 +64,7 @@ jobs:
         run: |
           node world-zero/combat/test_private_base_talent_proposals.mjs
           node world-zero/combat/test_private_base_talent_v2.mjs
+          node world-zero/combat/test_private_talent_ledger.mjs
           node world-zero/combat/export_skill_tree_review.mjs "$RUNNER_TEMP/Skill-Tree-Review.html"
           node world-zero/combat/test_skill_tree_review.cjs "$RUNNER_TEMP/Skill-Tree-Review.html"
       - name: Root skills and primary habitat distribution

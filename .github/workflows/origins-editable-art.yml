@@ -135,11 +135,24 @@ jobs:
           python3 world-zero/art/signed_drop_native16_candidates/build_catalogue.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Stage-II-Drop-Art-Catalogue.html"
           python3 -m unittest discover -s world-zero/art/early_drop_proposal_art -p 'test_*.py'
           python3 world-zero/art/early_drop_proposal_art/render_proposal.py world-zero/art/early_drop_proposal_art/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Proposal-Art"
+          python3 world-zero/art/early_drop_proposal_art/audit_all_visuals.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Proposal-Visual-Audit.json"
           python3 -m unittest discover -s world-zero/art/signed_drop_held_variants -p 'test_*.py'
           python3 world-zero/art/signed_drop_held_variants/review_variants.py world-zero/art/signed_drop_held_variants/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Signed-Drop-Held-Variants"
           python3 world-zero/art/signed_drop_held_variants/build_comparison.py world-zero/art/signed_drop_held_variants/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Held-Material-Comparison.html"
           python3 -m unittest discover -s world-zero/art/early_equipment_held_v2 -p 'test_*.py'
           python3 world-zero/art/early_equipment_held_v2/export_models.py world-zero/art/early_equipment_held_v2/source.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Equipment-Held-V2"
+          python3 world-zero/art/early_equipment_held_v2/export_hand32.py world-zero/art/early_equipment_held_v2/hand32_alternatives.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Hand32-Alternatives"
+          python3 -m unittest discover -s world-zero/art/archival_unallocated_equipment -p 'test_*.py'
+          python3 world-zero/art/archival_unallocated_equipment/export_review.py world-zero/art/archival_unallocated_equipment/source.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Archival-Unallocated-Equipment"
+          python3 world-zero/art/archival_unallocated_equipment/audit_combined.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Combined-Visual-Reference-Audit.json"
+          python3 -m unittest discover -s world-zero/art/root_equipment_form_variants -p 'test_*.py'
+          python3 world-zero/art/root_equipment_form_variants/export_review.py world-zero/art/root_equipment_form_variants/source.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Root-Form-Variants"
+          python3 -m unittest discover -s world-zero/art/blockbench_title_correction -p 'test_*.py'
+          python3 world-zero/art/blockbench_title_correction/export_corrected.py "$ORIGINS_ART_CATALOG" world-zero/art/blockbench_title_correction/manifest.json "$RUNNER_TEMP/ORIGINS-Blockbench-Corrected-Title"
+          python3 -m unittest discover -s world-zero/art/profession_readability_v2 -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/harvest_readability_choice -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/forktail_pair_gui_pose_review -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/iconic_inventory_readability -p 'test_*.py'
           python3 -m unittest test_lullaby_microphone_review_v2
           python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
@@ -172,8 +185,14 @@ jobs:
             ${{ runner.temp }}/ORIGINS-Signed-Drop-Coverage.json
             ${{ runner.temp }}/ORIGINS-Stage-II-Drop-Art-Catalogue.html
             ${{ runner.temp }}/ORIGINS-Early-Proposal-Art/
+            ${{ runner.temp }}/ORIGINS-Early-Proposal-Visual-Audit.json
+            ${{ runner.temp }}/ORIGINS-Early-Hand32-Alternatives/
             ${{ runner.temp }}/ORIGINS-Signed-Drop-Held-Variants/
             ${{ runner.temp }}/ORIGINS-Held-Material-Comparison.html
             ${{ runner.temp }}/ORIGINS-Early-Equipment-Held-V2/
+            ${{ runner.temp }}/ORIGINS-Archival-Unallocated-Equipment/
+            ${{ runner.temp }}/ORIGINS-Combined-Visual-Reference-Audit.json
+            ${{ runner.temp }}/ORIGINS-Root-Form-Variants/
+            ${{ runner.temp }}/ORIGINS-Blockbench-Corrected-Title/
           retention-days: 14
           if-no-files-found: error

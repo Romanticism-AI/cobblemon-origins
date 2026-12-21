@@ -10,16 +10,9 @@ final class EkansCoilWindow {
     private Object source;
     private float initial;
     static final int COIL_TICKS=8,EXPIRES=24;
-    static boolean bed(double x,double y,double z){
-        return Math.abs(x+1551.5)<=.22&&Math.abs(y-89)<=.12&&Math.abs(z-745.5)<=.22;
-    }
-    static boolean contact(double x,double y,double z){
-        return Math.abs(z-745.5)<=.36&&((Math.abs(x+1550.5)<=.36&&Math.abs(y-89)<=.12)
-                ||(Math.abs(x+1549.5)<=.36&&Math.abs(y-90)<=.12));
-    }
-    static boolean near(double x,double y,double z){
-        return Math.abs(x+1551.5)<=5&&Math.abs(y-89)<=4&&Math.abs(z-745.5)<=5;
-    }
+    static boolean bed(double x,double y,double z){return EkansCoilHabitat.BASELINE.bed(x,y,z);}
+    static boolean contact(double x,double y,double z){return EkansCoilHabitat.BASELINE.contact(x,y,z);}
+    static boolean near(double x,double y,double z){return EkansCoilHabitat.BASELINE.near(x,y,z);}
     private static boolean pos(float v){return v>0&&Float.isFinite(v);}
     void before(int tick,Object key,float hp,float incoming,boolean exact){
         if(phase==Phase.DONE)return;

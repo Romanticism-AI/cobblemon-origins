@@ -1,4 +1,4 @@
-"""Whiteout/Thunderhead exact guardian + independent egg + signed route fixture."""
+"""Three capstones exact guardian + independent egg + signed route fixture."""
 import hmac
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,9 +10,13 @@ from wildlife.native.l6_return.test_return_inbox import u,prepare,signed,GUARD_K
 
 KEY=b'C'*32
 FACTION=u(91)
-MARKS={'whiteout':(16,26,61,148,149,150),'thunderhead':(16,35,64,70,71)}
+MARKS={'whiteout':(16,26,61,148,149,150),'thunderhead':(16,35,64,70,71),'ashencrown':(16,50,75,100,122,146,147)}
 def seed(s,site='whiteout'):
-    realm,first,mid=('articuno','moraine','iceglass') if site=='whiteout' else ('zapdos','reedglass','fulgar')
+    realm,first,mid={
+        'whiteout':('articuno','moraine','iceglass'),
+        'thunderhead':('zapdos','reedglass','fulgar'),
+        'ashencrown':('moltres','cinderline','blackglass'),
+    }[site]
     owners=(A,B);party=[Participant(p,10,realm) for p in owners]
     for at,dungeon in ((0,first),(10,mid)):
         r=prepare(s,dungeon,party,at)
@@ -49,9 +53,12 @@ class Tests(TestCase):
         b=Binding(b.run,b.deployment,'thunderhead',b.faction,b.egg,b.ticket,b.group,b.owners,
                   b.egg_actor,b.egg_order,b.guardian_epoch,b.egg_epoch,b.victory_tick,b.seal_tick,b.expiry_tick)
         self.assertEqual(packet(b,2,20)[1],'2cb98c6b7adcab74f96c16053b1ffc477a824fc589b090cb4e13059e01b40159')
+        b=Binding(b.run,b.deployment,'ashencrown',b.faction,b.egg,b.ticket,b.group,b.owners,
+                  b.egg_actor,b.egg_order,b.guardian_epoch,b.egg_epoch,b.victory_tick,b.seal_tick,b.expiry_tick)
+        self.assertEqual(packet(b,2,20)[1],'55dca91ab3e4497bc900170ca8629ab5613548c740fc60434543ae447ca21511')
 
-    def test_both_capstones_require_egg_before_independent_returns(self):
-        for site in ('whiteout','thunderhead'):
+    def test_three_capstones_require_egg_before_independent_returns(self):
+        for site in ('whiteout','thunderhead','ashencrown'):
             with self.subTest(site=site),TemporaryDirectory() as d:
                 path=Path(d)/'fixture.sqlite';s=Scheduler(path,catalog(),fixture=True)
                 g,b=seed(s,site);box=CapstoneInbox(s,g,KEY,fixture=True)

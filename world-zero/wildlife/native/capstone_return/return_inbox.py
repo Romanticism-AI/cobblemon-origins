@@ -1,4 +1,4 @@
-"""Fixture-only signed Whiteout/Thunderhead route handoff; never issues an egg.
+"""Fixture-only signed three-capstone route handoff; never issues an egg.
 
 A future host must independently authenticate the faction/ritual and produce
 the typed original Seal. No real altar, guardian approval or native grant
@@ -20,8 +20,10 @@ PADS={
                 (-675,156,-2325),(-675,156,-2326),(-675,156,-2327)),
     'thunderhead':((1918,138,-905),(1935,138,-899),(1956,137,-918),
                    (1962,137,-918),(1963,137,-918)),
+    'ashencrown':((195,161,2141),(195,163,2175),(171,164,2173),(147,164,2174),
+                  (126,164,2170),(105,165,2160),(104,165,2160)),
 }
-FINAL={'whiteout':'-675,156,-2327,polished_tuff','thunderhead':'1963,137,-918,tuff'}
+FINAL={'whiteout':'-675,156,-2327,polished_tuff','thunderhead':'1963,137,-918,tuff','ashencrown':'104,165,2160,obsidian'}
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS native_capstone_return_binding(
  run TEXT PRIMARY KEY, deployment TEXT NOT NULL, site TEXT NOT NULL, faction TEXT NOT NULL,

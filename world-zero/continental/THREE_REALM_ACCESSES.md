@@ -75,3 +75,14 @@ accepted the relevant archive and its fixed hash passes. If a hash drifts,
 the stage fails rather than promoting similar-looking terrain. Recovery of
 the exact prerequisite does not approve or install any later world or
 verify any of the final player-dependent alpha gates.
+
+The four-accesses artifact additionally retains the two distinct reviewed
+regional producer inputs needed for the following habitat composition:
+`articuno-two-ties.zip` (5ee09b910ce76bd92a55dae98b03233ba44449297b399028980d82c8f8f611c6)
+and `rhyolite-local.zip` (50c1570c8e064bcf18d9bd6272a3baa91e812661cba50d15ffcea7b6f21b1ac7).
+They are not interchangeable with the final four-accesses archive: the
+Frostiron workface and Embercrust/Oxide sources independently pin them.
+The current local source replay recovered these four ancestors exactly,
+including all 42 signed distances and 16,309 Mojang-decoded native chunks.
+The post-access recreation recipe is `qa/rebuild_habitat_successor.sh`
+with explicit signed inputs; generated archives remain outside Git.

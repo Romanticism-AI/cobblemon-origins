@@ -1,0 +1,138 @@
+{
+  "schema": "origins/profession-readability-review/2",
+  "reviewOnly": true,
+  "priorPackReplaced": false,
+  "items": [
+    {
+      "key": "stormfern_wrap",
+      "name": "Stormfern Wrap",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "a57fba762711163fe7bbface177f86e65cf9edc7c36f2eab8905922f8cb4f39c",
+      "prior32RGBA": "11a6dd974fe19b41faf0423b000dac7237b38afb4b5721fe2b620a2f4bcd51e2",
+      "candidateRGBA": "a9f278afbeda3c370879b34ced4ac0ab2f022adfb17989acb95995c14ce1e35c",
+      "scope": "new hand-authored native16 alternative",
+      "reason": "Longer cream cloth wound into one diagonal roll, contrasting green wrapping line around center; compact but may still read bundle.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "reedlock_poultice",
+      "name": "Reedlock Poultice",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "7ce380fc7bd06d7417ea7fa4c60f2106868f35122ad0474ddeafa6516d9ce7dc",
+      "prior32RGBA": "9381ee61acc86c1b89cd77ca734f088db27293f967fd77de1ccdf2da32692222",
+      "candidateRGBA": "fa01a756e1e25e57ab06346458e3a17c5328b94b33f6eb0b55b0d507e8ed9ecb",
+      "scope": "new hand-authored native16 alternative",
+      "reason": "Squared flat folded herbal compress, visible green paste on top linen surface and dark edge seam rather than a round pouch.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "frostiron_brace",
+      "name": "Frostiron Brace",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "69295fbc9b9c13058076c1fbbbb2d22c08533cb348ff8febe6796060e717ce75",
+      "prior32RGBA": "040a3e892b360f2f339844554e59285e1c624cbd865257f9f1bafb20877b4be1",
+      "candidateRGBA": "accbfa6c73a6acff127c9c208622a0131fc16bbfeac5386c5346a5b4baea1056",
+      "scope": "new hand-authored native16 alternative",
+      "reason": "Rigid right-angle blue-gray bracket with clear two dark recessed rivet holes and thick flat faces; no hook-like curve.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "cistern_fitting",
+      "name": "Cistern Fitting",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "3fc06f46713d7889aa2120db61d02c364b4edaeb6014fb379a8ebc160f7fe913",
+      "prior32RGBA": "575c627659ca4fdc44aa57b1f88518234438e60739fed9e1b654cb96c3cc61b4",
+      "candidateRGBA": "fba8e69e4a433015bb238269b64ebe130296edfc3e769887fe1c1351d5886642",
+      "scope": "new hand-authored native16 alternative",
+      "reason": "Heavy elbow fitting with two unmistakable rimmed dark bores and wide curved copper wall. Keep distinct from ingot and rivet.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "stillwing_repair_kit",
+      "name": "Stillwing Repair Kit",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "9a11610431317849bbc2f72ff8bc8d5d52188a5ee63aae8cc8d4b354bf159a0d",
+      "prior32RGBA": "1991ef7ab612ad5aa6532cb758f42b8349fbdabc4f0e119ca567dfa504fc275d",
+      "candidateRGBA": "6d65c5a74e4b96d1ab1ca7f65a0d6996e35375af3965695493b4b2e0d15618f3",
+      "scope": "retained prior literal study; visually preferred over original",
+      "reason": "Previously-authored caddy and spanner silhouette clearly reads tool repair, unlike original tan clump.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "stormkeeper_shears",
+      "name": "Stormkeeper Shears",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "prior16RGBA": "fcdf9b2c6c52341df468b5260b3ee1a01be24b0bbe15621b1c7e45a2fee87346",
+      "prior32RGBA": "713ae448179b774208b7513a439446f7710c890f3475d078b6d388ccd21c3dab",
+      "candidateRGBA": "0f3888d2180d6184d94b02c4e3acc4cd6fc052af1b0565095448b9cc95f836e4",
+      "scope": "retained prior literal study; visually preferred over original",
+      "reason": "Previously-authored native shears with two handles and open metal blades reads actual hand tool more clearly than early irregular fork.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "cistern_fitting",
+      "name": "Cistern Fitting",
+      "pixelGrid": [
+        32,
+        32
+      ],
+      "candidateRGBA": "d8ed35869d7984df8b6af74c4b7299ef902b5eb8d30a99a3be144119215789e6",
+      "scope": "new independent 32px alternative; not scaled from 16",
+      "reason": "Independent 32 grid: both distended open collar mouths, dark inner bores, thick elbow body and stepped forge seam; 16 projection remains uncertain.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "stormfern_wrap",
+      "name": "Stormfern Wrap",
+      "pixelGrid": [
+        16,
+        16
+      ],
+      "candidateRGBA": "64d3f0357891d788c040512d6b246f20403c2eb5c6dca9a7a3fb5449ac9e2bfc",
+      "scope": "retained previously-authored preferred roll over new tentative alternative",
+      "reason": "Native dark/light visual comparison: pre-existing short green open roll preserves wrapping identity better than new broad pale draft that still reads a cushion.",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    }
+  ],
+  "exactProfessionChainsSourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+  "actualStockStudy": {
+    "clientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "priorCompareBoardSHA256": "24637676850b9b17cc5f041087c3dc6fbdaf3de4ca4fca6093cd96222e4cdcb3",
+    "finalPrivateBoardSHA256": "8901899833410363784d46553b920663873275ece84cd783caa89ad847ed7d3c",
+    "stockRedistributed": false
+  },
+  "visualConclusions": {
+    "stormfern_wrap": "Prefer already-authored short green roll over new pale broad roll which resembles cushion; hold selection until native view.",
+    "reedlock_poultice": "New squared compress with paste top reads intended form better than pouch; still held.",
+    "frostiron_brace": "New orthogonal bracket clearly communicates rigid angle hardware; still held.",
+    "cistern_fitting": "New 32 shows two bores more strongly at diagnostic size; at 16 projection still ambiguous as hook. HOLD all; no superiority claim at 16.",
+    "stillwing_repair_kit": "Existing caddy/spanner strongly improves toolkit identity over clump; retain exact study, no binding.",
+    "stormkeeper_shears": "Existing native paired handle and blades cleaner; dark palette still harder than actual stock; hold until native graphical review."
+  }
+}

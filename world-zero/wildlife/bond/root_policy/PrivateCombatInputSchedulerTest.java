@@ -1,0 +1,53 @@
+package origins.partybond.root;
+import java.util.UUID;
+import static origins.partybond.root.PrivateCombatInputScheduler.*;
+public final class PrivateCombatInputSchedulerTest{
+    private static void ok(boolean v){if(!v)throw new AssertionError();}
+    private static Scope scope(Skill sk){return new Scope(new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),
+        new Object(),new Object(),UUID.randomUUID(),UUID.randomUUID(),sk.family,sk.role,new Object());}
+    private static Request req(Skill sk){return new Request(UUID.randomUUID(),new Object(),sk,sk==Skill.TIDE_SLIDE?Direction.LEFT:Direction.NONE);}
+    private static final class Sink implements Handler{
+        final Skill skill;int start,finish,cancel;Runnable reenter;Effect first,last=Effect.APPLIED;
+        Sink(Skill s){skill=s;first=s.windup==0?Effect.APPLIED:Effect.STARTED;}
+        public Skill skill(){return skill;}
+        public Effect execute(Cue c,Phase p,int t){if(p==Phase.START){start++;if(reenter!=null)reenter.run();return first;}finish++;return last;}
+        public void cancel(){cancel++;}
+    }
+    public static void main(String[] ignored)throws Exception{
+        var s=scope(Skill.TIDE_SLIDE);var r=req(Skill.TIDE_SLIDE);var h=new Sink(Skill.TIDE_SLIDE);var q=new PrivateCombatInputScheduler(true);
+        ok(new PrivateCombatInputScheduler(false).stage(s,r,h,0).state()==State.OFF);
+        var stage=q.stage(s,r,h,10);var c=stage.cue();ok(stage.state()==State.STAGED&&c.start()==10&&c.due()==17);
+        ok(q.stage(s,req(Skill.TIDE_SLIDE),h,10).state()==State.BUSY);
+        h.reenter=()->{ok(q.dispatchWitness(c,Skill.TIDE_SLIDE,Phase.START,10,s));ok(q.dispatch(c,s,r,Phase.START,10)==State.BUSY);};
+        ok(q.dispatch(c,s,r,Phase.START,10)==State.STARTED&&h.start==1);
+        ok(!q.dispatchWitness(c,Skill.TIDE_SLIDE,Phase.START,10,s));
+        ok(q.dispatch(c,s,r,Phase.FINISH,16)==State.WAIT&&q.dispatch(c,s,r,Phase.FINISH,17)==State.APPLIED&&h.finish==1);
+        ok(q.dispatch(c,s,r,Phase.FINISH,17)==State.REPLAY&&q.stage(s,r,h,17).state()==State.REPLAY);
+        var r2=req(Skill.TIDE_SLIDE);var c2=q.stage(s,r2,h,20).cue();h.reenter=null;
+        ok(q.dispatch(c2,s,r2,Phase.START,20)==State.STARTED&&q.dispatch(c2,s,r2,Phase.FINISH,28)==State.EXPIRED&&h.cancel==1);
+        var r3=req(Skill.TIDE_SLIDE);var c3=q.stage(s,r3,h,30).cue();ok(q.dispatch(c3,s,r3,Phase.START,30)==State.STARTED);
+        var changed=new Scope(s.server(),s.world(),s.actor(),s.connection(),s.session(),new Object(),s.profile(),s.room(),s.bond(),s.account(),s.specimen(),s.family(),s.role(),s.affinity());
+        q.advance(31,changed);ok(h.cancel==2&&q.dispatch(c3,s,r3,Phase.FINISH,37)==State.REPLAY);
+        var r4=req(Skill.TIDE_SLIDE);var c4=q.stage(s,r4,h,38).cue();ok(q.dispatch(c4,s,r4,Phase.START,38)==State.STARTED);
+        ok(q.invalidate(c4,39)&&h.cancel==3&&q.dispatch(c4,s,r4,Phase.FINISH,39)==State.REPLAY);
+        var warrior=scope(Skill.BRAVE_STANCE);var instant=req(Skill.BRAVE_STANCE);var ih=new Sink(Skill.BRAVE_STANCE);
+        var ic=q.stage(warrior,instant,ih,40).cue();
+        var other=new java.util.concurrent.atomic.AtomicBoolean(false);
+        Thread.ofPlatform().start(()->other.set(q.dispatch(ic,warrior,instant,Phase.START,40)==State.OFF)).join();
+        ok(other.get()&&q.dispatch(ic,warrior,instant,Phase.START,40)==State.APPLIED&&ih.start==1&&ih.finish==0);
+        var wrong=new Request(UUID.randomUUID(),new Object(),Skill.BRAVE_STANCE,Direction.LEFT);
+        ok(q.stage(warrior,wrong,ih,41).state()==State.INVALID);
+        var unknown=req(Skill.BRAVE_STANCE);var uc=q.stage(warrior,unknown,ih,42).cue();ih.first=Effect.UNKNOWN;
+        ok(q.dispatch(uc,warrior,unknown,Phase.START,42)==State.UNKNOWN&&ih.cancel==1&&q.stage(warrior,req(Skill.BRAVE_STANCE),ih,43).state()==State.OFF);
+        var ext=new PrivateCombatInputScheduler(true);var rogue=scope(Skill.SUCKER_PUNCH);var attack=req(Skill.SUCKER_PUNCH);var rh=new Sink(Skill.SUCKER_PUNCH);
+        var rc=ext.stage(rogue,attack,rh,1).cue();
+        rh.reenter=()->{ok(ext.dispatchEventWitness(attack.nativeAcceptedEvent(),Skill.SUCKER_PUNCH,Phase.START,1,rogue));
+            ok(!ext.dispatchEventWitness(rc,Skill.SUCKER_PUNCH,Phase.START,1,rogue));};
+        ok(ext.dispatch(rc,rogue,attack,Phase.START,1)==State.APPLIED&&!ext.dispatchEventWitness(attack.nativeAcceptedEvent(),Skill.SUCKER_PUNCH,Phase.START,1,rogue));
+        var priest=scope(Skill.RALTS_WARD);var ward=req(Skill.RALTS_WARD);var ph=new Sink(Skill.RALTS_WARD);ph.last=Effect.NO_CHANGE;
+        var pc=ext.stage(priest,ward,ph,2).cue();ok(pc.due()==8&&ext.dispatch(pc,priest,ward,Phase.START,2)==State.STARTED);
+        ok(ext.dispatch(pc,priest,ward,Phase.FINISH,8)==State.NO_CHANGE&&ph.cancel==0);
+        ok(ext.stage(priest,new Request(UUID.randomUUID(),new Object(),Skill.WICKLIGHT,Direction.NONE),new Sink(Skill.WICKLIGHT),9).state()==State.INVALID);
+        System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
+    }
+}

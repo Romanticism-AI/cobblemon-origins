@@ -133,7 +133,7 @@ def build(row):
         groups[g].append(uid(n))
     display={k:{'rotation':r,'translation':t,'scale':[s]*3} for k,(r,t,s) in row['display'].items()}
     model={'gui_light':'front','ambientocclusion':False,'textures':{'atlas':ref,'particle':ref},'elements':native,'display':display}
-    bb={'name':name+' (held study)','meta':{'format_version':'4.10','model_format':'java_block','box_uv':False},'resolution':{'width':64,'height':64},'elements':edit,'display':display,
+    bb={'name':name,'meta':{'format_version':'4.10','model_format':'java_block','box_uv':False},'resolution':{'width':64,'height':64},'elements':edit,'display':display,
         'textures':[{'id':'0','uuid':uid('atlas'),'name':slug+'.png','width':64,'height':64,'uv_width':64,'uv_height':64,'source':'data:image/png;base64,'+base64.b64encode(png(tex)).decode(),'mode':'bitmap','saved':True}],
         'outliner':[{'name':g,'uuid':uid('group/'+g),'origin':[8,8,8],'children':ids,'export':True,'visibility':True} for g,ids in groups.items()]}
     proof={'family':f,'name':name,'cuboids':len(parts),'components':list(map(len,connected)),'openingWitnesses':WITNESSES[f],'spriteRGBA':sha256(im.tobytes()).hexdigest(),'atlasRGB':sha256(tex.tobytes()).hexdigest(),'modelCanonicalSHA256':sha256(json.dumps(model,sort_keys=True).encode()).hexdigest(),'visualApproval':False,'nativeClientVerified':False}

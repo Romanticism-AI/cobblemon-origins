@@ -1,0 +1,116 @@
+package origins.partybond.root;
+
+import java.util.IdentityHashMap;
+import java.util.HashSet;
+import java.util.UUID;
+
+/** Private exact accepted server action scheduler. It is not an input/authentication issuer. */
+final class PrivateCombatInputScheduler {
+    enum Role { WARRIOR, HUNTER, ROGUE, MAGE, PRIEST, GUARDIAN_RESERVED }
+    enum Skill {
+        SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
+        SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
+        BRAVE_STANCE("F019",Role.WARRIOR,0), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
+        final String family;final Role role;final int windup;
+        Skill(String f,Role r,int w){family=f;role=r;windup=w;}
+    }
+    enum Direction { NONE, LEFT, RIGHT, BACK }
+    enum Phase { START, FINISH }
+    enum Effect { STARTED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    record Scope(Object server,Object world,Object actor,Object connection,Object session,Object life,Object profile,
+                 Object room,Object bond,UUID account,UUID specimen,String family,Role role,Object affinity){
+        boolean valid(){return server!=null&&world!=null&&actor!=null&&connection!=null&&session!=null&&life!=null&&profile!=null&&room!=null
+            &&bond!=null&&real(account)&&real(specimen)&&family!=null&&role!=null&&affinity!=null;}
+        boolean same(Scope s){return s!=null&&valid()&&s.valid()&&server==s.server&&world==s.world&&actor==s.actor&&connection==s.connection
+            &&session==s.session&&life==s.life&&profile==s.profile&&room==s.room&&bond==s.bond&&account.equals(s.account)
+            &&specimen.equals(s.specimen)&&family.equals(s.family)&&role==s.role&&affinity==s.affinity;}
+    }
+    record Request(UUID id,Object nativeAcceptedEvent,Skill skill,Direction direction){
+        boolean valid(Scope s){return real(id)&&nativeAcceptedEvent!=null&&skill!=null&&direction!=null&&s!=null&&s.valid()
+            &&skill.family.equals(s.family)&&skill.role==s.role&&(skill==Skill.TIDE_SLIDE?direction!=Direction.NONE:direction==Direction.NONE);}
+        boolean same(Request r){return r!=null&&id.equals(r.id)&&nativeAcceptedEvent==r.nativeAcceptedEvent&&skill==r.skill&&direction==r.direction;}
+    }
+    interface Handler{
+        Skill skill();
+        Effect execute(Cue cue,Phase phase,int tick);
+        /** Windup abandoned or ambiguous effect: retire private controller, no refund/retry. */
+        void cancel();
+    }
+    static final class Cue{
+        private final Scope scope;private final Request request;private final Handler handler;private final int start,due;
+        private Cue(Scope s,Request r,Handler h,int t){scope=s;request=r;handler=h;start=t;due=t+r.skill.windup;}
+        Scope scope(){return scope;} Request request(){return request;} int start(){return start;} int due(){return due;}
+    }
+    record Stage(State state,Cue cue){}
+    private final Thread worker=Thread.currentThread();private final boolean enabled;
+    private final HashSet<UUID> ids=new HashSet<>();private final IdentityHashMap<Object,Boolean> events=new IdentityHashMap<>();
+    private Cue pending,dispatching;private Phase dispatchPhase;private int dispatchTick=-1,clock=-1;
+    private boolean began,busy,closed;
+    PrivateCombatInputScheduler(boolean enabled){this.enabled=enabled;}
+    private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
+    private boolean current(int t){return enabled&&!closed&&Thread.currentThread()==worker&&t>=0&&t>=clock;}
+    private void release(boolean cancel){var c=pending;pending=null;boolean didBegin=began;began=false;
+        if(cancel&&didBegin&&c!=null)try{c.handler.cancel();}catch(RuntimeException|LinkageError unknown){closed=true;}}
+    private static Stage no(State s){return new Stage(s,null);}
+    private boolean expire(int t){
+        if(pending==null)return false;
+        if(t>(began?pending.due:pending.start)){release(true);return true;}
+        return false;
+    }
+    Stage stage(Scope s,Request r,Handler h,int t){
+        if(!current(t))return no(State.OFF);
+        if(busy)return no(State.BUSY);
+        clock=t;expire(t);
+        if(closed)return no(State.OFF);
+        if(pending!=null){
+            if(!pending.scope.same(s)){release(true);return no(State.STALE);}
+            return no(State.BUSY);
+        }
+        if(r==null||!r.valid(s)||h==null||h.skill()!=r.skill||t>Integer.MAX_VALUE-r.skill.windup)return no(State.INVALID);
+        if(ids.contains(r.id)||events.containsKey(r.nativeAcceptedEvent))return no(State.REPLAY);
+        if(ids.size()>=65536){close();return no(State.OFF);}
+        ids.add(r.id);events.put(r.nativeAcceptedEvent,Boolean.TRUE);
+        pending=new Cue(s,r,h,t);return new Stage(State.STAGED,pending);
+    }
+    State dispatch(Cue cue,Scope s,Request currentRequest,Phase phase,int t){
+        if(!current(t))return State.OFF;if(busy)return State.BUSY;
+        clock=t;
+        if(expire(t))return State.EXPIRED;
+        if(cue==null||pending!=cue||phase==null)return State.REPLAY;
+        if(!cue.scope.same(s)||!cue.request.same(currentRequest)){release(true);return State.STALE;}
+        if(phase==Phase.START){if(began||t!=cue.start)return State.REPLAY;}
+        else{if(!began||cue.request.skill.windup==0)return State.REPLAY;if(t<cue.due)return State.WAIT;if(t!=cue.due){release(true);return State.EXPIRED;}}
+        // Consume exact phase before entering any root-specific native callback.
+        busy=true;dispatching=cue;dispatchPhase=phase;dispatchTick=t;
+        if(phase==Phase.START)began=true;
+        try{
+            var effect=cue.handler.execute(cue,phase,t);
+            if(closed||dispatching!=cue||pending!=cue)return State.UNKNOWN;
+            if(effect==Effect.STARTED&&phase==Phase.START&&cue.request.skill.windup>0)return State.STARTED;
+            if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase==Phase.FINISH||cue.request.skill.windup==0)){
+                release(false);return effect==Effect.APPLIED?State.APPLIED:State.NO_CHANGE;
+            }
+            if(effect==Effect.REFUSED){release(phase==Phase.FINISH);return State.REFUSED;}
+            release(true);closed=true;return State.UNKNOWN;
+        }catch(RuntimeException|LinkageError uncertain){release(true);closed=true;return State.UNKNOWN;}
+        finally{dispatching=null;dispatchPhase=null;dispatchTick=-1;busy=false;}
+    }
+    boolean dispatchWitness(Object exactCue,Skill skill,Phase phase,int tick,Scope current){
+        return Thread.currentThread()==worker&&enabled&&!closed&&busy&&dispatching==exactCue&&dispatching!=null&&dispatching.request.skill==skill
+            &&dispatchPhase==phase&&dispatchTick==tick&&dispatching.scope.same(current);
+    }
+    boolean dispatchEventWitness(Object nativeEvent,Skill skill,Phase phase,int tick,Scope current){
+        return nativeEvent!=null&&Thread.currentThread()==worker&&dispatching!=null&&dispatching.request.nativeAcceptedEvent==nativeEvent
+            &&dispatchWitness(dispatching,skill,phase,tick,current);
+    }
+    boolean invalidate(Cue cue,int t){
+        if(!current(t)||busy||cue==null||pending!=cue)return false;
+        clock=t;release(true);return true;
+    }
+    void advance(int t,Scope current){
+        if(!current(t)||busy)return;clock=t;expire(t);
+        if(pending!=null&&!pending.scope.same(current))release(true);
+    }
+    void close(){if(Thread.currentThread()==worker&&!closed){closed=true;release(true);dispatching=null;dispatchPhase=null;dispatchTick=-1;}}
+}

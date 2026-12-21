@@ -229,3 +229,30 @@ supplied; this adapter cannot authenticate its own deployment. Strict
 pinned Java compile, access-only closed fixture, 102 scratch scope and
 lock assertions using one shared fleet across four sites. No actual
 player, world or native original was observed.
+
+### Explicit challenge expiry and interruption cleanup (OFF)
+
+The accepted native challenge observer formerly depended on its caller
+to remember to close the hunt slot, so an expired/no-longer-valid
+observer could permanently block the next independent control. An
+explicit independently admitted future arm now registers only five
+lifecycle callbacks (world tick, disconnect, matching entity unload,
+matching death, server stop). The source-only C2S challenge seam is
+unchanged; no automatic mount or battle start is added.
+
+Before receiving the exact native success, the same live scope must
+remain current and neither exact participant can enter an unrelated
+battle. After receiving it, the registered exact native battle and
+actual selected roster must still be current, and the one-read window
+expires after the following native callback tick or the earlier
+independent lease expiry. Reading the opaque start proof now always
+retires this challenge's shared slot, even if the final validation
+fails; native callbacks cannot re-arm the retired proof. Close never
+ends, edits or rewards a battle. Native disconnect/death/unload or
+server stop invalidates only the exact observer. Retired controls cannot
+occupy shared slot after a committed writer unwinds.
+
+Strict native compiled reference, 193 lifetime and shared release
+assertions plus 16 existing exact native ingress and unchanged callback
+refusal assertions. No actual C2S challenge, player, battle, terminal
+event, installed Mixin/server, payout or authentication observed.

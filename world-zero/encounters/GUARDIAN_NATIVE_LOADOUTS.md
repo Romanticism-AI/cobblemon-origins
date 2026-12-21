@@ -48,3 +48,66 @@ A weakened specimen, healed-but-statused specimen or item-bearing specimen
 is not comparable to the authored baseline even with the same moves.
 This does not enforce fixed IVs, EVs, Nature, Ability, ownership or live
 battle outcome. The comparator still provides no readiness authorization.
+
+## Closed native PvW start binding proposal
+
+`GuardianProposalStartGate` connects the typed neutral loadout comparator
+to the existing `ReceiptAuthority.ServerView` callback contract. The
+reviewed reservation source must identify the proposed dungeon, exact
+original native entity, Pokémon object, world and enrolled owners; a
+matching species or UUID alone never admits a battle. At the actual
+start callback boundary the adapter would verify same native original
+entity/world/ownerless uncatchable nonclone, exact ordered neutral move
+profile, live dedicated online Overworld and exact original cohort.
+Both capstone minimum two and Reedglass canonical solo scope are
+preserved. Existing room authority remains required.
+
+The in-memory start fence admits at most one native opponent per run,
+prevents concurrent alias reuse, expires with the original binding and
+checks exact original object references on terminal reads. Terminal
+reads intentionally do not demand full HP or a still-loaded defeated
+entity, because fainting may dispose of the entity. The adapter never
+registers native events, chooses a boss, spawns one, edits moves or
+grants any reward. It is not mounted in Fabric or connected to a live
+reservation source.
+
+The existing strict ABI verifier now compiles the typed adapter against
+the pinned native stack and runs nine offline candidate shape/start/
+terminal binding tests, including foreign entity/world/UUID, wrong
+cohort, wrong form, duplicate run, object substitution, and expiry
+denials. No native battle or authenticated client was executed.
+
+## Closed executable battle pattern proposal
+
+`GuardianTactics` adds distinct, deterministic encounter rhythm using
+only the existing nine native move envelopes (no fabricated attacks):
+
+| Dungeon | Signature / ordinary action | Opening posture |
+|---|---|---|
+| Moraine | Powder Snow every third turn / Tackle | none |
+| Iceglass | Powder Snow every third / Astonish | Leer once on turn 2 |
+| Whiteout | Scratch | Leer once on turn 1 |
+| Reedglass | Water Gun | none |
+| Fulgar | Thunder Shock alternating with Tackle | none |
+| Thunderhead | Thunder Shock alternating with Tackle | Leer once on turn 1 |
+| Cinderline | Ember alternating with Tackle | Growl once on turn 2 |
+| Blackglass | Smack Down alternating with Tackle | Tail Whip once on turn 1 |
+| Ashen Crown | Ember alternating with Tackle | Growl once on turn 2 |
+
+At <=35% native HP, a boss alternates the existing signature and basic
+move and skips utility (single-move proposals remain single-move).
+Targets rotate among currently legal living opposing native targets.
+An unavailable/disabled/depleted move is never forced, utility is
+not repeatedly used as a fallback, and an unrecognized move or
+gimmick receives no proposal. The typed candidate requires the exact
+registered PvW battle, original reserved actor/Pokémon and current
+start fence. It constructs an ordinary native `MoveActionResponse`
+candidate only if the pinned native `isValid` agrees. The cue is
+returned beside the proposal, not published or submitted.
+
+The future native battle host still must authorize, schedule and deliver
+the telegraph and consume the response exactly once. The current code
+does neither; it is not an AI registration, live balance result, or
+approval of any of these nine proposed bosses. Strict native ABI
+compilation and nine offline pattern/phase/legal fallback tests run in
+the existing reference verifier.

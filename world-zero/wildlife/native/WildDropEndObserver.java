@@ -62,6 +62,7 @@ public final class WildDropEndObserver {
     private final Host host;
     private final Class<?> ended,battleClass,playerActor,wildActor,entityClass;
     private final Method registeredBattle;
+    private final NativeBattleEndIngress ingress;
     private final SignedPopulationCaptureExclusion exclusion;
     private final Scope scope;
     private final SignedPopulationBoundDefeat bound;
@@ -77,6 +78,8 @@ public final class WildDropEndObserver {
         playerActor = sameSource("battles.actor.PlayerBattleActor",loader,source);
         wildActor = sameSource("battles.actor.PokemonBattleActor",loader,source);
         battleClass=sameSource("api.battles.model.PokemonBattle",loader,source);
+        ingress=new NativeBattleEndIngress(battleClass,sameSource("api.reactive.ObservableSubscription",loader,source),
+                sameSource("api.reactive.SimpleObservable",loader,source));
         entityClass=sameSource("entity.pokemon.PokemonEntity",loader,source);
         registeredBattle=sameSource("battles.BattleRegistry",loader,source).getMethod("getBattle",UUID.class);
     }
@@ -164,7 +167,7 @@ public final class WildDropEndObserver {
     }
 
     private void finish(Object event) {
-        if(closed||inspecting||event==null||event.getClass()!=ended)return;
+        if(closed||inspecting||event==null||event.getClass()!=ended||!ingress.nativeStack())return;
         inspecting=true;
         try{
             Optional<Observation> snapshot;
@@ -206,6 +209,24 @@ public final class WildDropEndObserver {
         try{return Boolean.TRUE.equals(call(original,"isUncatchable"))&&Integer.valueOf(6).equals(call(original,"getLevel"));}
         catch(ReflectiveOperationException incompatible){return false;}
     }
+    static boolean sameTerminalActors(List<?> winners,List<?> losers,Object winner,Object loser){
+        return winners!=null&&losers!=null&&winner!=null&&loser!=null&&winner!=loser&&winners.size()==1&&losers.size()==1
+            &&winners.getFirst()==winner&&losers.getFirst()==loser;
+    }
+    static boolean currentTerminalActors(Object battle,Object winner,Object loser)throws ReflectiveOperationException{
+        return call(battle,"getWinners") instanceof List<?> wins&&call(battle,"getLosers") instanceof List<?> losses
+            &&sameTerminalActors(wins,losses,winner,loser);
+    }
+    private static boolean exactDefeated(Object battle,Object player,Object wild,Object defeated,Object original){
+        try{return currentTerminalActors(battle,player,wild)&&call(wild,"getPokemon")==defeated
+            &&call(defeated,"getOriginalPokemon")==original&&Integer.valueOf(0).equals(call(defeated,"getHealth"))
+            &&call(defeated,"getFaintedAt")!=null;}
+        catch(ReflectiveOperationException incompatible){return false;}
+    }
+    private boolean sameTerminalResult(Object battle,Object exact){
+        try{return NativeBattleEndIngress.exactResult(exact,call(battle,"getEndResult"))&&yes(battle,"getEnded");}
+        catch(ReflectiveOperationException incompatible){return false;}
+    }
     private boolean registeredBattleStillExact(UUID id,Object battle){
         try{return registeredBattle.invoke(null,id)==battle;}
         catch(ReflectiveOperationException incompatible){return false;}
@@ -232,7 +253,7 @@ public final class WildDropEndObserver {
                 || !Boolean.FALSE.equals(call(event,"getWasStopped"))) return Optional.empty();
         Object battle = call(event,"getBattle");
         UUID battleId = uuid(battle,"getBattleId");
-        if (battleId==null||battle.getClass()!=battleClass||!yes(battle,"isPvW")||!yes(battle,"getEnded")
+        if (battleId==null||battle.getClass()!=battleClass||!NativeBattleEndIngress.exactResult(result,call(battle,"getEndResult"))||!yes(battle,"isPvW")||!yes(battle,"getEnded")
                 ||registeredBattle.invoke(null,battleId)!=battle
                 || !(call(battle,"getWinners") instanceof List<?> winners) || winners.size()!=1
                 || !(call(battle,"getLosers") instanceof List<?> losers) || losers.size()!=1) return Optional.empty();
@@ -273,7 +294,8 @@ public final class WildDropEndObserver {
             .filter(b->bound==null?populationNonmatch(entityId,specimen)
                 :b.encounter().equals(bound.claim().encounter())
                  &&signedMatch(entityId,specimen,participant,battleId,canonicalSpecies,playerEntity,entity,battle,original))
-            .filter(b->currentOriginal(entity,original,entityId,specimen)&&registeredBattleStillExact(battleId,battle))
+            .filter(b->currentOriginal(entity,original,entityId,specimen)&&registeredBattleStillExact(battleId,battle)
+                &&sameTerminalResult(battle,result)&&exactDefeated(battle,player,wild,defeated,original))
             .map(b -> new Observation(b.encounter(),battleId,participant,specimen,b.instance(),canonicalSpecies));
     }
 }

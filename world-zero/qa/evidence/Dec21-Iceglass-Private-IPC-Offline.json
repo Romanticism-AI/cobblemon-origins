@@ -1,0 +1,30 @@
+{
+  "authenticatedAdmissionContract": true,
+  "closedUnlessReviewed": true,
+  "inventoryMutation": false,
+  "nativeCodecFixture": true,
+  "nativeMutationPreflightFixture": true,
+  "nativeMutationSourceCompiled": true,
+  "nativeSameFileFixture": true,
+  "privateInheritedPipeFixture": true,
+  "privateWireRoundtrip": true,
+  "realClientObserved": false,
+  "referenceSha256": "0a3d3b19f4d313fa62d6ac9164a90c65b0dae0c2a61f0abbd392d3546c96cf85",
+  "schema": "origins/iceglass-native-read/1",
+  "source": {
+    "IceglassAdmission.java": "31c5bbd00bb57ec64c51c115b6d09a402499515a6aa0978bb2cef451881d1da0",
+    "IceglassAdmissionTest.java": "82f755db03a5d0c814393620dca61f68c436f5ffdf7c687204cfd20a6a445933",
+    "IceglassFabricReceipt.java": "dd9054ea8d2641d91b1fecfabda5ceca95bfc4e479eb874479d0962906f7eb37",
+    "IceglassFabricReceiptTest.java": "4d7b2bb6cb80a8a8b94d16e403db2b719cdc528b111ad7f0a01e0ccace5ea328",
+    "IceglassLocalIpc.java": "2d17e7860cd8232875bd8aaebb2e838f4dec262e8fb9ebb52f40de9a6b2a884b",
+    "IceglassLocalIpcTest.java": "e94a0c36e30fb31641798ef296821c054fc03f682ff10d3eceed17b4735b8735",
+    "IceglassNativeMutation.java": "8a48f01a7846d9f424d6f8c68e377dc814452060618250a55d8de0e51f8bf94f",
+    "IceglassNativeMutationTest.java": "fa3804e50fc0202e39b2b8d3415b7a8865def869353fbc216e399bc9d2ad46b7",
+    "IceglassNativeRead.java": "3b4033a4a5c2015964ee89b88aaf72ad858cb1fe36f5051dce215fdce0d41d0c",
+    "IceglassNativeReadTest.java": "37c39dd1ff6a7b10979fd25c993dc5da597aa8796f6db9115d14196619d29e4a",
+    "IceglassNativeWire.java": "e140cda431767df8cf69c45b822b46494f3397f040ade13c61bc17211a0c5ab0",
+    "IceglassNativeWireTest.java": "962d6660e1db24d0d7bd60eb93c1e2b16b88de5d4b3695295618e148a70ceab1"
+  },
+  "stageMutation": false,
+  "startedMinecraftServer": false
+}

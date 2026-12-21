@@ -12,6 +12,7 @@ class ModelTest(unittest.TestCase):
         s=json.loads((HERE/'source.json').read_text())
         for row in s['studies']:
             model,bb,tex,icon,proof=build(row)
+            self.assertEqual(bb['name'],row['name'])
             self.assertEqual(len(model['elements']),len(bb['elements']))
             self.assertEqual(base64.b64decode(bb['textures'][0]['source'].split(',')[1]),png(tex))
             self.assertEqual({x['uuid'] for x in bb['elements']},{x for g in bb['outliner'] for x in g['children']})

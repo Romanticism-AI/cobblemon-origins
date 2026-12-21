@@ -70,7 +70,7 @@ def stage(cache, jdk, out, port, source=HERE):
         cp = ':'.join(str(p) for p in files(cache) if p.suffix=='.jar' and
                       p.relative_to(cache).parts[0] in ('.fabric', 'libraries', 'mods'))
         subprocess.run([jdk/'bin/javac', '--release','21','-proc:none','-cp',cp,'-d',classes,
-                        source.parent/'WildDropEndObserver.java', source.parent/'PrivateNpcBattleNegative.java',
+                        source.parent/'WildDropEndObserver.java', source.parent/'NativeBattleEndIngress.java', source.parent/'PrivateNpcBattleNegative.java',
                         source.parent/'NpcBattleProgress.java', source.parent/'DeferredNativeNpcChoice.java',
                         source/'PrivateNpcBattleBoot.java',
                         *(source.parent/'signed_population'/f'SignedPopulation{name}.java' for name in

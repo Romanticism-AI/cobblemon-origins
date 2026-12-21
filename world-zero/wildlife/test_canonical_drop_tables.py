@@ -35,6 +35,35 @@ class DropTablesTest(unittest.TestCase):
         with patch.object(c, '_roll', side_effect=lambda key, ident, kind: {'common_shared':74,'rare_signature':5}[kind]):
             self.assertEqual(c._plan(self.win, self.party, self.key)[1], (self.party.drops[0],))
 
+    def test_direct_planner_cannot_roll_unsupported_yields_or_duplicate_categories(self):
+        common,rare=self.party.drops
+        bad=((common,), (common,rare,rare), (common,replace(rare,category='common_shared')),
+             (common,replace(rare,name=common.name.lower())), (common,replace(rare,units=2)),
+             (common,replace(rare,units=True)), (common,replace(rare,chance_percent=True)),
+             (common,replace(rare,chance_percent=100)), (common,replace(rare,chance_percent=75)),
+             (replace(common,category='unknown'),rare))
+        for rows in bad:
+            with self.subTest(rows=rows), patch.object(c,'_roll') as roll, self.assertRaises(ValueError):
+                c._plan(self.win,replace(self.party,drops=rows),self.key)
+            roll.assert_not_called()
+
+    @unittest.skipUnless(os.getenv('ORIGINS_CANONICAL_CATALOG'), 'set exact Stage II catalog path')
+    def test_cross_category_label_collision_rejected_in_parser_fixture(self):
+        import json
+        from hashlib import sha256
+        raw=Path(os.environ['ORIGINS_CANONICAL_CATALOG']).read_bytes()
+        data=json.loads(raw)
+        first=data['batch'][0]['drops'][0]
+        other=data['batch'][1]['drops'][0]
+        # Choose the other category so the previous category-keyed contract
+        # could erroneously accept an identical global label in both.
+        if first['category']==other['category']:
+            other=data['batch'][1]['drops'][1]
+        other['name']=first['name']
+        fixture=json.dumps(data).encode()
+        with patch.object(c,'PINS',{sha256(fixture).hexdigest()}):
+            with self.assertRaises(ValueError):c.compile_tables(fixture)
+
     def test_rejection_sampling_removes_32bit_modulo_tail(self):
         with patch.object(c.hmac, 'digest', side_effect=[b'\xff'*32, b'\0'*30 + b'ab']) as digest:
             self.assertEqual(c._roll(self.key, b'x', 'common_shared'),0)

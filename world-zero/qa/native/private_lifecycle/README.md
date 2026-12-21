@@ -54,3 +54,18 @@ The standalone check_abi.py accepts --server SERVER_INTERMEDIARY,
 --fabric FABRIC_API, --libraries JAR_SEARCH_ROOT, --jdk JAVA21_BIN and
 --archive HOSTED_INNER_ZIP. It only checks pinned bytecode, compiles and runs a
 pure test; it neither registers callbacks nor starts Minecraft.
+
+## Separate current exact build
+
+The earlier historical 865e factory and its archive check still reject
+all other inputs. A new explicit `currentCandidateOnly` factory binds the
+current fresh rehearsal cbe3e092… to 42 exact native regions (7d97418d…),
+the independently rebuilt 18-pack runtime d1be49b9… and the canonical
+packset ca997ac5…. It also requires an independent host to attest the
+same live saved-world, server/run and current tick, loaded pack contents,
+pinned native stack and private scope. That decision is rechecked for
+each callback and admission lookup; loss of custody invalidates the
+lifecycle. Its factory never registers events and only returns typed
+callbacks. The old historical writer is not silently repinned.
+The exact official auth bytecode and new closed factory compile passed
+offline. No authentic current host or login has been observed.

@@ -1,0 +1,168 @@
+{
+  "schema": "origins/iconic-inventory-readability/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F004",
+      "name": "Windfeather Bow",
+      "slug": "windfeather_bow",
+      "manual": {
+        "rows": [
+          "................",
+          ".......ddddd....",
+          "......d5543d....",
+          ".....d543d.5....",
+          "....d543d..5....",
+          "...d543d...5....",
+          "...d543d...5....",
+          "..d543d....5....",
+          "..d676d....5....",
+          "..d676d....5....",
+          "...d543d...5....",
+          "....d543d..5....",
+          ".....d543d.5....",
+          "......d5543d....",
+          ".......ddddd....",
+          "................"
+        ],
+        "palette": {
+          "d": "433c34",
+          "1": "795b3f",
+          "2": "b38b57",
+          "3": "d9bd82",
+          "4": "f5e2aa",
+          "5": "d9dec1",
+          "6": "719c87",
+          "7": "9dbdaa"
+        }
+      },
+      "proof": {
+        "opaque": 82,
+        "components": [
+          82
+        ],
+        "bbox": [
+          2,
+          1,
+          12,
+          15
+        ],
+        "sha256": "48463953e4fb19d79632e1f89a9f804ff25021a52af81cb84a48db7dda34bc28"
+      },
+      "reason": "Warm pale recurved wooden limbs with broad central green wrap, one straight string. Larger wood silhouette than prior thin 32px projection; not identical to Nightwatch Bow."
+    },
+    {
+      "family": "F006",
+      "name": "Twin Incisors",
+      "slug": "twin_incisors",
+      "manual": {
+        "rows": [
+          "................",
+          "..d.........d...",
+          "..d5d......d5d..",
+          "..d54d....d54d..",
+          "...d54d..d543d..",
+          "...d543d.d543d..",
+          "....d543d.d543d.",
+          "....d432d.d432d.",
+          "....d432d.d432d.",
+          "...d432d.d432d..",
+          "..d321d..d321d..",
+          "..d321d..d321d..",
+          "..d11d...d11d...",
+          "...ddd....ddd...",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "462f42",
+          "1": "764757",
+          "2": "a97a70",
+          "3": "d1ad96",
+          "4": "ead7b8",
+          "5": "fff0d2",
+          "6": "725342"
+        }
+      },
+      "proof": {
+        "opaque": 109,
+        "components": [
+          54,
+          55
+        ],
+        "bbox": [
+          2,
+          1,
+          15,
+          14
+        ],
+        "sha256": "db1969ffb3ece1d7492bf2af8d7c81990e9ecd7d2b7e58f23eab91f940ba6e80"
+      },
+      "reason": "Pair of curved ivory tooth blades with distinct dark sockets and two separate grip tails. Prior had extremely thin V at native scale. Separation may still be weak."
+    },
+    {
+      "family": "F009",
+      "name": "Twinfin Glaive",
+      "slug": "twinfin_glaive",
+      "manual": {
+        "rows": [
+          "................",
+          ".......ddd..ddd.",
+          "......d554dd54d.",
+          "......d554dd54d.",
+          "......d554dd54d.",
+          ".....d543dd43d..",
+          "......d43343d...",
+          "......d43342d...",
+          "......d6226d....",
+          "......d61d......",
+          ".....d61d.......",
+          "....d61d........",
+          "...d61d.........",
+          "..d61d..........",
+          ".ddd............",
+          "................"
+        ],
+        "palette": {
+          "d": "314b51",
+          "1": "547c81",
+          "2": "82aeb0",
+          "3": "b8d4cb",
+          "4": "d0e6de",
+          "5": "f5eee0",
+          "6": "8d694b",
+          "7": "c39a68"
+        }
+      },
+      "proof": {
+        "opaque": 85,
+        "components": [
+          85
+        ],
+        "bbox": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "sha256": "fcd50311cdf0d28d5a8e85fefb9ea67e741662c0f03795dfb3e924ada59ff265"
+      },
+      "reason": "Two broadened cool steel fins secured to single joint; clear long brown shaft. Prior retained thin fork silhouette; new must read glaive family, not ornate fork."
+    }
+  ],
+  "retainedExisting": [
+    {
+      "family": "F001",
+      "name": "Stonefist Gauntlets",
+      "study": "stonefist_gauntlets_thumb",
+      "reason": "Existing literal asymmetric native thumb and cuff clearly read glove rather than group of rocks; prefer from same art source, pair still a conscious ambiguity."
+    },
+    {
+      "family": "F002",
+      "name": "Lullaby Microphone",
+      "study": "lullaby_microphone_frontal_mesh",
+      "reason": "Existing frontal microphone capsule and cross grille with vertical plum grip reads microphone at true 16, unlike yoke dominating 32\u219216. The 32px authored yoke remains useful at 32."
+    }
+  ]
+}

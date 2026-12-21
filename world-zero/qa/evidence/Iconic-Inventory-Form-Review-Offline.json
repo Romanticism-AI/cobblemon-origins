@@ -1,0 +1,80 @@
+{
+  "schema": "origins/iconic-inventory-form-review/1",
+  "reviewOnly": true,
+  "priorPackReplaced": false,
+  "nativeClientObserved": false,
+  "items": [
+    {
+      "family": "F004",
+      "name": "Windfeather Bow",
+      "scope": "new manually keyed 16",
+      "reason": "Warm pale recurved wooden limbs with broad central green wrap, one straight string. Larger wood silhouette than prior thin 32px projection; not identical to Nightwatch Bow.",
+      "priorRGBA": "01a9845c50ecdc04f105412b47da341d2fdc5ea25e5dbf340ee9d95287abeffa",
+      "candidateRGBA": "48463953e4fb19d79632e1f89a9f804ff25021a52af81cb84a48db7dda34bc28",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F006",
+      "name": "Twin Incisors",
+      "scope": "new manually keyed 16",
+      "reason": "Pair of curved ivory tooth blades with distinct dark sockets and two separate grip tails. Prior had extremely thin V at native scale. Separation may still be weak.",
+      "priorRGBA": "5602104748e5b5a144c2618edb2976bb685d8e8a9273855a2c05ddf90482c183",
+      "candidateRGBA": "db1969ffb3ece1d7492bf2af8d7c81990e9ecd7d2b7e58f23eab91f940ba6e80",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F009",
+      "name": "Twinfin Glaive",
+      "scope": "new manually keyed 16",
+      "reason": "Two broadened cool steel fins secured to single joint; clear long brown shaft. Prior retained thin fork silhouette; new must read glaive family, not ornate fork.",
+      "priorRGBA": "c95376f73d5c487bd973c3e37a898fe505919ba932eb89251ac87b9fa1357a7d",
+      "candidateRGBA": "fcd50311cdf0d28d5a8e85fefb9ea67e741662c0f03795dfb3e924ada59ff265",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F001",
+      "name": "Stonefist Gauntlets",
+      "scope": "exact retained prior literal native16 study",
+      "reason": "Existing literal asymmetric native thumb and cuff clearly read glove rather than group of rocks; prefer from same art source, pair still a conscious ambiguity.",
+      "priorRGBA": "50e345fac266c89ccc32d2c3b33422ec2d53d8b4092473a18baa3c7b3e72e068",
+      "candidateRGBA": "0a70639096c49f96490990794d24d5c92ac8e2f817df222aba0c02ca36f7956b",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F002",
+      "name": "Lullaby Microphone",
+      "scope": "exact retained prior literal native16 study",
+      "reason": "Existing frontal microphone capsule and cross grille with vertical plum grip reads microphone at true 16, unlike yoke dominating 32\u219216. The 32px authored yoke remains useful at 32.",
+      "priorRGBA": "3c9a54dfd2b7f4074904bbaed936b9b099c1e6cd4cab29184eec53676d411d78",
+      "candidateRGBA": "af3f6adc441f22b0bb4a171fc38f2c87661e96f079fc372bcfc7d2e730d2e271",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true,
+      "mountAuthorized": false
+    }
+  ],
+  "stockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "privateComparisonSHA256": "e95d8a9b21d2afa36e5f759f4a096ff6fd9746578996ee46546ce7361896ef4d"
+}

@@ -28,6 +28,11 @@ final class L6NativeReturn {
             "4fbfebe8fa75cf8df6319f8632ade6673d6f60bc6e4956090d04b5c26876029a",
             "53ee2fb251c29a3e66b4646288777c667cecab1778e277ed32e1dda4101c205f",
             "bc4313e59afcca39f144a9523f58fb0af18e209fa2cfa1e362b5390105cc7858"),
+        // The existing exact canonical Reedglass native debrief is solo;
+        // these same reviewed sources support an independent closed observer.
+        L6ReturnEvidence.Site.REEDGLASS,List.of(
+            "f84913de5014ad7353e5ac52df0128f4145d3215f817902438584b444d8a3abf",
+            "6abdbc57c1f85cb05fb67781926e1d405f042b91f54b2161c4a8d3d16357df34"),
         L6ReturnEvidence.Site.CINDERLINE,List.of(
             "466db0dc52ab3bdd6c97005944033a2e9f5d94990d62ea301abc12fb3130b792",
             "5482f1b6e34b3b245aa9a4005da1dd748ed697c891db950323504e3a55c58c49"),

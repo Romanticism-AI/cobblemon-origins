@@ -1,0 +1,77 @@
+package origins.partybond.root;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
+import net.minecraft.class_3244;
+import net.minecraft.server.MinecraftServer;
+import origins.qa.lifecycle.CombatLifecycleEvidence;
+
+/** Actual typed bridge from current private QA lifecycle callbacks to combat admission. OFF, never registers a listener. */
+public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecycleEvidence.Observer,PrivateNativeAuthenticatedAdmission.LifecycleAuthority {
+    public interface LifeTransitionAuthority{
+        /** Future independently attested genuine Fabric respawn/world transition, not a synthetic callback. */
+        boolean respawned(MinecraftServer s,class_3222 oldPlayer,class_3222 newPlayer,Object witness,int tick);
+        boolean changedWorld(MinecraftServer s,class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object witness,int tick);
+    }
+    private final MinecraftServer server;private final LifeTransitionAuthority transitions;
+    private final PrivateNativeAuthenticatedAdmission admission;private CombatLifecycleEvidence evidence;private boolean retired;
+    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions){
+        server=s;this.transitions=transitions;admission=PrivateNativeAuthenticatedAdmission.candidateOnly(s!=null,s,this);
+    }
+    public static CurrentLifecycleCombatAdmissionBridge candidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
+        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null);
+        if(server==null||!server.method_18854())throw new IllegalArgumentException("exact private current lifecycle scope");
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions);
+    }
+    /** Bind once to the exact CurrentCombatCallbacks.evidence returned by the reviewed current factory, before any callback.
+     * This is composition of unregistered candidates, not an event-registration API. */
+    public boolean bindEvidence(CombatLifecycleEvidence proof){
+        if(server==null||retired||!server.method_18854()||proof==null||!proof.isCurrentFactory()||!proof.boundTo(server)||evidence!=null)return false;
+        evidence=proof;return true;
+    }
+    private boolean live(MinecraftServer s,int t){return server!=null&&!retired&&s==server&&server.method_18854()&&server.method_3780()==t&&evidence!=null;}
+    @Override public void joined(CombatLifecycleEvidence source,MinecraftServer s,class_3244 handler,Object witness,int tick){
+        if(!live(s,tick)||source!=evidence||!source.verifyJoin(s,handler,witness,tick))return;
+        admission.joined(handler,witness,tick);
+    }
+    @Override public void disconnected(CombatLifecycleEvidence source,MinecraftServer s,class_3244 handler,Object witness,int tick){
+        if(!live(s,tick)||source!=evidence||!source.verifyDisconnect(s,handler,witness,tick))return;
+        admission.disconnected(handler,witness,tick);
+    }
+    @Override public boolean joined(MinecraftServer s,class_3244 handler,Object witness,int t){
+        return live(s,t)&&evidence.verifyJoin(s,handler,witness,t);
+    }
+    @Override public boolean disconnected(MinecraftServer s,class_3244 handler,Object witness,int t){
+        return live(s,t)&&evidence.verifyDisconnect(s,handler,witness,t);
+    }
+    @Override public boolean stillAdmitted(MinecraftServer s,class_3218 w,class_3222 p,class_3244 handler,int t){
+        return live(s,t)&&evidence.current(s,w,p,handler,t);
+    }
+    @Override public boolean respawned(MinecraftServer s,class_3222 oldPlayer,class_3222 newPlayer,Object witness,int t){
+        return live(s,t)&&transitions!=null&&newPlayer!=null&&newPlayer.method_37908() instanceof class_3218 w
+            &&transitions.respawned(s,oldPlayer,newPlayer,witness,t)&&evidence.current(s,w,newPlayer,newPlayer.field_13987,t);
+    }
+    @Override public boolean changedWorld(MinecraftServer s,class_3222 p,class_3218 oldWorld,class_3218 newWorld,Object witness,int t){
+        return live(s,t)&&transitions!=null&&p!=null&&transitions.changedWorld(s,p,oldWorld,newWorld,witness,t)
+            &&evidence.current(s,newWorld,p,p.field_13987,t);
+    }
+    PrivateAuthenticatedSessionLedger.Session verifiedRespawn(class_3222 oldPlayer,class_3222 newPlayer,class_3218 oldWorld,Object proof,int tick){
+        return live(server,tick)?admission.respawned(oldPlayer,newPlayer,oldWorld,proof,tick):null;
+    }
+    PrivateAuthenticatedSessionLedger.Session verifiedWorldChange(class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object proof,int tick){
+        return live(server,tick)?admission.changedWorld(player,oldWorld,newWorld,proof,tick):null;
+    }
+    NativeRootBondEligibility.PrivateAdmission admission(){return admission;}
+    /** Native input gate uses the very same callback-backed admission; native party/root proof is reread inside the gate. */
+    PrivateNativeCombatInputGate inputGate(boolean on,class_3218 w,class_3222 p,PrivateNativeCombatInputGate.Authority authority,Path roots)throws IOException{
+        if(!on)return PrivateNativeCombatInputGate.candidateOnly(false,null,null,null,null,null,null);
+        if(server==null||retired||evidence==null||!server.method_18854())throw new IOException("current lifecycle evidence not bound");
+        return PrivateNativeCombatInputGate.candidateOnly(true,server,w,p,admission,authority,roots);
+    }
+    boolean claimGate(class_3218 w,class_3222 p,Object session,Object gate,int tick){return live(server,tick)&&admission.claimGate(w,p,session,gate,tick);}
+    boolean exclusiveGate(class_3218 w,class_3222 p,Object session,Object gate,int tick){return live(server,tick)&&admission.exclusiveGate(w,p,session,gate,tick);}
+    boolean tickAuth(int tick){return live(server,tick)&&admission.tickAuth(tick);}
+    void close(){if(server!=null&&server.method_18854()){retired=true;admission.close();evidence=null;}}
+}

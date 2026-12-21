@@ -39,3 +39,12 @@ and exact Pokémon object, an unstored still-ownerless original and
 the already reviewed authenticated reservation. No signed wildlife
 entity creates a defeat, loss penalty, or paid record under either
 proof path. No loss issuer or event registration is added.
+
+The same pinned nearest native end ingress and exact recorded terminal
+enum are now required before accepting a loss candidate. A nested
+or externally emitted event-shaped object cannot borrow an outer
+callback. The same registered actual winner/loser objects and living
+wild original are rechecked after host lookup. The candidate has only
+one exact next-tick confirmation attempt: a failed attempt cannot be
+retried within that tick until the desired state appears. This remains
+a read-only loss observation, not proof of inventory or spawn renewal.

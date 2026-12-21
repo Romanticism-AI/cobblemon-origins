@@ -67,3 +67,25 @@ consumed marker. Once subscription itself begins, failure remains spent
 and fail-closed. Reentrant host inspection, closed or revoked scope
 cannot issue a stale computed snapshot. The host still sees actual
 delivery failures, never a synthetic retry or ordinary drop fallthrough.
+
+### Genuine native terminal ingress (OFF)
+
+A Java event-shaped object or public event-bus re-emission is not a
+native battle end. Both retained wild observers now resolve the exact
+ObservableSubscription, SimpleObservable and PokemonBattle class
+objects from the very same hashed release as their event classes.
+The nearest callback stack must be the pinned adjacent
+ObservableSubscription.handle(Object) -> SimpleObservable.emit(Object[])
+-> PokemonBattle.end() path. A nested or reposted event cannot borrow
+an outer native end frame. The event's result enum must be identical
+to the native battle's recorded endResult at both sides of the
+independent host lookup; the actual registered victor/loser objects,
+fainted original and native object identity are rechecked before
+an observation is emitted.
+
+Pinned release bytecode confirms the real end result is recorded before
+BATTLE_ENDED is emitted, and the exact native registry closes afterward.
+48 pure controls and actual inert released Observable dispatch/refusal
+fixtures do not construct a native battle or pretend to be its event.
+Existing private negative build remains dependency-light. No positive
+battle, payout, capture or activation is certified.

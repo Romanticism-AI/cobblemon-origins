@@ -73,6 +73,7 @@ final class NativeRaltsWard {
         }catch(RuntimeException|LinkageError denied){revoke();return off();}
         finally{cast=null;view=null;working=false;}
     }
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!stopped&&server==s&&world==w&&priest==p;}
     void revoke(){if(server!=null&&server.method_18854()){stopped=true;policy.revoke();lastAim=null;due=-1;}}
     private static boolean same(Scope a,Scope b){
         return a!=null&&b!=null&&a.equals(b)&&a.casterSession!=null&&a.casterSession==b.casterSession&&a.life!=null&&a.life==b.life

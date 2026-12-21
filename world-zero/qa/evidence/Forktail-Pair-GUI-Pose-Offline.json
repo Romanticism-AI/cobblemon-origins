@@ -1,0 +1,182 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "sourcePins": {
+    "export_review.py": "8dc7b02f981dfb4386c622cb04a1d233793df90c9c86f15ccdd075804b962690",
+    "manual_source.json": "573d27b166f57341b03588a6726f0afb3c507fd1c3819aead6e0887ebeb08123"
+  },
+  "target": "V2 pair only; V3 and individual hand variants unchanged",
+  "displayChanges": [
+    "gui.translation[1] -0.9 \u2192 0.8"
+  ],
+  "previousTitleCorrectionApplied": true,
+  "allOtherFieldsUnchanged": true,
+  "priorJavaSHA256": "66abf2b91e900cade3fdaf3209ef4e6230fe816c10cb34ffd3efe11a6dda21a2",
+  "correctedJavaSHA256": "2fde9df23b31574e8f143c0b29cd00766bf2f7a2bb591f8601c7e97207da6c00",
+  "priorProjection": [
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "xyBounds": [
+        3.264130996346383,
+        -0.0768572768861926,
+        12.576288411812111,
+        12.210289874491092
+      ]
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "xyBounds": [
+        3.2649238088668966,
+        -0.07812106567106092,
+        12.577115074410617,
+        12.211557442377007
+      ]
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "xyBounds": [
+        3.2918970952802953,
+        -0.031075509456027106,
+        12.603486007764204,
+        12.251846904412908
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "xyBounds": [
+        3.2911896374560614,
+        -0.029975039239676704,
+        12.603491212811022,
+        12.252771245769374
+      ]
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "xyBounds": [
+        3.264264405212522,
+        -0.0771083818950622,
+        12.577156655867071,
+        12.212441996159635
+      ]
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "xyBounds": [
+        3.2920528179712854,
+        -0.031298848015365976,
+        12.604327497998554,
+        12.253992855759332
+      ]
+    }
+  ],
+  "correctedProjection": [
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "xyBounds": [
+        3.264130996346383,
+        1.6231427231138076,
+        12.576288411812111,
+        13.910289874491092
+      ]
+    },
+    {
+      "order": [
+        0,
+        2,
+        1
+      ],
+      "xyBounds": [
+        3.2649238088668966,
+        1.6218789343289393,
+        12.577115074410617,
+        13.911557442377006
+      ]
+    },
+    {
+      "order": [
+        1,
+        0,
+        2
+      ],
+      "xyBounds": [
+        3.2918970952802953,
+        1.6689244905439722,
+        12.603486007764204,
+        13.951846904412909
+      ]
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "xyBounds": [
+        3.2911896374560614,
+        1.6700249607603226,
+        12.603491212811022,
+        13.952771245769375
+      ]
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "xyBounds": [
+        3.264264405212522,
+        1.622891618104937,
+        12.577156655867071,
+        13.912441996159636
+      ]
+    },
+    {
+      "order": [
+        2,
+        1,
+        0
+      ],
+      "xyBounds": [
+        3.2920528179712854,
+        1.6687011519846333,
+        12.604327497998554,
+        13.953992855759333
+      ]
+    }
+  ],
+  "projectionScope": "Orthographic mathematical bound across all six possible display rotation axis orders; not native Minecraft framebuffer.",
+  "textureSHA256": {
+    "assets/origins_forktail_knives_review_v2/textures/item/forktail_knives_atlas.png": "05330014918a117d3aca41ca61c33ad067da4bba518044197d0d3ee9a71780f8",
+    "assets/origins_forktail_knives_review_v2/textures/item/forktail_knives_inventory.png": "58905dc81b9a85dc4dbf2bb52ac448ab5f09eadb99597de472ab001ec38fdff2"
+  }
+}

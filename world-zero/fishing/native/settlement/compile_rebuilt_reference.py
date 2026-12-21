@@ -427,13 +427,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
-                        'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
+                        'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','NativeBattleEndIngress.java','NativeBattleEndIngressTest.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
                         'SignedBergmiteEntitlementReceiptTest.java','SignedBergmiteReceiptSpool.java','SignedBergmiteReceiptSpoolTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'capstone_contacts').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
             sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java')]
+            sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'root_policy'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'native_damage').glob('*.java'))
@@ -681,6 +683,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'ashfordEkansMounted':False,'ashfordEkansNativeStatusObserved':False,
                 'ashfordEkansTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.ashford.ekans.EkansCoilWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'ashfordEkansHabitatTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.ashford.ekans.EkansCoilHabitatTest'],cwd=root,text=True,timeout=20).strip(),
                 'ashfordEkansClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.ashford.ekans.AshfordNativeEkansCoilClosedTest'],cwd=root,text=True,timeout=20).strip()})
 
@@ -888,13 +892,23 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 if token not in capture_observer:raise ValueError('Incomplete capture proof exclusion: '+token)
             battle_dump=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.api.battles.model.PokemonBattle'],text=True,timeout=25)
-            if not (0<=battle_dump.find('CobblemonEvents.BATTLE_ENDED:')<battle_dump.find('BattleRegistry.closeBattle:')):
+            end_body=battle_dump.split('public final void end();',1)[1]
+            if not (0<=end_body.find('Field endResult:')<end_body.find('CobblemonEvents.BATTLE_ENDED:')
+                    <end_body.find('EventObservable.emit:')<end_body.find('BattleRegistry.closeBattle:')):
                 raise ValueError('Pinned BATTLE_ENDED no longer observes a registered battle')
+            emission=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-s',
+                '-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.api.reactive.SimpleObservable'],text=True,timeout=20)
+            subscriber=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-s',
+                '-classpath',str(paths['cobblemon']),'com.cobblemon.mod.common.api.reactive.ObservableSubscription'],text=True,timeout=20)
+            if ('ObservableSubscription.handle:' not in emission or 'descriptor: ([Ljava/lang/Object;)V' not in emission
+                    or 'public final void handle(T);' not in subscriber or 'descriptor: (Ljava/lang/Object;)V' not in subscriber):
+                raise ValueError('Pinned native end ingress callback ABI changed')
             for fixture,authority in (('WildDropEndObserver','Host.current:'),('RetainedWildLossObservation','Host.resolve:')):
                 verifier=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                     '-classpath',str(out),'origins.nativeproof.'+fixture],text=True,timeout=20)
                 if not all(t in verifier for t in ('populationNonmatch:',authority,'SignedPopulationDefeatEligibility.bothNativeAliasesAbsent:',
-                                             'getOriginalPokemon','getPokemon','getBattle','getEnded','approvedDefeatScope:')):
+                                             'getOriginalPokemon','getPokemon','getBattle','getEnded','approvedDefeatScope:',
+                                             'NativeBattleEndIngress.nativeStack:','NativeBattleEndIngress.exactResult:','getEndResult')):
                     raise ValueError('Incomplete native defeat eligibility: '+fixture)
             signed_win=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(out),'origins.nativeproof.WildDropEndObserver'],text=True,timeout=20)
@@ -999,9 +1013,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             for token in ('IcewashChallengeIngress.nativeStack','BattleRegistry.getBattle','getBattleByParticipatingPlayer',
                           'getOriginalPokemon','IcewashBoundSpecimen.matches','getSelectedPokemonId','getTargetedEntityId'):
                 if token not in start_observer:raise ValueError('Icewash exact native race or scope witness missing '+token)
-            if any(token in start_observer for token in ('BattleBuilder.pve','startBattle','executeCommand',
-                'Event.register:','method_5643','giveItem','getWinners','setBattleId')):
-                raise ValueError('Icewash challenge observer must not start battle, install callbacks, grant or damage')
+            for token in ('END_WORLD_TICK','DISCONNECT','ENTITY_UNLOAD','AFTER_DEATH','SERVER_STOPPING',
+                          'IcewashChallengeLifetime.mayWait','HuntControlSlots.finishRelease','IcewashNaturalChallenge.close'):
+                if token not in start_observer:raise ValueError('Missing bounded explicit Icewash challenge lifecycle '+token)
+            lifecycle_registrations=[line for line in start_observer.splitlines() if 'invoke' in line and 'Event.register:' in line]
+            if len(lifecycle_registrations)!=5 or any(token in start_observer for token in ('BattleBuilder.pve','startBattle',
+                'executeCommand','onInitialize','ServerPlayConnectionEvents.JOIN','method_5643','giveItem','getWinners','setBattleId')):
+                raise ValueError('Icewash challenge observer must only install explicit expiry callbacks, not start battle, grant or damage')
             icewash_config={'required':True,'minVersion':'0.8.7','package':'origins.population.signed.mixin',
                 'compatibilityLevel':'JAVA_21','mixins':['IcewashChallengeSuccessMixin'],'injectors':{'defaultRequire':1}}
             (root/'origins.icewash-challenge.offline-test.mixins.json').write_text(json.dumps(icewash_config))
@@ -1025,6 +1043,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'icewashNativeChallengeObserved':False,'icewashNativeChallengeMounted':False,
                 'icewashNaturalChallengeTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.IcewashNaturalChallengeTest'],cwd=root,text=True,timeout=15).strip(),
+                'icewashChallengeLifetimeTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.population.signed.IcewashChallengeLifetimeTest'],cwd=root,text=True,timeout=15).strip(),
                 'typedHangingwaterHoothootCallSha256':sha((out/'origins/hangingwater/hoothoot/HangingwaterNativeHoothootCall.class').read_bytes()),
                 'hangingwaterHoothootNativeSoundObserved':False,
                 'hangingwaterHoothootReceiverTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
@@ -1062,6 +1082,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'origins.nativeproof.RetainedWildLossObservationTest'],cwd=root,text=True,timeout=20).strip(),
                 'signedDefeatNativeEventsObserved':False,
                 'typedSignedDefeatEligibilitySha256':sha((out/'origins/population/signed/SignedPopulationDefeatEligibility.class').read_bytes()),
+                'nativeBattleEndIngressTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                'origins.nativeproof.NativeBattleEndIngressTest'],cwd=root,text=True,timeout=20).strip(),
+                'nativeBattleEndIngressSha256':sha((out/'origins/nativeproof/NativeBattleEndIngress.class').read_bytes()),
                 'nativeWildDropEndObserverSha256':sha((out/'origins/nativeproof/WildDropEndObserver.class').read_bytes()),
                 'nativeRetainedWildLossObserverSha256':sha((out/'origins/nativeproof/RetainedWildLossObservation.class').read_bytes()),
                 'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
@@ -1104,6 +1127,19 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'l6ReturnFixture':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                   'origins.nativeproof.l6return.L6ReturnEvidenceTest'],cwd=root,text=True,timeout=25).strip(),
                 'l6NativeVictoryObserved':False,'l6AuthenticatedReturnObserved':False}
+        capstone_contacts={}
+        if include_root_bond:
+            native='origins.nativeproof.capstonecontacts.CapstoneContactAction'
+            obs=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),native],text=True,timeout=20)
+            for token in ('method_8510','method_24828','method_5745','exactGeometry','reviewedCandidateOnly'):
+                if token not in obs:raise ValueError('Missing typed proposed capstone contact boundary: '+token)
+            if any(x in obs for x in ('onInitialize','Event.register','giveItem','executeCommand')):
+                raise ValueError('Proposed capstone contact must not auto-register or write rewards')
+            capstone_contacts={'typedCapstoneContactSha256':sha((out/'origins/nativeproof/capstonecontacts/CapstoneContactAction.class').read_bytes()),
+                'capstoneContactFixture':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.nativeproof.capstonecontacts.CapstoneContactWitnessTest'],cwd=root,text=True,timeout=25).strip(),
+                'capstoneContactApproval':False,'capstoneContactNativeObservation':False}
         blink={}
         hunter={}
         warrior_transform={}
@@ -1291,7 +1327,17 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['privateMitigationArbiterOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateMitigationArbiterTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateNativeMitigationCoordinatorClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeMitigationCoordinatorTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['privateMitigationCoordinatorMounted']=False
-        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**warrior_transform,
+            warrior_transform['privateCombatInputSchedulerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateCombatInputSchedulerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateNativeCombatInputGateClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeCombatInputGateTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateNativeCombatInputGateMounted']=False
+            warrior_transform['privateAuthenticatedSessionLedgerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateAuthenticatedSessionLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateNativeAuthenticatedAdmissionClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeAuthenticatedAdmissionTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateNativeLifecycleMounted']=False
+            warrior_transform['currentLifecycleCombatBridgeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CurrentLifecycleCombatAdmissionBridgeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['currentLifecycleCombatCallbackRegistered']=False
+        return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
             'closedFactoryTest':fact,'typedCompile':True,'historicalRuntimePinChanged':False,'minecraftLaunched':False,'modActivated':False}

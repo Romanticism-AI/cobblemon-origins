@@ -1,0 +1,276 @@
+{
+  "schema": "origins/profession-readability-v2/1",
+  "unbound": true,
+  "studies": [
+    {
+      "study": "stormfern_wrap",
+      "manual": {
+        "name": "Stormfern Wrap",
+        "rows": [
+          "................",
+          "........ddddd...",
+          "......dd5544dd..",
+          "....dd5544432d..",
+          "..dd54444332d...",
+          ".d5544436332d...",
+          ".d5544436632d...",
+          ".d5544366331d...",
+          ".d5443663321d...",
+          "..d443633221d...",
+          "...d3333221dd...",
+          "....d22211dd....",
+          ".....ddddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "384539",
+          "1": "64745b",
+          "2": "909b75",
+          "3": "b6b995",
+          "4": "d8d5b4",
+          "5": "f5ebcf",
+          "6": "8b6b49",
+          "7": "c69d73"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 116,
+          "bbox": [
+            1,
+            1,
+            14,
+            13
+          ],
+          "sha256": "a9f278afbeda3c370879b34ced4ac0ab2f022adfb17989acb95995c14ce1e35c"
+        }
+      },
+      "readability": "Longer cream cloth wound into one diagonal roll, contrasting green wrapping line around center; compact but may still read bundle."
+    },
+    {
+      "study": "reedlock_poultice",
+      "manual": {
+        "name": "Reedlock Poultice",
+        "rows": [
+          "................",
+          ".....ddddddddd..",
+          "...dd55554443d..",
+          "..d5554433332d..",
+          ".d5544334422dd..",
+          ".d55443367732d..",
+          ".d55443677732d..",
+          "..d5444366632d..",
+          "..d4334433321d..",
+          "..d4333332211d..",
+          "...d333222211d..",
+          "....ddddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4b4737",
+          "1": "8a7956",
+          "2": "b8a374",
+          "3": "d5c39a",
+          "4": "ebdcb6",
+          "5": "fff2cf",
+          "6": "628455",
+          "7": "8fb56e"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 127,
+          "bbox": [
+            1,
+            1,
+            14,
+            12
+          ],
+          "sha256": "fa01a756e1e25e57ab06346458e3a17c5328b94b33f6eb0b55b0d507e8ed9ecb"
+        }
+      },
+      "readability": "Squared flat folded herbal compress, visible green paste on top linen surface and dark edge seam rather than a round pouch."
+    },
+    {
+      "study": "frostiron_brace",
+      "manual": {
+        "name": "Frostiron Brace",
+        "rows": [
+          "................",
+          "..dddddd........",
+          "..d54432d.......",
+          "..d43322d.......",
+          "..d43622d.......",
+          "..d43321d.......",
+          "..d43321d.......",
+          "..d43321dddddd..",
+          "..d43321444432d.",
+          "..d43321444332d.",
+          "..d33321436322d.",
+          "..d33211133221d.",
+          "...ddddddddddd..",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "293944",
+          "1": "4a6574",
+          "2": "7795a2",
+          "3": "a8c0c7",
+          "4": "d6e5e4",
+          "5": "f5f5e9",
+          "6": "243540"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 116,
+          "bbox": [
+            2,
+            1,
+            15,
+            13
+          ],
+          "sha256": "accbfa6c73a6acff127c9c208622a0131fc16bbfeac5386c5346a5b4baea1056"
+        }
+      },
+      "readability": "Rigid right-angle blue-gray bracket with clear two dark recessed rivet holes and thick flat faces; no hook-like curve."
+    },
+    {
+      "study": "cistern_fitting",
+      "manual": {
+        "name": "Cistern Fitting",
+        "rows": [
+          "................",
+          "........ddddd...",
+          ".......d5554dd..",
+          ".......d566543d.",
+          ".......d566543d.",
+          ".......d544432d.",
+          ".......d43332d..",
+          ".......d4332d...",
+          "......dd332dd...",
+          ".....d443221d...",
+          "....d443321d....",
+          "..dd554432d.....",
+          ".d56654432d.....",
+          ".d5665432dd.....",
+          "..ddddddd.......",
+          "................"
+        ],
+        "palette": {
+          "d": "47322e",
+          "1": "8f5a41",
+          "2": "c38359",
+          "3": "e6a879",
+          "4": "f2c894",
+          "5": "fce5b5",
+          "6": "414b48",
+          "7": "8fa79a"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 108,
+          "bbox": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "sha256": "fba8e69e4a433015bb238269b64ebe130296edfc3e769887fe1c1351d5886642"
+        }
+      },
+      "readability": "Heavy elbow fitting with two unmistakable rimmed dark bores and wide curved copper wall. Keep distinct from ingot and rivet."
+    }
+  ],
+  "retainedBetterSources": [
+    {
+      "name": "Stillwing Repair Kit",
+      "key": "stillwing_repair_kit",
+      "study": "stillwing_repair_kit_box_spanner",
+      "reason": "Previously-authored caddy and spanner silhouette clearly reads tool repair, unlike original tan clump."
+    },
+    {
+      "name": "Stormkeeper Shears",
+      "key": "stormkeeper_shears",
+      "study": "stormkeeper_shears",
+      "reason": "Previously-authored native shears with two handles and open metal blades reads actual hand tool more clearly than early irregular fork."
+    }
+  ],
+  "largeOptional": {
+    "study": "cistern_fitting_hand32",
+    "manual": {
+      "name": "Cistern Fitting",
+      "rows": [
+        "................................",
+        ".................dddddddd.......",
+        "................d5555444dd......",
+        "...............d556666544d......",
+        "...............d566666654d......",
+        "...............d566666654d......",
+        "...............d556666544d......",
+        "...............d555544443d......",
+        "................d54444332d......",
+        ".................d4433332d......",
+        ".................d4433332d......",
+        ".................d4433332d......",
+        ".................d4433332d......",
+        ".................d4433321d......",
+        "................d54433321d......",
+        "...............d544333321d......",
+        "..............d544333322d.......",
+        ".............d544433322d........",
+        "............d554443332d.........",
+        ".........ddd555443322d..........",
+        ".......dd55554443322d...........",
+        ".....dd555544433321d............",
+        "...dd555544433322d..............",
+        "..d55666654433221d..............",
+        ".d56666665433221d...............",
+        ".d56666665433211d...............",
+        "..d5566665443321dd..............",
+        "...d55554443321dd...............",
+        "....d444333221ddd...............",
+        ".....ddddddddddd................",
+        "................................",
+        "................................"
+      ],
+      "palette": {
+        "d": "47322e",
+        "1": "8f5a41",
+        "2": "c38359",
+        "3": "e6a879",
+        "4": "f2c894",
+        "5": "fce5b5",
+        "6": "414b48",
+        "7": "8fa79a"
+      }
+    },
+    "proof": {
+      "after": {
+        "opaque": 341,
+        "bbox": [
+          1,
+          1,
+          26,
+          30
+        ],
+        "sha256": "d8ed35869d7984df8b6af74c4b7299ef902b5eb8d30a99a3be144119215789e6"
+      }
+    },
+    "readability": "Independent 32 grid: both distended open collar mouths, dark inner bores, thick elbow body and stepped forge seam; 16 projection remains uncertain."
+  },
+  "retainedWrapComparator": {
+    "key": "stormfern_wrap",
+    "study": "stormfern_wrap_short_roll",
+    "name": "Stormfern Wrap",
+    "reason": "Native dark/light visual comparison: pre-existing short green open roll preserves wrapping identity better than new broad pale draft that still reads a cushion."
+  }
+}

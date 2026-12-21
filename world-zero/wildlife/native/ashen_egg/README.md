@@ -56,3 +56,34 @@ and inspects the compiled code for loaded chunk reads, grounded/player
 guards, native raycast, saved world clock, PASS-only returns, and absence
 of mutation/registration. It does not fire a live callback, issue
 credentials, or open a Java server.
+
+## Closed durable two-contact fixture ritual
+
+Two independent typed `AshenEggWitness.Sample` outputs can now be
+serialized by `AshenEggContactReceipt`. This does not create an egg or
+seal by itself. Each signed contact binds the original native guardian,
+battle, run, deployment, symbolic faction, ticket/group, role and exact
+historic pad/empty dais ray witness. Saved world tick and separate
+trusted scheduler epoch-second stamp are both retained.
+
+`EggInbox` is a fixture-only consumer, disabled unless the exact private
+scheduler and signed guardian inbox plus a separate contact key and
+explicit symbolic deployment/faction policy are supplied. It verifies
+the applied native Guardian receipt and scheduler proof, freezes the
+two original qualified winners, and durably records the first contact
+without progressing. The second distinct, correctly signed contact
+produces one exact scheduler egg event in the same SQLite transaction
+as the two-contact receipt and derived settlement. Replay checks the
+original role bytes and scheduler egg witness. It refuses changed
+roles, faction, pad, battle, stale leases and reversed saved/epoch
+chronology. The resulting fixture seal supplies the exact original
+egg event/digest binding to the separate Ashen capstone return adapter;
+neither contact nor ritual produces any reward before both returns.
+
+Pure JDK21 test signs real observer outputs and asserts both canonical
+MAC vectors; Python integration exercises both contact arrival orders,
+restart between contacts, refusal and a forced late-insert rollback,
+then the separate two-member capstone return/reward entitlement path.
+No legitimate production faction, guardian, ritual policy, native
+host or inventory delivery has been supplied or authorized. All
+registration and real egg ownership remain OFF.

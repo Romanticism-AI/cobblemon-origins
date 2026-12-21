@@ -60,3 +60,53 @@ fixture. An operational host still must independently authorize and freeze the
 native player, bind the exact world/save directory, register the approved
 descriptor, invoke the one-attempt coordinator, and retain quarantine until
 durable ledger settlement. No production host/client/server is mounted.
+
+## Admission, exclusive freeze and private wire
+
+The candidate admission now checks actual dedicated online mode, connected
+remote native network peer, exact game-profile UUID, whitelist/non-operator,
+native Adventure/grounded/alive state, canonical five-class admission, exact
+Level 6–10 XP, realm/home/slot/shelf work receipts and exact physical site,
+and an independent host-provided authenticated world/session/revision plus
+signed late geometry/pack identity. The freeze lease must cover every declared
+movement/attack/interact/inventory/craft/death/damage/dimension/disconnect/
+save/command/external-mod mutation path. A partial set is rejected. A
+PREPARED lease cannot be released if the durable ledger has STARTED;
+a STARTED or quarantined lease cannot release on timeout or an unverified
+receipt. The actual barrier implementations are intentionally absent; no
+native game event registration is implied.
+
+The exact bounded ASCII private wire serializes the SQLite STARTED plan and
+41 before/after native slots. Java independently parses canonical UUIDs,
+numbers, native material/tool unit digests and full Python-compatible slot
+hashes; the native response includes the complete saved image and file hash.
+Python validates the complete response against the immutable plan. The
+cross-language detached roundtrip is tested, but this wire is not itself
+authentication or a mounted IPC transport. A sealed freeze can permit a
+bounded 40 world-tick roundtrip without relaxing owner/session/world/revision.
+
+The native save path now returns only a **pending save ticket** from the
+server thread. Additional file/directory fsync, bounded double read, NBT
+decompression and proof comparison are explicitly off-thread; the frozen
+ticket must remain independently valid before and after readback. Vanilla
+per-player save itself remains synchronous (pinned native code writes SYNC),
+so no TPS/latency guarantee or production readiness is asserted.
+
+## Actual private cross-process channel fixture
+
+An OS-local Unix-domain socket attempt was unavailable in the managed test
+sandbox (including isolated local-only retry). No socket implementation is
+retained. The explicit transport instead uses dedicated, private inherited
+process pipes: Python requires the exact already-authorized live child PID
+and FIFO endpoints, and exports only the immutable durable STARTED plan.
+The two processes exchange a random ephemeral key/challenge over the
+inherited channel and bounded canonical HMAC frames, with a single attempt
+and absolute Python IO deadline. HMAC is an integrity fence, not authority
+for a malicious or unapproved child. Java refuses game-thread transport and
+waits for the host's asynchronous native operation/proof stage; a timeout
+never cancels an ambiguous native mutation. The parent closes only its
+private channel, not the host process. A real server host would need a
+dedicated approved pipe pair distinct from Minecraft console/log output.
+The detached Java child fixture exercises actual Python→Java→Python
+cross-process framing and exact returned slot proof, with no server/client,
+native callback registration, or live transaction.

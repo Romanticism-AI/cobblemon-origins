@@ -1,0 +1,208 @@
+{
+  "activation": false,
+  "bossApproved": false,
+  "eggRitualApproved": false,
+  "nativeInstalled": false,
+  "rows": [
+    {
+      "activation": false,
+      "base": [
+        -611,
+        162,
+        -2254
+      ],
+      "baseMaterial": "polished_tuff",
+      "baselineRouteEdges": 172,
+      "baselineRouteUnchanged": true,
+      "contact": [
+        -611,
+        163,
+        -2254
+      ],
+      "contactMaterial": "blue_ice",
+      "edits": [
+        {
+          "after": "quartz_bricks",
+          "before": "polished_andesite",
+          "pos": [
+            -611,
+            161,
+            -2256
+          ]
+        },
+        {
+          "after": "chiseled_quartz_block",
+          "before": "polished_andesite",
+          "pos": [
+            -611,
+            161,
+            -2252
+          ]
+        },
+        {
+          "after": "polished_tuff",
+          "before": "air",
+          "pos": [
+            -611,
+            162,
+            -2254
+          ]
+        },
+        {
+          "after": "blue_ice",
+          "before": "air",
+          "pos": [
+            -611,
+            163,
+            -2254
+          ]
+        }
+      ],
+      "eggObject": false,
+      "exactGuardianVictoryRequired": true,
+      "minimumLevel": 10,
+      "name": "Frost Oath Reliquary",
+      "originalFactionAuthorityRequired": true,
+      "partyMinimum": 2,
+      "realm": "articuno",
+      "realmCode": 1,
+      "roles": [
+        {
+          "approachEdges": 7,
+          "feet": [
+            -611,
+            162,
+            -2252
+          ],
+          "firstHitRays": 27,
+          "floor": "chiseled_quartz_block",
+          "returnEdges": 149,
+          "role": 1
+        },
+        {
+          "approachEdges": 9,
+          "feet": [
+            -611,
+            162,
+            -2256
+          ],
+          "firstHitRays": 27,
+          "floor": "quartz_bricks",
+          "returnEdges": 145,
+          "role": 2
+        }
+      ],
+      "separateNativeRitualApprovalRequired": true,
+      "site": "whiteout",
+      "siteCode": 7,
+      "sourceProofJobs": {
+        "whiteout/Whiteout-Roost-L10-Proof.json": "53af2cf00e3904aa8d2d4823ebd813305c16ea498c060587ac611c6cd741062c",
+        "whiteout/whiteout_l10a.json": "7563e36ddc34edc8cab97eead7137edb4c7175124d1eb4b5ecf0a2b963502051",
+        "whiteout/whiteout_l10b.json": "fc72133cab076ed6d3132593a8276a4d97bc66d094438e7c766e79a9daa6870c"
+      },
+      "sourceRegion": "region/r.-2.-5.mca",
+      "sourceRegionSha256": "32001860b905d79e110b65f1815aa159920bb0128759546e129b70a3544307d5",
+      "world": "minecraft:overworld"
+    },
+    {
+      "activation": false,
+      "base": [
+        1912,
+        140,
+        -909
+      ],
+      "baseMaterial": "chiseled_tuff",
+      "baselineRouteEdges": 70,
+      "baselineRouteUnchanged": true,
+      "contact": [
+        1912,
+        141,
+        -909
+      ],
+      "contactMaterial": "waxed_cut_copper",
+      "edits": [
+        {
+          "after": "waxed_exposed_copper",
+          "before": "polished_tuff",
+          "pos": [
+            1912,
+            139,
+            -911
+          ]
+        },
+        {
+          "after": "waxed_copper_block",
+          "before": "polished_tuff",
+          "pos": [
+            1912,
+            139,
+            -907
+          ]
+        },
+        {
+          "after": "chiseled_tuff",
+          "before": "air",
+          "pos": [
+            1912,
+            140,
+            -909
+          ]
+        },
+        {
+          "after": "waxed_cut_copper",
+          "before": "air",
+          "pos": [
+            1912,
+            141,
+            -909
+          ]
+        }
+      ],
+      "eggObject": false,
+      "exactGuardianVictoryRequired": true,
+      "minimumLevel": 10,
+      "name": "Storm Witness Reliquary",
+      "originalFactionAuthorityRequired": true,
+      "partyMinimum": 2,
+      "realm": "zapdos",
+      "realmCode": 2,
+      "roles": [
+        {
+          "approachEdges": 5,
+          "feet": [
+            1912,
+            140,
+            -907
+          ],
+          "firstHitRays": 27,
+          "floor": "waxed_copper_block",
+          "returnEdges": 62,
+          "role": 1
+        },
+        {
+          "approachEdges": 5,
+          "feet": [
+            1912,
+            140,
+            -911
+          ],
+          "firstHitRays": 27,
+          "floor": "waxed_exposed_copper",
+          "returnEdges": 58,
+          "role": 2
+        }
+      ],
+      "separateNativeRitualApprovalRequired": true,
+      "site": "thunderhead",
+      "siteCode": 8,
+      "sourceProofJobs": {
+        "thunderhead/Thunderhead-Array-L10-Proof.json": "c3959864b00aa8c58aa249a477f169b4beda8d3fe1a561ae3f5c2cd4252b484a",
+        "thunderhead/Thunderhead-Array-L10-Sparse-Job.json": "ca076a661c89788f526bb9a7265171bf37518f5f44a963d943af635913182f24"
+      },
+      "sourceRegion": "region/r.3.-2.mca",
+      "sourceRegionSha256": "50310239213132bb100774c72d2263262e3a62bf3e2db87bea4f5b51e38cb3a0",
+      "world": "minecraft:overworld"
+    }
+  ],
+  "schema": "origins/proposed-capstone-contacts/1"
+}

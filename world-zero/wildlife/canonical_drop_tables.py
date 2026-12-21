@@ -60,6 +60,26 @@ def _unique(values):
     return result
 
 
+def _validate_drops(drops):
+    """One independent common roll and one rare roll, both one unit.
+    Also checked at the final pure planner boundary, not only on catalog parse.
+    """
+    if type(drops) is not tuple or len(drops) != 2:
+        raise ValueError('expected one common and one distinctly rarer signature')
+    for d in drops:
+        if (type(d) is not Drop or type(d.name) is not str
+                or not re.fullmatch(r"[A-Za-z][A-Za-z -]{1,50}", d.name)
+                or type(d.category) is not str or d.category not in CATEGORIES
+                or type(d.chance_percent) is not int or not 0 < d.chance_percent < 100
+                or type(d.units) is not int or d.units != 1):
+            raise ValueError('unsupported drop row')
+    if (sum(d.category == 'rare_signature' for d in drops) != 1
+            or len({d.name.casefold() for d in drops}) != 2
+            or max(d.chance_percent for d in drops if d.category == 'rare_signature')
+            >= min(d.chance_percent for d in drops if d.category != 'rare_signature')):
+        raise ValueError('expected one common and one distinctly rarer signature')
+
+
 def compile_tables(raw: bytes) -> dict[str, Species]:
     if len(raw) > 2_000_000 or sha256(raw).hexdigest() not in PINS:
         raise ValueError('unreviewed Stage II source')
@@ -74,20 +94,17 @@ def compile_tables(raw: bytes) -> dict[str, Species]:
         parsed = []
         for source in entry['drops']:
             name, category, chance, units = (source[k] for k in ('name', 'category', 'chance_pct', 'units'))
-            if (not re.fullmatch(r"[A-Za-z][A-Za-z -]{1,50}", name) or category not in CATEGORIES
-                    or type(chance) is not int or not 0 < chance < 100
-                    or type(units) is not int or units != 1):
-                raise ValueError('unsupported drop row')
-            contract = (name.casefold(), category)
-            if contract in contracts and (contracts[contract] != name or category != 'common_shared'):
-                raise ValueError('conflicting or duplicated item identity')
-            contracts[contract] = name
             parsed.append(Drop(name, category, chance, units))
-        if (len(parsed) != 2 or sum(d.category == 'rare_signature' for d in parsed) != 1
-                or len({d.name.casefold() for d in parsed}) != 2
-                or max(d.chance_percent for d in parsed if d.category == 'rare_signature')
-                >= min(d.chance_percent for d in parsed if d.category != 'rare_signature')):
-            raise ValueError('expected one common and one distinctly rarer signature')
+        _validate_drops(tuple(parsed))
+        for d in parsed:
+            # Name identity is globally case-insensitive, not per category.
+            # A shared common may recur only using exact spelling/category;
+            # a specific or signature may never adopt another row's label.
+            identity=d.name.casefold()
+            contract=(d.name,d.category)
+            if identity in contracts and (contracts[identity] != contract or d.category != 'common_shared'):
+                raise ValueError('conflicting or duplicated item identity')
+            contracts[identity]=contract
         batch[family] = tuple(sorted(parsed, key=lambda d: d.category))
     profiles = {}
     families = set()
@@ -140,6 +157,7 @@ def _plan(victory: Victory, table: Species, world_salt: bytes) -> tuple[str, tup
             or type(victory.enrolled_winners) is not int or victory.enrolled_winners != 1
             or not table.drops):
         raise ValueError('ineligible dry-run evidence')
+    _validate_drops(table.drops)
     identity = _claim_input(victory.battle, victory.specimen)
     # The roll excludes player, realm and other mutable fields, so retries or
     # transfer cannot reroll. The future host must persist this key atomically

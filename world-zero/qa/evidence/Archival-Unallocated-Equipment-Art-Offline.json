@@ -1,0 +1,129 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "signedResolvedSlotCountChanges": 0,
+  "sourceCoverageRevisionRequired": true,
+  "sourceSHA256": "ddcfb9a1b17f4d63e2351e79cec5683c64a8b9d795cccde62b1663cb95eff8b0",
+  "registrySHA256": "5a0f0d5565908d57171a95d22f85cfbab0f2c968ee2163d5aa60c059a16bb95a",
+  "items": [
+    {
+      "family": "F002",
+      "name": "Decoy Balloon",
+      "slot": null,
+      "nameStatus": "offhand_kind_unresolved",
+      "cuboids": 15,
+      "components": [
+        15
+      ],
+      "openingWitnesses": [
+        [
+          4.0,
+          5.0,
+          8.0
+        ],
+        [
+          10.5,
+          5.0,
+          8.0
+        ]
+      ],
+      "spriteRGBA": "4ac552d95034666667d9e16024ffa6a9a5531dbbffbafd6340e5784894045da2",
+      "atlasRGB": "1c0eb5545471c2c984f2451af3ec170228a2a21627ab8d4495929206e023a0bd",
+      "modelCanonicalSHA256": "06744a3e7c81529ed5def051cdac1c4478e66f7ceb2621e528990c908a746253",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F003",
+      "name": "Crownfin Sword",
+      "slot": null,
+      "nameStatus": "retrospective_name_unratified",
+      "cuboids": 18,
+      "components": [
+        18
+      ],
+      "openingWitnesses": [
+        [
+          5.0,
+          8.3,
+          8.0
+        ],
+        [
+          10.8,
+          8.3,
+          8.0
+        ]
+      ],
+      "spriteRGBA": "0ca193b9721ebc868ea60c4b33bda87eb37b9750048b1ca613f5da838dbc6d01",
+      "atlasRGB": "3946b5e7594fae00be4be12154374959a1253cf1b06818198921b2b42fc1c407",
+      "modelCanonicalSHA256": "1c240ae10bf8fa76d002ab1a768f61cf028e612c0aeaa5d15e5b867a5135dded",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F010",
+      "name": "Resonant Bell",
+      "slot": null,
+      "nameStatus": "slot_unresolved",
+      "cuboids": 18,
+      "components": [
+        18
+      ],
+      "openingWitnesses": [
+        [
+          8.0,
+          14.55,
+          8.0
+        ],
+        [
+          6.2,
+          6.45,
+          6.2
+        ],
+        [
+          9.8,
+          6.45,
+          9.8
+        ],
+        [
+          8.0,
+          7.0,
+          6.5
+        ]
+      ],
+      "spriteRGBA": "387ae15bb6ef9f864a7fdbaa9d218d64d9ba7caac6f6aed0fac8aed1b954720e",
+      "atlasRGB": "57e9c41d9b9fd009cae2fbf099bdfa7f29afc25f0c013f3d9455e89b7abff81e",
+      "modelCanonicalSHA256": "99523216b0244bbde92dc3ebcfba24536075d4c225bc71dc03ae05120ff25b8c",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    }
+  ],
+  "offlineBlenderReview": {
+    "renders": 6,
+    "renderer": "Blender 4.3.2 CPU Cycles eight samples; exact exported Java cuboids + atlas UV; not game footage",
+    "renderedPNGSHA256": {
+      "crownfin_sword-front.png": "b034cb44df017651732be3f22b5f2de04b797535fc2de631badbb683b002156a",
+      "crownfin_sword-rear.png": "376ff6a4a1457710b6071b5f4538dd4b8db50ed982567412202527288f686f39",
+      "decoy_balloon-front.png": "afb87659e38eaf0abc3c97f0668f31eeb5f38e3954c34cefd05ed33a669c0e21",
+      "decoy_balloon-rear.png": "a66e2532cfb3de4fe4f75fb8596f1db84a43d3caa4bcf918d6c29bc5161bab99",
+      "resonant_bell-front.png": "6ad78b10cd2163999da03a23ab85fe00695fd53d0151699d48cf5d40d1a75fc9",
+      "resonant_bell-rear.png": "df86b6ff8ef4bde4ed18dc03c790ae224868bb8545a77e5e367feeb588ae31ad"
+    }
+  },
+  "privateStockReview": {
+    "verifiedClientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "stockItems": [
+      "lead",
+      "iron_sword",
+      "bell"
+    ],
+    "comparisonBoardSHA256": "006c11c5473b7c94b0d8496f3231fbd091914d0912167b88e25892103e17de83",
+    "redistributed": false
+  },
+  "holdReasons": {
+    "F002": "Inflated prop and cord read in icon; model is deliberately block-faceted but may appear boxy. Historical offhand kind unresolved.",
+    "F003": "Tapered blade and red crownfin guard now visible; silhouette is still chunky fantasy sword, retrospective name remains unratified and canonical slot null.",
+    "F010": "Open shell and clapper geometry clear; native icon still triangular at 1\u00d7, exact ten-slot kind unavailable."
+  }
+}

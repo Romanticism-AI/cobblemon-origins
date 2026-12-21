@@ -95,6 +95,7 @@ final class NativeLitwickWicklight {
         }catch(RuntimeException|LinkageError denied){revoke();return off();}
         finally{lastFrame=null;browsingNative=false;}
     }
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&caster==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;policy.revoke();windup=null;cue=null;lastFrame=null;}}
     private static boolean same(Scope a,Scope b){
         return a!=null&&b!=null&&a.privateAdmitted&&b.privateAdmitted&&a.nativeSession!=null&&a.nativeSession==b.nativeSession

@@ -25,3 +25,24 @@ node world-zero/combat/test_skill_tree_review.cjs ABSENT.html
 ```
 The UI shows all five classes and supports level/choice/point preview,
 never player save writes. Its DOM test is simulated; no game client.
+
+## Durable V2 candidate ledger
+
+`private_talent_ledger.mjs` is now a closed SQLite-backed reference host.
+It performs a compare-and-set against the immutable prepared source, and
+commits the new profile and transition receipt in one durable transaction.
+Migration, skill-point spending and XP requests require the existing
+independent authority interface. A stale callback cannot overwrite a
+different owner or a newer revision. The source also refuses duplicate
+or conflicting operation tokens and reserves at most one proposed
+effect per owner/world/action. A reservation is not an effect writer.
+The default constructor is OFF and creates no file.
+
+The tests reopen the real local DB between actions, exercise two
+independent handles racing the same revision, inject a failure between
+head update and receipt insertion, and verify nine-point conservation.
+No native player save, login, cast, HP, cooldown, faction, or skill
+dispatch has been observed or enabled. Run:
+```sh
+node world-zero/combat/test_private_talent_ledger.mjs
+```

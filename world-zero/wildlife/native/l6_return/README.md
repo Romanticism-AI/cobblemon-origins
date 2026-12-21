@@ -109,3 +109,15 @@ runs solo/duo fixtures for all five sites, independent returns across
 restart, exactly one entitlement per owner, malformed/foreign/stale
 packets, and rollback when the receipt insert fails. This is an
 offline handoff implementation, not installed native gameplay.
+
+### Reedglass canonical solo continuation
+
+The sixth L3/L6 candidate reuses the exact already-reviewed Reedglass
+native debrief source: polished tuff exit (1503,69,681), stone bricks
+fingerprint (1509,69,672), and the existing Reedglass proof/job SHA
+pins. This closed observer does not replace or register the existing
+native debrief. Reedglass's approved canonical scope is **solo only**;
+both Java victory capability construction and durable fixture binding
+refuse widening it to a duo. The source reader verifies both exact
+inputs, and the memory observer now has eleven valid site/role modes.
+No installed native Reedglass result is inferred.

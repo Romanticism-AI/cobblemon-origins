@@ -27,7 +27,10 @@ final class CapstoneNativeReturn {
             "fc72133cab076ed6d3132593a8276a4d97bc66d094438e7c766e79a9daa6870c"),
         CapstoneReturnWitness.Route.THUNDERHEAD,List.of(
             "c3959864b00aa8c58aa249a477f169b4beda8d3fe1a561ae3f5c2cd4252b484a",
-            "ca076a661c89788f526bb9a7265171bf37518f5f44a963d943af635913182f24"));
+            "ca076a661c89788f526bb9a7265171bf37518f5f44a963d943af635913182f24"),
+        CapstoneReturnWitness.Route.ASHENCROWN,List.of(
+            "14f347f164f0d43a47c2ed7117b3f36e49993674a654767351e42d2c39dbd6ca",
+            "f5fc6643384b52db4c73a3fdca46068ef43262f1faf9d970df6f892678af8718"));
     private final class_3218 exact;
     private final SealAuthority authority;
     private final CapstoneReturnWitness.Seal expected;

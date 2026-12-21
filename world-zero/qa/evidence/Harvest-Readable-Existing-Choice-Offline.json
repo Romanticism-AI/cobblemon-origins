@@ -1,0 +1,54 @@
+{
+  "schema": "origins/harvest-readable-existing-choice/1",
+  "reviewOnly": true,
+  "priorPackReplaced": false,
+  "newRasterCount": 0,
+  "items": [
+    {
+      "name": "Frostpine Timber",
+      "key": "frostpine_timber",
+      "sourceChosen": "prior16",
+      "reason": "Current original reads as bark log with visible end-grain and frost rim. The narrow redraw looks like feather; prefer original rather than regression.",
+      "candidateHashes": {
+        "prior16": "4b6bdc5e5b76809b8f81b15cf13ab9f39fc5c10cc3f1303da4617d68580b07b6",
+        "prior32": "1b3af435e5388decf6ada7245e122c9e2b7b04f5ed4aa3c709680edc28198d30",
+        "native16 review": "36e9d7012a7dd995e3068c0dd0da795835f13dea7124a49b65169ee095bcb253"
+      },
+      "reviewOnly": true,
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Stormfern Fiber",
+      "key": "stormfern_fiber",
+      "sourceChosen": "pixel studio",
+      "reason": "The tied stalk bundle preserves gathering-fiber form more strongly than the old plant sprout or extremely thin diagonal alternative; exact leaf specificity still held.",
+      "candidateHashes": {
+        "prior16": "7affd145ea3b8de6fec9c6be43e8fc2b06a99eb51f3ab10b437db22ee33d8c98",
+        "prior32": "eb6d618ec444571e3878a0b342c52b0cfa3315b94008267576f87eac1414db49",
+        "native16 review": "fe60c0ac661c724d9f4ac2b74f796565787bb6f9a5ea695df9252a889b44da7d",
+        "pixel studio": "f94292431a1f7cc801282a15b04b8a216d9fab22941bc7bb803db955c33a5f15"
+      },
+      "reviewOnly": true,
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Blackglass Copper",
+      "key": "blackglass_copper",
+      "sourceChosen": "pixel studio",
+      "reason": "The dark mineral host and diagonal copper vein are explicit; orange-green alternative resembles vanilla raw copper and loses basalt identity. Exact blackglass form still held.",
+      "candidateHashes": {
+        "prior16": "aba2feb1898c4cd7081fd9aba92a6ab215f49e5f5702f16093ed3eaadeb39565",
+        "prior32": "121a924ef82d7d13eaf7c9c2222ba83fa0506327f6cb470edc3c436f08ad1334",
+        "native16 review": "b226131cd0dcc8381e498e5596f90788e9450800c75d9bcc0c36091a04c5e434",
+        "pixel studio": "3a5fadf971df145c4f149694b81ce6ed009a0a757df10df47562b9bd7d592607"
+      },
+      "reviewOnly": true,
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    }
+  ],
+  "stockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "privateComparisonSHA256": "343192120f8f3324494d45bab306490031cafec161d5aac09b1eab3f517a625c"
+}

@@ -11,7 +11,7 @@ SIGNATURES = {
     'api.events.battles.BattleEndedEvent': ('getBattle();', 'getResult();', 'isPvW();', 'getWasCapture();',
                                           'getWasForfeit();', 'getWasFled();', 'getWasStopped();', 'getForfeitedBy();'),
     'api.battles.model.BattleEndResult': ('VICTORY;', 'CAPTURE;', 'FORFEIT;', 'FLED;', 'STOPPED;'),
-    'api.battles.model.PokemonBattle': ('isPvW();','getBattleId();','getActors();','getWinners();','getLosers();','getEnded();'),
+    'api.battles.model.PokemonBattle': ('isPvW();','getBattleId();','getActors();','getWinners();','getLosers();','getEnded();','getEndResult();'),
     'battles.BattleRegistry': ('getBattle(java.util.UUID);','closeBattle('),
     'api.battles.model.actor.BattleActor': ('getUuid();', 'getPokemonList();'),
     'battles.actor.PlayerBattleActor': ('class_3222 getEntity();','getPlayerUUIDs();'),
@@ -23,7 +23,8 @@ SIGNATURES = {
     'entity.pokemon.PokemonEntity': ('isBattleClone();','getPokemon();','getBattleId();','isBattling();'),
     'api.events.pokemon.PokemonCapturedEvent': ('getPokemon();', 'getPlayer();', 'getPokeBallEntity();'),
     'entity.pokeball.EmptyPokeBallEntity': ('PlayerPartyStore.add:', 'CobblemonEvents.POKEMON_CAPTURED:'),
-    'api.reactive.SimpleObservable': ('subscribe(java.util.function.Consumer<T>);','unsubscribe('),
+    'api.reactive.SimpleObservable': ('subscribe(java.util.function.Consumer<T>);','unsubscribe(','ObservableSubscription.handle:'),
+    'api.reactive.ObservableSubscription': ('handle(T);',),
 }
 
 
@@ -44,7 +45,7 @@ def verify(jar, javap):
                     or 'CobblemonEvents.BATTLE_ENDED:' not in ending
                     or 'BattleEndedEvent."<init>":' not in ending):
                 raise ValueError('unexpected native battle identity or end event')
-            success_order=('Field ended:Z','CobblemonEvents.BATTLE_ENDED:',
+            success_order=('Field ended:Z','Field endResult:','CobblemonEvents.BATTLE_ENDED:',
                            'EventObservable.emit:', 'BattleRegistry.closeBattle:')
             if any(token not in ending for token in success_order) or sorted(ending.index(token) for token in success_order) != [ending.index(token) for token in success_order]:
                 raise ValueError('native end event must precede registry close')

@@ -74,3 +74,51 @@ or complete the intent. This audit neither opens player data nor installs
 a witness.
 
     python world-zero/qa/audit_vanilla_player_save_boundary.py OFFICIAL_1_21_1_SERVER.jar
+
+## Owner-bound drop vault (OFF)
+
+The supply audit found that the variety of drops, not just the quantity,
+could exceed physical inventory space in all three campaigns (especially
+Zapdos). The storage candidate therefore reuses existing **unredeemed
+mailbox entitlements**, without inventing a physical inventory deposit,
+reroll, currency or new item grant. From an authenticated future host,
+an explicit selection of 1–50 exact mailbox claims can be moved in one
+SQLite transaction to the owner's same-world vault. Stored claims are
+excluded from the ordinary pending list, and ordinary prepare/begin/
+reconcile refuse them. Repeating a stored deposit is a no-op; foreign,
+already prepared, paid or inconsistent claims reject the entire batch.
+A database trigger also rejects stale ordinary direct insert attempts
+against a stored vault claim.
+
+The page view returns exact item-ID counts for available, pending and
+quarantined groups, preserves distinct tiers and signatures, and can
+filter by one exact item ID. It lists complete claims, including the
+other item when two independent rolls succeeded. A cursor and 1–50
+claim bound keep the read finite; counts are for that page, not global
+balance or grant authority. No item is merged by display text.
+
+A withdrawal prepares one complete exact claim using the **same existing
+redemption intent key**, changing its vault hold and creating that
+intent atomically. There is no alternate payout key or partial
+withdrawal of a two-item claim. Its PreparedDrop can be supplied to the
+existing closed native inventory capacity reader by a separately
+authenticated host; no native provider is activated here. Capacity
+failure or absence of a valid committed native save leaves the same
+intent and both items pending, even after restart. Lost acknowledgements
+reconcile the same stored proof. Conflicting independently obtained
+native marks quarantine that single intent and neither route can
+regrant it. Completed history remains durable.
+
+The public vault factory refuses without creating a file. Only drops
+still in the authoritative mailbox can be stored: direct deposits from
+player inventory need a separate atomic native removal+save proof and
+are **not** implemented or promised. No active bank UI, storage NPC,
+native withdrawal, physical inventory mutation or actual game receipt
+observed. Tests use scratch SQLite transactions, exact item identities
+and synthetic save-witness responses; independent OS processes test
+deposit replay, deposit-vs-ordinary claim race and conflicting native
+mark quarantine.
+
+```sh
+python3 -B world-zero/wildlife/test_canonical_drop_vault.py
+```
