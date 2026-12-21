@@ -7,7 +7,13 @@ from dataclasses import dataclass
 import hashlib
 import json
 
+SHARED_FACTION_POLICY="fixture:shared-first-egg-v1"
+
 OWNERSHIP_SCHEMA = """
+CREATE TABLE IF NOT EXISTS realm_faction_authority_scope(
+ world TEXT NOT NULL, realm TEXT NOT NULL, deployment TEXT NOT NULL, policy TEXT NOT NULL,
+ key_pin TEXT NOT NULL, PRIMARY KEY(world,realm)
+);
 CREATE TABLE IF NOT EXISTS egg_seals(
  run TEXT PRIMARY KEY, event TEXT NOT NULL UNIQUE, native_victory TEXT NOT NULL UNIQUE,
  sealed INTEGER NOT NULL DEFAULT 0
@@ -82,18 +88,20 @@ class OwnershipGate:
 
     def claim(self,p):
         self.scheduler._gate()
-        if (p.source!='realm-authority' or (p.world,p.realm,p.policy) not in self.policies
+        if (p.source!='realm-authority' or p.policy==SHARED_FACTION_POLICY or (p.world,p.realm,p.policy) not in self.policies
                 or not all((p.event_id,p.world,p.realm,p.faction,p.run,p.egg_event))):
             return 'rejected'
         with self.db:
             self.scheduler._begin()
+            if self.db.execute('SELECT 1 FROM realm_faction_authority_scope WHERE world=? AND realm=?',
+                               (p.world,p.realm)).fetchone():return 'rejected'
             row=self.db.execute(
                 'SELECT world,realm,faction,run,policy FROM realm_ownership WHERE event=?',
                 (p.event_id,)).fetchone()
             raid=self.db.execute(
-                'SELECT r.dungeon,r.world,r.status,r.victory_event,e.event,e.native_victory,e.sealed '
+                'SELECT r.dungeon,r.world,r.status,r.victory_event,e.event,e.native_victory,e.sealed,r.policy '
                 'FROM runs r JOIN egg_seals e ON e.run=r.id WHERE r.id=?',(p.run,)).fetchone()
-            if (not raid or raid[1]!=p.world or raid[2]!='complete'
+            if (not raid or raid[1]!=p.world or raid[2]!='complete' or raid[7]==SHARED_FACTION_POLICY
                     or not raid[3] or raid[3]!=raid[5] or raid[4]!=p.egg_event or not raid[6] or not settled_egg_members(self.db,p.run,p.world,raid[0],p.egg_event)):
                 return 'rejected'
             d=self.scheduler.entries[raid[0]]
@@ -128,6 +136,8 @@ class OwnershipGate:
             return self._entitlement_locked(world,realm,verified_faction)
 
     def _entitlement_locked(self,world,realm,verified_faction):
+        if self.db.execute('SELECT 1 FROM realm_faction_authority_scope WHERE world=? AND realm=?',
+                           (world,realm)).fetchone():return None
         row=self.db.execute(
             'SELECT b.receipt,b.policy,b.run,r.dungeon,e.event FROM boon_entitlement b '
             'JOIN realm_ownership o ON o.run=b.run AND o.world=b.world AND o.realm=b.realm '

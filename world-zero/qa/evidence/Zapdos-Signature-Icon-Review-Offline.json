@@ -1,0 +1,71 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "priorPackReplaced": false,
+  "retainedClearerOriginals": [
+    {
+      "family": "F038",
+      "name": "Herbal Wind Fan",
+      "reason": "Prior fan already clearly reads a green matte leaf fan over handle; no new drawing needed.",
+      "nativeSHA256": {
+        "16": "78926220bdee88f16752f52b0e9b4a849b6474e0b43bd6db916726ec733f5d76"
+      }
+    },
+    {
+      "family": "F039",
+      "name": "Reedseal Gauntlets",
+      "reason": "Rejected a new paired gauntlet drawing which read as boots; prior leather thumb/cuff and brass eyelet shape is stronger. No unused rejected sprite retained.",
+      "nativeSHA256": {
+        "16": "be1ee048453bde2c9e1cb87efbf3c37c27f853e18bb3ccf8bb158899722623f1"
+      }
+    }
+  ],
+  "items": [
+    {
+      "family": "F033",
+      "name": "Riveted Oreguard",
+      "size": 16,
+      "priorRGBA": "812964585839c61ab5466b266122fd2d8602b445f7bb6084d5b50f3d1c3f2ce3",
+      "alternativeRGBA": "5181d3f7cde87aee1b2b8c10161280f3aa32a0e6e95b2bc4c821db1b400fec69",
+      "reason": "Complete chestplate silhouette; neck opening, three broad black-iron band faces with copper rivet pairs, no crab claw.",
+      "visualHold": true
+    },
+    {
+      "family": "F040",
+      "name": "Drift Reed Bow",
+      "size": 16,
+      "priorRGBA": "e5de7a17e8148ff789f56b7da51a4efbe61bcf4cfbc006028bad10ac11a735ad",
+      "alternativeRGBA": "39960a50ed011874d0c248070cb891c9d7db3875272925673f775a1030e43814",
+      "reason": "Slim tinted reed arc with tiny oxidized keeper at grip and clearly taut string; broader loop avoided.",
+      "visualHold": true
+    },
+    {
+      "family": "F043",
+      "name": "Smokeglass Globe",
+      "size": 16,
+      "priorRGBA": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611",
+      "alternativeRGBA": "437916c8f14c9ff4acda6bad718dcbec481ae392ada15da51ac1cf8b843bc2fc",
+      "reason": "Smoked round orb enclosed by dark radial rib accents, concentrated violet center pulse; no face or coin ring.",
+      "visualHold": true
+    },
+    {
+      "family": "F044",
+      "name": "Spool Talons",
+      "size": 16,
+      "priorRGBA": "1f1b8a7b3d23ef8fbb195eab750594ed77db3ff3f332be266b0bd1e173bb8355",
+      "alternativeRGBA": "84fe72bf6fb48c7220c8d16335c16c10e95e4429f0b2988be4fb6e6b6af3c254",
+      "reason": "Two short graphite hooks above rectangular copper wrist spools and one pale yellow thread accent; clear bent talon rather than lighter or bottle.",
+      "visualHold": true
+    }
+  ],
+  "privateStockComparisonSHA256": "fc20748577695197b4370a5771cf55135ba9bfa89afc34b54736bdc5d046049e",
+  "actualVisualJudgment": {
+    "F033": "Three warm rivet rows, torso and neck opening clearly read chestplate rather than an irregular lump; dark armor silhouette held.",
+    "F040": "New green reed arc and straight visible string read bow more strongly than diagonal loop, but simpler than old model concept; held.",
+    "F043": "New shaded sphere and purple core improve material dimension; four black ribs still subtle at 1\u00d7.",
+    "F044": "New short dark hooks with square amber spool blocks improve identity; talon vs paired tools ambiguity remains."
+  },
+  "privateActualStockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockRedistributed": false
+}

@@ -47,10 +47,10 @@ final class NativeRiftRingBlink {
     private final NativeRootBondEligibility nativeRoots;
     private final RiftRingBlink state;
     private final TrustedPermit host;
-    private final boolean nativeWriter;
+    private final boolean nativeWriter;private final NativeTeleportReceipt transport;
     private NativeRiftRingBlink(MinecraftServer server,UUID account,NativeRootBondEligibility nativeRoots,
-                                RiftRingBlink state,TrustedPermit host,boolean nativeWriter) {
-        this.server=server;this.account=account;this.nativeRoots=nativeRoots;this.state=state;this.host=host;this.nativeWriter=nativeWriter;
+                                RiftRingBlink state,TrustedPermit host,boolean nativeWriter,NativeTeleportReceipt transport) {
+        this.server=server;this.account=account;this.nativeRoots=nativeRoots;this.state=state;this.host=host;this.nativeWriter=nativeWriter;this.transport=transport;
     }
     static NativeRiftRingBlink candidateOnly(boolean enabled,MinecraftServer server,UUID account,
             Path roots,Path catalog,NativeRootBondEligibility.PrivateAdmission admission,TrustedHost host) throws IOException {
@@ -64,16 +64,16 @@ final class NativeRiftRingBlink {
     private static NativeRiftRingBlink create(boolean enabled,MinecraftServer server,UUID account,
             Path roots,Path catalog,NativeRootBondEligibility.PrivateAdmission admission,TrustedPermit host,
             boolean nativeWriter) throws IOException {
-        if(!enabled)return new NativeRiftRingBlink(null,null,null,null,null,false);
+        if(!enabled)return new NativeRiftRingBlink(null,null,null,null,null,false,null);
         if(server==null||!server.method_18854()||account==null||account.equals(new UUID(0L,0L))
             ||roots==null||catalog==null||admission==null||host==null)
             throw new IllegalArgumentException("exact F007 native scope required");
         if(!CATALOG.equals(RootBondPolicy.digest(catalog)))throw new IOException("unreviewed Rift Ring catalog");
         var nativeRoots=NativeRootBondEligibility.candidateOnly(true,server,roots,admission);
         var state=RiftRingBlink.candidateOnly(true,RootBondPolicy.readExact(roots),server,account);
-        return new NativeRiftRingBlink(server,account,nativeRoots,state,host,nativeWriter);
+        return new NativeRiftRingBlink(server,account,nativeRoots,state,host,nativeWriter,nativeWriter?NativeTeleportReceipt.exact():null);
     }
-    private record NativeWitness(RiftRingBlink.Witness effect,Permit permit) {}
+    private record NativeWitness(RiftRingBlink.Witness effect,Permit permit,NativeTeleportReceipt.State transport) {}
     private static Integer score(class_3218 world,class_3222 owner,String key) {
         var board=world.method_8428();
         var objective=board.method_1170(key);
@@ -96,20 +96,27 @@ final class NativeRiftRingBlink {
         if(permit==null||!permit.complete()||permit.exactOffhand()!=owner.method_6079()
             ||!permit.same(host.verified(server,world,owner,tick,pokemon))
             ||permit.exactOffhand()!=owner.method_6079())return null;
+        var transportState=nativeWriter?transport.read(owner.field_13987):null;
+        if(nativeWriter&&!NativeTeleportReceipt.idle(transportState))return null;
         var v=owner.method_19538();
         var b=owner.method_5829();
         var frame=new Frame(auth.ownership(),permit.room(),permit.leash(),new V(v.method_10216(),v.method_10214(),v.method_10215()),
             owner.method_36454(),new Box(b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324));
         return new NativeWitness(new RiftRingBlink.Witness(frame,auth.role(),
-            new RiftRingBlink.Equipment(permit.issuedRing(),permit.activeBond(),pokemon,true,true),true,true,lv),permit);
+            new RiftRingBlink.Equipment(permit.issuedRing(),permit.activeBond(),pokemon,true,true),true,true,lv),permit,transportState);
     }
     Outcome cast(long sequence,class_3218 world,class_3222 owner,int tick,UUID pokemon) {
         if(host==null||!server.method_18854()||server.method_3780()!=tick)return Outcome.OFF;
         return state.cast(sequence,tick,pokemon,new RiftRingBlink.Attempt(){
-            private NativeWitness latest;
+            private NativeWitness latest;private NativeTeleportReceipt.State firstTransport;
             public RiftRingBlink.Witness current(){
                 latest=witness(world,owner,tick,pokemon);
-                return latest==null?null:latest.effect();
+                if(latest==null)return null;
+                if(nativeWriter){
+                    if(firstTransport==null)firstTransport=latest.transport();
+                    else if(!NativeTeleportReceipt.sameIdle(firstTransport,latest.transport()))return null;
+                }
+                return latest.effect();
             }
             public Ground ground(){return NativePiplupTideSlide.nativeGround(world,owner);}
             public boolean move(RiftRingBlink.Witness expected,TideSlidePolicy.Path path){
@@ -121,13 +128,16 @@ final class NativeRiftRingBlink {
                 // These current observations were verified on the same server thread.
                 // The native API is void: a mismatch after its return is ambiguous,
                 // not a no-write refusal. The outer policy disables this lease.
+                var prior=transport.read(owner.field_13987);
+                if(!NativeTeleportReceipt.sameIdle(firstTransport,again.transport())||!NativeTeleportReceipt.sameIdle(firstTransport,prior))return false;
                 var arrival=path.arrival();
                 owner.method_5859(arrival.x(),arrival.y(),arrival.z());
                 var observed=owner.method_19538();
                 if(owner.method_37908()!=world || !Double.isFinite(observed.method_10216())
                     ||!Double.isFinite(observed.method_10214())||!Double.isFinite(observed.method_10215())
                     ||Math.abs(observed.method_10216()-arrival.x())>1e-8
-                    ||Math.abs(observed.method_10214()-arrival.y())>1e-8||Math.abs(observed.method_10215()-arrival.z())>1e-8)
+                    ||Math.abs(observed.method_10214()-arrival.y())>1e-8||Math.abs(observed.method_10215()-arrival.z())>1e-8
+                    ||!NativeTeleportReceipt.issued(prior,transport.read(owner.field_13987),arrival))
                     throw new IllegalStateException("native Blink position readback differs");
                 return true;
             }

@@ -1,0 +1,80 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "priorPackReplaced": false,
+  "retainedClearerOriginals": [
+    {
+      "family": "F014",
+      "name": "Wickglass Lantern",
+      "reason": "Prior 32 lamp already has low trapezoid, square handle and copper shutter; no shape regression.",
+      "nativeSHA256": {
+        "16": "e4b053c8d5054a5adca77fc0cd64ab9ecdd8edd6f5b9d6cdb979fb8d0998facc",
+        "32": "6e9a70a26834dd7b8c4d55d1eb6fe1ed8c562e642bf481c00babe7912d0e1dfe"
+      }
+    },
+    {
+      "family": "F017",
+      "name": "Breakwater Treads",
+      "reason": "Prior boots read clearly as pair with traction soles; no needless redraw.",
+      "nativeSHA256": {
+        "16": "e7d36e78b6d098c8d79f52a834a8ab5d754bc96b3b695b95c4563a1855706c5f",
+        "32": "b4b39a3a0bee530cab8cd0d81382090405189142bd060470d2ff3f5b9ed50179"
+      }
+    },
+    {
+      "family": "F026",
+      "name": "Riverhull Shield",
+      "reason": "Prior round wood-bordered mosaic shield readable; stock shield comparison is entity atlas only.",
+      "nativeSHA256": {
+        "16": "4d4d34ad22dbd74a5bfdbcb4554c732d758782cb996b72f0a7474f105ec33800"
+      }
+    }
+  ],
+  "items": [
+    {
+      "family": "F015",
+      "name": "Hushbead Choker",
+      "size": 16,
+      "priorRGBA": "78d369d12815d356a40604e2caa91fedcd202a7cb8fd0917fbd0ee9bfa85ddee",
+      "alternativeRGBA": "e617a449be70e18bbc44478a9c67774913b049ae1faa47a5f8d7b9c1eb88bd2b",
+      "reason": "Broad graphite horseshoe band, visible aperture, three individually weighted plum beads; prior thin ring-like loop.",
+      "visualHold": true
+    },
+    {
+      "family": "F016",
+      "name": "Ribshell Buckler",
+      "size": 16,
+      "priorRGBA": "a048b46d987a7c5de8cb6641eba94902d8c424b2ca5f71f3c2755278374160e6",
+      "alternativeRGBA": "577192fb45abeee96821397cf830d058b6219bd7f2b0f02d6a95ac9d51a1275e",
+      "reason": "Asymmetric fan shield with continuous wood backing rim and three broad radial pale ribs; prior broad monochrome shell shape.",
+      "visualHold": true
+    },
+    {
+      "family": "F018",
+      "name": "Concord Prism",
+      "size": 16,
+      "priorRGBA": "1ce49c57a0cc8de2c6ff5f12eea88bf1db1bbe69d4f67cf165458cea64f1349f",
+      "alternativeRGBA": "3c441cf0adce674f13bc89a965350e344fb44a9b057b51cfe688f0e7fe0091d0",
+      "reason": "Symmetrical metal fork framing a distinct milky jade split crystal with visible warm vein and true empty channels. Still possible crown ambiguity at 1\u00d7.",
+      "visualHold": true
+    },
+    {
+      "family": "F018",
+      "name": "Concord Prism",
+      "size": 32,
+      "priorRGBA": "401f04c162b2eb48ed7410ffbdf39023337e1dd996f66f7b03f07313f96e07e4",
+      "alternativeRGBA": "da07f4d4b2312d488f0b8de4fa84a48a292a9d435ce4992fa30b5d11d1a2ba63",
+      "reason": "Independent enlarged material form: broad symmetric gray fork, open channels, jade prism separated by bold red vein, not an all-green crown.",
+      "visualHold": true
+    }
+  ],
+  "privateStockComparisonSHA256": "85c4dc1468f489852101eac6e57bfcf4eeea4fc466bd93e149648b3a1a641134",
+  "actualVisualJudgment": {
+    "F015": "Thick graphite horseshoe and individual bead masses improve choker silhouette relative thin jewelry ring; still held.",
+    "F016": "Asymmetric broad-backed shape improves buckler read; shell rib distinction not reliable at 1\u00d7.",
+    "F018": "Metal fork and central jade/red material separation are clearer in native16; 32 projected has thin channels and is not a winner. Keep both optional."
+  },
+  "privateActualStockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockRedistributed": false
+}

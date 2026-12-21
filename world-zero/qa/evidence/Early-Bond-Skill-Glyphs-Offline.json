@@ -1,0 +1,88 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "slotOrEffectClaimed": false,
+  "stockFreeBoardSHA256": "edc65fb13aa77658ec7c969bb143b33560db5dbdc8da3236c6f0a84efc84f99a",
+  "items": [
+    {
+      "family": "F001",
+      "species": "Geodude",
+      "name": "Rollout",
+      "rgbaSHA256": "8c5e67f474ab3df16ea7907a7f3eca844ed057382aca73d2cda76256e8e52592",
+      "reason": "Rolling mineral mass with short trailing copper streak below-left; distinguish from immobile Sturdy.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F001",
+      "species": "Geodude",
+      "name": "Stealth Rock",
+      "rgbaSHA256": "84c38c2b0c875cf063f0e9e99b8197ac5d84a3dbaacb2f9c2c540c1f15511dda",
+      "reason": "Three uneven mineral stakes above one dark earth footprint, not a quantity or active area UI.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F002",
+      "species": "Igglybuff",
+      "name": "Sing",
+      "rgbaSHA256": "360097253add503818f8a98a9c9837b3414d6f00ac514310187d9365bdebb888",
+      "reason": "Two clear musical notes with a compact radial glint, no instrument silhouette or damage claim.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F002",
+      "species": "Igglybuff",
+      "name": "Balloon Decoy",
+      "rgbaSHA256": "48b28861b4af9a58c9a0dba2d4645621ec2a8c4e3ac736ccf7d22ca2f62d6670",
+      "reason": "Rounded rose decoy balloon with short cord and separate muted echo pixel, distinct from musical note.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F006",
+      "species": "Rattata",
+      "name": "Run Away",
+      "rgbaSHA256": "eba9f9eda321035de1f60605819f63b9a5b1c3b070ba13d3fd14f6104da9ed85",
+      "reason": "Distinct boot moving toward broad right-facing exit arrow; no damage or movement distance assertion.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F007",
+      "species": "Abra",
+      "name": "Blink",
+      "rgbaSHA256": "350687b26e6ef2ad7cbf9ec456a0ef934937c9bd1bd108738792eb20acb29c43",
+      "reason": "Two separated offset violet aperture silhouettes and a short bright transfer flash; no range or cooldown claim.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F010",
+      "species": "Chingling",
+      "name": "Harmonic Ward",
+      "rgbaSHA256": "2b6d75baa0565a5767288d6c35221112c61691c3d38be07a29e3f8cd50889594",
+      "reason": "Open protective violet halo with small pale resonance center; distinguish from Sing and Heal Bell.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F012",
+      "species": "Frillish",
+      "name": "Acid Armor",
+      "rgbaSHA256": "c7a1632d36706617591aa9c4f4ed565fa1ee94063cd2ac4bfab778232ddecbc6",
+      "reason": "Dark teal protective carapace with centered acid-green droplet illusion, no poison effect or offensive weapon details.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    }
+  ]
+}

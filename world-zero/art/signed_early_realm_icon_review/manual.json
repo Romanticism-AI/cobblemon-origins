@@ -1,0 +1,212 @@
+{
+  "schema": "origins/signed-early-realm-icon-review/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F015",
+      "name": "Hushbead Choker",
+      "size": 16,
+      "rows": [
+        "................",
+        "....ddd..ddd....",
+        "...d443dd344d...",
+        "..d433...334d...",
+        "..d33d...d33d...",
+        "..d32d...d23d...",
+        "..d32d....23d...",
+        "..d32dd..d23d...",
+        "...d322ddd223d..",
+        "...d365d67d63d..",
+        "...d365d76d53d..",
+        "....ddd66d6ddd..",
+        ".....d676dd.....",
+        "......dddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "352f41",
+        "1": "51465a",
+        "2": "73677c",
+        "3": "95869b",
+        "4": "c5b4be",
+        "5": "9b6583",
+        "6": "ae849e",
+        "7": "e1acd4"
+      },
+      "proof": {
+        "opaque": 109,
+        "components": [
+          109
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "e617a449be70e18bbc44478a9c67774913b049ae1faa47a5f8d7b9c1eb88bd2b"
+      },
+      "reason": "Broad graphite horseshoe band, visible aperture, three individually weighted plum beads; prior thin ring-like loop."
+    },
+    {
+      "family": "F016",
+      "name": "Ribshell Buckler",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dddddddd.....",
+        "..d55544432d....",
+        ".d555454332d....",
+        ".d5545433321d...",
+        ".d5545434321d...",
+        "..d544434321d...",
+        "..d543434321d...",
+        "...d54343321d...",
+        "...d44333221d...",
+        "....d4333221d...",
+        ".....d33221d....",
+        "......d221d.....",
+        ".......ddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "493d36",
+        "1": "795d45",
+        "2": "ab8760",
+        "3": "d2b083",
+        "4": "e8cfa5",
+        "5": "f7e5bf",
+        "6": "a5a09b"
+      },
+      "proof": {
+        "opaque": 119,
+        "components": [
+          119
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "577192fb45abeee96821397cf830d058b6219bd7f2b0f02d6a95ac9d51a1275e"
+      },
+      "reason": "Asymmetric fan shield with continuous wood backing rim and three broad radial pale ribs; prior broad monochrome shell shape."
+    },
+    {
+      "family": "F018",
+      "name": "Concord Prism",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dd...dd...dd.",
+        "...d2d.d66d.d2d.",
+        "...d2d.d67d.d2d.",
+        "...d2d.d87d.d2d.",
+        "...d2d.d87d.d2d.",
+        "...d2d.d67d.d2d.",
+        "...d2ddd67ddd2d.",
+        "....d223367322d.",
+        ".....d2233322d..",
+        "......d32223d...",
+        ".......dd22dd...",
+        ".......dddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "384350",
+        "1": "666d75",
+        "2": "98a1a2",
+        "3": "c6c9c1",
+        "4": "6b9b93",
+        "5": "a4cfc0",
+        "6": "b3ddc6",
+        "7": "b9717e",
+        "8": "e1a19a"
+      },
+      "proof": {
+        "opaque": 105,
+        "components": [
+          105
+        ],
+        "bounds": [
+          3,
+          1,
+          15,
+          13
+        ],
+        "rgbaSHA256": "3c441cf0adce674f13bc89a965350e344fb44a9b057b51cfe688f0e7fe0091d0"
+      },
+      "reason": "Symmetrical metal fork framing a distinct milky jade split crystal with visible warm vein and true empty channels. Still possible crown ambiguity at 1\u00d7."
+    },
+    {
+      "family": "F018",
+      "name": "Concord Prism",
+      "size": 32,
+      "rows": [
+        "................................",
+        ".....ddd......ddd......ddd......",
+        ".....d33d....d666d....d33d......",
+        "....d333d...d6676d...d333d......",
+        "....d332d...d6676d...d233d......",
+        "....d332d...d6676d...d233d......",
+        "....d322d...d6676d...d223d......",
+        "....d322d...d8676d...d223d......",
+        "....d322d...d8876d...d223d......",
+        "....d322d...d8876d...d223d......",
+        "....d322d...d8766d...d223d......",
+        "....d332d...d6766d...d233d......",
+        "....d332d...d6766d...d233d......",
+        "....d332d...d6766d...d233d......",
+        "....d332dd.dd676dd.dd233d.......",
+        ".....d3322ddd6766ddd233d........",
+        ".....d332222d6766d22333d........",
+        "......d332222d6766d2233d........",
+        ".......d332222d66d2233d.........",
+        "........d332222ddd2233d.........",
+        ".........d33222222333d..........",
+        "..........d3322222233d..........",
+        "...........d332222223d..........",
+        "............d33222223d..........",
+        ".............d322223d...........",
+        "..............d22223d...........",
+        "...............dd22dd...........",
+        "................dddd............",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
+      ],
+      "palette": {
+        "d": "384350",
+        "1": "666d75",
+        "2": "98a1a2",
+        "3": "c6c9c1",
+        "4": "6b9b93",
+        "5": "a4cfc0",
+        "6": "b3ddc6",
+        "7": "b9717e",
+        "8": "e1a19a"
+      },
+      "proof": {
+        "opaque": 375,
+        "components": [
+          375
+        ],
+        "bounds": [
+          4,
+          1,
+          26,
+          28
+        ],
+        "rgbaSHA256": "da07f4d4b2312d488f0b8de4fa84a48a292a9d435ce4992fa30b5d11d1a2ba63"
+      },
+      "reason": "Independent enlarged material form: broad symmetric gray fork, open channels, jade prism separated by bold red vein, not an all-green crown."
+    }
+  ]
+}

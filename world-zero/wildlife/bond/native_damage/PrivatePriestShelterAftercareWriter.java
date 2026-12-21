@@ -56,7 +56,7 @@ final class PrivatePriestShelterAftercareWriter {
         boolean priorWithdrawalsSettled(Bind b,int tick);
         default void acknowledged(Bind b,Accepted used,Outcome nativeOutcome){}
     }
-    private record Ledger(int level,int xp,int points,int choice){}
+    private record Ledger(int level,int xp,int points,int choice,int tierBits){}
     record NativeChoice(int level,int choice){}
     static NativeChoice exactChoice(Bind b){
         if(b==null||!b.server.method_18854())return null;
@@ -139,16 +139,10 @@ final class PrivatePriestShelterAftercareWriter {
         if(score(b,op,"owca_gate")!=1||score(b,op,"owpa_gate")!=1||score(b,op,"owpy_gate")!=0
             ||score(b,op,"owpr4_gate")!=0||score(b,class_9015.method_55422("#talents"),"owtal_gate")!=1
             ||score(b,c,"owzp_class")!=5)return null;
-        int lv=score(b,c,"owzp_lv"),xp=score(b,c,"owzp_xp"),pt=score(b,c,"owzp_pt");
-        if(lv<4||lv>10||pt<0||pt>9||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1))return null;
-        int used=0,choice=0;
-        for(int n:NODES){
-            int mark=score(b,c,"owzp_t"+n);
-            if(mark<0||mark>2||mark!=0&&lv<n)return null;
-            if(n==4)choice=mark;
-            if(mark!=0)used++;
-        }
-        return pt+used==lv-1&&recovery(choice)>0?new Ledger(lv,xp,pt,choice):null;
+        var earned=NativeEarnedTalentLedger.readExisting(b,c);
+        if(earned==null||earned.level()<4)return null;
+        int choice=earned.branch(4);
+        return recovery(choice)>0?new Ledger(earned.level(),earned.xp(),earned.points(),choice,earned.tierBits()):null;
     }
     private static boolean eligibleRoleAndNotUndead(MinecraftServer s,class_3222 e){
         int role=score(s.method_3845(),e,"owzp_class"),lv=score(s.method_3845(),e,"owzp_lv");
@@ -235,7 +229,8 @@ final class PrivatePriestShelterAftercareWriter {
                         &&!b.target.method_6059(class_1294.field_5907)&&SLOT.owns(PrivatePriestShelterAftercareWriter.this);
                 }
                 @Override public boolean grantResistanceI40Ticks(){
-                    return b.target.method_37222(new class_1293(class_1294.field_5907,AFTERCARE_TICKS,0,false,false),b.caster);
+                    boolean accepted=b.target.method_37222(new class_1293(class_1294.field_5907,AFTERCARE_TICKS,0,false,false),b.caster);
+                    return NativeResistanceReceipt.confirmed(accepted,b.target.method_6112(class_1294.field_5907),AFTERCARE_TICKS,0);
                 }
             });
             if(result.state()==Status.AMBIGUOUS_RETIRED){retire(SLOT.retire(this));return;}

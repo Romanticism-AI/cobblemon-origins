@@ -39,12 +39,15 @@ final class TideSlidePolicy {
         boolean dryAir(int x,int y,int z);
         boolean collisionFree(Box sweep);
     }
-    static Path sweep(Frame f,Input input,Ground ground){
+    static Path sweep(Frame f,Input input,Ground ground){return sweepDistance(f,input,ground,DISTANCE);}
+    /** Only the exact reviewed F017/F022 base distances. Equipment variants cannot be caller-selected. */
+    static Path sweepDistance(Frame f,Input input,Ground ground,double distance){
+        if(distance!=4&&distance!=3.5)return null;
         if(f==null||ground==null||input==null||input==Input.SHORE_BRAKE||f.read()==null||!f.valid(f.read().tick()))return null;
         double radians=Math.toRadians(f.yaw());
         double dx=switch(input){case LEFT->Math.cos(radians);case RIGHT->-Math.cos(radians);case BACK->Math.sin(radians);default->0;};
         double dz=switch(input){case LEFT->Math.sin(radians);case RIGHT->-Math.sin(radians);case BACK->-Math.cos(radians);default->0;};
-        dx*=DISTANCE;dz*=DISTANCE;
+        dx*=distance;dz*=distance;
         var box=f.body().union(f.body().offset(dx,dz));
         var end=new V(f.position().x+dx,f.position().y,f.position().z+dz);
         if(!end.valid()||!box.inside(f.leash()))return null;

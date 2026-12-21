@@ -8,6 +8,7 @@ import net.minecraft.server.MinecraftServer;
 /** Narrow native-only evidence contract. Callback witnesses cannot be used after the exact callback returns. */
 public sealed interface CombatLifecycleEvidence permits FabricPrivateLifecycle.CurrentProof,FabricPrivateLifecycle.OffProof {
     boolean isCurrentFactory();
+    String geometry();
     boolean boundTo(MinecraftServer server);
     boolean verifyJoin(MinecraftServer server,class_3244 handler,Object exactCallbackWitness,int tick);
     boolean verifyDisconnect(MinecraftServer server,class_3244 handler,Object exactCallbackWitness,int tick);

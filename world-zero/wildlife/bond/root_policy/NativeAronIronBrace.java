@@ -28,7 +28,7 @@ final class NativeAronIronBrace {
         boolean verifiedCast(Scope scope,Object acceptedInput,Step step,int t);
         Attack controlledAttack(Scope scope,class_1282 damageSource,int t);
     }
-    private record Edge(class_1282 source,Attack attack,float observedAmount,float priorHealth,int claimedUnits,
+    private record Edge(class_1282 source,Attack attack,float observedAmount,float priorHealth,float priorAbsorption,int claimedUnits,
                         int tick,boolean received) {}
     private final MinecraftServer server;
     private final class_3218 world;
@@ -112,32 +112,38 @@ final class NativeAronIronBrace {
     /** Invoke only from the exact own PlayerEntity post-armor+effects/pre-absorption amount seam.
      * Stock Float persists on refusal. Must pair with afterNativeDamage on the same synchronous invocation. */
     float beforeNativeAbsorption(class_1282 source,float afterArmorAndVanillaEffects,int tick){
-        if(running||edge!=null||!at(tick)||units(afterArmorAndVanillaEffects)<=0||serial==Long.MAX_VALUE)return afterArmorAndVanillaEffects;
+        if(server==null||!server.method_18854())return afterArmorAndVanillaEffects;
+        if(running||edge!=null){retire();return afterArmorAndVanillaEffects;}
+        if(!at(tick)||units(afterArmorAndVanillaEffects)<=0||serial==Long.MAX_VALUE)return afterArmorAndVanillaEffects;
         running=true;
         try{
             var s=authority.current(server,world,guardian,tick);
             if(!sameScope(s,s)||!authority.verifiedReservedGuardian(s))return afterArmorAndVanillaEffects;
             var attack=authority.controlledAttack(s,source,tick);
-            float hp=guardian.method_6032();
-            if(!nativeAttack(source,attack,tick)||attack.arena!=s.exactArena||!Float.isFinite(hp)||hp<=0||!at(tick))
+            float hp=guardian.method_6032(),abs=guardian.method_6067();
+            if(!nativeAttack(source,attack,tick)||attack.arena!=s.exactArena||!Float.isFinite(hp)||hp<=0||!Float.isFinite(abs)||abs<0||!at(tick))
                 return afterArmorAndVanillaEffects;
-            edge=new Edge(source,attack,afterArmorAndVanillaEffects,hp,units(afterArmorAndVanillaEffects),tick,false);
+            edge=new Edge(source,attack,afterArmorAndVanillaEffects,hp,abs,units(afterArmorAndVanillaEffects),tick,false);
             current=s;proposed=afterArmorAndVanillaEffects;
             var result=policy.observe(++serial,tick,Step.DAMAGE_PLAN);
             if(result.state()==State.UNKNOWN){retire();return afterArmorAndVanillaEffects;}
-            return result.state()==State.APPLIED?proposed:afterArmorAndVanillaEffects;
+            return result.state()==State.APPLIED&&!retired&&edge!=null?proposed:afterArmorAndVanillaEffects;
         }catch(RuntimeException|LinkageError refused){retire();return afterArmorAndVanillaEffects;}
         finally{running=false;}
     }
     /** Read native HP from the same owner after the actual normal damage path, never from an input receipt. */
     Result afterNativeDamage(class_1282 source,int tick){
-        if(running||!at(tick)||edge==null||serial==Long.MAX_VALUE)return off();
+        if(server==null||!server.method_18854())return off();
+        if(running||edge!=null&&!at(tick)){retire();return off();}
+        if(edge==null||serial==Long.MAX_VALUE)return off();
         if(edge.source!=source||edge.tick!=tick||edge.received){retire();return off();}
         running=true;
         try{
             var first=edge;
-            edge=new Edge(first.source,first.attack,first.observedAmount,first.priorHealth,first.claimedUnits,tick,true);
-            return policy.observe(++serial,tick,Step.RECEIVED);
+            edge=new Edge(first.source,first.attack,first.observedAmount,first.priorHealth,first.priorAbsorption,first.claimedUnits,tick,true);
+            var result=policy.observe(++serial,tick,Step.RECEIVED);
+            if(result.state()!=State.OBSERVED)retire();
+            return result;
         }catch(RuntimeException|LinkageError refused){retire();return off();}
         finally{edge=null;current=null;running=false;}
     }
@@ -164,7 +170,7 @@ final class NativeAronIronBrace {
                 int delta=0;
                 if(edge.received){
                     float after=guardian.method_6032();
-                    if(!Float.isFinite(after)||after<0||after>edge.priorHealth)return null;
+                    if(!NativeDamageReadback.bounded(edge.priorHealth,edge.priorAbsorption,after,guardian.method_6067(),proposed))return null;
                     delta=units(edge.priorHealth-after);
                     if(delta<0||delta>edge.claimedUnits)return null;
                 }
@@ -183,13 +189,13 @@ final class NativeAronIronBrace {
         }
         @Override public Commit applyOnce(Frame frame,Plan plan){
             if(!running||edge==null||edge.received||!at(edge.tick)||plan==null||plan.hit()!=frame.hit()||plan.hit().nativeAction()!=edge.attack.action
-                ||plan.hit().units()!=edge.claimedUnits||proposed!=edge.observedAmount||guardian.method_6032()!=edge.priorHealth)return Commit.REFUSED;
+                ||plan.hit().units()!=edge.claimedUnits||proposed!=edge.observedAmount||guardian.method_6032()!=edge.priorHealth||guardian.method_6067()!=edge.priorAbsorption)return Commit.REFUSED;
             var snapshot=edge;
             var fresh=current(guardian.method_5667(),snapshot.tick,Step.DAMAGE_PLAN);
             if(edge!=snapshot||fresh==null||!at(snapshot.tick)||!fresh.root().same(frame.root())||!fresh.hit().equals(frame.hit())
                 ||!fresh.chest().equals(frame.chest())||fresh.chest().nativeStack()!=frame.chest().nativeStack()
                 ||fresh.guardian().roleGrant()!=frame.guardian().roleGrant()||fresh.guardian().profileRevision()!=frame.guardian().profileRevision()
-                ||guardian.method_6032()!=snapshot.priorHealth)return Commit.REFUSED;
+                ||guardian.method_6032()!=snapshot.priorHealth||guardian.method_6067()!=snapshot.priorAbsorption)return Commit.REFUSED;
             float reduced=conservative(snapshot.observedAmount,plan.reduction());
             if(reduced==snapshot.observedAmount)return Commit.REFUSED;
             proposed=reduced;

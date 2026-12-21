@@ -253,8 +253,11 @@ final class CinderveinNativeLarvitarDust {
                         larvitar.method_23317(),larvitar.method_23318()+.55,larvitar.method_23321(),.65f,1f,0L));
                     return;
                 }
-                if(!actor.method_6059(class_1294.field_5909))
-                    actor.method_37222(new class_1293(class_1294.field_5909,SLOW_TICKS,0,false,true,true),larvitar);
+                if(!actor.method_6059(class_1294.field_5909)){
+                    boolean accepted=actor.method_37222(new class_1293(class_1294.field_5909,SLOW_TICKS,0,false,true,true),larvitar);
+                    var effect=actor.method_6112(class_1294.field_5909);
+                    if(!origins.hunt.control.NativeWildStatusReceipt.exact(accepted,effect,class_1294.field_5909,SLOW_TICKS,0))close();
+                }
             }finally{
                 writing=false;
                 HuntControlSlots.endEffect(slot);

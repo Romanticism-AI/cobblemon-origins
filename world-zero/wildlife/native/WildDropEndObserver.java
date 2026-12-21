@@ -30,12 +30,16 @@ public final class WildDropEndObserver {
     public static final class SignedObservation {
         private final String instance;
         private final SignedPopulationBoundDefeat.Claim consumedClaim;
-        private final String consumedSerial;
-        private SignedObservation(Observation fields,SignedPopulationBoundDefeat.Claim claim,String consumedSerial){
-            instance=fields.instance();consumedClaim=claim;this.consumedSerial=consumedSerial;
+        private final String consumedSerial,composedArchive,composedLocalPin;
+        private SignedObservation(Observation fields,SignedPopulationBoundDefeat bound){
+            instance=fields.instance();consumedClaim=bound.claim();this.consumedSerial=bound.consumptionSerial();
+            composedArchive=bound.composedArchive();composedLocalPin=bound.composedLocalPin();
         }
         public String instance(){return instance;}
         public SignedPopulationBoundDefeat.Claim consumedClaim(){return consumedClaim;}
+        public boolean laterMap(){return composedArchive!=null;}
+        public String composedArchive(){return composedArchive;}
+        public String composedLocalPin(){return composedLocalPin;}
         public String consumedSerial(){return consumedSerial;}
     }
 
@@ -46,6 +50,7 @@ public final class WildDropEndObserver {
         /** Separate independent native PvW admission; negative by default, not inferred from site B. */
         default boolean approvedSignedDefeat(SignedPopulationBoundDefeat.Claim claim,Object exactNativePlayer,
                 Object exactWildEntity,Object exactNativeBattle){return false;}
+        default boolean approvedComposedMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
         /** No payout or ordinary observer fallthrough; the production consumer is deliberately absent. */
         default void observedSigned(SignedObservation proof){}
         /**
@@ -97,6 +102,12 @@ public final class WildDropEndObserver {
     public static AutoCloseable openSignedPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
         if(consumed==null)throw new IllegalStateException("consumed signed defeat proof is required");
+        if(consumed.laterMap())throw new IllegalStateException("composed map requires separate approval");
+        return open(host,loader,null,consumed,true);
+    }
+    public static AutoCloseable openSignedLaterMapPrivate(Host host,ClassLoader loader,
+            SignedPopulationBoundDefeat consumed)throws Exception{
+        if(consumed==null||!consumed.laterMap())throw new IllegalStateException("exact composed map proof required");
         return open(host,loader,null,consumed,true);
     }
 
@@ -108,7 +119,7 @@ public final class WildDropEndObserver {
         Scope scope=proofRequested?host.approvedDefeatScope():null;
         if(proofRequested&&(scope==null||(held==null&&bound==null)))
             throw new IllegalStateException("exact retained defeat proof required");
-        if(bound!=null&&!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence()))
+        if(bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!mapApproved(host,bound)))
             throw new IllegalStateException("wrong or spent signed defeat proof");
         var events = Class.forName(PREFIX+"api.events.CobblemonEvents",false,loader);
         Path jar = source(events);
@@ -129,7 +140,7 @@ public final class WildDropEndObserver {
         // Resolve and authenticate the entire release before spending the one-shot
         // in-memory arm. A failed class/release/ABI preflight cannot consume it.
         if(!host.privateSandbox()||!host.serverThread()||(proofRequested&&!scope.equals(host.approvedDefeatScope()))
-                ||bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!bound.armOnce()))
+                ||bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!mapApproved(host,bound)||!bound.armOnce()))
             throw new IllegalStateException("wrong or spent signed defeat proof");
         Object token = subscribe.invoke(signal,(Consumer<Object>)observer::finish);
         return () -> {
@@ -177,7 +188,8 @@ public final class WildDropEndObserver {
                 // An independent host can close/revoke during a synchronous native
                 // callback. Never deliver a snapshot computed before that revocation.
                 if(closed||snapshot.isEmpty()||!host.privateSandbox()||!host.serverThread()
-                        ||scope==null||!scope.equals(host.approvedDefeatScope())||closed)return;
+                        ||scope==null||!scope.equals(host.approvedDefeatScope())
+                        ||bound!=null&&!mapApproved(host,bound)||closed||!scope.equals(host.approvedDefeatScope())||closed)return;
             }catch(ReflectiveOperationException|RuntimeException incompatible){
                 return;
             }
@@ -185,8 +197,8 @@ public final class WildDropEndObserver {
             // treating them as absent. No ordinary fallthrough or second issuance.
             if(bound==null)host.observed(snapshot.get());
             else if(bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
-                    &&bound.issueOnce())
-                host.observedSigned(new SignedObservation(snapshot.get(),bound.claim(),bound.consumptionSerial()));
+                    &&!closed&&bound.issueOnce())
+                host.observedSigned(new SignedObservation(snapshot.get(),bound));
         }finally{inspecting=false;}
     }
 
@@ -194,14 +206,17 @@ public final class WildDropEndObserver {
         return SignedPopulationDefeatEligibility.bothNativeAliasesAbsent(exclusion,scope,entity,pokemon)
             &&scope.equals(host.approvedDefeatScope());
     }
+    private static boolean mapApproved(Host host,SignedPopulationBoundDefeat bound){
+        return !bound.laterMap()||host.approvedComposedMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin());
+    }
     private boolean signedMatch(UUID entity,UUID pokemon,UUID participant,UUID battleId,String species,
             Object player,Object wild,Object battle,Object original){
         if(bound==null||scope==null)return false;
         var exact=bound.claim();
         return bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
-            &&scope.equals(host.approvedDefeatScope())&&host.approvedSignedDefeat(exact,player,wild,battle)
-            &&!closed&&scope.equals(host.approvedDefeatScope())
+            &&scope.equals(host.approvedDefeatScope())&&mapApproved(host,bound)&&host.approvedSignedDefeat(exact,player,wild,battle)
+            &&!closed&&scope.equals(host.approvedDefeatScope())&&mapApproved(host,bound)
             &&bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&currentOriginal(wild,original,entity,pokemon)&&exactSignedSpecimen(original);
     }

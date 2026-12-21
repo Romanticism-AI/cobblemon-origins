@@ -1,0 +1,257 @@
+{
+  "schema": "origins/overlap-form-corrections-batch2/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F024",
+      "name": "Hollowstone Focus",
+      "size": 16,
+      "rows": [
+        "................",
+        "..dddd...dddd...",
+        ".d444d.d444d....",
+        ".d4434d4433d....",
+        ".d443434333d....",
+        ".d443444333d....",
+        ".d443454333d....",
+        ".d433454333d....",
+        ".d433444333d....",
+        ".d366444663d....",
+        ".d364333463d....",
+        "..d33322211d....",
+        "...ddddddddd....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "384552",
+        "1": "526d82",
+        "2": "7d9cab",
+        "3": "b0cbd5",
+        "4": "e0f0ea",
+        "5": "b58a51",
+        "6": "e3bd78"
+      },
+      "proof": {
+        "opaque": 125,
+        "components": [
+          125
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "70c8dba8d810ead1d3d1e9c726799a167fb2c5de7472567e5fffc14058d60386"
+      },
+      "reason": "Square carved stone focus with deep stepped V opening, blue snow inset, bronze side clamp; no generic heraldic shield."
+    },
+    {
+      "family": "F046",
+      "name": "Quarry Knuckles",
+      "size": 32,
+      "rows": [
+        "................................",
+        "....dddddddddd..................",
+        "...d44444443dd..................",
+        "..d4444444332d..................",
+        "..d4444333332d..................",
+        "..d4444433332d..................",
+        "..d4433333332d..................",
+        "..d4333333332d..................",
+        "..d4333333332d..................",
+        "..d6656666632d..................",
+        "..d6656666632d..................",
+        "..d65dd666632d..................",
+        "..d65d.d66322d..................",
+        "..d655dd66322d..................",
+        "...d666663322d...dddddddddd.....",
+        "....d332222222d.d44444443dd.....",
+        ".....dddddddddd.d4444444332d....",
+        ".................d4444333332d...",
+        ".................d4444433332d...",
+        ".................d4433333332d...",
+        ".................d4333333332d...",
+        ".................d6656666632d...",
+        ".................d6656666632d...",
+        ".................d65dd666632d...",
+        ".................d65d.d66322d...",
+        ".................d655dd66322d...",
+        "..................d666663322d...",
+        "...................d33222222d...",
+        "....................dddddddd....",
+        "................................",
+        "................................",
+        "................................"
+      ],
+      "palette": {
+        "d": "403a38",
+        "1": "6b5d53",
+        "2": "928479",
+        "3": "bbb2a3",
+        "4": "dad7cb",
+        "5": "89909a",
+        "6": "c2c8cf"
+      },
+      "proof": {
+        "opaque": 353,
+        "components": [
+          169,
+          184
+        ],
+        "bounds": [
+          2,
+          1,
+          29,
+          29
+        ],
+        "rgbaSHA256": "62906d3f6ba854554a4e3f7836d3f750273e51555df5b20aac06c567199847fa"
+      },
+      "reason": "Independent native32 pair with broad bevelled quarry plates, visible gray cloth wrap and hollow cuff aperture; avoid two generic bars at 16."
+    },
+    {
+      "family": "F049",
+      "name": "Spore Mortar",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dddddddddd...",
+        "..d444333332d...",
+        ".d446565633d....",
+        ".d465656632d....",
+        ".d446565633d....",
+        "..d33333332d....",
+        "..d33222221d....",
+        "..d33222221dd...",
+        "...d322211d78d..",
+        "...d322211d88d..",
+        "....d2211dd77d..",
+        ".....dddd.dddd..",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "36434a",
+        "1": "526c76",
+        "2": "74909b",
+        "3": "a2b0ab",
+        "4": "cfceba",
+        "5": "72905f",
+        "6": "abc47f",
+        "7": "a97bad",
+        "8": "d2a3d4"
+      },
+      "proof": {
+        "opaque": 125,
+        "components": [
+          125
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "5d22abdc2a2733adad02f3d3d09cd2d839b36104ab0c9cfd802174a795c8f3f5"
+      },
+      "reason": "Deep wooden blue mortar with exposed green mesh and distinct vertical violet vial attached beside bowl, not oval gem or flower."
+    },
+    {
+      "family": "F068",
+      "name": "Hewjaw Cestus",
+      "size": 16,
+      "rows": [
+        "................",
+        "...ddddddd......",
+        "..d444443ddd....",
+        "..d443333665d...",
+        "..d44333366d....",
+        "..d44333366dd...",
+        "..d4333336dd6d..",
+        "..d4333336d66d..",
+        "..d4333336d6d...",
+        "..d4333336ddd...",
+        "...d333221d.....",
+        "...d332221d.....",
+        "....d2211d......",
+        ".....ddddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "4b3538",
+        "1": "79513f",
+        "2": "a27656",
+        "3": "c79d71",
+        "4": "dfc19c",
+        "5": "77777f",
+        "6": "b0b3b8"
+      },
+      "proof": {
+        "opaque": 122,
+        "components": [
+          122
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "ad5ec4c6052d8a49f3d0523bf2e3c1b58fb9e6deba5dbe0d69da77b0b0d5cc5f"
+      },
+      "reason": "Square brown leather cestus mass with gray iron bridge and attached blunt segmented side jaw; no rounded animal-face motif."
+    },
+    {
+      "family": "F037",
+      "name": "Spoolgrip Bracer",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dddd....",
+        ".......d666d....",
+        ".......d644d....",
+        ".......d644d....",
+        ".......d644d....",
+        "...ddddd666dd...",
+        "..d444333332d...",
+        ".d444333322d....",
+        ".d443333322d....",
+        ".d433333221d....",
+        "..d43332221d....",
+        "...d322211d.....",
+        "....ddddddd.....",
+        "...........d6d..",
+        "................"
+      ],
+      "palette": {
+        "d": "3b483f",
+        "1": "64815c",
+        "2": "94ac75",
+        "3": "b9d1a0",
+        "4": "dfe6c9",
+        "5": "9c805e",
+        "6": "f4e4c7"
+      },
+      "proof": {
+        "opaque": 106,
+        "components": [
+          3,
+          103
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          15
+        ],
+        "rgbaSHA256": "a0f32b3acb75dc07193411c0b40664239bfc680be134987336362c91dc281518"
+      },
+      "reason": "Broad compact green rectangular shuttle/cuff beneath vertical ivory spool, one exposed short thread; distinct from oval medallion or fan."
+    }
+  ]
+}

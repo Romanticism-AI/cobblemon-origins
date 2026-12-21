@@ -1,0 +1,143 @@
+{
+  "schema": "origins/class-trial-talent-pair-art-review/1",
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "runtimeBinding": false,
+  "canonicalTreeApproval": false,
+  "namedTrialSourceSHA256": "6cf2c088ea2c86f18a108ede7c1fe6a6386187adb508fd328e804c0747ec72c2",
+  "items": [
+    {
+      "role": "Warrior",
+      "level": 2,
+      "branch": "A",
+      "name": "Braced Guard",
+      "scope": "new hand16",
+      "rgbaSHA256": "f74d4f385e29b70fc050200d2fcb56c1669d68e94e423f1a77a4244b63982925",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Warrior",
+      "level": 2,
+      "branch": "B",
+      "name": "Ready Guard",
+      "scope": "new hand16",
+      "rgbaSHA256": "eecb5061daebaf9811643dc5d2614ef7e7067050c59cac53ce1f6f1447dd4270",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Rogue",
+      "level": 4,
+      "branch": "A",
+      "name": "Shortstep",
+      "scope": "new hand16",
+      "rgbaSHA256": "e31209e576000677de2f9a22a48822ec5582dc0a959527e0f103ed6b2f23f05d",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Rogue",
+      "level": 4,
+      "branch": "B",
+      "name": "Longstep",
+      "scope": "new hand16",
+      "rgbaSHA256": "bb8476d34b71d2acc4144fad2709bfcf70979a6927051de6b90a9bf592d52418",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Hunter",
+      "level": 2,
+      "branch": "B",
+      "name": "Measured Recovery",
+      "scope": "new hand16",
+      "rgbaSHA256": "d8c494d35efe4b69e161930be1c7e7c9205a173d789d41abe7ee894a43a48f50",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Mage",
+      "level": 2,
+      "branch": "A",
+      "name": "Long Focus",
+      "scope": "new hand16",
+      "rgbaSHA256": "7776c3977d5e8f1a3b02e1af735bcaa6c212a4104bd88061328dead34d43a5ed",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Mage",
+      "level": 2,
+      "branch": "B",
+      "name": "Condensed Pulse",
+      "scope": "new hand16",
+      "rgbaSHA256": "4633e114f0080593438c3d5d71dc6338f98303fcf978d62f5c2472019b450a94",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Priest",
+      "level": 4,
+      "branch": "B",
+      "name": "Steady Hands",
+      "scope": "new hand16",
+      "rgbaSHA256": "0f84679581d812986e99434390695e87b651298e1e9ccae807889431af4f3066",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Guardian",
+      "level": 2,
+      "branch": "A",
+      "name": "Anchored Heel",
+      "scope": "new hand16",
+      "rgbaSHA256": "777d20de97ac41918e3b3b6b466f1bf6888e52f75ebf01c3ad436de9c2ee0e8c",
+      "reservedPrivateRole": true,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Guardian",
+      "level": 2,
+      "branch": "B",
+      "name": "Outrider Call",
+      "scope": "new hand16",
+      "rgbaSHA256": "26df79f0911c71c7da423a719a6467eb0bda56813d4d375662d438313e461deb",
+      "reservedPrivateRole": true,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Priest",
+      "level": 4,
+      "branch": "A",
+      "name": "Shelter Aftercare",
+      "scope": "retained prior hand16 clearer shape",
+      "rgbaSHA256": "f53d556af6ad7d7f178a6e299b59f481075ee76d652dfdb645fef0979974d128",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    },
+    {
+      "role": "Hunter",
+      "level": 2,
+      "branch": "A",
+      "name": "Piercing Aim",
+      "scope": "retained prior hand16 clearer shape",
+      "rgbaSHA256": "5d20197742188adc86c0b176512ec6fb0a0abd68a8d4055adcb0cfed2f8300dc",
+      "reservedPrivateRole": false,
+      "runtimeBinding": false,
+      "approval": false
+    }
+  ],
+  "stockFreeBoardSha256": "1199c068103b4ff140b3be697e0578afc4fca39add04f8aef38cd514753856d2"
+}

@@ -11,6 +11,7 @@ import math
 import re
 
 from encounters.scheduler import Proof,Scheduler
+from encounters.shared_faction_authority import SharedRealmAuthority,POLICY as SHARED_POLICY
 from wildlife.native.guardian_inbox import Inbox
 from wildlife.native.l6_return.return_inbox import uuid_value,tick,positive_score,WORLD
 
@@ -93,20 +94,24 @@ def valid_marks(site,marks,seal,expiry):
     return True
 
 class CapstoneInbox:
-    def __init__(self,scheduler,guardian,key,*,fixture=False):
+    def __init__(self,scheduler,guardian,key,*,fixture=False,faction_authority=None):
         if (fixture is not True or not isinstance(scheduler,Scheduler) or scheduler.fixture is not True
                 or not isinstance(guardian,Inbox) or guardian.db is not scheduler.db):
             raise PermissionError('exact private fixture guardian/scheduler required')
         if not isinstance(key,bytes) or len(key)<32 or key==guardian.key:
             raise ValueError('separate capstone return key required')
         self.s,self.g,self.db,self.key=scheduler,guardian,scheduler.db,key
+        if faction_authority is not None and (not isinstance(faction_authority,SharedRealmAuthority)
+                or faction_authority.db is not self.db):
+            raise PermissionError('exact same shared faction authority connection required')
+        self.faction=faction_authority
         if self.db.in_transaction:raise RuntimeError('requires idle connection')
         self.db.executescript(SCHEMA)
 
     def _lineage(self,b):
         row=self.db.execute(
             'SELECT i.event,i.digest,i.payload,m.mac,p.digest,r.dungeon,r.status,r.expires,r.return_opened_at,'
-            'r.observed,a.applied_at,e.event,e.sealed,q.digest,n.entity,n.pokemon,t.observed '
+            'r.observed,a.applied_at,e.event,e.sealed,q.digest,n.entity,n.pokemon,t.observed,r.policy '
             'FROM native_guardian_inbox i JOIN native_guardian_staged_mac m USING(run) '
             'JOIN native_guardian_fixture_applied a ON a.run=i.run AND a.event=i.event '
             'JOIN runs r ON r.id=i.run AND r.victory_event=i.event '
@@ -119,7 +124,7 @@ class CapstoneInbox:
             'AND r.native_bound_at BETWEEN r.started AND t.observed',
             (b.run,WORLD)).fetchone()
         if not row:return None
-        event,digest,raw,mac,proof_digest,site,status,expiry,opened,observed,applied,egg,sealed,egg_digest,ent,mon,bound=row
+        event,digest,raw,mac,proof_digest,site,status,expiry,opened,observed,applied,egg,sealed,egg_digest,ent,mon,bound,policy=row
         g=self.g._verified(raw,mac)
         if (g is None or hashlib.sha256(raw).hexdigest()!=digest or g[:5]!=(b.run,WORLD,ent,mon,event)
                 or site!=b.site or g[5]!=b.guardian_epoch or egg!=b.egg or opened!=b.egg_epoch
@@ -136,6 +141,10 @@ class CapstoneInbox:
         frozen=self.g._frozen(b.run,b.site)
         if (frozen is None or not qualified<=frozen or
                 qualified!=egg_owners or qualified!=set(b.owners) or qualified!=set(g[7])):
+            return None
+        realm={'whiteout':'articuno','thunderhead':'zapdos','ashencrown':'moltres'}[b.site]
+        if policy==SHARED_POLICY and (self.faction is None or not self.faction.original_matches(
+                b.run,WORLD,realm,b.deployment,b.faction,b.owners,observed)):
             return None
         return g,status,expiry
 

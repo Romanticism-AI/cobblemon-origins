@@ -1,6 +1,8 @@
 """Pinned rebuild/compiler for same-record Fabric receipt and save contract. Never run a server."""
 from argparse import ArgumentParser
 from hashlib import sha256
+import hmac
+import re
 import json
 import os
 from pathlib import Path
@@ -92,10 +94,19 @@ def verify(inputs,policy,java):
             print(result.stdout,file=sys.stderr)
             result.check_returncode()
         check('Pinned Fabric same-record receipt codec and abrupt filesystem controls passed' in result.stdout,'missing native codec test receipt')
+        vectors=re.findall(r'DUNGEON_MAIL_SAVE_VECTOR ([a-f0-9]+) ([a-f0-9]{64})',result.stdout)
+        check(len(vectors)==1,'missing canonical dungeon mailbox save vector')
+        raw=bytes.fromhex(vectors[0][0]);mac=vectors[0][1]
+        fields=raw.decode('ascii').split('\n')
+        check(len(fields)==8 and fields[:7]==['ORIGINS-DUNGEON-MAIL-SAVE-1',
+              '12345678-90ab-cdef-0001-000000000001','12345678-90ab-cdef-0001-000000000002',
+              'e'*64,'d'*64,'f'*64,'8'] and re.fullmatch('[a-f0-9]{64}',fields[7])
+              and hmac.compare_digest(hmac.digest(b'M'*32,raw,'sha256').hex(),mac),
+              'native fixture save wire diverged from independent Python parser')
         return dict(schema='origins/same-record-drop-save-review/1',referenceSha256=sha(runtime),policySha256=sha(policy),
             source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
             nativeCodecFixture=True,realClientObserved=False,liveInventoryMutation=False,liveReceiptMutation=False,
-            sameNbtAttachmentAndInventory=True,abruptProcessControls=True,nativeDurableAcknowledgement=False,
+            sameNbtAttachmentAndInventory=True,abruptProcessControls=True,mailboxSaveWireFixture=True,nativeDurableAcknowledgement=False,
             fabricAfterSavePlayerSpecific=False,officialSaveReturnsVoid=True,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 

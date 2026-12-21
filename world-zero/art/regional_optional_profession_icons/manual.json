@@ -1,0 +1,285 @@
+{
+  "schema": "origins/regional-optional-profession-icons/1",
+  "unbound": true,
+  "studies": [
+    {
+      "key": "meltwater_lantern_salve",
+      "name": "Meltwater Lantern Salve",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddd.....",
+        "....d77776d.....",
+        "...d776666d.....",
+        "...d666666d.....",
+        "...dddddddd.....",
+        "..d55544443d....",
+        "..d54444332d....",
+        "..d54442332d....",
+        "..d54343332d....",
+        "..d54333322d....",
+        "...d4333221d....",
+        "....ddddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3c4a52",
+        "1": "647f85",
+        "2": "8bb1b1",
+        "3": "b8d9d6",
+        "4": "dcefe2",
+        "5": "f4f7e6",
+        "6": "85684c",
+        "7": "b99a68"
+      },
+      "proof": {
+        "opaque": 103,
+        "components": [
+          103
+        ],
+        "bounds": [
+          2,
+          1,
+          12,
+          13
+        ],
+        "rgbaSHA256": "3196a71446ebaeb350841c677321b993329395c9f1859608d789e893e520f2bb"
+      },
+      "reason": "Low balm pot with wide bronze lid, cool pale salve through matte container and dark label seam; no potion silhouette or magical particle claim."
+    },
+    {
+      "key": "blackglass_survey_chalk",
+      "name": "Blackglass Survey Chalk",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........dddd..",
+        ".........d5544d.",
+        "........d55443d.",
+        ".......d55443d..",
+        "......d55443d...",
+        ".....d55443d....",
+        "....d55443d.....",
+        "...d55443d......",
+        "..d54366d.......",
+        "..d43666d.......",
+        "..d36611d.......",
+        "...d661dd.......",
+        "....dddd........",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "493a3c",
+        "1": "76594c",
+        "2": "a88d72",
+        "3": "cdb99b",
+        "4": "e8dec3",
+        "5": "f6edd8",
+        "6": "877579"
+      },
+      "proof": {
+        "opaque": 83,
+        "components": [
+          83
+        ],
+        "bounds": [
+          2,
+          1,
+          15,
+          14
+        ],
+        "rgbaSHA256": "eba1b5b9b32cd71ac40ea91046393c3cc8287588b30072da249bd29641400c06"
+      },
+      "reason": "Short white calcite chalk stick with squared tip and ash-dark grip from Sootcap and Copper process; distinct from raw ore, no markings implying magic."
+    },
+    {
+      "key": "rushwater_siltbud",
+      "name": "Rushwater Siltbud",
+      "size": 16,
+      "rows": [
+        "................",
+        ".........ddd....",
+        "........d55d....",
+        "........d54d....",
+        ".......d543d....",
+        "......d443d.....",
+        "....dd4432d.....",
+        "...d334332d.....",
+        "..d333d32d......",
+        "..d33d.d2d......",
+        "...d332dd2d.....",
+        "....d33222d.....",
+        ".....d622d......",
+        ".....d62d.......",
+        ".....ddd........",
+        "................"
+      ],
+      "palette": {
+        "d": "344a42",
+        "1": "537d60",
+        "2": "7ba886",
+        "3": "b2c897",
+        "4": "d5dcb5",
+        "5": "f2d6a1",
+        "6": "78684f"
+      },
+      "proof": {
+        "opaque": 78,
+        "components": [
+          78
+        ],
+        "bounds": [
+          2,
+          1,
+          12,
+          15
+        ],
+        "rgbaSHA256": "69644e50aae89d04bbedc0fe6e20d41565675e3f7b84571a435a4a4fe9f14c01"
+      },
+      "reason": "Single closed yellow-green bud with broad river leaves and muddy basal stem; not a generic fern or a fish."
+    },
+    {
+      "key": "sootcap",
+      "name": "Sootcap",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd4433dd....",
+        "...d4433332d....",
+        "..d443333322d...",
+        ".d4333332221d...",
+        ".d4332766221d...",
+        ".d3222222111d...",
+        "..ddddddddddd...",
+        ".....d55432d....",
+        ".....d54321d....",
+        "......d432d.....",
+        "......d321d.....",
+        ".......ddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "423837",
+        "1": "684e47",
+        "2": "8d6959",
+        "3": "b18d71",
+        "4": "d6b18b",
+        "5": "f0cba0",
+        "6": "76594e",
+        "7": "65473e"
+      },
+      "proof": {
+        "opaque": 106,
+        "components": [
+          106
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "2e8a0192a662ebe911c142d9e6ec95531da6d3c7c5bf243aa497832729b9e066"
+      },
+      "reason": "Short ash-brown mushroom cap with broad soot-dark top and pale cut stem, gill rim faintly warm against basalt; no fire coating."
+    },
+    {
+      "key": "rushwater_trail_ration",
+      "name": "Rushwater Trail Ration",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....ddddddd....",
+        "...dd555443dd...",
+        "..d555444332d...",
+        ".d5554443332d...",
+        ".d4446666332d...",
+        ".d4446666321d...",
+        ".d4433333321d...",
+        "..d443333221d...",
+        "...d4333221d....",
+        "....ddddddd.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "4d4535",
+        "1": "806644",
+        "2": "aa8a55",
+        "3": "d0b574",
+        "4": "e9cb90",
+        "5": "f7dfb0",
+        "6": "75966a",
+        "7": "a1b781"
+      },
+      "proof": {
+        "opaque": 103,
+        "components": [
+          103
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          11
+        ],
+        "rgbaSHA256": "aa2666e6e1aa4709b872c1b71ee926b5877038c8fe7946823c20f3cce3f3f255"
+      },
+      "reason": "Thin grain ration folded around a small pale herb filling; flat rectangular ready food instead of bare bread or trail cake."
+    },
+    {
+      "key": "cinder_cap_crumble",
+      "name": "Cinder Cap Crumble",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....ddd.ddd....",
+        "...dd444d43dd...",
+        "..d444333332d...",
+        ".d443d43332d....",
+        ".d443644332d....",
+        "..d433333d32d...",
+        ".d433343632d....",
+        ".d433343212d....",
+        "..d43332221d....",
+        "..d33221221d....",
+        "...d322211d.....",
+        "....ddddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "46342e",
+        "1": "745147",
+        "2": "a17153",
+        "3": "bf9269",
+        "4": "dfb78a",
+        "5": "f3d5a2",
+        "6": "765c50"
+      },
+      "proof": {
+        "opaque": 117,
+        "components": [
+          117
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "3f06d4b2341fb0dd63c76ff33980222300af9abe83f0b96cf7d0046acb8fd951"
+      },
+      "reason": "Dark crumbly mushroom bake with rough uneven cap pieces and browned grain edge; visually distinct from smooth cookie and flat river ration."
+    }
+  ]
+}

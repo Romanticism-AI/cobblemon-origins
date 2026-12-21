@@ -1,0 +1,24 @@
+{
+  "accessMarkers": 31,
+  "actualCanvasTileTest": true,
+  "desktopMobileSimulatedDOM": true,
+  "geometry": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+  "htmlSha256": "8de9adecbe9d76a381a7bc19fae809eb2c5bf81b2d2145479c2b1aec7a2c7bb6",
+  "maxTileColumns": 243642,
+  "modeColumns": {
+    "new": 3695970,
+    "old": 1069315
+  },
+  "nativeClient": false,
+  "nativeVisualApproval": false,
+  "realBrowserExecuted": false,
+  "realmCounts": {
+    "articuno": 1273556,
+    "moltres": 1226078,
+    "neutral": 17946,
+    "zapdos": 1178390
+  },
+  "regionTiles": 55,
+  "visualApproval": false,
+  "waypoints": 21
+}

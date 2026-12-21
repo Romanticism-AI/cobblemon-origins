@@ -1,0 +1,232 @@
+{
+  "activation": false,
+  "manifestSha256": "8248567b5f18330f741b940238ed431077861e26b2ce8b4c31de552d077dcb56",
+  "nativeInstalled": false,
+  "rows": [
+    {
+      "code": 1,
+      "minimumLevel": 3,
+      "realm": 1,
+      "region": "r.-4.-3.mca",
+      "regionSha256": "beea43b5c825021ae99fc33ee442170150b6e71b1b919b0ffdac224a787b9b8d",
+      "roles": [
+        {
+          "feet": [
+            -1791,
+            84,
+            -1104
+          ],
+          "role": 1,
+          "support": "andesite"
+        },
+        {
+          "feet": [
+            -1792,
+            84,
+            -1104
+          ],
+          "role": 2,
+          "support": "tuff"
+        }
+      ],
+      "site": "moraine"
+    },
+    {
+      "code": 3,
+      "minimumLevel": 3,
+      "realm": 3,
+      "region": "r.-4.2.mca",
+      "regionSha256": "ad84c2540e9aced5d3260215b0e9c6701087b9e8961056693e921799a2bad1db",
+      "roles": [
+        {
+          "feet": [
+            -1784,
+            96,
+            1249
+          ],
+          "role": 1,
+          "support": "tuff"
+        },
+        {
+          "feet": [
+            -1785,
+            96,
+            1249
+          ],
+          "role": 2,
+          "support": "tuff"
+        }
+      ],
+      "site": "cinderline"
+    },
+    {
+      "code": 4,
+      "minimumLevel": 6,
+      "realm": 1,
+      "region": "r.-3.-4.mca",
+      "regionSha256": "8fc166eeae5a08a8ba49d54b3ac2c482f64e5df73c52d5334723d94fd25a0f5d",
+      "roles": [
+        {
+          "feet": [
+            -1450,
+            123,
+            -1914
+          ],
+          "role": 1,
+          "support": "andesite"
+        },
+        {
+          "feet": [
+            -1450,
+            123,
+            -1915
+          ],
+          "role": 2,
+          "support": "calcite"
+        }
+      ],
+      "site": "iceglass"
+    },
+    {
+      "code": 5,
+      "minimumLevel": 6,
+      "realm": 2,
+      "region": "r.4.0.mca",
+      "regionSha256": "e39735a60bb6db12ddd070860fc2ac577d7408ec3594b60ce25f3166b14cc2e6",
+      "roles": [
+        {
+          "feet": [
+            2374,
+            113,
+            227
+          ],
+          "role": 1,
+          "support": "tuff_bricks"
+        },
+        {
+          "feet": [
+            2373,
+            113,
+            227
+          ],
+          "role": 2,
+          "support": "tuff_bricks"
+        }
+      ],
+      "site": "fulgar"
+    },
+    {
+      "code": 6,
+      "minimumLevel": 6,
+      "realm": 3,
+      "region": "r.-3.4.mca",
+      "regionSha256": "f7a7277d1d9e0bafce251e6d6ee863c0c1540bb717f388b04410b005cf74c0a0",
+      "roles": [
+        {
+          "feet": [
+            -1204,
+            102,
+            2075
+          ],
+          "role": 1,
+          "support": "smooth_basalt"
+        },
+        {
+          "feet": [
+            -1205,
+            102,
+            2075
+          ],
+          "role": 2,
+          "support": "smooth_basalt"
+        }
+      ],
+      "site": "blackglass"
+    },
+    {
+      "code": 7,
+      "minimumLevel": 10,
+      "realm": 1,
+      "region": "r.-2.-5.mca",
+      "regionSha256": "32001860b905d79e110b65f1815aa159920bb0128759546e129b70a3544307d5",
+      "roles": [
+        {
+          "feet": [
+            -662,
+            156,
+            -2324
+          ],
+          "role": 1,
+          "support": "andesite"
+        },
+        {
+          "feet": [
+            -663,
+            156,
+            -2324
+          ],
+          "role": 2,
+          "support": "andesite"
+        }
+      ],
+      "site": "whiteout"
+    },
+    {
+      "code": 8,
+      "minimumLevel": 10,
+      "realm": 2,
+      "region": "r.3.-2.mca",
+      "regionSha256": "50310239213132bb100774c72d2263262e3a62bf3e2db87bea4f5b51e38cb3a0",
+      "roles": [
+        {
+          "feet": [
+            1952,
+            137,
+            -918
+          ],
+          "role": 1,
+          "support": "polished_andesite"
+        },
+        {
+          "feet": [
+            1951,
+            137,
+            -918
+          ],
+          "role": 2,
+          "support": "polished_andesite"
+        }
+      ],
+      "site": "thunderhead"
+    },
+    {
+      "code": 9,
+      "minimumLevel": 10,
+      "realm": 3,
+      "region": "r.0.4.mca",
+      "regionSha256": "8ff2b133cddda3ec0241ea38c271b75afc7320c0c41ea5baa17d98dddf851126",
+      "roles": [
+        {
+          "feet": [
+            107,
+            161,
+            2144
+          ],
+          "role": 1,
+          "support": "tuff"
+        },
+        {
+          "feet": [
+            106,
+            161,
+            2144
+          ],
+          "role": 2,
+          "support": "basalt"
+        }
+      ],
+      "site": "ashencrown"
+    }
+  ],
+  "schema": "origins/canonical-pair-entrance-pads/1"
+}

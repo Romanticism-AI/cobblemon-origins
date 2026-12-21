@@ -1,0 +1,191 @@
+{
+  "schema": "origins/moltres-signature-icon-review/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F065",
+      "name": "Cinderrail Focus",
+      "size": 16,
+      "rows": [
+        "................",
+        "........d..d....",
+        ".......d5dd5d...",
+        "......d54dd54d..",
+        "......d543d43d..",
+        "......d543d43d..",
+        ".....d543d432d..",
+        ".....d543d432d..",
+        "....d443d321d...",
+        ".....d443321d...",
+        ".....d32221d....",
+        "....d361d.......",
+        "...d361d........",
+        "..d31d..........",
+        ".ddd............",
+        "................"
+      ],
+      "palette": {
+        "d": "42323a",
+        "1": "6c423b",
+        "2": "a45e43",
+        "3": "d78750",
+        "4": "f0ab6d",
+        "5": "f8d79e",
+        "6": "69545a"
+      },
+      "proof": {
+        "opaque": 91,
+        "components": [
+          91
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          15
+        ],
+        "rgbaSHA256": "3aa1ede45466236c38aaf7a0f9a137850d0b8ca0bdad14ea549df8e8ce8d5a16"
+      },
+      "reason": "Compressed dual orange ceramic rails enclosing a dark core; short separate glow tongues and cold holder, no sword blade."
+    },
+    {
+      "family": "F067",
+      "name": "Smolder Weave",
+      "size": 16,
+      "rows": [
+        "................",
+        "...ddd.....ddd..",
+        "..d433d...d334d.",
+        ".d4333ddd3334d..",
+        ".d43332233334d..",
+        "..d4336322334d..",
+        "...d433632234d..",
+        "...d436322233d..",
+        "...d436322233d..",
+        "...d433632233d..",
+        "...d433632233d..",
+        "...d433322233d..",
+        "...d322222233d..",
+        "...ddddddd233d..",
+        "..........dddd..",
+        "................"
+      ],
+      "palette": {
+        "d": "2d2d35",
+        "1": "44434d",
+        "2": "625e68",
+        "3": "777581",
+        "4": "a39a95",
+        "5": "87513f",
+        "6": "c08865"
+      },
+      "proof": {
+        "opaque": 146,
+        "components": [
+          146
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "rgbaSHA256": "7d9b9064fbcbc7c4aa26ace84239b013f1533f71e20bb92bba3d5d6e7fb0b5fc"
+      },
+      "reason": "Charcoal fabric vest with broad shoulder cut, prominent staggered dark copper seam and asymmetric lower hem rather than indistinct gray chest blob."
+    },
+    {
+      "family": "F069",
+      "name": "Hewn Shelter",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dddddddd.....",
+        "..d66666666d....",
+        "..d63333336d....",
+        "..d63333336d....",
+        "..d62222226d....",
+        "..d63333336d....",
+        "..d63333336d....",
+        "..d62222226d....",
+        "..d63333336d....",
+        "...d6322236d....",
+        "....d632236d....",
+        ".....d63336d....",
+        "......d666d.....",
+        ".......ddd......",
+        "................"
+      ],
+      "palette": {
+        "d": "38343a",
+        "1": "4e4b4c",
+        "2": "777575",
+        "3": "949290",
+        "4": "bfb9ad",
+        "5": "83664c",
+        "6": "c6a373"
+      },
+      "proof": {
+        "opaque": 120,
+        "components": [
+          120
+        ],
+        "bounds": [
+          2,
+          1,
+          12,
+          15
+        ],
+        "rgbaSHA256": "8469baadaea1603f4c46610a3d849952342cdb7781f680084a1036c9ff9675a8"
+      },
+      "reason": "Short slab shield with wood border, visibly stepped dark basalt face, dark seam/rectangular grip read; avoid round rock or eye motif."
+    },
+    {
+      "family": "F073",
+      "name": "Scentglass Visor",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dddddddddd...",
+        "..d444433333dd..",
+        ".d443dddddd332d.",
+        ".d43d55443d322d.",
+        ".d43d55443d322d.",
+        ".d43d54432d221d.",
+        "..d43dddddd221d.",
+        "...d433332211d..",
+        "..........d61d..",
+        "..........d61d..",
+        "..........ddd...",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "513a34",
+        "1": "81553e",
+        "2": "b08456",
+        "3": "d3b077",
+        "4": "f4d29b",
+        "5": "fff2c1",
+        "6": "68514d"
+      },
+      "proof": {
+        "opaque": 113,
+        "components": [
+          113
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          12
+        ],
+        "rgbaSHA256": "15ed6bc3714b2ae3c31779645f574554f620b2f2c1389f1c8364c4eda06ffb64"
+      },
+      "reason": "Broad beige band wrapping asymmetric amber visor panel; explicit bright lens and short deep leather temple tabs, no animal eyes."
+    }
+  ]
+}

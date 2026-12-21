@@ -1,0 +1,93 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "priorPackReplaced": false,
+  "geometryMetricIsNotVisualApproval": true,
+  "pairs": [
+    {
+      "a": "Rimeclaw Wraps",
+      "b": "Pulsebound Wraps",
+      "priorAlphaJaccard": 0.9307,
+      "alternativeAlphaJaccard": 0.7559
+    },
+    {
+      "a": "Pilgrim Spore Tin",
+      "b": "Fortune Mosaic",
+      "priorAlphaJaccard": 0.8898,
+      "alternativeAlphaJaccard": 0.7639
+    },
+    {
+      "a": "Pilgrim Spore Tin",
+      "b": "Foldleaf Buckler",
+      "priorAlphaJaccard": 0.8783,
+      "alternativeAlphaJaccard": 0.7687
+    },
+    {
+      "a": "Pilgrim Spore Tin",
+      "b": "Riverhull Shield",
+      "priorAlphaJaccard": 0.8504,
+      "alternativeAlphaJaccard": 0.8472
+    },
+    {
+      "a": "Foldleaf Buckler",
+      "b": "Riverhull Shield",
+      "priorAlphaJaccard": 0.8504,
+      "alternativeAlphaJaccard": 0.7589
+    },
+    {
+      "a": "Saffron Shutter",
+      "b": "Smokeglass Globe",
+      "priorAlphaJaccard": 0.8889,
+      "alternativeAlphaJaccard": 0.7523
+    }
+  ],
+  "items": [
+    {
+      "family": "F022",
+      "name": "Rimeclaw Wraps",
+      "canonicalArt": "Guantes de cuero mate articulado, filo curvo corto bajo la mu\u00f1eca y fibras azules claras; sin garras gigantes.",
+      "reason": "Articulated matte leather glove with offset thumb, visible short pale icy curved blade below wrist. Preserve glove read, distinguish from folded cloth Pulsebound Wrapping.",
+      "priorRGBA": "7c8a15695f55cf3370806f97ae85f71a2a5e3e9cb5548b64e6db54a4e19254d4",
+      "candidateRGBA": "f73d5373b4bffe98db7debce1fb9e1462b4841b63f7c5ca930901080852b53f0",
+      "visualHold": true
+    },
+    {
+      "family": "F051",
+      "name": "Pulsebound Wraps",
+      "canonicalArt": "Vendas grises con costura cian a modo de pulso; placas romboidales cortas visibles solo al cerrar el pu\u00f1o.",
+      "reason": "Gray folded cuff-bandage stack, cyan pulse stitch across seam, two tiny diamond plates; not leather glove or frosted claw.",
+      "priorRGBA": "be09890ba0557cbdc07d9372b3303148c5adef1c6f533a5bdd0a74fd56e88b1d",
+      "candidateRGBA": "300804f195b473bb7b5b0ad5157a4bb0b5025161b729596ae020bcf2b92ccdd7",
+      "visualHold": true
+    },
+    {
+      "family": "F087",
+      "name": "Pilgrim Spore Tin",
+      "canonicalArt": "Caja de peregrino de hojalata, bisagra cuadrada y tapa perforada de ret\u00edcula, icono cuadrado sin anatom\u00eda animal.",
+      "reason": "Square tin box with visible perforated mesh lid and distinct hinge seam. Canon requires square icon; avoid round shield/mosaic-like body.",
+      "priorRGBA": "20a8084d1c5c3fe917661904aee0133aad7a0117c9d5b19a4cbb883f0fd926d4",
+      "candidateRGBA": "b8b2164bc05ee506e4d6c9ccbde46b30aa7124bdb7faa15aad1dd69fadcb18bc",
+      "visualHold": true
+    },
+    {
+      "family": "F086",
+      "name": "Saffron Shutter",
+      "canonicalArt": "Abanico de tres placas de lat\u00f3n con perforaciones pentagonales, mecanismo de persiana y vidrio rojo como linterna japonesa reinterpretada.",
+      "reason": "Three opened brass shutter leaves showing red glass slots, visible convergence pivot, short fan not oval orb.",
+      "priorRGBA": "8d5669614645f455816b4ec5fcebc8fe57a45a9fe3df5f92ad64c4f213c3c0d3",
+      "candidateRGBA": "4199d488fd2b4404733aaac8850525156e8d29e015b6626d5abaa46f9fa5d0ed",
+      "visualHold": true
+    },
+    {
+      "family": "F055",
+      "name": "Foldleaf Buckler",
+      "canonicalArt": "Escudo ancho de tres tejas verdes cosidas con retazo ocre; borde dentado y correa de carrete visible.",
+      "reason": "Three broad stitched green shingles with irregular upper crown and curved ochre seam; distinguish from smooth Riverhull round mosaic shield.",
+      "priorRGBA": "94671e1679d6795a1869b6b7f8c043ffe063294237eafd104fca39edb1111950",
+      "candidateRGBA": "7b0ac8f4dc4b5fd7311664ccbf23ac4cd4e0f0ed90219329373cd95da4f30563",
+      "visualHold": true
+    }
+  ],
+  "stockFreeComparisonSHA256": "d413e1700081dc8f0784a5c4bab35f46c76f458e77a3fbdda544cab80c61dda9"
+}

@@ -69,10 +69,16 @@ jobs:
           python3 -B world-zero/encounters/test_guardian_window.py
           python3 -B world-zero/encounters/test_guardian_departure.py
           python3 -B world-zero/encounters/test_party_return_window.py
+          python3 -B world-zero/encounters/test_strict_capstone_return.py -q
           python3 -B world-zero/encounters/test_reward_mailbox.py
+          python3 -B world-zero/encounters/test_native_mail_withdrawal.py -q
           python3 -B world-zero/encounters/test_faction_blessing.py
+          python3 -B world-zero/encounters/test_shared_faction_authority.py -q
+          python3 -B world-zero/encounters/test_shared_faction_members.py -q
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
+          python3 -B world-zero/encounters/test_canonical_party_admission.py -q
+          python3 -B world-zero/encounters/native_pair/test_entrance_contract.py -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_milestone_recovery.py' -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_duo_ticket_lineage.py' -q
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
@@ -150,6 +156,8 @@ jobs:
             python3 -m unittest discover -s world-zero/wildlife -p test_audit_rare_drop_cadence.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_propose_early_drop_tables.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_audit_drop_supply_conservation.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage-ii.json" python3 -B world-zero/wildlife/test_canonical_drop_physical_deposit.py
+          python3 -B world-zero/wildlife/test_canonical_drop_vault.py
           python3 -B world-zero/wildlife/propose_early_drop_tables.py --catalog "$RUNNER_TEMP/stage-ii.json" \
             --out "$RUNNER_TEMP/ORIGINS-Early-Drop-Proposals.json"
           python3 world-zero/wildlife/audit_rare_drop_cadence.py --catalog "$RUNNER_TEMP/stage-ii.json" \
@@ -387,7 +395,7 @@ jobs:
           # The direct native NPC probe has a separate Cobblemon/Minecraft ABI classpath.
           javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" \
             "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest,WildDropEndObserver}.java \
-            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat}.java
+            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap}.java
           for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest NativeCaptureInspectionTest PrivateCaptureAuditJournalTest PrivatePaidCaptureJournalTest; do
             java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
           done
@@ -1005,7 +1013,10 @@ jobs:
           python3 world-zero/qa/visual/check_client_gametest_capability.py "$B/mods/fabric-api-0.116.19+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-client-gametest-capability.json"
           python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
-          javac -Xlint:all -Werror -d "$B/qa-retained-wild" world-zero/wildlife/native/RetainedWildLossObservation*.java
+          native=world-zero/wildlife/native
+          javac -Xlint:all -Werror -d "$B/qa-retained-wild" \
+            "$native"/RetainedWildLossObservation*.java "$native"/WildDropEndObserver.java "$native"/NativeBattleEndIngress.java \
+            "$native"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap}.java
           java -cp "$B/qa-retained-wild" origins.nativeproof.RetainedWildLossObservationTest
           python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"

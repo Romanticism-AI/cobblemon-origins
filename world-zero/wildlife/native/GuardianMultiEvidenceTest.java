@@ -1,0 +1,52 @@
+package origins.nativeproof;
+
+import java.util.*;
+
+final class GuardianMultiEvidenceTest {
+    private static int cases;
+    private static void check(boolean expected,boolean got){
+        ++cases;if(expected!=got)throw new AssertionError("case "+cases+" expected "+expected+" got "+got);
+    }
+    public static void main(String[] args){
+        for(String site:List.of("whiteout","thunderhead","ashencrown")){
+            var support=GuardianMultiEvidence.supportProfile(site);
+            check(true,support!=null);
+            check(true,!GuardianLoadoutSpec.target(site).species().equals(GuardianLoadoutSpec.target(support).species()));
+            check(true,GuardianLoadoutSpec.target(site).nativeLevel()>GuardianLoadoutSpec.target(support).nativeLevel());
+        }
+        for(String site:List.of("moraine","cinderline","iceglass","fulgar","blackglass")){
+            var support=GuardianMultiEvidence.supportProfile(site);
+            check(true,support!=null);
+            var firstProfile=GuardianLoadoutSpec.target(site);
+            var supportProfile=GuardianLoadoutSpec.target(support);
+            check(true,firstProfile.nativeLevel()>=supportProfile.nativeLevel());
+            check(site.equals("moraine")||site.equals("cinderline"),firstProfile.species().equals(supportProfile.species()));
+        }
+        check(false,GuardianMultiEvidence.supportProfile("reedglass")!=null);
+        Object a=new Object(), b=new Object(), g=new Object(), s=new Object(), stranger=new Object();
+        check(true,GuardianMultiEvidence.exactMembers(List.of(a,b),a,b));
+        check(true,GuardianMultiEvidence.exactMembers(List.of(b,a),a,b));
+        check(false,GuardianMultiEvidence.exactMembers(List.of(a),a,b));
+        check(false,GuardianMultiEvidence.exactMembers(List.of(a,a),a,b));
+        check(false,GuardianMultiEvidence.exactMembers(List.of(a,b,stranger),a,b));
+        var c=new GuardianMultiEvidence.Contributions(a,b,g,s);Object hit=new Object();
+        check(false,c.complete());
+        check(false,c.hit(hit,stranger,g,9,3));
+        check(false,c.hit(hit,a,stranger,9,3));
+        check(false,c.hit(hit,a,g,9,9));
+        check(false,c.hit(hit,a,g,9,10));
+        check(false,c.hit(hit,a,g,9,-1));
+        check(true,c.hit(hit,a,g,9,3));
+        check(false,c.hit(hit,b,s,9,3));
+        check(false,c.complete());
+        check(true,c.hit(new Object(),a,s,9,0));
+        check(false,c.complete());
+        check(true,c.hit(new Object(),b,s,6,3));
+        check(true,c.complete());
+        var duplicate=new GuardianMultiEvidence.Contributions(a,a,g,s);
+        check(false,duplicate.hit(hit,a,g,8,1));
+        var missingSupport=new GuardianMultiEvidence.Contributions(a,b,g,g);
+        check(false,missingSupport.hit(hit,a,g,8,1));
+        System.out.println("Guardian symmetric candidate "+cases+" pure shape/contribution cases PASS");
+    }
+}

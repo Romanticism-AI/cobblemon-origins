@@ -1,0 +1,22 @@
+{
+  "schema": "origins/physical-native-drop-deposit-offline/1",
+  "mounted": false,
+  "actualPhysicalDebit": false,
+  "actualNativePlayer": false,
+  "canonicalIndexSha256": "15eaa3deaddef866535056cbfb053cef0416150b18f74338d1296044289aa52f",
+  "syntheticWireSha256": "ad148b1cfb1df9b2477f22795de52907b7a169fc46b794c87e8f99c382127238",
+  "freshOfficialRemap": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "capacityClassSha256": "2a1025f5ef7c017ee2b4eed69df51eff03def666cf5e030e1fec80ba60ba00fa",
+  "evidenceClassSha256": "88114be1b9a92576fbd49f6a9cfaaa67965c13579fac702ca877d7943c612266",
+  "preflightClassSha256": "fdd268aa285c23eac66372693abd252c5ab2f266f6561e278027709c708cffb8",
+  "strictPinnedCompile": true,
+  "nativeCodecAndRefusalAssertions": 24,
+  "existingCanonicalCodecCount": 136,
+  "pythonPhysicalVaultRedemptionTestMethods": 25,
+  "actualNativeWriterAvailable": false,
+  "allPhysicalItemsSupported": false,
+  "canonicalDropOnly": true,
+  "gradedGatheringItemsSupported": false,
+  "depositSameAuthoritativeMailbox": true,
+  "nativeSaveAuthorityInvented": false
+}

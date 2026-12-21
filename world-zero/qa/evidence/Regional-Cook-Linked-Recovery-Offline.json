@@ -1,0 +1,137 @@
+{
+  "active": false,
+  "actualLinkedParser": {
+    "actualCookPeers": true,
+    "addonPacks": 22,
+    "cookSyntaxStubs": false,
+    "fieldSignsSyntaxAdapter": true,
+    "functions": 5226,
+    "lines": 312632,
+    "references": 23880,
+    "rejected": 0
+  },
+  "finalCompatibility": {
+    "active": false,
+    "final": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+    "localScopes": {
+      "2": {
+        "decodedVoxels": 47613,
+        "decodedVoxelsExact": true,
+        "finalRegions": {
+          "region/r.1.1.mca": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"
+        },
+        "localChunkSlots": 36,
+        "localPacketsByteIdentical": true,
+        "nativeNonemptyPackets": 34,
+        "priorRegions": {
+          "region/r.1.1.mca": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"
+        }
+      },
+      "3": {
+        "decodedVoxels": 93850,
+        "decodedVoxelsExact": true,
+        "finalRegions": {
+          "region/r.-2.1.mca": "aa06fe18b298504d4aabd978ddf9fe9c0747ad04aa2626afff55b34810c95d85",
+          "region/r.-3.1.mca": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96"
+        },
+        "localChunkSlots": 72,
+        "localPacketsByteIdentical": true,
+        "nativeNonemptyPackets": 65,
+        "priorRegions": {
+          "region/r.-2.1.mca": "f1d8d013a0f95612394db40b9cd7c6ca535a02636f01851f8e486c312209da80",
+          "region/r.-3.1.mca": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96"
+        }
+      }
+    },
+    "nativeGlobalRouteAudit": false,
+    "schema": "origins/regional-cook-final-local-compatibility/1",
+    "source": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021"
+  },
+  "immutableHistoricalRebuild": {
+    "nativeMetadataVerified": true,
+    "regionArchiveSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "regionProofSha256": "baf1f6b8a0d584341b535552f68382e378d2a4467dcb221b5fb5246e10fea40e",
+    "rehearsalSha256": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+    "runtimeSha256": "770c9b2d26bc74936e48a681f078d9d2adccfc1aeef8d1cdc6a4741a3fd59a16",
+    "serverStarted": false,
+    "sourceCommit": "271c5ad822d89e2ed30ffc4ed144683cc93a6456",
+    "tree": "8c9ba51c8f4df618c1e0045f36c8a6bc89879636"
+  },
+  "intermediates": {
+    "shore-field.zip": "df6859b9d88e75360cfd8a4d0955bc2911fa4ad9778bfe2cc42c9892be72ba25",
+    "shore-foundation.zip": "4e0df693d65a17de2623333fb9c9745a0c73162e140597c4620f55b58931abae",
+    "shore-paid.zip": "32691aaf8a1731f8586b18b3f62fb9a3b1f00b4adbe5b0ba26d49d49888eb519",
+    "shore-pith.zip": "ef3478f8c03e401f7ff89896ac2a4a5a1e424fc3f7caf921528723afe73a06ba",
+    "shore-practice.zip": "46d063a3f889951b1a2a01eef34773ba441fc2ab37a7525b1baaa12d81c24b18",
+    "shore-scoped-xp.zip": "a9364af724896cd06fd17014bc50ac474d91eda48af79ba64b941599361b6e70",
+    "workshop-foundation.zip": "d8c98902344fc6d11c5e9559dbb68693d01e659fe7cdd952381f9e5aa0ada2f5",
+    "workshop-paid.zip": "52e5c08c8d05143eb0f50f862f82952ba5ddc3cbf1133511344a2732c0df4421",
+    "workshop-scoped.zip": "916183fa0150a9f3a17c909adeb114d275d9825a5388d34b7a354dcbd6824b6e",
+    "workshop-xp.zip": "a239db367481d20db7503e5f23543c795121be76e45bde2ca44ea7fd46b0f277"
+  },
+  "linkedReview": "7bffec7b01127f3b697c3f98a70cdabbbad0b71e8afc0cd6e7a6b99dff9fa439",
+  "members": {
+    "ORIGINS-Canonical-Workshops-OFF.zip": "d8c98902344fc6d11c5e9559dbb68693d01e659fe7cdd952381f9e5aa0ada2f5",
+    "ORIGINS-Ember-Scrape-Sootcap-Cook-LINKED-OFF.zip": "bab665ba33284a2337b6f8cd07488933d40bbf2ff77a79f5eda38e00586e97e6",
+    "ORIGINS-Regional-Cook-Expansion-OFF.zip": "2345edaa34b9846e6025b906a4cb910d63282e80573c631330729b6583f45874",
+    "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip": "d9737f095bb47c4ad6754fd2e9d5579b08ceec46cdacdbf42dc7f46c92255262",
+    "Shore-Field-Cook-Scoped-XP-OFF.zip": "4e0df693d65a17de2623333fb9c9745a0c73162e140597c4620f55b58931abae"
+  },
+  "nativePlayed": false,
+  "originalCookArchives": {
+    "2": "c21750f8b1369ff62fb360a49b5982023c6e66e01fd618c6ddd09b3e88808aba",
+    "3": "32c5fdc6cfa660bdfa5cd84c0b1f81c7e87123f021ad119fdd742a3167531255"
+  },
+  "publishedV8Composition": false,
+  "q1CookPacing": {
+    "measuredPlayerCadence": false,
+    "modeledOnly": true,
+    "rows": {
+      "Articuno": {
+        "cooldownTicks": 600,
+        "firstBonus": 8,
+        "idealRegrowthFloorMinutes": 35.0,
+        "idealSteadyXpPerHour": 960.0,
+        "paidOrdersTo576": 71,
+        "pools": 2,
+        "successfulRawUnitsTo576": 142,
+        "unitsPerPaidQ1": 2,
+        "xpPerQ1": 8
+      },
+      "Moltres": {
+        "cooldownTicks": 840,
+        "firstBonus": 8,
+        "idealRegrowthFloorMinutes": 37.1,
+        "idealSteadyXpPerHour": 914.2857142857143,
+        "paidOrdersTo576": 71,
+        "pools": 4,
+        "successfulRawUnitsTo576": 213,
+        "unitsPerPaidQ1": 3,
+        "xpPerQ1": 8
+      },
+      "Zapdos": {
+        "cooldownTicks": 700,
+        "firstBonus": 6,
+        "idealRegrowthFloorMinutes": 36.75,
+        "idealSteadyXpPerHour": 925.7142857142857,
+        "paidOrdersTo576": 95,
+        "pools": 3,
+        "successfulRawUnitsTo576": 190,
+        "unitsPerPaidQ1": 2,
+        "xpPerQ1": 6
+      }
+    },
+    "supervisedShoreNotFishing": true
+  },
+  "rehearsal": "865e134ae41bb38956b0c450110a9efe687b150a314ac51c755fcec0c727f2f6",
+  "schema": "origins/regional-cook-linked-review/1",
+  "stockCostQualityXpChanged": false,
+  "tests": {
+    "actualLinkedEmittedCommandInterpreter": 2,
+    "actualOriginalAndLinkedModelGeometry": 20,
+    "nativeClientObserved": false,
+    "passed": 22,
+    "skipped": 0
+  },
+  "visualApproval": false
+}

@@ -1,0 +1,243 @@
+{
+  "scope": "Offline candidate-only stock-free 18-entry visual plate",
+  "artApproval": false,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "rows": [
+    {
+      "family": "F026",
+      "realm": "Articuno",
+      "role": "Guardian",
+      "species": "Squirtle",
+      "name": "Riverhull Shield",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "4d4d34ad22dbd74a5bfdbcb4554c732d758782cb996b72f0a7474f105ec33800"
+    },
+    {
+      "family": "F016",
+      "realm": "Articuno",
+      "role": "Warrior",
+      "species": "Oshawott",
+      "name": "Ribshell Buckler",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "577192fb45abeee96821397cf830d058b6219bd7f2b0f02d6a95ac9d51a1275e"
+    },
+    {
+      "family": "F015",
+      "realm": "Articuno",
+      "role": "Rogue",
+      "species": "Misdreavus",
+      "name": "Hushbead Choker",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "e617a449be70e18bbc44478a9c67774913b049ae1faa47a5f8d7b9c1eb88bd2b"
+    },
+    {
+      "family": "F017",
+      "realm": "Articuno",
+      "role": "Hunter",
+      "species": "Piplup",
+      "name": "Breakwater Treads",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "e7d36e78b6d098c8d79f52a834a8ab5d754bc96b3b695b95c4563a1855706c5f"
+    },
+    {
+      "family": "F014",
+      "realm": "Articuno",
+      "role": "Mage",
+      "species": "Litwick",
+      "name": "Wickglass Lantern",
+      "source": "retained source",
+      "grid": [
+        32,
+        32
+      ],
+      "rgbaSHA256": "6e9a70a26834dd7b8c4d55d1eb6fe1ed8c562e642bf481c00babe7912d0e1dfe"
+    },
+    {
+      "family": "F018",
+      "realm": "Articuno",
+      "role": "Priest",
+      "species": "Ralts",
+      "name": "Concord Prism",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "3c441cf0adce674f13bc89a965350e344fb44a9b057b51cfe688f0e7fe0091d0"
+    },
+    {
+      "family": "F033",
+      "realm": "Zapdos",
+      "role": "Guardian",
+      "species": "Aron",
+      "name": "Riveted Oreguard",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "5181d3f7cde87aee1b2b8c10161280f3aa32a0e6e95b2bc4c821db1b400fec69"
+    },
+    {
+      "family": "F039",
+      "realm": "Zapdos",
+      "role": "Warrior",
+      "species": "Croagunk",
+      "name": "Reedseal Gauntlets",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "be1ee048453bde2c9e1cb87efbf3c37c27f853e18bb3ccf8bb158899722623f1"
+    },
+    {
+      "family": "F044",
+      "realm": "Zapdos",
+      "role": "Rogue",
+      "species": "Joltik",
+      "name": "Spool Talons",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "84fe72bf6fb48c7220c8d16335c16c10e95e4429f0b2988be4fb6e6b6af3c254"
+    },
+    {
+      "family": "F040",
+      "realm": "Zapdos",
+      "role": "Hunter",
+      "species": "Dreepy",
+      "name": "Drift Reed Bow",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "39960a50ed011874d0c248070cb891c9d7db3875272925673f775a1030e43814"
+    },
+    {
+      "family": "F043",
+      "realm": "Zapdos",
+      "role": "Mage",
+      "species": "Gastly",
+      "name": "Smokeglass Globe",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "437916c8f14c9ff4acda6bad718dcbec481ae392ada15da51ac1cf8b843bc2fc"
+    },
+    {
+      "family": "F038",
+      "realm": "Zapdos",
+      "role": "Priest",
+      "species": "Chikorita",
+      "name": "Herbal Wind Fan",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "78926220bdee88f16752f52b0e9b4a849b6474e0b43bd6db916726ec733f5d76"
+    },
+    {
+      "family": "F069",
+      "realm": "Moltres",
+      "role": "Guardian",
+      "species": "Dwebble",
+      "name": "Hewn Shelter",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "8469baadaea1603f4c46610a3d849952342cdb7781f680084a1036c9ff9675a8"
+    },
+    {
+      "family": "F063",
+      "realm": "Moltres",
+      "role": "Warrior",
+      "species": "Axew",
+      "name": "Renewal Axe",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "941c2bcf2c5b5a6ff13c3cc7ea8268530ce444e23681953ca0df5686cb2ae57c"
+    },
+    {
+      "family": "F067",
+      "realm": "Moltres",
+      "role": "Rogue",
+      "species": "Cyndaquil",
+      "name": "Smolder Weave",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "7d9b9064fbcbc7c4aa26ace84239b013f1533f71e20bb92bba3d5d6e7fb0b5fc"
+    },
+    {
+      "family": "F073",
+      "realm": "Moltres",
+      "role": "Hunter",
+      "species": "Growlithe",
+      "name": "Scentglass Visor",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "15ed6bc3714b2ae3c31779645f574554f620b2f2c1389f1c8364c4eda06ffb64"
+    },
+    {
+      "family": "F065",
+      "realm": "Moltres",
+      "role": "Mage",
+      "species": "Charmander",
+      "name": "Cinderrail Focus",
+      "source": "hand candidate",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "3aa1ede45466236c38aaf7a0f9a137850d0b8ca0bdad14ea549df8e8ce8d5a16"
+    },
+    {
+      "family": "F066",
+      "realm": "Moltres",
+      "role": "Priest",
+      "species": "Cherubi",
+      "name": "Twinpit Brooch",
+      "source": "retained source",
+      "grid": [
+        16,
+        16
+      ],
+      "rgbaSHA256": "f9086b90f918948b7188714432d6eb65f2e6c43bd46abd33c1de02c45dcc0826"
+    }
+  ],
+  "boardSHA256": "77c5bb9ccb5afb1922b4616883ffbcea77942545f26d70df4972dd77552588e3"
+}

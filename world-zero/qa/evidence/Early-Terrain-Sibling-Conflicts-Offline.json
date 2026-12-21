@@ -1,0 +1,378 @@
+{
+  "composed": false,
+  "finalParent": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+  "lanes": {
+    "Articuno": {
+      "bedFeetAlreadyOccupiedByLaterParent": true,
+      "candidate": "2403d0bb4c15849ab2471623727f72f699e5fcdad5780448aae5dd8fcc73ebbf",
+      "candidateBed": [
+        -1642,
+        93,
+        -573
+      ],
+      "candidateChangedPackets": 31,
+      "candidateObservationStand": [
+        -1641,
+        92,
+        -583
+      ],
+      "commonAncestor": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+      "commonAncestorMaterialsChangedByLaterParent": 0,
+      "commonAncestorVoxelsMissing": 0,
+      "compositionDecision": "HOLD exact sibling; re-author directly on final parent instead of overwriting or clipping",
+      "differentMaterialOverlap": 20353,
+      "laterParentChangedSamePackets": 30,
+      "newNativeVoxels": 80955,
+      "observationFeetAlreadyOccupiedByLaterParent": true,
+      "overlapPackets": [
+        [
+          822,
+          1139
+        ],
+        [
+          823,
+          295
+        ],
+        [
+          854,
+          290
+        ],
+        [
+          855,
+          2735
+        ],
+        [
+          856,
+          3111
+        ],
+        [
+          857,
+          1890
+        ],
+        [
+          858,
+          2399
+        ],
+        [
+          859,
+          3013
+        ],
+        [
+          860,
+          638
+        ],
+        [
+          887,
+          3068
+        ],
+        [
+          888,
+          3720
+        ],
+        [
+          889,
+          3495
+        ],
+        [
+          890,
+          3318
+        ],
+        [
+          891,
+          3830
+        ],
+        [
+          892,
+          32
+        ],
+        [
+          919,
+          2094
+        ],
+        [
+          920,
+          4847
+        ],
+        [
+          921,
+          3512
+        ],
+        [
+          922,
+          4023
+        ],
+        [
+          923,
+          2128
+        ],
+        [
+          951,
+          112
+        ],
+        [
+          952,
+          5088
+        ],
+        [
+          953,
+          4102
+        ],
+        [
+          954,
+          4350
+        ],
+        [
+          955,
+          414
+        ],
+        [
+          984,
+          2176
+        ],
+        [
+          985,
+          4378
+        ],
+        [
+          986,
+          2075
+        ],
+        [
+          1016,
+          30
+        ],
+        [
+          1017,
+          498
+        ]
+      ],
+      "overlapVoxels": 72800,
+      "region": "region/r.-4.-2.mca",
+      "sameMaterialOverlap": 52447,
+      "targetMetadataRoundTripFailures": [],
+      "title": "west lee woodland"
+    },
+    "Moltres": {
+      "bedFeetAlreadyOccupiedByLaterParent": true,
+      "candidate": "9ba510028752f924a321832d5c49fd7173bbfc898de81540c1eb4ed245afd2e2",
+      "candidateBed": [
+        -1582,
+        86,
+        745
+      ],
+      "candidateChangedPackets": 30,
+      "candidateObservationStand": [
+        -1573,
+        88,
+        744
+      ],
+      "commonAncestor": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+      "commonAncestorMaterialsChangedByLaterParent": 122,
+      "commonAncestorVoxelsMissing": 0,
+      "compositionDecision": "HOLD exact sibling; re-author directly on final parent instead of overwriting or clipping",
+      "differentMaterialOverlap": 33239,
+      "laterParentChangedSamePackets": 29,
+      "newNativeVoxels": 77331,
+      "observationFeetAlreadyOccupiedByLaterParent": true,
+      "overlapPackets": [
+        [
+          411,
+          12
+        ],
+        [
+          412,
+          674
+        ],
+        [
+          413,
+          1968
+        ],
+        [
+          414,
+          2555
+        ],
+        [
+          415,
+          956
+        ],
+        [
+          442,
+          1439
+        ],
+        [
+          443,
+          1965
+        ],
+        [
+          444,
+          1591
+        ],
+        [
+          445,
+          2424
+        ],
+        [
+          446,
+          2369
+        ],
+        [
+          447,
+          117
+        ],
+        [
+          473,
+          208
+        ],
+        [
+          474,
+          3250
+        ],
+        [
+          475,
+          3059
+        ],
+        [
+          476,
+          1987
+        ],
+        [
+          477,
+          2459
+        ],
+        [
+          478,
+          1996
+        ],
+        [
+          505,
+          91
+        ],
+        [
+          506,
+          1651
+        ],
+        [
+          507,
+          2900
+        ],
+        [
+          508,
+          2628
+        ],
+        [
+          509,
+          1903
+        ],
+        [
+          510,
+          2387
+        ],
+        [
+          511,
+          143
+        ],
+        [
+          539,
+          41
+        ],
+        [
+          540,
+          411
+        ],
+        [
+          541,
+          290
+        ],
+        [
+          542,
+          916
+        ],
+        [
+          543,
+          570
+        ]
+      ],
+      "overlapVoxels": 42960,
+      "region": "region/r.-4.1.mca",
+      "sameMaterialOverlap": 9721,
+      "targetMetadataRoundTripFailures": [],
+      "title": "Ashford lower floodbench"
+    },
+    "Zapdos": {
+      "bedFeetAlreadyOccupiedByLaterParent": false,
+      "candidate": "9b580347b744c28c5c33d4201fe62603a29fb53141564143bec85c927e7947c8",
+      "candidateBed": [
+        1257,
+        65,
+        460
+      ],
+      "candidateChangedPackets": 34,
+      "candidateObservationStand": [
+        1250,
+        65,
+        456
+      ],
+      "commonAncestor": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+      "commonAncestorMaterialsChangedByLaterParent": 0,
+      "commonAncestorVoxelsMissing": 0,
+      "compositionDecision": "HOLD exact sibling; re-author directly on final parent instead of overwriting or clipping",
+      "differentMaterialOverlap": 2804,
+      "laterParentChangedSamePackets": 11,
+      "newNativeVoxels": 57625,
+      "observationFeetAlreadyOccupiedByLaterParent": false,
+      "overlapPackets": [
+        [
+          811,
+          77
+        ],
+        [
+          812,
+          58
+        ],
+        [
+          843,
+          4
+        ],
+        [
+          844,
+          1025
+        ],
+        [
+          845,
+          1892
+        ],
+        [
+          846,
+          663
+        ],
+        [
+          876,
+          660
+        ],
+        [
+          877,
+          2664
+        ],
+        [
+          878,
+          945
+        ],
+        [
+          908,
+          123
+        ],
+        [
+          909,
+          301
+        ]
+      ],
+      "overlapVoxels": 8412,
+      "region": "region/r.2.0.mca",
+      "sameMaterialOverlap": 5608,
+      "targetMetadataRoundTripFailures": [],
+      "title": "Reedlock Fen old sibling"
+    }
+  },
+  "runtimeVerified": false,
+  "visualApproval": false
+}

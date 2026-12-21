@@ -106,6 +106,11 @@ final class HuntControlSlotsTest {
         var coil=reserve(Kind.ASHFORD_EKANS,coilScope);
         need(coil!=null&&current(coil));
         need(reserve(Kind.ASHFORD_EKANS,scope(900))==null);
+        var starScope=scope(920);
+        need(reserve(Kind.MORAINE_STARLY,rewrite(starScope,8,coilScope.accountId()))==null);
+        var star=reserve(Kind.MORAINE_STARLY,starScope);
+        need(star!=null&&current(star));need(reserve(Kind.MORAINE_STARLY,scope(940))==null);
+        finishRelease(star);
         finishRelease(coil);
         finishRelease(frost);
         finishRelease(shellRetry);

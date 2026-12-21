@@ -1,0 +1,101 @@
+{
+  "schema": "origins/six-class-early-icon-cohort-review/1",
+  "reviewOnly": true,
+  "starterAvailabilityClaimed": false,
+  "nativeClientObserved": false,
+  "priorPackReplaced": false,
+  "cohesiveStyle": "dark clustered outline; limited 4\u20138 color material palette; neutral warm/cold core with restrained class accent; unscaled hand grid; actual 16px comparison",
+  "items": [
+    {
+      "family": "F001",
+      "species": "Geodude",
+      "role": "Guardian",
+      "name": "Stonefist Gauntlets",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "candidateRGBA": "d990647eab546f8747a827f3df4f9b88a1d2f179448af9e03440316878eee361",
+      "priorRGBA": "50e345fac266c89ccc32d2c3b33422ec2d53d8b4092473a18baa3c7b3e72e068",
+      "reason": "Two individual rocky gloves with knuckle seams and visible cuff at hand32 instead of one glove/rock clump; 16 projection still small.",
+      "mountAuthorized": false,
+      "visualHold": true
+    },
+    {
+      "family": "F002",
+      "species": "Igglybuff",
+      "role": "Priest",
+      "name": "Lullaby Microphone",
+      "nativeSize": [
+        16,
+        16
+      ],
+      "candidateRGBA": "af3f6adc441f22b0bb4a171fc38f2c87661e96f079fc372bcfc7d2e730d2e271",
+      "priorRGBA": "3c9a54dfd2b7f4074904bbaed936b9b099c1e6cd4cab29184eec53676d411d78",
+      "reason": "Native frontal grille and grip read microphone more directly than projected yoke; full hand32 yoke retained separately.",
+      "mountAuthorized": false,
+      "visualHold": true
+    },
+    {
+      "family": "F004",
+      "species": "Pidgey",
+      "role": "Hunter",
+      "name": "Windfeather Bow",
+      "nativeSize": [
+        16,
+        16
+      ],
+      "candidateRGBA": "48463953e4fb19d79632e1f89a9f804ff25021a52af81cb84a48db7dda34bc28",
+      "priorRGBA": "01a9845c50ecdc04f105412b47da341d2fdc5ea25e5dbf340ee9d95287abeffa",
+      "reason": "New broad pale wood curve, green grip, straight string communicate bow silhouette.",
+      "mountAuthorized": false,
+      "visualHold": true
+    },
+    {
+      "family": "F006",
+      "species": "Rattata",
+      "role": "Rogue",
+      "name": "Twin Incisors",
+      "nativeSize": [
+        16,
+        16
+      ],
+      "candidateRGBA": "db1969ffb3ece1d7492bf2af8d7c81990e9ecd7d2b7e58f23eab91f940ba6e80",
+      "priorRGBA": "5602104748e5b5a144c2618edb2976bb685d8e8a9273855a2c05ddf90482c183",
+      "reason": "Two deliberately separate curved ivory blades with distinct grips, clearer pair.",
+      "mountAuthorized": false,
+      "visualHold": true
+    },
+    {
+      "family": "F007",
+      "species": "Abra",
+      "role": "Mage",
+      "name": "Rift Scepter",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "candidateRGBA": "b2fc6eb99236c6879b614d5a509b600d22f9cf3ba1c39962cfb7857e23f81441",
+      "priorRGBA": "ce594c347e6f1ae9991fde8fe12e8450224442bd2018daba911b422aa28765b4",
+      "reason": "Existing newly authored exact hand32 staff with open aperture reads better than 16 hook variant.",
+      "mountAuthorized": false,
+      "visualHold": true
+    },
+    {
+      "family": "F009",
+      "species": "Buizel",
+      "role": "Warrior",
+      "name": "Twinfin Glaive",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "candidateRGBA": "88afbf496575e1045f55fd867367b0800db202500f08395b66fcdb4125cce850",
+      "priorRGBA": "c95376f73d5c487bd973c3e37a898fe505919ba932eb89251ac87b9fa1357a7d",
+      "reason": "New hand32 asymmetrical twin broad marine fins on shared shaft, less like generic fork than native16; retains blade/polearm ambiguity.",
+      "mountAuthorized": false,
+      "visualHold": true
+    }
+  ],
+  "privateComparisonSHA256": "c87f301480ef1173b225ee0460c1236b36190b207ee02225c4c3c81c3451abd6"
+}

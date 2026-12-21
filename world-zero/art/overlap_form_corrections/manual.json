@@ -1,0 +1,238 @@
+{
+  "schema": "origins/overlap-form-corrections/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F022",
+      "name": "Rimeclaw Wraps",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....ddd.ddd....",
+        "....d444d444d...",
+        "...d44333343d...",
+        "...d43333332d...",
+        "..d433333321d...",
+        "..d443333221d...",
+        "...d4333321d....",
+        "....d433321d....",
+        "....d665221d....",
+        "....d665211d....",
+        ".....d6521d.....",
+        ".....d665dd.....",
+        "....d66d........",
+        "...ddd..........",
+        "................"
+      ],
+      "palette": {
+        "d": "323742",
+        "1": "584c53",
+        "2": "786b6a",
+        "3": "9c8a81",
+        "4": "c9b8a4",
+        "5": "94c3d1",
+        "6": "d1ebef"
+      },
+      "proof": {
+        "opaque": 109,
+        "components": [
+          109
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "f73d5373b4bffe98db7debce1fb9e1462b4841b63f7c5ca930901080852b53f0"
+      },
+      "reason": "Articulated matte leather glove with offset thumb, visible short pale icy curved blade below wrist. Preserve glove read, distinguish from folded cloth Pulsebound Wrapping."
+    },
+    {
+      "family": "F051",
+      "name": "Pulsebound Wraps",
+      "size": 16,
+      "rows": [
+        "................",
+        "....dddddddd....",
+        "...d4444432dd...",
+        "..d444433222d...",
+        ".d443333332d....",
+        ".d433666332d....",
+        ".d433333332d....",
+        ".d222222221d....",
+        ".d443333332d....",
+        ".d433666332d....",
+        "..d43333321d....",
+        "...ddddddddd....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "353947",
+        "1": "5b626f",
+        "2": "818994",
+        "3": "aab4bb",
+        "4": "d5dddc",
+        "5": "66b5bf",
+        "6": "a8e2dd"
+      },
+      "proof": {
+        "opaque": 114,
+        "components": [
+          114
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          12
+        ],
+        "rgbaSHA256": "300804f195b473bb7b5b0ad5157a4bb0b5025161b729596ae020bcf2b92ccdd7"
+      },
+      "reason": "Gray folded cuff-bandage stack, cyan pulse stitch across seam, two tiny diamond plates; not leather glove or frosted claw."
+    },
+    {
+      "family": "F087",
+      "name": "Pilgrim Spore Tin",
+      "size": 16,
+      "rows": [
+        "................",
+        "....ddddddddd...",
+        "...d44444443dd..",
+        "..d454d5d5432d..",
+        ".d45d5d5d5432d..",
+        ".d454d5d54322d..",
+        ".d44333333221d..",
+        ".d44222222211d..",
+        ".d4333333221d...",
+        ".d4333322211d...",
+        ".d4333322211d...",
+        "..d33322211dd...",
+        "...dddddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3d4442",
+        "1": "626b67",
+        "2": "939b90",
+        "3": "c3c8b4",
+        "4": "e0d8bd",
+        "5": "7d956e",
+        "6": "a8b98b"
+      },
+      "proof": {
+        "opaque": 139,
+        "components": [
+          139
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "b8b2164bc05ee506e4d6c9ccbde46b30aa7124bdb7faa15aad1dd69fadcb18bc"
+      },
+      "reason": "Square tin box with visible perforated mesh lid and distinct hinge seam. Canon requires square icon; avoid round shield/mosaic-like body."
+    },
+    {
+      "family": "F086",
+      "name": "Saffron Shutter",
+      "size": 16,
+      "rows": [
+        "................",
+        "..dddddddddddd..",
+        ".d555d555d555d..",
+        ".d565d565d565d..",
+        ".d565d565d565d..",
+        "..d565d565d56d..",
+        "...d565565565d..",
+        "....d5555555d...",
+        ".....d44444d....",
+        "......d4334d....",
+        ".......d33d.....",
+        ".......ddd......",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "493438",
+        "1": "81513e",
+        "2": "b77a49",
+        "3": "dca262",
+        "4": "f0cc8c",
+        "5": "e6bd76",
+        "6": "a74f53",
+        "7": "db8670"
+      },
+      "proof": {
+        "opaque": 103,
+        "components": [
+          103
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          12
+        ],
+        "rgbaSHA256": "4199d488fd2b4404733aaac8850525156e8d29e015b6626d5abaa46f9fa5d0ed"
+      },
+      "reason": "Three opened brass shutter leaves showing red glass slots, visible convergence pivot, short fan not oval orb."
+    },
+    {
+      "family": "F055",
+      "name": "Foldleaf Buckler",
+      "size": 16,
+      "rows": [
+        "................",
+        "..dddd...dddd...",
+        ".d4443ddd344d...",
+        ".d4433633634d...",
+        ".d4433633633d...",
+        ".d4333633632d...",
+        "..d433362632d...",
+        "..d433362632d...",
+        "...d43336232d...",
+        "...d43336232d...",
+        "....d333622d....",
+        ".....d33622d....",
+        "......d322d.....",
+        ".......ddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3b493b",
+        "1": "57754e",
+        "2": "779b60",
+        "3": "a3b879",
+        "4": "c6d1a1",
+        "5": "b78658",
+        "6": "e2b98a"
+      },
+      "proof": {
+        "opaque": 121,
+        "components": [
+          121
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "7b0ac8f4dc4b5fd7311664ccbf23ac4cd4e0f0ed90219329373cd95da4f30563"
+      },
+      "reason": "Three broad stitched green shingles with irregular upper crown and curved ochre seam; distinguish from smooth Riverhull round mosaic shield."
+    }
+  ]
+}

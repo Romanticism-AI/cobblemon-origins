@@ -1,0 +1,71 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "priorPackReplaced": false,
+  "retainedClearerOriginals": [
+    {
+      "family": "F063",
+      "name": "Renewal Axe",
+      "reason": "A new wedge axe still read club-like; exact existing fang axe has richer head and distinct plum socket. Rejected replacement not retained.",
+      "nativeSHA256": {
+        "16": "941c2bcf2c5b5a6ff13c3cc7ea8268530ce444e23681953ca0df5686cb2ae57c"
+      }
+    },
+    {
+      "family": "F066",
+      "name": "Twinpit Brooch",
+      "reason": "Existing twin red glass fruit on copper brooch clearly reads paired jewels; no needless redraw.",
+      "nativeSHA256": {
+        "16": "f9086b90f918948b7188714432d6eb65f2e6c43bd46abd33c1de02c45dcc0826"
+      }
+    }
+  ],
+  "items": [
+    {
+      "family": "F065",
+      "name": "Cinderrail Focus",
+      "size": 16,
+      "priorRGBA": "c6dc8fe443e2fb0bd56ce5ee3747022feab760f2e434974e2de26e3388dd31f2",
+      "alternativeRGBA": "3aa1ede45466236c38aaf7a0f9a137850d0b8ca0bdad14ea549df8e8ce8d5a16",
+      "reason": "Compressed dual orange ceramic rails enclosing a dark core; short separate glow tongues and cold holder, no sword blade.",
+      "visualHold": true
+    },
+    {
+      "family": "F067",
+      "name": "Smolder Weave",
+      "size": 16,
+      "priorRGBA": "479b6363746b49d89d0803687c11df1d14c71fe9bc2f59c46b4f97cc72f2f2ae",
+      "alternativeRGBA": "7d9b9064fbcbc7c4aa26ace84239b013f1533f71e20bb92bba3d5d6e7fb0b5fc",
+      "reason": "Charcoal fabric vest with broad shoulder cut, prominent staggered dark copper seam and asymmetric lower hem rather than indistinct gray chest blob.",
+      "visualHold": true
+    },
+    {
+      "family": "F069",
+      "name": "Hewn Shelter",
+      "size": 16,
+      "priorRGBA": "61ece180c45f8155e388db5601feab3ae8b48d1c289ff69cc765c8c1ce448abe",
+      "alternativeRGBA": "8469baadaea1603f4c46610a3d849952342cdb7781f680084a1036c9ff9675a8",
+      "reason": "Short slab shield with wood border, visibly stepped dark basalt face, dark seam/rectangular grip read; avoid round rock or eye motif.",
+      "visualHold": true
+    },
+    {
+      "family": "F073",
+      "name": "Scentglass Visor",
+      "size": 16,
+      "priorRGBA": "a7d45ed1260683672e42a75278eb19a4468d8c18bb8ff66de11a5215f799e29a",
+      "alternativeRGBA": "15ed6bc3714b2ae3c31779645f574554f620b2f2c1389f1c8364c4eda06ffb64",
+      "reason": "Broad beige band wrapping asymmetric amber visor panel; explicit bright lens and short deep leather temple tabs, no animal eyes.",
+      "visualHold": true
+    }
+  ],
+  "privateStockComparisonSHA256": "662708b86d988f202e0a6e3dde27d5fd68b346502727f72dcc0a6949a9d800f8",
+  "actualVisualJudgment": {
+    "F065": "Thicker bright ceramic twin channels and darker base more legible; may still read fork, keep held.",
+    "F067": "Charcoal fabric torso and warm seam more legible than prior gray mass, asymmetric hem subtle; keep both optional.",
+    "F069": "Wood border and stacked horizontal stone bands communicate rectangular stepped shield instead of rounded stone; held pending client.",
+    "F073": "Broad beige frame with distinct amber lens and leather temple tab reads optical visor much more than prior tiny brown bar; still held."
+  },
+  "privateActualStockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockRedistributed": false
+}

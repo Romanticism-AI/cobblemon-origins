@@ -122,3 +122,62 @@ mark quarantine.
 ```sh
 python3 -B world-zero/wildlife/test_canonical_drop_vault.py
 ```
+
+## One canonical physical drop unit → same owner vault (OFF)
+
+A separate private deposit controller now prepares and fences an actual
+inventory-origin unit without pretending vanilla save acknowledgement
+exists. The exact existing 136 canonical descriptor index
+(15eaa3de...) is required; draft F001–F013-only items, arbitrary
+vanilla/crafted equipment, graded gathering resources and modified
+custom data are not accepted by this narrow drop-deposit candidate.
+Exact full native component equality to a canonical unit and a stable
+descriptor fingerprint preserve the item identity; distinct canonical
+IDs never collapse into one tier or a common display name.
+
+The read-only native live preflight requires a separately authenticated
+loopback secure issued Adventure profile, exact signed session, private
+reviewed world/service consent, current primary save generation and
+before digest, selected normal slot and actual count. It checks all 41
+copy-only native inventory slots twice, including armor/offhand, and
+permits consuming its opaque same-saved-tick preview once without
+performing any debit. A future host must join that current preflight
+to durable authorization and the actual atomic native writer.
+
+| Durable state | Meaning |
+| --- | --- |
+| P | One exact owner/request/session/item/slot/unit-fingerprint/prior-save intent reserved. No item removed or owed yet. |
+| X | Cancelled before dispatch only; nonce remains spent, owner may begin another fresh request. |
+| D | One possible removal dispatch recorded before the future native writer. No retry, refund, expiry or new item on ambiguous/restarted result. |
+| S | Exact authenticated consecutive debit-only primary proof and one original vault claim committed in the same mailbox SQLite transaction. |
+
+The native readback adapter uses the same proven shape as the existing
+closed workshop primary readers: independently authenticated original
+sealed before-image and exact new **primary** generation/readback, same
+owner, native ItemStack codec, selected normal slot, one-unit decrease
+and every other normal/armor/offhand slot identical. It repeats both
+readbacks and scope; absence, fallback, changed metadata, wrong tier,
+different slot or extra debit/output refuse. The opaque result can be
+sealed with a separate exact 32-byte HMAC key; the Python side authenticates
+the exact domain and all fields against D. A valid receipt creates one
+distinct deposit-domain canonical Plan/claim, mailbox row, entitlement
+and held vault row together; this never makes a fake species victory or
+a second bank. Withdrawal uses the same owner vault intent and the
+existing native capacity planner, with a distinct exact one-item
+deposit policy domain. Replaying receipt after withdrawal cannot
+recreate a claim. Direct physical removal, native save marker and
+global cross-service owner/save serialization still require the future
+independently authorized native host. There is no automatic P/D payment,
+native entity, item writer, or recovery by repeating a removal.
+
+The existing descriptor bytes were reconstructed for isolated tests from
+the exact catalog and deterministic registry mapping; the result
+matched the previously published policy hash byte-for-byte, not a
+replacement runtime collision audit. 24 exact native codec/readback/
+preflight controls plus cross-language synthetic HMAC golden receipt
+ad148b1c...; independently persisted SQLite tests covered one-attempt
+dispatch, cancellation, lost ack transaction rollback, ambiguous D
+restart, wrong item/tier/slot/fingerprint/owner/primary marker, duplicate
+processes, full-inventory withdrawal and no second entitlement. Neither
+the synthetic native NBT fixtures nor the receipt transport establish an
+actual physical debit, native player, server boot or production approval.

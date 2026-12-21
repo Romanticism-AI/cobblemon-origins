@@ -266,7 +266,7 @@ final class ReedglassNativeAronShell {
                 if(!aron.method_6059(class_1294.field_5907)){
                     boolean accepted=aron.method_37222(new class_1293(class_1294.field_5907,SHELL_TICKS,0,false,true,true),aron);
                     var live=aron.method_6112(class_1294.field_5907);
-                    if(!accepted||live==null||live.method_5584()!=0||live.method_5578()!=SHELL_TICKS)close();
+                    if(!origins.hunt.control.NativeWildStatusReceipt.exact(accepted,live,class_1294.field_5907,SHELL_TICKS,0))close();
                 }
             }finally{
                 writing=false;

@@ -15,6 +15,10 @@ from canonical_drop_tables import compile_tables
 
 _DOMAIN = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V1'
 _SITE = 'split-ice-wash-f008'
+_DOMAIN_V2 = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V2'
+_LATE_MAP = ('bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
+             '70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9',
+             'd5c7d5dedf975e5bba51e9438ab026f1e474229db6ac5cf7962cde6d04a23bff')
 _CONSUMED_NAME = 'origins-split-ice-wash-f008-defeat-consumed.v1'
 _RECEIPT_NAME = 'origins-split-ice-wash-f008-entitlement-receipt.v1'
 _CATALOG = '4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2'
@@ -28,6 +32,7 @@ class _Scope:
     retained_world: UUID
     instance: str
     reviewed_fence_directory: Path
+    independently_reviewed_later_map: bool = False
 
 
 @dataclass(frozen=True)
@@ -43,6 +48,7 @@ class _VerifiedReceipt:
     battle: UUID
     consumed_serial: str
     receipt_serial: str
+    later_map: bool = False
 
 
 def _uuid(s: str) -> UUID:
@@ -61,7 +67,11 @@ def _verified(raw: bytes, private_signer_key: bytes, scope: _Scope) -> _Verified
             hmac.digest(private_signer_key, body, 'sha256').hex().encode('ascii'), tag):
         raise ValueError('untrusted native entitlement envelope')
     fields = body.decode('ascii').split('\t')
-    if (len(fields) != 17 or fields[0] != _DOMAIN
+    later_map = scope.independently_reviewed_later_map
+    if type(later_map) is not bool:
+        raise ValueError('noncanonical composed map review')
+    if (len(fields) != (20 if later_map else 17) or fields[0] != (_DOMAIN_V2 if later_map else _DOMAIN)
+            or (later_map and tuple(fields[17:]) != _LATE_MAP)
             or tuple(fields[4:9]) != (_SITE, 'F008', 'cobblemon:bergmite', 'Articuno', '6')
             or fields[16] != 'NATIVE_PVW_VICTORY'
             or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}', fields[3])
@@ -76,7 +86,7 @@ def _verified(raw: bytes, private_signer_key: bytes, scope: _Scope) -> _Verified
             or tick > (1 << 63)-65):
         raise ValueError('native entitlement is not for this retained deployment/instance')
     return _VerifiedReceipt(deployment, world, fields[3], entity, pokemon, tick, encounter, account,
-                            battle, fields[15], sha256(raw).hexdigest())
+                            battle, fields[15], sha256(raw).hexdigest(), later_map)
 
 
 def _crc32c(data: bytes) -> int:
@@ -89,8 +99,9 @@ def _crc32c(data: bytes) -> int:
 
 
 def _sealed_row(v: _VerifiedReceipt) -> bytes:
-    row = ' '.join(map(str, ('ORIGINS-SIGNED-DEFEAT-CONSUMED-V1', v.deployment, v.retained_world,
-                             _SITE, v.entity, v.pokemon, v.bound_tick, v.encounter, v.account, v.battle))).encode('ascii')
+    fields = ('ORIGINS-SIGNED-DEFEAT-CONSUMED-V2' if v.later_map else 'ORIGINS-SIGNED-DEFEAT-CONSUMED-V1',
+              v.deployment, v.retained_world, _SITE, v.entity, v.pokemon, v.bound_tick, v.encounter, v.account, v.battle)
+    row = ' '.join(map(str, fields + (_LATE_MAP if v.later_map else ()))).encode('ascii')
     return row + b' ' + format(_crc32c(row), 'x').encode('ascii') + b'\n'
 
 

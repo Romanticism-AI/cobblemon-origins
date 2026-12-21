@@ -1,0 +1,78 @@
+{
+  "addedDryVoxels": 30752,
+  "candidate": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+  "changedPackets": 20,
+  "globalRoutes": {
+    "candidate": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+    "chunks": 16685,
+    "eastShoulderDryApproaches": {
+      "Reedglass Sluice": {
+        "northRim": 918,
+        "scour": 983,
+        "southRim": 985
+      },
+      "home": {
+        "northRim": 1158,
+        "scour": 1151,
+        "southRim": 1125
+      }
+    },
+    "emberwellGateDrySteps": 33,
+    "glacialShoulderDryApproaches": {
+      "Moraine Intake": {
+        "eastRim": 1365,
+        "lowIncision": 1359,
+        "shoulderCenter": 1337,
+        "westRim": 1211
+      },
+      "home": {
+        "eastRim": 576,
+        "lowIncision": 720,
+        "shoulderCenter": 692,
+        "westRim": 750
+      }
+    },
+    "haulDryApproaches": {
+      "Blackglass Hoist": {
+        "lowerFan": 1054,
+        "oldRim": 1007,
+        "oppositeShoulder": 1139,
+        "outerValley": 1125,
+        "runoff": 1081
+      },
+      "Cinderline Quarry": {
+        "lowerFan": 1151,
+        "oldRim": 1104,
+        "oppositeShoulder": 1236,
+        "outerValley": 1222,
+        "runoff": 1178
+      },
+      "home": {
+        "lowerFan": 3080,
+        "oldRim": 3033,
+        "oppositeShoulder": 3165,
+        "outerValley": 3151,
+        "runoff": 3107
+      }
+    },
+    "nativeClient": false,
+    "preservedSignedDistances": 42,
+    "signedDestinations": 21,
+    "uniqueMasks": 7150
+  },
+  "localDistancesPreserved": 2613,
+  "newColumns": 1575,
+  "newLocalReachable": 750,
+  "preservedOriginalOpticalRays": 12,
+  "runtimeVerified": false,
+  "signedExactDryLegs": {
+    "0-1": 17,
+    "0-2": 17,
+    "0-3": 30,
+    "1-2": 8,
+    "1-3": 13,
+    "2-3": 21,
+    "bank-to-old-safe": 7
+  },
+  "visualApproval": false
+}

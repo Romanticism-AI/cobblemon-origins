@@ -111,3 +111,93 @@ does neither; it is not an AI registration, live balance result, or
 approval of any of these nine proposed bosses. Strict native ABI
 compilation and nine offline pattern/phase/legal fallback tests run in
 the existing reference verifier.
+
+### Optional native choice dispatch adapter (no installation)
+
+`GuardianChoiceAI` implements the pinned Cobblemon `BattleAI.choose`
+ABI. A future reviewed host may explicitly furnish it at creation of
+the **unchanged exact PokemonBattleActor class**, and bind it after the
+already verified PvW start. It requires the same current reservation,
+native actor, battle, original Pokémon and exact request/moveset for a
+single living guardian slot; forced switch, pass expectation, ended
+battle, changed request, absent authority or unsupported shape delegates
+to the existing stock AI. At most one legal custom selection and one
+immediate cue is offered per native turn/request; duplicate/reissued
+or reversed turns and retired adapters cannot replay the override.
+A refused/re-entrant cue burns the override, not a native dispatch.
+
+The pinned bytecode reveals a subtle off-by-one: the normal
+`TurnInstruction → PokemonBattle.turn → BattleActor.turn` calls
+`AIBattleActor.onChoiceRequested` before the new battle.turn field is
+published. The wrapper verifies those exact ordered call sites
+(BCIs 50, 46, 122 and 24 respectively) before deriving the next
+logical turn. Every other callback uses stock choice. It does not
+change Cobblemon's own `setActionResponses` validator, mustChoose
+transition, or `checkForInputDispatch`; it returns the selected
+ordinary `MoveActionResponse` through the stock AI callback. It never
+calls the native response writer or dispatches a second Showdown
+action. The cue is a same-selection advisory, not a tested delayed
+reaction window.
+
+The pinned ABI verifier checks exact native call sites and compiles
+the wrapper against the generated candidate loadouts; pure fixtures
+verify next logical turn/foreign-stack refusal, one-turn request
+fence, duplicate/reissue/expiry/retirement and unbound stock fallback.
+It also scans candidate bytecode for forbidden direct response
+writer/registration calls. No actual guardian AI was installed,
+native choice callback invoked in a battle, or boss approved.
+
+## Separate symmetric multi pair proposals (OFF)
+
+Stock Cobblemon 1.8.4 `BattleBuilder.pve` accepts one player and
+one wild Pokémon. `GEN_9_MULTI` provides two actors per side, one
+active slot per actor. The exact nested Showdown simulator allocates
+four player sides for multi and refuses start until all four are
+present. Native registry uses alternating sides (p1/p3 on the first
+side, p2/p4 on the opposite). The old one-wild Guardian proof
+requires exactly one defeated wild actor; it is **not** evidence of
+either member's contribution to a symmetric four-actor encounter.
+
+| Canonical pair dungeon | Guardian proposal | Separate supporting specimen proposal |
+| --- | --- | --- |
+| Moraine Intake | Swinub Lv5 | separate Swinub Lv5, same envelope |
+| Iceglass Relay | Snorunt Lv8 | Swinub Lv5, Moraine envelope |
+| Fulgar Runworks | Magnemite Lv8 | Poliwag Lv5, Reedglass envelope |
+| Cinderline Quarry | Numel Lv5 | separate Numel Lv5, same envelope |
+| Blackglass Hoist | Rhyhorn Lv8 | Numel Lv5, Cinderline envelope |
+| Whiteout Roost | Sneasel Lv10 | Snorunt Lv8, Iceglass envelope |
+| Thunderhead Array | Luxray Lv10 | Magnemite Lv8, Fulgar envelope |
+| Ashen Crown | Camerupt Lv10 | Numel Lv5, Cinderline envelope |
+
+Supporting wild actors are new unapproved proposals using existing
+realm-specific neutral profiles. No NPC substitutes for either
+original human seat. The support has a distinct native entity and
+Pokémon UUID; both specimens must independently match the proposed
+prebattle profile and both must faint. Both original human players
+must each cause strictly positive, directly attributed native damage
+to one of the two exact opponents. Facing, being enrolled, self-harm,
+residual damage, and the other player's damage alone do not count.
+The bounded candidate records one damage instruction identity only
+once and requires the exact ordered human sessions to remain current
+through matching native End then post-registry-close Victory.
+
+The pinned DamageInstruction first retrieves the most recent native
+causing instruction from its InstructionSet; its actual HP write is
+deferred through `postActionEffect$lambda$0$1`. A future reviewed
+interpreter hook must pair the specific queued closure with its
+originating DamageInstruction and call before/after at the actual
+HP setter, not at the scheduling method's return. This is a typed
+read-only adapter candidate, not that hook; no hook, multi factory,
+native access authority, boss approval, progression journal or
+reward writer is installed. Direct attack evidence is deliberately
+conservative; healer-only contribution awaits a distinct verified
+native healing mechanism and play balance. All eight canonical pair dungeons have a distinct two-specimen proposal.
+Reedglass remains a solo dungeon: its existing envelope is merely
+referenced as a wild support in Fulgar, and its actual solo path is
+unchanged. In the two level-3 pair dungeons, a second distinct native
+individual of the same species avoids introducing a new unreviewed
+loadout or ecology; pair balance remains unmeasured.
+
+Exact nested Showdown and damage ABI are independently pinned by the
+existing offline loadout verifier; synthetic identity/HP delta tests
+exercise only the pure policy, not actual native battle callbacks.

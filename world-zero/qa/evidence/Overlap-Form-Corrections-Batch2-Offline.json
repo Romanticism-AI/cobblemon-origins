@@ -1,0 +1,107 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "priorPackReplaced": false,
+  "geometryMetricIsNotVisualApproval": true,
+  "pairs": [
+    {
+      "a": "Hollowstone Focus",
+      "b": "Bedrock Shield",
+      "priorAlphaJaccard": 0.8649,
+      "alternativeAlphaJaccard": 0.7907
+    },
+    {
+      "a": "Quarry Knuckles",
+      "b": "Bedrock Shield",
+      "priorAlphaJaccard": 0.8349,
+      "alternativeAlphaJaccard": 0.3913
+    },
+    {
+      "a": "Spore Mortar",
+      "b": "Fortune Mosaic",
+      "priorAlphaJaccard": 0.839,
+      "alternativeAlphaJaccard": 0.6783
+    },
+    {
+      "a": "Hewjaw Cestus",
+      "b": "Rimeclaw Wraps",
+      "priorAlphaJaccard": 0.844,
+      "alternativeAlphaJaccard": 0.7381
+    },
+    {
+      "a": "Spoolgrip Bracer",
+      "b": "Saffron Shutter",
+      "priorAlphaJaccard": 0.8488,
+      "alternativeAlphaJaccard": 0.6491
+    }
+  ],
+  "items": [
+    {
+      "family": "F024",
+      "name": "Hollowstone Focus",
+      "canonicalArt": "Bloque tallado compacto con oquedad en V, nieve encerrada en ranura azul y abrazadera de bronce; no abrigo-disfraz.",
+      "reason": "Square carved stone focus with deep stepped V opening, blue snow inset, bronze side clamp; no generic heraldic shield.",
+      "priorRGBA": "5febb17b695d619f475b346c08f0c0ceb415dcde5186aca1e0bad63c36132f4f",
+      "candidateRGBA": "70c8dba8d810ead1d3d1e9c726799a167fb2c5de7472567e5fffc14058d60386",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F046",
+      "name": "Quarry Knuckles",
+      "canonicalArt": "Brazales de cantera con placa rectangular biselada y venda de tela gris; sin pinchos ni guantes de boxeo modernos.",
+      "reason": "Independent native32 pair with broad bevelled quarry plates, visible gray cloth wrap and hollow cuff aperture; avoid two generic bars at 16.",
+      "priorRGBA": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f",
+      "candidateRGBA": "62906d3f6ba854554a4e3f7836d3f750273e51555df5b20aac06c567199847fa",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F049",
+      "name": "Spore Mortar",
+      "canonicalArt": "Mortero prism\u00e1tico de madera azul oscuro, tamiz de malla verde y vial violeta lateral; no es una flor con rostro.",
+      "reason": "Deep wooden blue mortar with exposed green mesh and distinct vertical violet vial attached beside bowl, not oval gem or flower.",
+      "priorRGBA": "f86d9b905af461f7dc0847e9b6290b879a95fe5301637b0e4b9b0d000ecae911",
+      "candidateRGBA": "5d22abdc2a2733adad02f3d3d09cd2d839b36104ab0c9cfd802174a795c8f3f5",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F068",
+      "name": "Hewjaw Cestus",
+      "canonicalArt": "Cestus cuadrado de cuero pardo, mordaza roma lateral de dos segmentos y puente de hierro gris; no pr\u00f3tesis de cabeza.",
+      "reason": "Square brown leather cestus mass with gray iron bridge and attached blunt segmented side jaw; no rounded animal-face motif.",
+      "priorRGBA": "a152f4cf6ffc412604fb48f4cc912f82d68b0e65d1bfa51921b526f160bd86db",
+      "candidateRGBA": "ad5ec4c6052d8a49f3d0523bf2e3c1b58fb9e6deba5dbe0d69da77b0b0d5cc5f",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true
+    },
+    {
+      "family": "F037",
+      "name": "Spoolgrip Bracer",
+      "canonicalArt": "Brazalete con lanzadera rectangular verde y carrete vertical marfil; un hilo blanco queda visible en la salida.",
+      "reason": "Broad compact green rectangular shuttle/cuff beneath vertical ivory spool, one exposed short thread; distinct from oval medallion or fan.",
+      "priorRGBA": "d044b4935b1bc0e81db2478fbb63a2b165b1e1ed9f122f35e95894ec02ba7839",
+      "candidateRGBA": "a0f32b3acb75dc07193411c0b40664239bfc680be134987336362c91dc281518",
+      "nativeGrid": [
+        16,
+        16
+      ],
+      "visualHold": true
+    }
+  ],
+  "stockFreeComparisonSHA256": "759e20e0cacbd8b370faef09c37bf233d0433aabcd1c707320c991daa9c37def"
+}

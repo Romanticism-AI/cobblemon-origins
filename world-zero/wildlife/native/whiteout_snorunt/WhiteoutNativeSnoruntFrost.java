@@ -234,7 +234,7 @@ final class WhiteoutNativeSnoruntFrost {
                 if(!actor.method_6059(class_1294.field_5911)){
                     boolean accepted=actor.method_37222(new class_1293(class_1294.field_5911,FROST_TICKS,0,false,true,true),snorunt);
                     var live=actor.method_6112(class_1294.field_5911);
-                    if(!accepted||live==null||live.method_5584()!=0||live.method_5578()!=FROST_TICKS)close();
+                    if(!origins.hunt.control.NativeWildStatusReceipt.exact(accepted,live,class_1294.field_5911,FROST_TICKS,0))close();
                 }
                 close();
             }finally{

@@ -45,7 +45,7 @@ final class NativeOshawottShellDuel {
         /** Exact admitted Water-tagged direct ability operation BEFORE its independent attack settlement; no damage coefficient supplied here. */
         Attack outgoingRiposte(Scope scope,Object immutableCast,int tick);
     }
-    private record Edge(Scope scope,Attack attack,float stock,float beforeHp,int units,int tick){}
+    private record Edge(Scope scope,Attack attack,float stock,float beforeHp,float beforeAbs,int units,int tick){}
     private final MinecraftServer server;
     private final class_3218 world;
     private final class_3222 player;
@@ -96,7 +96,8 @@ final class NativeOshawottShellDuel {
     }
     /** Invoke ONLY at the exact independently witnessed synchronous native post-armor/pre-absorption amount seam. */
     float beforeNativeAbsorption(class_1282 source,float stock,int tick){
-        if(busy||retired||server==null||!server.method_18854())return stock;
+        if(retired||server==null||!server.method_18854())return stock;
+        if(busy){if(edge!=null)revoke();return stock;}
         if(edge!=null){revoke();return stock;} // missing/nested normal return: never expose a provisional Riposte token
         if(!live(tick)||NativeAronIronBrace.units(stock)<=0||serial==Long.MAX_VALUE)return stock;
         busy=true;
@@ -104,12 +105,12 @@ final class NativeOshawottShellDuel {
             scope=authority.current(server,world,player,tick);
             if(scope==null||!scope.valid())return stock;
             attack=authority.incoming(scope,source,tick);
-            float hp=player.method_6032();
-            if(!checkedIncoming(scope,attack,source,tick)||!Float.isFinite(hp)||hp<=0||!live(tick))return stock;
-            edge=new Edge(scope,attack,stock,hp,NativeAronIronBrace.units(stock),tick);
+            float hp=player.method_6032(),abs=player.method_6067();
+            if(!checkedIncoming(scope,attack,source,tick)||!Float.isFinite(hp)||hp<=0||!Float.isFinite(abs)||abs<0||!live(tick))return stock;
+            edge=new Edge(scope,attack,stock,hp,abs,NativeAronIronBrace.units(stock),tick);
             replacement=stock;
             var result=policy.dispatch(++serial,tick,Phase.PARRY);
-            if(result.state()==State.PARRIED&&replacement<stock)return replacement;
+            if(result.state()==State.PARRIED&&replacement<stock&&!retired&&edge!=null)return replacement;
             if(result.state()==State.UNKNOWN||result.state()==State.PARRIED)revoke();
             edge=null;return stock;
         }catch(RuntimeException|LinkageError uncertain){revoke();return stock;}
@@ -117,13 +118,14 @@ final class NativeOshawottShellDuel {
     }
     /** Pair ONLY the original synchronous normal return. The native source, enrolled mob, scope and health readback must remain consistent. */
     boolean afterNativeDamage(class_1282 source,int tick){
-        if(busy||edge==null||server==null||!server.method_18854())return false;
+        if(edge==null||server==null||!server.method_18854())return false;
+        if(busy){revoke();return false;}
         var e=edge;busy=true;
         try{
             if(!live(tick)||source!=e.attack.source||tick!=e.tick){revoke();return false;}
             var now=authority.current(server,world,player,tick);
             if(!e.scope.same(now)||!e.attack.same(authority.incoming(now,source,tick))||!checkedIncoming(now,e.attack,source,tick)
-                ||!saneHealth(e.beforeHp,player.method_6032(),replacement)){revoke();return false;}
+                ||!NativeDamageReadback.bounded(e.beforeHp,e.beforeAbs,player.method_6032(),player.method_6067(),replacement)){revoke();return false;}
             return true;
         }catch(RuntimeException|LinkageError uncertain){revoke();return false;}
         finally{edge=null;busy=false;}
@@ -192,11 +194,11 @@ final class NativeOshawottShellDuel {
         @Override public Contact trace(Duel d,int t,Phase phase){return actualSight(d,t);}
         @Override public Commit parryOnce(Duel d,Parry mark){
             var e=edge;if(!busy||e==null||!live(e.tick)||mark==null||mark.event()!=d.event()||mark.reduction()!=(int)((long)e.units*GUARD_PERCENT/100)
-                ||mark.remainder()!=e.units-mark.reduction()||replacement!=e.stock||player.method_6032()!=e.beforeHp)return Commit.REFUSED;
+                ||mark.remainder()!=e.units-mark.reduction()||replacement!=e.stock||(player.method_6032()!=e.beforeHp||player.method_6067()!=e.beforeAbs))return Commit.REFUSED;
             var now=current(player.method_5667(),e.tick,Phase.PARRY);
             if(now==null||!now.root().same(d.root())||!now.event().equals(d.event())||!now.feet().equals(d.feet())||!now.eye().equals(d.eye())
                 ||now.forwardX()!=d.forwardX()||now.forwardZ()!=d.forwardZ()||!now.rivalBox().equals(d.rivalBox())||!now.rivalFeet().equals(d.rivalFeet())
-                ||!mark.sight().equals(actualSight(now,e.tick))||edge!=e||player.method_6032()!=e.beforeHp)return Commit.REFUSED;
+                ||!mark.sight().equals(actualSight(now,e.tick))||edge!=e||(player.method_6032()!=e.beforeHp||player.method_6067()!=e.beforeAbs))return Commit.REFUSED;
             float reduced=NativeAronIronBrace.conservative(e.stock,mark.reduction());
             if(reduced==e.stock)return Commit.REFUSED;replacement=reduced;return Commit.APPLIED;
         }

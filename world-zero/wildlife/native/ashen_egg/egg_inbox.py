@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import re
 from encounters.scheduler import Scheduler,Proof
+from encounters.shared_faction_authority import SharedRealmAuthority,POLICY as SHARED_POLICY
 from wildlife.native.guardian_inbox import Inbox
 from wildlife.native.l6_return.return_inbox import uuid_value,positive_score,tick,WORLD
 
@@ -69,7 +70,7 @@ class Settlement:
     second_digest:str
 
 class EggInbox:
-    def __init__(self,scheduler,guardian,key,approved,*,fixture=False):
+    def __init__(self,scheduler,guardian,key,approved,*,fixture=False,faction_authority=None):
         if (fixture is not True or not isinstance(scheduler,Scheduler) or scheduler.fixture is not True
                 or not isinstance(guardian,Inbox) or guardian.db is not scheduler.db):
             raise PermissionError('exact private fixture guardian/scheduler required')
@@ -79,13 +80,17 @@ class EggInbox:
         if any(not isinstance(p,tuple) or len(p)!=3 or not uuid_value(p[0]) or not uuid_value(p[1])
                or p[2]!=POLICY for p in self.approved):raise ValueError('explicit symbolic fixture policy required')
         self.s,self.g,self.db,self.key=scheduler,guardian,scheduler.db,key
+        if faction_authority is not None and (not isinstance(faction_authority,SharedRealmAuthority)
+                or faction_authority.db is not self.db):
+            raise PermissionError('exact same shared faction authority connection required')
+        self.faction=faction_authority
         if self.db.in_transaction:raise RuntimeError('requires idle connection')
         self.db.executescript(SCHEMA)
 
     def _guardian(self,b):
         row=self.db.execute(
             'SELECT i.event,i.digest,i.payload,m.mac,p.digest,r.stage,r.status,r.expires,r.observed,'
-            'a.applied_at,n.entity,n.pokemon,t.observed '
+            'a.applied_at,n.entity,n.pokemon,t.observed,r.policy '
             'FROM native_guardian_inbox i JOIN native_guardian_staged_mac m USING(run) '
             'JOIN native_guardian_fixture_applied a ON a.run=i.run AND a.event=i.event '
             'JOIN runs r ON r.id=i.run AND r.victory_event=i.event '
@@ -95,7 +100,7 @@ class EggInbox:
             'WHERE r.id=? AND i.fixture=1 AND r.world=? AND r.dungeon=\'ashencrown\' '
             'AND r.native_bound_at BETWEEN r.started AND t.observed',(b.run,WORLD)).fetchone()
         if row is None:return None
-        event,digest,raw,mac,p_digest,stage,status,expiry,observed,applied,ent,mon,bound=row
+        event,digest,raw,mac,p_digest,stage,status,expiry,observed,applied,ent,mon,bound,policy=row
         g=self.g._verified(raw,mac)
         if (g is None or hashlib.sha256(raw).hexdigest()!=digest or g[:5]!=(b.run,WORLD,ent,mon,event)
                 or g[5]!=b.guardian_epoch or not bound<=g[5]<=applied<=observed<expiry
@@ -106,6 +111,9 @@ class EggInbox:
         qualified={x for x, in self.db.execute('SELECT player FROM roster WHERE run=? AND qualified=1',(b.run,))}
         frozen=self.g._frozen(b.run,'ashencrown')
         if frozen is None or qualified!=set(b.owners) or qualified!=set(g[7]) or not qualified<=frozen:return None
+        if policy==SHARED_POLICY and (self.faction is None or not self.faction.original_matches(
+                b.run,WORLD,'moltres',b.deployment,b.faction,b.owners,observed)):
+            return None
         return g,stage,status,expiry
 
     def _approved(self,b):

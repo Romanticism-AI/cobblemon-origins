@@ -10,7 +10,7 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SHADOW_OUT("F022",Role.ROGUE,4), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
@@ -28,7 +28,7 @@ final class PrivateCombatInputScheduler {
     }
     record Request(UUID id,Object nativeAcceptedEvent,Skill skill,Direction direction){
         boolean valid(Scope s){return real(id)&&nativeAcceptedEvent!=null&&skill!=null&&direction!=null&&s!=null&&s.valid()
-            &&skill.family.equals(s.family)&&skill.role==s.role&&(skill==Skill.TIDE_SLIDE?direction!=Direction.NONE:direction==Direction.NONE);}
+            &&skill.family.equals(s.family)&&skill.role==s.role&&(skill==Skill.TIDE_SLIDE?direction!=Direction.NONE:skill==Skill.SHADOW_OUT?direction==Direction.LEFT||direction==Direction.RIGHT:direction==Direction.NONE);}
         boolean same(Request r){return r!=null&&id.equals(r.id)&&nativeAcceptedEvent==r.nativeAcceptedEvent&&skill==r.skill&&direction==r.direction;}
     }
     interface Handler{

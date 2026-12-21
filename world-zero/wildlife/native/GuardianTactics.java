@@ -59,7 +59,13 @@ final class GuardianTactics {
         this.exactBattle=Objects.requireNonNull(exactBattle);
     }
     Optional<Proposal> propose(ActiveBattlePokemon active,ShowdownMoveset moves){
-        if(active==null||moves==null||!gate.onServerThread())return Optional.empty();
+        return proposeAtTurn(active,moves,exactBattle.getTurn());
+    }
+    // Native TurnInstruction publishes its new turn only after the actor
+    // choice callback. The exact callback stack gate supplies next turn;
+    // the standalone preview remains in the current published turn.
+    Optional<Proposal> proposeAtTurn(ActiveBattlePokemon active,ShowdownMoveset moves,int requestedTurn){
+        if(active==null||moves==null||!gate.onServerThread()||requestedTurn<1)return Optional.empty();
         try{
             var b=reserve.binding();
             if(!gate.active(b.guardian(),b.pokemon()).filter(b::equals).isPresent()
@@ -69,7 +75,9 @@ final class GuardianTactics {
                 ||wild.getEntity()!=reserve.entity()||wild.getPokemon()!=active.getBattlePokemon()
                 ||active.getBattlePokemon().getOriginalPokemon()!=reserve.pokemon()
                 ||moves.hasActiveGimmick())return Optional.empty();
-            int turn=exactBattle.getTurn();
+            int published=exactBattle.getTurn();
+            if(requestedTurn!=published&&(published==Integer.MAX_VALUE||requestedTurn!=published+1))return Optional.empty();
+            int turn=requestedTurn;
             var mon=active.getBattlePokemon();
             var available=new HashMap<String,InBattleMove>();
             var seen=new HashSet<String>();

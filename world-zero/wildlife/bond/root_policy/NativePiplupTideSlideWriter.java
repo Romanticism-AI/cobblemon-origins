@@ -29,34 +29,34 @@ final class NativePiplupTideSlideWriter {
         /** Exact same supervised server-originated cast cue/direction at admission and the scheduled completion. */
         boolean accepted(Scope scope,Object immutableOperation,Input direction,int tick,boolean completion);
     }
-    private record Witness(Scope scope,Frame frame) {}
-    private record Cast(long sequence,Object input,Input direction,int due,Scope scope) {}
+    private record Witness(Scope scope,Frame frame,NativeTeleportReceipt.State transport) {}
+    private record Cast(long sequence,Object input,Input direction,int due,Scope scope,NativeTeleportReceipt.State transport) {}
     private final MinecraftServer server;
     private final class_3218 world;
     private final class_3222 player;
     private final NativeRootBondEligibility eligibility;
     private final Authority authority;
-    private final TideSlidePolicy state;
+    private final TideSlidePolicy state;private final NativeTeleportReceipt transport;
     private Cast pending;
     private long serial;
     private boolean busy,retired;
-    private NativePiplupTideSlideWriter(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a){
-        server=s;world=w;player=p;eligibility=e;authority=a;state=new TideSlidePolicy(s!=null);
+    private NativePiplupTideSlideWriter(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a,NativeTeleportReceipt transport){
+        server=s;world=w;player=p;eligibility=e;authority=a;this.transport=transport;state=new TideSlidePolicy(s!=null);
     }
     static NativePiplupTideSlideWriter candidateOnly(boolean on,MinecraftServer s,class_3218 w,class_3222 p,
             NativeRootBondEligibility.PrivateAdmission admission,Authority a,Path roots,Path catalog)throws IOException {
-        if(!on)return new NativePiplupTideSlideWriter(null,null,null,null,null);
+        if(!on)return new NativePiplupTideSlideWriter(null,null,null,null,null,null);
         if(s==null||w==null||p==null||admission==null||a==null||roots==null||catalog==null||!s.method_18854()
             ||w.method_8503()!=s||p.method_37908()!=w)throw new IllegalArgumentException("exact private Tide Slide scope");
         if(!CATALOG.equals(RootBondPolicy.digest(catalog)))throw new IOException("unreviewed F017 Stage II");
-        return new NativePiplupTideSlideWriter(s,w,p,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),a);
+        return new NativePiplupTideSlideWriter(s,w,p,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),a,NativeTeleportReceipt.exact());
     }
     private boolean live(int tick){return !retired&&server!=null&&server.method_18854()&&server.method_3780()==tick
         &&player.method_37908()==world&&player.method_24828()&&!player.method_5765()&&!player.method_5799()
         &&player.method_5805()&&!player.method_31481()&&player.field_13974.method_14257()==class_1934.field_9216
         &&player.field_13987!=null&&player.field_13987.method_32311()==player
         &&server.method_3760().method_14602(player.method_5667())==player;}
-    private Witness witness(int tick,Object input,Input direction,boolean completion,Scope expected){
+    private Witness witness(int tick,Object input,Input direction,boolean completion,Scope expected,NativeTeleportReceipt.State expectedTransport){
         if(!live(tick)||input==null||direction==null||direction==Input.SHORE_BRAKE)return null;
         var first=authority.current(server,world,player,tick);
         if(first==null||!first.valid()||expected!=null&&!expected.same(first)||!authority.accepted(first,input,direction,tick,completion))return null;
@@ -64,10 +64,12 @@ final class NativePiplupTideSlideWriter {
         if(!NativePiplupTideSlide.f017(owned.decision(),owned.role(),owned.ownership())||owned.ownership().session()!=first.session)return null;
         var second=authority.current(server,world,player,tick);
         if(!first.same(second)||!authority.accepted(second,input,direction,tick,completion)||!live(tick))return null;
+        var transportState=transport.read(player.field_13987);
+        if(!NativeTeleportReceipt.idle(transportState)||expectedTransport!=null&&!NativeTeleportReceipt.sameIdle(expectedTransport,transportState))return null;
         var v=player.method_19538();var b=player.method_5829();
         var frame=new Frame(owned.ownership(),second.room,second.signedLeash,new V(v.method_10216(),v.method_10214(),v.method_10215()),
             player.method_36454(),new Box(b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324));
-        return frame.valid(tick)?new Witness(second,frame):null;
+        return frame.valid(tick)?new Witness(second,frame,transportState):null;
     }
     Result begin(Object accepted,int tick,Input direction){
         if(!live(tick)||busy||serial==Long.MAX_VALUE)return Result.OFF;
@@ -75,11 +77,11 @@ final class NativePiplupTideSlideWriter {
         if(pending!=null)pending=null; // stale callback may never land
         busy=true;
         try{
-            var w=witness(tick,accepted,direction,false,null);
+            var w=witness(tick,accepted,direction,false,null,null);
             if(w==null)return Result.INVALID;
             long id=++serial;
             var result=state.begin(id,tick,direction,w.frame);
-            if(result==Result.CASTING)pending=new Cast(id,accepted,direction,tick+CAST,w.scope);
+            if(result==Result.CASTING)pending=new Cast(id,accepted,direction,tick+CAST,w.scope,w.transport);
             return result;
         }catch(RuntimeException|LinkageError ambiguous){revoke();return Result.OFF;}
         finally{busy=false;}
@@ -93,7 +95,7 @@ final class NativePiplupTideSlideWriter {
         busy=true;
         try{
             var result=state.finish(cast.sequence,tick,new Attempt(){
-                public Frame current(){var w=witness(tick,accepted,cast.direction,true,cast.scope);return w==null?null:w.frame;}
+                public Frame current(){var w=witness(tick,accepted,cast.direction,true,cast.scope,cast.transport);return w==null?null:w.frame;}
                 public Ground ground(){return NativePiplupTideSlide.nativeGround(world,player);}
                 public boolean commit(Frame expected,TideSlidePolicy.Path path){
                     var again=current();
@@ -101,10 +103,12 @@ final class NativePiplupTideSlideWriter {
                     // Reconfirm complete native witness after collision reads, then exactly one stock position write.
                     var last=current();
                     if(last==null||!again.sameCast(last)||!live(tick))return false;
+                    var prior=transport.read(player.field_13987);if(!NativeTeleportReceipt.sameIdle(cast.transport,prior))return false;
                     var dest=path.arrival();
                     player.method_5859(dest.x(),dest.y(),dest.z());
                     var observed=player.method_19538();
-                    if(player.method_37908()!=world||!arrived(dest,new V(observed.method_10216(),observed.method_10214(),observed.method_10215())))
+                    if(player.method_37908()!=world||!arrived(dest,new V(observed.method_10216(),observed.method_10214(),observed.method_10215()))
+                        ||!NativeTeleportReceipt.issued(prior,transport.read(player.field_13987),dest))
                         throw new IllegalStateException("ambiguous Tide Slide native readback");
                     return true;
                 }

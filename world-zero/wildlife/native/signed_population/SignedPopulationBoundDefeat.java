@@ -38,20 +38,30 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     private final Claim exact;
     private final Path canonicalFence;
     private final String consumptionSerial;
+    private final boolean laterMap;
     private final SignedPopulationJournal site;
     private final SignedPopulationIdentityFence fleet;
     private final Thread worker=Thread.currentThread();
 
     private SignedPopulationBoundDefeat(Claim exact,Path fence,String consumptionSerial,
-            SignedPopulationJournal site,SignedPopulationIdentityFence fleet){
-        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;
+            SignedPopulationJournal site,SignedPopulationIdentityFence fleet,boolean laterMap){
+        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;this.laterMap=laterMap;
     }
     /** Call on the retained proof worker after separate approval. Failure never falls back to ordinary drop. */
     public static SignedPopulationBoundDefeat consumePrivate(Path siteFile,Claim exact,
             boolean privateProofRequested,boolean independentlyAttested)throws IOException{
+        return consume(siteFile,exact,privateProofRequested,independentlyAttested,false);
+    }
+    public static SignedPopulationBoundDefeat consumeReviewedLaterMap(Path siteFile,Claim exact,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval)throws IOException{
+        require(independentMapApproval,"independent composed map review required");
+        return consume(siteFile,exact,requested,independentlyAttested,true);
+    }
+    private static SignedPopulationBoundDefeat consume(Path siteFile,Claim exact,boolean privateProofRequested,
+            boolean independentlyAttested,boolean laterMap)throws IOException{
         require(privateProofRequested&&independentlyAttested&&exact!=null&&exact.valid(),"exact signed defeat review required");
         var path=location(siteFile);
-        var key=new Key(exact.deployment(),exact.retainedWorld(),ICEWASH_F008);
+        var key=new Key(exact.deployment(),exact.retainedWorld(),ICEWASH_F008,laterMap);
         var scope=SignedPopulationIdentityFence.scope(path,key);
         var spent=path.resolveSibling(CONSUMPTION);
         require(!path.equals(spent),"not the signed population journal");
@@ -66,9 +76,10 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 &&o.entity().equals(exact.entity())&&o.pokemon().equals(exact.pokemon())&&f.matches(ICEWASH_F008,o),
                 "signed defeat requires exact bound site and fleet original");
             j.validateRetained();f.stable();
-            String body="ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 "+key.deployment()+" "+key.retainedWorld()
+            String body=(laterMap?"ORIGINS-SIGNED-DEFEAT-CONSUMED-V2 ":"ORIGINS-SIGNED-DEFEAT-CONSUMED-V1 ")+key.deployment()+" "+key.retainedWorld()
                     +" "+key.site().id+" "+exact.entity()+" "+exact.pokemon()+" "+exact.boundSavedTick()
                     +" "+exact.encounter()+" "+exact.participant()+" "+exact.battle();
+            if(laterMap)body+=" "+SignedPopulationLateMap.ARCHIVE+" "+SignedPopulationLateMap.localPin(ICEWASH_F008);
             try(var file=FileChannel.open(spent,Set.of(CREATE_NEW,WRITE,NOFOLLOW),
                             PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
                 var parent=FileChannel.open(spent.getParent(),READ,NOFOLLOW)){
@@ -76,7 +87,7 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 parent.force(true);
             }
             j.validateRetained();f.stable();
-            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f);
+            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f,laterMap);
             keep=true;
             return out;
         }finally{
@@ -88,6 +99,9 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
         catch(NoSuchAlgorithmException unavailable){throw new IOException("SHA-256 unavailable",unavailable);}
     }
     public String consumptionSerial(){return consumptionSerial;}
+    public boolean laterMap(){return laterMap;}
+    public String composedArchive(){return laterMap?SignedPopulationLateMap.ARCHIVE:null;}
+    public String composedLocalPin(){return laterMap?SignedPopulationLateMap.localPin(ICEWASH_F008):null;}
     public Claim claim(){return exact;}
     public boolean scopeIs(UUID deployment,UUID world,Path canonical){
         return state.get()!=State.CLOSED&&exact.deployment().equals(deployment)

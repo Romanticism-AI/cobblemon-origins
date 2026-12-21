@@ -60,7 +60,7 @@ public final class PrivateRogueSidestepTrigger{
     private PrivateRogueSidestepTrigger(Binding b,Independent a,class_269 board,class_266 trigger,class_266 cd){
         this.b=b;authority=a;this.board=board;this.trigger=trigger;cooldown=cd;window=new Window(b.tick);
     }
-    private record Ledger(int level,int xp,int points,Variant branch){}
+    private record Ledger(int level,int xp,int points,Variant branch,int tierBits){}
     private static boolean pinnedVersions(){
         return loaded("minecraft","1.21.1")&&loaded("fabricloader","0.20.1")
             &&loaded("fabric-api","0.116.19+1.21.1")&&loaded("cobblemon","1.8.4+1.21.1");
@@ -92,16 +92,10 @@ public final class PrivateRogueSidestepTrigger{
             ||score(board,armed,"owrs4_gate")!=0||score(board,class_9015.method_55422("#talents"),"owtal_gate")!=1
             ||score(board,p,"owzp_class")!=2||score(board,p,"owpa_home")!=1||score(board,p,"owz_realm")!=1
             ||score(board,p,"owpa_slot1")!=1||score(board,p,"owca_death")!=0||score(board,p,"owz_entry_safe")!=0)return null;
-        int lv=score(board,p,"owzp_lv"),xp=score(board,p,"owzp_xp"),points=score(board,p,"owzp_pt");
-        if(lv<4||lv>10||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1)||points<0||points>9)return null;
-        Variant kind=null;int spent=0;
-        for(int tier:NODES){
-            int chosen=score(board,p,"owzp_t"+tier);
-            if(chosen<0||chosen>2||chosen>0&&lv<tier)return null;
-            if(tier==4)kind=Variant.pick(chosen);
-            if(chosen!=0)spent++;
-        }
-        return kind!=null&&points+spent==lv-1?new Ledger(lv,xp,points,kind):null;
+        var earned=NativeEarnedTalentLedger.readExisting(board,p);
+        if(earned==null||earned.level()<4)return null;
+        var branch=Variant.pick(earned.branch(4));
+        return branch!=null?new Ledger(earned.level(),earned.xp(),earned.points(),branch,earned.tierBits()):null;
     }
 
     static boolean exactPad(class_3218 w) {

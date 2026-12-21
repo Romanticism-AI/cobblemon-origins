@@ -141,17 +141,10 @@ final class PrivateMageFocusPracticeWriter{
             ||score(board,armed,"owmft_gate")!=0||score(board,class_9015.method_55422("#talents"),"owtal_gate")!=1
             ||score(board,p,"owzp_class")!=4||score(board,p,"owpa_home")!=1||score(board,p,"owz_realm")!=1
             ||score(board,p,"owpa_slot1")!=1||score(board,p,"owca_death")!=0||score(board,p,"owz_entry_safe")!=0)return null;
-        int lv=score(board,p,"owzp_lv"),xp=score(board,p,"owzp_xp"),points=score(board,p,"owzp_pt");
-        if(lv<2||lv>10||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1)||points<0||points>9)return null;
-        Variant kind=null;int spent=0,tierBits=0;
-        for(int tier:NODES){
-            int chosen=score(board,p,"owzp_t"+tier);
-            if(chosen<0||chosen>2||chosen>0&&lv<tier)return null;
-            if(tier==2)kind=Variant.current(chosen);
-            tierBits=(tierBits<<2)|chosen;
-            if(chosen!=0)spent++;
-        }
-        return kind!=null&&points+spent==lv-1?new Ledger(lv,xp,points,kind,tierBits):null;
+        var earned=NativeEarnedTalentLedger.readExisting(board,p);
+        if(earned==null||earned.level()<2)return null;
+        var branch=Variant.current(earned.branch(2));
+        return branch!=null?new Ledger(earned.level(),earned.xp(),earned.points(),branch,earned.tierBits()):null;
     }
     static boolean scopeForTrigger(Binding b){return b!=null&&b.s.method_18854()&&nativeScope(b.s,b.world,b.actor,b.connection,b.dummy)&&ledger(b.s,b.actor)!=null;}
     static Ledger exactLedger(Binding b){return b!=null&&b.s.method_18854()?ledger(b.s,b.actor):null;}

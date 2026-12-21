@@ -67,18 +67,28 @@ final class NativeDropCapacityRead {
             if(c==null||!hex(c.key())||!hex(c.digest())||!present(c.owner())||!hex(c.policy())
                     ||c.rows()==null||c.rows().isEmpty()||c.rows().size()>2)return false;
             var rules=policy.getAsJsonObject(c.policy());
-            if(rules==null)return false;
-            var keys=rules.getAsJsonArray("identities");
+            // Physical vault deposits use a distinct deterministic policy domain,
+            // never pretend to be a species victory. Host.pending must still
+            // attest the exact durable paid debit/vault claim.
+            boolean deposit=rules==null&&c.rows().size()==1&&c.rows().getFirst()!=null&&c.rows().getFirst().id()!=null&&items.has(c.rows().getFirst().id())
+                &&c.policy().equals(depositPolicy(c.rows().getFirst().id()));
+            if(rules==null&&!deposit)return false;
+            var keys=rules==null?null:rules.getAsJsonArray("identities");
             String previous="";
             for(var r:c.rows()){
-                if(r.units()!=1||r.id()==null||!ITEM.matcher(r.id()).matches()
+                if(r==null||r.units()!=1||r.id()==null||!ITEM.matcher(r.id()).matches()
                         ||r.id().compareTo(previous)<=0||!items.has(r.id()))return false;
-                boolean conforms=false;
-                for(var k:keys)if(k.getAsString().equals(r.id()))conforms=true;
+                boolean conforms=deposit;
+                if(keys!=null)for(var k:keys)if(k.getAsString().equals(r.id()))conforms=true;
                 if(!conforms)return false;
                 previous=r.id();
             }
             return c.digest().equals(digest(c.key(),c.owner(),c.policy(),c.rows()));
+        }
+        String unitFingerprint(String item){
+            var descriptor=items.getAsJsonObject(item);
+            if(descriptor==null)throw new IllegalArgumentException("Not a canonical item");
+            return hash(descriptor.toString().getBytes(StandardCharsets.UTF_8));
         }
         class_1799 decode(DynamicOps<JsonElement> lookup,String item){
             var descriptor=items.getAsJsonObject(item);
@@ -106,6 +116,10 @@ final class NativeDropCapacityRead {
     private static String hash(byte[] b){
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}
         catch(NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
+    static String depositPolicy(String item){
+        if(item==null||!ITEM.matcher(item).matches())throw new IllegalArgumentException("invalid deposited identity");
+        return hash(("origins/owner-vault-deposit-policy/v1\0"+POLICY_INDEX+"\0"+item).getBytes(StandardCharsets.US_ASCII));
     }
     static String digest(String key,UUID owner,String policy,List<Row> rows){
         // All strings have passed ASCII hex/identifier allowlists in admits().

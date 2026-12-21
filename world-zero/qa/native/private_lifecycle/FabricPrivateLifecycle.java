@@ -35,6 +35,7 @@ final class FabricPrivateLifecycle {
         private final FabricPrivateLifecycle owner;
         private CurrentProof(FabricPrivateLifecycle owner){this.owner=owner;}
         public boolean isCurrentFactory(){return owner.combatObserver!=null;}
+        public String geometry(){return owner.geometry;}
         public boolean boundTo(MinecraftServer s){return isCurrentFactory()&&s!=null&&s==owner.instance;}
         public boolean verifyJoin(MinecraftServer server,class_3244 handler,Object witness,int tick){
             var a=owner.combatFence.current();
@@ -51,6 +52,7 @@ final class FabricPrivateLifecycle {
     static final class OffProof implements CombatLifecycleEvidence {
         private OffProof(){}
         public boolean isCurrentFactory(){return false;}
+        public String geometry(){return "";}
         public boolean boundTo(MinecraftServer s){return false;}
         public boolean verifyJoin(MinecraftServer s,class_3244 h,Object w,int t){return false;}
         public boolean verifyDisconnect(MinecraftServer s,class_3244 h,Object w,int t){return false;}
@@ -62,9 +64,10 @@ final class FabricPrivateLifecycle {
     private final PrivateLifecycle state;
     private final Set<UUID> namedPrivateRoster;
     private final BooleanSupplier currentCustody;
+    private final String levelName,geometry;
 
-    private FabricPrivateLifecycle(MinecraftServer instance,Field playChannel,PrivateLifecycle state,Set<UUID> roster,BooleanSupplier currentCustody,CombatLifecycleEvidence.Observer combatObserver) {
-        this.instance=instance; this.playChannel=playChannel; this.state=state; this.namedPrivateRoster=roster; this.currentCustody=currentCustody;this.combatObserver=combatObserver;
+    private FabricPrivateLifecycle(MinecraftServer instance,Field playChannel,PrivateLifecycle state,Set<UUID> roster,BooleanSupplier currentCustody,CombatLifecycleEvidence.Observer combatObserver,String levelName,String geometry) {
+        this.instance=instance; this.playChannel=playChannel; this.state=state; this.namedPrivateRoster=roster; this.currentCustody=currentCustody;this.combatObserver=combatObserver;this.levelName=levelName;this.geometry=geometry;
     }
     /** No event registration. Provisioning is a future explicitly authorized restricted host task.
      * independentlyReviewedDeployment must attest this actual launched save and enabled packs are the
@@ -74,7 +77,7 @@ final class FabricPrivateLifecycle {
                 boolean independentlyReviewedDeployment,Set<UUID> testRoster,UUID run,byte[] pseudonymKey,
                 PrivateLifecycle.Sink sink) throws IOException,ReflectiveOperationException {
         if(!armed) return new Callbacks((handler,sender,server)->{},(handler,server)->{},(server,world,player,handler,elapsedTick)->null);
-        if(!independentlyReviewedDeployment || !runtimePrivate(instance) || instance.method_3788()!=0
+        if(!independentlyReviewedDeployment || !runtimePrivate(instance,LEVEL) || instance.method_3788()!=0
                 || testRoster==null || testRoster.isEmpty() || testRoster.size()>4
                 || testRoster.contains(new UUID(0,0)) || !hostedArchive(exactHostedArchive)
                 || !loaded("minecraft","1.21.1") || !loaded("fabricloader","0.20.1")
@@ -88,7 +91,7 @@ final class FabricPrivateLifecycle {
             UUID savedWorld,byte[] pseudonymKey,PrivateLifecycle.Sink sink)
             throws IOException,ReflectiveOperationException {
         if(!armed)return candidateOnly(false,null,null,false,null,null,null,null);
-        if(!runtimePrivate(instance)||instance.method_3788()!=0||testRoster==null||testRoster.isEmpty()
+        if(!runtimePrivate(instance,LEVEL)||instance.method_3788()!=0||testRoster==null||testRoster.isEmpty()
             ||testRoster.size()>2||testRoster.contains(new UUID(0,0))
             ||!archiveMatches(exactCurrentArchive,CurrentRehearsalAdmission.ARCHIVE)
             ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
@@ -106,7 +109,7 @@ final class FabricPrivateLifecycle {
             UUID savedWorld,byte[] pseudonymKey,PrivateLifecycle.Sink sink,CombatLifecycleEvidence.Observer observer)
             throws IOException,ReflectiveOperationException {
         if(!armed)return new CombatCallbacks(candidateOnly(false,null,null,false,null,null,null,null),new OffProof());
-        if(observer==null||!runtimePrivate(instance)||instance.method_3788()!=0||testRoster==null||testRoster.isEmpty()
+        if(observer==null||!runtimePrivate(instance,LEVEL)||instance.method_3788()!=0||testRoster==null||testRoster.isEmpty()
             ||testRoster.size()>2||testRoster.contains(new UUID(0,0))
             ||!archiveMatches(exactCurrentArchive,CurrentRehearsalAdmission.ARCHIVE)
             ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
@@ -114,26 +117,45 @@ final class FabricPrivateLifecycle {
             throw new IOException("unverified current combat lifecycle deployment");
         BooleanSupplier custody=()->CurrentRehearsalAdmission.verified(independentLiveCustody,instance,run,savedWorld,instance.method_3780());
         if(!custody.getAsBoolean())throw new IOException("current independent deployment custody missing");
-        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer);
+        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,LEVEL,CurrentRehearsalAdmission.GEOMETRY);
+        return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
+    }
+    /** Independent expanded-target admission; the base current factory cannot accept expanded bytes. */
+    static CombatCallbacks expandedCombatCandidateOnly(boolean armed,MinecraftServer instance,Path exactExpandedArchive,
+            ExpandedRehearsalAdmission.Authority independentLiveCustody,Set<UUID> testRoster,UUID run,
+            UUID savedWorld,byte[] pseudonymKey,PrivateLifecycle.Sink sink,CombatLifecycleEvidence.Observer observer)
+            throws IOException,ReflectiveOperationException {
+        if(!armed)return new CombatCallbacks(candidateOnly(false,null,null,false,null,null,null,null),new OffProof());
+        if(observer==null||!runtimePrivate(instance,ExpandedRehearsalAdmission.LEVEL)||instance.method_3788()!=0
+            ||testRoster==null||testRoster.isEmpty()||testRoster.size()>2||testRoster.contains(new UUID(0,0))
+            ||!expandedArchive(exactExpandedArchive)
+            ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
+            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1"))
+            throw new IOException("unverified expanded private combat deployment");
+        BooleanSupplier custody=()->ExpandedRehearsalAdmission.verified(
+            independentLiveCustody,instance,run,savedWorld,instance.method_3780());
+        if(!custody.getAsBoolean())throw new IOException("expanded independent deployment custody missing");
+        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,
+            ExpandedRehearsalAdmission.LEVEL,ExpandedRehearsalAdmission.GEOMETRY);
         return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
     }
     private static Callbacks bridge(MinecraftServer instance,Set<UUID> testRoster,UUID run,
                 byte[] pseudonymKey,PrivateLifecycle.Sink sink,BooleanSupplier currentCustody)
                 throws IOException,ReflectiveOperationException {
-        return createBridge(instance,testRoster,run,pseudonymKey,sink,currentCustody,null).callbacks();
+        return createBridge(instance,testRoster,run,pseudonymKey,sink,currentCustody,null,LEVEL,"").callbacks();
     }
     private static FabricPrivateLifecycle createBridge(MinecraftServer instance,Set<UUID> testRoster,UUID run,
-                byte[] pseudonymKey,PrivateLifecycle.Sink sink,BooleanSupplier currentCustody,CombatLifecycleEvidence.Observer observer)
+                byte[] pseudonymKey,PrivateLifecycle.Sink sink,BooleanSupplier currentCustody,CombatLifecycleEvidence.Observer observer,String levelName,String geometry)
                 throws IOException,ReflectiveOperationException {
         Field f=class_8609.class.getDeclaredField("field_45013");
         if(f.getType()!=class_2535.class || !f.trySetAccessible()) throw new IOException("no exact native play channel");
-        return new FabricPrivateLifecycle(instance,f,new PrivateLifecycle(run,pseudonymKey,sink),Set.copyOf(testRoster),currentCustody,observer);
+        return new FabricPrivateLifecycle(instance,f,new PrivateLifecycle(run,pseudonymKey,sink),Set.copyOf(testRoster),currentCustody,observer,levelName,geometry);
     }
     private Callbacks callbacks(){
         return new Callbacks((handler,sender,server)->join(handler,server),this::leave,this::profileAdmission);
     }
     private boolean callbackExact(boolean join,MinecraftServer server,class_3244 handler,Object witness,int tick){
-        if(combatObserver==null||server!=instance||tick!=server.method_3780()||!runtimePrivate(server)||!currentCustody.getAsBoolean())return false;
+        if(combatObserver==null||server!=instance||tick!=server.method_3780()||!runtimePrivate(server,levelName)||!currentCustody.getAsBoolean())return false;
         try{return combatFence.matches(join,server,handler,playChannel.get(handler),witness,tick);}
         catch(ReflectiveOperationException | RuntimeException | LinkageError denied){return false;}
     }
@@ -151,6 +173,7 @@ final class FabricPrivateLifecycle {
             .map(m->m.getMetadata().getVersion().getFriendlyString().equals(expected)).orElse(false);
     }
     static boolean hostedArchive(Path p) throws IOException { return archiveMatches(p,HOSTED); }
+    static boolean expandedArchive(Path p) throws IOException { return archiveMatches(p,ExpandedRehearsalAdmission.ARCHIVE); }
     private static boolean archiveMatches(Path p,String pin) throws IOException {
         if(p==null || !Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>96_000_000) return false;
         try(var stream=Files.newInputStream(p,LinkOption.NOFOLLOW_LINKS)) {
@@ -165,19 +188,19 @@ final class FabricPrivateLifecycle {
             return pin.equals(HexFormat.of().formatHex(hash.digest()));
         } catch(NoSuchAlgorithmException e) { throw new IOException("SHA-256 unavailable"); }
     }
-    private static boolean runtimePrivate(MinecraftServer server) {
+    private static boolean runtimePrivate(MinecraftServer server,String exactLevel) {
         if(!(server instanceof class_3176 dedicated) || !server.method_18854() || !server.method_3860()
                 || !server.method_3828() || server.method_3724() || !server.method_43500()) return false;
         var p=dedicated.method_16705();
         return p.field_16813 && p.field_39018 && p.field_16805 && !p.field_16818 && !p.field_16819
             && !p.field_16806 && !p.field_44985 && "127.0.0.1".equals(p.field_16829)
-            && "127.0.0.1".equals(server.method_3819()) && LEVEL.equals(p.field_16820)
+            && "127.0.0.1".equals(server.method_3819()) && exactLevel.equals(p.field_16820)
             && server.method_3760().method_14614();
     }
     private void join(class_3244 handler,MinecraftServer server) {
         if(server!=instance || handler==null) return;
         try {
-            if(!runtimePrivate(server)||!currentCustody.getAsBoolean()) { state.invalidate(); return; }
+            if(!runtimePrivate(server,levelName)||!currentCustody.getAsBoolean()) { state.invalidate(); return; }
             var channel=(class_2535)playChannel.get(handler);
             var actor=handler.method_32311();
             if(channel==null || actor==null || actor.field_13987!=handler) return;
@@ -197,7 +220,7 @@ final class FabricPrivateLifecycle {
     private ArrivalClassSnapshot.Session profileAdmission(MinecraftServer server,class_3218 world,
                                     class_3222 actor,class_3244 handler,int elapsedTick) {
         if(server!=instance)return null;
-        if(!runtimePrivate(server)){state.invalidate();return null;}
+        if(!runtimePrivate(server,levelName)){state.invalidate();return null;}
         if(world==null || actor==null || handler==null
                 || elapsedTick!=server.method_3780() || server!=world.method_8503() || actor.method_37908()!=world
                 || actor.field_13987!=handler || handler.method_32311()!=actor) return null;
@@ -214,7 +237,7 @@ final class FabricPrivateLifecycle {
     private void leave(class_3244 handler,MinecraftServer server) {
         if(server!=instance || handler==null) return;
         try {
-            if(!runtimePrivate(server)||!currentCustody.getAsBoolean()) { state.invalidate(); return; }
+            if(!runtimePrivate(server,levelName)||!currentCustody.getAsBoolean()) { state.invalidate(); return; }
             // The channel need not remain open/encrypted. Only an already admitted exact channel can leave.
             var channel=(class_2535)playChannel.get(handler);
             if(state.leave(channel,server.method_3780()))dispatchCombat(false,handler,channel,handler.method_32311(),server);

@@ -1,0 +1,195 @@
+{
+  "schema": "origins/zapdos-signature-icon-review/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F033",
+      "name": "Riveted Oreguard",
+      "size": 16,
+      "rows": [
+        "................",
+        "..ddd....ddd....",
+        ".d443d..d344d...",
+        ".d443d..d344d...",
+        ".d443dddd344d...",
+        "..d433333334d...",
+        "...d36632266d...",
+        "...d43333334d...",
+        "...d22222222d...",
+        "...d36632266d...",
+        "...d43333334d...",
+        "...d22222222d...",
+        "...d36322366d...",
+        "....d222222d....",
+        ".....dddddd.....",
+        "................"
+      ],
+      "palette": {
+        "d": "2d3039",
+        "1": "3e444e",
+        "2": "59626d",
+        "3": "7d8791",
+        "4": "b1b9ba",
+        "5": "a66a49",
+        "6": "d3a26e"
+      },
+      "proof": {
+        "opaque": 133,
+        "components": [
+          133
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "5181d3f7cde87aee1b2b8c10161280f3aa32a0e6e95b2bc4c821db1b400fec69"
+      },
+      "reason": "Complete chestplate silhouette; neck opening, three broad black-iron band faces with copper rivet pairs, no crab claw."
+    },
+    {
+      "family": "F040",
+      "name": "Drift Reed Bow",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dddd....",
+        "......dd434d....",
+        ".....d433d.5....",
+        "....d433d..5....",
+        "...d433d...5....",
+        "...d433d...5....",
+        "..d433d....5....",
+        "..d676d....5....",
+        "..d676d....5....",
+        "...d433d...5....",
+        "....d433d..5....",
+        ".....d433d.5....",
+        "......dd434d....",
+        "........dddd....",
+        "................"
+      ],
+      "palette": {
+        "d": "364c4c",
+        "1": "57766b",
+        "2": "7fa18c",
+        "3": "a7c5a8",
+        "4": "d6dbc2",
+        "5": "f2dec4",
+        "6": "a17954",
+        "7": "c99b72"
+      },
+      "proof": {
+        "opaque": 80,
+        "components": [
+          80
+        ],
+        "bounds": [
+          2,
+          1,
+          12,
+          15
+        ],
+        "rgbaSHA256": "39960a50ed011874d0c248070cb891c9d7db3875272925673f775a1030e43814"
+      },
+      "reason": "Slim tinted reed arc with tiny oxidized keeper at grip and clearly taut string; broader loop avoided."
+    },
+    {
+      "family": "F043",
+      "name": "Smokeglass Globe",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd5443dd....",
+        "...d544d4432d...",
+        "..d543d44332d...",
+        "..d433d43322d...",
+        ".dd334677332dd..",
+        ".d433d6773321d..",
+        "..d433d433221d..",
+        "..d322d33221d...",
+        "...d322d3221d...",
+        "....d222d21d....",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "352f42",
+        "1": "575466",
+        "2": "79778c",
+        "3": "a19cb0",
+        "4": "ccc4d1",
+        "5": "e0d5e3",
+        "6": "8b64ae",
+        "7": "b191cf"
+      },
+      "proof": {
+        "opaque": 117,
+        "components": [
+          117
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "437916c8f14c9ff4acda6bad718dcbec481ae392ada15da51ac1cf8b843bc2fc"
+      },
+      "reason": "Smoked round orb enclosed by dark radial rib accents, concentrated violet center pulse; no face or coin ring."
+    },
+    {
+      "family": "F044",
+      "name": "Spool Talons",
+      "size": 16,
+      "rows": [
+        "................",
+        "..ddd....ddd....",
+        "..d43d...d34d...",
+        "..d43d...d34d...",
+        "...d43d.d34d....",
+        "....d43d.d34d...",
+        "....d43d.d34d...",
+        "....d32d.d23d...",
+        "...d665d.d566d..",
+        "...d676d.d676d..",
+        "...d665d.d566d..",
+        "....d67d.d76d...",
+        "....dddd.dddd...",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "272733",
+        "1": "434454",
+        "2": "5e6172",
+        "3": "777b8a",
+        "4": "9b9da8",
+        "5": "9b603c",
+        "6": "d29a58",
+        "7": "f7d48a"
+      },
+      "proof": {
+        "opaque": 100,
+        "components": [
+          50,
+          50
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "84fe72bf6fb48c7220c8d16335c16c10e95e4429f0b2988be4fb6e6b6af3c254"
+      },
+      "reason": "Two short graphite hooks above rectangular copper wrist spools and one pale yellow thread accent; clear bent talon rather than lighter or bottle."
+    }
+  ]
+}

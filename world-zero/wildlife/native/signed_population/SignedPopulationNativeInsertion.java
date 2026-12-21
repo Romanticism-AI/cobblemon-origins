@@ -44,6 +44,13 @@ final class SignedPopulationNativeInsertion {
         Object retained(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick);
         Demand current(class_3218 w,class_3222 actor,SignedPopulationSite h,long savedTick);
+        /** No existing issuer silently promotes a newly proposed wildlife site. */
+        default boolean approvedProposal(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedWeedle(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedLaterMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
     }
     record Demand(UUID actualPlayer,class_7822 actualSession,Object optIn,int realm,int level,
                   long savedTick,boolean livingAdventure,boolean entrySafe) {}
@@ -74,7 +81,9 @@ final class SignedPopulationNativeInsertion {
             var f=class_8609.class.getDeclaredField("field_45013");
             if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
             long t=w.method_8510();
-            var verified=t<0?null:i.retained(s,w,j.key,j.identityScope,t);
+            var verified=t<0||j.key.site().proposalOnly()&&!proposalApproved(i,s,w,j.key,j.identityScope,t)
+                    ||j.key.laterMap()&&!i.approvedLaterMap(s,w,j.key,j.identityScope,t)
+                    ?null:i.retained(s,w,j.key,j.identityScope,t);
             if(verified==null||w.method_8510()!=t||!j.attachOnce())return null;
             var instance=new SignedPopulationNativeInsertion(s,w,j,i,verified,f);
             boolean owns=false;
@@ -214,9 +223,16 @@ final class SignedPopulationNativeInsertion {
             a.correlation.unloaded(w,e); // poison only the exact active candidate; never disrupt Minecraft's add
         }
     }
+    private static boolean proposalApproved(PrivateIssuer i,MinecraftServer s,class_3218 w,SignedPopulationJournal.Key key,
+            SignedPopulationIdentityFence.Scope fence,long time){
+        return key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
+    }
     private boolean current(long now){
         return !revoked&&privateRuntime(server,world)&&queue.available()&&world.method_8510()==now
-            &&!legacyPresent(world,queue.key.site())&&issuer.retained(server,world,queue.key,queue.identityScope,now)==review;
+            &&!legacyPresent(world,queue.key.site())
+            &&(!queue.key.site().proposalOnly()||proposalApproved(issuer,server,world,queue.key,queue.identityScope,now))
+            &&(!queue.key.laterMap()||issuer.approvedLaterMap(server,world,queue.key,queue.identityScope,now))
+            &&issuer.retained(server,world,queue.key,queue.identityScope,now)==review;
     }
     private Object seat(class_3222 a,class_3244 h,class_2535 c,class_7822 signed,SignedPopulationSite site,long tick)
             throws ReflectiveOperationException {

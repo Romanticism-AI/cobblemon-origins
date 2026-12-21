@@ -56,3 +56,42 @@ control, victory, or reward authority. A half-live ticket without the
 original accepted witness is retired on reopening. An independently
 issued higher-revision pair can then re-enroll, and revoking the old
 ticket cannot affect its replacement.
+
+### Strict capstone independent return
+
+The strict original two-seat scheduler now preserves a valid individual
+exit after the separate level-10 egg phase (stage 5), as it already did
+for ordinary stage 4. Both original qualified egg witnesses, exact
+pending egg event/native-victory linkage and the departed seat's own
+later personal return must remain intact. A missing/foreign egg proof,
+pre-egg return or egg-event reuse as personal evidence abandons the
+strict run rather than downgrading to solo. All three capstone fixtures
+verify first member returns/leaves, restart, remaining original member
+returns, two settled personal witnesses. No native admission activation.
+
+### Closed canonical pair reservation (separate from ogp lab)
+
+`CanonicalPartyAdmission` now reserves exact original paired
+scheduler seats for the existing canonical `ocs_*` controller.
+Eight sites are represented (the currently verified native
+Reedglass scope remains solo). The fixture requires the independent
+signed ordered two-owner membership/earned-level request, exact
+realm, native deployment, separate scheduler epoch and saved-world
+score clock, bounded TTL and an explicitly provisioned non-overlapping
+nonce range. The actual scheduler enforces prior earned milestones
+and level floors before committing any nonce, seat, group revision
+or ticket. Both canonical score payloads are exposed together, with
+same nonce/group, roles 1 and 2, same site and bounded score expiry.
+
+For the shared capstone policy the reservation is initially
+**pending faction**, with no score payloads. The separate signed
+original faction authority must bind the new run's original two
+owners and exact faction before either score payload is exposed.
+Reopen retains the same ordered grant; wrong realm/level, foreign
+membership or clocks, occupied seats, nonce exhaustion, missing
+prerequisite, mismatched scope and damaged seat records fail closed.
+The native host must still verify the two actual grounded/authenticated
+owners and perform both canonical admission writes with verified
+rollback/cancellation on partial failure. This fixture writes no
+Minecraft scoreboard or actual native ticket and does not replace
+the older lab or sealed private solo issuer.

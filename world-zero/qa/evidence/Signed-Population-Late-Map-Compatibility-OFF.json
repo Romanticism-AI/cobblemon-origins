@@ -1,0 +1,48 @@
+{
+  "archiveSha256": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+  "sites": [
+    {
+      "family": "F059",
+      "localRegion": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd",
+      "nativeTreads": 10,
+      "uniqueCheckedCells": 40,
+      "rayChecks": 0,
+      "coverChecks": 0,
+      "landingChunks": 4,
+      "cellWitnessSha256": "fe2e60b5c1f44cf68a052e81d68bc0a1b87a1dc2e6e5e078bbb89d8bcd4dd57b"
+    },
+    {
+      "family": "F028",
+      "localRegion": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "nativeTreads": 10,
+      "uniqueCheckedCells": 40,
+      "rayChecks": 0,
+      "coverChecks": 0,
+      "landingChunks": 4,
+      "cellWitnessSha256": "025c671ea8286c226690caf4296a43fe523fb57a8969aaa47b70a71c42994108"
+    },
+    {
+      "family": "F078",
+      "localRegion": "aa06fe18b298504d4aabd978ddf9fe9c0747ad04aa2626afff55b34810c95d85",
+      "nativeTreads": 10,
+      "uniqueCheckedCells": 40,
+      "rayChecks": 0,
+      "coverChecks": 0,
+      "landingChunks": 4,
+      "cellWitnessSha256": "b600cb6dd9c46054936df682d9b22c7bec75d706d524428673525ad23c67ac5d"
+    },
+    {
+      "family": "F008",
+      "localRegion": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+      "nativeTreads": 19,
+      "uniqueCheckedCells": 82,
+      "rayChecks": 8,
+      "coverChecks": 1,
+      "landingChunks": 4,
+      "cellWitnessSha256": "d5c7d5dedf975e5bba51e9438ab026f1e474229db6ac5cf7962cde6d04a23bff"
+    }
+  ],
+  "starlyIncluded": false,
+  "nativeDeploymentApproved": false,
+  "routesOrLiveSightInferred": false
+}

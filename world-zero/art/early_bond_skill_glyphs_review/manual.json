@@ -1,0 +1,382 @@
+{
+  "schema": "origins/early-bond-skill-glyphs-review/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F001",
+      "name": "Rollout",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dddd....",
+        "......dd4433dd..",
+        ".....d4433332d..",
+        "....d44322232d..",
+        "....d43233432d..",
+        "....d43333221d..",
+        "....d43332211d..",
+        ".....d332221d...",
+        "......d2211d....",
+        ".......ddd......",
+        ".d66ddd.........",
+        ".ddd............",
+        "...d66d.........",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3f3f43",
+        "1": "676b70",
+        "2": "969b99",
+        "3": "c2c4b8",
+        "4": "e5dfc7",
+        "5": "ae6c4c",
+        "6": "e2ab72"
+      },
+      "proof": {
+        "opaque": 91,
+        "components": [
+          13,
+          78
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "8c5e67f474ab3df16ea7907a7f3eca844ed057382aca73d2cda76256e8e52592"
+      },
+      "reason": "Rolling mineral mass with short trailing copper streak below-left; distinguish from immobile Sturdy."
+    },
+    {
+      "family": "F001",
+      "name": "Stealth Rock",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......dd.......",
+        "......d44d......",
+        ".....d443d......",
+        ".....d432d......",
+        "....d4321d......",
+        "..........dd....",
+        "...ddd.d432d....",
+        "..d44ddd43d.....",
+        ".d443d.d32d.....",
+        ".d432ddd321d....",
+        ".d321321321d....",
+        "..d6666666d.....",
+        "..dddddddddd....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3b4248",
+        "1": "646e73",
+        "2": "9aa5a9",
+        "3": "c2c8c3",
+        "4": "e4e4d8",
+        "5": "937758",
+        "6": "c6a478"
+      },
+      "proof": {
+        "opaque": 91,
+        "components": [
+          22,
+          69
+        ],
+        "bounds": [
+          1,
+          1,
+          12,
+          14
+        ],
+        "rgbaSHA256": "84c38c2b0c875cf063f0e9e99b8197ac5d84a3dbaacb2f9c2c540c1f15511dda"
+      },
+      "reason": "Three uneven mineral stakes above one dark earth footprint, not a quantity or active area UI."
+    },
+    {
+      "family": "F002",
+      "name": "Sing",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddd.....",
+        ".....d5544d.....",
+        ".....d5ddd......",
+        ".....d5d....dd..",
+        ".....d5d...d44d.",
+        "....dd5d...d4d..",
+        "...d554d..d4d...",
+        "...d554d.dd4d...",
+        "....ddd.d554d...",
+        "........d554d...",
+        ".........ddd....",
+        ".d66d...........",
+        "..d6d...........",
+        "...ddd..........",
+        "................"
+      ],
+      "palette": {
+        "d": "49394b",
+        "1": "775369",
+        "2": "a77698",
+        "3": "d59cb8",
+        "4": "f4cbd6",
+        "5": "fbeadd",
+        "6": "9c7ba4"
+      },
+      "proof": {
+        "opaque": 79,
+        "components": [
+          10,
+          29,
+          40
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "rgbaSHA256": "360097253add503818f8a98a9c9837b3414d6f00ac514310187d9365bdebb888"
+      },
+      "reason": "Two clear musical notes with a compact radial glint, no instrument silhouette or damage claim."
+    },
+    {
+      "family": "F002",
+      "name": "Balloon Decoy",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd5554dd....",
+        "...d55544332d...",
+        "...d55444332d...",
+        "...d54443322d...",
+        "....d433332d....",
+        ".....d33221d....",
+        "......dd21dd....",
+        ".......d2d......",
+        "......d66d......",
+        "......d6d.......",
+        ".....d6d........",
+        "....ddd.........",
+        "...........d1d..",
+        "................"
+      ],
+      "palette": {
+        "d": "503447",
+        "1": "94617c",
+        "2": "c58aa6",
+        "3": "edb7c8",
+        "4": "f8d9dd",
+        "5": "fff2dd",
+        "6": "6e5d83"
+      },
+      "proof": {
+        "opaque": 82,
+        "components": [
+          3,
+          79
+        ],
+        "bounds": [
+          3,
+          1,
+          14,
+          15
+        ],
+        "rgbaSHA256": "48b28861b4af9a58c9a0dba2d4645621ec2a8c4e3ac736ccf7d22ca2f62d6670"
+      },
+      "reason": "Rounded rose decoy balloon with short cord and separate muted echo pixel, distinct from musical note."
+    },
+    {
+      "family": "F006",
+      "name": "Run Away",
+      "size": 16,
+      "rows": [
+        "................",
+        "....dddd........",
+        "...d443d........",
+        "...d433d........",
+        "...d433d........",
+        "...d432dd.......",
+        "..d43332d.......",
+        ".d433322d.......",
+        ".d433221d.......",
+        "..ddddddd.......",
+        ".........dd.....",
+        ".........d55dd..",
+        "........d55555d.",
+        ".........d55dd..",
+        ".........dd.....",
+        "................"
+      ],
+      "palette": {
+        "d": "423047",
+        "1": "78506a",
+        "2": "a977a2",
+        "3": "d9b0d5",
+        "4": "f4d7ea",
+        "5": "a4b6cf",
+        "6": "7b8099"
+      },
+      "proof": {
+        "opaque": 76,
+        "components": [
+          21,
+          55
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "rgbaSHA256": "eba9f9eda321035de1f60605819f63b9a5b1c3b070ba13d3fd14f6104da9ed85"
+      },
+      "reason": "Distinct boot moving toward broad right-facing exit arrow; no damage or movement distance assertion."
+    },
+    {
+      "family": "F007",
+      "name": "Blink",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........ddd...",
+        ".........d44d...",
+        ".........d4.d...",
+        ".........d44d...",
+        "..........ddd...",
+        ".......d5d......",
+        "......d54d......",
+        ".....d54d.......",
+        "...d54dd........",
+        "..ddd...........",
+        "..d44d..........",
+        "..d4.d..........",
+        "..d44d..........",
+        "...ddd..........",
+        "................"
+      ],
+      "palette": {
+        "d": "3e3054",
+        "1": "645186",
+        "2": "9478bd",
+        "3": "c3a9e6",
+        "4": "eadbf8",
+        "5": "f7effe",
+        "6": "8569a6"
+      },
+      "proof": {
+        "opaque": 50,
+        "components": [
+          17,
+          33
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "350687b26e6ef2ad7cbf9ec456a0ef934937c9bd1bd108738792eb20acb29c43"
+      },
+      "reason": "Two separated offset violet aperture silhouettes and a short bright transfer flash; no range or cooldown claim."
+    },
+    {
+      "family": "F010",
+      "name": "Harmonic Ward",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd554dd.....",
+        "...d54dddd4d....",
+        "..d43d.d5dd43d..",
+        "..d43d.d5dd43d..",
+        "..d43d.d5.d43d..",
+        "...d43d55.d43d..",
+        "....d43ddd43d...",
+        ".....dd433dd....",
+        "......d432d.....",
+        ".......d3d......",
+        ".......d5d......",
+        "......ddd.......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "413b5c",
+        "1": "6c6797",
+        "2": "9c93c4",
+        "3": "c8b8e0",
+        "4": "e6d9ee",
+        "5": "f4d9ac",
+        "6": "9db2b6"
+      },
+      "proof": {
+        "opaque": 92,
+        "components": [
+          92
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "2b6d75baa0565a5767288d6c35221112c61691c3d38be07a29e3f8cd50889594"
+      },
+      "reason": "Open protective violet halo with small pale resonance center; distinguish from Sing and Heal Bell."
+    },
+    {
+      "family": "F012",
+      "name": "Acid Armor",
+      "size": 16,
+      "rows": [
+        "................",
+        "....dddddddd....",
+        "...d44443332d...",
+        "..d444433322d...",
+        "..d433333322d...",
+        "..d433663322d...",
+        "..d433663322d...",
+        "..d436666322d...",
+        "...d33666321d...",
+        "....d3366321d...",
+        ".....d33221d....",
+        "......d221d.....",
+        ".......ddd......",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "344a4d",
+        "1": "55796f",
+        "2": "80a58b",
+        "3": "aed1a4",
+        "4": "dde9c3",
+        "5": "f2edc8",
+        "6": "3f8c61"
+      },
+      "proof": {
+        "opaque": 107,
+        "components": [
+          107
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "c7a1632d36706617591aa9c4f4ed565fa1ee94063cd2ac4bfab778232ddecbc6"
+      },
+      "reason": "Dark teal protective carapace with centered acid-green droplet illusion, no poison effect or offensive weapon details."
+    }
+  ]
+}

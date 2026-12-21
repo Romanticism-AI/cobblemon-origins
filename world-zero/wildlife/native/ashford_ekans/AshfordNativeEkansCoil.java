@@ -263,7 +263,7 @@ final class AshfordNativeEkansCoil {
                 if(!actor.method_6059(class_1294.field_5899)){
                     boolean accepted=actor.method_37222(new class_1293(class_1294.field_5899,VENOM_TICKS,0,false,true,true),ekans);
                     var live=actor.method_6112(class_1294.field_5899);
-                    if(!accepted||live==null||live.method_5584()!=0||live.method_5578()!=VENOM_TICKS)close();
+                    if(!origins.hunt.control.NativeWildStatusReceipt.exact(accepted,live,class_1294.field_5899,VENOM_TICKS,0))close();
                 }
                 close();
             }finally{

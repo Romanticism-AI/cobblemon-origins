@@ -15,20 +15,25 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
         boolean respawned(MinecraftServer s,class_3222 oldPlayer,class_3222 newPlayer,Object witness,int tick);
         boolean changedWorld(MinecraftServer s,class_3222 player,class_3218 oldWorld,class_3218 newWorld,Object witness,int tick);
     }
-    private final MinecraftServer server;private final LifeTransitionAuthority transitions;
+    private final MinecraftServer server;private final LifeTransitionAuthority transitions;private final String geometry;
     private final PrivateNativeAuthenticatedAdmission admission;private CombatLifecycleEvidence evidence;private boolean retired;
-    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions){
-        server=s;this.transitions=transitions;admission=PrivateNativeAuthenticatedAdmission.candidateOnly(s!=null,s,this);
+    private CurrentLifecycleCombatAdmissionBridge(MinecraftServer s,LifeTransitionAuthority transitions,String geometry){
+        server=s;this.transitions=transitions;this.geometry=geometry;admission=PrivateNativeAuthenticatedAdmission.candidateOnly(s!=null,s,this);
     }
     public static CurrentLifecycleCombatAdmissionBridge candidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
-        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null);
+        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
         if(server==null||!server.method_18854())throw new IllegalArgumentException("exact private current lifecycle scope");
-        return new CurrentLifecycleCombatAdmissionBridge(server,transitions);
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95");
+    }
+    public static CurrentLifecycleCombatAdmissionBridge expandedCandidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
+        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
+        if(server==null||!server.method_18854())throw new IllegalArgumentException("exact expanded private scope");
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c");
     }
     /** Bind once to the exact CurrentCombatCallbacks.evidence returned by the reviewed current factory, before any callback.
      * This is composition of unregistered candidates, not an event-registration API. */
     public boolean bindEvidence(CombatLifecycleEvidence proof){
-        if(server==null||retired||!server.method_18854()||proof==null||!proof.isCurrentFactory()||!proof.boundTo(server)||evidence!=null)return false;
+        if(server==null||retired||!server.method_18854()||proof==null||!proof.isCurrentFactory()||!proof.boundTo(server)||!geometry.equals(proof.geometry())||evidence!=null)return false;
         evidence=proof;return true;
     }
     private boolean live(MinecraftServer s,int t){return server!=null&&!retired&&s==server&&server.method_18854()&&server.method_3780()==t&&evidence!=null;}

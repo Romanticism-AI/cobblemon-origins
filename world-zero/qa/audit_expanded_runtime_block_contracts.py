@@ -1,0 +1,122 @@
+"""Compare fixed absolute canonical datapack block predicates across exact dry terrain revisions.
+
+This audits all real nested datapack functions, not just selected waypoint labels.
+It does not run commands, simulate selectors, infer relative coordinates, or grant
+runtime/visual/player approval. A missing native chunk is not treated as air.
+"""
+from argparse import ArgumentParser
+from collections import defaultdict
+from functools import lru_cache
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import json,re,sys
+from zipfile import ZipFile
+WORLD=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(WORLD/'platform'),str(WORLD/'continental')]
+from galespine_lee_spall import records,payload
+from offline_anvil import parse_chunk
+
+BASE='7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95'
+RUNTIME='d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d'
+CANDIDATES={
+ 'four-accesses':'bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a',
+ 'authored-habitats':'dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818',
+ 'nine-rooms':'30a30fd05f54269ffa97a20359f6ec8fefc380124fc1ea907f519615adbcec74',
+ 'progression':'14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021',
+ 'broad-landforms':'b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc',
+ 'iceglass-exterior':'bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
+ 'reedlock-final-v2':'24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9',
+ 'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
+ 'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
+}
+PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
+LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
+INTEGER=re.compile(r'-?\d+\Z')
+TAG='#origins_iceglass_optics:passable'
+TAGFILE='data/origins_iceglass_optics/tags/block/passable.json'
+PASSABLE=frozenset(('minecraft:air','minecraft:cave_air','minecraft:void_air'))
+
+def digest(p):return sha256(p.read_bytes()).hexdigest()
+def need(ok,why):
+    if not ok:raise ValueError(why)
+
+def extract(runtime):
+    fixed=defaultdict(list); relative=[]; tag=None; packs=0
+    with ZipFile(runtime) as outer:
+        for name in outer.namelist():
+            if not(name.startswith('datapacks/') and name.endswith('.zip')):continue
+            packs+=1
+            with ZipFile(BytesIO(outer.read(name))) as z:
+                if TAGFILE in z.namelist():
+                    need(tag is None,'duplicate exact passable tag')
+                    val=json.loads(z.read(TAGFILE));need(set(val)=={'values'} and frozenset(val['values'])==PASSABLE,'unknown passable tag')
+                    tag=PASSABLE
+                for fn in z.namelist():
+                    if not fn.endswith('.mcfunction'):continue
+                    for i,line in enumerate(z.read(fn).decode().splitlines(),1):
+                        if not line.startswith(('execute ','return run execute ')):continue
+                        for m in PRED.finditer(line):
+                            kind,x,y,t,block=m.groups()
+                            ref=f"{name.removeprefix('datapacks/')}:{fn}:{i}"
+                            if not all(INTEGER.fullmatch(v) for v in (x,y,t)):
+                                relative.append({'coordinate':[x,y,t],'block':block,'source':ref})
+                                continue
+                            need(LITERAL.fullmatch(block) is not None or block==TAG,'unsupported absolute predicate '+block)
+                            fixed[(kind,(int(x),int(y),int(t)),block)].append(ref)
+    need(packs==18 and tag==PASSABLE,'expected exact current eighteen packs and passable tag')
+    return fixed,relative
+
+def reader(z):
+    names=set(z.namelist())
+    @lru_cache(maxsize=4)
+    def region(name):
+        return records(z.read(name)) if name in names else None
+    @lru_cache(maxsize=48)
+    def chunk(cx,cz):
+        r=region(f'region/r.{cx//32}.{cz//32}.mca')
+        if r is None:return None
+        packet=r.get(cx%32+32*(cz%32))
+        return parse_chunk(payload(packet),cx,cz,extra_dry={'moss_block'},persistent_spruce=True,wetland_plants=True) if packet is not None else None
+    def get(point):
+        x,y,t=point;c=chunk(x//16,t//16)
+        return None if c is None else c.get((x%16,y,t%16),'minecraft:air')
+    return get
+
+def truth(kind,block,actual):
+    if actual is None:return None
+    matched=actual in PASSABLE if block==TAG else actual==block
+    return matched if kind=='if' else not matched
+
+def audit(runtime,base,candidate,revision):
+    need(digest(runtime)==RUNTIME and digest(base)==BASE,'exact canonical producer inputs required')
+    need(revision in CANDIDATES and digest(candidate)==CANDIDATES[revision],'exact reviewed candidate required')
+    predicates,relative=extract(runtime)
+    result=[];changed=[]
+    with ZipFile(base) as old,ZipFile(candidate) as new:
+        before,after=reader(old),reader(new)
+        for (kind,p,block),refs in sorted(predicates.items()):
+            a,b=before(p),after(p);x,y=truth(kind,block,a),truth(kind,block,b)
+            row={'condition':kind,'at':p,'expected':block,'baseline':a,'candidate':b,
+                 'baselineCondition':x,'candidateCondition':y,'occurrences':len(refs),'sources':refs}
+            if x is None or y is None:row['status']='UNLOADED_OR_UNAUTHORED'
+            elif x!=y:row['status']='TRUTH_CHANGED'
+            elif a!=b:row['status']='EQUIVALENT_PREDICATE_MATERIAL_CHANGED'
+            else:row['status']='EXACT'
+            result.append(row)
+            if row['status']!='EXACT':changed.append(row)
+    counts={s:sum(r['status']==s for r in result) for s in ('EXACT','EQUIVALENT_PREDICATE_MATERIAL_CHANGED','TRUTH_CHANGED','UNLOADED_OR_UNAUTHORED')}
+    return {'schema':'origins/expanded-runtime-fixed-block-audit/1','baseline':BASE,'runtime':RUNTIME,
+            'candidate':CANDIDATES[revision],'revision':revision,'fixedUnique':len(result),
+            'fixedOccurrences':sum(r['occurrences'] for r in result),'statuses':counts,'differences':changed,
+            'relativeOccurrences':len(relative),'unresolvedRelativePredicates':relative,
+            'allFixedTruthPreserved':counts['TRUTH_CHANGED']==counts['UNLOADED_OR_UNAUTHORED']==0,
+            'runtimeMountAuthorized':False,'nativeClientObserved':False,'actualCommandExecution':False}
+
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    for n in ('runtime','base','candidate','out'):p.add_argument(n,type=Path)
+    p.add_argument('--revision',choices=CANDIDATES,required=True);a=p.parse_args()
+    report=audit(a.runtime,a.base,a.candidate,a.revision)
+    with a.out.open('x') as f:json.dump(report,f,sort_keys=True,indent=2);f.write('\n')
+    print(json.dumps({k:v for k,v in report.items() if k not in ('differences','unresolvedRelativePredicates')},indent=2))

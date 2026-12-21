@@ -64,9 +64,24 @@ def verify(inputs,policy,java):
             '-ea','-cp',cp(out,runtime),'origins.wilddrops.NativeDropCapacityReadTest',str(policy.resolve())],
             cwd=root,text=True,timeout=70)
         check('Canonical native drop preflight and all 136 codecs passed' in result,'missing native codec test receipt')
+        debit_classes=('NativeDropDepositEvidence','NativeDropDepositPreflight')
+        for name in debit_classes:
+            debit_view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.wilddrops.'+name],cwd=root,text=True,timeout=40)
+            for banned in ('method_57379:', 'method_5447:', 'method_7939:', 'method_55410:', 'method_44252:',
+                           'Event.register:', 'onInitialize', 'FileChannel', 'executeCommand'):
+                check(banned not in debit_view,'Unexpected physical deposit writer '+name+': '+banned)
+        wire=root/'physical-deposit-synthetic-fixture.wire'
+        debit_result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2',
+            '-ea','-cp',cp(out,runtime),'origins.wilddrops.NativeDropDepositEvidenceTest',str(policy.resolve()),str(wire)],
+            cwd=root,text=True,timeout=70)
+        check('24 exact native deposit codec/debit/fingerprint/refusal cases passed' in debit_result,'missing exact deposit codec fixture')
+        check(sha(wire)=='ad148b1cfb1df9b2477f22795de52907b7a169fc46b794c87e8f99c382127238','native deposit wire drift')
+
         return dict(schema='origins/native-drop-capacity-read/1',referenceSha256=sha(runtime),policySha256=sha(policy),
             source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
-            nativeCodecFixture=True,realClientObserved=False,inventoryMutation=False,receiptMutation=False,
+            nativeCodecFixture=True,depositNativeCodecFixture=True,depositFixtureWireSha256=sha(wire),
+            realClientObserved=False,inventoryMutation=False,receiptMutation=False,
             startedMinecraftServer=False,closedUnlessReviewed=True)
 
 

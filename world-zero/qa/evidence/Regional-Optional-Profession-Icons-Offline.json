@@ -1,0 +1,125 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "shaderOrModelDataAssigned": false,
+  "items": [
+    {
+      "key": "meltwater_lantern_salve",
+      "source": "economy/meltwater_lantern_salve.py",
+      "sourceSHA256": "f51823a70ce9213a742aa8c71c3fe4e4242f88b6fc48a448970d8d142877d448",
+      "symbol": "SALVE",
+      "name": "Meltwater Lantern Salve",
+      "carrier": "paper",
+      "realm": "Articuno",
+      "qualityGrades": [
+        1,
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "3196a71446ebaeb350841c677321b993329395c9f1859608d789e893e520f2bb",
+      "reason": "Low balm pot with wide bronze lid, cool pale salve through matte container and dark label seam; no potion silhouette or magical particle claim.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "blackglass_survey_chalk",
+      "source": "economy/blackglass_survey_chalk.py",
+      "sourceSHA256": "953a1a0763b35fffe9d9273e54b892ffb2597519192108b40bbbe3336b536a2a",
+      "symbol": "CHALK",
+      "name": "Blackglass Survey Chalk",
+      "carrier": "paper",
+      "realm": "Moltres",
+      "qualityGrades": [
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "eba1b5b9b32cd71ac40ea91046393c3cc8287588b30072da249bd29641400c06",
+      "reason": "Short white calcite chalk stick with squared tip and ash-dark grip from Sootcap and Copper process; distinct from raw ore, no markings implying magic.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "rushwater_siltbud",
+      "source": "economy/rushwater_siltbud_cook.py",
+      "sourceSHA256": "cac3481f4cddf21fb3a40149c513399ba22814bb76dc3a92553062337aa2fdda",
+      "symbol": "plant",
+      "name": "Rushwater Siltbud",
+      "carrier": "fern",
+      "realm": "Zapdos",
+      "qualityGrades": [
+        1,
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "69644e50aae89d04bbedc0fe6e20d41565675e3f7b84571a435a4a4fe9f14c01",
+      "reason": "Single closed yellow-green bud with broad river leaves and muddy basal stem; not a generic fern or a fish.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "sootcap",
+      "source": "economy/ember_scrape_sootcap_cook.py",
+      "sourceSHA256": "9e316b140d7c502ebbb4d65153de93f15ace774331b05638d500af0d8da76620",
+      "symbol": "plant",
+      "name": "Sootcap",
+      "carrier": "nether_sprouts",
+      "realm": "Moltres",
+      "qualityGrades": [
+        1,
+        2,
+        3
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "2e8a0192a662ebe911c142d9e6ec95531da6d3c7c5bf243aa497832729b9e066",
+      "reason": "Short ash-brown mushroom cap with broad soot-dark top and pale cut stem, gill rim faintly warm against basalt; no fire coating.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "rushwater_trail_ration",
+      "source": "economy/rushwater_siltbud_cook.py",
+      "sourceSHA256": "cac3481f4cddf21fb3a40149c513399ba22814bb76dc3a92553062337aa2fdda",
+      "symbol": "food",
+      "name": "Rushwater Trail Ration",
+      "carrier": "bread",
+      "realm": "Zapdos",
+      "qualityGrades": [
+        1,
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "aa2666e6e1aa4709b872c1b71ee926b5877038c8fe7946823c20f3cce3f3f255",
+      "reason": "Thin grain ration folded around a small pale herb filling; flat rectangular ready food instead of bare bread or trail cake.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "cinder_cap_crumble",
+      "source": "economy/ember_scrape_sootcap_cook.py",
+      "sourceSHA256": "9e316b140d7c502ebbb4d65153de93f15ace774331b05638d500af0d8da76620",
+      "symbol": "food",
+      "name": "Cinder Cap Crumble",
+      "carrier": "cookie",
+      "realm": "Moltres",
+      "qualityGrades": [
+        1,
+        2,
+        3
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "native16RGBA": "3f06d4b2341fb0dd63c76ff33980222300af9abe83f0b96cf7d0046acb8fd951",
+      "reason": "Dark crumbly mushroom bake with rough uneven cap pieces and browned grain edge; visually distinct from smooth cookie and flat river ration.",
+      "visualHold": true,
+      "mountAuthorized": false
+    }
+  ],
+  "privateStockComparisonSHA256": "c5e9e8ae2e860624a32657996b3fe07dbb7346975be5d74f16168c7d5e4c1486",
+  "stockJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88"
+}

@@ -1,0 +1,22 @@
+{
+  "abruptProcessControls": true,
+  "closedUnlessReviewed": true,
+  "fabricAfterSavePlayerSpecific": false,
+  "liveInventoryMutation": false,
+  "liveReceiptMutation": false,
+  "mailboxSaveWireFixture": true,
+  "nativeCodecFixture": true,
+  "nativeDurableAcknowledgement": false,
+  "officialSaveReturnsVoid": true,
+  "policySha256": "15eaa3deaddef866535056cbfb053cef0416150b18f74338d1296044289aa52f",
+  "realClientObserved": false,
+  "referenceSha256": "9773df60de523a3dcaf68da45a1e842ce1dd43b58644326391109de052e7cba2",
+  "sameNbtAttachmentAndInventory": true,
+  "schema": "origins/same-record-drop-save-review/1",
+  "source": {
+    "DungeonMailboxSaveReceipt.java": "5b65ba23c36571aa9f0de31293947e77cfb1a78e99435fa9b38d06c64a209130",
+    "SameRecordReceiptReview.java": "e12f0ba1cce0028bff543f49342fdc0f12064d5b4a9dbddb6a1833dc03a37c26",
+    "SameRecordReceiptReviewTest.java": "ecf1005dc621893cd458919b614346bfff8d9ddf80e469ea01181ec8c06f8135"
+  },
+  "startedMinecraftServer": false
+}

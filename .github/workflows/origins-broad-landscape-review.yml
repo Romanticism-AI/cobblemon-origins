@@ -32,6 +32,10 @@ on:
       - 'world-zero/moltres/ashford_wash_entrances.py'
       - 'world-zero/qa/compose_landscape_review.py'
       - 'world-zero/qa/rebuild_habitat_successor.sh'
+      - 'world-zero/qa/rebuild_dungeon_lineage.sh'
+      - 'world-zero/qa/rebuild_final_landform_lineage.sh'
+      - 'world-zero/qa/replay_galespine_survey_current.py'
+      - 'world-zero/atlas/final_expanded_review_atlas.py'
       - 'world-zero/qa/compose_authored_habitat_successor.py'
       - 'world-zero/continental/compose_authored_habitat_fronts.py'
       - 'world-zero/qa/compare_landscape_routes.py'
@@ -60,7 +64,7 @@ concurrency:
 jobs:
   geometry-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -70,6 +74,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Build exact baseline and decode native geometry
         run: |
           set -euo pipefail
@@ -236,6 +243,25 @@ jobs:
           retention-days: 7
           compression-level: 0
           if-no-files-found: error
+      - name: Reconstruct exact nine-dungeon, sanctuary and late landscape native regions
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          H="$RUNNER_TEMP/habitat-successor"
+          D="$RUNNER_TEMP/dungeon-lineage"
+          F="$RUNNER_TEMP/final-landform-lineage"
+          bash world-zero/qa/rebuild_dungeon_lineage.sh "$B" "$H" "$D" "$B/dungeons" "$B/catalog.json" "$B/pinned.jar"
+          bash world-zero/qa/rebuild_final_landform_lineage.sh "$B" "$H" "$D" "$F" "$B/pinned.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-final-bdadaf55
+          path: |
+            ${{ runner.temp }}/final-landform-lineage/ashford-combined.zip
+            ${{ runner.temp }}/final-landform-lineage/final-iceglass.zip
+            ${{ runner.temp }}/final-landform-lineage/final-route-proof.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
       - name: Build optional local review and native atlases
         run: |
           set -euo pipefail
@@ -250,6 +276,12 @@ jobs:
           python3 -m pip install Pillow==11.3.0
           curl --fail --silent --show-error --location --retry 2 https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$B/client.jar"
           echo "30c73b1c5da787909b2f73340419fdf13b9def88  $B/client.jar" | sha1sum -c -
+          PYTHONPATH=world-zero/atlas:world-zero/qa:world-zero/platform:world-zero/continental \
+            python3 -B world-zero/atlas/final_expanded_review_atlas.py "$PARENT" \
+            "$RUNNER_TEMP/final-landform-lineage/final-iceglass.zip" "$B/client.jar" \
+            "$B/release/Late-Three-Realm-Routes.json" "$M" "$B/release/ORIGINS-Final-Expanded-Atlas.html"
+          npm install --prefix "$RUNNER_TEMP/atlas-canvas" --no-save --no-package-lock @napi-rs/canvas@0.1.100
+          NODE_PATH="$RUNNER_TEMP/atlas-canvas/node_modules" node world-zero/atlas/test_final_expanded_review_canvas.cjs "$B/release/ORIGINS-Final-Expanded-Atlas.html"
           python3 -B world-zero/atlas/realm_access_atlas.py --old "$PARENT" --new "$B/three-accesses.zip" --client "$B/client.jar" --routes "$B/release/Late-Three-Realm-Routes.json" --mask "$M" --out "$B/release/ORIGINS-Atlas-Tres-Reinos.html"
           python3 -B world-zero/atlas/combined_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Combined-Route-Review.json" --out "$B/release/ORIGINS-Combined-Native-Atlas.html"
           python3 -B world-zero/atlas/extended_resource_markers.py "$B" "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Extended-Atlas-Resource-Witnesses.json"

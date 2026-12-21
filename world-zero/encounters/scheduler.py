@@ -13,9 +13,9 @@ import sqlite3
 import uuid
 
 if __package__:
-    from .ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA
+    from .ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA, SHARED_FACTION_POLICY
 else:
-    from ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA
+    from ownership_gate import NATIVE_RETURN_WINDOW, OWNERSHIP_SCHEMA, SHARED_FACTION_POLICY
 
 PHASES=('prepare','test','combine','guardian','return')
 SOURCES=('server-spatial','server-mechanic','server-mechanic','native-victory','server-spatial')
@@ -251,10 +251,25 @@ class Scheduler:
         # never treat a departed fighter as a present actor or a new solo.
         if row[0]!=2 or live!=1:return False
         state=self.db.execute(
-            f"SELECT r.dungeon FROM runs r JOIN proofs v ON v.id=r.victory_event AND v.run=r.id "
-            f"WHERE r.id=? AND r.status='running' AND r.stage=4 AND r.native_bound_size=2 AND {NATIVE_RETURN_WINDOW}",
+            f"SELECT r.dungeon,r.stage,r.victory_event FROM runs r JOIN proofs v ON v.id=r.victory_event AND v.run=r.id "
+            f"WHERE r.id=? AND r.status='running' AND r.native_bound_size=2 AND {NATIVE_RETURN_WINDOW}",
             (run,)).fetchone()
-        if not state or self.entries[state[0]]['egg']:return False
+        if not state:return False
+        needs_egg=self.entries[state[0]]['egg']
+        if state[1]!=(5 if needs_egg else 4):return False
+        egg_event=None
+        if needs_egg:
+            # The original strict pair may leave separately only after its
+            # own independently proven egg ritual, not after victory alone.
+            egg=self.db.execute(
+                'SELECT e.event FROM egg_seals e JOIN proofs p ON p.id=e.event AND p.run=e.run '
+                'WHERE e.run=? AND e.sealed=0 AND e.native_victory=? AND e.event<>e.native_victory',
+                (run,state[2])).fetchone()
+            if egg is None:return False
+            egg_event=egg[0]
+            members={p for p, in self.db.execute('SELECT player FROM egg_witness WHERE run=?',(run,))}
+            roster={p for p, in self.db.execute('SELECT player FROM roster WHERE run=?',(run,))}
+            if members!=roster:return False
         qualified,=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND qualified=1',(run,)).fetchone()
         if qualified!=total:return False
         returned,=self.db.execute(
@@ -262,7 +277,8 @@ class Scheduler:
             'JOIN return_witness w ON w.run=k.run AND w.player=k.player AND w.settled=0 '
             'JOIN proofs p ON p.id=w.event AND p.run=w.run '
             'WHERE k.run=? AND k.present=0 AND w.event<>r.victory_event '
-            'AND w.observed BETWEEN r.return_opened_at AND r.observed',(run,)).fetchone()
+            'AND (? IS NULL OR w.event<>?) AND w.observed BETWEEN r.return_opened_at AND r.observed',
+            (run,egg_event,egg_event)).fetchone()
         return returned==total-live
 
     def _expire(self,world,now,*,run=None):
@@ -453,7 +469,7 @@ class Scheduler:
             'WHERE NOT EXISTS(SELECT 1 '+milestone_links(self.entries[dungeon]['egg'])+')',
             ((world,dungeon,player,run,victory,*returned[player]) for player in sorted(qualified)),
         )
-        if policy:
+        if policy and policy!=SHARED_FACTION_POLICY:
             for player in sorted(qualified):
                 key=hashlib.sha256((run+'\0'+player).encode()).hexdigest()
                 self.db.execute('INSERT OR IGNORE INTO outbox(id,run,player,policy,dispatch_order) VALUES(?,?,?,?,?)',

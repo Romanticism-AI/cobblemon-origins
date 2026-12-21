@@ -4,12 +4,13 @@ from pathlib import Path
 import sqlite3
 from tempfile import TemporaryDirectory
 from unittest import TestCase,main
-from encounters.scheduler import Scheduler,catalog
+from encounters.scheduler import Scheduler,Participant,Proof,PHASES,SOURCES,catalog
+from encounters.shared_faction_authority import SharedRealmAuthority,POLICY as GROUP_POLICY,FORMAT as GROUP_FORMAT
 from wildlife.native.guardian_inbox import Inbox
 from wildlife.native.ashen_egg.egg_inbox import Binding,EggInbox,POLICY,PADS,DAIS,WORLD
 from wildlife.native.capstone_return.return_inbox import CapstoneInbox,Binding as ReturnBinding
 from wildlife.native.capstone_return.test_return_inbox import seed,packet as return_packet,KEY as RETURN_KEY
-from wildlife.native.l6_return.test_return_inbox import u,signed,GUARD_KEY,A,B,ENTITY,BATTLE,DEPLOY,SAVED
+from wildlife.native.l6_return.test_return_inbox import u,signed,GUARD_KEY,A,B,ENTITY,MON,BATTLE,DEPLOY,SAVED,prepare
 
 KEY=b'E'*32
 FACTION=u(91)
@@ -67,6 +68,57 @@ class Tests(TestCase):
                 self.assertEqual(box.settled(b.run),seal)
                 self.assertEqual({s.claim(42,50).player,s.claim(42,50).player},{A,B})
                 self.assertIsNone(s.claim(42,50));s.close()
+
+    def test_shared_original_faction_enforced_across_egg_return_and_boon(self):
+        with TemporaryDirectory() as d:
+            s=Scheduler(Path(d)/'fixture.sqlite',catalog(),fixture=True)
+            members=(A,B);party=[Participant(x,10,'moltres') for x in members]
+            for at,site in ((0,'cinderline'),(10,'blackglass')):
+                previous=prepare(s,site,party,at)
+                self.assertTrue(s.bind_native_entity(previous,previous+'-e',WORLD,at+3))
+                self.assertEqual(s.record(Proof(previous+'-v',previous,A,'guardian','native-victory',at+4,
+                                                 previous+'-e',members),WORLD,at+4),'advanced')
+                for i,p in enumerate(members):
+                    self.assertEqual(s.record(Proof(previous+p,previous,p,'return','server-spatial',at+5+i),WORLD,at+5+i),
+                                     'return-witnessed' if i==0 else 'complete')
+            group_key=b'F'*32
+            faction=SharedRealmAuthority(s,group_key,{(WORLD,'moltres'):DEPLOY},fixture=True)
+            self.assertTrue(faction.register_scope(WORLD,'moltres'))
+            run=s.open('ashencrown',WORLD,party,30,130,GROUP_POLICY)
+            membership=signed([GROUP_FORMAT,DEPLOY,WORLD,'moltres',run,FACTION,','.join(members),
+                               '30',u(80),GROUP_POLICY],group_key)
+            self.assertEqual(faction.bind_original(*membership,30),'fixture-bound')
+            for i in range(3):
+                self.assertEqual(s.record(Proof(run+str(i),run,A,PHASES[i],SOURCES[i],30+i),WORLD,30+i),'advanced')
+            self.assertTrue(s.bind_native_entity(run,ENTITY,WORLD,33))
+            g=Inbox(s.db,GUARD_KEY,catalog(),fixture=True)
+            self.assertTrue(g.bind(run,WORLD,ENTITY,MON,33))
+            gp=signed(['ORIGINS-GUARDIAN-1',run,WORLD,ENTITY,MON,'cobblemon:'+BATTLE,'34',A,','.join(members)],GUARD_KEY)
+            self.assertEqual(g.ingest(*gp,34),'fixture-staged')
+            self.assertEqual(g.apply_fixture(s,run,WORLD,34),'fixture-applied')
+            b=Binding(run,DEPLOY,FACTION,100,101,members,34,SAVED+14,SAVED+100)
+            wrong=replace(b,faction=u(92));approved=APPROVED|{(DEPLOY,u(92),POLICY)}
+            self.assertFalse(EggInbox(s,g,KEY,approved,fixture=True).bind_fixture(b,34))
+            box=EggInbox(s,g,KEY,approved,fixture=True,faction_authority=faction)
+            self.assertFalse(box.bind_fixture(wrong,34))
+            self.assertTrue(box.bind_fixture(b,34))
+            self.assertEqual(box.ingest(*packet(b,1),35),'contact-recorded')
+            self.assertEqual(box.ingest(*packet(b,2),36),'fixture-egg-applied')
+            seal=box.settled(run)
+            rb=ReturnBinding(run,DEPLOY,'ashencrown',FACTION,seal.event,100,101,members,seal.actor,members,
+                             34,seal.epoch,b.victory_tick,seal.saved_seal,SAVED+500)
+            self.assertFalse(CapstoneInbox(s,g,RETURN_KEY,fixture=True).bind_fixture(rb,36))
+            exits=CapstoneInbox(s,g,RETURN_KEY,fixture=True,faction_authority=faction)
+            self.assertFalse(exits.bind_fixture(replace(rb,faction=u(92)),36))
+            self.assertTrue(exits.bind_fixture(rb,36))
+            self.assertEqual(exits.ingest(*return_packet(rb,1,40),40),'return-witnessed')
+            self.assertIsNone(faction.review_first(WORLD,'moltres',40))
+            self.assertEqual(exits.ingest(*return_packet(rb,2,41),41),'complete')
+            value=faction.review_first(WORLD,'moltres',41)
+            self.assertEqual((value.run,value.faction,value.members),(run,FACTION,members))
+            self.assertIsNone(faction.entitlement(WORLD,'moltres',u(92),41))
+            self.assertIsNone(s.claim(41,50))
+            s.close()
 
     def test_reject_wrong_contact_lease_and_atomic_failure(self):
         with TemporaryDirectory() as d:

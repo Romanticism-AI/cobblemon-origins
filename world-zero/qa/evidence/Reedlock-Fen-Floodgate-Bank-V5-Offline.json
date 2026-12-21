@@ -1,0 +1,471 @@
+{
+  "bridgeWalk": {
+    "cardinalSteps": 19,
+    "end": [
+      1245,
+      65,
+      450
+    ],
+    "exactCenter": [
+      1236,
+      67,
+      450
+    ],
+    "start": [
+      1226,
+      65,
+      450
+    ]
+  },
+  "byteIdenticalRebuild": true,
+  "candidateOnlyEyes": {
+    "bed": {
+      "candidateOnlySha256": "edf3bb71eedc649595b25fb907b1ab3cc50fc4b8f0f1ee361cb1db649f3fa19d",
+      "eye": [
+        1250.5,
+        66.62,
+        456.5
+      ],
+      "feet": [
+        1250,
+        65,
+        456
+      ],
+      "lookAt": [
+        1257.5,
+        65.65,
+        460.5
+      ],
+      "oldStandingEye": false
+    },
+    "gate": {
+      "candidateOnlySha256": "8da21f4c0127aca7ab10ae00dfa62b50e1a2dcf3af82bdbf5579ad91006ed463",
+      "eye": [
+        1249.5,
+        66.62,
+        450.5
+      ],
+      "feet": [
+        1249,
+        65,
+        450
+      ],
+      "lookAt": [
+        1243.5,
+        69.5,
+        450.5
+      ],
+      "oldStandingEye": false
+    },
+    "under": {
+      "candidateOnlySha256": "f0c8664ab5721c2de829735b75df216f4457f976c7baba50b47fb0c96e04e7bb",
+      "eye": [
+        1236.5,
+        64.62,
+        455.5
+      ],
+      "feet": [
+        1236,
+        63,
+        455
+      ],
+      "lookAt": [
+        1236.5,
+        64.2,
+        450.5
+      ],
+      "oldStandingEye": false
+    }
+  },
+  "gateMechanism": {
+    "firstHit": [
+      1243,
+      74,
+      450
+    ],
+    "observedFrom": [
+      "north signed road",
+      "south signed road",
+      "old bank observer"
+    ]
+  },
+  "global": {
+    "addedNativeBlocks": 57625,
+    "candidate": "9b580347b744c28c5c33d4201fe62603a29fb53141564143bec85c927e7947c8",
+    "exactOldVoxelsInChangedPackets": 11676,
+    "nativePlayer": false,
+    "newColumns": 4882,
+    "parent": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "independentReciprocalRetreats": true,
+  "installed": false,
+  "local": {
+    "SpearowToBed": 599,
+    "addedNativeBlocks": 57625,
+    "bedToReedglass": 1037,
+    "bridgeCenterFeet": 20,
+    "candidate": "9b580347b744c28c5c33d4201fe62603a29fb53141564143bec85c927e7947c8",
+    "changedPackets": [
+      811,
+      812,
+      843,
+      844,
+      845,
+      846,
+      876,
+      877,
+      878,
+      879,
+      880,
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      938,
+      939,
+      940,
+      941,
+      942,
+      943,
+      944,
+      969,
+      970,
+      971,
+      972,
+      973,
+      974,
+      975,
+      1001,
+      1002,
+      1003
+    ],
+    "codec": "8297ddffcff210c972a4291d3f14d683b2ae7c30cd2c0e48fbb66768e54e45ee",
+    "directSpearowToReedglass": 1542,
+    "installed": false,
+    "materials": {
+      "andesite": 789,
+      "clay": 1908,
+      "copper_block": 1,
+      "dark_oak_planks": 12,
+      "fern": 13,
+      "moss_block": 1146,
+      "polished_tuff": 88,
+      "short_grass": 12,
+      "spruce_leaves": 557,
+      "spruce_log": 131,
+      "spruce_planks": 4,
+      "stone": 37121,
+      "stone_bricks": 75,
+      "stripped_spruce_log": 3,
+      "tuff": 15707,
+      "tuff_bricks": 58
+    },
+    "nativePlayer": false,
+    "newBed": [
+      1257,
+      65,
+      460
+    ],
+    "newNativeColumns": 4882,
+    "newObservationStand": [
+      1250,
+      65,
+      456
+    ],
+    "newPackets": 23,
+    "newReachableColumns": 4778,
+    "northRetreat": 76,
+    "oldReedglassStances": 67395,
+    "oldRoadAnchorDistances": {
+      "(1187, 67, 460)": 529,
+      "(1205, 68, 425)": 582
+    },
+    "oldSpearowStances": 67395,
+    "region": "region/r.2.0.mca",
+    "rootContacts": 691,
+    "source": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+    "southRetreat": 67,
+    "species": "F062 Weedle L3, review-only",
+    "treeBlocks": 673,
+    "treeCount": 8,
+    "viaBedExtra": 94,
+    "visualApproval": false
+  },
+  "matchedStockEyes": {
+    "bank": {
+      "afterSha256": "ec211fdbb8b6129c517b8884965c9129e056f20bb45b09f5d6717bb8368df94c",
+      "beforeSha256": "e7866d3ee8ddce0960824d0d97e815d57af59f5817a210c6055ffa5c4405708e",
+      "eye": [
+        1227.5,
+        64.62,
+        440.5
+      ],
+      "feet": [
+        1227,
+        63,
+        440
+      ],
+      "lookAt": [
+        1243.5,
+        71.5,
+        450.5
+      ],
+      "sameOldNativeStandingEye": true
+    },
+    "north": {
+      "afterSha256": "3aed38974bd550a613c51fd237a831142292c8148cebc5a38eac5c6b5606bd31",
+      "beforeSha256": "a6a9a5f0dc3e4366185f99fda1c1fd3dad660ba3129b25ba16fee72dfa6dce2f",
+      "eye": [
+        1205.5,
+        69.62,
+        425.5
+      ],
+      "feet": [
+        1205,
+        68,
+        425
+      ],
+      "lookAt": [
+        1243.5,
+        72.5,
+        450.5
+      ],
+      "sameOldNativeStandingEye": true
+    },
+    "south": {
+      "afterSha256": "92d0cfae1afd8972519bc9c50f694b159c15f7251a43c0e54cbeeaacc84326b3",
+      "beforeSha256": "4355e9d16ea86f88ae914eff6edfbc4f7e3a67a5a02e9ac739b377dda60b10e2",
+      "eye": [
+        1187.5,
+        68.62,
+        460.5
+      ],
+      "feet": [
+        1187,
+        67,
+        460
+      ],
+      "lookAt": [
+        1243.5,
+        72.5,
+        450.5
+      ],
+      "sameOldNativeStandingEye": true
+    }
+  },
+  "materialOnlyRefinement": {
+    "candidate": "9b580347b744c28c5c33d4201fe62603a29fb53141564143bec85c927e7947c8",
+    "changes": [
+      [
+        1242,
+        65,
+        447,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1246,
+        65,
+        447,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1242,
+        66,
+        447,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1246,
+        66,
+        447,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1230,
+        64,
+        448,
+        "minecraft:stone_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1230,
+        64,
+        452,
+        "minecraft:stone_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1230,
+        65,
+        448,
+        "minecraft:stone_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1230,
+        65,
+        452,
+        "minecraft:stone_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1241,
+        65,
+        448,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1241,
+        65,
+        452,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1242,
+        65,
+        453,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1246,
+        65,
+        453,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1241,
+        66,
+        448,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1241,
+        66,
+        452,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1242,
+        66,
+        453,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1246,
+        66,
+        453,
+        "minecraft:tuff_bricks",
+        "minecraft:moss_block"
+      ],
+      [
+        1241,
+        68,
+        448,
+        "minecraft:stone_bricks",
+        "minecraft:andesite"
+      ],
+      [
+        1246,
+        68,
+        448,
+        "minecraft:stone_bricks",
+        "minecraft:andesite"
+      ],
+      [
+        1241,
+        68,
+        452,
+        "minecraft:stone_bricks",
+        "minecraft:andesite"
+      ],
+      [
+        1246,
+        68,
+        452,
+        "minecraft:stone_bricks",
+        "minecraft:andesite"
+      ],
+      [
+        1243,
+        71,
+        449,
+        "minecraft:tuff_bricks",
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        1244,
+        71,
+        449,
+        "minecraft:tuff_bricks",
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        1243,
+        71,
+        450,
+        "minecraft:polished_tuff",
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        1244,
+        71,
+        450,
+        "minecraft:polished_tuff",
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        1243,
+        71,
+        451,
+        "minecraft:tuff_bricks",
+        "minecraft:dark_oak_planks"
+      ],
+      [
+        1244,
+        71,
+        451,
+        "minecraft:tuff_bricks",
+        "minecraft:dark_oak_planks"
+      ]
+    ],
+    "nativeOccupancyExact": true,
+    "source": "4b05365165f5c580eb085d9edf80ed76afeff63e937e175f77ff0cdbba9fdb79"
+  },
+  "nativePlayer": false,
+  "nativeReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 34 chunks, 67 sections and 69,301 dry blocks.",
+  "oldRoutesFromBothAnchorsIdentical": true,
+  "schema": "origins/reedlock-fen-floodgate-bank-offline/5",
+  "underpassWalk": {
+    "cardinalSteps": 6,
+    "direct": true,
+    "end": [
+      1236,
+      63,
+      453
+    ],
+    "start": [
+      1236,
+      63,
+      447
+    ]
+  },
+  "visualApproval": false,
+  "visualHold": "The old sparse levee now overlooks a genuine dry-bank floodgate crossing and distinct bramble glade. Rejected original thin isolated pillars, monotonous moss crater and obstructed two-block approach. Remaining original road surfaces and posts are generic, and the heavy stone arch/blank horizon still require graphic-client quality work. No native player, water, mobs or runtime approved."
+}

@@ -20,9 +20,15 @@ final class SignedPopulationJournal implements AutoCloseable {
     static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
     private static final long MAX_BYTES=2048;
     enum Phase { EMPTY, PENDING, BOUND }
-    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site) {
-        boolean valid(){return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)&&site!=null;}
-        String header(){return "ORIGINS-SIGNED-POP-V1 "+deployment+" "+retainedWorld+" "+site.headerPin();}
+    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap) {
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site){this(deployment,retainedWorld,site,false);}
+        boolean valid(){return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)&&site!=null
+            &&(!laterMap||SignedPopulationLateMap.localPin(site)!=null);}
+        String header(){
+            return laterMap?"ORIGINS-SIGNED-POP-V2 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "
+                +SignedPopulationLateMap.ARCHIVE+" "+SignedPopulationLateMap.localPin(site)
+                :"ORIGINS-SIGNED-POP-V1 "+deployment+" "+retainedWorld+" "+site.headerPin();
+        }
         @Override public String toString(){return "[private signed population namespace]";}
     }
     record Original(long savedTick,UUID entity,UUID pokemon) {

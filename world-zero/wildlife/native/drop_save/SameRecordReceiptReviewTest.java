@@ -160,6 +160,10 @@ final class SameRecordReceiptReviewTest {
         check(r1.equals(SameRecordReceiptReview.recover(before,expectedOld,type,reg)),"prior receipt control");
         check(r2.equals(SameRecordReceiptReview.recover(after,expected,type,reg)),"non-atomic buffer check");
         refused(()->SameRecordReceiptReview.recover(before,expected,type,reg));
+        byte[] mailboxKey=new byte[32];java.util.Arrays.fill(mailboxKey,(byte)'M');
+        refused(()->DungeonMailboxSaveReceipt.review(before,expected,type,reg,current.claim(),current.intent(),current.digest(),mailboxKey));
+        refused(()->DungeonMailboxSaveReceipt.review(after,expected,type,reg,previous.claim(),current.intent(),current.digest(),mailboxKey));
+
         refused(()->SameRecordReceiptReview.recover(after,new SameRecordReceiptReview.Expected(UUID.randomUUID(),WORLD,8,
              SameRecordReceiptReview.sha(after)),type,reg));
         var tampered=sealed.method_10553();
@@ -182,6 +186,17 @@ final class SameRecordReceiptReviewTest {
             check(interrupted(dir,"after")==73,"second offline publication clobbered existing candidate");
             check(r2.equals(SameRecordReceiptReview.recover(Files.readAllBytes(file),expected,type,reg)),
                   "exact committed same record not recovered after real child termination");
+            var mail=DungeonMailboxSaveReceipt.review(Files.readAllBytes(file),expected,type,reg,
+                current.claim(),current.intent(),current.digest(),mailboxKey);
+            var mailBody=String.join("\n","ORIGINS-DUNGEON-MAIL-SAVE-1",OWNER.toString(),WORLD.toString(),
+                current.claim(),current.intent(),current.digest(),Long.toString(expected.generation()),expected.bytesDigest());
+            var mac=javax.crypto.Mac.getInstance("HmacSHA256");
+            mac.init(new javax.crypto.spec.SecretKeySpec(mailboxKey,"HmacSHA256"));
+            check(java.util.Arrays.equals(mail.payload(),mailBody.getBytes(java.nio.charset.StandardCharsets.US_ASCII))
+                &&mail.mac().equals(java.util.HexFormat.of().formatHex(mac.doFinal(mail.payload()))),
+                "canonical signed saved-record mailbox acknowledgement");
+            System.out.println("DUNGEON_MAIL_SAVE_VECTOR "+java.util.HexFormat.of().formatHex(mail.payload())+" "+mail.mac());
+
             Files.delete(file);
             refused(()->SameRecordReceiptReview.recover(Files.readAllBytes(file),expected,type,reg));
             refused(()->SameRecordReceiptReview.recover(Files.readAllBytes(dir.resolve("valid-earlier-review.nbt")),expected,type,reg));

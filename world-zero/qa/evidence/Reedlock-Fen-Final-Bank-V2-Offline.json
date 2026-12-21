@@ -1,0 +1,276 @@
+{
+  "byteIdenticalRebuild": true,
+  "candidateOnlyEyes": {
+    "bed": {
+      "candidateOnlySha256": "a9a428cd9c69c8120926315e0926b8e6085109422f0c767418dfbd5f5c00f854",
+      "eye": [
+        1241.5,
+        65.62,
+        474.5
+      ],
+      "feet": [
+        1241,
+        64,
+        474
+      ],
+      "lookAt": [
+        1247.5,
+        63.65,
+        478.5
+      ],
+      "oldStandingEye": false
+    },
+    "gate": {
+      "candidateOnlySha256": "4f56d06a200e025cb97e1ea3eaa3f315b285053d9555558493515130a011444c",
+      "eye": [
+        1241.5,
+        65.62,
+        474.5
+      ],
+      "feet": [
+        1241,
+        64,
+        474
+      ],
+      "lookAt": [
+        1237.5,
+        68.5,
+        469.5
+      ],
+      "oldStandingEye": false
+    },
+    "under": {
+      "candidateOnlySha256": "609704b2171f07693c53e05d73d03f92ba6b6181ef5490462b5f7d1f2f3d6029",
+      "eye": [
+        1230.5,
+        62.62,
+        473.5
+      ],
+      "feet": [
+        1230,
+        61,
+        473
+      ],
+      "lookAt": [
+        1230.5,
+        62.2,
+        469.5
+      ],
+      "oldStandingEye": false
+    }
+  },
+  "copperFirstHit": {
+    "from": [
+      "south public road",
+      "north shore landing",
+      "south shore landing"
+    ],
+    "northPublicRoadBlockedByExistingPillar": [
+      1206,
+      70,
+      463
+    ],
+    "target": [
+      1237,
+      72,
+      469
+    ]
+  },
+  "directBridge": {
+    "end": [
+      1240,
+      63,
+      469
+    ],
+    "exactCardinalSequence": true,
+    "start": [
+      1220,
+      63,
+      469
+    ],
+    "steps": 20
+  },
+  "dryUnderpass": {
+    "end": [
+      1230,
+      61,
+      472
+    ],
+    "exactCardinalSequence": true,
+    "start": [
+      1230,
+      61,
+      466
+    ],
+    "steps": 6
+  },
+  "global": {
+    "addedNativeBlocks": 35434,
+    "candidate": "24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9",
+    "exactOldVoxelsInChangedPackets": 7505,
+    "nativePlayer": false,
+    "newColumns": 3044,
+    "parent": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "installed": false,
+  "local": {
+    "SpearowToBed": 571,
+    "addedNativeBlocks": 35434,
+    "bedToReedglass": 1045,
+    "bridgeCenterSteps": 16,
+    "candidate": "24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9",
+    "changedPackets": [
+      907,
+      908,
+      909,
+      910,
+      911,
+      912,
+      938,
+      939,
+      940,
+      941,
+      942,
+      943,
+      944,
+      969,
+      970,
+      971,
+      972,
+      973,
+      974,
+      975,
+      1001,
+      1002,
+      1003
+    ],
+    "codec": "9045c44eafb3ae9d513bf95d7ce5e89783c330f42b3996d38760f6c306cb5307",
+    "directSpearowToReedglass": 1542,
+    "installed": false,
+    "materials": {
+      "andesite": 236,
+      "clay": 1066,
+      "copper_block": 1,
+      "dark_oak_planks": 8,
+      "fern": 7,
+      "moss_block": 1558,
+      "polished_tuff": 131,
+      "short_grass": 8,
+      "spruce_leaves": 412,
+      "spruce_log": 112,
+      "spruce_planks": 4,
+      "stone": 22487,
+      "stone_bricks": 78,
+      "stripped_spruce_log": 3,
+      "tuff": 9247,
+      "tuff_bricks": 76
+    },
+    "nativePlayer": false,
+    "newBed": [
+      1247,
+      63,
+      478
+    ],
+    "newNativeColumns": 3044,
+    "newObservationStand": [
+      1241,
+      64,
+      474
+    ],
+    "newPackets": 15,
+    "newReachableColumns": 2978,
+    "northRetreat": 41,
+    "oldStancesFromReedglass": 69717,
+    "oldStancesFromSpearow": 69717,
+    "region": "region/r.2.0.mca",
+    "rootContacts": 457,
+    "source": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+    "southRetreat": 60,
+    "species": "F062 Weedle L3 review only",
+    "treeBlocks": 512,
+    "treeCount": 7,
+    "viaBedExtra": 74,
+    "visualApproval": false
+  },
+  "matchedStockEyes": {
+    "north": {
+      "afterSha256": "c7da1d428f4d413b2d8e67e4bb1021bb71a4189e713fadb37b94bb097c88ae1d",
+      "beforeSha256": "46c902262f731cd9553941df06dadb6ddda29eb492a221aa18d36a0d959481f7",
+      "eye": [
+        1214.5,
+        65.62,
+        460.5
+      ],
+      "feet": [
+        1214,
+        64,
+        460
+      ],
+      "lookAt": [
+        1237.5,
+        71.5,
+        469.5
+      ],
+      "sameOldNativeStandingEye": true
+    },
+    "road": {
+      "afterSha256": "c582af6d0323b77a08f5c7617c5b986eb2ba4c73e8aa78dbe2e8b28dcb3a229e",
+      "beforeSha256": "1646694250218c794b10e958b7668c5fcf9e45130cb1cc7c51679e0d0125b669",
+      "eye": [
+        1171.5,
+        68.62,
+        480.5
+      ],
+      "feet": [
+        1171,
+        67,
+        480
+      ],
+      "lookAt": [
+        1237.5,
+        72.5,
+        469.5
+      ],
+      "sameOldNativeStandingEye": true
+    },
+    "south": {
+      "afterSha256": "14ce89668c5a7e724a9a13a6d59dbaa003ad6e05b8401544fd1f76f91d4615e8",
+      "beforeSha256": "c60705e02f7e9c26461a62b35d187b09719e8f8d3d99c42be8a8036eae170339",
+      "eye": [
+        1189.5,
+        65.62,
+        482.5
+      ],
+      "feet": [
+        1189,
+        64,
+        482
+      ],
+      "lookAt": [
+        1237.5,
+        70.5,
+        469.5
+      ],
+      "sameOldNativeStandingEye": true
+    }
+  },
+  "nativePlayer": false,
+  "nativeReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 23 chunks, 41 sections and 42,939 dry blocks.",
+  "oldStancesFromBothAnchorsExact": true,
+  "retreatsReciprocal": true,
+  "rootIndependentAbsolutePredicateAudit": {
+    "allTruthAndMaterialExact": true,
+    "candidate": "24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9",
+    "conditions": 1735,
+    "uniqueFixedPredicates": 1217,
+    "verifiedBy": "root independent audit"
+  },
+  "schema": "origins/reedlock-fen-final-parent/offline/2",
+  "siblingConflictDecision": "Older dc8 F062 sibling overlaps 8,412 occupied final voxels; clipping it changed 813 and 605 prior local distances. Re-authored an independently controlled southern bank against final native old surfaces instead.",
+  "visualApproval": false,
+  "visualHold": "The former blank eastward view at the north landing now shows actual low wetland bank, bridge, sluice and woody habitat. New south road view shows the focal gate and connected landform. Older gray road and exposed outer horizon remain, and close masonry is block-heavy; native graphical/player quality is not approved."
+}

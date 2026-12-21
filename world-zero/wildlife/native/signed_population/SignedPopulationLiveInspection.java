@@ -40,6 +40,12 @@ final class SignedPopulationLiveInspection {
         /** Independent exact retained-world save scope and authenticated issued participant.
          * The observed pair alone is not approval. No request or scoreboard is authority. */
         Review current(MinecraftServer server,class_3218 world,class_3222 actor,SignedPopulationSite site,long savedTick);
+        default boolean approvedProposal(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedWeedle(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedLaterMap(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
     }
     private static final ThreadLocal<Boolean> READING=new ThreadLocal<>();
     private SignedPopulationLiveInspection(){}
@@ -58,12 +64,16 @@ final class SignedPopulationLiveInspection {
             var session=actor.method_45163();
             long now=world.method_8510();
             if(!exactActor(server,world,actor,handler,connection,session,field,held.site()))return State.REFUSED;
+            if(held.site().proposalOnly()&&!proposalApproved(host,server,world,actor,held.site(),now)
+                ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now))return State.REFUSED;
             var r=host.current(server,world,actor,held.site(),now);
             if(!valid(r,held,actor,session,now))return State.REFUSED;
             var first=sample(world,actor,held,now);
             // Host check can fail/revoke during a synchronous callback. Recheck
             // exact session, original object, live world clock and assessment.
-            if(!r.same(host.current(server,world,actor,held.site(),now))
+            if(held.site().proposalOnly()&&!proposalApproved(host,server,world,actor,held.site(),now)
+                ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now)
+                ||!r.same(host.current(server,world,actor,held.site(),now))
                 ||!valid(r,held,actor,session,now)||!privateRuntime(server,world)||legacyPresent(world,held.site())
                 ||!exactActor(server,world,actor,handler,connection,session,field,held.site())
                 ||world.method_8510()!=now)return State.REFUSED;
@@ -74,6 +84,9 @@ final class SignedPopulationLiveInspection {
         finally{READING.remove();}
     }
 
+    private static boolean proposalApproved(PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,SignedPopulationSite site,long t){
+        return site.weedleProposal()?h.approvedWeedle(s,w,a,site,t):h.approvedProposal(s,w,a,site,t);
+    }
     private static boolean valid(Review r,SignedPopulationRetainedOriginal held,class_3222 a,class_7822 session,long now){
         return r!=null&&r.account()!=null&&r.account().equals(a.method_5667())&&r.signedSession()==session
             &&r.exactOptIn()!=null&&r.boundSavedTick()==held.boundSavedTick()&&r.savedTick()==now

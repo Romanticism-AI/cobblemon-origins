@@ -27,6 +27,12 @@ public final class SignedBergmiteReceiptSpool {
         byte[] encoded=SignedBergmiteEntitlementReceipt.sealPrivate(event,independent,key);
         publishExact(independentlyReviewedDirectory,encoded);
     }
+    public static void publishLaterMapPrivate(Path independentlyReviewedDirectory,
+            WildDropEndObserver.SignedObservation event,SignedBergmiteEntitlementReceipt.Review independent,
+            SecretKey key,boolean explicitlyReviewed)throws IOException,GeneralSecurityException{
+        if(!explicitlyReviewed)throw new IllegalStateException("composed receipt spool not independently reviewed");
+        publishExact(independentlyReviewedDirectory,SignedBergmiteEntitlementReceipt.sealLaterMapPrivate(event,independent,key));
+    }
     // Byte publication, not authority. The Python reader independently authenticates the
     // event and consumed marker. This private transport primitive is exercised with
     // inert test bytes, never with manufactured observations or signatures.

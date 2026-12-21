@@ -18,7 +18,16 @@ final class IcewashBoundSpecimen implements AutoCloseable {
     }
     static IcewashBoundSpecimen openPrivate(Path path,UUID deployment,UUID world,
                  boolean requested,boolean independentlyAttested)throws IOException{
-        var key=new SignedPopulationJournal.Key(deployment,world,SignedPopulationSite.ICEWASH_F008);
+        return open(path,deployment,world,requested,independentlyAttested,false);
+    }
+    static IcewashBoundSpecimen openReviewedLaterMap(Path path,UUID deployment,UUID world,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval)throws IOException{
+        if(!independentMapApproval)throw new IOException("exact independent composed map review required");
+        return open(path,deployment,world,requested,independentlyAttested,true);
+    }
+    private static IcewashBoundSpecimen open(Path path,UUID deployment,UUID world,
+                 boolean requested,boolean independentlyAttested,boolean laterMap)throws IOException{
+        var key=new SignedPopulationJournal.Key(deployment,world,SignedPopulationSite.ICEWASH_F008,laterMap);
         if(!requested||!independentlyAttested||!key.valid())throw new IOException("exact independent Icewash review required");
         SignedPopulationJournal j=null;
         SignedPopulationIdentityFence f=null;
@@ -37,6 +46,7 @@ final class IcewashBoundSpecimen implements AutoCloseable {
             if(!keep)try{if(f!=null)f.close();}finally{if(j!=null)j.close();}
         }
     }
+    boolean laterMap(){return key.laterMap();}
     boolean matches(UUID deployment,UUID retainedWorld,UUID entity,UUID pokemon,long currentSavedTick){
         return !closed&&key.deployment().equals(deployment)&&key.retainedWorld().equals(retainedWorld)
             &&exact.entity().equals(entity)&&exact.pokemon().equals(pokemon)&&currentSavedTick>=exact.savedTick();

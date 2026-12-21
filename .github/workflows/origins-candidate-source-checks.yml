@@ -31,6 +31,8 @@ on:
       - 'world-zero/qa/compact_realm_access_routes.py'
       - 'world-zero/qa/chunked_realm_route_graph.py'
       - 'world-zero/qa/pooled_native_route_graph.py'
+      - 'world-zero/qa/audit_expanded_runtime_block_contracts.py'
+      - 'world-zero/qa/test_expanded_runtime_block_contracts.py'
       - '.github/workflows/origins-candidate-source-checks.yml'
 permissions:
   contents: read
@@ -76,6 +78,7 @@ jobs:
           python3 -B world-zero/qa/test_compact_realm_access_routes.py
           python3 -B world-zero/qa/test_chunked_realm_route_graph.py
           python3 -B world-zero/qa/test_pooled_native_route_graph.py
+          python3 -B world-zero/qa/test_expanded_runtime_block_contracts.py
           python3 -B world-zero/encounters/test_earned_return_departure.py
           python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py

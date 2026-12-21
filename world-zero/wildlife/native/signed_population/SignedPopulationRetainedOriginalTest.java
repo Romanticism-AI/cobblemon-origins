@@ -24,6 +24,7 @@ public final class SignedPopulationRetainedOriginalTest {
         try{
             int count=0;
             for(var site:SignedPopulationSite.values()){
+                if(site.proposalOnly())continue; // proposal gate has its own separate fixture
                 count++;
                 Path p=root.resolve(site.id); // all sites share one retained-world fleet
                 var key=new SignedPopulationJournal.Key(id(1),id(2),site);

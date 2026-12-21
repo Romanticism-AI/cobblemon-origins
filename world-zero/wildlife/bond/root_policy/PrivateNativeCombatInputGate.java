@@ -106,6 +106,28 @@ final class PrivateNativeCombatInputGate {
             var result=c.arm(cue,t);return result==RuffletBraveStance.Arm.ARMED?Effect.APPLIED:result==RuffletBraveStance.Arm.OFF?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler divingRescue(MinecraftServer s,class_3218 w,class_3222 a,NativeSeelDivingRescue c){
+        if(c==null)throw new IllegalArgumentException("missing Diving Rescue");
+        return bind(Skill.DIVING_RESCUE,s,w,a,c::boundTo,(cue,p,t)->{
+            var result=c.cast(cue,t,p==Phase.START?SeelDivingRescue.Step.AIM:SeelDivingRescue.Step.FINISH).status();
+            if(p==Phase.START&&result==SeelDivingRescue.Status.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==SeelDivingRescue.Status.RESCUED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&result==SeelDivingRescue.Status.EMPTY)return Effect.NO_CHANGE;
+            return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler shadowOut(MinecraftServer s,class_3218 w,class_3222 a,NativeSneaselShadowOut c){
+        if(c==null)throw new IllegalArgumentException("missing Shadow Out");
+        return bind(Skill.SHADOW_OUT,s,w,a,c::boundTo,(cue,p,t)->{
+            var direction=cue.request().direction()==Direction.LEFT?TideSlidePolicy.Input.LEFT:
+                cue.request().direction()==Direction.RIGHT?TideSlidePolicy.Input.RIGHT:null;
+            if(direction==null)return Effect.REFUSED;
+            var result=p==Phase.START?c.begin(cue,t,direction):c.finish(cue,t);
+            if(p==Phase.START&&result==SneaselShadowOut.State.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&result==SneaselShadowOut.State.MOVED)return Effect.APPLIED; // native issuance only, passive escape waits for acknowledgement
+            return result==SneaselShadowOut.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler ironBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeAronIronBrace c){
         if(c==null)throw new IllegalArgumentException("missing Iron Brace");
         return bind(Skill.IRON_BRACE,s,w,a,c::boundTo,(cue,p,t)->{
@@ -117,17 +139,18 @@ final class PrivateNativeCombatInputGate {
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
     private final NativeRootBondEligibility ownership;private final Authority authority;private final PrivateCombatInputScheduler scheduler;
+    private final NativeEarnedTalentLedger profiles;
     private final Object gateIdentity=new Object();
     private boolean busy,retired;private Scope dispatchScope;
-    private PrivateNativeCombatInputGate(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility o,Authority h){
-        server=s;world=w;actor=a;ownership=o;authority=h;scheduler=new PrivateCombatInputScheduler(s!=null);
+    private PrivateNativeCombatInputGate(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility o,Authority h,NativeEarnedTalentLedger profiles){
+        server=s;world=w;actor=a;ownership=o;authority=h;this.profiles=profiles;scheduler=new PrivateCombatInputScheduler(s!=null);
     }
     static PrivateNativeCombatInputGate candidateOnly(boolean on,MinecraftServer s,class_3218 w,class_3222 a,
             NativeRootBondEligibility.PrivateAdmission admission,Authority authority,Path roots)throws IOException{
-        if(!on)return new PrivateNativeCombatInputGate(null,null,null,null,null);
+        if(!on)return new PrivateNativeCombatInputGate(null,null,null,null,null,NativeEarnedTalentLedger.candidateProfileOnly(false,null,null,null,null));
         if(s==null||w==null||a==null||admission==null||authority==null||roots==null||!s.method_18854()||w.method_8503()!=s||a.method_37908()!=w)
             throw new IllegalArgumentException("exact private native gate scope");
-        return new PrivateNativeCombatInputGate(s,w,a,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority);
+        return new PrivateNativeCombatInputGate(s,w,a,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority,NativeEarnedTalentLedger.candidateProfileOnly(true,s,w,a,admission));
     }
     private boolean live(int t){return !retired&&server!=null&&server.method_18854()&&server.method_3780()==t&&server.method_3860()&&server.method_3828()&&server.method_43500()
         &&!server.method_3724()&&actor.method_37908()==world&&!actor.method_31481()&&actor.method_5805()
@@ -139,6 +162,12 @@ final class PrivateNativeCombatInputGate {
         var root=ownership.observe(world,actor,t,a.specimen());
         if(root.decision().reason()!=Reason.BASE_ELIGIBLE||!a.family().equals(root.decision().family())||root.ownership()==null
             ||root.ownership().session()!=a.session())return null;
+        // Every selectable-role input now uses the actual stable earned native profile revision, not a caller-minted token.
+        // Provisional Guardian has separate independently verified profile authority and no selectable legacy class alias.
+        if(a.role()!=Role.GUARDIAN_RESERVED){
+            var profile=profiles.current(t);
+            if(profile==null||a.profile()!=profile||profile.session()!=a.session()||profile.profile().role()!=root.role())return null;
+        }
         boolean role=switch(a.role()){
             case WARRIOR -> root.role()==PlayerClass.WARRIOR;
             case HUNTER -> root.role()==PlayerClass.HUNTER;
@@ -153,6 +182,8 @@ final class PrivateNativeCombatInputGate {
     }
     /** Opaque gate reference for the external exclusive admission owner; not an authority itself. */
     Object identity(){return gateIdentity;}
+    /** The same authenticated native earned revision that selectable-role scope providers must return. */
+    NativeEarnedTalentLedger.Revision profileRevision(int tick){return live(tick)?profiles.current(tick):null;}
     Stage stage(Object nativeEvent,Handler handler,int t){
         if(!live(t))return new Stage(State.OFF,null);
         if(busy)return new Stage(State.BUSY,null);
@@ -203,5 +234,5 @@ final class PrivateNativeCombatInputGate {
         if(!live(t)){close();return;}
         busy=true;try{scheduler.advance(t,scope(t));}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
     }
-    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();}}
+    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();profiles.revoke();}}
 }

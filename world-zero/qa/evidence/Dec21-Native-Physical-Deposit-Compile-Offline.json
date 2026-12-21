@@ -1,0 +1,20 @@
+{
+  "closedUnlessReviewed": true,
+  "depositFixtureWireSha256": "ad148b1cfb1df9b2477f22795de52907b7a169fc46b794c87e8f99c382127238",
+  "depositNativeCodecFixture": true,
+  "inventoryMutation": false,
+  "nativeCodecFixture": true,
+  "policySha256": "15eaa3deaddef866535056cbfb053cef0416150b18f74338d1296044289aa52f",
+  "realClientObserved": false,
+  "receiptMutation": false,
+  "referenceSha256": "eb3396688b2e7630835bde879ef55789af8ba806794721e388f3dd87d8330779",
+  "schema": "origins/native-drop-capacity-read/1",
+  "source": {
+    "NativeDropCapacityRead.java": "44d6f448e955ef8b0f618d5fe9551322356ae4dcec1ee8bc92b2c639ad7f1d3f",
+    "NativeDropCapacityReadTest.java": "75999a4d696c178a57d80af299fe06de2263c74d987ae85e56ac427e91fbfe0d",
+    "NativeDropDepositEvidence.java": "0e0360a525d803205e3222988ce22ee603318778110dcf5ffd6cf52bcc266e55",
+    "NativeDropDepositEvidenceTest.java": "70bab4549fd76aa1022d78ebecde90c6c28716d86241e7a368ce0cc93a6247aa",
+    "NativeDropDepositPreflight.java": "7a527c516e9bc8a075779029b9bd174462f2a59750b5e636a7b315820770159c"
+  },
+  "startedMinecraftServer": false
+}

@@ -256,3 +256,36 @@ Strict native compiled reference, 193 lifetime and shared release
 assertions plus 16 existing exact native ingress and unchanged callback
 refusal assertions. No actual C2S challenge, player, battle, terminal
 event, installed Mixin/server, payout or authentication observed.
+
+## Explicit fifth-site F027 Starly V4 proposal (OFF)
+
+The common one-shot managed source can now represent an independently
+approved **Moraine Shelf lee woodland V4, F027 Starly Lv3** candidate,
+not the old baseline survey and not a silent roster release.
+The existing four-site candidateOnly and ordinary retained proof
+factory explicitly refuse this new proposal. A separate
+reviewedProposalOnly queue and openReviewedProposal retained lock
+require explicit species/site approval in addition to retained-world
+attestation. Existing native issuers default to **no** proposal
+approval; a separate reviewed host would need to explicitly approve
+this exact scope on initial arm and every pending saved-clock sample.
+The live readback host also defaults to no proposal approval and
+rechecks that scope twice.
+
+All exact V4 archive/region/codec pins are retained as a sibling:
+bed (-1642,93,-573), stand (-1641,92,-583), participant Articuno L3–10,
+nine andesite bed supports, polished andesite stand, exact course,
+both independent public retreats and local flight-free bird retreat
+support/headroom, twelve clear signed eye cells. Managed preparation
+can use only that immutable ownerless uncatchable standard Lv3
+Starly on exact bed. Existing fleet exclusion burns both UUID axes;
+ordinary capture and drop paths deny the bound pair just as before.
+Only the previously approved F008 root has any positive signed-defeat
+candidate. This proposal adds no Starly payout, approval, repeated
+spawns, migration, installed provider/host or native entity creation.
+
+Strict exact native compilation, 17 explicit proposal-gate/real scratch
+durable B controls, 106 existing four-site retained lock/refusal cases,
+58 managed pump cases, and 253 fleet/journal controls including new
+proposal UUID deny checks. The scratch queue binds synthetic IDs only;
+no native Starly, actor, client or server was actually mounted or observed.

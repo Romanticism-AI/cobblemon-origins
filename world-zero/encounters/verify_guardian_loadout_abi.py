@@ -16,12 +16,75 @@ sys.path.insert(0,str(ROOT/'fishing/native/settlement'))
 from compile_rebuilt_reference import KOTLIN, PINS, REMAPPER, sha
 
 
+def verify_native_choice_abi(jar,java):
+    # Exact pinned Cobblemon dispatch chain. Choice callbacks inside
+    # BattleActor.turn precede publishing PokemonBattle.turn's field.
+    classes={
+        'com.cobblemon.mod.common.api.battles.model.actor.AIBattleActor':(
+            '24: invokevirtual','ShowdownActionRequest.iterate','27: invokevirtual','setActionResponses',
+            '21: invokeinterface','BattleAI.choose'),
+        'com.cobblemon.mod.common.api.battles.model.actor.BattleActor':(
+            '108: putfield','mustChoose:Z','122: invokevirtual','sendUpdate',
+            '237: invokevirtual','ShowdownActionResponse.isValid','371: putfield','378: invokevirtual','checkForInputDispatch'),
+        'com.cobblemon.mod.common.api.battles.model.PokemonBattle':(
+            '46: invokevirtual','BattleActor.turn:()V','497: putfield','turn:I'),
+        'com.cobblemon.mod.common.battles.interpreter.instructions.TurnInstruction':(
+            '50: invokevirtual','PokemonBattle.turn:(I)V'),
+    }
+    for clazz,tokens in classes.items():
+        bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(jar),clazz],text=True,timeout=20)
+        for token in tokens:
+            if token not in bytecode:raise ValueError('Native choice ABI changed: '+clazz+' '+token)
+    # Verify exact bytecode instructions, not just unassociated token
+    # occurrences, and the order of the normal callback vs turn publish.
+    actor=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(jar),
+        'com.cobblemon.mod.common.api.battles.model.actor.BattleActor'],text=True,timeout=20)
+    battle=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(jar),
+        'com.cobblemon.mod.common.api.battles.model.PokemonBattle'],text=True,timeout=20)
+    ai=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(jar),
+        'com.cobblemon.mod.common.api.battles.model.actor.AIBattleActor'],text=True,timeout=20)
+    turn=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(jar),
+        'com.cobblemon.mod.common.battles.interpreter.instructions.TurnInstruction'],text=True,timeout=20)
+    for source,bci,name in (
+        (actor,122,'sendUpdate'),(actor,108,'mustChoose'),(actor,237,'ShowdownActionResponse.isValid'),
+        (actor,371,'mustChoose'),(actor,378,'checkForInputDispatch'),
+        (battle,46,'BattleActor.turn:()V'),(battle,497,'turn:I'),
+        (ai,24,'ShowdownActionRequest.iterate'),(ai,27,'setActionResponses'),
+        (ai,21,'BattleAI.choose'),(turn,50,'PokemonBattle.turn:(I)V')):
+        if not any(line.strip().startswith(str(bci)+':') and name in line for line in source.splitlines()):
+            raise ValueError('Wrong exact native choice call site: '+str(bci)+' '+name)
+
+def verify_native_multi_abi(jar,java):
+    with ZipFile(jar) as z:
+        bundled=z.read('data/cobblemon/showdown.zip')
+    if sha(bundled)!='19fd277e25b32f23d58c00341e8608c77929ba989a273fb82f9815b2153036d1':
+        raise ValueError('Changed bundled Showdown ABI')
+    with ZipFile(BytesIO(bundled)) as z:
+        for name,digest,tokens in (
+            ('sim/dex-formats.js','b37996194171f19bb184e41c6fea55d70de897a40fa27d6630cfbbf1a1647247',
+             ('this.gameType === "multi" || this.gameType === "freeforall" ? 4 : 2',)),
+            ('sim/battle.js','42ebb13156782e1f4932ad198c2a2da4749d3e9e3f78c80e63cd15703881fc88',
+             ('this.sides = Array(format.playerCount).fill(null);','Missing sides:',
+              'if (this.sides.every((playerSide) => !!playerSide) && !this.started)'))):
+            data=z.read(name)
+            if sha(data)!=digest or any(token not in data.decode() for token in tokens):
+                raise ValueError('Changed symmetric format '+name)
+    view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+        '-classpath',str(jar),'com.cobblemon.mod.common.battles.interpreter.instructions.DamageInstruction'],
+        text=True,timeout=20)
+    for token in ('getMostRecentCauser','postActionEffect$lambda$0$1',
+                  'Pokemon.setCurrentHealth:(I)V'):
+        if token not in view:raise ValueError('Changed native damage boundary '+token)
+
 def verify(catalog, artifacts, java):
     files={k:artifacts/(k+'.jar') for k in ('mojang','loader','intermediary','cobblemon')}
     for k,p in files.items():
         if sha(p.read_bytes())!=PINS[k]:
             raise ValueError('Wrong exact offline input: '+k)
     report=compile_loadouts(catalog,files['cobblemon'],ROOT/'encounters/milestones.json')
+    verify_native_choice_abi(files['cobblemon'],java)
+    verify_native_multi_abi(files['cobblemon'],java)
     with TemporaryDirectory(prefix='origins-guardian-loadout-abi-') as tmp:
         w=Path(tmp);libs=w/'libs';libs.mkdir()
         with ZipFile(files['loader']) as z:
@@ -63,7 +126,9 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianEvidence.java'),str(native/'ReceiptAuthority.java'),
                         str(native/'GuardianProposalStartGate.java'),
                         str(native/'GuardianProposalStartGateTest.java'),str(native/'GuardianTactics.java'),
-                        str(native/'GuardianTacticsTest.java')],check=True,timeout=45)
+                        str(native/'GuardianTacticsTest.java'),str(native/'GuardianChoiceAI.java'),
+                        str(native/'GuardianChoiceAITest.java'),str(native/'GuardianMultiEvidence.java'),
+                        str(native/'GuardianMultiEvidenceTest.java')],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
         print(result.strip())
@@ -73,7 +138,17 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianTacticsTest'],text=True,timeout=10)
         print(result.strip())
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianChoiceAITest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiEvidenceTest'],text=True,timeout=10)
+        print(result.strip())
+        view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
+        for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
+            if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

@@ -95,3 +95,37 @@ withholds the pending receipt without changing it. Restoring verified
 lineage makes that same receipt eligible again; already committed historic
 delivery IDs are still read-only. An egg, guardian victory and personal
 return cannot share a single evidence ID.
+
+### Closed withdrawal and independent saved-record handoff
+
+The symbolic mailbox now exposes a separate fixture intent ledger.
+A receipt must match the original committed mailbox bytes, approved
+symbolic policy and exact original personal victory/return/egg proof
+chain before a withdrawal intent is reserved. The intent binds owner,
+world/deployment, run, receipt, exact payload digest, native capacity
+fingerprint and the independently expected current save generation.
+One owner/deployment has at most one pending reservation. Restart
+preserves it; a second request cannot leap ahead or manufacture a
+different recipient, policy, payload or generation.
+
+A distinct private save-reader key authenticates the exact acknowledgement
+wire. The native **offline fixture** reader in
+`wildlife/native/drop_save/DungeonMailboxSaveReceipt.java` uses the
+existing same-record Fabric/NBT verifier to recover only the independently
+expected exact compressed scratch bytes, owner/deployment, generation
+and final receipt/intent/payload marker. It refuses old bytes and
+mismatched markers. The pinned native fixture test signs this wire
+after abrupt-child scratch publication, and Python independently
+checks its fields/MAC. The withdrawal ledger commits the saved
+generation checkpoint and acknowledgement in one SQLite transaction;
+a retry returns the same immutable proof and does not begin a second
+withdrawal. A simulated rollback between those writes retains the
+original pending intent/checkpoint.
+
+This does not map symbolic plans to native Minecraft items, supply
+production keys, authenticate a player, write or read any player's
+real data, or prove the real Minecraft save callback durable. A future
+native host must implement the approved material mapping, capacity and
+same-record paid mutation, provide its independently expected save
+generation/read-after-fsync and never adopt an older fallback. Until
+then a pending intent is intentionally not re-leased or auto-granted.

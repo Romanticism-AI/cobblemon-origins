@@ -16,7 +16,7 @@ from canonical_drop_spawn_ledger import _SpawnLedger
 from canonical_drop_tables import claim_identity, compile_tables
 from signed_bergmite_entitlement import (_CONSUMED_NAME, _Scope, _VerifiedReceipt, _record_held_recipient,
                                          _sealed_row, _verified, HOLD, open_signed_bergmite_entitlement,
-                                         _RECEIPT_NAME, _record_spooled_recipient)
+                                         _RECEIPT_NAME, _record_spooled_recipient, _LATE_MAP)
 
 KEY = bytes(range(32))
 WORLD = 'private-proof:articuno/native'
@@ -30,6 +30,12 @@ def _sign(fields):
 
 
 class ReceiptPolicy(unittest.TestCase):
+    def test_exact_java_v2_consumption_golden(self):
+        x = lambda i: UUID(int=(1 << 64) | i)
+        shape = _VerifiedReceipt(x(1),x(2),'fixture',x(3),x(4),50,x(5),x(6),x(7),'','',True)
+        self.assertEqual(sha256(_sealed_row(shape)).hexdigest(),
+                         '309593bcbc38801cc47352c0245551e8f34ea84ecc0f341398ab512debe62030')
+
     def test_off_and_nonreceipt(self):
         with self.assertRaises(PermissionError):
             open_signed_bergmite_entitlement('file-that-must-not-be-opened')
@@ -68,6 +74,37 @@ class DurableEntitlement(unittest.TestCase):
     def counts(self):
         return tuple(self.ledger.db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
                      for table in ('signed_bergmite_held_entitlements','claims','retired_unpaid_drop_battles'))
+
+    def test_composed_map_cutover_hold_only_and_cross_version_denial(self):
+        late_scope = replace(self.scope, independently_reviewed_later_map=True)
+        shape = _VerifiedReceipt(DEPLOY,SAVE,WORLD,ENTITY,POKEMON,60,self.binding.encounter,PLAYER,BATTLE,'','',True)
+        v2_consumed = _sealed_row(shape)
+        late_fields = list(self.fields)
+        late_fields[0] = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V2'
+        late_fields[15] = sha256(v2_consumed).hexdigest()
+        late_fields.extend(_LATE_MAP)
+        raw = _sign(late_fields)
+        with self.assertRaises(ValueError):
+            self.stage(raw)
+        with self.assertRaises(ValueError):
+            self.stage(raw, late_scope)  # V1 consumed file still occupies shared name
+        self.consumed.write_bytes(v2_consumed)
+        with self.assertRaises(ValueError):
+            self.stage(_sign(self.fields), late_scope)
+        for i in (17,18,19):
+            changed = list(late_fields)
+            changed[i] = '0'*64
+            with self.assertRaises(ValueError):
+                self.stage(_sign(changed), late_scope)
+        self.assertEqual(self.counts(), (0,0,0))
+        self.assertEqual(self.stage(raw,late_scope), HOLD)
+        self.assertEqual(self.stage(raw,late_scope), HOLD)
+        self.assertEqual(self.counts(), (1,0,0))
+        self.assertIsNone(self.ledger.lease(100))
+        self.consumed.write_bytes(_sealed_row(replace(shape,later_map=False)))
+        with self.assertRaises(Conflict):
+            self.stage()  # V1 signed otherwise exact proof cannot replace V2 row
+        self.assertEqual(self.counts(), (1,0,0))
 
     def test_recovery_in_new_process_and_no_dispatch(self):
         self.assertEqual(self.profile.drops, ())

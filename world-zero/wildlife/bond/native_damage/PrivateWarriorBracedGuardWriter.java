@@ -48,7 +48,7 @@ final class PrivateWarriorBracedGuardWriter {
         Cast exact(Binding binding,int tick);
         default void acknowledged(Binding current,Cast former,Result result){}
     }
-    private record Ledger(int level,int branch,int xp,int points){}
+    private record Ledger(int level,int branch,int xp,int points,int tierBits){}
     private final Binding binding;
     private final IndependentAdmission independent;
     private final AcceptedCastSource castSource;
@@ -111,20 +111,14 @@ final class PrivateWarriorBracedGuardWriter {
         if(score(b,armed,"owad_gate")!=0||score(b,armed,"owgt_gate")!=0
             ||score(b,class_9015.method_55422("#talents"),"owtal_gate")!=1||score(b,armed,"owca_gate")!=1
             ||score(b,armed,"owpa_gate")!=1||score(b,actor,"owzp_class")!=1)return null;
-        int lv=score(b,actor,"owzp_lv"),xp=score(b,actor,"owzp_xp"),pt=score(b,actor,"owzp_pt");
-        if(lv<2||lv>10||xp<XP[lv-1]||xp>(lv==10?45:XP[lv]-1)||pt<0||pt>9)return null;
-        int used=0,branch=0;
-        for(int tier:TIERS){
-            int select=score(b,actor,"owzp_t"+tier);
-            if(select<0||select>2||select>0&&lv<tier)return null;
-            if(tier==2)branch=select;
-            if(select>0)used++;
-        }
-        return pt+used==lv-1&&duration(branch)>0?new Ledger(lv,branch,xp,pt):null;
+        var earned=NativeEarnedTalentLedger.readExisting(b,actor);
+        if(earned==null||earned.level()<2)return null;
+        int branch=earned.branch(2);
+        return duration(branch)>0?new Ledger(earned.level(),branch,earned.xp(),earned.points(),earned.tierBits()):null;
     }
-    record NativeBranch(int level,int choice){}
+    record NativeBranch(int level,int choice,int xp,int points,int tierBits){}
     static NativeBranch exactBranch(MinecraftServer server,class_3222 player){var admitted=ledger(server,player);
-        return admitted==null?null:new NativeBranch(admitted.level,admitted.branch);}
+        return admitted==null?null:new NativeBranch(admitted.level,admitted.branch,admitted.xp,admitted.points,admitted.tierBits);}
     private boolean liveFacts(){
         if(closed||checking||!binding.server.method_18854())return false;
         checking=true;
@@ -166,7 +160,7 @@ final class PrivateWarriorBracedGuardWriter {
                     if(!SLOT.owns(this)||b.actor.method_6059(class_1294.field_5907))return false;
                     boolean accepted=b.actor.method_37222(new class_1293(class_1294.field_5907,ticks,AMPLIFIER,false,false),b.actor);
                     var live=b.actor.method_6112(class_1294.field_5907);
-                    return accepted&&live!=null&&live.method_5578()==ticks&&live.method_5584()==AMPLIFIER;
+                    return NativeResistanceReceipt.confirmed(accepted,live,ticks,AMPLIFIER);
                  });
             if(result==Result.AMBIGUOUS_RETIRED)retire(SLOT.retire(this));
             if(result==Result.APPLIED||result==Result.NATIVE_REFUSED||result==Result.RESISTANCE_PRESENT||result==Result.AMBIGUOUS_RETIRED)

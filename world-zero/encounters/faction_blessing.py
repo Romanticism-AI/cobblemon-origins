@@ -3,8 +3,12 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import re
-from scheduler import Scheduler
-from ownership_gate import settled_egg_members
+if __package__:
+    from .scheduler import Scheduler
+    from .ownership_gate import settled_egg_members
+else:
+    from scheduler import Scheduler
+    from ownership_gate import settled_egg_members
 
 CAPSTONES={'articuno':'whiteout','zapdos':'thunderhead','moltres':'ashencrown'}
 RULE='fixture:first-egg-v1'
@@ -53,6 +57,8 @@ class FactionBlessing:
         if self.db.in_transaction:raise RuntimeError('own transaction required')
         with self.db:
             self.s._begin()
+            if self.db.execute('SELECT 1 FROM realm_faction_authority_scope WHERE world=? AND realm=?',
+                               (world,realm)).fetchone():return None
             old=self._get(world,realm)
             if old is not None:
                 if old.attained>now:return None

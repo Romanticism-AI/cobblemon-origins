@@ -30,7 +30,28 @@ final class SignedPopulationQueue {
     }
     static SignedPopulationQueue candidateOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested){
-        if(!requested||retained==null||key==null||!key.valid()||!durableLocalAttested)return null;
+        if(!requested||retained==null||key==null||!key.valid()||!durableLocalAttested||key.site().proposalOnly()||key.laterMap())return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    /** Additional explicit site/species proposal approval; ordinary four-site
+     * callers are denied, not implicitly opted in by an enum extension. */
+    static SignedPopulationQueue reviewedProposalOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentSpeciesAndSiteApproval){
+        if(!requested||retained==null||key==null||!key.valid()||!key.site().proposalOnly()||key.site().weedleProposal()
+                ||!durableLocalAttested||!independentSpeciesAndSiteApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedWeedleOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentWeedleApproval){
+        if(!requested||retained==null||key==null||!key.valid()||!key.site().weedleProposal()
+                ||!durableLocalAttested||!independentWeedleApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    /** Separate exact later-map approval; the shared fleet still burns each site only once. */
+    static SignedPopulationQueue reviewedLaterMapOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentMapApproval){
+        if(!requested||retained==null||key==null||!key.valid()||!key.laterMap()
+                ||!durableLocalAttested||!independentMapApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
     boolean available(){var s=state.get();return opened&&unused&&!failed&&(s==null||!s.closing);}
