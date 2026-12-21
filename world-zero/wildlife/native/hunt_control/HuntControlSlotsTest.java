@@ -101,6 +101,12 @@ final class HuntControlSlotsTest {
         var frost=reserve(Kind.WHITEOUT_SNORUNT,frostScope);
         need(frost!=null&&current(frost));
         need(reserve(Kind.WHITEOUT_SNORUNT,scope(860))==null);
+        var coilScope=scope(880);
+        need(reserve(Kind.ASHFORD_EKANS,rewrite(coilScope,8,frostScope.accountId()))==null);
+        var coil=reserve(Kind.ASHFORD_EKANS,coilScope);
+        need(coil!=null&&current(coil));
+        need(reserve(Kind.ASHFORD_EKANS,scope(900))==null);
+        finishRelease(coil);
         finishRelease(frost);
         finishRelease(shellRetry);
         finishRelease(melee);

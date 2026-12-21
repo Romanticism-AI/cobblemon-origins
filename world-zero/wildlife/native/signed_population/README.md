@@ -162,3 +162,70 @@ The host must close on disconnect, world/entity unload, expiry or
 stop; no such host is supplied and no battle was invoked. This is not
 a victory, contribution, reward, capture, damage or item-delivery
 receipt.
+
+## Explicit managed factory and saved-clock pump (OFF)
+
+The original independently approved insertion is still required, but
+the future private operator no longer needs to manually construct native
+objects and hit a single game tick. The separate source-only managed run
+rechecks the live exact issued seat and original 3×3 grounded footprint
+before preparing one not-yet-inserted native entity using only the
+immutable signed-site species/level/uncatchable literal and exact bed.
+The existing insertion offer then rechecks that prepared identity,
+admission, occupancy and both durable UUID axes. The managed wrapper
+never calls native world add itself.
+
+Only an explicit successful managed request installs its two lifecycle
+callbacks. END_WORLD_TICK samples the retained world's saved clock,
+continually rechecking the same native session, opt-in, original
+objects, landing and independent retained scope. At the one exact
+target saved tick, a READY off-thread journal can make the existing
+single native insertion attempt. Not READY on time, moved/replaced
+participant, unavailable geometry or failed scope fences the attempt;
+no late catch-up, regenerated entity, second attempt or removal sweep.
+Stopping always closes the insertion and requests off-thread journal
+drain. A submitted B is still only queued; exact bound UUIDs are
+visible to the caller only after the durable B phase and worker
+termination, allowing a separate proof worker to acquire the released
+site and fleet locks. This is a durable binding receipt, not evidence
+of still-live native entity or permission to fight/capture/pay.
+
+No initializer, JOIN hook, recurring population scheduler, automatic
+mount, new independent issuer, drop table, reward authority, login,
+server boot or native event observed. The strict pinned reference
+compiled; 58 assertions cover the pure saved-clock pump, explicit OFF
+factory, real scratch pending/commit journals, worker shutdown, lock
+reacquisition, exact successful B and permanently spent missed windows.
+The queue fixture is synthetic; no actual native add was performed.
+
+## Four-site independent retained-live inspection (OFF)
+
+After the managed run has released its worker locks, an independently
+reviewed off-thread worker can now reopen **any of the four** exact B
+records together with its shared fleet UUID pair. EMPTY/P, wrong
+deployment/world/site, wrong fleet path, earlier saved clock, swapped
+UUIDs and duplicate lock access refuse. This does not renew an attempt,
+reconstruct an absent specimen, or promote a P/B to battle authority.
+
+The source-only native inspection combines the held proof with the
+independent host's exact authenticated Adventure profile, signed
+connection, explicit opt-in, site/realm/level and retained-world scope.
+The participant must be on the authored grounded stand. It reads only
+loaded terrain, looks up the single exact bound entity UUID without
+loading chunks, independently checks the Pokémon UUID, registered
+species/form/level, live ownerless uncatchable nonbattle original and
+exact bed, and repeats the entire assessment with the same current
+host admission and native clock. It reports an explicit refusal,
+unloaded/changed bed, not-loaded-or-absent original, rejected identity,
+off-bed original, or original at bed with/without participant sight
+and native tracking. Absence never means a new spawn is permitted.
+There is no raw entity handle, effect setter, mount or payment path.
+
+A positive read would only mean that matching native IDs are observable
+in the reviewed retained world at that instant, not proof of their
+earlier entity save bytes, physical crash persistence, an entitlement or
+any authorized battle. The native host must still be independently
+supplied; this adapter cannot authenticate its own deployment. Strict
+pinned Java compile, access-only closed fixture, 102 scratch scope and
+lock assertions using one shared fleet across four sites. No actual
+player, world or native original was observed.

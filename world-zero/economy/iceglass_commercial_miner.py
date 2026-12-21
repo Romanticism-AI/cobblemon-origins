@@ -345,7 +345,8 @@ class Journal:
             r=stable(host.receipt,o)
             expected_hand='inventory' if o.action=='issue' else 'mainhand'
             need(type(r) is Receipt and r.order==o and r.atomic is True and integer(r.revision,o.revision+1,o.revision+1)
-                 and r.stock==o.after and r.slot==o.slot and tool(r.tool,owner,o.serial,o.new_uses,expected_hand),
+                 and r.stock==o.after and r.slot==o.slot and (tool(r.tool,owner,o.serial,o.new_uses,expected_hand)
+                     or o.action=='issue' and tool(r.tool,owner,o.serial,o.new_uses,'mainhand')),
                  'native receipt is not the exact conservation/condition commit')
             if o.action=='issue':
                 self.db.execute('INSERT INTO tools VALUES (?,?,?,?)',(owner,o.serial,o.new_uses,o.profile_id))

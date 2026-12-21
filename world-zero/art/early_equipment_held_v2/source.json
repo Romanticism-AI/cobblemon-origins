@@ -1,0 +1,1277 @@
+{
+  "schema": "origins/early-equipment-held-v2/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F007",
+      "name": "Rift Scepter",
+      "slug": "rift_scepter",
+      "art": {
+        "rows": [
+          "................",
+          ".........ddd....",
+          "........d44dd...",
+          ".......d43d..dd.",
+          "......d43d.d76d.",
+          "......d43d.d76d.",
+          "......d43d.d66d.",
+          "......d43d.d6dd.",
+          "......d433dd2d..",
+          ".....d432211d...",
+          "....d3211dd.....",
+          "...d221dd.......",
+          "..d21dd.........",
+          ".d21d...........",
+          ".ddd............",
+          "................"
+        ],
+        "palette": {
+          "d": "32263c",
+          "1": "594268",
+          "2": "84606f",
+          "3": "b98b63",
+          "4": "d6b57f",
+          "5": "9466b8",
+          "6": "c39ae8",
+          "7": "e8d0fa",
+          "8": "342a42"
+        },
+        "sha256": "60e1fc2ccd594ddc7978743a4878bd262a1deef53854df61e8ef03bdf17d980b"
+      },
+      "parts": [
+        [
+          "Ash shaft",
+          "Haft",
+          "wood",
+          [
+            7.4,
+            1,
+            7.35
+          ],
+          [
+            8.6,
+            11.5,
+            8.65
+          ]
+        ],
+        [
+          "Upper ferrule",
+          "Haft",
+          "bronze",
+          [
+            7.0,
+            10.6,
+            7
+          ],
+          [
+            9,
+            11.85,
+            9
+          ]
+        ],
+        [
+          "Grip",
+          "Haft",
+          "plum",
+          [
+            7.18,
+            2.25,
+            7.12
+          ],
+          [
+            8.82,
+            6.6,
+            8.88
+          ]
+        ],
+        [
+          "Heel",
+          "Haft",
+          "bronze",
+          [
+            7.05,
+            0.8,
+            7.05
+          ],
+          [
+            8.95,
+            1.7,
+            8.95
+          ]
+        ],
+        [
+          "Bottom cradle",
+          "Open fork",
+          "bronze",
+          [
+            5.45,
+            11.5,
+            6.65
+          ],
+          [
+            10.55,
+            12.32,
+            9.35
+          ]
+        ],
+        [
+          "Left lower cheek",
+          "Open fork",
+          "bronze",
+          [
+            4.68,
+            12.03,
+            6.55
+          ],
+          [
+            6.12,
+            13.25,
+            9.1
+          ]
+        ],
+        [
+          "Left upright",
+          "Open fork",
+          "bronze",
+          [
+            4.35,
+            13,
+            6.51
+          ],
+          [
+            5.44,
+            15.5,
+            9.05
+          ]
+        ],
+        [
+          "Left upper step",
+          "Open fork",
+          "bronze",
+          [
+            4.95,
+            15.1,
+            6.64
+          ],
+          [
+            6.12,
+            15.92,
+            8.9
+          ]
+        ],
+        [
+          "Right lower cheek",
+          "Open fork",
+          "plum",
+          [
+            9.92,
+            12.08,
+            7
+          ],
+          [
+            11.42,
+            13.0,
+            9.42
+          ]
+        ],
+        [
+          "Right short upright",
+          "Open fork",
+          "bronze",
+          [
+            10.57,
+            12.75,
+            7.05
+          ],
+          [
+            11.63,
+            14.55,
+            9.45
+          ]
+        ],
+        [
+          "Right inward lip",
+          "Open fork",
+          "bronze",
+          [
+            10,
+            14.0,
+            7.1
+          ],
+          [
+            11.15,
+            14.72,
+            9.3
+          ]
+        ],
+        [
+          "Floating prism core",
+          "Suspended prism",
+          "violet",
+          [
+            7.21,
+            13.38,
+            7.03
+          ],
+          [
+            8.8,
+            15.5,
+            8.87
+          ]
+        ],
+        [
+          "Floating crown",
+          "Suspended prism",
+          "violet",
+          [
+            7.53,
+            15.27,
+            7.34
+          ],
+          [
+            8.47,
+            15.88,
+            8.56
+          ]
+        ],
+        [
+          "Floating heel",
+          "Suspended prism",
+          "violet",
+          [
+            7.51,
+            12.9,
+            7.35
+          ],
+          [
+            8.49,
+            13.7,
+            8.55
+          ]
+        ],
+        [
+          "Prism glint",
+          "Suspended prism",
+          "light",
+          [
+            7.47,
+            14.2,
+            6.93
+          ],
+          [
+            8.31,
+            14.82,
+            7.12
+          ]
+        ]
+      ],
+      "display": {
+        "gui": [
+          [
+            0,
+            9,
+            -25
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.55
+        ],
+        "fixed": [
+          [
+            0,
+            180,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.9
+        ],
+        "firstperson_righthand": [
+          [
+            9,
+            -22,
+            -20
+          ],
+          [
+            1.2,
+            1.8,
+            0
+          ],
+          0.76
+        ],
+        "firstperson_lefthand": [
+          [
+            9,
+            22,
+            20
+          ],
+          [
+            -1.2,
+            1.8,
+            0
+          ],
+          0.76
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            -8,
+            -13
+          ],
+          [
+            0,
+            1.8,
+            1
+          ],
+          0.67
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            8,
+            13
+          ],
+          [
+            0,
+            1.8,
+            1
+          ],
+          0.67
+        ]
+      },
+      "flaw": "Previous 32px forks collapse when sampled at 16; new native 16 staff has robust handle and deliberately unequal fork heights. Retain actual spatial gap and floating prism; not a ring."
+    },
+    {
+      "family": "F010",
+      "name": "Harmony Ribbon",
+      "slug": "harmony_ribbon",
+      "art": {
+        "rows": [
+          "................",
+          ".......ddd......",
+          "......d87d......",
+          "......d76d......",
+          "...dddd76dddd...",
+          "..d554d44d455d..",
+          ".d554443443322d.",
+          "..d44335d33321d.",
+          "...dd44dddd321d.",
+          ".....d43dd32d...",
+          "....d432d.d32d..",
+          "...d432d..d32d..",
+          "...d32dd...d2d..",
+          "..ddd......ddd..",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4b293b",
+          "1": "7c3548",
+          "2": "a64e5b",
+          "3": "c96c70",
+          "4": "e89990",
+          "5": "f9cab1",
+          "6": "a67949",
+          "7": "d8ad6b",
+          "8": "f5df9e"
+        },
+        "sha256": "36e9e2c83b75fdd0f2200d82110bdc08854f6eb8979519df33a912577fd02ab3"
+      },
+      "parts": [
+        [
+          "Wear loop upper",
+          "Small fastener",
+          "bronze",
+          [
+            6.62,
+            14.0,
+            7.42
+          ],
+          [
+            9.38,
+            14.72,
+            8.65
+          ]
+        ],
+        [
+          "Wear loop left",
+          "Small fastener",
+          "bronze",
+          [
+            6.25,
+            12.8,
+            7.38
+          ],
+          [
+            6.95,
+            14.25,
+            8.69
+          ]
+        ],
+        [
+          "Wear loop right",
+          "Small fastener",
+          "bronze",
+          [
+            9.05,
+            12.8,
+            7.38
+          ],
+          [
+            9.75,
+            14.25,
+            8.69
+          ]
+        ],
+        [
+          "Wear loop bottom",
+          "Small fastener",
+          "bronze",
+          [
+            6.62,
+            12.65,
+            7.38
+          ],
+          [
+            9.35,
+            13.22,
+            8.69
+          ]
+        ],
+        [
+          "Central knot",
+          "Grosgrain bow",
+          "cloth",
+          [
+            6.4,
+            10.56,
+            6.6
+          ],
+          [
+            9.55,
+            12.9,
+            9.3
+          ]
+        ],
+        [
+          "Left inner fold",
+          "Grosgrain bow",
+          "cloth",
+          [
+            4.6,
+            10.9,
+            7.34
+          ],
+          [
+            6.72,
+            12.65,
+            8.62
+          ],
+          -22.5,
+          [
+            5.66,
+            11.775,
+            7.9799999999999995
+          ]
+        ],
+        [
+          "Left broad wing",
+          "Grosgrain bow",
+          "cloth",
+          [
+            2.1,
+            10.72,
+            6.99
+          ],
+          [
+            4.95,
+            13.45,
+            8.27
+          ],
+          -22.5,
+          [
+            3.5250000000000004,
+            12.085,
+            7.63
+          ]
+        ],
+        [
+          "Left raised satin fold",
+          "Grosgrain bow",
+          "light",
+          [
+            2.45,
+            12.46,
+            6.19
+          ],
+          [
+            4.58,
+            13.05,
+            7.47
+          ],
+          -22.5,
+          [
+            3.515,
+            12.755,
+            6.83
+          ]
+        ],
+        [
+          "Right inner fold",
+          "Grosgrain bow",
+          "cloth",
+          [
+            9.25,
+            10.77,
+            7.565
+          ],
+          [
+            11.37,
+            12.43,
+            8.845
+          ],
+          22.5,
+          [
+            10.309999999999999,
+            11.6,
+            8.205
+          ]
+        ],
+        [
+          "Right twisted wing",
+          "Grosgrain bow",
+          "rose",
+          [
+            11.1,
+            10.89,
+            7.585
+          ],
+          [
+            13.91,
+            13.11,
+            8.865
+          ],
+          22.5,
+          [
+            12.504999999999999,
+            12.0,
+            8.225
+          ]
+        ],
+        [
+          "Right satin piping",
+          "Grosgrain bow",
+          "light",
+          [
+            12.7,
+            11.2,
+            7.6
+          ],
+          [
+            13.65,
+            12.84,
+            8.08
+          ],
+          22.5,
+          [
+            13.175,
+            12.02,
+            7.84
+          ]
+        ],
+        [
+          "Left hanging fold",
+          "Ribbon tails",
+          "cloth",
+          [
+            5.3,
+            7.9,
+            7.225
+          ],
+          [
+            7.46,
+            11.1,
+            8.505
+          ],
+          -22.5,
+          [
+            6.38,
+            9.5,
+            7.865
+          ]
+        ],
+        [
+          "Left lower folded tail",
+          "Ribbon tails",
+          "cloth",
+          [
+            4.25,
+            5.35,
+            7.435
+          ],
+          [
+            6.5,
+            8.35,
+            8.715
+          ],
+          -22.5,
+          [
+            5.375,
+            6.85,
+            8.075
+          ]
+        ],
+        [
+          "Left outer tail tooth",
+          "Ribbon tails",
+          "rose",
+          [
+            3.54,
+            3.1,
+            7.78
+          ],
+          [
+            4.97,
+            5.79,
+            8.46
+          ],
+          -22.5,
+          [
+            4.255,
+            4.445,
+            8.120000000000001
+          ]
+        ],
+        [
+          "Left right tail tooth",
+          "Ribbon tails",
+          "rose",
+          [
+            5.35,
+            3.46,
+            7.765
+          ],
+          [
+            6.47,
+            5.6,
+            8.445
+          ],
+          -22.5,
+          [
+            5.91,
+            4.529999999999999,
+            8.105
+          ]
+        ],
+        [
+          "Right hanging fold",
+          "Ribbon tails",
+          "rose",
+          [
+            8.64,
+            6.9,
+            8.055
+          ],
+          [
+            10.7,
+            11.07,
+            9.6
+          ],
+          22.5,
+          [
+            9.67,
+            8.985,
+            8.8275
+          ]
+        ],
+        [
+          "Right lower fold",
+          "Ribbon tails",
+          "cloth",
+          [
+            9.88,
+            5.55,
+            8.34
+          ],
+          [
+            12.55,
+            8.5,
+            9.62
+          ],
+          22.5,
+          [
+            11.215,
+            7.025,
+            8.98
+          ]
+        ],
+        [
+          "Right tail outer tooth",
+          "Ribbon tails",
+          "rose",
+          [
+            11.57,
+            3.75,
+            8.705
+          ],
+          [
+            13.22,
+            6.0,
+            9.385
+          ],
+          22.5,
+          [
+            12.395,
+            4.875,
+            9.045
+          ]
+        ],
+        [
+          "Right tail inner tooth",
+          "Ribbon tails",
+          "cloth",
+          [
+            9.75,
+            3.91,
+            8.675
+          ],
+          [
+            10.82,
+            5.89,
+            9.355
+          ],
+          22.5,
+          [
+            10.285,
+            4.9,
+            9.015
+          ]
+        ]
+      ],
+      "display": {
+        "gui": [
+          [
+            0,
+            9,
+            -25
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.55
+        ],
+        "fixed": [
+          [
+            0,
+            180,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.9
+        ],
+        "firstperson_righthand": [
+          [
+            9,
+            -22,
+            -20
+          ],
+          [
+            1.2,
+            1.8,
+            0
+          ],
+          0.76
+        ],
+        "firstperson_lefthand": [
+          [
+            9,
+            22,
+            20
+          ],
+          [
+            -1.2,
+            1.8,
+            0
+          ],
+          0.76
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            -8,
+            -13
+          ],
+          [
+            0,
+            1.8,
+            1
+          ],
+          0.67
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            8,
+            13
+          ],
+          [
+            0,
+            1.8,
+            1
+          ],
+          0.67
+        ]
+      },
+      "flaw": "Previous broad gold ring reads a pendant/buckle at small size. Smaller wear loop, fabric-dominant broad folds and open swallowtail notches establish ribbon."
+    },
+    {
+      "family": "F013",
+      "name": "Nightglass Visor",
+      "slug": "nightglass_visor",
+      "art": {
+        "rows": [
+          "................",
+          "................",
+          "...dddddddddd...",
+          "..d3333333333d..",
+          ".d334433344332d.",
+          ".d23d665d566d2d.",
+          ".d23d765d567d2d.",
+          "..d2d665d566d2d.",
+          "..d2d655d556d2d.",
+          "...d2dddd.dddd..",
+          "....ddd...ddd...",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "332a3e",
+          "1": "51495b",
+          "2": "746d85",
+          "3": "9b95ae",
+          "4": "b78e79",
+          "5": "7e496a",
+          "6": "ad7991",
+          "7": "e0abc0"
+        },
+        "sha256": "1d9458847c86a6285a78b57da25690cc6a72e783e7480f154e669b32b7c24d5d"
+      },
+      "parts": [
+        [
+          "Continuous visor brow",
+          "Continuous brow",
+          "iron",
+          [
+            2.08,
+            10.13,
+            3.3
+          ],
+          [
+            13.92,
+            11.0,
+            5.48
+          ]
+        ],
+        [
+          "Raised left relief",
+          "Continuous brow",
+          "iron",
+          [
+            3.1,
+            10.87,
+            3.6
+          ],
+          [
+            6.6,
+            11.45,
+            5.46
+          ]
+        ],
+        [
+          "Raised right relief",
+          "Continuous brow",
+          "iron",
+          [
+            9.4,
+            10.87,
+            3.6
+          ],
+          [
+            12.9,
+            11.45,
+            5.46
+          ]
+        ],
+        [
+          "Nose bridge",
+          "Continuous brow",
+          "bronze",
+          [
+            7.4,
+            9.45,
+            3.95
+          ],
+          [
+            8.6,
+            10.22,
+            5.74
+          ]
+        ],
+        [
+          "Left outer shield",
+          "Lens array",
+          "iron",
+          [
+            2.15,
+            8.0,
+            3.5
+          ],
+          [
+            3.0,
+            10.25,
+            5.6
+          ]
+        ],
+        [
+          "Right outer shield",
+          "Lens array",
+          "iron",
+          [
+            13.0,
+            8.0,
+            3.5
+          ],
+          [
+            13.85,
+            10.25,
+            5.6
+          ]
+        ],
+        [
+          "Left wide glass",
+          "Lens array",
+          "glass",
+          [
+            2.95,
+            8.0,
+            3.46
+          ],
+          [
+            7.42,
+            10.25,
+            4.7
+          ]
+        ],
+        [
+          "Right wide glass",
+          "Lens array",
+          "glass",
+          [
+            8.58,
+            8.0,
+            3.46
+          ],
+          [
+            13.05,
+            10.25,
+            4.7
+          ]
+        ],
+        [
+          "Left taper glass",
+          "Lens array",
+          "glass",
+          [
+            3.48,
+            7.45,
+            3.5
+          ],
+          [
+            7.4,
+            8.24,
+            4.62
+          ]
+        ],
+        [
+          "Right taper glass",
+          "Lens array",
+          "glass",
+          [
+            8.6,
+            7.45,
+            3.5
+          ],
+          [
+            12.52,
+            8.24,
+            4.62
+          ]
+        ],
+        [
+          "Left precision strip",
+          "Lens array",
+          "light",
+          [
+            3.25,
+            9.54,
+            3.29
+          ],
+          [
+            5.68,
+            9.77,
+            3.49
+          ]
+        ],
+        [
+          "Right precision strip",
+          "Lens array",
+          "light",
+          [
+            8.99,
+            9.54,
+            3.29
+          ],
+          [
+            11.42,
+            9.77,
+            3.49
+          ]
+        ],
+        [
+          "Left lower rim",
+          "Lens array",
+          "iron",
+          [
+            3.24,
+            7.2,
+            3.45
+          ],
+          [
+            7.5,
+            7.7,
+            4.8
+          ]
+        ],
+        [
+          "Right lower rim",
+          "Lens array",
+          "iron",
+          [
+            8.5,
+            7.2,
+            3.45
+          ],
+          [
+            12.76,
+            7.7,
+            4.8
+          ]
+        ],
+        [
+          "Left temple",
+          "Rear strap",
+          "iron",
+          [
+            1.91,
+            8.7,
+            5.12
+          ],
+          [
+            3,
+            10.3,
+            7.25
+          ]
+        ],
+        [
+          "Right temple",
+          "Rear strap",
+          "iron",
+          [
+            13,
+            8.7,
+            5.12
+          ],
+          [
+            14.09,
+            10.3,
+            7.25
+          ]
+        ],
+        [
+          "Left strap",
+          "Rear strap",
+          "plum",
+          [
+            2.18,
+            9.06,
+            6.88
+          ],
+          [
+            2.95,
+            10.19,
+            11.85
+          ]
+        ],
+        [
+          "Right strap",
+          "Rear strap",
+          "plum",
+          [
+            13.05,
+            9.06,
+            6.88
+          ],
+          [
+            13.82,
+            10.19,
+            11.85
+          ]
+        ],
+        [
+          "Left rear pad",
+          "Rear strap",
+          "plum",
+          [
+            2.65,
+            9.06,
+            11.62
+          ],
+          [
+            4.45,
+            10.38,
+            13.27
+          ]
+        ],
+        [
+          "Right rear pad",
+          "Rear strap",
+          "plum",
+          [
+            11.55,
+            9.06,
+            11.62
+          ],
+          [
+            13.35,
+            10.38,
+            13.27
+          ]
+        ],
+        [
+          "Rear band",
+          "Rear strap",
+          "plum",
+          [
+            4.1,
+            9.1,
+            12.4
+          ],
+          [
+            11.9,
+            10.41,
+            13.45
+          ]
+        ],
+        [
+          "Rear clasp",
+          "Rear strap",
+          "bronze",
+          [
+            7.2,
+            9.01,
+            13.22
+          ],
+          [
+            8.8,
+            10.48,
+            13.77
+          ]
+        ]
+      ],
+      "display": {
+        "gui": [
+          [
+            10,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.88
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            -10
+          ],
+          [
+            0,
+            1.9,
+            0
+          ],
+          0.55
+        ],
+        "fixed": [
+          [
+            0,
+            180,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.8
+        ]
+      },
+      "flaw": "Previous twin circular casings resemble round goggles. Long continuous angular brow and wider stepped lens array suggest a deliberate tactical visor while retaining two panes and hollow strap."
+    }
+  ]
+}

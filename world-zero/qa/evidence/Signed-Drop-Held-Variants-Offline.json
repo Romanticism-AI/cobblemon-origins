@@ -3,7 +3,7 @@
   "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
   "baselineCoverageRetained": 136,
   "baselineHoldsRetained": 34,
-  "alternativeCount": 25,
+  "alternativeCount": 34,
   "reviewOnly": true,
   "mountAuthorized": false,
   "nativeClientObserved": false,
@@ -207,6 +207,78 @@
       "priorRGBA": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281",
       "alternativeRGBA": "b087fa4ad03b82f21b6d887333fb71f0215921b22b069925a627b5635a33a568",
       "heldAmbiguity": "loose multi-lobed granules; dust specificity remains uncertain"
+    },
+    {
+      "name": "Coiled Fleece",
+      "family": "F048",
+      "equipmentAssociation": "Fleece Grounder",
+      "priorRGBA": "9f4614d703f726b79f819c096a29399a40075de9e89bc5a90629de22fc975a50",
+      "alternativeRGBA": "9e399ac377b9db13a601a66a4c0d067b72eb6bcdedcf23e59b8a2f65abb92806",
+      "heldAmbiguity": "rounded spiral locks; still wool"
+    },
+    {
+      "name": "Conductive Tuft",
+      "family": "F056",
+      "equipmentAssociation": "Forkflash Claws",
+      "priorRGBA": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b",
+      "alternativeRGBA": "54a2a3ea043352ca4a899d84a22e747f5608dd4f2b966b82279e28d45d1ae378",
+      "heldAmbiguity": "tall stiff gold ridges; may read spark or brush"
+    },
+    {
+      "name": "Scree Chip",
+      "family": "F069",
+      "equipmentAssociation": "Hewn Shelter",
+      "priorRGBA": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4",
+      "alternativeRGBA": "2483605c0eb87cc4959316a40290f53e700b7daed71e50b117366794ad30d441",
+      "heldAmbiguity": "flat light angled chip; generic mineral ambiguity"
+    },
+    {
+      "name": "Rock Fragment",
+      "family": "F081",
+      "equipmentAssociation": "Quarry Gorget",
+      "priorRGBA": "28b9c086e011d48dc5054d2cf528f00a3259594692060196ad848e48f69d8cc2",
+      "alternativeRGBA": "fa2b2e53d5f3a0e96f578a6fba08ad96e022bbbf51e5dfaeaa165abd6b6f90d7",
+      "heldAmbiguity": "two-lobed dark gray block; generic stone ambiguity"
+    },
+    {
+      "name": "Grainstone",
+      "family": "F085",
+      "equipmentAssociation": "Surveyor's Jaw",
+      "priorRGBA": "d3ce069eee627992395b9b84a34d42d69d86fed3b93ae33d85a1fe947df2d399",
+      "alternativeRGBA": "f9d1acad9d9c28052e8dcce5e67f9ad689859d60c5d271f8bd76f3f89cc5509a",
+      "heldAmbiguity": "sediment layering; may read sandstone block"
+    },
+    {
+      "name": "Scree Meal",
+      "family": "F076",
+      "equipmentAssociation": "Strata Ram",
+      "priorRGBA": "bebf67cb06c80c9579ee568aefbb26a47aa7a1aed03d40aff4a0cc79b478ec56",
+      "alternativeRGBA": "9d681f3458949664a774d746463e69fe5e9ed3893b8688ec4556fefc2070d5fb",
+      "heldAmbiguity": "low coarse powder mound; may resemble dust"
+    },
+    {
+      "name": "Warm Fur",
+      "family": "F073",
+      "equipmentAssociation": "Scentglass Visor",
+      "priorRGBA": "9ac03890347d3970cbf58c8bf22db0611d6ef22d0012d209851f3e21ade57888",
+      "alternativeRGBA": "8721cfe943aa4eb367529e08813a3f7ad2d4d19928e541c9502aaa0d68534d8d",
+      "heldAmbiguity": "long russet ragged hairs; generic fur ambiguity"
+    },
+    {
+      "name": "Softfelt Tuft",
+      "family": "F074",
+      "equipmentAssociation": "Pebblekeeper Satchel",
+      "priorRGBA": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279",
+      "alternativeRGBA": "a8ee8df2c31151cd35663703109c8b3c4fcb80338f291a6831836a53a62045cc",
+      "heldAmbiguity": "pale folded pad; generic soft fabric ambiguity"
+    },
+    {
+      "name": "Heat-Treated Fiber",
+      "family": "F080",
+      "equipmentAssociation": "Cinder Cleats",
+      "priorRGBA": "961a0338dac097f80856ab4801da44cfb5e6b5e3448bd85b77835f616e43c6ea",
+      "alternativeRGBA": "6d1a607aa2104062072be4e307881c569a3e686ab27ade3441c896cec51e02fd",
+      "heldAmbiguity": "darkened tips and scorch bands; forked fiber ambiguity"
     }
   ]
 }

@@ -1,0 +1,58 @@
+package origins.population.signed;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.UUID;
+
+/** Same B+fleet lock for all four sites. This is not proof of a live entity,
+ * authenticated actor, save generation, encounter authority or item delivery. */
+final class SignedPopulationRetainedOriginal implements AutoCloseable {
+    private final SignedPopulationJournal site;
+    private final SignedPopulationIdentityFence fleet;
+    private final SignedPopulationJournal.Key key;
+    private final SignedPopulationIdentityFence.Scope fence;
+    private final SignedPopulationJournal.Original exact;
+    private final Thread worker=Thread.currentThread();
+    private volatile boolean closed;
+    private SignedPopulationRetainedOriginal(SignedPopulationJournal site,SignedPopulationIdentityFence fleet,
+            SignedPopulationJournal.Key key,SignedPopulationIdentityFence.Scope fence,SignedPopulationJournal.Original exact){
+        this.site=site;this.fleet=fleet;this.key=key;this.fence=fence;this.exact=exact;
+    }
+    static SignedPopulationRetainedOriginal openPrivate(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested)throws IOException{
+        var key=new SignedPopulationJournal.Key(deployment,world,siteType);
+        if(!requested||!independentlyAttested||!key.valid())throw new IOException("exact retained site review required");
+        SignedPopulationJournal j=null;
+        SignedPopulationIdentityFence f=null;
+        boolean keep=false;
+        try{
+            j=SignedPopulationJournal.open(path,key,true);
+            var scope=SignedPopulationIdentityFence.scope(path,key);
+            f=SignedPopulationIdentityFence.open(scope);
+            var original=j.original();
+            if(j.phase()!=SignedPopulationJournal.Phase.BOUND||original==null||!f.matches(siteType,original))
+                throw new IOException("site has no durable B plus exact fleet original");
+            j.validateRetained();f.stable();
+            var retained=new SignedPopulationRetainedOriginal(j,f,key,scope,original);
+            keep=true;
+            return retained;
+        }finally{
+            if(!keep)try{if(f!=null)f.close();}finally{if(j!=null)j.close();}
+        }
+    }
+    boolean matchesScope(UUID deployment,UUID world,SignedPopulationSite site,Path exactFence,long savedTick){
+        return !closed&&key.deployment().equals(deployment)&&key.retainedWorld().equals(world)
+            &&site==key.site()&&fence.canonicalFile().equals(exactFence)&&savedTick>=exact.savedTick();
+    }
+    boolean matchesOriginal(UUID entity,UUID pokemon,long savedTick){
+        return !closed&&exact.entity().equals(entity)&&exact.pokemon().equals(pokemon)&&savedTick>=exact.savedTick();
+    }
+    SignedPopulationSite site(){return key.site();}
+    UUID entityLookup(){return exact.entity();}
+    long boundSavedTick(){return exact.savedTick();}
+    @Override public void close()throws IOException{
+        if(worker!=Thread.currentThread())throw new IOException("close retained population lock on its worker");
+        closed=true;
+        try{fleet.close();}finally{site.close();}
+    }
+}

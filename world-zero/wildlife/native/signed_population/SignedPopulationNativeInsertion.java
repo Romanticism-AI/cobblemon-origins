@@ -59,7 +59,7 @@ final class SignedPopulationNativeInsertion {
     private final GustbreakInsertionCorrelation correlation=new GustbreakInsertionCorrelation();
     private volatile Borrowed request;
     private volatile boolean revoked;
-    private boolean inspecting;
+    private boolean inspecting, managedPreparationSpent;
 
     private SignedPopulationNativeInsertion(MinecraftServer s,class_3218 w,SignedPopulationQueue j,PrivateIssuer i,
                     Object r,Field f){server=s;world=w;queue=j;issuer=i;review=r;transport=f;}
@@ -109,6 +109,43 @@ final class SignedPopulationNativeInsertion {
         if(x!=null)queue.fence(x.ticket());
         ACTIVE.compareAndSet(this,null);
         queue.requestClose();
+    }
+
+    /** Explicit managed factory preflight; no entity creation, add, filesystem or new authority. */
+    SignedPopulationSite claimManagedPreparation(class_3218 exactWorld,class_3222 who){
+        if(revoked||inspecting||managedPreparationSpent||exactWorld!=world||who==null||request!=null
+                ||!server.method_18854()||ACTIVE.get()!=this)return null;
+        inspecting=true;
+        try{
+            long now=world.method_8510();
+            var handler=who.field_13987;
+            if(handler==null||!current(now))return null;
+            var channel=(class_2535)transport.get(handler);
+            var site=queue.key.site();
+            if(seat(who,handler,channel,who.method_45163(),site,now)==null)return null;
+            for(int x=site.bed.x()-1;x<=site.bed.x()+1;x++)for(int z=site.bed.z()-1;z<=site.bed.z()+1;z++)
+                if(!tread(new SignedPopulationSite.Feet(x,site.bed.y(),z)))return null;
+            if(revoked||world.method_8510()!=now||ACTIVE.get()!=this)return null;
+            managedPreparationSpent=true;
+            return site;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}
+        finally{inspecting=false;}
+    }
+    SignedPopulationQueue.Phase retainedStatus(SignedPopulationQueue.Ticket ticket){return queue.status(ticket);}
+    boolean retainedWorkerStopped(){return queue.workerStopped();}
+    boolean managedLive(){return !revoked&&ACTIVE.get()==this;}
+    /** Recheck the already borrowed seat during the bounded disk preparation window. */
+    boolean managedStillCurrent(SignedPopulationQueue.Ticket ticket){
+        var x=request;
+        if(!managedLive()||inspecting||!server.method_18854()||x==null||x.ticket()!=ticket)return false;
+        inspecting=true;
+        try{
+            long now=world.method_8510();
+            return current(now)&&seat(x.actor(),x.handler(),x.channel(),x.signed(),x.site(),now)==x.optIn()
+                &&original(x.site(),x.entity(),x.pokemon(),false)&&landingClear(x.site(),x.entity())
+                &&managedLive()&&world.method_8510()==now;
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return false;}
+        finally{inspecting=false;}
     }
 
     /** Explicit private operator request for a supplied already prepared original, never a search or creation. */
@@ -200,11 +237,11 @@ final class SignedPopulationNativeInsertion {
             &&a.field_13987==h&&a.method_45163()==signed&&standingAt(a,stand)&&tread(stand)
             &&groundedEnvelope(site)?d.optIn():null;
     }
-    private static boolean standingAt(class_3222 a,SignedPopulationSite.Feet f){
+    static boolean standingAt(class_3222 a,SignedPopulationSite.Feet f){
         double x=a.method_23317()-f.x()-.5,y=a.method_23318()-f.y(),z=a.method_23321()-f.z()-.5;
         return Math.abs(x)<=.45&&Math.abs(y)<=.12&&Math.abs(z)<=.45;
     }
-    private static boolean legacyPresent(class_3218 w,SignedPopulationSite site){
+    static boolean legacyPresent(class_3218 w,SignedPopulationSite site){
         var board=w.method_8428();
         // Absence, not a writable positive score, protects the old manifest's separate one-shot budget.
         // A dormant or previously used legacy pack may not coexist in this exact private candidate.
@@ -258,7 +295,7 @@ final class SignedPopulationNativeInsertion {
             &&world.method_8333(original,players,e->e instanceof class_3222&&e.method_5805()).isEmpty();
     }
     private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
-    private static boolean privateRuntime(MinecraftServer s,class_3218 w){
+    static boolean privateRuntime(MinecraftServer s,class_3218 w){
         if(!s.method_18854()||!(s instanceof class_3176 d)||!s.method_3860()||!s.method_3828()||s.method_3724()
             ||!s.method_43500()||s.method_30002()!=w||w.method_8503()!=s||!w.method_27983().equals(class_1937.field_25179))return false;
         var p=d.method_16705();
@@ -266,7 +303,7 @@ final class SignedPopulationNativeInsertion {
             &&!p.field_44985&&"127.0.0.1".equals(p.field_16829)&&"127.0.0.1".equals(s.method_3819())
             &&"ORIGINS-Private-Rehearsal".equals(p.field_16820)&&s.method_3760().method_14614();
     }
-    private static boolean pins(){
+    static boolean pins(){
         return mod("minecraft","1.21.1")&&mod("fabricloader","0.20.1")&&mod("fabric-api","0.116.19+1.21.1")
             &&mod("cobblemon","1.8.4+1.21.1");
     }

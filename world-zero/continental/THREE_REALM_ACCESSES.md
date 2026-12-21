@@ -58,6 +58,7 @@ distinct native inputs to later builds, not interchangeable snapshots:
 |---|---|---|
 | `ORIGINS-native-lineage-baseline-7d97418d` | `ORIGINS-Continental-Geometry.zip` | `7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95` |
 | Same baseline artifact | `continent/Continental-Masks.json.gz` | `6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658` |
+| Same baseline artifact | `Region-Preview-Verification.json` | `baf1f6b8a0d584341b535552f68382e378d2a4467dcb221b5fb5246e10fea40e` |
 | `ORIGINS-native-lineage-late-3fbdcd38` | `ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip` | `3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92` |
 | `ORIGINS-native-lineage-four-accesses-bed78e7a` | `four-accesses.zip` | `bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a` |
 | Same four-accesses artifact | `zapdos-substrate.zip` | `0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845` |

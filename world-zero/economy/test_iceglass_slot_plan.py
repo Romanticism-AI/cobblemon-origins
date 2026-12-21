@@ -25,6 +25,7 @@ class Slots(unittest.TestCase):
     def test_issue_harvest_and_smelting_exact_slot_conservation(self):
         p=s.build(self.base,self.snap)
         self.assertEqual(p.edited,(0,))
+        self.assertEqual(p.after.cells[0].commercial_tool.hand,"mainhand")
         self.assertTrue(s.verify_observed(p,p.after))
         self.assertEqual(p.after.cells[40],self.unrelated)
         held=self.setcells(p.after,**{'0':self.held()})

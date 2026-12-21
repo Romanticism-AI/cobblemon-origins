@@ -1,0 +1,188 @@
+{
+  "byteIdenticalRebuild": true,
+  "global": {
+    "addedNativeBlocks": 77331,
+    "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "candidate": "9ba510028752f924a321832d5c49fd7173bbfc898de81540c1eb4ed245afd2e2",
+    "exactOldVoxelsInChangedPackets": 6356,
+    "nativePlayer": false,
+    "newColumns": 4616,
+    "preservedSignedDistances": 42,
+    "unchangedRegions": 41,
+    "visualApproval": false
+  },
+  "installed": false,
+  "local": {
+    "NumelToNewBed": 852,
+    "addedNativeBlocks": 77331,
+    "bedShelterRaysOf16": 16,
+    "candidate": "9ba510028752f924a321832d5c49fd7173bbfc898de81540c1eb4ed245afd2e2",
+    "changedPackets": [
+      411,
+      412,
+      413,
+      414,
+      415,
+      441,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      539,
+      540,
+      541,
+      542,
+      543
+    ],
+    "codec": "c9eed2684c10bc9705ecbcaf04905e4aab16ef8e59ba30d8e543d5b575b7f214",
+    "directNumelToCinderline": 1857,
+    "installed": false,
+    "materials": {
+      "andesite": 862,
+      "basalt": 54166,
+      "blackstone": 134,
+      "smooth_basalt": 4897,
+      "terracotta": 344,
+      "tuff": 16928
+    },
+    "nativePlayer": false,
+    "newBed": [
+      -1582,
+      86,
+      745
+    ],
+    "newBedToCinderline": 1083,
+    "newDeepRootedColumns": 4616,
+    "newObservationStand": [
+      -1573,
+      88,
+      744
+    ],
+    "newPackets": 23,
+    "newReachableColumns": 4148,
+    "northRetreatEdges": 54,
+    "oldObservationStand": [
+      -1549,
+      92,
+      743
+    ],
+    "oldReachableSitesWithChangedDistance": 0,
+    "oldWashApproachDistances": {
+      "(-1540, 101, 752)": 817,
+      "(-1541, 104, 722)": 788,
+      "(-1549, 92, 743)": 817,
+      "(-1552, 89, 745)": 822
+    },
+    "region": "region/r.-4.1.mca",
+    "rootContacts": 489,
+    "source": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "southRetreatEdges": 49,
+    "species": "F070 Ekans, review-only, L3",
+    "viaBedExtra": 78,
+    "visualApproval": false
+  },
+  "matchedStockEyes": {
+    "north": {
+      "afterSha256": "5279d8d54dfdb2f6bda111b94f1f98c3d6ff0f1aed91bc95beb3a435a215b243",
+      "beforeSha256": "93f9873a6a424110f0eabc7d4e07d82307c620c386c34a8533a95231f88ec1dc",
+      "eyes": [
+        -1540.5,
+        105.62,
+        722.5
+      ],
+      "feet": [
+        -1541,
+        104,
+        722
+      ],
+      "lookAt": [
+        -1607.5,
+        101.5,
+        742.5
+      ],
+      "sameOldStandingCamera": true
+    },
+    "south": {
+      "afterSha256": "9fc22bd41fa2374fd384f0f18435cbbeeb49c1f958480cbad2691a9624b0544e",
+      "beforeSha256": "f4885cf65b15c6788f74d636e3456a76524bba7c58b7722ed3a9ebbad61f07e2",
+      "eyes": [
+        -1539.5,
+        102.62,
+        752.5
+      ],
+      "feet": [
+        -1540,
+        101,
+        752
+      ],
+      "lookAt": [
+        -1608.5,
+        100.5,
+        746.5
+      ],
+      "sameOldStandingCamera": true
+    },
+    "wash": {
+      "afterSha256": "0d413924de95af6f375f352d1b04f044a643db6a04840cd70258341566d6f12d",
+      "beforeSha256": "8cafebca4f7f775650b624225f4f843ff75d85b51f598d27175d8675804aa260",
+      "eyes": [
+        -1548.5,
+        93.62,
+        743.5
+      ],
+      "feet": [
+        -1549,
+        92,
+        743
+      ],
+      "lookAt": [
+        -1605.5,
+        89.5,
+        745.5
+      ],
+      "sameOldStandingCamera": true
+    }
+  },
+  "nativePlayer": false,
+  "nativeReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 30 chunks, 87 sections and 83,687 dry blocks.",
+  "newBedObserver": {
+    "candidateOnlySha256": "d19fe429c83b627e5c7eaa675d5a773233884763d560b5080d48a4f30a3809eb",
+    "eyes": [
+      -1572.5,
+      89.62,
+      744.5
+    ],
+    "feet": [
+      -1573,
+      88,
+      744
+    ],
+    "lookAt": [
+      -1586.5,
+      86.6,
+      745.5
+    ],
+    "oldStandingCamera": false
+  },
+  "oldLocalFromBothAnchorsExact": true,
+  "oldQuarryReachableStances": 68184,
+  "retreatsReciprocalWithOppositeBlocked": true,
+  "schema": "origins/ashford-channel-floodbench-offline/4",
+  "visualApproval": false,
+  "visualHold": "A contiguous west-facing drainage basin and new habitat replace the blank view beyond the old road; unwanted terracotta stripes and tall upright rubble were corrected. The basin still has terraced block slopes, visually bare near surfaces and a very flat older road foreground. No claim of complete ecological art, native gameplay or user visual acceptance."
+}

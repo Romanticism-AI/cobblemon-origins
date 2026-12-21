@@ -1,0 +1,21 @@
+{
+  "closedUnlessReviewed": true,
+  "inventoryMutation": false,
+  "nativeCodecFixture": true,
+  "nativeMutationPreflightFixture": true,
+  "nativeMutationSourceCompiled": true,
+  "nativeSameFileFixture": true,
+  "realClientObserved": false,
+  "referenceSha256": "894d18a90e91879430aa0196ef7107799e018ebffe9388ad46a92f13678c526b",
+  "schema": "origins/iceglass-native-read/1",
+  "source": {
+    "IceglassFabricReceipt.java": "1d3198d9f116104496d4f48efb89aec28cbab81aace9dfab8707257647618af1",
+    "IceglassFabricReceiptTest.java": "c1aab7109ffef46b828aebcafc0577e92c72d4524fa173f669dc29c124ab9fb1",
+    "IceglassNativeMutation.java": "61f41324535110f19ac91c8e674ca3cf25a96ee8e40e12f66daf0c2010391e3a",
+    "IceglassNativeMutationTest.java": "fa3804e50fc0202e39b2b8d3415b7a8865def869353fbc216e399bc9d2ad46b7",
+    "IceglassNativeRead.java": "3b4033a4a5c2015964ee89b88aaf72ad858cb1fe36f5051dce215fdce0d41d0c",
+    "IceglassNativeReadTest.java": "37c39dd1ff6a7b10979fd25c993dc5da597aa8796f6db9115d14196619d29e4a"
+  },
+  "stageMutation": false,
+  "startedMinecraftServer": false
+}

@@ -1210,6 +1210,439 @@
         }
       },
       "readability": "Oddish night powder: loose clustered grains with three lobes and a stepped scattered lower rim, not a gemstone or single glob; lavender shadows."
+    },
+    {
+      "study": "coiled_fleece_alt",
+      "manual": {
+        "family": "F048",
+        "name": "Coiled Fleece",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "...dd5554dd.....",
+          "..d55433442d....",
+          "..d543233432d...",
+          ".d554243332d....",
+          ".d543343332d....",
+          ".d544433232d....",
+          "..d433343332d...",
+          "..d423344321d...",
+          "...d43333321d...",
+          "....d332211d....",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "514d46",
+          "1": "928776",
+          "2": "c0ae93",
+          "3": "d8c9ad",
+          "4": "e9ddc2",
+          "5": "f5ecd6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 113,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "9e399ac377b9db13a601a66a4c0d067b72eb6bcdedcf23e59b8a2f65abb92806"
+        }
+      },
+      "readability": "Mareep fleece: three visibly twisted spiral locks with warm cream ridges, not rounded wool rectangle."
+    },
+    {
+      "study": "conductive_tuft_alt",
+      "manual": {
+        "family": "F056",
+        "name": "Conductive Tuft",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "...dd.....dd....",
+          "...d5d...d5d....",
+          "....d54d.d54d...",
+          "....d54ddd54d...",
+          "...d5544433d....",
+          "...d5434332d....",
+          "..d54343322d....",
+          "..d43333211d....",
+          "...d3332211d....",
+          "....d322111d....",
+          ".....d2111d.....",
+          "......dddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "514639",
+          "1": "946c42",
+          "2": "c8964a",
+          "3": "edc36e",
+          "4": "f6e1a3",
+          "5": "fcf2cf"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "54a2a3ea043352ca4a899d84a22e747f5608dd4f2b966b82279e28d45d1ae378"
+        }
+      },
+      "readability": "Shinx tuft: upright pointed conductive golden hairs in three irregular stiff ridges with darker root, distinct from soft fleece or fur."
+    },
+    {
+      "study": "scree_chip_alt",
+      "manual": {
+        "family": "F069",
+        "name": "Scree Chip",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".......dddd.....",
+          ".....dd554d.....",
+          "...dd55443d.....",
+          "..d5544332d.....",
+          "..d44333221d....",
+          "...d33322211d...",
+          "....d322211dd...",
+          ".....d2111dd....",
+          "......dddddd....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4a4947",
+          "1": "72716d",
+          "2": "96968c",
+          "3": "bab9a7",
+          "4": "d5d2c2",
+          "5": "e4e3d5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 69,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            10
+          ],
+          "sha256": "2483605c0eb87cc4959316a40290f53e700b7daed71e50b117366794ad30d441"
+        }
+      },
+      "readability": "Dwebble scree chip: flat sharp triangular gray chip with one long freshly fractured pale edge and broken dark profile; no smooth pebble."
+    },
+    {
+      "study": "rock_fragment_alt",
+      "manual": {
+        "family": "F081",
+        "name": "Rock Fragment",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "....dddd...ddd..",
+          "...d554dddd43d..",
+          "..d5544324432d..",
+          "..d4433214332d..",
+          ".d43322143321d..",
+          ".d33221133321d..",
+          "..d322113321d...",
+          "...d22133321d...",
+          "....d113221dd...",
+          ".....d11121d....",
+          "......dddddd....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "404744",
+          "1": "636c65",
+          "2": "838c80",
+          "3": "aab0a1",
+          "4": "c6c9b8",
+          "5": "d9daca"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 111,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            12
+          ],
+          "sha256": "fa2b2e53d5f3a0e96f578a6fba08ad96e022bbbf51e5dfaeaa165abd6b6f90d7"
+        }
+      },
+      "readability": "Rhyhorn shared rock material: uneven two-lobed boulder with muted green-gray split, chunky unlike triangular scree chip or layered Grainstone."
+    },
+    {
+      "study": "grainstone_alt",
+      "manual": {
+        "family": "F085",
+        "name": "Grainstone",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "....ddddddd.....",
+          "..dd5544432dd...",
+          "..d5544433321d..",
+          "..d3333332221d..",
+          "..d2222221111d..",
+          "..d4443333331d..",
+          "...d333333221d..",
+          "...d222211111d..",
+          "....d443333221d.",
+          "....d33322211d..",
+          ".....d21111dd...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "574438",
+          "1": "9a744f",
+          "2": "b99562",
+          "3": "d7b882",
+          "4": "e9cda0",
+          "5": "f7e0b8"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 123,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            13
+          ],
+          "sha256": "f9d1acad9d9c28052e8dcce5e67f9ad689859d60c5d271f8bd76f3f89cc5509a"
+        }
+      },
+      "readability": "Trapinch sedimentary grainstone: broad flat warm block with strong alternating coarse horizontal bedding and visibly gritty broken upper corner."
+    },
+    {
+      "study": "scree_meal_alt",
+      "manual": {
+        "family": "F076",
+        "name": "Scree Meal",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......ddd.......",
+          "....dd454dd.....",
+          "...d454433dd....",
+          "...d43321432d...",
+          "..d5443324432d..",
+          ".dd433244333dd..",
+          ".d443322334321d.",
+          "..d3222332221d..",
+          "...d322211221d..",
+          "....dddddddd....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "59473a",
+          "1": "93714e",
+          "2": "b68c5e",
+          "3": "d2aa7b",
+          "4": "e9c294",
+          "5": "f6d9ae"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 99,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            11
+          ],
+          "sha256": "9d681f3458949664a774d746463e69fe5e9ed3893b8688ec4556fefc2070d5fb"
+        }
+      },
+      "readability": "Larvitar mineral flour: broad low mound with scattered coarse dark grains atop tan powder; deliberately low silhouette vs taller pollen."
+    },
+    {
+      "study": "warm_fur_alt",
+      "manual": {
+        "family": "F073",
+        "name": "Warm Fur",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "....ddd....ddd..",
+          "...d554d.d45d...",
+          "..d5544dd443d...",
+          "..d5543334432d..",
+          "...d543333432d..",
+          "..d443323332d...",
+          "..d433323321d...",
+          "...d4333221d....",
+          "...d3322211d....",
+          "....d32211d.....",
+          "....d21d1d......",
+          ".....ddd.dd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "563d36",
+          "1": "9a5739",
+          "2": "c97842",
+          "3": "dfa45e",
+          "4": "f0c58b",
+          "5": "f8e0b4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 107,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            13
+          ],
+          "sha256": "8721cfe943aa4eb367529e08813a3f7ad2d4d19928e541c9502aaa0d68534d8d"
+        }
+      },
+      "readability": "Growlithe fur: longer russet hairs with cream blaze running into ragged tips and a porous dark root; avoid generic pill-shaped scrap."
+    },
+    {
+      "study": "softfelt_tuft_alt",
+      "manual": {
+        "family": "F074",
+        "name": "Softfelt Tuft",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "...dd5554dd.....",
+          "..d55444454dd...",
+          "..d544444443d...",
+          ".d5544443332d...",
+          ".d5444433332d...",
+          "..d443333332d...",
+          "..d433333221d...",
+          "...d3332211d....",
+          "....dd221dd.....",
+          ".....ddd........",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "624b5e",
+          "1": "a67f96",
+          "2": "d0abbe",
+          "3": "e5c5cf",
+          "4": "f2dde0",
+          "5": "fff2ec"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 100,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            12
+          ],
+          "sha256": "a8ee8df2c31151cd35663703109c8b3c4fcb80338f291a6831836a53a62045cc"
+        }
+      },
+      "readability": "Happiny softfelt: folded pale fluffy pad with large rounded interlocking pink lobes and tiny bottom tuft, not long coarse animal fur."
+    },
+    {
+      "study": "heat_treated_fiber_alt",
+      "manual": {
+        "family": "F080",
+        "name": "Heat-Treated Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "..ddd......ddd..",
+          "..d66d....d66d..",
+          "...d43d...d43d..",
+          "....d43d..d43d..",
+          ".....d43dd43d...",
+          ".....d433344d...",
+          ".....d622663d...",
+          "......d4334d....",
+          "......d4324d....",
+          ".....d43234d....",
+          "....d43234d.....",
+          "...d66666d......",
+          "...ddddddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "543b36",
+          "1": "8e5a46",
+          "2": "b68153",
+          "3": "e1ae75",
+          "4": "f1d09d",
+          "5": "665052",
+          "6": "47363a"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 94,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "6d1a607aa2104062072be4e307881c569a3e686ab27ade3441c896cec51e02fd"
+        }
+      },
+      "readability": "Ponyta heat-treated strand: amber straight fibers bent into a short arc, blackened ends and visible dark scorch bands, no active flame or spark."
     }
   ]
 }

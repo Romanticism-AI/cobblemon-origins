@@ -9,7 +9,7 @@ SOURCE=Path(__file__).parent/'manual.json'
 class VariantTest(unittest.TestCase):
     def test_exact_alternatives(self):
         items,proof=review(SOURCE,Path(os.environ['ORIGINS_ART_CATALOG']))
-        self.assertEqual((25,136,34),(len(items),proof['baselineCoverageRetained'],proof['baselineHoldsRetained']))
+        self.assertEqual((34,136,34),(len(items),proof['baselineCoverageRetained'],proof['baselineHoldsRetained']))
         self.assertFalse(proof['mountAuthorized'])
     def test_tamper(self):
         for mutate in (

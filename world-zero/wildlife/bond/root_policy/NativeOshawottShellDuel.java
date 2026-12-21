@@ -146,6 +146,7 @@ final class NativeOshawottShellDuel {
     }
     private boolean validOutgoing(Scope s,Attack a,Object admitted,int t){return a!=null&&a.valid()&&a.tick==t&&a.room==s.room
         &&a.operation==admitted&&a.source==null&&validMob(a.enrolledHostile);}
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&player==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;edge=null;scope=null;attack=null;cue=null;policy.revoke();}}
     private static V v(class_243 p){return new V(p.field_1352,p.field_1351,p.field_1350);}
     static double[] direction(float yaw){if(!Float.isFinite(yaw))return null;double a=Math.toRadians(yaw);return new double[]{-Math.sin(a),Math.cos(a)};}

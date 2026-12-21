@@ -422,6 +422,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'cindervein_larvitar').glob('*.java'))
             sources+=sorted((wildlife/'native'/'reedglass_aron').glob('*.java'))
             sources+=sorted((wildlife/'native'/'whiteout_snorunt').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'ashford_ekans').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -661,6 +662,28 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'whiteoutSnoruntClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.whiteout.snorunt.WhiteoutNativeSnoruntFrostClosedTest'],cwd=root,text=True,timeout=20).strip()})
 
+            coil='origins.ashford.ekans.AshfordNativeEkansCoil'
+            coil_abi=rushwater_disassemble(out,coil,'-s')
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','END_WORLD_TICK','method_5526','method_5529','method_6032',
+                          'EkansCoilWindow.before','EkansCoilWindow.after','PlayerLookup.tracking','method_18456',
+                          'method_14364','class_2767','pokemon.ekans.cry','method_37222','method_6059','class_1294.field_5899',
+                          'method_6112','method_5578','method_5584','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','method_51466'):
+                if token not in coil_abi:raise ValueError('Missing Ashford exact native coil boundary '+token)
+            if coil_abi.count('Event.register:')!=7 or coil_abi.count('method_37222:')!=1 or any(token in coil_abi for token in (
+                'onInitialize','ServerPlayConnectionEvents.JOIN','method_5643','method_5980','method_6334','setVelocity',
+                'teleport','executeCommand','giveItem','createEntity','startBattle','method_6016','method_6060')):
+                raise ValueError('Ashford coil introduced an extra gameplay or startup writer')
+            venom=next(i for i,line in enumerate(effects) if 'putstatic' in line and 'Field field_5899:' in line)
+            previous=max(i for i,line in enumerate(effects[:venom]) if 'putstatic' in line)
+            if not any(line.strip().endswith('// String poison') for line in effects[previous+1:venom]):
+                raise ValueError('Ashford exact native Poison registry identity changed')
+            rushwater.update({'ashfordEkansClassSha256':sha((out/'origins/ashford/ekans/AshfordNativeEkansCoil.class').read_bytes()),
+                'ashfordEkansMounted':False,'ashfordEkansNativeStatusObserved':False,
+                'ashfordEkansTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.ashford.ekans.EkansCoilWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'ashfordEkansClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.ashford.ekans.AshfordNativeEkansCoilClosedTest'],cwd=root,text=True,timeout=20).strip()})
+
         ember={}
         if include_root_bond:
             name='origins.ember.refuge.EmberNumelNativeRefuge'
@@ -810,6 +833,30 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 ('onInitialize','ServerPlayConnectionEvents.JOIN','END_SERVER_TICK','FileChannel','Thread.join',
                  'GustbreakPopulationJournal','createEntity','executeCommand','startBattle','giveItem','method_5643')):
                 raise ValueError('Signed population cohort must not auto-run, block on fsync or use Gustbreak journal')
+            managed_name='origins.population.signed.SignedPopulationManagedRun'
+            managed_run=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),managed_name],text=True,timeout=20)
+            for token in ('SignedPopulationNativeInsertion.claimManagedPreparation','PokemonProperties.createEntity:',
+                          'PokemonEntity.method_5814:','SignedPopulationNativeInsertion.offer','END_WORLD_TICK','SERVER_STOPPING',
+                          'SignedPopulationNativeInsertion.managedStillCurrent','class_3218.method_8510',
+                          'SignedPopulationNativeInsertion.attempt','SignedPopulationNativeInsertion.close',
+                          'SignedPopulationNativeInsertion.retainedWorkerStopped','SignedPopulationNativeInsertion.retainedStatus'):
+                if token not in managed_run:raise ValueError('Missing explicit signed population pump boundary: '+token)
+            if managed_run.count('Event.register:')!=2 or managed_run.count('PokemonProperties.createEntity:')!=1 or any(x in managed_run for x in (
+                'onInitialize','ServerPlayConnectionEvents.JOIN','method_18768:','method_8649:','FileChannel','Thread.join',
+                'executeCommand','startBattle','giveItem','method_31472')):
+                raise ValueError('Signed managed pump must not auto-run, directly insert, remove or block on disk')
+            inspection_name='origins.population.signed.SignedPopulationLiveInspection'
+            inspection=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+                '-classpath',str(out),inspection_name],text=True,timeout=20)
+            for token in ('method_14190:','method_8510:','method_12123:','method_8320:','PlayerLookup.tracking',
+                          'PrivateHost.current','SignedPopulationRetainedOriginal.matchesScope','SignedPopulationRetainedOriginal.matchesOriginal',
+                          'method_51466:','isBattleClone:','getStoreCoordinates:'):
+                if token not in inspection:raise ValueError('Missing exact retained live read boundary: '+token)
+            if inspection.count('PrivateHost.current:')!=2 or any(x in inspection for x in (
+                'Event.register','onInitialize','createEntity','method_18768:','method_8649:','FileChannel','Thread.join',
+                'method_31472:','method_5814:','method_37222:','executeCommand','startBattle','giveItem','method_5643')):
+                raise ValueError('Signed retained inspection must not mount, load, move, damage, insert or pay')
             signed_sites=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
                 '-classpath',str(out),'origins.population.signed.SignedPopulationSite'],text=True,timeout=20)
             for token in ('owhr_gate','owhr_spent','owhe_gate','owhe_spent','owhe_result','owhe_request',
@@ -1034,11 +1081,16 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedFrostpineSeparateSitePin':True,'signedFrostpineActualNativeAddObserved':False,
                 'typedSignedPopulationSitesSha256':sha((out/'origins/population/signed/SignedPopulationSite.class').read_bytes()),
                 'typedSignedRushwaterInsertionSha256':sha((out/'origins/population/signed/SignedPopulationNativeInsertion.class').read_bytes()),
+                'signedManagedRunSha256':sha((out/'origins/population/signed/SignedPopulationManagedRun.class').read_bytes()),
+                'signedManagedRunMounted':False,'signedManagedRunActualNativeAddObserved':False,
+                'signedRetainedOriginalSha256':sha((out/'origins/population/signed/SignedPopulationRetainedOriginal.class').read_bytes()),
+                'signedLiveInspectionSha256':sha((out/'origins/population/signed/SignedPopulationLiveInspection.class').read_bytes()),
+                'signedLiveInspectionMounted':False,'signedLiveInspectionActualNativeOriginalObserved':False,
                 'signedRushwaterActualNativeAddObserved':False,'signedRushwaterCallbacksRegistered':False,
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1226,6 +1278,19 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('F013 native single heal/readback or no-damage boundary mismatch')
             warrior_transform['hoothootNativeSingleHealCall']=True
             warrior_transform['hoothootNativeHealObserved']=False
+            warrior_transform['misdreavusNativeAstonishClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeMisdreavusAstonishTest'],cwd=root,text=True,timeout=15).strip()
+            writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeMisdreavusAstonish$HostImpl'],text=True,timeout=15)
+            if writer.count('method_5643:')!=1 or 'method_6032:' not in writer or 'method_6067:' not in writer:
+                raise ValueError('F015 native single damage/readback mismatch')
+            warrior_transform['misdreavusNativeSingleHitCall']=True
+            warrior_transform['misdreavusNativeDamageObserved']=False
+            warrior_transform['ruffletBraveStanceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RuffletBraveStanceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['ruffletNativeBraveStanceClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRuffletBraveStanceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['ruffletNativeDamageObserved']=False
+            warrior_transform['privateMitigationArbiterOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateMitigationArbiterTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateNativeMitigationCoordinatorClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateNativeMitigationCoordinatorTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateMitigationCoordinatorMounted']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

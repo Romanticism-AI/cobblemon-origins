@@ -67,3 +67,45 @@ mutation. Supplying canonical-dungeons also runs original file checks
 for both L3 rooms, including missing, reordered and wrong sparse jobs.
 No real battle, callback, authentication, install, reward or authorized
 server launch occurred.
+
+## Signed return handoff (offline fixture only)
+
+The memory observer can now feed `L6ReturnReceipt.sign` and the exact
+`ReturnInbox` ledger consumer. The former writes no file and registers
+no events. A distinct return key and an explicitly provided original
+role/ticket/group/deployment binding are required; the latter is
+immutable and accepted only with an already applied, signed guardian
+receipt and its matching scheduler proof. The signed packet preserves
+the exact site, guardian, Pokémon, battle, role and dry support of the
+observation. Each seat can settle once; retry verifies the exact bytes,
+MAC, scheduler proof and personal return witness after reopening.
+The return receipt and scheduler stage/entitlement write are one SQLite
+transaction. No capture or inventory write is authorized.
+
+Two clocks are intentionally distinct: `GuardianEvidence` serializes
+UTC epoch seconds, while `L6ReturnEvidence` uses saved world ticks.
+The receipt transmits both the observer's saved tick and the host's
+epoch-second stamp. The fixture applies chronology in the scheduler's
+epoch-second domain and verifies the separately bound saved-tick
+window; it never equates a world tick to wall-clock time. Tests include
+saved ticks above 2^33 with low independent fixture epoch values.
+A future authorized host must supply the original native role binding
+and its trusted clock stamps at victory and invoke the observer on
+the real server thread. Neither host nor production keys are provided.
+
+Run the pure-JDK serializer test using Java 21 and the corresponding
+Python integration:
+
+```sh
+java -m jdk.compiler/com.sun.tools.javac.Main -Werror -Xlint:all -d /tmp/l6-return-receipt \
+ L6ReturnEvidence.java L6ReturnReceipt.java L6ReturnReceiptTest.java
+java -cp /tmp/l6-return-receipt origins.nativeproof.l6return.L6ReturnReceiptTest
+PYTHONPATH=world-zero python -B world-zero/wildlife/native/l6_return/test_return_inbox.py
+```
+
+The Java test takes a real output of the memory observer and checks
+wrong-seat/stale refusal. Python checks the same canonical MAC and
+runs solo/duo fixtures for all five sites, independent returns across
+restart, exactly one entitlement per owner, malformed/foreign/stale
+packets, and rollback when the receipt insert fails. This is an
+offline handoff implementation, not installed native gameplay.

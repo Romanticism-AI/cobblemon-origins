@@ -1,0 +1,133 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "sourceSHA256": "25bfdda684a941a587891234268c869e35f320a7b5c2ae871eeccc6533e03662",
+  "items": [
+    {
+      "family": "F007",
+      "name": "Rift Scepter",
+      "cuboids": 15,
+      "components": [
+        11,
+        4
+      ],
+      "openingWitnesses": [
+        [
+          6.5,
+          14.2,
+          7.7
+        ],
+        [
+          9.4,
+          14.2,
+          7.7
+        ],
+        [
+          8,
+          12.6,
+          7.7
+        ]
+      ],
+      "spriteRGBA": "60e1fc2ccd594ddc7978743a4878bd262a1deef53854df61e8ef03bdf17d980b",
+      "atlasRGB": "26825b17e6435c6e5055645282ad7d9cd107fa9819570e0089511b265ff94b27",
+      "modelCanonicalSHA256": "1874ed2be1ca0594b33a0e03e6b17ba1704f8b0c32bbd8a96fde7b0ffcc50b9c",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F010",
+      "name": "Harmony Ribbon",
+      "cuboids": 19,
+      "components": [
+        19
+      ],
+      "openingWitnesses": [
+        [
+          8,
+          13.6,
+          8
+        ],
+        [
+          5.0,
+          4.0,
+          8
+        ],
+        [
+          11.19,
+          4.6,
+          9
+        ]
+      ],
+      "spriteRGBA": "36e9e2c83b75fdd0f2200d82110bdc08854f6eb8979519df33a912577fd02ab3",
+      "atlasRGB": "b594ccd18a0409c19c555905628aa4d191fe9c72a9d1c491df897d604dcea9d5",
+      "modelCanonicalSHA256": "3271255ffdaa3798224046a206b1941a624d9c17036b3548c248151cb53d1134",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    },
+    {
+      "family": "F013",
+      "name": "Nightglass Visor",
+      "cuboids": 22,
+      "components": [
+        22
+      ],
+      "openingWitnesses": [
+        [
+          8,
+          8.4,
+          4.1
+        ],
+        [
+          8,
+          9.6,
+          9
+        ],
+        [
+          5,
+          9.6,
+          9
+        ],
+        [
+          11,
+          9.6,
+          9
+        ]
+      ],
+      "spriteRGBA": "1d9458847c86a6285a78b57da25690cc6a72e783e7480f154e669b32b7c24d5d",
+      "atlasRGB": "a7b1b611e2c845fe23f486a51a92cf2de321cd999846b7f37ab9130cad0427ef",
+      "modelCanonicalSHA256": "84d7f661967682c60b2e5bf0a46350459ad98118f8ac43222075d845a547d90f",
+      "visualApproval": false,
+      "nativeClientVerified": false
+    }
+  ],
+  "offlineBlenderReview": {
+    "frontAndRearRenders": 6,
+    "renderer": "Blender 4.3.2 Cycles CPU eight samples, no denoise, exact exported Java cuboids incl z rotations/face UV, not game footage",
+    "renderedPNGSHA256": {
+      "harmony_ribbon-front.png": "157699e7c286e3f5a5e75856f0a98521d27852850b0e22e174aa2c5d217f016e",
+      "harmony_ribbon-rear.png": "ddc54d8ce98e96060e9b9b5d170eab8b57813ec3b8902cae38920df146ccb8fc",
+      "nightglass_visor-front.png": "a68987f448ca1f22adf952718da9ee749a5a911219fb720f06136e0c8e68efe5",
+      "nightglass_visor-rear.png": "4f2e88ea2b33edcc7f6997f92b3aed284f97789910bf0f60fd64e058b536e15c",
+      "rift_scepter-front.png": "523bc212015d49665af2a9dc8ae3d32225092487505687738ac06eaa437488d0",
+      "rift_scepter-rear.png": "86740acf174900469229ea987039e01aeb8530a109ff8d264285649c37b8c1cd"
+    },
+    "reviewBoardSHA256": "641e93cf16dd84ff6d4a9bcc229ba9b547d65394f24b18b4a53efad17403d5fa",
+    "visualHold": true
+  },
+  "privateStockReview": {
+    "verifiedClientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "nativeStockItems": [
+      "blaze_rod",
+      "lead",
+      "spyglass"
+    ],
+    "comparisonBoardSHA256": "752b819556e41156abb5edd4ac638f1bba706f74485407ebfcff1c0b0e70f5ad",
+    "redistributed": false
+  },
+  "holdReasons": {
+    "F007": "Model open aperture clear; native 16 staff still closer to a hook than old 32. Keep both optional.",
+    "F010": "Rotated cloth folds and smaller loop improve silhouette, but heavy cuboids remain stylized and icon may read bow.",
+    "F013": "Continuous angular brow improves visor read; still no native graphical display or user approval."
+  }
+}

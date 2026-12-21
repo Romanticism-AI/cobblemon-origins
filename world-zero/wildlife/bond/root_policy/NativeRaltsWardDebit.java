@@ -92,6 +92,7 @@ final class NativeRaltsWardDebit {
         // Absorption is applied after this seam; both actual losses together must fit the reduced stock operand.
         return (double)hp-nextHp+(double)abs-nextAbs<=(double)remainder+Math.ulp(hp)+Math.ulp(abs);
     }
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!closed&&server==s&&world==w&&victim==p;}
     void abandon(){
         if(server==null||!server.method_18854())return;
         closed=true;

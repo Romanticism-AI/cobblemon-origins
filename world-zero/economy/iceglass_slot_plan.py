@@ -99,7 +99,7 @@ def build(order,before):
     if order.action=='issue':
         need(not tools and integer(order.slot,0,35) and cells[order.slot] is None and
              order.before==order.after and order.old_uses==0 and order.new_uses==MAX_USES,'issuer cannot overwrite an item or mint an extra tool')
-        t=Tool(PICK,order.owner,order.serial,1,2,423215,'minecraft:stone_pickaxe',order.new_uses,'inventory')
+        t=Tool(PICK,order.owner,order.serial,1,2,423215,'minecraft:stone_pickaxe',order.new_uses,'mainhand' if order.slot==before.selected else 'inventory')
         cells[order.slot]=pick_cell(t)
     else:
         need(len(tools)==1 and tools[0][0]==before.selected and tool(tools[0][1],order.owner,order.serial,order.old_uses,'mainhand'),

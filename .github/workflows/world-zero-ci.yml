@@ -212,6 +212,18 @@ jobs:
           python3 world-zero/wildlife/test_wildlife_bridge.py
           python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
           python3 -B world-zero/wildlife/native/test_guardian_progression_handoff.py
+          PYTHONPATH=world-zero python3 -B world-zero/wildlife/native/l6_return/test_return_inbox.py -q
+          java -m jdk.compiler/com.sun.tools.javac.Main -Werror -Xlint:all -d "$RUNNER_TEMP/l6-return-receipt" \
+            world-zero/wildlife/native/l6_return/L6ReturnEvidence.java \
+            world-zero/wildlife/native/l6_return/L6ReturnReceipt.java \
+            world-zero/wildlife/native/l6_return/L6ReturnReceiptTest.java
+          java -cp "$RUNNER_TEMP/l6-return-receipt" origins.nativeproof.l6return.L6ReturnReceiptTest > "$RUNNER_TEMP/l6-return-receipt.txt"
+          PYTHONPATH=world-zero python3 -B world-zero/wildlife/native/capstone_return/test_return_inbox.py -q
+          java -m jdk.compiler/com.sun.tools.javac.Main -Werror -Xlint:all -d "$RUNNER_TEMP/capstone-return-receipt" \
+            world-zero/wildlife/native/capstone_return/CapstoneReturnWitness.java \
+            world-zero/wildlife/native/capstone_return/CapstoneReturnReceipt.java \
+            world-zero/wildlife/native/capstone_return/CapstoneReturnReceiptTest.java
+          java -cp "$RUNNER_TEMP/capstone-return-receipt" origins.nativeproof.capstonereturn.CapstoneReturnReceiptTest > "$RUNNER_TEMP/capstone-return-receipt.txt"
           python3 -m unittest discover -s world-zero/wildlife/native -p 'test_*reedglass*.py' -q
           python3 world-zero/test_fishing_probe.py
           python3 world-zero/test_profession_chains.py
@@ -596,6 +608,12 @@ jobs:
           cp "$RUNNER_TEMP/rehearsal-fresh/server.properties.example" "$RUNNER_TEMP/rehearsal-fresh/server.properties"
           cp "$RUNNER_TEMP/rehearsal-fresh/whitelist.json.example" "$RUNNER_TEMP/rehearsal-fresh/whitelist.json"
           python3 world-zero/qa/rehearsal_doctor.py "$RUNNER_TEMP/rehearsal-fresh"
+          python3 world-zero/qa/test_current_rehearsal.py
+          python3 world-zero/qa/verify_current_rehearsal.py \
+            world-zero/build/private-rehearsal/ORIGINS-Private-Rehearsal.zip \
+            world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
+            world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip \
+            world-zero/build/regions/Region-Preview-Verification.json > "$RUNNER_TEMP/current-rehearsal-independent.json"
       - name: Compile the optional Stormcut handline on its exact hosted archive
         id: stormcut
         run: |
@@ -1126,6 +1144,7 @@ jobs:
             world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
             world-zero/build/canonical-runtime/Trial-Verification.json
             ${{ runner.temp }}/Current-Registry-Compatibility.json
+            ${{ runner.temp }}/current-rehearsal-independent.json
             ${{ runner.temp }}/ORIGINS-Full-Signed-Drop-Art-Review.zip
             world-zero/build/hunts/*Proof.json
             world-zero/build/hunts/Continental-Habitats.json

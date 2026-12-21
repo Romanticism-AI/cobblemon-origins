@@ -74,3 +74,32 @@ they are not in-game walks. On both routes they include two separate
 accepted owners and refusal cases for teleport, wrong owner, seat
 replacement, wrong scope, interrupted clock, missed observation,
 ungrounded/blocked exit, duplicate request and stale seal timing.
+
+## Closed signed route handoff
+
+The typed `CapstoneReturnReceipt` now serializes the existing observer's
+full checkpoint sequence with a separate HMAC key. Its fixture consumer
+`CapstoneInbox` binds the original ordered owners, ticket/group, site,
+deployment and symbolic faction to an already applied exact signed
+guardian packet and a separately recorded egg proof. The egg event and
+its reconstructed scheduler digest must match both original qualified
+owners. This does not implement or approve either altar, produce a faction
+seal, or authenticate a player. The future native host must supply those
+independent authorities; the existing route observer alone cannot do so.
+
+The signed return enforces all checkpoint counts, order, saved-clock
+windows and minimum possible movement intervals; the Java native observer
+is still the source of continuous per-tick movement and loaded pad proof.
+Saved world ticks and the separate trusted scheduler epoch-second stamp
+are never equated. Each original role can return once; exact receipt +
+scheduler return + personal qualification/entitlements are committed
+atomically. Reopen and duplicate retries preserve the original witness.
+The fixture refuses a missing or mismatched guardian or egg proof, wrong
+faction/route/seat, and physically impossible checkpoint timing.
+
+Pure JDK21 serializer tests consume actual observer outputs for both routes
+and assert canonical MAC vectors shared with Python. The Python fixture
+tests run both capstones through earned L3/L6 prerequisites, signed
+guardian handoff, independently supplied egg proof, two separate returns,
+restart and exactly one private entitlement per owner. These remain
+closed fixtures, not installed bosses or approved egg actions.

@@ -1,0 +1,32 @@
+{
+  "fresh_local_layout": true,
+  "address": "127.0.0.1:25565",
+  "map_sha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "reviewed_packs": 18,
+  "reviewed_region_files": 42,
+  "whitelist_configured": false,
+  "authenticated_join_tested": false,
+  "native_combat_tested": false,
+  "campaign_ready": false,
+  "remaining": {
+    "early_path": [
+      "authenticated realm choice",
+      "class selection",
+      "starter issue",
+      "one real harvest and rejoin"
+    ],
+    "campaign": [
+      "earned canonical levels",
+      "native guardian encounter and result",
+      "campaign reward progression"
+    ]
+  },
+  "schema": "origins/current-rehearsal-independent/1",
+  "archive_sha256": "cbe3e092444c7a75544a20d1519de581206b88ec5c4f48fae67b274b7398ef44",
+  "canonical_runtime_sha256": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "independent_regions": 42,
+  "independent_packs": 18,
+  "server_started": false,
+  "eula_created": false,
+  "world_installed": false
+}

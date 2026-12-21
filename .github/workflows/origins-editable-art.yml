@@ -137,6 +137,9 @@ jobs:
           python3 world-zero/art/early_drop_proposal_art/render_proposal.py world-zero/art/early_drop_proposal_art/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Proposal-Art"
           python3 -m unittest discover -s world-zero/art/signed_drop_held_variants -p 'test_*.py'
           python3 world-zero/art/signed_drop_held_variants/review_variants.py world-zero/art/signed_drop_held_variants/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Signed-Drop-Held-Variants"
+          python3 world-zero/art/signed_drop_held_variants/build_comparison.py world-zero/art/signed_drop_held_variants/manual.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Held-Material-Comparison.html"
+          python3 -m unittest discover -s world-zero/art/early_equipment_held_v2 -p 'test_*.py'
+          python3 world-zero/art/early_equipment_held_v2/export_models.py world-zero/art/early_equipment_held_v2/source.json "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Early-Equipment-Held-V2"
           python3 -m unittest test_lullaby_microphone_review_v2
           python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"
           python3 -m unittest test_wickglass_lantern test_hushbead_choker test_ribshell_buckler test_breakwater_treads test_concord_prism
@@ -170,5 +173,7 @@ jobs:
             ${{ runner.temp }}/ORIGINS-Stage-II-Drop-Art-Catalogue.html
             ${{ runner.temp }}/ORIGINS-Early-Proposal-Art/
             ${{ runner.temp }}/ORIGINS-Signed-Drop-Held-Variants/
+            ${{ runner.temp }}/ORIGINS-Held-Material-Comparison.html
+            ${{ runner.temp }}/ORIGINS-Early-Equipment-Held-V2/
           retention-days: 14
           if-no-files-found: error

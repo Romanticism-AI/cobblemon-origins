@@ -1,4 +1,4 @@
-"""Verify twenty-five alternative rasters, explicitly retain existing preview art and holds."""
+"""Verify thirty-four alternative rasters, explicitly retain existing preview art and holds."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
@@ -35,6 +35,15 @@ ASSOCIATIONS={
  'Chitin Shaving':('F054','Mantid Sickles','open curved translucent ribbon; still resembles curved plant'),
  'Gill Pulp':('F057','Silt Gill Censer','ribbed soft gill fan; may read scallop'),
  'Night Pollen':('F049','Spore Mortar','loose multi-lobed granules; dust specificity remains uncertain'),
+ 'Coiled Fleece':('F048','Fleece Grounder','rounded spiral locks; still wool'),
+ 'Conductive Tuft':('F056','Forkflash Claws','tall stiff gold ridges; may read spark or brush'),
+ 'Scree Chip':('F069','Hewn Shelter','flat light angled chip; generic mineral ambiguity'),
+ 'Rock Fragment':('F081','Quarry Gorget','two-lobed dark gray block; generic stone ambiguity'),
+ 'Grainstone':('F085',"Surveyor's Jaw",'sediment layering; may read sandstone block'),
+ 'Scree Meal':('F076','Strata Ram','low coarse powder mound; may resemble dust'),
+ 'Warm Fur':('F073','Scentglass Visor','long russet ragged hairs; generic fur ambiguity'),
+ 'Softfelt Tuft':('F074','Pebblekeeper Satchel','pale folded pad; generic soft fabric ambiguity'),
+ 'Heat-Treated Fiber':('F080','Cinder Cleats','darkened tips and scorch bands; forked fiber ambiguity'),
  'Counterglow Wick':('F086','Saffron Shutter','braided cloth with scorched heel; can resemble glowing fork'),
 }
 
@@ -54,14 +63,14 @@ def review(source,catalog):
         require(m['family']==f and m['category']==exact[name]['category'] and f in exact[name]['families']
                 and any(i['item']==equipment for i in b[f]['equipment'])
                 and name in b[f]['recipe']['components'],'canonical material association mismatch')
-        require(slug==name.lower().replace(' ','_')+'_alt','invalid variant slug')
+        require(slug==name.lower().replace(' ','_').replace('-','_')+'_alt','invalid variant slug')
         im=render(row)
         require(im.size==(16,16) and min(im.getbbox()[:2])>0 and max(im.getbbox()[2:])<16,'exact margin/grid')
         digest=sha256(im.tobytes()).hexdigest()
         require(digest!=exact[name]['rgbaSha256'],'variant not changed')
         seen.add(name);items.append((slug,im,{'name':name,'family':f,'equipmentAssociation':equipment,
                     'priorRGBA':exact[name]['rgbaSha256'],'alternativeRGBA':digest,'heldAmbiguity':note}))
-    require(seen==set(ASSOCIATIONS),'incomplete variant batch')
+    require(seen==set(ASSOCIATIONS)==set(holds),'incomplete variant batch or held baseline changed')
     return items,{'schema':'origins/signed-drop-held-variants-review/1','catalogSHA256':baseline['catalogSHA256'],
                   'baselineCoverageRetained':baseline['candidateSourceLabels'],'baselineHoldsRetained':len(holds),
                   'alternativeCount':len(items),'reviewOnly':True,'mountAuthorized':False,'nativeClientObserved':False,
